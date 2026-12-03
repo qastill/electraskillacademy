@@ -621,27 +621,27 @@ window.CAREER_JALUR_INFO = {
   },
   S6: {
     name: 'Energy Auditor',
-    role: 'Certified Energy Auditor / Energy Manager',
+    role: 'Manajer Energi / Auditor Energi bersertifikat BNSP',
     salary: 'Rp 6-20 juta',
-    timeline: '6-12 bulan',
-    cert: 'Manajer Energi & Auditor Energi Bersertifikat Kompetensi',
-    desc: 'Audit energi industri, ISO 50001, sertifikasi kompetensi. Permintaan tinggi karena regulasi efisiensi energi (Permen ESDM) & ESG corporate.',
+    timeline: '3-5 bulan',
+    cert: 'Persiapan ujikom LSP Energi: Manajer Energi, Auditor Energi, Pengukuran & Verifikasi',
+    desc: 'Persiapan sertifikasi kompetensi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Permintaan tinggi karena kewajiban manajemen energi (PP 33/2023) & ESG korporasi.',
     skills: [
-      '<strong>ISO 50001 EnMS</strong> — energy management system, baseline, EnPI',
-      '<strong>Energy audit Level 1-3</strong> — preliminary, general, investment grade',
-      '<strong>Power quality measurement</strong> — Fluke 435, Hioki PW3198, analisa harmonisa',
-      '<strong>Lighting & HVAC retrofit</strong> — LED ROI, chiller efficiency, VRV/VRF',
-      '<strong>Carbon accounting & ESG</strong> — GHG protocol, scope 1/2/3, sustainability report'
+      '<strong>Sistem manajemen energi ISO 50001</strong> — konteks organisasi, rencana energi, SEU, EnPI, EnB',
+      '<strong>Audit energi</strong> — perencanaan, survei lapangan, pengukuran, analisis, rekomendasi, pelaporan',
+      '<strong>Pengukuran & verifikasi (IPMVP)</strong> — rencana M&V, baseline, opsi A-D, laporan penghematan',
+      '<strong>Analisis kelayakan</strong> — payback, NPV, IRR peluang hemat energi',
+      '<strong>Ujikom BNSP</strong> — APL-01, APL-02, tes tulis, lisan, portofolio, keputusan K/BK'
     ],
     modules: [
-      { code: '3F.01', title: 'Pengantar manajemen & audit energi' },
-      { code: '3F.05', title: 'ISO 50001 EnMS implementation' },
-      { code: '3F.10', title: 'Power quality measurement & analysis' },
-      { code: '4F.01', title: 'Energy audit Level 1: walkthrough audit' },
-      { code: '4F.05', title: 'Lighting & HVAC efficiency retrofit' },
-      { code: '5F.01', title: 'Investment grade audit & business case' }
+      { code: '3F.01', title: 'Menyusun Konteks Organisasi' },
+      { code: '3F.03', title: 'Menyusun Rencana Energi' },
+      { code: '4F.01', title: 'Merencanakan Audit Energi' },
+      { code: '4F.09', title: 'Melakukan Survei Lapangan pada Bangunan Gedung' },
+      { code: '5F.01', title: 'Membuat Rencana Pendahuluan Pengukuran dan Verifikasi' },
+      { code: '6F.01', title: 'Alur ujikom BNSP: APL-01, APL-02, metode uji, keputusan K/BK' }
     ],
-    target_companies: 'Konsultan audit energi (Energi Management Indonesia, Efficio), corporate energy manager (Astra, Indofood, Pertamina, Telkom), KESDM, EBTKE'
+    target_companies: 'Konsultan audit energi & ESCO, corporate energy manager (industri, gedung komersial, BUMN), KESDM, EBTKE, LSP Energi'
   },
   S7: {
     name: 'Pembangkitan & Renewable',
