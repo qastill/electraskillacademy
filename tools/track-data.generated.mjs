@@ -234,8 +234,8 @@ export const TRACK_PAGES = [
     "id": "S6",
     "slug": "energy-auditor",
     "name": "Energy Auditor",
-    "tagline": "ISO 50001, audit industri, Manajer Energi bersertifikat.",
-    "desc": "Audit energi industri & gedung, ISO 50001, sertifikasi Manajer & Auditor Energi. Kunci efisiensi energi Indonesia.",
+    "tagline": "Materi ujikom Manajer Energi, Auditor Energi, dan M&V.",
+    "desc": "Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi.",
     "comingSoon": false,
     "keywords": [
       "energy auditor",
@@ -248,30 +248,30 @@ export const TRACK_PAGES = [
       {
         "id": "L3",
         "tier": "Level 3 · Profesional",
-        "name": "Profesional Energy Auditor",
-        "subtitle": "Energy auditor entry-level",
-        "desc": "Di tahap ini kamu siap kerja sebagai energy auditor di gedung & industri. Kuasai ISO 50001 awareness, baseline measurement, identifikasi energy waste, dan penyusunan basic energy report."
+        "name": "Manajer Energi",
+        "subtitle": "SKKNI 33/2023 · 9 unit kompetensi",
+        "desc": "Sembilan unit kompetensi Manajer Energi yang selaras ISO 50001:2018: konteks organisasi, kepemimpinan, rencana energi (SEU, EnPI, EnB), dukungan, operasi, evaluasi kinerja, audit internal dan tinjauan manajemen, tindakan korektif, serta peningkatan berkelanjutan. Satu modul per unit, lengkap dengan mind map, rumus, dan video."
       },
       {
         "id": "L4",
         "tier": "Level 4 · Advance",
-        "name": "Advance Energy Manager",
-        "subtitle": "Energy manager bersertifikat kompetensi",
-        "desc": "Di tahap ini kamu jadi energy manager bersertifikat kompetensi. Design Energy Management System (EnMS), implementasi ISO 50001, ROI analysis untuk energy conservation measures, dan kontrol kinerja energi gedung enterprise."
+        "name": "Auditor Energi",
+        "subtitle": "SKKNI 53/2018 · 17 unit kompetensi",
+        "desc": "Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi."
       },
       {
         "id": "L5",
         "tier": "Level 5 · Expertise",
-        "name": "Expertise Senior Energy Auditor",
-        "subtitle": "Auditor energi senior bersertifikat",
-        "desc": "Di tahap ini kamu jadi auditor energi senior bersertifikat kompetensi yang lead audit untuk klien enterprise (industri, real estate, BUMN). Implementasi continuous improvement, deep retrofitting, dan integrasi sustainability target."
+        "name": "Pengukuran & Verifikasi",
+        "subtitle": "SKKNI 223/2020 · 8 unit kompetensi",
+        "desc": "Delapan unit Pengukuran dan Verifikasi Kinerja Energi selaras IPMVP dan ISO 50015: rencana awal M&V, variabel relevan, baseline regresi, dokumentasi rencana, pengumpulan data, verifikasi EPIA dan perhitungan penghematan, kaji ulang, dan pelaporan."
       },
       {
         "id": "L6",
         "tier": "Level 6 · Consultant",
-        "name": "Consultant Energy Audit & Sustainability",
-        "subtitle": "Advisor ESG & decarbonization",
-        "desc": "Di tahap ini kamu disiapkan menjadi konsultan independen energy audit & sustainability yang siap bangun usaha sendiri — advisor ESG, decarbonization roadmap, dan net-zero strategy untuk korporasi & BUMN."
+        "name": "Simulasi Ujikom BNSP",
+        "subtitle": "Alur asesmen, APL-02, tes tulis, portofolio",
+        "desc": "Pahami alur ujikom dari APL-01 sampai sertifikat, lalu latihan di simulator: asesmen mandiri, tes tulis berwaktu dengan pembahasan, esai berkunci, pertanyaan lisan, dan ceklis portofolio untuk ketiga skema."
       }
     ]
   },

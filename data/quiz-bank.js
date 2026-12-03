@@ -14092,438 +14092,6 @@ window.QUIZ_BANK = {
    "hint": "Jika Anda hanya punya dua menit dengan direktur, kalimat apa yang diucapkan pertama?"
   }
  ],
- "3F.01": [
-  {
-   "type": "tf",
-   "q": "Audit energi adalah proses sistematis untuk mengetahui di mana energi dipakai, seberapa efisien, dan peluang penghematan apa yang layak secara teknis dan ekonomis.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Audit dimulai dari data konsumsi dan pengukuran, lalu mengidentifikasi peluang konservasi energi (ECO) beserta perkiraan penghematan dan biayanya, sehingga pemilik bisa memutuskan investasi dengan dasar yang jelas.",
-   "hint": "Apa tiga pertanyaan yang dijawab sebuah audit energi?"
-  },
-  {
-   "type": "tf",
-   "q": "Audit energi selesai begitu laporan diserahkan; tindak lanjut dan verifikasi penghematan bukan bagian dari prosesnya.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Audit hanya bernilai jika rekomendasinya dijalankan dan penghematannya diverifikasi (M&V). Banyak audit berakhir sebagai laporan di laci karena tidak ada rencana implementasi dan pengukuran hasilnya.",
-   "hint": "Apa gunanya menemukan peluang hemat 20% jika tidak ada yang mengerjakannya?"
-  }
- ],
- "3F.02": [
-  {
-   "type": "tf",
-   "q": "PP 70/2009 mewajibkan pengguna energi 6.000 TOE per tahun atau lebih untuk menerapkan manajemen energi: menunjuk manajer energi, melakukan audit berkala, dan melaporkan ke pemerintah.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Ambang 6.000 TOE (setara sekitar 70 GWh) menyasar industri dan gedung besar. Kewajibannya mencakup manajer energi bersertifikat, audit energi secara berkala, pelaksanaan rekomendasi, dan laporan tahunan ke Kementerian ESDM.",
-   "hint": "Siapa saja yang terkena kewajiban manajemen energi, dan apa tiga kewajibannya?"
-  },
-  {
-   "type": "tf",
-   "q": "UU 30/2007 tentang Energi hanya mengatur penyediaan energi, tidak menyentuh konservasi energi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. UU 30/2007 menempatkan konservasi energi sebagai tanggung jawab pemerintah, pengusaha, dan masyarakat, dan menjadi payung bagi PP 70/2009 tentang Konservasi Energi serta peraturan menteri turunannya.",
-   "hint": "Bab apa dalam UU Energi yang menjadi dasar PP Konservasi Energi?"
-  }
- ],
- "3F.03": [
-  {
-   "type": "tf",
-   "q": "ISO 50001 mengikuti siklus Plan-Do-Check-Act, sehingga kinerja energi diperbaiki terus-menerus, bukan sekali proyek.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Organisasi menetapkan kebijakan dan target (Plan), menjalankan rencana aksi (Do), memantau indikator kinerja energi (Check), dan meninjau serta memperbaiki (Act). Siklusnya berulang setiap periode.",
-   "hint": "Apa perbedaan sistem manajemen dengan proyek sekali jalan?"
-  },
-  {
-   "type": "tf",
-   "q": "Sertifikasi ISO 50001 menjamin konsumsi energi pasti turun setiap tahun.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Sertifikasi menyatakan sistemnya ada dan dijalankan, bukan menjamin angka. Penurunan konsumsi bergantung pada komitmen manajemen dan pelaksanaan rencana aksi. Produksi yang naik bisa menaikkan konsumsi total meski intensitas energinya membaik.",
-   "hint": "Apa yang sebenarnya diaudit oleh lembaga sertifikasi: sistemnya atau tagihannya?"
-  }
- ],
- "3F.04": [
-  {
-   "type": "tf",
-   "q": "Manajer energi dan auditor energi di Indonesia disertifikasi melalui LSP yang berlisensi BNSP berdasarkan standar kompetensi (SKKNI).",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Uji kompetensi menilai kemampuan nyata: mengukur, menganalisis, menyusun rekomendasi, dan melaporkan. Sertifikat ini menjadi syarat bagi pengguna energi besar yang wajib memiliki manajer energi.",
-   "hint": "Lembaga apa yang menerbitkan sertifikat kompetensi profesi di Indonesia?"
-  },
-  {
-   "type": "tf",
-   "q": "Auditor energi cukup menguasai kelistrikan; sistem termal seperti boiler dan chiller di luar lingkupnya.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Di industri, energi termal (uap, panas proses) sering lebih besar daripada listrik. Auditor energi harus memahami neraca energi listrik dan termal sekaligus, karena peluang penghematan terbesar bisa ada di boiler, chiller, atau kompresor.",
-   "hint": "Di pabrik tekstil, mana yang lebih besar: tagihan listrik atau biaya bahan bakar boiler?"
-  }
- ],
- "3F.05": [
-  {
-   "type": "tf",
-   "q": "Satu TOE (ton oil equivalent) setara dengan sekitar 11.630 kWh, sehingga konsumsi listrik dan bahan bakar dapat dijumlahkan dalam satuan yang sama.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. TOE adalah satuan energi setara satu ton minyak. Mengubah listrik (kWh), solar (liter), dan gas (MMBTU) ke TOE memungkinkan neraca energi total dan pemeriksaan ambang 6.000 TOE.",
-   "hint": "Bagaimana menjumlahkan 5 GWh listrik dengan 500 kL solar?"
-  },
-  {
-   "type": "tf",
-   "q": "1 kWh sama dengan sekitar 3.412 BTU.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. 1 kWh = 3.600 kJ ≈ 3.412 BTU. Konversi ini sering dipakai saat membandingkan kapasitas pendingin (BTU/jam) dengan daya listrik, atau saat membaca spesifikasi peralatan buatan Amerika.",
-   "hint": "1 kWh = 3.600 kJ; 1 BTU ≈ 1,055 kJ. Bagi keduanya."
-  }
- ],
- "3F.06": [
-  {
-   "type": "tf",
-   "q": "Power analyzer yang dipasang beberapa hari merekam daya, faktor daya, dan harmonisa dari waktu ke waktu, sehingga profil beban nyata terlihat — bukan hanya satu pembacaan sesaat.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Pengukuran sesaat dengan tang ampere tidak menangkap variasi beban sepanjang hari. Perekaman (logging) minimal satu minggu memperlihatkan puncak, lembah, dan pola akhir pekan yang menjadi dasar analisis.",
-   "hint": "Apa yang tidak terlihat dari satu kali pembacaan pukul 10 pagi?"
-  },
-  {
-   "type": "tf",
-   "q": "Tang ampere biasa (average-responding) memberi hasil yang akurat pada beban dengan harmonisa tinggi seperti VFD dan lampu LED.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Alat average-responding dikalibrasi untuk gelombang sinus murni dan membaca terlalu rendah pada arus terdistorsi. Untuk beban elektronik diperlukan alat True RMS agar arus sebenarnya terbaca.",
-   "hint": "Bentuk gelombang arus VFD bukan sinus — bagaimana alat 'rata-rata' menafsirkannya?"
-  }
- ],
- "3F.07": [
-  {
-   "type": "tf",
-   "q": "Kamera termal dapat menemukan sambungan longgar, beban tidak seimbang, dan pemutus yang panas berlebih pada panel yang sedang beroperasi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Titik yang lebih panas dari sekitarnya menandakan tahanan tinggi atau arus berlebih. Pemeriksaan dilakukan saat panel berbeban agar panasnya muncul, dan dari jarak aman tanpa menyentuh bagian bertegangan.",
-   "hint": "Mengapa termografi panel dilakukan saat beban tinggi, bukan saat pabrik libur?"
-  },
-  {
-   "type": "tf",
-   "q": "Termografi pada selubung bangunan berguna untuk menemukan kebocoran udara dingin dan isolasi yang buruk yang membebani sistem pendingin.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Celah pintu, jendela, dan atap yang panas tampak jelas di citra termal. Kebocoran ini membuat chiller bekerja lebih keras, sehingga menutupnya termasuk peluang hemat yang murah.",
-   "hint": "Ke mana udara dingin dari AC pergi jika pintu gudang sering terbuka?"
-  }
- ],
- "3F.08": [
-  {
-   "type": "tf",
-   "q": "Lux meter dipakai untuk membandingkan tingkat pencahayaan ruangan dengan standar SNI, sehingga ruangan yang terlalu terang (boros) atau terlalu gelap (tidak sehat) dapat dikenali.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. SNI 6197 menetapkan lux yang dianjurkan per jenis ruangan, misalnya sekitar 350 lux untuk ruang kerja kantor. Ruang yang jauh di atas standar bisa dikurangi lampunya; yang di bawah standar perlu diperbaiki, bukan sekadar dihemat.",
-   "hint": "Ruang arsip yang jarang dimasuki berpencahayaan 800 lux — apa peluangnya?"
-  },
-  {
-   "type": "tf",
-   "q": "Anemometer dan flow meter tidak ada gunanya dalam audit energi listrik.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Kecepatan udara di AHU dan laju aliran air chiller menentukan apakah kipas dan pompa bekerja sesuai desain. Aliran yang berlebih berarti motor kipas dan pompa boros — peluang VFD ditemukan justru dari pengukuran ini.",
-   "hint": "Bagaimana mengetahui pompa chiller memompa lebih banyak dari yang dibutuhkan?"
-  }
- ],
- "3F.09": [
-  {
-   "type": "tf",
-   "q": "Baseline konsumsi harus disusun dari data minimal 12 bulan agar mencakup variasi musim dan pola produksi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Data yang lebih pendek bisa menyesatkan karena musim kemarau, libur panjang, atau puncak produksi tidak terwakili. Baseline 12 bulan menjadi pembanding yang adil untuk mengukur penghematan setelah aksi dilakukan.",
-   "hint": "Jika baseline hanya dari tiga bulan musim hujan, bagaimana hasil audit di musim kemarau?"
-  },
-  {
-   "type": "tf",
-   "q": "Baseline hanya perlu mencatat kWh; variabel pengaruh seperti produksi dan suhu tidak perlu dicatat.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Tanpa variabel pengaruh, penurunan kWh setelah aksi bisa saja karena produksi turun, bukan karena efisiensi. Baseline yang baik mencatat kWh beserta faktor pendorongnya, sehingga penghematan dapat dinormalkan.",
-   "hint": "Konsumsi turun 15% tetapi produksi turun 20% — apakah pabrik jadi lebih efisien?"
-  }
- ],
- "3F.10": [
-  {
-   "type": "tf",
-   "q": "Konsumsi listrik yang tetap tinggi pada malam hari dan akhir pekan saat gedung kosong menunjukkan adanya beban yang tidak perlu terus menyala.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Beban 'siluman' (AC lorong, lampu, komputer, pompa) sering dibiarkan menyala di luar jam kerja. Dari profil beban, selisih antara beban malam dan beban minimum yang wajar menunjukkan besar pemborosannya.",
-   "hint": "Gedung kantor kosong pukul 2 pagi tetapi memakai 40% beban siang — apa yang menyala?"
-  },
-  {
-   "type": "tf",
-   "q": "Pola konsumsi bulanan cukup dilihat dari total tagihan, tanpa perlu memisahkan pemakaian WBP dan LWBP.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Tarif WBP (18.00–22.00) lebih mahal. Pelanggan yang porsi WBP-nya besar bisa menghemat biaya hanya dengan menggeser jadwal produksi, tanpa mengurangi kWh. Ini hanya terlihat jika pemakaian dipisah per waktu.",
-   "hint": "Dua pabrik memakai kWh yang sama tetapi tagihannya berbeda 15% — apa penyebabnya?"
-  }
- ],
- "3F.11": [
-  {
-   "type": "tf",
-   "q": "Rapat pembuka (entry meeting) audit menyepakati lingkup, jadwal, data yang dibutuhkan, dan siapa penanggung jawab di pihak klien.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Tanpa kesepakatan awal, auditor kesulitan memperoleh data tagihan, gambar instalasi, dan akses ke ruang mesin. Rapat pembuka juga menyamakan harapan tentang keluaran audit.",
-   "hint": "Data apa saja yang harus diminta sebelum auditor datang ke lokasi?"
-  },
-  {
-   "type": "tf",
-   "q": "Auditor sebaiknya langsung mengukur ke lapangan tanpa membaca data tagihan dan gambar instalasi lebih dulu.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Tagihan 12 bulan dan gambar instalasi menunjukkan di mana energi terbesar dipakai, sehingga pengukuran lapangan bisa difokuskan. Mengukur tanpa peta sama dengan menghabiskan waktu di tempat yang tidak penting.",
-   "hint": "Dari tagihan diketahui 60% energi ke chiller — di mana pengukuran harus dipusatkan?"
-  }
- ],
- "3F.12": [
-  {
-   "type": "tf",
-   "q": "Audit walk-through (tingkat 1) mengandalkan pengamatan visual dan data yang ada untuk menemukan peluang hemat yang jelas, dengan biaya dan waktu yang rendah.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Dalam satu atau dua hari, auditor berkeliling dengan daftar periksa: lampu menyala di ruang kosong, AC di ruangan terbuka, kebocoran udara tekan, motor yang bekerja tanpa beban. Hasilnya menjadi dasar memutuskan perlunya audit rinci.",
-   "hint": "Apa yang bisa ditemukan hanya dengan berjalan keliling pabrik dengan mata terbuka?"
-  },
-  {
-   "type": "tf",
-   "q": "Hasil audit walk-through sudah cukup akurat untuk mengajukan investasi besar seperti penggantian chiller.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Walk-through memberi perkiraan kasar. Investasi besar memerlukan audit rinci (tingkat 2 atau 3) dengan pengukuran, analisis, dan perhitungan kelayakan yang teliti, agar keputusan tidak didasarkan pada tebakan.",
-   "hint": "Beranikah Anda menandatangani investasi Rp 5 miliar berdasarkan kunjungan sehari?"
-  }
- ],
- "3F.13": [
-  {
-   "type": "tf",
-   "q": "Setiap peluang konservasi energi (ECO) harus disertai perkiraan penghematan energi, biaya, dan waktu balik modalnya agar dapat diprioritaskan.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Daftar ECO tanpa angka tidak bisa dibandingkan. Dengan penghematan (kWh dan rupiah), biaya investasi, dan payback, klien dapat mengurutkan mana yang dikerjakan lebih dulu.",
-   "hint": "Dua peluang: hemat Rp 50 juta/tahun dengan investasi Rp 100 juta, dan hemat Rp 200 juta/tahun dengan investasi Rp 2 miliar — mana yang lebih dulu?"
-  },
-  {
-   "type": "tf",
-   "q": "ECO yang penghematannya paling besar selalu harus dikerjakan paling dulu.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Prioritas menimbang penghematan, biaya, kemudahan, dan risiko. Peluang tanpa biaya (mengubah setelan, mematikan yang tidak perlu) dikerjakan lebih dulu meski hematnya kecil, karena membangun kepercayaan dan mendanai langkah berikutnya.",
-   "hint": "Apa yang sebaiknya dilakukan hari ini tanpa menunggu anggaran tahun depan?"
-  }
- ],
- "3F.14": [
-  {
-   "type": "tf",
-   "q": "Peluang quick-win seperti menaikkan setpoint AC, mematikan peralatan di luar jam kerja, dan memperbaiki kebocoran udara tekan bisa menghemat 5–10% tanpa investasi berarti.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Langkah tanpa biaya atau berbiaya rendah ini hanya memerlukan perubahan kebiasaan dan setelan. Penghematannya langsung terlihat di tagihan bulan berikutnya dan menjadi bukti bahwa program efisiensi berhasil.",
-   "hint": "Berapa hemat jika setpoint AC dinaikkan dari 22 °C ke 24 °C?"
-  },
-  {
-   "type": "tf",
-   "q": "Quick-win tidak perlu dipantau karena penghematannya otomatis bertahan.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Setelan bisa diubah kembali oleh penghuni, jadwal bisa terlupakan, dan kebocoran baru bisa muncul. Tanpa pemantauan dan penanggung jawab yang jelas, penghematan quick-win biasanya menguap dalam beberapa bulan.",
-   "hint": "Siapa yang menjaga agar setpoint AC tidak diturunkan lagi minggu depan?"
-  }
- ],
- "3F.15": [
-  {
-   "type": "tf",
-   "q": "Mengganti lampu TL dengan LED yang lumennya setara dapat mengurangi konsumsi pencahayaan sekitar 50% dan mengurangi beban pendingin karena LED lebih dingin.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. LED menghasilkan lumen per watt dua kali lipat lebih dari TL dan jauh lebih tinggi dari halogen. Panas yang lebih rendah juga meringankan AC. Dengan umur 30.000–50.000 jam, biaya penggantian pun turun.",
-   "hint": "Selain listrik lampu, beban apa lagi yang ikut turun saat ruangan tidak dipanaskan lampu?"
-  },
-  {
-   "type": "tf",
-   "q": "Retrofit LED sebaiknya memilih lumen setinggi mungkin agar ruangan seterang mungkin.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Pencahayaan harus sesuai standar SNI untuk fungsi ruangnya. Terlalu terang memboroskan energi dan bisa menyilaukan. Desain pencahayaan menghitung jumlah dan jenis lampu agar lux-nya pas, tidak berlebihan.",
-   "hint": "Gudang tidak perlu seterang ruang gambar — apa acuannya?"
-  }
- ],
- "3F.16": [
-  {
-   "type": "tf",
-   "q": "Pada gedung komersial di iklim tropis, sistem pendingin (chiller, AHU, FCU) biasanya menjadi pengguna energi terbesar, sering mencapai 50–60% konsumsi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Beban pendingin di Indonesia tinggi sepanjang tahun. Karena porsinya terbesar, perbaikan kecil pada efisiensi chiller, setpoint, dan jadwal operasi memberi penghematan besar dalam rupiah.",
-   "hint": "Di mana sebagian besar tagihan listrik mal habis?"
-  },
-  {
-   "type": "tf",
-   "q": "Menurunkan setpoint suhu ruangan membuat chiller bekerja lebih ringan.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Makin rendah setpoint, makin besar beban pendingin dan makin lama chiller bekerja. Setiap penurunan 1 °C menambah konsumsi sekitar 3–6%. Setpoint 24–25 °C umumnya nyaman dan jauh lebih hemat daripada 20–22 °C.",
-   "hint": "Mana yang lebih berat: mendinginkan ruangan ke 20 °C atau ke 25 °C?"
-  }
- ],
- "3F.17": [
-  {
-   "type": "tf",
-   "q": "Motor listrik sering menjadi pengguna listrik terbesar di industri, sehingga kelas efisiensi (IE) dan pemakaian VFD pada beban variabel adalah peluang hemat utama.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Motor menyerap sebagian besar listrik industri. Motor IE3/IE4 lebih efisien beberapa persen, dan VFD pada pompa atau kipas yang bebannya berubah dapat menghemat 20–50% karena daya turun sebanding pangkat tiga kecepatan.",
-   "hint": "Di pabrik, peralatan apa yang jumlahnya paling banyak dan menyala paling lama?"
-  },
-  {
-   "type": "tf",
-   "q": "VFD selalu menghemat energi pada semua jenis beban motor.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. VFD menghemat pada beban yang kebutuhannya berubah-ubah (pompa, kipas, kompresor). Pada beban tetap yang selalu berjalan penuh, VFD justru menambah rugi kecil dan tidak menghemat. Pilih VFD sesuai karakter bebannya.",
-   "hint": "Apa yang dihemat VFD pada motor yang memang harus selalu berputar penuh?"
-  }
- ],
- "3F.18": [
-  {
-   "type": "tf",
-   "q": "Kebocoran pada sistem udara tekan bisa membuang 20–30% keluaran kompresor, dan setiap penurunan tekanan 1 bar menghemat sekitar 7% energi kompresor.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Kebocoran kecil di sambungan dan selang, dijumlahkan, menghabiskan sebagian besar udara. Survei kebocoran dengan detektor ultrasonik dan menurunkan tekanan ke kebutuhan minimum adalah langkah hemat yang murah.",
-   "hint": "Kompresor tetap bekerja saat pabrik libur — ke mana udaranya pergi?"
-  },
-  {
-   "type": "tf",
-   "q": "Udara tekan adalah bentuk energi yang murah, sehingga boleh dipakai untuk membersihkan meja atau mengeringkan barang.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 1,
-   "explain": "SALAH. Udara tekan adalah energi yang paling mahal di pabrik: hanya sekitar 10% energi listrik kompresor yang menjadi kerja berguna, sisanya panas. Memakainya untuk membersihkan atau mendinginkan adalah pemborosan besar.",
-   "hint": "Berapa persen energi listrik kompresor yang benar-benar sampai ke alat pneumatik?"
-  }
- ],
  "3G.01": [
   {
    "type": "tf",
@@ -16903,214 +16471,6 @@ window.QUIZ_BANK = {
    "hint": "Bagaimana menemukan semua tiang dalam 100 m dari jalur yang akan digali?"
   }
  ],
- "4F.01": [
-  {
-   "type": "tf",
-   "q": "Audit tingkat 2 ASHRAE mencakup pengukuran lapangan, analisis per sistem, dan daftar peluang penghematan lengkap dengan perkiraan biaya dan penghematannya.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Tingkat 1 hanya walk-through dan data tagihan. Tingkat 2 menambahkan pengukuran (logging daya, lux, suhu), wawancara operator, dan analisis ekonomi tiap peluang, sehingga hasilnya cukup untuk keputusan investasi menengah.",
-   "hint": "Apa yang membedakan audit tingkat 2 dari sekadar berjalan keliling gedung?"
-  }
- ],
- "4F.02": [
-  {
-   "type": "tf",
-   "q": "Audit tingkat 3 (investment grade) memakai pemodelan rinci dan pengukuran lebih lama, karena hasilnya menjadi dasar pembiayaan proyek besar oleh bank atau ESCO.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Pemberi dana memerlukan keyakinan tinggi bahwa penghematan akan terjadi. Audit tingkat 3 memodelkan jam-per-jam, menganalisis ketidakpastian, dan menyusun rencana M&V, sehingga risiko finansialnya terukur.",
-   "hint": "Mengapa bank tidak cukup dengan hasil audit walk-through?"
-  }
- ],
- "4F.03": [
-  {
-   "type": "tf",
-   "q": "Diagram Sankey menggambarkan aliran energi dari sumber ke pengguna akhir dengan lebar panah sebanding besarnya, sehingga rugi dan pengguna terbesar langsung terlihat.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Neraca energi menuntut energi masuk sama dengan energi berguna ditambah rugi. Sankey memvisualkan neraca itu; panah tebal ke 'rugi kompresor' atau 'chiller' menunjukkan ke mana perhatian audit harus diarahkan.",
-   "hint": "Dari diagram Sankey, bagaimana cepat tahu sistem mana yang paling boros?"
-  }
- ],
- "4F.04": [
-  {
-   "type": "tf",
-   "q": "EUI (kWh per m² per tahun) memungkinkan gedung berukuran berbeda dibandingkan secara adil, dan SEC (kWh per ton produk) melakukan hal serupa untuk pabrik.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Total kWh tidak bermakna tanpa penyebut. EUI kantor di Indonesia yang efisien berada di kisaran 150–200 kWh/m²/tahun; angka jauh di atasnya menandakan peluang besar. SEC dibandingkan dengan benchmark industri sejenis.",
-   "hint": "Apa penyebut yang tepat untuk membandingkan konsumsi dua hotel berbeda ukuran?"
-  }
- ],
- "4F.05": [
-  {
-   "type": "tf",
-   "q": "Pada gedung perkantoran, sistem pendingin biasanya menjadi pengguna energi terbesar, diikuti pencahayaan dan beban stopkontak (komputer, peralatan kantor).",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Di iklim tropis, AC menyerap 50–60% energi kantor. Karena itu setpoint, jadwal operasi, dan efisiensi chiller menjadi fokus audit, sementara pencahayaan LED dan manajemen beban stopkontak melengkapinya.",
-   "hint": "Tiga pengguna energi terbesar di kantor — urutkan."
-  }
- ],
- "4F.06": [
-  {
-   "type": "tf",
-   "q": "Audit hotel memperhatikan tingkat hunian karena konsumsi per kamar terisi lebih bermakna daripada total, dan beban hotel berjalan 24 jam dengan puncak pagi dan malam.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Hotel dengan hunian 40% dan 90% tidak bisa dibandingkan totalnya. Peluang khas hotel: pengendalian AC kamar kosong (key card, sensor), air panas efisien, dan penjadwalan area publik.",
-   "hint": "Apa penyebut yang adil untuk membandingkan konsumsi hotel bulan sepi dan bulan ramai?"
-  }
- ],
- "4F.07": [
-  {
-   "type": "tf",
-   "q": "Di rumah sakit, beban kritis (ruang operasi, ICU, peralatan penunjang hidup) tidak boleh dimatikan untuk penghematan; peluang efisiensi dicari pada beban non-kritis dan sistem penunjang.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Keselamatan pasien mendahului efisiensi. Penghematan diarahkan pada chiller dan AHU area non-kritis, pencahayaan koridor, laundry, dan sistem uap, tanpa mengganggu suplai daya dan tekanan udara ruang kritis.",
-   "hint": "Bagian mana dari rumah sakit yang boleh dijadwalkan mati saat malam?"
-  }
- ],
- "4F.08": [
-  {
-   "type": "tf",
-   "q": "PUE adalah perbandingan total energi fasilitas pusat data terhadap energi peralatan IT; nilai mendekati 1,0 berarti hampir semua energi dipakai peralatan IT.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. PUE 2,0 berarti setiap 1 kWh untuk server memerlukan 1 kWh lagi untuk pendingin, UPS, dan pencahayaan. Pusat data efisien mencapai 1,2–1,4, terutama lewat pengelolaan aliran udara dan suhu pendinginan yang lebih tinggi.",
-   "hint": "Pusat data dengan server 500 kW dan total 900 kW — berapa PUE-nya?"
-  }
- ],
- "4F.09": [
-  {
-   "type": "tf",
-   "q": "Audit pabrik memerlukan pemahaman proses produksi, karena peluang terbesar sering ada di proses itu sendiri, bukan hanya di utilitas seperti penerangan dan AC.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Di pabrik semen, kiln dan penggilingan mendominasi; di tekstil, boiler dan pengeringan; di baja, tungku. Auditor harus memahami mana energi yang benar-benar dibutuhkan proses dan mana yang terbuang.",
-   "hint": "Di pabrik semen, seberapa besar arti penghematan lampu dibanding penggilingan?"
-  }
- ],
- "4F.10": [
-  {
-   "type": "tf",
-   "q": "Di banyak industri manufaktur, energi termal (uap, gas, pemanasan) lebih besar daripada energi listrik, sehingga audit harus mencakup keduanya.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Boiler, oven, dan pengering sering memakai lebih banyak energi (dalam TOE) daripada seluruh motor dan pencahayaan. Isolasi pipa uap, steam trap yang bocor, dan pemulihan panas buang adalah peluang termal yang lazim.",
-   "hint": "Di pabrik makanan, mana yang lebih besar: tagihan listrik atau tagihan gas boiler?"
-  }
- ],
- "4F.11": [
-  {
-   "type": "tf",
-   "q": "NPV menghitung nilai kini dari seluruh arus kas proyek dengan tingkat diskonto; proyek layak jika NPV positif, dan IRR adalah tingkat diskonto yang membuat NPV nol.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Payback sederhana mengabaikan nilai waktu uang dan arus kas setelah balik modal. NPV dan IRR memperhitungkan umur proyek dan biaya modal, sehingga lebih tepat untuk investasi besar berjangka panjang.",
-   "hint": "Dua proyek dengan payback sama tetapi umur berbeda — mana yang lebih menguntungkan?"
-  }
- ],
- "4F.12": [
-  {
-   "type": "tf",
-   "q": "LCCA membandingkan alternatif berdasarkan total biaya sepanjang umur: investasi awal, energi, perawatan, penggantian, dan nilai sisa.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Chiller yang lebih mahal 30% tetapi 20% lebih efisien hampir selalu lebih murah dalam 15 tahun. LCCA membuat perbandingan itu eksplisit, sehingga keputusan tidak dikuasai harga beli semata.",
-   "hint": "Biaya apa saja yang diabaikan jika hanya membandingkan harga beli?"
-  }
- ],
- "4F.13": [
-  {
-   "type": "tf",
-   "q": "Emisi CO₂ dari konsumsi listrik dihitung dengan mengalikan kWh dengan faktor emisi jaringan, yang untuk Indonesia berkisar sekitar 0,8 kg CO₂ per kWh.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Faktor emisi mencerminkan bauran pembangkit (dominan batu bara di Indonesia). Setiap kWh yang dihemat mengurangi sekitar 0,8 kg CO₂, sehingga laporan audit dapat menyatakan manfaat lingkungan selain rupiah.",
-   "hint": "Menghemat 100.000 kWh setahun setara berapa ton CO₂?"
-  }
- ],
- "4F.14": [
-  {
-   "type": "tf",
-   "q": "Laporan audit menurut SNI ISO 50002 memuat ringkasan eksekutif, lingkup dan batasan, data dan metode, temuan, daftar peluang dengan analisis ekonomi, serta rencana verifikasi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Struktur baku membuat laporan mudah dibandingkan dan ditindaklanjuti. Ringkasan eksekutif untuk pengambil keputusan; rincian teknis untuk tim pelaksana; rencana M&V agar hasilnya bisa dibuktikan.",
-   "hint": "Bagian mana yang dibaca direktur, dan bagian mana yang dibaca manajer teknik?"
-  }
- ],
- "4F.15": [
-  {
-   "type": "tf",
-   "q": "Ringkasan eksekutif sebaiknya menyajikan tiga sampai lima rekomendasi utama yang diurutkan berdasarkan dampak dan kemudahan, bukan daftar panjang semua temuan.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Pengambil keputusan punya waktu terbatas. Menonjolkan peluang terbesar dengan angka penghematan, biaya, dan payback membuat keputusan mudah diambil; daftar lengkap tersedia di badan laporan.",
-   "hint": "Jika direktur hanya membaca satu halaman, apa yang harus ada di sana?"
-  }
- ],
- "4F.16": [
-  {
-   "type": "tf",
-   "q": "Presentasi hasil audit kepada pemilik sebaiknya berfokus pada keputusan yang diminta — investasi apa, berapa hematnya, kapan balik modal — dengan data teknis sebagai pendukung.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Pemilik ingin tahu apa yang harus dilakukan dan mengapa layak. Grafik sederhana dan perbandingan dengan benchmark lebih meyakinkan daripada tabel pengukuran mentah, yang cukup disediakan sebagai lampiran.",
-   "hint": "Pertanyaan pertama pemilik gedung setelah presentasi biasanya apa?"
-  }
- ],
  "4G.01": [
   {
    "type": "tf",
@@ -18216,32 +17576,6 @@ window.QUIZ_BANK = {
    "hint": "Mengapa masalah 'unit mana yang dinyalakan' tidak bisa diselesaikan pemrograman linier biasa?"
   }
  ],
- "5F.01": [
-  {
-   "type": "tf",
-   "q": "Penerapan ISO 50001 dimulai dengan analisis kesenjangan (gap analysis) antara praktik saat ini dan persyaratan standar, lalu peta jalan untuk menutup kesenjangan itu.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Organisasi jarang mulai dari nol; sering sudah ada meter, laporan, dan tim. Gap analysis menunjukkan apa yang sudah memenuhi dan apa yang kurang, sehingga upaya diarahkan ke yang benar-benar perlu.",
-   "hint": "Mengapa tidak langsung menulis semua prosedur dari awal?"
-  }
- ],
- "5F.02": [
-  {
-   "type": "tf",
-   "q": "EnPI adalah indikator kinerja energi (misalnya kWh per ton produk), dan EnB adalah acuan dasar (baseline) yang menjadi pembanding untuk menilai perbaikan.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Tanpa EnB, tidak ada tolok ukur; tanpa EnPI yang dinormalkan, perubahan produksi disalahartikan sebagai perubahan efisiensi. Keduanya ditetapkan dan didokumentasikan sebelum program dimulai.",
-   "hint": "Bagaimana tahu program hemat energi berhasil jika tidak ada titik awal pembanding?"
-  }
- ],
  "5G.05": [
   {
    "type": "tf",
@@ -18788,97 +18122,6 @@ window.QUIZ_BANK = {
    "hint": "Mengapa siklus penjualan perangkat lunak ke utilitas jauh lebih lama daripada ke startup?"
   }
  ],
- "6F.02": [
-  {
-   "type": "tf",
-   "q": "Advokasi kebijakan efisiensi energi menyajikan bukti — potensi penghematan, biaya, dampak ekonomi — kepada pembuat kebijakan, dan membangun koalisi pemangku kepentingan yang mendukung.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Kebijakan berubah karena bukti dan dukungan, bukan hanya karena benar secara teknis. Konsultan berpengalaman menerjemahkan analisis teknis menjadi argumen ekonomi dan sosial yang dipahami pembuat kebijakan.",
-   "hint": "Apa yang dibutuhkan pembuat kebijakan selain bukti teknis?"
-  }
- ],
- "6F.03": [
-  {
-   "type": "tf",
-   "q": "Perpres 98/2021 mengatur nilai ekonomi karbon di Indonesia — perdagangan karbon, pungutan, dan pembayaran berbasis kinerja — sebagai instrumen mencapai target NDC.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. NDC adalah komitmen penurunan emisi Indonesia kepada dunia. Perpres 98/2021 menjadi payung bagi pasar karbon, termasuk perdagangan emisi antar pembangkit yang mulai diterapkan di sektor ketenagalistrikan.",
-   "hint": "Instrumen apa yang membuat penurunan emisi punya nilai rupiah?"
-  }
- ],
- "6F.04": [
-  {
-   "type": "tf",
-   "q": "Firma audit energi memerlukan auditor bersertifikat, peralatan ukur terkalibrasi, dan metode kerja baku agar hasilnya kredibel dan diterima klien maupun regulator.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Laporan audit menjadi dasar investasi klien dan pelaporan ke pemerintah. Auditor tanpa sertifikat atau alat tanpa kalibrasi membuat laporan mudah dipertanyakan, dan firma kehilangan kepercayaan.",
-   "hint": "Apa yang membuat angka penghematan dalam laporan audit dipercaya?"
-  }
- ],
- "6F.08": [
-  {
-   "type": "tf",
-   "q": "Pelatihan untuk pelatih (ToT) mempersiapkan manajer dan auditor energi berpengalaman menjadi pengajar yang mampu menyusun materi, memfasilitasi praktik, dan menilai peserta.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Ahli yang mahir belum tentu mampu mengajar. ToT membekali metode andragogi, perancangan sesi, dan teknik penilaian, sehingga keahlian tersebar ke lebih banyak praktisi dengan mutu terjaga.",
-   "hint": "Apa yang perlu dipelajari seorang ahli agar bisa mengajar dengan efektif?"
-  }
- ],
- "6F.10": [
-  {
-   "type": "tf",
-   "q": "Mempublikasikan studi kasus audit di jurnal atau konferensi memerlukan izin klien, penyamaran data sensitif, dan penyajian metode yang bisa diulang orang lain.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Data konsumsi dan proses klien adalah rahasia bisnis. Dengan izin dan anonimisasi, studi kasus menjadi kontribusi ilmiah sekaligus bukti keahlian firma yang meningkatkan kredibilitasnya.",
-   "hint": "Apa yang harus diminta dari klien sebelum hasil auditnya dipresentasikan di konferensi?"
-  }
- ],
- "6F.11": [
-  {
-   "type": "tf",
-   "q": "Komisioning berkelanjutan memakai sensor IoT dan analitik untuk terus membandingkan kinerja sistem gedung dengan yang seharusnya, dan menandai penyimpangan begitu terjadi.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Setelan yang bergeser, sensor yang rusak, dan katup yang macet perlahan menaikkan konsumsi tanpa disadari. Pemantauan terus-menerus menangkapnya dalam hari, bukan saat audit berikutnya bertahun-tahun kemudian.",
-   "hint": "Berapa lama pemborosan berlangsung jika hanya ketahuan saat audit lima tahunan?"
-  }
- ],
- "6F.12": [
-  {
-   "type": "tf",
-   "q": "Digital twin energi gedung atau pabrik memungkinkan skenario efisiensi disimulasikan dengan data operasi nyata sebelum diterapkan, sehingga risiko dan manfaatnya terukur.",
-   "opts": [
-    "BENAR",
-    "SALAH"
-   ],
-   "a": 0,
-   "explain": "BENAR. Menaikkan suhu air chiller 2 °C bisa diuji dampaknya pada konsumsi dan kenyamanan di model yang terkalibrasi dengan data nyata, sebelum menyentuh sistem sungguhan.",
-   "hint": "Bagaimana menguji perubahan setelan tanpa mengganggu operasi pabrik?"
-  }
- ],
  "6G.04": [
   {
    "type": "tf",
@@ -18981,6 +18224,1120 @@ window.QUIZ_BANK = {
    "a": 0,
    "explain": "BENAR. Retainer memberi kepastian bagi kedua pihak untuk kebutuhan yang rutin; harga proyek cocok untuk audit atau penyusunan sistem; pelatihan dihargai per sesi atau per peserta. Kejelasan lingkup di tiap model mencegah pekerjaan tak berbayar.",
    "hint": "Model harga mana yang cocok untuk klien yang butuh konsultasi K3 setiap minggu?"
+  }
+ ],
+ "3F.01": [
+  {
+   "type": "theory",
+   "q": "Pada SKKNI Manajer Energi 2023 yang selaras ISO 50001:2018, \"konteks organisasi\" mencakup tiga hal berikut, KECUALI …",
+   "opts": [
+    "Isu internal dan eksternal yang memengaruhi kinerja energi",
+    "Kebutuhan dan harapan pihak berkepentingan",
+    "Ruang lingkup dan batasan SME",
+    "Hasil audit internal tahun berjalan"
+   ],
+   "a": 3,
+   "explain": "Konteks organisasi (klausul 4) terdiri dari pemahaman organisasi dan konteksnya, pihak berkepentingan, serta penetapan ruang lingkup SME. Hasil audit internal adalah bagian evaluasi kinerja (klausul 9), bukan konteks."
+  },
+  {
+   "type": "theory",
+   "q": "Contoh isu eksternal yang paling tepat dicatat dalam analisis konteks manajemen energi sebuah pabrik adalah …",
+   "opts": [
+    "Jadwal shift operator",
+    "Kenaikan tarif listrik industri dan kewajiban PP 33/2023",
+    "Usia mesin produksi",
+    "Kebiasaan karyawan mematikan lampu"
+   ],
+   "a": 1,
+   "explain": "Isu eksternal datang dari luar kendali organisasi: regulasi, tarif, iklim, pasokan energi, pasar. Shift, usia mesin, dan perilaku karyawan adalah isu internal."
+  },
+  {
+   "type": "theory",
+   "q": "Ruang lingkup dan batasan SME harus didokumentasikan. Batasan (boundary) berarti …",
+   "opts": [
+    "Daftar peralatan yang diaudit",
+    "Batas fisik atau organisasi yang dicakup SME, misalnya satu pabrik atau satu gedung",
+    "Rentang waktu baseline",
+    "Jumlah personel tim energi"
+   ],
+   "a": 1,
+   "explain": "Batasan adalah batas fisik, lokasi, atau organisasi yang masuk SME. Ruang lingkup adalah aktivitas yang dicakup. Keduanya harus dinyatakan agar jelas energi mana yang dikelola."
+  }
+ ],
+ "3F.02": [
+  {
+   "type": "theory",
+   "q": "Kebijakan energi yang memenuhi ISO 50001 minimal memuat komitmen berikut …",
+   "opts": [
+    "Target penghematan 10% per tahun",
+    "Peningkatan kinerja energi berkelanjutan, ketersediaan informasi dan sumber daya, serta pemenuhan kewajiban kepatuhan",
+    "Daftar vendor peralatan hemat energi",
+    "Anggaran investasi energi lima tahun"
+   ],
+   "a": 1,
+   "explain": "Kebijakan energi adalah pernyataan niat manajemen puncak: komitmen peningkatan berkelanjutan kinerja energi dan SME, ketersediaan informasi dan sumber daya, pemenuhan kewajiban, dukungan pembelian produk dan desain hemat energi. Angka target ada di tujuan dan target, bukan di kebijakan."
+  },
+  {
+   "type": "theory",
+   "q": "Siapa yang harus mengesahkan kebijakan energi dan memastikan tim manajemen energi dibentuk?",
+   "opts": [
+    "Manajer energi",
+    "Konsultan eksternal",
+    "Manajemen puncak",
+    "Auditor internal"
+   ],
+   "a": 2,
+   "explain": "Klausul 5 Kepemimpinan menempatkan tanggung jawab pada manajemen puncak: mengesahkan kebijakan, menetapkan tim energi, menyediakan sumber daya, dan menetapkan tujuan. Manajer energi memimpin tim, tetapi komitmen harus datang dari pimpinan tertinggi."
+  },
+  {
+   "type": "theory",
+   "q": "Bukti paling kuat untuk unit \"Mendemonstrasikan Fungsi Kepemimpinan dan Komitmen\" dalam portofolio Anda adalah …",
+   "opts": [
+    "Foto spanduk hemat energi",
+    "SK pembentukan tim energi yang ditandatangani direksi dan notulen rapat tim",
+    "Daftar lampu LED yang dibeli",
+    "Tagihan listrik 12 bulan"
+   ],
+   "a": 1,
+   "explain": "Asesor mencari bukti bahwa manajemen puncak terlibat dan peran ditetapkan: SK tim energi, kebijakan bertanda tangan, notulen. Spanduk dan tagihan mendukung unit lain (kesadaran, evaluasi kinerja)."
+  }
+ ],
+ "3F.03": [
+  {
+   "type": "theory",
+   "q": "Penggunaan Energi Signifikan (SEU) adalah …",
+   "opts": [
+    "Energi yang paling mahal tarifnya",
+    "Penggunaan energi dengan konsumsi besar dan/atau peluang perbaikan kinerja yang besar",
+    "Semua peralatan di atas 100 kW",
+    "Energi yang dipakai di luar jam kerja"
+   ],
+   "a": 1,
+   "explain": "ISO 50001 mendefinisikan SEU berdasarkan konsumsi substansial dan/atau potensi perbaikan yang besar. Kriteria dan ambang ditetapkan organisasi, misalnya 80% konsumsi (prinsip Pareto)."
+  },
+  {
+   "type": "theory",
+   "q": "Sebuah pabrik memakai listrik 12.000 MWh per tahun untuk memproduksi 40.000 ton produk. EnPI yang paling masuk akal adalah …",
+   "opts": [
+    "12.000 MWh",
+    "300 kWh per ton produk",
+    "40.000 ton",
+    "3,33 ton per MWh"
+   ],
+   "a": 1,
+   "explain": "EnPI = 12.000.000 kWh / 40.000 ton = 300 kWh/ton. Intensitas energi per unit produk memungkinkan perbandingan antar periode meski volume produksi berubah. Rasio ton per MWh adalah kebalikannya dan tidak lazim dipakai."
+  },
+  {
+   "type": "theory",
+   "q": "Baseline energi (EnB) harus dinormalisasi jika …",
+   "opts": [
+    "Data baseline lebih dari satu tahun",
+    "Variabel relevan seperti produksi atau cuaca berubah signifikan antara periode baseline dan periode pelaporan",
+    "Manajemen meminta angka yang lebih kecil",
+    "Tarif listrik naik"
+   ],
+   "a": 1,
+   "explain": "Normalisasi menyesuaikan EnB terhadap variabel relevan (produksi, hari derajat, okupansi) agar perbandingan apel dengan apel. ISO 50006 menjelaskan bahwa EnB direvisi bila terjadi perubahan besar pada proses, pola operasi, atau sistem energi."
+  },
+  {
+   "type": "theory",
+   "q": "Urutan yang benar dalam tinjauan energi (energy review) adalah …",
+   "opts": [
+    "Tetapkan target, lalu ukur, lalu analisis",
+    "Analisis penggunaan dan konsumsi energi, identifikasi SEU dan variabel relevan, lalu identifikasi dan prioritaskan peluang",
+    "Beli alat ukur, lalu pasang, lalu laporkan",
+    "Audit internal, tinjauan manajemen, tindakan korektif"
+   ],
+   "a": 1,
+   "explain": "Tinjauan energi dimulai dari analisis sumber dan konsumsi energi, menentukan SEU beserta variabel relevan dan kinerjanya saat ini, lalu mengidentifikasi dan memprioritaskan peluang. Keluarannya menjadi dasar EnPI, EnB, tujuan, dan target."
+  },
+  {
+   "type": "theory",
+   "q": "Rencana aksi energi yang lengkap minimal memuat …",
+   "opts": [
+    "Daftar keinginan tanpa jadwal",
+    "Tindakan, penanggung jawab, sumber daya, jadwal, dan metode verifikasi hasil",
+    "Hanya nilai investasi",
+    "Nama vendor"
+   ],
+   "a": 1,
+   "explain": "Klausul 6.2 ISO 50001: rencana aksi memuat apa yang dilakukan, sumber daya, siapa yang bertanggung jawab, kapan selesai, bagaimana hasil dievaluasi, dan metode verifikasi peningkatan kinerja energi."
+  },
+  {
+   "type": "theory",
+   "q": "PP 33/2023 tentang Konservasi Energi menurunkan ambang kewajiban manajemen energi bagi industri menjadi sekitar …",
+   "opts": [
+    "6.000 TOE per tahun",
+    "4.000 TOE per tahun",
+    "10.000 TOE per tahun",
+    "500 kWh per tahun"
+   ],
+   "a": 1,
+   "explain": "PP 33/2023 menggantikan PP 70/2009. Ambang untuk industri turun dari 6.000 TOE menjadi 4.000 TOE per tahun, dan bangunan gedung dikenai ambang lebih rendah. Pengguna di atas ambang wajib menunjuk manajer energi, menyusun program, melakukan audit berkala, dan melapor. Cek angka resmi terbaru pada peraturan dan turunannya."
+  }
+ ],
+ "3F.04": [
+  {
+   "type": "theory",
+   "q": "Cara paling tepat memastikan kompetensi operator yang mengendalikan SEU adalah …",
+   "opts": [
+    "Mengandalkan pengalaman kerja saja",
+    "Menetapkan kompetensi yang dibutuhkan, menilai kesenjangan, melatih, lalu menyimpan rekaman",
+    "Memasang poster hemat energi",
+    "Mengganti operator dengan kontraktor"
+   ],
+   "a": 1,
+   "explain": "Klausul 7.2: organisasi menentukan kompetensi yang diperlukan, memastikan personel kompeten berdasarkan pendidikan, pelatihan, atau pengalaman, mengambil tindakan bila ada kesenjangan, dan menyimpan bukti."
+  },
+  {
+   "type": "theory",
+   "q": "Informasi terdokumentasi yang WAJIB ada menurut ISO 50001 antara lain …",
+   "opts": [
+    "Foto semua peralatan",
+    "Ruang lingkup SME, kebijakan energi, tujuan dan target, EnPI, EnB, rencana pengumpulan data energi",
+    "Daftar harga listrik pesaing",
+    "Profil LinkedIn tim energi"
+   ],
+   "a": 1,
+   "explain": "Standar menyebut dokumen wajib: lingkup dan batasan, kebijakan, tujuan dan target, rencana aksi, tinjauan energi, EnPI dan metode penentuannya, EnB, rencana pengumpulan data, hasil pemantauan, audit internal, tinjauan manajemen, ketidaksesuaian."
+  }
+ ],
+ "3F.05": [
+  {
+   "type": "theory",
+   "q": "Pengendalian operasional SEU berarti …",
+   "opts": [
+    "Mematikan semua SEU pada malam hari",
+    "Menetapkan kriteria operasi dan pemeliharaan, mengomunikasikannya ke personel, dan mengoperasikan sesuai kriteria",
+    "Membatasi akses ruang panel",
+    "Mengganti SEU dengan yang baru setiap 5 tahun"
+   ],
+   "a": 1,
+   "explain": "Klausul 8.1: untuk SEU, organisasi menetapkan kriteria operasi dan pemeliharaan (misalnya set point chiller, tekanan kompresor, jadwal), mengomunikasikan kriteria, dan menjalankan serta memelihara sesuai kriteria tersebut."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam pengadaan peralatan yang berdampak pada energi, manajer energi harus …",
+   "opts": [
+    "Memilih yang termurah harga belinya",
+    "Menilai kinerja energi sepanjang umur pakai (life cycle cost) dan menginformasikan kriteria itu ke pemasok",
+    "Membeli merek yang sama dengan sebelumnya",
+    "Menyerahkan sepenuhnya ke bagian pembelian"
+   ],
+   "a": 1,
+   "explain": "Klausul 8.3: organisasi menetapkan kriteria evaluasi kinerja energi untuk pengadaan peralatan yang berdampak signifikan, memberi tahu pemasok bahwa kinerja energi menjadi kriteria, dan mempertimbangkan umur operasi yang direncanakan."
+  }
+ ],
+ "3F.06": [
+  {
+   "type": "theory",
+   "q": "Alat ukur yang menjadi dasar EnPI harus …",
+   "opts": [
+    "Berasal dari satu merek",
+    "Dikalibrasi atau diverifikasi dan rekamannya disimpan",
+    "Dibaca setiap jam oleh manajer energi",
+    "Memiliki tampilan digital"
+   ],
+   "a": 1,
+   "explain": "Klausul 9.1: pemantauan dan pengukuran harus memakai peralatan yang memberi data akurat dan dapat diulang, dengan rekaman kalibrasi. Tanpa ini EnPI tidak dapat dipercaya."
+  },
+  {
+   "type": "theory",
+   "q": "EnPI bulan ini 320 kWh/ton, EnB 300 kWh/ton setelah normalisasi. Kesimpulan yang benar …",
+   "opts": [
+    "Kinerja energi membaik 6,7%",
+    "Kinerja energi memburuk sekitar 6,7% dan perlu investigasi",
+    "Data pasti salah",
+    "Tidak bisa disimpulkan tanpa data tarif"
+   ],
+   "a": 1,
+   "explain": "(320−300)/300 = 6,7% lebih boros dari baseline. Penyimpangan signifikan (significant deviation) harus diinvestigasi dan ditanggapi, sesuai klausul 9.1. Tarif tidak diperlukan untuk menilai kinerja energi fisik."
+  },
+  {
+   "type": "theory",
+   "q": "Evaluasi kepatuhan dalam SME mencakup …",
+   "opts": [
+    "Hanya izin lingkungan",
+    "Peraturan dan persyaratan lain terkait energi, misalnya PP 33/2023, kewajiban pelaporan, standar efisiensi peralatan",
+    "Audit keuangan",
+    "Sertifikasi ISO 9001"
+   ],
+   "a": 1,
+   "explain": "Organisasi harus mengevaluasi pemenuhan kewajiban kepatuhan terkait efisiensi, penggunaan, dan konsumsi energi pada interval terencana, serta menyimpan hasilnya."
+  },
+  {
+   "type": "theory",
+   "q": "Metode statistik yang lazim untuk EnB dengan variabel produksi adalah …",
+   "opts": [
+    "Regresi linier konsumsi energi terhadap produksi",
+    "Rata-rata sederhana 12 bulan",
+    "Nilai tertinggi tahun lalu",
+    "Nilai terendah tahun lalu"
+   ],
+   "a": 0,
+   "explain": "Regresi (E = a + b·P) memisahkan beban tetap (a) dan beban variabel per unit produksi (b), sehingga EnB dapat dinormalisasi terhadap produksi. Kualitas model dinilai dari R² dan CV(RMSE)."
+  }
+ ],
+ "3F.07": [
+  {
+   "type": "theory",
+   "q": "Perbedaan audit internal SME dengan audit energi teknis adalah …",
+   "opts": [
+    "Tidak ada perbedaan",
+    "Audit internal menilai kesesuaian dan efektivitas sistem terhadap standar dan persyaratan organisasi; audit energi menilai peluang penghematan teknis",
+    "Audit internal dilakukan konsultan, audit energi dilakukan karyawan",
+    "Audit internal hanya memeriksa dokumen keuangan"
+   ],
+   "a": 1,
+   "explain": "Audit internal (klausul 9.2) memeriksa apakah SME sesuai persyaratan ISO 50001 dan organisasi, diterapkan efektif, serta meningkatkan kinerja energi. Audit energi (ISO 50002/SNI 6196) adalah kajian teknis penggunaan energi dan peluang penghematan."
+  },
+  {
+   "type": "theory",
+   "q": "Masukan tinjauan manajemen yang disyaratkan antara lain …",
+   "opts": [
+    "Status tindakan dari tinjauan sebelumnya, kinerja energi dan EnPI, hasil audit, ketidaksesuaian, peluang peningkatan",
+    "Daftar gaji tim energi",
+    "Hasil survei kepuasan pelanggan",
+    "Rencana liburan direksi"
+   ],
+   "a": 0,
+   "explain": "Klausul 9.3 merinci masukan: status tindakan sebelumnya, perubahan isu internal/eksternal, kebijakan, kinerja energi, hasil pemantauan, audit, kepatuhan, kecukupan sumber daya, dan peluang peningkatan. Keluarannya: keputusan tentang peluang peningkatan dan perubahan SME."
+  }
+ ],
+ "3F.08": [
+  {
+   "type": "theory",
+   "q": "Ditemukan set point chiller diubah operator menjadi 5 °C dari standar 7 °C sehingga konsumsi naik. Tindakan korektif yang benar adalah …",
+   "opts": [
+    "Mengembalikan set point saja",
+    "Mengembalikan set point, mencari akar penyebab (mengapa bisa diubah), memperbaiki pengendalian, lalu memverifikasi efektivitasnya",
+    "Memecat operator",
+    "Mencatat sebagai peluang investasi"
+   ],
+   "a": 1,
+   "explain": "Klausul 10.1: tanggapi ketidaksesuaian (koreksi), evaluasi perlunya tindakan menghilangkan penyebab, laksanakan, tinjau efektivitas, dan ubah SME bila perlu. Koreksi saja tanpa akar penyebab akan berulang."
+  },
+  {
+   "type": "theory",
+   "q": "Ketidaksesuaian (nonconformity) dalam SME adalah …",
+   "opts": [
+    "Setiap kenaikan tagihan listrik",
+    "Tidak terpenuhinya suatu persyaratan, baik persyaratan standar, hukum, maupun yang ditetapkan organisasi sendiri",
+    "Hanya temuan auditor eksternal",
+    "Kerusakan peralatan"
+   ],
+   "a": 1,
+   "explain": "Ketidaksesuaian adalah tidak terpenuhinya persyaratan. Kenaikan tagihan atau kerusakan alat bisa menjadi gejala, tetapi ketidaksesuaiannya adalah persyaratan mana yang tidak dipenuhi."
+  }
+ ],
+ "3F.09": [
+  {
+   "type": "theory",
+   "q": "Peningkatan berkelanjutan dalam ISO 50001 dibuktikan dengan …",
+   "opts": [
+    "Sertifikat yang diperpanjang",
+    "Tren EnPI yang membaik dibandingkan EnB dari waktu ke waktu dan SME yang makin efektif",
+    "Jumlah rapat yang bertambah",
+    "Pergantian konsultan"
+   ],
+   "a": 1,
+   "explain": "Klausul 10.2: organisasi harus terus meningkatkan kesesuaian, kecukupan, dan efektivitas SME, serta menunjukkan peningkatan kinerja energi yang berkelanjutan. Buktinya adalah tren EnPI."
+  },
+  {
+   "type": "theory",
+   "q": "Kapan EnB wajib direvisi?",
+   "opts": [
+    "Setiap bulan",
+    "Bila EnPI tidak lagi mencerminkan kinerja energi, ada perubahan besar pada proses atau sistem energi, atau sesuai metode yang telah ditetapkan",
+    "Hanya saat audit eksternal",
+    "Tidak pernah, baseline harus tetap"
+   ],
+   "a": 1,
+   "explain": "ISO 50001 6.5: EnB direvisi jika EnPI tidak lagi mencerminkan kinerja, terjadi perubahan besar pada faktor statis, atau sesuai metode yang ditetapkan sebelumnya. Revisi harus didokumentasikan."
+  }
+ ],
+ "4F.01": [
+  {
+   "type": "theory",
+   "q": "Tiga tingkatan audit energi yang lazim dibedakan berdasarkan kedalaman adalah …",
+   "opts": [
+    "Harian, bulanan, tahunan",
+    "Audit awal (walk-through), audit rinci (detailed), dan audit tingkat investasi (investment grade)",
+    "Internal, eksternal, pemerintah",
+    "Listrik, termal, mekanikal"
+   ],
+   "a": 1,
+   "explain": "Audit awal memakai data sekunder dan pengamatan singkat untuk peluang kasar; audit rinci menambah pengukuran dan analisis kelayakan; investment grade memakai pengukuran intensif dan analisis finansial yang cukup untuk keputusan investasi besar."
+  },
+  {
+   "type": "theory",
+   "q": "Hal pertama yang disepakati dalam perencanaan audit energi adalah …",
+   "opts": [
+    "Merek alat ukur",
+    "Tujuan, ruang lingkup, dan batasan audit bersama klien",
+    "Jumlah lampu yang diganti",
+    "Tarif konsultan"
+   ],
+   "a": 1,
+   "explain": "Tanpa tujuan dan lingkup yang jelas, tim tidak tahu sistem mana yang diukur dan sedalam apa. Lingkup menentukan tim, alat, durasi, dan biaya."
+  }
+ ],
+ "4F.02": [
+  {
+   "type": "theory",
+   "q": "Yang WAJIB disampaikan pada rapat pembukaan audit energi …",
+   "opts": [
+    "Hasil audit",
+    "Tujuan, lingkup, metode, jadwal, kebutuhan pendamping dan akses, keselamatan, serta kerahasiaan data",
+    "Daftar kesalahan operator",
+    "Rekomendasi investasi"
+   ],
+   "a": 1,
+   "explain": "Rapat pembukaan menyelaraskan harapan dan mendapatkan komitmen akses. Hasil dan rekomendasi baru disampaikan di rapat penutupan setelah analisis."
+  }
+ ],
+ "4F.03": [
+  {
+   "type": "theory",
+   "q": "Intensitas Konsumsi Energi (IKE) bangunan gedung dinyatakan dalam satuan …",
+   "opts": [
+    "kW per orang",
+    "kWh per m² per tahun (atau per bulan)",
+    "kVA per lantai",
+    "Rupiah per bulan"
+   ],
+   "a": 1,
+   "explain": "IKE adalah energi per luas lantai per satuan waktu, lazimnya kWh/m²/tahun untuk perbandingan dengan standar efisiensi gedung. Luas yang dipakai adalah luas lantai kotor atau luas ber-AC sesuai acuan yang dinyatakan."
+  },
+  {
+   "type": "theory",
+   "q": "Data historis konsumsi energi gedung sebaiknya dikumpulkan minimal …",
+   "opts": [
+    "1 bulan",
+    "3 bulan",
+    "12 bulan berturut-turut",
+    "1 minggu"
+   ],
+   "a": 2,
+   "explain": "Dua belas bulan menangkap siklus musiman (musim hujan/kemarau, libur, puncak okupansi). Dua puluh empat bulan lebih baik untuk melihat tren."
+  }
+ ],
+ "4F.04": [
+  {
+   "type": "theory",
+   "q": "Parameter kinerja chiller yang paling umum dipakai auditor adalah …",
+   "opts": [
+    "kW/TR (daya listrik per ton refrigerasi) atau COP",
+    "Volt per ampere",
+    "Liter per detik saja",
+    "Suhu ruangan"
+   ],
+   "a": 0,
+   "explain": "kW/TR menunjukkan daya listrik yang dibutuhkan untuk tiap ton pendinginan; makin kecil makin efisien. COP = kapasitas pendinginan / daya masukan. Keduanya butuh pengukuran aliran air, ΔT, dan daya listrik."
+  },
+  {
+   "type": "theory",
+   "q": "Pada boiler, metode perhitungan efisiensi yang membutuhkan analisis gas buang, suhu gas buang, dan suhu udara adalah …",
+   "opts": [
+    "Metode langsung (input-output)",
+    "Metode tidak langsung (kerugian/heat loss)",
+    "Metode tagihan",
+    "Metode nameplate"
+   ],
+   "a": 1,
+   "explain": "Metode tidak langsung menghitung efisiensi = 100% − jumlah kerugian (gas buang kering, uap air, CO, radiasi, blowdown). Metode langsung membandingkan energi uap keluar dengan energi bahan bakar masuk."
+  }
+ ],
+ "4F.05": [
+  {
+   "type": "theory",
+   "q": "Faktor daya 0,78 pada panel utama pabrik menunjukkan …",
+   "opts": [
+    "Beban resistif murni",
+    "Daya reaktif induktif besar; perlu kapasitor bank dan ada risiko denda kVARh PLN",
+    "Tegangan terlalu tinggi",
+    "Frekuensi tidak stabil"
+   ],
+   "a": 1,
+   "explain": "PF rendah berarti arus lebih besar untuk daya aktif yang sama, rugi jaringan naik, kapasitas trafo terpakai sia-sia, dan PLN mengenakan kelebihan kVARh bila PF di bawah 0,85. Kompensasi dengan kapasitor bank."
+  },
+  {
+   "type": "theory",
+   "q": "Dokumen kelistrikan yang paling penting dikumpulkan sebelum survei adalah …",
+   "opts": [
+    "Brosur lampu",
+    "Single line diagram terbaru beserta data trafo dan panel",
+    "Daftar nama operator",
+    "Foto gedung"
+   ],
+   "a": 1,
+   "explain": "SLD menunjukkan topologi, kapasitas trafo, pembagian beban, dan titik ukur yang mungkin. Tanpa SLD, perencanaan titik pengukuran tidak aman dan tidak efisien."
+  }
+ ],
+ "4F.06": [
+  {
+   "type": "theory",
+   "q": "OTTV (Overall Thermal Transfer Value) menilai …",
+   "opts": [
+    "Efisiensi lampu",
+    "Perpindahan panas melalui selubung bangunan (dinding dan kaca) per m², acuan SNI 6389 maksimum 35 W/m²",
+    "Kapasitas chiller",
+    "Kualitas udara dalam ruang"
+   ],
+   "a": 1,
+   "explain": "OTTV mengukur beban panas yang masuk lewat selubung; nilai besar berarti beban AC besar. SNI 6389:2011 menetapkan batas 35 W/m²."
+  },
+  {
+   "type": "theory",
+   "q": "Tingkat pencahayaan ruang kantor menurut SNI 6197 kira-kira …",
+   "opts": [
+    "50 lux",
+    "350 lux",
+    "1.000 lux",
+    "5 lux"
+   ],
+   "a": 1,
+   "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum sekitar 12 W/m². Lux meter dipakai pada bidang kerja (±0,8 m dari lantai)."
+  }
+ ],
+ "4F.07": [
+  {
+   "type": "theory",
+   "q": "Untuk mengukur efisiensi kompresor udara, parameter yang perlu diukur adalah …",
+   "opts": [
+    "Hanya tekanan",
+    "Daya listrik (kW) dan aliran udara bebas (FAD) pada tekanan kerja, sehingga diperoleh kW per m³/menit",
+    "Warna oli",
+    "Tinggi tangki"
+   ],
+   "a": 1,
+   "explain": "Specific power = kW / (m³/menit) adalah indikator utama kompresor. Kebocoran diukur dengan uji beban/tanpa beban saat pabrik berhenti."
+  }
+ ],
+ "4F.08": [
+  {
+   "type": "theory",
+   "q": "Sebelum memasang power analyzer di panel 380 V bertegangan, auditor harus …",
+   "opts": [
+    "Langsung memasang karena alat aman",
+    "Memastikan izin kerja, APD (sarung tangan isolasi, pelindung wajah), pendamping teknisi gedung, dan prosedur pemasangan clamp CT yang benar",
+    "Mematikan seluruh pabrik",
+    "Meminta satpam membantu"
+   ],
+   "a": 1,
+   "explain": "Pemasangan pada panel berenergi berisiko arc flash dan sengatan. Prosedur keselamatan, APD, dan pendamping berwenang wajib; kerja aman adalah KUK yang selalu ditanyakan asesor."
+  },
+  {
+   "type": "theory",
+   "q": "Durasi logging profil beban listrik yang representatif untuk pabrik dengan pola mingguan adalah …",
+   "opts": [
+    "10 menit",
+    "Minimal 7 hari penuh (satu siklus kerja mingguan) dengan interval 1–15 menit",
+    "1 jam saat makan siang",
+    "Cukup satu pembacaan"
+   ],
+   "a": 1,
+   "explain": "Pola beban berubah per shift dan per hari kerja/libur. Logging seminggu menangkap seluruh siklus; interval pendek menangkap puncak."
+  }
+ ],
+ "4F.09": [
+  {
+   "type": "theory",
+   "q": "Saat survei gedung Anda menemukan kaca tanpa pelindung di sisi barat dan AC bekerja keras sore hari. Peluang yang paling tepat dicatat …",
+   "opts": [
+    "Ganti chiller",
+    "Pengurangan beban selubung: kaca berlapis/film, shading, atau tirai luar, lalu nilai pengaruhnya ke beban AC",
+    "Tambah lampu",
+    "Matikan lift"
+   ],
+   "a": 1,
+   "explain": "Prinsip audit: kurangi beban dulu, baru perbaiki sistem. Beban panas selubung barat adalah sumber masalah; mengganti chiller tanpa mengurangi beban adalah investasi yang salah urutan."
+  },
+  {
+   "type": "theory",
+   "q": "Perilaku pengguna gedung yang dicatat auditor sebagai peluang no-cost antara lain …",
+   "opts": [
+    "Penggantian trafo",
+    "AC dan lampu menyala di ruang kosong, set point AC 18 °C, pintu ruang ber-AC terbuka",
+    "Pemasangan panel surya",
+    "Renovasi fasad"
+   ],
+   "a": 1,
+   "explain": "Peluang perilaku dan operasional tidak butuh investasi: jadwal, set point, disiplin mematikan. Biasanya 5–15% penghematan dan menjadi rekomendasi pertama."
+  }
+ ],
+ "4F.10": [
+  {
+   "type": "theory",
+   "q": "Kamera termal pada survei termal dan mekanikal paling berguna untuk …",
+   "opts": [
+    "Mengukur konsumsi kWh",
+    "Menemukan kehilangan panas pada isolasi pipa uap, steam trap bocor, dan titik panas pada peralatan",
+    "Menghitung payback",
+    "Mengukur lux"
+   ],
+   "a": 1,
+   "explain": "Citra termal memvisualkan perbedaan suhu permukaan sehingga isolasi rusak, steam trap gagal, dan koneksi listrik panas cepat terdeteksi. Kuantifikasi kehilangan panas tetap perlu perhitungan."
+  }
+ ],
+ "4F.11": [
+  {
+   "type": "theory",
+   "q": "Ketidakseimbangan arus 25% antar fasa pada motor 3 fasa menyebabkan …",
+   "opts": [
+    "Tidak ada dampak",
+    "Pemanasan lebih, penurunan efisiensi dan umur motor; penyebabnya tegangan tak seimbang atau beban satu fasa yang tidak merata",
+    "Motor lebih cepat",
+    "Faktor daya naik"
+   ],
+   "a": 1,
+   "explain": "Ketidakseimbangan tegangan kecil menimbulkan ketidakseimbangan arus yang jauh lebih besar; NEMA merekomendasikan ketidakseimbangan tegangan di bawah 1%. Periksa distribusi beban satu fasa dan koneksi."
+  }
+ ],
+ "4F.12": [
+  {
+   "type": "theory",
+   "q": "Pengukuran suhu dan kelembapan ruang ber-AC untuk audit sebaiknya …",
+   "opts": [
+    "Sekali di dekat AC",
+    "Pada beberapa titik di zona hunian, pada jam operasi puncak, dibandingkan dengan standar kenyamanan (sekitar 24–27 °C, RH 40–60%)",
+    "Di luar gedung",
+    "Di ruang panel"
+   ],
+   "a": 1,
+   "explain": "Set point terlalu rendah adalah pemborosan umum. Pengukuran di zona hunian saat puncak menunjukkan kondisi nyata, dan kenaikan set point 1 °C menghemat sekitar 3–6% energi AC."
+  },
+  {
+   "type": "theory",
+   "q": "Alat ukur untuk audit energi harus memiliki …",
+   "opts": [
+    "Warna cerah",
+    "Sertifikat kalibrasi yang masih berlaku dan dicatat dalam laporan",
+    "Merek terkenal",
+    "Baterai cadangan saja"
+   ],
+   "a": 1,
+   "explain": "Hasil ukur tanpa kalibrasi tidak dapat dipertanggungjawabkan. Nomor seri dan tanggal kalibrasi dicantumkan di laporan sebagai bagian dari ketertelusuran."
+  }
+ ],
+ "4F.13": [
+  {
+   "type": "theory",
+   "q": "Gas buang boiler terukur O₂ 8% dan suhu 280 °C. Interpretasi auditor …",
+   "opts": [
+    "Boiler sangat efisien",
+    "Udara berlebih terlalu tinggi dan suhu gas buang tinggi: rugi gas buang besar; atur rasio udara-bahan bakar dan bersihkan permukaan pindah panas",
+    "Boiler kekurangan udara",
+    "Tidak bisa disimpulkan"
+   ],
+   "a": 1,
+   "explain": "O₂ ideal gas sekitar 2–3%, bahan bakar cair 3–4%. O₂ 8% berarti udara berlebih sekitar 60%, membawa panas keluar cerobong. Suhu gas buang tinggi juga menandakan fouling. Keduanya adalah peluang no/low cost."
+  },
+  {
+   "type": "theory",
+   "q": "Sebuah chiller terukur daya 180 kW saat memasok 150 TR. Nilai kW/TR-nya …",
+   "opts": [
+    "0,83 kW/TR",
+    "1,2 kW/TR",
+    "27.000 kW/TR",
+    "0,6 kW/TR"
+   ],
+   "a": 1,
+   "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial."
+  }
+ ],
+ "4F.14": [
+  {
+   "type": "theory",
+   "q": "THD arus 35% pada panel yang memasok VSD dan UPS menandakan …",
+   "opts": [
+    "Kualitas daya baik",
+    "Harmonisa tinggi dari beban non-linier; risiko pemanasan trafo dan netral, perlu filter harmonisa atau reaktor",
+    "Tegangan rendah",
+    "Beban kapasitif"
+   ],
+   "a": 1,
+   "explain": "Beban elektronik menarik arus non-sinus. IEEE 519 membatasi distorsi; THD arus tinggi menaikkan rugi dan dapat mengganggu kapasitor bank (resonansi). Solusi: reaktor, filter aktif/pasif."
+  }
+ ],
+ "4F.15": [
+  {
+   "type": "theory",
+   "q": "Investasi penggantian 500 lampu TL 36 W (ballast 46 W) menjadi LED 18 W, 10 jam/hari, 300 hari/tahun, tarif Rp 1.445/kWh. Penghematan tahunan sekitar …",
+   "opts": [
+    "Rp 6 juta",
+    "Rp 60,7 juta",
+    "Rp 600 juta",
+    "Rp 1,2 juta"
+   ],
+   "a": 1,
+   "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini."
+  },
+  {
+   "type": "theory",
+   "q": "Simple payback period adalah …",
+   "opts": [
+    "Penghematan tahunan dibagi investasi",
+    "Investasi dibagi penghematan tahunan bersih",
+    "Investasi dikali bunga",
+    "Umur peralatan"
+   ],
+   "a": 1,
+   "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam neraca energi pabrik, pemakaian energi tidak terhitung (unaccounted) sebesar 25% menunjukkan …",
+   "opts": [
+    "Pabrik efisien",
+    "Data atau pengukuran belum lengkap; neraca harus diperbaiki sebelum peluang dihitung",
+    "Boiler rusak",
+    "Tidak masalah"
+   ],
+   "a": 1,
+   "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya."
+  }
+ ],
+ "4F.16": [
+  {
+   "type": "theory",
+   "q": "Pada rapat penutupan, pihak yang diaudit membantah data jam operasi yang Anda pakai. Tindakan yang benar …",
+   "opts": [
+    "Mempertahankan angka Anda",
+    "Mencatat keberatan, memverifikasi ulang dengan data mereka, dan merevisi analisis bila terbukti; semua dicatat dalam notulen",
+    "Membatalkan audit",
+    "Mengabaikan karena laporan sudah selesai"
+   ],
+   "a": 1,
+   "explain": "Rapat penutupan justru dimaksudkan untuk klarifikasi fakta sebelum laporan final. Data yang disepakati bersama membuat rekomendasi lebih mungkin diimplementasikan."
+  }
+ ],
+ "4F.17": [
+  {
+   "type": "theory",
+   "q": "Urutan rekomendasi dalam laporan audit energi yang paling berguna bagi klien adalah …",
+   "opts": [
+    "Berdasarkan abjad",
+    "Dikelompokkan no cost, low cost, dan high cost, masing-masing dengan penghematan, biaya, payback, dan risiko",
+    "Berdasarkan merek peralatan",
+    "Berdasarkan nama auditor"
+   ],
+   "a": 1,
+   "explain": "Pengelompokan menurut biaya memungkinkan klien langsung mengeksekusi yang tanpa biaya, sambil merencanakan anggaran untuk yang besar. Setiap rekomendasi harus terukur dan dapat diverifikasi."
+  },
+  {
+   "type": "theory",
+   "q": "Ringkasan eksekutif laporan audit energi sebaiknya memuat …",
+   "opts": [
+    "Semua data mentah",
+    "Profil konsumsi dan IKE, total peluang penghematan (kWh, rupiah, CO₂), investasi, payback, dan rekomendasi prioritas, dalam 1–2 halaman",
+    "Daftar alat ukur",
+    "CV auditor"
+   ],
+   "a": 1,
+   "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana."
+  }
+ ],
+ "5F.01": [
+  {
+   "type": "theory",
+   "q": "Prinsip dasar M&V menurut IPMVP: penghematan tidak dapat diukur langsung, melainkan dihitung dari …",
+   "opts": [
+    "Tagihan bulan ini dikurangi tagihan bulan lalu",
+    "Energi baseline yang disesuaikan ke kondisi periode pelaporan, dikurangi energi periode pelaporan",
+    "Daya nameplate lama dikurangi daya nameplate baru",
+    "Estimasi vendor"
+   ],
+   "a": 1,
+   "explain": "Penghematan = (Energi baseline ± penyesuaian) − Energi periode pelaporan. Penyesuaian membawa baseline ke kondisi periode pelaporan (produksi, cuaca), sehingga yang dibandingkan adil."
+  },
+  {
+   "type": "theory",
+   "q": "Opsi IPMVP yang mengukur seluruh fasilitas lewat meter utama dan regresi terhadap variabel relevan adalah …",
+   "opts": [
+    "Opsi A",
+    "Opsi B",
+    "Opsi C",
+    "Opsi D"
+   ],
+   "a": 2,
+   "explain": "IPMVP Option C: Whole Facility, cocok bila penghematan diharapkan di atas sekitar 10% konsumsi total sehingga terlihat di meter utama. Option A dan B adalah retrofit isolation (mengukur sistem yang diubah saja), Option D simulasi terkalibrasi."
+  },
+  {
+   "type": "theory",
+   "q": "Mengganti 2.000 lampu dengan LED di gedung yang konsumsinya didominasi AC. Opsi M&V yang paling efisien biaya …",
+   "opts": [
+    "Opsi C karena mudah",
+    "Opsi A: ukur daya lampu sebelum/sesudah, estimasi jam nyala dengan justifikasi",
+    "Opsi D",
+    "Tidak perlu M&V"
+   ],
+   "a": 1,
+   "explain": "Penghematan lampu kecil dibanding total gedung sehingga tidak terlihat di meter utama (Option C tidak sensitif). Option A mengukur parameter kunci (daya) dan mengestimasi jam nyala; bila jam nyala juga diukur dengan logger, itu Option B."
+  },
+  {
+   "type": "theory",
+   "q": "Opsi D (calibrated simulation) dipilih ketika …",
+   "opts": [
+    "Data baseline tidak ada, misalnya gedung baru, atau ada banyak EPIA yang saling berinteraksi",
+    "Penghematan sangat besar",
+    "Klien tidak mau membayar meter",
+    "Semua kasus"
+   ],
+   "a": 0,
+   "explain": "Option D memakai model simulasi bangunan yang dikalibrasi dengan data aktual; tepat untuk bangunan baru tanpa baseline atau saat efek EPIA tidak bisa dipisahkan."
+  },
+  {
+   "type": "theory",
+   "q": "Efek interaktif (interactive effects) dalam penetapan batas pengukuran adalah …",
+   "opts": [
+    "Interaksi antar auditor",
+    "Dampak EPIA pada sistem di luar batas pengukuran, misalnya LED mengurangi beban AC",
+    "Interaksi tarif",
+    "Efek cuaca"
+   ],
+   "a": 1,
+   "explain": "Jika batas pengukuran hanya pencahayaan, penghematan AC akibat lampu lebih dingin berada di luar batas; harus diestimasi atau batas diperluas. Rencana M&V harus menyatakan bagaimana efek interaktif ditangani."
+  }
+ ],
+ "5F.02": [
+  {
+   "type": "theory",
+   "q": "Variabel independen (relevan) dalam model baseline adalah …",
+   "opts": [
+    "Faktor yang jarang berubah seperti luas gedung",
+    "Faktor yang berubah rutin dan memengaruhi konsumsi, misalnya produksi, hari derajat pendinginan (CDD), okupansi",
+    "Harga energi",
+    "Nama operator"
+   ],
+   "a": 1,
+   "explain": "Variabel independen dipakai untuk penyesuaian rutin. Faktor statis (luas, jenis peralatan, jadwal tetap) tidak masuk model tetapi dipantau; jika berubah, perlu penyesuaian non-rutin."
+  },
+  {
+   "type": "theory",
+   "q": "Hari derajat pendinginan (CDD) dihitung dari …",
+   "opts": [
+    "Jumlah hari hujan",
+    "Selisih suhu rata-rata harian terhadap suhu dasar (misal 18 atau 24 °C) yang positif, dijumlahkan per periode",
+    "Jam operasi AC",
+    "Jumlah unit AC"
+   ],
+   "a": 1,
+   "explain": "CDD = Σ max(0, T_rata-rata harian − T_dasar). Makin panas periode, makin besar CDD, makin besar energi pendinginan. Suhu dasar dipilih yang memberi korelasi terbaik."
+  },
+  {
+   "type": "theory",
+   "q": "EnPI yang tepat untuk EPIA penggantian chiller gedung adalah …",
+   "opts": [
+    "kWh total gedung per karyawan",
+    "kWh chiller per TR-jam atau kW/TR, dinormalisasi terhadap CDD dan okupansi",
+    "Jumlah AC",
+    "Tagihan"
+   ],
+   "a": 1,
+   "explain": "EnPI harus sensitif terhadap EPIA dan ternormalisasi terhadap variabel relevan. kW/TR langsung menggambarkan kinerja chiller; kWh gedung per karyawan terlalu kasar."
+  }
+ ],
+ "5F.03": [
+  {
+   "type": "theory",
+   "q": "Periode baseline yang baik sebaiknya …",
+   "opts": [
+    "Sependek mungkin",
+    "Mencakup satu siklus operasi penuh, biasanya 12 bulan, dan mewakili seluruh rentang variabel relevan",
+    "Hanya bulan dengan konsumsi tertinggi",
+    "Dipilih setelah EPIA dipasang"
+   ],
+   "a": 1,
+   "explain": "Baseline harus menangkap variasi musiman dan operasi normal sebelum EPIA. Periode pendek menghasilkan model yang tidak mewakili kondisi periode pelaporan."
+  },
+  {
+   "type": "theory",
+   "q": "Model regresi baseline dianggap memadai menurut acuan umum (ASHRAE Guideline 14) bila …",
+   "opts": [
+    "R² ≥ 0,75 dan CV(RMSE) ≤ 20% untuk data bulanan, serta koefisien signifikan (t-stat ≥ 2)",
+    "R² ≥ 0,2",
+    "Jumlah data ≥ 3 titik",
+    "Garis terlihat lurus"
+   ],
+   "a": 0,
+   "explain": "R² menunjukkan porsi variasi yang dijelaskan model; CV(RMSE) menunjukkan besar galat relatif; t-stat menguji apakah koefisien berbeda nyata dari nol. Model buruk membuat penghematan tenggelam dalam galat."
+  },
+  {
+   "type": "theory",
+   "q": "Model baseline: E = 120.000 + 85·P kWh/bulan, dengan P produksi (ton). Arti koefisien 120.000 …",
+   "opts": [
+    "Energi per ton",
+    "Beban dasar (fixed) per bulan yang tidak bergantung produksi",
+    "Penghematan",
+    "Galat model"
+   ],
+   "a": 1,
+   "explain": "Intersep adalah konsumsi saat produksi nol: pencahayaan, AC kantor, utilitas siaga. Kemiringan 85 kWh/ton adalah energi variabel per unit produk."
+  },
+  {
+   "type": "theory",
+   "q": "CV(RMSE) adalah …",
+   "opts": [
+    "Koefisien korelasi",
+    "Akar galat kuadrat rata-rata dibagi rata-rata konsumsi, dinyatakan dalam persen; makin kecil makin baik",
+    "Jumlah variabel",
+    "Koefisien regresi"
+   ],
+   "a": 1,
+   "explain": "CV(RMSE) menormalkan galat model terhadap rata-rata data sehingga bisa dibandingkan antar kasus. Acuan: ≤ 20% untuk data bulanan, ≤ 30% untuk data jam."
+  }
+ ],
+ "5F.04": [
+  {
+   "type": "theory",
+   "q": "Rencana M&V yang lengkap minimal memuat …",
+   "opts": [
+    "Hanya nama alat ukur",
+    "Deskripsi EPIA, opsi dan batas pengukuran, periode dan data baseline, periode pelaporan, dasar penyesuaian, prosedur analisis, spesifikasi alat dan kalibrasi, tanggung jawab, ketidakpastian, anggaran, format laporan",
+    "Target penghematan saja",
+    "Jadwal rapat"
+   ],
+   "a": 1,
+   "explain": "IPMVP merinci isi rencana M&V. Rencana disepakati sebelum EPIA dipasang supaya tidak ada perdebatan metode saat hasil keluar."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa rencana M&V harus disetujui sebelum EPIA dipasang?",
+   "opts": [
+    "Agar vendor bisa dibayar",
+    "Karena baseline hanya bisa diukur sebelum perubahan; setelah dipasang, kondisi lama tidak bisa diulang",
+    "Tidak harus",
+    "Agar ada tanda tangan"
+   ],
+   "a": 1,
+   "explain": "Begitu EPIA terpasang, data kondisi sebelum hilang selamanya. Tanpa baseline terukur, penghematan hanya bisa diestimasi dan diperdebatkan."
+  }
+ ],
+ "5F.05": [
+  {
+   "type": "theory",
+   "q": "Data logger periode pelaporan kehilangan data 3 hari karena baterai habis. Tindakan yang benar …",
+   "opts": [
+    "Mengisi dengan nol",
+    "Mendokumentasikan, mengisi dengan metode yang ditetapkan rencana (misal interpolasi atau model) dan menyebut dampaknya pada ketidakpastian",
+    "Mengabaikan dan melanjutkan",
+    "Mengulang seluruh periode"
+   ],
+   "a": 1,
+   "explain": "Penanganan data hilang harus transparan dan konsisten dengan rencana M&V. Nol akan membesarkan penghematan palsu; dokumentasi menjaga kredibilitas."
+  },
+  {
+   "type": "theory",
+   "q": "Alat ukur energi untuk M&V kontrak ESCO sebaiknya memiliki …",
+   "opts": [
+    "Akurasi yang sesuai dengan besar penghematan yang diklaim dan kalibrasi tertelusur",
+    "Harga termurah",
+    "Tampilan besar",
+    "Merek sama dengan PLN"
+   ],
+   "a": 0,
+   "explain": "Jika penghematan 8% diukur dengan meter berakurasi ±5%, hasilnya tidak bermakna. Pilih akurasi yang membuat ketidakpastian jauh lebih kecil dari penghematan."
+  }
+ ],
+ "5F.06": [
+  {
+   "type": "theory",
+   "q": "Baseline tersesuaikan bulan Juli 980.000 kWh, konsumsi aktual Juli 850.000 kWh. Penghematan Juli …",
+   "opts": [
+    "130.000 kWh",
+    "−130.000 kWh",
+    "1.830.000 kWh",
+    "Tidak bisa dihitung"
+   ],
+   "a": 0,
+   "explain": "Penghematan = baseline tersesuaikan − aktual = 980.000 − 850.000 = 130.000 kWh. Baseline tersesuaikan adalah hasil model baseline yang dimasukkan variabel relevan bulan Juli."
+  },
+  {
+   "type": "theory",
+   "q": "Penyesuaian non-rutin (non-routine adjustment) diperlukan ketika …",
+   "opts": [
+    "Produksi bulanan berubah",
+    "Faktor statis berubah, misalnya penambahan lini produksi, perubahan luas ber-AC, atau jam operasi permanen",
+    "Cuaca berubah",
+    "Setiap bulan"
+   ],
+   "a": 1,
+   "explain": "Perubahan produksi dan cuaca ditangani penyesuaian rutin lewat variabel model. Perubahan faktor statis berada di luar model dan harus dihitung terpisah, didokumentasikan, dan disepakati."
+  },
+  {
+   "type": "theory",
+   "q": "Verifikasi operasional (operational verification) EPIA berarti …",
+   "opts": [
+    "Menghitung penghematan",
+    "Memastikan EPIA terpasang, berfungsi, dan beroperasi sesuai desain sebelum penghematan diklaim, misalnya VSD benar-benar memodulasi putaran",
+    "Mengecek tagihan",
+    "Menandatangani kontrak"
+   ],
+   "a": 1,
+   "explain": "Banyak EPIA \"terpasang tapi di-bypass\". Verifikasi operasional (inspeksi, uji fungsi, pengukuran singkat) adalah langkah wajib sebelum analisis."
+  },
+  {
+   "type": "theory",
+   "q": "Pabrik memasang VSD pada kompresor. Baseline kWh = 40.000 + 2,5·m³ udara/bulan. Bulan pelaporan: 900.000 m³, aktual 2.000.000 kWh. Penghematan …",
+   "opts": [
+    "290.000 kWh",
+    "250.000 kWh",
+    "2.290.000 kWh",
+    "0"
+   ],
+   "a": 0,
+   "explain": "Baseline tersesuaikan = 40.000 + 2,5 × 900.000 = 2.290.000 kWh. Penghematan = 2.290.000 − 2.000.000 = 290.000 kWh."
+  }
+ ],
+ "5F.07": [
+  {
+   "type": "theory",
+   "q": "Ketidakpastian penghematan bersumber dari …",
+   "opts": [
+    "Hanya alat ukur",
+    "Kesalahan pengukuran, kesalahan model (regresi), dan sampling",
+    "Hanya cuaca",
+    "Tidak ada ketidakpastian"
+   ],
+   "a": 1,
+   "explain": "IPMVP mengakui tiga sumber: instrumen, pemodelan, dan sampling. Laporan yang baik menyatakan penghematan sebagai nilai dengan rentang keyakinan, misalnya 12% ± 3% pada tingkat keyakinan 80%."
+  },
+  {
+   "type": "theory",
+   "q": "Penghematan terukur jauh di bawah rencana. Kaji ulang yang benar dimulai dari …",
+   "opts": [
+    "Menyalahkan klien",
+    "Memeriksa verifikasi operasional EPIA, perubahan faktor statis, kualitas data, dan validitas model baseline",
+    "Mengubah baseline agar hasil sesuai target",
+    "Menghentikan pelaporan"
+   ],
+   "a": 1,
+   "explain": "Urutan: apakah EPIA beroperasi, apakah ada perubahan non-rutin yang belum disesuaikan, apakah data lengkap, apakah model masih valid. Mengubah baseline tanpa dasar adalah pelanggaran integritas."
+  }
+ ],
+ "5F.08": [
+  {
+   "type": "theory",
+   "q": "Laporan M&V yang baik memungkinkan pihak ketiga …",
+   "opts": [
+    "Membaca ringkasan saja",
+    "Mereproduksi perhitungan penghematan dari data, model, dan penyesuaian yang didokumentasikan",
+    "Mengganti opsi",
+    "Menghapus data"
+   ],
+   "a": 1,
+   "explain": "Transparansi adalah inti M&V: data mentah, model, koefisien, penyesuaian, dan asumsi disertakan agar hasil dapat diaudit, terutama pada kontrak berbasis kinerja."
+  },
+  {
+   "type": "theory",
+   "q": "Selain kWh, laporan M&V biasanya juga menyatakan penghematan dalam …",
+   "opts": [
+    "Rupiah dengan tarif yang disepakati dan emisi CO₂ dengan faktor emisi grid",
+    "Jumlah lampu",
+    "Luas gedung",
+    "Jumlah karyawan"
+   ],
+   "a": 0,
+   "explain": "Penghematan finansial memakai tarif yang disepakati di rencana (bukan tarif aktual yang berubah-ubah, kecuali disepakati), dan emisi memakai faktor emisi grid resmi (tCO₂/MWh)."
+  }
+ ],
+ "6F.01": [
+  {
+   "type": "theory",
+   "q": "Formulir yang diisi peserta untuk menilai dirinya sendiri K atau BK per elemen kompetensi sebelum asesmen adalah …",
+   "opts": [
+    "FR.APL.01",
+    "FR.APL.02",
+    "FR.AK.04",
+    "FR.IA.05"
+   ],
+   "a": 1,
+   "explain": "FR.APL.02 adalah asesmen mandiri: peserta menilai tiap kriteria unjuk kerja dan menyebut bukti. FR.APL.01 adalah permohonan sertifikasi, FR.AK.04 formulir banding, FR.IA.05 instrumen tes tulis pilihan ganda."
+  },
+  {
+   "type": "theory",
+   "q": "Aturan bukti VATM dalam asesmen BNSP terdiri dari …",
+   "opts": [
+    "Valid, akurat, teratur, murah",
+    "Valid, asli, terkini, memadai",
+    "Verifikasi, analisis, tes, monitoring",
+    "Visual, audio, teks, model"
+   ],
+   "a": 1,
+   "explain": "Bukti harus valid (berhubungan langsung dengan KUK), asli (hasil kerja peserta), terkini (masih relevan), dan memadai (cukup menutupi seluruh elemen). Keempatnya diperiksa asesor sebelum memutuskan."
+  },
+  {
+   "type": "theory",
+   "q": "Keputusan asesmen kompetensi BNSP dinyatakan sebagai …",
+   "opts": [
+    "Nilai angka 0–100",
+    "Lulus atau gagal secara keseluruhan",
+    "Kompeten (K) atau Belum Kompeten (BK) untuk tiap unit kompetensi",
+    "Peringkat A, B, C"
+   ],
+   "a": 2,
+   "explain": "Asesor memutuskan per unit kompetensi berdasarkan bukti. Sertifikat terbit bila seluruh unit kompetensi skema tersebut dinyatakan K; unit yang BK dapat diulang tanpa mengulang semuanya."
+  },
+  {
+   "type": "theory",
+   "q": "Masa berlaku sertifikat kompetensi BNSP pada umumnya …",
+   "opts": [
+    "1 tahun",
+    "3 tahun",
+    "5 tahun",
+    "Seumur hidup"
+   ],
+   "a": 1,
+   "explain": "Sertifikat kompetensi BNSP umumnya berlaku 3 tahun, dengan surveilans berkala oleh LSP dan resertifikasi menjelang habis masa berlaku."
+  },
+  {
+   "type": "theory",
+   "q": "Metode uji yang paling tepat untuk membuktikan unit \"Menyusun Laporan Audit Energi\" adalah …",
+   "opts": [
+    "Tes tulis pilihan ganda saja",
+    "Verifikasi portofolio laporan audit yang disusun peserta, didukung wawancara",
+    "Tes lisan tentang definisi",
+    "Observasi memasang alat ukur"
+   ],
+   "a": 1,
+   "explain": "Bukti paling valid untuk unit penyusunan laporan adalah laporan nyata yang dikerjakan peserta (portofolio), lalu asesor menggali perannya lewat wawancara. Tes tulis hanya bukti pendukung."
+  },
+  {
+   "type": "theory",
+   "q": "Sebelum asesmen dimulai, asesor dan peserta menandatangani persetujuan asesmen dan kerahasiaan pada formulir …",
+   "opts": [
+    "FR.AK.01",
+    "FR.AK.03",
+    "FR.IA.08",
+    "FR.APL.01"
+   ],
+   "a": 0,
+   "explain": "FR.AK.01 memuat persetujuan asesmen: tujuan, metode, kerahasiaan, dan hak banding. FR.AK.03 adalah umpan balik, FR.IA.08 ceklis verifikasi portofolio, FR.APL.01 permohonan."
+  },
+  {
+   "type": "theory",
+   "q": "Jika peserta dinyatakan BK pada satu unit, langkah yang tepat adalah …",
+   "opts": [
+    "Mengulang seluruh skema dari awal",
+    "Meminta umpan balik unit dan elemen mana yang kurang, lalu mengulang bagian itu pada jadwal berikutnya",
+    "Mengajukan banding tanpa alasan",
+    "Mendaftar ke LSP lain dengan skema sama"
+   ],
+   "a": 1,
+   "explain": "Keputusan BK disertai umpan balik (FR.AK.03). Peserta melengkapi bukti atau kompetensi pada unit yang kurang dan mengikuti asesmen ulang untuk unit itu saja. Banding hanya jika proses asesmen dinilai tidak adil."
+  },
+  {
+   "type": "theory",
+   "q": "Persyaratan dasar skema Manajer Energi di LSP Energi mencakup, antara lain …",
+   "opts": [
+    "Ijazah S2 dan surat rekomendasi direksi",
+    "KTP, CV, pas foto, bukti pengalaman di bidang energi sesuai jenjang pendidikan, dan sertifikat pelatihan Manajer Energi",
+    "Hanya sertifikat pelatihan",
+    "Hanya surat keterangan kerja"
+   ],
+   "a": 1,
+   "explain": "Persyaratan dasar: identitas, CV, pas foto, pengalaman 1 tahun sebagai manajer energi atau pengalaman di bidang energi 3–7 tahun sesuai pendidikan (S1 3 tahun, D3 5 tahun, SMA/SMK 7 tahun), dan sertifikat pelatihan Manajer Energi."
   }
  ]
 };

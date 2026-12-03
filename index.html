@@ -547,6 +547,23 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="/academy-labs.css?v=1">
 <link rel="stylesheet" href="/catalog-art.css?v=2">
 <script src="/membership.js?v=1" defer></script>
+<style id="esa-materi-css">
+.esa-materi{margin-top:22px;padding:20px 22px;background:#fff;border:1px solid rgba(154,127,79,.3);border-radius:14px;color:#1a1d2e}
+.esa-materi-head h3{margin:4px 0 0;font-size:1.25rem;color:#1a1d2e}.esa-materi-head h3 small{display:block;font-size:.78rem;font-weight:500;color:#5a5c6b;font-family:ui-monospace,Menlo,monospace;margin-top:4px}
+.esa-materi-kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9a7f4f;font-weight:700}
+.esa-materi h4{margin:18px 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#9a7f4f}
+.esa-materi p{font-size:.95rem;line-height:1.7;margin:0 0 10px;color:#2b2e3f}.esa-materi ul,.esa-materi ol{margin:0;padding-left:20px;font-size:.93rem;line-height:1.65}.esa-materi li{margin:4px 0}
+.esa-materi-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.esa-materi-muted{color:#5a5c6b;font-size:.88rem}
+.esa-kunci li::marker{color:#178f64}.esa-salah li::marker{color:#c63c0a}
+.esa-mindwrap{overflow:auto;margin:6px 0 10px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#f6f2ea}.esa-mind{display:block;min-width:760px;width:100%;height:auto;color:#1a1d2e;font-family:Inter,system-ui,sans-serif}
+.esa-vids{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.esa-vid{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;text-decoration:none;color:#1a1d2e;background:#f6f2ea;border-radius:10px;padding:8px}
+.esa-vid-thumb{position:relative;aspect-ratio:16/9;border-radius:8px;background:#1a1d2e center/cover no-repeat;display:grid;place-items:center}.esa-vid-thumb i{font-style:normal;color:#0d0f1c;background:#d4af6a;border-radius:8px;padding:2px 10px;font-size:.8rem}
+.esa-vid b{display:block;font-size:.86rem;line-height:1.3;color:#1a1d2e}.esa-vid small{color:#5a5c6b;font-size:.76rem}
+.esa-materi-cta{display:inline-block;margin-top:6px;background:#1a1d2e;color:#f0d080 !important;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none}
+@media(max-width:600px){.esa-materi{padding:14px}}
+</style>
 </head>
 <body>
 
@@ -5502,6 +5519,25 @@ function esaLoadModuleMedia(cb) {
   document.head.appendChild(s);
 }
 window.esaLoadModuleMedia = esaLoadModuleMedia;
+// Lazy-loader materi per unit kompetensi (TRACK_EXTRA[track].materi → window.MATERI_S6).
+// Hanya jalur yang menyatakan berkas materinya yang memuat ini.
+function esaLoadMateriS6(src, cb) {
+  if (typeof window.MATERI_S6 !== 'undefined') { if (cb) cb(); return; }
+  window.__esaMTcbs = window.__esaMTcbs || [];
+  if (cb) window.__esaMTcbs.push(cb);
+  if (window.__esaMTloading) return;
+  window.__esaMTloading = true;
+  var s = document.createElement('script');
+  s.src = src;
+  s.onload = s.onerror = function () {
+    if (typeof window.MATERI_S6 === 'undefined') window.MATERI_S6 = {};
+    window.__esaMTloading = false;
+    var cbs = window.__esaMTcbs || []; window.__esaMTcbs = [];
+    cbs.forEach(function (f) { try { f(); } catch (e) {} });
+  };
+  document.head.appendChild(s);
+}
+window.esaLoadMateriS6 = esaLoadMateriS6;
 // Lazy-loader bank soal (/data/quiz-bank.js → window.QUIZ_BANK). Berkasnya
 // ±1,2 MB — seperempat berat halaman — dan hanya terpakai saat quiz dirender.
 // Memuat bank soal DAN soal generic cadangan. Keduanya hanya dipakai saat
@@ -7004,8 +7040,14 @@ function renderLevels(trackId) {
 
   const memberActive = typeof window.esaIsMemberActive === 'function' && window.esaIsMemberActive();
 
+  // Jalur dengan tahap khusus (mis. S6 sertifikasi energi) melewati L1/L2 dan
+  // memakai nama tahapnya sendiri dari LEVEL_OVERRIDES.
+  const trackExtra = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) || {};
+  const LV = trackExtra.skipCommon ? LEVELS.filter(l => !l.isCommon) : LEVELS;
+  const stageName = d => trackExtra.customStages ? d.lvl.name : LV[d.idx].name;
+
   // --- Rangkum tiap tingkat sekali, dipakai peta alur maupun panel ---
-  const data = LEVELS.map((baseLvl, idx) => {
+  const data = LV.map((baseLvl, idx) => {
     const override = (typeof LEVEL_OVERRIDES !== 'undefined')
       ? LEVEL_OVERRIDES[`${trackId}_${baseLvl.id}`] : null;
     const lvl = override ? { ...baseLvl, ...override } : baseLvl;
@@ -7040,7 +7082,7 @@ function renderLevels(trackId) {
     };
   });
 
-  if (!data.some(d => d.lvl.id === _esaActiveLevel)) _esaActiveLevel = 'L1';
+  if (!data.some(d => d.lvl.id === _esaActiveLevel)) _esaActiveLevel = data[0].lvl.id;
   const activeIdx = data.findIndex(d => d.lvl.id === _esaActiveLevel);
   const active = data[activeIdx];
   const prev = activeIdx > 0 ? data[activeIdx - 1] : null;
@@ -7056,9 +7098,9 @@ function renderLevels(trackId) {
       <li class="${cls.join(' ')}">
         <button type="button" onclick="esaSetLevel('${d.lvl.id}','${trackId}')"
                 aria-current="${d.lvl.id === _esaActiveLevel ? 'step' : 'false'}">
-          <span class="lvlflow-thumb" style="background:${esaLevelCoverBg(d.lvl.id)}">${window.esaJourneyCover ? esaJourneyCover(trackId, d.lvl.id) : esaLevelCover(d.lvl.id)}<span class="n">${tick}</span></span>
-          <span class="lvlflow-name">${escapeHtml(LEVELS[i].name)}</span>
-          <span class="lvlflow-tag">${escapeHtml(LEVEL_TAGLINES[d.lvl.id] || d.lvl.subtitle || '')}</span>
+          <span class="lvlflow-thumb" style="background:${esaLevelCoverBg(d.lvl.id)}">${window.esaJourneyCover ? esaJourneyCover(trackId, d.lvl.id, d.num) : esaLevelCover(d.lvl.id)}<span class="n">${tick}</span></span>
+          <span class="lvlflow-name">${escapeHtml(stageName(d))}</span>
+          <span class="lvlflow-tag">${escapeHtml(trackExtra.customStages ? (d.lvl.subtitle || '') : (LEVEL_TAGLINES[d.lvl.id] || d.lvl.subtitle || ''))}</span>
           <span class="lvlflow-meta">${d.total} modul${d.passed ? ` · ${d.passed} lulus` : ''}</span>
         </button>
       </li>`;
@@ -7068,8 +7110,8 @@ function renderLevels(trackId) {
     <div class="lvlflow" id="academy-roadmap">
       <div class="lvlflow-head">
         <div class="lvlflow-title">
-          <b>Enam tahap. Satu perjalanan.</b>
-          <span>Fondasi → spesialisasi → pendalaman. Pilih tahap untuk melihat modul dan misinya.</span>
+          <b>${['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam'][data.length] || data.length} tahap. Satu perjalanan.</b>
+          <span>${escapeHtml(trackExtra.stageIntro || 'Fondasi → spesialisasi → pendalaman. Pilih tahap untuk melihat modul dan misinya.')}</span>
         </div>
         <div class="lvlflow-nav">
           <button type="button" class="lvlflow-btn" ${prev ? `onclick="esaSetLevel('${prev.lvl.id}','${trackId}')"` : 'disabled'}>‹ Sebelumnya</button>
@@ -7100,8 +7142,8 @@ function renderLevels(trackId) {
       <div class="journey-episodes"><div><span class="journey-eyebrow">TAHAP ${a.num} DARI ${data.length}</span><h3>${escapeHtml(a.lvl.name)} · Episode belajar</h3></div><span>${a.passed}/${a.total} modul lulus</span></div>
       ${grid}
       <div class="lvlpanel-foot">
-        ${prev ? `<button type="button" class="lvlflow-btn" onclick="esaSetLevel('${prev.lvl.id}','${trackId}')">‹ ${escapeHtml(LEVELS[prev.idx].name)}</button>` : '<span></span>'}
-        ${next ? `<button type="button" class="lvlflow-btn primary" onclick="esaSetLevel('${next.lvl.id}','${trackId}')">${escapeHtml(LEVELS[next.idx].name)} ›</button>` : '<span></span>'}
+        ${prev ? `<button type="button" class="lvlflow-btn" onclick="esaSetLevel('${prev.lvl.id}','${trackId}')">‹ ${escapeHtml(stageName(prev))}</button>` : '<span></span>'}
+        ${next ? `<button type="button" class="lvlflow-btn primary" onclick="esaSetLevel('${next.lvl.id}','${trackId}')">${escapeHtml(stageName(next))} ›</button>` : '<span></span>'}
       </div>
     </div>`;
 
@@ -8012,7 +8054,8 @@ function openModul(code, trackId, levelId) {
   } catch (e) { /* fail-soft */ }
 
   const trackMeta = TRACKS_META[trackId] || { name: 'Pondasi' };
-  const levelName = LEVELS.find(l => l.id === levelId)?.name || levelId;
+  let levelName = LEVELS.find(l => l.id === levelId)?.name || levelId;
+  { const ovr = (typeof LEVEL_OVERRIDES !== 'undefined') ? LEVEL_OVERRIDES[trackId + '_' + levelId] : null; if (ovr && typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId] && TRACK_EXTRA[trackId].customStages) levelName = ovr.name; }
 
   // Update content
   document.getElementById('modul-nav-title').textContent = module.title;
@@ -8048,7 +8091,9 @@ function openModul(code, trackId, levelId) {
 
   // Description with explicit learning context
   const cat = module.category || 'Umum';
-  const lvlName = (LEVELS.find(l => l.id === levelId) || {}).name || levelId;
+  const lvlOverride = (typeof LEVEL_OVERRIDES !== 'undefined') ? LEVEL_OVERRIDES[trackId + '_' + levelId] : null;
+  const lvlName = (lvlOverride && (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId] && TRACK_EXTRA[trackId].customStages) ? lvlOverride.name : null)
+    || (LEVELS.find(l => l.id === levelId) || {}).name || levelId;
   document.getElementById('video-info-desc').innerHTML =
     `<strong style="color:#f0d080;">${escapeHtml(module.title)}</strong> — kategori ${escapeHtml(cat)}, tier ${escapeHtml(lvlName)} (${levelId}). ` +
     `Materi disusun praktisi berpengalaman: konsep, formula, contoh aplikasi lapangan PLN & industri, dan studi kasus nyata. ` +
@@ -8059,6 +8104,27 @@ function openModul(code, trackId, levelId) {
   const outcomesList = document.getElementById('video-info-outcomes-list');
   if (outcomesList) {
     outcomesList.innerHTML = outcomes.map(o => `<li>${escapeHtml(o)}</li>`).join('');
+  }
+
+  // Materi per unit kompetensi (jalur yang menyatakan TRACK_EXTRA[track].materi,
+  // mis. S6 sertifikasi energi): tujuan, konsep, mind map, rumus, praktik, video.
+  const materiLama = document.getElementById('esa-materi-block');
+  if (materiLama) materiLama.remove();
+  const materiSrc = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? TRACK_EXTRA[trackId].materi : null;
+  if (materiSrc) {
+    esaLoadMateriS6(materiSrc, function () {
+      try {
+        if (currentModuleCode !== code) return;
+        const html = window.esaMateriS6Html ? esaMateriS6Html(code) : '';
+        const anchor = document.getElementById('video-info-outcomes');
+        if (!html || !anchor) return;
+        const stale = document.getElementById('esa-materi-block');
+        if (stale) stale.remove();
+        anchor.insertAdjacentHTML('afterend', html);
+        const L = window.MATERI_S6[code];
+        if (L && outcomesList) outcomesList.innerHTML = L.tujuan.map(o => `<li>${escapeHtml(o)}</li>`).join('');
+      } catch (e) { /* fail-soft */ }
+    });
   }
 
   // SKTTK Support — okupasi yang didukung modul ini (peta-karir reverse lookup)
@@ -8828,6 +8894,8 @@ function renderUpNext(currentCode, trackId, levelId) {
   const sekitar = list.slice(i, i + 7);
   const lvlName = (typeof LEVELS !== 'undefined')
     ? ((LEVELS.find(l => l.id === levelId) || {}).name || levelId) : levelId;
+  const lvlOvr = (typeof LEVEL_OVERRIDES !== 'undefined') ? LEVEL_OVERRIDES[trackId + '_' + levelId] : null;
+  const lvlNameTampil = (lvlOvr && typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId] && TRACK_EXTRA[trackId].customStages) ? lvlOvr.name : lvlName;
 
   const baris = sekitar.map(m => {
     const aktif = m.code === currentCode;
@@ -8850,7 +8918,7 @@ function renderUpNext(currentCode, trackId, levelId) {
 
   box.innerHTML =
     '<div class="upnext-head"><b>Selanjutnya</b>' +
-    '<span>' + escapeHtml(lvlName) + ' · modul ' + (i + 1) + ' dari ' + list.length + '</span></div>' +
+    '<span>' + escapeHtml(lvlNameTampil) + ' · modul ' + (i + 1) + ' dari ' + list.length + '</span></div>' +
     baris;
 }
 
