@@ -9,8 +9,8 @@
  let save={};try{save=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
  const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(save))}catch(e){}};
  const S=()=>U.skema[st.skema];
- const mem=()=>(save[st.skema]=save[st.skema]||{apl:{},tulis:[],esai:{},lisan:{},porto:{}});
- const TABS=[['ringkas','Ringkasan skema'],['apl','APL-02 Asesmen mandiri'],['tulis','Tes tulis PG'],['esai','Tes esai'],['lisan','Tes lisan'],['porto','Portofolio & kesiapan']];
+ const mem=()=>{const m=save[st.skema]=save[st.skema]||{apl:{},tulis:[],esai:{},lisan:{},porto:{}};m.materi=m.materi||{};return m};
+ const TABS=[['ringkas','Ringkasan skema'],['materi','Materi belajar'],['apl','APL-02 Asesmen mandiri'],['tulis','Tes tulis PG'],['esai','Tes esai'],['lisan','Tes lisan'],['porto','Portofolio & kesiapan']];
 
  // ---------- alur umum ----------
  $('#alur').innerHTML=U.alur.map(a=>`<div class="step"><i>${a.k}</i><div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div></div>`).join('');
@@ -20,7 +20,7 @@
  function render(){const s=S(),m=mem();
   $('#skema-tabs').innerHTML=KEYS.map(k=>`<button role="tab" aria-selected="${k===st.skema}" data-skema="${k}">${esc(U.skema[k].nama)}</button>`).join('');
   $('#sub-tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===st.tab}" data-tab="${k}">${l}</button>`).join('');
-  $('#sim').innerHTML=({ringkas:vRingkas,apl:vApl,tulis:vTulis,esai:vEsai,lisan:vLisan,porto:vPorto})[st.tab](s,m);
+  $('#sim').innerHTML=({ringkas:vRingkas,materi:vMateri,apl:vApl,tulis:vTulis,esai:vEsai,lisan:vLisan,porto:vPorto})[st.tab](s,m);
   if(st.tab==='tulis')tulisInit(s,m);
   const title=`Simulasi ujikom ${s.nama}`;$('#sim-title').textContent=title}
 
@@ -33,6 +33,38 @@
   <h3 style="margin-top:22px">Unit kompetensi dan bukti yang dicari asesor</h3>
   <div class="table-scroll"><table><thead><tr><th>Kode</th><th>Unit kompetensi</th><th>Bukti portofolio yang meyakinkan</th></tr></thead><tbody>${s.unit.map(u=>`<tr><td class="mono">${esc(s.kode.split('.').slice(0,2).join('.'))}.${u.k}.${esc(s.kode.split('.').pop())}</td><td>${esc(u.n)}${u.v?' <span class="pill">cocokkan dengan daftar resmi</span>':''}</td><td>${esc(u.b)}</td></tr>`).join('')}</tbody></table></div>
   ${s.unit.some(u=>u.v)?'<p class="muted">Unit bertanda <em>cocokkan dengan daftar resmi</em> diambil dari struktur SKKNI 53/2018 (halaman kedua daftar LSP tidak tersalin). Judul resminya bisa sedikit berbeda.</p>':''}`}
+
+
+ // ---------- materi belajar ----------
+ const MC=['#c9a96e','#5fcf98','#6fb3ff','#f07d6a','#d8a7ff','#ffd166'];
+ function mindmap(m){const B=m.b,right=B.filter((_,i)=>i%2===0),left=B.filter((_,i)=>i%2===1);
+  const LH=21,BH=34,GAP=16,W=1260,cx=W/2,cw=230,blockH=b=>BH+b.l.length*LH+GAP,colH=a=>a.reduce((x,b)=>x+blockH(b),0);
+  const H=Math.max(colH(right),colH(left),140)+24,out=[];
+  const place=(arr,dir)=>{let y=(H-colH(arr))/2+12;arr.forEach((b,i)=>{const col=MC[(dir>0?i*2:i*2+1)%MC.length],nx=cx+dir*(cw/2+40),ny=y+BH/2,tw=Math.min(170,Math.max(96,b.t.length*6.6+22)),rx=dir>0?nx:nx-tw;
+   out.push(`<path d="M${cx+dir*cw/2},${H/2} C${cx+dir*(cw/2+24)},${H/2} ${nx-dir*24},${ny} ${nx},${ny}" stroke="${col}" fill="none" stroke-width="2.5"/>`);
+   out.push(`<rect x="${rx}" y="${ny-14}" width="${tw}" height="28" rx="14" fill="${col}"/><text x="${rx+tw/2}" y="${ny+4}" text-anchor="middle" font-weight="600" font-size="12.5" fill="#0d0f1c">${esc(b.t.length>26?b.t.slice(0,25)+'…':b.t)}</text>`);
+   b.l.forEach((l,j)=>{const ly=y+BH+j*LH+8,lx=dir>0?rx+tw+26:rx-26,ex=dir>0?rx+tw:rx;
+    out.push(`<path d="M${ex},${ny} C${ex+dir*12},${ny} ${lx-dir*12},${ly} ${lx},${ly}" stroke="${col}" fill="none" stroke-width="1.5" opacity=".8"/><circle cx="${lx}" cy="${ly}" r="3" fill="${col}"/><text x="${lx+dir*8}" y="${ly+4}" text-anchor="${dir>0?'start':'end'}" font-size="12.5" fill="currentColor">${esc(l)}</text>`)});
+   y+=blockH(b)})};
+  place(right,1);place(left,-1);
+  const c=m.c,sp=c.length>24?c.lastIndexOf(' ',Math.floor(c.length/2)+6):-1,l1=sp>0?c.slice(0,sp):c,l2=sp>0?c.slice(sp+1):'';
+  out.push(`<rect x="${cx-cw/2}" y="${H/2-28}" width="${cw}" height="56" rx="14" fill="#161a2b" stroke="#c9a96e" stroke-width="2"/><text x="${cx}" y="${H/2+(l2?-2:5)}" text-anchor="middle" font-weight="700" font-size="14" fill="#f3efe6">${esc(l1)}</text>${l2?`<text x="${cx}" y="${H/2+15}" text-anchor="middle" font-weight="700" font-size="14" fill="#f3efe6">${esc(l2)}</text>`:''}`);
+  return `<div class="mindwrap"><svg viewBox="0 0 ${W} ${H}" class="mind" role="img" aria-label="Mind map ${esc(m.c)}">${out.join('')}</svg></div>`}
+ function vid(v){return `<div class="yt"><div class="ytbox" data-yt="${esc(v.id)}" role="button" tabindex="0" aria-label="Putar video ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><p><b>${esc(v.t)}</b><br><span class="muted">${esc(v.ch)} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">buka di YouTube</a></span></p></div>`}
+ function vMateri(s,m){const M=(window.MATERI||{})[st.skema]||{};const units=s.unit.filter(u=>M[u.k]);const done=units.filter(u=>m.materi[u.k]).length;
+  if(!units.length)return '<p class="muted">Materi untuk skema ini belum tersedia.</p>';
+  return `<p>Satu pelajaran untuk tiap unit kompetensi: tujuan, konsep inti, <b>mind map</b>, angka dan rumus kunci, langkah praktik, kesalahan umum, dan video rujukan. Pelajari berurutan, lalu kerjakan asesmen mandiri dan tes tulis.</p>
+  <div class="progress"><s style="width:${units.length?done/units.length*100:0}%"></s><span>${done}/${units.length} pelajaran selesai</span></div>
+  ${units.map((u,i)=>{const L=M[u.k];return `<details class="unit lesson" id="materi-${u.k}"><summary><b>${u.k}</b> ${esc(u.n)} <em>${m.materi[u.k]?'✓ selesai':L.video.length+' video'}</em></summary><div class="elems">
+   <div class="grid2"><div><h4>Tujuan belajar</h4><ul>${L.tujuan.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Bukti yang dicari asesor</h4><p class="muted">${esc(u.b)}</p><h4>Elemen kompetensi</h4><ol>${u.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
+   <h4>Konsep inti</h4>${L.konsep.map(x=>`<p>${esc(x)}</p>`).join('')}
+   <h4>Mind map</h4>${mindmap(L.map)}
+   <div class="grid2"><div><h4>Angka dan rumus kunci</h4><ul class="kunci">${L.kunci.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Kesalahan umum</h4><ul class="salah">${L.salah.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+   <h4>Langkah praktik</h4><div class="steps">${L.praktik.map((x,j)=>`<div><i>${j+1}</i><span>${esc(x)}</span></div>`).join('')}</div>
+   <h4>Video rujukan</h4><div class="vids">${L.video.map(vid).join('')}</div>
+   <label class="chk done-chk"><input type="checkbox" data-materi="${u.k}" ${m.materi[u.k]?'checked':''}> Sudah saya pelajari unit ini</label>
+   ${i<units.length-1?`<p class="muted">Lanjut: <a href="#materi-${units[i+1].k}" data-next="${units[i+1].k}">${units[i+1].k} ${esc(units[i+1].n)}</a></p>`:'<p class="muted">Selesai semua materi? Lanjut ke tab APL-02 Asesmen mandiri.</p>'}
+  </div></details>`}).join('')}`}
 
  function vApl(s,m){const a=m.apl;const tot=s.unit.reduce((n,u)=>n+u.e.length,0),k=Object.values(a).filter(v=>v==='K').length;
   return `<p>Nilai diri Anda per elemen seperti pada formulir FR.APL.02. Pilih <b>K</b> hanya jika Anda punya bukti yang bisa ditunjukkan. Tulis nama buktinya di kotak; ini yang akan Anda bawa ke asesor.</p>
@@ -92,11 +124,11 @@
   const es=s.esai.length?Math.round(s.esai.reduce((a,e,i)=>a+((m.esai[i]||{c:[]}).c.length/e.k.length),0)/s.esai.length*100):0;
   const li=Math.round(Object.values(m.lisan).filter(Boolean).length/s.lisan.length*100);
   const po=Math.round(Object.values(m.porto).filter(Boolean).length/s.portofolio.length*100);
-  const apl=Math.round(k/tot*100);const total=Math.round((apl+avg+es+li+po)/5);
+  const apl=Math.round(k/tot*100);const MU=Object.keys((window.MATERI||{})[st.skema]||{}).length,ma=MU?Math.round(Object.values(m.materi).filter(Boolean).length/MU*100):0;const total=Math.round((ma+apl+avg+es+li+po)/6);
   const bar=(l,v,note)=>`<div class="kes"><span>${l}</span><div class="progress"><s style="width:${v}%"></s><span>${v}%</span></div><small>${note}</small></div>`;
   return `<div class="grid2"><div class="card"><h3>Ceklis portofolio</h3><p class="muted">Centang yang sudah Anda miliki dalam bentuk yang bisa diperlihatkan.</p>${s.portofolio.map((p,i)=>`<label class="chk"><input type="checkbox" data-porto="${i}" ${m.porto[i]?'checked':''}> ${esc(p)}</label>`).join('')}</div>
   <div class="card"><h3>Indeks kesiapan ujikom</h3><div class="big ${total>=75?'ok':total>=50?'mid':'no'}">${total}%</div>
-   ${bar('Asesmen mandiri (elemen K)',apl,'Target: semua elemen K dengan bukti')}${bar('Tes tulis (rata-rata 3 terakhir)',avg,'Target: ≥ 80% konsisten, tanpa unit kosong')}${bar('Esai (poin kunci tercakup)',es,'Target: ≥ 80% tiap kasus')}${bar('Lisan (dikuasai)',li,'Target: 100%')}${bar('Portofolio',po,'Target: ≥ 80% berkas tersedia')}
+   ${bar('Materi dipelajari',ma,'Target: semua unit')}${bar('Asesmen mandiri (elemen K)',apl,'Target: semua elemen K dengan bukti')}${bar('Tes tulis (rata-rata 3 terakhir)',avg,'Target: ≥ 80% konsisten, tanpa unit kosong')}${bar('Esai (poin kunci tercakup)',es,'Target: ≥ 80% tiap kasus')}${bar('Lisan (dikuasai)',li,'Target: 100%')}${bar('Portofolio',po,'Target: ≥ 80% berkas tersedia')}
    <p class="muted">${total>=75?'Anda siap mendaftar. Rapikan bukti ke dalam map per unit, urut sesuai kode unit.':total>=50?'Tutup dulu bagian yang di bawah 60%. Portofolio dan asesmen mandiri paling sering jadi penyebab BK.':'Mulai dari asesmen mandiri: ia memberi tahu bukti apa yang belum Anda punya.'}</p></div></div>
   <div class="card" style="margin-top:16px"><h3>Cara lolos: yang membedakan K dan BK</h3><ol>
    <li><b>Bukti mengalahkan hafalan.</b> Asesor memutuskan per unit berdasarkan bukti VATM. Satu laporan nyata yang Anda kerjakan sendiri lebih kuat dari skor tes tulis tinggi.</li>
@@ -121,7 +153,11 @@
   if(t.id==='hint-mode'){m.hint=t.checked;persist();return}
   if(t.dataset.esaiK){const [i,j]=t.dataset.esaiK.split('|').map(Number);const r=m.esai[i]=m.esai[i]||{txt:'',c:[]};r.c=t.checked?[...new Set([...r.c,j])]:r.c.filter(x=>x!==j);persist();const d=t.closest('details.unit');if(d){const em=d.querySelector('summary em');if(em)em.textContent=Math.round(r.c.length/S().esai[i].k.length*100)+'%'}return}
   if(t.dataset.lisan!==undefined){m.lisan[t.dataset.lisan]=t.checked;persist();t.closest('.lq').classList.toggle('done',t.checked);return}
-  if(t.dataset.porto!==undefined){m.porto[t.dataset.porto]=t.checked;persist();return}});
+  if(t.dataset.porto!==undefined){m.porto[t.dataset.porto]=t.checked;persist();return}
+  if(t.dataset.materi!==undefined){m.materi[t.dataset.materi]=t.checked;persist();const d=t.closest('details.lesson');if(d){const em=d.querySelector('summary em');if(em)em.textContent=t.checked?'✓ selesai':''}return}});
+ document.addEventListener('click',e=>{const y=e.target.closest('.ytbox');if(y){const id=y.dataset.yt;y.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="Video YouTube" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;return}
+  const nx=e.target.closest('a[data-next]');if(nx){e.preventDefault();const cur=nx.closest('details');if(cur)cur.open=false;const d=document.getElementById('materi-'+nx.dataset.next);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ytbox'))e.target.click()});
  document.addEventListener('input',e=>{const t=e.target,m=mem();
   if(t.dataset.esai!==undefined){const r=m.esai[t.dataset.esai]=m.esai[t.dataset.esai]||{txt:'',c:[]};r.txt=t.value;persist()}
   if(t.dataset.bukti){m.apl[t.dataset.bukti+'#b']=t.value;persist()}});
