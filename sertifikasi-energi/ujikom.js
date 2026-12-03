@@ -45,7 +45,8 @@
  // ---------- tes tulis ----------
  let T=null,timer=null;
  function vTulis(s,m){const hist=m.tulis.slice(-5).reverse();
-  return `<div class="grid2"><div class="card"><h3>Aturan simulasi</h3><ul><li>${Math.min(20,s.pg.length)} soal diambil acak dari ${s.pg.length} soal, mencakup semua unit.</li><li>Waktu 30 menit, berjalan otomatis. Di ujikom nyata biasanya 60–90 menit untuk 40–60 soal.</li><li>Lulus latihan: skor ≥ 70% <b>dan</b> tidak ada unit yang 0 benar, karena asesor memutuskan K/BK per unit.</li><li>Setelah selesai, setiap soal diberi pembahasan dan unit terkait.</li></ul>
+  return `<div class="grid2"><div class="card"><h3>Aturan simulasi</h3><ul><li>${Math.min(20,s.pg.length)} soal diambil acak dari ${s.pg.length} soal, mencakup semua unit.</li><li>Waktu 30 menit, berjalan otomatis. Di ujikom nyata biasanya 60–90 menit untuk 40–60 soal.</li><li>Lulus latihan: skor ≥ 70% <b>dan</b> tidak ada unit yang 0 benar, karena asesor memutuskan K/BK per unit.</li><li><b>Hint langsung:</b> begitu Anda memilih jawaban, soal itu terkunci dan pembahasan muncul: kunci, mengapa itu jawabannya, dan unit kompetensi yang diuji. Matikan untuk meniru suasana ujian nyata.</li></ul>
+   <label class="chk"><input type="checkbox" id="hint-mode" ${m.hint===false?'':'checked'}> Tampilkan pembahasan langsung setelah menjawab</label>
    <div class="cta-row"><button class="btn btn-primary" data-tulis-start>Mulai tes tulis</button></div></div>
   <div class="card"><h3>Riwayat 5 percobaan terakhir</h3>${hist.length?`<table><thead><tr><th>Tanggal</th><th>Skor</th><th>Unit lemah</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td><b>${h.p}%</b> ${h.lulus?'<span class="pill ok">lulus</span>':'<span class="pill no">belum</span>'}</td><td>${h.lemah.length?h.lemah.map(esc).join(', '):'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Belum ada percobaan.</p>'}</div></div>
   <div id="tulis-area"></div>`}
@@ -62,6 +63,12 @@
   ${T.q.map((qi,k)=>{const q=s.pg[qi];return `<div class="q" id="q${k}"><p><b>${k+1}.</b> ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}" ${T.ans[k]===j?'checked':''}><span>${String.fromCharCode(65+j)}. ${esc(o)}</span></label>`).join('')}</div></div>`}).join('')}
   <div class="cta-row"><button class="btn btn-primary" data-tulis-finish>Kumpulkan jawaban</button></div></div>`;
   $('#tulis-area').scrollIntoView({behavior:'smooth',block:'start'})}
+ function showHint(k){const s=S(),q=s.pg[T.q[k]],box=$('#q'+k);if(!box||box.querySelector('.fb'))return;const ok=T.ans[k]===q.a,u=s.unit.find(x=>x.k===q.u)||{};
+  box.querySelectorAll('input').forEach(i=>i.disabled=true);box.classList.add(ok?'ok':'no');
+  box.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Benar.':'Belum tepat.'}</b> Kunci: <b>${String.fromCharCode(65+q.a)}. ${esc(q.o[q.a])}</b>
+   <p><b>Mengapa jawabannya itu:</b> ${esc(q.x)}</p>
+   ${ok?'':`<p><b>Jawaban Anda</b> (${String.fromCharCode(65+T.ans[k])}. ${esc(q.o[T.ans[k]])}) tidak memenuhi kriteria di atas; bandingkan dengan kunci dan cari kata kunci standarnya.</p>`}
+   <p class="muted">Unit yang diuji: ${esc(q.u)} · ${esc(u.n||'')}. Bukti yang diminta asesor untuk unit ini: ${esc(u.b||'')}</p></div>`)}
  function finishTulis(){if(!T||T.done)return;T.done=true;clearInterval(timer);const s=S(),m=mem();
   const per={};let benar=0;T.q.forEach((qi,k)=>{const q=s.pg[qi];per[q.u]=per[q.u]||{b:0,n:0};per[q.u].n++;if(T.ans[k]===q.a){benar++;per[q.u].b++}});
   const p=Math.round(benar/T.q.length*100),lemah=Object.entries(per).filter(([,v])=>v.b===0).map(([u])=>u),lulus=p>=70&&!lemah.length;
@@ -110,7 +117,8 @@
   if(b.hasAttribute('data-tulis-start')){startTulis();return}
   if(b.hasAttribute('data-tulis-finish')){if(T&&Object.keys(T.ans).length<T.q.length&&!confirm('Masih ada soal kosong. Kumpulkan sekarang?'))return;finishTulis();return}});
  document.addEventListener('change',e=>{const t=e.target,m=mem();
-  if(t.name&&/^q\d+$/.test(t.name)&&T){T.ans[+t.name.slice(1)]=+t.value;const n=Object.keys(T.ans).length;const h=$('.exam-head span');if(h)h.textContent=`Terjawab ${n}/${T.q.length}`;return}
+  if(t.name&&/^q\d+$/.test(t.name)&&T){const k=+t.name.slice(1);T.ans[k]=+t.value;const n=Object.keys(T.ans).length;const h=$('.exam-head span');if(h)h.textContent=`Terjawab ${n}/${T.q.length}`;if(m.hint!==false)showHint(k);return}
+  if(t.id==='hint-mode'){m.hint=t.checked;persist();return}
   if(t.dataset.esaiK){const [i,j]=t.dataset.esaiK.split('|').map(Number);const r=m.esai[i]=m.esai[i]||{txt:'',c:[]};r.c=t.checked?[...new Set([...r.c,j])]:r.c.filter(x=>x!==j);persist();const d=t.closest('details.unit');if(d){const em=d.querySelector('summary em');if(em)em.textContent=Math.round(r.c.length/S().esai[i].k.length*100)+'%'}return}
   if(t.dataset.lisan!==undefined){m.lisan[t.dataset.lisan]=t.checked;persist();t.closest('.lq').classList.toggle('done',t.checked);return}
   if(t.dataset.porto!==undefined){m.porto[t.dataset.porto]=t.checked;persist();return}});
