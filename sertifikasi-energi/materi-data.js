@@ -305,7 +305,7 @@ window.MATERI = {
    kunci:['Angka di rapat penutupan diberi label "perkiraan awal" dan rentang','Keluaran wajib: notulen bertanda tangan'],
    praktik:['Siapkan slide 15 halaman: ringkasan, temuan, peluang, langkah berikut','Sajikan 3 quick wins yang bisa dimulai minggu ini','Sediakan waktu tanya jawab lebih panjang dari presentasi','Tutup dengan daftar tindak lanjut, PIC, tanggal'],
    salah:['Menyajikan angka final yang kemudian berubah di laporan','Berdebat dengan klien alih-alih mencatat dan memverifikasi'],
-   video:[{id:'oxnzBVkKgGA',t:'5 Steps Energy Audit: dokumentasi dan implementasi',ch:'Sustainability Education Academy'}]
+   video:[{id:'_W0cQNdL6bI',t:'Energy Audit Methodology: dari temuan ke implementasi',ch:'SARK Engineers'},{id:'oxnzBVkKgGA',t:'5 Steps Energy Audit: dokumentasi dan implementasi',ch:'Sustainability Education Academy'}]
   },
   '017': {
    tujuan:['Menyusun laporan audit energi dengan sistematika standar','Menyajikan data dan grafik yang dapat ditelusuri ke data mentah','Mempresentasikan laporan ke pengambil keputusan'],
@@ -343,7 +343,7 @@ window.MATERI = {
    kunci:['CDD harian = max(0, T rata-rata − T dasar); T dasar dipilih yang memberi R² terbaik (sering 18–24 °C)','Variabel harus punya makna fisik, bukan sekadar korelasi','Akurasi meter kWh kelas 1 (±1%) atau lebih baik untuk kontrak'],
    praktik:['Tulis EnPI untuk EPIA Anda dan jelaskan mengapa sensitif','Kumpulkan 12–24 bulan data energi dan kandidat variabel','Plot energi vs tiap variabel; pilih yang bermakna dan signifikan','Daftar faktor statis dan cara memantaunya','Tentukan alat ukur, akurasi, dan jadwal kalibrasi'],
    salah:['Memakai jumlah karyawan sebagai variabel padahal tidak berkorelasi','Memasukkan terlalu banyak variabel sehingga model overfit','Mengabaikan faktor statis lalu kaget saat penghematan hilang'],
-   video:[{id:'m4oQbLhjy8U',t:'Multiple Linear Regression in Energy Analytics (HDD, CDD, occupancy)',ch:'Cell Nexus'},{id:'qcer5_hgdyg',t:'Energy Audit Guide: Linear Regression Analysis Explained',ch:'Jhon-Mhel Añover'}]
+   video:[{id:'pA0xnleroNg',t:'Energy Accounting: Adjusted Baseline (variabel dan normalisasi)',ch:'Cory Budischak'},{id:'m4oQbLhjy8U',t:'Multiple Linear Regression in Energy Analytics (HDD, CDD, occupancy)',ch:'Cell Nexus'},{id:'qcer5_hgdyg',t:'Energy Audit Guide: Linear Regression Analysis Explained',ch:'Jhon-Mhel Añover'}]
   },
   '003': {
    tujuan:['Memilih periode baseline yang representatif','Membangun model regresi baseline dan menguji validitasnya','Mendokumentasikan data, asumsi, dan ketidakpastian'],
@@ -378,7 +378,7 @@ window.MATERI = {
    kunci:['Kelengkapan data target ≥ 95% interval','Isi data hilang sesuai rencana, bukan nol','Jam logger disinkronkan agar data energi dan variabel sejajar'],
    praktik:['Buat ceklis komisioning alat ukur M&V','Buat jadwal pengunduhan dan pemeriksaan data mingguan','Buat log kejadian yang diisi operator','Jalankan skrip pemeriksaan outlier dan celah','Simpan data mentah tak terubah plus versi bersih'],
    salah:['Baterai logger habis dan tidak ada yang tahu selama sebulan','Interval data energi 15 menit tetapi produksi hanya bulanan tanpa kesepakatan agregasi','Mengganti data outlier tanpa catatan'],
-   video:[{id:'aMP6eMGCA3g',t:'Power Quality Analyzers dan energy loggers: logging, interval, data',ch:'PASS LTD'}]
+   video:[{id:'q8a5FQzMulQ',t:'Energy Accounting: Adjusted Baseline, Excel Demo (pengelolaan data)',ch:'Cory Budischak'},{id:'aMP6eMGCA3g',t:'Power Quality Analyzers dan energy loggers: logging, interval, data',ch:'PASS LTD'}]
   },
   '006': {
    tujuan:['Melakukan verifikasi operasional EPIA sebelum mengklaim penghematan','Menghitung penghematan dengan baseline tersesuaikan','Menerapkan penyesuaian rutin dan non-rutin'],
