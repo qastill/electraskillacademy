@@ -1,0 +1,765 @@
+{
+ "skema": "pv",
+ "unit": "003",
+ "pg": [
+  {
+   "q": "Data baseline 12 bulan sebuah pabrik memberikan ringkasan: rata-rata produksi x̄ = 2.500 ton, rata-rata energi ȳ = 400.000 kWh, Sxx = Σ(x − x̄)² = 1.200.000 ton², dan Sxy = Σ(x − x̄)(y − ȳ) = 102.000.000 kWh·ton. Koefisien model regresi linier E = a + b·P adalah …",
+   "o": [
+    "b = 85 kWh/ton; a = 187.500 kWh/bulan",
+    "b = 85 kWh/ton; a = 612.500 kWh/bulan",
+    "b = 0,0118 kWh/ton; a ≈ 399.970 kWh/bulan",
+    "b = 160 kWh/ton; a = 0 kWh/bulan"
+   ],
+   "a": 0,
+   "x": "Metode kuadrat terkecil memberi kemiringan b = Sxy / Sxx = 102.000.000 / 1.200.000 = 85 kWh/ton, dan intersep a = ȳ − b·x̄ = 400.000 − 85 × 2.500 = 400.000 − 212.500 = 187.500 kWh/bulan. Intersep ini adalah beban dasar yang tidak bergantung produksi, dan kemiringan adalah energi variabel per ton. Nilai a = 612.500 muncul karena b·x̄ ditambahkan, bukan dikurangkan, sehingga garis tidak melewati titik rata-rata (x̄, ȳ). Nilai b = 0,0118 adalah Sxx/Sxy, rumus terbalik, yang menghasilkan intersep hampir sama dengan rata-rata energi dan model praktis datar. Nilai b = 160 adalah ȳ/x̄, yaitu rasio SEC rata-rata, yang memaksa garis melalui titik nol dan mengabaikan beban dasar. Elemen yang diuji: membangun model baseline regresi; asesor ingin peserta dapat menghitung koefisien secara manual dan menafsirkan makna fisik intersep dan kemiringan, bukan hanya membaca keluaran LINEST.",
+   "t": "hitung"
+  },
+  {
+   "q": "Melanjutkan data baseline 12 bulan dengan Sxx = 1.200.000 ton², Sxy = 102.000.000 kWh·ton, Syy = Σ(y − ȳ)² = 1,0 × 10¹⁰ kWh², dan ȳ = 400.000 kWh, nilai R² model E = a + b·P serta CV(RMSE) dengan derajat bebas n − 2 adalah …",
+   "o": [
+    "R² = 0,931; CV(RMSE) ≈ 2,9%",
+    "R² = 0,133; CV(RMSE) ≈ 2,9%",
+    "R² = 0,867; CV(RMSE) ≈ 2,9%",
+    "R² = 0,867; CV(RMSE) ≈ 2,6%"
+   ],
+   "a": 2,
+   "x": "Kemiringan b = Sxy/Sxx = 85. Jumlah kuadrat regresi SSreg = b × Sxy = 85 × 102.000.000 = 8,67 × 10⁹. R² = SSreg / Syy = 8,67 × 10⁹ / 1,0 × 10¹⁰ = 0,867 (setara 1 − SSres/SStot). SSres = 1,0 × 10¹⁰ − 8,67 × 10⁹ = 1,33 × 10⁹. RMSE = √(SSres/(n − 2)) = √(1,33 × 10⁹ / 10) = √(1,33 × 10⁸) ≈ 11.533 kWh. CV(RMSE) = 11.533 / 400.000 ≈ 2,9%. Nilai 0,931 adalah koefisien korelasi r, belum dikuadratkan. Nilai 0,133 adalah SSres/SStot, yaitu porsi variasi yang tidak dijelaskan. CV(RMSE) 2,6% muncul bila pembagi n = 12 dipakai, padahal model dengan dua parameter kehilangan dua derajat bebas. Model ini memenuhi acuan R² ≥ 0,75 dan CV(RMSE) ≤ 20% untuk data bulanan. Elemen yang diuji: membangun model dan menguji validitasnya; asesor menilai pemakaian derajat bebas yang benar.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model baseline bulanan dengan dua variabel (produksi dan CDD) dibangun dari 12 data dan menghasilkan R² = 0,875. Nilai R² terkoreksi (adjusted R²) model tersebut adalah …",
+   "o": [
+    "0,875",
+    "0,847",
+    "0,863",
+    "0,125"
+   ],
+   "a": 1,
+   "x": "R² terkoreksi = 1 − (1 − R²) × (n − 1) / (n − k − 1), dengan n = 12 data dan k = 2 variabel bebas. Maka 1 − 0,125 × 11 / 9 = 1 − 0,1528 = 0,847. R² terkoreksi menghukum penambahan variabel: R² biasa selalu naik bila variabel ditambah walaupun tidak bermakna, sedangkan R² terkoreksi hanya naik bila variabel baru benar-benar memperbaiki model melebihi kehilangan derajat bebasnya. Nilai 0,875 adalah R² biasa tanpa koreksi. Nilai 0,863 muncul bila k = 1 dipakai (1 − 0,125 × 11/10), padahal model memiliki dua variabel. Nilai 0,125 adalah 1 − R², porsi yang tidak dijelaskan. Dengan hanya 12 data, setiap variabel tambahan mengurangi derajat bebas secara berarti, sehingga R² terkoreksi lebih jujur untuk membandingkan model dengan jumlah variabel berbeda. Elemen yang diuji: menguji validitas model regresi; asesor mencari peserta yang memakai R² terkoreksi saat membandingkan model, bukan R² mentah.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model regresi bulanan dua parameter (intersep dan satu kemiringan) dari 12 data menghasilkan jumlah kuadrat residual 6,0 × 10⁹ kWh², jumlah kuadrat total 4,8 × 10¹⁰ kWh², dan rata-rata energi 400.000 kWh. Nilai CV(RMSE) model adalah …",
+   "o": [
+    "5,6%",
+    "17,3%",
+    "12,5%",
+    "6,1%"
+   ],
+   "a": 3,
+   "x": "RMSE = √(SSres / (n − p)) = √(6,0 × 10⁹ / (12 − 2)) = √(6,0 × 10⁸) = 24.495 kWh. CV(RMSE) = 24.495 / 400.000 = 6,1%. Nilai 5,6% memakai pembagi n = 12 sehingga RMSE menjadi 22.361 kWh; ini meremehkan galat karena mengabaikan derajat bebas yang terpakai untuk mengestimasi dua parameter. Nilai 17,3% memakai jumlah kuadrat total, yaitu simpangan data terhadap rata-rata, bukan galat model; itu ukuran variasi data, bukan ketepatan model. Nilai 12,5% adalah SSres/SStot = 1 − R², besaran tak bersatuan yang bukan CV(RMSE). Nilai 6,1% berada di bawah acuan 20% untuk data bulanan, sehingga model memadai dari sisi galat relatif, dengan R² = 0,875. Elemen yang diuji: menguji validitas model dengan CV(RMSE); asesor mencari pemahaman bahwa CV(RMSE) adalah galat model relatif terhadap rata-rata dan dihitung dengan derajat bebas n − p.",
+   "t": "hitung"
+  },
+  {
+   "q": "Koefisien produksi pada model baseline adalah 85 kWh/ton dengan galat baku 12 kWh/ton, dari 12 data bulanan (derajat bebas 10, nilai t kritis dua sisi 95% = 2,228). Nilai t-statistik dan selang kepercayaan 95% koefisien tersebut adalah …",
+   "o": [
+    "t ≈ 7,1; selang 95% ≈ 58,3–111,7 kWh/ton",
+    "t ≈ 7,1; selang 95% ≈ 73–97 kWh/ton",
+    "t ≈ 0,14; selang 95% ≈ 58,3–111,7 kWh/ton",
+    "t ≈ 7,1; selang 95% ≈ 61,5–108,5 kWh/ton"
+   ],
+   "a": 0,
+   "x": "t-statistik = koefisien / galat baku = 85 / 12 = 7,08, jauh di atas 2 sehingga koefisien berbeda nyata dari nol. Selang kepercayaan 95% = 85 ± 2,228 × 12 = 85 ± 26,7, yaitu 58,3 sampai 111,7 kWh/ton. Selang 73–97 hanya memakai ±1 galat baku, setara tingkat kepercayaan sekitar 68%, bukan 95%. Nilai t 0,14 adalah galat baku dibagi koefisien, rumus terbalik. Selang 61,5–108,5 memakai z = 1,96 dari distribusi normal; untuk sampel kecil dengan derajat bebas 10 harus dipakai distribusi t dengan nilai 2,228, sehingga selang lebih lebar. Selang yang cukup lebar ini mengingatkan bahwa koefisien model memiliki ketidakpastian yang ikut terbawa ke baseline tersesuaikan, terutama bila variabel pada periode pelaporan jauh dari rata-rata baseline. Elemen yang diuji: menguji validitas koefisien dan mendokumentasikan ketidakpastian; asesor mencari pemakaian distribusi t yang benar.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model baseline pabrik E = 187.500 + 85·P kWh/bulan dibangun dari data dengan rata-rata energi 400.000 kWh/bulan. Pada bulan pelaporan, produksi 3.100 ton dan konsumsi terukur 418.000 kWh. Penghematan bulan tersebut adalah …",
+   "o": [
+    "−33.000 kWh, yaitu konsumsi aktual dikurangi baseline tersesuaikan",
+    "51.000 kWh, yaitu baseline tersesuaikan dikurangi rata-rata baseline",
+    "33.000 kWh, sekitar 7,3% dari baseline tersesuaikan",
+    "−18.000 kWh, yaitu rata-rata baseline dikurangi konsumsi aktual"
+   ],
+   "a": 2,
+   "x": "Baseline tersesuaikan = 187.500 + 85 × 3.100 = 187.500 + 263.500 = 451.000 kWh. Penghematan = baseline tersesuaikan − energi periode pelaporan = 451.000 − 418.000 = 33.000 kWh, atau 33.000 / 451.000 = 7,3%. Menyatakan −33.000 kWh membalik urutan pengurangan; menurut IPMVP penghematan positif berarti konsumsi lebih rendah dari baseline tersesuaikan. Angka 51.000 kWh membandingkan baseline tersesuaikan dengan rata-rata baseline, yang hanya menunjukkan efek kenaikan produksi, bukan penghematan. Angka −18.000 kWh membandingkan konsumsi aktual dengan rata-rata baseline tanpa penyesuaian, sehingga kenaikan produksi terbaca sebagai pemborosan. Contoh ini memperlihatkan fungsi utama model baseline: membawa baseline ke kondisi periode pelaporan. Peserta juga sebaiknya memeriksa bahwa 3.100 ton berada dalam rentang data baseline agar model tidak diekstrapolasi. Elemen yang diuji: membangun model baseline dan memakainya; asesor menilai ketepatan tanda dan penyajian persen.",
+   "t": "hitung"
+  },
+  {
+   "q": "Tersedia 18 bulan data sebelum EPIA. Bulan ke-7 dan ke-8 adalah periode overhaul besar dengan produksi hanya 15% normal, dan bulan ke-16 sampai ke-18 terjadi uji coba sebagian peralatan EPIA. Keputusan periode baseline yang paling tepat adalah …",
+   "o": [
+    "Memakai seluruh 18 bulan agar data sebanyak mungkin",
+    "Memakai 12 bulan yang mencakup siklus operasi penuh sebelum uji coba EPIA (bulan ke-4 sampai ke-15), dengan bulan overhaul dikeluarkan atau ditangani secara terdokumentasi bila overhaul tidak akan berulang pada periode pelaporan",
+    "Memakai bulan ke-16 sampai ke-18 karena paling dekat dengan periode pelaporan",
+    "Memakai 6 bulan dengan konsumsi tertinggi agar penghematan tampak jelas"
+   ],
+   "a": 1,
+   "x": "Periode baseline harus mewakili operasi normal sebelum EPIA, mencakup satu siklus operasi penuh (umumnya 12 bulan), dan tidak boleh mengandung pengaruh EPIA. Bulan ke-16 sampai ke-18 sudah tercemar uji coba EPIA sehingga harus dikeluarkan. Bulan ke-4 sampai ke-15 memberi 12 bulan berurutan sebelum uji coba; bulan overhaul di dalamnya diberi perlakuan yang dinyatakan: dikeluarkan dari regresi bila overhaul tidak terjadi pada periode pelaporan, atau dipertahankan dengan variabel penanda bila overhaul tahunan juga akan terjadi. Memakai 18 bulan seluruhnya mencampur data tercemar EPIA dan data abnormal. Memakai tiga bulan uji coba jelas salah karena sebagian penghematan sudah terjadi. Memilih 6 bulan tertinggi bias dan melanggar prinsip konservatif IPMVP. Elemen yang diuji: menentukan periode baseline yang representatif; asesor mencari alasan tertulis untuk setiap data yang dikeluarkan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Model baseline dua variabel E = 95.000 + 62·P + 410·CDD kWh/bulan (P dalam ton, CDD dalam °C·hari). Pada bulan pelaporan produksi 2.800 ton dan CDD 280. Energi baseline tersesuaikan bulan tersebut adalah …",
+   "o": [
+    "288.400 kWh",
+    "268.600 kWh",
+    "1.260.360 kWh",
+    "383.400 kWh"
+   ],
+   "a": 3,
+   "x": "Substitusikan nilai bulan pelaporan: E = 95.000 + 62 × 2.800 + 410 × 280 = 95.000 + 173.600 + 114.800 = 383.400 kWh. Angka 288.400 kWh lupa menambahkan intersep 95.000 kWh, padahal beban dasar berjalan setiap bulan. Angka 268.600 kWh hanya memasukkan intersep dan produksi, melupakan komponen cuaca; akibatnya baseline terlalu rendah pada bulan panas dan penghematan diremehkan. Angka 1.260.360 kWh muncul karena koefisien tertukar (62 dikalikan CDD dan 410 dikalikan produksi), kesalahan yang mudah terjadi bila urutan kolom variabel pada keluaran LINEST tidak diperhatikan; LINEST menampilkan koefisien dalam urutan terbalik dari kolom masukan. Pemeriksaan kewajaran sederhana, yaitu membandingkan hasil dengan rentang konsumsi baseline, akan langsung menangkap angka yang tidak masuk akal. Elemen yang diuji: membangun dan memakai model regresi berganda; asesor menilai ketelitian substitusi dan kebiasaan memeriksa kewajaran hasil.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model change-point tiga parameter untuk gedung: E harian = 4.200 + 310·max(0, T − 23,5) kWh, dengan T suhu rata-rata harian (°C). Pada bulan 30 hari, 18 hari bersuhu rata-rata 27,0 °C dan 12 hari bersuhu rata-rata 22,0 °C. Energi baseline tersesuaikan bulan itu adalah …",
+   "o": [
+    "139.950 kWh",
+    "126.000 kWh",
+    "145.530 kWh",
+    "153.900 kWh"
+   ],
+   "a": 2,
+   "x": "Hari panas: 4.200 + 310 × (27,0 − 23,5) = 4.200 + 1.085 = 5.285 kWh/hari × 18 = 95.130 kWh. Hari sejuk: suhu 22,0 °C di bawah titik ubah 23,5 °C, sehingga hanya beban dasar 4.200 kWh/hari × 12 = 50.400 kWh. Total = 145.530 kWh. Angka 139.950 kWh muncul bila suhu rata-rata bulanan (25,0 °C) dimasukkan ke model, atau bila hari sejuk diberi nilai negatif; keduanya menghilangkan sifat tak-linear model change-point sehingga hari sejuk mengurangi hari panas. Angka 126.000 kWh hanya beban dasar 30 hari tanpa komponen pendinginan. Angka 153.900 kWh memakai titik ubah 22 °C, bukan 23,5 °C. Model change-point dipakai ketika energi datar di bawah suhu tertentu dan naik linier di atasnya; titik ubah ditentukan dari data, dan model harus dievaluasi pada resolusi harian. Elemen yang diuji: membangun model baseline yang sesuai pola data; asesor mencari pemahaman bahwa model tak-linear tidak boleh diberi masukan rata-rata.",
+   "t": "hitung"
+  },
+  {
+   "q": "ISO 50001:2018 menetapkan kondisi kapan baseline energi (EnB) harus direvisi. Kondisi yang sesuai dengan persyaratan tersebut adalah …",
+   "o": [
+    "Bila EnPI tidak lagi mencerminkan kinerja energi organisasi, bila terjadi perubahan besar pada faktor statis, atau sesuai metode yang telah ditetapkan sebelumnya",
+    "Setiap kali konsumsi energi bulanan lebih tinggi dari target",
+    "Setiap tahun secara otomatis agar baseline selalu memakai data terbaru",
+    "Bila manajemen puncak menginginkan penghematan yang lebih besar"
+   ],
+   "a": 0,
+   "x": "ISO 50001:2018 menyatakan EnB direvisi bila EnPI tidak lagi mencerminkan kinerja energi organisasi, bila terjadi perubahan besar pada faktor statis, atau sesuai metode yang telah ditetapkan sebelumnya, dan informasi tentang EnB, data variabel relevan, serta modifikasinya dipelihara sebagai informasi terdokumentasi. Merevisi baseline setiap kali konsumsi melebihi target adalah manipulasi: baseline justru menjadi pembanding untuk membuktikan apakah target tercapai. Revisi tahunan otomatis memakai data terbaru membuat penghematan yang sudah tercapai masuk ke baseline, sehingga peningkatan kinerja tidak pernah terlihat. Revisi atas keinginan manajemen untuk penghematan lebih besar melanggar integritas pengukuran dan prinsip transparansi. Dalam kerangka IPMVP, perubahan faktor statis biasanya ditangani melalui penyesuaian non-rutin, sejalan dengan semangat klausul ini. Elemen yang diuji: menentukan dan mendokumentasikan baseline sesuai standar; asesor menanyakan kapan baseline boleh diubah dan siapa yang menyetujuinya.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Model baseline E = 187.500 + 85·P dibangun dari data dengan produksi bulanan 1.800–2.900 ton. Pada periode pelaporan, pesanan ekspor membuat produksi mencapai 3.600 ton per bulan. Penilaian dan tindakan yang paling tepat adalah …",
+   "o": [
+    "Model tetap dipakai apa adanya karena hubungan linier berlaku untuk semua tingkat produksi",
+    "Bulan dengan produksi 3.600 ton dibuang dari periode pelaporan tanpa catatan",
+    "Model dibangun ulang dengan data periode pelaporan agar mencakup 3.600 ton",
+    "Produksi 3.600 ton sekitar 24% di atas batas atas data baseline sehingga model diekstrapolasi; perlu dicek dengan data harian atau pengukuran pada beban tinggi, hasil diberi catatan ketidakpastian, dan rentang validitas model dinyatakan"
+   ],
+   "a": 3,
+   "x": "Batas atas rentang baseline 2.900 ton; 3.600 ton berarti (3.600 − 2.900)/2.900 = 24% di luar rentang. Model regresi hanya teruji di dalam rentang datanya; di luar rentang, hubungan dapat berubah, misalnya karena mesin cadangan berefisiensi rendah dinyalakan, lembur, atau kapasitas pendingin jenuh. Tindakan yang tepat adalah menyatakan bahwa model diekstrapolasi, mengujinya dengan data harian atau mingguan bila ada hari berproduksi tinggi pada baseline, atau dengan pengukuran sistem pada beban tinggi, lalu mencatat ketidakpastiannya dan menyepakati perlakuannya dengan para pihak. Menganggap hubungan linier berlaku di semua tingkat adalah asumsi yang tidak teruji. Membuang bulan tanpa catatan melanggar prinsip transparansi dan dapat bias. Membangun ulang model dengan data pelaporan memasukkan efek EPIA ke baseline. Elemen yang diuji: membangun model dan mendokumentasikan asumsi serta ketidakpastiannya; asesor mencari kesadaran tentang rentang validitas model.",
+   "t": "kasus"
+  },
+  {
+   "q": "Urutan langkah membangun model baseline regresi yang benar adalah …",
+   "o": [
+    "Jalankan regresi dengan semua kandidat variabel → pilih model dengan R² tertinggi → baru kumpulkan data pendukung → dokumentasikan",
+    "Susun tabel data energi dan variabel per periode → bersihkan anomali dengan catatan → plot sebar → jalankan regresi → uji R², CV(RMSE), t-stat → periksa residual → dokumentasikan model, rentang, dan ketidakpastian",
+    "Hitung rata-rata konsumsi 12 bulan → tetapkan sebagai baseline → jalankan regresi hanya bila klien meminta",
+    "Plot konsumsi terhadap waktu → tarik garis tren → pakai tren sebagai baseline tersesuaikan"
+   ],
+   "a": 1,
+   "x": "Urutan yang benar dimulai dari data: tabel energi dan variabel relevan pada periode yang sama, pembersihan anomali yang setiap perlakuannya dicatat, plot sebar untuk melihat bentuk hubungan (linier, change-point), regresi, uji statistik (R², CV(RMSE), t-statistik tiap koefisien), pemeriksaan residual (acak, tanpa pola musiman atau autokorelasi), lalu dokumentasi model, rentang validitas, dan ketidakpastian. Memilih model dengan R² tertinggi dari semua kandidat sebelum data diperiksa mengundang overfitting dan korelasi kebetulan. Memakai rata-rata 12 bulan sebagai baseline hanya sah bila tidak ada variabel relevan yang signifikan; menjalankan regresi hanya atas permintaan klien mengabaikan kewajiban normalisasi. Garis tren terhadap waktu bukan model fisik; waktu bukan penyebab konsumsi, dan tren akan memasukkan perubahan apa pun, termasuk efek EPIA, ke baseline. Elemen yang diuji: membangun model baseline dan menguji validitasnya; asesor biasanya meminta peserta memperagakan urutan ini pada spreadsheet.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Model baseline bulanan memiliki RMSE 18.000 kWh. Periode pelaporan 12 bulan dan penghematan tahunan yang dilaporkan 450.000 kWh. Dengan pendekatan sederhana yang mengabaikan leverage dan autokorelasi, serta t = 1,812 untuk kepercayaan 90% (derajat bebas 10), ketidakpastian penghematan tahunan adalah …",
+   "o": [
+    "±112.900 kWh (≈25% dari penghematan)",
+    "±32.600 kWh (≈7% dari penghematan)",
+    "±391.000 kWh (≈87% dari penghematan)",
+    "±62.400 kWh (≈14% dari penghematan)"
+   ],
+   "a": 0,
+   "x": "Galat baku prediksi baseline untuk satu bulan didekati dengan RMSE. Untuk penjumlahan 12 bulan yang galatnya dianggap independen, galat baku total = RMSE × √12 = 18.000 × 3,464 = 62.354 kWh. Pada kepercayaan 90%: 1,812 × 62.354 ≈ ±112.900 kWh, atau 112.900 / 450.000 ≈ 25% dari penghematan. Angka ±32.600 kWh hanya ketidakpastian satu bulan (1,812 × 18.000), lupa diakumulasi untuk 12 bulan. Angka ±391.000 kWh mengalikan dengan 12, bukan √12; penjumlahan galat acak independen tumbuh dengan akar jumlah periode, bukan linier. Angka ±62.400 kWh adalah galat baku tanpa faktor t, setara kepercayaan sekitar 68%, bukan 90%. Pendekatan lengkap ASHRAE Guideline 14 menambahkan koreksi jumlah data dan autokorelasi sehingga hasilnya sedikit lebih besar; asumsi penyederhanaan harus ditulis. Elemen yang diuji: mendokumentasikan ketidakpastian model; asesor mencari pemahaman akumulasi akar kuadrat dan pemakaian faktor t.",
+   "t": "hitung"
+  },
+  {
+   "q": "Residual model baseline bulan Agustus +61.000 kWh, sedangkan RMSE model 24.500 kWh; residual bulan lain berada di bawah 1,5 kali RMSE. Penelusuran menemukan bahwa angka Agustus berasal dari tagihan PLN berbasis estimasi karena meter tidak terbaca, dan September dikoreksi turun. Tindakan yang paling tepat adalah …",
+   "o": [
+    "Membuang data Agustus dari baseline tanpa catatan karena residualnya lebih dari 2 kali RMSE",
+    "Mempertahankan data apa adanya karena data tagihan resmi tidak boleh diubah",
+    "Menggabungkan Agustus dan September sesuai pembacaan meter aktual (atau memakai data meter interval bila ada), mencatat koreksi dan alasannya, lalu menjalankan ulang regresi",
+    "Menambahkan variabel penanda bulan Agustus agar residualnya menjadi nol"
+   ],
+   "a": 2,
+   "x": "Residual terstandar Agustus = 61.000 / 24.500 ≈ 2,5, cukup besar untuk diselidiki. Penyelidikan menemukan penyebab yang dapat dibuktikan: tagihan berbasis estimasi yang dikoreksi pada bulan berikutnya. Perlakuan yang benar memperbaiki data dengan sumber yang lebih baik, misalnya menggabungkan dua bulan sesuai pembacaan meter aktual atau memakai data meter interval, mendokumentasikan koreksi, dan menjalankan ulang regresi. Membuang data hanya karena residual lebih dari 2 kali RMSE tanpa penyebab yang terbukti adalah pemilihan data yang bias, dan tanpa catatan melanggar transparansi. Mempertahankan data estimasi apa adanya membiarkan kesalahan yang sudah diketahui merusak model. Menambahkan variabel penanda untuk satu bulan hanya menyembunyikan masalah dan menghabiskan satu derajat bebas tanpa makna fisik. Elemen yang diuji: membangun model yang valid dan mendokumentasikan data serta asumsi; asesor menilai apakah peserta menelusuri penyebab sebelum memutuskan perlakuan outlier.",
+   "t": "kasus"
+  },
+  {
+   "q": "Model baseline gedung perkantoran hanya memakai jumlah hari kerja dan menghasilkan R² = 0,79. Plot residual terhadap waktu menunjukkan pola gelombang: residual positif berurutan April–Oktober dan negatif berurutan November–Maret, dengan statistik Durbin-Watson 0,9. Interpretasi yang paling tepat adalah …",
+   "o": [
+    "Model sudah memadai karena R² di atas 0,75",
+    "Residual berpola menunjukkan data meter rusak sehingga baseline harus diulang dari awal",
+    "Pola itu wajar pada data bulanan dan tidak perlu ditindaklanjuti",
+    "Residual berautokorelasi dan berpola musiman, menandakan variabel penting yang hilang (kemungkinan cuaca atau CDD); variabel itu perlu diuji ditambahkan lalu residual diperiksa ulang"
+   ],
+   "a": 3,
+   "x": "Residual model yang baik bersifat acak tanpa pola terhadap waktu maupun terhadap nilai prediksi. Rangkaian residual positif berbulan-bulan lalu negatif berbulan-bulan, dengan Durbin-Watson jauh di bawah 2, menandakan autokorelasi positif. Pada gedung, pola musiman seperti ini hampir selalu berarti pengaruh cuaca belum masuk model. Langkah yang tepat adalah menguji CDD (dengan suhu dasar yang dipilih dari data) sebagai variabel tambahan, lalu memeriksa ulang residual dan statistiknya. Menganggap model memadai karena R² di atas 0,75 keliru, karena R² tidak mendeteksi pola residual; model dengan variabel hilang akan memberi baseline tersesuaikan yang salah bila cuaca pelaporan berbeda. Menyalahkan meter tanpa bukti tidak berdasar, karena pola musiman konsisten dengan fisika gedung. Menganggap pola itu wajar mengabaikan tanda kesalahan spesifikasi model. Elemen yang diuji: menguji validitas model melalui residual; asesor mencari peserta yang membaca residual, bukan hanya R².",
+   "t": "kasus"
+  },
+  {
+   "q": "Selama baseline, pabrik beroperasi dengan pola dua atau tiga shift yang berganti sesuai pesanan, sehingga model memakai variabel penanda D (D = 1 untuk bulan tiga shift): E = 120.000 + 80·P + 35.000·D kWh/bulan. Pada bulan pelaporan produksi 2.600 ton dengan tiga shift. Energi baseline tersesuaikan adalah …",
+   "o": [
+    "328.000 kWh",
+    "363.000 kWh",
+    "398.000 kWh",
+    "243.000 kWh"
+   ],
+   "a": 1,
+   "x": "Untuk bulan tiga shift D = 1: E = 120.000 + 80 × 2.600 + 35.000 × 1 = 120.000 + 208.000 + 35.000 = 363.000 kWh. Angka 328.000 kWh mengabaikan penanda shift (D = 0), seolah bulan itu dua shift, sehingga baseline terlalu rendah dan penghematan diremehkan. Angka 398.000 kWh menghitung koefisien penanda dua kali, misalnya karena mengira D bernilai jumlah shift tambahan atau tertukar dengan pengodean lain; penanda biner hanya bernilai 0 atau 1. Angka 243.000 kWh melupakan intersep. Variabel penanda sah dipakai di sini karena pola shift memang bervariasi selama baseline sehingga koefisiennya dapat diestimasi; bila pola shift konstan selama baseline, jumlah shift adalah faktor statis dan perubahan ditangani dengan penyesuaian non-rutin. Koefisien 35.000 kWh juga harus diuji signifikansinya (|t| ≥ 2) dan bermakna fisik sebagai beban dasar tambahan. Elemen yang diuji: membangun model baseline dengan variabel kategoris; asesor menilai pemahaman kapan penanda boleh dipakai.",
+   "t": "hitung"
+  },
+  {
+   "q": "IPMVP memberi pedoman pemilihan periode baseline. Pernyataan yang sesuai dengan pedoman tersebut adalah …",
+   "o": [
+    "Periode baseline sebaiknya dipilih dari bulan-bulan dengan konsumsi tertinggi agar potensi penghematan terlihat",
+    "Periode baseline cukup satu bulan bila data per 15 menit tersedia",
+    "Periode baseline mewakili seluruh mode operasi fasilitas, mencakup satu siklus operasi penuh, hanya memuat periode yang faktanya diketahui, dan lazimnya tepat sebelum keputusan atau pemasangan EPIA",
+    "Periode baseline boleh dipilih setelah periode pelaporan selesai agar sebanding"
+   ],
+   "a": 2,
+   "x": "IPMVP menganjurkan periode baseline yang mewakili semua mode operasi fasilitas, mencakup satu siklus operasi penuh dari konsumsi maksimum sampai minimum, hanya memuat periode yang semua fakta tetap dan variabelnya diketahui, dan lazimnya bertepatan dengan periode tepat sebelum komitmen atau pemasangan EPIA. Memilih bulan tertinggi bias ke atas dan bertentangan dengan prinsip konservatif. Satu bulan data 15 menit memang berisi banyak titik, tetapi tidak mencakup variasi musiman atau mode operasi lain, sehingga model tidak mewakili kondisi pelaporan; banyaknya titik tidak menggantikan cakupan siklus. Memilih baseline setelah periode pelaporan membuka peluang memilih periode yang menguntungkan dan melanggar prinsip bahwa metode ditetapkan di muka; selain itu data kondisi sebelum EPIA harus sudah diamankan. Elemen yang diuji: menentukan periode baseline yang representatif sesuai IPMVP; asesor mencari peserta yang dapat menyebut keempat kriteria dan menerapkannya pada kasus.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Dua model baseline dibangun dari 12 data bulanan. Model pertama: produksi saja, R² = 0,78, CV(RMSE) 8,5%, t produksi 5,9. Model kedua: produksi, CDD, jumlah pekerja, dan curah hujan, R² = 0,95, CV(RMSE) 5,1%, tetapi t pekerja 0,7 dan t curah hujan 0,4. Model yang sebaiknya dipilih adalah …",
+   "o": [
+    "Model pertama, atau produksi ditambah CDD bila CDD signifikan dan bermakna, karena model kedua overfit dengan dua variabel tidak signifikan dan derajat bebas hanya 7",
+    "Model kedua karena R² dan CV(RMSE) lebih baik",
+    "Model kedua tanpa intersep agar derajat bebas bertambah",
+    "Rata-rata prediksi kedua model agar ketidakpastian berkurang"
+   ],
+   "a": 0,
+   "x": "Model kedua memakai empat variabel dari 12 data, menyisakan derajat bebas 12 − 5 = 7. Dua variabelnya tidak signifikan (t 0,7 dan 0,4), sehingga kenaikan R² berasal dari mencocokkan derau data baseline, bukan dari hubungan fisik; pada periode pelaporan, model seperti ini cenderung memprediksi buruk. Prinsip parsimoni meminta model sesederhana mungkin dengan variabel yang signifikan dan bermakna. Model pertama memenuhi acuan (R² ≥ 0,75, CV(RMSE) ≤ 20%, t ≥ 2); bila CDD terbukti signifikan dan bermakna, model produksi ditambah CDD dapat lebih baik. Memilih model kedua karena R² lebih tinggi adalah jebakan klasik overfitting; CV(RMSE) di dalam sampel juga ikut membaik semu. Menghapus intersep demi derajat bebas memaksa garis melalui nol dan membiaskan koefisien. Merata-ratakan dua model tidak dikenal dalam M&V dan tidak menghilangkan masalah variabel tak bermakna. Elemen yang diuji: membangun model dan menguji validitasnya; asesor menilai pemahaman overfitting dan t-statistik.",
+   "t": "kasus"
+  },
+  {
+   "q": "Prosedur penanganan data yang diduga pencilan (outlier) pada data baseline yang sesuai praktik M&V adalah …",
+   "o": [
+    "Hapus semua titik dengan residual lebih dari 2 kali RMSE lalu jalankan ulang regresi sampai tidak ada lagi titik seperti itu",
+    "Ganti pencilan dengan rata-rata bulan sebelum dan sesudahnya tanpa perlu dicatat",
+    "Biarkan semua data apa adanya karena mengubah data baseline selalu dilarang",
+    "Tandai titik dengan residual terstandar besar → telusuri penyebab fisik atau administratif → bila penyebab terbukti dan tidak akan berulang, koreksi atau keluarkan dengan catatan → bila tidak terbukti, pertahankan → jalankan ulang regresi dan laporkan kedua hasil bila berpengaruh besar"
+   ],
+   "a": 3,
+   "x": "Pencilan tidak boleh dihapus semata-mata karena statistik. Prosedur yang benar: tandai titik dengan residual terstandar besar (misalnya di atas 2 atau 2,5), telusuri penyebabnya (shutdown, tagihan estimasi, kesalahan input, kejadian luar biasa), lalu putuskan berdasarkan bukti: koreksi bila ada data yang lebih benar, keluarkan bila kejadiannya abnormal dan tidak akan berulang pada periode pelaporan, atau pertahankan bila tidak ada penyebab yang terbukti. Semua keputusan dicatat, dan bila pengaruhnya besar, hasil dengan dan tanpa titik tersebut dilaporkan. Menghapus berulang sampai tidak ada titik besar akan terus menyempitkan data dan membuat model tampak lebih baik dari kenyataan. Mengganti dengan rata-rata tanpa catatan adalah fabrikasi data. Melarang perubahan sama sekali juga keliru karena kesalahan data yang terbukti justru wajib diperbaiki secara transparan. Elemen yang diuji: mendokumentasikan data, asumsi, dan perlakuan; asesor menilai integritas dan keterlacakan keputusan.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Ketidakpastian penghematan tahunan dari model baseline adalah ±40.000 kWh dan dari pengukuran energi periode pelaporan ±15.000 kWh, keduanya pada tingkat kepercayaan yang sama dan saling independen. Ketidakpastian gabungan penghematan adalah …",
+   "o": [
+    "±55.000 kWh",
+    "±42.700 kWh",
+    "±25.000 kWh",
+    "±27.500 kWh"
+   ],
+   "a": 1,
+   "x": "Komponen ketidakpastian independen pada tingkat kepercayaan yang sama digabung dengan akar jumlah kuadrat: √(40.000² + 15.000²) = √(1,6 × 10⁹ + 2,25 × 10⁸) = √(1,825 × 10⁹) ≈ 42.720 kWh, dibulatkan ±42.700 kWh. Penjumlahan langsung ±55.000 kWh hanya berlaku bila kedua galat berkorelasi sempurna searah, sehingga terlalu konservatif untuk komponen independen. Angka ±25.000 kWh (selisih) tidak memiliki dasar statistik; ketidakpastian tidak pernah saling mengurangi pada penggabungan komponen independen. Angka ±27.500 kWh adalah rata-rata dua komponen, juga tidak sah. Perhitungan ini juga menunjukkan bahwa komponen terbesar, yaitu model, mendominasi; memperbaiki meter dari ±15.000 ke ±5.000 kWh hanya menurunkan gabungan menjadi sekitar ±40.300 kWh, sehingga upaya lebih efektif diarahkan pada perbaikan model. Elemen yang diuji: mendokumentasikan ketidakpastian; asesor mencari kemampuan menggabungkan komponen dan menunjukkan komponen mana yang paling perlu diperbaiki.",
+   "t": "hitung"
+  },
+  {
+   "q": "Klien ESCO meminta agar baseline memakai tahun dengan konsumsi tertinggi dalam lima tahun terakhir, yaitu tahun ketika satu lini produksi tambahan beroperasi; lini tersebut sudah dibongkar dua tahun lalu. Respons konsultan M&V yang paling tepat adalah …",
+   "o": [
+    "Menyetujui karena klien berhak menentukan baseline sesuai kontrak",
+    "Menyetujui dengan syarat penghematan dikurangi 10% sebagai faktor keamanan",
+    "Menolak karena tahun tersebut tidak mewakili kondisi fasilitas saat ini (faktor statis berbeda), dan mengusulkan 12 bulan representatif terakhir sebelum EPIA sesuai prinsip konservatif",
+    "Memakai rata-rata lima tahun agar tahun tertinggi dan terendah saling mengimbangi"
+   ],
+   "a": 2,
+   "x": "Baseline harus mewakili kondisi fasilitas yang akan dibandingkan pada periode pelaporan. Tahun dengan lini tambahan memiliki faktor statis berbeda (jumlah peralatan dan kapasitas) yang sudah tidak ada; memakainya akan menghasilkan penghematan fiktif dari pembongkaran lini, bukan dari EPIA. Konsultan M&V harus menolak dan mengusulkan 12 bulan representatif terakhir sebelum EPIA, sejalan dengan prinsip IPMVP: konservatif, relevan, dan transparan. Kebebasan berkontrak tidak menghapus kewajiban metodologis; rencana M&V yang memakai baseline tidak representatif akan gagal bila diaudit pihak ketiga. Faktor keamanan 10% tidak memperbaiki baseline yang salah konsep; penghematan fiktif dari pembongkaran lini bisa jauh lebih besar dari 10%. Rata-rata lima tahun tetap mencampur periode dengan konfigurasi berbeda dan tidak mewakili operasi saat ini. Elemen yang diuji: menentukan periode baseline yang representatif; asesor menilai integritas profesional peserta saat menghadapi tekanan klien.",
+   "t": "kasus"
+  },
+  {
+   "q": "ASHRAE Guideline 14 menetapkan kriteria tingkat ketidakpastian penghematan agar hasil M&V dianggap memadai. Kriteria tersebut adalah …",
+   "o": [
+    "Ketidakpastian penghematan kurang dari 5% pada tingkat kepercayaan 95%",
+    "Ketidakpastian penghematan kurang dari 10% pada tingkat kepercayaan 90% untuk semua proyek",
+    "Ketidakpastian tidak perlu dihitung bila R² model di atas 0,75",
+    "Ketidakpastian penghematan kurang dari 50% dari penghematan tahunan yang dilaporkan pada tingkat kepercayaan 68%"
+   ],
+   "a": 3,
+   "x": "ASHRAE Guideline 14 mensyaratkan bahwa tingkat ketidakpastian penghematan harus kurang dari 50% dari penghematan tahunan yang dilaporkan pada tingkat kepercayaan 68%. Dengan kata lain, penghematan harus setidaknya dua kali galat bakunya, sehingga secara statistik dapat dibedakan dari nol. Kriteria 5% pada kepercayaan 95% jauh lebih ketat dan bukan persyaratan pedoman tersebut. Kriteria 10% pada 90% sering dipakai sebagai target presisi sampling (90/10) di IPMVP, bukan kriteria ketidakpastian penghematan ASHRAE Guideline 14, dan tidak berlaku untuk semua proyek. Anggapan bahwa ketidakpastian tidak perlu dihitung bila R² tinggi keliru karena R² tidak menyatakan besar galat relatif terhadap penghematan; model dengan R² 0,9 tetap dapat menghasilkan penghematan yang tenggelam dalam galat bila penghematannya kecil. Kriteria ini menjelaskan mengapa model dengan CV(RMSE) besar tidak cocok untuk penghematan kecil. Elemen yang diuji: mendokumentasikan ketidakpastian menurut acuan; asesor ingin peserta mengaitkan kriteria ini dengan pemilihan model dan opsi.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Gedung pusat perbelanjaan memiliki 12 bulan data baseline, tetapi pada bulan ke-6 sebuah penyewa jangkar (anchor tenant) seluas 6.000 m² yang tidak terpasang sub-meter mulai beroperasi, sehingga beban dasar naik permanen. EPIA dipasang setelah bulan ke-12. Penanganan baseline yang paling tepat adalah …",
+   "o": [
+    "Membangun baseline dengan kondisi yang konsisten dengan periode pelaporan: memakai variabel penanda atau menyesuaikan bulan ke-1 sampai ke-5 untuk beban penyewa baru, atau memperpanjang pengumpulan data pasca-penyewa bila memungkinkan, dan mendokumentasikan metodenya",
+    "Mengabaikan perubahan karena rata-rata 12 bulan akan mengimbangi",
+    "Memakai bulan ke-1 sampai ke-5 saja karena itu kondisi asli gedung",
+    "Menghitung penghematan tanpa baseline dengan membandingkan tagihan sebelum dan sesudah"
+   ],
+   "a": 0,
+   "x": "Sejak bulan ke-6 terjadi perubahan faktor statis (luas dan beban yang dilayani). Periode pelaporan akan berkondisi dengan penyewa jangkar, sehingga baseline harus disamakan dengan kondisi itu. Pilihan yang sah: menyesuaikan data bulan ke-1 sampai ke-5 dengan estimasi beban penyewa (diukur sementara atau dihitung rekayasa), memakai variabel penanda yang menangkap lompatan beban dasar, atau bila jadwal memungkinkan menambah data pasca-penyewa agar periode baseline lebih banyak berada pada kondisi baru. Apa pun pilihannya, metode dan asumsi didokumentasikan. Mengabaikan perubahan membuat baseline terlalu rendah (sebagian bulan tanpa penyewa), sehingga penghematan diremehkan. Memakai bulan ke-1 sampai ke-5 saja menghasilkan baseline untuk kondisi yang tidak akan dijumpai lagi dan hanya lima data. Membandingkan tagihan tanpa baseline mengabaikan semua variabel dan faktor statis. Elemen yang diuji: menentukan periode baseline representatif dan mendokumentasikan asumsi; asesor menilai cara menangani perubahan faktor statis dalam periode baseline.",
+   "t": "kasus"
+  },
+  {
+   "q": "Prosedur memilih suhu dasar CDD untuk model baseline gedung yang benar adalah …",
+   "o": [
+    "Memakai 18 °C karena itu nilai baku internasional untuk semua iklim",
+    "Menghitung CDD dengan beberapa suhu dasar (misalnya 18–27 °C) dari data harian, meregresikan energi terhadap masing-masing, memilih suhu dasar dengan R² tertinggi dan CV(RMSE) terendah yang bermakna fisik, lalu mencatat hasil semua percobaan",
+    "Memakai suhu set point ruang (misalnya 24 °C) tanpa pengujian karena AC bekerja di atas set point",
+    "Memilih suhu dasar yang memberikan penghematan terbesar pada periode pelaporan"
+   ],
+   "a": 1,
+   "x": "Suhu dasar adalah suhu luar ketika gedung mulai membutuhkan pendinginan, yang bergantung pada beban internal, selubung, dan jadwal; nilainya tidak sama dengan set point ruang dan tidak sama antar-gedung. Karena itu suhu dasar dipilih secara empiris: hitung CDD dari suhu rata-rata harian untuk serangkaian suhu dasar, regresikan energi terhadap masing-masing, pilih yang memberi kecocokan terbaik (R² tertinggi, CV(RMSE) terendah) dan masuk akal secara fisik, lalu dokumentasikan semua percobaan agar dapat direproduksi. Nilai 18 °C adalah kebiasaan di iklim subtropis dan sering tidak cocok untuk gedung tropis. Set point ruang bukan titik keseimbangan karena panas internal membuat pendinginan diperlukan bahkan saat suhu luar di bawah set point. Memilih suhu dasar berdasarkan penghematan terbesar adalah manipulasi; suhu dasar ditetapkan dari data baseline sebelum periode pelaporan. Elemen yang diuji: membangun model baseline; asesor biasanya meminta peserta menunjukkan tabel percobaan suhu dasar.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Selisih bulanan antara konsumsi aktual dan prediksi model baseline (aktual − prediksi) empat bulan pertama setelah EPIA adalah −5.000; +2.000; −8.000; dan −6.000 kWh. Interpretasi CUSUM pada akhir bulan keempat adalah …",
+   "o": [
+    "Pemborosan kumulatif 17.000 kWh karena CUSUM bernilai negatif",
+    "Penghematan kumulatif 21.000 kWh karena bulan dengan selisih positif diabaikan",
+    "Penghematan kumulatif 17.000 kWh (CUSUM aktual − prediksi = −17.000 kWh)",
+    "Penghematan 4.250 kWh, yaitu rata-rata selisih per bulan"
+   ],
+   "a": 2,
+   "x": "CUSUM adalah jumlah kumulatif selisih aktual − prediksi: −5.000 + 2.000 − 8.000 − 6.000 = −17.000 kWh. Karena konsumsi aktual lebih rendah dari prediksi model baseline, nilai negatif berarti penghematan kumulatif 17.000 kWh. Kemiringan kurva CUSUM yang terus menurun menunjukkan penghematan berlanjut; bulan kedua yang positif adalah fluktuasi wajar dan tidak boleh dibuang. Menyebut pemborosan karena CUSUM negatif keliru tanda: dengan definisi aktual − prediksi, negatif berarti hemat. Mengabaikan bulan positif (21.000 kWh) adalah pemilihan data yang bias. Rata-rata 4.250 kWh per bulan adalah laju penghematan, bukan jumlah kumulatif yang ditanyakan. CUSUM hanya sah bila model baseline valid; bila model bias, kurva CUSUM periode baseline sendiri akan menunjukkan tren, sehingga pemeriksaan CUSUM pada data baseline (harus berfluktuasi di sekitar nol) juga menjadi uji model. Elemen yang diuji: membangun model dan memakainya untuk memantau; asesor menilai konsistensi definisi tanda.",
+   "t": "hitung"
+  },
+  {
+   "q": "Regresi energi bulanan pabrik terhadap produksi menghasilkan E = −50.000 + 140·P kWh/bulan dengan R² 0,88, dari data produksi 2.200–2.900 ton. Secara operasional, pabrik diketahui memiliki beban dasar sekitar 120.000 kWh/bulan saat tidak berproduksi. Penilaian yang paling tepat adalah …",
+   "o": [
+    "Model diterima karena R² tinggi; intersep negatif tidak penting selama prediksi dalam rentang",
+    "Model ditolak dan diganti rata-rata konsumsi bulanan",
+    "Intersep negatif membuktikan pabrik menghasilkan listrik saat produksi nol",
+    "Intersep negatif tidak bermakna fisik dan muncul karena rentang produksi sempit jauh dari nol atau hubungan tidak linier; model dipakai hanya dalam rentang datanya, diperiksa dengan data beban rendah atau model change-point, dan keterbatasannya dicatat"
+   ],
+   "a": 3,
+   "x": "Intersep adalah nilai model pada produksi nol, yang di sini berada jauh di luar rentang data 2.200–2.900 ton. Dengan rentang sempit, sedikit kelengkungan atau derau sudah cukup membuat garis lurus memotong sumbu pada nilai negatif. Pengetahuan operasional bahwa beban dasar sekitar 120.000 kWh menunjukkan bahwa hubungan sebenarnya tidak linier atau memiliki titik ubah, misalnya peralatan tambahan menyala di atas tingkat produksi tertentu. Model masih dapat dipakai di dalam rentang datanya, tetapi tidak boleh diekstrapolasi ke produksi rendah, dan keterbatasan itu harus dicatat; data beban rendah atau model change-point dapat memperbaikinya. Menerima tanpa catatan mengabaikan sinyal salah spesifikasi. Mengganti dengan rata-rata membuang hubungan produksi yang jelas signifikan. Menafsirkan pabrik menghasilkan listrik pada produksi nol jelas tidak masuk akal. Elemen yang diuji: membangun model dan menafsirkan koefisien secara fisik; asesor menilai pemeriksaan kewajaran dan dokumentasi batasan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Seorang analis memeriksa model baseline 12 bulan dan menemukan jumlah residual (aktual − prediksi) +48.000 kWh dengan rata-rata energi 400.000 kWh. Dengan definisi NMBE = Σ residual / (n × ȳ), nilai dan interpretasinya adalah …",
+   "o": [
+    "1,0%; tanda model tidak diestimasi dengan kuadrat terkecil berintersep pada data yang sama, sehingga perhitungan dan data perlu ditelusuri",
+    "1,0%; wajar karena setiap model regresi selalu memiliki bias positif kecil",
+    "12%; model langsung ditolak karena bias melebihi 10%",
+    "0%; residual kuadrat terkecil selalu berjumlah nol sehingga angka 48.000 kWh diabaikan"
+   ],
+   "a": 0,
+   "x": "NMBE = 48.000 / (12 × 400.000) = 48.000 / 4.800.000 = 1,0%. Regresi kuadrat terkecil dengan intersep yang diestimasi dari data yang sama selalu menghasilkan jumlah residual nol pada data tersebut. Karena itu jumlah residual +48.000 kWh adalah sinyal: model mungkin dipaksa tanpa intersep, koefisien dibulatkan terlalu kasar, data diubah setelah model dibangun, atau model diestimasi dari data lain. Analis harus menelusuri dan mendokumentasikan penyebabnya sebelum model dipakai. Anggapan bahwa regresi selalu memiliki bias positif kecil keliru; pada data estimasinya bias rata-rata nol. Angka 12% berasal dari 48.000/400.000 tanpa membagi jumlah data, sehingga salah hitung. Mengabaikan angka 48.000 dengan alasan residual kuadrat terkecil selalu nol justru melewatkan bukti bahwa ada yang tidak beres. NMBE menjadi lebih penting untuk model kalibrasi simulasi dan untuk menguji model pada data di luar sampel. Elemen yang diuji: menguji validitas model; asesor mencari kemampuan mendeteksi kejanggalan statistik.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model baseline pusat data memakai beban TI sebagai variabel dan menghasilkan R² = 0,32, tetapi CV(RMSE) = 2,1%, t koefisien beban TI = 2,4, dan residual acak. Beban TI selama baseline hanya bervariasi ±3% dari rata-rata. Penilaian yang paling tepat adalah …",
+   "o": [
+    "Model ditolak karena R² jauh di bawah 0,75",
+    "Model dapat diterima karena galat relatifnya sangat kecil; R² rendah wajar ketika variabel dan konsumsi hampir tidak bervariasi, asalkan rentang beban TI pada periode pelaporan tetap di dalam rentang baseline",
+    "Model diterima hanya bila beban TI dikeluarkan dan diganti CDD",
+    "Model ditolak karena residual acak menunjukkan tidak ada hubungan"
+   ],
+   "a": 1,
+   "x": "R² adalah porsi variasi yang dijelaskan model. Bila konsumsi hampir konstan, variasi total kecil, sehingga sedikit derau sudah membuat R² rendah walaupun galat absolutnya kecil. Yang lebih penting untuk M&V adalah besarnya galat relatif terhadap penghematan, yaitu CV(RMSE) 2,1%, yang sangat baik, ditambah koefisien yang signifikan (t = 2,4) dan residual acak. Dengan demikian model layak dipakai, dengan syarat rentang beban TI periode pelaporan tidak jauh di luar rentang baseline yang sempit (±3%); bila beban TI tumbuh besar, model harus diperiksa ulang. Menolak hanya karena R² di bawah 0,75 adalah penerapan acuan secara mekanis tanpa memahami artinya. Mengganti beban TI dengan CDD tanpa uji tidak berdasar. Residual acak justru syarat model yang baik, bukan tanda tidak ada hubungan. Elemen yang diuji: menguji validitas model dengan beberapa statistik sekaligus; asesor mencari pemahaman makna R² dan CV(RMSE).",
+   "t": "kasus"
+  },
+  {
+   "q": "ASHRAE Guideline 14 menetapkan kriteria kalibrasi model simulasi energi gedung (dipakai pada Opsi IPMVP D) terhadap data meter. Kriteria tersebut adalah …",
+   "o": [
+    "NMBE ±10% dan CV(RMSE) 30% untuk data bulanan; NMBE ±5% dan CV(RMSE) 15% untuk data per jam",
+    "R² ≥ 0,75 untuk data bulanan dan data per jam",
+    "NMBE ±5% dan CV(RMSE) 15% untuk data bulanan; NMBE ±10% dan CV(RMSE) 30% untuk data per jam",
+    "CV(RMSE) 20% untuk semua resolusi data tanpa kriteria NMBE"
+   ],
+   "a": 2,
+   "x": "ASHRAE Guideline 14 menyatakan model simulasi dianggap terkalibrasi bila, terhadap data meter, NMBE berada dalam ±5% dan CV(RMSE) tidak lebih dari 15% untuk data bulanan, serta NMBE dalam ±10% dan CV(RMSE) tidak lebih dari 30% untuk data per jam. Data per jam diberi batas lebih longgar karena variasi jam ke jam jauh lebih sulit ditiru simulasi. Pernyataan yang membalik batas bulanan dan per jam keliru, karena justru data bulanan yang lebih halus diberi batas lebih ketat. Kriteria R² ≥ 0,75 adalah acuan umum model regresi baseline, bukan kriteria kalibrasi simulasi. CV(RMSE) 20% tanpa NMBE mengabaikan bias sistematis; model yang selalu terlalu tinggi 8% bisa memiliki CV(RMSE) kecil tetapi tetap tidak terkalibrasi. Kriteria ini relevan bagi unit baseline karena pada Opsi IPMVP D, model simulasi terkalibrasi berfungsi sebagai baseline. Elemen yang diuji: membangun model baseline dan menguji validitasnya menurut acuan; asesor menilai ketepatan peserta menyebut kriteria.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Untuk Opsi IPMVP B pada plant chiller, model baseline energi per jam terhadap beban pendinginan dan suhu bola basah menghasilkan CV(RMSE) 26%, R² 0,83, semua koefisien |t| > 4, dan residual tanpa pola. Penghematan yang diharapkan sekitar 20% energi plant. Penilaian yang tepat adalah …",
+   "o": [
+    "Model dapat diterima karena CV(RMSE) data per jam masih di bawah acuan 30%, dan agregasi ribuan jam akan memperkecil ketidakpastian penghematan relatif terhadap penghematan 20%",
+    "Model ditolak karena CV(RMSE) melebihi 20%",
+    "Model ditolak karena data per jam tidak boleh dipakai untuk baseline",
+    "Model diterima hanya bila data diagregasi menjadi bulanan terlebih dahulu"
+   ],
+   "a": 0,
+   "x": "Acuan galat relatif model berbeda menurut resolusi data: sekitar 20% untuk data bulanan dan sekitar 30% untuk data per jam, karena data per jam secara alami lebih berfluktuasi. CV(RMSE) 26% untuk model per jam masih dalam acuan; koefisien signifikan dan residual acak mendukung validitas. Ketika penghematan dijumlahkan atas ribuan jam, galat acak per jam sebagian saling meniadakan (tumbuh dengan akar jumlah jam), sehingga ketidakpastian penghematan tahunan jauh lebih kecil dari 26% per jam, apalagi dibanding penghematan 20%; autokorelasi tetap perlu diperhitungkan. Menolak karena melebihi 20% berarti memakai acuan data bulanan untuk data per jam. Melarang data per jam keliru; data interval justru memberi model yang lebih kaya. Mengagregasi ke bulanan tidak wajib dan membuang informasi dinamika beban. Elemen yang diuji: menguji validitas model sesuai resolusi data; asesor mencari peserta yang menyesuaikan acuan dengan resolusi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Model baseline harian gedung: E harian = 8.200 + 640·CDD harian kWh. Pada bulan pelaporan 30 hari, jumlah CDD harian sebulan adalah 96 °C·hari. Energi baseline tersesuaikan bulan tersebut adalah …",
+   "o": [
+    "69.640 kWh",
+    "248.048 kWh",
+    "61.440 kWh",
+    "307.440 kWh"
+   ],
+   "a": 3,
+   "x": "Model harian dijumlahkan untuk 30 hari: Σ E = 30 × 8.200 + 640 × Σ CDD = 246.000 + 640 × 96 = 246.000 + 61.440 = 307.440 kWh. Karena model linier pada CDD harian (yang sudah dipotong nol per hari), jumlah bulanan cukup memakai total CDD, tetapi intersep harus dikalikan jumlah hari. Angka 69.640 kWh lupa mengalikan intersep dengan 30 hari, kesalahan paling umum saat model harian dipakai untuk periode bulanan. Angka 248.048 kWh memakai CDD rata-rata per hari (3,2) tanpa dikalikan jumlah hari pada komponen cuaca. Angka 61.440 kWh hanya komponen pendinginan tanpa beban dasar. Konversi model dari resolusi harian ke bulanan harus konsisten: setiap suku dikalikan dengan jumlah hari atau dijumlahkan, termasuk intersep. Dokumentasi model sebaiknya menyebut satuan dan resolusi setiap koefisien agar pengguna lain tidak salah memakainya. Elemen yang diuji: membangun dan memakai model baseline dengan resolusi yang benar; asesor menilai konsistensi satuan.",
+   "t": "hitung"
+  },
+  {
+   "q": "Penghematan yang diharapkan dari sebuah EPIA sekitar 3% dari konsumsi meter utama, sedangkan model baseline bulanan meter utama terbaik memiliki CV(RMSE) 9%. Keputusan pengembangan baseline yang paling tepat adalah …",
+   "o": [
+    "Tetap memakai model meter utama karena CV(RMSE) 9% memenuhi acuan 20%",
+    "Penghematan 3% kemungkinan tenggelam dalam galat model; dikembangkan baseline pada batas sistem EPIA (sub-meter, Opsi IPMVP A atau B) atau model resolusi lebih tinggi agar ketidakpastian penghematan memenuhi kriteria",
+    "Menaikkan target penghematan menjadi 10% agar sebanding dengan galat",
+    "Memperpanjang periode pelaporan menjadi 5 tahun tanpa mengubah model"
+   ],
+   "a": 1,
+   "x": "Memenuhi acuan CV(RMSE) ≤ 20% hanya berarti model layak secara umum, bukan cukup tajam untuk penghematan tertentu. Dengan galat model 9% per bulan dan penghematan 3%, bahkan setelah diakumulasi 12 bulan (galat relatif sekitar 9%/√12 ≈ 2,6% dari konsumsi tahunan, sebelum faktor t dan autokorelasi), ketidakpastian mendekati atau melampaui besar penghematan, sehingga kriteria ASHRAE Guideline 14 (ketidakpastian < 50% penghematan pada kepercayaan 68%) sulit dipenuhi. Solusinya mengecilkan batas pengukuran ke sistem EPIA dengan sub-meter, atau membangun model harian atau per jam yang galat relatifnya lebih kecil. Menaikkan target penghematan tidak mengubah kenyataan fisik EPIA. Memperpanjang periode pelaporan memang menurunkan galat acak relatif, tetapi lima tahun memperbesar risiko perubahan faktor statis dan menunda keputusan bisnis, sehingga bukan solusi utama. Elemen yang diuji: membangun model dan mendokumentasikan ketidakpastian; asesor menilai keterkaitan galat model dengan besar penghematan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Paket dokumentasi model baseline yang memungkinkan pihak ketiga mereproduksi hasil sebaiknya memuat …",
+   "o": [
+    "Hanya persamaan akhir model dan nilai R²",
+    "Grafik garis konsumsi bulanan dan kesimpulan bahwa model valid",
+    "Data mentah dan sumbernya, perlakuan data (pengecualian, koreksi, pengisian) beserta alasan, spesifikasi dan koefisien model, statistik uji (R², CV(RMSE), t-stat, residual), rentang validitas variabel, ketidakpastian, serta berkas spreadsheet terbuka dengan rumus",
+    "Ringkasan eksekutif dan tanda tangan manajer energi"
+   ],
+   "a": 2,
+   "x": "Prinsip transparansi IPMVP menuntut bahwa siapa pun yang kompeten dapat mengulang perhitungan dan mendapatkan hasil yang sama. Karena itu dokumentasi harus mencakup data mentah dan sumbernya (nomor meter, periode tagihan, stasiun cuaca), setiap perlakuan data beserta alasan, bentuk dan koefisien model, statistik uji lengkap dan pemeriksaan residual, rentang validitas variabel, perkiraan ketidakpastian, dan berkas kerja dengan rumus yang dapat ditelusuri, bukan angka yang ditempel. Persamaan akhir dan R² saja tidak memungkinkan pemeriksaan apakah data telah diolah dengan benar atau apakah pengecualian data dibenarkan. Grafik konsumsi dan kesimpulan tanpa data tidak dapat diverifikasi. Ringkasan dan tanda tangan penting untuk persetujuan, tetapi tidak menggantikan isi teknis. Elemen yang diuji: mendokumentasikan data, asumsi, dan ketidakpastian; bukti unit ini meminta spreadsheet model baseline, grafik regresi, dan uji statistik, sehingga asesor akan membuka berkas peserta dan menelusuri rumusnya.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Data baseline tersedia untuk 12 bulan tepat sebelum EPIA dengan pembacaan meter manual yang beberapa kali terlambat, dan untuk 12 bulan dua tahun sebelumnya dengan data meter interval lengkap. Selama dua tahun itu, pabrik menambah satu kompresor udara dan mengganti sebagian mesin. Keputusan yang paling tepat adalah …",
+   "o": [
+    "Memakai data dua tahun sebelumnya karena kualitas datanya lebih baik",
+    "Menggabungkan kedua periode menjadi 24 bulan agar model lebih kuat",
+    "Menunda EPIA sampai tersedia 12 bulan data interval baru",
+    "Memakai 12 bulan tepat sebelum EPIA karena faktor statisnya sesuai kondisi saat ini, memperbaiki keterlambatan pembacaan dengan normalisasi jumlah hari, dan memakai data lama hanya sebagai pembanding pola"
+   ],
+   "a": 3,
+   "x": "Kriteria utama periode baseline adalah representatif terhadap kondisi yang akan dibandingkan, dan IPMVP menganjurkan periode tepat sebelum EPIA. Data dua tahun sebelumnya berasal dari konfigurasi peralatan yang berbeda (kompresor tambahan dan penggantian mesin), sehingga faktor statisnya tidak sesuai; kualitas data yang lebih baik tidak menebus ketidaksesuaian kondisi. Masalah data 12 bulan terakhir, yaitu pembacaan yang terlambat, dapat diatasi dengan menormalisasi energi per hari atau menambahkan jumlah hari periode sebagai variabel, dan dicatat sebagai sumber ketidakpastian. Data lama tetap berguna untuk memahami pola musiman atau bentuk hubungan. Menggabungkan dua periode mencampur dua konfigurasi sehingga koefisien tidak mewakili keduanya. Menunda EPIA satu tahun penuh tidak proporsional dengan masalah data yang dapat diperbaiki. Elemen yang diuji: menentukan periode baseline representatif dan mendokumentasikan keterbatasan data; asesor menilai prioritas representativitas di atas kenyamanan data.",
+   "t": "kasus"
+  },
+  {
+   "q": "Skema sertifikasi Pengukuran dan Verifikasi Kinerja Energi (SKKNI 223/2020) menuntut bukti untuk unit Mengembangkan Baseline Energi. Kumpulan bukti yang paling sesuai adalah …",
+   "o": [
+    "Spreadsheet model baseline, grafik regresi, dan hasil uji statistik",
+    "Berita acara pemasangan alat ukur dan log kalibrasi",
+    "Laporan M&V yang diterbitkan beserta tanda terima klien",
+    "Daftar variabel relevan dan daftar alat ukur"
+   ],
+   "a": 0,
+   "x": "Unit Mengembangkan Baseline Energi memiliki elemen menentukan periode baseline yang representatif, membangun model baseline (regresi) dan menguji validitasnya (R², CV(RMSE), t-stat), serta mendokumentasikan data, asumsi, dan ketidakpastian. Bukti yang diminta selaras: spreadsheet model baseline, grafik regresi, dan uji statistik. Berita acara pemasangan alat ukur dan log kalibrasi adalah bukti unit pengumpulan data implementasi M&V. Laporan M&V yang diterbitkan adalah bukti unit pelaporan hasil M&V. Daftar variabel relevan dan daftar alat ukur adalah bukti unit menentukan kinerja energi dan variabel relevan, yang menjadi masukan bagi unit baseline tetapi bukan buktinya. Peserta yang menyiapkan spreadsheet dengan rumus terbuka, plot sebar dengan garis regresi, plot residual, dan tabel statistik akan memudahkan asesor menilai ketiga elemen sekaligus. Elemen yang diuji: pemahaman bukti kompetensi unit; asesor biasanya meminta peserta menjelaskan langsung isi spreadsheet tersebut.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Pihak ketiga yang ditunjuk pemberi dana tidak dapat mereproduksi koefisien baseline karena spreadsheet konsultan hanya berisi nilai hasil yang ditempel (tanpa rumus), dua bulan data dikeluarkan tanpa catatan, dan sumber data cuaca tidak disebut. Konsekuensi dan perbaikan yang paling tepat adalah …",
+   "o": [
+    "Tidak ada masalah selama nilai R² tercantum dan melebihi 0,75",
+    "Baseline belum memenuhi prinsip transparansi; konsultan harus menyerahkan data mentah, berkas kerja dengan rumus, alasan pengecualian dua bulan, dan sumber cuaca, lalu pihak ketiga mereproduksi ulang",
+    "Pihak ketiga cukup menerima koefisien karena konsultan bersertifikat",
+    "Baseline dibangun ulang oleh pihak ketiga dengan data dan metode pilihannya sendiri tanpa merujuk rencana"
+   ],
+   "a": 1,
+   "x": "Transparansi adalah salah satu prinsip IPMVP: semua data, asumsi, dan perhitungan harus dapat ditelusuri dan diulang oleh pihak yang kompeten. Spreadsheet tanpa rumus, pengecualian data tanpa alasan, dan sumber cuaca yang tidak disebut membuat baseline tidak dapat diverifikasi, sehingga hasil penghematan berikutnya rawan sengketa. Perbaikannya adalah melengkapi dokumentasi: data mentah, berkas kerja dengan rumus, alasan pengecualian, dan sumber data, lalu pihak ketiga mereproduksi koefisien. Nilai R² yang tinggi tidak membuktikan data diolah dengan benar; R² bisa naik justru karena data yang tidak cocok dikeluarkan. Sertifikasi konsultan tidak menggantikan bukti; verifikasi pihak ketiga ada untuk memeriksa, bukan mempercayai. Membangun ulang baseline dengan metode pilihan pihak ketiga tanpa merujuk rencana M&V yang disepakati melanggar prinsip konsistensi dan dapat menimbulkan sengketa baru. Elemen yang diuji: mendokumentasikan data, asumsi, dan ketidakpastian agar dapat diaudit; asesor menilai pemahaman praktis transparansi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Urutan pemeriksaan validitas model baseline regresi yang tepat sebelum model disetujui adalah …",
+   "o": [
+    "Periksa R² saja → bila di atas 0,75 langsung setujui",
+    "Hitung penghematan periode pelaporan → bila masuk akal, model dianggap valid",
+    "Periksa kewajaran tanda dan besar koefisien secara fisik → uji signifikansi tiap koefisien (|t| ≥ 2) → periksa R² dan CV(RMSE) terhadap acuan → periksa residual (acak, tanpa pola waktu, tanpa autokorelasi berat, tanpa pencilan tak terjelaskan) → tetapkan rentang validitas",
+    "Periksa residual → hapus residual terbesar → ulangi sampai R² di atas 0,9"
+   ],
+   "a": 2,
+   "x": "Pemeriksaan validitas berlapis: pertama kewajaran fisik (intersep tidak negatif bila ada beban dasar, kemiringan bertanda benar, besarnya masuk akal), kemudian signifikansi tiap koefisien dengan t-statistik, lalu statistik keseluruhan R² dan CV(RMSE) terhadap acuan (R² ≥ 0,75 dan CV(RMSE) ≤ 20% untuk data bulanan menurut acuan yang dipakai), selanjutnya pemeriksaan residual terhadap waktu dan terhadap nilai prediksi, dan akhirnya penetapan rentang validitas variabel. Memeriksa R² saja melewatkan koefisien tidak signifikan, residual berpola, dan koefisien yang tidak masuk akal. Menilai model dari penghematan yang dihasilkan pada periode pelaporan membalik logika: model harus disetujui sebelum hasil diketahui agar tidak bias. Menghapus residual terbesar berulang kali sampai R² tinggi adalah manipulasi data yang dilarang. Elemen yang diuji: menguji validitas model dengan R², CV(RMSE), dan t-stat; asesor ingin melihat peserta melakukan pemeriksaan secara sistematis dan mendokumentasikannya.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Periode 12 bulan sebelum EPIA mencakup empat bulan pembatasan kegiatan akibat wabah, ketika produksi turun ke 40–60% dan jam kerja kantor dipangkas. Data 12 bulan sebelum periode itu tersedia dan konfigurasi peralatannya sama. Keputusan baseline yang paling tepat adalah …",
+   "o": [
+    "Mempertimbangkan periode alternatif yang mewakili operasi normal dengan faktor statis sama, atau mempertahankan periode terbaru dengan variabel yang menangkap kondisi pembatasan bila kondisi itu mungkin terjadi lagi; pilihan dan alasannya didokumentasikan dan disepakati",
+    "Memakai 12 bulan terbaru apa adanya karena IPMVP mewajibkan periode tepat sebelum EPIA tanpa pengecualian",
+    "Mengganti empat bulan pembatasan dengan nilai bulan yang sama tahun sebelumnya tanpa catatan",
+    "Menghapus empat bulan itu dan memakai delapan bulan sisanya sebagai baseline tanpa analisis tambahan"
+   ],
+   "a": 0,
+   "x": "Anjuran IPMVP agar baseline tepat sebelum EPIA bukan aturan tanpa pengecualian; tujuannya adalah keterwakilan kondisi normal. Empat bulan pembatasan dengan produksi 40–60% dan jam kerja terpangkas adalah kondisi abnormal. Pilihan yang sah: memakai periode alternatif yang mewakili operasi normal dengan faktor statis yang terbukti sama, atau mempertahankan periode terbaru tetapi menangkap kondisi abnormal dengan variabel yang tepat (produksi, hari operasi) bila kondisi serupa mungkin terulang dan model tetap valid. Apa pun pilihannya, alasan didokumentasikan dan disepakati para pihak. Memakai data apa adanya tanpa analisis dapat membuat baseline terlalu rendah atau model bias. Mengganti dengan data tahun sebelumnya tanpa catatan adalah fabrikasi. Menghapus empat bulan dan memakai delapan bulan sisanya tanpa analisis menghilangkan sebagian siklus musiman dan mengurangi derajat bebas. Elemen yang diuji: menentukan periode baseline representatif; asesor menilai kemampuan menimbang alternatif dan mendokumentasikannya.",
+   "t": "kasus"
+  },
+  {
+   "q": "Terkait baseline energi, ISO 50001:2018 mensyaratkan organisasi untuk memelihara informasi terdokumentasi tentang …",
+   "o": [
+    "Hanya nilai EnB akhir yang disetujui manajemen puncak",
+    "Tagihan energi lima tahun terakhir tanpa pengolahan",
+    "Laporan audit energi eksternal terakhir",
+    "EnB, data variabel relevan, dan modifikasi terhadap EnB"
+   ],
+   "a": 3,
+   "x": "ISO 50001:2018 meminta organisasi memelihara informasi terdokumentasi mengenai EnB, data variabel relevan, dan modifikasi yang dilakukan terhadap EnB. Dengan begitu, setiap perubahan baseline dapat ditelusuri: kapan, mengapa, dan bagaimana dilakukan. Menyimpan nilai EnB akhir saja tidak cukup karena tanpa data variabel relevan, normalisasi tidak dapat diulang, dan tanpa catatan modifikasi, revisi baseline tidak dapat diaudit. Tagihan lima tahun tanpa pengolahan adalah data mentah yang berguna tetapi tidak memenuhi persyaratan tentang EnB dan modifikasinya; standar juga tidak menetapkan lima tahun. Laporan audit energi eksternal bukan persyaratan dokumentasi EnB; audit adalah masukan tinjauan energi. Persyaratan ini sejalan dengan elemen unit tentang mendokumentasikan data, asumsi, dan ketidakpastian, serta dengan prinsip transparansi IPMVP. Elemen yang diuji: mendokumentasikan baseline sesuai standar; asesor sering menanyakan bagaimana riwayat revisi baseline disimpan dan siapa yang menyetujuinya.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Model baseline E = a + b₁·Produksi + b₂·Pekerja menghasilkan b₁ = 210 kWh/ton (t = 1,6) dan b₂ = −380 kWh/orang (t = −0,9), padahal model produksi saja memberi b₁ = 92 kWh/ton (t = 6,8). Korelasi produksi dan jumlah pekerja r = 0,96. Penafsiran dan tindakan yang paling tepat adalah …",
+   "o": [
+    "Model dua variabel dipakai karena koefisien produksi lebih besar sehingga baseline lebih tinggi",
+    "Koefisien pekerja negatif membuktikan pekerja menghemat energi, sehingga dipertahankan",
+    "Multikolinearitas membuat koefisien tidak stabil dan tandanya tidak masuk akal; jumlah pekerja dikeluarkan dan model produksi saja dipakai",
+    "Keduanya dikeluarkan dan baseline memakai rata-rata konsumsi"
+   ],
+   "a": 2,
+   "x": "Bila dua variabel hampir kolinear (r = 0,96), regresi tidak dapat memisahkan pengaruh masing-masing. Gejalanya khas: koefisien berubah drastis dibanding model satu variabel (92 menjadi 210), tanda koefisien tidak masuk akal secara fisik (pekerja bertanda negatif), dan t-statistik keduanya turun di bawah 2 walaupun model satu variabel sangat signifikan. Tindakan tepat adalah mengeluarkan variabel yang kurang bermakna fisik (jumlah pekerja) dan memakai model produksi saja. Memilih model dua variabel karena baseline lebih tinggi adalah bias yang melanggar prinsip konservatif dan memakai koefisien yang tidak stabil. Menafsirkan koefisien negatif sebagai bukti pekerja menghemat energi adalah salah tafsir artefak statistik. Mengeluarkan keduanya membuang variabel produksi yang jelas signifikan dan bermakna. Elemen yang diuji: membangun model regresi dan menguji validitasnya; asesor mencari kemampuan mengenali multikolinearitas dari gejala koefisien.",
+   "t": "kasus"
+  },
+  {
+   "q": "Dua bulan data energi pada periode baseline 12 bulan hilang karena meter diganti dan data meter lama tidak tersimpan. Langkah yang paling tepat adalah …",
+   "o": [
+    "Mengisi dua bulan itu dengan nol agar jumlah data tetap 12",
+    "Membangun model dari 10 bulan yang tersedia bila masih mencakup rentang variabel dan musim, memeriksa apakah data alternatif (tagihan, log harian operator) dapat dipakai, tidak mengisi data hanya untuk menambah jumlah titik, dan mencatat dampaknya pada ketidakpastian",
+    "Mengisi dua bulan itu dengan prediksi model lalu memakainya kembali untuk mengestimasi model",
+    "Menunda EPIA sampai tersedia 12 bulan data baru"
+   ],
+   "a": 1,
+   "x": "Data hilang ditangani dengan urutan: cari sumber alternatif yang sah (tagihan pemasok, log operator, data SCADA), lalu bila tidak ada, bangun model dari data yang tersedia asalkan masih mencakup rentang variabel relevan dan variasi musim; catat perlakuan dan dampaknya pada ketidakpastian. Mengisi nol jelas salah karena konsumsi tidak nol; regresi akan terdistorsi berat. Mengisi dengan prediksi model lalu memakainya kembali untuk estimasi model adalah penalaran melingkar: titik buatan selalu tepat di garis sehingga R² dan CV(RMSE) tampak membaik secara semu dan derajat bebas palsu bertambah. Menunda EPIA satu tahun tidak proporsional bila 10 bulan sudah cukup representatif. Untuk pemakaian lain (misalnya laporan tahunan), nilai yang diisi boleh ditampilkan dengan penanda jelas, tetapi tidak untuk estimasi koefisien. Elemen yang diuji: mendokumentasikan data dan asumsi; asesor menilai perlakuan data hilang yang jujur dan dapat dipertanggungjawabkan.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Data suhu stasiun cuaca acuan kosong selama 9 hari berturut-turut pada bulan ke-4 periode baseline. Stasiun lain berjarak 30 km memiliki data lengkap; pada hari-hari lain korelasi suhu harian kedua stasiun r = 0,97 dengan selisih rata-rata +0,6 °C. Penanganan yang paling tepat adalah …",
+   "o": [
+    "Mengeluarkan bulan ke-4 dari baseline karena data cuaca tidak lengkap",
+    "Mengisi 9 hari dengan suhu rata-rata bulanan normal BMKG",
+    "Memakai data stasiun lain untuk seluruh periode baseline dan pelaporan tanpa pemeriksaan",
+    "Mengisi 9 hari dengan data stasiun kedua yang dikoreksi selisih sistematis (−0,6 °C) atau regresi antarstasiun, menandai hari yang diisi, dan mencatat metode serta dampaknya"
+   ],
+   "a": 3,
+   "x": "Korelasi 0,97 dan selisih rata-rata yang stabil menunjukkan stasiun kedua dapat dipakai untuk mengisi kekosongan setelah dikoreksi: suhu stasiun kedua dikurangi 0,6 °C, atau memakai persamaan regresi antarstasiun dari hari-hari yang datanya lengkap. Hari yang diisi ditandai, metode dicatat, dan dampaknya pada CDD bulan tersebut dinilai. Mengeluarkan bulan ke-4 membuang data energi yang sah dan mengurangi cakupan musim hanya karena 9 hari data cuaca hilang. Mengisi dengan suhu normal menghapus variasi cuaca aktual hari itu, sehingga CDD bulan tersebut bias. Mengganti sumber untuk seluruh periode tanpa pemeriksaan melanggar konsistensi dan memerlukan analisis representativitas tersendiri; selain itu tidak perlu karena kekosongan hanya 9 hari. Kunci: pengisian data harus memakai metode yang dapat dipertanggungjawabkan dan dicatat. Elemen yang diuji: mendokumentasikan data dan asumsi pada model baseline; asesor menilai metode pengisian dan keterlacakannya.",
+   "t": "kasus"
+  },
+  {
+   "q": "ISO 50006 memberi panduan penetapan EnB. Pernyataan yang sesuai dengan panduan tersebut mengenai periode data EnB adalah …",
+   "o": [
+    "Periode data EnB dipilih sesuai karakteristik operasi organisasi sehingga mencakup variasi variabel relevan dan siklus operasi (sering 12 bulan), serta dinormalisasi bila variabel relevan berpengaruh signifikan",
+    "Periode data EnB harus selalu tepat 36 bulan untuk semua organisasi",
+    "Periode data EnB dipilih dari tahun dengan konsumsi terendah agar target realistis",
+    "Periode data EnB tidak perlu ditetapkan karena EnPI sudah cukup"
+   ],
+   "a": 0,
+   "x": "ISO 50006 menganjurkan agar periode data EnB dipilih berdasarkan karakteristik operasi organisasi, cukup panjang untuk menangkap variasi variabel relevan dan siklus operasi seperti musim atau siklus produksi, sehingga sering 12 bulan, dan agar EnB dinormalisasi bila variabel relevan berpengaruh signifikan. Ketentuan 36 bulan untuk semua organisasi tidak ada; periode terlalu panjang justru berisiko memuat perubahan faktor statis. Memilih tahun terendah sebagai EnB adalah bias yang membuat peningkatan sulit terlihat atau malah tampak sebagai kemunduran, dan bertentangan dengan representativitas. Menyatakan EnB tidak perlu karena ada EnPI keliru: EnPI hanya bermakna bila dibandingkan dengan nilai EnB yang sesuai; tanpa EnB tidak ada acuan untuk menunjukkan peningkatan kinerja energi. Panduan ini sejalan dengan kriteria periode baseline IPMVP. Elemen yang diuji: menentukan periode baseline yang representatif; asesor menilai apakah peserta dapat mengaitkan panduan ISO 50006 dan IPMVP.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Tiga bulan setelah periode pelaporan dimulai, hasil penghematan lebih rendah dari janji ESCO. Manajer proyek ESCO meminta analis mengganti suhu dasar CDD dari 24 °C menjadi 21 °C dan mengeluarkan dua bulan baseline yang bersuhu rendah, sehingga penghematan naik 40%. Respons analis yang sesuai praktik M&V adalah …",
+   "o": [
+    "Menyetujui karena suhu dasar 21 °C juga masuk akal secara fisik",
+    "Menyetujui perubahan suhu dasar tetapi mempertahankan dua bulan baseline",
+    "Menolak; model baseline dan metode penyesuaian telah ditetapkan di rencana M&V sebelum hasil diketahui, sehingga perubahan hanya boleh melalui mekanisme revisi yang disepakati semua pihak dengan alasan teknis yang terdokumentasi, bukan karena hasil",
+    "Menyetujui asalkan perubahan dicatat sebagai catatan kaki laporan"
+   ],
+   "a": 2,
+   "x": "Inti integritas M&V adalah metode ditetapkan sebelum hasil diketahui. Mengubah suhu dasar dan mengeluarkan data baseline setelah melihat hasil, dengan motif menaikkan penghematan, adalah manipulasi yang secara eksplisit tercantum sebagai kesalahan umum: mengubah data baseline setelah hasil tidak sesuai harapan. Perubahan hanya sah bila ada alasan teknis yang terbukti (misalnya ditemukan kesalahan data) dan melalui mekanisme revisi yang disepakati semua pihak dalam rencana M&V, dengan dampaknya diungkapkan. Kemungkinan suhu dasar 21 °C juga masuk akal tidak mengubah fakta bahwa 24 °C dipilih dari data baseline sebagai yang terbaik; pemilihan ulang berdasarkan hasil pelaporan adalah bias. Kompromi mengubah suhu dasar saja tetap melanggar prinsip yang sama. Mencatatnya sebagai catatan kaki tidak menghapus pelanggaran, hanya mengungkapkannya. Elemen yang diuji: mendokumentasikan data, asumsi, dan ketidakpastian dengan integritas; asesor menilai sikap profesional peserta.",
+   "t": "kasus"
+  },
+  {
+   "q": "Setelah model baseline selesai diuji dan sebelum EPIA dipasang, langkah yang tepat terkait status baseline adalah …",
+   "o": [
+    "Membiarkan baseline terbuka agar dapat disesuaikan kapan pun selama periode pelaporan",
+    "Menyimpan baseline hanya di komputer analis agar tidak diubah orang lain",
+    "Menunggu hasil tiga bulan pertama periode pelaporan sebelum baseline ditetapkan",
+    "Membekukan baseline: menyerahkan model, data, dan statistik untuk ditinjau dan disetujui para pihak, mencatat versinya, dan memasukkannya ke rencana M&V sebagai acuan tetap dengan mekanisme revisi yang jelas"
+   ],
+   "a": 3,
+   "x": "Baseline harus dibekukan sebelum EPIA: model, data, perlakuan data, statistik, dan rentang validitas diserahkan untuk ditinjau dan disetujui para pihak (pemilik fasilitas, ESCO, dan bila ada pihak ketiga), diberi nomor versi, dan dimasukkan ke rencana M&V. Mekanisme revisi (misalnya karena perubahan faktor statis atau kesalahan data yang terbukti) ditetapkan di muka. Membiarkan baseline terbuka membuka peluang penyesuaian berdasarkan hasil dan memicu sengketa. Menyimpan hanya di komputer analis bertentangan dengan transparansi dan berisiko kehilangan data; pengendalian perubahan dilakukan dengan versi dan persetujuan, bukan dengan menyembunyikan berkas. Menunggu hasil tiga bulan pertama sebelum menetapkan baseline adalah bias yang sama dengan memilih baseline setelah mengetahui hasil. Langkah ini juga menjembatani unit baseline dengan unit dokumentasi rencana M&V yang memerlukan persetujuan para pihak. Elemen yang diuji: mendokumentasikan baseline; asesor menanyakan bukti persetujuan dan versi baseline.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Untuk menguji kemampuan prediksi model baseline sebelum dipakai, analis memiliki 24 bulan data dengan kondisi stabil. Prosedur validasi silang (hold-out) yang tepat adalah …",
+   "o": [
+    "Membangun model dari seluruh 24 bulan lalu menguji pada 24 bulan yang sama",
+    "Membangun model dari sebagian data (misalnya 18 bulan), memprediksi bulan yang disisihkan, lalu membandingkan galat prediksi (CV(RMSE) dan NMBE di luar sampel) dengan galat di dalam sampel sebelum model final dibangun dari seluruh data representatif",
+    "Membuang 6 bulan dengan residual terbesar lalu menguji model pada 18 bulan sisanya",
+    "Membandingkan koefisien model dengan model gedung lain yang serupa"
+   ],
+   "a": 1,
+   "x": "Validasi silang menguji apakah model mampu memprediksi data yang tidak dipakai untuk membangunnya, yang merupakan situasi sesungguhnya pada periode pelaporan. Caranya: sisihkan sebagian data (misalnya 6 bulan), bangun model dari sisanya, prediksi bulan yang disisihkan, lalu bandingkan galat di luar sampel dengan galat di dalam sampel. Bila galat di luar sampel jauh lebih besar atau bias, model mungkin overfit atau kurang variabel. Setelah lulus, model final dapat dibangun dari seluruh data yang representatif. Menguji pada data yang sama dengan data pembangun selalu menghasilkan statistik optimistis dan NMBE nol, sehingga tidak menguji kemampuan prediksi. Membuang bulan dengan residual terbesar adalah manipulasi data. Membandingkan koefisien dengan gedung lain tidak menguji model ini; hubungan energi bersifat spesifik lokasi. Elemen yang diuji: membangun model dan menguji validitasnya secara lebih kuat; asesor menghargai peserta yang memahami perbedaan galat di dalam dan di luar sampel.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Ketika baseline harus direvisi karena perubahan faktor statis yang disepakati, prosedur pengendalian versi yang tepat adalah …",
+   "o": [
+    "Menyimpan versi baseline lama dan baru beserta alasan revisi, data dan metode yang dipakai, tanggal berlaku, dan persetujuan para pihak, sehingga penghematan sebelum dan sesudah revisi tetap dapat ditelusuri",
+    "Menimpa berkas baseline lama dengan versi baru agar tidak membingungkan",
+    "Menghitung ulang seluruh penghematan sejak awal periode pelaporan dengan baseline baru tanpa mencatat versi lama",
+    "Merevisi baseline secara diam-diam lalu memberitahukan para pihak pada akhir kontrak"
+   ],
+   "a": 0,
+   "x": "Revisi baseline yang sah tetap harus dapat diaudit. Versi lama dan baru disimpan berdampingan, disertai alasan revisi (perubahan faktor statis apa), data dan metode kuantifikasi, tanggal mulai berlaku, serta persetujuan para pihak. Dengan begitu penghematan periode sebelum revisi tetap dihitung dengan baseline lama, dan periode sesudahnya dengan baseline baru, dan auditor dapat menelusuri keduanya. Menimpa berkas lama menghilangkan jejak dan membuat penghematan periode sebelumnya tidak dapat diverifikasi. Menghitung ulang semua penghematan sejak awal dengan baseline baru keliru bila perubahan faktor statis baru terjadi di tengah periode; kondisi sebelum perubahan harus tetap dibandingkan dengan baseline yang sesuai. Revisi diam-diam melanggar transparansi dan kesepakatan para pihak. Persyaratan ISO 50001:2018 tentang informasi terdokumentasi atas modifikasi EnB sejalan dengan prosedur ini. Elemen yang diuji: mendokumentasikan data, asumsi, dan perubahan baseline; asesor menanyakan bagaimana riwayat versi dikelola.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Pemeriksaan residual model baseline yang lengkap sebaiknya meliputi …",
+   "o": [
+    "Hanya memastikan jumlah residual sama dengan nol",
+    "Menghapus residual negatif agar model konservatif",
+    "Membandingkan residual dengan residual model gedung lain",
+    "Plot residual terhadap waktu (pola musiman, tren, autokorelasi), plot residual terhadap nilai prediksi dan tiap variabel (pola lengkung, varians yang melebar), identifikasi pencilan, serta uji autokorelasi seperti Durbin-Watson untuk data berurutan"
+   ],
+   "a": 3,
+   "x": "Residual yang baik bersifat acak: tidak berpola terhadap waktu, terhadap nilai prediksi, maupun terhadap variabel bebas. Plot terhadap waktu mengungkap pola musiman (variabel cuaca hilang), tren (perubahan faktor statis), atau autokorelasi; plot terhadap nilai prediksi dan variabel mengungkap hubungan lengkung (perlu change-point atau transformasi) dan varians yang melebar; identifikasi pencilan mengarahkan penelusuran data; dan Durbin-Watson mengukur autokorelasi pada data berurutan, terutama data harian atau per jam, yang bila diabaikan membuat ketidakpastian diremehkan. Jumlah residual nol selalu terjadi pada regresi kuadrat terkecil berintersep sehingga tidak menguji apa pun. Menghapus residual negatif adalah manipulasi yang membuat model bias ke atas, bukan konservatif. Membandingkan dengan residual model gedung lain tidak bermakna karena setiap model memiliki data dan galat sendiri. Elemen yang diuji: membangun model dan menguji validitasnya melalui residual; asesor biasanya meminta peserta menunjukkan plot residual pada spreadsheetnya.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Prosedur menetapkan dan mencantumkan rentang validitas model baseline yang benar adalah …",
+   "o": [
+    "Menetapkan rentang validitas setelah periode pelaporan agar mencakup semua data pelaporan",
+    "Menganggap model berlaku untuk semua nilai variabel karena regresi linier tidak memiliki batas",
+    "Mencatat nilai minimum dan maksimum setiap variabel pada data baseline, mencantumkannya pada dokumentasi model dan rencana M&V, serta menetapkan di muka perlakuan bila data pelaporan berada di luar rentang tersebut",
+    "Membatasi rentang validitas pada nilai rata-rata variabel ± 5%"
+   ],
+   "a": 2,
+   "x": "Model regresi hanya teruji pada rentang data yang dipakai membangunnya. Karena itu nilai minimum dan maksimum setiap variabel relevan pada data baseline dicatat, dicantumkan pada dokumentasi model dan rencana M&V, dan perlakuan untuk data pelaporan di luar rentang disepakati di muka, misalnya memakai pengukuran tambahan, menandai bulan itu dengan ketidakpastian lebih besar, atau penyesuaian rekayasa. Menetapkan rentang setelah periode pelaporan membalik logika dan menutupi masalah ekstrapolasi. Menganggap model linier berlaku tanpa batas mengabaikan bahwa hubungan fisik dapat berubah di luar rentang, misalnya peralatan cadangan menyala atau kapasitas jenuh. Membatasi pada rata-rata ± 5% terlalu sempit dan sewenang-wenang, sehingga sebagian besar data baseline sendiri berada di luar rentang. Dengan rentang yang jelas, para pihak tahu kapan hasil penghematan perlu kehati-hatian ekstra. Elemen yang diuji: mendokumentasikan asumsi dan ketidakpastian model; asesor menanyakan rentang validitas model peserta.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Saat mendokumentasikan ketidakpastian baseline, sumber ketidakpastian yang harus diidentifikasi dan dinyatakan adalah …",
+   "o": [
+    "Hanya akurasi meter energi karena model regresi tidak memiliki ketidakpastian",
+    "Ketidakpastian model (galat regresi, ketidakpastian koefisien, ekstrapolasi), ketidakpastian pengukuran (akurasi meter dan alat variabel relevan), dan ketidakpastian sampling bila ada parameter yang diukur pada sampel, beserta tingkat kepercayaan yang dipakai",
+    "Hanya ketidakpastian sampling karena data baseline selalu lengkap",
+    "Ketidakpastian harga energi dan nilai tukar selama periode kontrak"
+   ],
+   "a": 1,
+   "x": "IPMVP dan ASHRAE Guideline 14 mengenali tiga sumber utama ketidakpastian: model (galat regresi yang diukur RMSE atau CV(RMSE), ketidakpastian koefisien, dan risiko ekstrapolasi), pengukuran (akurasi meter energi dan alat yang mengukur variabel relevan, termasuk data cuaca dan produksi), serta sampling bila parameter diukur pada sebagian populasi. Masing-masing dinyatakan dengan tingkat kepercayaan yang sama lalu digabung, umumnya dengan akar jumlah kuadrat untuk komponen independen. Menganggap model regresi tanpa ketidakpastian keliru; justru pada Opsi IPMVP C, ketidakpastian model sering paling dominan. Menganggap hanya sampling yang relevan keliru karena data lengkap pun memiliki galat ukur dan galat model. Harga energi dan nilai tukar memengaruhi nilai finansial penghematan, bukan ketidakpastian kuantitas energi yang diverifikasi. Elemen yang diuji: mendokumentasikan data, asumsi, dan ketidakpastian; asesor ingin peserta menyebut ketiga sumber dan cara menggabungkannya.",
+   "t": "prosedur"
+  }
+ ],
+ "pendalaman": [
+  {
+   "h": "Landasan dan pemilihan periode baseline",
+   "p": [
+    "Baseline energi adalah acuan kuantitatif yang kelak dibawa ke kondisi periode pelaporan untuk menghitung penghematan: penghematan = baseline tersesuaikan − energi periode pelaporan. IPMVP memberi empat kriteria periode baseline: mewakili seluruh mode operasi fasilitas, mencakup satu siklus operasi penuh dari konsumsi maksimum sampai minimum, hanya memuat periode yang semua fakta tetap dan variabelnya diketahui, dan lazimnya bertepatan dengan periode tepat sebelum keputusan atau pemasangan EPIA. ISO 50006 menyatakan hal serupa: periode data EnB dipilih sesuai karakteristik operasi (sering 12 bulan) dan dinormalisasi bila variabel relevan berpengaruh signifikan.",
+    "ISO 50001:2018 mengatur kapan EnB direvisi: bila EnPI tidak lagi mencerminkan kinerja energi, bila terjadi perubahan besar pada faktor statis, atau sesuai metode yang ditetapkan sebelumnya. Organisasi memelihara informasi terdokumentasi tentang EnB, data variabel relevan, dan modifikasinya. Dalam praktik kontrak, baseline dibekukan dan disetujui para pihak sebelum EPIA, dengan mekanisme revisi yang jelas. Setiap revisi disimpan sebagai versi baru berdampingan dengan versi lama, lengkap dengan alasan, metode, tanggal berlaku, dan persetujuan, sehingga penghematan sebelum dan sesudah revisi tetap dapat ditelusuri."
+   ],
+   "tabel": {
+    "head": [
+     "Situasi data",
+     "Keputusan yang dianjurkan",
+     "Alasan"
+    ],
+    "rows": [
+     [
+      "Ada bulan tercemar uji coba EPIA",
+      "Keluarkan dari baseline",
+      "Baseline tidak boleh memuat efek EPIA"
+     ],
+     [
+      "Overhaul atau shutdown sekali waktu",
+      "Keluarkan dengan catatan, atau beri penanda bila berulang",
+      "Representatif terhadap operasi normal"
+     ],
+     [
+      "Faktor statis berubah di tengah baseline",
+      "Sesuaikan data atau pakai penanda; dokumentasikan",
+      "Baseline harus sesuai kondisi periode pelaporan"
+     ],
+     [
+      "Data lama lebih lengkap tetapi konfigurasi berbeda",
+      "Utamakan periode terbaru yang representatif",
+      "Representativitas di atas kenyamanan data"
+     ],
+     [
+      "Periode abnormal (pembatasan kegiatan)",
+      "Pertimbangkan periode alternatif atau variabel yang menangkapnya",
+      "Keterwakilan kondisi normal"
+     ],
+     [
+      "Klien meminta tahun konsumsi tertinggi",
+      "Tolak bila tidak representatif",
+      "Prinsip konservatif dan relevan"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Membangun model regresi baseline",
+   "p": [
+    "Bentuk paling umum adalah regresi linier E = a + b·X. Dengan metode kuadrat terkecil, b = Sxy/Sxx dan a = ȳ − b·x̄, sehingga garis selalu melalui titik rata-rata. Intersep a bermakna beban dasar yang tidak bergantung variabel, sedangkan b adalah energi per satuan variabel. Untuk lebih dari satu variabel dipakai regresi berganda E = a + b₁·X₁ + b₂·X₂; perhatikan bahwa fungsi LINEST menampilkan koefisien dalam urutan terbalik dari kolom masukan. Variabel kategoris seperti pola shift yang berganti selama baseline dapat dimasukkan sebagai variabel penanda bernilai 0 atau 1, asalkan memang bervariasi selama baseline.",
+    "Bila energi datar di bawah suhu tertentu lalu naik linier di atasnya, dipakai model change-point, misalnya tiga parameter: E = β₀ + β₁·max(0, T − β₂). Model tak-linear ini harus dievaluasi pada resolusi harian; memasukkan suhu rata-rata bulanan akan meremehkan energi. Model harian yang dipakai untuk periode bulanan dijumlahkan per hari, termasuk intersep dikalikan jumlah hari. Plot sebar sebelum regresi membantu memilih bentuk model yang tepat."
+   ],
+   "contoh": {
+    "soal": "Data 12 bulan: x̄ = 2.500 ton, ȳ = 400.000 kWh, Sxx = 1.200.000, Sxy = 102.000.000. Bangun model dan hitung baseline tersesuaikan untuk bulan berproduksi 3.100 ton dengan konsumsi aktual 418.000 kWh.",
+    "langkah": [
+     "b = Sxy/Sxx = 102.000.000/1.200.000 = 85 kWh/ton",
+     "a = ȳ − b·x̄ = 400.000 − 85 × 2.500 = 187.500 kWh/bulan",
+     "Baseline tersesuaikan = 187.500 + 85 × 3.100 = 451.000 kWh",
+     "Penghematan = 451.000 − 418.000 = 33.000 kWh (7,3%)",
+     "Periksa: 3.100 ton berada dalam rentang produksi baseline? Bila tidak, catat sebagai ekstrapolasi"
+    ],
+    "hasil": "Model E = 187.500 + 85·P; penghematan bulan itu 33.000 kWh atau 7,3% dari baseline tersesuaikan."
+   }
+  },
+  {
+   "h": "Menguji validitas model",
+   "p": [
+    "Validitas diuji berlapis. Pertama kewajaran fisik: tanda dan besar koefisien masuk akal, intersep tidak negatif bila ada beban dasar. Kedua signifikansi tiap koefisien: t = koefisien/galat baku, dengan acuan |t| ≥ 2; selang kepercayaan memakai nilai t sesuai derajat bebas, bukan 1,96. Ketiga statistik keseluruhan: R² = 1 − SSres/SStot dengan acuan ≥ 0,75, R² terkoreksi untuk membandingkan model dengan jumlah variabel berbeda, dan CV(RMSE) = RMSE/ȳ dengan RMSE = √(SSres/(n − p)). Keempat residual: acak terhadap waktu dan nilai prediksi, tanpa autokorelasi berat (Durbin-Watson mendekati 2), tanpa pencilan tak terjelaskan.",
+    "R² rendah tidak otomatis berarti model buruk; bila konsumsi dan variabel hampir tidak bervariasi, R² rendah tetapi CV(RMSE) kecil dan model tetap layak. Sebaliknya R² tinggi dengan banyak variabel tidak signifikan adalah tanda overfitting. Model kuadrat terkecil berintersep selalu memiliki jumlah residual nol pada data estimasinya; NMBE yang tidak nol di dalam sampel adalah tanda ada yang tidak beres. Validasi silang dengan menyisihkan sebagian data menguji kemampuan prediksi yang sebenarnya.",
+    "Multikolinearitas dikenali dari gejalanya: koefisien berubah drastis ketika variabel lain ditambahkan, tanda koefisien bertentangan dengan fisika (misalnya jumlah pekerja bertanda negatif), dan t-statistik semua variabel turun padahal model satu variabel sangat signifikan. Jalan keluarnya adalah memilih variabel yang paling dekat dengan mekanisme fisik. Prinsip parsimoni berlaku kuat pada data bulanan: dengan 12 data, setiap variabel tambahan menghabiskan satu derajat bebas, sehingga model empat variabel hanya menyisakan tujuh derajat bebas dan rawan mencocokkan derau. Pilih model paling sederhana yang lolos semua uji, lalu tambahkan variabel hanya bila signifikan, bermakna, dan memperbaiki R² terkoreksi serta galat validasi silang."
+   ],
+   "tabel": {
+    "head": [
+     "Statistik",
+     "Rumus",
+     "Acuan yang dipakai materi ini"
+    ],
+    "rows": [
+     [
+      "R²",
+      "1 − SSres/SStot",
+      "≥ 0,75"
+     ],
+     [
+      "R² terkoreksi",
+      "1 − (1 − R²)(n − 1)/(n − k − 1)",
+      "Untuk membandingkan model"
+     ],
+     [
+      "CV(RMSE)",
+      "√(SSres/(n − p)) ÷ ȳ",
+      "≤ 20% bulanan, ≤ 30% per jam"
+     ],
+     [
+      "t-statistik",
+      "koefisien ÷ galat baku",
+      "|t| ≥ 2"
+     ],
+     [
+      "NMBE",
+      "Σ residual ÷ (n·ȳ)",
+      "≈ 0 di dalam sampel regresi"
+     ],
+     [
+      "Kalibrasi simulasi (ASHRAE Guideline 14)",
+      "NMBE dan CV(RMSE) terhadap meter",
+      "Bulanan ±5% dan 15%; per jam ±10% dan 30%"
+     ],
+     [
+      "Durbin-Watson",
+      "Uji autokorelasi residual berurutan",
+      "Mendekati 2; jauh di bawah 2 berarti autokorelasi positif"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Contoh kerja statistik model",
+   "p": [
+    "Contoh berikut memakai data yang sama dengan sub-bab sebelumnya, ditambah Syy = 1,0 × 10¹⁰ kWh² dan galat baku kemiringan 12 kWh/ton. Tujuannya menunjukkan bahwa seluruh statistik utama dapat dihitung manual, sehingga peserta dapat memeriksa keluaran perangkat lunak dan menjelaskan setiap angka kepada asesor."
+   ],
+   "contoh": {
+    "soal": "Hitung R², CV(RMSE), t-statistik kemiringan, dan selang kepercayaan 95% untuk model E = 187.500 + 85·P dari 12 data (t kritis 2,228 untuk derajat bebas 10).",
+    "langkah": [
+     "SSreg = b × Sxy = 85 × 102.000.000 = 8,67 × 10⁹",
+     "R² = SSreg/Syy = 8,67 × 10⁹ / 1,0 × 10¹⁰ = 0,867",
+     "SSres = 1,0 × 10¹⁰ − 8,67 × 10⁹ = 1,33 × 10⁹; RMSE = √(1,33 × 10⁹/10) ≈ 11.533 kWh",
+     "CV(RMSE) = 11.533/400.000 ≈ 2,9%",
+     "t = 85/12 ≈ 7,1; selang 95% = 85 ± 2,228 × 12 = 58,3 sampai 111,7 kWh/ton"
+    ],
+    "hasil": "R² 0,867, CV(RMSE) 2,9%, t 7,1: model memenuhi acuan; koefisien produksi tetap memiliki selang yang cukup lebar sehingga ekstrapolasi harus dihindari."
+   }
+  },
+  {
+   "h": "Dokumentasi, rentang validitas, dan ketidakpastian",
+   "p": [
+    "Dokumentasi baseline harus memungkinkan pihak ketiga mereproduksi hasil: data mentah dan sumbernya, setiap perlakuan data beserta alasan, bentuk dan koefisien model, statistik uji dan plot residual, rentang minimum dan maksimum setiap variabel, ketidakpastian, serta berkas kerja dengan rumus terbuka. Data hilang tidak diisi dengan nol atau dengan prediksi model yang lalu dipakai untuk mengestimasi model; pengisian data cuaca dari stasiun lain dilakukan dengan koreksi selisih sistematis atau regresi antarstasiun dan ditandai.",
+    "Ketidakpastian berasal dari model, pengukuran, dan sampling. Komponen independen digabung dengan akar jumlah kuadrat. Galat acak bulanan yang dijumlahkan m bulan tumbuh sebanding √m, bukan m. ASHRAE Guideline 14 mensyaratkan ketidakpastian penghematan kurang dari 50% penghematan tahunan pada kepercayaan 68%; karena itu model dengan CV(RMSE) 9% tidak cocok untuk memverifikasi penghematan 3% di meter utama."
+   ],
+   "contoh": {
+    "soal": "RMSE model bulanan 18.000 kWh, periode pelaporan 12 bulan, penghematan tahunan 450.000 kWh, ketidakpastian meter ±15.000 kWh. Hitung ketidakpastian model pada kepercayaan 90% (t = 1,812) dan gabungannya bila ketidakpastian model dibulatkan menjadi ±40.000 kWh pada tingkat yang sama untuk ilustrasi penggabungan.",
+    "langkah": [
+     "Galat baku 12 bulan ≈ 18.000 × √12 = 62.354 kWh",
+     "Pada 90%: 1,812 × 62.354 ≈ ±112.900 kWh, sekitar 25% dari penghematan",
+     "Ilustrasi penggabungan: √(40.000² + 15.000²) = √(1,825 × 10⁹) ≈ ±42.700 kWh",
+     "Komponen model mendominasi, sehingga perbaikan model lebih efektif daripada mengganti meter"
+    ],
+    "hasil": "Ketidakpastian model tahunan sekitar ±25% penghematan pada 90%; penggabungan komponen independen memakai akar jumlah kuadrat."
+   }
+  },
+  {
+   "h": "Jebakan umum dan apa yang ditanya asesor",
+   "p": [
+    "Jebakan yang sering muncul: baseline enam bulan musim kemarau dipakai untuk periode pelaporan musim hujan; menerima R² 0,4 sambil mengklaim penghematan 5%; memilih model dengan R² tertinggi walau variabelnya tidak signifikan; mengabaikan multikolinearitas yang membuat koefisien bertanda aneh; memasukkan suhu rata-rata bulanan ke model change-point; lupa mengalikan intersep model harian dengan jumlah hari; mengekstrapolasi model jauh di luar rentang data; menghapus pencilan tanpa penyebab; dan yang paling serius, mengubah suhu dasar atau data baseline setelah hasil tidak sesuai harapan.",
+    "Asesor biasanya membuka spreadsheet peserta dan meminta penjelasan: mengapa periode ini dipilih, data apa yang dikeluarkan dan mengapa, bagaimana koefisien dihitung, apa arti intersep, berapa R², CV(RMSE), dan t-statistik serta apakah memenuhi acuan, seperti apa plot residualnya, berapa rentang validitas model, dan berapa ketidakpastian penghematan yang diharapkan. Jawaban yang baik menunjukkan angka, alasan fisik, dan lokasi dokumentasinya. Urutan kerja yang dianjurkan: susun tabel data, bersihkan anomali dengan catatan, plot sebar, regresi, uji statistik, periksa residual, validasi silang bila data cukup, tetapkan rentang validitas, hitung ketidakpastian, bekukan dan setujui baseline sebelum EPIA."
+   ]
+  }
+ ]
+}

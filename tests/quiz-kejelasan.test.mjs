@@ -21,10 +21,10 @@ import path from 'node:path';
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
-for (const f of ['data/quiz-bank.js', 'data/quiz-bank-ext.js']) {
+for (const f of ['data/quiz-bank.js', 'data/quiz-bank-ext.js', 'data/quiz-bank-s6.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
-const banks = { 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {} };
+const banks = { 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {}, 'quiz-bank-s6': ctx.window.QUIZ_BANK_S6 || {} };
 
 // "PF correction", "correction factor" dsb. sah; yang dicari kalimat orang
 // pertama yang sedang meragukan hitungannya sendiri.

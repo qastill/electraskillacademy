@@ -1,0 +1,743 @@
+{
+ "skema": "auditor",
+ "unit": "008",
+ "pg": [
+  {
+   "q": "Pembacaan uji awal power analyzer di incoming LVMDP 400 V (tegangan antarfasa) menunjukkan arus rata-rata 1.200 A per fasa dan daya aktif 700 kW. Nilai daya semu, faktor daya, dan daya reaktif yang dicatat pada lembar verifikasi adalah …",
+   "o": [
+    "S ≈ 1.440 kVA, PF ≈ 0,49, Q ≈ 1.258 kVAR",
+    "S ≈ 831 kVA, PF ≈ 0,84, Q ≈ 449 kVAR",
+    "S ≈ 831 kVA, PF ≈ 0,84, Q ≈ 131 kVAR",
+    "S ≈ 480 kVA, PF ≈ 0,69, Q ≈ 510 kVAR"
+   ],
+   "a": 1,
+   "x": "Daya semu tiga fasa S = √3 × V_LL × I = 1,732 × 0,4 kV × 1.200 A ≈ 831 kVA. Faktor daya = P ÷ S = 700 ÷ 831 ≈ 0,84. Daya reaktif Q = √(S² − P²) = √(831² − 700²) = √(691.000 − 490.000) ≈ 449 kVAR. Hasil 1.440 kVA muncul bila tegangan antarfasa dikalikan 3, bukan √3, sehingga faktor daya tampak sangat buruk. Q ≈ 131 kVAR adalah hasil mengurangkan S − P secara aritmetika, padahal P dan Q saling tegak lurus sehingga hubungannya pitagoras. S ≈ 480 kVA lupa faktor √3 (0,4 × 1.200), dan PF 0,69 diperoleh dari membalik rasio (480 ÷ 700), keduanya tidak mungkin karena S tidak boleh lebih kecil dari P. Pengecekan seperti ini dilakukan di lokasi untuk memastikan konfigurasi analyzer benar. Elemen yang diuji: menentukan parameter V, I, P, Q, PF dan hubungan antarparameter; asesor mencari kemampuan memeriksa kewajaran bacaan secara cepat.",
+   "t": "hitung"
+  },
+  {
+   "q": "Dari data uji awal (P = 700 kW, PF 0,84, Q ≈ 449 kVAR), klien meminta perkiraan kapasitor untuk menaikkan PF menjadi 0,95 sebelum logging selesai, sehingga rencana pengukuran perlu menangkap profil kVAR. Perkiraan kebutuhan kapasitor pada beban tersebut adalah …",
+   "o": [
+    "≈ 449 kVAR, yaitu seluruh daya reaktif terukur",
+    "≈ 189 kVAR, dengan menganggap kVA tetap 831 kVA",
+    "≈ 76 kVAR, dari 700 × (0,95 − 0,84)",
+    "≈ 219 kVAR, dari P × (tan φ1 − tan φ2)"
+   ],
+   "a": 3,
+   "x": "Kebutuhan kapasitor Qc = P × (tan φ1 − tan φ2). tan φ1 = Q ÷ P = 449 ÷ 700 ≈ 0,641. Untuk PF 0,95, sin φ2 = √(1 − 0,9025) ≈ 0,312 sehingga tan φ2 ≈ 0,329. Qc = 700 × (0,641 − 0,329) ≈ 219 kVAR. Angka 449 kVAR mengompensasi seluruh daya reaktif hingga PF 1, berlebih dan berisiko kompensasi lebih (leading) saat beban rendah. Angka 189 kVAR menganggap kVA tetap 831 lalu menghitung Q baru = 831 × 0,312 ≈ 260, padahal yang tetap adalah daya aktif, bukan daya semu. Angka 76 kVAR mengalikan P dengan selisih faktor daya, rumus yang tidak bermakna. Karena beban berubah, angka ini hanya perkiraan; rencana harus merekam kVAR minimum dan maksimum selama 7 hari agar langkah kapasitor otomatis dapat ditetapkan. Elemen yang diuji: menentukan parameter Q dan PF beserta profilnya; asesor mencari rumus yang benar dan kesadaran bahwa pengukuran sesaat tidak cukup untuk desain.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pabrik dengan trafo 2 MVA memiliki LVMDP dengan 14 feeder keluar; SEU-nya dua kompresor udara 250 kW, satu chiller 400 kW, dan tiga lini produksi. Tim membawa satu power quality analyzer kelas A dan empat power logger. Penempatan alat yang paling tepat dalam rencana adalah …",
+   "o": [
+    "Analyzer kelas A di incoming LVMDP untuk profil total dan kualitas daya, logger di feeder kompresor, chiller, dan lini produksi terbesar, sedangkan feeder kecil diukur sesaat",
+    "Analyzer kelas A di feeder kompresor karena kompresor paling boros, logger di empat feeder yang paling mudah dijangkau",
+    "Kelima alat dipasang bergiliran sehari di tiap feeder agar 14 feeder seluruhnya terukur",
+    "Seluruh alat dipasang di incoming LVMDP agar data total tercatat dengan redundansi tinggi"
+   ],
+   "a": 0,
+   "x": "Incoming LVMDP adalah titik yang menunjukkan profil total, faktor daya, dan kualitas daya yang dirasakan seluruh instalasi, sehingga analyzer kelas A paling bernilai di sana. Logger dialokasikan ke SEU yang menyerap porsi energi terbesar (kompresor, chiller, lini produksi terbesar), sedangkan feeder kecil cukup diukur sesaat dengan tang ampere atau power meter genggam lalu dikalikan jam operasi. Menempatkan analyzer kelas A di satu feeder kompresor menyia-nyiakan kemampuan kualitas daya dan meninggalkan titik total tanpa data rinci; memilih feeder yang mudah dijangkau bukan dasar teknis. Bergiliran sehari per feeder tidak menangkap siklus mingguan, dan data tiap feeder diambil pada hari berbeda sehingga tidak dapat dijumlahkan. Lima alat di satu titik hanya menghasilkan data ganda. Elemen yang diuji: menentukan titik ukur di panel berdasarkan SLD dan SEU; asesor mencari logika alokasi alat terbatas ke titik bernilai tinggi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Hasil pengukuran di bus 400 V pabrik akan dibandingkan dengan IEEE 519-2014. Batas distorsi tegangan untuk bus dengan tegangan sampai dengan 1 kV pada titik sambung bersama (PCC) adalah …",
+   "o": [
+    "THD tegangan 5% dan harmonisa individual 3%",
+    "THD tegangan 2,5% dan harmonisa individual 1,5%",
+    "THD tegangan 8% dan harmonisa individual 5%",
+    "THD tegangan 10% dan harmonisa individual 7%"
+   ],
+   "a": 2,
+   "x": "IEEE 519-2014 menetapkan batas distorsi tegangan berdasarkan tegangan bus di PCC: untuk V ≤ 1 kV, harmonisa individual 5% dan THD 8%; untuk 1 kV < V ≤ 69 kV, individual 3% dan THD 5%; untuk 69–161 kV, individual 1,5% dan THD 2,5%. Pasangan 5% dan 3% adalah batas tegangan menengah (misalnya PCC 20 kV) yang juga sering disebut sebagai batas lazim karena berasal dari edisi 1992 untuk sistem umum; memakainya di bus 400 V terlalu ketat menurut edisi 2014. Pasangan 2,5% dan 1,5% berlaku untuk tegangan tinggi 69–161 kV. Pasangan 10% dan 7% tidak terdapat pada standar tersebut. Auditor perlu menuliskan edisi standar dan lokasi PCC pada rencana, karena batas bergantung pada keduanya. Elemen yang diuji: menentukan parameter THD dan acuan evaluasinya; asesor mencari ketepatan memilih batas sesuai tingkat tegangan dan edisi standar.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Pembacaan tegangan antarfasa di panel motor adalah 395 V, 402 V, dan 410 V. Rencana evaluasi memakai definisi NEMA (deviasi maksimum dari rata-rata dibagi rata-rata). Persentase ketidakseimbangan tegangan dan tafsirannya adalah …",
+   "o": [
+    "≈ 1,9%, melampaui 1% sehingga perlu dicatat sebagai temuan yang memengaruhi rugi dan derating motor",
+    "≈ 3,7%, karena selisih tegangan tertinggi dan terendah dibagi rata-rata",
+    "≈ 2,5%, karena deviasi terbesar dibandingkan tegangan nominal 400 V",
+    "≈ 0,6%, masih di bawah 1% sehingga tidak perlu dicatat"
+   ],
+   "a": 0,
+   "x": "Rata-rata = (395 + 402 + 410) ÷ 3 = 402,33 V. Deviasi masing-masing: 7,33 V, 0,33 V, dan 7,67 V; deviasi maksimum 7,67 V. Ketidakseimbangan = 7,67 ÷ 402,33 × 100 ≈ 1,9%, di atas acuan 1% sehingga rencana analisis perlu menandai panel ini, karena ketidakseimbangan tegangan kecil menimbulkan ketidakseimbangan arus yang jauh lebih besar dan pemanasan motor. Angka 3,7% memakai selisih tertinggi dan terendah (15 V) dibagi rata-rata, bukan definisi NEMA. Angka 2,5% membandingkan dengan tegangan nominal (410 − 400 = 10 V ÷ 400), padahal acuan adalah rata-rata terukur. Angka 0,6% muncul bila deviasi dibagi jumlah ketiga tegangan (7,67 ÷ 1.207), kesalahan penyebut yang membuat temuan hilang. Elemen yang diuji: menentukan parameter ketidakseimbangan; asesor mencari definisi yang konsisten dan penafsiran terhadap acuan pada kunci materi.",
+   "t": "hitung"
+  },
+  {
+   "q": "Feeder pencahayaan pabrik membawa arus sekitar 25 A per fasa pada kabel berdiameter kecil. Alat yang tersedia adalah CT Rogowski fleksibel rentang 3.000 A dan CT klem inti besi rentang 100 A, keduanya terkalibrasi. Pemilihan sensor arus yang paling tepat adalah …",
+   "o": [
+    "CT Rogowski 3.000 A karena fleksibel dan dapat dipakai untuk semua rentang arus",
+    "CT Rogowski dililitkan tiga kali pada kabel agar sinyal naik dan akurasi otomatis setara klem 100 A",
+    "CT klem inti besi 100 A karena arus 25 A berada di rentang kerjanya yang akurat, sedangkan Rogowski 3.000 A kurang akurat pada arus serendah itu",
+    "Tidak perlu mengukur arus karena daya lampu dapat dihitung dari inventaris"
+   ],
+   "a": 2,
+   "x": "Akurasi sensor arus dinyatakan terhadap rentangnya; Rogowski 3.000 A pada arus 25 A bekerja di bawah 1% rentang, wilayah yang galatnya relatif besar dan sinyalnya rentan derau. CT klem inti besi 100 A membuat 25 A berada di wilayah kerja yang akurat. Memilih Rogowski karena fleksibel mengabaikan prinsip pemilihan rentang yang ditekankan materi (CT sesuai rentang arus). Melilitkan Rogowski beberapa kali memang memperbesar sinyal, tetapi harus diimbangi pengaturan faktor pengali di alat dan tidak otomatis memberi akurasi setara; tanpa verifikasi pabrikan, cara ini menambah risiko kesalahan konfigurasi. Menghitung dari inventaris saja mengabaikan jam nyala aktual dan kondisi lampu, sehingga tidak menggantikan pengukuran. Elemen yang diuji: menentukan alat ukur dan titik; asesor mencari pemeriksaan rentang arus pada SLD atau meter panel sebelum memilih CT, sesuai praktik dalam materi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Urutan persiapan pengukuran kelistrikan di panel tegangan rendah yang paling tepat adalah …",
+   "o": [
+    "Memasang analyzer → meminta izin kerja → memeriksa SLD → memilih titik ukur",
+    "Mempelajari SLD dan menandai titik → memeriksa rating dan memilih analyzer serta CT → menyusun JSA dan mengajukan izin kerja → menjadwalkan pemasangan saat beban rendah bersama pendamping → memasang sesuai manual → memverifikasi bacaan → mengamankan kabel dan memberi label",
+    "Menyusun JSA → memasang analyzer → memverifikasi → menandai titik di SLD setelah pengukuran selesai",
+    "Memilih CT terbesar yang tersedia → memasang di semua panel → meminta izin kerja bila ada yang bertanya"
+   ],
+   "a": 1,
+   "x": "Rencana yang benar bergerak dari informasi ke tindakan: SLD dipelajari dan titik ditandai; rating arus dan tegangan tiap titik diperiksa untuk memilih analyzer, kategori pengukuran, dan CT; JSA disusun dan izin kerja diajukan; pemasangan dijadwalkan saat beban rendah dengan pendamping berwenang; alat dipasang sesuai manual; bacaan diverifikasi (urutan fasa, arah daya, PF wajar); kabel diamankan agar tidak terinjak dan alat diberi label. Memasang sebelum izin kerja dan sebelum memilih titik melanggar prosedur K3 dan berisiko memasang di titik yang salah. Menandai titik di SLD setelah pengukuran membalik urutan dan menghilangkan fungsi perencanaan. Memilih CT terbesar untuk semua titik mengabaikan akurasi pada arus rendah, dan izin kerja tidak boleh bergantung pada ada atau tidaknya pertanyaan. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik dan titik ukur; asesor mencari urutan yang menempatkan izin dan analisis bahaya sebelum menyentuh panel.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Power analyzer memiliki memori 16 MB (anggap 16.000 kB) dan setiap rekaman yang memuat harmonisa sampai orde ke-50 berukuran 1,6 kB. Logging harus berjalan 14 hari tanpa unduhan. Interval rekam paling rapat (bilangan menit bulat) yang masih aman adalah …",
+   "o": [
+    "1 menit, karena memori 16 MB tergolong besar untuk data harmonisa",
+    "2 menit, karena 10.080 rekaman praktis sama dengan kapasitas memori",
+    "15 menit, karena harmonisa cukup direkam bersamaan dengan interval demand",
+    "3 menit, karena kapasitas 10.000 rekaman cukup untuk 6.720 rekaman"
+   ],
+   "a": 3,
+   "x": "Kapasitas = 16.000 kB ÷ 1,6 kB = 10.000 rekaman. Kebutuhan 14 hari: interval 1 menit memerlukan 14 × 1.440 = 20.160 rekaman (memori penuh setelah sekitar 6,9 hari); interval 2 menit memerlukan 10.080 rekaman, sedikit melampaui 10.000 sehingga sekitar 2,7 jam terakhir hilang atau data tertimpa bergantung pada mode memori; interval 3 menit memerlukan 6.720 rekaman, aman dengan cadangan. Anggapan bahwa 16 MB besar tanpa menghitung adalah penyebab klasik memori penuh di tengah periode, seperti contoh interval 1 detik pada materi. Interval 2 menit hampir cukup, tetapi praktis sama bukan berarti cukup. Interval 15 menit aman, tetapi bukan yang paling rapat dan terlalu kasar untuk evaluasi harmonisa, yang memakai agregasi 10 menit menurut IEEE 519. Elemen yang diuji: menentukan durasi dan interval logging; asesor mencari perhitungan memori yang memasukkan ukuran rekaman dan jumlah parameter.",
+   "t": "hitung"
+  },
+  {
+   "q": "Saat verifikasi setelah pemasangan, analyzer menunjukkan daya fasa R +210 kW, S −195 kW, dan T +205 kW, dengan PF fasa S bertanda negatif, sementara meter panel menunjukkan total sekitar 610 kW. Tindakan yang paling tepat sebelum tim meninggalkan lokasi adalah …",
+   "o": [
+    "Membiarkan saja karena daya negatif dapat dikoreksi saat analisis dengan mengalikan −1",
+    "Memeriksa arah panah CT dan kesesuaian pasangan CT dengan kabel tegangan pada fasa S, membalik CT atau mengoreksi konfigurasi sesuai prosedur, lalu memverifikasi ulang sampai total mendekati meter panel",
+    "Menyimpulkan bahwa fasa S mengalirkan daya balik dari genset dan mencatatnya sebagai temuan",
+    "Mengganti analyzer karena alat dipastikan rusak"
+   ],
+   "a": 1,
+   "x": "Daya negatif pada satu fasa dengan dua fasa lain positif dan total meter panel sekitar 610 kW (≈ 210 + 195 + 205) adalah tanda klasik CT terbalik atau CT dipasang pada kabel fasa yang tidak sesuai dengan kanal tegangannya. Total analyzer saat ini hanya 210 − 195 + 205 = 220 kW, sangat berbeda dengan meter panel. Tindakan yang benar adalah memeriksa arah panah CT (menuju beban) dan pasangan kanal, memperbaiki dengan prosedur aman atau mengoreksi konfigurasi bila alat mendukung, lalu memverifikasi ulang. Mengoreksi saat analisis berisiko karena PF, daya reaktif, dan harmonisa fasa itu ikut salah dan tidak selalu dapat dibalik bersih. Menyimpulkan aliran daya balik tanpa sumber pembangkit di sisi beban adalah tafsiran tanpa dasar. Mengganti alat tidak perlu karena gejalanya khas kesalahan pemasangan. Elemen yang diuji: menentukan titik dan cara pemasangan; asesor mencari verifikasi awal sebagaimana praktik materi (urutan fasa, PF masuk akal).",
+   "t": "kasus"
+  },
+  {
+   "q": "Power analyzer akan dipasang di incoming LVMDP yang langsung tersambung ke sisi sekunder trafo distribusi, kemudian dipindahkan ke panel distribusi lantai produksi. Persyaratan kategori pengukuran (IEC 61010) untuk alat dan aksesorinya yang paling tepat adalah …",
+   "o": [
+    "CAT II sudah cukup untuk kedua lokasi asalkan rating tegangannya 1.000 V",
+    "Kategori pengukuran hanya berlaku untuk kabel tegangan, tidak untuk CT klem dan klip buaya",
+    "Kategori tidak penting selama operator memakai sarung tangan isolasi",
+    "Minimal CAT IV pada tegangan sistem untuk incoming LVMDP di sisi sumber instalasi, dan minimal CAT III untuk panel distribusi, berlaku bagi alat, kabel, klip, dan CT"
+   ],
+   "a": 3,
+   "x": "IEC 61010 membagi kategori pengukuran menurut lokasi dan energi transien yang mungkin muncul: CAT IV untuk sumber instalasi tegangan rendah (sisi sekunder trafo, meter utilitas, proteksi utama), CAT III untuk instalasi distribusi tetap (panel distribusi, busbar, motor terpasang tetap), dan CAT II untuk beban yang dihubungkan melalui stop kontak. Rating kategori berlaku untuk seluruh rangkaian ukur, termasuk kabel tegangan, klip, probe, dan CT; rangkaian mengikuti rating komponen terendah. CAT II 1.000 V tidak setara dengan CAT IV 600 V karena kategori menyatakan ketahanan transien, bukan sekadar tegangan kerja. Menganggap kategori hanya untuk kabel tegangan keliru karena CT yang dipasang di konduktor telanjang juga harus memiliki rating. Sarung tangan isolasi adalah APD, bukan pengganti alat yang sesuai kategori; kegagalan alat dapat memicu busur api. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari kesesuaian rating alat dengan titik ukur.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Auditor mengukur dari terminal sekunder CT panel yang berasio 800/5 A, tetapi analyzer tanpa sengaja dikonfigurasi dengan rasio 600/5 A. Hasil 7 hari menunjukkan energi 30.000 kWh dan arus puncak 450 A. Nilai energi dan arus puncak yang benar adalah …",
+   "o": [
+    "40.000 kWh dan 600 A",
+    "22.500 kWh dan 337,5 A",
+    "30.000 kWh dan 450 A, karena rasio CT hanya memengaruhi arus, bukan energi",
+    "4.800.000 kWh dan 72.000 A"
+   ],
+   "a": 0,
+   "x": "Analyzer mengalikan arus sekunder dengan rasio yang dikonfigurasi. Rasio sebenarnya 800/5 = 160, sedangkan yang dipakai 600/5 = 120, sehingga semua besaran berbasis arus terbaca terlalu kecil dengan faktor 120 ÷ 160 = 0,75. Koreksi = nilai terbaca × 160 ÷ 120 = × 1,333: energi 30.000 × 1,333 = 40.000 kWh dan arus 450 × 1,333 = 600 A. Hasil 22.500 kWh dan 337,5 A muncul bila faktor koreksi dibalik (× 0,75), sehingga kesalahan menjadi dua kali lipat. Anggapan bahwa energi tidak terpengaruh keliru karena daya dan energi dihitung dari tegangan kali arus. Hasil 4.800.000 kWh dan 72.000 A berasal dari mengalikan lagi dengan 160, seolah data masih berupa arus sekunder. Pencegahannya adalah mencatat rasio CT dari pelat nama pada rencana dan memverifikasi bacaan arus dengan tang ampere di kabel primer saat pemasangan. Elemen yang diuji: menentukan titik ukur dan konfigurasi; asesor mencari pemahaman rasio CT dan verifikasi silang.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pabrik tekstil berproduksi tiga shift Senin–Sabtu, libur Minggu, dan setiap akhir bulan melakukan perawatan mesin pencelupan selama dua hari dengan pola beban berbeda. Klien meminta logging tiga hari agar alat segera dilepas. Keputusan perencanaan yang paling tepat adalah …",
+   "o": [
+    "Menyetujui tiga hari karena pola tiga shift berulang setiap hari",
+    "Logging satu hari tetapi dengan interval 1 detik agar data lebih rinci",
+    "Logging minimal 7 hari berturut-turut termasuk Minggu, diperpanjang atau dijadwalkan agar mencakup periode perawatan akhir bulan bila beban itu relevan, disertai log produksi harian",
+    "Logging dua bulan penuh di semua panel agar semua kemungkinan pola tercakup"
+   ],
+   "a": 2,
+   "x": "Durasi pengukuran harus mencakup satu siklus operasi penuh; materi menyebut lazimnya 7 hari dengan interval 1–15 menit, dan lebih lama bila pabrik memiliki pola bulanan. Pabrik ini berpola mingguan (hari Minggu libur) dan bulanan (perawatan akhir bulan), sehingga logging minimal 7 hari termasuk Minggu, lalu diperpanjang atau dijadwalkan agar mencakup periode perawatan bila beban itu bermakna bagi analisis; log produksi harian membantu menjelaskan profil. Tiga hari kerja tidak menangkap beban dasar hari libur yang sering memperlihatkan pemborosan seperti kompresor yang tetap menyala. Interval 1 detik satu hari menambah resolusi tetapi tidak menambah representativitas, dan memori cepat penuh. Dua bulan di semua panel tidak proporsional terhadap alat dan biaya serta tidak lebih tepat daripada durasi terencana yang mencakup kedua pola. Elemen yang diuji: menentukan durasi logging; asesor mencari argumen siklus operasi, bukan kompromi waktu semata.",
+   "t": "kasus"
+  },
+  {
+   "q": "Untuk perkiraan awal batas distorsi arus IEEE 519-2014, titik evaluasi disepakati di sisi 400 V trafo 1.600 kVA berimpedansi 6% dengan sumber dianggap tak terhingga, dan arus beban demand maksimum (IL) 1.800 A. Rasio Isc/IL dan batas TDD yang berlaku adalah …",
+   "o": [
+    "Isc/IL ≈ 16,7 dengan batas TDD 5%",
+    "Isc/IL ≈ 21,4 dengan batas TDD 8%",
+    "Isc/IL ≈ 214 dengan batas TDD 15%",
+    "Isc/IL ≈ 21,4 dengan batas THD arus 8% terhadap arus fundamental sesaat"
+   ],
+   "a": 1,
+   "x": "Arus nominal trafo sisi 400 V = 1.600 kVA ÷ (1,732 × 0,4 kV) ≈ 2.309 A. Arus hubung singkat dengan sumber tak terhingga ≈ 2.309 ÷ 0,06 ≈ 38.490 A. Rasio Isc/IL = 38.490 ÷ 1.800 ≈ 21,4, masuk kelompok 20–50 yang batas TDD-nya 8% (kelompok di bawah 20 bernilai 5%, 50–100 bernilai 12%, 100–1.000 bernilai 15%). Rasio 16,7 muncul bila arus nominal trafo dipakai sebagai IL, padahal IL adalah arus beban demand maksimum. Rasio 214 muncul bila impedansi 6% ditulis 0,006. Pernyataan THD arus 8% terhadap arus fundamental sesaat mencampur TDD dengan THD: IEEE 519 menormalkan distorsi terhadap IL, sehingga THD tinggi pada beban ringan belum tentu melanggar. Rencana pengukuran perlu mencatat data impedansi trafo dan data demand maksimum agar evaluasi ini dapat dilakukan. Elemen yang diuji: menentukan parameter THD dan dasar evaluasinya; asesor mencari langkah perhitungan dan pemahaman perbedaan TDD dengan THD.",
+   "t": "hitung"
+  },
+  {
+   "q": "Teknisi mengusulkan interval rekam 1 detik untuk semua parameter selama 7 hari agar tidak ada kejadian yang terlewat, sedangkan klien juga mengeluhkan trip sesaat yang terjadi tidak menentu. Pengaturan rencana yang paling tepat adalah …",
+   "o": [
+    "Tetap memakai 1 detik untuk semua parameter karena resolusi tertinggi selalu terbaik",
+    "Memakai interval 15 menit untuk semua parameter karena sesuai interval demand PLN",
+    "Menonaktifkan perekaman kejadian agar memori cukup untuk tren 7 hari",
+    "Merekam tren pada interval 1–10 menit untuk profil dan kualitas daya, serta mengaktifkan perekaman kejadian (event) dengan ambang dip, swell, dan interupsi beserta bentuk gelombang untuk menangkap trip sesaat"
+   ],
+   "a": 3,
+   "x": "Kebutuhan pengukuran ada dua: profil beban dan kualitas daya jangka panjang, serta kejadian singkat yang memicu trip. Profil cukup direkam pada interval 1–10 menit (kelipatan yang selaras dengan 15 menit demand), sedangkan kejadian ditangkap oleh mode event yang hanya merekam ketika ambang dilampaui, lengkap dengan bentuk gelombang, sehingga memori efisien dan resolusi kejadian tinggi. Interval 1 detik untuk semua parameter selama 7 hari adalah kesalahan yang disebut materi: memori penuh di hari kedua. Interval 15 menit untuk semua parameter akan meratakan dip berdurasi milidetik sehingga penyebab trip tidak pernah terlihat. Menonaktifkan event menghilangkan satu-satunya cara menangkap keluhan klien. Elemen yang diuji: menentukan parameter dan durasi logging; asesor mencari pemahaman perbedaan perekaman tren dan perekaman kejadian serta konfigurasi yang sesuai tujuan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Setelah analyzer terpasang di incoming panel, rencana menetapkan langkah verifikasi sebelum logging dibiarkan berjalan. Rangkaian verifikasi yang paling lengkap adalah …",
+   "o": [
+    "Memeriksa urutan fasa dan diagram vektor, memastikan daya tiap fasa positif dan PF wajar, membandingkan V, I, dan kW dengan meter panel, memeriksa konfigurasi (rasio CT, tegangan nominal, sistem sambungan, interval), lalu memotret dan mencatat hasilnya",
+    "Memastikan layar alat menyala dan tanggal sesuai, lalu menutup pintu panel",
+    "Membandingkan arus satu fasa dengan tang ampere, karena fasa lain pasti serupa",
+    "Menunggu satu hari lalu mengunduh data untuk melihat apakah ada keanehan"
+   ],
+   "a": 0,
+   "x": "Verifikasi di tempat mencegah pengukuran ulang. Urutan fasa dan diagram vektor memperlihatkan sambungan tegangan dan CT yang tertukar; daya per fasa positif dan PF yang wajar memastikan arah CT; perbandingan dengan meter panel atau tang ampere memastikan rasio dan skala; pemeriksaan konfigurasi memastikan tegangan nominal, sistem sambungan (3 fasa 4 kawat atau 3 kawat), dan interval sesuai rencana; dokumentasi foto menjadi bukti mutu. Layar menyala dan tanggal benar hanya menunjukkan alat hidup, bukan data benar. Memeriksa satu fasa tidak menangkap CT tertukar atau terbalik di fasa lain. Menunggu satu hari membuang waktu logging dan bisa memaksa pembukaan panel ulang, yang menambah paparan risiko listrik. Elemen yang diuji: menentukan titik ukur dan prosedur pemasangan; asesor mencari verifikasi awal yang sistematis, sejalan dengan praktik materi untuk memeriksa urutan fasa dan PF yang masuk akal.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Data THD tegangan selama satu minggu di PCC akan dievaluasi terhadap IEEE 519-2014. Metode evaluasi statistik yang sesuai standar tersebut, sehingga menuntut durasi pengukuran minimal satu minggu, adalah …",
+   "o": [
+    "Nilai THD maksimum sesaat selama satu minggu tidak boleh melampaui batas sama sekali",
+    "Rata-rata THD selama satu minggu dibandingkan langsung dengan batas",
+    "Persentil ke-95 nilai 10 menit selama satu minggu tidak melampaui batas, dan persentil ke-99 nilai 3 detik harian tidak melampaui 1,5 kali batas",
+    "Cukup satu pembacaan THD pada jam beban puncak dibandingkan dengan batas"
+   ],
+   "a": 2,
+   "x": "IEEE 519-2014 menilai kepatuhan secara statistik: nilai 10 menit (short time) dalam periode satu minggu dievaluasi pada persentil ke-95 terhadap batas, dan nilai 3 detik (very short time) harian dievaluasi pada persentil ke-99 terhadap 1,5 kali batas. Karena itu pengukuran harus mencakup minimal satu minggu dengan agregasi waktu yang sesuai metode IEC 61000-4-30. Menuntut maksimum sesaat tidak pernah melampaui batas lebih ketat daripada standar dan membuat lonjakan singkat yang wajar, misalnya saat motor start, dianggap pelanggaran. Rata-rata mingguan terlalu longgar karena dapat menyembunyikan distorsi tinggi berjam-jam. Satu pembacaan pada jam puncak tidak memberi dasar statistik. Elemen yang diuji: menentukan parameter THD dan durasi logging; asesor mencari pemahaman bahwa durasi 7 hari dalam materi bukan kebiasaan semata, melainkan konsekuensi metode evaluasi standar.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Logger di feeder pompa menunjukkan arus rata-rata per fasa 820 A, 760 A, dan 690 A. Rencana evaluasi memakai deviasi maksimum dari rata-rata dibagi rata-rata, dengan acuan ketidakseimbangan arus di bawah 10%. Hasil dan tafsirannya adalah …",
+   "o": [
+    "≈ 17,2%, melampaui acuan karena selisih arus tertinggi dan terendah dibagi rata-rata",
+    "≈ 8,4%, dari deviasi fasa tertinggi terhadap rata-rata",
+    "≈ 15,9%, dari selisih arus tertinggi dan terendah dibagi arus tertinggi",
+    "≈ 8,8%, masih di bawah 10% tetapi mendekati batas sehingga perlu ditelusuri penyebabnya"
+   ],
+   "a": 3,
+   "x": "Rata-rata = (820 + 760 + 690) ÷ 3 = 756,67 A. Deviasi: 820 − 756,67 = 63,33 A; 760 − 756,67 = 3,33 A; 756,67 − 690 = 66,67 A. Deviasi maksimum 66,67 A, sehingga ketidakseimbangan = 66,67 ÷ 756,67 ≈ 8,8%, di bawah acuan 10% tetapi cukup dekat untuk ditelusuri, misalnya dari ketidakseimbangan tegangan atau sambungan beban satu fasa. Angka 17,2% memakai selisih tertinggi dan terendah (130 A) dibagi rata-rata, bukan definisi deviasi maksimum. Angka 8,4% hanya memakai deviasi fasa tertinggi (63,33 A) dan melupakan bahwa fasa terendah justru menyimpang lebih jauh. Angka 15,9% membagi selisih ekstrem dengan arus tertinggi, penyebut yang salah. Elemen yang diuji: menentukan parameter ketidakseimbangan arus; asesor mencari ketelitian memeriksa deviasi ke atas dan ke bawah serta penafsiran terhadap acuan.",
+   "t": "hitung"
+  },
+  {
+   "q": "Label arc flash pada LVMDP menyatakan energi insiden 12 cal/cm² pada jarak kerja, dan pemasangan CT mengharuskan pintu panel dibuka saat bertegangan karena produksi tidak dapat dihentikan. Rencana pengendalian yang paling tepat adalah …",
+   "o": [
+    "Memakai pakaian katun biasa lengan panjang dan sarung tangan isolasi karena tegangan hanya 400 V",
+    "Mengutamakan pemasangan pada pemadaman terjadwal; bila tetap harus bertegangan, memakai sistem pakaian tahan busur dengan rating minimal 12 cal/cm² beserta pelindung wajah atau kepala, sarung tangan isolasi, di bawah izin kerja dan pendamping berwenang",
+    "Memakai APD kategori terendah (4 cal/cm²) karena pekerjaan hanya memasang klem dan tidak menyentuh busbar",
+    "Mengabaikan label karena arc flash hanya terjadi pada panel tegangan menengah"
+   ],
+   "a": 1,
+   "x": "Energi insiden 12 cal/cm² berarti busur api yang terjadi dapat menyebabkan luka bakar serius pada jarak kerja. Hierarki pengendalian menempatkan eliminasi lebih dulu: pemasangan dilakukan saat panel dipadamkan terjadwal (atau memakai terminal uji CT yang ada). Bila tetap bertegangan, pakaian tahan busur harus memiliki rating sama atau lebih besar dari energi insiden, misalnya minimal 12 cal/cm², dilengkapi pelindung wajah atau kepala, sarung tangan isolasi berpelindung kulit, serta izin kerja dan pendamping berwenang. Pakaian katun biasa tidak memiliki rating busur dan dapat terbakar. APD 4 cal/cm² jauh di bawah energi insiden; tindakan memasang klem tetap berada di dalam batas busur karena kemungkinan klem tergelincir menyentuh busbar adalah pemicu umum. Arc flash juga terjadi pada tegangan rendah dengan arus hubung singkat besar seperti LVMDP. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari keputusan berbasis label dan hierarki pengendalian.",
+   "t": "kasus"
+  },
+  {
+   "q": "Auditor menyiapkan dokumen izin kerja (permit to work) untuk pemasangan power analyzer di empat panel. Isi izin kerja yang paling lengkap adalah …",
+   "o": [
+    "Nama auditor dan daftar alat yang dibawa masuk ke area pabrik",
+    "Persetujuan lisan supervisor produksi yang dicatat pada buku tamu satpam",
+    "Lokasi dan identitas panel, uraian pekerjaan, bahaya dan pengendaliannya, APD, status energi atau isolasi, personel pelaksana dan pendamping berwenang, masa berlaku, tanda tangan pemberi dan penerima izin, serta penutupan izin",
+    "Jadwal logging dan alamat email untuk pengiriman data hasil pengukuran"
+   ],
+   "a": 2,
+   "x": "Izin kerja adalah kendali administratif yang memastikan pekerjaan berbahaya diketahui, disetujui, dan dikendalikan oleh pihak yang berwenang atas instalasi. Isinya mencakup lokasi dan identitas panel, uraian pekerjaan, bahaya beserta pengendaliannya (merujuk JSA), APD yang diwajibkan termasuk rating busur, status energi (bertegangan atau diisolasi beserta penguncian), pelaksana dan pendamping berwenang, masa berlaku, tanda tangan pemberi dan penerima, serta prosedur penutupan izin setelah pekerjaan selesai atau alat dilepas. Nama auditor dan daftar alat hanyalah catatan keamanan akses. Persetujuan lisan yang dicatat di buku tamu tidak memuat pengendalian bahaya dan tidak diberikan oleh pemilik instalasi listrik. Jadwal logging dan email adalah informasi koordinasi data. Bukti unit 008 secara eksplisit menyebut izin kerja dan APD. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor memeriksa kelengkapan izin kerja sebagai bukti.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Logging 7 hari di incoming pabrik mencatat energi total 84.000 kWh dan demand puncak 15 menit 820 kW. Faktor beban (load factor) periode tersebut, yang dipakai untuk menilai pemerataan beban, adalah …",
+   "o": [
+    "≈ 0,61",
+    "≈ 1,64",
+    "≈ 4,27",
+    "≈ 0,087"
+   ],
+   "a": 0,
+   "x": "Daya rata-rata = energi ÷ jam periode = 84.000 kWh ÷ (7 × 24 jam) = 84.000 ÷ 168 = 500 kW. Faktor beban = daya rata-rata ÷ demand puncak = 500 ÷ 820 ≈ 0,61. Nilai 1,64 adalah kebalikan rasio (puncak dibagi rata-rata) dan tidak mungkin karena faktor beban tidak dapat melebihi 1. Nilai 4,27 muncul bila energi dibagi 24 jam saja (84.000 ÷ 24 ÷ 820), lupa bahwa periodenya tujuh hari. Nilai 0,087 muncul bila rata-rata 500 kW dibagi lagi tujuh hari, membagi periode dua kali. Faktor beban 0,61 menunjukkan puncak sekitar 1,6 kali rata-rata, sehingga ada peluang pergeseran beban dari jam puncak; perhitungan ini hanya sahih bila demand puncak direkam pada interval 15 menit yang selaras dengan meter PLN. Elemen yang diuji: menentukan parameter profil beban dan interval logging; asesor mencari pemahaman bahwa rencana interval memengaruhi parameter turunan seperti demand dan faktor beban.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pada hari pemasangan, teknisi listrik pabrik yang ditunjuk sebagai pendamping mendadak dipanggil menangani gangguan produksi. Petugas keamanan menawarkan kunci panel agar auditor dapat memasang analyzer sendiri supaya jadwal tidak mundur. Keputusan yang paling tepat adalah …",
+   "o": [
+    "Menerima kunci dan memasang sendiri karena auditor sudah berpengalaman memasang analyzer",
+    "Memasang hanya kabel tegangan sendiri dan menunggu pendamping untuk memasang CT",
+    "Meminta petugas keamanan menemani sebagai pengganti pendamping teknisi",
+    "Menunda pemasangan sampai pendamping berwenang tersedia atau ditunjuk pengganti yang berwenang, lalu memperbarui jadwal dan mencatat penyimpangan"
+   ],
+   "a": 3,
+   "x": "Rencana keselamatan menetapkan pendamping berwenang karena pemilik instalasi bertanggung jawab atas pekerjaan di panelnya, memahami kondisi khusus instalasi, dan dapat melakukan isolasi bila terjadi keadaan darurat. Ketika pendamping tidak ada, prasyarat izin kerja tidak terpenuhi sehingga pemasangan ditunda atau dilaksanakan setelah pengganti berwenang ditunjuk, lalu jadwal diperbarui dan penyimpangan dicatat. Pengalaman auditor tidak menggantikan kewenangan dan pengawasan; materi menyebut pemasangan tanpa izin kerja dan tanpa pendamping sebagai kesalahan umum. Memasang kabel tegangan sendiri justru bagian paling berisiko karena menyentuh titik bertegangan. Petugas keamanan tidak memiliki kompetensi kelistrikan dan tidak dapat bertindak saat keadaan darurat listrik. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari keteguhan menerapkan prosedur meskipun ada tekanan jadwal.",
+   "t": "kasus"
+  },
+  {
+   "q": "Panel pemasok banyak VSD dan UPS memiliki arus fundamental 400 A per fasa dengan THD arus 35%. Untuk memilih rentang CT dan memastikan analyzer membaca true RMS, rencana mencatat perkiraan arus RMS total. Nilainya adalah …",
+   "o": [
+    "≈ 540 A, dari 400 + 0,35 × 400",
+    "400 A, karena harmonisa tidak menambah arus RMS",
+    "≈ 424 A, dari 400 × √(1 + 0,35²)",
+    "≈ 260 A, dari 400 − 0,35 × 400"
+   ],
+   "a": 2,
+   "x": "THD arus adalah rasio RMS seluruh komponen harmonisa terhadap RMS fundamental. RMS harmonisa = 0,35 × 400 = 140 A. Karena komponen frekuensi berbeda saling ortogonal, arus RMS total = √(400² + 140²) = 400 × √(1 + 0,1225) ≈ 400 × 1,0595 ≈ 424 A. Hasil 540 A menjumlahkan secara aritmetika, kesalahan yang sama dengan menjumlahkan P dan Q secara langsung. Pernyataan bahwa harmonisa tidak menambah RMS keliru; harmonisa menambah arus RMS dan pemanasan konduktor meskipun tidak menambah daya aktif yang berguna. Hasil 260 A mengurangkan harmonisa, tidak bermakna fisik. Bagi perencanaan, hal ini berarti CT harus memiliki rentang di atas arus RMS total dan respons frekuensi yang memadai, dan alat harus true RMS; alat average-responding dapat salah baca signifikan pada bentuk gelombang terdistorsi. Elemen yang diuji: menentukan parameter THD dan alat ukur; asesor mencari pemahaman hubungan THD dengan RMS dan implikasinya pada pemilihan alat.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pabrik plastik memiliki 18 VSD ekstruder dan bank kapasitor otomatis di LVMDP; klien mengeluhkan kapasitor sering rusak. Satu analyzer kelas A dan dua logger tersedia. Penempatan titik ukur kualitas daya yang paling tepat adalah …",
+   "o": [
+    "Analyzer di incoming LVMDP untuk tegangan dan arus harmonisa di titik evaluasi, logger dengan fungsi harmonisa di input MCC VSD terbesar dan di feeder bank kapasitor untuk melihat arus harmonisa yang masuk kapasitor",
+    "Analyzer di satu VSD terkecil karena harmonisanya paling mudah diukur",
+    "Seluruh alat di feeder bank kapasitor karena hanya kapasitor yang bermasalah",
+    "Tidak perlu titik di feeder kapasitor karena kerusakan kapasitor tidak terkait harmonisa"
+   ],
+   "a": 0,
+   "x": "Kerusakan kapasitor pada instalasi yang banyak VSD sering berkaitan dengan arus harmonisa yang tertarik ke kapasitor atau resonansi paralel antara kapasitor dan induktansi trafo. Rencana yang tepat mengukur di titik evaluasi (incoming LVMDP) untuk THD tegangan dan TDD, di input MCC VSD terbesar untuk mengidentifikasi sumber, dan di feeder bank kapasitor untuk melihat arus harmonisa dan amplifikasi pada tiap tahap kapasitor. VSD terkecil bukan sumber dominan sehingga data kurang bermakna. Menaruh semua alat di feeder kapasitor menghilangkan informasi sumber dan titik evaluasi. Menganggap kerusakan kapasitor tidak terkait harmonisa bertentangan dengan pengetahuan dasar kualitas daya dan menutup penyelidikan penyebab yang paling mungkin. Elemen yang diuji: menentukan parameter THD dan titik ukur; asesor mencari pemilihan titik yang mampu membedakan sumber, jalur, dan dampak harmonisa.",
+   "t": "kasus"
+  },
+  {
+   "q": "Rencana pemasangan analyzer di panel pabrik di Indonesia harus mengacu pada ketentuan nasional tentang keselamatan dan kesehatan kerja listrik di tempat kerja. Acuan yang paling relevan adalah …",
+   "o": [
+    "Permenaker No. 9 Tahun 2016 tentang K3 dalam pekerjaan pada ketinggian",
+    "Permenaker No. 12 Tahun 2015 tentang K3 listrik di tempat kerja, yang mengatur pelaksanaan K3 listrik pada perencanaan, pemasangan, penggunaan, dan pemeliharaan instalasi oleh personel yang kompeten",
+    "PP 33/2023 tentang Konservasi Energi, karena audit energi adalah kewajiban pengguna energi",
+    "SNI 6197 tentang konservasi energi pada sistem pencahayaan"
+   ],
+   "a": 1,
+   "x": "Permenaker No. 12 Tahun 2015 tentang Keselamatan dan Kesehatan Kerja Listrik di Tempat Kerja mewajibkan pengusaha melaksanakan K3 listrik pada kegiatan perencanaan, pemasangan, penggunaan, perubahan, dan pemeliharaan instalasi listrik, dilaksanakan oleh personel yang kompeten dan berwenang. Pemasangan alat ukur pada panel adalah pekerjaan pada instalasi listrik sehingga regulasi ini menjadi acuan prosedur, izin kerja, dan pendampingan. Permenaker No. 9 Tahun 2016 relevan untuk pekerjaan di ketinggian, bukan bahaya listrik panel. PP 33/2023 menjadi dasar kewajiban audit energi, tetapi tidak mengatur cara aman bekerja pada panel. SNI 6197 mengatur konservasi energi pencahayaan dan tidak relevan untuk keselamatan kelistrikan. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari kemampuan merujuk regulasi K3 listrik nasional dan menerjemahkannya menjadi persyaratan personel, izin, dan APD.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Dokumentasi yang wajib dibuat pada saat pemasangan setiap power logger agar data dapat ditafsirkan dengan benar oleh analis yang tidak ikut ke lapangan adalah …",
+   "o": [
+    "Foto auditor di depan panel sebagai bukti kehadiran",
+    "Salinan faktur sewa alat dan nomor kontak vendor",
+    "Catatan singkat bahwa pemasangan berjalan lancar tanpa detail konfigurasi",
+    "Identitas panel dan titik pada SLD, konfigurasi alat (sistem sambungan, rasio CT, tegangan nominal, interval, waktu mulai), nomor seri alat dan CT, foto sambungan, hasil verifikasi awal, serta label pada alat berisi kontak dan larangan menyentuh"
+   ],
+   "a": 3,
+   "x": "Data logger hanya bermakna bila konteksnya tercatat: titik pada SLD menjelaskan beban yang diukur; konfigurasi (3 fasa 4 kawat atau 3 kawat, rasio CT, tegangan nominal, interval, waktu mulai) memungkinkan analis mengoreksi bila ada kesalahan seperti rasio CT; nomor seri menghubungkan data dengan sertifikat kalibrasi; foto sambungan membuktikan arah dan posisi CT; hasil verifikasi awal menjadi bukti mutu; label pada alat mencegah orang lain mencabut atau memindahkan alat dan menyediakan kontak darurat. Foto kehadiran auditor tidak membantu penafsiran data. Faktur sewa dan kontak vendor adalah dokumen administratif. Catatan bahwa pemasangan lancar tanpa detail konfigurasi tidak dapat diverifikasi dan tidak membantu analis bila data tampak janggal. Elemen yang diuji: menentukan titik ukur dan mendokumentasikan pemasangan; asesor mencari jejak bukti yang memungkinkan data diaudit ulang.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Rekening PLN pelanggan tegangan menengah bulan lalu mencatat 300.000 kWh dan 240.000 kVArh. PLN mengenakan biaya kelebihan kVArh bila faktor daya rata-rata di bawah 0,85, yaitu kVArh yang melebihi 0,62 kali kWh. Kelebihan kVArh dan faktor daya rata-rata yang perlu dikonfirmasi melalui logging adalah …",
+   "o": [
+    "240.000 kVArh seluruhnya ditagih, dengan PF rata-rata ≈ 0,62",
+    "≈ 54.000 kVArh, dengan PF rata-rata ≈ 0,78",
+    "≈ 15.000 kVArh, dari 0,85 × 300.000 dikurangi 240.000",
+    "Tidak ada kelebihan karena kVArh lebih kecil daripada kWh"
+   ],
+   "a": 1,
+   "x": "kVArh bebas = 0,62 × 300.000 = 186.000 kVArh. Kelebihan = 240.000 − 186.000 = 54.000 kVArh. Faktor daya rata-rata = kWh ÷ √(kWh² + kVArh²) = 300.000 ÷ √(300.000² + 240.000²) = 300.000 ÷ 384.187 ≈ 0,78, di bawah 0,85. Angka 0,62 adalah rasio kVArh/kWh yang setara PF 0,85 (tan φ untuk cos φ 0,85), bukan faktor daya; menagih seluruh kVArh juga tidak sesuai ketentuan. Angka 15.000 kVArh memakai 0,85 sebagai pengali kWh, mencampur faktor daya dengan rasio kVArh/kWh, sehingga hasilnya keliru dan bertanda salah. Anggapan tidak ada kelebihan karena kVArh lebih kecil dari kWh keliru; ambangnya adalah 62% kWh, bukan 100%. Rencana pengukuran perlu merekam kW dan kVAR per 15 menit di incoming agar pola PF dan kebutuhan kapasitor dapat dibuktikan. Elemen yang diuji: menentukan parameter P, Q, PF yang terkait tagihan; asesor mencari kemampuan menghubungkan rekening dengan parameter yang harus diukur.",
+   "t": "hitung"
+  },
+  {
+   "q": "Panel penerangan dan komputer tiga fasa empat kawat memiliki beban seimbang dengan arus fundamental 300 A per fasa dan harmonisa ketiga 30% dari fundamental. Perkiraan arus netral yang menjadi dasar keputusan memasang CT keempat pada konduktor netral adalah …",
+   "o": [
+    "≈ 270 A, karena harmonisa ketiga dari tiga fasa sefasa dan menjumlah di netral",
+    "0 A, karena beban seimbang sehingga arus netral saling meniadakan",
+    "≈ 90 A, sama dengan harmonisa ketiga satu fasa",
+    "≈ 900 A, dari penjumlahan arus fundamental ketiga fasa"
+   ],
+   "a": 0,
+   "x": "Pada beban seimbang, komponen fundamental ketiga fasa berbeda sudut 120° sehingga saling meniadakan di netral. Harmonisa ketiga (dan kelipatan tiga lainnya) dari ketiga fasa justru sefasa, sehingga menjumlah secara aritmetika: 3 × (0,30 × 300 A) = 3 × 90 = 270 A, hampir setara arus fasa. Anggapan 0 A hanya benar untuk beban seimbang linier tanpa harmonisa kelipatan tiga. Angka 90 A lupa bahwa ketiga fasa menyumbang ke netral. Angka 900 A menjumlahkan arus fundamental tanpa memperhitungkan pergeseran fasa, tidak bermakna fisik. Implikasinya bagi rencana: netral pada panel dengan beban elektronik harus diukur dengan CT keempat karena dapat mendekati atau melampaui kapasitas konduktor netral, menimbulkan panas dan beda tegangan netral-tanah. Elemen yang diuji: menentukan parameter dan titik ukur kualitas daya; asesor mencari pemahaman perilaku harmonisa kelipatan tiga dan konsekuensinya pada pemilihan titik ukur.",
+   "t": "hitung"
+  },
+  {
+   "q": "Rencana pengukuran menuntut analisis harmonisa sampai orde ke-50 pada sistem 50 Hz. Persyaratan laju sampling minimum analyzer agar komponen tertinggi dapat direkonstruksi tanpa aliasing adalah …",
+   "o": [
+    "Minimal 50 sampel per siklus, sama dengan orde harmonisa tertinggi",
+    "Minimal 25 sampel per siklus karena harmonisa genap biasanya diabaikan",
+    "Lebih dari 100 sampel per siklus, setara lebih dari 5 kHz",
+    "Tepat 2.500 sampel per siklus agar sama dengan frekuensi harmonisa ke-50"
+   ],
+   "a": 2,
+   "x": "Harmonisa ke-50 pada sistem 50 Hz berfrekuensi 50 × 50 = 2.500 Hz. Menurut kriteria Nyquist, laju sampling harus lebih dari dua kali frekuensi tertinggi, yaitu lebih dari 5.000 Hz; per siklus 50 Hz berarti lebih dari 5.000 ÷ 50 = 100 sampel per siklus. Dalam praktik analyzer memakai laju yang jauh lebih tinggi disertai filter anti-aliasing. Angka 50 sampel per siklus hanya setara 2.500 Hz, tepat pada frekuensi yang ingin diukur sehingga komponen itu tidak dapat direkonstruksi. Angka 25 sampel per siklus bahkan lebih rendah, dan alasan bahwa harmonisa genap diabaikan tidak mengubah kebutuhan sampling untuk orde ganjil tinggi. Angka 2.500 sampel per siklus mencampur frekuensi (Hz) dengan jumlah sampel per siklus; nilai tersebut berlebihan dan bukan syarat minimum. Elemen yang diuji: menentukan alat ukur sesuai parameter THD; asesor mencari pemahaman dasar spesifikasi alat yang menentukan validitas data harmonisa.",
+   "t": "hitung"
+  },
+  {
+   "q": "Energi feeder kompresor selama 7 hari terukur 40.000 kWh. Komponen ketidakpastian yang tercantum pada rencana: akurasi analyzer ±0,5%, akurasi CT Rogowski ±1,0%, dan galat posisi konduktor dalam kumparan ±1,0%, semuanya independen. Ketidakpastian gabungan yang paling tepat dilaporkan adalah …",
+   "o": [
+    "±2,5% atau ±1.000 kWh, dari penjumlahan linear semua komponen",
+    "±1,0% atau ±400 kWh, dari komponen terbesar saja",
+    "±0,5% atau ±200 kWh, karena hanya akurasi analyzer yang tercantum pada sertifikat",
+    "±1,5% atau ±600 kWh, dari akar jumlah kuadrat komponen independen"
+   ],
+   "a": 3,
+   "x": "Untuk komponen yang independen, ketidakpastian gabungan dihitung dengan akar jumlah kuadrat: √(0,5² + 1,0² + 1,0²) = √(0,25 + 1 + 1) = √2,25 = 1,5%; terhadap 40.000 kWh menjadi ±600 kWh. Penjumlahan linear (±2,5%) adalah batas terburuk yang mengasumsikan semua galat terjadi searah sekaligus, terlalu konservatif untuk komponen independen. Memakai komponen terbesar saja (±1,0%) mengabaikan kontribusi lain yang setara besarnya. Memakai akurasi analyzer saja (±0,5%) adalah kesalahan paling umum: rantai pengukuran mencakup CT dan pemasangannya, sering kali lebih dominan daripada alat utama. Hasil ini juga menunjukkan pentingnya prosedur pemasangan, seperti memusatkan konduktor di dalam kumparan Rogowski, untuk menekan galat posisi. Elemen yang diuji: menentukan alat ukur dan mutu data; asesor mencari kemampuan menyusun anggaran ketidakpastian rantai ukur sesuai tuntutan data yang akurat dan dapat diulang pada ISO 50001:2018 klausul 6.6.",
+   "t": "hitung"
+  },
+  {
+   "q": "Daya aktif aktual feeder adalah 120 kW di fasa R, 110 kW di fasa S, dan 100 kW di fasa T, tetapi CT fasa S terpasang terbalik dan tidak diverifikasi. Daya total yang terekam analyzer dibandingkan daya aktual adalah …",
+   "o": [
+    "Terekam ≈ 110 kW, padahal aktual 330 kW",
+    "Terekam ≈ 220 kW, padahal aktual 330 kW",
+    "Terekam 330 kW karena analyzer menjumlahkan nilai mutlak tiap fasa",
+    "Terekam ≈ −110 kW karena satu fasa negatif membuat total negatif"
+   ],
+   "a": 0,
+   "x": "CT terbalik membalik tanda arus fasa tersebut sehingga daya fasa S terbaca −110 kW. Analyzer menjumlahkan daya bertanda: 120 + (−110) + 100 = 110 kW, sedangkan aktual 120 + 110 + 100 = 330 kW; energi tercatat hanya sepertiga nilai sebenarnya. Angka 220 kW muncul bila fasa S dianggap nol, bukan negatif. Anggapan bahwa analyzer menjumlahkan nilai mutlak keliru; daya bertanda dipakai agar aliran balik (misalnya dari PLTS atau genset) dapat dideteksi. Angka −110 kW mengira satu fasa negatif membuat seluruh total negatif tanpa menjumlahkan fasa lain. Kesalahan sebesar ini tidak dapat dibedakan dari pola beban rendah bila tidak ada pembanding, sehingga rencana wajib memuat verifikasi daya per fasa dan perbandingan dengan meter panel saat pemasangan. Elemen yang diuji: menentukan titik ukur dan prosedur pemasangan CT; asesor mencari pemahaman konsekuensi arah CT, sesuai kesalahan umum yang disebut materi (daya negatif).",
+   "t": "hitung"
+  },
+  {
+   "q": "Trafo 1.250 kVA memasok pabrik dengan demand puncak 15 menit terukur 950 kW pada PF 0,88. Klien berencana menambah mesin 150 kW pada PF 0,85 yang beroperasi bersamaan saat puncak. Perkiraan pembebanan trafo setelah penambahan adalah …",
+   "o": [
+    "≈ 86%, masih aman karena hanya beban saat ini yang relevan",
+    "≈ 100%, trafo akan penuh sehingga perlu kompensasi daya reaktif, pengaturan beban, atau evaluasi kapasitas",
+    "≈ 88%, dari 1.100 kW dibagi 1.250 kVA",
+    "≈ 76%, dari 950 kW dibagi 1.250 kVA"
+   ],
+   "a": 1,
+   "x": "Beban saat ini S1 = 950 ÷ 0,88 ≈ 1.080 kVA (≈ 86%), dengan Q1 = 950 × tan(arccos 0,88) ≈ 950 × 0,540 ≈ 513 kVAR. Mesin baru: Q2 = 150 × tan(arccos 0,85) ≈ 150 × 0,620 ≈ 93 kVAR. Total P = 1.100 kW, Q ≈ 606 kVAR, sehingga S = √(1.100² + 606²) ≈ 1.256 kVA atau sekitar 100% kapasitas trafo. Angka 86% hanya menghitung beban saat ini dan mengabaikan rencana klien. Angka 88% membagi kW dengan kVA, mencampur daya aktif dan daya semu sehingga pembebanan tampak lebih rendah. Angka 76% mengulang kesalahan yang sama pada beban saat ini. Perhitungan ini hanya dapat dilakukan bila rencana merekam kW dan kVAR pada interval 15 menit di incoming, termasuk saat beban puncak. Elemen yang diuji: menentukan parameter profil beban P, Q, S; asesor mencari penggunaan daya semu untuk pembebanan trafo dan penjumlahan vektor yang benar.",
+   "t": "hitung"
+  },
+  {
+   "q": "Logging 7 hari menghasilkan nilai THD tegangan teragregasi 10 menit. Menurut kriteria persentil ke-95 mingguan IEEE 519-2014, jumlah maksimum nilai 10 menit yang boleh melampaui batas agar bus masih dinyatakan patuh adalah …",
+   "o": [
+    "0 nilai, karena tidak boleh ada satu pun nilai di atas batas",
+    "≈ 101 nilai, setara 10% data",
+    "≈ 50 nilai, setara 5% dari 1.008 nilai",
+    "≈ 504 nilai, setara setengah data"
+   ],
+   "a": 2,
+   "x": "Jumlah nilai 10 menit per hari = 24 × 6 = 144; selama 7 hari = 1.008 nilai. Persentil ke-95 tidak melampaui batas berarti paling banyak 5% nilai boleh di atas batas: 0,05 × 1.008 ≈ 50 nilai (sekitar 8,4 jam kumulatif). Menuntut nol nilai lebih ketat daripada standar dan mengabaikan sifat statistik kriteria tersebut. Angka 101 nilai memakai 10%, yang setara persentil ke-90. Angka 504 nilai setara median, terlalu longgar dan tidak dikenal standar. Pemahaman ini menjelaskan mengapa logging harus mencakup minimal satu minggu penuh tanpa celah: data yang hilang mengurangi jumlah nilai dan melemahkan dasar statistik. Untuk nilai 3 detik harian dipakai persentil ke-99 terhadap 1,5 kali batas. Elemen yang diuji: menentukan durasi logging dan parameter THD; asesor mencari kemampuan menghubungkan durasi, interval agregasi, dan kriteria evaluasi.",
+   "t": "hitung"
+  },
+  {
+   "q": "Panel distribusi 400 V di pabrik lama memakai sistem tiga fasa tiga kawat tanpa konduktor netral yang tersedia di panel. Analyzer secara bawaan dikonfigurasi untuk sistem tiga fasa empat kawat. Rencana pemasangan yang paling tepat adalah …",
+   "o": [
+    "Menghubungkan kabel netral analyzer ke rangka panel sebagai pengganti netral tanpa mengubah konfigurasi",
+    "Membiarkan kabel netral analyzer tidak terhubung dan tetap memakai konfigurasi empat kawat",
+    "Mengukur hanya satu fasa lalu mengalikan tiga karena beban dianggap seimbang",
+    "Mengubah konfigurasi ke tiga fasa tiga kawat (metode dua elemen atau sesuai manual), menghubungkan tegangan antarfasa, dan memverifikasi diagram vektor"
+   ],
+   "a": 3,
+   "x": "Konfigurasi analyzer harus sesuai sistem yang diukur. Pada sistem tiga kawat, tegangan fasa-netral tidak tersedia, sehingga alat diatur ke mode tiga fasa tiga kawat (metode dua wattmeter atau Aron, atau mode tiga CT dengan acuan sesuai manual), dengan tegangan antarfasa sebagai masukan, lalu diagram vektor diverifikasi. Menghubungkan netral alat ke rangka panel tanpa mengubah konfigurasi membuat alat menghitung daya per fasa terhadap tanah, yang tidak sama dengan netral sistem, sehingga hasil keliru. Membiarkan netral mengambang dengan konfigurasi empat kawat menghasilkan tegangan fasa yang tidak stabil dan daya yang salah. Mengukur satu fasa lalu mengalikan tiga mengabaikan ketidakseimbangan yang justru termasuk parameter wajib. Elemen yang diuji: menentukan titik ukur dan konfigurasi pemasangan; asesor mencari pengenalan sistem sambungan dari SLD sebelum memasang alat.",
+   "t": "kasus"
+  },
+  {
+   "q": "Busbar incoming LVMDP tertutup pelindung (shroud) sehingga tidak ada ruang untuk memasang CT fleksibel tanpa membongkar panel. Panel memiliki CT proteksi dan meter 1.600/5 A dengan terminal uji (test terminal block) yang dapat diakses. Rencana yang paling tepat adalah …",
+   "o": [
+    "Menjepitkan CT klem 5 A pada kabel sekunder di terminal uji dengan pengaturan rasio 1.600/5 di analyzer, di bawah izin kerja, tanpa pernah membuka rangkaian sekunder CT",
+    "Membuka shroud saat panel bertegangan agar CT fleksibel dapat dipasang langsung di busbar",
+    "Memutus kabel sekunder CT di terminal uji lalu menyisipkan analyzer secara seri",
+    "Mengukur di feeder keluar satu per satu lalu menjumlahkan hasilnya sebagai pengganti incoming"
+   ],
+   "a": 0,
+   "x": "Bila busbar tidak dapat dijangkau, memanfaatkan sekunder CT yang sudah ada adalah praktik lazim: CT klem kecil dijepitkan pada kabel sekunder di terminal uji dan analyzer dikonfigurasi dengan rasio CT panel (1.600/5), dilakukan di bawah izin kerja; akurasi gabungan memperhitungkan kelas CT panel. Membuka shroud saat bertegangan meningkatkan risiko kontak langsung dan busur api tanpa kebutuhan yang mendesak. Memutus sekunder CT untuk menyisipkan alat secara seri sangat berbahaya: rangkaian sekunder CT yang terbuka saat primer berarus dapat menimbulkan tegangan sangat tinggi yang merusak CT dan membahayakan orang. Menjumlahkan feeder keluar yang diukur bergiliran tidak simultan, sehingga tidak menggantikan incoming dan kehilangan informasi rugi serta beban kecil. Elemen yang diuji: menentukan titik ukur di panel dan menyiapkan prosedur keselamatan; asesor mencari alternatif aman dan pemahaman bahaya sekunder CT terbuka.",
+   "t": "kasus"
+  },
+  {
+   "q": "LVMDP dilengkapi bank kapasitor otomatis enam tahap, tetapi PF bulanan tetap di bawah 0,85 dan operator menyebut beberapa tahap sering tidak masuk. Rencana pengukuran yang paling tepat untuk mendiagnosis masalah ini adalah …",
+   "o": [
+    "Mengukur kapasitansi tiap tahap dengan alat ukur kapasitansi saat panel bertegangan",
+    "Logging kW, kVAR, dan PF di incoming sekaligus arus feeder bank kapasitor, mencatat status tahap dan pengaturan regulator (target PF, waktu tunda), serta memeriksa harmonisa di feeder kapasitor",
+    "Logging PF di incoming saja karena PF sudah menggambarkan kinerja kapasitor",
+    "Mengganti seluruh tahap kapasitor sebelum pengukuran agar hasilnya mencerminkan kondisi baru"
+   ],
+   "a": 1,
+   "x": "Diagnosis membutuhkan hubungan antara kebutuhan daya reaktif beban dan respons bank kapasitor. Logging kW, kVAR, dan PF di incoming menunjukkan kebutuhan; arus feeder kapasitor menunjukkan kVAR yang benar-benar disuplai tiap saat; status tahap dan pengaturan regulator menjelaskan mengapa tahap tidak masuk; harmonisa di feeder kapasitor menunjukkan apakah kapasitor terbebani arus harmonisa atau mengalami degradasi. Mengukur kapasitansi saat bertegangan tidak aman dan tidak mungkin; pengujian kapasitansi dilakukan saat bank diisolasi dan dikosongkan muatannya. PF di incoming saja hanya menunjukkan gejala, bukan penyebab. Mengganti tahap sebelum pengukuran menghilangkan kondisi eksisting sehingga penyebab, misalnya pengaturan regulator, tidak terungkap dan masalah dapat berulang. Elemen yang diuji: menentukan parameter Q dan PF beserta titik ukur pendukung; asesor mencari rancangan pengukuran yang menjelaskan penyebab, bukan sekadar gejala.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pabrik menyalakan genset 1.000 kVA setiap hari pukul 17.00–22.00 untuk menghindari tarif waktu beban puncak dan saat PLN padam, melalui panel sinkron yang memasok LVMDP. Rencana titik ukur yang paling tepat adalah …",
+   "o": [
+    "Mengukur di sisi PLN saja karena genset bukan bagian dari konsumsi listrik pabrik",
+    "Mengukur di LVMDP saja lalu memisahkan PLN dan genset berdasarkan jam operasi",
+    "Mengukur di incoming PLN dan di output genset secara bersamaan dengan jam tersinkron, serta mencatat perpindahan sumber, agar profil beban total dan kontribusi tiap sumber dapat dipisahkan",
+    "Mengukur di output genset saja karena tarif genset lebih mahal"
+   ],
+   "a": 2,
+   "x": "Ketika dua sumber memasok beban yang sama, profil beban total adalah jumlah keduanya, sedangkan biaya dan efisiensi berbeda per sumber (tarif PLN WBP versus konsumsi solar per kWh genset). Pengukuran simultan di incoming PLN dan output genset dengan jam tersinkron, ditambah catatan perpindahan sumber, memungkinkan auditor memisahkan profil, menghitung spesifik konsumsi bahan bakar genset bila dipadukan data solar, dan menilai kelayakan strategi genset saat puncak. Mengukur di sisi PLN saja menghilangkan beban lima jam per hari dari profil. Mengukur di LVMDP saja lalu memisah berdasarkan jam mengabaikan kemungkinan operasi paralel atau sinkron yang membuat kedua sumber memasok bersamaan. Mengukur di output genset saja menghilangkan 19 jam data. Elemen yang diuji: menentukan titik ukur di panel dan durasi; asesor mencari pemahaman konfigurasi sumber dan sinkronisasi data.",
+   "t": "kasus"
+  },
+  {
+   "q": "Klien ingin hasil logging di incoming direkonsiliasi dengan meter elektronik PLN (data AMR) yang mencatat energi WBP dan LWBP serta demand 15 menit. Pengaturan rencana yang paling penting agar rekonsiliasi bermakna adalah …",
+   "o": [
+    "Memakai interval 1 menit dan menjumlahkan data secara bebas tanpa memperhatikan awal interval",
+    "Mengandalkan jam bawaan analyzer dari pabrik karena sudah akurat",
+    "Merekonsiliasi hanya total energi bulanan tanpa memperhatikan pembagian waktu",
+    "Menyinkronkan jam analyzer dengan acuan waktu yang sama dengan meter PLN dan memakai interval 15 menit yang dimulai tepat pada kelipatan :00, :15, :30, :45, sehingga demand dan pembagian WBP/LWBP sebanding"
+   ],
+   "a": 3,
+   "x": "Demand PLN dihitung per blok 15 menit yang dimulai pada menit kelipatan lima belas, dan energi dibagi menurut periode WBP dan LWBP berdasarkan jam meter. Agar data analyzer sebanding, jamnya harus disinkronkan dengan acuan yang sama dan blok 15 menit dimulai pada batas yang sama; dengan demikian demand maksimum, energi per periode, dan selisih rekonsiliasi bermakna. Interval 1 menit dapat diagregasi, tetapi menjumlahkan tanpa memperhatikan batas blok menghasilkan demand yang berbeda dari tagihan. Jam bawaan pabrik bisa bergeser menit sampai jam dan zona waktunya mungkin tidak sesuai. Rekonsiliasi total bulanan saja tidak menguji pembagian WBP/LWBP yang menentukan biaya dan peluang pergeseran beban. Materi menyebut interval 15 menit dipilih karena sesuai interval demand PLN. Elemen yang diuji: menentukan durasi dan interval logging; asesor mencari keselarasan waktu sebagai syarat validitas perbandingan data.",
+   "t": "kasus"
+  },
+  {
+   "q": "Power analyzer sewaan tiba sehari sebelum pemasangan, dan sertifikat kalibrasinya ternyata kedaluwarsa dua bulan lalu. Vendor menyatakan alat baru diservis dan berfungsi normal. Keputusan yang paling tepat adalah …",
+   "o": [
+    "Meminta unit pengganti bersertifikat kalibrasi berlaku atau mengalibrasikan alat sebelum dipakai; bila terpaksa menunda, mencatat perubahan jadwal pada rencana",
+    "Tetap memakai alat karena kedaluwarsa dua bulan tidak signifikan dan vendor menjamin fungsinya",
+    "Memakai alat lalu menyebutkan dalam laporan bahwa sertifikat kedaluwarsa sehingga tanggung jawab berpindah ke vendor",
+    "Membandingkan alat dengan meter panel klien satu kali, lalu menganggapnya sudah terkalibrasi"
+   ],
+   "a": 0,
+   "x": "Data audit harus tertelusur ke standar melalui kalibrasi yang berlaku; ISO 50001:2018 klausul 6.6 menuntut peralatan yang akurat dan dapat diulang dengan rekaman kalibrasi, dan materi unit menempatkan kalibrasi sebagai bagian pemilihan alat. Keputusan yang benar adalah meminta unit pengganti yang sertifikatnya berlaku atau mengalibrasikan alat di laboratorium terakreditasi sebelum dipakai, serta memperbarui jadwal bila perlu. Kedaluwarsa dua bulan tetap berarti tidak ada bukti akurasi; servis atau jaminan fungsi bukan kalibrasi. Mengungkap kedaluwarsa di laporan tidak memindahkan tanggung jawab, karena auditor yang memilih memakai alat tersebut, dan klien dapat menolak hasil. Membandingkan dengan meter panel yang juga tidak diketahui status kalibrasinya bukan kalibrasi, meskipun berguna sebagai verifikasi silang. Elemen yang diuji: menentukan alat ukur; asesor mencari integritas dalam memenuhi persyaratan ketertelusuran meskipun ada tekanan jadwal.",
+   "t": "kasus"
+  },
+  {
+   "q": "Rencana audit menuntut kinerja chiller (kW/TR), tetapi feeder di LVMDP yang akan dipasangi logger ternyata memasok chiller sekaligus pompa air dingin, pompa kondensor, dan fan cooling tower. Penyesuaian titik ukur yang paling tepat adalah …",
+   "o": [
+    "Tetap memakai feeder gabungan dan menganggap seluruh daya sebagai daya chiller",
+    "Memasang logger pada incoming starter atau panel chiller untuk daya kompresor, dan mengukur pompa serta fan cooling tower secara terpisah agar kW/TR chiller dan kW/TR sistem dapat dihitung",
+    "Mengurangkan daya nameplate pompa dan fan dari daya feeder gabungan tanpa pengukuran",
+    "Mengukur hanya pompa dan fan, lalu menyimpulkan daya chiller dari rekening listrik bulanan"
+   ],
+   "a": 1,
+   "x": "kW/TR chiller didefinisikan dari daya kompresor (atau input chiller) dibagi kapasitas pendinginan, sedangkan kW/TR sistem memasukkan pompa dan cooling tower. Bila feeder tercampur, titik ukur harus dipindah ke input chiller (starter atau panel chiller) dan beban pendukung diukur terpisah, sehingga keduanya dapat dihitung dan dibandingkan dengan acuan. Menganggap seluruh daya feeder sebagai daya chiller membuat kW/TR chiller tampak buruk dan menyesatkan rekomendasi. Mengurangkan nameplate pompa dan fan mengabaikan beban aktual yang sering berbeda jauh dari nameplate, terutama bila memakai VSD atau throttling. Menyimpulkan daya chiller dari rekening bulanan tidak mungkin karena rekening tidak memisahkan beban. Elemen yang diuji: menentukan titik ukur di panel yang mewakili SEU; asesor mencari kesesuaian titik dengan parameter kinerja yang dihitung.",
+   "t": "kasus"
+  },
+  {
+   "q": "Klien mengeluhkan beberapa mesin injeksi sering trip ketika kompresor 160 kW dengan starter langsung (DOL) menyala. Rencana pengukuran perlu mengonfirmasi hubungan sebab-akibat tersebut. Pengaturan yang paling tepat adalah …",
+   "o": [
+    "Merekam tren 15 menit di incoming dan membandingkan rata-rata tegangan saat kompresor menyala dan mati",
+    "Mengukur arus start kompresor dengan tang ampere analog biasa satu kali",
+    "Mengaktifkan perekaman kejadian di panel yang memasok mesin injeksi dengan ambang dip tegangan (misalnya 90% tegangan nominal) dan bentuk gelombang, sekaligus mencatat waktu start kompresor dan waktu trip mesin dengan jam tersinkron",
+    "Memasang analyzer di kompresor saja karena sumber masalahnya sudah jelas"
+   ],
+   "a": 2,
+   "x": "Start langsung motor besar menarik arus beberapa kali arus nominal selama beberapa detik dan dapat menimbulkan dip tegangan yang membuat kontrol mesin sensitif trip. Membuktikannya memerlukan perekaman kejadian dengan resolusi setengah siklus atau nilai RMS per siklus, ambang dip yang sesuai, dan bentuk gelombang di panel korban, serta catatan waktu start kompresor dan waktu trip dengan jam tersinkron agar korelasinya jelas. Tren 15 menit meratakan dip berdurasi detik sehingga tidak terlihat. Tang ampere analog sekali ukur tidak dapat menangkap lonjakan dan tidak mengukur tegangan di panel korban. Memasang alat di kompresor saja mengukur penyebab yang diduga tetapi tidak membuktikan dampaknya pada mesin injeksi; kesimpulan sebelum data adalah prasangka. Elemen yang diuji: menentukan parameter, titik ukur, dan mode logging; asesor mencari kemampuan merancang pengukuran yang menguji hipotesis.",
+   "t": "kasus"
+  },
+  {
+   "q": "Klien meminta hasil pengukuran kualitas daya dapat dipakai sebagai bukti kontraktual dengan pemasok listrik. Kelas instrumen menurut IEC 61000-4-30 yang paling tepat dicantumkan pada rencana adalah …",
+   "o": [
+    "Kelas S, karena cukup untuk semua keperluan termasuk sengketa kontraktual",
+    "Tidak ada pengaruh kelas, karena semua analyzer menghitung THD dengan rumus yang sama",
+    "Kelas B, karena paling mudah diperoleh di pasar sewa alat",
+    "Kelas A, karena menetapkan metode pengukuran, agregasi, dan akurasi yang terdefinisi sehingga hasil dari alat berbeda dapat dibandingkan untuk keperluan kontraktual dan kepatuhan"
+   ],
+   "a": 3,
+   "x": "IEC 61000-4-30 mendefinisikan metode pengukuran parameter kualitas daya. Kelas A dipakai bila hasil harus dapat diulang dan dibandingkan antaralat, misalnya untuk verifikasi kepatuhan standar atau penyelesaian sengketa kontraktual, karena metode, interval agregasi (10/12 siklus, 150/180 siklus, 10 menit), sinkronisasi waktu, dan akurasinya ditetapkan ketat. Kelas S ditujukan untuk survei statistik dan penilaian kualitas daya umum dengan persyaratan lebih longgar, sehingga kurang kuat sebagai bukti kontraktual. Anggapan bahwa kelas tidak berpengaruh keliru, karena perbedaan jendela pengukuran, agregasi, dan penanganan flagging dapat menghasilkan angka berbeda. Kelas B pada edisi lama ditujukan untuk metode yang ditetapkan pabrikan, sehingga tidak sesuai bila bukti harus diterima pihak lain. Materi unit juga menyebut analyzer kelas A atau S. Elemen yang diuji: menentukan alat ukur sesuai tujuan; asesor mencari kecocokan kelas alat dengan penggunaan data.",
+   "t": "regulasi"
+  },
+  {
+   "q": "NFPA 70E dipakai klien sebagai acuan keselamatan listrik. Definisi batas busur api (arc flash boundary) yang perlu dipahami auditor ketika menetapkan area kerja di depan panel adalah …",
+   "o": [
+    "Jarak dari sumber busur di mana energi insiden sama dengan 1,2 cal/cm² (5 J/cm²), ambang timbulnya luka bakar derajat dua pada kulit tanpa pelindung",
+    "Jarak di mana tegangan sentuh turun di bawah 50 V",
+    "Jarak minimum yang hanya boleh dilampaui orang yang tidak berkualifikasi bila didampingi",
+    "Jarak tetap 1 meter dari pintu panel untuk semua tingkat tegangan"
+   ],
+   "a": 0,
+   "x": "NFPA 70E mendefinisikan batas busur api sebagai jarak dari potensi sumber busur di mana energi insiden sama dengan 1,2 cal/cm² (5 J/cm²), tingkat yang dapat menimbulkan luka bakar derajat dua pada kulit tanpa pelindung. Setiap orang di dalam batas ini harus memakai APD tahan busur sesuai energi insidennya. Jarak tegangan sentuh 50 V bukan definisi batas busur; itu konsep perlindungan sentuh tidak langsung. Jarak yang boleh dilampaui orang tidak berkualifikasi bila didampingi adalah batas pendekatan terbatas (limited approach boundary), konsep sengatan listrik, bukan busur api. Jarak tetap 1 meter untuk semua tegangan keliru karena batas busur dihitung dari arus hubung singkat, waktu pemutusan proteksi, dan konfigurasi peralatan, sehingga dapat jauh melebihi 1 meter pada LVMDP besar. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari pemahaman konsep batas yang menjadi dasar pemilihan APD dan penandaan area kerja.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Pada evaluasi distorsi arus menurut IEEE 519-2014, besaran TDD dipakai sebagai pengganti THD arus. Penyebut yang dipakai dalam perhitungan TDD adalah …",
+   "o": [
+    "Arus fundamental sesaat pada saat pengukuran",
+    "Arus beban demand maksimum (IL) di PCC, lazimnya rata-rata demand maksimum 12 bulan",
+    "Arus nominal trafo yang tertera pada pelat nama",
+    "Arus hubung singkat maksimum di PCC"
+   ],
+   "a": 1,
+   "x": "TDD (total demand distortion) adalah RMS arus harmonisa dibagi arus beban demand maksimum IL di PCC, yang lazimnya dihitung sebagai rata-rata arus demand maksimum 12 bulan terakhir. Dengan penyebut tetap ini, beban ringan dengan arus harmonisa kecil tetapi THD persentase tinggi tidak dinilai melanggar secara berlebihan. Memakai arus fundamental sesaat menghasilkan THD arus, bukan TDD, dan inilah sumber kesalahpahaman ketika THD arus tinggi pada malam hari dianggap pelanggaran. Arus nominal trafo bukan arus beban dan biasanya lebih besar dari IL, sehingga TDD menjadi terlalu kecil. Arus hubung singkat dipakai untuk rasio Isc/IL yang menentukan batas TDD, bukan sebagai penyebut TDD. Implikasinya bagi rencana: auditor perlu meminta data demand maksimum historis dari rekening atau meter agar IL dapat ditetapkan. Elemen yang diuji: menentukan parameter THD dan data pendukung evaluasi; asesor mencari ketepatan definisi.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Pemasangan sambungan tegangan di sebuah panel hanya dapat dilakukan dengan melepas pelindung terminal sehingga bagian bertegangan terbuka, dan panel dapat dipadamkan sebentar. Urutan penguncian dan penandaan (LOTO) yang paling tepat adalah …",
+   "o": [
+    "Mematikan MCB panel → langsung memasang sambungan karena MCB sudah mati → menyalakan kembali",
+    "Memasang gembok pada pintu panel → memasang sambungan saat panel masih bertegangan → melepas gembok",
+    "Memberi tahu pihak terdampak → mengidentifikasi semua sumber → memadamkan dan mengisolasi → memasang gembok dan label → menguji ketiadaan tegangan dengan penguji yang dicek pada sumber hidup → memasang sambungan → melepas LOTO sesuai prosedur",
+    "Menandai panel dengan label peringatan saja tanpa gembok karena pekerjaan singkat"
+   ],
+   "a": 2,
+   "x": "LOTO memastikan energi berbahaya terisolasi dan tidak dapat dihidupkan kembali selama pekerjaan. Urutannya: memberi tahu pihak terdampak, mengidentifikasi semua sumber (termasuk sumber cadangan seperti genset atau kapasitor yang menyimpan muatan), memadamkan dan mengisolasi, memasang gembok dan label pribadi, menguji ketiadaan tegangan dengan penguji yang diperiksa pada sumber hidup sebelum dan sesudah, baru bekerja, lalu melepas LOTO setelah semua orang dan alat aman. Mematikan MCB tanpa mengunci dan tanpa menguji tidak menjamin panel bebas tegangan, karena MCB dapat dinyalakan orang lain atau ada sumber lain. Mengunci pintu panel lalu bekerja bertegangan membalik tujuan LOTO. Label tanpa gembok tidak mencegah penyalaan dan bukan isolasi yang memadai. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari urutan LOTO lengkap, terutama pengujian ketiadaan tegangan sebelum menyentuh, sesuai kunci materi.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Periode logging 7 hari telah selesai. Prosedur pelepasan power analyzer dari panel bertegangan yang paling tepat adalah …",
+   "o": [
+    "Mencabut semua kabel dan CT secepatnya, lalu mengunduh data di kantor",
+    "Meminta operator produksi melepas alat agar auditor tidak perlu kembali ke lokasi",
+    "Menghentikan rekaman lalu langsung menutup izin kerja tanpa memeriksa data",
+    "Di bawah izin kerja dan APD yang sama, menghentikan rekaman serta mengunduh dan memeriksa kelengkapan data sebelum melepas, melepas sambungan sesuai manual (umumnya kebalikan urutan pemasangan), memastikan panel kembali tertutup, lalu menutup izin kerja"
+   ],
+   "a": 3,
+   "x": "Pelepasan alat sama berisikonya dengan pemasangan karena tetap bekerja di dekat bagian bertegangan, sehingga memerlukan izin kerja, pendamping, dan APD yang sama. Data diunduh dan diperiksa kelengkapannya sebelum alat dilepas, agar bila ada celah, logging masih dapat diperpanjang tanpa pemasangan ulang. Sambungan dilepas sesuai manual, umumnya urutan kebalikan pemasangan, lalu panel dipastikan tertutup rapat dan izin kerja ditutup secara resmi. Mencabut secepatnya dan mengunduh di kantor berisiko kehilangan data tanpa kesempatan perbaikan, serta tergesa-gesa meningkatkan risiko kecelakaan. Menyerahkan pelepasan kepada operator produksi yang bukan personel berwenang dan tidak memahami alat memindahkan risiko kepada orang lain. Menutup izin tanpa memeriksa data membuang kesempatan verifikasi. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari prosedur lengkap dari pemasangan sampai penutupan izin.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Sebelum pemasangan alat di empat panel, auditor memimpin pengarahan singkat (toolbox talk) bersama teknisi pendamping. Isi pengarahan yang paling tepat adalah …",
+   "o": [
+    "Urutan pekerjaan per panel, bahaya utama dan pengendaliannya, pembagian peran, APD yang diwajibkan, tindakan darurat dan lokasi pemutus, serta hak setiap orang untuk menghentikan pekerjaan bila kondisi tidak aman",
+    "Penjelasan tujuan audit energi dan target penghematan yang diharapkan manajemen",
+    "Pembacaan daftar hadir dan pembagian konsumsi tim",
+    "Penjelasan spesifikasi teknis analyzer dan cara mengunduh data"
+   ],
+   "a": 0,
+   "x": "Pengarahan singkat sebelum kerja memastikan semua orang memahami apa yang akan dikerjakan dan bagaimana tetap aman: urutan pekerjaan per panel, bahaya utama (sengatan listrik, busur api, CT sekunder terbuka) beserta pengendaliannya, peran masing-masing (pelaksana, pendamping, pengawas), APD sesuai label busur, tindakan darurat dan lokasi pemutus atau alat pemadam, serta hak menghentikan pekerjaan (stop work authority). Tujuan audit dan target penghematan penting untuk rapat pembukaan, tetapi tidak menyiapkan orang menghadapi bahaya. Daftar hadir dan konsumsi adalah hal administratif. Spesifikasi analyzer dan cara unduh relevan bagi tim teknis, tetapi bukan inti pengarahan keselamatan. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari komunikasi bahaya dan pengendalian yang dilakukan sebelum menyentuh panel.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Selama 7 hari logging di empat panel, rencana menetapkan pemantauan berkala terhadap alat. Prosedur pemantauan yang paling tepat adalah …",
+   "o": [
+    "Tidak ada pemantauan agar panel tidak dibuka berulang kali dan risiko berkurang",
+    "Pemeriksaan harian status alat (perekaman berjalan, sisa memori, baterai atau suplai, bacaan sesaat wajar) secara jarak jauh bila tersedia atau dari luar panel, unduhan cadangan berkala, serta pencatatan hasil pemeriksaan",
+    "Membuka panel setiap jam untuk memastikan CT tidak bergeser",
+    "Meminta satpam melaporkan bila lampu alat padam"
+   ],
+   "a": 1,
+   "x": "Pemantauan berkala menemukan kegagalan lebih awal (alat berhenti, memori hampir penuh, suplai terputus, CT terlepas) sehingga data yang hilang dapat diganti dengan memperpanjang periode. Praktik yang baik adalah pemeriksaan harian status alat, sebisa mungkin jarak jauh (Wi-Fi atau aplikasi) atau melalui tampilan tanpa membuka panel, unduhan cadangan berkala, dan pencatatan hasil pemeriksaan; materi juga menyebut perlunya rencana backup data harian. Tanpa pemantauan, kegagalan baru diketahui di akhir periode ketika sudah terlambat. Membuka panel setiap jam meningkatkan paparan risiko listrik tanpa manfaat sebanding. Laporan satpam tentang lampu alat tidak memeriksa memori, data, atau bacaan, dan satpam tidak boleh mendekati panel. Elemen yang diuji: menentukan durasi logging dan prosedur pendukungnya; asesor mencari keseimbangan antara kontrol mutu data dan pembatasan paparan risiko.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Profil beban 7 hari sebuah pabrik akan dianalisis untuk mencari beban dasar yang tidak perlu. Rencana menetapkan pencatatan kejadian operasional selama logging. Cara pencatatan yang paling tepat adalah …",
+   "o": [
+    "Mengandalkan ingatan supervisor produksi saat wawancara setelah logging selesai",
+    "Mencatat hanya kejadian yang dianggap auditor menarik ketika berada di lokasi",
+    "Formulir log harian baku yang diisi PIC klien dengan waktu dari jam tersinkron: pergantian shift, mesin besar hidup dan mati, gangguan, pemadaman, perawatan, dan perubahan produksi",
+    "Mengunduh jadwal produksi rencana bulan lalu sebagai pengganti log aktual"
+   ],
+   "a": 2,
+   "x": "Profil beban hanya dapat dijelaskan bila kejadian operasional diketahui waktunya; materi menyebut pencatatan kejadian produksi sebagai bagian rencana durasi dan interval. Formulir baku yang diisi PIC klien dengan waktu dari jam yang disinkronkan dengan logger memungkinkan analis mencocokkan lonjakan atau penurunan beban dengan penyebabnya, serta membedakan beban dasar yang sah (misalnya pendingin bahan baku) dari pemborosan (misalnya kompresor menyala saat libur). Ingatan supervisor setelah periode selesai tidak andal untuk waktu dan urutan kejadian. Mencatat hanya saat auditor berada di lokasi meninggalkan sebagian besar periode tanpa catatan dan rawan bias. Jadwal rencana bulan lalu bukan kejadian aktual dan sering berbeda dari realisasi. Elemen yang diuji: menentukan durasi logging dan data pendukung profil beban; asesor mencari kesiapan variabel penjelas untuk analisis.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Auditor energi yang bukan personel listrik berwenang di pabrik ingin mengamati langsung pemasangan CT di LVMDP. Pengaturan posisi orang di depan panel yang paling tepat menurut konsep batas pendekatan NFPA 70E adalah …",
+   "o": [
+    "Auditor boleh mendekat sampai menyentuh pintu panel asalkan tidak menyentuh busbar",
+    "Auditor boleh melewati batas pendekatan terlarang bila memakai sarung tangan isolasi",
+    "Auditor cukup berdiri di belakang pendamping tanpa memperhatikan jarak karena pendamping yang bekerja",
+    "Auditor tetap di luar batas busur api kecuali memakai APD yang sesuai, boleh memasuki batas pendekatan terbatas hanya bila didampingi personel berkualifikasi, dan tidak pernah melewati batas pendekatan terlarang"
+   ],
+   "a": 3,
+   "x": "NFPA 70E menetapkan batas pendekatan terhadap bahaya sengatan: orang yang tidak berkualifikasi boleh memasuki batas pendekatan terbatas (limited approach boundary) hanya bila didampingi dan diawasi personel berkualifikasi, dan tidak boleh melewati batas pendekatan terlarang (restricted approach boundary). Terhadap bahaya busur api, siapa pun yang berada di dalam batas busur harus memakai APD yang sesuai energi insiden. Mendekat sampai menyentuh pintu panel berarti berada di dalam batas busur tanpa pengaturan yang jelas. Sarung tangan isolasi tidak menjadikan orang tidak berkualifikasi boleh melewati batas pendekatan terlarang, karena kualifikasi menyangkut pengetahuan dan pelatihan. Berdiri di belakang pendamping tanpa memperhatikan jarak mengabaikan bahwa busur api mengenai semua orang di dalam batasnya. Elemen yang diuji: menyiapkan prosedur keselamatan kerja listrik; asesor mencari pemahaman peran berkualifikasi dan tidak berkualifikasi serta penetapan zona kerja.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Bukti unit ini adalah rencana pengukuran kelistrikan, izin kerja, dan APD. Isi rencana pengukuran kelistrikan yang paling lengkap adalah …",
+   "o": [
+    "Titik ukur yang ditandai pada SLD, parameter per titik, alat dan CT beserta rentang, nomor seri dan status kalibrasi, sistem sambungan, interval dan durasi, jadwal pasang dan lepas saat beban rendah, PIC dan pendamping, izin kerja, APD sesuai label busur, serta prosedur verifikasi dan backup data",
+    "Daftar panel yang akan diukur dan nama auditor yang bertugas, sedangkan rincian lain diputuskan di lokasi",
+    "Ringkasan tarif PLN, perkiraan penghematan kapasitor, dan jadwal rapat penutupan",
+    "Daftar APD yang dibawa tim dan nomor telepon darurat rumah sakit terdekat"
+   ],
+   "a": 0,
+   "x": "Rencana pengukuran kelistrikan yang lengkap menjawab di mana (titik pada SLD), apa (V, I, P, Q, PF, THD, ketidakseimbangan, profil beban per titik), dengan apa (analyzer, CT dan rentangnya, nomor seri, kalibrasi, kategori pengukuran), bagaimana (sistem sambungan, prosedur pemasangan dan verifikasi), kapan dan berapa lama (interval, durasi, jadwal saat beban rendah), siapa (PIC dan pendamping berwenang), serta bagaimana aman (izin kerja, APD sesuai label busur, LOTO bila perlu) dan bagaimana data dijaga (backup). Daftar panel dan nama auditor saja menyerahkan keputusan penting ke lapangan, saat tekanan waktu paling besar. Tarif PLN, perkiraan penghematan, dan jadwal rapat penutupan adalah materi analisis dan pelaporan. Daftar APD dan nomor darurat penting, tetapi hanya sebagian kecil isi rencana. Elemen yang diuji: ketiga elemen unit 008; asesor membandingkan dokumen dengan bukti yang dipersyaratkan dan menanyakan alasan setiap pilihan.",
+   "t": "prosedur"
+  }
+ ],
+ "pendalaman": [
+  {
+   "h": "Posisi unit dan landasan standar",
+   "p": [
+    "Unit 008 mengubah data kelistrikan dari unit 005 (SLD, rekening, data trafo dan kapasitor) menjadi rencana pengukuran yang aman dan dapat dieksekusi di unit 014. Bukti yang dinilai asesor adalah rencana pengukuran kelistrikan, izin kerja, dan APD. Tiga elemen kompetensinya selalu diuji bersama: parameter yang tepat, titik dan durasi yang representatif, serta keselamatan kerja listrik. Rencana yang teknisnya baik tetapi tidak memuat izin kerja dan pendamping hampir pasti dinilai belum kompeten.",
+    "Acuan yang perlu dikuasai: IEEE 519-2014 untuk batas harmonisa dan metode evaluasi statistiknya; IEC 61000-4-30 untuk kelas instrumen (A untuk kepatuhan dan kontraktual, S untuk survei); IEC 61010 untuk kategori pengukuran (CAT IV di sumber instalasi, CAT III di panel distribusi); NEMA untuk definisi ketidakseimbangan; NFPA 70E untuk batas pendekatan dan busur api; Permenaker No. 12 Tahun 2015 tentang K3 listrik di tempat kerja; ketentuan tarif PLN tentang kelebihan kVArh bila PF rata-rata di bawah 0,85; serta ISO 50001:2018 klausul 6.6 yang menuntut alat akurat, dapat diulang, dan terkalibrasi."
+   ]
+  },
+  {
+   "h": "Parameter dan rumus yang wajib dikuasai",
+   "p": [
+    "Parameter dasar adalah tegangan dan arus per fasa, daya aktif P, reaktif Q, semu S, faktor daya, THD tegangan dan arus, ketidakseimbangan, arus netral, serta energi dan demand 15 menit. Hubungannya bersifat vektor: S = √3 × V_LL × I untuk tiga fasa, PF = P/S, dan Q = √(S² − P²); menjumlahkan atau mengurangkan secara aritmetika adalah kesalahan paling umum. Harmonisa menambah arus RMS menurut I_RMS = I1 × √(1 + THD²), sehingga CT dan alat harus dipilih terhadap arus RMS total dan bersifat true RMS.",
+    "Untuk evaluasi, pahami perbedaan THD dan TDD: TDD dinormalkan terhadap arus beban demand maksimum IL, sehingga THD arus tinggi pada beban ringan belum tentu pelanggaran. Batas TDD bergantung pada rasio Isc/IL, yang memerlukan data impedansi trafo dan demand historis. Pada panel dengan beban elektronik, harmonisa kelipatan tiga menjumlah di netral, sehingga netral perlu CT tersendiri."
+   ],
+   "tabel": {
+    "head": [
+     "Besaran",
+     "Rumus atau definisi",
+     "Nilai acuan"
+    ],
+    "rows": [
+     [
+      "Daya semu tiga fasa",
+      "S = √3 × V_LL × I",
+      "Pembebanan trafo = S ÷ kVA rating"
+     ],
+     [
+      "Faktor daya",
+      "PF = P ÷ S",
+      "PLN: kelebihan kVArh bila PF rata-rata < 0,85 (kVArh > 0,62 × kWh)"
+     ],
+     [
+      "Kapasitor",
+      "Qc = P × (tan φ1 − tan φ2)",
+      "Desain dari profil kVAR minimum dan maksimum"
+     ],
+     [
+      "THD tegangan",
+      "RMS harmonisa ÷ RMS fundamental",
+      "IEEE 519-2014: ≤ 1 kV THD 8%, individual 5%; 1–69 kV THD 5%, individual 3%"
+     ],
+     [
+      "TDD arus",
+      "RMS harmonisa ÷ IL",
+      "Isc/IL < 20: 5%; 20–50: 8%; 50–100: 12%; 100–1.000: 15%; > 1.000: 20%"
+     ],
+     [
+      "Ketidakseimbangan",
+      "Deviasi maksimum dari rata-rata ÷ rata-rata",
+      "Tegangan < 1%; arus < 10%"
+     ],
+     [
+      "Faktor beban",
+      "Daya rata-rata ÷ demand puncak",
+      "Makin mendekati 1 makin merata"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Titik ukur di panel",
+   "p": [
+    "Titik ukur ditandai pada SLD sebelum kunjungan. Prioritasnya: incoming trafo atau LVMDP untuk profil total dan kualitas daya (tempat terbaik bagi analyzer kelas A), feeder SEU seperti chiller, kompresor, dan lini produksi besar untuk logger, lalu feeder kecil yang cukup diukur sesaat. Bila feeder mencampur beberapa beban, pindahkan titik ke panel atau starter beban yang ingin dinilai, misalnya input chiller untuk kW/TR. Pada instalasi dengan genset atau PLTS, ukur setiap sumber secara simultan dengan jam tersinkron.",
+    "Periksa rentang arus dan sistem sambungan sebelum memilih alat. CT Rogowski fleksibel cocok untuk arus besar dan busbar, tetapi kurang akurat pada arus jauh di bawah rentangnya; CT inti besi lebih tepat untuk arus kecil. Pada sistem tiga kawat, alat dikonfigurasi tiga fasa tiga kawat. Bila busbar tertutup, manfaatkan terminal uji CT panel dengan rasio yang benar, dan jangan pernah membuka rangkaian sekunder CT yang sedang dialiri arus. Untuk masalah kapasitor atau harmonisa, tambahkan titik di feeder bank kapasitor dan di input MCC VSD terbesar."
+   ],
+   "contoh": {
+    "soal": "Evaluasi awal TDD di sisi 400 V trafo 1.600 kVA dengan impedansi 6%, sumber dianggap tak terhingga, dan IL 1.800 A. Tentukan batas TDD.",
+    "langkah": [
+     "Arus nominal trafo = 1.600 ÷ (1,732 × 0,4) ≈ 2.309 A",
+     "Isc ≈ 2.309 ÷ 0,06 ≈ 38.490 A",
+     "Isc/IL = 38.490 ÷ 1.800 ≈ 21,4",
+     "Kelompok 20–50 menurut IEEE 519-2014, batas TDD 8%"
+    ],
+    "hasil": "Batas TDD 8%; rencana harus meminta data impedansi trafo dan demand maksimum historis agar evaluasi ini dapat dilakukan."
+   }
+  },
+  {
+   "h": "Durasi, interval, dan memori",
+   "p": [
+    "Durasi minimal satu siklus operasi penuh, lazimnya 7 hari termasuk hari libur; diperpanjang bila pabrik memiliki pola bulanan. Durasi satu minggu juga merupakan konsekuensi IEEE 519-2014, yang menilai persentil ke-95 nilai 10 menit mingguan dan persentil ke-99 nilai 3 detik harian terhadap 1,5 kali batas. Interval tren 1–15 menit dipilih selaras dengan blok demand 15 menit PLN yang dimulai pada :00, :15, :30, dan :45; jam alat disinkronkan dengan acuan yang sama dengan meter PLN agar rekonsiliasi WBP/LWBP bermakna.",
+    "Kejadian singkat seperti dip saat motor DOL menyala tidak ditangkap oleh tren, melainkan oleh perekaman event dengan ambang dan bentuk gelombang. Hitung memori sebelum pemasangan dengan memperhitungkan ukuran rekaman yang membesar bila harmonisa sampai orde ke-50 ikut disimpan. Analisis harmonisa orde ke-50 pada 50 Hz memerlukan laju sampling lebih dari 100 sampel per siklus."
+   ],
+   "tabel": {
+    "head": [
+     "Tujuan",
+     "Interval atau mode",
+     "Durasi"
+    ],
+    "rows": [
+     [
+      "Profil beban dan demand",
+      "Tren 15 menit selaras jam PLN (atau 1–5 menit lalu diagregasi)",
+      "≥ 7 hari termasuk libur"
+     ],
+     [
+      "Evaluasi harmonisa IEEE 519",
+      "Agregasi 10 menit dan 3 detik (IEC 61000-4-30)",
+      "≥ 7 hari tanpa celah"
+     ],
+     [
+      "Diagnosis trip dan dip",
+      "Event dengan ambang dip, swell, interupsi, bentuk gelombang",
+      "Selama periode keluhan"
+     ],
+     [
+      "Profil kVAR untuk kapasitor",
+      "Tren 1–15 menit kW, kVAR, PF dan status tahap",
+      "≥ 7 hari"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Analyzer bermemori 16.000 kB, ukuran rekaman dengan harmonisa 1,6 kB, harus merekam 14 hari. Tentukan interval paling rapat yang aman.",
+    "langkah": [
+     "Kapasitas = 16.000 ÷ 1,6 = 10.000 rekaman",
+     "Interval 2 menit: 14 × 720 = 10.080 rekaman, melampaui kapasitas",
+     "Interval 3 menit: 14 × 480 = 6.720 rekaman, aman",
+     "Pilih 3 menit dan tetap aktifkan perekaman event untuk kejadian singkat"
+    ],
+    "hasil": "Interval 3 menit; interval 2 menit kehilangan sekitar 2,7 jam data terakhir."
+   }
+  },
+  {
+   "h": "Keselamatan kerja listrik",
+   "p": [
+    "Keselamatan adalah KUK yang selalu diuji. Rencana memuat izin kerja (lokasi, uraian, bahaya dan pengendalian, APD, status energi, pelaksana dan pendamping berwenang, masa berlaku, penutupan), JSA, dan pengarahan singkat sebelum kerja. Alat dan seluruh aksesorinya harus sesuai kategori pengukuran titik tersebut. Label busur api menentukan APD: rating pakaian tahan busur minimal sama dengan energi insiden pada jarak kerja. Hierarki pengendalian tetap berlaku, sehingga pemasangan saat pemadaman terjadwal atau melalui terminal uji CT lebih diutamakan daripada bekerja bertegangan.",
+    "Bila pemasangan menuntut bagian bertegangan terbuka dan panel dapat dipadamkan, lakukan LOTO: beri tahu, identifikasi semua sumber, padamkan, kunci dan beri label, uji ketiadaan tegangan dengan penguji yang dicek pada sumber hidup, baru bekerja. Orang yang tidak berkualifikasi hanya boleh memasuki batas pendekatan terbatas bila didampingi, tidak pernah melewati batas pendekatan terlarang, dan harus berada di luar batas busur kecuali memakai APD yang sesuai. Bila pendamping tidak ada, pekerjaan ditunda; pengalaman auditor tidak menggantikan kewenangan."
+   ]
+  },
+  {
+   "h": "Verifikasi, jebakan, dan apa yang ditanya asesor",
+   "p": [
+    "Verifikasi setelah pemasangan mencakup urutan fasa, diagram vektor, daya per fasa positif, PF wajar, perbandingan dengan meter panel, dan pemeriksaan konfigurasi, lalu didokumentasikan dengan foto. CT terbalik pada satu fasa bisa membuat total daya tinggal sepertiga; rasio CT yang salah membuat semua besaran berbasis arus tergeser dengan faktor tetap. Ketidakpastian gabungan dihitung dengan akar jumlah kuadrat komponen independen, termasuk galat posisi konduktor dalam Rogowski. Selama logging, status alat diperiksa harian dari luar panel, data dicadangkan, dan kejadian operasional dicatat PIC klien dengan jam tersinkron. Alat sewaan dengan sertifikat kalibrasi kedaluwarsa tidak dipakai.",
+    "Jebakan yang sering muncul: menjumlahkan P dan Q secara aritmetika, mengalikan V_LL dengan 3, memakai THD alih-alih TDD, memakai batas 5% untuk bus 400 V menurut edisi 2014, interval 1 detik selama 7 hari, CT besar untuk arus kecil, dan bekerja tanpa pendamping. Asesor biasanya bertanya: mengapa titik ini dipilih pada SLD, berapa rentang CT dan mengapa, bagaimana Anda tahu CT terpasang benar, mengapa durasinya 7 hari, kategori pengukuran apa yang diperlukan, APD apa yang sesuai label busur, dan apa yang dilakukan bila pendamping tidak hadir. Jawaban terbaik selalu merujuk pada rencana tertulis dan bukti verifikasi."
+   ]
+  }
+ ]
+}

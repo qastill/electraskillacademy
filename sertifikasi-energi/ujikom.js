@@ -4,6 +4,13 @@
  const U=window.UJIKOM;if(!U)return;
  const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const KEYS=Object.keys(U.skema);
+ // Bank soal tingkat ujikom (bank-soal.js → window.BANK_S6): 50 soal sulit per unit
+ // beserta materi pendalaman, digabung ke tiap skema. Soal latihan lama tetap ikut.
+ const B=window.BANK_S6||{};
+ KEYS.forEach(k=>{const s=U.skema[k],bk=B[k]||{};s.pgDasar=s.pgDasar||s.pg.length;
+  Object.keys(bk).forEach(u=>{(bk[u].pg||[]).forEach(q=>s.pg.push({u,q:q.q,o:q.o,a:q.a,x:q.x,t:q.t,lv:'ujikom'}));
+   const M=(window.MATERI||{})[k];if(M&&M[u]&&bk[u].pendalaman&&!M[u].pendalaman)M[u].pendalaman=bk[u].pendalaman})});
+ const N_TULIS=50,MENIT_TULIS=60;
  const st={skema:'manajer',tab:'ringkas'};
  const LS='esa-ujikom-v1';
  let save={};try{save=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
@@ -53,7 +60,7 @@
  function vid(v){return `<div class="yt"><div class="ytbox" data-yt="${esc(v.id)}" role="button" tabindex="0" aria-label="Putar video ${esc(v.t)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><p><b>${esc(v.t)}</b><br><span class="muted">${esc(v.ch)} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">buka di YouTube</a></span></p></div>`}
  function vMateri(s,m){const M=(window.MATERI||{})[st.skema]||{};const units=s.unit.filter(u=>M[u.k]);const done=units.filter(u=>m.materi[u.k]).length;
   if(!units.length)return '<p class="muted">Materi untuk skema ini belum tersedia.</p>';
-  return `<p>Satu pelajaran untuk tiap unit kompetensi: tujuan, konsep inti, <b>mind map</b>, angka dan rumus kunci, langkah praktik, kesalahan umum, dan video rujukan. Pelajari berurutan, lalu kerjakan asesmen mandiri dan tes tulis.</p>
+  return `<p>Satu pelajaran untuk tiap unit kompetensi: tujuan, konsep inti, <b>mind map</b>, angka dan rumus kunci, langkah praktik, <b>materi pendalaman</b> (standar, rumus, contoh perhitungan, jebakan ujian), kesalahan umum, dan video rujukan. Pelajari berurutan, lalu kerjakan asesmen mandiri dan tes tulis 50 soal.</p>
   <div class="progress"><s style="width:${units.length?done/units.length*100:0}%"></s><span>${done}/${units.length} pelajaran selesai</span></div>
   ${units.map((u,i)=>{const L=M[u.k];return `<details class="unit lesson" id="materi-${u.k}"><summary><b>${u.k}</b> ${esc(u.n)} <em>${m.materi[u.k]?'✓ selesai':L.video.length+' video'}</em></summary><div class="elems">
    <div class="grid2"><div><h4>Tujuan belajar</h4><ul>${L.tujuan.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Bukti yang dicari asesor</h4><p class="muted">${esc(u.b)}</p><h4>Elemen kompetensi</h4><ol>${u.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
@@ -61,6 +68,7 @@
    <h4>Mind map</h4>${mindmap(L.map)}
    <div class="grid2"><div><h4>Angka dan rumus kunci</h4><ul class="kunci">${L.kunci.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Kesalahan umum</h4><ul class="salah">${L.salah.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
    <h4>Langkah praktik</h4><div class="steps">${L.praktik.map((x,j)=>`<div><i>${j+1}</i><span>${esc(x)}</span></div>`).join('')}</div>
+   ${Array.isArray(L.pendalaman)&&L.pendalaman.length?`<h4>Materi pendalaman</h4><p class="muted">Bahan belajar lengkap unit ini: landasan standar, rumus dan nilai acuan, prosedur, contoh perhitungan, jebakan ujian. Buka tiap bab.</p>${L.pendalaman.map(b=>`<details class="pd"><summary>${esc(b.h)}</summary><div class="pd-body">${(b.p||[]).map(x=>`<p>${esc(x)}</p>`).join('')}${b.tabel&&Array.isArray(b.tabel.head)?`<div class="table-scroll"><table><thead><tr>${b.tabel.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(b.tabel.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${b.contoh?`<div class="pd-contoh"><b>Contoh kerja:</b> ${esc(b.contoh.soal)}<ol>${(b.contoh.langkah||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><b>Hasil:</b> ${esc(b.contoh.hasil)}</div>`:''}</div></details>`).join('')}`:''}
    <h4>Video rujukan</h4><div class="vids">${L.video.map(vid).join('')}</div>
    <label class="chk done-chk"><input type="checkbox" data-materi="${u.k}" ${m.materi[u.k]?'checked':''}> Sudah saya pelajari unit ini</label>
    ${i<units.length-1?`<p class="muted">Lanjut: <a href="#materi-${units[i+1].k}" data-next="${units[i+1].k}">${units[i+1].k} ${esc(units[i+1].n)}</a></p>`:'<p class="muted">Selesai semua materi? Lanjut ke tab APL-02 Asesmen mandiri.</p>'}
@@ -77,18 +85,18 @@
  // ---------- tes tulis ----------
  let T=null,timer=null;
  function vTulis(s,m){const hist=m.tulis.slice(-5).reverse();
-  return `<div class="grid2"><div class="card"><h3>Aturan simulasi</h3><ul><li>${Math.min(20,s.pg.length)} soal diambil acak dari ${s.pg.length} soal, mencakup semua unit.</li><li>Waktu 30 menit, berjalan otomatis. Di ujikom nyata biasanya 60–90 menit untuk 40–60 soal.</li><li>Lulus latihan: skor ≥ 70% <b>dan</b> tidak ada unit yang 0 benar, karena asesor memutuskan K/BK per unit.</li><li><b>Hint langsung:</b> begitu Anda memilih jawaban, soal itu terkunci dan pembahasan muncul: kunci, mengapa itu jawabannya, dan unit kompetensi yang diuji. Matikan untuk meniru suasana ujian nyata.</li></ul>
+  return `<div class="grid2"><div class="card"><h3>Aturan simulasi</h3><ul><li>${Math.min(N_TULIS,s.pg.length)} soal diambil acak dari bank ${s.pg.length} soal (${s.pg.length-(s.pgDasar||0)} soal tingkat ujikom: kasus lapangan, perhitungan, regulasi, prosedur), minimal dua soal tiap unit.</li><li>Waktu ${MENIT_TULIS} menit, berjalan otomatis dan dikumpulkan sendiri saat habis, seperti ujikom nyata (lazim 60–90 menit untuk 40–60 soal).</li><li>Lulus latihan: skor ≥ 70% <b>dan</b> tidak ada unit yang 0 benar, karena asesor memutuskan K/BK per unit.</li><li><b>Hint langsung:</b> begitu Anda memilih jawaban, soal itu terkunci dan pembahasan muncul: kunci, mengapa itu jawabannya, dan unit kompetensi yang diuji. Matikan untuk meniru suasana ujian nyata.</li></ul>
    <label class="chk"><input type="checkbox" id="hint-mode" ${m.hint===false?'':'checked'}> Tampilkan pembahasan langsung setelah menjawab</label>
    <div class="cta-row"><button class="btn btn-primary" data-tulis-start>Mulai tes tulis</button></div></div>
   <div class="card"><h3>Riwayat 5 percobaan terakhir</h3>${hist.length?`<table><thead><tr><th>Tanggal</th><th>Skor</th><th>Unit lemah</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${new Date(h.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td><b>${h.p}%</b> ${h.lulus?'<span class="pill ok">lulus</span>':'<span class="pill no">belum</span>'}</td><td>${h.lemah.length?h.lemah.map(esc).join(', '):'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Belum ada percobaan.</p>'}</div></div>
   <div id="tulis-area"></div>`}
  function tulisInit(){}
  function startTulis(){const s=S();const by={};s.pg.forEach((q,i)=>(by[q.u]=by[q.u]||[]).push(i));
-  // satu soal per unit dulu, lalu isi acak sampai 20
-  let pick=[];Object.values(by).forEach(a=>pick.push(a[Math.floor(Math.random()*a.length)]));
+  // dua soal per unit dulu (utamakan soal tingkat ujikom), lalu isi acak sampai N_TULIS
+  let pick=[];Object.values(by).forEach(a=>{const acak=a.slice().sort(()=>Math.random()-.5);const sulit=acak.filter(i=>s.pg[i].lv==='ujikom');pick.push(...(sulit.length?sulit:acak).slice(0,2))});
   const rest=s.pg.map((_,i)=>i).filter(i=>!pick.includes(i)).sort(()=>Math.random()-.5);
-  while(pick.length<Math.min(20,s.pg.length))pick.push(rest.pop());pick.sort(()=>Math.random()-.5);
-  T={q:pick,ans:{},end:Date.now()+30*60*1000,done:false};renderTulis();clearInterval(timer);timer=setInterval(()=>{if(!T){clearInterval(timer);return}const left=T.end-Date.now();const el=$('#timer');if(el)el.textContent=left>0?fmt(left):'00:00';if(left<=0)finishTulis()},1000)}
+  while(pick.length<Math.min(N_TULIS,s.pg.length)&&rest.length)pick.push(rest.pop());pick.sort(()=>Math.random()-.5);
+  T={q:pick,ans:{},end:Date.now()+MENIT_TULIS*60*1000,done:false};renderTulis();clearInterval(timer);timer=setInterval(()=>{if(!T){clearInterval(timer);return}const left=T.end-Date.now();const el=$('#timer');if(el)el.textContent=left>0?fmt(left):'00:00';if(left<=0)finishTulis()},1000)}
  const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
  function renderTulis(){const s=S();const n=Object.keys(T.ans).length;
   $('#tulis-area').innerHTML=`<div class="exam"><div class="exam-head"><span>Terjawab ${n}/${T.q.length}</span><b id="timer">${fmt(T.end-Date.now())}</b><button class="btn btn-primary" data-tulis-finish>Kumpulkan</button></div>

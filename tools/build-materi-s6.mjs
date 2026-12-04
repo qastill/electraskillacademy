@@ -28,6 +28,13 @@ const wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const ctx = vm.createContext({}); ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of ['sertifikasi-energi/ujikom-data.js', 'sertifikasi-energi/materi-data.js']) vm.runInContext(rd(f), ctx, { filename: f });
 const U = ctx.UJIKOM, M = ctx.MATERI;
+// Bank soal tingkat ujikom (opsional; dibangkitkan tools/build-bank-s6.mjs).
+let BANK = {};
+try { vm.runInContext(rd('sertifikasi-energi/bank-soal.js'), ctx, { filename: 'bank-soal.js' }); BANK = ctx.BANK_S6 || {}; } catch (e) { BANK = {}; }
+const JENIS_KUIS = { hitung: 'calc', kasus: 'case', regulasi: 'pg', prosedur: 'pg' };
+const soalBank = (sk, unit) => (((BANK[sk] || {})[unit] || {}).pg || []).map(q => ({ type: JENIS_KUIS[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
+const pendalamanBank = (sk, unit) => ((BANK[sk] || {})[unit] || {}).pendalaman || [];
+const QUIZ_SIZE = 50, QUIZ_MINUTES = 60;
 
 const SKEMA = [
   { k: 'manajer', level: 'L3', prefix: '3F', cat: 'Manajer Energi · SKKNI 33/2023' },
@@ -36,7 +43,7 @@ const SKEMA = [
 ];
 const unitCode = (s, k) => `${s.kode.split('.').slice(0, 2).join('.')}.${k}.${s.kode.split('.').pop()}`;
 
-const modules = [], materi = {}, bank = {}, hints = {}, yt = {};
+const modules = [], materi = {}, bank = {}, bankS6 = {}, hints = {}, yt = {};
 for (const sk of SKEMA) {
   const s = U.skema[sk.k], L = M[sk.k];
   s.unit.forEach((u, i) => {
@@ -45,7 +52,12 @@ for (const sk of SKEMA) {
     modules.push({ code, title: `${u.n} (${unitCode(s, u.k)})`, level: sk.level, jp: 4, category: sk.cat, mode: 'T' });
     materi[code] = { skema: sk.k, skemaNama: s.nama, skkni: s.skkni, unitKode: unitCode(s, u.k), unitNama: u.n, elemen: u.e, bukti: u.b,
       tujuan: les.tujuan, konsep: les.konsep, map: les.map, kunci: les.kunci, praktik: les.praktik, salah: les.salah, video: les.video };
+    // Soal tingkat ujikom (50/unit) didahulukan; soal latihan lama ikut sebagai cadangan.
+    // Soal latihan ringkas ke QUIZ_BANK bersama; soal tingkat ujikom (50/unit) ke
+    // data/quiz-bank-s6.js yang hanya dimuat untuk modul jalur S6.
+    const soalUjikom = soalBank(sk.k, u.k);
     bank[code] = s.pg.filter(q => q.u === u.k).map(q => ({ type: 'theory', q: q.q, opts: q.o, a: q.a, explain: q.x }));
+    if (soalUjikom.length) { bankS6[code] = soalUjikom; materi[code].pendalaman = pendalamanBank(sk.k, u.k); materi[code].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[code].length); materi[code].menitUjian = QUIZ_MINUTES; }
     const b = les.map.b;
     hints[code] = `Buka kembali mind map "${les.map.c}": cabang ${b[0].t}, ${b[1].t}, dan ${b[2].t} memuat petunjuknya.`;
     yt[code] = (les.video.find(v => !Object.values(yt).includes(v.id)) || les.video[0]).id;
@@ -85,6 +97,10 @@ bank[UJ] = [
   { type: 'theory', q: 'Jika peserta dinyatakan BK pada satu unit, langkah yang tepat adalah …', opts: ['Mengulang seluruh skema dari awal', 'Meminta umpan balik unit dan elemen mana yang kurang, lalu mengulang bagian itu pada jadwal berikutnya', 'Mengajukan banding tanpa alasan', 'Mendaftar ke LSP lain dengan skema sama'], a: 1, explain: 'Keputusan BK disertai umpan balik (FR.AK.03). Peserta melengkapi bukti atau kompetensi pada unit yang kurang dan mengikuti asesmen ulang untuk unit itu saja. Banding hanya jika proses asesmen dinilai tidak adil.' },
   { type: 'theory', q: 'Persyaratan dasar skema Manajer Energi di LSP Energi mencakup, antara lain …', opts: ['Ijazah S2 dan surat rekomendasi direksi', 'KTP, CV, pas foto, bukti pengalaman di bidang energi sesuai jenjang pendidikan, dan sertifikat pelatihan Manajer Energi', 'Hanya sertifikat pelatihan', 'Hanya surat keterangan kerja'], a: 1, explain: 'Persyaratan dasar: identitas, CV, pas foto, pengalaman 1 tahun sebagai manajer energi atau pengalaman di bidang energi 3–7 tahun sesuai pendidikan (S1 3 tahun, D3 5 tahun, SMA/SMK 7 tahun), dan sertifikat pelatihan Manajer Energi.' }
 ];
+{
+  const soalUjikom = soalBank('ujikom', '6F01');
+  if (soalUjikom.length) { bankS6[UJ] = soalUjikom; materi[UJ].pendalaman = pendalamanBank('ujikom', '6F01'); materi[UJ].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[UJ].length); materi[UJ].menitUjian = QUIZ_MINUTES; }
+}
 hints[UJ] = 'Ingat urutan ujikom: permohonan, asesmen mandiri, persetujuan, pengumpulan bukti, keputusan per unit, sertifikat tiga tahun.';
 yt[UJ] = materi[UJ].video[0].id;
 
@@ -123,8 +139,19 @@ const isOldS6 = code => /^[3-6]F\.\d\d$/.test(code);
   // TRACK_EXTRA
   const iX = ix(/^\s*'S6': \{ photo:/);
   if (!lines[iX].includes('skipCommon')) lines[iX] = lines[iX].replace(/ \},\s*$/, ", skipCommon: true, customStages: true, materi: '/data/materi-s6.js', stageIntro: 'Tiga skema sertifikasi, lalu simulasi ujikom. Pilih tahap untuk melihat unit kompetensinya.' },");
+  if (Object.keys(BANK).length) {
+    lines[iX] = lines[iX].replace(/, quizSize: \d+, quizMinutes: \d+(, quizBank: '[^']*')?/, '');
+    lines[iX] = lines[iX].replace(/ \},\s*$/, `, quizSize: ${QUIZ_SIZE}, quizMinutes: ${QUIZ_MINUTES}, quizBank: '/data/quiz-bank-s6.js' },`);
+  }
   wr('data/app-data.js', lines.join('\n'));
 }
+
+// ---------- data/quiz-bank-s6.js ----------
+wr('data/quiz-bank-s6.js', `// Bank soal tingkat ujikom jalur S6 (50 soal per unit kompetensi).
+// DIBANGKITKAN oleh tools/build-materi-s6.mjs dari sertifikasi-energi/bank-soal.js —
+// jangan disunting langsung. Dimuat lazy oleh openModul() hanya untuk jalur yang
+// menyatakan TRACK_EXTRA[track].quizBank, supaya kuis jalur lain tidak ikut berat.
+window.QUIZ_BANK_S6 = ` + JSON.stringify(bankS6) + ';\n');
 
 // ---------- data/materi-s6.js ----------
 {
