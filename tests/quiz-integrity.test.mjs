@@ -11,10 +11,12 @@ import path from 'node:path';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = vm.createContext({ window: {} });
-for (const f of ['data/quiz-template.js', 'data/quiz-bank.js']) {
+for (const f of ['data/quiz-template.js', 'data/quiz-bank.js', 'data/quiz-bank-s6.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
-const BANK = ctx.window.QUIZ_BANK || {};
+// Bank jalur S6 (data/quiz-bank-s6.js) ikut diperiksa dengan kunci bertanda.
+const BANK = Object.assign({}, ctx.window.QUIZ_BANK || {},
+  Object.fromEntries(Object.entries(ctx.window.QUIZ_BANK_S6 || {}).map(([k, v]) => [k + ' (s6)', v])));
 const TEMPLATE = ctx.window.QUIZ_TEMPLATE || [];
 assert(Object.keys(BANK).length > 400, 'bank soal termuat');
 assert(TEMPLATE.length > 10, 'soal cadangan termuat');

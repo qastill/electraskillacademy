@@ -1,0 +1,749 @@
+{
+ "skema": "pv",
+ "unit": "001",
+ "pg": [
+  {
+   "q": "Sebuah gedung perkantoran mengonsumsi 4.800.000 kWh/tahun dari satu meter PLN. Dua EPIA direncanakan: retrofit LED (estimasi hemat 250.000 kWh/tahun) dan VSD pada AHU (estimasi hemat 180.000 kWh/tahun). Model bulanan meter utama memiliki CV(RMSE) 9%. Berdasarkan fraksi penghematan terhadap konsumsi meter, pilihan opsi dan alasan yang paling tepat adalah …",
+   "o": [
+    "Option C, karena gabungan 8,96% sudah mendekati 10% dan satu meter PLN jauh lebih murah daripada sub-meter",
+    "Option B untuk VSD AHU (sub-meter kWh dan logger) dan Option A untuk LED, karena gabungan penghematan hanya ≈9% dari total dan lebih kecil dari ketidakpastian model meter utama",
+    "Option D, karena ada dua EPIA yang saling berinteraksi sehingga hanya simulasi yang dapat memisahkannya",
+    "Option C dengan periode baseline diperpanjang menjadi 24 bulan agar variasi meter mengecil di bawah 5%"
+   ],
+   "a": 1,
+   "x": "Fraksi penghematan = (250.000 + 180.000) / 4.800.000 = 430.000 / 4.800.000 = 8,96%. IPMVP menyarankan Opsi IPMVP C hanya bila penghematan diharapkan cukup besar (lazimnya di atas sekitar 10% konsumsi meter) agar terlihat di atas kebisingan model; di sini fraksi 8,96% bahkan sama ordenya dengan CV(RMSE) 9%, sehingga penghematan akan tenggelam dalam galat regresi. Karena itu retrofit isolation lebih tepat: VSD AHU diukur penuh dengan sub-meter kWh dan logger (Opsi IPMVP B) karena beban kipas berubah terus, sedangkan LED cukup Opsi IPMVP A (ukur daya armatur, estimasi jam nyala dengan justifikasi). Memilih Opsi IPMVP C karena 8,96% dianggap mendekati 10% mengabaikan bahwa ambang itu syarat minimum, bukan sasaran, dan CV(RMSE) 9% membuat ketidakpastian penghematan sangat besar. Opsi IPMVP D bukan jawaban karena LED dan VSD AHU berada pada sistem yang mudah diisolasi dan tidak memerlukan simulasi terkalibrasi. Memperpanjang baseline ke 24 bulan tidak mengecilkan variasi meter secara otomatis dan menambah risiko perubahan faktor statis dalam periode panjang. Elemen yang diuji: memilih opsi IPMVP beserta alasannya berbasis angka, bukan selera.",
+   "t": "hitung"
+  },
+  {
+   "q": "Retrofit 2.000 armatur dari 36 W menjadi 18 W pada gedung ber-AC, jam nyala 3.000 jam/tahun. Diperkirakan 70% panas lampu yang hilang mengurangi beban pendinginan, dan COP sistem AC rata-rata 3,0. Bila batas pengukuran hanya panel penerangan, efek interaktif yang harus diestimasi dan total penghematan listrik adalah …",
+   "o": [
+    "Efek interaktif 0 kWh; total 108.000 kWh karena beban AC berada di luar batas pengukuran dan tidak boleh diklaim",
+    "Efek interaktif 75.600 kWh; total 183.600 kWh",
+    "Efek interaktif 25.200 kWh; total 133.200 kWh",
+    "Efek interaktif 36.000 kWh; total 144.000 kWh"
+   ],
+   "a": 2,
+   "x": "Penghematan langsung lampu = 2.000 × (36 − 18) W × 3.000 jam = 108.000 kWh. Panas yang tidak lagi masuk ruangan = 108.000 kWh termal, 70% di antaranya menjadi pengurangan beban pendinginan = 75.600 kWh termal. Listrik AC yang dihemat = beban termal / COP = 75.600 / 3,0 = 25.200 kWh. Total = 108.000 + 25.200 = 133.200 kWh. Menyatakan efek interaktif nol dan total 108.000 kWh keliru secara prinsip: IPMVP justru mewajibkan efek interaktif di luar batas pengukuran diestimasi (atau batas diperluas), bukan diabaikan. Angka 75.600 kWh sebagai efek interaktif lupa membagi dengan COP, seolah panas termal setara listrik satu banding satu. Angka 36.000 kWh (108.000/3) lupa faktor 70% sehingga menganggap seluruh panas lampu diserap AC. Asesor pada elemen batas pengukuran dan efek interaktif mencari peserta yang bisa mengkuantifikasi efek, menyebut asumsinya (fraksi panas, COP), dan menuliskannya dalam rencana awal sebagai estimasi yang disepakati.",
+   "t": "hitung"
+  },
+  {
+   "q": "Proyek ESCO menjanjikan penghematan 1.500.000 kWh/tahun pada tarif Rp1.450/kWh. Vendor mengusulkan paket M&V Option B dengan biaya Rp160 juta/tahun (sewa logger, sub-meter, analisis). Dinilai terhadap kelaziman anggaran M&V dalam IPMVP, usulan tersebut …",
+   "o": [
+    "Setara ≈7,4% nilai penghematan tahunan, melampaui kisaran lazim 1–5%, sehingga perlu dikaji Option A atau pengurangan titik ukur tanpa mengorbankan parameter kunci",
+    "Setara ≈1,1% nilai penghematan sehingga sangat efisien dan dapat langsung disetujui",
+    "Setara ≈11% nilai penghematan sehingga M&V ditiadakan dan diganti klaim vendor",
+    "Setara ≈7,4% nilai penghematan, masih wajar karena Option B memang harus di atas 5%"
+   ],
+   "a": 0,
+   "x": "Nilai penghematan = 1.500.000 kWh × Rp1.450 = Rp2,175 miliar/tahun. Rasio biaya M&V = 160 / 2.175 = 7,36% ≈ 7,4%. IPMVP dan praktik ESCO menempatkan biaya M&V lazimnya 1–5% dari nilai penghematan tahunan; di atas itu, biaya pembuktian mulai menggerogoti manfaat sehingga rencana awal harus dikaji ulang, misalnya mengukur hanya parameter kunci (Opsi IPMVP A) atau mengurangi titik ukur yang tidak menentukan. Angka 1,1% salah hitung (seolah membagi dengan penghematan dalam kWh × 10 atau menukar pembilang). Angka 11% keliru dan kesimpulan meniadakan M&V bertentangan dengan tujuan M&V dalam kontrak kinerja: tanpa pengukuran, pembayaran tidak dapat dipertanggungjawabkan. Menyatakan 7,4% wajar karena Opsi IPMVP B harus di atas 5% tidak berdasar; tidak ada aturan bahwa opsi tertentu harus mahal. Elemen yang diuji: memilih opsi dengan menimbang biaya M&V terhadap nilai penghematan dan risiko, serta kemampuan bernegosiasi dengan pihak berkepentingan.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pompa sekunder chilled water bermotor 75 kW akan dipasangi VSD. Pengukuran sesaat sebelum retrofit menunjukkan daya input 68 kW; setelah retrofit, logger dua minggu memberi daya rata-rata 41 kW. Jam operasi tidak diukur, melainkan diestimasi 6.000 jam/tahun dari jadwal gedung. Dalam Option A, penghematan tahunan yang dilaporkan adalah …",
+   "o": [
+    "204.000 kWh, memakai daya nameplate motor sebagai baseline",
+    "236.520 kWh, memakai 8.760 jam karena pompa dianggap kritis",
+    "48.840 kWh, memakai 6.000 jam untuk baseline dan 8.760 jam untuk periode pelaporan",
+    "162.000 kWh, dari selisih daya terukur dikalikan jam operasi yang diestimasi"
+   ],
+   "a": 3,
+   "x": "Opsi IPMVP A mengukur parameter kunci (di sini daya listrik pompa sebelum dan sesudah) dan mengestimasi parameter lain (jam operasi) dengan justifikasi. Penghematan = (68 − 41) kW × 6.000 jam = 27 × 6.000 = 162.000 kWh/tahun. Memakai 75 kW nameplate sebagai baseline (menghasilkan 204.000 kWh) melanggar prinsip bahwa parameter kunci harus diukur; nameplate hampir selalu lebih besar daripada daya aktual sehingga penghematan dilebih-lebihkan. Memakai 8.760 jam (236.520 kWh) mengabaikan jadwal gedung yang menjadi dasar estimasi, dan estimasi parameter harus dijustifikasi, bukan diambil maksimum. Memakai jam yang berbeda untuk baseline dan periode pelaporan (48.840 kWh) melanggar prinsip konsistensi: parameter yang diestimasi harus sama pada kedua periode kecuali ada perubahan terdokumentasi. Asesor pada elemen pemilihan opsi menanyakan apa yang diukur, apa yang diestimasi, dan mengapa; peserta juga diharapkan menyebut bahwa bila jam operasi diragukan, pindah ke Opsi IPMVP B dengan logger jam.",
+   "t": "hitung"
+  },
+  {
+   "q": "Model regresi bulanan meter utama sebuah pabrik memiliki CV(RMSE) 7%. Penghematan EPIA diharapkan 7,5% dari konsumsi. Baseline 12 bulan (n) dan periode pelaporan 12 bulan (m). Dengan pendekatan ASHRAE Guideline 14, U ≈ t × 1,26 × CV(RMSE)/F × √((n+2)/(n·m)), ketidakpastian relatif penghematan pada t ≈ 1 adalah sekitar …",
+   "o": [
+    "≈118%, sehingga Option C mustahil",
+    "≈29%, cukup baik untuk kontrak",
+    "≈37%, terlalu besar untuk kontrak kinerja sehingga retrofit isolation perlu dipertimbangkan",
+    "≈93%, sama dengan rasio CV(RMSE) terhadap fraksi penghematan"
+   ],
+   "a": 2,
+   "x": "Hitung bertahap: CV(RMSE)/F = 0,07/0,075 = 0,933; dikali 1,26 = 1,176; faktor ukuran sampel √((12+2)/(12×12)) = √(14/144) = √0,0972 = 0,312; U = 1 × 1,176 × 0,312 = 0,367 ≈ 37%. Artinya pada tingkat keyakinan sekitar 68% saja penghematan baru diketahui ±37%; pada 80–90% lebih buruk lagi. Untuk kontrak kinerja, angka ini biasanya tidak diterima sehingga rencana awal perlu mempertimbangkan retrofit isolation (Opsi IPMVP B) pada sistem yang diubah, atau memperbaiki model dengan variabel tambahan. Angka 118% muncul bila faktor ukuran sampel dilupakan (1,26 × 0,933). Angka 29% muncul bila koefisien 1,26 dilupakan (0,933 × 0,312). Angka 93% hanyalah rasio CV(RMSE)/F tanpa koefisien dan faktor sampel. Elemen yang diuji: memilih opsi dengan dasar kuantitatif hubungan antara kebisingan model, besar penghematan, dan ketidakpastian; asesor ingin melihat peserta memahami bahwa ambang 10% untuk Opsi IPMVP C hanyalah aturan praktis yang bisa diuji dengan angka.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pabrik makanan memakai gas bumi 1.200.000 m³/tahun (nilai kalor 38 MJ/m³) dan total energi fasilitas (gas + listrik) 95.000 GJ/tahun. Pemasangan economizer boiler diperkirakan menghemat 6% gas. Besar penghematan, fraksinya terhadap total energi, dan konsekuensinya bagi pemilihan opsi adalah …",
+   "o": [
+    "2.736 GJ (≈65 TOE), ≈2,9% dari total energi, sehingga retrofit isolation pada boiler (ukur gas dan uap) lebih tepat daripada meter fasilitas",
+    "2.736 GJ (≈65 TOE), ≈2,9% dari total energi, sehingga Option C cukup karena gas sudah diukur meter utama PGN",
+    "27.360 GJ (≈650 TOE), ≈29% dari total energi, sehingga Option C pada meter gas utama sangat layak",
+    "72 GJ (≈1,7 TOE), ≈0,08% dari total energi, sehingga M&V tidak diperlukan"
+   ],
+   "a": 0,
+   "x": "Gas yang dihemat = 6% × 1.200.000 = 72.000 m³ × 38 MJ/m³ = 2.736.000 MJ = 2.736 GJ; dalam TOE = 2.736 / 41,868 = 65,3 TOE. Fraksi terhadap total energi = 2.736 / 95.000 = 2,88%. Fraksi sekecil itu akan tenggelam dalam variasi konsumsi fasilitas, sehingga batas pengukuran ditarik pada rumah boiler saja: ukur konsumsi gas boiler dan produksi uap, lalu bandingkan efisiensi atau konsumsi gas per ton uap (Opsi IPMVP B, atau A bila sebagian parameter diestimasi). Memakai meter utama PGN sebagai Opsi IPMVP C keliru karena meter itu juga melayani pemakai gas lain (oven, forklift) dan 2,9% tidak terlihat di atas kebisingan. Angka 27.360 GJ salah faktor sepuluh dalam konversi MJ ke GJ. Angka 72 GJ keliru memperlakukan 72.000 m³ seolah 72.000 MJ, dan kesimpulan meniadakan M&V bertentangan dengan prinsip bahwa penghematan harus diverifikasi. Elemen yang diuji: mengidentifikasi EPIA dan menentukan batas pengukuran yang sepadan dengan besar penghematan.",
+   "t": "hitung"
+  },
+  {
+   "q": "Kontrak ESCO berbasis jaminan penghematan 20% dari baseline 3.000.000 kWh/tahun dengan tarif tetap Rp1.200/kWh. Skema bagi hasil: ESCO menerima 60% nilai penghematan terverifikasi, dan wajib membayar kekurangan bila penghematan di bawah jaminan. Hasil M&V tahun pertama: 540.000 kWh. Nilai bersih yang diterima ESCO adalah …",
+   "o": [
+    "Rp388,8 juta, karena kekurangan hanya memengaruhi tahun berikutnya",
+    "Rp316,8 juta, yaitu bagi hasil Rp388,8 juta dikurangi pembayaran kekurangan Rp72 juta",
+    "Rp432 juta, yaitu 60% dari nilai penghematan yang dijamin",
+    "Rp244,8 juta, yaitu 60% dari penghematan terverifikasi dikurangi dua kali kekurangan"
+   ],
+   "a": 1,
+   "x": "Jaminan = 20% × 3.000.000 = 600.000 kWh. Penghematan terverifikasi 540.000 kWh, kekurangan 60.000 kWh × Rp1.200 = Rp72 juta yang harus dibayar ESCO. Bagi hasil ESCO = 60% × 540.000 × Rp1.200 = 60% × Rp648 juta = Rp388,8 juta. Nilai bersih = 388,8 − 72 = Rp316,8 juta. Menjawab Rp388,8 juta mengabaikan klausul kekurangan; dalam rencana awal M&V, mekanisme pembayaran inilah yang membuat para pihak berkepentingan (pemilik, ESCO, pemberi pinjaman) sangat peduli pada ketelitian penghematan. Rp432 juta membayar ESCO berdasar jaminan, bukan hasil terverifikasi, bertentangan dengan tujuan M&V. Rp244,8 juta menghukum kekurangan dua kali tanpa dasar kontrak. Elemen yang diuji: mengidentifikasi tujuan M&V dan kepentingan tiap pihak; asesor ingin peserta memahami bahwa tujuan M&V (alokasi risiko pembayaran) menentukan tingkat akurasi dan opsi yang dipilih dalam rencana awal.",
+   "t": "hitung"
+  },
+  {
+   "q": "Sistem udara tekan pabrik: kompresor 160 kW beroperasi 7.000 jam/tahun dengan daya spesifik 6,8 kW per (m³/menit). Audit kebocoran menemukan 25% dari aliran 20 m³/menit bocor; EPIA berupa perbaikan kebocoran. Konsumsi listrik pabrik 9.500.000 kWh/tahun. Penghematan yang diharapkan dan opsi yang sepadan adalah …",
+   "o": [
+    "952.000 kWh (≈10%), Option C pada meter PLN",
+    "238.000 kWh (≈2,5%), Option A dengan estimasi jam operasi dari jadwal",
+    "238.000 kWh (≈2,5%), Option B dengan sub-meter kWh kompresor dan pengukuran aliran/tekanan",
+    "34 kWh (≈0,0004%), tidak perlu M&V"
+   ],
+   "a": 2,
+   "x": "Aliran bocor = 25% × 20 = 5 m³/menit. Daya untuk memasok kebocoran = 5 × 6,8 = 34 kW. Energi tahunan = 34 kW × 7.000 jam = 238.000 kWh, yaitu 238.000 / 9.500.000 = 2,5% konsumsi pabrik. Fraksi sekecil ini tidak akan terdeteksi di meter PLN, sehingga batas pengukuran ditarik pada ruang kompresor: sub-meter kWh kompresor beserta pengukuran aliran dan tekanan (karena beban kompresor sangat bervariasi mengikuti permintaan produksi) adalah Opsi IPMVP B. Angka 952.000 kWh (160 kW × 7.000 × 0,85) mengira seluruh energi kompresor berubah dan memilih meter utama secara keliru. Opsi IPMVP A dengan estimasi jam kurang tepat karena kebocoran dan beban kompresor berubah-ubah; parameter yang paling tidak pasti justru harus diukur. Angka 34 kWh mencampur satuan daya (kW) dengan energi (kWh). Elemen yang diuji: menentukan batas pengukuran dan memilih opsi berdasarkan variabilitas parameter dan besar penghematan.",
+   "t": "hitung"
+  },
+  {
+   "q": "Kontrak kinerja 5 tahun dengan nilai penghematan Rp1,8 miliar/tahun. Paket M&V Option B memerlukan investasi awal Rp120 juta dan biaya operasi Rp30 juta/tahun. Rasio total biaya M&V terhadap total nilai penghematan selama kontrak adalah …",
+   "o": [
+    "≈3,0%, berada dalam kisaran lazim sehingga Option B dapat dipertahankan",
+    "≈1,3%, karena biaya tahunan tidak dihitung dalam anggaran M&V",
+    "≈15%, karena total biaya dibandingkan dengan penghematan satu tahun",
+    "≈1,7%, karena investasi awal dibebankan ke kontraktor pemasangan"
+   ],
+   "a": 0,
+   "x": "Total biaya M&V 5 tahun = 120 + 5 × 30 = Rp270 juta. Total nilai penghematan 5 tahun = 5 × 1,8 miliar = Rp9 miliar. Rasio = 270 / 9.000 = 3,0%, di dalam kisaran lazim 1–5%, sehingga rencana awal dapat mempertahankan Opsi IPMVP B tanpa menurunkan tingkat pengukuran. Angka 1,3% (120/9.000) hanya menghitung investasi awal dan melupakan biaya operasi tahunan yang justru lazim mendominasi M&V jangka panjang. Angka 15% (270/1.800) membandingkan biaya lima tahun dengan penghematan satu tahun, kesalahan basis waktu yang membuat opsi tampak terlalu mahal. Angka 1,7% (150/9.000) membuang investasi awal dengan alasan dibebankan ke kontraktor, padahal biaya tetap ditanggung proyek dan harus muncul dalam rencana. Elemen yang diuji: memilih opsi IPMVP dengan pertimbangan biaya versus nilai penghematan dalam horizon kontrak, serta menyajikannya kepada pihak berkepentingan.",
+   "t": "hitung"
+  },
+  {
+   "q": "EPIA pemulihan panas kompresor (total 200 kW listrik, utilisasi rata-rata 50%, 6.000 jam/tahun) memasok air panas yang menggantikan uap boiler gas berefisiensi 82%. Diasumsikan 80% energi listrik kompresor dapat dipulihkan sebagai panas. Nilai kalor gas 38 MJ/m³. Batas pengukuran harus mencakup kedua bentuk energi; penghematan gas yang diharapkan adalah …",
+   "o": [
+    "≈37.300 m³, dengan efisiensi boiler sebagai pengali",
+    "≈69.300 m³, dengan seluruh energi listrik dianggap terpulihkan",
+    "≈110.900 m³, dengan kompresor dianggap beroperasi beban penuh",
+    "≈55.500 m³, karena panas terpulihkan dibagi efisiensi boiler sebelum dikonversi ke volume gas"
+   ],
+   "a": 3,
+   "x": "Energi listrik kompresor = 200 kW × 50% × 6.000 jam = 600.000 kWh. Panas terpulihkan = 80% × 600.000 = 480.000 kWh termal = 480.000 × 3,6 MJ = 1.728 GJ. Gas yang digantikan harus memperhitungkan bahwa boiler hanya mengubah 82% energi gas menjadi uap, sehingga gas yang dihemat = 1.728 / 0,82 = 2.107 GJ = 2.107.000 MJ / 38 MJ/m³ ≈ 55.450 m³. Mengalikan dengan 0,82 (≈37.300 m³) membalik logika efisiensi sehingga penghematan diremehkan. Angka ≈69.300 m³ lupa faktor pemulihan 80%. Angka ≈110.900 m³ lupa utilisasi 50% sehingga kompresor dianggap beban penuh. Pelajaran untuk elemen batas pengukuran: EPIA ini memindahkan penghematan dari listrik ke gas, sehingga batas harus mencakup meter gas boiler dan konsumsi listrik kompresor (yang mungkin sedikit naik karena pompa sirkulasi), dengan EnPI gas per ton uap atau gas per unit produksi.",
+   "t": "hitung"
+  },
+  {
+   "q": "Rencana awal Option A untuk retrofit 2.000 lampu (penurunan daya 20 W/titik) mengestimasi jam nyala 3.500 jam/tahun dari jadwal gedung. Pada verifikasi, logger menunjukkan jam nyala aktual 2.900 jam/tahun. Besar klaim yang berlebih dan persentasenya terhadap penghematan nyata adalah …",
+   "o": [
+    "12.000 kWh, ≈10,3%",
+    "24.000 kWh, ≈20,7%",
+    "40.000 kWh, ≈34,5%",
+    "6.000 kWh, ≈5,2%"
+   ],
+   "a": 1,
+   "x": "Penghematan yang direncanakan = 2.000 × 20 W × 3.500 jam = 140.000 kWh. Penghematan nyata = 2.000 × 20 W × 2.900 jam = 116.000 kWh. Klaim berlebih = 24.000 kWh, atau 24.000 / 116.000 = 20,7% dari penghematan nyata (17,1% bila dinyatakan terhadap estimasi). Angka 12.000 kWh muncul bila penurunan daya keliru dipakai 10 W; 40.000 kWh bila selisih jam dikira 1.000 jam; 6.000 kWh bila hanya separuh titik lampu dianggap terpengaruh. Soal ini menguji pemahaman risiko Opsi IPMVP A: parameter yang diestimasi menjadi sumber bias, dan IPMVP mensyaratkan estimasi dijustifikasi (survei singkat, logger sampel, jadwal) serta ketidakpastiannya dinyatakan. Dalam rencana awal, bila jam nyala sangat menentukan dan tidak pasti, peserta diharapkan mengusulkan pengukuran jam dengan logger sampel pada sebagian zona (menjadi Opsi IPMVP B) atau menetapkan estimasi konservatif yang disepakati para pihak.",
+   "t": "hitung"
+  },
+  {
+   "q": "Pihak berkepentingan (tim keberlanjutan) meminta rencana M&V juga melaporkan pengurangan emisi. EPIA menghemat 850.000 kWh listrik (faktor emisi jaringan 0,87 tCO₂/MWh) dan 40.000 m³ gas (38 MJ/m³, faktor emisi 56,1 kgCO₂/GJ). Pengurangan emisi total yang dicantumkan dalam rencana adalah …",
+   "o": [
+    "≈739,5 tCO₂, karena hanya listrik yang memakai faktor emisi jaringan",
+    "≈1.107 tCO₂, dengan gas dikonversi ke kWh lalu dikalikan faktor emisi jaringan",
+    "≈824,8 tCO₂, yaitu 739,5 tCO₂ dari listrik dan 85,3 tCO₂ dari gas",
+    "≈8.248 tCO₂, karena faktor emisi listrik dinyatakan per kWh"
+   ],
+   "a": 2,
+   "x": "Listrik: 850.000 kWh = 850 MWh × 0,87 tCO₂/MWh = 739,5 tCO₂. Gas: 40.000 m³ × 38 MJ/m³ = 1.520.000 MJ = 1.520 GJ × 56,1 kgCO₂/GJ = 85.272 kgCO₂ = 85,3 tCO₂. Total = 824,8 tCO₂. Menyebut hanya 739,5 tCO₂ mengabaikan penghematan gas yang jelas berada dalam batas pengukuran. Angka ≈1.107 tCO₂ mengonversi gas ke kWh (1.520 GJ ≈ 422.222 kWh) lalu mengalikan dengan faktor emisi listrik 0,87 tCO₂/MWh, padahal gas memiliki faktor emisi sendiri per satuan energi bahan bakar. Angka 8.248 tCO₂ salah faktor sepuluh (memperlakukan 0,87 tCO₂/MWh seolah per 100 kWh). Elemen yang diuji: mengidentifikasi tujuan M&V dan kebutuhan pihak berkepentingan; rencana awal harus mencantumkan faktor konversi dan sumbernya secara transparan, sesuai prinsip IPMVP yang menuntut semua asumsi dapat ditelusuri.",
+   "t": "hitung"
+  },
+  {
+   "q": "Kawasan pabrik memiliki tiga sambungan PLN terpisah: 2,4 GWh, 1,1 GWh, dan 0,5 GWh per tahun. EPIA penggantian chiller terletak di gedung yang hanya dipasok sambungan 1,1 GWh, dengan penghematan diharapkan 190.000 kWh/tahun. Penetapan batas pengukuran dan penilaian kelayakan Option C yang paling tepat adalah …",
+   "o": [
+    "Batas = seluruh kawasan (4,0 GWh); fraksi ≈4,8% sehingga Option C tidak layak dan harus Option D",
+    "Batas = sambungan 2,4 GWh karena itu meter terbesar; fraksi ≈7,9%",
+    "Batas = seluruh kawasan; fraksi ≈4,8% tetapi Option C tetap dipilih karena data tagihan lengkap",
+    "Batas = sambungan 1,1 GWh yang memasok gedung tersebut; fraksi ≈17% sehingga Option C pada meter itu layak, meskipun terhadap total kawasan hanya ≈4,8%"
+   ],
+   "a": 3,
+   "x": "Batas pengukuran tidak harus seluruh organisasi; ia dapat berupa satu meter yang melingkupi seluruh dampak EPIA. Chiller hanya dipasok sambungan 1,1 GWh, sehingga fraksi = 190.000 / 1.100.000 = 17,3%, di atas aturan praktis 10% untuk Opsi IPMVP C. Terhadap total kawasan 4,0 GWh fraksinya hanya 4,75%, sehingga memakai seluruh kawasan sebagai batas (dua distraktor pertama dan ketiga) justru menenggelamkan penghematan dalam variasi dua sambungan lain yang tidak terpengaruh EPIA; memaksakan Opsi IPMVP C di sana karena data tagihan lengkap mengabaikan kebisingan, dan melompat ke Opsi IPMVP D tidak perlu karena baseline meter gedung tersedia. Memilih meter 2,4 GWh keliru karena chiller tidak dipasok darinya. Elemen yang diuji: menentukan batas pengukuran yang melingkupi seluruh efek EPIA sekecil mungkin, lalu menguji kelayakan opsi dengan fraksi penghematan terhadap meter batas itu.",
+   "t": "hitung"
+  },
+  {
+   "q": "Rencana awal Option A untuk retrofit motor menetapkan daya diukur dengan power meter berketidakpastian ±2%, sedangkan jam operasi diestimasi dengan ketidakpastian ±15%. Dengan penggabungan galat secara kuadrat, ketidakpastian relatif penghematan tahunan dan implikasinya adalah …",
+   "o": [
+    "≈15,1%; parameter estimasi mendominasi sehingga memasang logger jam (beralih ke Option B) adalah perbaikan paling efektif",
+    "≈17%; kedua sumber dijumlahkan langsung sehingga perlu meter daya yang lebih akurat",
+    "≈13%; ketidakpastian estimasi dikurangi ketidakpastian pengukuran",
+    "≈2%; hanya parameter yang diukur yang menyumbang ketidakpastian"
+   ],
+   "a": 0,
+   "x": "Ketidakpastian gabungan dua komponen perkalian yang independen = √(0,02² + 0,15²) = √(0,0004 + 0,0225) = √0,0229 = 0,151 ≈ 15,1%. Hasil ini menunjukkan ketidakpastian jam operasi yang diestimasi hampir seluruhnya menentukan ketidakpastian penghematan, sehingga membeli power meter lebih akurat (mengatasi 2%) hampir tidak berguna; langkah efektif adalah mengukur jam operasi dengan logger, yang berarti berpindah ke Opsi IPMVP B. Menjumlahkan langsung menjadi 17% mengabaikan sifat independen kedua galat dan salah menyimpulkan bahwa meter daya perlu diperbaiki. Mengurangkan menjadi 13% tidak memiliki dasar statistik. Menyebut 2% dengan alasan hanya parameter terukur yang berkontribusi justru kebalikan dari prinsip IPMVP bahwa estimasi juga membawa ketidakpastian yang harus dinyatakan. Elemen yang diuji: memilih opsi dengan menimbang sumber ketidakpastian; asesor ingin peserta mampu menunjuk parameter mana yang wajib diukur.",
+   "t": "hitung"
+  },
+  {
+   "q": "Rumah sakit akan mengganti dua chiller sentrifugal tua. Dalam periode pelaporan 12 bulan, manajemen berencana membuka gedung rawat inap baru yang dipasok meter PLN yang sama. Pilihan opsi dan batas pengukuran yang paling dapat dipertahankan pada rencana awal adalah …",
+   "o": [
+    "Option C dengan penyesuaian non-rutin besar untuk gedung baru, karena meter PLN sudah tersedia",
+    "Option B dengan batas pengukuran pabrik chiller: sub-meter kWh chiller, pompa, menara pendingin, serta meter energi termal (TR-jam) sebagai variabel relevan",
+    "Option A dengan mengukur kW chiller sesaat dan mengestimasi TR-jam dari luas lantai",
+    "Option D karena pembukaan gedung baru hanya dapat ditangkap oleh simulasi"
+   ],
+   "a": 1,
+   "x": "Perubahan besar di luar EPIA (gedung baru pada meter yang sama) akan menuntut penyesuaian non-rutin yang sangat besar dan tidak pasti bila dipakai Opsi IPMVP C; penghematan chiller akan tertutup kenaikan konsumsi gedung baru. Karena itu batas pengukuran ditarik pada pabrik chiller: ukur kWh seluruh peralatan di dalam batas dan ukur beban pendinginan (TR-jam) sebagai variabel relevan, sehingga kinerja dinyatakan sebagai kWh per TR-jam atau model kWh terhadap TR-jam. Beban baru dari gedung baru otomatis masuk sebagai variabel, bukan sebagai gangguan. Opsi IPMVP A dengan estimasi TR-jam dari luas lantai gagal karena beban pendinginan berubah drastis dengan gedung baru dan merupakan parameter paling tidak pasti. Opsi IPMVP D (simulasi terkalibrasi) tidak diperlukan karena data terukur dapat diperoleh dan biayanya lebih tinggi. Elemen yang diuji: menentukan batas pengukuran yang mengisolasi EPIA dari perubahan lain, dan memilih opsi dengan alasan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Hotel 300 kamar menyewa ESCO untuk optimasi BMS yang menyentuh AC sentral, pencahayaan koridor, pompa, dan ventilasi parkir, dengan jaminan penghematan 18% dari tagihan listrik. Tidak ada sub-meter. Opsi yang paling sesuai pada rencana awal adalah …",
+   "o": [
+    "Option B pada setiap sistem yang disentuh, dengan memasang sub-meter pada 25 panel",
+    "Option A dengan mengukur daya tiap sistem sesaat dan mengestimasi jam operasi",
+    "Option C pada meter PLN hotel dengan model regresi terhadap tingkat hunian kamar dan suhu luar (CDD)",
+    "Option D karena banyak sistem yang berinteraksi"
+   ],
+   "a": 2,
+   "x": "EPIA menyebar ke banyak sistem dan saling berinteraksi, penghematan yang dijaminkan 18% jauh di atas aturan praktis 10%, dan tidak ada sub-meter; ini kondisi klasik Opsi IPMVP C: ukur seluruh fasilitas lewat meter PLN, bangun model baseline terhadap variabel relevan (hunian kamar, CDD), lalu hitung penghematan sebagai baseline tersesuaikan dikurangi aktual. Memasang 25 sub-meter untuk Opsi IPMVP B mahal, dan efek interaktif antar sistem tetap sulit dipisahkan, sehingga biaya M&V tidak sepadan. Opsi IPMVP A dengan pengukuran sesaat gagal menangkap perubahan kontrol yang sifatnya dinamis (set point, jadwal). Opsi IPMVP D hanya dipilih bila baseline terukur tidak tersedia atau fasilitas belum ada; hotel ini memiliki data tagihan historis sehingga simulasi tidak perlu. Asesor pada elemen pemilihan opsi mencari alasan: ukuran penghematan, sifat EPIA yang menyebar, ketersediaan meter, dan biaya.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pengembang membangun gedung kantor baru berperingkat hijau dan ingin membuktikan kepada investor bahwa konsumsi energi aktual lebih rendah 30% dibanding rancangan konvensional. Tidak ada gedung lama sebagai pembanding. Opsi IPMVP yang tepat dan syarat kuncinya adalah …",
+   "o": [
+    "Option C, dengan baseline diambil dari tagihan gedung tetangga yang serupa",
+    "Option D: model simulasi gedung acuan dan gedung aktual, dengan model aktual dikalibrasi terhadap data terukur hingga memenuhi toleransi kalibrasi",
+    "Option A, dengan mengukur daya peralatan hemat energi dan mengestimasi sisanya dari rancangan",
+    "Option B, dengan sub-meter pada seluruh sistem gedung baru selama 12 bulan"
+   ],
+   "a": 1,
+   "x": "Bila baseline tidak pernah ada (gedung baru), satu-satunya cara membangun baseline adalah simulasi gedung acuan; penghematan = energi gedung acuan tersimulasi dikurangi energi gedung aktual (terukur, dan model aktual dikalibrasi terhadap meter). Inilah Opsi IPMVP D, dengan syarat kalibrasi (ASHRAE Guideline 14: untuk data bulanan NMBE ±5% dan CV(RMSE) 15%; untuk data jam ±10% dan 30%). Mengambil tagihan gedung tetangga sebagai baseline Opsi IPMVP C tidak sah karena beda okupansi, jadwal, dan sistem; perbedaannya bukan penghematan EPIA. Opsi IPMVP A dan B hanya mengukur sistem di gedung baru dan tetap tidak memiliki pembanding, sehingga tidak menjawab pertanyaan investor. Elemen yang diuji: memilih opsi beserta alasan, dengan memahami bahwa Opsi IPMVP D dipilih karena ketiadaan baseline atau karena efek EPIA tidak dapat dipisahkan, bukan karena kemudahan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pabrik tekstil mengganti boiler batubara tua dengan boiler gas berefisiensi tinggi. Selama periode pelaporan, bauran produk akan berubah sehingga kebutuhan uap per ton kain berubah. Manajemen ingin membuktikan efisiensi boiler baru, bukan sekadar turunnya tagihan bahan bakar. Batas pengukuran dan EnPI yang paling tepat dalam rencana awal adalah …",
+   "o": [
+    "Batas rumah boiler: ukur energi bahan bakar masuk dan energi uap keluar (flow meter uap, tekanan, suhu, suhu air umpan), EnPI = GJ bahan bakar per ton uap atau efisiensi boiler",
+    "Batas seluruh pabrik: ukur total bahan bakar per ton kain dengan model regresi terhadap produksi",
+    "Batas mesin produksi: ukur konsumsi uap tiap mesin dan jumlahkan",
+    "Batas rumah boiler: ukur hanya bahan bakar masuk, karena uap keluar dianggap sebanding dengan produksi kain"
+   ],
+   "a": 0,
+   "x": "Tujuan M&V menentukan batas: yang ingin dibuktikan adalah efisiensi konversi boiler, sehingga batas pengukuran adalah rumah boiler dengan energi masuk (bahan bakar, dengan nilai kalor terukur) dan energi keluar (uap; flow, tekanan, suhu, dan suhu air umpan untuk menghitung entalpi). EnPI yang sensitif terhadap EPIA ialah bahan bakar per ton uap atau efisiensi langsung. Memakai seluruh pabrik dengan bahan bakar per ton kain mencampurkan efek perubahan bauran produk (kebutuhan uap per ton kain berubah) dengan efek boiler, dan perubahan ini bukan EPIA. Mengukur uap tiap mesin tidak menjawab efisiensi boiler dan mahal. Mengukur hanya bahan bakar dengan asumsi uap sebanding produksi kain gagal karena asumsi itu justru runtuh saat bauran produk berubah. Elemen yang diuji: menentukan batas pengukuran yang selaras dengan tujuan M&V dan mengenali bahwa perubahan di luar EPIA harus dikeluarkan dari batas atau dijadikan variabel.",
+   "t": "kasus"
+  },
+  {
+   "q": "EPIA berupa pemasangan VSD pada kipas menara pendingin yang mengatur kecepatan agar suhu air kondensor mendekati set point. Tim mengusulkan batas pengukuran hanya panel kipas menara. Risiko utama dari batas itu dan solusinya adalah …",
+   "o": [
+    "Risiko salah tarif listrik; solusinya memakai tarif rata-rata tertimbang",
+    "Risiko kipas lebih cepat rusak; solusinya menambah biaya pemeliharaan ke rencana",
+    "Risiko efek interaktif negatif: kecepatan kipas lebih rendah menaikkan suhu air kondensor sehingga kW chiller naik; solusinya memperluas batas ke pabrik chiller atau mengestimasi kenaikan kW chiller dan mengurangkannya dari penghematan",
+    "Risiko penghematan kipas tenggelam di meter utama; solusinya beralih ke Option C"
+   ],
+   "a": 2,
+   "x": "Menurunkan kecepatan kipas menara menghemat listrik kipas, tetapi dapat menaikkan suhu air kondensor; setiap kenaikan sekitar 1 °C suhu kondensor menaikkan konsumsi chiller sekitar 2–3%. Efek interaktif ini negatif dan berada di luar batas panel kipas, sehingga bila diabaikan penghematan dilebih-lebihkan. IPMVP mengharuskan efek interaktif diestimasi atau batas diperluas; pilihan paling bersih adalah memperluas batas ke seluruh pabrik chiller dengan EnPI kW per TR, sehingga trade-off kipas–chiller otomatis tertangkap. Soal tarif bukan isu batas pengukuran. Keawetan kipas bukan efek energi. Beralih ke Opsi IPMVP C justru memperbesar kebisingan karena penghematan kipas kecil dibanding total gedung. Elemen yang diuji: menentukan batas pengukuran dan efek interaktif, khususnya mengenali efek interaktif yang mengurangi penghematan, bukan hanya yang menambah.",
+   "t": "kasus"
+  },
+  {
+   "q": "Gedung kantor memasang kaca film dan insulasi atap. Penghematannya hanya muncul lewat berkurangnya kerja sistem AC sentral yang sudah memiliki sub-meter kWh pada pabrik chiller dan AHU. Estimasi penghematan 6% dari total gedung, atau sekitar 11% dari konsumsi AC. Rencana awal yang paling masuk akal adalah …",
+   "o": [
+    "Option A: ukur suhu permukaan kaca sebelum dan sesudah, estimasi penghematan dari perhitungan perpindahan panas",
+    "Option C pada meter PLN gedung karena EPIA bersifat pasif dan tidak dapat diisolasi",
+    "Option D karena selubung bangunan hanya dapat dimodelkan dengan simulasi",
+    "Option B pada batas sistem AC: kWh sub-meter chiller plant dan AHU sebagai energi, dengan model baseline terhadap CDD dan jam operasi sebelum dan sesudah EPIA"
+   ],
+   "a": 3,
+   "x": "EPIA selubung tidak memiliki konsumsi sendiri; dampaknya terwujud pada sistem AC. Karena sub-meter AC sudah ada, batas pengukuran dapat ditarik pada sistem AC (retrofit isolation) dan seluruh energi dalam batas diukur, sehingga tergolong Opsi IPMVP B; penghematan 11% terhadap konsumsi AC jauh lebih terlihat daripada 6% terhadap total gedung. Model baseline AC terhadap CDD dan jam operasi memberi penyesuaian rutin. Opsi IPMVP A dengan pengukuran suhu kaca dan perhitungan perpindahan panas mengandalkan estimasi besar yang tidak terverifikasi oleh konsumsi aktual. Opsi IPMVP C pada meter gedung membuat penghematan 6% tenggelam dalam variasi beban lain (lift, komputer, penerangan). Opsi IPMVP D lebih mahal dan tidak diperlukan karena data terukur sistem AC tersedia. Elemen yang diuji: menentukan batas pengukuran yang menangkap seluruh efek EPIA pasif dan memilih opsi dengan alasan fraksi penghematan terhadap meter batas.",
+   "t": "kasus"
+  },
+  {
+   "q": "Proyek retrofit dibiayai bank dengan pembayaran kepada ESCO dari penghematan. Pemilik gedung, ESCO, dan bank hadir pada rapat rencana awal M&V. Bank meminta kepastian bahwa angka penghematan tidak dapat direkayasa oleh pihak yang dibayar berdasar angka itu. Pengaturan peran yang paling tepat dicatat dalam rencana awal adalah …",
+   "o": [
+    "Rencana M&V disusun ESCO, ditinjau dan disetujui pemilik, dengan verifikasi independen oleh pihak ketiga yang disepakati; data mentah dan model terbuka bagi ketiganya",
+    "Rencana M&V disusun dan dijalankan ESCO sepenuhnya karena ESCO yang paling memahami EPIA",
+    "Rencana M&V disusun bank karena bank yang menanggung risiko kredit",
+    "Rencana M&V disusun pemilik dan ESCO cukup menerima hasil tanpa akses data"
+   ],
+   "a": 0,
+   "x": "Rencana awal M&V harus mengidentifikasi pihak berkepentingan dan kebutuhan masing-masing: pemilik ingin penghematan nyata, ESCO ingin pembayaran adil, bank ingin arus kas yang kredibel. Prinsip transparansi IPMVP menuntut data, asumsi, dan model dapat diakses semua pihak, dan kekhawatiran bank dijawab dengan verifikasi independen serta persetujuan tertulis pemilik atas rencana sebelum EPIA dipasang. Menyerahkan seluruhnya kepada ESCO menimbulkan konflik kepentingan, tepat yang dikhawatirkan bank. Bank menyusun rencana tidak lazim karena bank tidak memiliki kompetensi teknis dan bukan pihak kontrak kinerja. Mengunci ESCO dari akses data melanggar transparansi dan membuat sengketa tak terselesaikan. Elemen yang diuji: mengidentifikasi pihak berkepentingan, tujuan M&V, dan menuangkan peran serta persetujuan dalam rencana awal.",
+   "t": "kasus"
+  },
+  {
+   "q": "Konsultan dipanggil tiga bulan setelah penggantian chiller selesai; tidak ada rencana M&V sebelumnya, chiller lama sudah dibuang, dan tidak ada sub-meter lama. Yang ada hanya tagihan PLN 36 bulan dan log operasi. Penghematan yang diharapkan sekitar 14% dari konsumsi gedung. Langkah yang paling dapat dipertahankan adalah …",
+   "o": [
+    "Menolak proyek karena IPMVP mensyaratkan rencana M&V disusun sebelum EPIA",
+    "Mengukur kW/TR chiller baru dan membandingkannya dengan kW/TR katalog chiller lama sebagai baseline",
+    "Menyusun rencana M&V Option C dengan baseline dari tagihan PLN 24–36 bulan sebelum penggantian dan variabel relevan dari log operasi, dengan pengungkapan bahwa rencana dibuat setelah EPIA dan periode baseline ditetapkan retrospektif",
+    "Menyusun rencana Option B dengan memasang sub-meter sekarang dan memakai bulan pertama operasi chiller baru sebagai baseline"
+   ],
+   "a": 2,
+   "x": "Idealnya rencana M&V dibuat sebelum EPIA, tetapi bila sudah terlewat, IPMVP masih memungkinkan baseline dibangun dari data historis yang tersedia selama periode baseline berada sebelum pemasangan dan kondisinya terdokumentasi. Penghematan 14% dari konsumsi gedung cukup besar untuk Opsi IPMVP C pada meter PLN, dengan tagihan 24–36 bulan sebelum penggantian sebagai baseline dan log operasi sebagai sumber variabel relevan; keterlambatan harus diungkapkan sebagai keterbatasan. Menolak proyek tidak membantu pihak berkepentingan dan bukan tuntutan IPMVP. Membandingkan dengan kW/TR katalog chiller lama melanggar prinsip pengukuran karena katalog bukan kinerja aktual peralatan yang sudah tua. Memakai bulan pertama operasi chiller baru sebagai baseline keliru total: baseline harus mencerminkan kondisi sebelum EPIA. Elemen yang diuji: mengidentifikasi EPIA dan memilih opsi secara realistis dengan prinsip kejujuran dokumentasi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pabrik semen merencanakan EPIA pada raw mill (menyerap sekitar 30% listrik pabrik), sementara kiln berbahan bakar batubara mendominasi energi total. Produksi klinker dan raw meal berfluktuasi mengikuti pasar. Rencana awal yang paling tepat adalah …",
+   "o": [
+    "Option C pada total energi pabrik (listrik + batubara) dengan variabel produksi klinker",
+    "Option B dengan batas raw mill: sub-meter kWh raw mill dan tonase raw meal sebagai variabel relevan (EnPI kWh/ton raw meal)",
+    "Option A dengan mengukur arus motor raw mill sesaat dan mengestimasi jam giling dari rencana produksi",
+    "Option D dengan simulasi proses pabrik semen"
+   ],
+   "a": 1,
+   "x": "Energi pabrik didominasi batubara kiln, sehingga penghematan listrik raw mill akan hilang dalam variasi bahan bakar bila dipakai Opsi IPMVP C pada total energi; bahkan pada meter listrik pabrik, 30% × penghematan sebagian (misalnya 10% dari raw mill) hanya sekitar 3%. Batas pengukuran yang tepat adalah raw mill sendiri: sub-meter kWh dan tonase raw meal (variabel relevan utama), menghasilkan EnPI kWh per ton raw meal dengan model baseline terhadap tonase; ini Opsi IPMVP B karena seluruh energi dalam batas diukur. Pengukuran arus sesaat dalam Opsi IPMVP A tidak menangkap variasi beban giling yang mengikuti kekerasan bahan dan tonase. Simulasi proses (Opsi IPMVP D) terlalu mahal dan tidak diperlukan karena pengukuran langsung tersedia. Elemen yang diuji: menentukan batas pengukuran pada sistem besar dalam pabrik multi-energi dan memilih opsi berdasarkan ketersediaan sub-meter dan variabel.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pemerintah kota mengganti 12.000 lampu PJU HPS 250 W dengan LED 100 W. Sebagian besar titik dibayar PLN dengan tarif abonemen (tanpa kWh meter) dan menyala dengan fotosel. Rencana awal M&V yang paling realistis adalah …",
+   "o": [
+    "Option C berdasarkan penurunan tagihan abonemen PLN sebagai bukti penghematan",
+    "Option B dengan memasang kWh meter pada seluruh 12.000 titik",
+    "Option D dengan simulasi pencahayaan jalan",
+    "Option A: ukur daya armatur (termasuk ballast/driver) pada sampel lampu lama dan baru, estimasi jam nyala dari data astronomis matahari terbenam–terbit dengan koreksi fotosel, dan sepakati faktor estimasi dengan PLN"
+   ],
+   "a": 3,
+   "x": "PJU berabonemen tidak memiliki meter sehingga tagihan tidak mencerminkan konsumsi; penurunan tagihan hanya terjadi bila PLN mengubah daya abonemen, bukan hasil pengukuran, sehingga Opsi IPMVP C tidak berlaku. Memasang kWh meter di 12.000 titik untuk Opsi IPMVP B biayanya tidak sepadan dengan penghematan per titik. Simulasi pencahayaan (Opsi IPMVP D) menghitung tingkat terang, bukan energi, dan tidak diperlukan. Pendekatan yang lazim dan sesuai IPMVP adalah Opsi IPMVP A: parameter kunci yang diukur adalah daya aktual armatur lama (HPS + ballast sering 275–290 W) dan baru pada sampel representatif, sedangkan jam nyala diestimasi dari waktu matahari terbenam–terbit tahunan (sekitar 4.300–4.400 jam di Indonesia) dengan koreksi perilaku fotosel, lalu disepakati dengan PLN karena menyangkut daya abonemen. Elemen yang diuji: memilih opsi dengan alasan ketersediaan meter dan biaya, serta melibatkan pihak berkepentingan (PLN) dalam estimasi.",
+   "t": "kasus"
+  },
+  {
+   "q": "Gudang beku (cold storage) dengan satu meter PLN memasang tirai udara, kontrol defrost adaptif, dan VSD kompresor refrigerasi. Penghematan diharapkan 15%. Variabel yang berubah adalah suhu luar dan tonase barang masuk-keluar. Opsi dan variabel relevan yang paling tepat adalah …",
+   "o": [
+    "Option A dengan mengukur kW kompresor sesaat dan mengestimasi jam dari jadwal",
+    "Option C pada meter PLN dengan model baseline terhadap suhu luar (CDD atau suhu rata-rata) dan tonase barang, karena tiga EPIA berinteraksi pada satu sistem refrigerasi dan penghematan cukup besar",
+    "Option B pada tirai udara saja karena paling mudah diukur",
+    "Option D karena refrigerasi hanya dapat dimodelkan dengan simulasi"
+   ],
+   "a": 1,
+   "x": "Tiga EPIA bekerja pada satu sistem refrigerasi yang saling berinteraksi (tirai udara mengurangi infiltrasi sehingga beban kompresor turun; defrost adaptif mengurangi beban pemanas dan pembekuan ulang; VSD memperbaiki efisiensi part-load). Memisahkan ketiganya mahal dan tidak diperlukan oleh pihak berkepentingan, sedangkan penghematan 15% melampaui aturan praktis 10% dan fasilitas hanya memiliki satu meter yang hampir seluruhnya melayani refrigerasi. Ini kondisi ideal Opsi IPMVP C dengan variabel relevan suhu luar dan tonase barang. Opsi IPMVP A sesaat tidak menangkap perubahan kontrol dinamis. Membatasi pada tirai udara mengabaikan dua EPIA lain dan efek interaktifnya. Opsi IPMVP D tidak perlu karena baseline terukur tersedia. Elemen yang diuji: menentukan batas pengukuran saat EPIA berinteraksi dan memilih opsi sesuai fraksi penghematan dan ketersediaan meter.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pusat data mengganti UPS lama (efisiensi 88%) dengan UPS modular (efisiensi 96%). Beban TI bertambah sekitar 3% setiap bulan karena penambahan server. Rencana awal yang paling tepat untuk membuktikan penghematan UPS adalah …",
+   "o": [
+    "Option B dengan batas UPS: ukur kWh masukan dan keluaran UPS secara kontinu, nyatakan baseline sebagai fungsi rugi-rugi terhadap beban keluaran, dan hitung penghematan pada beban periode pelaporan",
+    "Option C pada meter PLN pusat data dengan penyesuaian non-rutin tiap bulan untuk penambahan server",
+    "Option A dengan mengukur efisiensi UPS baru sekali dan membandingkannya dengan efisiensi katalog UPS lama",
+    "Option D karena pertumbuhan beban TI hanya dapat ditangkap simulasi"
+   ],
+   "a": 0,
+   "x": "Beban TI yang terus naik membuat konsumsi total pusat data meningkat; dengan Opsi IPMVP C penghematan UPS akan tertutup kenaikan beban dan memerlukan penyesuaian non-rutin setiap bulan, yang tidak praktis dan sarat ketidakpastian. Batas yang tepat adalah UPS itu sendiri: ukur energi masuk dan keluar sehingga rugi-rugi (masuk dikurangi keluar) menjadi besaran yang diverifikasi, dan beban keluaran menjadi variabel relevan. Baseline rugi-rugi UPS lama diukur pada rentang beban sebelum penggantian, lalu disesuaikan ke beban periode pelaporan; ini Opsi IPMVP B karena semua parameter diukur kontinu. Mengukur efisiensi sekali dan membandingkan dengan katalog UPS lama (Opsi IPMVP A) mengabaikan bahwa efisiensi UPS sangat bergantung pada fraksi beban dan katalog bukan kinerja aktual. Simulasi tidak diperlukan karena pengukuran langsung mudah dan murah dibanding nilai proyek. Elemen yang diuji: menentukan batas pengukuran dan variabel relevan saat beban berubah cepat.",
+   "t": "kasus"
+  },
+  {
+   "q": "Mal memiliki satu meter PLN induk, tetapi penyewa membayar listrik melalui kWh meter penyewa yang ditagihkan pengelola. Retrofit LED hanya dilakukan di area bersama (koridor, parkir, fasad). Batas pengukuran yang tepat dalam rencana awal adalah …",
+   "o": [
+    "Meter PLN induk, karena mencakup seluruh konsumsi mal",
+    "Seluruh meter penyewa, karena penyewa yang menikmati pencahayaan",
+    "Panel penerangan area bersama (atau selisih meter induk dikurangi jumlah meter penyewa) dengan Option A/B, karena hanya konsumsi pengelola yang terpengaruh EPIA",
+    "Tidak perlu batas karena LED pasti hemat"
+   ],
+   "a": 2,
+   "x": "Batas pengukuran harus melingkupi seluruh dampak EPIA, tetapi sesempit mungkin agar tidak terkontaminasi perubahan lain. Konsumsi penyewa berubah karena perilaku penyewa (bukan EPIA), sehingga memasukkan meter induk atau meter penyewa akan menenggelamkan penghematan area bersama dalam variasi penyewa. Batas yang tepat adalah panel penerangan area bersama; bila tidak ada sub-meter, konsumsi pengelola dapat dihitung sebagai meter induk dikurangi penjumlahan meter penyewa, dengan catatan rugi-rugi distribusi dan selisih waktu baca sebagai sumber ketidakpastian. Opsi IPMVP A (ukur daya armatur, estimasi jam) atau B (logger pada panel) sesuai ukuran proyek. Memilih meter induk mencampur konsumsi penyewa. Memilih meter penyewa salah sasaran karena EPIA tidak di sana. Menyatakan tidak perlu batas bertentangan dengan prinsip M&V bahwa penghematan harus dihitung dari pengukuran terdefinisi. Elemen yang diuji: menentukan batas pengukuran dalam fasilitas multi-pihak.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pemilik pabrik menolak anggaran M&V dan meminta ESCO cukup menghitung penghematan dari selisih daya nameplate motor lama dan baru dikalikan 8.000 jam. ESCO setuju karena angkanya lebih tinggi. Sebagai praktisi M&V yang diminta pendapat pada tahap rencana awal, sikap yang benar adalah …",
+   "o": [
+    "Menyetujui, karena para pihak sudah sepakat dan M&V hanya formalitas kontrak",
+    "Menolak sepenuhnya dan menyarankan Option B penuh karena hanya pengukuran kontinu yang sah",
+    "Menyarankan Option C karena tidak memerlukan alat ukur tambahan",
+    "Menjelaskan bahwa nameplate dan jam asumsi bukan pengukuran sehingga penghematan tidak dapat diverifikasi, lalu mengusulkan minimal Option A: ukur daya aktual sebelum dan sesudah pada sampel motor, estimasi jam dari jadwal produksi yang terdokumentasi, dengan biaya M&V kecil"
+   ],
+   "a": 3,
+   "x": "IPMVP menegaskan penghematan harus didasarkan pengukuran, dan parameter kunci wajib diukur meski parameter lain boleh diestimasi dengan justifikasi. Daya nameplate hampir selalu lebih tinggi daripada daya aktual, dan 8.000 jam adalah asumsi tanpa dasar, sehingga penghematan akan bias ke atas dan tidak melindungi pemilik maupun kredibilitas ESCO. Sikap profesional adalah menjelaskan risiko itu kepada pihak berkepentingan dan menawarkan opsi termurah yang masih sesuai IPMVP, yaitu Opsi IPMVP A dengan pengukuran daya aktual pada sampel dan estimasi jam yang terdokumentasi. Menyetujui demi kesepakatan mengabaikan prinsip akurasi dan konservatif. Memaksakan Opsi IPMVP B penuh tidak proporsional terhadap keberatan biaya; IPMVP tidak menyatakan hanya pengukuran kontinu yang sah. Opsi IPMVP C tidak cocok karena penghematan motor hampir pasti kecil dibanding meter pabrik. Elemen yang diuji: mengidentifikasi tujuan M&V dan menegosiasikan opsi yang proporsional dengan pihak berkepentingan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Pada satu boiler dipasang economizer dan dilakukan penyetelan ulang burner (rasio udara-bahan bakar) dalam minggu yang sama. Pemilik ingin tahu kontribusi masing-masing EPIA. Saran yang paling tepat untuk rencana awal adalah …",
+   "o": [
+    "Mengukur penghematan gabungan pada batas boiler karena kedua EPIA berada dalam satu batas dan dipasang bersamaan; bila kontribusi terpisah sangat diperlukan, jadwalkan pemasangan bertahap dengan periode pengukuran di antaranya",
+    "Membagi penghematan gabungan dua sama rata karena keduanya pada boiler yang sama",
+    "Mengukur efisiensi boiler setelah kedua EPIA lalu mengurangkan klaim brosur economizer untuk mendapat kontribusi burner",
+    "Memakai Option C pada meter gas pabrik lalu memisahkan kontribusi dengan regresi dua variabel dummy"
+   ],
+   "a": 0,
+   "x": "Bila dua EPIA berada dalam satu batas pengukuran dan dipasang bersamaan, pengukuran hanya dapat memberi penghematan gabungan; IPMVP mengakui ini dan menyarankan batas gabungan. Bila pihak berkepentingan benar-benar memerlukan kontribusi terpisah (misalnya dua vendor berbeda), rencana awal harus mengatur pemasangan bertahap dengan periode pengukuran di antaranya, atau menerima alokasi berbasis perhitungan rekayasa yang dinyatakan sebagai estimasi. Membagi dua sama rata tidak memiliki dasar fisik. Mengurangkan klaim brosur economizer mencampur pengukuran dengan klaim vendor dan membuat sisa alokasi menanggung seluruh galat. Variabel dummy dalam regresi meter gas pabrik tidak dapat memisahkan dua perubahan yang terjadi bersamaan (kolinear sempurna). Elemen yang diuji: menentukan batas pengukuran saat beberapa EPIA berbagi sistem dan mengelola harapan pihak berkepentingan sejak rencana awal.",
+   "t": "kasus"
+  },
+  {
+   "q": "EPIA berupa perbaikan kebocoran dan insulasi jaringan distribusi uap di pabrik kertas. Uap tidak diukur per pemakai, tetapi gas boiler diukur dan produksi kertas tercatat per hari. Batas pengukuran dan pendekatan yang paling praktis adalah …",
+   "o": [
+    "Batas pada tiap kebocoran yang diperbaiki, dengan mengestimasi laju bocor dari ukuran lubang dan tekanan",
+    "Batas pada pemakai akhir uap, dengan memasang flow meter uap di tiap mesin",
+    "Batas pada sistem uap keseluruhan (boiler sampai pemakai) dengan gas boiler sebagai energi terukur dan produksi kertas sebagai variabel relevan; secara efektif Option C untuk sistem uap, bila penghematan cukup besar relatif terhadap variasi gas",
+    "Batas pada boiler saja dengan efisiensi boiler sebagai EnPI"
+   ],
+   "a": 2,
+   "x": "Penghematan dari distribusi uap tidak dapat diukur langsung di titik bocor, dan uap per pemakai tidak diukur. Yang terukur dan menangkap seluruh efek adalah bahan bakar boiler; dengan produksi kertas sebagai variabel relevan, model gas terhadap produksi sebelum dan sesudah EPIA memberi penghematan. Batasnya adalah seluruh sistem uap, dan karena seluruh energi sistem diukur lewat meter gas, pendekatannya setara Opsi IPMVP C pada sistem uap, dengan syarat penghematan cukup besar dibanding kebisingan model. Mengestimasi laju bocor dari ukuran lubang adalah perhitungan rekayasa yang bias besar, bukan pengukuran. Memasang flow meter di tiap mesin mahal dan tetap tidak mengukur kebocoran di antara boiler dan mesin. Efisiensi boiler sebagai EnPI tidak berubah oleh perbaikan distribusi; EPIA ini tidak berada di dalam boiler. Elemen yang diuji: menentukan batas pengukuran yang menangkap penghematan yang tersebar di jaringan.",
+   "t": "kasus"
+  },
+  {
+   "q": "Praktisi M&V hanya memiliki data historis kasar dan menghadapi dua estimasi efek interaktif untuk retrofit lampu: pengurangan beban AC yang menambah penghematan dan kenaikan beban pemanas air (tidak relevan di iklim tropis) yang tidak ada. Ia ragu antara 20% dan 35% fraksi panas yang mencapai AC. Prinsip IPMVP yang mengarahkan keputusannya untuk memakai 20% adalah …",
+   "o": [
+    "Konservatif (conservative): bila harus mengestimasi, pilih yang cenderung meremehkan penghematan",
+    "Relevan (relevant): hanya ukur apa yang penting",
+    "Lengkap (complete): semua efek harus dihitung",
+    "Konsisten (consistent): pakai nilai yang sama dengan proyek lain"
+   ],
+   "a": 0,
+   "x": "IPMVP merumuskan prinsip dasar M&V: akurat, lengkap, konservatif, konsisten, relevan, dan transparan. Prinsip konservatif menyatakan bahwa bila penilaian atau estimasi harus dibuat dalam ketidakpastian, pilih nilai yang cenderung meremehkan penghematan, sehingga memakai fraksi 20% (bukan 35%) adalah penerapannya. Prinsip relevan berbicara tentang mengukur parameter yang penting dan mengestimasi yang kurang penting, bukan tentang arah bias estimasi. Prinsip lengkap menuntut semua efek EPIA (termasuk efek interaktif) diperhitungkan, tetapi tidak menentukan nilai mana yang dipilih. Prinsip konsisten menuntut metode dan asumsi yang sama antar periode dan antar pihak, bukan menyamakan nilai dengan proyek lain yang kondisinya berbeda. Asesor pada elemen pemilihan opsi dan penetapan batas sering menanyakan keenam prinsip ini dan bagaimana tiap prinsip mewujud dalam keputusan rencana awal.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Dalam konteks ISO 50001:2018, rencana aksi untuk mencapai tujuan dan target energi wajib mencantumkan cara hasilnya dievaluasi, termasuk metode untuk memverifikasi peningkatan kinerja energi. Implikasinya terhadap waktu penyusunan rencana awal M&V adalah …",
+   "o": [
+    "Rencana M&V cukup disusun pada tinjauan manajemen tahunan setelah EPIA berjalan",
+    "Rencana M&V disusun sebagai bagian dari rencana aksi, yaitu sebelum EPIA dilaksanakan, sehingga metode verifikasi, batas, dan baseline sudah disepakati sejak perencanaan",
+    "Rencana M&V tidak diperlukan bila organisasi sudah memiliki EnPI",
+    "Rencana M&V hanya disusun bila EPIA dibiayai pihak ketiga"
+   ],
+   "a": 1,
+   "x": "ISO 50001:2018 pada perencanaan rencana aksi (klausul 6.2.3) mensyaratkan rencana aksi memuat apa yang akan dilakukan, sumber daya, penanggung jawab, waktu penyelesaian, dan bagaimana hasil dievaluasi termasuk metode verifikasi peningkatan kinerja energi. Karena rencana aksi disusun sebelum tindakan, metode M&V (opsi, batas, baseline, variabel) harus ditetapkan sejak perencanaan, selaras dengan IPMVP yang menuntut rencana M&V sebelum EPIA dipasang agar baseline terukur masih tersedia. Menunda ke tinjauan manajemen berarti baseline mungkin sudah hilang. Memiliki EnPI tidak menggantikan metode verifikasi spesifik per tindakan; EnPI organisasi dapat tidak sensitif terhadap satu EPIA. Pembiayaan pihak ketiga bukan syarat; ISO 50001 berlaku pada semua rencana aksi. Elemen yang diuji: mengidentifikasi tujuan M&V dalam kerangka sistem manajemen energi dan menempatkan rencana awal pada waktu yang benar.",
+   "t": "regulasi"
+  },
+  {
+   "q": "ASHRAE Guideline 14 menetapkan toleransi kalibrasi model simulasi terhadap data terukur. Bila rencana awal memilih Option D dengan kalibrasi pada data bulanan, kriteria yang harus dicantumkan dalam rencana adalah …",
+   "o": [
+    "NMBE maksimum ±10% dan CV(RMSE) maksimum 30%",
+    "R² minimum 0,75 dan t-stat minimum 2 pada semua koefisien",
+    "NMBE maksimum ±5% dan CV(RMSE) maksimum 15%",
+    "Selisih tagihan tahunan maksimum 20%"
+   ],
+   "a": 2,
+   "x": "ASHRAE Guideline 14 menetapkan model simulasi dianggap terkalibrasi bila, terhadap data bulanan, NMBE (normalized mean bias error) berada dalam ±5% dan CV(RMSE) tidak melebihi 15%; untuk data jam-an toleransinya ±10% dan 30%. Rencana awal Opsi IPMVP D harus mencantumkan kriteria ini agar semua pihak sepakat kapan model dinyatakan layak. Nilai ±10% dan 30% adalah toleransi untuk data jam-an, bukan bulanan, sehingga terlalu longgar untuk kalibrasi bulanan. R² ≥ 0,75 dan t-stat ≥ 2 adalah kriteria kelayakan model regresi baseline (Opsi IPMVP C), bukan kriteria kalibrasi simulasi. Selisih tagihan tahunan 20% bukan kriteria standar dan menyembunyikan kesalahan bulanan yang saling meniadakan. Elemen yang diuji: memilih opsi beserta alasannya dan mengetahui standar acuan yang mengikat tiap opsi.",
+   "t": "regulasi"
+  },
+  {
+   "q": "ISO 50015 memberikan prinsip umum dan panduan M&V kinerja energi organisasi. Pernyataan yang paling tepat mengenai kedudukannya terhadap IPMVP dalam penyusunan rencana awal adalah …",
+   "o": [
+    "ISO 50015 mewajibkan Option C untuk semua organisasi bersertifikat ISO 50001",
+    "ISO 50015 menggantikan IPMVP sehingga Option A–D tidak boleh dipakai",
+    "ISO 50015 hanya berlaku untuk gedung, sedangkan IPMVP untuk industri",
+    "ISO 50015 bersifat prinsip dan proses (rencana M&V, batas, baseline, ketidakpastian, pelaporan) tanpa menetapkan metode tunggal, sehingga opsi IPMVP dapat dipakai sebagai metode di dalam kerangka ISO 50015"
+   ],
+   "a": 3,
+   "x": "ISO 50015 adalah standar prinsip dan panduan: ia menguraikan proses M&V (penyusunan rencana M&V, penetapan batas, pengumpulan data, baseline, penyesuaian, analisis ketidakpastian, pelaporan) dan menuntut dokumentasi serta transparansi, tetapi tidak menetapkan satu metode perhitungan. IPMVP melengkapinya dengan metode operasional (Option A–D, penyesuaian rutin dan non-rutin) sehingga keduanya saling melengkapi; SKKNI 223/2020 sendiri menyelaraskan IPMVP, ISO 50015, ISO 50006, dan ASHRAE Guideline 14. Tidak ada kewajiban Opsi IPMVP C dalam ISO 50015. ISO 50015 tidak menggantikan IPMVP dan tidak melarang opsi. Pembagian gedung versus industri juga tidak benar; keduanya berlaku lintas sektor. Elemen yang diuji: mengidentifikasi acuan normatif tujuan M&V dan menempatkannya dengan benar dalam rencana awal.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Menurut IPMVP, Option A (Retrofit Isolation: Key Parameter Measurement) sah hanya bila syarat tertentu dipenuhi untuk parameter yang tidak diukur. Syarat tersebut adalah …",
+   "o": [
+    "Parameter yang diestimasi harus didukung data historis, spesifikasi pabrikan, atau pengukuran singkat, dan dampak kesalahannya terhadap penghematan dinilai serta diungkapkan dalam rencana",
+    "Parameter yang diestimasi harus nol pengaruhnya terhadap penghematan",
+    "Parameter yang diestimasi harus disetujui PLN",
+    "Parameter yang diestimasi boleh diubah setiap bulan mengikuti hasil"
+   ],
+   "a": 0,
+   "x": "IPMVP mengizinkan estimasi parameter dalam Opsi IPMVP A dengan syarat estimasi didasarkan pada sumber yang dapat dipertanggungjawabkan (data historis, spesifikasi pabrikan, pengukuran jangka pendek, jadwal terdokumentasi), ketidakpastiannya dinilai dan diungkapkan, dan penilaian itu menunjukkan bahwa kesalahan estimasi tidak mengubah kesimpulan secara material. Parameter kunci yang paling memengaruhi penghematan tetap harus diukur. Menuntut pengaruh nol tidak realistis; semua parameter berpengaruh, yang disyaratkan adalah penilaian dampaknya. Persetujuan PLN tidak relevan kecuali PLN adalah pihak kontrak (misalnya daya abonemen PJU). Mengubah estimasi setiap bulan mengikuti hasil melanggar prinsip konsistensi dan membuka manipulasi; estimasi dikunci dalam rencana dan hanya diubah dengan dokumentasi persetujuan. Elemen yang diuji: memilih opsi beserta alasan dan memahami kewajiban yang melekat pada opsi berbasis estimasi.",
+   "t": "regulasi"
+  },
+  {
+   "q": "PP 33/2023 tentang Konservasi Energi mewajibkan pengguna energi di atas ambang tertentu menerapkan manajemen energi, termasuk melaksanakan audit energi dan melaksanakan rekomendasi hasil audit serta melaporkannya. Peran rencana awal M&V dalam pemenuhan kewajiban itu adalah …",
+   "o": [
+    "Menggantikan audit energi karena M&V lebih akurat",
+    "Menjadi dasar pembuktian bahwa rekomendasi audit yang dilaksanakan benar menghasilkan penghematan, sehingga laporan konservasi energi berisi penghematan terverifikasi, bukan sekadar klaim potensi",
+    "Hanya diperlukan bila penghematan diklaim untuk perdagangan karbon",
+    "Tidak terkait karena PP 33/2023 hanya mengatur pelaporan konsumsi"
+   ],
+   "a": 1,
+   "x": "Audit energi menghasilkan rekomendasi dan estimasi potensi penghematan; kewajiban melaksanakan rekomendasi dan melaporkan hasilnya menuntut bukti bahwa penghematan benar terjadi. Di sinilah rencana awal M&V berperan: menetapkan EPIA dari rekomendasi audit, tujuan M&V (pelaporan kepatuhan dan manajemen), batas, dan opsi, sehingga penghematan yang dilaporkan adalah hasil pengukuran dan penyesuaian, bukan potensi. M&V tidak menggantikan audit; audit mengidentifikasi peluang, M&V memverifikasi hasilnya. Perdagangan karbon hanyalah salah satu tujuan M&V, bukan satu-satunya. Menyatakan PP 33/2023 hanya mengatur pelaporan konsumsi keliru karena peraturan itu memuat kewajiban manajemen energi, audit, pelaksanaan rekomendasi, dan pelaporan. Elemen yang diuji: mengidentifikasi tujuan M&V dan pihak berkepentingan, termasuk regulator sebagai penerima laporan.",
+   "t": "regulasi"
+  },
+  {
+   "q": "SKKNI 223/2020 pada unit kompetensi membuat rencana pendahuluan M&V menuntut bukti berupa dokumen rencana awal dan diagram batas pengukuran. Pada asesmen portofolio, dokumen rencana awal yang dinilai memenuhi kriteria adalah yang …",
+   "o": [
+    "Berisi hasil penghematan akhir dan laporan tahunan",
+    "Berisi hanya daftar alat ukur dan harga",
+    "Berisi deskripsi EPIA, tujuan M&V dan pihak berkepentingan, diagram batas pengukuran dengan aliran energi dan efek interaktif, serta opsi IPMVP terpilih beserta alasan, disepakati sebelum EPIA dipasang",
+    "Berisi kontrak ESCO yang ditandatangani"
+   ],
+   "a": 2,
+   "x": "Unit ini memiliki tiga elemen: mengidentifikasi EPIA, tujuan M&V, dan pihak berkepentingan; menentukan batas pengukuran dan efek interaktif; memilih opsi IPMVP beserta alasannya. Bukti yang dituntut adalah dokumen rencana awal dan diagram batas pengukuran, sehingga dokumen portofolio harus memperlihatkan ketiga elemen itu secara eksplisit dan menunjukkan disusun sebelum EPIA (tanggal, persetujuan). Hasil penghematan akhir dan laporan tahunan adalah bukti unit pelaporan, bukan rencana pendahuluan. Daftar alat ukur dan harga adalah bagian unit penentuan variabel dan alat ukur, dan tanpa batas serta opsi tidak menunjukkan kompetensi unit ini. Kontrak ESCO adalah dokumen komersial; ia mungkin merujuk rencana M&V tetapi bukan rencana itu sendiri. Asesor mencari keterkaitan logis: EPIA → tujuan → batas → opsi → alasan, bukan sekadar formulir terisi.",
+   "t": "regulasi"
+  },
+  {
+   "q": "Urutan langkah yang paling logis dalam menyusun rencana pendahuluan M&V menurut praktik IPMVP adalah …",
+   "o": [
+    "Memilih alat ukur → menentukan opsi → menggambar batas → mendeskripsikan EPIA → mengidentifikasi pihak",
+    "Mendeskripsikan EPIA dan penghematan yang diharapkan → mengidentifikasi tujuan M&V dan pihak berkepentingan → menetapkan batas pengukuran dan efek interaktif → memilih opsi dengan alasan biaya/ketidakpastian → menyepakati rencana awal sebelum pemasangan",
+    "Memasang EPIA → mengukur hasil → menentukan batas yang memberi penghematan terbesar → menulis rencana",
+    "Mengidentifikasi pihak → memilih Option C → mencari variabel yang berkorelasi → mendeskripsikan EPIA"
+   ],
+   "a": 1,
+   "x": "Rencana pendahuluan dibangun dari EPIA: apa yang diubah, di mana, berapa penghematan yang diharapkan, dan bentuk energi apa yang terpengaruh. Dari sana ditentukan tujuan M&V (pembayaran kontrak, kepatuhan, pelaporan karbon) dan siapa yang berkepentingan, yang menetapkan tingkat akurasi yang dibutuhkan. Batas pengukuran lalu ditarik sehingga mencakup seluruh efek EPIA dengan efek interaktif diidentifikasi, baru kemudian opsi dipilih dengan menimbang fraksi penghematan, biaya M&V, ketersediaan meter, dan ketidakpastian; terakhir rencana disepakati para pihak sebelum EPIA dipasang. Memilih alat ukur lebih dulu membalik logika karena alat mengikuti opsi dan batas. Memasang EPIA lalu memilih batas yang memberi penghematan terbesar adalah manipulasi yang melanggar prinsip transparansi dan konservatif. Memilih Opsi IPMVP C sebelum mengetahui EPIA mengabaikan analisis fraksi penghematan. Elemen yang diuji: seluruh elemen unit dalam urutan kerja.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Deskripsi EPIA dalam rencana pendahuluan M&V dinilai lengkap bila mencakup unsur-unsur berikut …",
+   "o": [
+    "Nama vendor, harga peralatan, dan jadwal pembayaran",
+    "Hanya daya nameplate peralatan lama dan baru",
+    "Target penghematan dalam rupiah saja, karena itu yang penting bagi pemilik",
+    "Apa yang diubah dan di mana, kondisi baseline peralatan dan operasinya, penghematan yang diharapkan beserta bentuk energi yang terpengaruh, tanggal pemasangan yang direncanakan, dan cara memverifikasi bahwa EPIA terpasang dan beroperasi"
+   ],
+   "a": 3,
+   "x": "Deskripsi EPIA adalah fondasi rencana: tanpa mengetahui apa yang berubah dan bagaimana kondisi sebelumnya, batas dan opsi tidak dapat ditetapkan. IPMVP menuntut rencana M&V memuat deskripsi EPIA, hasil yang diinginkan, kondisi baseline dan operasinya, serta rencana verifikasi operasional (bagaimana memastikan EPIA terpasang dan bekerja sesuai spesifikasi). Tanggal pemasangan menentukan akhir periode baseline dan awal periode pelaporan. Nama vendor dan harga adalah informasi komersial yang tidak menentukan metode verifikasi. Nameplate saja tidak menggambarkan kondisi operasi baseline dan sering menyesatkan. Target rupiah tanpa bentuk energi dan satuan fisik membuat verifikasi tidak dapat dilakukan karena tarif berubah dan penghematan harus dihitung dalam satuan energi dulu. Elemen yang diuji: mengidentifikasi EPIA dengan kelengkapan yang memungkinkan pihak lain memahami dan memverifikasinya.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Setelah mengidentifikasi efek interaktif retrofit pencahayaan terhadap sistem AC, dua cara penanganan yang sesuai IPMVP dalam rencana awal adalah …",
+   "o": [
+    "Mengabaikannya bila positif dan hanya memperhitungkan yang negatif",
+    "Memperluas batas pengukuran hingga mencakup sistem yang terpengaruh, atau mengestimasi besarnya dengan metode rekayasa yang didokumentasikan dan disepakati serta dinyatakan sebagai estimasi",
+    "Mengklaimnya secara penuh berdasarkan brosur vendor LED",
+    "Menundanya sampai laporan akhir ketika datanya lengkap"
+   ],
+   "a": 1,
+   "x": "IPMVP memberi dua jalan untuk efek interaktif: memperluas batas pengukuran sehingga efek itu terukur (misalnya memasukkan sub-meter AC ke dalam batas), atau membiarkannya di luar batas tetapi mengestimasinya dengan perhitungan rekayasa yang transparan (fraksi panas, COP, jam) yang disepakati para pihak dan dinyatakan sebagai estimasi, dengan arah konservatif bila ragu. Mengabaikan efek positif dan hanya memperhitungkan yang negatif tidak konsisten; prinsip lengkap menuntut semua efek signifikan dipertimbangkan, dan keputusan mengabaikan harus berdasar materialitas, bukan arah. Brosur vendor bukan dasar yang sah karena bukan pengukuran atau perhitungan yang dapat ditelusuri. Menunda ke laporan akhir melanggar prinsip bahwa metode ditetapkan di muka agar tidak dipilih setelah melihat hasil. Elemen yang diuji: menentukan batas pengukuran dan efek interaktif dengan prosedur yang benar.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Dalam analisis pihak berkepentingan pada rencana awal M&V untuk kontrak kinerja energi, kebutuhan yang membedakan pemilik fasilitas, ESCO, dan pemberi pinjaman adalah …",
+   "o": [
+    "Pemilik membutuhkan penghematan terverifikasi yang mengurangi biaya operasi, ESCO membutuhkan metode yang adil dan stabil agar pembayarannya tidak digerus faktor di luar kendalinya, dan pemberi pinjaman membutuhkan arus kas yang kredibel dan dapat diaudit",
+    "Ketiganya hanya membutuhkan angka kWh total tanpa penjelasan metode",
+    "Pemilik membutuhkan sertifikat ISO, ESCO membutuhkan brosur, pemberi pinjaman membutuhkan daftar alat",
+    "Hanya ESCO yang membutuhkan rencana M&V karena ESCO yang dibayar"
+   ],
+   "a": 0,
+   "x": "Rencana awal harus mengidentifikasi pihak berkepentingan dan kebutuhan masing-masing karena itu menentukan opsi, akurasi, dan biaya M&V yang dapat diterima. Pemilik ingin memastikan penghematan nyata menurunkan biaya, maka ia peduli pada penyesuaian yang jujur dan verifikasi operasional. ESCO ingin metode yang adil dan konsisten sehingga perubahan okupansi atau produksi (di luar kendalinya) tidak menghukumnya, maka ia peduli pada penyesuaian rutin dan non-rutin. Pemberi pinjaman ingin arus kas pembayaran yang kredibel dan dapat diaudit, maka ia peduli pada independensi dan dokumentasi. Menganggap semua hanya butuh angka kWh mengabaikan sumber sengketa nyata, yaitu metode. Sertifikat, brosur, dan daftar alat bukan kebutuhan verifikasi. Menyatakan hanya ESCO yang perlu rencana keliru karena rencana M&V melindungi semua pihak. Elemen yang diuji: mengidentifikasi pihak berkepentingan dan tujuan M&V.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Saat memilih parameter mana yang diukur dan mana yang diestimasi dalam Option A, kaidah yang harus diterapkan adalah …",
+   "o": [
+    "Ukur parameter yang paling murah diukur, estimasi yang mahal",
+    "Ukur parameter yang paling besar pengaruhnya terhadap penghematan dan paling tidak pasti atau berubah-ubah; estimasi hanya parameter yang stabil dan dapat dijustifikasi dengan dokumen",
+    "Ukur parameter yang diminta vendor, estimasi sisanya",
+    "Estimasi semua parameter sebelum EPIA, ukur semua parameter sesudah EPIA"
+   ],
+   "a": 1,
+   "x": "Dalam Opsi IPMVP A, pilihan parameter kunci didasarkan pada analisis sensitivitas: parameter yang paling menentukan besar penghematan dan paling bervariasi (misalnya daya aktual motor yang berubah dengan beban, atau jam operasi yang tidak terjadwal) harus diukur; parameter yang stabil dan terdokumentasi (misalnya jam nyala lampu yang dikendalikan timer dengan jadwal tetap) boleh diestimasi dengan justifikasi. Mengukur yang termurah mengabaikan sumber ketidakpastian terbesar, seperti pada contoh klasik mengukur daya ±2% sementara jam diestimasi ±15%. Mengikuti permintaan vendor menimbulkan konflik kepentingan. Mengestimasi semua sebelum dan mengukur semua sesudah melanggar konsistensi karena baseline dan periode pelaporan harus dibangun dengan cara yang sama agar perbandingannya adil. Elemen yang diuji: memilih opsi IPMVP beserta alasannya, termasuk rancangan pengukuran di dalam opsi.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Diagram batas pengukuran yang menjadi bukti unit ini dinilai memadai bila menampilkan …",
+   "o": [
+    "Foto peralatan baru dan lama",
+    "Denah gedung dengan lokasi ruang mesin",
+    "Garis batas yang jelas, semua aliran energi yang melintasi batas (listrik, gas, uap, air dingin) dengan titik ukur atau meter yang dipakai, peralatan di dalam batas, serta anotasi efek interaktif yang berada di luar batas",
+    "Daftar harga meter dan logger"
+   ],
+   "a": 2,
+   "x": "Fungsi diagram batas pengukuran adalah membuat semua pihak melihat hal yang sama: apa yang di dalam, apa yang di luar, dan bagaimana energi mengalir melintasi batas. Setiap aliran energi yang melintas harus memiliki titik ukur (meter existing atau yang akan dipasang) atau dinyatakan diestimasi; peralatan di dalam batas dicantumkan agar perubahan faktor statis dapat dipantau; efek interaktif di luar batas dianotasi agar keputusan penanganannya terlihat. Foto peralatan membantu verifikasi operasional tetapi tidak mendefinisikan batas. Denah gedung tidak menunjukkan aliran energi dan titik ukur. Daftar harga adalah lampiran anggaran, bukan definisi batas. Asesor pada elemen menentukan batas pengukuran dan efek interaktif akan menguji apakah peserta dapat menjelaskan tiap aliran yang melintasi batas dan apa yang terjadi bila satu aliran luput dari pengukuran.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Waktu yang tepat untuk menyelesaikan dan menyepakati rencana pendahuluan M&V serta alasannya adalah …",
+   "o": [
+    "Setelah periode pelaporan pertama, agar pilihan opsi dapat disesuaikan dengan hasil",
+    "Sebelum EPIA dipasang, karena data baseline dan kondisi peralatan lama hanya dapat diukur selama masih beroperasi dan karena metode harus disepakati sebelum ada kepentingan atas hasil",
+    "Saat commissioning EPIA, karena saat itu semua pihak hadir",
+    "Kapan saja, karena tagihan PLN selalu tersedia"
+   ],
+   "a": 1,
+   "x": "Dua alasan menuntut rencana disepakati sebelum pemasangan. Pertama, teknis: baseline retrofit isolation (daya aktual, kW/TR, efisiensi boiler) hanya dapat diukur selama peralatan lama beroperasi; setelah dibongkar, baseline hilang dan hanya tersisa estimasi. Kedua, tata kelola: menetapkan batas, opsi, dan metode penyesuaian sebelum hasil diketahui mencegah pemilihan metode yang menguntungkan satu pihak, sejalan dengan prinsip transparansi dan konsistensi IPMVP serta tuntutan ISO 50001 bahwa metode verifikasi ada dalam rencana aksi. Menunggu periode pelaporan untuk menyesuaikan opsi dengan hasil adalah bentuk manipulasi. Saat commissioning sudah terlambat untuk mengukur baseline peralatan lama. Tagihan PLN hanya menolong Opsi IPMVP C dan tidak menyediakan data sub-sistem atau kondisi operasi baseline. Elemen yang diuji: seluruh unit, khususnya kesadaran urutan waktu dalam rencana pendahuluan.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Sumber justifikasi yang dapat diterima untuk parameter yang diestimasi dalam Option A, dalam urutan dari yang paling kuat, adalah …",
+   "o": [
+    "Pengukuran jangka pendek pada sampel representatif → data historis operasi atau jadwal terdokumentasi → spesifikasi pabrikan yang relevan dengan kondisi operasi → asumsi rekayasa yang dinyatakan konservatif",
+    "Brosur vendor → pendapat operator → asumsi rekayasa → pengukuran",
+    "Nilai yang menghasilkan penghematan tertinggi → nilai rata-rata industri → pengukuran",
+    "Hanya pengukuran kontinu yang dapat diterima; estimasi tidak boleh ada dalam Option A"
+   ],
+   "a": 0,
+   "x": "Semakin dekat sumber estimasi dengan kondisi aktual fasilitas, semakin kuat justifikasinya: pengukuran jangka pendek pada sampel representatif (misalnya logger jam nyala di beberapa zona selama dua minggu) paling kuat; data historis operasi atau jadwal terdokumentasi berikutnya; spesifikasi pabrikan hanya bila kondisi operasi sesuai kondisi uji pabrikan; asumsi rekayasa menjadi pilihan terakhir dan harus konservatif. Menempatkan brosur vendor dan pendapat operator di atas pengukuran membalik hierarki bukti. Memilih nilai yang menghasilkan penghematan tertinggi melanggar prinsip konservatif dan transparan. Menyatakan estimasi tidak boleh ada dalam Opsi IPMVP A bertentangan dengan definisi opsi itu sendiri, yang justru mengizinkan estimasi parameter non-kunci dengan justifikasi. Elemen yang diuji: memilih opsi IPMVP beserta alasannya dan menuangkan dasar estimasi dalam rencana awal.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Bila satu rencana M&V memuat beberapa EPIA dengan batas pengukuran berbeda, prosedur yang harus dijalankan agar total penghematan tidak dihitung ganda adalah …",
+   "o": [
+    "Menjumlahkan penghematan semua batas tanpa pemeriksaan karena tiap batas sudah terukur",
+    "Memakai Option C sebagai pengganti seluruh batas agar sederhana",
+    "Memeriksa tumpang tindih antar batas dan efek interaktif silang (misalnya penghematan AC akibat LED tidak boleh diklaim pada batas lampu dan juga pada batas AC), lalu menetapkan dalam rencana di batas mana tiap efek diperhitungkan",
+    "Mengurangi total 10% sebagai faktor keamanan"
+   ],
+   "a": 2,
+   "x": "Ketika batas-batas pengukuran berdekatan (misalnya batas lampu dan batas pabrik chiller), efek interaktif satu EPIA dapat muncul sebagai penghematan pada batas lain: pengurangan beban AC akibat LED akan terukur pada sub-meter chiller dan sekaligus bisa diestimasi pada batas lampu. Rencana awal harus memetakan tumpang tindih ini dan menetapkan secara eksplisit di batas mana efek itu diperhitungkan, lalu menjumlahkan tanpa duplikasi; ini wujud prinsip lengkap dan konsisten. Menjumlahkan tanpa pemeriksaan menghasilkan klaim ganda. Mengganti semua dengan Opsi IPMVP C mengorbankan sensitivitas pada EPIA kecil dan tidak selalu layak secara fraksi penghematan. Mengurangi 10% sebagai faktor keamanan adalah angka sembarang yang tidak transparan dan bukan pengganti analisis batas. Elemen yang diuji: menentukan batas pengukuran dan efek interaktif pada proyek multi-EPIA.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Hubungan antara tujuan M&V yang dinyatakan dalam rencana awal dan tingkat ketelitian yang dirancang paling tepat digambarkan sebagai …",
+   "o": [
+    "Tujuan M&V menentukan risiko finansial yang bergantung pada angka penghematan, sehingga tujuan pembayaran kontrak kinerja menuntut ketelitian dan independensi lebih tinggi daripada tujuan pemantauan internal, dan rencana awal harus menyatakan tingkat ketidakpastian yang dapat diterima",
+    "Semua rencana M&V harus mencapai ketidakpastian serendah mungkin tanpa memandang tujuan",
+    "Tujuan tidak memengaruhi metode; opsi dipilih hanya dari ketersediaan meter",
+    "Pemantauan internal selalu memakai Option D"
+   ],
+   "a": 0,
+   "x": "IPMVP menempatkan tujuan M&V sebagai penentu rancangan: bila angka penghematan menentukan pembayaran jutaan rupiah per bulan atau klaim kepada regulator dan pemberi pinjaman, ketidakpastian yang dapat diterima kecil dan independensi verifikasi tinggi; bila tujuan hanya memantau efektivitas internal untuk ISO 50001, tingkat ketelitian yang lebih longgar dan biaya M&V lebih rendah dapat diterima. Karena itu rencana awal harus menyatakan tujuan dan tingkat ketidakpastian yang disepakati. Mengejar ketidakpastian serendah mungkin tanpa memandang tujuan memboroskan biaya M&V di atas kelaziman 1–5% nilai penghematan. Menyatakan tujuan tidak memengaruhi metode mengabaikan keseimbangan biaya-akurasi yang menjadi inti pemilihan opsi. Pemantauan internal tidak terkait dengan Opsi IPMVP D; simulasi dipilih karena ketiadaan baseline, bukan karena tujuan internal. Elemen yang diuji: mengidentifikasi tujuan M&V sebagai dasar keputusan rencana.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Prosedur yang benar untuk memastikan batas pengukuran mencakup semua bentuk energi yang terpengaruh EPIA adalah …",
+   "o": [
+    "Mencantumkan hanya energi yang tagihannya terbesar",
+    "Mencantumkan hanya listrik karena satuan kWh paling mudah",
+    "Mencantumkan energi yang disebut vendor dalam proposal",
+    "Menelusuri alur energi EPIA dari masukan hingga keluaran, menanyakan bentuk energi apa yang berkurang, bertambah, atau berpindah (misalnya listrik ke gas pada pemulihan panas), lalu memastikan setiap bentuk itu memiliki titik ukur atau estimasi di dalam rencana"
+   ],
+   "a": 3,
+   "x": "Banyak EPIA memindahkan energi antar bentuk: pemulihan panas kompresor menurunkan gas boiler tetapi mungkin menaikkan listrik pompa; CHP menaikkan gas tetapi menurunkan listrik PLN; heat pump air panas menaikkan listrik tetapi menghapus LPG. Bila batas hanya mencakup bentuk energi yang berkurang, penghematan dilebih-lebihkan. Prosedur yang benar adalah menelusuri alur energi EPIA secara sistematis dan memastikan setiap bentuk yang terpengaruh diukur atau diestimasi, lalu menyatakan penghematan dalam satuan yang menjumlahkan semuanya (energi primer, GJ, atau rupiah dengan tarif yang disepakati). Memilih berdasar tagihan terbesar atau kemudahan satuan kWh mengabaikan aliran yang mungkin naik. Mengandalkan proposal vendor berisiko karena vendor cenderung menonjolkan yang berkurang. Elemen yang diuji: menentukan batas pengukuran yang lengkap sesuai prinsip IPMVP lengkap dan konservatif.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Bila pada tahap rencana awal pihak berkepentingan tidak mencapai kesepakatan mengenai opsi (pemilik ingin Option A yang murah, ESCO ingin Option B yang pasti), prosedur penyelesaian yang paling sesuai IPMVP adalah …",
+   "o": [
+    "ESCO memutuskan sepihak karena ESCO menanggung jaminan",
+    "Menyajikan tabel perbandingan opsi (biaya M&V, ketidakpastian penghematan, risiko tiap pihak) dan menyepakati alokasi risiko secara tertulis, misalnya Option A dengan nilai estimasi konservatif yang melindungi pemilik, atau Option B dengan biaya dibagi",
+    "Menunda keputusan sampai hasil tahun pertama lalu memilih opsi yang menguntungkan",
+    "Memakai keduanya dan melaporkan angka yang lebih besar"
+   ],
+   "a": 1,
+   "x": "Pemilihan opsi pada hakikatnya adalah alokasi risiko: estimasi dalam Opsi IPMVP A memindahkan risiko ketidakpastian ke pihak yang tidak mengendalikan parameter itu, sedangkan Opsi IPMVP B memindahkan biaya ke anggaran M&V. IPMVP menuntut pilihan dibuat transparan dan disepakati sebelum pemasangan, sehingga cara yang benar adalah menyajikan perbandingan kuantitatif (biaya, ketidakpastian, risiko) dan menuangkan kesepakatan tertulis, termasuk kompromi seperti estimasi konservatif atau berbagi biaya logger. Keputusan sepihak ESCO menimbulkan sengketa di kemudian hari dan melanggar prinsip transparansi. Menunda sampai hasil diketahui lalu memilih yang menguntungkan adalah manipulasi. Melaporkan angka terbesar dari dua metode melanggar prinsip konsistensi dan konservatif. Elemen yang diuji: memilih opsi IPMVP beserta alasannya dan menyepakatinya dengan pihak berkepentingan.",
+   "t": "prosedur"
+  },
+  {
+   "q": "Fasilitas dengan beberapa EPIA yang saling berinteraksi dan tidak ada data baseline yang andal karena perombakan total (deep retrofit) sering memerlukan Option D. Prosedur yang harus dicantumkan dalam rencana awal untuk menjaga kredibilitas Option D adalah …",
+   "o": [
+    "Memilih perangkat lunak simulasi termahal",
+    "Mengandalkan asumsi default perangkat lunak untuk semua masukan",
+    "Mengkalibrasi model terhadap data terukur (tagihan atau meter) hingga memenuhi toleransi yang disepakati, mendokumentasikan semua masukan dan asumsi, menetapkan skenario acuan, dan menyimpan berkas model agar dapat direproduksi pihak ketiga",
+    "Menjalankan simulasi sekali tanpa kalibrasi karena model rancangan sudah disetujui konsultan"
+   ],
+   "a": 2,
+   "x": "Kredibilitas Opsi IPMVP D bertumpu pada kalibrasi: model harus mereproduksi konsumsi terukur fasilitas (baseline atau periode pelaporan, tergantung ketersediaan) dalam toleransi yang disepakati, lazimnya mengacu ASHRAE Guideline 14 (bulanan NMBE ±5%, CV(RMSE) 15%). Semua masukan (jadwal, beban internal, efisiensi peralatan, cuaca) dan asumsi harus didokumentasikan, skenario acuan (tanpa EPIA) ditetapkan secara eksplisit, dan berkas model disimpan sehingga pihak ketiga dapat mereproduksi hasil, sesuai prinsip transparansi. Memilih perangkat lunak termahal tidak menjamin kalibrasi. Asumsi default tanpa penyesuaian pada kondisi fasilitas adalah sumber kesalahan terbesar simulasi. Menjalankan model rancangan tanpa kalibrasi mengulang kesenjangan kinerja antara desain dan realitas yang justru ingin diverifikasi. Elemen yang diuji: memilih opsi IPMVP beserta alasan dan syarat pelaksanaannya.",
+   "t": "prosedur"
+  }
+ ],
+ "pendalaman": [
+  {
+   "h": "Prinsip dasar M&V dan logika penghematan",
+   "p": [
+    "Penghematan energi tidak dapat diukur dengan meter mana pun karena ia adalah ketiadaan konsumsi. IPMVP (International Performance Measurement and Verification Protocol, diterbitkan EVO) merumuskan penghematan sebagai energi baseline yang disesuaikan ke kondisi periode pelaporan dikurangi energi periode pelaporan. Penyesuaian dibagi dua: penyesuaian rutin melalui variabel relevan yang berubah terus (produksi, CDD, okupansi) dan penyesuaian non-rutin untuk perubahan faktor statis (luas, peralatan, set point, jadwal) yang tidak ada dalam model.",
+    "Enam prinsip IPMVP menjadi tolok ukur setiap keputusan rencana awal: akurat (sesuai kebutuhan dan anggaran), lengkap (semua efek EPIA termasuk efek interaktif), konservatif (bila harus mengestimasi, cenderung meremehkan penghematan), konsisten (metode sama antar periode, antar proyek, antar pihak), relevan (ukur yang penting, estimasi yang kurang penting), dan transparan (semua data, asumsi, dan perhitungan dapat ditelusuri). Asesor sering meminta peserta menunjukkan bagaimana tiap prinsip mewujud dalam dokumen rencana awal, misalnya prinsip konservatif pada pemilihan fraksi efek interaktif.",
+    "Kedudukan standar: ISO 50015 memberi prinsip dan proses M&V organisasi tanpa metode tunggal; ISO 50006 mengatur EnB dan EnPI; ASHRAE Guideline 14 memberi kriteria statistik model dan kalibrasi; ISO 50001:2018 pada perencanaan rencana aksi mensyaratkan metode verifikasi peningkatan kinerja energi ditetapkan dalam rencana aksi. SKKNI 223/2020 menyelaraskan semuanya dan menuntut bukti berupa dokumen rencana awal dan diagram batas pengukuran."
+   ]
+  },
+  {
+   "h": "Mengidentifikasi EPIA, tujuan M&V, dan pihak berkepentingan",
+   "p": [
+    "Deskripsi EPIA harus menjawab: apa yang diubah dan di mana, kondisi baseline peralatan dan operasinya (daya aktual, jam, set point, jadwal), penghematan yang diharapkan beserta bentuk energi yang terpengaruh (listrik, gas, uap, air), tanggal pemasangan, dan bagaimana verifikasi operasional akan dilakukan. Penghematan dinyatakan dulu dalam satuan energi (kWh, GJ, m³), baru dikonversi ke rupiah, TOE, atau tCO₂ dengan faktor yang dicantumkan sumbernya.",
+    "Tujuan M&V menentukan tingkat ketelitian dan biaya: pembayaran kontrak kinerja dan klaim kepada pemberi pinjaman atau regulator menuntut ketidakpastian kecil dan verifikasi independen; pemantauan internal untuk ISO 50001 dapat lebih longgar. Rencana awal harus menyatakan tujuan dan tingkat ketidakpastian yang dapat diterima para pihak.",
+    "Pihak berkepentingan lazim: pemilik fasilitas (penghematan nyata), ESCO (pembayaran adil, terlindung dari faktor di luar kendalinya), pemberi pinjaman (arus kas kredibel dan dapat diaudit), regulator (laporan konservasi energi berisi penghematan terverifikasi, bukan potensi), tim keberlanjutan (emisi), dan PLN bila daya abonemen berubah. Peran disepakati tertulis: siapa menyusun, siapa meninjau, siapa menyetujui, siapa memverifikasi independen, dan siapa mengakses data mentah."
+   ],
+   "tabel": {
+    "head": [
+     "Faktor konversi",
+     "Nilai acuan yang lazim dipakai",
+     "Catatan"
+    ],
+    "rows": [
+     [
+      "1 TOE",
+      "41,868 GJ ≈ 11.630 kWh",
+      "Konversi energi final; sebut sumber dalam rencana"
+     ],
+     [
+      "1 kWh",
+      "3,6 MJ",
+      "Untuk menjumlahkan listrik dan termal dalam GJ"
+     ],
+     [
+      "Gas bumi",
+      "≈ 38 MJ/m³ (bervariasi, pakai nilai kalor pemasok)",
+      "Nilai kalor harus dicantumkan"
+     ],
+     [
+      "Faktor emisi jaringan",
+      "≈ 0,8–0,9 tCO₂/MWh (pakai angka resmi tahun berjalan)",
+      "Sebut sumber dan tahun"
+     ],
+     [
+      "Biaya M&V",
+      "1–5% nilai penghematan tahunan",
+      "Di atas itu, kaji ulang opsi"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Batas pengukuran dan efek interaktif",
+   "p": [
+    "Batas pengukuran adalah garis imajiner yang melingkupi seluruh dampak EPIA sesempit mungkin agar tidak terkontaminasi perubahan lain. Prosedur: telusuri alur energi EPIA dari masukan hingga keluaran, tanyakan bentuk energi apa yang berkurang, bertambah, atau berpindah; gambar batas; pastikan setiap aliran yang melintasi batas memiliki titik ukur atau estimasi; daftar peralatan di dalam batas sebagai faktor statis yang dipantau; anotasi efek interaktif di luar batas.",
+    "Efek interaktif adalah dampak EPIA pada energi di luar batas. Contoh positif: LED mengurangi beban AC; insulasi pipa mengurangi beban boiler. Contoh negatif: VSD kipas menara pendingin menaikkan suhu kondensor sehingga kW chiller naik; pemulihan panas menambah listrik pompa. Dua cara penanganan sesuai IPMVP: perluas batas sehingga efek terukur, atau estimasi dengan perhitungan rekayasa yang transparan, disepakati, dan konservatif. Mengabaikan hanya boleh bila efek tidak material dan keputusannya didokumentasikan.",
+    "Pada proyek multi-EPIA, periksa tumpang tindih antar batas agar satu efek tidak diklaim dua kali, dan tetapkan dalam rencana di batas mana tiap efek diperhitungkan. Pada EPIA yang memindahkan energi antar bentuk (CHP, heat pump, pemulihan panas), batas wajib mencakup semua bentuk energi dan penghematan dinyatakan dalam satuan gabungan (GJ, energi primer, atau rupiah)."
+   ],
+   "contoh": {
+    "soal": "Retrofit 1.500 armatur dari 40 W menjadi 16 W, jam nyala 3.200 jam/tahun di gedung ber-AC (COP 3,2). Diperkirakan 60% panas lampu yang hilang mengurangi beban pendinginan. Hitung penghematan langsung, efek interaktif, dan total.",
+    "langkah": [
+     "Penghematan langsung = 1.500 × (40 − 16) W × 3.200 jam = 1.500 × 24 × 3.200 = 115.200.000 Wh = 115.200 kWh",
+     "Panas yang berkurang di ruangan = 115.200 kWh termal; yang mencapai AC = 60% × 115.200 = 69.120 kWh termal",
+     "Listrik AC yang dihemat = 69.120 / COP 3,2 = 21.600 kWh",
+     "Total = 115.200 + 21.600 = 136.800 kWh; efek interaktif = 18,8% dari penghematan langsung",
+     "Prinsip konservatif: bila fraksi panas diragukan antara 60% dan 75%, pakai 60% dan nyatakan sebagai estimasi dalam rencana"
+    ],
+    "hasil": "Penghematan langsung 115.200 kWh, efek interaktif 21.600 kWh, total 136.800 kWh/tahun; rencana awal mencantumkan asumsi fraksi panas 60% dan COP 3,2 beserta sumbernya."
+   }
+  },
+  {
+   "h": "Empat opsi IPMVP dan kriteria pemilihan",
+   "p": [
+    "Opsi A (retrofit isolation, key parameter measurement): ukur parameter kunci, estimasi parameter lain dengan justifikasi dan penilaian dampak kesalahannya. Opsi B (retrofit isolation, all parameter measurement): semua parameter dalam batas diukur, biasanya kontinu dengan sub-meter atau logger; boleh memakai regresi terhadap variabel relevan di dalam batas. Opsi C (whole facility): meter utama dengan model regresi terhadap variabel relevan; layak bila penghematan diharapkan cukup besar (aturan praktis di atas sekitar 10% konsumsi meter) dan tidak ada perubahan besar lain di fasilitas. Opsi D (calibrated simulation): bila baseline tidak ada (gedung baru, deep retrofit) atau efek EPIA tidak dapat dipisahkan; model dikalibrasi terhadap data terukur.",
+    "Kriteria pemilihan: fraksi penghematan terhadap meter batas, variabilitas parameter (parameter yang paling tidak pasti harus diukur), ketersediaan meter dan data historis, perubahan lain yang direncanakan di fasilitas selama periode pelaporan, biaya M&V terhadap nilai penghematan (1–5%), dan kebutuhan pihak berkepentingan akan ketelitian. Opsi berbeda boleh dipakai untuk EPIA berbeda dalam satu rencana selama tidak ada penghitungan ganda.",
+    "Uji kuantitatif kelayakan Opsi C dapat memakai pendekatan ASHRAE Guideline 14: ketidakpastian relatif penghematan U ≈ t × 1,26 × CV(RMSE)/F × √((n+2)/(n·m)), dengan F fraksi penghematan, n jumlah titik baseline, dan m jumlah titik periode pelaporan. Bila U terlalu besar bagi tujuan M&V, pilih retrofit isolation atau perbaiki model."
+   ],
+   "tabel": {
+    "head": [
+     "Opsi",
+     "Batas",
+     "Yang diukur",
+     "Kapan cocok",
+     "Jebakan"
+    ],
+    "rows": [
+     [
+      "A",
+      "Sistem yang diubah",
+      "Parameter kunci; sisanya estimasi berjustifikasi",
+      "Penghematan kecil, parameter non-kunci stabil (lampu dengan timer, PJU)",
+      "Nameplate dipakai sebagai ukuran; estimasi jam terlalu optimis"
+     ],
+     [
+      "B",
+      "Sistem yang diubah",
+      "Semua parameter, biasanya kontinu",
+      "Beban bervariasi (VSD, kompresor, chiller plant), nilai kontrak besar",
+      "Biaya M&V melampaui 5% nilai penghematan"
+     ],
+     [
+      "C",
+      "Seluruh fasilitas / satu meter",
+      "Meter utama + variabel relevan",
+      "Penghematan > ±10% meter, EPIA menyebar dan berinteraksi",
+      "Fraksi kecil tenggelam; perubahan lain di fasilitas"
+     ],
+     [
+      "D",
+      "Sistem atau fasilitas tersimulasi",
+      "Data kalibrasi model",
+      "Gedung baru, deep retrofit, baseline tidak ada",
+      "Model tidak dikalibrasi; asumsi default"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Contoh kerja: fraksi penghematan, biaya M&V, dan keputusan opsi",
+   "p": [
+    "Keputusan opsi harus berbasis angka yang dapat ditelusuri. Tiga perhitungan yang hampir selalu muncul: fraksi penghematan terhadap konsumsi meter batas, rasio biaya M&V terhadap nilai penghematan selama horizon kontrak, dan ketidakpastian gabungan parameter terukur dan terestimasi (√(u₁² + u₂²)). Ketiganya dituangkan dalam tabel perbandingan opsi yang menjadi lampiran rencana awal dan dasar kesepakatan para pihak."
+   ],
+   "contoh": {
+    "soal": "Pabrik mengonsumsi 6.200.000 kWh/tahun (satu meter PLN, CV(RMSE) model bulanan 8%). EPIA VSD pada tiga pompa diharapkan menghemat 310.000 kWh/tahun pada tarif Rp1.300/kWh. Paket M&V Opsi B: investasi Rp45 juta + Rp12 juta/tahun selama 4 tahun kontrak. Tentukan kelayakan Opsi C dan rasio biaya Opsi B.",
+    "langkah": [
+     "Fraksi penghematan F = 310.000 / 6.200.000 = 5,0%, di bawah aturan praktis 10% dan lebih kecil daripada CV(RMSE) 8% → Opsi C tidak layak",
+     "Uji ketidakpastian (n = m = 12, t ≈ 1): U ≈ 1,26 × 0,08/0,05 × √(14/144) = 1,26 × 1,6 × 0,312 ≈ 0,63 → ±63%, tidak dapat diterima untuk kontrak",
+     "Nilai penghematan = 310.000 × Rp1.300 = Rp403 juta/tahun; 4 tahun = Rp1,612 miliar",
+     "Biaya M&V Opsi B 4 tahun = 45 + 4 × 12 = Rp93 juta; rasio = 93 / 1.612 = 5,8%, sedikit di atas kisaran lazim",
+     "Keputusan: retrofit isolation tetap dipilih; tekan biaya dengan mengukur kWh ketiga pompa pada satu panel bersama (satu sub-meter) dan logger aliran pada satu pompa representatif, sehingga rasio turun ke sekitar 4%"
+    ],
+    "hasil": "Opsi C ditolak (F 5% < 10%, U ±63%); Opsi B dipertahankan dengan konfigurasi pengukuran yang disederhanakan agar biaya M&V ≈ 4% nilai penghematan, dicatat dalam tabel perbandingan opsi rencana awal."
+   }
+  },
+  {
+   "h": "Prosedur penyusunan rencana pendahuluan dan jebakan umum",
+   "p": [
+    "Urutan kerja: (1) deskripsikan EPIA dan penghematan yang diharapkan; (2) tetapkan tujuan M&V dan pihak berkepentingan beserta kebutuhan ketelitiannya; (3) gambar batas pengukuran dan daftar efek interaktif; (4) hitung fraksi penghematan, biaya, dan ketidakpastian tiap opsi, lalu pilih dengan alasan tertulis; (5) sepakati rencana awal secara tertulis sebelum EPIA dipasang, karena baseline peralatan lama hanya dapat diukur saat masih beroperasi dan metode harus dikunci sebelum ada kepentingan atas hasil.",
+    "Jebakan umum yang ditemukan asesor: memilih Opsi C untuk EPIA kecil karena meter PLN gratis; memakai daya nameplate atau brosur sebagai baseline; mengestimasi jam operasi dengan nilai maksimum; mengabaikan efek interaktif negatif (menara pendingin, pemulihan panas); batas yang hanya mencakup bentuk energi yang berkurang pada CHP atau heat pump; menyusun rencana setelah peralatan lama dibongkar; mengubah opsi setelah melihat hasil; dan menjumlahkan penghematan dari batas-batas yang tumpang tindih.",
+    "Apa yang ditanya asesor pada unit ini: jelaskan EPIA dan bentuk energi yang terpengaruh; tunjukkan batas pada diagram dan sebut setiap aliran yang melintasinya; sebut efek interaktif dan cara menanganinya; berikan alasan kuantitatif pemilihan opsi (fraksi, biaya, ketidakpastian); sebut keenam prinsip IPMVP dan contoh penerapannya; jelaskan siapa menyetujui rencana dan kapan. Portofolio yang kuat memuat dokumen rencana awal bertanggal sebelum pemasangan, diagram batas, dan tabel perbandingan opsi."
+   ]
+  }
+ ]
+}

@@ -110,7 +110,7 @@ window.TRACK_EXTRA = {
   'S3': { photo: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Distribution Engineer' },
   'S4': { photo: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Transmission Specialist' },
   'S5': { photo: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Energy Data Scientist' },
-  'S6': { photo: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Certified Energy Auditor', skipCommon: true, customStages: true, materi: '/data/materi-s6.js', stageIntro: 'Tiga skema sertifikasi, lalu simulasi ujikom. Pilih tahap untuk melihat unit kompetensinya.' },
+  'S6': { photo: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Certified Energy Auditor', skipCommon: true, customStages: true, materi: '/data/materi-s6.js', stageIntro: 'Tiga skema sertifikasi, lalu simulasi ujikom. Pilih tahap untuk melihat unit kompetensinya.', quizSize: 50, quizMinutes: 60, quizBank: '/data/quiz-bank-s6.js' },
   'S7': { photo: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Generation Engineer' },
   'S8': { photo: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Ahli K3 Listrik' },
   'S9': { photo: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Technical Sales Engineer' },
