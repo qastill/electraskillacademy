@@ -35,6 +35,10 @@ const JENIS_KUIS = { hitung: 'calc', kasus: 'case', regulasi: 'pg', prosedur: 'p
 const soalBank = (sk, unit) => (((BANK[sk] || {})[unit] || {}).pg || []).map(q => ({ type: JENIS_KUIS[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
 const pendalamanBank = (sk, unit) => ((BANK[sk] || {})[unit] || {}).pendalaman || [];
 const QUIZ_SIZE = 50, QUIZ_MINUTES = 60;
+// Bahan visual per unit (infografis, flow chart, grafik, penjelasan cabang mind
+// map): sertifikasi-energi/visual/<skema>.json, kunci = kode unit.
+const VIS = {};
+for (const k of ['manajer', 'auditor', 'pv', 'ujikom']) { try { VIS[k] = JSON.parse(rd(`sertifikasi-energi/visual/${k}.json`)); } catch (e) { if (e.code !== 'ENOENT') throw e; VIS[k] = {}; } }
 
 const SKEMA = [
   { k: 'manajer', level: 'L3', prefix: '3F', cat: 'Manajer Energi · SKKNI 33/2023' },
@@ -52,6 +56,7 @@ for (const sk of SKEMA) {
     modules.push({ code, title: `${u.n} (${unitCode(s, u.k)})`, level: sk.level, jp: 4, category: sk.cat, mode: 'T' });
     materi[code] = { skema: sk.k, skemaNama: s.nama, skkni: s.skkni, unitKode: unitCode(s, u.k), unitNama: u.n, elemen: u.e, bukti: u.b,
       tujuan: les.tujuan, konsep: les.konsep, map: les.map, kunci: les.kunci, praktik: les.praktik, salah: les.salah, video: les.video };
+    if (VIS[sk.k][u.k]) materi[code].visual = VIS[sk.k][u.k];
     // Soal tingkat ujikom (50/unit) didahulukan; soal latihan lama ikut sebagai cadangan.
     // Soal latihan ringkas ke QUIZ_BANK bersama; soal tingkat ujikom (50/unit) ke
     // data/quiz-bank-s6.js yang hanya dimuat untuk modul jalur S6.
@@ -107,6 +112,7 @@ bank[UJ] = [
   const soalUjikom = soalBank('ujikom', '6F01');
   if (soalUjikom.length) { bankS6[UJ] = soalUjikom; materi[UJ].pendalaman = pendalamanBank('ujikom', '6F01'); materi[UJ].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[UJ].length); materi[UJ].menitUjian = QUIZ_MINUTES; }
 }
+if (VIS.ujikom['6F01']) materi[UJ].visual = VIS.ujikom['6F01'];
 hints[UJ] = 'Ingat urutan ujikom: permohonan, asesmen mandiri, persetujuan, pengumpulan bukti, keputusan per unit, sertifikat tiga tahun.';
 yt[UJ] = materi[UJ].video[0].id;
 
