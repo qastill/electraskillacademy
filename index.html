@@ -578,20 +578,40 @@ if ('serviceWorker' in navigator) {
 .esa-materi .esa-dit-langkah{list-style:none;padding-left:0}.esa-materi .esa-dit-langkah li{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:start;margin:6px 0}.esa-dit-langkah li>b{font-size:.78rem;text-align:center;background:#1a1d2e;color:#f0d080;border-radius:8px;padding:3px 4px;white-space:nowrap}
 .esa-dit-q{margin:6px 0;border:1px solid rgba(154,127,79,.3);border-radius:10px;background:#fff}.esa-dit-q>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:.92rem;color:#1a1d2e}.esa-dit-q>div{padding:0 12px 10px;font-size:.92rem;line-height:1.65;color:#2b2e3f}
 .esa-materi-ujian a{font-weight:700}
-/* Halaman modul memberi tiap <li> centang hijau dan tiap tautan warna emas redup
-   lewat aturan ber-!important; blok DIT dan daftar kesalahan butuh tampilan sendiri. */
-#view-modul .video-info .esa-dit li::before{content:none !important}
-#view-modul .video-info .esa-dit ol.esa-dit-out{list-style:decimal !important;padding-left:22px !important}
-#view-modul .video-info .esa-dit-out li{padding:3px 0 3px 2px !important;color:#6a6c7a !important}
-#view-modul .video-info .esa-dit-out li.on{color:#1a1d2e !important}
-#view-modul .video-info .esa-dit-slide li{padding:7px 0 !important}
-#view-modul .video-info .esa-dit-langkah li{padding:0 !important}
-#view-modul .video-info .esa-dit .esa-pd-contoh ol{list-style:decimal !important;margin:6px 0 6px 20px !important;padding:0 !important}
-#view-modul .video-info .esa-dit .esa-pd-contoh li{padding:2px 0 !important}
-#view-modul .video-info .esa-salah li::before{content:"\2715" !important;color:#c63c0a !important}
-#view-modul .video-info a.esa-materi-cta,#view-modul .video-info .esa-materi-ujian a{color:#f0d080 !important}
-#view-modul .video-info .esa-materi-ujian a{text-decoration:underline !important;text-underline-offset:3px}
-@media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}}
+/* Blok materi tampil di tab Materi (#slides-wrap), di luar .video-info. */
+.esa-materi{container-type:inline-size}
+.esa-materi ul.esa-salah{list-style:none;padding-left:0}.esa-materi .esa-salah li{position:relative;padding-left:22px}.esa-materi .esa-salah li::before{content:"\2715";position:absolute;left:2px;top:0;color:#c63c0a;font-weight:700}
+#view-modul a.esa-materi-cta,#view-modul .esa-materi-ujian a{color:#f0d080 !important}
+#view-modul .esa-materi-ujian a{text-decoration:underline !important;text-underline-offset:3px}
+.esa-mind{margin:0 auto}
+.esa-materi-muted a{color:#6b5527;font-weight:600}
+.esa-mindtree{display:none;margin:6px 0 10px;padding:14px 12px 6px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#f6f2ea}
+.esa-mt-pusat{display:inline-block;background:#161a2b;color:#f3efe6;border:2px solid #d4af6a;border-radius:12px;padding:8px 14px;font-weight:700;font-size:.95rem;line-height:1.3}
+.esa-materi .esa-mindtree ul.esa-mt-cabang{list-style:none;margin:0 0 0 20px;padding:14px 0 0;border-left:2px solid #c9b88f}
+.esa-materi .esa-mt-cabang>li{position:relative;margin:0 0 14px;padding:0 0 0 20px}
+.esa-materi .esa-mt-cabang>li::before{content:"";position:absolute;left:0;top:14px;width:16px;height:2px;background:var(--c)}
+.esa-materi .esa-mt-cabang>li>b{display:inline-block;background:var(--c);color:#0d0f1c;border-radius:999px;padding:4px 12px;font-size:.86rem;line-height:1.35}
+.esa-materi .esa-mt-cabang>li>ul{list-style:none;margin:7px 0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--c)}
+.esa-materi .esa-mt-cabang>li>ul>li{margin:0;padding:3px 0;font-size:.9rem;line-height:1.45;color:#1a1d2e}
+@container (max-width:600px){.esa-mindwrap{display:none}.esa-mindtree{display:block}.esa-materi-bar .esa-mind-penuh{display:none}}
+@media(max-width:640px){.esa-mindwrap{display:none}.esa-mindtree{display:block}.esa-materi-bar .esa-mind-penuh{display:none}}
+@media(max-width:900px){#panel-slides[data-judul]::before{content:attr(data-judul)}#panel-quiz[data-judul]::before{content:attr(data-judul)}}
+.slides-wrap>.esa-materi{margin:0;border:0;border-radius:0}.slides-wrap>.esa-materi+iframe{border-top:1px solid rgba(154,127,79,.3)}
+.esa-materi-nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;padding:10px 0;border-top:1px solid rgba(26,29,46,.1);border-bottom:1px solid rgba(26,29,46,.1)}
+.esa-materi-nav button{font:inherit;font-size:.8rem;font-weight:600;color:#1a1d2e;background:#f6f2ea;border:1px solid rgba(154,127,79,.35);border-radius:999px;padding:5px 12px;cursor:pointer}
+.esa-materi-nav button:hover,.esa-materi-nav button:focus-visible{background:#1a1d2e;color:#f0d080;border-color:#1a1d2e}
+.esa-materi-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}.esa-materi-bar h4{margin:0}
+.esa-materi-mini{font:inherit;font-size:.76rem;font-weight:600;color:#6b5527;background:transparent;border:1px solid rgba(154,127,79,.5);border-radius:8px;padding:4px 10px;cursor:pointer;white-space:nowrap}.esa-materi-mini:hover{background:#efe3c8}
+.esa-materi-link{font:inherit;font-weight:700;color:#f0d080;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.esa-mindwrap:fullscreen{display:grid;place-items:center;padding:16px;border-radius:0}.esa-mindwrap:fullscreen .esa-mind{min-width:0 !important;max-width:none !important;width:100%;height:100%}
+.esa-materi [id^="esa-m-"],.esa-materi #esa-dit,#view-modul .modul-tabs,#panel-slides,#panel-quiz{scroll-margin-top:84px}
+.esa-materi-pintu{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:18px;padding:14px 16px;border:1px solid rgba(154,127,79,.45);border-left:4px solid #9a7f4f;border-radius:12px;background:#fbf9f4}
+.esa-materi-pintu-teks{flex:1 1 260px;min-width:0}.esa-materi-pintu-teks b{display:block;color:#1a1d2e;font-size:.98rem}.esa-materi-pintu-teks span{display:block;color:#5a5c6b;font-size:.86rem;line-height:1.5;margin-top:2px}
+.esa-materi-pintu-aksi{display:flex;flex-wrap:wrap;gap:6px}
+.esa-materi-pintu-aksi button{font:inherit;font-size:.82rem;font-weight:700;border-radius:9px;padding:8px 13px;cursor:pointer;border:1px solid #1a1d2e}
+.esa-materi-pintu-aksi button.utama{background:#1a1d2e;color:#f0d080}.esa-materi-pintu-aksi button.sek{background:transparent;color:#1a1d2e;border-color:rgba(26,29,46,.3)}
+.esa-materi-pintu-aksi button.sek:hover{border-color:#1a1d2e}
+@media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}.esa-materi-pintu-aksi{width:100%}.esa-materi-pintu-aksi button.utama{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1573,16 +1593,16 @@ if ('serviceWorker' in navigator) {
       <!-- Main content area -->
       <div>
         <div class="modul-tabs">
-          <button class="modul-tab active" onclick="switchTab('video')">
+          <button class="modul-tab active" data-tab="video" onclick="switchTab('video')">
             <span class="modul-tab-icon">📹</span> Video
           </button>
-          <button class="modul-tab" onclick="switchTab('slides')">
-            <span class="modul-tab-icon">📊</span> Materi (PPT)
+          <button class="modul-tab" data-tab="slides" onclick="switchTab('slides')">
+            <span class="modul-tab-icon" id="tab-slides-icon">📊</span> <span id="tab-slides-label">Materi (PPT)</span>
           </button>
-          <button class="modul-tab" onclick="switchTab('quiz')">
-            <span class="modul-tab-icon">📝</span> Quiz 25 Soal
+          <button class="modul-tab" data-tab="quiz" onclick="switchTab('quiz')">
+            <span class="modul-tab-icon">📝</span> Quiz <span id="quiz-tab-count">25</span> Soal
           </button>
-          <button class="modul-tab" onclick="switchTab('liveclass')">
+          <button class="modul-tab" data-tab="liveclass" onclick="switchTab('liveclass')">
             <span class="modul-tab-icon">🎥</span> Live Class
           </button>
           <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
@@ -1646,7 +1666,7 @@ if ('serviceWorker' in navigator) {
         </div>
 
         <!-- Slides panel -->
-        <div class="modul-panel" id="panel-slides">
+        <div class="modul-panel" id="panel-slides" data-judul="📊 Materi (PPT)">
           <div class="slides-wrap" id="slides-wrap">
             <!-- Default: static placeholder. Gets swapped to iframe if slideUrl provided -->
             <div class="slides-container">
@@ -1677,7 +1697,7 @@ if ('serviceWorker' in navigator) {
         </div>
 
         <!-- Quiz panel -->
-        <div class="modul-panel" id="panel-quiz">
+        <div class="modul-panel" id="panel-quiz" data-judul="📝 Quiz 25 Soal">
           <div class="quiz-header">
             <div class="quiz-header-info">
               <h3>Quiz Pemahaman</h3>
@@ -8136,25 +8156,14 @@ function openModul(code, trackId, levelId) {
   }
 
   // Materi per unit kompetensi (jalur yang menyatakan TRACK_EXTRA[track].materi,
-  // mis. S6 sertifikasi energi): tujuan, konsep, mind map, rumus, praktik, video.
-  const materiLama = document.getElementById('esa-materi-block');
-  if (materiLama) materiLama.remove();
+  // mis. S6 sertifikasi energi) dipasang di tab Materi setelah slide disiapkan;
+  // lihat esaPasangMateri() di bawah. Di sini cukup bersihkan sisa modul sebelumnya.
+  ['esa-materi-block', 'esa-materi-pintu'].forEach(function (id) {
+    const lama = document.getElementById(id);
+    if (lama) lama.remove();
+  });
+  esaLabelTabMateri(false);
   const materiSrc = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? TRACK_EXTRA[trackId].materi : null;
-  if (materiSrc) {
-    esaLoadMateriS6(materiSrc, function () {
-      try {
-        if (currentModuleCode !== code) return;
-        const html = window.esaMateriS6Html ? esaMateriS6Html(code) : '';
-        const anchor = document.getElementById('video-info-outcomes');
-        if (!html || !anchor) return;
-        const stale = document.getElementById('esa-materi-block');
-        if (stale) stale.remove();
-        anchor.insertAdjacentHTML('afterend', html);
-        const L = window.MATERI_S6[code];
-        if (L && outcomesList) outcomesList.innerHTML = L.tujuan.map(o => `<li>${escapeHtml(o)}</li>`).join('');
-      } catch (e) { /* fail-soft */ }
-    });
-  }
 
   // SKTTK Support — okupasi yang didukung modul ini (peta-karir reverse lookup)
   esaLoadSkttk(function () {
@@ -8269,6 +8278,13 @@ function openModul(code, trackId, levelId) {
     }
   }
 
+  // Jalur dengan materi per unit: isi tab Materi dengan bahan belajar + mind map.
+  if (materiSrc) {
+    esaLoadMateriS6(materiSrc, function () {
+      try { esaPasangMateri(code, slidesWrap, outcomesList); } catch (e) { /* fail-soft */ }
+    });
+  }
+
   // Video duration badge
   const durationBadge = document.getElementById('video-duration-badge');
   if (durationBadge && media.duration) durationBadge.textContent = media.duration;
@@ -8315,6 +8331,71 @@ function openModul(code, trackId, levelId) {
 }
 
 // ================================================
+// MATERI PER UNIT (tab Materi)
+// ================================================
+// Label tab Materi: "Materi & Mind Map" untuk modul yang punya bahan belajar per
+// unit, "Materi (PPT)" untuk modul yang memakai slide.
+function esaLabelTabMateri(adaMateri) {
+  const label = document.getElementById('tab-slides-label');
+  const icon = document.getElementById('tab-slides-icon');
+  if (label) label.textContent = adaMateri ? 'Materi & Mind Map' : 'Materi (PPT)';
+  if (icon) icon.textContent = adaMateri ? '📖' : '📊';
+  const panel = document.getElementById('panel-slides');
+  if (panel) panel.setAttribute('data-judul', adaMateri ? '📖 Materi & Mind Map' : '📊 Materi (PPT)');
+}
+
+// Pindah tab lalu gulung ke bagian yang dituju. Di layar lebar tujuannya deretan
+// tab; di HP tab disembunyikan dan panel ditumpuk, jadi tujuannya panel itu sendiri.
+function esaKeTab(tab, bagian) {
+  switchTab(tab);
+  const tabs = document.querySelector('.modul-tabs');
+  const btn = document.querySelector('.modul-tab[data-tab="' + tab + '"]');
+  const tabTampil = btn && getComputedStyle(btn).display !== 'none';
+  const tujuan = (bagian && document.getElementById(bagian)) || (tabTampil ? tabs : document.getElementById('panel-' + tab));
+  if (tujuan && tujuan.tagName === 'DETAILS') tujuan.open = true;
+  if (tujuan && tujuan.scrollIntoView) tujuan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Mind map yang lebih lebar dari kolom: mulai dari tengah supaya simpul pusat terlihat.
+  document.querySelectorAll('#panel-' + tab + ' .esa-mindwrap').forEach(function (w) {
+    if (w.scrollWidth > w.clientWidth && !w.scrollLeft) w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2;
+  });
+}
+function esaBukaMateri(bagian) { esaKeTab('slides', bagian); }
+
+// Pasang bahan belajar unit ke tab Materi. Slide (kalau modulnya punya) tetap
+// ditampilkan di bawah materi; placeholder "belum di-upload" dibuang.
+function esaPasangMateri(code, slidesWrap, outcomesList) {
+  if (currentModuleCode !== code) return;
+  const html = window.esaMateriS6Html ? esaMateriS6Html(code) : '';
+  const L = window.MATERI_S6 && window.MATERI_S6[code];
+  if (!html || !L || !slidesWrap) return;
+  const stale = document.getElementById('esa-materi-block');
+  if (stale) stale.remove();
+  const adaSlide = !!slidesWrap.querySelector('iframe');
+  if (adaSlide) slidesWrap.insertAdjacentHTML('afterbegin', html);
+  else slidesWrap.innerHTML = html;
+  esaLabelTabMateri(true);
+  if (outcomesList && Array.isArray(L.tujuan)) outcomesList.innerHTML = L.tujuan.map(o => `<li>${escapeHtml(o)}</li>`).join('');
+
+  // Kartu petunjuk di tab Video supaya bahan belajar tidak terlewat.
+  const anchor = document.getElementById('video-info-outcomes');
+  const pintuLama = document.getElementById('esa-materi-pintu');
+  if (pintuLama) pintuLama.remove();
+  if (anchor) {
+    const bab = Array.isArray(L.pendalaman) ? L.pendalaman.length : 0;
+    const isi = ['konsep inti', 'mind map', 'rumus kunci', 'langkah praktik']
+      .concat(L.dit ? ['panduan tugas DIT'] : [], bab ? [bab + ' bab pendalaman'] : []);
+    const tombol = [['', 'Buka Materi'], ['esa-m-map', 'Mind map']]
+      .concat(L.dit ? [['esa-dit', 'Tugas DIT']] : [], bab ? [['esa-m-bab', 'Pendalaman']] : []);
+    anchor.insertAdjacentHTML('afterend',
+      `<div class="esa-materi-pintu" id="esa-materi-pintu">
+        <div class="esa-materi-pintu-teks"><b>Bahan belajar unit ini: bagian Materi & Mind Map</b>
+        <span>${escapeHtml(isi.join(', '))}. Baca dulu, baru kerjakan kuisnya.</span></div>
+        <div class="esa-materi-pintu-aksi">${tombol.map((t, i) => `<button type="button" class="${i ? 'sek' : 'utama'}" onclick="esaBukaMateri('${t[0]}')">${t[1]}</button>`).join('')}</div>
+      </div>`);
+  }
+}
+
+// ================================================
 // TABS
 // ================================================
 function switchTab(tab) {
@@ -8326,7 +8407,8 @@ function switchTab(tab) {
     tab === 'slides' ? 'materi' :
     tab === 'quiz' ? 'quiz' :
     tab === 'liveclass' ? 'live class' : tab;
-  const tabBtn = Array.from(document.querySelectorAll('.modul-tab')).find(t => t.textContent.toLowerCase().includes(tabKeyword));
+  const tabBtn = document.querySelector('.modul-tab[data-tab="' + tab + '"]') ||
+    Array.from(document.querySelectorAll('.modul-tab')).find(t => t.textContent.toLowerCase().includes(tabKeyword));
   if (tabBtn) tabBtn.classList.add('active');
   const panel = document.getElementById('panel-' + tab);
   if (panel) panel.classList.add('active');
@@ -8550,6 +8632,10 @@ function renderQuiz(module) {
   if (totalEl) totalEl.textContent = String(quiz.length);
   const totalLabel = document.getElementById('quiz-total-label');
   if (totalLabel) totalLabel.textContent = String(quiz.length);
+  const tabCount = document.getElementById('quiz-tab-count');
+  if (tabCount) tabCount.textContent = String(quiz.length);
+  const panelQuiz = document.getElementById('panel-quiz');
+  if (panelQuiz) panelQuiz.setAttribute('data-judul', '📝 Quiz ' + quiz.length + ' Soal');
 
   // Katakan apa adanya kalau soal yang tampil bukan soal khusus modul ini.
   // Sebelumnya soal umum disajikan seolah-olah soal dari video modul, sehingga
