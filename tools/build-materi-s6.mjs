@@ -58,6 +58,12 @@ for (const sk of SKEMA) {
     const soalUjikom = soalBank(sk.k, u.k);
     bank[code] = s.pg.filter(q => q.u === u.k).map(q => ({ type: 'theory', q: q.q, opts: q.o, a: q.a, explain: q.x }));
     if (soalUjikom.length) { bankS6[code] = soalUjikom; materi[code].pendalaman = pendalamanBank(sk.k, u.k); materi[code].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[code].length); materi[code].menitUjian = QUIZ_MINUTES; }
+    // Panduan tugas DIT (FR.IA.04A): data per unit digabung dengan data kelompok
+    // pekerjaannya supaya perender tidak perlu memuat berkas lain.
+    const G = ctx.DIT && ctx.DIT[sk.k], kp = G && les.dit ? G.kp.find(x => x.k === les.dit.kp) : null;
+    if (kp) materi[code].dit = { ...les.dit, form: G.form, nama: G.nama, presentasi: G.presentasi, tanyaMenit: G.tanya,
+      kpJudul: kp.judul, kpMenit: kp.menit, kpKeluaran: kp.keluaran,
+      kpUnit: kp.unit.map(k => { const j = s.unit.findIndex(x => x.k === k); return { k, n: s.unit[j].n, code: `${sk.prefix}.${String(j + 1).padStart(2, '0')}` }; }) };
     const b = les.map.b;
     hints[code] = `Buka kembali mind map "${les.map.c}": cabang ${b[0].t}, ${b[1].t}, dan ${b[2].t} memuat petunjuknya.`;
     yt[code] = (les.video.find(v => !Object.values(yt).includes(v.id)) || les.video[0]).id;

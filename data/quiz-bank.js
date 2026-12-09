@@ -18373,7 +18373,7 @@ window.QUIZ_BANK = {
     "500 kWh per tahun"
    ],
    "a": 1,
-   "explain": "PP 33/2023 menggantikan PP 70/2009. Ambang untuk industri turun dari 6.000 TOE menjadi 4.000 TOE per tahun, dan bangunan gedung dikenai ambang lebih rendah. Pengguna di atas ambang wajib menunjuk manajer energi, menyusun program, melakukan audit berkala, dan melapor. Cek angka resmi terbaru pada peraturan dan turunannya."
+   "explain": "PP 33/2023 menggantikan PP 70/2009. Ambang untuk industri turun dari 6.000 TOE menjadi 4.000 TOE per tahun. Angka 6.000 TOE kini menjadi ambang penyedia energi, dan bangunan gedung dikenai ambang 500 TOE per tahun. Pengguna di atas ambang wajib menunjuk manajer energi, menyusun program, melakukan audit berkala, dan melapor. Rinciannya diatur Permen ESDM 8/2025 tentang Manajemen Energi: audit energi paling sedikit 1 kali dalam 3 tahun dan laporan tahunan paling lambat 30 Juni tahun berikutnya."
   }
  ],
  "3F.04": [
