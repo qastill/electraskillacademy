@@ -606,9 +606,50 @@
  "pendalaman": [
   {
    "h": "Landasan: EnPI, variabel relevan, dan faktor statis",
+   "intinya": "Sebelum membangun baseline, tetapkan tiga hal: EnPI yang mengukur kinerja, variabel relevan yang berubah rutin, dan faktor statis yang biasanya tetap. Variabel relevan masuk model untuk penyesuaian rutin, faktor statis dipantau untuk penyesuaian non-rutin.",
+   "istilah": [
+    {
+     "t": "EnPI",
+     "d": "Energy performance indicator, indikator kinerja energi. Bisa berupa nilai terukur (kWh/bulan), rasio (kWh/ton), atau model regresi."
+    },
+    {
+     "t": "Variabel relevan",
+     "d": "Faktor terkuantifikasi yang berubah secara rutin dan berpengaruh signifikan pada konsumsi energi. Contoh: produksi, CDD, okupansi."
+    },
+    {
+     "t": "Faktor statis",
+     "d": "Faktor yang berpengaruh signifikan tetapi tidak berubah secara rutin. Contoh: luas ruang ber-AC, jumlah shift, set point, jumlah mesin."
+    },
+    {
+     "t": "CDD",
+     "d": "Cooling degree days atau hari derajat pendinginan. Ukuran seberapa panas cuaca dalam suatu periode, dipakai untuk menjelaskan beban AC."
+    },
+    {
+     "t": "EnB",
+     "d": "Energy baseline, baseline energi. Acuan kuantitatif kinerja energi sebelum perbaikan, dipakai untuk membandingkan kinerja sesudahnya."
+    }
+   ],
    "p": [
-    "Unit ini menjawab tiga pertanyaan sebelum baseline dibangun: kinerja apa yang diukur (EnPI), apa yang membuat konsumsi berubah di luar kendali EPIA (variabel relevan dan faktor statis), dan dengan data serta alat apa semuanya diukur. ISO 50001:2018 mendefinisikan variabel relevan sebagai faktor terkuantifikasi yang berdampak signifikan pada kinerja energi dan berubah secara rutin, sedangkan faktor statis berdampak signifikan tetapi tidak berubah secara rutin. Standar yang sama mewajibkan normalisasi EnPI dan EnB bila organisasi memiliki data yang menunjukkan variabel relevan berpengaruh signifikan.",
-    "IPMVP memakai pembagian yang sama untuk dua jenis penyesuaian: variabel relevan masuk model baseline dan menghasilkan penyesuaian rutin; faktor statis direkam nilainya pada kondisi baseline, dipantau, dan bila berubah memicu penyesuaian non-rutin. ISO 50006 melengkapinya dengan jenis EnPI dan cara menetapkan batas EnPI. Karena SKKNI 223/2020 merujuk ketiganya, peserta diharapkan dapat menjelaskan satu kasus dengan bahasa ketiga standar tersebut secara konsisten."
+    {
+     "k": "Tiga pertanyaan awal",
+     "t": "Unit ini menjawab tiga pertanyaan sebelum baseline dibangun. Pertama, kinerja apa yang diukur. Jawabannya adalah EnPI, singkatan dari energy performance indicator atau indikator kinerja energi. Kedua, apa yang membuat konsumsi berubah di luar kendali EPIA. Jawabannya adalah variabel relevan dan faktor statis. Ketiga, dengan data dan alat apa semuanya diukur."
+    },
+    {
+     "k": "Definisi menurut ISO 50001",
+     "t": "ISO 50001:2018 mendefinisikan variabel relevan sebagai faktor terkuantifikasi yang berdampak signifikan pada kinerja energi dan berubah secara rutin. Contohnya produksi, CDD, dan okupansi. Faktor statis juga berdampak signifikan, tetapi tidak berubah secara rutin. Contohnya luas ruang ber-AC dan jumlah shift. Standar yang sama mewajibkan normalisasi EnPI dan EnB. Syaratnya, organisasi punya data bahwa variabel relevan berpengaruh signifikan."
+    },
+    {
+     "k": "Perlakuannya dalam M&V",
+     "t": "IPMVP memakai pembagian yang sama. Variabel relevan masuk ke model baseline dan menghasilkan penyesuaian rutin setiap periode. Faktor statis dicatat nilainya pada kondisi baseline, lalu dipantau. Bila faktor statis berubah, dilakukan penyesuaian non-rutin. ISO 50006 melengkapinya dengan jenis EnPI dan cara menetapkan batas EnPI. SKKNI 223/2020 merujuk ketiga standar ini, jadi peserta perlu menjelaskan satu kasus dengan istilah yang konsisten."
+    },
+    {
+     "k": "Tiga jenis EnPI",
+     "t": "EnPI terukur adalah nilai energi langsung, misalnya kWh per bulan. Jenis ini hanya tepat bila tidak ada variabel yang berpengaruh. EnPI rasio adalah energi per satuan keluaran, misalnya kWh per ton atau kW per TR. Rasio mudah dipahami, tetapi bias bila beban dasar besar. EnPI model memakai regresi atau simulasi. Jenis ini mampu menangani beban dasar dan beberapa variabel sekaligus."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Sebuah gedung kantor memasang AC yang lebih efisien. Konsumsinya dipengaruhi cuaca, jadi CDD menjadi variabel relevan. Luas ruang ber-AC dan jam kerja kantor adalah faktor statis. Pada bulan pelaporan cuaca lebih panas, sehingga tagihan naik. Hitungan di bawah menunjukkan bahwa setelah disesuaikan dengan CDD, gedung itu sebenarnya berhemat."
+    }
    ],
    "tabel": {
     "head": [
@@ -627,7 +668,7 @@
      [
       "Faktor statis",
       "Berdampak signifikan, tidak berubah rutin",
-      "Direkam nilai baseline, dipantau, penyesuaian non-rutin bila berubah",
+      "Nilai baseline dicatat, dipantau, penyesuaian non-rutin bila berubah",
       "Luas terkondisi, jumlah shift, set point, jumlah mesin"
      ],
      [
@@ -649,30 +690,148 @@
       "E = a + b·P + c·CDD"
      ]
     ]
-   }
+   },
+   "contoh": {
+    "soal": "Model baseline gedung: E = 60.000 + 900·CDD kWh/bulan. Bulan baseline punya CDD 100. Bulan pelaporan lebih panas dengan CDD 140, dan konsumsi terukur 171.000 kWh. Luas ber-AC dan jam kerja tidak berubah. Berapa penghematannya?",
+    "langkah": [
+     "Energi bulan baseline = 60.000 + 900 × 100 = 150.000 kWh.",
+     "Perbandingan mentah: 171.000 − 150.000 = +21.000 kWh, seolah gedung makin boros.",
+     "Baseline tersesuaikan pada CDD 140 = 60.000 + 900 × 140 = 186.000 kWh.",
+     "Penghematan = 186.000 − 171.000 = 15.000 kWh.",
+     "Persentase = 15.000 ÷ 186.000 = 8,1% dari baseline tersesuaikan."
+    ],
+    "hasil": "Gedung berhemat 15.000 kWh (8,1%) pada bulan itu. Kenaikan tagihan disebabkan cuaca yang lebih panas, bukan kinerja yang memburuk."
+   },
+   "tips": [
+    "Di gedung Indonesia, jumlah lantai yang disewakan dan jam operasional penyewa sering berubah. Catat keduanya sebagai faktor statis sejak awal, lengkap dengan tanggal dan nilainya, agar penyesuaian non-rutin kelak tidak diperdebatkan.",
+    "Pada ujikom, siapkan satu tabel berisi variabel relevan dan faktor statis untuk kasus Anda. Asesor biasanya meminta alasan mengapa jumlah shift dimasukkan sebagai faktor statis, bukan variabel relevan."
+   ],
+   "cek": [
+    {
+     "q": "Apa beda variabel relevan dan faktor statis?",
+     "a": "Keduanya berpengaruh signifikan pada energi. Variabel relevan berubah secara rutin dan masuk model baseline, sedangkan faktor statis biasanya tetap dan dipantau; bila berubah, dilakukan penyesuaian non-rutin."
+    },
+    {
+     "q": "Model E = 20.000 + 50·P kWh/bulan. Produksi pelaporan 3.000 ton dan konsumsi 165.000 kWh. Berapa penghematannya?",
+     "a": "Baseline tersesuaikan = 20.000 + 50 × 3.000 = 170.000 kWh. Penghematan = 170.000 − 165.000 = 5.000 kWh, sekitar 2,9%."
+    },
+    {
+     "q": "Pabrik beralih dari dua shift ke tiga shift di tengah periode pelaporan, sedangkan model hanya memakai produksi. Apa yang harus dilakukan?",
+     "a": "Jumlah shift adalah faktor statis yang berubah. Lakukan penyesuaian non-rutin sesuai prosedur di rencana M&V, misalnya menghitung tambahan beban dasar shift ketiga, lalu dokumentasikan dan mintakan persetujuan para pihak."
+    }
+   ]
   },
   {
    "h": "Memilih EnPI yang sensitif terhadap EPIA dan jebakan rasio",
+   "intinya": "EnPI yang baik punya batas yang sama dengan EPIA, berubah terutama karena EPIA, dan arah perbaikannya jelas. Hati-hati dengan EnPI rasio seperti kWh/ton: pada sistem berbeban dasar besar, rasio turun sendiri saat produksi naik walau tidak ada perbaikan.",
+   "istilah": [
+    {
+     "t": "SEC",
+     "d": "Specific energy consumption, konsumsi energi spesifik. Energi dibagi keluaran, misalnya kWh per ton produk."
+    },
+    {
+     "t": "Beban dasar",
+     "d": "Energi yang tetap terpakai walau produksi nol, misalnya lampu, kompresor idle, dan AC kantor. Dalam model E = a + b·P, beban dasar adalah a."
+    },
+    {
+     "t": "kW/TR",
+     "d": "Daya listrik chiller per ton refrigerasi. 1 TR = 3,517 kW pendinginan. Makin kecil kW/TR, makin efisien chiller."
+    }
+   ],
    "p": [
-    "EnPI yang baik memenuhi tiga syarat: batasnya sama atau dapat dipetakan ke batas EPIA, perubahannya didominasi oleh EPIA dan bukan oleh beban lain, dan arah perbaikannya jelas. Untuk chiller dipakai kW/TR atau kWh per TR-jam (turun berarti baik) atau COP (naik berarti baik); untuk boiler dipakai GJ bahan bakar per ton uap atau efisiensi dengan basis nilai kalor yang dinyatakan; untuk kompresor dipakai kW per m³/menit pada tekanan yang sama; untuk pompa dipakai kWh/m³ pada profil tekanan yang sama; untuk kipas ber-VSD dipakai kurva daya terhadap aliran.",
-    "Jebakan terbesar adalah EnPI rasio pada sistem dengan beban dasar besar. Bila E = a + b·P, maka SEC = a/P + b, sehingga SEC turun dengan sendirinya saat P naik walaupun tidak ada perbaikan. Hal yang sama terjadi pada PUE pusat data dan kWh per room-night hotel. Pada kasus seperti itu gunakan EnPI model: hitung baseline tersesuaikan pada kondisi pelaporan dan bandingkan dengan konsumsi aktual, atau nyatakan EnPI sebagai rasio aktual terhadap prediksi model."
+    {
+     "k": "Ciri EnPI yang baik",
+     "t": "EnPI yang baik memenuhi tiga syarat. Batasnya sama dengan batas EPIA, atau bisa dipetakan ke sana. Perubahannya didominasi oleh EPIA, bukan oleh beban lain. Arah perbaikannya jelas, artinya kita tahu apakah naik atau turun yang berarti membaik. EnPI yang tidak memenuhi syarat ini bisa membaik atau memburuk karena hal lain, lalu disalahartikan sebagai hasil EPIA."
+    },
+    {
+     "k": "EnPI untuk tiap sistem",
+     "t": "Untuk chiller dipakai kW/TR atau kWh per TR-jam, dan turun berarti baik. Bisa juga dipakai COP, dan naik berarti baik. Untuk boiler dipakai GJ bahan bakar per ton uap, atau efisiensi dengan basis nilai kalor yang disebut. Untuk kompresor dipakai kW per m³/menit pada tekanan yang sama. Untuk pompa dipakai kWh/m³ pada profil tekanan yang sama. Untuk kipas ber-VSD dipakai kurva daya terhadap aliran."
+    },
+    {
+     "k": "Jebakan rasio",
+     "t": "Jebakan terbesar adalah EnPI rasio pada sistem dengan beban dasar besar. Misalkan model konsumsi E = a + b·P. Maka SEC = a ÷ P + b. Bagian a ÷ P mengecil saat produksi naik. Akibatnya SEC turun dengan sendirinya walau tidak ada perbaikan apa pun. Hal yang sama terjadi pada PUE pusat data dan kWh per kamar terjual di hotel."
+    },
+    {
+     "k": "Solusinya",
+     "t": "Pada kasus seperti itu, pakai EnPI model. Hitung baseline tersesuaikan pada kondisi pelaporan, lalu bandingkan dengan konsumsi aktual. Cara lain, nyatakan EnPI sebagai rasio konsumsi aktual terhadap prediksi model. Nilai 1,00 berarti tidak ada perubahan kinerja. Nilai 0,95 berarti konsumsi 5% lebih rendah dari yang diperkirakan model."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Sebuah pabrik pakan ternak memasang EPIA dan melaporkan SEC turun dari 165 menjadi 140 kWh/ton. Manajemen menganggap itu bukti penghematan 15%. Namun pada bulan pelaporan produksi naik dari 2.000 menjadi 3.000 ton. Hitungan di bawah memeriksa klaim itu dengan model baseline."
+    }
    ],
    "contoh": {
-    "soal": "Model baseline pabrik E = 150.000 + 90·P kWh/bulan. Bulan baseline P = 2.000 ton; bulan pelaporan P = 3.000 ton dengan konsumsi 420.000 kWh. Apakah turunnya SEC membuktikan penghematan?",
+    "soal": "Model baseline pabrik E = 150.000 + 90·P kWh/bulan. Bulan baseline P = 2.000 ton. Bulan pelaporan P = 3.000 ton dengan konsumsi 420.000 kWh. Apakah turunnya SEC membuktikan penghematan?",
     "langkah": [
-     "SEC baseline = (150.000 + 90 × 2.000)/2.000 = 330.000/2.000 = 165 kWh/ton",
-     "SEC pelaporan = 420.000/3.000 = 140 kWh/ton, turun 15,2%",
-     "Baseline tersesuaikan pada 3.000 ton = 150.000 + 90 × 3.000 = 420.000 kWh",
-     "Penghematan = 420.000 − 420.000 = 0 kWh; penurunan SEC berasal dari beban dasar yang terbagi"
+     "Energi bulan baseline = 150.000 + 90 × 2.000 = 330.000 kWh.",
+     "SEC baseline = 330.000 ÷ 2.000 = 165 kWh/ton.",
+     "SEC pelaporan = 420.000 ÷ 3.000 = 140 kWh/ton, turun 15,2%.",
+     "Baseline tersesuaikan pada 3.000 ton = 150.000 + 90 × 3.000 = 420.000 kWh.",
+     "Penghematan = 420.000 − 420.000 = 0 kWh; rasio aktual terhadap prediksi = 1,00."
     ],
-    "hasil": "Tidak ada penghematan. EnPI rasio menyesatkan; gunakan EnPI berbasis model atau rasio aktual/prediksi (di sini 1,00)."
-   }
+    "hasil": "Tidak ada penghematan. SEC turun hanya karena beban dasar 150.000 kWh terbagi ke produksi yang lebih banyak."
+   },
+   "tips": [
+    "Banyak pabrik di Indonesia melaporkan kWh/ton ke manajemen setiap bulan. Sebelum memakainya sebagai EnPI, buat plot energi bulanan terhadap produksi. Bila garisnya memotong sumbu energi jauh di atas nol, beban dasarnya besar dan rasio akan menyesatkan.",
+    "Untuk mengukur kW/TR chiller di lapangan, Anda butuh laju alir air dingin, suhu masuk dan keluar evaporator, dan daya kompresor pada saat yang sama. Flow meter ultrasonik jepit sering dipakai bila pipa tidak punya flow meter terpasang."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa EnPI kWh/ton bisa membaik walau tidak ada perbaikan apa pun?",
+     "a": "Karena ada beban dasar yang tetap. SEC = a ÷ P + b, sehingga bagian a ÷ P mengecil saat produksi naik dan SEC turun dengan sendirinya."
+    },
+    {
+     "q": "Chiller: aliran air dingin 120 kg/s, suhu masuk 12,5 °C dan keluar 7,0 °C, daya 495 kW, cp 4,19 kJ/kg·K. Berapa kW/TR-nya?",
+     "a": "Beban = 120 × 4,19 × 5,5 = 2.765 kW. Dalam TR = 2.765 ÷ 3,517 ≈ 786 TR. EnPI = 495 ÷ 786 ≈ 0,63 kW/TR."
+    },
+    {
+     "q": "Kompresor sebelum EPIA 96 kW pada 15,2 m³/menit, sesudahnya 82 kW pada 14,0 m³/menit pada tekanan yang sama. Berapa perbaikan EnPI-nya?",
+     "a": "Sebelum = 96 ÷ 15,2 = 6,32 kW per m³/menit. Sesudah = 82 ÷ 14,0 = 5,86 kW per m³/menit. Perbaikan sekitar 7,3%."
+    }
+   ]
   },
   {
    "h": "Menguji kandidat variabel relevan",
+   "intinya": "Kandidat variabel relevan harus lolos empat saringan: makna fisik, kekuatan hubungan, signifikansi statistik, dan ketersediaan data. Bila dua kandidat saling berkorelasi tinggi, pilih satu yang paling dekat dengan mekanisme fisik.",
+   "istilah": [
+    {
+     "t": "Koefisien korelasi (r)",
+     "d": "Angka −1 sampai 1 yang menunjukkan kekuatan hubungan linier dua besaran. r = 0,9 berarti hubungan kuat; r mendekati 0 berarti hampir tidak ada hubungan."
+    },
+    {
+     "t": "t-statistik",
+     "d": "Koefisien regresi dibagi galat bakunya. Nilai |t| ≥ 2 menandakan koefisien berbeda nyata dari nol."
+    },
+    {
+     "t": "Multikolinearitas",
+     "d": "Keadaan ketika dua variabel bebas saling berkorelasi tinggi, sehingga koefisien regresinya tidak stabil dan sulit ditafsirkan."
+    },
+    {
+     "t": "Produksi setara",
+     "d": "Jumlah produksi berbagai produk yang dijadikan satu angka memakai faktor ekuivalensi energi, misalnya produk B dihitung 1,4 kali produk A."
+    }
+   ],
    "p": [
-    "Kandidat variabel disusun dari tinjauan energi dan pengetahuan proses, lalu diuji dengan data periode yang sama dengan data energi. Ada empat saringan: makna fisik (mengapa variabel itu mendorong konsumsi), kekuatan hubungan (plot sebar dan korelasi), signifikansi statistik (|t| koefisien ≥ 2 pada model), dan ketersediaan data konsisten untuk baseline dan pelaporan. Kandidat yang lolos statistik tetapi tidak bermakna fisik, seperti curah hujan yang kebetulan bersamaan dengan musim panen, harus ditolak.",
-    "Waspadai multikolinearitas: dua variabel yang saling berkorelasi tinggi (misalnya produksi dan jumlah pekerja borongan, r = 0,95) membuat koefisien tidak stabil. Pilih yang paling dekat dengan mekanisme fisik. Waspadai juga variabel tanpa variasi: bila produksi selama baseline hampir konstan, R² akan rendah walaupun hubungan fisiknya nyata; jangan simpulkan variabel tidak relevan, tetapi cari data beresolusi lebih tinggi atau uji lapangan, dan batasi rentang penerapan model. Untuk pabrik multiproduk, susun produksi setara dengan faktor ekuivalensi energi yang terdokumentasi."
+    {
+     "k": "Dari mana kandidat datang",
+     "t": "Kandidat variabel disusun dari tinjauan energi dan pengetahuan proses. Tanyakan kepada operator apa yang membuat mesin bekerja lebih berat. Jawabannya bisa produksi, cuaca, jam operasi, atau jenis produk. Lalu kumpulkan data kandidat untuk periode yang sama dengan data energi. Resolusinya juga harus sama, misalnya sama-sama bulanan atau sama-sama harian."
+    },
+    {
+     "k": "Empat saringan",
+     "t": "Saringan pertama adalah makna fisik, yaitu mengapa variabel itu mendorong konsumsi. Saringan kedua adalah kekuatan hubungan, dilihat dari plot sebar dan korelasi. Saringan ketiga adalah signifikansi statistik, yaitu |t| koefisien ≥ 2 di dalam model. Saringan keempat adalah ketersediaan data yang konsisten pada baseline dan pelaporan. Kandidat yang lolos statistik tetapi tidak bermakna fisik harus ditolak. Contohnya curah hujan yang kebetulan bersamaan dengan musim panen."
+    },
+    {
+     "k": "Waspada kolinearitas",
+     "t": "Multikolinearitas terjadi bila dua variabel saling berkorelasi tinggi. Contohnya produksi dan jumlah pekerja borongan dengan r = 0,95. Bila keduanya dimasukkan, koefisien menjadi tidak stabil dan tandanya bisa aneh. Pilih yang paling dekat dengan mekanisme fisik. Pada mesin, yang memakai energi adalah proses produksi, bukan jumlah orang."
+    },
+    {
+     "k": "Variabel yang tidak bervariasi",
+     "t": "Bila produksi selama baseline hampir konstan, R² akan rendah walau hubungan fisiknya nyata. Jangan langsung menyimpulkan variabel itu tidak relevan. Cari data beresolusi lebih tinggi, misalnya harian, atau lakukan uji lapangan. Batasi juga rentang penerapan model. Untuk pabrik multiproduk, susun produksi setara dengan faktor ekuivalensi energi yang terdokumentasi."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Data 24 bulan pabrik tekstil diuji. Korelasi listrik dengan produksi kain r = 0,91. Korelasi dengan jumlah pekerja hadir r = 0,88. Korelasi dengan suhu luar r = 0,12. Pekerja hadir berkorelasi r = 0,95 dengan produksi karena sistem borongan. Hitungan di bawah menyaring ketiga kandidat."
+    }
    ],
    "tabel": {
     "head": [
@@ -713,30 +872,149 @@
       "Cari proksi atau ubah periode, nyatakan ketidakpastian"
      ]
     ]
-   }
+   },
+   "contoh": {
+    "soal": "Kandidat: produksi (r = 0,91), pekerja hadir (r = 0,88), suhu luar (r = 0,12). Korelasi produksi dengan pekerja r = 0,95. Pada model dua variabel, koefisien pekerja 3,2 kWh/orang dengan galat baku 2,5. Tentukan variabel relevan.",
+    "langkah": [
+     "Porsi variasi yang dijelaskan produksi saja: r² = 0,91² = 0,83.",
+     "Pekerja saja: r² = 0,88² = 0,77; suhu saja: r² = 0,12² = 0,014.",
+     "Suhu menjelaskan hanya 1,4% variasi, jadi ditolak.",
+     "Korelasi produksi dan pekerja 0,95 > 0,9, jadi ada kolinearitas.",
+     "t pekerja di model dua variabel = 3,2 ÷ 2,5 = 1,28 < 2, tidak signifikan.",
+     "Pilih produksi karena paling dekat dengan mekanisme fisik mesin tenun."
+    ],
+    "hasil": "Variabel relevan cukup produksi kain. Pekerja hadir ditolak karena kolinear dan tidak signifikan, suhu ditolak karena hampir tidak berpengaruh."
+   },
+   "tips": [
+    "Data produksi di pabrik Indonesia sering dicatat manual di buku shift lalu diketik ulang. Cocokkan totalnya dengan laporan gudang atau penjualan untuk beberapa bulan sebelum dipakai sebagai variabel relevan.",
+    "Bila pabrik membuat banyak jenis produk, minta bagian produksi menunjukkan produk mana yang paling lama di mesin atau paling banyak memakai uap. Itu bahan untuk menyusun faktor produksi setara yang masuk akal."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa variabel yang lolos uji statistik tetap bisa ditolak?",
+     "a": "Karena variabel itu harus punya makna fisik. Korelasi bisa muncul kebetulan atau lewat faktor ketiga, dan model seperti itu akan gagal saat hubungan kebetulan itu berubah."
+    },
+    {
+     "q": "Koefisien CDD 410 kWh per °C·hari dengan galat baku 150. Apakah signifikan?",
+     "a": "t = 410 ÷ 150 ≈ 2,7. Nilai ini di atas 2, jadi koefisien CDD dianggap signifikan dan boleh dipertahankan bila maknanya masuk akal."
+    },
+    {
+     "q": "Produksi selama baseline hampir konstan sehingga R² rendah. Apa yang sebaiknya dilakukan?",
+     "a": "Jangan langsung membuang variabel produksi. Cari data harian yang lebih bervariasi atau lakukan uji lapangan, lalu batasi rentang penerapan model pada rentang data yang ada."
+    }
+   ]
   },
   {
    "h": "Variabel cuaca: CDD, suhu dasar, dan bola basah",
+   "intinya": "CDD dihitung per hari lalu dijumlahkan, dengan nilai negatif dipotong nol. Suhu dasar dipilih dari beberapa kandidat yang memberi model terbaik dan masuk akal, dan sumber data cuaca harus sama untuk baseline dan pelaporan.",
+   "istilah": [
+    {
+     "t": "Suhu dasar",
+     "d": "Suhu luar yang di atasnya gedung mulai butuh pendinginan. Pada gedung tropis dengan beban internal besar, nilainya bisa berbeda dari kebiasaan 18 °C negara subtropis."
+    },
+    {
+     "t": "Suhu bola basah",
+     "d": "Suhu yang terbaca termometer berselubung kain basah. Mencerminkan suhu dan kelembapan sekaligus, dan menjadi batas pendinginan menara pendingin."
+    },
+    {
+     "t": "°C·hari",
+     "d": "Satuan CDD. Satu hari dengan suhu rata-rata 2 °C di atas suhu dasar memberi 2 °C·hari."
+    }
+   ],
    "p": [
-    "Hari derajat pendinginan dihitung harian: CDD = Σ max(0, T rata-rata harian − T dasar). Nilai negatif dipotong nol, sehingga CDD tidak boleh dihitung dari suhu rata-rata bulanan dikali jumlah hari; cara itu membuat hari sejuk mengurangi hari panas. Suhu dasar dipilih dengan menghitung CDD untuk beberapa nilai (misalnya 18, 21, 24, 26 °C), meregresikan energi terhadap masing-masing, dan memilih yang R²-nya terbaik serta masuk akal secara fisik. Gedung tropis dengan beban internal besar sering memiliki titik keseimbangan yang berbeda dari kebiasaan 18 °C negara subtropis.",
-    "Sumber data cuaca harus sama untuk baseline dan pelaporan. Stasiun BMKG yang lengkap biasanya lebih baik daripada sensor lokal baru yang belum terkalibrasi; sensor lokal dapat dipakai sebagai pembanding. Untuk menara pendingin dan sistem yang bekerja dengan penguapan, suhu bola basah lebih bermakna daripada bola kering karena batas pendinginan evaporatif ditentukan oleh bola basah."
+    {
+     "k": "Apa itu CDD",
+     "t": "CDD adalah hari derajat pendinginan. Angka ini mengukur seberapa panas cuaca dalam suatu periode dibanding suhu dasar. Rumus hariannya CDD = max(0, T rata-rata harian − T dasar). Hari yang lebih sejuk dari suhu dasar diberi nilai nol, bukan negatif. CDD bulanan adalah jumlah CDD harian dalam bulan itu."
+    },
+    {
+     "k": "Mengapa dihitung per hari",
+     "t": "CDD tidak boleh dihitung dari suhu rata-rata bulanan dikali jumlah hari. Cara itu membuat hari sejuk mengurangi hari panas. Padahal AC tidak bisa “menyimpan” sejuknya hari kemarin untuk hari ini. Hasilnya, CDD menjadi terlalu kecil. Kesalahan ini paling terasa pada bulan yang suhunya naik-turun di sekitar suhu dasar."
+    },
+    {
+     "k": "Cara memilih suhu dasar",
+     "t": "Hitung CDD untuk beberapa suhu dasar, misalnya 18, 21, 24, dan 26 °C. Buat regresi energi terhadap masing-masing CDD. Pilih suhu dasar yang memberi R² terbaik dan tetap masuk akal secara fisik. Gedung tropis dengan banyak orang, komputer, dan lampu sering punya titik keseimbangan berbeda dari 18 °C. Setelah dipilih dan disetujui, suhu dasar dikunci di rencana M&V."
+    },
+    {
+     "k": "Sumber data dan bola basah",
+     "t": "Sumber data cuaca harus sama untuk baseline dan pelaporan. Stasiun BMKG yang datanya lengkap biasanya lebih baik daripada sensor lokal baru yang belum dikalibrasi. Sensor lokal bisa dipakai sebagai pembanding. Untuk menara pendingin dan sistem penguapan, pakai suhu bola basah, bukan bola kering. Batas pendinginan evaporatif ditentukan oleh suhu bola basah."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Data suhu rata-rata harian lima hari diambil dari stasiun BMKG terdekat. Analisis sebelumnya menunjukkan suhu dasar terbaik 27 °C. Hitungan di bawah membandingkan cara yang benar dengan cara rata-rata periode. Selisihnya tampak kecil untuk lima hari, tetapi menjadi besar bila dijumlahkan sepanjang tahun."
+    }
    ],
    "contoh": {
-    "soal": "Suhu rata-rata lima hari: 27,5; 28,2; 26,4; 29,1; 27,8 °C. Suhu dasar 27 °C. Hitung CDD dan tunjukkan kesalahan bila memakai suhu rata-rata periode.",
+    "soal": "Suhu rata-rata harian lima hari: 27,5; 28,2; 26,4; 29,1; 27,8 °C. Suhu dasar 27 °C. Hitung CDD yang benar dan bandingkan dengan cara memakai suhu rata-rata periode.",
     "langkah": [
-     "CDD harian: 0,5; 1,2; 0 (bukan −0,6); 2,1; 0,8",
-     "Jumlah CDD = 4,6 °C·hari",
-     "Cara salah: rata-rata lima hari = 27,8 °C; (27,8 − 27) × 5 = 4,0 °C·hari",
-     "Selisih 0,6 °C·hari berasal dari hari sejuk yang ikut mengurangi"
+     "CDD harian: 27,5 − 27 = 0,5; 28,2 − 27 = 1,2; 26,4 − 27 dipotong menjadi 0; 29,1 − 27 = 2,1; 27,8 − 27 = 0,8.",
+     "Jumlah CDD = 0,5 + 1,2 + 0 + 2,1 + 0,8 = 4,6 °C·hari.",
+     "Cara salah: rata-rata lima hari = 139,0 ÷ 5 = 27,8 °C.",
+     "CDD cara salah = (27,8 − 27) × 5 = 4,0 °C·hari.",
+     "Selisih = 4,6 − 4,0 = 0,6 °C·hari, atau 0,6 ÷ 4,6 = 13%."
     ],
-    "hasil": "CDD yang benar 4,6 °C·hari; metode rata-rata periode meremehkan CDD sekitar 13%."
-   }
+    "hasil": "CDD yang benar 4,6 °C·hari. Cara rata-rata periode meremehkan CDD sekitar 13% karena hari sejuk ikut mengurangi hari panas."
+   },
+   "tips": [
+    "Data suhu harian BMKG bisa diminta untuk stasiun terdekat. Pilih stasiun yang datanya lengkap untuk seluruh periode baseline dan pelaporan, dan catat nama stasiunnya di rencana M&V.",
+    "Di kota pesisir Indonesia, kelembapan tinggi membuat beban laten AC besar. Bila model berbasis CDD bola kering kurang baik, coba juga variabel berbasis bola basah atau entalpi, asalkan datanya tersedia konsisten."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa CDD tidak boleh dihitung dari suhu rata-rata bulanan?",
+     "a": "Karena hari yang lebih sejuk dari suhu dasar akan mengurangi hari yang panas. Pada perhitungan yang benar, hari sejuk bernilai nol, sehingga CDD tidak terpotong."
+    },
+    {
+     "q": "Tiga hari bersuhu rata-rata 25, 29, dan 30 °C dengan suhu dasar 26 °C. Berapa CDD-nya?",
+     "a": "CDD harian: 0 (bukan −1), 3, dan 4. Jumlahnya 7 °C·hari."
+    },
+    {
+     "q": "Sensor suhu BMS di atap baru dipasang empat bulan dan belum dikalibrasi, sedangkan stasiun BMKG 25 km punya data tiga tahun. Mana yang dipakai?",
+     "a": "Pakai stasiun BMKG untuk baseline dan pelaporan agar sumbernya konsisten. Sensor BMS bisa dipakai sebagai pembanding setelah dikalibrasi."
+    }
+   ]
   },
   {
    "h": "Sumber data, akurasi alat, dan ukuran sampel",
+   "intinya": "Akurasi alat ukur diturunkan dari besar penghematan, bukan dari kebiasaan. Galat komponen yang independen digabung dengan akar jumlah kuadrat, dan jumlah sampel logger dihitung dari target keyakinan dan presisi.",
+   "istilah": [
+    {
+     "t": "CT",
+     "d": "Current transformer, trafo arus. Alat yang mengecilkan arus besar agar bisa dibaca meter. Rasio 300/5 A berarti 300 A di kabel terbaca 5 A di meter."
+    },
+    {
+     "t": "Kelas akurasi meter",
+     "d": "Batas galat meter dalam persen, misalnya kelas 1 berarti galat sekitar ±1% dan kelas 0,2S sekitar ±0,2%."
+    },
+    {
+     "t": "Presisi 90/10",
+     "d": "Target sampling: dengan keyakinan 90%, nilai rata-rata sampel berada dalam ±10% dari nilai sebenarnya."
+    },
+    {
+     "t": "cv (koefisien variasi)",
+     "d": "Simpangan baku dibagi rata-rata. Bila belum ada data, nilai 0,5 lazim dipakai sebagai perkiraan awal."
+    }
+   ],
    "p": [
-    "Akurasi alat diturunkan dari besar penghematan dan ketidakpastian yang dapat diterima, bukan dari kebiasaan. Bila penghematan 4% dan galat meter tidak boleh melebihi 10% dari penghematan, galat meter maksimum 0,4% sehingga dibutuhkan kelas 0,2S. Galat komponen independen digabung dengan akar jumlah kuadrat: CT ±1%, meter ±1%, logger ±0,5% menghasilkan ±1,5%. Logger harus diperiksa konfigurasinya (rasio CT, interval, pasangan fasa, arah CT) dan dibandingkan dengan alat acuan sebelum datanya dipakai; untuk beban yang bersiklus cepat gunakan energi terintegrasi atau rata-rata interval ≤ 15 menit.",
-    "Bila parameter diukur pada sampel, ukuran sampel dihitung dengan n₀ = (z·cv/e)² lalu dikoreksi populasi terbatas n = n₀·N/(n₀ + N). Data non-energi (produksi, okupansi) divalidasi dengan sumber independen, diselaraskan periodenya dengan meter (misalnya alokasi tagihan proporsional hari), dan stempel waktunya disamakan zona waktunya. Setiap aliran data memiliki penanggung jawab, frekuensi, format, cara validasi, dan lokasi penyimpanan."
+    {
+     "k": "Akurasi dari besar penghematan",
+     "t": "Akurasi alat diturunkan dari besar penghematan dan ketidakpastian yang diterima. Contohnya, penghematan 4% dan galat meter tidak boleh lebih dari 10% penghematan. Maka galat meter maksimum 0,4% dari konsumsi. Kebutuhan itu hanya dipenuhi meter kelas 0,2S. Untuk kontrak, materi unit ini mensyaratkan kelas 1 atau lebih baik. Makin kecil penghematan, makin teliti meter yang dibutuhkan."
+    },
+    {
+     "k": "Menggabungkan galat",
+     "t": "Satu pengukuran sering melewati beberapa alat. Contohnya CT, lalu meter, lalu logger. Bila galat ketiganya independen, gabungkan dengan akar jumlah kuadrat. CT ±1%, meter ±1%, dan logger ±0,5% memberi galat gabungan ±1,5%. Galat tidak dijumlahkan langsung menjadi 2,5%, karena kecil kemungkinan ketiganya meleset ke arah yang sama sekaligus."
+    },
+    {
+     "k": "Memeriksa logger",
+     "t": "Sebelum data logger dipakai, periksa konfigurasinya. Cek rasio CT, interval rekam, pasangan tegangan dan arus tiap fasa, dan arah panah CT. Bandingkan bacaannya dengan alat acuan, misalnya power meter terkalibrasi. Untuk beban yang hidup-mati dengan cepat, pakai energi terintegrasi atau rata-rata interval 15 menit atau lebih pendek. Pembacaan sesaat bisa jatuh tepat saat beban mati."
+    },
+    {
+     "k": "Menghitung ukuran sampel",
+     "t": "Bila parameter diukur pada sampel, hitung n₀ = (z × cv ÷ e)². z adalah nilai keyakinan, 1,645 untuk 90%. e adalah presisi, misalnya 0,10. Untuk populasi kecil, koreksi dengan n = n₀ × N ÷ (n₀ + N), dengan N jumlah populasi. Data non-energi seperti produksi divalidasi dengan sumber lain. Periodenya diselaraskan dengan tanggal baca meter. Setiap aliran data punya penanggung jawab, frekuensi, format, cara validasi, dan tempat simpan."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Sebuah gedung punya 200 sirkuit penerangan dengan jadwal mirip. Rencana Opsi A mengukur jam nyala dengan logger pada sampel. Belum ada data sebelumnya, jadi cv diasumsikan 0,5. Target presisinya 90/10. Hitungan di bawah menentukan jumlah logger yang perlu dipasang."
+    }
    ],
    "tabel": {
     "head": [
@@ -747,7 +1025,7 @@
     "rows": [
      [
       "kW/TR chiller",
-      "kW ÷ (ṁ·cp·ΔT/3,517)",
+      "kW ÷ (ṁ·cp·ΔT ÷ 3,517)",
       "1 TR = 3,517 kW; COP = kW termal ÷ kW listrik"
      ],
      [
@@ -762,38 +1040,113 @@
      ],
      [
       "Ukuran sampel 90/10",
-      "n₀ = (1,645 × cv / 0,10)²",
+      "n₀ = (1,645 × cv ÷ 0,10)²",
       "cv awal 0,5 bila belum ada data, n₀ ≈ 68"
      ],
      [
-      "Koreksi populasi",
-      "n = n₀·N/(n₀ + N)",
+      "Koreksi populasi terbatas",
+      "n = n₀·N ÷ (n₀ + N)",
       "N = 200 memberi n ≈ 51"
      ],
      [
       "Kelas meter",
       "Galat ≤ sebagian kecil penghematan",
-      "Kunci unit: kelas 1 atau lebih baik untuk kontrak"
+      "Kelas 1 atau lebih baik untuk kontrak"
      ]
     ]
    },
    "contoh": {
-    "soal": "Hitung jumlah sirkuit penerangan yang harus dipasangi logger jam nyala dari 200 sirkuit homogen untuk presisi 90/10 dengan cv 0,5.",
+    "soal": "Dari 200 sirkuit penerangan yang homogen, berapa sirkuit yang harus dipasangi logger jam nyala untuk presisi 90/10 dengan cv 0,5?",
     "langkah": [
-     "n₀ = (1,645 × 0,5 / 0,10)² = 8,225² = 67,7",
-     "n = 67,7 × 200 / (67,7 + 200) = 13.540 / 267,7 = 50,6",
-     "Bulatkan ke atas: 51 sirkuit, dipilih acak",
-     "Setelah data terkumpul, hitung cv aktual untuk memastikan presisi tercapai"
+     "n₀ = (1,645 × 0,5 ÷ 0,10)² = 8,225² = 67,7.",
+     "Koreksi populasi: n = 67,7 × 200 ÷ (67,7 + 200) = 13.540 ÷ 267,7 = 50,6.",
+     "Bulatkan ke atas menjadi 51 sirkuit, dipilih secara acak.",
+     "Tanpa koreksi akan dipasang 68 logger, lebih banyak 17 unit atau sekitar 33%.",
+     "Setelah data terkumpul, hitung cv aktual untuk memastikan presisi 90/10 tercapai."
     ],
-    "hasil": "51 sirkuit; tanpa koreksi populasi terbatas akan menjadi 68 sirkuit (boros sekitar 33%)."
-   }
+    "hasil": "Cukup 51 sirkuit yang dipilih acak. Bila cv aktual ternyata lebih besar dari 0,5, tambahkan sampel sampai presisi tercapai."
+   },
+   "tips": [
+    "Logger daya sewaan sering datang dengan pengaturan rasio CT dari proyek sebelumnya. Selalu cocokkan rasio CT di logger dengan pelat CT terpasang, lalu foto keduanya sebagai bukti untuk asesor dan klien.",
+    "Panel di pabrik tropis sering berdebu dan panas. Pilih logger dengan rentang suhu kerja yang sesuai, lindungi dari debu, dan rencanakan kunjungan unduh data sebelum memori penuh."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa galat beberapa alat independen tidak dijumlahkan langsung?",
+     "a": "Karena kecil kemungkinan semuanya meleset ke arah yang sama pada saat yang sama. Akar jumlah kuadrat memberi perkiraan galat gabungan yang lebih realistis."
+    },
+    {
+     "q": "Boiler menghasilkan 12 ton uap/jam dengan kenaikan entalpi 2.340 kJ/kg. Bahan bakar gas 900 Nm³/jam dengan LHV 36 MJ/Nm³. Berapa efisiensinya?",
+     "a": "Energi uap = 12.000 kg × 2.340 kJ/kg = 28.080 MJ/jam. Energi gas = 900 × 36 = 32.400 MJ/jam. Efisiensi = 28.080 ÷ 32.400 = 86,7% basis LHV, atau 2,7 GJ gas per ton uap."
+    },
+    {
+     "q": "Penghematan diharapkan 2% dari konsumsi. Apakah meter kelas 1 memadai?",
+     "a": "Tidak memadai. Galat meter ±1% setara separuh penghematan, jadi penghematan bisa tenggelam dalam galat. Pakai meter yang jauh lebih teliti atau perkecil batas agar fraksi penghematan lebih besar."
+    }
+   ]
   },
   {
    "h": "Jebakan umum dan apa yang ditanya asesor",
+   "intinya": "Kesalahan yang paling sering adalah EnPI rasio pada beban dasar besar, variabel tanpa makna fisik, faktor statis yang terlupa, dan data logger yang tidak diperiksa. Asesor mencari angka, alasan fisik, dan dokumen tempat setiap keputusan dicatat.",
+   "istilah": [
+    {
+     "t": "Overfit",
+     "d": "Model yang terlalu banyak variabel sehingga cocok dengan data lama, termasuk deraunya, tetapi buruk saat dipakai memprediksi periode baru."
+    },
+    {
+     "t": "Verifikasi silang",
+     "d": "Membandingkan bacaan satu alat dengan alat lain atau sumber lain untuk memastikan datanya benar."
+    }
+   ],
    "p": [
-    "Jebakan yang paling sering muncul: memakai EnPI rasio pada sistem berbeban dasar besar; memasukkan terlalu banyak variabel sehingga model overfit; memilih variabel yang hanya berkorelasi tanpa makna fisik; mengabaikan faktor statis lalu kaget saat penghematan hilang karena perubahan shift atau set point; mencampur sumber data cuaca antarperiode; menerima data logger tanpa memeriksa rasio CT; dan memakai alat ukur yang galatnya sebesar penghematan yang diklaim.",
-    "Asesor biasanya meminta peserta menunjukkan daftar variabel relevan dengan justifikasi statistik dan fisik, daftar faktor statis lengkap dengan nilai baseline dan cara pemantauannya, serta daftar alat ukur dengan akurasi, rentang, dan status kalibrasi. Pertanyaan lisan yang lazim: mengapa EnPI ini sensitif terhadap EPIA, apa yang terjadi bila jumlah shift berubah, bagaimana memilih suhu dasar CDD, berapa kelas meter yang dibutuhkan untuk penghematan sekian persen, dan bagaimana memastikan data produksi benar. Jawaban yang baik selalu menyebut angka, alasan fisik, dan dokumen tempat keputusan itu dicatat.",
-    "Urutan kerja yang dianjurkan untuk portofolio unit ini: (1) tetapkan batas EnPI sama dengan batas EPIA; (2) petakan aliran energi yang melintasi batas; (3) susun kandidat variabel dari pengetahuan proses; (4) kumpulkan 12–24 bulan data energi dan kandidat variabel pada resolusi yang sama; (5) plot, uji korelasi, signifikansi, dan kolinearitas; (6) tetapkan variabel relevan dan faktor statis beserta nilai baseline-nya; (7) turunkan akurasi alat dari besar penghematan; (8) tetapkan penanggung jawab dan jadwal kalibrasi. Hasil langkah-langkah ini menjadi masukan langsung bagi unit pengembangan baseline dan unit dokumentasi rencana M&V."
+    {
+     "k": "Jebakan pada EnPI dan variabel",
+     "t": "Jebakan pertama adalah memakai EnPI rasio pada sistem berbeban dasar besar. Jebakan kedua adalah memasukkan terlalu banyak variabel sehingga model overfit. Model seperti itu cocok untuk data lama tetapi gagal memprediksi. Jebakan ketiga adalah memilih variabel yang hanya berkorelasi tanpa makna fisik. Jebakan keempat adalah mengabaikan faktor statis. Akibatnya penghematan tiba-tiba hilang saat jumlah shift atau set point berubah."
+    },
+    {
+     "k": "Jebakan pada data dan alat",
+     "t": "Jebakan berikutnya ada di data. Sumber cuaca dicampur antarperiode, misalnya baseline dari BMKG dan pelaporan dari sensor atap. Data logger diterima tanpa memeriksa rasio CT. Alat ukur yang dipakai punya galat sebesar penghematan yang diklaim. Ketiganya membuat hasil M&V tidak bisa dipertahankan saat diperiksa pihak ketiga."
+    },
+    {
+     "k": "Urutan kerja yang dianjurkan",
+     "t": "Pertama, tetapkan batas EnPI sama dengan batas EPIA. Kedua, petakan aliran energi yang melintasi batas. Ketiga, susun kandidat variabel dari pengetahuan proses. Keempat, kumpulkan 12–24 bulan data energi dan kandidat variabel pada resolusi yang sama. Kelima, plot dan uji korelasi, signifikansi, serta kolinearitas. Keenam, tetapkan variabel relevan dan faktor statis beserta nilai baseline-nya. Ketujuh, turunkan akurasi alat dari besar penghematan. Kedelapan, tetapkan penanggung jawab dan jadwal kalibrasi."
+    },
+    {
+     "k": "Yang ditanya asesor",
+     "t": "Asesor biasanya meminta daftar variabel relevan dengan justifikasi statistik dan fisik. Asesor juga meminta daftar faktor statis lengkap dengan nilai baseline dan cara pemantauannya. Daftar alat ukur harus memuat akurasi, rentang, dan status kalibrasi. Pertanyaan lisan yang lazim antara lain mengapa EnPI ini sensitif terhadap EPIA. Pertanyaan lain: apa yang terjadi bila shift berubah, dan bagaimana memilih suhu dasar CDD."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Logger daya dipasang di panel pompa untuk Opsi B. Saat verifikasi silang dengan power meter, bacaan logger selalu lebih rendah sekitar sepertiga. Ternyata logger diatur dengan rasio CT 200/5 A, padahal CT terpasang 300/5 A. Hitungan di bawah mengoreksi datanya."
+    }
+   ],
+   "contoh": {
+    "soal": "Logger mencatat 4.800 kWh selama periode ukur dengan pengaturan rasio CT 200/5 A. CT yang terpasang ternyata 300/5 A. Berapa energi yang benar dan berapa yang tidak tercatat?",
+    "langkah": [
+     "Faktor koreksi = (300 ÷ 5) ÷ (200 ÷ 5) = 60 ÷ 40 = 1,5.",
+     "Energi benar = 4.800 × 1,5 = 7.200 kWh.",
+     "Energi yang tidak tercatat = 7.200 − 4.800 = 2.400 kWh.",
+     "Porsi yang hilang = 2.400 ÷ 7.200 = 33% dari energi sebenarnya."
+    ],
+    "hasil": "Energi yang benar 7.200 kWh. Data dikoreksi dengan faktor 1,5, koreksinya dicatat, dan pengaturan logger diperbaiki sebelum pengukuran berikutnya."
+   },
+   "tips": [
+    "Buat formulir pemasangan logger satu halaman: nomor alat, rasio CT, fasa, arah CT, interval, jam mulai, dan foto. Formulir ini sering menjadi bukti portofolio yang dicari asesor.",
+    "Saat ujikom lisan, jawab dengan pola tetap: angka, alasan fisik, lalu dokumen tempat keputusan dicatat. Contoh: “Suhu dasar 24 °C, karena R²-nya terbaik dan sesuai beban internal gedung, tercatat di lampiran model baseline.”"
+   ],
+   "cek": [
+    {
+     "q": "Mengapa sumber data cuaca tidak boleh dicampur antara baseline dan pelaporan?",
+     "a": "Karena dua sumber bisa punya selisih sistematis. Selisih itu akan terbaca sebagai penghematan atau pemborosan palsu, padahal kinerjanya tidak berubah."
+    },
+    {
+     "q": "Logger diatur rasio CT 400/5 A dan mencatat 9.000 kWh, padahal CT terpasang 200/5 A. Berapa energi yang benar?",
+     "a": "Faktor koreksi = (200 ÷ 5) ÷ (400 ÷ 5) = 0,5. Energi benar = 9.000 × 0,5 = 4.500 kWh. Logger mencatat dua kali lipat energi sebenarnya."
+    },
+    {
+     "q": "Penghematan sebuah EPIA mendadak hilang di bulan kedelapan pelaporan. Apa yang pertama diperiksa?",
+     "a": "Periksa faktor statis, misalnya jumlah shift, set point, jam operasi, atau mesin baru, lalu periksa juga data dan alat ukur. Bila faktor statis berubah, lakukan penyesuaian non-rutin sesuai rencana."
+    }
    ]
   }
  ]

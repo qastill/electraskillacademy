@@ -75,7 +75,7 @@
    "t": "hitung"
   },
   {
-   "q": "Rencana pengukuran boiler memasukkan uji TDS air umpan dan air boiler untuk menaksir laju blowdown. Jika TDS air umpan 300 ppm dan batas TDS air boiler yang dipertahankan 3.000 ppm, laju blowdown teoretis terhadap laju air umpan adalah …",
+   "q": "Rencana pengukuran boiler memasukkan uji TDS air umpan dan air boiler untuk menaksir laju blowdown. Jika TDS air umpan 300 ppm dan batas TDS air boiler yang dipertahankan 3.000 ppm, laju blowdown teoretis terhadap laju uap yang dihasilkan adalah …",
    "o": [
     "sekitar 10,0%",
     "sekitar 9,1%",
@@ -83,7 +83,7 @@
     "sekitar 1,0%"
    ],
    "a": 2,
-   "x": "Neraca massa padatan: TDS_umpan × ṁ_umpan = TDS_boiler × ṁ_blowdown, dengan ṁ_umpan = ṁ_uap + ṁ_blowdown. Laju blowdown terhadap laju uap = TDS_umpan ÷ (TDS_boiler − TDS_umpan) = 300 ÷ (3.000 − 300) = 300 ÷ 2.700 = 11,1%. Pembagian langsung 300 ÷ 3.000 = 10% mengabaikan bahwa air umpan yang masuk sudah membawa padatan sehingga penyebut harus dikurangi TDS umpan; hasilnya sedikit meremehkan blowdown. Angka 9,1% (300 ÷ 3.300) muncul jika TDS umpan ditambahkan pada penyebut, arah koreksi yang terbalik. Angka 1% adalah kesalahan orde besaran karena menganggap rasio 300/3.000 sebagai 0,01 bukan 0,1 lalu disalahbaca. Elemen yang diuji: menentukan parameter blowdown dan TDS sebagai bagian neraca energi boiler; asesor mencari apakah peserta merencanakan pengambilan sampel air boiler dengan sampel yang didinginkan dan konduktometer terkalibrasi, serta memahami bahwa blowdown di atas 5% menandakan peluang kontrol TDS otomatis dan pemulihan panas.",
+   "x": "Neraca massa padatan: TDS_umpan × ṁ_umpan = TDS_boiler × ṁ_blowdown, dengan ṁ_umpan = ṁ_uap + ṁ_blowdown. Laju blowdown terhadap laju uap = TDS_umpan ÷ (TDS_boiler − TDS_umpan) = 300 ÷ (3.000 − 300) = 300 ÷ 2.700 = 11,1%. Pembagian langsung 300 ÷ 3.000 = 10% adalah blowdown terhadap laju air umpan, bukan terhadap laju uap yang ditanyakan; karena air umpan = uap + blowdown, basis uap memberi angka sedikit lebih besar. Angka 9,1% (300 ÷ 3.300) muncul jika TDS umpan ditambahkan pada penyebut, arah koreksi yang terbalik. Angka 1% adalah kesalahan orde besaran karena menganggap rasio 300/3.000 sebagai 0,01 bukan 0,1 lalu disalahbaca. Elemen yang diuji: menentukan parameter blowdown dan TDS sebagai bagian neraca energi boiler; asesor mencari apakah peserta merencanakan pengambilan sampel air boiler dengan sampel yang didinginkan dan konduktometer terkalibrasi, serta memahami bahwa blowdown di atas 5% menandakan peluang kontrol TDS otomatis dan pemulihan panas.",
    "t": "hitung"
   },
   {
@@ -606,16 +606,115 @@
  "pendalaman": [
   {
    "h": "Posisi unit dalam alur audit dan landasan standar",
+   "intinya": "Unit ini menghasilkan rencana pengukuran termal-mekanikal yang dapat dijalankan teknisi tanpa penjelasan tambahan, ditambah daftar alat dengan status kalibrasi. Parameter, metode, dan jadwal harus spesifik untuk tiap peralatan.",
+   "istilah": [
+    {
+     "t": "Variabel penjelas",
+     "d": "Faktor yang memengaruhi konsumsi energi dan perlu direkam bersamaan, misalnya produksi, beban, atau suhu bola basah udara luar."
+    },
+    {
+     "t": "Kondisi tunak",
+     "d": "Keadaan operasi yang stabil, misalnya laju bahan bakar dan suhu gas buang tidak berubah berarti selama minimal 30 menit."
+    },
+    {
+     "t": "kW/TR",
+     "d": "Daya listrik chiller per ton refrigerasi. Satu TR setara 3,517 kW pendinginan. Makin kecil kW/TR, makin efisien chiller."
+    }
+   ],
    "p": [
-    "Unit 'Merencanakan Pengukuran Energi Termal dan Mekanikal' berada di antara pengumpulan data (unit 004) dan pelaksanaan pengukuran (unit 013). Keluarannya adalah rencana pengukuran yang dapat dieksekusi teknisi tanpa penjelasan tambahan serta daftar alat beserta status kalibrasi. ISO 50002 menempatkan rencana pengukuran sebagai hasil kesepakatan antara auditor dan organisasi sebelum kunjungan lapangan: apa yang diukur, dengan alat dan akurasi apa, kapan dan berapa lama, oleh siapa, dan variabel penjelas apa yang direkam bersamaan. ISO 50001:2018 klausul 6.6 menuntut peralatan pengukuran yang akurat dan dapat diulang dengan rekaman kalibrasi; SNI 6196 menempatkan pengukuran rinci peralatan tata udara pada tahap audit energi rinci, setelah IKE dan survei awal menunjukkan potensi.",
-    "Asesor menguji tiga elemen: (1) menentukan parameter (suhu, tekanan, aliran, gas buang, kW/TR) yang spesifik untuk tiap peralatan, (2) memilih alat ukur dan metode langsung/tidak langsung, dan (3) menyusun jadwal yang mewakili kondisi operasi. Kesalahan yang paling sering dinilai: daftar parameter generik yang disalin tanpa memahami peralatan (misalnya kW/TR untuk boiler), tidak mencatat kondisi beban saat pengukuran, dan jadwal yang terlalu singkat (snapshot 15 menit pada chiller)."
+    {
+     "k": "Apa itu unit ini",
+     "t": "Unit ini bernama Merencanakan Pengukuran Energi Termal dan Mekanikal. Posisinya di antara pengumpulan data (unit 004) dan pelaksanaan pengukuran (unit 013). Peralatan yang dicakup antara lain boiler, chiller, menara pendingin, pompa, fan, dan kompresor udara. Keluarannya dua dokumen. Pertama, rencana pengukuran yang bisa dijalankan teknisi tanpa penjelasan tambahan. Kedua, daftar alat beserta status kalibrasinya."
+    },
+    {
+     "k": "Landasan standar",
+     "t": "ISO 50002 menjadikan rencana pengukuran sebagai kesepakatan auditor dan organisasi sebelum kunjungan lapangan. Isinya: apa yang diukur, alat dan akurasinya, kapan dan berapa lama, oleh siapa, dan variabel penjelas apa yang direkam bersamaan. Variabel penjelas adalah faktor yang memengaruhi konsumsi, misalnya produksi atau suhu udara luar. ISO 50001:2018 klausul 6.6 menuntut alat ukur yang akurat, dapat diulang, dan punya rekaman kalibrasi. SNI 6196 menempatkan pengukuran rinci tata udara gedung pada tahap audit energi rinci, setelah IKE dan survei awal menunjukkan potensi."
+    },
+    {
+     "k": "Apa yang dinilai asesor",
+     "t": "Asesor menguji tiga elemen. Pertama, parameter yang spesifik untuk tiap peralatan, seperti suhu, tekanan, aliran, gas buang, atau kW/TR. Kedua, pemilihan alat ukur dan metode langsung atau tidak langsung. Ketiga, jadwal yang mewakili kondisi operasi. Kesalahan yang paling sering adalah daftar parameter generik yang disalin. Contoh paling fatal adalah mencantumkan kW/TR untuk boiler. Kesalahan lain adalah tidak mencatat kondisi beban dan mengukur chiller hanya 15 menit."
+    },
+    {
+     "k": "Mengapa rencana menentukan rupiah",
+     "t": "Angka penghematan di laporan berasal dari data ukur. Bila efisiensi boiler terukur meleset 2 poin, janji penghematan juga meleset. Karena itu rencana harus menetapkan alat, titik, dan kondisi tunak dengan jelas. Penghematan dari kenaikan efisiensi dihitung dengan rasio efisiensi lama terhadap efisiensi baru. Rumus selisih poin langsung memberi hasil yang terlalu kecil."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Pabrik memakai gas 5.000.000 Nm³ per tahun. Efisiensi boiler terukur 82%. Tuning pembakaran diharapkan menaikkan efisiensi ke 85%. Penghematan gasnya sekitar 176.000 Nm³ per tahun. Angka sebesar ini hanya bisa dipertanggungjawabkan bila efisiensi awal diukur dengan rencana yang benar."
+    }
+   ],
+   "contoh": {
+    "soal": "Konsumsi gas boiler 5.000.000 Nm³/tahun, efisiensi saat ini 82%, target setelah tuning 85%. Harga gas ilustrasi Rp 5.000/Nm³. Berapa penghematan gas dan nilainya?",
+    "langkah": [
+     "Rasio efisiensi = 82 ÷ 85 ≈ 0,9647.",
+     "Fraksi hemat = 1 − 0,9647 = 0,0353, atau 3,53%.",
+     "Gas hemat = 5.000.000 × 0,0353 ≈ 176.470 Nm³/tahun.",
+     "Nilai = 176.470 × Rp 5.000 ≈ Rp 882 juta/tahun.",
+     "Pembanding keliru: selisih poin 3% × 5.000.000 = 150.000 Nm³, terlalu kecil."
+    ],
+    "hasil": "Penghematan ≈ 176.000 Nm³ gas atau ≈ Rp 882 juta per tahun, dihitung dengan konsumsi × (1 − η lama ÷ η baru)."
+   },
+   "tips": [
+    "Banyak boiler di pabrik Indonesia hanya punya meter gas atau meter solar, tanpa meter uap. Tanyakan hal ini sejak survei pendahuluan agar metode efisiensi dipilih sebelum hari ukur, bukan diputuskan di lokasi.",
+    "Boiler di Indonesia dioperasikan operator pesawat uap bersertifikat. Cantumkan nama operator pendamping di rencana, karena auditor tidak boleh mengubah setelan boiler sendiri."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa kW/TR tidak boleh dicantumkan dalam rencana pengukuran boiler air panas?",
+     "a": "kW/TR adalah indikator mesin pendingin, yaitu daya listrik per ton refrigerasi. Boiler adalah pembangkit panas, sehingga indikatornya efisiensi, O₂, CO, dan suhu gas buang."
+    },
+    {
+     "q": "Konsumsi solar boiler 800.000 liter/tahun. Efisiensi naik dari 80% ke 84%. Berapa solar yang dihemat?",
+     "a": "Fraksi hemat = 1 − 80 ÷ 84 ≈ 4,76%. Solar hemat = 800.000 × 0,0476 ≈ 38.100 liter per tahun."
+    },
+    {
+     "q": "Unsur apa saja yang harus ada dalam rencana pengukuran menurut ISO 50002?",
+     "a": "Apa yang diukur, metode dan alat beserta akurasinya, kapan dan berapa lama, oleh siapa, serta variabel yang memengaruhi konsumsi yang perlu dicatat bersamaan."
+    }
    ]
   },
   {
    "h": "Parameter kunci per peralatan dan nilai acuan",
+   "intinya": "Setiap peralatan punya himpunan parameter sendiri yang bersama-sama membentuk indikator kinerja: efisiensi dan O₂ untuk boiler, kW/TR untuk chiller, efisiensi untuk pompa, dan persentase kebocoran untuk udara tekan.",
+   "istilah": [
+    {
+     "t": "COP",
+     "d": "Coefficient of performance: kapasitas pendinginan dibagi daya listrik dalam satuan yang sama. COP = 3,517 ÷ kW/TR."
+    },
+    {
+     "t": "TDS",
+     "d": "Total dissolved solids: kadar padatan terlarut dalam air, dalam ppm. Dipakai untuk menentukan laju blowdown boiler."
+    },
+    {
+     "t": "FAD",
+     "d": "Free air delivery: laju udara yang benar-benar dihasilkan kompresor, dinyatakan pada kondisi udara hisap, dalam m³/menit."
+    },
+    {
+     "t": "Udara berlebih",
+     "d": "Udara pembakaran di atas kebutuhan teoretis, dalam persen. Pendekatannya O₂ ÷ (21 − O₂) × 100%."
+    }
+   ],
    "p": [
-    "Setiap peralatan termal mempunyai himpunan parameter yang bersama-sama menghasilkan indikator kinerja. Pada boiler: O₂, CO, CO₂, suhu gas buang, suhu udara pembakaran, laju bahan bakar dan nilai kalornya, laju uap atau air umpan, tekanan uap, suhu air umpan, TDS air umpan dan air boiler, laju blowdown. Pada chiller: suhu masuk/keluar evaporator dan kondensor, laju aliran air sejuk dan kondensor, daya listrik aktif, persen beban, suhu bola basah. Pada pompa dan fan: aliran, tekanan hisap-keluar atau statik, daya aktif, posisi katup/damper. Pada kompresor udara: daya, tekanan, FAD, waktu beban/tanpa beban, jatuh tekanan di dryer-filter.",
-    "Nilai acuan membantu menilai hasil dan menetapkan ambang temuan sejak tahap perencanaan. Nilai di tabel berikut adalah pendekatan praktis yang lazim dipakai auditor, bukan batas regulasi."
+    {
+     "k": "Parameter boiler",
+     "t": "Indikator utama boiler adalah efisiensi, yaitu energi uap berguna dibagi energi bahan bakar. Parameter yang dibutuhkan antara lain O₂, CO, dan CO₂ gas buang. Tambahkan suhu gas buang dan suhu udara pembakaran. Catat laju bahan bakar dan nilai kalornya, laju uap atau air umpan, tekanan uap, dan suhu air umpan. Untuk blowdown, ukur TDS air umpan dan air boiler. TDS adalah kadar padatan terlarut dalam ppm. Udara berlebih dihitung dari O₂ ÷ (21 − O₂)."
+    },
+    {
+     "k": "Parameter chiller dan menara",
+     "t": "Indikator chiller adalah kW/TR, yaitu daya listrik per ton refrigerasi. Satu TR setara 3,517 kW pendinginan. Parameter yang dibutuhkan: suhu masuk dan keluar evaporator dan kondensor, laju aliran air sejuk dan kondensor, daya listrik aktif, persen beban, dan suhu bola basah. Kapasitas pendinginan dihitung dari laju massa air × 4,186 × ΔT. COP adalah kapasitas dibagi daya, atau 3,517 ÷ kW/TR. Menara pendingin dinilai dari range, approach, dan efektivitas."
+    },
+    {
+     "k": "Pompa, fan, dan udara tekan",
+     "t": "Pompa dan fan dinilai dari aliran, tekanan hisap dan keluar atau tekanan statik, daya aktif, dan posisi katup atau damper. Daya hidraulik pompa dalam kW adalah ρ × g × Q × H ÷ 1000. Efisiensi pompa adalah daya hidraulik dibagi daya poros. Daya poros adalah daya listrik masuk dikali efisiensi motor. Kompresor udara dinilai dari daya, tekanan, FAD, waktu beban dan tanpa beban, serta jatuh tekanan di dryer dan filter."
+    },
+    {
+     "k": "Cara memakai nilai acuan",
+     "t": "Nilai acuan membantu menilai hasil dan menetapkan ambang temuan sejak tahap rencana. Contohnya chiller berpendingin air yang baik bekerja 0,55–0,75 kW/TR. O₂ gas buang boiler gas yang baik 2–3%. Kebocoran udara tekan di bawah 10% tergolong baik. Nilai di tabel bab ini adalah pendekatan praktis auditor, bukan batas regulasi. Untuk blowdown, selalu tulis basisnya. TDS umpan ÷ (TDS boiler − TDS umpan) memberi blowdown terhadap laju uap. Terhadap laju air umpan, rumusnya TDS umpan ÷ TDS boiler."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Uji awal chiller berpendingin air menunjukkan aliran 90 m³/jam. Suhu air sejuk masuk 12,5 °C dan keluar 7,0 °C. Daya kompresor 165 kW. Kapasitasnya sekitar 164 TR, sehingga kW/TR sekitar 1,01. Nilai ini jauh di atas rentang 0,55–0,75. Rencana perlu menambah logging 7 hari untuk melihat apakah kinerja buruk terjadi sepanjang waktu."
+    }
    ],
    "tabel": {
     "head": [
@@ -636,72 +735,194 @@
      ],
      [
       "Boiler gas: O₂ gas buang",
-      "EA ≈ O₂ ÷ (21 − O₂) × 100%",
-      "O₂ 2–3% (EA 10–17%)"
+      "Udara berlebih ≈ O₂ ÷ (21 − O₂) × 100%",
+      "O₂ 2–3% (udara berlebih 10–17%)"
      ],
      [
       "Boiler minyak / batubara: O₂",
-      "idem",
+      "Sama seperti di atas",
       "3–4% / 4–6%"
      ],
      [
       "Rugi gas buang (Siegert)",
-      "(T_gas − T_udara) × [A₂ ÷ (21 − O₂) + B]",
-      "gas alam A₂ 0,66, B 0,009"
+      "(T gas − T udara) × [A2 ÷ (21 − O₂) + B]",
+      "Gas alam: A2 0,66; B 0,009"
      ],
      [
       "Suhu gas buang",
-      "tiap −20 °C ≈ +1% efisiensi",
-      "gas tanpa economizer 200–250 °C"
+      "Tiap turun 20 °C ≈ naik 1 poin efisiensi",
+      "Gas tanpa economizer 200–250 °C"
      ],
      [
       "Blowdown",
-      "TDS_umpan ÷ (TDS_boiler − TDS_umpan)",
-      "target 3–5%"
+      "TDS umpan ÷ (TDS boiler − TDS umpan), basis laju uap",
+      "Target 3–5%"
      ],
      [
       "Kebocoran udara tekan",
-      "T_beban ÷ (T_beban + T_unload)",
+      "T beban ÷ (T beban + T tanpa beban)",
       "< 10% baik; > 20% boros"
      ],
      [
       "Pompa",
-      "P_hid = ρ g Q H ÷ 1000; η = P_hid ÷ P_poros",
+      "P hid = ρ × g × Q × H ÷ 1000; η = P hid ÷ P poros",
       "η pompa 65–85%"
      ],
      [
       "Menara pendingin",
-      "efektivitas = range ÷ (range + approach)",
-      "approach 3–5 K"
+      "Efektivitas = range ÷ (range + approach)",
+      "Approach 3–5 K"
      ]
     ]
-   }
+   },
+   "contoh": {
+    "soal": "Chiller berpendingin air: aliran air sejuk 90 m³/jam, suhu masuk evaporator 12,5 °C, keluar 7,0 °C, daya kompresor 165 kW. Hitung kW/TR dan COP.",
+    "langkah": [
+     "ΔT = 12,5 − 7,0 = 5,5 °C.",
+     "Laju massa = 90 ÷ 3.600 × 1.000 = 25 kg/s.",
+     "Kapasitas = 25 × 4,186 × 5,5 ≈ 575,6 kW termal.",
+     "Dalam TR = 575,6 ÷ 3,517 ≈ 163,7 TR.",
+     "kW/TR = 165 ÷ 163,7 ≈ 1,01.",
+     "COP = 575,6 ÷ 165 ≈ 3,49."
+    ],
+    "hasil": "kW/TR ≈ 1,01 dan COP ≈ 3,5. Kinerja ini jauh lebih buruk dari acuan 0,55–0,75 kW/TR, jadi perlu logging lanjutan."
+   },
+   "tips": [
+    "Di banyak pabrik Indonesia, TDS hanya dicatat operator di buku log dengan konduktivitimeter sederhana. Minta buku log 1–3 bulan dan periksa apakah TDS air boiler jauh di bawah batas. Itu tanda blowdown berlebih.",
+    "Suhu bola basah siang di kota pesisir Indonesia sering 26–28 °C. Rekam bola basah bersamaan dengan kW/TR, karena kondensor bekerja lebih berat pada sore yang lembap."
+   ],
+   "cek": [
+    {
+     "q": "Boiler gas terbaca O₂ 6%. Berapa udara berlebihnya dan apa artinya?",
+     "a": "Udara berlebih = 6 ÷ (21 − 6) × 100% = 40%. Nilai ini jauh di atas target 10–17% untuk gas, jadi ada peluang tuning pembakaran."
+    },
+    {
+     "q": "Pompa mengalirkan 180 m³/jam pada head 32 m. Daya listrik masuk 25 kW dan efisiensi motor 92%. Berapa efisiensi pompanya?",
+     "a": "Daya hidraulik = 1.000 × 9,81 × 0,05 × 32 ÷ 1.000 ≈ 15,7 kW. Daya poros = 25 × 0,92 = 23 kW. Efisiensi pompa = 15,7 ÷ 23 ≈ 68%."
+    },
+    {
+     "q": "TDS air umpan 300 ppm dan batas TDS air boiler 3.000 ppm. Berapa blowdown terhadap uap dan terhadap air umpan?",
+     "a": "Terhadap laju uap: 300 ÷ (3.000 − 300) ≈ 11,1%. Terhadap laju air umpan: 300 ÷ 3.000 = 10%. Tulis selalu basisnya agar tidak tertukar."
+    }
+   ]
   },
   {
    "h": "Metode langsung dan tidak langsung: kapan memilih yang mana",
+   "intinya": "Metode langsung membagi energi uap dengan energi bahan bakar; metode tidak langsung mengurangkan semua rugi dari 100%. Jadikan metode tidak langsung metode utama bila gas buang bisa diukur, dan metode langsung sebagai pembanding.",
+   "istilah": [
+    {
+     "t": "Entalpi (h)",
+     "d": "Kandungan energi per kg fluida, dalam kJ/kg. Selisih entalpi uap dan air umpan adalah energi yang diberikan boiler per kg uap."
+    },
+    {
+     "t": "GCV",
+     "d": "Gross calorific value atau nilai kalor atas: energi bahan bakar termasuk panas pengembunan uap air hasil pembakaran."
+    },
+    {
+     "t": "Rumus Siegert",
+     "d": "Rumus cepat rugi gas buang kering dari beda suhu gas dan udara serta kadar O₂, dengan konstanta sesuai jenis bahan bakar."
+    },
+    {
+     "t": "Dip test",
+     "d": "Mengukur konsumsi bahan bakar cair dari penurunan level tangki harian selama periode uji."
+    }
+   ],
    "p": [
-    "Metode langsung (input-output) menghitung efisiensi sebagai energi berguna dibagi energi bahan bakar: η = ṁ_uap × (h_uap − h_air umpan) ÷ (ṁ_bb × GCV). Ia membutuhkan meter uap atau air umpan (dikoreksi blowdown), meter bahan bakar, nilai kalor yang konsisten, serta tekanan uap dan suhu air umpan. Kelebihannya sederhana; kelemahannya sangat peka terhadap kesalahan meter uap (orifice tanpa kompensasi tekanan membaca salah sebesar akar rasio massa jenis) dan tidak menunjukkan sumber rugi.",
-    "Metode tidak langsung (rugi-rugi) menghitung η = 100% − Σ rugi: gas buang kering, uap air dari hidrogen dan kelembapan bahan bakar, CO, radiasi-konveksi, abu tak terbakar, dan blowdown. Ia membutuhkan analisis gas buang, suhu gas dan udara, komposisi bahan bakar, dan taksiran radiasi. Kelebihannya menunjukkan rugi mana yang terbesar sehingga langsung mengarah ke rekomendasi; ketidakpastiannya lebih kecil karena kesalahan pengukuran hanya memengaruhi komponen rugi, bukan seluruh keluaran. Pilih tidak langsung sebagai metode utama bila gas buang dapat diukur; pakai langsung sebagai pembanding. Jika selisih keduanya lebih dari 2–3 poin, selidiki meter uap, nilai kalor, dan blowdown.",
-    "Pada chiller, 'metode langsung' adalah pengukuran aliran dan ΔT air sejuk; 'tidak langsung' memakai sisi udara AHU (aliran udara × Δentalpi) atau neraca kondensor (kalor kondensor ≈ kalor evaporator + daya kompresor) sebagai verifikasi silang. Pada kompresor udara, FAD dapat diukur tidak langsung dengan pump-up test, dan kebocoran dengan uji waktu beban/tanpa beban."
+    {
+     "k": "Apa itu metode langsung",
+     "t": "Metode langsung juga disebut metode input-output. Efisiensi dihitung dari energi berguna dibagi energi bahan bakar. Untuk boiler, η = ṁ uap × (h uap − h air umpan) ÷ (ṁ bahan bakar × GCV). Simbol h adalah entalpi, yaitu energi per kg fluida. GCV adalah nilai kalor atas bahan bakar. Data yang dibutuhkan adalah meter uap atau air umpan yang dikoreksi blowdown, meter bahan bakar, nilai kalor, tekanan uap, dan suhu air umpan."
+    },
+    {
+     "k": "Kelemahan metode langsung",
+     "t": "Metode ini sederhana, tetapi sangat peka terhadap kesalahan meter uap. Meter orifice tanpa kompensasi tekanan bisa salah baca. Besar kesalahannya mengikuti akar rasio massa jenis aktual terhadap massa jenis desain. Metode langsung juga tidak menunjukkan dari mana rugi berasal. Jadi auditor tidak tahu bagian mana yang harus diperbaiki."
+    },
+    {
+     "k": "Apa itu metode tidak langsung",
+     "t": "Metode tidak langsung juga disebut metode rugi-rugi. Efisiensi sama dengan 100% dikurangi jumlah semua rugi. Rugi itu meliputi gas buang kering, uap air dari hidrogen dan kelembapan bahan bakar, CO, radiasi-konveksi, abu tak terbakar, dan blowdown. Rugi gas buang kering untuk gas alam bisa ditaksir dengan rumus Siegert. Rumusnya (T gas − T udara) × [A2 ÷ (21 − O₂) + B], dengan A2 0,66 dan B 0,009. Keunggulannya, rugi terbesar langsung terlihat. Kesalahan ukur hanya memengaruhi komponen rugi, sehingga ketidakpastiannya lebih kecil."
+    },
+    {
+     "k": "Kapan memilih yang mana",
+     "t": "Pilih metode tidak langsung sebagai metode utama bila gas buang dapat diukur. Pakai metode langsung sebagai pembanding. Bila selisih keduanya lebih dari 2–3 poin, selidiki meter uap, nilai kalor, dan blowdown. Bila port gas buang tertutup permanen tetapi meter uap baik, pakai metode langsung. Konsumsi bahan bakar bisa diambil dari penurunan level tangki harian. Nilai kalornya diambil dari sertifikat pemasok."
+    },
+    {
+     "k": "Padanan pada chiller dan kompresor",
+     "t": "Pada chiller, metode langsung adalah mengukur aliran dan ΔT air sejuk. Verifikasi silangnya memakai sisi udara AHU, yaitu aliran udara dikali selisih entalpi udara. Bisa juga memakai neraca kondensor. Kalor kondensor kira-kira sama dengan kalor evaporator ditambah daya kompresor. Pada kompresor udara, FAD diukur tidak langsung dengan pump-up test. Kebocoran diukur dengan uji waktu beban dan tanpa beban."
+    }
    ],
    "contoh": {
-    "soal": "Boiler gas: uap 6.500 kg/jam pada 8 bar(g) jenuh (h = 2.772 kJ/kg), air umpan 90 °C (h = 377 kJ/kg), gas 520 Nm³/jam, GCV 38,5 MJ/Nm³. Gas buang: O₂ 5%, suhu 230 °C, udara 32 °C. Hitung efisiensi langsung dan rugi gas buang kering (Siegert), lalu nilai konsistensinya.",
+    "soal": "Boiler gas: uap 6.500 kg/jam pada 8 bar(g) jenuh (h 2.772 kJ/kg), air umpan 90 °C (h 377 kJ/kg), gas 520 Nm³/jam dengan GCV 38,5 MJ/Nm³. Gas buang: O₂ 5%, suhu 230 °C, udara 32 °C. Hitung efisiensi dengan dua metode dan nilai konsistensinya.",
     "langkah": [
-     "Keluaran = 6.500 × (2.772 − 377) = 6.500 × 2.395 = 15.567.500 kJ/jam = 15,57 GJ/jam",
-     "Masukan = 520 × 38,5 = 20.020 MJ/jam = 20,02 GJ/jam",
-     "η langsung = 15,57 ÷ 20,02 = 77,8%",
-     "Rugi gas buang = (230 − 32) × [0,66 ÷ (21 − 5) + 0,009] = 198 × (0,04125 + 0,009) = 198 × 0,05025 = 9,9%",
-     "Taksir rugi lain untuk gas: uap air hasil pembakaran ~10–11% (basis GCV), radiasi ~1,5%, blowdown ~1% → η tidak langsung ≈ 100 − 9,9 − 10,5 − 1,5 − 1 ≈ 77%",
-     "Selisih 0,8 poin berada dalam ketidakpastian; metode konsisten. Udara berlebih 5 ÷ 16 = 31%, di atas target 10–17%, peluang tuning"
+     "Keluaran = 6.500 × (2.772 − 377) = 6.500 × 2.395 ≈ 15,57 GJ/jam.",
+     "Masukan = 520 × 38,5 = 20.020 MJ/jam ≈ 20,02 GJ/jam.",
+     "η langsung = 15,57 ÷ 20,02 ≈ 77,8%.",
+     "Rugi gas buang kering = (230 − 32) × [0,66 ÷ (21 − 5) + 0,009] = 198 × 0,05025 ≈ 9,9%.",
+     "Rugi lain ditaksir: uap air hasil pembakaran ±10,5% (basis GCV), radiasi ±1,5%, blowdown ±1%.",
+     "η tidak langsung ≈ 100 − 9,9 − 10,5 − 1,5 − 1 ≈ 77%.",
+     "Udara berlebih = 5 ÷ (21 − 5) ≈ 31%, di atas target 10–17%."
     ],
-    "hasil": "η langsung ≈ 78%, rugi gas buang kering ≈ 9,9%, η tidak langsung ≈ 77%; kedua metode konsisten dan tuning pembakaran menjadi peluang utama."
-   }
+    "hasil": "η langsung ≈ 78% dan η tidak langsung ≈ 77%. Selisih 0,8 poin masih wajar, jadi kedua metode konsisten. Peluang utama adalah tuning udara berlebih."
+   },
+   "tips": [
+    "Boiler batubara dan biomassa, seperti cangkang sawit atau serbuk kayu, banyak dipakai di Sumatera dan Kalimantan. Bahan bakarnya sulit ditimbang per jam, jadi metode tidak langsung hampir selalu lebih andal. Minta hasil analisis proksimat dan ultimat dari laboratorium pemasok.",
+    "Meter uap orifice di pabrik lama sering dikalibrasi untuk tekanan desain, padahal boiler dijalankan lebih rendah. Tanyakan tekanan desain meter ke bagian instrumen sebelum memakai angkanya."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa metode tidak langsung lebih disukai sebagai metode utama?",
+     "a": "Metode ini langsung menunjukkan rugi terbesar sehingga mengarah ke rekomendasi. Kesalahan ukur hanya memengaruhi komponen rugi, bukan seluruh keluaran, jadi ketidakpastiannya lebih kecil."
+    },
+    {
+     "q": "Uap 8.000 kg/jam (h 2.781 kJ/kg), air umpan h 356 kJ/kg, gas 620 Nm³/jam dengan GCV 38 MJ/Nm³. Berapa efisiensi langsungnya?",
+     "a": "Keluaran = 8.000 × 2.425 = 19,4 GJ/jam. Masukan = 620 × 38 = 23,56 GJ/jam. Efisiensi = 19,4 ÷ 23,56 ≈ 82%."
+    },
+    {
+     "q": "Efisiensi langsung 78% dan tidak langsung 84% pada beban sama. Apa langkah berikutnya?",
+     "a": "Selisih 6 poin terlalu besar. Periksa meter uap dan koreksi tekanannya, meter bahan bakar dan nilai kalor, serta taksiran blowdown dan radiasi. Lalu rencanakan pengukuran ulang dengan parameter yang sudah diperbaiki."
+    }
+   ]
   },
   {
    "h": "Pemilihan alat ukur, akurasi, dan ketidakpastian",
+   "intinya": "Alat dipilih dari parameter, rentang, akurasi, dan syarat pemasangan. Ketidakpastian gabungan dihitung dengan akar jumlah kuadrat; pada chiller, ketidakpastian ΔT sering paling besar sehingga ΔT kecil harus dihindari atau diberi catatan.",
+   "istilah": [
+    {
+     "t": "Ketidakpastian",
+     "d": "Rentang tempat nilai sebenarnya kemungkinan berada, misalnya COP 3,5 ± 3,6%."
+    },
+    {
+     "t": "Akar jumlah kuadrat",
+     "d": "Cara menggabungkan komponen kesalahan yang saling bebas: akar dari jumlah kuadrat tiap komponen dalam persen."
+    },
+    {
+     "t": "Transit-time",
+     "d": "Prinsip flow meter ultrasonik yang membandingkan waktu tempuh gelombang searah dan berlawanan aliran. Cocok untuk air bersih."
+    },
+    {
+     "t": "Kalibrasi nol",
+     "d": "Menyetel pembacaan dasar alat pada kondisi acuan, misalnya analyzer gas buang di udara segar yang berisi 20,9% O₂."
+    }
+   ],
    "p": [
-    "Alat dipilih berdasarkan parameter, rentang, akurasi, dan kondisi pemasangan. Flue gas analyzer dengan sel elektrokimia O₂ dan CO harus dikalibrasi nol di udara segar dan memiliki sertifikat yang berlaku. Suhu gas buang memakai termokopel tipe K; suhu air memakai RTD atau termokopel tipe T berpasangan yang dibandingkan dalam bak air yang sama karena yang penting adalah akurasi relatif pada ΔT kecil. Aliran air memakai ultrasonic clamp-on transit-time pada pipa lurus ≥10D hulu dan ≥5D hilir dengan permukaan bersih; mode Doppler hanya untuk fluida berpartikel. Aliran udara memakai Pitot traverse atau anemometer baling-baling. Tekanan memakai manometer digital terkalibrasi; daya memakai power logger dengan CT sesuai rentang arus.",
-    "Ketidakpastian gabungan dihitung dengan akar jumlah kuadrat komponen relatif. Karena COP ∝ ṁ × ΔT ÷ P, ketidakpastian ΔT (dua sensor) sering mendominasi: dua sensor ±0,1 °C pada ΔT 5 °C memberi 2,8%, sehingga pengukuran chiller pada beban rendah dengan ΔT < 3 °C sebaiknya dihindari atau diberi catatan. Daftar alat dalam rencana wajib memuat identitas, rentang, akurasi, tanggal dan masa berlaku kalibrasi dari laboratorium terakreditasi (ISO/IEC 17025), serta pemetaan ke titik ukur."
+    {
+     "k": "Akurasi dan ketidakpastian",
+     "t": "Akurasi adalah seberapa dekat bacaan alat dengan nilai sebenarnya. Biasanya ditulis dalam persen bacaan atau persen skala penuh. Ketidakpastian adalah rentang tempat nilai sebenarnya kemungkinan berada. Hasil ukur tanpa ketidakpastian tidak bisa dibandingkan dengan acuan secara jujur. Karena itu daftar alat wajib mencantumkan akurasi setiap alat."
+    },
+    {
+     "k": "Alat untuk gas buang dan suhu",
+     "t": "Flue gas analyzer dengan sel elektrokimia mengukur O₂ dan CO. Alat ini harus dikalibrasi nol di udara segar dan punya sertifikat berlaku. Suhu gas buang diukur dengan termokopel tipe K di titik yang sama dengan O₂. Suhu air memakai RTD Pt100 atau termokopel tipe T yang berpasangan. Pasangan sensor dibandingkan dulu di bak air yang sama. Pada ΔT kecil, yang penting adalah akurasi relatif antar kedua sensor."
+    },
+    {
+     "k": "Alat untuk aliran, tekanan, daya",
+     "t": "Aliran air memakai ultrasonic clamp-on transit-time. Syaratnya pipa lurus minimal 10D di hulu dan 5D di hilir, dengan D diameter pipa. Permukaan pipa harus bersih sampai logam. Mode Doppler hanya untuk fluida berpartikel. Aliran udara memakai Pitot traverse atau anemometer baling-baling. Tekanan memakai manometer digital terkalibrasi. Daya listrik memakai power logger dengan CT sesuai rentang arus."
+    },
+    {
+     "k": "Menghitung ketidakpastian gabungan",
+     "t": "Bila komponen kesalahan saling bebas, gabungkan dengan akar jumlah kuadrat. COP sebanding dengan aliran × ΔT ÷ daya. Jadi ketidakpastian COP adalah akar dari jumlah kuadrat ketidakpastian aliran, ΔT, dan daya. Ketidakpastian ΔT berasal dari dua sensor. Dua sensor ±0,1 °C memberi sekitar ±0,141 °C. Pada ΔT 5 °C, itu setara 2,8%. Pada ΔT kurang dari 3 °C, persentasenya membesar, jadi pengukuran perlu dihindari atau diberi catatan."
+    },
+    {
+     "k": "Isi daftar alat",
+     "t": "Daftar alat memuat nama, merek atau tipe, dan nomor seri. Tambahkan rentang ukur, akurasi, tanggal kalibrasi, masa berlaku, dan nomor sertifikat. Sertifikat sebaiknya dari laboratorium terakreditasi KAN sesuai ISO/IEC 17025. Petakan setiap alat ke titik ukurnya. Bila sertifikat kedaluwarsa, kirim alat untuk kalibrasi ulang atau sewa alat lain. Bila terpaksa dan klien setuju, lakukan cek span dengan gas kalibrasi bersertifikat. Catat hal itu sebagai keterbatasan."
+    }
    ],
    "tabel": {
     "head": [
@@ -714,8 +935,8 @@
      [
       "O₂, CO gas buang",
       "Flue gas analyzer elektrokimia",
-      "O₂ ±0,2% vol; CO ±5% pembacaan",
-      "Zero di udara segar; probe di pusat aliran; port disegel"
+      "O₂ ±0,2% vol; CO ±5% bacaan",
+      "Kalibrasi nol di udara segar; probe di pusat aliran; port disegel"
      ],
      [
       "Suhu gas buang",
@@ -724,7 +945,7 @@
       "Ukur di titik yang sama dengan O₂"
      ],
      [
-      "Suhu air ΔT",
+      "Suhu air untuk ΔT",
       "RTD Pt100 / TC tipe T berpasangan",
       "±0,1–0,2 °C relatif",
       "Bandingkan dalam bak air; pasta termal; insulasi"
@@ -732,8 +953,8 @@
      [
       "Aliran air",
       "Ultrasonic clamp-on transit-time",
-      "±1–3% pembacaan",
-      "≥10D hulu, ≥5D hilir; data pipa benar; cek sinyal"
+      "±1–3% bacaan",
+      "≥ 10D hulu, ≥ 5D hilir; data pipa benar; cek sinyal"
      ],
      [
       "Aliran udara",
@@ -744,7 +965,7 @@
      [
       "Tekanan",
       "Manometer digital",
-      "±0,25–0,5% FS",
+      "±0,25–0,5% skala penuh",
       "Rentang sesuai; catat elevasi"
      ],
      [
@@ -760,31 +981,169 @@
       "Emisivitas; hindari matahari dan pantulan"
      ]
     ]
-   }
+   },
+   "contoh": {
+    "soal": "Anggaran ketidakpastian COP chiller: flow meter ±2% bacaan, dua sensor suhu masing-masing ±0,1 °C pada ΔT 5 °C, dan power meter ±1%. Hitung ketidakpastian gabungan COP, lalu bandingkan bila ΔT hanya 2 °C.",
+    "langkah": [
+     "Ketidakpastian ΔT = √(0,1² + 0,1²) ≈ 0,141 °C.",
+     "Dalam persen = 0,141 ÷ 5 × 100% ≈ 2,83%.",
+     "Jumlah kuadrat = 2² + 2,83² + 1² ≈ 4 + 8,0 + 1 = 13,0.",
+     "Ketidakpastian COP = √13,0 ≈ 3,6%.",
+     "Bila ΔT 2 °C: 0,141 ÷ 2 ≈ 7,1%, sehingga gabungannya √(4 + 50 + 1) ≈ 7,4%."
+    ],
+    "hasil": "Ketidakpastian COP ≈ ±3,6% pada ΔT 5 °C dan melonjak ke ≈ ±7,4% pada ΔT 2 °C. Komponen ΔT mendominasi, jadi hindari pengukuran pada beban sangat rendah."
+   },
+   "tips": [
+    "Laboratorium kalibrasi terakreditasi KAN di Indonesia butuh waktu beberapa hari sampai beberapa minggu. Periksa masa berlaku sertifikat semua alat paling lambat dua minggu sebelum jadwal lapangan.",
+    "Pipa air chiller di gedung Indonesia sering berkarat dan berkerak di luar akibat kondensasi. Bawa amplas dan gel kopling cadangan. Tanpa permukaan logam bersih, sinyal ultrasonic lemah dan bacaannya meragukan."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa sepasang sensor suhu harus dibandingkan dalam bak air yang sama sebelum dipasang?",
+     "a": "Karena kW/TR bergantung pada ΔT yang kecil. Yang penting adalah selisih bacaan kedua sensor pada suhu yang sama, dan perbandingan di bak air menghilangkan offset relatif di antara keduanya."
+    },
+    {
+     "q": "Energi diukur dengan analyzer ±0,5% dan CT ±1%. Berapa ketidakpastian gabungannya?",
+     "a": "√(0,5² + 1²) = √1,25 ≈ 1,1%. Komponen CT lebih dominan daripada analyzer."
+    },
+    {
+     "q": "Lokasi pipa yang tersedia hanya 3D setelah belokan 90°. Apa keputusan yang tepat?",
+     "a": "Cari lokasi lain, misalnya riser vertikal, yang memberi minimal 10D lurus di hulu dan 5D di hilir. Bila tidak ada, pakai neraca energi kondensor sebagai verifikasi silang dan catat keterbatasannya."
+    }
+   ]
   },
   {
    "h": "Menyusun jadwal yang mewakili kondisi operasi",
+   "intinya": "Jadwal pengukuran mengikuti pola operasi, bukan kenyamanan tim. Wakili beban rendah, menengah, dan tinggi; tunggu kondisi tunak; dan rekam variabel penjelas dengan stempel waktu yang sama.",
+   "istilah": [
+    {
+     "t": "IPLV",
+     "d": "Integrated part load value: nilai kinerja chiller yang ditimbang menurut jam operasi pada beban 100%, 75%, 50%, dan 25% dengan bobot 1%, 42%, 45%, dan 12%."
+    },
+    {
+     "t": "M&V",
+     "d": "Measurement and verification: cara membuktikan penghematan setelah tindakan, misalnya dengan IPMVP Opsi A atau B."
+    },
+    {
+     "t": "Stempel waktu",
+     "d": "Tanggal dan jam yang melekat pada setiap rekaman. Semua alat harus memakai acuan waktu yang sama agar datanya bisa digabung."
+    }
+   ],
    "p": [
-    "Jadwal pengukuran mengikuti pola operasi, bukan kenyamanan tim. Langkahnya: (1) petakan siklus operasi dari data produksi dan wawancara (gilir, hari libur, siklus defrost, musim); (2) tentukan tingkat beban yang harus terwakili, minimal rendah-menengah-tinggi untuk boiler, dan siklus harian-mingguan penuh untuk chiller (bobot IPLV menempatkan 87% jam operasi pada 50–75% beban); (3) tetapkan kriteria kondisi tunak (laju bahan bakar ±5%, suhu gas ±5 °C, selama ≥30 menit) sebelum tiap uji boiler; (4) tetapkan interval dan durasi yang mampu ditampung memori logger dan rencana pengunduhan harian; (5) jadwalkan uji khusus pada kondisi yang disyaratkan, misalnya uji kebocoran udara tekan saat tidak ada pemakaian proses dan termografi jalur luar sebelum matahari terbit; (6) koordinasikan dengan operator agar beban yang direncanakan benar-benar dijalankan dan catat kejadian operasi.",
-    "Parameter penjelas (beban, produksi, suhu bola basah, posisi damper/katup, jumlah unit beroperasi) direkam dengan stempel waktu yang sama. Tanpa itu, kurva kinerja terhadap beban tidak dapat disusun dan normalisasi untuk M&V (IPMVP Opsi A/B) tidak mungkin dilakukan."
+    {
+     "k": "Apa itu jadwal representatif",
+     "t": "Jadwal representatif adalah waktu ukur yang mencakup variasi operasi yang khas. Variasi itu meliputi gilir kerja, hari libur, siklus defrost, dan musim. Hari yang disebut normal oleh manajemen belum tentu normal menurut data. Contohnya, hari Rabu bisa saja hari produksi terendah. Karena itu jadwal disusun dari data produksi dan wawancara operator."
+    },
+    {
+     "k": "Langkah 1–3: memetakan beban",
+     "t": "Langkah 1, petakan siklus operasi dari data produksi dan wawancara. Langkah 2, tentukan tingkat beban yang harus terwakili. Boiler minimal diuji pada beban rendah, menengah, dan tinggi. Chiller perlu logging satu siklus harian dan mingguan penuh. Alasannya, bobot IPLV menempatkan 87% jam operasi chiller pada beban 50–75%. Langkah 3, tetapkan kriteria kondisi tunak. Contohnya laju bahan bakar stabil ±5% dan suhu gas buang ±5 °C selama minimal 30 menit sebelum uji boiler."
+    },
+    {
+     "k": "Langkah 4–6: memori dan uji khusus",
+     "t": "Langkah 4, pilih interval dan durasi yang muat di memori logger, lengkap dengan rencana pengunduhan. Langkah 5, jadwalkan uji khusus pada kondisi yang disyaratkan. Uji kebocoran udara tekan dilakukan saat tidak ada pemakaian proses, misalnya hari Minggu. Termografi jalur uap luar dilakukan sebelum matahari terbit. Langkah 6, koordinasikan dengan operator agar beban yang direncanakan benar-benar dijalankan. Catat semua kejadian operasi selama pengukuran."
+    },
+    {
+     "k": "Variabel penjelas",
+     "t": "Variabel penjelas direkam bersamaan dengan parameter utama. Contohnya beban, produksi, suhu bola basah, posisi damper atau katup, dan jumlah unit yang beroperasi. Stempel waktunya harus sama. Tanpa variabel ini, kurva kinerja terhadap beban tidak dapat disusun. Normalisasi untuk M&V juga tidak mungkin dilakukan. M&V adalah cara membuktikan penghematan setelah tindakan, misalnya dengan IPMVP Opsi A atau B."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Chiller 400 TR di-logging 7 hari dengan 6 kanal. Logger hanya menampung 40.000 rekaman. Interval 1 menit tidak muat, jadi dipilih 2 menit. Data siang dan malam memberi kW/TR yang mirip. Namun ΔT malam hanya 2,1 °C, sehingga ketidakpastiannya jauh lebih besar dan harus diberi catatan."
+    }
    ],
    "contoh": {
-    "soal": "Chiller 400 TR akan di-logging 7 hari dengan 6 kanal (4 suhu, 1 aliran, 1 daya) pada logger berkapasitas 40.000 rekaman. Tentukan interval terpendek yang muat, lalu hitung kW/TR dari pembacaan jam 14.00: aliran 240 m³/jam, ΔT evaporator 4,8 °C, daya 262 kW, dan nilai jam 03.00: aliran 240 m³/jam, ΔT 2,1 °C, daya 118 kW.",
+    "soal": "Chiller 400 TR di-logging 7 hari dengan 6 kanal pada logger berkapasitas 40.000 rekaman. Tentukan interval terpendek yang muat. Lalu hitung kW/TR pukul 14.00 (aliran 240 m³/jam, ΔT 4,8 °C, daya 262 kW) dan pukul 03.00 (aliran 240 m³/jam, ΔT 2,1 °C, daya 118 kW).",
     "langkah": [
-     "7 hari = 10.080 menit; interval 1 menit → 10.080 × 6 = 60.480 > 40.000 (tidak muat)",
-     "Interval 2 menit → 5.040 × 6 = 30.240 < 40.000 (muat, cadangan 24%) → pilih 2 menit",
-     "Jam 14.00: ṁ = 240 ÷ 3.600 × 1.000 = 66,7 kg/s; Q = 66,7 × 4,186 × 4,8 = 1.340 kW = 381 TR; kW/TR = 262 ÷ 381 = 0,69",
-     "Jam 03.00: Q = 66,7 × 4,186 × 2,1 = 586 kW = 167 TR (42% beban); kW/TR = 118 ÷ 167 = 0,71",
-     "Catatan: pada ΔT 2,1 °C, ketidakpastian ΔT dua sensor ±0,1 °C = 0,141 ÷ 2,1 = 6,7%, sehingga kW/TR malam hari memiliki ketidakpastian jauh lebih besar dan harus diberi catatan"
+     "7 hari = 10.080 menit; interval 1 menit butuh 10.080 × 6 = 60.480 rekaman, tidak muat.",
+     "Interval 2 menit butuh 5.040 × 6 = 30.240 rekaman, muat dengan cadangan 24%.",
+     "Laju massa = 240 ÷ 3.600 × 1.000 ≈ 66,7 kg/s.",
+     "Pukul 14.00: Q = 66,7 × 4,186 × 4,8 ≈ 1.340 kW = 381 TR; kW/TR = 262 ÷ 381 ≈ 0,69.",
+     "Pukul 03.00: Q = 66,7 × 4,186 × 2,1 ≈ 586 kW = 167 TR (42% beban); kW/TR = 118 ÷ 167 ≈ 0,71.",
+     "Ketidakpastian ΔT malam = 0,141 ÷ 2,1 ≈ 6,7%, jauh lebih besar dari siang."
     ],
-    "hasil": "Interval 2 menit; kW/TR siang 0,69 pada 95% beban, malam 0,71 pada 42% beban dengan ketidakpastian lebih besar; kurva beban parsial membutuhkan seluruh 7 hari data."
-   }
+    "hasil": "Interval 2 menit. kW/TR siang 0,69 pada 95% beban dan malam 0,71 pada 42% beban dengan ketidakpastian lebih besar. Kurva beban parsial butuh seluruh data 7 hari."
+   },
+   "tips": [
+    "Pabrik di Indonesia sering berhenti total saat Lebaran dan lembur menjelang akhir tahun. Jangan menjadwalkan pengukuran di kedua periode itu kecuali tujuan audit memang membutuhkannya.",
+    "Di cold storage ikan atau udang, pintu paling sering dibuka saat kapal atau truk datang pagi dan sore. Minta jadwal bongkar muat ke kepala gudang, dan pastikan logging 24–72 jam mencakup keduanya serta beberapa siklus defrost."
+   ],
+   "cek": [
+    {
+     "q": "Logger 50.000 rekaman merekam 8 kanal selama 7 hari. Berapa interval terpendek yang muat?",
+     "a": "Interval 1 menit butuh 10.080 × 8 = 80.640 rekaman, tidak muat. Interval 2 menit butuh 5.040 × 8 = 40.320 rekaman, muat. Pilih 2 menit."
+    },
+    {
+     "q": "Mengapa pengukuran chiller 15 menit pada siang hari tidak cukup?",
+     "a": "Siang hari chiller biasanya di beban tinggi, padahal sebagian besar jam operasinya di beban 50–75%. Logging minimal 7 hari diperlukan agar kurva kW/TR terhadap beban parsial dapat disusun."
+    },
+    {
+     "q": "Manajemen meminta pengukuran hanya di hari Rabu, padahal Rabu hari produksi terendah. Bagaimana sikap auditor?",
+     "a": "Tunjukkan dengan data produksi bahwa Rabu tidak mewakili. Usulkan satu minggu penuh atau beberapa hari yang mewakili beban rendah, menengah, dan tinggi, sambil mencatat produksi serempak."
+    }
+   ]
   },
   {
    "h": "Jebakan umum dan apa yang ditanya asesor",
+   "intinya": "Sebagian besar kesalahan rencana termal berasal dari titik ukur yang salah, koreksi yang terlupa, dan durasi yang terlalu pendek. Jawaban terbaik untuk asesor selalu menyebut angka dan alasan fisiknya.",
+   "istilah": [
+    {
+     "t": "Meter orifice",
+     "d": "Meter aliran yang menghitung laju dari beda tekanan melintasi pelat berlubang. Hasilnya bergantung pada massa jenis fluida yang dipakai saat kalibrasi."
+    },
+    {
+     "t": "Air preheater",
+     "d": "Penukar kalor yang memanaskan udara pembakaran dengan gas buang. Bila bocor, udara masuk ke aliran gas buang dan mengencerkan O₂."
+    }
+   ],
    "p": [
-    "Jebakan yang paling sering menjatuhkan peserta: mengukur gas buang di hilir kebocoran udara (O₂ semu tinggi), lupa mengukur suhu udara pembakaran, menyamakan air umpan dengan uap tanpa koreksi blowdown, memakai pembacaan meter orifice tanpa kompensasi tekanan, menyimpulkan kW/TR dari pengukuran 15 menit, memasang ultrasonic di dekat belokan, memotret termal di bawah sinar matahari, menjalankan uji kebocoran saat masih ada pemakaian udara, memilih interval logging yang membuat memori penuh di tengah periode, dan tidak menyinkronkan jam antar alat.",
-    "Pertanyaan asesor yang lazim: 'Parameter apa yang Anda ukur pada boiler ini dan mengapa?', 'Mengapa memilih metode tidak langsung?', 'Di mana Anda memasang probe gas buang dan bagaimana memastikan tidak ada udara masuk?', 'Berapa lama logging chiller dan mengapa?', 'Bagaimana Anda tahu kondisi sudah tunak?', 'Tunjukkan daftar alat dan masa berlaku kalibrasinya', 'Bagaimana Anda menjamin ΔT kecil masih dapat dipercaya?', dan 'Bagaimana Anda mengoordinasikan jadwal beban dengan operator?'. Jawaban yang kuat selalu menyebut angka (rentang, akurasi, durasi) dan alasan fisiknya, bukan sekadar nama alat."
+    {
+     "k": "Jebakan pada gas buang dan uap",
+     "t": "Probe gas buang dipasang di hilir kebocoran udara, misalnya setelah air preheater yang bocor. Akibatnya O₂ terbaca tinggi semu. Suhu udara pembakaran lupa diukur, padahal dibutuhkan untuk rumus Siegert. Laju air umpan disamakan dengan laju uap tanpa koreksi blowdown. Bacaan meter orifice dipakai tanpa koreksi tekanan."
+    },
+    {
+     "k": "Jebakan chiller, aliran, termografi",
+     "t": "kW/TR disimpulkan dari pengukuran 15 menit saja. Ultrasonic dipasang terlalu dekat belokan pipa. Foto termal diambil di bawah terik matahari. Uji kebocoran udara tekan dijalankan saat masih ada pemakaian udara. Interval logging membuat memori penuh di tengah periode. Jam antar alat tidak disinkronkan, sehingga data tidak bisa digabung."
+    },
+    {
+     "k": "Cara mengoreksi meter orifice",
+     "t": "Meter orifice mengukur beda tekanan melintasi pelat berlubang. Laju massa yang ditampilkan bergantung pada massa jenis yang dipakai saat kalibrasi. Bila tekanan operasi lebih rendah dari desain, massa jenis uap turun. Koreksinya adalah mengalikan bacaan dengan akar rasio massa jenis aktual terhadap desain. Tanpa koreksi, laju uap terbaca terlalu tinggi. Efisiensi metode langsung pun tampak terlalu baik."
+    },
+    {
+     "k": "Pertanyaan asesor yang lazim",
+     "t": "Parameter apa yang diukur pada boiler ini dan mengapa? Mengapa memilih metode tidak langsung? Di mana probe gas buang dipasang dan bagaimana mencegah udara masuk? Berapa lama logging chiller dan mengapa? Bagaimana Anda tahu kondisi sudah tunak? Tunjukkan daftar alat dan masa berlaku kalibrasinya. Bagaimana menjamin ΔT kecil masih dapat dipercaya? Bagaimana jadwal beban dikoordinasikan dengan operator?"
+    },
+    {
+     "k": "Cara menjawab yang kuat",
+     "t": "Jawaban yang kuat menyebut angka dan alasan fisik. Contohnya, ultrasonic dipasang 10D setelah belokan karena profil aliran di dekat belokan belum rata. Contoh lain, logging chiller 7 hari karena sebagian besar jam operasinya di beban parsial. Menyebut nama alat saja belum cukup. Tunjukkan juga baris rencana tertulis yang memuat keputusan itu."
+    }
+   ],
+   "contoh": {
+    "soal": "Meter uap orifice dikalibrasi untuk uap jenuh 10 bar(g) dengan massa jenis 5,64 kg/m³. Saat audit tekanan hanya 7 bar(g) dengan massa jenis 4,16 kg/m³. Meter membaca 6,0 t/jam. Berapa laju uap sebenarnya?",
+    "langkah": [
+     "Rasio massa jenis = 4,16 ÷ 5,64 ≈ 0,738.",
+     "Akar rasio = √0,738 ≈ 0,859.",
+     "Laju aktual = 6,0 × 0,859 ≈ 5,15 t/jam.",
+     "Kelebihan baca tanpa koreksi = (6,0 − 5,15) ÷ 5,15 ≈ 16%."
+    ],
+    "hasil": "Laju uap ≈ 5,2 t/jam. Tanpa koreksi, efisiensi metode langsung tampak sekitar 16% lebih baik dari kenyataan."
+   },
+   "tips": [
+    "Port sampling gas buang di boiler pabrik Indonesia sering tertutup baut berkarat atau bahkan dilas. Minta pabrik membuka dan menyiapkan port beserta penutupnya beberapa hari sebelum hari ukur.",
+    "Saat ujikom, asesor suka bertanya mengapa gas buang tidak diukur di cerobong saja. Jawab dengan alasan fisik: udara bocor di air preheater mengencerkan gas buang, sehingga O₂ di cerobong lebih tinggi dari O₂ pembakaran."
+   ],
+   "cek": [
+    {
+     "q": "Boiler batubara punya tiga titik sampling: keluaran ruang bakar, setelah economizer sebelum air preheater yang bocor, dan cerobong. Mana yang tepat untuk metode tidak langsung?",
+     "a": "Titik setelah economizer dan sebelum air preheater. Titik ini sudah melewati permukaan pindah panas yang terintegrasi, tetapi belum diencerkan oleh udara yang bocor."
+    },
+    {
+     "q": "Kompresor 12 m³/menit dalam uji kebocoran rata-rata berbeban 25 detik dan tanpa beban 95 detik per siklus. Berapa kebocorannya?",
+     "a": "Fraksi berbeban = 25 ÷ (25 + 95) ≈ 20,8%. Laju kebocoran = 12 × 0,208 ≈ 2,5 m³/menit."
+    },
+    {
+     "q": "Mengapa jam power logger, flow meter, dan logger suhu harus disinkronkan?",
+     "a": "Data ketiga alat digabung per waktu untuk menghitung kW/TR. Jam yang berbeda membuat daya dan kapasitas dipasangkan dari saat yang tidak sama, sehingga hasilnya salah."
+    }
    ]
   }
  ]

@@ -3,6 +3,23 @@
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MC = ['#d4af6a', '#5fcf98', '#6fb3ff', '#f07d6a', '#d8a7ff', '#ffd166'];
+  // Satu bab materi pendalaman: Intinya → istilah → penjelasan bertahap → tabel →
+  // contoh hitung → tips lapangan Indonesia → cek pemahaman (jawaban dilipat).
+  // Paragraf lama berupa string tetap didukung.
+  const babPendalaman = b => {
+    const langkah = (b.p || []).map((x, i) => x && typeof x === 'object'
+      ? `<div class="esa-pd-langkah"><h5><span>${i + 1}</span>${esc(x.k)}</h5><p>${esc(x.t)}</p></div>`
+      : `<p>${esc(x)}</p>`).join('');
+    return `<details class="esa-pendalaman"><summary>${esc(b.h)}</summary><div class="esa-pd-body">`
+      + (b.intinya ? `<div class="esa-pd-intinya"><b>Intinya</b><p>${esc(b.intinya)}</p></div>` : '')
+      + (Array.isArray(b.istilah) && b.istilah.length ? `<div class="esa-pd-istilah"><b>Istilah penting</b><dl>${b.istilah.map(x => `<dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd>`).join('')}</dl></div>` : '')
+      + langkah
+      + (b.tabel && Array.isArray(b.tabel.head) ? `<div class="esa-pd-tabel"><table><thead><tr>${b.tabel.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(b.tabel.rows || []).map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '')
+      + (b.contoh ? `<div class="esa-pd-contoh"><b>Contoh hitung:</b> ${esc(b.contoh.soal)}<ol>${(b.contoh.langkah || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol><b>Hasil:</b> ${esc(b.contoh.hasil)}</div>` : '')
+      + (Array.isArray(b.tips) && b.tips.length ? `<div class="esa-pd-tips"><b>Tips lapangan Indonesia</b><ul>${b.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '')
+      + (Array.isArray(b.cek) && b.cek.length ? `<div class="esa-pd-cek"><b>Cek pemahaman</b><p class="esa-materi-muted">Jawab dulu dalam hati, lalu buka jawabannya.</p>${b.cek.map((c, i) => `<details><summary>${i + 1}. ${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}</div>` : '')
+      + '</div></details>';
+  };
   // Mind map: SVG dua sisi untuk layar lebar (lebar dihitung dari isi supaya huruf
   // tetap terbaca), dan pohon HTML untuk layar sempit (teks bisa turun baris).
   window.esaMindmap = function (m, detail) {
@@ -172,7 +189,7 @@
       <div><h4>Kesalahan umum</h4><ul class="esa-salah">${L.salah.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
       <h4 id="esa-m-praktik">Langkah praktik</h4><ol class="esa-praktik">${L.praktik.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       ${dit(L.dit)}
-      ${adaBab ? `<div class="esa-materi-bar" id="esa-m-bab"><h4>Materi pendalaman</h4><button type="button" class="esa-materi-mini" onclick="esaMateriBab(this)">Buka semua bab</button></div><p class="esa-materi-muted">${L.sumber ? 'Isi tiap sub-bab buku panduan, ditulis ulang dengan bahasa sederhana: konsep, rumus dan nilai acuan, tabel data, contoh perhitungan, dan data yang perlu dikumpulkan. Buka tiap bab.' : 'Bahan belajar lengkap untuk unit ini: landasan standar, rumus dan nilai acuan, prosedur, contoh perhitungan, dan jebakan ujian. Buka tiap bab.'}</p>${L.pendalaman.map(b => `<details class="esa-pendalaman"><summary>${esc(b.h)}</summary><div class="esa-pd-body">${(b.p || []).map(x => `<p>${esc(x)}</p>`).join('')}${b.tabel && Array.isArray(b.tabel.head) ? `<div class="esa-pd-tabel"><table><thead><tr>${b.tabel.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(b.tabel.rows || []).map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${b.contoh ? `<div class="esa-pd-contoh"><b>Contoh kerja:</b> ${esc(b.contoh.soal)}<ol>${(b.contoh.langkah || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol><b>Hasil:</b> ${esc(b.contoh.hasil)}</div>` : ''}</div></details>`).join('')}` : ''}
+      ${adaBab ? `<div class="esa-materi-bar" id="esa-m-bab"><h4>Materi pendalaman</h4><button type="button" class="esa-materi-mini" onclick="esaMateriBab(this)">Buka semua bab</button></div><p class="esa-materi-muted">${L.sumber ? 'Isi tiap sub-bab buku panduan, ditulis ulang dengan bahasa sederhana.' : 'Bahan belajar lengkap untuk unit ini.'} Tiap bab dibuka dengan <b>Intinya</b>, lalu penjelasan bertahap (apa, mengapa, cara kerja, cara ukur/hitung, contoh lapangan), contoh hitung, tips lapangan Indonesia, dan <b>cek pemahaman</b> di akhir. Buka tiap bab.</p>${L.pendalaman.map(babPendalaman).join('')}` : ''}
       ${L.jumlahSoal ? `<div class="esa-materi-ujian"><b>Simulasi ujian:</b> <button type="button" class="esa-materi-link" onclick="if(window.esaKeTab)esaKeTab('quiz')">kuis unit ini</button> memakai ${L.jumlahSoal} soal ${L.sumber ? 'latihan (konsep, kasus lapangan, perhitungan, prosedur)' : 'tingkat ujikom (kasus lapangan, perhitungan, regulasi, prosedur)'} dengan batas waktu ${L.menitUjian || 60} menit dan pembahasan rinci tiap soal. Pelajari materi pendalaman dulu, lalu kerjakan tanpa membuka catatan.${L.dit ? ` Tes tulis hanya satu metode: unit ini juga diuji lewat tugas praktik DIT (${esc(L.dit.form)}) KP${L.dit.kp}. <a href="/sertifikasi-energi/#dit-kp${L.dit.kp}" target="_blank" rel="noopener">Latihan Simulasi DIT KP${L.dit.kp} ↗</a>` : ''}</div>` : ''}
       <h4 id="esa-m-video">Video rujukan</h4><div class="esa-vids">${L.video.map(vid).join('')}</div>
       ${L.sumber ? `<p class="esa-materi-muted esa-sumber"><b>Sumber:</b> ${esc(L.sumber)}. Materi ditulis ulang dalam bahasa Indonesia dan disesuaikan untuk auditor di Indonesia; contoh regulasi dan angka acuan Vietnam dalam buku disebut sebagai contoh Vietnam.</p>` : ''}

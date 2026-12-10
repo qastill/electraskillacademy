@@ -94,7 +94,7 @@ function tambahGiz(sk, mulai) {
     modules.push({ code, title: `${D.judul} (Panduan GIZ, ${D.bab})`, level: sk.level, jp: 4, category: 'Praktik Audit Energi · Panduan GIZ 2017', mode: 'T' });
     materi[code] = { skema: 'giz', skemaNama: 'Praktik Audit Energi', skkni: 'Panduan GIZ 2017', unitKode: `${D.bab} · hlm. ${D.halaman}`, unitNama: D.judul,
       elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video,
-      visual: D.visual, pendalaman: D.pendalaman, sumber: `${GIZ_SUMBER}, ${D.bab}, hlm. ${D.halaman}`,
+      visual: D.visual, pendalaman: D.pendalaman.map(({ tanpaHitung, ...b }) => b), sumber: `${GIZ_SUMBER}, ${D.bab}, hlm. ${D.halaman}`,
       jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length), menitUjian: QUIZ_MINUTES };
     const soal = D.soal.map(q => ({ type: JENIS_GIZ[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
     bank[code] = soal.slice(0, 6).map(q => ({ ...q, type: 'theory' }));
