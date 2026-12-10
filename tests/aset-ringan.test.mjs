@@ -59,10 +59,19 @@ if (/img\/journey\/[^"'`]*\.png/.test(journeyJs)) masalah.push('academy-journey.
 
 // 3. urutan aturan grid lobby
 const lobby = baca('academy-lobby.css');
+// Patokannya media query yang benar-benar mengubah kolom .academy-choices,
+// bukan sembarang "@media(max-width:1000px)" pertama di berkas: sejak lobi
+// ditata ulang, berkas ini dibuka oleh media query lain (padding lobi, panggung
+// karier) yang tidak menyentuh grid ini, sehingga patokan lama gagal palsu.
 const dasar = lobby.indexOf('.academy-choices{display:grid');
-const media = lobby.indexOf('@media(max-width:1000px)');
-assert(dasar !== -1 && media !== -1, 'aturan .academy-choices dan media query-nya harus ada di academy-lobby.css');
-if (dasar > media) masalah.push('academy-lobby.css: aturan dasar .academy-choices ditulis setelah media query — ponsel akan mendapat 8 kolom 38 px lagi');
+const timpa = [];
+for (const m of lobby.matchAll(/@media[^{]*\{/g)) {
+  let i = m.index + m[0].length, d = 1;
+  while (d && i < lobby.length) { if (lobby[i] === '{') d++; else if (lobby[i] === '}') d--; i++; }
+  if (/\.academy-choices\{[^}]*grid-template-columns/.test(lobby.slice(m.index, i))) timpa.push(m.index);
+}
+assert(dasar !== -1 && timpa.length, 'aturan .academy-choices dan media query yang mengubah kolomnya harus ada di academy-lobby.css');
+if (dasar > Math.min(...timpa)) masalah.push('academy-lobby.css: aturan dasar .academy-choices ditulis setelah media query — ponsel akan mendapat 8 kolom 38 px lagi');
 
 // 4. data berat tidak eager
 const html = baca('index.html');
