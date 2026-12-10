@@ -47,6 +47,18 @@ const SKEMA = [
 ];
 const unitCode = (s, k) => `${s.kode.split('.').slice(0, 2).join('.')}.${k}.${s.kode.split('.').pop()}`;
 
+// Modul praktik audit energi dari GIZ Energy Audit Guidebook (MOIT/GIZ, Vietnam,
+// 2017): satu modul per bab, sumbernya sertifikasi-energi/giz/NN.json (diperiksa
+// tools/cek-giz.mjs). Masuk tahap Auditor Energi sesudah 17 unit SKKNI, berkode
+// lanjutan 4F.18 dst. Enam soal pertama tiap modul menjadi soal latihan dasar di
+// QUIZ_BANK; sisanya ke QUIZ_BANK_S6 seperti bank soal unit SKKNI.
+const GIZ_DIR = 'sertifikasi-energi/giz';
+const GIZ = fs.existsSync(path.join(ROOT, GIZ_DIR))
+  ? fs.readdirSync(path.join(ROOT, GIZ_DIR)).filter(f => /^\d\d\.json$/.test(f)).sort().map(f => JSON.parse(rd(`${GIZ_DIR}/${f}`)))
+  : [];
+const GIZ_SUMBER = 'Energy Audit Guidebook, MOIT/GIZ Energy Support Programme (Vietnam), Agustus 2017';
+const JENIS_GIZ = { konsep: 'pg', hitung: 'calc', kasus: 'case', prosedur: 'pg' };
+
 const modules = [], materi = {}, bank = {}, bankS6 = {}, hints = {}, yt = {};
 for (const sk of SKEMA) {
   const s = U.skema[sk.k], L = M[sk.k];
@@ -73,6 +85,24 @@ for (const sk of SKEMA) {
     hints[code] = `Buka kembali mind map "${les.map.c}": cabang ${b[0].t}, ${b[1].t}, dan ${b[2].t} memuat petunjuknya.`;
     yt[code] = (les.video.find(v => !Object.values(yt).includes(v.id)) || les.video[0]).id;
   });
+  if (sk.k === 'auditor') tambahGiz(sk, s.unit.length);
+}
+
+function tambahGiz(sk, mulai) {
+  for (const D of GIZ) {
+    const code = `${sk.prefix}.${String(mulai + D.no).padStart(2, '0')}`;
+    modules.push({ code, title: `${D.judul} (Panduan GIZ, ${D.bab})`, level: sk.level, jp: 4, category: 'Praktik Audit Energi · Panduan GIZ 2017', mode: 'T' });
+    materi[code] = { skema: 'giz', skemaNama: 'Praktik Audit Energi', skkni: 'Panduan GIZ 2017', unitKode: `${D.bab} · hlm. ${D.halaman}`, unitNama: D.judul,
+      elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video,
+      visual: D.visual, pendalaman: D.pendalaman, sumber: `${GIZ_SUMBER}, ${D.bab}, hlm. ${D.halaman}`,
+      jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length), menitUjian: QUIZ_MINUTES };
+    const soal = D.soal.map(q => ({ type: JENIS_GIZ[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
+    bank[code] = soal.slice(0, 6).map(q => ({ ...q, type: 'theory' }));
+    bankS6[code] = soal.slice(6);
+    const b = D.map.b;
+    hints[code] = `Buka kembali mind map "${D.map.c}": cabang ${b[0].t}, ${b[1].t}, dan ${b[2].t} memuat petunjuknya.`;
+    yt[code] = (D.video.find(v => !Object.values(yt).includes(v.id)) || D.video[0]).id;
+  }
 }
 
 // ---------- Tahap 4: simulasi ujikom ----------
@@ -131,12 +161,12 @@ const isOldS6 = code => /^[3-6]F\.\d\d$/.test(code);
   const iT = ix(/^window\.TRACKS_META = /);
   const tm = JSON.parse(lines[iT].replace(/^window\.TRACKS_META = /, '').replace(/;\s*$/, ''));
   tm.S6.tagline = 'Materi ujikom Manajer Energi, Auditor Energi, dan M&V.';
-  tm.S6.desc = 'Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi.';
+  tm.S6.desc = 'Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi' + (GIZ.length ? `, ditambah ${GIZ.length} modul praktik audit energi per sistem dari panduan audit energi GIZ.` : '.');
   lines[iT] = 'window.TRACKS_META = ' + JSON.stringify(tm) + ';';
   // LEVEL_OVERRIDES S6
   const ov = {
     S6_L3: { name: 'Manajer Energi', subtitle: 'SKKNI 33/2023 · 9 unit kompetensi', desc: 'Sembilan unit kompetensi Manajer Energi yang selaras ISO 50001:2018: konteks organisasi, kepemimpinan, rencana energi (SEU, EnPI, EnB), dukungan, operasi, evaluasi kinerja, audit internal dan tinjauan manajemen, tindakan korektif, serta peningkatan berkelanjutan. Satu modul per unit, lengkap dengan mind map, rumus, dan video.' },
-    S6_L4: { name: 'Auditor Energi', subtitle: 'SKKNI 53/2018 · 17 unit kompetensi', desc: 'Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi.' },
+    S6_L4: { name: 'Auditor Energi', subtitle: 'SKKNI 53/2018 · 17 unit kompetensi' + (GIZ.length ? ` + ${GIZ.length} modul praktik` : ''), desc: 'Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi.' + (GIZ.length ? ` Dilanjutkan ${GIZ.length} modul praktik dari Energy Audit Guidebook (MOIT/GIZ, 2017): metodologi dan template laporan, alat ukur, lalu audit per sistem (listrik, pencahayaan, motor, fan, pompa, udara tekan, tata udara, refrigerasi, boiler, tungku) dan keselamatan kerja.` : '') },
     S6_L5: { name: 'Pengukuran & Verifikasi', subtitle: 'SKKNI 223/2020 · 8 unit kompetensi', desc: 'Delapan unit Pengukuran dan Verifikasi Kinerja Energi selaras IPMVP dan ISO 50015: rencana awal M&V, variabel relevan, baseline regresi, dokumentasi rencana, pengumpulan data, verifikasi EPIA dan perhitungan penghematan, kaji ulang, dan pelaporan.' },
     S6_L6: { name: 'Simulasi Ujikom BNSP', subtitle: 'Alur asesmen, APL-02, tes tulis, portofolio', desc: 'Pahami alur ujikom dari APL-01 sampai sertifikat, lalu latihan di simulator: asesmen mandiri, tes tulis berwaktu dengan pembahasan, esai berkunci, pertanyaan lisan, dan ceklis portofolio untuk ketiga skema.' }
   };
