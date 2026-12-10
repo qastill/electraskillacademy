@@ -27,7 +27,7 @@ const giz = S6.filter(m => /Panduan GIZ/.test(m.category));
 test('17 bab buku menjadi 17 modul di tahap Auditor Energi, sesudah unit SKKNI', () => {
   assert.equal(SRC.length, 17);
   assert.equal(giz.length, 17);
-  assert.deepEqual(giz.map(m => m.code), SRC.map(d => `4F.${String(17 + d.no).padStart(2, '0')}`));
+  assert.deepEqual([...giz.map(m => m.code)], SRC.map(d => `4F.${String(17 + d.no).padStart(2, '0')}`));
   assert.ok(giz.every(m => m.level === 'L4'));
   const i17 = S6.findIndex(m => m.code === '4F.17'), iAkhir = S6.findIndex(m => m.code === '4F.34'), iPv = S6.findIndex(m => m.code === '5F.01');
   assert.ok(i17 < S6.findIndex(m => m.code === '4F.18') && iAkhir < iPv, 'urutan: unit SKKNI, modul GIZ, lalu M&V');

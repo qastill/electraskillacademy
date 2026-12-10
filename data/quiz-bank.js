@@ -18938,6 +18938,1264 @@ window.QUIZ_BANK = {
    "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana."
   }
  ],
+ "4F.18": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan GIZ, audit energi paling tepat dipandang sebagai …",
+   "opts": [
+    "pemeriksaan kelengkapan izin usaha dan dokumen administrasi fasilitas",
+    "diagnosis kondisi kinerja dan konsumsi energi fasilitas saat ini",
+    "pengujian mutu produk untuk memastikan standar pelanggan terpenuhi",
+    "inspeksi keselamatan kerja di area produksi yang berisiko tinggi"
+   ],
+   "a": 1,
+   "explain": "Panduan menyebut audit energi sebagai diagnosis kondisi fasilitas terkait kinerja dan konsumsi energinya. Dari diagnosis itu ditetapkan langkah untuk menaikkan efisiensi atau beralih ke sumber energi yang lebih murah. Pemeriksaan izin usaha adalah urusan administrasi, uji mutu produk adalah urusan pengendalian mutu, dan inspeksi keselamatan adalah urusan K3; ketiganya bisa bersinggungan dengan audit tetapi bukan inti audit energi."
+  },
+  {
+   "type": "theory",
+   "q": "Tujuan menyeluruh audit energi menurut panduan ini adalah membantu fasilitas yang diaudit untuk …",
+   "opts": [
+    "mengganti semua peralatan lama dengan peralatan baru yang berefisiensi tinggi",
+    "memenuhi kewajiban pelaporan tanpa perlu mengubah cara operasi apa pun",
+    "mengurangi jumlah karyawan bagian utilitas agar biaya tetap turun",
+    "menyusun rencana aksi untuk efisiensi lebih tinggi, biaya energi lebih rendah, atau keduanya"
+   ],
+   "a": 3,
+   "explain": "Panduan menyatakan tujuan menyeluruh audit adalah mendukung fasilitas menyusun garis besar rencana aksi untuk efisiensi energi yang lebih tinggi atau biaya energi yang lebih rendah, dan kadang keduanya. Mengganti semua peralatan bukan tujuan karena banyak langkah hemat justru tanpa investasi. Sekadar memenuhi pelaporan tanpa perubahan tidak menghasilkan penghematan, dan pengurangan karyawan tidak berkaitan dengan efisiensi energi."
+  },
+  {
+   "type": "theory",
+   "q": "Pada audit tingkat 1 (audit pendahuluan), keluaran utama yang diharapkan adalah …",
+   "opts": [
+    "penilaian cepat konsumsi dan kinerja energi serta titik fokus untuk audit rinci",
+    "daftar langkah hemat lengkap dengan analisis biaya dan urutan prioritas investasi",
+    "hasil pengukuran rinci tiap pompa, fan, udara tekan, dan sistem uap di pabrik",
+    "rancangan teknis lengkap untuk pemasangan peralatan pemulihan panas buang"
+   ],
+   "a": 0,
+   "explain": "Audit tingkat 1 adalah penilaian cepat atas konsumsi dan kinerja energi yang memberi rencana aksi dan titik fokus bagi audit tingkat 2, sehingga dapat dipakai sebagai penunjuk arah. Daftar langkah hemat dengan analisis biaya dan prioritas investasi, serta penilaian rinci tiap sistem seperti pompa, fan, dan uap, adalah ciri audit tingkat 2. Rancangan teknis pemasangan alat bahkan berada di luar audit, yaitu tahap rekayasa proyek."
+  },
+  {
+   "type": "theory",
+   "q": "Kelemahan utama audit tingkat 2 (audit rinci) dibandingkan audit tingkat 1 menurut panduan adalah …",
+   "opts": [
+    "tingkat keyakinan hasilnya rendah",
+    "gambaran kinerja yang dihasilkan terlalu umum",
+    "biaya pelaksanaannya tinggi",
+    "rekomendasi yang dihasilkan kurang spesifik"
+   ],
+   "a": 2,
+   "explain": "Panduan menuliskan kekurangan audit tingkat 2 hanya satu, yaitu biayanya tinggi. Keyakinan rendah justru kekurangan audit tingkat 1. Gambaran yang terlalu umum juga sifat audit tingkat 1, karena tingkat 2 memberi gambaran kinerja yang lebih akurat. Rekomendasi yang kurang spesifik bertentangan dengan kelebihan tingkat 2, yang menghasilkan rekomendasi perbaikan lebih spesifik lengkap dengan analisis biaya."
+  },
+  {
+   "type": "theory",
+   "q": "Panduan GIZ menganggap pembacanya sudah memahami energi dan sistem energi. Karena itu isi panduan lebih menekankan …",
+   "opts": [
+    "teori dasar termodinamika dan kelistrikan yang dijelaskan dari awal",
+    "pendekatan sistematis berupa metodologi audit, ceklis, kuesioner, dan alat analisis data",
+    "daftar harga peralatan hemat energi yang tersedia di pasaran",
+    "prosedur akreditasi bagi lembaga yang menyelenggarakan sertifikasi auditor"
+   ],
+   "a": 1,
+   "explain": "Karena auditor diasumsikan sudah memiliki pengetahuan energi yang memadai, panduan dirancang untuk memberi pendekatan sistematis: metodologi dan pendekatan audit serta alat pendukung berupa ceklis, kuesioner, dan analisis data. Teori dasar dari awal tidak menjadi fokus. Daftar harga peralatan tidak dimuat karena cepat usang, dan prosedur akreditasi lembaga sertifikasi bukan topik panduan teknis audit."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut contoh regulasi Vietnam yang dikutip panduan, perusahaan industri wajib melakukan audit energi bila konsumsi energi tahunannya …",
+   "opts": [
+    "mencapai 1.000 TOE atau lebih",
+    "mencapai 500 TOE atau lebih",
+    "mencapai 4.000 TOE atau lebih",
+    "mencapai 2.000 TOE atau lebih"
+   ],
+   "a": 0,
+   "explain": "UU 50/2010/QH12 di Vietnam mewajibkan audit bagi pengguna energi intensif dengan konsumsi mulai 1.000 TOE per tahun untuk industri dan 500 TOE per tahun untuk komersial. Angka 500 TOE adalah ambang komersial, bukan industri. Angka 4.000 TOE adalah ambang industri dan transportasi di Indonesia menurut PP 33/2023, sehingga tidak boleh dicampur dengan contoh Vietnam. Angka 2.000 TOE tidak disebut dalam panduan."
+  }
+ ],
+ "4F.19": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, hal yang harus didefinisikan dengan jelas sebelum rencana audit disusun adalah …",
+   "opts": [
+    "daftar langkah hemat yang akan direkomendasikan",
+    "besar penghematan yang dijanjikan kepada klien",
+    "tujuan audit",
+    "merek alat ukur yang akan disewa"
+   ],
+   "a": 2,
+   "explain": "Panduan menyatakan tujuan audit harus didefinisikan dengan jelas sebelum perencanaan audit, karena tujuan menentukan lingkup, kedalaman, dan sumber daya. Daftar langkah hemat dan besar penghematan baru diketahui setelah data dikumpulkan dan dianalisis, sehingga tidak bisa ditetapkan di awal. Merek alat bukan dasar perencanaan; yang penting adalah jenis parameter yang harus diukur."
+  },
+  {
+   "type": "theory",
+   "q": "Rencana audit (audit plan) pada dasarnya menguraikan …",
+   "opts": [
+    "strategi dan prosedur audit",
+    "hasil pengukuran dan temuan audit",
+    "anggaran investasi untuk langkah hemat",
+    "struktur organisasi perusahaan yang diaudit"
+   ],
+   "a": 0,
+   "explain": "Panduan mendefinisikan rencana audit sebagai uraian strategi dan prosedur audit, termasuk langkah persiapan, jadwal tiap langkah, dan tugas anggota tim. Hasil pengukuran dan temuan adalah isi laporan audit, bukan rencana. Anggaran investasi langkah hemat dihitung pada tahap analisis, dan struktur organisasi klien hanya informasi pendukung yang dikumpulkan lewat kuesioner."
+  },
+  {
+   "type": "theory",
+   "q": "Empat jenis sumber daya audit yang disebut panduan adalah …",
+   "opts": [
+    "listrik, bahan bakar, air, dan udara tekan",
+    "auditor, operator, teknisi, dan manajer",
+    "laporan, ceklis, kuesioner, dan foto",
+    "sumber daya manusia, keuangan, waktu, dan alat ukur"
+   ],
+   "a": 3,
+   "explain": "Panduan menyebut sumber daya audit terdiri atas sumber daya manusia, keuangan, waktu, dan alat ukur yang tersedia, ditambah prosedur dan perlengkapan keselamatan yang harus disiapkan. Listrik, bahan bakar, air, dan udara tekan adalah jenis energi atau utilitas yang diaudit. Daftar jabatan orang hanya satu bagian dari sumber daya manusia, sedangkan laporan, ceklis, dan kuesioner adalah dokumen kerja, bukan sumber daya."
+  },
+  {
+   "type": "theory",
+   "q": "Selain sebagai panduan kerja tim, panduan menyebut rencana audit juga berfungsi sebagai …",
+   "opts": [
+    "dokumen hukum yang menggantikan perjanjian kerja dengan klien",
+    "alat komunikasi agar audit konsisten, lengkap, dan efektif memakai sumber daya",
+    "laporan akhir yang diserahkan kepada instansi pemerintah",
+    "pengganti ceklis pengumpulan data di lapangan"
+   ],
+   "a": 1,
+   "explain": "Panduan menegaskan rencana audit adalah alat komunikasi yang vital untuk memastikan audit konsisten, lengkap, dan efektif dalam memakai sumber daya. Rencana tidak menggantikan perjanjian kerja yang mengatur hak dan kewajiban para pihak. Rencana juga bukan laporan akhir, dan tidak menggantikan ceklis, karena ceklis justru salah satu langkah yang dijadwalkan di dalam rencana."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan, sertifikat auditor energi menjadi bukti bahwa pemegangnya …",
+   "opts": [
+    "telah melakukan sedikitnya sepuluh audit energi secara mandiri",
+    "memiliki gelar magister di bidang teknik energi",
+    "telah mengikuti pelatihan auditor energi dan lulus ujiannya",
+    "bekerja di perusahaan konsultan yang terakreditasi"
+   ],
+   "a": 2,
+   "explain": "Panduan menulis bahwa sertifikat auditor energi adalah bukti auditor telah mengikuti pelatihan dan lulus ujian. Syarat sepuluh audit tidak disebut; yang disebut sebagai kriteria penyaringan adalah ikut sedikitnya dua audit. Gelar magister tidak disyaratkan, karena latar sarjana teknik sudah diutamakan. Tempat bekerja di konsultan terakreditasi juga bukan isi sertifikat."
+  },
+  {
+   "type": "theory",
+   "q": "Dua kelompok sumber daya yang menurut panduan harus disiapkan dengan baik untuk menjamin mutu audit adalah …",
+   "opts": [
+    "anggaran promosi dan anggaran perjalanan",
+    "data produksi dan data penjualan",
+    "perangkat lunak dan perangkat keras komputer",
+    "sumber daya manusia dan sumber daya teknis"
+   ],
+   "a": 3,
+   "explain": "Bagian 1.2 panduan menyatakan sumber daya yang diperlukan untuk audit adalah sumber daya manusia dan sumber daya teknis, dan keduanya harus disiapkan dengan baik untuk menjamin mutu audit. Anggaran promosi tidak relevan, sedangkan anggaran perjalanan hanya bagian dari biaya. Data produksi adalah bahan analisis, bukan sumber daya audit, dan komputer hanya alat bantu kantor."
+  }
+ ],
+ "4F.20": [
+  {
+   "type": "theory",
+   "q": "Panduan audit ini menyusun pendekatan audit energi dalam tiga tahap. Urutan tahap yang benar adalah …",
+   "opts": [
+    "Neraca energi, benchmarking, lalu pengurangan konsumsi",
+    "Benchmarking, neraca energi, lalu pengurangan konsumsi",
+    "Pengurangan konsumsi, benchmarking, lalu neraca energi",
+    "Benchmarking, pengurangan konsumsi, lalu neraca energi"
+   ],
+   "a": 1,
+   "explain": "Pendekatan panduan dimulai dengan benchmarking untuk mengetahui seberapa jauh kinerja pabrik dari pembanding, lalu neraca energi untuk menemukan di mana rugi terjadi, baru kemudian merumuskan pengurangan konsumsi dengan memperkecil rugi itu. Menaruh neraca di depan benchmarking membuat auditor tidak tahu besar target yang dikejar. Merancang pengurangan konsumsi sebelum neraca disusun berarti mengusulkan langkah tanpa mengetahui lokasi rugi."
+  },
+  {
+   "type": "theory",
+   "q": "Seorang manajer membandingkan konsumsi energi spesifik pabriknya bulan ini dengan bulan yang sama tahun lalu. Jenis benchmarking yang ia lakukan adalah …",
+   "opts": [
+    "Benchmarking eksternal terhadap pabrik sejenis",
+    "Benchmarking terhadap praktik terbaik internasional",
+    "Benchmarking internal terhadap kinerja sendiri",
+    "Benchmarking antarperusahaan dalam satu kawasan"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut pembanding ‘sesuatu yang sebanding’ bisa internal, seperti kinerja pada waktu yang sama tahun lalu, atau eksternal, seperti fasilitas sejenis di tempat lain. Membandingkan dengan periode yang sama tahun lalu di pabrik sendiri termasuk internal. Pembanding pabrik sejenis, praktik terbaik internasional, dan benchmark kawasan semuanya melibatkan pihak luar sehingga termasuk benchmarking eksternal."
+  },
+  {
+   "type": "theory",
+   "q": "Prinsip dasar neraca energi yang dipakai auditor untuk menemukan rugi dirumuskan sebagai …",
+   "opts": [
+    "Energi masuk sama dengan energi berguna ditambah rugi-rugi",
+    "Energi berguna sama dengan energi masuk ditambah rugi-rugi",
+    "Rugi-rugi sama dengan energi masuk dikalikan efisiensi",
+    "Energi masuk sama dengan energi berguna dikurangi rugi-rugi"
+   ],
+   "a": 0,
+   "explain": "Neraca energi berangkat dari kekekalan energi: semua energi yang masuk ke sistem keluar sebagai energi berguna atau sebagai rugi. Dengan mengukur masukan dan keluaran berguna, rugi dapat dihitung dan dipilah per lokasi. Rumusan energi berguna = masuk + rugi atau masuk = berguna − rugi membalik tanda sehingga rugi menjadi negatif. Rugi = masuk × efisiensi justru menghasilkan energi berguna, bukan rugi."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan ini, efisiensi energi paling tepat diartikan sebagai …",
+   "opts": [
+    "Mengurangi produksi agar tagihan energi turun",
+    "Mengganti semua peralatan lama dengan peralatan baru",
+    "Menurunkan suhu proses walaupun mutu produk ikut turun",
+    "Melakukan pekerjaan yang sama dengan energi lebih sedikit tanpa menurunkan kenyamanan atau mutu"
+   ],
+   "a": 3,
+   "explain": "Panduan mendefinisikan efisiensi energi sebagai mengurangi energi yang diperlukan untuk menghasilkan produk dan jasa, yaitu pekerjaan yang sama dengan energi lebih sedikit tanpa mengorbankan kenyamanan atau mutu. Mengurangi produksi menurunkan tagihan tetapi bukan efisiensi karena keluaran ikut turun. Menurunkan suhu sampai mutu turun melanggar syarat mutu. Mengganti semua peralatan adalah salah satu cara, bukan definisi, dan belum tentu layak."
+  },
+  {
+   "type": "theory",
+   "q": "Prosedur audit energi dalam panduan ini terdiri atas tiga langkah. Apa saja ketiga langkah itu?",
+   "opts": [
+    "Pengukuran, pemasangan alat hemat, dan verifikasi penghematan",
+    "Benchmarking, kalibrasi alat, dan pelaporan tahunan",
+    "Persiapan, pengumpulan data, serta interpretasi data, temuan, dan penulisan laporan",
+    "Kunjungan pendahuluan, rapat penutupan, dan sertifikasi"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut prosedur audit biasanya terdiri atas persiapan, pengumpulan data, serta interpretasi data dan temuan yang dituangkan dalam laporan. Pemasangan alat hemat dan verifikasi adalah tahap implementasi setelah audit. Benchmarking adalah bagian dari analisis, bukan langkah prosedur tersendiri, dan kalibrasi termasuk persiapan. Kunjungan pendahuluan juga bagian dari persiapan, sedangkan sertifikasi tidak termasuk prosedur audit."
+  },
+  {
+   "type": "theory",
+   "q": "Indikator kinerja energi (EnPI) yang paling praktis dan paling sering dipakai menurut panduan ini adalah …",
+   "opts": [
+    "Total biaya energi tahunan dalam rupiah",
+    "Intensitas energi atau konsumsi energi spesifik per satuan produk",
+    "Daya terpasang seluruh peralatan dalam kW",
+    "Jumlah langkah hemat yang sudah dilaksanakan"
+   ],
+   "a": 1,
+   "explain": "EnPI paling praktis adalah intensitas energi atau konsumsi energi spesifik, yaitu energi (MJ, kWh, atau TOE) dibagi volume produksi, umumnya dalam ton. Indikator ini dapat dibandingkan antarperiode dan antarpabrik walau volume produksi berbeda. Total biaya bergantung pada tarif dan volume, daya terpasang tidak mencerminkan pemakaian sebenarnya, dan jumlah langkah hemat bukan ukuran kinerja energi."
+  }
+ ],
+ "4F.21": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, apa dua isi pokok yang harus ada dalam laporan audit standar?",
+   "opts": [
+    "profil perusahaan dan daftar pemasok energi",
+    "hasil pengukuran listrik dan hasil pengukuran termal",
+    "rencana audit dan jadwal kerja tim",
+    "status organisasi beserta aliran dan konsumsi energinya, serta solusi penghematan energi"
+   ],
+   "a": 3,
+   "explain": "Panduan menyebut dua isi pokok laporan: status organisasi (informasi umum, proses produksi, aliran energi, konsumsi, EPI tahunan, rugi energi) dan solusi penghematan energi (langkah per golongan, evaluasi efektivitas, analisis ekonomi). Daftar pemasok energi bukan isi pokok. Pemisahan hasil ukur listrik dan termal hanya cara menyusun data, dan rencana audit adalah dokumen sebelum audit, bukan isi laporan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimuat bagian ringkasan laporan audit menurut templat panduan?",
+   "opts": [
+    "riwayat perusahaan dan struktur organisasi",
+    "ringkasan konsumsi energi, langkah hemat berprioritas, dan usulan langkah terpilih untuk diinvestasikan",
+    "daftar alat ukur beserta kode dan asalnya",
+    "data mentah hasil pengukuran per jam"
+   ],
+   "a": 1,
+   "explain": "Templat menyebut ringkasan berisi ringkasan konsumsi energi perusahaan, ringkasan langkah hemat dengan prioritasnya, dan usulan langkah terpilih untuk dilaksanakan dan diinvestasikan. Riwayat dan struktur organisasi ada di bagian informasi umum. Daftar alat ukur ada di pendahuluan. Data mentah per jam masuk lampiran sebagai profil beban, bukan ringkasan."
+  },
+  {
+   "type": "theory",
+   "q": "Kolom apa saja yang dimuat tabel ringkasan potensi penghematan dalam laporan audit standar?",
+   "opts": [
+    "penghematan listrik dan bahan bakar, investasi, penghematan biaya, dan masa pengembalian",
+    "nama operator, giliran kerja, dan jam lembur",
+    "tarif listrik per blok waktu dan konsumsi bulanan",
+    "nilai kalor bahan bakar dan faktor emisi CO₂"
+   ],
+   "a": 0,
+   "explain": "Tabel ringkasan memuat untuk setiap langkah: penghematan listrik (kWh/tahun), penghematan bahan bakar (ton/tahun), perkiraan investasi, penghematan biaya per tahun, dan masa pengembalian dalam tahun, ditutup baris total. Data operator dan lembur tidak termasuk laporan energi. Tarif per blok waktu dan konsumsi bulanan ada di bagian energi, sedangkan nilai kalor dan faktor emisi ada di bagian kendala dan lampiran."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam laporan audit, langkah hemat dikelompokkan menjadi tiga golongan, yaitu …",
+   "opts": [
+    "langkah listrik, langkah termal, dan langkah air",
+    "langkah jangka pendek, menengah, dan panjang",
+    "langkah tanpa investasi, investasi rendah, dan investasi tinggi",
+    "langkah wajib, dianjurkan, dan pilihan"
+   ],
+   "a": 2,
+   "explain": "Panduan mengelompokkan langkah hemat menurut besar investasinya: tanpa investasi (misalnya memperbaiki cara operasi), investasi rendah (misalnya pengatur waktu, lampu hemat energi), dan investasi tinggi (misalnya inverter motor, penggantian chiller). Pembagian listrik-termal-air adalah pembagian sistem. Jangka waktu dipakai pada rencana aksi, bukan golongan langkah. Kategori wajib-dianjurkan-pilihan tidak disebut panduan."
+  },
+  {
+   "type": "theory",
+   "q": "Bagian kesimpulan dan rencana ke depan dalam laporan memuat usulan rencana aksi untuk jangka …",
+   "opts": [
+    "3 bulan dan 6 bulan",
+    "1 bulan dan 1 tahun",
+    "2 tahun dan 10 tahun",
+    "1 tahun dan 5 tahun"
+   ],
+   "a": 3,
+   "explain": "Templat panduan meminta usulan rencana aksi bagi perusahaan dalam dua jangka, yaitu rencana 1 tahun dan rencana 5 tahun. Rencana 1 tahun cocok untuk langkah yang segera dapat dijalankan, sedangkan rencana 5 tahun untuk langkah berinvestasi tinggi. Jangka 3 dan 6 bulan, 1 bulan dan 1 tahun, atau 2 dan 10 tahun tidak disebut dalam templat."
+  },
+  {
+   "type": "theory",
+   "q": "Bagian deskripsi proses operasi dalam laporan audit dapat disajikan dalam bentuk …",
+   "opts": [
+    "diagram alir atau kotak hitam berisi aliran masuk-keluar energi, bahan, dan air",
+    "daftar nama karyawan per bagian produksi",
+    "kumpulan foto peralatan tanpa keterangan",
+    "salinan tagihan listrik bulanan"
+   ],
+   "a": 0,
+   "explain": "Templat menyebut deskripsi proses berupa diagram alir atau deskripsi kotak hitam proses produksi, lengkap dengan aliran masuk dan keluar energi, bahan, dan air, serta pengguna energi tidak efisien dan potensi penghematannya. Daftar karyawan tidak menggambarkan aliran energi. Foto tanpa keterangan tidak bisa dianalisis, dan tagihan listrik termasuk data energi atau lampiran."
+  }
+ ],
+ "4F.22": [
+  {
+   "type": "theory",
+   "q": "Mengapa alat ukur listrik jenis jepit (clamp) sangat disukai dalam audit energi di pabrik yang sedang berproduksi?",
+   "opts": [
+    "Alat dapat dipasang pada kabel bertegangan tanpa memutus rangkaian atau menghentikan mesin",
+    "Alat ini selalu lebih teliti daripada semua meter tetap yang terpasang di panel",
+    "Alat ini tidak memerlukan alat pelindung diri karena tidak menyentuh konduktor",
+    "Alat ini sekaligus menyimpan data tagihan dari perusahaan listrik"
+   ],
+   "a": 0,
+   "explain": "Panduan menekankan bahwa alat ukur portabel dipasang pada jalur ketika mesin bekerja, tanpa harus menghentikan motor. Tang melingkari kabel sehingga rangkaian tidak perlu diputus dan produksi tidak terganggu. Anggapan bahwa tang selalu lebih teliti daripada meter tetap tidak benar; meter tetap kelas tertentu bisa lebih teliti. Bekerja di dekat panel bertegangan tetap memerlukan APD dan prosedur K3 listrik, dan tang tidak terhubung dengan data tagihan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa kelebihan utama power analyzer dibandingkan tang ampere biasa dalam audit sistem listrik?",
+   "opts": [
+    "Hanya mampu mengukur arus dengan rentang yang lebih lebar",
+    "Mengukur dan merekam tegangan, arus, kW, kVAR, kVA, frekuensi, dan kWh pada sistem satu atau tiga fasa",
+    "Mengukur suhu sambungan kabel tanpa kontak",
+    "Menggantikan kebutuhan akan diagram satu garis instalasi"
+   ],
+   "a": 1,
+   "explain": "Power analyzer menurut panduan menganalisis sistem satu dan tiga fasa untuk Volt, Ampere, Watt, VAR, VA, Hz, dan kWh, dengan tang otomatis 20 A, 200 A, dan 1.000 A, serta dapat merekam data selama periode tertentu. Tang ampere biasa hanya membaca arus sesaat sehingga tidak memberi faktor daya maupun energi. Suhu sambungan diperiksa dengan termometer inframerah atau kamera termal. Diagram satu garis tetap diperlukan untuk merencanakan titik ukur."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana prinsip kerja lux meter yang dipakai untuk mengukur tingkat pencahayaan di area kerja?",
+   "opts": [
+    "Mengukur arus lampu lalu mengalikannya dengan efikasi lampu",
+    "Menghitung jumlah lampu per meter persegi ruangan",
+    "Sel fotovoltaik yang peka cahaya mengubah cahaya menjadi sinyal listrik yang ditampilkan dalam lux",
+    "Mengukur suhu permukaan lampu lalu mengonversinya menjadi lumen"
+   ],
+   "a": 2,
+   "explain": "Panduan menjelaskan lux meter terdiri atas sel fotovoltaik yang peka cahaya; cahaya yang jatuh diubah menjadi pulsa listrik lalu ditampilkan sebagai lux, yaitu lumen per meter persegi di bidang ukur. Mengalikan arus dengan efikasi hanya memberi perkiraan lumen keluaran lampu, bukan cahaya yang tiba di bidang kerja. Jumlah lampu per luas dan suhu permukaan lampu tidak mengukur iluminansi."
+  },
+  {
+   "type": "theory",
+   "q": "Untuk apa penganalisis gas buang yang mengukur O₂, CO, NOx, dan SOx dipakai pada audit boiler?",
+   "opts": [
+    "Mengukur tekanan uap di header distribusi",
+    "Menghitung udara berlebih dan rugi akibat pembakaran tidak sempurna",
+    "Menentukan kadar padatan terlarut air umpan boiler",
+    "Mengukur laju aliran bahan bakar cair ke pembakar"
+   ],
+   "a": 1,
+   "explain": "Panduan menyebut penganalisis gas buang penting untuk sistem boiler, yaitu untuk menghitung jumlah udara berlebih dalam gas buang dan kerugian akibat pembakaran yang tidak tuntas. Kadar O₂ menunjukkan kelebihan udara, sedangkan CO menunjukkan bahan bakar yang tidak terbakar sempurna. Tekanan uap diukur dengan manometer, kualitas air umpan dengan alat uji air, dan laju bahan bakar dengan flowmeter, bukan dengan alat ini."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa stroboskop sering dipilih untuk mengukur putaran poros dibandingkan tachometer kontak?",
+   "opts": [
+    "Stroboskop mengukur tanpa kontak sehingga lebih aman pada poros yang sulit dijangkau atau berpelindung",
+    "Stroboskop sekaligus mengukur daya listrik yang diserap motor",
+    "Stroboskop tidak terpengaruh oleh frekuensi suplai listrik",
+    "Stroboskop hanya dapat dipakai ketika motor dalam keadaan berhenti"
+   ],
+   "a": 0,
+   "explain": "Panduan membedakan tachometer kontak yang hanya dipakai di bagian yang mudah dijangkau, dan stroboskop yang bekerja tanpa kontak langsung, lebih canggih, dan lebih aman. Lampu kedip disetel sampai poros tampak diam sehingga putaran terbaca tanpa menyentuh bagian berputar. Stroboskop tidak mengukur daya. Putaran memang diukur karena berubah menurut frekuensi suplai, beban, dan slip, dan pengukuran dilakukan saat motor berputar."
+  },
+  {
+   "type": "theory",
+   "q": "Apa keuntungan flowmeter ultrasonik jenis jepit dalam mengukur laju aliran air di pabrik?",
+   "opts": [
+    "Mengukur aliran dengan memasukkan baling-baling ke dalam pipa",
+    "Hanya dapat mengukur aliran udara, bukan cairan",
+    "Memerlukan pemotongan pipa untuk memasang sensornya",
+    "Pemancar dan penerima ditempel di luar pipa sehingga aliran terbaca tanpa membuka pipa"
+   ],
+   "a": 3,
+   "explain": "Flowmeter ultrasonik memakai efek Doppler atau prinsip gelombang ultrasonik; pemancar dan penerima dipasang berseberangan di luar pipa, dan alat langsung menampilkan laju aliran air atau fluida di dalamnya. Tidak ada pemotongan pipa dan tidak ada bagian yang masuk ke aliran, berbeda dengan meter baling-baling. Alat ini justru dirancang untuk cairan di dalam pipa, sehingga anggapan bahwa ia hanya untuk udara keliru."
+  }
+ ],
+ "4F.23": [
+  {
+   "type": "theory",
+   "q": "Informasi umum organisasi yang dikumpulkan di awal audit menurut panduan ini mencakup antara lain …",
+   "opts": [
+    "Harga saham dan laporan keuangan tiga tahun",
+    "Kapasitas produksi desain dan aktual serta jumlah karyawan menurut kelompok",
+    "Daftar pemasok bahan kemasan dan harga belinya",
+    "Rencana pemasaran dan target penjualan tahun depan"
+   ],
+   "a": 1,
+   "explain": "Panduan mendaftar nama dan alamat, narahubung, kegiatan utama, tahun mulai beroperasi, kapasitas produksi desain dan aktual, jumlah karyawan (manajer, teknis, produksi), serta bagan organisasi dan tata letak. Kapasitas desain dan aktual penting karena memengaruhi konsumsi energi spesifik. Harga saham, daftar pemasok kemasan, dan rencana pemasaran tidak dipakai dalam analisis energi."
+  },
+  {
+   "type": "theory",
+   "q": "Panduan meminta data listrik dan air bulanan selama setahun dan tiga tahun terakhir. Manfaat utama data tersebut adalah …",
+   "opts": [
+    "Menentukan ukuran kabel yang perlu diganti",
+    "Menghitung efisiensi tiap motor secara langsung",
+    "Mengetahui status dan tren konsumsi sehingga konsumsi ke depan dapat diperkirakan, serta jenis dan biaya energinya",
+    "Menggantikan kebutuhan pengukuran di lapangan"
+   ],
+   "a": 2,
+   "explain": "Dengan data bulanan tiga tahun dan data produksi, auditor dapat melihat status konsumsi energi tahun-tahun lalu, memperkirakan konsumsi ke depan, serta mengetahui jenis dan biaya energi, termasuk potensi hemat biaya dan emisi bila beralih ke energi lain. Ukuran kabel dan efisiensi motor memerlukan pengukuran pada peralatan. Data tagihan tidak menggantikan pengukuran lapangan, hanya melengkapinya."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa panduan menganjurkan auditor meminta hasil uji nilai kalor untuk batu bara dan biomassa yang dipakai pabrik?",
+   "opts": [
+    "Karena nilai kalor keduanya sangat bervariasi menurut jenis, kadar air, dan kadar abu",
+    "Karena batu bara dan biomassa tidak boleh dikonversi ke TOE",
+    "Karena nilai kalor keduanya selalu sama dengan minyak bakar",
+    "Karena tagihan batu bara selalu dinyatakan dalam MJ"
+   ],
+   "a": 0,
+   "explain": "Nilai kalor batu bara dan biomassa dapat berbeda jauh menurut jenis bahan bakar, persentase air, dan abu, sehingga konsumsi energi aktual atau konversinya ke TOE bisa meleset bila memakai angka umum. Karena itu auditor meminta hasil uji sampel dari pabrik atau pemasok, atau mengirim sampel ke laboratorium. Keduanya justru perlu dikonversi ke TOE, nilai kalornya tidak sama dengan minyak bakar, dan tagihan umumnya dalam ton."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam penilaian manajemen energi berbasis PDCA, dua kriteria yang termasuk tahap Do adalah …",
+   "opts": [
+    "Kebijakan energi dan organisasi",
+    "Pemeriksaan dan evaluasi serta investasi",
+    "Organisasi dan investasi",
+    "Pelatihan serta pertukaran informasi"
+   ],
+   "a": 3,
+   "explain": "Panduan memetakan enam kriteria ke PDCA: kebijakan energi dan organisasi pada Plan, pelatihan dan pertukaran informasi pada Do, pemeriksaan dan evaluasi pada Check, serta investasi pada Act. Kebijakan dan organisasi adalah perencanaan. Pemeriksaan termasuk Check dan investasi termasuk Act, sehingga pasangan lain tidak tepat."
+  },
+  {
+   "type": "theory",
+   "q": "Skala skor tiap kriteria pada matriks penilaian manajemen energi dalam panduan ini adalah …",
+   "opts": [
+    "1 sampai 10, dengan 10 tingkat terendah",
+    "0 sampai 4, dengan 0 tingkat terendah dan 4 tertinggi",
+    "0 sampai 100 persen",
+    "1 sampai 5, dengan 5 tingkat terendah"
+   ],
+   "a": 1,
+   "explain": "Panduan menetapkan setiap kriteria diberi skor dari 0 sampai 4, dengan 0 menunjukkan tingkat manajemen terendah dan 4 tertinggi. Skala 1–10, 0–100%, dan 1–5 tidak dipakai dalam matriks ini. Membalik arah skala juga keliru, karena skor makin tinggi berarti pengelolaan makin baik."
+  },
+  {
+   "type": "theory",
+   "q": "Tujuan alat penilaian manajemen energi dalam panduan ini adalah …",
+   "opts": [
+    "Menggantikan audit peralatan dengan wawancara",
+    "Menentukan besar denda bagi perusahaan yang boros",
+    "Menghitung efisiensi boiler dan chiller",
+    "Mengenali status manajemen energi perusahaan dan mengusulkan perbaikan efisiensi melalui perbaikan pengelolaan"
+   ],
+   "a": 3,
+   "explain": "Panduan menyebut alat ini membantu auditor mengenali status manajemen energi dan mengusulkan peningkatan efisiensi melalui perbaikan manajemen. Penilaian ini melengkapi, bukan menggantikan, audit peralatan. Auditor tidak menetapkan denda, dan efisiensi boiler atau chiller dihitung dengan pengukuran teknis pada bab sistem."
+  }
+ ],
+ "4F.24": [
+  {
+   "type": "theory",
+   "q": "Jenis trafo yang paling umum dijumpai di sisi pelanggan industri, yang menurunkan tegangan menengah menjadi tegangan rendah, adalah …",
+   "opts": [
+    "Trafo step-down",
+    "Trafo step-up",
+    "Trafo ukur",
+    "Trafo daya di gardu induk pembangkit"
+   ],
+   "a": 0,
+   "explain": "Panduan mengelompokkan trafo menurut tegangan masuk; trafo step-down menurunkan tegangan tinggi menjadi tegangan rendah dan disebut sebagai jenis yang populer. Trafo step-up justru menaikkan tegangan, biasanya di sisi pembangkit. Trafo ukur hanya menurunkan tegangan dan arus untuk alat ukur, bukan memasok beban. Trafo daya di gardu induk menyalurkan daya besar pada jaringan transmisi, bukan di sisi pelanggan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi utama panel utama (MSB) yang dipasang tepat setelah trafo step-down?",
+   "opts": [
+    "Menaikkan tegangan untuk keperluan transmisi",
+    "Membagi daya ke sirkuit cabang dan melindungi sistem dengan pemutus utama, sekaligus menampung kapasitor atau ATS",
+    "Mengukur tingkat pencahayaan di ruang panel",
+    "Mengubah arus bolak-balik menjadi arus searah untuk motor"
+   ],
+   "a": 1,
+   "explain": "Menurut panduan, MSB dipasang tepat setelah trafo step-down dan fungsi utamanya memutus suplai untuk melindungi sistem pengguna listrik. Di dalamnya ada lemari untuk ACB/MCCB utama, MCCB/MCB keluaran, kapasitor kompensasi, atau ATS. Menaikkan tegangan adalah tugas trafo step-up. Panel tidak mengukur pencahayaan, dan motor industri umumnya memakai arus bolak-balik, bukan penyearah di MSB."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa auditor perlu mempelajari diagram satu garis sebelum mengukur sistem listrik?",
+   "opts": [
+    "Karena diagram satu garis dapat menggantikan seluruh pengukuran",
+    "Untuk menghitung tagihan listrik bulan berjalan",
+    "Untuk memahami struktur distribusi dan menyusun rencana ukur yang logis dan efektif",
+    "Untuk menentukan warna isolasi kabel tiap fasa"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut diagram satu garis membantu auditor memahami rancangan dan struktur sistem distribusi, lalu menyusun rencana survei untuk mengukur secara logis dan efektif. Diagram tidak menggantikan pengukuran karena tidak memberi beban aktual dan sering tidak mutakhir. Tagihan dihitung dari meter dan tarif, bukan dari dokumen rancangan, dan warna isolasi kabel tidak berkaitan dengan tujuan audit energi."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan, grafik yang memplot konsumsi daya untuk setiap hari dalam satu bulan disebut …",
+   "opts": [
+    "Kurva beban per jam",
+    "Kurva beban harian (daily load curve)",
+    "Kurva durasi beban tahunan",
+    "Profil tegangan suplai"
+   ],
+   "a": 1,
+   "explain": "Panduan membedakan dua kurva: bila daya diplot untuk tiap jam dalam 24 jam, hasilnya kurva beban per jam; bila diplot untuk tiap hari dalam sebulan, hasilnya kurva beban harian. Kurva durasi beban mengurutkan beban dari terbesar ke terkecil, bukan menurut waktu kalender. Profil tegangan menggambarkan tegangan, bukan kebutuhan daya, sehingga bukan kurva beban."
+  },
+  {
+   "type": "theory",
+   "q": "Suatu beban listrik disebut beban nonlinier jika …",
+   "opts": [
+    "arusnya selalu lebih besar daripada arus nominal",
+    "faktor dayanya tepat 1,0",
+    "besar bebannya berubah-ubah sepanjang hari",
+    "bentuk gelombang arusnya tidak sama dengan bentuk gelombang tegangan suplai"
+   ],
+   "a": 3,
+   "explain": "Panduan mendefinisikan beban nonlinier sebagai beban yang arusnya tidak memiliki bentuk gelombang yang sama dengan tegangan suplai; beban inilah sumber arus harmonisa. Besar arus terhadap nominal tidak menentukan linier atau tidaknya beban. Faktor daya 1,0 dapat dimiliki beban resistif linier. Beban yang berubah sepanjang hari berkaitan dengan kurva beban, bukan dengan bentuk gelombang."
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang termasuk dampak harmonisa pada sistem tenaga listrik menurut panduan?",
+   "opts": [
+    "Panas berlebih pada trafo, kabel, dan genset serta trip palsu pemutus",
+    "Kenaikan faktor daya sistem sehingga tagihan turun",
+    "Penurunan rugi internal peralatan",
+    "Umur kapasitor dan trafo menjadi lebih panjang"
+   ],
+   "a": 0,
+   "explain": "Panduan mendaftar dampak harmonisa: panas berlebih pada peralatan distribusi, kabel, trafo, dan genset; kesalahan meter; rugi internal naik sehingga komponen cepat gagal dan umurnya pendek; trip palsu pemutus; dan faktor daya sistem turun sehingga muncul denda. Jadi harmonisa justru menurunkan faktor daya, menaikkan rugi, dan memperpendek umur peralatan, kebalikan dari ketiga pengecoh."
+  }
+ ],
+ "4F.25": [
+  {
+   "type": "theory",
+   "q": "Satu lux, satuan iluminansi suatu permukaan, setara dengan …",
+   "opts": [
+    "satu lumen per meter persegi",
+    "satu candela per meter",
+    "satu watt per meter persegi",
+    "683 lumen per watt"
+   ],
+   "a": 0,
+   "explain": "Panduan mendefinisikan lux sebagai satuan metrik iluminansi permukaan; 1 lux sama dengan 1 lumen per meter persegi. Candela adalah satuan intensitas cahaya, bukan iluminansi. Watt per meter persegi menyatakan kerapatan daya listrik atau radiasi, bukan cahaya yang dirasakan mata. Angka 683 lumen per watt adalah padanan fotometrik 1 watt pada 555 nm, bukan definisi lux."
+  },
+  {
+   "type": "theory",
+   "q": "Indeks renderasi warna (CRI) sebuah lampu menyatakan …",
+   "opts": [
+    "warna cahaya lampu itu sendiri dalam kelvin",
+    "kemampuan lampu menampilkan warna permukaan secara tepat dibanding lampu uji, dengan nilai sempurna 100",
+    "jumlah lumen yang dihasilkan tiap watt",
+    "umur lampu dalam jam nyala"
+   ],
+   "a": 1,
+   "explain": "Menurut panduan, CRI mengukur seberapa tepat sekumpulan warna uji ditampilkan oleh lampu dibanding lampu uji, dan kecocokan sempurna diberi nilai 100. Warna cahaya dalam kelvin adalah suhu warna, besaran yang berbeda. Lumen per watt adalah efikasi. Umur lampu dinyatakan dalam jam dan tidak berkaitan dengan ketepatan warna."
+  },
+  {
+   "type": "theory",
+   "q": "Suhu warna (dalam kelvin) sebuah lampu menggambarkan …",
+   "opts": [
+    "suhu permukaan kaca lampu saat menyala",
+    "ketepatan lampu menampilkan warna benda",
+    "penampakan warna lampu itu sendiri dan cahaya yang dihasilkannya",
+    "panas yang dilepaskan lampu ke ruangan"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut suhu warna sebagai penampakan warna lampu dan cahaya yang dihasilkannya, misalnya kekuningan atau kebiruan. Suhu warna bukan suhu fisik kaca lampu dan bukan panas yang dilepas ke ruangan. Ketepatan menampilkan warna benda adalah indeks renderasi warna; dua lampu bersuhu warna sama dapat memiliki CRI yang berbeda."
+  },
+  {
+   "type": "theory",
+   "q": "Jenis lampu konvensional dengan efikasi rata-rata tertinggi, sekitar 150 lm/W, tetapi renderasi warnanya buruk sehingga cocok untuk jalan raya dan terowongan adalah …",
+   "opts": [
+    "Halogen",
+    "Natrium tekanan rendah (LPSV)",
+    "Fluoresen kompak (CFL)",
+    "Merkuri tekanan tinggi (HPMV)"
+   ],
+   "a": 1,
+   "explain": "Panduan mencantumkan natrium tekanan rendah dengan efikasi 101–175 lm/W (rata-rata 150), renderasi warna buruk, untuk jalan raya, terowongan, kanal, dan penerangan jalan. Halogen justru berefikasi rendah (rata-rata 20 lm/W) dengan renderasi istimewa. CFL rata-rata 60 lm/W dengan renderasi sangat baik. Merkuri tekanan tinggi rata-rata 50 lm/W dengan renderasi cukup."
+  },
+  {
+   "type": "theory",
+   "q": "Rugi pemakaian berlebih (overuse losses) pada sistem pencahayaan berarti …",
+   "opts": [
+    "cahaya yang terperangkap di dalam luminer",
+    "cahaya tambahan untuk mengatasi distribusi yang buruk",
+    "energi listrik yang berubah menjadi panas di lampu",
+    "lampu tetap menyala ketika tidak dibutuhkan"
+   ],
+   "a": 3,
+   "explain": "Panduan mendefinisikan rugi pemakaian berlebih sebagai lampu yang dibiarkan menyala ketika tidak diperlukan; penangkalnya adalah timer, saklar senja, dan sensor hunian. Cahaya terperangkap di luminer adalah rugi luminer. Cahaya tambahan untuk mengatasi distribusi yang buruk adalah rugi iluminansi berlebih. Energi yang menjadi panas termasuk rugi konversi listrik menjadi cahaya."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa panduan menyatakan bahwa seluruh ruang yang diterangi termasuk bagian dari sistem pencahayaan?",
+   "opts": [
+    "Karena warna dinding, daya pantul, desain jendela, dan sekat ruang dapat memengaruhi cahaya yang tiba di titik kerja sebesar pengaruh lampu",
+    "Karena tarif listrik penerangan dihitung berdasarkan luas ruang",
+    "Karena lux meter hanya dapat dipakai di ruang tertutup",
+    "Karena luminer selalu dipasang menempel pada dinding"
+   ],
+   "a": 0,
+   "explain": "Panduan menegaskan bahwa lampu hanya sebagian sistem; warna dinding, daya pantul, desain jendela, dan sekat ruang dapat berpengaruh sama besar terhadap cahaya yang tiba di titik kerja. Itulah sebabnya ada rugi ruang dan perawatan berupa pengecatan ulang. Tarif listrik tidak dihitung per luas ruang. Lux meter dapat dipakai di luar ruangan, dan luminer tidak selalu menempel di dinding."
+  }
+ ],
+ "4F.26": [
+  {
+   "type": "theory",
+   "q": "Motor induksi rotor sangkar menjadi jenis motor yang paling banyak dipakai di industri. Alasan utama yang disebut panduan audit energi adalah …",
+   "opts": [
+    "Kecepatannya dapat diatur lebar tanpa peralatan tambahan",
+    "Desain sederhana, murah, mudah dioperasikan, perawatan rendah, dan andal",
+    "Efisiensinya selalu di atas 98% pada semua tingkat beban",
+    "Torsi awalnya dapat diatur dengan tahanan luar pada rotor"
+   ],
+   "a": 1,
+   "explain": "Keunggulan rotor sangkar adalah kesederhanaan konstruksi: harganya murah, mudah dioperasikan, perawatannya ringan, dan keandalannya tinggi. Pengaturan torsi awal dengan tahanan luar justru ciri motor rotor belitan. Kecepatan motor induksi pada dasarnya mengikuti frekuensi jaringan, jadi butuh VSD untuk diatur lebar. Efisiensi di atas 98% untuk semua beban tidak realistis; efisiensi motor turun tajam pada beban rendah."
+  },
+  {
+   "type": "theory",
+   "q": "Pompa dan fan sentrifugal digolongkan sebagai beban torsi berubah. Hubungan torsi dengan kecepatan putar pada beban jenis ini adalah …",
+   "opts": [
+    "Torsi tetap pada semua kecepatan",
+    "Torsi berbanding terbalik dengan kecepatan",
+    "Torsi sebanding kuadrat kecepatan",
+    "Torsi sebanding pangkat tiga kecepatan"
+   ],
+   "a": 2,
+   "explain": "Pada pompa dan fan sentrifugal torsi naik sebanding kuadrat kecepatan, sehingga daya (torsi × kecepatan) naik sebanding pangkat tiga kecepatan. Pangkat tiga adalah hubungan daya, bukan torsi, sehingga pengecoh itu mencampuradukkan keduanya. Torsi tetap adalah ciri beban torsi konstan seperti konveyor dan oven putar. Torsi yang berbanding terbalik dengan kecepatan adalah ciri beban daya tetap seperti mesin perkakas."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut pembagian biaya siklus hidup motor yang dikutip panduan, porsi terbesar biaya seumur hidup sebuah motor adalah …",
+   "opts": [
+    "Biaya energi listrik, sekitar 83%",
+    "Biaya investasi atau harga beli, sekitar 83%",
+    "Biaya perawatan dan perbaikan, sekitar 50%",
+    "Biaya energi dan investasi masing-masing sekitar 50%"
+   ],
+   "a": 0,
+   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup motor. Menukar porsi energi dengan investasi adalah kekeliruan yang sering terjadi karena harga beli paling terasa saat pengadaan. Perawatan hanya sekitar 3%, bukan setengah, dan pembagian rata 50:50 tidak sesuai data. Implikasinya, efisiensi jauh lebih menentukan daripada harga beli."
+  },
+  {
+   "type": "theory",
+   "q": "Kurva efisiensi motor terhadap persentase beban penuh menunjukkan perilaku tertentu. Pernyataan yang sesuai dengan panduan adalah …",
+   "opts": [
+    "Efisiensi naik terus ketika beban motor diturunkan",
+    "Efisiensi paling tinggi tepat pada beban 25% nominal",
+    "Efisiensi sama besar pada semua tingkat beban",
+    "Efisiensi turun tajam ketika motor dibebani sekitar 30–40% nominal"
+   ],
+   "a": 3,
+   "explain": "Efisiensi motor relatif datar di daerah beban tinggi tetapi menurun tajam ketika beban tinggal sekitar 30–40% dari daya nominal, karena rugi inti dan gesekan hampir tetap sementara daya keluaran kecil. Karena itu efisiensi tidak naik ketika beban diturunkan, tidak sama di semua beban, dan tidak mencapai puncak pada beban 25%. Inilah dasar mengapa motor kebesaran merugikan."
+  },
+  {
+   "type": "theory",
+   "q": "Dua motor induksi memiliki daya nominal sama tetapi kecepatan nominalnya berbeda. Menurut panduan, motor yang cenderung lebih efisien adalah …",
+   "opts": [
+    "Motor berkecepatan lebih rendah karena kutubnya lebih banyak",
+    "Motor berkecepatan lebih tinggi",
+    "Keduanya selalu sama karena dayanya sama",
+    "Motor yang kecepatannya paling dekat dengan 750 rpm"
+   ],
+   "a": 1,
+   "explain": "Panduan menyatakan bahwa pada daya nominal yang sama, motor berkecepatan lebih tinggi (jumlah kutub lebih sedikit) memiliki efisiensi lebih tinggi. Kutub lebih banyak tidak membuat motor lebih efisien; motor kecepatan rendah justru cenderung sedikit lebih rendah efisiensinya dan faktor dayanya. Daya sama tidak menjamin efisiensi sama, dan angka 750 rpm tidak punya keistimewaan dalam hal efisiensi."
+  },
+  {
+   "type": "theory",
+   "q": "Panduan menyarankan kapan sebaiknya motor standar yang terpasang diganti dengan motor efisiensi tinggi. Saran tersebut adalah …",
+   "opts": [
+    "Segera, untuk semua motor tanpa memandang umur dan jam operasi",
+    "Hanya bila motor lama berumur kurang dari tiga tahun",
+    "Ketika motor lama rusak atau habis umur, serta untuk pemasangan baru",
+    "Hanya bila tarif listrik naik lebih dari 50%"
+   ],
+   "a": 2,
+   "explain": "Motor efisiensi tinggi lebih mahal, sehingga payback-nya cepat bila yang diperhitungkan hanya selisih harga, yaitu saat pemasangan baru atau mengganti motor yang rusak atau habis umur. Mengganti motor sehat yang belum habis umurnya belum tentu layak secara finansial karena seluruh harga motor baru harus ditutup penghematan. Mengganti semua motor tanpa analisis mengabaikan jam operasi, sedangkan syarat umur tiga tahun atau kenaikan tarif 50% tidak disebut panduan."
+  }
+ ],
+ "4F.27": [
+  {
+   "type": "theory",
+   "q": "Panduan audit energi membedakan fan, blower, dan kompresor menurut tekanan kerjanya. Mesin yang tergolong fan bekerja pada tekanan …",
+   "opts": [
+    "Antara 1,4 dan 14 mH₂O",
+    "Di atas 14 mH₂O",
+    "Di bawah 1,4 mH₂O",
+    "Di atas 2,04 mH₂O"
+   ],
+   "a": 2,
+   "explain": "Panduan membagi fan untuk tekanan di bawah 1,4 mH₂O, blower 1,4–14 mH₂O, dan kompresor di atas 14 mH₂O. Rentang 1,4–14 mH₂O adalah blower, dan di atas 14 mH₂O adalah kompresor. Angka 2,04 mH₂O adalah batas tipikal beda tekanan fan sentrifugal, bukan batas bawah golongan tertentu, sehingga tidak tepat dipakai sebagai definisi fan."
+  },
+  {
+   "type": "theory",
+   "q": "Perbedaan karakter fan aksial dan fan sentrifugal menurut panduan adalah …",
+   "opts": [
+    "Aksial: aliran besar dan tekanan rendah; sentrifugal: aliran lebih kecil dan tekanan lebih tinggi",
+    "Aksial: aliran kecil dan tekanan tinggi; sentrifugal: aliran besar dan tekanan rendah",
+    "Keduanya sama, hanya berbeda bentuk rumah fan",
+    "Aksial hanya untuk gas panas, sentrifugal hanya untuk udara bersih"
+   ],
+   "a": 0,
+   "explain": "Fan aksial mengalirkan udara sejajar poros dengan volume besar pada tekanan rendah, sedangkan fan sentrifugal menghasilkan tekanan lebih tinggi dengan aliran lebih kecil (umumnya Δp di bawah 2,04 mH₂O). Membalik karakter keduanya adalah kesalahan umum. Perbedaannya bukan sekadar bentuk rumah karena prinsip alirannya berbeda, dan pembatasan berdasarkan jenis gas tidak disebut panduan."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut data efisiensi jenis fan dalam panduan, jenis fan dengan rentang efisiensi paling rendah adalah …",
+   "opts": [
+    "Fan aksial",
+    "Fan sentrifugal sudu berongga",
+    "Fan sentrifugal sudu cembung",
+    "Fan sentrifugal sudu lurus"
+   ],
+   "a": 3,
+   "explain": "Panduan mencantumkan rentang efisiensi: sentrifugal sudu berongga 75–86%, sentrifugal sudu cembung 50–73%, sentrifugal sudu lurus 50–60%, dan aksial 60–86%. Sudu lurus memiliki batas atas terendah (60%), sehingga rentangnya paling rendah. Sudu cembung masih bisa mencapai 73%, sedangkan aksial dan sudu berongga dapat mencapai 86%."
+  },
+  {
+   "type": "theory",
+   "q": "Efisiensi total sistem fan menurut panduan dihitung sebagai …",
+   "opts": [
+    "Rata-rata efisiensi fan, transmisi, dan motor",
+    "Hasil kali efisiensi fan, efisiensi transmisi, dan efisiensi motor",
+    "Efisiensi terendah di antara fan, transmisi, dan motor",
+    "Jumlah efisiensi fan dan motor dikurangi rugi transmisi"
+   ],
+   "a": 1,
+   "explain": "Efisiensi berantai dikalikan: η = η fan × η transmisi × η motor, karena keluaran satu tahap menjadi masukan tahap berikutnya. Rata-rata efisiensi menghasilkan angka yang terlalu tinggi. Mengambil efisiensi terendah mengabaikan rugi tahap lainnya. Menjumlahkan efisiensi tidak bermakna fisik dan bisa menghasilkan angka di atas 100%."
+  },
+  {
+   "type": "theory",
+   "q": "Diagram Sankey sistem fan di panduan menunjukkan berapa bagian energi listrik yang akhirnya menjadi daya berguna?",
+   "opts": [
+    "Sekitar 70%",
+    "Sekitar 30%",
+    "Sekitar 87%",
+    "Sekitar 95%"
+   ],
+   "a": 0,
+   "explain": "Menurut diagram Sankey, total rugi sekitar 30% (transmisi dan distribusi 8%, motor 4,5%, penggerak 3,5%, fan 2,5%, katup 7%, saluran 2,5%, kebocoran 2%), sehingga daya berguna sekitar 70%. Angka 30% adalah total rugi, bukan daya berguna. Angka 87% adalah porsi biaya energi dalam biaya siklus hidup fan. Angka 95% adalah efisiensi minimal transmisi sabuk bergerigi."
+  },
+  {
+   "type": "theory",
+   "q": "Salah satu cara kontrol aliran fan adalah mengembalikan sebagian udara keluaran ke sisi isap. Penilaian yang benar tentang cara ini adalah …",
+   "opts": [
+    "Paling hemat karena kecepatan fan tetap stabil",
+    "Setara inverter karena aliran ke proses turun",
+    "Paling boros karena daya fan praktis tetap penuh",
+    "Hemat sebanding pangkat tiga pengurangan aliran"
+   ],
+   "a": 2,
+   "explain": "Pada resirkulasi fan tetap memindahkan seluruh udara pada kecepatan penuh, hanya sebagian yang diputar balik, sehingga daya praktis tetap 100%. Kecepatan stabil bukan ukuran hemat. Aliran ke proses memang turun, tetapi energi untuk udara yang diputar balik tetap terbuang, sehingga tidak setara inverter. Penghematan pangkat tiga hanya terjadi bila kecepatan fan diturunkan."
+  }
+ ],
+ "4F.28": [
+  {
+   "type": "theory",
+   "q": "Panduan membagi pompa menjadi pompa volumetrik dan pompa sudu. Karakter pompa volumetrik seperti pompa piston atau roda gigi adalah …",
+   "opts": [
+    "Aliran besar dengan tekanan rendah",
+    "Aliran besar dengan tekanan tinggi",
+    "Aliran dan tekanan selalu sama dengan pompa sentrifugal",
+    "Aliran kecil dengan tekanan tinggi"
+   ],
+   "a": 3,
+   "explain": "Pompa volumetrik (piston, roda gigi, ulir, rotari) memindahkan volume tetap per putaran sehingga cocok untuk aliran kecil bertekanan tinggi. Aliran besar dengan tekanan rendah adalah ciri pompa sudu seperti sentrifugal dan aksial. Aliran besar dan tekanan tinggi sekaligus tidak disebut sebagai ciri kelompok mana pun. Karakter kedua kelompok jelas berbeda, sehingga tidak bisa disamakan."
+  },
+  {
+   "type": "theory",
+   "q": "Titik operasi sebuah pompa sentrifugal di dalam sistem perpipaan ditentukan oleh …",
+   "opts": [
+    "Titik efisiensi maksimum pada kurva pompa",
+    "Perpotongan kurva pompa dengan kurva sistem",
+    "Daya nominal motor pada pelat nama",
+    "Diameter pipa isap saja"
+   ],
+   "a": 1,
+   "explain": "Pompa selalu bekerja di perpotongan kurva pompa (head yang dapat diberikan) dengan kurva sistem (head yang dibutuhkan). Titik efisiensi maksimum adalah titik yang diinginkan, tetapi pompa belum tentu bekerja di sana. Daya pelat nama hanya kapasitas motor. Diameter pipa isap memengaruhi kurva sistem, tetapi bukan satu-satunya penentu titik operasi."
+  },
+  {
+   "type": "theory",
+   "q": "Untuk dua pompa yang bekerja paralel ke satu sistem, hubungan head dan aliran yang dinyatakan panduan adalah …",
+   "opts": [
+    "Head sistem sama dengan head tiap pompa, dan aliran total adalah jumlah aliran kedua pompa",
+    "Head sistem adalah jumlah head kedua pompa, dan aliran sama dengan aliran tiap pompa",
+    "Head dan aliran sistem sama-sama dijumlahkan",
+    "Head sistem setengah head tiap pompa, dan aliran tetap"
+   ],
+   "a": 0,
+   "explain": "Pada susunan paralel, H = H₁ = H₂ dan Q total = Q₁ + Q₂ pada head tersebut. Menjumlahkan head dengan aliran tetap adalah ciri susunan seri. Menjumlahkan keduanya sekaligus tidak sesuai hukum kekekalan energi. Head setengah tidak punya dasar. Perlu diingat, aliran total paralel lebih kecil dari jumlah aliran tiap pompa bila dijalankan sendiri, karena kurva sistem naik."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan, porsi biaya energi dalam biaya siklus hidup sebuah pompa kira-kira …",
+   "opts": [
+    "14%",
+    "3%",
+    "83%",
+    "50%"
+   ],
+   "a": 2,
+   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup pompa. Angka 14% adalah porsi investasi dan 3% porsi perawatan. Angka 50% tidak sesuai data. Konsekuensinya, efisiensi dan cara operasi pompa jauh lebih berpengaruh terhadap biaya daripada harga beli."
+  },
+  {
+   "type": "theory",
+   "q": "Aliran pompa sentrifugal dikurangi dengan menutup sebagian katup di sisi buang. Akibat yang dijelaskan panduan adalah …",
+   "opts": [
+    "Daya turun sebanding pangkat tiga pengurangan aliran",
+    "Kurva sistem berubah, head naik, efisiensi turun, dan daya hampir tidak berkurang",
+    "Kurva pompa bergeser ke bawah seperti pada VSD",
+    "Efisiensi pompa naik karena tekanan lebih tinggi"
+   ],
+   "a": 1,
+   "explain": "Katup cekik menambah hambatan sehingga kurva sistem menjadi lebih curam, titik operasi bergeser ke head lebih tinggi pada aliran lebih kecil, efisiensi pompa turun, dan daya hampir tidak berkurang karena selisih head dibuang di katup. Penurunan pangkat tiga hanya terjadi bila kecepatan diturunkan. Kurva pompa tidak berubah oleh katup. Tekanan lebih tinggi tidak menaikkan efisiensi."
+  },
+  {
+   "type": "theory",
+   "q": "Sebagian aliran buang pompa dikembalikan ke tangki sumber melalui jalur by-pass untuk mengatur aliran ke proses. Penilaian panduan terhadap cara ini adalah …",
+   "opts": [
+    "Cara paling hemat karena pompa tetap di BEP",
+    "Setara VSD karena aliran ke proses berkurang",
+    "Hemat bila jalur by-pass berdiameter besar",
+    "Bukan strategi hemat energi karena cairan dipompa tanpa dibutuhkan"
+   ],
+   "a": 3,
+   "explain": "Panduan menyatakan resirkulasi atau by-pass bukan strategi hemat energi: pompa tetap memompa aliran penuh dan sebagiannya hanya diputar kembali ke sumber. Tetap di BEP tidak berarti hemat bila sebagian kerjanya terbuang. Aliran ke proses memang berkurang, tetapi daya tidak turun seperti pada VSD. Diameter jalur by-pass tidak mengubah fakta bahwa energi terbuang."
+  }
+ ],
+ "4F.29": [
+  {
+   "type": "theory",
+   "q": "Menurut neraca energi Sankey sistem udara tekan yang dikutip panduan GIZ, kira-kira berapa bagian listrik yang masuk ke sistem udara tekan akhirnya menjadi daya berguna di titik pakai?",
+   "opts": [
+    "Sekitar 10%",
+    "Sekitar 32%",
+    "Sekitar 50%",
+    "Sekitar 75%"
+   ],
+   "a": 0,
+   "explain": "Panduan menyebut 70–90% energi yang dikonsumsi sistem udara tekan hilang, dan diagram Sankey-nya menunjukkan hanya sekitar 10% yang menjadi daya berguna. Angka 32% adalah porsi rugi pada proses kompresi itu sendiri, pos rugi terbesar, bukan energi berguna. Angka 75% adalah porsi biaya energi dalam biaya umur kompresor, besaran yang berbeda. Angka 50% tidak berasal dari data panduan dan terlalu optimistis untuk sistem udara tekan pada umumnya."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam struktur biaya sepanjang umur pakai kompresor udara yang dikutip panduan, pos biaya terbesar adalah …",
+   "opts": [
+    "Investasi pembelian kompresor, sekitar 15%",
+    "Perawatan dan suku cadang, sekitar 10%",
+    "Biaya energi listrik, sekitar 75%",
+    "Pemasangan jaringan pipa, sekitar 40%"
+   ],
+   "a": 2,
+   "explain": "Menurut data UNIDO yang dikutip panduan, energi menyumbang sekitar 75% biaya umur kompresor, investasi 15%, dan perawatan 10%. Investasi dan perawatan memang ada tetapi jauh lebih kecil. Biaya pipa 40% tidak tercantum dalam pembagian tersebut. Pelajarannya: memilih kompresor yang lebih efisien walaupun sedikit lebih mahal biasanya menguntungkan, karena listrik mendominasi biaya."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana rasio kompresi sebuah kompresor udara didefinisikan dengan benar?",
+   "opts": [
+    "Selisih tekanan buang dan tekanan hisap, dalam bar",
+    "Tekanan buang absolut dibagi tekanan hisap absolut",
+    "Tekanan hisap absolut dibagi tekanan buang absolut",
+    "Tekanan buang gauge dibagi tekanan atmosfer standar"
+   ],
+   "a": 1,
+   "explain": "Rasio kompresi ε = P₂/P₁ dengan P₂ tekanan buang dan P₁ tekanan hisap, keduanya absolut. Selisih tekanan adalah kenaikan tekanan, bukan rasio. Membalik pembagi menghasilkan angka di bawah 1 yang tidak bermakna sebagai rasio kompresi. Membagi tekanan gauge dengan tekanan atmosfer memberi angka lebih kecil satu satuan daripada rasio yang benar, misalnya 6,9 alih-alih 7,9 untuk kompresor 7 bar(g)."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa panduan menyarankan agar angka efisiensi kompresor dari pabrikan dibaca dengan hati-hati saat memilih kompresor?",
+   "opts": [
+    "Karena efisiensi pabrikan selalu diukur pada tekanan 3 bar",
+    "Karena efisiensi pabrikan sudah memasukkan rugi kebocoran jaringan",
+    "Karena efisiensi volumetrik selalu lebih tinggi dari 100%",
+    "Karena yang dilaporkan biasanya efisiensi isotermal, yang lebih rendah dari adiabatik"
+   ],
+   "a": 3,
+   "explain": "Panduan menjelaskan bahwa perhitungan daya isotermal tidak memasukkan daya untuk mengatasi gesekan dan umumnya menghasilkan efisiensi lebih rendah daripada efisiensi adiabatik, dan nilai yang dilaporkan biasanya efisiensi isotermal. Karena itu penawaran harus dibandingkan pada basis yang sama, dan pembanding paling praktis adalah daya spesifik kW per m³/menit. Klaim tentang tekanan uji 3 bar dan rugi kebocoran jaringan tidak ada dasarnya, sedangkan efisiensi volumetrik justru di bawah 100%."
+  },
+  {
+   "type": "theory",
+   "q": "Titik manakah yang menurut panduan paling sering menjadi lokasi kebocoran udara tekan?",
+   "opts": [
+    "Kopling, selang, fitting, regulator, dan drain kondensat yang terbuka",
+    "Dinding tengah tangki penampung dan pelat nama kompresor",
+    "Rotor sekrup dan bantalan motor penggerak",
+    "Sirip pendingin aftercooler dan kipas ruang kompresor"
+   ],
+   "a": 0,
+   "explain": "Panduan mendaftar lokasi bocor yang umum: kopling, selang, tabung, dan fitting; regulator tekanan; trap kondensat dan katup penutup yang terbuka; serta sambungan pipa, sambungan lepas-pasang, dan seal ulir. Dinding tangki jarang bocor karena dirancang sebagai bejana tekan. Rotor dan bantalan berada di dalam kompresor dan bukan jalur kebocoran ke luar sistem. Sirip aftercooler dan kipas tidak berhubungan dengan bocor udara tekan."
+  },
+  {
+   "type": "theory",
+   "q": "Selain menurunkan daya kompresor, menurunkan tekanan setel ke tingkat yang benar-benar dibutuhkan juga bermanfaat karena …",
+   "opts": [
+    "suhu udara hisap otomatis menjadi lebih rendah",
+    "kondensat tidak lagi terbentuk di aftercooler",
+    "laju kebocoran sistem ikut berkurang",
+    "kompresor tidak lagi memerlukan filter hisap"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut bahwa mengoperasikan kompresor pada 100 psig alih-alih 120 psig menghemat sekitar 10% energi sekaligus mengurangi laju kebocoran, karena aliran lewat lubang bocor bergantung pada tekanan sistem. Suhu udara hisap ditentukan lokasi pipa hisap, bukan tekanan buang. Kondensat tetap terbentuk saat udara didinginkan. Filter hisap tetap diperlukan untuk melindungi kompresor dari debu pada tekanan berapa pun."
+  }
+ ],
+ "4F.30": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, sistem tata udara unitary paling sesuai dipakai untuk …",
+   "opts": [
+    "seluruh gedung hotel berlantai banyak",
+    "ruang terbatas seperti kamar pribadi dan ruang kecil",
+    "pabrik dengan beban ratusan ton refrigerasi",
+    "gedung kantor yang memakai chiller berpendingin air"
+   ],
+   "a": 1,
+   "explain": "Panduan menyebut sistem unitary hanya mengondisikan ruang terbatas seperti kamar pribadi dan ruang kecil, dengan empat jenis umum: jendela, split, multi-split, dan kabinet. Hotel, gedung kantor besar, dan beban ratusan ton refrigerasi adalah wilayah sistem sentral, karena memasang unit di setiap ruang menjadi sangat mahal dan chiller dapat melayani seluruh gedung."
+  },
+  {
+   "type": "theory",
+   "q": "Pada siklus kompresi uap, proses saat gas superpanas bertekanan tinggi melepas panas, mencair, lalu didinginkan lanjut terjadi di …",
+   "opts": [
+    "evaporator",
+    "kompresor",
+    "kondensor",
+    "katup ekspansi"
+   ],
+   "a": 2,
+   "explain": "Proses 2–3 adalah kondensasi di kondensor: gas superpanas bertekanan tinggi mencair dan cairannya didinginkan lanjut (subcooled). Evaporator adalah tempat cairan bertekanan rendah menyerap panas dan menguap (4–1). Kompresor menaikkan tekanan dan suhu uap (1–2). Katup ekspansi menurunkan tekanan dan mengatur aliran ke evaporator (3–4)."
+  },
+  {
+   "type": "theory",
+   "q": "Fungsi perangkat ekspansi dalam siklus refrigerasi menurut panduan adalah …",
+   "opts": [
+    "menurunkan tekanan cairan sekaligus mengatur aliran ke evaporator",
+    "menaikkan suhu uap sebelum masuk kondensor",
+    "memisahkan oli dari refrigeran di sisi buang",
+    "membuang panas ke udara luar"
+   ],
+   "a": 0,
+   "explain": "Panduan menjelaskan bahwa cairan bertekanan tinggi yang sudah didinginkan lanjut melewati perangkat ekspansi, yang menurunkan tekanannya sekaligus mengendalikan aliran ke evaporator. Menaikkan suhu uap adalah akibat kompresi. Pemisahan oli dilakukan oil separator, bukan perangkat ekspansi. Pembuangan panas ke luar terjadi di kondensor."
+  },
+  {
+   "type": "theory",
+   "q": "Berdasarkan rumus COP Carnot = Te/(Tc − Te), kondisi mana yang menaikkan efisiensi ideal sistem pendingin?",
+   "opts": [
+    "Suhu evaporasi turun dan suhu kondensasi naik",
+    "Suhu evaporasi dan suhu kondensasi sama-sama naik sebesar sama",
+    "Suhu kondensasi naik tanpa perubahan suhu evaporasi",
+    "Suhu evaporasi naik dan suhu kondensasi turun"
+   ],
+   "a": 3,
+   "explain": "COP Carnot membesar bila pembilang Te naik dan penyebut Tc − Te mengecil. Menaikkan suhu evaporasi dan menurunkan suhu kondensasi melakukan keduanya. Kondisi sebaliknya memperlebar selisih suhu sehingga COP turun. Kenaikan keduanya sebesar sama membuat selisih tetap, hanya Te naik sedikit, sehingga pengaruhnya kecil. Kondensasi yang naik selalu menurunkan COP."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa operasi beban sebagian pada mesin refrigerasi sering kurang efisien walaupun suhu evaporasi naik dan suhu kondensasi turun?",
+   "opts": [
+    "Karena refrigeran berubah jenis pada beban rendah",
+    "Karena operasi menyimpang dari titik desain dan rugi mekanis menjadi porsi lebih besar dari total daya",
+    "Karena COP Carnot selalu turun saat beban berkurang",
+    "Karena evaporator berhenti menyerap panas di bawah 50% beban"
+   ],
+   "a": 1,
+   "explain": "Panduan menjelaskan bahwa pada beban sebagian, kenaikan suhu evaporasi dan penurunan suhu kondensasi memang menaikkan COP secara teori, tetapi penyimpangan dari titik desain dan rugi mekanis yang menjadi bagian lebih besar dari total daya meniadakan efek itu. Refrigeran tidak berubah jenis. COP Carnot justru naik karena selisih suhu mengecil. Evaporator tetap menyerap panas pada beban rendah."
+  },
+  {
+   "type": "theory",
+   "q": "Satu ton refrigerasi (TR) setara dengan kapasitas pendinginan sebesar …",
+   "opts": [
+    "1.000 kcal/jam atau 1,163 kW",
+    "1 kW listrik kompresor",
+    "3,517 kW atau 12.000 Btu/jam",
+    "3.412 Btu/jam atau 1 kW"
+   ],
+   "a": 2,
+   "explain": "Satu ton refrigerasi didefinisikan sebagai 12.000 Btu/jam, setara 3,517 kW kapasitas pendinginan. Angka 1.000 kcal/jam = 1,163 kW adalah konversi kalori, bukan definisi TR. TR adalah satuan kapasitas pendinginan, bukan daya listrik kompresor. Angka 3.412 Btu/jam adalah padanan 1 kW, faktor yang dipakai untuk mengubah COP menjadi EER."
+  }
+ ],
+ "4F.31": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, berapa kira-kira porsi daya kompresor terhadap total konsumsi daya sistem refrigerasi?",
+   "opts": [
+    "Sekitar 70%",
+    "Sekitar 21%",
+    "Sekitar 8%",
+    "Sekitar 100%"
+   ],
+   "a": 0,
+   "explain": "Panduan menyebut konsumsi daya kompresor hampir 70% dari total daya sistem refrigerasi, sehingga rancangan dan operasi kompresor yang tepat adalah kunci efisiensi. Angka 21% adalah porsi kipas udara pasok dalam contoh aliran energi, dan 8,3% adalah porsi masing-masing pompa atau kipas menara pendingin. Angka 100% mengabaikan pompa, kipas, dan peralatan bantu lain yang juga menyerap daya."
+  },
+  {
+   "type": "theory",
+   "q": "Apa ciri utama Individual Quick Freezer (IQF) menurut panduan?",
+   "opts": [
+    "Membekukan produk dalam blok besar di antara pelat logam",
+    "Menyimpan produk beku dalam jangka panjang",
+    "Membuat es serpih untuk proses pengawetan",
+    "Membekukan produk per butir, dengan kecepatan konveyor yang bisa disesuaikan dengan permintaan"
+   ],
+   "a": 3,
+   "explain": "IQF membekukan produk satu per satu, bukan berkelompok, di atas konveyor yang kecepatannya dapat diatur sesuai kebutuhan; bentuknya bisa spiral, lurus, atau impingement. Pembekuan dalam blok di antara pelat adalah contact freezer. Penyimpanan produk beku dilakukan di cold storage. Es serpih dibuat oleh flake ice machine."
+  },
+  {
+   "type": "theory",
+   "q": "Pada sistem air dingin sentral, konsumsi energi total yang dipakai untuk menghitung kW/TR sistem adalah jumlah daya …",
+   "opts": [
+    "kompresor saja",
+    "kompresor, pompa air dingin, pompa air kondensor, kipas menara pendingin, dan kipas evaporator",
+    "kompresor dan lampu ruang mesin",
+    "pompa dan kipas saja, karena kompresor dihitung terpisah"
+   ],
+   "a": 1,
+   "explain": "Panduan menyatakan bahwa selain kompresor, daya juga dipakai pompa air dingin, pompa air kondensor, kipas menara pendingin, dan kipas evaporator, sehingga konsumsi energi total adalah jumlah semuanya. Kompresor saja memberi kW/TR yang terlalu baik. Lampu ruang mesin bukan bagian dari proses pendinginan. Mengecualikan kompresor menghilangkan konsumen terbesar."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa COP sistem refrigerasi sangat bergantung pada suhu evaporasi?",
+   "opts": [
+    "Karena suhu evaporasi lebih tinggi menurunkan kerja kompresi dan menaikkan efek pendinginan per kg refrigeran",
+    "Karena suhu evaporasi lebih tinggi menambah jumlah refrigeran dalam sistem",
+    "Karena suhu evaporasi tidak memengaruhi tekanan hisap kompresor",
+    "Karena suhu evaporasi lebih rendah selalu menaikkan kapasitas kompresor"
+   ],
+   "a": 0,
+   "explain": "Menurut analisis tekanan-entalpi dalam panduan, kenaikan suhu evaporasi membuat kerja kompresi (h6 − h5) lebih kecil daripada (h2 − h1), sedangkan efek pendinginan (h5 − h7) lebih besar daripada (h1 − h4), sehingga COP naik. Jumlah refrigeran tidak berubah. Suhu evaporasi justru menentukan tekanan hisap. Suhu evaporasi lebih rendah menurunkan kapasitas, seperti terlihat pada penurunan dari 67,58 TR di 5 °C ke 23,12 TR di −20 °C."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan, beda suhu antara kedua media di titik terdingin evaporator yang dianggap rancangan optimal adalah …",
+   "opts": [
+    "10 °C",
+    "5,5 °C",
+    "2 °C",
+    "0 °C"
+   ],
+   "a": 2,
+   "explain": "Panduan menyatakan beda suhu 2 °C di titik terdingin adalah rancangan optimal, sehingga bila beda suhunya lebih dari 2 °C masih ada ruang perbaikan, misalnya dengan memperbesar evaporator. Angka 10 °C jauh terlalu besar dan menandakan evaporator kecil atau berlapis es. Angka 5,5 °C adalah besaran kenaikan suhu evaporasi IQF yang menghemat 20–25%, bukan beda suhu desain. Beda 0 °C mustahil karena panas memerlukan beda suhu untuk berpindah."
+  },
+  {
+   "type": "theory",
+   "q": "Panduan menyebut beberapa penyebab tekanan kondensor refrigerasi industri terlalu tinggi. Manakah kelompok penyebab yang benar?",
+   "opts": [
+    "Evaporator terlalu besar dan suhu produk terlalu tinggi",
+    "Kompresor terlalu kecil dan pipa hisap terlalu besar",
+    "Pintu cold storage tertutup dan isolasi terlalu tebal",
+    "Kondensor kotor, ada udara di kondensor, kondensor terlalu kecil, dan operasi tidak efisien"
+   ],
+   "a": 3,
+   "explain": "Panduan mendaftar empat penyebab tekanan kondensor tinggi: kondensor kurang terawat (kotor), udara di dalam kondensor, kondensor terlalu kecil, dan pengoperasian kondensor yang tidak efisien. Ukuran evaporator dan suhu produk memengaruhi sisi tekanan rendah. Kompresor kecil dan pipa hisap besar tidak menaikkan tekanan kondensasi. Pintu tertutup dan isolasi tebal justru mengurangi beban."
+  }
+ ],
+ "4F.32": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan audit ini, alasan uap banyak dipakai sebagai media pemindah panas ke proses industri adalah …",
+   "opts": [
+    "uap tidak memerlukan pengolahan air sehingga biaya operasinya hampir nol",
+    "uap dapat dipakai pada suhu berapa pun tanpa bergantung pada tekanannya",
+    "risikonya rendah, murah, koefisien perpindahan panasnya tinggi, serta mudah didistribusikan dan dikendalikan",
+    "uap selalu lebih efisien daripada pemanas listrik pada semua penggunaan"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut lima kelebihan uap: risiko rendah, murah, koefisien perpindahan panas tinggi, mudah didistribusikan, dan mudah dikendalikan. Uap tetap memerlukan pengolahan air (mutu air umpan, blowdown), jadi pernyataan biaya hampir nol keliru. Suhu uap jenuh justru ditentukan oleh tekanannya, sehingga uap tidak bisa dipakai pada suhu sembarang tanpa mengatur tekanan. Klaim selalu lebih efisien dari pemanas listrik adalah generalisasi yang tidak dinyatakan buku."
+  },
+  {
+   "type": "theory",
+   "q": "Ketika air dipanaskan pada tekanan tetap dan sudah mencapai suhu jenuh, penambahan panas berikutnya sampai seluruh air menjadi uap jenuh akan …",
+   "opts": [
+    "mengubah air menjadi uap pada suhu jenuh yang tetap, karena panas dipakai sebagai kalor laten",
+    "menaikkan suhu air secara terus-menerus sampai titik kritis tercapai",
+    "langsung menghasilkan uap panas lanjut tanpa melewati daerah dua fase",
+    "menurunkan tekanan sistem karena volume uap jauh lebih besar"
+   ],
+   "a": 0,
+   "explain": "Antara titik cair jenuh dan uap jenuh, air berada di daerah dua fase: suhu tetap pada suhu jenuh dan panas yang masuk dipakai sebagai kalor laten untuk mengubah fase. Suhu baru naik lagi setelah seluruh air menjadi uap dan pemanasan berlanjut ke daerah panas lanjut. Titik kritis adalah pertemuan garis cair jenuh dan uap jenuh, bukan tujuan setiap pemanasan. Pada proses bertekanan tetap, tekanan memang dijaga konstan, jadi tidak turun."
+  },
+  {
+   "type": "theory",
+   "q": "Dibandingkan boiler pipa api, kelebihan boiler pipa air yang disebut panduan adalah …",
+   "opts": [
+    "lebih murah dan lebih sederhana dioperasikan untuk skala kecil",
+    "sistem kendalinya lebih sederhana dan tidak memerlukan blowdown",
+    "waktu pengisian air dan kenaikan tekanannya lebih lama sehingga lebih stabil",
+    "efisiensi termal lebih tinggi dan mampu menghasilkan uap panas lanjut"
+   ],
+   "a": 3,
+   "explain": "Boiler pipa air memiliki efisiensi termal lebih tinggi, desain yang dapat disesuaikan, dan mampu menghasilkan uap panas lanjut; kekurangannya konstruksi dan sistem kendali yang lebih rumit. Murah dan mudah dioperasikan untuk skala kecil adalah kelebihan boiler pipa api. Waktu pengisian air dan kenaikan tekanan yang lama adalah kekurangan boiler pipa api, bukan kelebihan. Boiler pipa air tetap memerlukan blowdown, bahkan jenis berdrum melakukannya di banyak titik."
+  },
+  {
+   "type": "theory",
+   "q": "Kelemahan utama metode langsung (input-output) dalam menilai efisiensi boiler adalah …",
+   "opts": [
+    "memerlukan analisis ultimat bahan bakar dan analisis abu di laboratorium",
+    "tidak dapat menunjukkan rugi spesifik yang menyebabkan efisiensi rendah",
+    "hanya dapat dipakai untuk boiler berbahan bakar gas alam",
+    "membutuhkan pengukuran O₂ dan CO₂ gas buang secara kontinu"
+   ],
+   "a": 1,
+   "explain": "Metode langsung hanya membandingkan panas yang diterima uap dengan panas bahan bakar, sehingga hasilnya satu angka total tanpa rincian rugi. Kelebihannya justru parameter dan alat ukurnya sedikit serta perhitungannya cepat. Analisis ultimat, analisis abu, serta O₂ dan CO₂ gas buang adalah kebutuhan metode tak langsung. Metode langsung berlaku untuk semua bahan bakar; contoh di panduan memakai minyak."
+  },
+  {
+   "type": "theory",
+   "q": "Pada contoh neraca panas boiler batu bara di panduan, rugi yang paling besar adalah rugi …",
+   "opts": [
+    "radiasi dan konveksi dari dinding boiler",
+    "uap air yang terbawa dari kelembapan udara",
+    "panas yang terbawa gas buang kering",
+    "air yang terkandung di dalam bahan bakar"
+   ],
+   "a": 2,
+   "explain": "Pada contoh tersebut gas buang kering membawa 12,7% energi bahan bakar, rugi terbesar, disusul uap air dari hidrogen 8,1%. Radiasi dan rugi lain hanya 1,0%, uap air dari udara 0,3%, dan air dalam bahan bakar 1,7%. Karena itu perbaikan pembakaran (udara lebih) dan pemulihan panas gas buang biasanya menjadi prioritas pertama audit boiler."
+  },
+  {
+   "type": "theory",
+   "q": "Tiga fungsi utama steam trap menurut panduan adalah …",
+   "opts": [
+    "membuang kondensat, mencegah uap lolos, dan membuang udara serta gas tak terkondensasi",
+    "menaikkan tekanan uap, mengatur suhu proses, dan menyaring kotoran",
+    "mengurangi blowdown, memanaskan air umpan, dan mengukur laju uap",
+    "menahan kondensat di peralatan, membuang uap berlebih, dan menurunkan suhu"
+   ],
+   "a": 0,
+   "explain": "Steam trap adalah katup otomatis dengan tiga fungsi: membuang kondensat, mencegah kehilangan uap, dan membuang udara serta gas yang tidak dapat mengembun. Menaikkan tekanan dan mengatur suhu adalah tugas boiler dan katup kendali. Mengurangi blowdown dan memanaskan air umpan adalah manfaat tidak langsung dari pengembalian kondensat, bukan fungsi trap. Menahan kondensat di peralatan justru tanda trap gagal tertutup."
+  }
+ ],
+ "4F.33": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, tungku industri dipakai terutama untuk …",
+   "opts": [
+    "menghasilkan uap bertekanan untuk proses pemanasan tidak langsung",
+    "melelehkan logam untuk dicor atau memanaskan bahan agar dapat dibentuk atau diubah sifatnya",
+    "mendinginkan produk logam setelah proses pengerolan",
+    "mengeringkan udara pembakaran sebelum masuk ke boiler"
+   ],
+   "a": 1,
+   "explain": "Panduan mendefinisikan tungku sebagai peralatan untuk melelehkan logam yang akan dicor atau memanaskan bahan untuk mengubah bentuknya (rolling, forging) atau sifatnya (perlakuan panas). Menghasilkan uap bertekanan adalah fungsi boiler. Mendinginkan produk bukan tugas tungku, dan mengeringkan udara pembakaran adalah salah satu pemanfaatan economizer boiler, bukan fungsi utama tungku."
+  },
+  {
+   "type": "theory",
+   "q": "Peran refraktori sebagai salah satu komponen utama tungku adalah …",
+   "opts": [
+    "mengatur rasio udara dan bahan bakar secara otomatis",
+    "memindahkan bahan masuk dan keluar dari ruang bakar",
+    "memulihkan panas gas buang untuk memanaskan udara pembakaran",
+    "menahan rugi panas ke sekitar dan bersifat inert secara kimia terhadap proses"
+   ],
+   "a": 3,
+   "explain": "Refraktori melapisi ruang bakar untuk mencegah panas lolos ke sekitar dan harus tahan terhadap reaksi kimia proses. Pengaturan rasio udara-bahan bakar adalah tugas instrumentasi dan kendali. Memindahkan bahan adalah fungsi sistem muat-bongkar. Memulihkan panas gas buang adalah fungsi penukar panas. Mutu dan tebal refraktori langsung menentukan rugi dinding dan panas yang tersimpan di struktur."
+  },
+  {
+   "type": "theory",
+   "q": "Bila tungku diklasifikasikan berdasarkan cara pemulihan panas buangnya, panduan membaginya menjadi tungku …",
+   "opts": [
+    "rekuperatif dan regeneratif",
+    "radiasi dan konveksi",
+    "batch dan kontinu",
+    "minyak, gas, dan batu bara"
+   ],
+   "a": 0,
+   "explain": "Berdasarkan cara pemulihan panas buang, tungku dibagi menjadi rekuperatif (panas dipindahkan terus-menerus lewat dinding penukar panas) dan regeneratif (panas disimpan di massa penyimpan lalu dilepas bergantian). Radiasi dan konveksi adalah klasifikasi berdasarkan cara perpindahan panas. Batch dan kontinu berdasarkan cara memuat bahan. Minyak, gas, dan batu bara berdasarkan jenis bahan bakar."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam metode langsung, efisiensi termal tungku didefinisikan sebagai …",
+   "opts": [
+    "100% dikurangi rugi gas buang saja",
+    "panas gas buang dibagi panas bahan bakar",
+    "panas yang diserap stok dibagi panas bahan bakar yang dikonsumsi",
+    "suhu akhir stok dibagi suhu operasi tungku"
+   ],
+   "a": 2,
+   "explain": "Metode langsung membagi panas yang diserap stok, Q = m × Cp × (t2 − t1), dengan panas dalam bahan bakar yang dikonsumsi. Mengurangkan rugi dari 100% adalah metode tak langsung, dan memakai rugi gas buang saja mengabaikan rugi lain. Panas gas buang dibagi panas bahan bakar adalah persen rugi, bukan efisiensi. Perbandingan suhu tidak memperhitungkan massa dan kalor jenis bahan."
+  },
+  {
+   "type": "theory",
+   "q": "Panduan menganjurkan pemasangan pengendali tekanan tungku untuk menjaga tekanan di dalam tungku sedikit positif, karena …",
+   "opts": [
+    "tekanan positif menaikkan suhu nyala api secara langsung",
+    "tekanan negatif mengisap udara dingin lewat celah sehingga rasio udara-bahan bakar terganggu dan pemanasan tidak merata",
+    "tekanan positif mengurangi kebutuhan refraktori di dinding tungku",
+    "tekanan negatif membuat gas buang keluar lewat pintu dan membahayakan operator"
+   ],
+   "a": 1,
+   "explain": "Bila tekanan di dalam tungku negatif, udara dingin masuk lewat celah dan bukaan, tidak terukur oleh pengendali, sehingga rasio udara-bahan bakar terganggu dan logam bisa tidak mencapai suhu yang diinginkan atau suhunya tidak merata. Tekanan positif tidak menaikkan suhu nyala secara langsung dan tidak mengurangi kebutuhan refraktori. Gas keluar lewat pintu justru terjadi bila tekanan terlalu positif, bukan negatif."
+  },
+  {
+   "type": "theory",
+   "q": "Keunggulan coating keramik emisivitas tinggi dibanding permukaan refraktori biasa menurut panduan adalah …",
+   "opts": [
+    "emisivitasnya naik sedikit saat suhu naik, sedangkan emisivitas refraktori biasa turun",
+    "coating keramik menurunkan suhu dalam tungku sehingga oksidasi berkurang",
+    "coating keramik menggantikan fungsi isolasi sehingga dinding dapat dibuat tipis",
+    "coating keramik hanya bertahan sampai 600 °C sehingga cocok untuk tungku anil"
+   ],
+   "a": 0,
+   "explain": "Emisivitas refraktori biasa menurun saat suhu naik, sedangkan emisivitas coating keramik justru naik sedikit; karena itu perpindahan panas ke bahan lebih cepat dan merata, serta umur refraktori lebih panjang. Coating ini tahan lama sampai sekitar 1.350 °C, bukan 600 °C. Coating tidak dimaksudkan menurunkan suhu tungku, dan tidak menggantikan fungsi isolasi dinding."
+  }
+ ],
+ "4F.34": [
+  {
+   "type": "theory",
+   "q": "Menurut panduan, pihak di fasilitas yang bertanggung jawab atas kinerja keselamatan dan perlu diajak berdiskusi oleh auditor sebelum masuk area berisiko adalah …",
+   "opts": [
+    "manajer atau petugas keselamatan (K3) fasilitas",
+    "bagian pembelian bahan baku",
+    "petugas keamanan di gerbang masuk",
+    "bagian pemasaran dan penjualan"
+   ],
+   "a": 0,
+   "explain": "Panduan menyatakan manajer atau spesialis keselamatan bertanggung jawab memastikan kinerja keselamatan di pabrik, sehingga auditor harus berdiskusi dengan mereka untuk menetapkan praktik kerja aman. Bagian pembelian dan pemasaran tidak memegang informasi bahaya proses. Petugas keamanan gerbang mengatur akses masuk, tetapi bukan pihak yang menilai bahaya listrik, kimia, atau bejana tekan."
+  },
+  {
+   "type": "theory",
+   "q": "Dua penyebab kecelakaan listrik yang disebut panduan adalah …",
+   "opts": [
+    "korsleting lampu dan baterai bocor",
+    "sambaran petir dan banjir",
+    "sengatan listrik dan busur api (arc flash)",
+    "getaran motor dan bising trafo"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut kecelakaan listrik dapat terjadi karena sengatan listrik (electric shock) atau busur api (arc flash). Korsleting lampu dan baterai bocor adalah kejadian khusus yang tidak disebut. Petir dan banjir adalah bahaya alam. Getaran motor dan bising trafo adalah gejala kondisi peralatan, bukan penyebab kecelakaan listrik yang dibahas."
+  },
+  {
+   "type": "theory",
+   "q": "Pakaian kerja untuk pekerjaan listrik menurut panduan harus …",
+   "opts": [
+    "berbahan sintetis tipis agar tidak gerah",
+    "berbahan tahan busur api dan tidak mudah terbakar, non-konduktif, berlengan dan bercelana panjang",
+    "berwarna terang tanpa persyaratan bahan",
+    "berlengan pendek agar tangan leluasa bergerak"
+   ],
+   "a": 1,
+   "explain": "Panduan meminta pakaian dari bahan tahan busur api dan tidak mudah terbakar (arc-rated, flame-resistant), bersifat non-konduktif, dengan lengan dan celana panjang. Bahan sintetis tipis berbahaya karena dapat meleleh dan menempel di kulit saat busur api. Warna terang tidak menggantikan syarat bahan, dan lengan pendek membuat kulit terpapar panas busur."
+  },
+  {
+   "type": "theory",
+   "q": "Auditor tidak memakai bahan kimia, tetapi dapat memasuki area penanganan bahan kimia. Menurut panduan, cara praktis auditor mengenali bahayanya adalah …",
+   "opts": [
+    "menghafal rumus struktur semua bahan di pabrik",
+    "mencium bau bahan untuk menebak jenisnya",
+    "menanyakan harga bahan kepada bagian pembelian",
+    "membaca label dan piktogram bahaya GHS pada kemasan"
+   ],
+   "a": 3,
+   "explain": "Panduan mengakui bahwa mengenali bahan kimia dari nama dan strukturnya membutuhkan pengetahuan lanjut dan pelatihan panjang, sehingga auditor cukup mengenali bahaya dari label (piktogram GHS) untuk memilih APD yang tepat. Menghafal rumus tidak praktis. Mencium bau bahan justru berbahaya karena dapat menghirup zat beracun. Harga bahan tidak memberi informasi bahaya."
+  },
+  {
+   "type": "theory",
+   "q": "Menurut panduan, penyebab umum kecelakaan ledakan bejana tekan adalah …",
+   "opts": [
+    "suhu ruang di sekitar bejana terlalu rendah",
+    "warna cat bejana yang tidak sesuai standar",
+    "operasi pada kondisi tekanan berlebih",
+    "jarak antarbejana yang terlalu jauh"
+   ],
+   "a": 2,
+   "explain": "Panduan menyebut penyebab umum ledakan bejana tekan adalah operasi pada kondisi tekanan berlebih (overpressure). Karena itu usulan hemat yang mengubah kondisi operasi harus memeriksa batas tekanan. Suhu ruang rendah, warna cat, dan jarak antarbejana tidak disebut sebagai penyebab umum dan tidak berkaitan langsung dengan kegagalan akibat tekanan."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam pengendalian bahaya jatuh menurut panduan, alat penahan jatuh seperti harness dan lanyard ditempatkan sebagai …",
+   "opts": [
+    "pertahanan terakhir setelah upaya menghindari dan mencegah bahaya jatuh",
+    "langkah pertama sebelum pekerjaan dinilai",
+    "pengganti pagar pengaman permanen",
+    "perlengkapan pilihan yang dipakai bila cuaca cerah"
+   ],
+   "a": 0,
+   "explain": "Panduan menyusun pengendalian berjenjang: pertama tinjau dan cari alternatif agar pekerjaan dilakukan dari tanah; kedua bila bahaya tidak bisa dihilangkan, pasang tangga, pagar, penghalang, dan pembatas gerak; ketiga sebagai pertahanan terakhir pakai harness, lanyard, peredam kejut, tali hidup, dan angkur. Harness bukan langkah pertama, bukan pengganti pagar, dan bukan perlengkapan pilihan."
+  }
+ ],
  "5F.01": [
   {
    "type": "theory",

@@ -25,6 +25,7 @@ const MEREK = /\b(Envisor|Qastill?|PLNlytics|MAGNETO|OctoAgent)\b/i;
 const KODE_LEVEL = /\bL[1-6]\b/;
 const DOCUMENT_TERMS = /gambar (sld|as[- ]?built|kerja|teknik|rencana|instalasi)\b|\bgambar \d|menggambar\b|penggambaran\b/i;
 const FIGURE_REF = /\b(pada|perhatikan|berdasarkan|dari|di|dalam)\s+(gambar|grafik|diagram|skema|tabel)\b|\b(gambar|grafik|diagram|skema|tabel)\s+(di\s+)?(atas|bawah|samping|berikut)\b/i;
+const INDO_HINT = /\b(yang|dari|dengan|dan|atau|pada|untuk|adalah|tidak|akan|saat|jika|apa|berapa|bagaimana|mengapa|kapan|tiap|setiap|harus|boleh|lebih|kurang|kasus|seorang|sebuah|sebagai|antara|tentang|sebelum|sesudah|sehingga|karena|maka|menjadi|terjadi|dapat|berlaku|wajib)\b/i;
 const PLACEHOLDER = /^(random|none|same|skip|always|never|semua benar|semua salah|tidak ada)$/i;
 const RUJUK_BUKU = /\b(tabel \d+|gambar \d+|figure \d+|table \d+)\b/i;
 
@@ -96,6 +97,9 @@ for (const f of berkas) {
       if (st.length < 25) m.push(`${di}: batang soal terlalu pendek`);
       if (/:$/.test(st)) m.push(`${di}: batang soal berakhir titik dua`);
       if (KODE_LEVEL.test(st)) m.push(`${di}: batang soal memuat kode level L1–L6`);
+      // Kuis aplikasi membuang soal yang dikira berbahasa Inggris (tanpa satu pun
+      // kata penanda Indonesia, lihat INDO_HINT_RE di index.html).
+      if (!INDO_HINT.test(st)) m.push(`${di}: batang soal akan disaring sebagai soal berbahasa Inggris; sisipkan kata seperti "yang", "apa", "jika", "dari"`);
       if (!Array.isArray(q.o) || q.o.length !== 4 || !q.o.every(o => teks(String(o), 1))) m.push(`${di}: tepat 4 opsi tidak kosong`);
       else {
         const norm = q.o.map(o => String(o).trim().toLowerCase());
