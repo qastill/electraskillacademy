@@ -8,6 +8,7 @@
 // per sub-bab, sumber halaman).
 import fs from 'node:fs';
 import path from 'node:path';
+import { cekBab } from './cek-pendalaman.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIR = path.join(ROOT, 'sertifikasi-energi/giz');
@@ -27,7 +28,6 @@ const DOCUMENT_TERMS = /gambar (sld|as[- ]?built|kerja|teknik|rencana|instalasi)
 const FIGURE_REF = /\b(pada|perhatikan|berdasarkan|dari|di|dalam)\s+(gambar|grafik|diagram|skema|tabel)\b|\b(gambar|grafik|diagram|skema|tabel)\s+(di\s+)?(atas|bawah|samping|berikut)\b/i;
 const INDO_HINT = /\b(yang|dari|dengan|dan|atau|pada|untuk|adalah|tidak|akan|saat|jika|apa|berapa|bagaimana|mengapa|kapan|tiap|setiap|harus|boleh|lebih|kurang|kasus|seorang|sebuah|sebagai|antara|tentang|sebelum|sesudah|sehingga|karena|maka|menjadi|terjadi|dapat|berlaku|wajib)\b/i;
 const PLACEHOLDER = /^(random|none|same|skip|always|never|semua benar|semua salah|tidak ada)$/i;
-const RUJUK_BUKU = /\b(tabel \d+|gambar \d+|figure \d+|table \d+)\b/i;
 
 let total = 0;
 const semuaMasalah = [];
@@ -53,16 +53,9 @@ for (const f of berkas) {
   if (!arr(D.video, 1, 4) || !D.video.every(v => /^[\w-]{11}$/.test(v.id) && teks(v.t) && teks(v.ch, 2))) m.push('video 1–4 {id 11 kar, t, ch}');
   // pendalaman = satu bab per sub-bab buku
   const P = D.pendalaman;
-  if (!arr(P, 2, 12)) m.push('pendalaman 2–12 bab');
+  if (!arr(P, 2, 14)) m.push('pendalaman 2–14 bab');
   else {
-    P.forEach((b, i) => {
-      if (!teks(b.h, 5)) m.push(`pendalaman#${i}: judul kosong`);
-      if (!arr(b.p, 1, 6) || !b.p.every(x => teks(x, 120))) m.push(`pendalaman#${i}: p 1–6 paragraf ≥ 120 karakter`);
-      if (b.tabel && !(arr(b.tabel.head, 2, 6) && arr(b.tabel.rows, 2, 14) && b.tabel.rows.every(r => r.length === b.tabel.head.length))) m.push(`pendalaman#${i}: tabel head 2–6 kolom, rows 2–14 baris sama lebar`);
-      if (b.contoh && !(teks(b.contoh.soal, 30) && arr(b.contoh.langkah, 2, 8) && teks(b.contoh.hasil, 10))) m.push(`pendalaman#${i}: contoh {soal, langkah 2–8, hasil}`);
-      const isi = [b.h].concat(b.p || []).join(' ');
-      if (RUJUK_BUKU.test(isi)) m.push(`pendalaman#${i}: jangan menunjuk tabel/gambar buku yang tidak ditampilkan — "${(RUJUK_BUKU.exec(isi) || [''])[0]}"`);
-    });
+    P.forEach((b, i) => m.push(...cekBab(b, `pendalaman#${i}`)));
     if (!P.some(b => b.tabel)) m.push('pendalaman: minimal satu bab punya tabel');
     if (!P.some(b => b.contoh)) m.push('pendalaman: minimal satu bab punya contoh kerja');
   }
