@@ -7,7 +7,8 @@
 // Talent. Yang dijaga adalah hal-hal yang dulu membuat HP terasa berat atau
 // tidak bisa dipakai, dan yang tidak pernah memunculkan galat:
 //   1. tidak ada overflow horizontal di view mana pun;
-//   2. semua tombol Academy di lobby (sebanyak ACADEMY_NAMES) ≥ 44 px lebar (dulu 38 px, 8 kolom);
+//   2. semua Academy (sebanyak ACADEMY_NAMES) terjangkau di lobby dan setiap
+//      tombol yang tampil ≥ 44 × 44 px (dulu 38 px, 8 kolom);
 //   3. membuka sebuah jalur tidak mengunduh PNG potret (dulu 9,8 MB);
 //   4. beranda tidak merakit grid Labs/Talent (DOM beranda < 9.000 node);
 //   5. kuis, lab generasi pertama (Ohm), lab baru, view Labs, dan view Talent
@@ -45,11 +46,26 @@ const nodeBeranda = await nodes();
 // kembalinya perakitan grid di beranda langsung ketahuan.
 cek('beranda: DOM < 10.000 node (grid Labs/Talent tidak dirakit)', nodeBeranda < 10000, `${nodeBeranda} node`);
 cek('beranda: tanpa overflow horizontal', (await overflow()) <= 0);
-const tombol = await p.evaluate(() => [...document.querySelectorAll('.academy-choices button')].map(b => Math.round(b.getBoundingClientRect().width)));
+// Lobby kini berupa rel kategori + daftar kartu (bukan lagi grid ikon 4 kolom).
+// Yang dijaga tetap sama: setiap Academy terjangkau di ponsel, dan setiap
+// target sentuh yang tampil minimal 44 px (pedoman Apple/WCAG 2.5.5).
 const jumlahAcademy = await p.evaluate(() => Object.keys(window.ACADEMY_NAMES).length);
-cek(`lobby: ${jumlahAcademy} tombol Academy ≥ 44 px lebar`, tombol.length === jumlahAcademy && tombol.every(w => w >= 44), `lebar ${Math.min(...tombol)}–${Math.max(...tombol)} px`);
-const kolom = await p.evaluate(() => getComputedStyle(document.querySelector('.academy-choices')).gridTemplateColumns.split(' ').length);
-cek('lobby: grid 4 kolom di ponsel', kolom === 4, `${kolom} kolom`);
+const lobby = await p.evaluate(async () => {
+  const ukur = el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
+  const tampil = el => el.offsetParent !== null;
+  const terjangkau = new Set(), target = [];
+  for (const tab of document.querySelectorAll('.academy-cats .academy-cat')) {
+    target.push(ukur(tab));
+    tab.click();
+    await new Promise(r => setTimeout(r, 450));
+    for (const k of document.querySelectorAll('.academy-choices .academy-card')) if (tampil(k)) terjangkau.add(k.dataset.card);
+    for (const b of document.querySelectorAll('.academy-choices button')) if (tampil(b)) target.push(ukur(b));
+  }
+  return { kartu: document.querySelectorAll('.academy-choices .academy-card').length, terjangkau: terjangkau.size, target };
+});
+const kecil = lobby.target.filter(([w, h]) => w < 44 || h < 44);
+cek(`lobby: ${jumlahAcademy} Academy punya kartu dan semuanya terjangkau lewat kategori`, lobby.kartu === jumlahAcademy && lobby.terjangkau === jumlahAcademy, `${lobby.kartu} kartu, ${lobby.terjangkau} terjangkau`);
+cek('lobby: semua tombol yang tampil ≥ 44 × 44 px', lobby.target.length > 0 && kecil.length === 0, `${lobby.target.length} target, terkecil ${Math.min(...lobby.target.map(t => Math.min(...t)))} px`);
 
 unduhan.length = 0;
 await p.evaluate(() => { showView('courses'); openJalur('S1'); }); await t(2500);

@@ -15,7 +15,7 @@
  * adalah cara tercepat merusak kepercayaan Google maupun mesin AI.
  *
  * Sumber:
- *   index.html                     → CURRICULUM (1.117 modul), CERTIFICATIONS
+ *   index.html                     → CURRICULUM (seluruh modul), CERTIFICATIONS
  *   tools/track-data.generated.mjs → 16 jalur + jenjang L3–L6
  *   peta-karir-okupasi-min.js      → 380 okupasi KKNI (buku resmi ESDM)
  *   data/books.js                  → 120 judul Electra Library

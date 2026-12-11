@@ -1387,7 +1387,16 @@ console.log('Membangun halaman SEO/GEO Electra Skill Academy…\n');
 for (const p of PAGES) write(`${p.slug}/index.html`, renderPage(p));
 
 write('jalur/index.html', renderTrackHub());
-for (const t of LIVE_TRACKS) write(`jalur/${t.slug}/index.html`, renderTrackPage(t));
+// Halaman jalur dibangun dari templat empat jenjang (L3→L6). Jalur dengan
+// susunan lain — Energy Auditor berisi tiga skema BNSP yang setara, bukan
+// tahapan — halamannya ditulis tangan dan tidak boleh ditimpa templat ini.
+for (const t of LIVE_TRACKS) {
+  if (t.levels.length !== 4) {
+    console.log(`  · jalur/${t.slug}/index.html dilewati (${t.levels.length} skema, halaman ditulis tangan)`);
+    continue;
+  }
+  write(`jalur/${t.slug}/index.html`, renderTrackPage(t));
+}
 
 if (KAMUS.length) {
   write('kamus/index.html', renderKamusHub());
@@ -1399,7 +1408,7 @@ write('llms.txt', renderLlmsTxt());
 write('llms-full.txt', renderLlmsFullTxt());
 
 console.log(
-  `\nSelesai — ${PAGES.length} halaman topik + 1 hub jalur + ${LIVE_TRACKS.length} halaman jalur` +
+  `\nSelesai — ${PAGES.length} halaman topik + 1 hub jalur + ${LIVE_TRACKS.filter((t) => t.levels.length === 4).length} halaman jalur` +
     (KAMUS.length ? ` + 1 hub kamus + ${KAMUS.length} istilah` : '') +
     ` + sitemap + berkas GEO.`
 );
