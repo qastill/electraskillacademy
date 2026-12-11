@@ -235,7 +235,7 @@ export const TRACK_PAGES = [
     "slug": "energy-auditor",
     "name": "Energy Auditor",
     "tagline": "Materi ujikom Manajer Energi, Auditor Energi, dan M&V.",
-    "desc": "Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi.",
+    "desc": "Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi, ditambah 17 modul praktik audit energi per sistem dari panduan audit energi GIZ.",
     "comingSoon": false,
     "keywords": [
       "energy auditor",
@@ -256,8 +256,8 @@ export const TRACK_PAGES = [
         "id": "L4",
         "tier": "Level 4 · Advance",
         "name": "Auditor Energi",
-        "subtitle": "SKKNI 53/2018 · 17 unit kompetensi",
-        "desc": "Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi."
+        "subtitle": "SKKNI 53/2018 · 17 unit kompetensi + 17 modul praktik",
+        "desc": "Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi. Dilanjutkan 17 modul praktik dari Energy Audit Guidebook (MOIT/GIZ, 2017): metodologi dan template laporan, alat ukur, lalu audit per sistem (listrik, pencahayaan, motor, fan, pompa, udara tekan, tata udara, refrigerasi, boiler, tungku) dan keselamatan kerja."
       },
       {
         "id": "L5",
@@ -265,13 +265,6 @@ export const TRACK_PAGES = [
         "name": "Pengukuran & Verifikasi",
         "subtitle": "SKKNI 223/2020 · 8 unit kompetensi",
         "desc": "Delapan unit Pengukuran dan Verifikasi Kinerja Energi selaras IPMVP dan ISO 50015: rencana awal M&V, variabel relevan, baseline regresi, dokumentasi rencana, pengumpulan data, verifikasi EPIA dan perhitungan penghematan, kaji ulang, dan pelaporan."
-      },
-      {
-        "id": "L6",
-        "tier": "Level 6 · Consultant",
-        "name": "Simulasi Ujikom BNSP",
-        "subtitle": "Alur asesmen, APL-02, tes tulis, portofolio",
-        "desc": "Pahami alur ujikom dari APL-01 sampai sertifikat, lalu latihan di simulator: asesmen mandiri, tes tulis berwaktu dengan pembahasan, esai berkunci, pertanyaan lisan, dan ceklis portofolio untuk ketiga skema."
       }
     ]
   },

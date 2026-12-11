@@ -190,7 +190,7 @@ const facts = {
     jumlahBuku: buku.length,
     jumlahSkemaSertifikasi: CERTIFICATIONS.length,
     jumlahJalur: TRACK_PAGES.length,
-    jumlahJalurSiap: TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length === 4).length,
+    jumlahJalurSiap: TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length >= 3).length,
     jumlahPembangkitDunia: worldPlants.plants.length,
     jumlahNegaraPembangkit: Object.keys(perNegara).length,
     jumlahRegionIndonesia: regionFiles.length,
@@ -263,7 +263,7 @@ const facts = {
     slug: t.slug,
     nama: t.name,
     tagline: t.tagline,
-    siap: !t.comingSoon && t.levels.length === 4,
+    siap: !t.comingSoon && t.levels.length >= 3,
     jenjang: t.levels.map((l) => l.name),
   })),
   negaraPembangkit: Object.values(perNegara)

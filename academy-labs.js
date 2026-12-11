@@ -142,7 +142,8 @@
       </button>`;
   }
 
-  /* HTML bagian "Praktik" untuk satu Academy. Dipanggil dari openJalur(). */
+  /* HTML bagian "Praktik" untuk satu Academy. Dirakit renderLevels() ke dalam
+     #journey-praktik yang tersembunyi sampai tombol Praktik di sambutan diklik. */
   window.esaAcademyPracticeHtml = function (trackId) {
     const semua = kumpulkan(trackId);
     if (!semua.length) return '';
@@ -153,9 +154,9 @@
       <section class="journey-practice" aria-labelledby="prak-judul">
         <header class="prak-head">
           <div>
-            <span class="prak-eyebrow">Mulai dari praktik</span>
+            <span class="prak-eyebrow">Lab &amp; simulator</span>
             <h3 id="prak-judul">Praktik bidang ini</h3>
-            <p>Coba dulu: ubah angkanya, rangkai sendiri, lihat akibatnya. Materi dan videonya ada di bawah.</p>
+            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Modul dan videonya ada di tombol Teori.</p>
           </div>
           <span class="prak-count">${semua.length} lab</span>
         </header>

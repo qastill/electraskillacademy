@@ -1,5 +1,5 @@
 // Materi belajar per unit kompetensi untuk tiga skema LSP Energi.
-// Dipakai oleh /sertifikasi-energi/ujikom.js (tab "Materi belajar").
+// Sumber data untuk tools/build-materi-s6.mjs (halaman simulator lama sudah dihapus).
 // Setiap pelajaran: tujuan, konsep (paragraf), map (mind map: pusat, cabang,
 // daun), kunci (angka/rumus), praktik (langkah kerja), salah (kesalahan umum),
 // video (ID YouTube nyata hasil pencarian, judul, kanal).

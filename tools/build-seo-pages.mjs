@@ -427,8 +427,10 @@ ${related}
    kurikulum berubah, jalankan extract-track-data.mjs.
    ============================================================ */
 
-const LIVE_TRACKS = TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length === 4);
-const SOON_TRACKS = TRACK_PAGES.filter((t) => t.comingSoon || t.levels.length < 4);
+// Jalur biasa punya 4 tingkat (L3–L6). Energy Auditor (S6) sengaja hanya 3:
+// tiga skema sertifikasi BNSP yang setara, bukan tahapan. Keduanya dianggap lengkap.
+const LIVE_TRACKS = TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length >= 3);
+const SOON_TRACKS = TRACK_PAGES.filter((t) => t.comingSoon || t.levels.length < 3);
 
 const trackUrl = (slug) => url(`/jalur/${slug}/`);
 

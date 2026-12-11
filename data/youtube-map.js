@@ -541,7 +541,6 @@ window.YOUTUBE_MAP = {
   '5F.06': 'CavzRlFkkvk',
   '5F.07': 'Wa4BM8CLhqY',
   '5F.08': 'FLdDg9DfNI8',
-  '6F.01': 'RBcQ4KFMxVw',
 };
 
 // Playlist channel (opsional) — dipakai untuk tombol "Buka playlist di YouTube"

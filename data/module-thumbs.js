@@ -743,5 +743,4 @@ window.MODULE_THUMBS = {
   '5F.06': '/img/modul/5F.06.webp',
   '5F.07': '/img/modul/5F.07.webp',
   '5F.08': '/img/modul/5F.08.webp',
-  '6F.01': '/img/modul/6F.01.webp',
 };
