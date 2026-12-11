@@ -721,7 +721,7 @@ window.FAQ_DATA = [
        '<strong>6 Consultant</strong> — konsultan independen, advisor, atau founder.<br><br>' +
        'Level 1 dan 2 sama untuk semua jalur. Mulai Level 3 barulah materinya khusus per jalur.' },
   { cat: 'Sistem Belajar', q: 'Apa yang bisa saya lihat sebelum bayar?',
-    a: 'Cukup banyak. <strong>Gratis:</strong> seluruh katalog 1.117 modul beserta thumbnail videonya, halaman tiap modul, judul, kategori, outcome yang akan dikuasai, dan siapa instrukturnya. Jadi kamu bisa menilai isinya dulu sebelum memutuskan.<br><br>' +
+    a: 'Cukup banyak. <strong>Gratis:</strong> seluruh katalog 1.489 modul beserta thumbnail videonya, halaman tiap modul, judul, kategori, outcome yang akan dikuasai, dan siapa instrukturnya. Jadi kamu bisa menilai isinya dulu sebelum memutuskan.<br><br>' +
        '<strong>Perlu akses penuh:</strong> memutar video, membuka materi PPT, mengerjakan quiz, menonton rekaman live class, dan bertanya ke asisten modul.' },
   { cat: 'Sistem Belajar', q: 'Kenapa tombol "Modul Berikutnya" tidak bisa diklik?',
     a: 'Karena quiz modul yang sedang dibuka belum lulus. Selesaikan 25 soalnya dengan skor minimal 70%, tombolnya langsung terbuka. Ini disengaja: melompati modul membuat quiz berikutnya terasa mustahil karena dasarnya belum terpasang.<br><br>' +
