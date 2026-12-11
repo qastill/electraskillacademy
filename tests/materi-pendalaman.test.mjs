@@ -66,7 +66,8 @@ test('simulator ujikom lama sudah dihapus dan dialihkan ke halaman Energy Audito
   assert.ok(!fs.existsSync(path.join(ROOT, 'sertifikasi-energi/index.html')), 'halaman simulator masih ada');
   assert.ok(!fs.existsSync(path.join(ROOT, 'sertifikasi-energi/ujikom.js')), 'ujikom.js masih ada');
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-  for (const src of ['/sertifikasi-energi', '/sertifikasi-energi/:path*']) {
+  // '/sertifikasi-energi/' perlu aturan sendiri: ':path*' tidak menangkap garis miring akhir di Vercel.
+  for (const src of ['/sertifikasi-energi', '/sertifikasi-energi/', '/sertifikasi-energi/:path*']) {
     assert.ok(v.redirects.some(r => r.source === src && r.destination === '/jalur/energy-auditor/'), 'tanpa pengalihan ' + src);
   }
   const ms6 = fs.readFileSync(path.join(ROOT, 'data/materi-s6.js'), 'utf8');
