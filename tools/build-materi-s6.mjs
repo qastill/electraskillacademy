@@ -65,7 +65,7 @@ for (const sk of SKEMA) {
   s.unit.forEach((u, i) => {
     const code = `${sk.prefix}.${String(i + 1).padStart(2, '0')}`;
     const les = L[u.k];
-    modules.push({ code, title: `${u.n} (${unitCode(s, u.k)})`, level: sk.level, jp: 4, category: sk.cat, mode: 'T' });
+    modules.push({ code, title: u.n, level: sk.level, jp: 4, category: sk.cat, mode: 'T' });
     materi[code] = { skema: sk.k, skemaNama: s.nama, skkni: s.skkni, unitKode: unitCode(s, u.k), unitNama: u.n, elemen: u.e, bukti: u.b,
       tujuan: les.tujuan, konsep: les.konsep, map: les.map, kunci: les.kunci, praktik: les.praktik, salah: les.salah, video: les.video };
     if (VIS[sk.k][u.k]) materi[code].visual = VIS[sk.k][u.k];
@@ -91,7 +91,7 @@ for (const sk of SKEMA) {
 function tambahGiz(sk, mulai) {
   for (const D of GIZ) {
     const code = `${sk.prefix}.${String(mulai + D.no).padStart(2, '0')}`;
-    modules.push({ code, title: `${D.judul} (Panduan GIZ, ${D.bab})`, level: sk.level, jp: 4, category: 'Praktik Audit Energi · Panduan GIZ 2017', mode: 'T' });
+    modules.push({ code, title: D.judul, level: sk.level, jp: 4, category: 'Praktik Audit Energi · Panduan GIZ 2017', mode: 'T' });
     materi[code] = { skema: 'giz', skemaNama: 'Praktik Audit Energi', skkni: 'Panduan GIZ 2017', unitKode: `${D.bab} · hlm. ${D.halaman}`, unitNama: D.judul,
       elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video,
       visual: D.visual, pendalaman: D.pendalaman.map(({ tanpaHitung, ...b }) => b), sumber: `${GIZ_SUMBER}, ${D.bab}, hlm. ${D.halaman}`,
@@ -197,7 +197,7 @@ window.QUIZ_BANK_S6 = ` + JSON.stringify(bankS6) + ';\n');
 
 // ---------- data/materi-s6.js ----------
 {
-  const renderer = rd('tools/materi-s6-renderer.js');
+  const renderer = rd('tools/ikon-s6.js') + rd('tools/materi-s6-renderer.js');
   const header = `// Materi per unit kompetensi jalur S6 (Energy Audit Academy).\n// DIBANGKITKAN oleh tools/build-materi-s6.mjs dari sertifikasi-energi/*.js —\n// jangan disunting langsung; ubah sumbernya lalu jalankan ulang skripnya.\n// Dimuat lazy oleh openModul() hanya untuk jalur yang punya TRACK_EXTRA.materi.\n`;
   wr('data/materi-s6.js', header + 'window.MATERI_S6 = ' + JSON.stringify(materi) + ';\n' + renderer);
 }
@@ -231,9 +231,16 @@ window.QUIZ_BANK_S6 = ` + JSON.stringify(bankS6) + ';\n');
   wr('data/youtube-map.js', lines.join('\n'));
 }
 // ---------- module-media.js & module-thumbs.js: buang kode lama ----------
+// Sampul seragam S6 (tools/build-sampul-s6.mjs -> img/modul/<KODE>.webp) dipasang
+// ulang di module-thumbs.js supaya kartu dan pemutar memakai sampul yang sama.
 for (const f of ['data/module-media.js', 'data/module-thumbs.js']) {
   const lines = rd(f).split('\n');
-  const kept = lines.filter(l => !/^\s*'[3-6]F\.\d\d':/.test(l));
+  const kept = lines.filter(l => !/^\s*'[3-6]F\.\d\d':/.test(l) && !l.includes('sampul seragam S6 (dibangkitkan)'));
+  if (f === 'data/module-thumbs.js') {
+    const ada = modules.map(m => m.code).filter(k => fs.existsSync(path.join(ROOT, 'img/modul', k + '.webp')));
+    const end = kept.lastIndexOf('};');
+    if (ada.length) kept.splice(end, 0, '  // ===== S6 · Energy Audit Academy: sampul seragam S6 (dibangkitkan) =====', ...ada.map(k => `  '${k}': '/img/modul/${k}.webp',`));
+  }
   wr(f, kept.join('\n'));
 }
 // ---------- peta-karir.html CURRICULUM_MINI ----------
