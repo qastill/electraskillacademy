@@ -37,24 +37,41 @@
     if (!stageNames[levelId]) return '';
     return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${levelId.toLowerCase()}.webp" alt="${esc(stageNames[levelId])} — ${esc(window.ACADEMY_NAMES[trackId])}" loading="lazy" decoding="async"><span class="journey-cover-topic">${esc(t[5])}</span><span class="journey-cover-level">TAHAP ${esc(num != null ? String(num) : levelId.slice(1))}</span>`;
   };
-  // Lompat ke salah satu dari dua bagian halaman Academy. Dibuat sebagai satu
-  // fungsi supaya penanda tombol aktif dan sasaran gulirnya tidak pernah
-  // berbeda pendapat.
+  // Sampul kartu skema: dunia Academy + potret profesi, tanpa label "TAHAP n"
+  // karena skema sertifikasi tidak berurutan. Teks nama ada di kartu, jadi
+  // gambarnya dekoratif (alt kosong).
+  window.esaSkemaCover = (trackId, levelId) => {
+    if (!themes[trackId] || !/^L[1-6]$/.test(levelId)) return '';
+    return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${levelId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async">`;
+  };
+  // Halaman Academy punya dua bagian: Teori (skema/tingkat + modul) dan
+  // Praktik (lab & simulator). Teori tampil lebih dulu; lab baru muncul saat
+  // tombol Praktik di sambutan diklik, supaya halaman utama tidak penuh kartu
+  // lab. Pilihan disimpan di window._esaBagian agar tetap bertahan ketika
+  // renderLevels() merender ulang (mis. saat pindah skema).
   window.esaJourneyGo = (bagian, btn) => {
-    const wadah = btn && btn.parentElement;
+    const praktik = document.getElementById('journey-praktik');
+    const teori = document.getElementById('journey-teori');
+    if (bagian === 'praktik' && !praktik) bagian = 'teori';
+    window._esaBagian = bagian;
+    const wadah = (btn && btn.parentElement) || document.querySelector('.journey-switch');
     if (wadah) for (const b of wadah.querySelectorAll('.jswitch-btn')) {
-      b.classList.toggle('is-active', b === btn);
+      const aktif = b.dataset.bagian === bagian;
+      b.classList.toggle('is-active', aktif);
+      b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
     }
-    // Bagian praktik baru ada setelah panel tingkat dirender; kalau belum ada,
-    // daftar modul tetap sasaran yang masuk akal daripada tidak terjadi apa-apa.
-    const sasaran = (bagian === 'praktik' && document.querySelector('.journey-practice'))
-      || document.getElementById('academy-roadmap');
-    if (!sasaran) return;
+    if (praktik) praktik.hidden = bagian !== 'praktik';
+    if (teori) teori.hidden = bagian === 'praktik';
+    const sasaran = bagian === 'praktik' ? praktik : teori;
+    if (!sasaran || !btn) return;
     const halus = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     sasaran.scrollIntoView({ behavior: halus ? 'smooth' : 'auto', block: 'start' });
   };
 
-  window.esaJourneyHero = (trackId, data) => {
+  // opsi: { skema: true } untuk jalur sertifikasi (S6) yang tahapnya berupa
+  // skema yang dipilih bebas; { adaPraktik } menentukan apakah tombol Praktik
+  // ditampilkan; { bagian } bagian yang sedang terbuka ('teori' | 'praktik').
+  window.esaJourneyHero = (trackId, data, opsi = {}) => {
     const t = themes[trackId];
     if (!t) return '';
     const view = document.getElementById('view-jalur');
@@ -63,17 +80,20 @@
     view.classList.add('has-journey');
     const total = data.reduce((n,d) => n+d.total,0);
     const passed = data.reduce((n,d) => n+d.passed,0);
-    const next = data.find(d => d.total && !d.complete) || data[0];
+    const bagian = opsi.bagian === 'praktik' ? 'praktik' : 'teori';
+    // Jalur skema: tombol utama membuka skema yang sedang dipilih, bukan
+    // "tahap berikutnya", karena skema tidak berurutan.
+    const next = (opsi.skema && data.find(d => d.lvl.id === opsi.aktif)) || data.find(d => d.total && !d.complete) || data[0];
     const name = window.ACADEMY_NAMES[trackId];
     return `<section class="journey-hero" aria-label="Tentang ${esc(name)}">
-      <div class="journey-copy"><div class="journey-kicker">ELECTRA ORIGINAL LEARNING PATH <span>● ${data.length} TAHAP</span></div>
+      <div class="journey-copy"><div class="journey-kicker">ELECTRA ORIGINAL LEARNING PATH <span>● ${opsi.skema ? `${data.length} SKEMA BNSP` : `${data.length} TAHAP`}</span></div>
       <h1>${esc(name.replace(' Academy',''))}<em>${esc(t[2])}</em></h1>
-      <p class="journey-learn"><strong>Di sini kamu akan belajar</strong> ${esc(t[3])} Mulai dari fondasi listrik, lalu masuk ke spesialisasimu.</p>
-      <div class="journey-switch" role="group" aria-label="Pilih bagian">
-        <button type="button" class="jswitch-btn is-active" data-bagian="praktik" onclick="esaJourneyGo('praktik', this)"><b>Praktik</b><small>Lab &amp; simulator</small></button>
-        <button type="button" class="jswitch-btn" data-bagian="teori" onclick="esaJourneyGo('teori', this)"><b>Teori</b><small>Modul &amp; video</small></button>
-      </div>
-      <div class="journey-actions"><button type="button" class="journey-play" onclick="startLevel('${next.lvl.id}','${trackId}')">▶ ${passed ? (passed===total ? 'Ulangi perjalanan' : 'Lanjutkan belajar') : 'Mulai perjalanan'} <span>→</span></button></div>
+      <p class="journey-learn"><strong>Di sini kamu akan belajar</strong> ${esc(t[3])} ${opsi.skema ? 'Pilih skema sertifikasi BNSP yang sesuai pekerjaanmu.' : 'Mulai dari fondasi listrik, lalu masuk ke spesialisasimu.'}</p>
+      ${opsi.adaPraktik === false ? '' : `<div class="journey-switch" role="group" aria-label="Pilih bagian">
+        <button type="button" class="jswitch-btn${bagian === 'teori' ? ' is-active' : ''}" data-bagian="teori" aria-pressed="${bagian === 'teori'}" onclick="esaJourneyGo('teori', this)"><b>Teori</b><small>Modul &amp; video</small></button>
+        <button type="button" class="jswitch-btn${bagian === 'praktik' ? ' is-active' : ''}" data-bagian="praktik" aria-pressed="${bagian === 'praktik'}" onclick="esaJourneyGo('praktik', this)"><b>Praktik</b><small>Lab &amp; simulator</small></button>
+      </div>`}
+      <div class="journey-actions"><button type="button" class="journey-play" onclick="startLevel('${next.lvl.id}','${trackId}')">▶ ${opsi.skema ? `${next.passed ? 'Lanjutkan' : 'Mulai'} ${esc(next.lvl.name)}` : passed ? (passed===total ? 'Ulangi perjalanan' : 'Lanjutkan belajar') : 'Mulai perjalanan'} <span>→</span></button></div>
       <div class="journey-progress"><span>${passed} dari ${total} modul lulus</span><span>${Math.round(passed/Math.max(total,1)*100)}%</span><progress aria-label="Progres modul Academy" value="${passed}" max="${total||1}"></progress></div>
       </div><div class="journey-art"><img src="/track-art/${trackId.toLowerCase()}.webp" alt="Ilustrasi ${esc(name)}" fetchpriority="high"><div class="journey-art-label"><span>YOUR NEXT CHAPTER</span><strong>${esc(t[5])}</strong></div></div>
     </section>`;

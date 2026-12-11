@@ -495,5 +495,4 @@ window.QUIZ_HINTS = {
   '5F.06': 'Buka kembali mind map "Verifikasi EPIA dan penghematan": cabang Verifikasi operasional, Baseline tersesuaikan, dan Penghematan memuat petunjuknya.',
   '5F.07': 'Buka kembali mind map "Kaji ulang kinerja energi": cabang Bandingkan, Investigasi selisih, dan Ketidakpastian memuat petunjuknya.',
   '5F.08': 'Buka kembali mind map "Laporan M&V": cabang Ringkasan, Metode, dan Data dan penyesuaian memuat petunjuknya.',
-  '6F.01': 'Ingat urutan ujikom: permohonan, asesmen mandiri, persetujuan, pengumpulan bukti, keputusan per unit, sertifikat tiga tahun.',
 };

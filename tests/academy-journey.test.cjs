@@ -15,11 +15,14 @@ test('all Academies with curriculum have real art, curriculum-derived counts and
   const data=c.LEVELS.map((lvl,index)=>{const modules=index<2?c.CURRICULUM[lvl.id]:c.CURRICULUM[id].filter(m=>m.level===lvl.id);return {lvl,total:modules.length,passed:index===0?modules.length:0,complete:index===0};});
   const html=c.esaJourneyHero(id,data);assert(html.includes(c.ACADEMY_NAMES[id].replace(/&/g,'&amp;')));
   assert(html.includes(`startLevel('L2','${id}')`));
-  // Chip informasi diganti pemilih dua arah; yang dijaga sekarang keduanya ada,
-  // dengan Praktik lebih dulu karena bagian praktik kini berada di atas teori.
+  // Pemilih dua arah Teori/Praktik: Teori lebih dulu dan aktif secara bawaan,
+  // karena lab baru ditampilkan saat tombol Praktik diklik.
   assert(html.includes(`esaJourneyGo('teori'`) && html.includes(`esaJourneyGo('praktik'`));
-  assert(html.indexOf(`esaJourneyGo('praktik'`) < html.indexOf(`esaJourneyGo('teori'`),
-   'tombol Praktik harus mendahului Teori');
+  assert(html.indexOf(`esaJourneyGo('teori'`) < html.indexOf(`esaJourneyGo('praktik'`),
+   'tombol Teori harus mendahului Praktik');
+  assert(/class="jswitch-btn is-active" data-bagian="teori"/.test(html), 'Teori harus aktif secara bawaan');
+  // Academy tanpa lab tidak menampilkan tombol Praktik sama sekali.
+  assert(!c.esaJourneyHero(id,data,{adaPraktik:false}).includes('journey-switch'));
   // Blok "TUJUAN BELAJARMU" dengan tiga langkah 01-02-03 sudah dihapus:
   // isinya mengulang apa yang sudah dikatakan halaman, dan ia menunda
   // peserta sampai ke lab. Jangan dikembalikan tanpa alasan baru.
@@ -27,18 +30,39 @@ test('all Academies with curriculum have real art, curriculum-derived counts and
    'blok tujuan belajar lama muncul lagi di sambutan Academy');
  }
 });
-test('practice section is assembled above the theory sections',()=>{
+test('practice section stays hidden until the Praktik button is clicked',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const baris=html.match(/list\.innerHTML = .*esaJourneyHero.*;/);
+ const baris=html.match(/list\.innerHTML = hero \+ teori \+ lab;/);
  assert(baris,'perakitan halaman Academy tidak ditemukan');
- const urut=baris[0];
- assert(urut.includes('praktik'),'bagian praktik tidak ikut dirakit');
- assert(urut.indexOf('praktik') < urut.indexOf('flow'),'praktik harus dirakit sebelum peta tingkat');
- assert(urut.indexOf('flow') < urut.indexOf('panel'),'peta tingkat tetap mendahului daftar modul');
+ // Teori (peta tingkat/skema + daftar modul) dirakit dalam #journey-teori,
+ // lab dalam #journey-praktik yang tersembunyi kecuali bagian praktik dipilih.
+ assert(/const teori = `<div class="journey-bagian" id="journey-teori"[^`]*\$\{flow\}\$\{panel\}<\/div>`/.test(html),'teori harus memuat peta tingkat lalu daftar modul');
+ assert(/id="journey-praktik" data-bagian="praktik"\$\{bagian === 'praktik' \? '' : ' hidden'\}/.test(html),'lab harus tersembunyi secara bawaan');
+ assert(/window\._esaBagianJalur !== trackId\) \{ window\._esaBagian = 'teori'/.test(html),'pindah Academy harus kembali ke Teori');
  // Bagian praktik tidak boleh ikut dirakit dua kali di dalam panel tingkat.
  const mulai=html.indexOf('const panel = `');
  const panel=html.slice(mulai,html.indexOf('const praktik =',mulai));
  assert(!panel.includes('esaAcademyPracticeHtml'),'praktik masih ikut dirender di dalam panel tingkat');
+ // esaJourneyGo menukar hidden kedua bagian.
+ const js=fs.readFileSync(path.join(root,'academy-journey.js'),'utf8');
+ assert(js.includes("praktik.hidden = bagian !== 'praktik'") && js.includes("teori.hidden = bagian === 'praktik'"));
+});
+
+test('certification tracks show equal schemes, not numbered stages',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const a=html.indexOf('const skemaHtml = () => {');
+ const fn=html.slice(a,html.indexOf('\n  };\n',a));
+ assert(a>0,'pemilih skema tidak ditemukan');
+ assert(!/TAHAP|berikutnya|lvlflow-arrow|Sebelumnya/.test(fn),'pemilih skema masih memakai bahasa tahapan');
+ assert(fn.includes('aria-pressed') && fn.includes('skema-untuk'));
+ const c=setup();
+ // S6: tepat tiga skema, tanpa tahap ke-4 "Simulasi Ujikom".
+ const skema=Object.keys(c.LEVEL_OVERRIDES).filter(k=>k.startsWith('S6_'));
+ assert.deepEqual(skema.sort(),['S6_L3','S6_L4','S6_L5']);
+ for(const k of skema) assert(c.LEVEL_OVERRIDES[k].untuk && c.LEVEL_OVERRIDES[k].untuk.length>40, k+' tanpa keterangan untuk siapa');
+ assert(!c.CURRICULUM.S6.some(m=>m.level==='L6'));
+ const hero=c.esaJourneyHero('S6',[{lvl:{id:'L3',name:'Manajer Energi'},total:9,passed:0}],{skema:true,aktif:'L3'});
+ assert(hero.includes('1 SKEMA BNSP') && hero.includes('Mulai Manajer Energi') && !/TAHAP/.test(hero));
 });
 
 test('resume opens the first unpassed module and completed levels remain replayable',()=>{

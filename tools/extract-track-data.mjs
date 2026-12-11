@@ -159,8 +159,10 @@ const tracks = Object.entries(TRACKS_META)
     };
   });
 
-const live = tracks.filter((t) => !t.comingSoon && t.levels.length === 4);
-const soon = tracks.filter((t) => t.comingSoon || t.levels.length < 4);
+// Jalur biasa punya 4 tingkat (L3–L6). Energy Auditor (S6) sengaja hanya 3:
+// tiga skema sertifikasi BNSP yang setara, bukan tahapan. Keduanya dianggap lengkap.
+const live = tracks.filter((t) => !t.comingSoon && t.levels.length >= 3);
+const soon = tracks.filter((t) => t.comingSoon || t.levels.length < 3);
 
 const out = `/**
  * DIHASILKAN OTOMATIS oleh tools/extract-track-data.mjs — jangan diedit.
@@ -174,6 +176,6 @@ export const TRACK_PAGES = ${JSON.stringify(tracks, null, 2)};
 writeFileSync(join(ROOT, 'tools/track-data.generated.mjs'), out, 'utf8');
 
 console.log(`  ✓ tools/track-data.generated.mjs`);
-console.log(`    ${tracks.length} jalur diekstrak — ${live.length} siap (punya 4 level), ${soon.length} segera hadir`);
+console.log(`    ${tracks.length} jalur diekstrak — ${live.length} siap (kurikulum lengkap), ${soon.length} segera hadir`);
 console.log(`    Siap:  ${live.map((t) => t.id).join(', ')}`);
 console.log(`    Soon:  ${soon.map((t) => t.id).join(', ')}`);

@@ -1,5 +1,5 @@
 // Data simulasi uji kompetensi (ujikom) tiga skema LSP Energi / BNSP.
-// Dipakai oleh /sertifikasi-energi/ujikom.js.
+// Sumber data untuk tools/build-materi-s6.mjs (halaman simulator lama sudah dihapus).
 //
 // Sumber acuan: SKKNI No. 33/2023 (Manajer Energi, selaras ISO 50001:2018),
 // SKKNI No. 53/2018 (Auditor Energi), SKKNI No. 223/2020 (Pengukuran dan

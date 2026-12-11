@@ -1,4 +1,4 @@
-// Membangun sampul seragam 52 modul Energy Audit Academy (S6):
+// Membangun sampul seragam 51 modul Energy Audit Academy (S6):
 // img/modul/<KODE>.webp, 800×450, satu gaya untuk semua (latar malam biru tua,
 // judul tebal putih-kuning seperti keluarga sampul academy lain, ikon simbol
 // sesuai judul di dalam cincin bercahaya, tiga ikon satelit pendukung).
@@ -23,8 +23,7 @@ const SKEMA = {
   '3F': { label: 'MANAJER ENERGI', warna: '#f5c451' },
   '4F': { label: 'AUDITOR ENERGI', warna: '#3fd6c6' },
   'GIZ': { label: 'PRAKTIK AUDIT ENERGI', warna: '#ff9f4a' },
-  '5F': { label: 'PENGUKURAN & VERIFIKASI', warna: '#8fa8ff' },
-  '6F': { label: 'SIMULASI UJIKOM', warna: '#5fd39a' }
+  '5F': { label: 'PENGUKURAN & VERIFIKASI', warna: '#8fa8ff' }
 };
 
 // kode: [baris 1 (putih), baris 2 (kuning), ikon utama, [tiga ikon satelit]]
@@ -79,8 +78,7 @@ export const SAMPUL = {
   '5F.05': ['PENGUMPULAN', 'DATA M&V', 'data', ['gauge', 'jam', 'ukur']],
   '5F.06': ['VERIFIKASI', 'PENGHEMATAN', 'perisai', ['uang', 'grafik', 'kaca']],
   '5F.07': ['KAJI ULANG', 'KINERJA ENERGI', 'siklus', ['garis', 'gauge', 'kaca']],
-  '5F.08': ['LAPORAN', 'HASIL M&V', 'dokumen', ['sertifikat', 'grafik', 'uang']],
-  '6F.01': ['ALUR UJIKOM', 'BNSP', 'sertifikat', ['ceklis', 'rapat', 'dokumen']]
+  '5F.08': ['LAPORAN', 'HASIL M&V', 'dokumen', ['sertifikat', 'grafik', 'uang']]
 };
 
 const skemaDari = kode => {

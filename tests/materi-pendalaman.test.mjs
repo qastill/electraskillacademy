@@ -1,4 +1,5 @@
-// Penjaga materi pendalaman 52 modul S6 (Energy Audit Academy).
+// Penjaga materi pendalaman 51 modul S6 (Energy Audit Academy). Sumbernya 52
+// berkas: satu sumber unit ujikom (6F01) tetap ada tetapi tidak lagi menjadi modul.
 // Dijalankan: node --test tests/materi-pendalaman.test.mjs
 //
 // Permintaan yang memicu tes ini: "untuk materi buat lebih detail dan bisa
@@ -28,8 +29,9 @@ test('semua 52 sumber materi lolos pemeriksa pendalaman', () => {
   assert.deepEqual(masalah, [], masalah.slice(0, 15).join('\n'));
 });
 
-test('52 modul S6 membawa materi pendalaman bentuk baru', () => {
-  assert.equal(S6.length, 52);
+test('51 modul S6 membawa materi pendalaman bentuk baru', () => {
+  assert.equal(S6.length, 51);
+  assert.ok(!S6.some(m => /^6F\./.test(m.code)), 'modul Simulasi Ujikom (6F) muncul lagi');
   let bab = 0, contoh = 0;
   for (const m of S6) {
     const L = ctx.window.MATERI_S6[m.code];
@@ -49,12 +51,24 @@ test('52 modul S6 membawa materi pendalaman bentuk baru', () => {
   assert.ok(contoh / bab >= 0.6, `bab dengan contoh hitung hanya ${contoh}/${bab}`);
 });
 
-test('simulator ujikom memakai materi pendalaman bentuk baru', () => {
+// Halaman simulator /sertifikasi-energi/ (ujikom.js) dihapus atas permintaan
+// pemilik; bank-soal.js tetap menjadi sumber tools/build-materi-s6.mjs, jadi
+// bentuk pendalamannya tetap dijaga di sini.
+test('bank soal sumber memakai materi pendalaman bentuk baru', () => {
   const c = vm.createContext({}); c.window = c;
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'sertifikasi-energi/bank-soal.js'), 'utf8'), c);
   const unit = Object.values(c.window.BANK_S6).flatMap(s => Object.values(s));
   assert.equal(unit.length, 35);
   assert.ok(unit.every(u => u.pendalaman.every(b => b.intinya && b.tips && b.cek && typeof b.p[0] === 'object')));
-  const js = fs.readFileSync(path.join(ROOT, 'sertifikasi-energi/ujikom.js'), 'utf8');
-  for (const s of ['pd-intinya', 'pd-tips', 'pd-cek', 'Tips lapangan Indonesia']) assert.ok(js.includes(s), 'ujikom.js tanpa ' + s);
+});
+
+test('simulator ujikom lama sudah dihapus dan dialihkan ke halaman Energy Auditor', () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'sertifikasi-energi/index.html')), 'halaman simulator masih ada');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'sertifikasi-energi/ujikom.js')), 'ujikom.js masih ada');
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const src of ['/sertifikasi-energi', '/sertifikasi-energi/:path*']) {
+    assert.ok(v.redirects.some(r => r.source === src && r.destination === '/jalur/energy-auditor/'), 'tanpa pengalihan ' + src);
+  }
+  const ms6 = fs.readFileSync(path.join(ROOT, 'data/materi-s6.js'), 'utf8');
+  assert.ok(!ms6.includes('/sertifikasi-energi/'), 'materi S6 masih menautkan simulator lama');
 });
