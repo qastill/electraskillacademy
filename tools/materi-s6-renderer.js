@@ -282,7 +282,267 @@
     const tenang = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!tenang) blok.classList.add('esa-siap');
     segarkanBaca(blok);
+    // Sebutan standar/SKKNI/regulasi dan "klausul X" di semua bab → tombol ke isinya.
+    if (!blok.hasAttribute('data-acuan-siap')) { blok.setAttribute('data-acuan-siap', ''); try { tautkan(blok, blok.getAttribute('data-kode')); } catch (e) { /* tautan acuan opsional */ } }
   };
+
+  // ---------- Pustaka acuan: standar, SKKNI, dan regulasi ----------
+  // window.ACUAN_S6_INDEX (kecil, ikut berkas ini) memuat kode, alias, dan nomor
+  // bagian tiap dokumen. Isi lengkapnya (window.ACUAN_S6) ada di
+  // data/acuan-s6.js dan baru dimuat saat sebuah acuan dibuka. Setiap sebutan
+  // dokumen ("ISO 50001", "PP 33/2023") dan nomor bagian ("klausul 6.3",
+  // "Pasal 12") di teks materi dijadikan tombol yang membuka isinya.
+  const JENIS_AC = { skkni: 'SKKNI', uu: 'Undang-undang', pp: 'Peraturan Pemerintah', permen: 'Peraturan Menteri', iso: 'Standar ISO', sni: 'Standar Nasional Indonesia', protokol: 'Protokol', iec: 'Standar IEC', ieee: 'Standar IEEE', standar: 'Standar teknis', lain: 'Acuan lain' };
+  const REGULASI = { uu: 1, pp: 1, permen: 1 };
+  // Dokumen yang dimaksud "klausul X" tanpa nama standar di depannya, per skema.
+  const KLAUSUL_BAKU = { manajer: ['iso-50001'], auditor: ['iso-50002', 'iso-50001'], giz: ['iso-50002', 'iso-50001'], pv: ['iso-50015', 'iso-50001'], ujikom: ['iso-50001'] };
+  const idBagian = no => 'ac-' + String(no).replace(/[^A-Za-z0-9]+/g, '-');
+  const labelNo = (D, no) => (D.jenis === 'skkni' || REGULASI[D.jenis] || /^[A-Za-z]{3,}/.test(no)) ? no : /^[A-Z]$/.test(no) ? 'Lampiran ' + no : 'Klausul ' + no;
+  let IDX = null;
+  const indeksAc = () => {
+    if (IDX) return IDX;
+    const I = window.ACUAN_S6_INDEX || [], byId = {}, peta = {}, alias = [];
+    I.forEach(d => {
+      byId[d.id] = d; d.noSet = new Set(d.no || []);
+      (d.alias || []).forEach(a => { const k = a.replace(/\s+/g, ' ').toLowerCase(); if (!peta[k]) { peta[k] = d.id; alias.push(a); } });
+    });
+    alias.sort((a, b) => b.length - a.length);
+    const lolos = s => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&').replace(/ /g, '\\s+');
+    const NUM = '(?:[A-Z]\\.\\d+(?:\\.\\d+)*|\\d+(?:\\.\\d+)*[a-z]?)';
+    const SAMBUNG = '\\s*(?:,|;|dan|atau|&|–|—|-|s\\.d\\.?|sampai)\\s*';
+    // Grup: 1 awalan, 2 alias, 3 kata klausul/pasal, 4 deret nomor.
+    const re = alias.length ? new RegExp('(^|[^A-Za-z0-9])(?:(' + alias.map(lolos).join('|') + ')(?![0-9A-Za-z]|[-/][0-9])|([Kk]lausul|[Cc]lause|[Pp]asal)\\s+(' + NUM + '(?:' + SAMBUNG + NUM + '(?![0-9A-Za-z]))*))', 'g') : null;
+    IDX = { I, byId, peta, re, NUM: new RegExp(NUM, 'g') };
+    return IDX;
+  };
+  // Nomor bagian yang dirujuk: cari persis, kalau tidak ada naik satu tingkat
+  // (6.6.1 → 6.6 → 6). Bila dokumennya disebut di depan, hanya dokumen itu.
+  const cariBagian = (calon, no, pasal) => {
+    const X = indeksAc();
+    for (const id of calon) {
+      const d = X.byId[id];
+      if (!d || (pasal ? !REGULASI[d.jenis] : (REGULASI[d.jenis] || d.jenis === 'skkni'))) continue;
+      let n = no;
+      while (n) {
+        const k = pasal ? 'Pasal ' + n : n;
+        if (d.noSet.has(k)) return [id, k];
+        n = n.includes('.') ? n.slice(0, n.lastIndexOf('.')) : '';
+      }
+    }
+    return null;
+  };
+  const LEWATI = 'button,a,code,pre,script,style,svg,textarea,input,select,summary,label,.esa-acuan-taut,.esa-ac-no,.esa-ac-tanpa-taut';
+  const BLOK_TEKS = 'p,li,dd,dt,td,th,h3,h4,h5,h6,figcaption,blockquote,div,section,article';
+  // Ubah sebutan acuan di dalam `akar` menjadi tombol. modul: kode modul (untuk
+  // menebak standar yang dimaksud "klausul X" tanpa nama), atau null.
+  const tautkan = (akar, modul) => {
+    const X = indeksAc();
+    if (!akar || !X.re) return 0;
+    const L = modul && window.MATERI_S6 ? window.MATERI_S6[modul] : null;
+    const baku = L ? (KLAUSUL_BAKU[L.giz ? 'giz' : L.skema] || []).concat(L.acuan || []) : ['iso-50001'];
+    const baku2 = akar.getAttribute && akar.getAttribute('data-acuan-baku');
+    const bawaan = baku2 ? [baku2].concat(baku) : baku;
+    const jalan = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (!n.nodeValue || n.nodeValue.length < 4 || !n.parentElement || n.parentElement.closest(LEWATI)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const simpul = [];
+    while (jalan.nextNode()) simpul.push(jalan.currentNode);
+    let blokLalu = null, konteks = null, jumlah = 0;
+    simpul.forEach(n => {
+      const blok = n.parentElement.closest(BLOK_TEKS);
+      if (blok !== blokLalu) { blokLalu = blok; konteks = null; }
+      const s = n.nodeValue;
+      X.re.lastIndex = 0;
+      let m, pos = 0;
+      const frag = document.createDocumentFragment();
+      const teks = t => { if (t) frag.appendChild(document.createTextNode(t)); };
+      const tombol = (t, id, no, judul) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'esa-acuan-taut' + (no ? ' klausul' : '');
+        b.setAttribute('data-acuan', id);
+        if (no) b.setAttribute('data-no', no);
+        b.title = judul;
+        b.textContent = t;
+        frag.appendChild(b); jumlah++;
+      };
+      while ((m = X.re.exec(s))) {
+        const awal = m.index + m[1].length;
+        if (m[2]) {
+          const id = X.peta[m[2].replace(/\s+/g, ' ').toLowerCase()];
+          teks(s.slice(pos, awal));
+          if (id) { tombol(m[2], id, '', 'Buka isi ' + X.byId[id].kode); konteks = id; } else teks(m[2]);
+          pos = awal + m[2].length;
+          continue;
+        }
+        const pasal = /^pasal/i.test(m[3]);
+        const kd = konteks && X.byId[konteks];
+        const pas = kd && (pasal ? REGULASI[kd.jenis] : !(REGULASI[kd.jenis] || kd.jenis === 'skkni'));
+        const calon = pas ? [konteks] : bawaan;
+        teks(s.slice(pos, awal));
+        // Kata "klausul"/"Pasal" ikut menjadi bagian tombol nomor pertama.
+        const deret = m[4], mulaiDeret = awal + m[0].length - m[1].length - deret.length;
+        let p2 = awal, pertama = true;
+        X.NUM.lastIndex = 0;
+        let k;
+        while ((k = X.NUM.exec(deret))) {
+          const a = mulaiDeret + k.index, b = a + k[0].length;
+          const hasil = cariBagian(calon, k[0], pasal);
+          if (!hasil) { teks(s.slice(p2, b)); p2 = b; pertama = false; continue; }
+          const d = X.byId[hasil[0]];
+          if (pertama) { tombol(s.slice(p2, b), hasil[0], hasil[1], d.kode + ' · ' + labelNo(d, hasil[1])); }
+          else { teks(s.slice(p2, a)); tombol(k[0], hasil[0], hasil[1], d.kode + ' · ' + labelNo(d, hasil[1])); }
+          p2 = b; pertama = false;
+        }
+        pos = p2;
+        X.re.lastIndex = Math.max(pos, X.re.lastIndex);
+      }
+      if (!pos) return;
+      teks(s.slice(pos));
+      n.parentNode.replaceChild(frag, n);
+    });
+    return jumlah;
+  };
+  window.esaAcuanTautkan = tautkan;
+
+  // Muat isi lengkap (data/acuan-s6.js) sekali, di sebelah berkas materi ini.
+  const antre = [];
+  const muatAcuan = cb => {
+    if (window.ACUAN_S6) { cb(true); return; }
+    antre.push(cb);
+    if (antre.length > 1) return;
+    const asal = document.querySelector('script[src*="materi-s6.js"]');
+    const s = document.createElement('script');
+    s.src = asal ? asal.src.replace(/materi-s6\.js(\?.*)?$/, 'acuan-s6.js$1') : '/data/acuan-s6.js';
+    s.onload = s.onerror = () => { const ok = !!window.ACUAN_S6; antre.splice(0).forEach(f => { try { f(ok); } catch (e) { /* lanjut */ } }); };
+    document.head.appendChild(s);
+  };
+
+  const ac = { riwayat: [] };
+  const dialogAcuan = () => {
+    let d = document.getElementById('esa-acuan-dlg');
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.id = 'esa-acuan-dlg';
+    d.className = 'esa-pop esa-acuan-pop';
+    d.setAttribute('aria-label', 'Pustaka acuan');
+    d.innerHTML = `<div class="esa-pop-bingkai"><button type="button" class="esa-pop-x" aria-label="Tutup" data-ac-tutup>×</button><div class="esa-pop-tempat"></div>
+      <footer class="esa-pop-kaki"><button type="button" class="esa-pop-nav sebelum" data-ac-balik><span>‹ Kembali</span><small></small></button><span class="esa-pop-pos"></span><button type="button" class="esa-pop-nav sesudah" data-ac-semua><span>Semua acuan ›</span><small>Daftar lengkap pustaka</small></button></footer></div>`;
+    d.addEventListener('click', e => {
+      if (e.target === d) { d.close(); return; }
+      const t = e.target.closest('[data-ac-tutup],[data-ac-balik],[data-ac-semua],[data-ac-buka],[data-ac-lompat],[data-ac-lipat]');
+      if (!t) return;
+      if (t.hasAttribute('data-ac-tutup')) d.close();
+      else if (t.hasAttribute('data-ac-balik')) { ac.riwayat.pop(); const r = ac.riwayat.pop(); if (r) window.esaAcuan(r[0], r[1]); }
+      else if (t.hasAttribute('data-ac-semua')) window.esaAcuan('*');
+      else if (t.hasAttribute('data-ac-buka')) window.esaAcuan(t.getAttribute('data-ac-buka'), t.getAttribute('data-no') || '');
+      else if (t.hasAttribute('data-ac-lompat')) lompatKe(t.getAttribute('data-ac-lompat'), true);
+      else if (t.hasAttribute('data-ac-lipat')) { const buka = t.getAttribute('data-ac-lipat') === '1'; d.querySelectorAll('details.esa-ac-bag').forEach(x => { x.open = buka; }); }
+    });
+    d.addEventListener('close', () => {
+      ac.riwayat = [];
+      if (!document.querySelector('dialog.esa-pop[open]')) document.documentElement.classList.remove('esa-pop-buka');
+    });
+    document.body.appendChild(d);
+    return d;
+  };
+  const lompatKe = (no, gulir) => {
+    const d = dialogAcuan(), el = d.querySelector('#' + CSS.escape(idBagian(no)));
+    if (!el) return;
+    const det = el.closest('details');
+    if (det) det.open = true;
+    d.querySelectorAll('.esa-ac-sorot').forEach(x => x.classList.remove('esa-ac-sorot'));
+    el.classList.add('esa-ac-sorot');
+    if (gulir) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+  };
+  const p = t => t ? `<p>${esc(t)}</p>` : '';
+  const htmlDok = D => {
+    const X = indeksAc();
+    const info = [['Nama asli', D.namaAsli], ['Penerbit', D.penerbit], ['Terbit', D.terbit], ['Status', D.status], ['Padanan', D.padanan]].filter(x => x[1]);
+    const struktur = D.struktur || [];
+    const nBagian = struktur.reduce((n, s) => n + 1 + (s.isi || []).length, 0);
+    const bagian = struktur.map((s, i) => `<details class="esa-ac-bag" id="${idBagian(s.no)}"${i === 0 && struktur.length < 4 ? ' open' : ''}>
+        <summary><span class="esa-ac-no">${esc(labelNo(D, s.no))}</span><b>${esc(s.judul)}</b><small>${(s.isi || []).length ? (s.isi || []).length + ' butir' : ''}</small></summary>
+        <div class="esa-ac-bag-isi">${p(s.inti)}${Array.isArray(s.poin) && s.poin.length ? `<ul>${s.poin.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${(s.isi || []).map(x => `<div class="esa-ac-klausul" id="${idBagian(x.no)}"><h5><span class="esa-ac-no">${esc(labelNo(D, x.no))}</span>${esc(x.judul)}</h5>${p(x.inti)}
+          ${Array.isArray(x.poin) && x.poin.length ? `<ul>${x.poin.map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : ''}
+          ${x.bukti ? `<p class="esa-ac-bukti"><b>Bukti yang biasa diminta:</b> ${esc(x.bukti)}</p>` : ''}
+          ${x.contoh ? `<p class="esa-ac-contoh"><b>Contoh:</b> ${esc(x.contoh)}</p>` : ''}</div>`).join('')}</div></details>`).join('');
+    const terkait = (D.terkait || []).filter(id => X.byId[id]);
+    return `<div class="esa-pop-hero esa-ac-hero" style="--w:#2a9d8f"><div class="esa-pop-ikon">${ikon(REGULASI[D.jenis] ? 'hukum' : 'perisai')}</div><div><span class="esa-pop-kicker">${esc(JENIS_AC[D.jenis] || 'Acuan')}</span><h3>${esc(D.kode)}</h3><p class="esa-ac-nama">${esc(D.nama)}</p></div></div>
+      <div class="esa-pop-isi esa-ac-isi" data-acuan-baku="${esc(D.id)}">
+        ${info.length ? `<dl class="esa-ac-info">${info.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : ''}
+        ${D.hakCipta ? `<p class="esa-ac-hak">${esc(D.hakCipta)}</p>` : ''}
+        <div class="esa-ac-ringkas">${p(D.ringkas)}</div>
+        <div class="esa-ac-dua"><div><b>Untuk siapa</b>${p(D.untuk)}</div><div><b>Kenapa penting</b>${p(D.kenapa)}</div></div>
+        ${D.analogi ? `<div class="esa-analogi"><span aria-hidden="true">💡</span><div><b>Bayangkan begini</b><p>${esc(D.analogi)}</p></div></div>` : ''}
+        ${struktur.length ? `<div class="esa-ac-bar"><h4>Isi ${REGULASI[D.jenis] ? 'per bab dan pasal' : D.jenis === 'skkni' ? 'per unit kompetensi' : 'per klausul'}</h4><small>${nBagian} bagian</small>
+          <span><button type="button" class="esa-materi-mini" data-ac-lipat="1">Buka semua</button> <button type="button" class="esa-materi-mini" data-ac-lipat="0">Tutup semua</button></span></div>
+          <nav class="esa-ac-daftar" aria-label="Daftar isi">${struktur.map(s => `<button type="button" data-ac-lompat="${esc(s.no)}"><span>${esc(s.no)}</span>${esc(s.judul)}</button>`).join('')}</nav>
+          <div class="esa-ac-struktur">${bagian}</div>` : ''}
+        ${Array.isArray(D.istilah) && D.istilah.length ? `<h4>Istilah penting</h4><dl class="esa-istilah">${D.istilah.map(x => `<div><dt>${esc(x.t)}</dt><dd>${esc(x.a)}</dd></div>`).join('')}</dl>` : ''}
+        ${Array.isArray(D.angka) && D.angka.length ? `<h4>Angka penting</h4><div class="esa-ac-tabel"><table><thead><tr><th>Nilai</th><th>Artinya</th><th>Dasar</th></tr></thead><tbody>${D.angka.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+        ${D.catatan ? `<p class="esa-materi-muted"><b>Catatan:</b> ${esc(D.catatan)}</p>` : ''}
+        ${terkait.length ? `<h4>Acuan terkait</h4><div class="esa-acuan-chips">${terkait.map(id => chip(X.byId[id])).join('')}</div>` : ''}
+        ${Array.isArray(D.dipakai) && D.dipakai.length ? `<h4>Dibahas di modul</h4><ul class="esa-ac-dipakai">${D.dipakai.map(x => `<li><span>${esc(x.kode)}</span>${esc(x.judul)}</li>`).join('')}</ul>` : ''}
+        ${Array.isArray(D.sumber) && D.sumber.length ? `<h4>Sumber</h4><ul class="esa-ac-sumber">${D.sumber.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.nama)}</a></li>`).join('')}</ul>` : ''}
+      </div>`;
+  };
+  const chip = d => `<button type="button" class="esa-acuan-chip" data-ac-buka="${esc(d.id)}" data-jenis="${esc(d.jenis)}"><b>${esc(d.kode)}</b><small>${esc(d.nama)}</small></button>`;
+  const htmlSemua = () => {
+    const X = indeksAc(), grup = {};
+    X.I.forEach(d => { (grup[d.jenis] = grup[d.jenis] || []).push(d); });
+    return `<div class="esa-pop-hero esa-ac-hero" style="--w:#2a9d8f"><div class="esa-pop-ikon">${ikon('buku')}</div><div><span class="esa-pop-kicker">Pustaka acuan</span><h3>Standar, SKKNI, dan regulasi</h3><p class="esa-ac-nama">${X.I.length} dokumen yang disebut di materi jalur ini. Pilih satu untuk membaca isinya per klausul atau pasal.</p></div></div>
+      <div class="esa-pop-isi esa-ac-isi">${Object.keys(JENIS_AC).filter(j => grup[j]).map(j => `<h4>${esc(JENIS_AC[j])}</h4><div class="esa-acuan-chips">${grup[j].map(chip).join('')}</div>`).join('')}</div>`;
+  };
+  // Buka satu acuan (id dari indeks), opsional langsung ke nomor bagian; '*' = daftar semua.
+  window.esaAcuan = function (id, no) {
+    const d = dialogAcuan(), tempat = d.querySelector('.esa-pop-tempat');
+    const X = indeksAc();
+    if (id !== '*' && !X.byId[id]) return;
+    if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+    document.documentElement.classList.add('esa-pop-buka');
+    const lalu = ac.riwayat[ac.riwayat.length - 1];
+    if (!lalu || lalu[0] !== id || lalu[1] !== (no || '')) ac.riwayat.push([id, no || '']);
+    const seb = d.querySelector('[data-ac-balik]'), prev = ac.riwayat[ac.riwayat.length - 2];
+    seb.disabled = !prev;
+    seb.querySelector('small').textContent = prev ? (prev[0] === '*' ? 'Semua acuan' : X.byId[prev[0]].kode) + (prev[1] ? ' · ' + prev[1] : '') : '';
+    d.querySelector('[data-ac-semua]').disabled = id === '*';
+    d.querySelector('.esa-pop-pos').textContent = id === '*' ? '' : X.byId[id].kode;
+    if (id === '*') { tempat.innerHTML = htmlSemua(); tempat.scrollTop = 0; d.setAttribute('aria-label', 'Pustaka acuan'); return; }
+    d.setAttribute('aria-label', X.byId[id].kode);
+    const tampil = () => {
+      const D = window.ACUAN_S6 && window.ACUAN_S6[id];
+      if (!D) { tempat.innerHTML = `<div class="esa-pop-isi"><p>Isi acuan belum bisa dimuat. Periksa koneksi lalu coba lagi.</p></div>`; return; }
+      tempat.innerHTML = htmlDok(D);
+      tautkan(tempat.querySelector('.esa-ac-isi'), null);
+      tempat.scrollTop = 0;
+      if (no) lompatKe(no, true);
+    };
+    if (window.ACUAN_S6) tampil();
+    else { tempat.innerHTML = '<div class="esa-pop-isi"><p class="esa-materi-muted">Memuat isi acuan…</p></div>'; muatAcuan(tampil); }
+  };
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.esa-acuan-taut');
+    if (!t) return;
+    e.preventDefault();
+    window.esaAcuan(t.getAttribute('data-acuan'), t.getAttribute('data-no') || '');
+  });
+  // Blok di halaman modul: semua acuan yang disebut modul ini, SKKNI-nya paling depan.
+  const blokAcuan = L => {
+    const X = indeksAc(), ids = (L.acuan || []).filter(id => X.byId[id]);
+    if (!ids.length) return '';
+    return `<section class="esa-acuan-blok" id="esa-m-acuan" aria-label="Standar dan regulasi terkait">
+      <h4 class="esa-grup"><span>Standar, SKKNI, dan regulasi terkait</span><small>${ids.length} dokumen</small></h4>
+      <p class="esa-materi-muted">Klik untuk membaca isinya per klausul atau pasal. Setiap sebutan standar, SKKNI, regulasi, atau "klausul …" di dalam materi juga bisa diklik.</p>
+      <div class="esa-acuan-chips">${ids.map(id => chip(X.byId[id])).join('')}</div>
+      <button type="button" class="esa-acuan-semua" data-ac-semua-luar onclick="esaAcuan('*')">Lihat semua pustaka acuan (${X.I.length} dokumen)</button>
+    </section>`;
+  };
+  // Chip di halaman modul berada di luar dialog acuan: tangani kliknya di sini.
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('#esa-materi-block [data-ac-buka]');
+    if (t) window.esaAcuan(t.getAttribute('data-ac-buka'));
+  });
 
   // ---------- Penempatan isi ke bab ----------
   // Materi disusun per BAB topik bahasan (sub-bab pendalaman). Butir umum unit
@@ -371,6 +631,7 @@
         <div class="esa-mh-prog" aria-live="polite"><span><b class="esa-prog-n">0</b> dari ${total} ${satuan} dibuka</span><i><em></em></i></div>
       </header>
       ${daftarHtml}
+      ${blokAcuan(L)}
       <div class="esa-panels" hidden>${P.join('')}</div>
       <dialog class="esa-pop" aria-label="Materi" onclick="esaPopTombol(event)" onkeydown="esaPopTombol(event)" onclose="esaPopSelesai()">
         <div class="esa-pop-bingkai">

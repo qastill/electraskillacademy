@@ -15,6 +15,7 @@ node tests/aset-ringan.test.mjs      # tanpa browser
 node tests/sertifikat-share.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs      # tanpa browser
 node tests/module-thumbs.test.mjs    # tanpa browser
+node tests/acuan-s6.test.mjs         # tanpa browser: pustaka standar/SKKNI/regulasi S6
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 

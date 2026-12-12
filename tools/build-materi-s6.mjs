@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { pencocok } from './bab-materi.mjs';
+import { bangunAcuan } from './acuan-s6.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -199,7 +200,18 @@ window.QUIZ_BANK_S6 = ` + JSON.stringify(bankS6) + ';\n');
 {
   const renderer = rd('tools/ikon-s6.js') + rd('tools/materi-s6-renderer.js');
   const header = `// Materi per unit kompetensi jalur S6 (Energy Audit Academy).\n// DIBANGKITKAN oleh tools/build-materi-s6.mjs dari sertifikasi-energi/*.js —\n// jangan disunting langsung; ubah sumbernya lalu jalankan ulang skripnya.\n// Dimuat lazy oleh openModul() hanya untuk jalur yang punya TRACK_EXTRA.materi.\n`;
-  wr('data/materi-s6.js', header + 'window.MATERI_S6 = ' + JSON.stringify(materi) + ';\n' + renderer);
+  // Pustaka acuan (standar, SKKNI, regulasi): indeks kecil ikut materi-s6.js
+  // untuk tautan otomatis; isi lengkapnya di data/acuan-s6.js, dimuat saat dibuka.
+  const AC = bangunAcuan({ ROOT, U, SKKNI, materi });
+  for (const [k, ids] of Object.entries(AC.perModul)) materi[k].acuan = ids;
+  wr('data/acuan-s6.js', `// Pustaka acuan jalur S6: isi lengkap standar, SKKNI, dan regulasi yang disebut
+// di materi. DIBANGKITKAN oleh tools/build-materi-s6.mjs dari
+// sertifikasi-energi/acuan/*.json dan sertifikasi-energi/skkni/*.json — jangan
+// disunting langsung. Dimuat lazy oleh perender materi saat acuan dibuka.
+// Isi standar ISO/IEC/SNI berbayar ditulis ulang sebagai penjelasan, bukan salinan naskah.
+window.ACUAN_S6 = ` + JSON.stringify(AC.data) + ';\n');
+  console.log(`Acuan: ${AC.indeks.length} dokumen, ${AC.indeks.reduce((n, d) => n + d.no.length, 0)} bagian bernomor`);
+  wr('data/materi-s6.js', header + 'window.MATERI_S6 = ' + JSON.stringify(materi) + ';\nwindow.ACUAN_S6_INDEX = ' + JSON.stringify(AC.indeks) + ';\n' + renderer);
 }
 
 // ---------- quiz-bank.js ----------
