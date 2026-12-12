@@ -81,7 +81,8 @@ Judul teori (`teori[].nama`), judul topik inti (`inti[].judul`), dan judul kasus
   Satuan TOE"; "Jebakan dan pertanyaan asesor" → "Kesalahan Umum dan
   Pertanyaan Asesor".
 - Huruf besar di awal setiap kata, kecuali kata tugas (dan, atau, di, ke, dari,
-  yang, untuk, pada, dengan, sebagai, dalam, terhadap, …). Singkatan dan
+  yang, untuk, pada, dengan, sebagai, dalam, terhadap, menurut, sebelum,
+  setelah, saat, karena, akibat, …). Singkatan dan
   satuan tetap seperti aslinya (ISO, kWh).
 - Tanpa sapaan "kamu".
 

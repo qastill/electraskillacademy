@@ -32,7 +32,7 @@ const poin = (arr, a, b, nama, cek) => {
 };
 // Judul formal: setiap kata diawali huruf besar kecuali kata tugas (Judul Bab
 // gaya akademik), dan tanpa sapaan "kamu".
-const TUGAS = new Set('dan atau di ke dari yang untuk pada dengan sebagai dalam terhadap oleh serta tentang per bagi antara secara tanpa melalui menurut hingga sampai vs dan/atau'.split(' '));
+const TUGAS = new Set('dan atau di ke dari yang untuk pada dengan sebagai dalam terhadap oleh serta tentang per bagi antara secara tanpa melalui menurut hingga sampai sebelum sesudah setelah saat ketika selama agar supaya karena bila jika akibat vs dan/atau'.split(' '));
 const judulFormal = s => typeof s === 'string' && !/\bkamu\b/i.test(s) && s.split(/\s+/).every((w, i) => {
   const h = w.replace(/^[("“'«·–-]+/, '');
   if (!h || !/^\p{L}/u.test(h)) return true;

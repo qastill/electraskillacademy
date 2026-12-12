@@ -19764,7 +19764,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Efisiensi berantai dikalikan: η = η fan × η transmisi × η motor, karena keluaran satu tahap menjadi masukan tahap berikutnya. Rata-rata efisiensi menghasilkan angka yang terlalu tinggi. Mengambil efisiensi terendah mengabaikan rugi tahap lainnya. Menjumlahkan efisiensi tidak bermakna fisik dan bisa menghasilkan angka di atas 100%.",
-   "bab": "inti-2"
+   "bab": "teori"
   },
   {
    "type": "theory",
@@ -20568,7 +20568,7 @@ window.QUIZ_BANK = {
    ],
    "a": 0,
    "explain": "Jika penghematan 8% diukur dengan meter berakurasi ±5%, hasilnya tidak bermakna. Pilih akurasi yang membuat ketidakpastian jauh lebih kecil dari penghematan.",
-   "bab": "teori"
+   "bab": "inti-1"
   }
  ],
  "5F.06": [
