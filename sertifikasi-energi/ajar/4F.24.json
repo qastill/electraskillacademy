@@ -332,7 +332,6 @@
     {
       "judul": "Trafo dan Rugi-ruginya",
       "poin": "Trafo membatasi beban lewat kapasitas kVA, dan terus membuang energi lewat rugi tanpa beban dan rugi berbeban.",
-      "ingat": "Trafo cadangan yang bertegangan tetap membuang energi 24 jam sehari.",
       "butir": [
         {
           "k": "Definisi trafo",
@@ -354,12 +353,59 @@
           "k": "Sumber angka rugi",
           "t": "Ambil angka rugi dari lembar uji pabrikan, lalu hitung per blok waktu dari kurva beban."
         }
-      ]
+      ],
+      "analogi": "Rugi tanpa beban trafo seperti mesin mobil yang dibiarkan menyala saat parkir: bensin tetap terbakar walau mobil diam. Rugi berbeban seperti hambatan angin yang naik dengan kuadrat kecepatan.",
+      "ingat": "Trafo cadangan yang bertegangan tetap membuang energi 24 jam sehari.",
+      "studi": {
+        "judul": "Lembar Perkiraan Rugi Energi Trafo 1.000 kVA",
+        "keluaran": {
+          "judul": "Lembar hitung rugi trafo tahunan",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Rugi tanpa beban",
+                "Lembar uji pabrikan",
+                "1,8 kW"
+              ],
+              [
+                "Pembebanan kuadrat",
+                "0,45²",
+                "0,2025"
+              ],
+              [
+                "Rugi berbeban",
+                "11 kW × 0,2025",
+                "≈ 2,23 kW"
+              ],
+              [
+                "Rugi total",
+                "1,8 + 2,23",
+                "≈ 4,03 kW"
+              ],
+              [
+                "Rugi energi tahunan",
+                "4,03 kW × 8.760 jam",
+                "≈ 35.300 kWh/tahun"
+              ],
+              [
+                "Hitungan salah (linear)",
+                "11 × 0,45",
+                "4,95 kW, terlalu besar"
+              ]
+            ]
+          },
+          "catatan": "Bila rugi tanpa beban dilupakan, hasilnya terlalu kecil. Rugi tanpa beban berjalan 8.760 jam selama trafo bertegangan."
+        }
+      }
     },
     {
       "judul": "Panel Distribusi dan Diagram Satu Garis",
       "poin": "MSB membagi dan melindungi daya dari trafo, DB memasok beban akhir, dan diagram satu garis adalah petanya.",
-      "ingat": "Tanpa diagram satu garis, titik ukur bisa tumpang tindih atau terlewat.",
       "butir": [
         {
           "k": "MSB",
@@ -381,12 +427,64 @@
           "k": "Cek beban tak tercatat",
           "t": "Jumlahkan energi semua DB dan bandingkan dengan meter MSB untuk mencari beban yang belum tercatat."
         }
-      ]
+      ],
+      "analogi": "Diagram satu garis seperti peta pipa air rumah dari meteran utama ke tiap keran: bila jumlah air semua keran lebih kecil dari angka meteran, ada keran tersembunyi atau pipa bocor.",
+      "ingat": "Tanpa diagram satu garis, titik ukur bisa tumpang tindih atau terlewat.",
+      "studi": {
+        "judul": "Pemeriksaan Keseimbangan Energi Panel Utama dan Panel Cabang",
+        "keluaran": {
+          "judul": "Lembar keseimbangan energi MSB dan DB",
+          "tabel": {
+            "head": [
+              "Panel",
+              "kWh per tahun",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "DB produksi",
+                "1.200.000",
+                "1.200.000 ÷ 2.800.000 ≈ 43%: prioritas audit"
+              ],
+              [
+                "DB utilitas",
+                "800.000",
+                "Sub-meter"
+              ],
+              [
+                "DB AC kantor",
+                "450.000",
+                "Sub-meter"
+              ],
+              [
+                "DB penerangan",
+                "200.000",
+                "Sub-meter"
+              ],
+              [
+                "Jumlah DB",
+                "2.650.000",
+                "Penjumlahan empat DB"
+              ],
+              [
+                "Meter utama MSB",
+                "2.800.000",
+                "Rekaman meter utama"
+              ],
+              [
+                "Selisih",
+                "2.800.000 − 2.650.000 = 150.000",
+                "≈ 5,4%: terlalu besar untuk rugi kabel saja"
+              ]
+            ]
+          },
+          "catatan": "Selisih 5,4% menandakan ada beban yang tidak lewat sub-meter. Telusuri diagram satu garis untuk menemukannya."
+        }
+      }
     },
     {
       "judul": "Perekaman dan Analisis Kurva Beban",
       "poin": "Kurva beban adalah grafik daya terhadap waktu untuk membaca puncak, rata-rata, beban dasar, dan faktor beban.",
-      "ingat": "Beban dasar tinggi saat produksi libur adalah tanda peralatan lupa dimatikan.",
       "butir": [
         {
           "k": "Langkah 1",
@@ -412,12 +510,59 @@
           "k": "Langkah 6",
           "t": "Ubah kW puncak menjadi kVA dengan membaginya dengan faktor daya, lalu bandingkan dengan kapasitas trafo."
         }
-      ]
+      ],
+      "analogi": "Kurva beban seperti grafik pengunjung minimarket per jam: terlihat jam paling ramai, jam sepi, dan berapa pengunjung yang tetap ada walau tengah malam.",
+      "ingat": "Beban dasar tinggi saat produksi libur adalah tanda peralatan lupa dimatikan.",
+      "studi": {
+        "judul": "Lembar Angka Penting Kurva Beban Harian",
+        "keluaran": {
+          "judul": "Lembar olahan kurva beban harian",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Energi sehari",
+                "Rekaman sisi sekunder trafo",
+                "14.400 kWh"
+              ],
+              [
+                "Beban rata-rata",
+                "14.400 kWh ÷ 24 jam",
+                "600 kW"
+              ],
+              [
+                "Beban puncak",
+                "Titik tertinggi kurva",
+                "900 kW (faktor daya 0,90)"
+              ],
+              [
+                "Faktor beban",
+                "600 ÷ 900",
+                "≈ 0,67"
+              ],
+              [
+                "Daya semu saat puncak",
+                "900 ÷ 0,90",
+                "1.000 kVA"
+              ],
+              [
+                "Pembebanan trafo saat puncak",
+                "1.000 ÷ 1.250 kVA",
+                "80%"
+              ]
+            ]
+          },
+          "catatan": "Pembebanan trafo selalu dihitung dalam kVA. Puncak dapat diturunkan dengan menggeser beban yang tidak kritis."
+        }
+      }
     },
     {
       "judul": "Pengelolaan Beban Puncak",
       "poin": "Panduan memberi empat strategi: geser beban, lepas beban, penyimpanan dingin, dan kapasitor koreksi faktor daya.",
-      "ingat": "Menggeser beban tidak mengurangi kWh, tetapi mengurangi rupiah.",
       "butir": [
         {
           "k": "Alasan",
@@ -443,12 +588,59 @@
           "k": "Tarif di Indonesia",
           "t": "Tarif PLN membedakan WBP dan LWBP, dan kelebihan kVARh dikenakan biaya bila faktor daya rata-rata di bawah 0,85."
         }
-      ]
+      ],
+      "analogi": "Menggeser beban seperti memesan tiket pesawat di hari sepi yang lebih murah: perjalanannya sama, tetapi ongkosnya lebih kecil.",
+      "ingat": "Menggeser beban tidak mengurangi kWh, tetapi mengurangi rupiah.",
+      "studi": {
+        "judul": "Lembar Hitung Penghematan Geser Beban Pompa Tandon",
+        "keluaran": {
+          "judul": "Lembar hitung geser beban",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Energi yang digeser",
+                "75 kW × 4 jam",
+                "300 kWh/hari"
+              ],
+              [
+                "Selisih tarif",
+                "Rp 2.100 − Rp 1.400",
+                "Rp 700/kWh"
+              ],
+              [
+                "Penghematan harian",
+                "300 × Rp 700",
+                "Rp 210.000"
+              ],
+              [
+                "Penghematan tahunan",
+                "Rp 210.000 × 300 hari",
+                "Rp 63 juta"
+              ],
+              [
+                "Kebutuhan daya di WBP",
+                "Pompa tidak lagi menyala di WBP",
+                "Turun 75 kW"
+              ],
+              [
+                "Jumlah kWh",
+                "—",
+                "Tetap; yang turun biayanya"
+              ]
+            ]
+          },
+          "catatan": "Tarif WBP dan LWBP di sini adalah ilustrasi, bukan tarif resmi."
+        }
+      }
     },
     {
       "judul": "Sumber, Pengukuran, dan Peredaman Harmonisa",
       "poin": "Harmonisa berasal dari beban nonlinier dan menimbulkan panas, salah baca meter, trip palsu, serta resonansi kapasitor.",
-      "ingat": "Ukur harmonisa sebelum memasang kapasitor.",
       "butir": [
         {
           "k": "Sumber",
@@ -470,12 +662,59 @@
           "k": "Perhatian",
           "t": "Sebelum memasang kapasitor, ukur harmonisa dulu karena kapasitor bisa beresonansi."
         }
-      ]
+      ],
+      "analogi": "Harmonisa seperti nada sumbang dalam paduan suara: nada dasar 50 Hz masih ada, tetapi nada kelipatannya (150, 250, 350 Hz) membuat suara kacau dan peralatan lebih cepat panas.",
+      "ingat": "Ukur harmonisa sebelum memasang kapasitor.",
+      "studi": {
+        "judul": "Lembar Analisis Harmonisa Arus Panel Drive",
+        "keluaran": {
+          "judul": "Lembar spektrum harmonisa arus",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Frekuensi",
+              "Arus"
+            ],
+            "rows": [
+              [
+                "Dasar (orde 1)",
+                "50 Hz",
+                "100 A"
+              ],
+              [
+                "Harmonisa ke-3",
+                "3 × 50 = 150 Hz",
+                "10 A"
+              ],
+              [
+                "Harmonisa ke-5",
+                "250 Hz",
+                "30 A"
+              ],
+              [
+                "Harmonisa ke-7",
+                "350 Hz",
+                "20 A"
+              ],
+              [
+                "THD arus",
+                "√(10² + 30² + 20²) ÷ 100 = √1.400 ÷ 100",
+                "≈ 37,4%"
+              ],
+              [
+                "Arus efektif total",
+                "√(100² + 1.400) = √11.400",
+                "≈ 106,8 A"
+              ]
+            ]
+          },
+          "catatan": "Arus efektif sekitar 6,8% lebih besar dari arus dasar; selisih ini menambah panas di kabel dan trafo. Ukur harmonisa sebelum memasang kapasitor."
+        }
+      }
     },
     {
       "judul": "Pengumpulan Data dan Tarif Rata-rata",
       "poin": "Data dikumpulkan berurutan dari diagram satu garis sampai tarif, dan tarif rata-rata dihitung dari total biaya dibagi total kWh.",
-      "ingat": "Jangan merata-ratakan tarif WBP dan LWBP begitu saja.",
       "butir": [
         {
           "k": "Delapan kelompok data",
@@ -497,7 +736,56 @@
           "k": "Keseimbangan fasa",
           "t": "Dihitung dari simpangan terbesar dibagi rata-rata ketiga fasa."
         }
-      ]
+      ],
+      "analogi": "Tarif rata-rata tertimbang seperti menghitung harga rata-rata beras: 23 kg beras murah dan 5 kg beras mahal tidak dirata-ratakan dari dua harga, tetapi dari total uang dibagi total kilogram.",
+      "ingat": "Jangan merata-ratakan tarif WBP dan LWBP begitu saja.",
+      "studi": {
+        "judul": "Lembar Hitung Tarif Listrik Rata-Rata Tertimbang",
+        "keluaran": {
+          "judul": "Lembar tarif rata-rata",
+          "tabel": {
+            "head": [
+              "Blok waktu",
+              "kWh per tahun",
+              "Tarif (ilustrasi)",
+              "Biaya"
+            ],
+            "rows": [
+              [
+                "LWBP",
+                "2.300.000",
+                "Rp 1.400/kWh",
+                "Rp 3,22 miliar"
+              ],
+              [
+                "WBP",
+                "500.000",
+                "Rp 2.100/kWh",
+                "Rp 1,05 miliar"
+              ],
+              [
+                "Total",
+                "2.800.000",
+                "—",
+                "Rp 4,27 miliar"
+              ],
+              [
+                "Tarif rata-rata",
+                "4.270.000.000 ÷ 2.800.000",
+                "—",
+                "Rp 1.525/kWh"
+              ],
+              [
+                "Hitungan salah",
+                "(1.400 + 2.100) ÷ 2",
+                "—",
+                "Rp 1.750/kWh, tidak ditimbang"
+              ]
+            ]
+          },
+          "catatan": "Peralatan yang jam kerjanya tetap, misalnya pompa malam, memakai tarif jam itu, bukan tarif rata-rata."
+        }
+      }
     }
   ],
   "peta": {
@@ -623,49 +911,349 @@
       "t": "Minta dan cocokkan diagram satu garis",
       "cara": "Minta diagram dari bagian teknik. Telusuri trafo, MSB, DB, kapasitor, ATS, dan meter bersama teknisi. Catat dan gambar ulang setiap perbedaan.",
       "kenapa": "Diagram adalah peta untuk semua pengukuran berikutnya.",
-      "hasil": "Diagram satu garis yang sudah diverifikasi."
+      "hasil": "Diagram satu garis yang sudah diverifikasi.",
+      "contoh": {
+        "judul": "Verifikasi diagram satu garis PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Komponen",
+            "Di diagram",
+            "Di lapangan",
+            "Tindakan"
+          ],
+          "rows": [
+            [
+              "Trafo 1.600 kVA",
+              "Ada",
+              "Sesuai",
+              "—"
+            ],
+            [
+              "MSB: pemutus utama dan bank kapasitor",
+              "Ada",
+              "Sesuai",
+              "Titik pasang power analyzer"
+            ],
+            [
+              "DB mesin tenun",
+              "Ada",
+              "Sesuai",
+              "Titik ukur cabang"
+            ],
+            [
+              "DB pompa pengisi tandon 55 kW",
+              "Tidak ada",
+              "Ditemukan",
+              "Digambar ulang dan diberi titik ukur"
+            ]
+          ]
+        },
+        "catatan": "Perbedaan diagram dengan lapangan adalah ilustrasi, ditelusuri bersama teknisi pabrik."
+      }
     },
     {
       "t": "Catat data trafo",
       "cara": "Catat nameplate setiap trafo: kVA, tegangan, dan nomor seri. Minta lembar uji untuk angka rugi tanpa beban dan rugi berbeban penuh. Bila tidak ada, tulis bahwa rugi diperkirakan dari trafo sejenis.",
       "kenapa": "Tanpa angka rugi, kamu tidak bisa menghitung energi yang hilang di trafo.",
-      "hasil": "Tabel data dan kapasitas trafo."
+      "hasil": "Tabel data dan kapasitas trafo.",
+      "contoh": {
+        "judul": "Tabel data trafo PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Jumlah trafo",
+              "1 unit"
+            ],
+            [
+              "Kapasitas",
+              "1.600 kVA (nameplate)"
+            ],
+            [
+              "Tegangan dan nomor seri",
+              "Dicatat dari nameplate"
+            ],
+            [
+              "Rugi tanpa beban dan berbeban penuh",
+              "Lembar uji tidak ada; diperkirakan dari trafo sejenis"
+            ],
+            [
+              "Pemakaian berikutnya",
+              "Pembebanan dan rugi trafo per blok waktu"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Kumpulkan rekening 12 bulan",
       "cara": "Minta rekening PLN 12 bulan berturut-turut. Catat kWh WBP, kWh LWBP, kelebihan kVARh, dan total biaya.",
       "kenapa": "Rekening memberi gambaran total dan menjadi dasar tarif rata-rata.",
-      "hasil": "Tabel konsumsi dan biaya tahunan."
+      "hasil": "Tabel konsumsi dan biaya tahunan.",
+      "contoh": {
+        "judul": "Tabel konsumsi dan biaya tahunan PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Komponen",
+            "kWh per tahun",
+            "Tarif (ilustrasi)",
+            "Biaya per tahun"
+          ],
+          "rows": [
+            [
+              "WBP",
+              "3.900 × 300 = 1.170.000",
+              "Rp 2.100/kWh",
+              "Rp 2.457.000.000"
+            ],
+            [
+              "LWBP",
+              "14.820 × 300 = 4.446.000",
+              "Rp 1.400/kWh",
+              "Rp 6.224.400.000"
+            ],
+            [
+              "Kelebihan kVARh",
+              "—",
+              "—",
+              "Rp 0 (faktor daya ≥ 0,85)"
+            ],
+            [
+              "Total",
+              "18.720 × 300 = 5.616.000",
+              "—",
+              "Rp 8.681.400.000"
+            ]
+          ]
+        },
+        "catatan": "Energi rata-rata sehari 18.720 kWh dan 300 hari operasi dari contoh kasus. Pembagian 3.900 kWh WBP dan 14.820 kWh LWBP per hari adalah ilustrasi; hari libur diabaikan."
+      }
     },
     {
       "t": "Rekam beban dengan power analyzer",
       "cara": "Pasang alat di sisi sekunder trafo atau masukan MSB, dengan izin kerja dan prosedur LOTO bila perlu. Rekam minimal satu siklus operasi, sebaiknya seminggu dengan interval 15 menit.",
       "kenapa": "Satu pembacaan sesaat tidak menggambarkan beban yang berubah sepanjang hari.",
-      "hasil": "Data kW, kVA, faktor daya, harmonisa, dan arus tiap fasa."
+      "hasil": "Data kW, kVA, faktor daya, harmonisa, dan arus tiap fasa.",
+      "contoh": {
+        "judul": "Setelan perekaman PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Setelan"
+          ],
+          "rows": [
+            [
+              "Lokasi",
+              "Masukan MSB, setelah trafo 1.600 kVA"
+            ],
+            [
+              "Durasi",
+              "7 hari, termasuk akhir pekan"
+            ],
+            [
+              "Interval",
+              "15 menit → 96 data per hari × 7 = 672 data per besaran"
+            ],
+            [
+              "Besaran",
+              "kW, kVA, faktor daya, harmonisa, dan arus tiap fasa"
+            ],
+            [
+              "Keselamatan",
+              "Izin kerja, pendamping teknisi, LOTO bila sambungan harus disentuh"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Susun kurva beban dan hitung angka penting",
       "cara": "Plot daya terhadap waktu. Hitung beban puncak, minimum, rata-rata, faktor beban, dan pembebanan trafo. Hitung ketidakseimbangan fasa.",
       "kenapa": "Angka ini menunjukkan di mana peluang hemat berada.",
-      "hasil": "Kurva beban dan tabel pembebanan."
+      "hasil": "Kurva beban dan tabel pembebanan.",
+      "contoh": {
+        "judul": "Tabel pembebanan PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Beban rata-rata",
+              "18.720 kWh ÷ 24 jam",
+              "780 kW"
+            ],
+            [
+              "Beban puncak",
+              "Titik tertinggi kurva",
+              "1.170 kW (faktor daya 0,90)"
+            ],
+            [
+              "Faktor beban",
+              "780 ÷ 1.170",
+              "0,67"
+            ],
+            [
+              "Daya semu puncak",
+              "1.170 ÷ 0,90",
+              "1.300 kVA"
+            ],
+            [
+              "Pembebanan trafo saat puncak",
+              "1.300 ÷ 1.600 × 100%",
+              "81,25%"
+            ],
+            [
+              "Ketidakseimbangan fasa",
+              "Arus R 1.900, S 1.880, T 1.850 A; rata-rata 1.876,7 A",
+              "26,7 ÷ 1.876,7 ≈ 1,4%"
+            ]
+          ]
+        },
+        "catatan": "Arus tiap fasa saat puncak adalah ilustrasi yang cocok dengan 1.300 kVA pada 400 V (sekitar 1.876 A)."
+      }
     },
     {
       "t": "Periksa kualitas daya",
       "cara": "Bandingkan faktor daya dengan batas 0,85 pada tarif PLN. Hitung THD arus di panel yang banyak beban nonliniernya. Pakai alat true-RMS.",
       "kenapa": "Faktor daya rendah memicu biaya kVARh, dan harmonisa bisa merusak kapasitor.",
-      "hasil": "Catatan kualitas daya."
+      "hasil": "Catatan kualitas daya.",
+      "contoh": {
+        "judul": "Catatan kualitas daya PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Nilai",
+            "Acuan",
+            "Penilaian"
+          ],
+          "rows": [
+            [
+              "Faktor daya saat puncak",
+              "0,90",
+              "Batas PLN 0,85",
+              "Memenuhi"
+            ],
+            [
+              "THD arus panel mesin tenun",
+              "√(30² + 20²) ÷ 200 A ≈ 18%",
+              "Dibandingkan sebelum dan sesudah peredam",
+              "Perlu dipantau"
+            ],
+            [
+              "Alat ukur",
+              "True-RMS dengan fitur harmonisa",
+              "—",
+              "Bacaan arus efektif sah"
+            ],
+            [
+              "Rencana kapasitor tambahan",
+              "Belum diperlukan",
+              "Ukur harmonisa lebih dulu",
+              "Hindari resonansi"
+            ]
+          ]
+        },
+        "catatan": "Arus harmonisa panel mesin tenun (dasar 200 A, ke-5 30 A, ke-7 20 A) adalah ilustrasi."
+      }
     },
     {
       "t": "Hitung tarif rata-rata",
       "cara": "Bagi total biaya listrik dengan total kWh. Untuk peralatan yang jam kerjanya tetap, siapkan tarif jam itu.",
       "kenapa": "Nilai rupiah setiap usulan bergantung pada tarif yang benar.",
-      "hasil": "Tarif rata-rata dan tarif per periode."
+      "hasil": "Tarif rata-rata dan tarif per periode.",
+      "contoh": {
+        "judul": "Lembar tarif PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Tarif",
+            "Hitungan",
+            "Hasil",
+            "Dipakai untuk"
+          ],
+          "rows": [
+            [
+              "Rata-rata tertimbang",
+              "Rp 8.681.400.000 ÷ 5.616.000 kWh",
+              "≈ Rp 1.546/kWh",
+              "Peralatan dengan jam kerja tidak tetap"
+            ],
+            [
+              "WBP",
+              "Tarif ilustrasi",
+              "Rp 2.100/kWh",
+              "Pompa tandon saat ini (17.00–22.00)"
+            ],
+            [
+              "LWBP",
+              "Tarif ilustrasi",
+              "Rp 1.400/kWh",
+              "Pompa tandon setelah dipindah ke malam"
+            ],
+            [
+              "Hitungan salah",
+              "(2.100 + 1.400) ÷ 2",
+              "Rp 1.750/kWh",
+              "Tidak dipakai"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Susun usulan pengelolaan beban",
       "cara": "Pilih dari empat strategi: geser beban, lepas beban, penyimpanan dingin, kapasitor. Tambahkan peredam harmonisa bila perlu. Hitung penghematannya.",
       "kenapa": "Temuan baru berguna bila menjadi usulan dengan angka.",
-      "hasil": "Daftar usulan dengan penghematan kWh dan rupiah."
+      "hasil": "Daftar usulan dengan penghematan kWh dan rupiah.",
+      "contoh": {
+        "judul": "Daftar usulan pengelolaan beban PT Tenun Sari Lestari",
+        "tabel": {
+          "head": [
+            "Usulan",
+            "Strategi",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Pindah pompa tandon ke LWBP",
+              "Geser beban",
+              "55 kW × 5 jam × Rp 700 × 300 hari",
+              "Rp 57.750.000 per tahun; kWh tetap"
+            ],
+            [
+              "Dampak pada puncak",
+              "Geser beban",
+              "1.170 − 55 = 1.115 kW",
+              "Faktor beban 780 ÷ 1.115 ≈ 0,70"
+            ],
+            [
+              "Pembebanan trafo baru",
+              "—",
+              "1.115 ÷ 0,90 = 1.238,9 kVA",
+              "≈ 77,4% dari 1.600 kVA"
+            ],
+            [
+              "Bank kapasitor tambahan",
+              "Koreksi faktor daya",
+              "Faktor daya 0,90 ≥ 0,85",
+              "Tidak mendesak"
+            ],
+            [
+              "Peredam harmonisa",
+              "Choke AC pada drive",
+              "THD arus ± 18%",
+              "Dikaji bila THD naik"
+            ]
+          ]
+        },
+        "catatan": "Penurunan puncak berlaku bila pompa memang menyala saat puncak terjadi. Tarif adalah ilustrasi."
+      }
     }
   ],
   "rangkuman": [

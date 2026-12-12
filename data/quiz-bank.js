@@ -18735,6 +18735,19 @@ window.QUIZ_BANK = {
    "a": 1,
    "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum sekitar 12 W/m². Lux meter dipakai pada bidang kerja (±0,8 m dari lantai).",
    "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Alat ukur untuk audit energi harus memiliki …",
+   "opts": [
+    "Warna cerah",
+    "Sertifikat kalibrasi yang masih berlaku dan dicatat dalam laporan",
+    "Merek terkenal",
+    "Baterai cadangan saja"
+   ],
+   "a": 1,
+   "explain": "Hasil ukur tanpa kalibrasi tidak dapat dipertanggungjawabkan. Nomor seri dan tanggal kalibrasi dicantumkan di laporan sebagai bagian dari ketertelusuran.",
+   "bab": "inti-1"
   }
  ],
  "4F.07": [
@@ -18796,6 +18809,19 @@ window.QUIZ_BANK = {
   },
   {
    "type": "theory",
+   "q": "Pengukuran suhu dan kelembapan ruang ber-AC untuk audit sebaiknya …",
+   "opts": [
+    "Sekali di dekat AC",
+    "Pada beberapa titik di zona hunian, pada jam operasi puncak, dibandingkan dengan standar kenyamanan (sekitar 24–27 °C, RH 40–60%)",
+    "Di luar gedung",
+    "Di ruang panel"
+   ],
+   "a": 1,
+   "explain": "Set point terlalu rendah adalah pemborosan umum. Pengukuran di zona hunian saat puncak menunjukkan kondisi nyata, dan kenaikan set point 1 °C menghemat sekitar 3–6% energi AC.",
+   "bab": "teori"
+  },
+  {
+   "type": "theory",
    "q": "Perilaku pengguna gedung yang dicatat auditor sebagai peluang no-cost antara lain …",
    "opts": [
     "Penggantian trafo",
@@ -18820,7 +18846,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Citra termal memvisualkan perbedaan suhu permukaan sehingga isolasi rusak, steam trap gagal, dan koneksi listrik panas cepat terdeteksi. Kuantifikasi kehilangan panas tetap perlu perhitungan.",
-   "bab": "inti-1"
+   "bab": "inti-2"
   }
  ],
  "4F.11": [
@@ -18841,29 +18867,29 @@ window.QUIZ_BANK = {
  "4F.12": [
   {
    "type": "theory",
-   "q": "Pengukuran suhu dan kelembapan ruang ber-AC untuk audit sebaiknya …",
+   "q": "Investasi penggantian 500 lampu TL 36 W (ballast 46 W) menjadi LED 18 W, 10 jam/hari, 300 hari/tahun, tarif Rp 1.445/kWh. Penghematan tahunan sekitar …",
    "opts": [
-    "Sekali di dekat AC",
-    "Pada beberapa titik di zona hunian, pada jam operasi puncak, dibandingkan dengan standar kenyamanan (sekitar 24–27 °C, RH 40–60%)",
-    "Di luar gedung",
-    "Di ruang panel"
+    "Rp 6 juta",
+    "Rp 60,7 juta",
+    "Rp 600 juta",
+    "Rp 1,2 juta"
    ],
    "a": 1,
-   "explain": "Set point terlalu rendah adalah pemborosan umum. Pengukuran di zona hunian saat puncak menunjukkan kondisi nyata, dan kenaikan set point 1 °C menghemat sekitar 3–6% energi AC.",
-   "bab": "inti-3"
+   "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini.",
+   "bab": "inti-8"
   },
   {
    "type": "theory",
-   "q": "Alat ukur untuk audit energi harus memiliki …",
+   "q": "Simple payback period adalah …",
    "opts": [
-    "Warna cerah",
-    "Sertifikat kalibrasi yang masih berlaku dan dicatat dalam laporan",
-    "Merek terkenal",
-    "Baterai cadangan saja"
+    "Penghematan tahunan dibagi investasi",
+    "Investasi dibagi penghematan tahunan bersih",
+    "Investasi dikali bunga",
+    "Umur peralatan"
    ],
    "a": 1,
-   "explain": "Hasil ukur tanpa kalibrasi tidak dapat dipertanggungjawabkan. Nomor seri dan tanggal kalibrasi dicantumkan di laporan sebagai bagian dari ketertelusuran.",
-   "bab": "inti-5"
+   "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR.",
+   "bab": "inti-8"
   }
  ],
  "4F.13": [
@@ -18878,7 +18904,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "O₂ ideal gas sekitar 2–3%, bahan bakar cair 3–4%. O₂ 8% berarti udara berlebih sekitar 60%, membawa panas keluar cerobong. Suhu gas buang tinggi juga menandakan fouling. Keduanya adalah peluang no/low cost.",
-   "bab": "inti-2"
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18891,7 +18917,20 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial.",
-   "bab": "inti-3"
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam neraca energi pabrik, pemakaian energi tidak terhitung (unaccounted) sebesar 25% menunjukkan …",
+   "opts": [
+    "Pabrik efisien",
+    "Data atau pengukuran belum lengkap; neraca harus diperbaiki sebelum peluang dihitung",
+    "Boiler rusak",
+    "Tidak masalah"
+   ],
+   "a": 1,
+   "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya.",
+   "bab": "inti-1"
   }
  ],
  "4F.14": [
@@ -18906,51 +18945,10 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Beban elektronik menarik arus non-sinus. IEEE 519 membatasi distorsi; THD arus tinggi menaikkan rugi dan dapat mengganggu kapasitor bank (resonansi). Solusi: reaktor, filter aktif/pasif.",
-   "bab": "inti-5"
+   "bab": "inti-4"
   }
  ],
  "4F.15": [
-  {
-   "type": "theory",
-   "q": "Investasi penggantian 500 lampu TL 36 W (ballast 46 W) menjadi LED 18 W, 10 jam/hari, 300 hari/tahun, tarif Rp 1.445/kWh. Penghematan tahunan sekitar …",
-   "opts": [
-    "Rp 6 juta",
-    "Rp 60,7 juta",
-    "Rp 600 juta",
-    "Rp 1,2 juta"
-   ],
-   "a": 1,
-   "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini.",
-   "bab": "inti-1"
-  },
-  {
-   "type": "theory",
-   "q": "Simple payback period adalah …",
-   "opts": [
-    "Penghematan tahunan dibagi investasi",
-    "Investasi dibagi penghematan tahunan bersih",
-    "Investasi dikali bunga",
-    "Umur peralatan"
-   ],
-   "a": 1,
-   "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR.",
-   "bab": "inti-5"
-  },
-  {
-   "type": "theory",
-   "q": "Dalam neraca energi pabrik, pemakaian energi tidak terhitung (unaccounted) sebesar 25% menunjukkan …",
-   "opts": [
-    "Pabrik efisien",
-    "Data atau pengukuran belum lengkap; neraca harus diperbaiki sebelum peluang dihitung",
-    "Boiler rusak",
-    "Tidak masalah"
-   ],
-   "a": 1,
-   "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya.",
-   "bab": "inti-2"
-  }
- ],
- "4F.16": [
   {
    "type": "theory",
    "q": "Pada rapat penutupan, pihak yang diaudit membantah data jam operasi yang Anda pakai. Tindakan yang benar …",
@@ -18962,10 +18960,8 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Rapat penutupan justru dimaksudkan untuk klarifikasi fakta sebelum laporan final. Data yang disepakati bersama membuat rekomendasi lebih mungkin diimplementasikan.",
-   "bab": "inti-1"
-  }
- ],
- "4F.17": [
+   "bab": "inti-8"
+  },
   {
    "type": "theory",
    "q": "Urutan rekomendasi dalam laporan audit energi yang paling berguna bagi klien adalah …",
@@ -18977,7 +18973,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Pengelompokan menurut biaya memungkinkan klien langsung mengeksekusi yang tanpa biaya, sambil merencanakan anggaran untuk yang besar. Setiap rekomendasi harus terukur dan dapat diverifikasi.",
-   "bab": "inti-1"
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18990,7 +18986,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana.",
-   "bab": "inti-1"
+   "bab": "inti-6"
   }
  ],
  "4F.18": [

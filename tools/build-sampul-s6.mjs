@@ -1,4 +1,4 @@
-// Membangun sampul seragam 51 modul Energy Audit Academy (S6):
+// Membangun sampul seragam 49 modul Energy Audit Academy (S6):
 // img/modul/<KODE>.webp, 800×450, satu gaya untuk semua (latar malam biru tua,
 // judul tebal putih-kuning seperti keluarga sampul academy lain, ikon simbol
 // sesuai judul di dalam cincin bercahaya, tiga ikon satelit pendukung).
@@ -48,12 +48,10 @@ export const SAMPUL = {
   '4F.09': ['SURVEI LAPANGAN', 'BANGUNAN GEDUNG', 'kaca', ['gedung', 'lampu', 'salju']],
   '4F.10': ['SURVEI LAPANGAN', 'TERMAL & MEKANIKAL', 'kaca', ['api', 'pompa', 'kipas']],
   '4F.11': ['SURVEI LAPANGAN', 'KELISTRIKAN', 'kaca', ['petir', 'motor', 'gelombang']],
-  '4F.12': ['PENGUKURAN', 'BANGUNAN GEDUNG', 'gauge', ['gedung', 'lampu', 'termo']],
-  '4F.13': ['PENGUKURAN', 'TERMAL & MEKANIKAL', 'termo', ['gauge', 'api', 'pompa']],
-  '4F.14': ['PENGUKURAN', 'KELISTRIKAN', 'gelombang', ['gauge', 'petir', 'motor']],
-  '4F.15': ['PELUANG', 'PENGHEMATAN', 'kalkulator', ['uang', 'grafik', 'daun']],
-  '4F.16': ['RAPAT', 'PENUTUPAN', 'rapat', ['dokumen', 'ceklis', 'jam']],
-  '4F.17': ['LAPORAN', 'AUDIT ENERGI', 'dokumen', ['grafik', 'sertifikat', 'ceklis']],
+  '4F.12': ['ANALISIS DATA', 'BANGUNAN GEDUNG', 'grafik', ['gedung', 'kalkulator', 'lampu']],
+  '4F.13': ['ANALISIS', 'TERMAL & MEKANIKAL', 'boiler', ['grafik', 'pompa', 'kalkulator']],
+  '4F.14': ['ANALISIS SISTEM', 'KELISTRIKAN', 'trafo', ['grafik', 'motor', 'kalkulator']],
+  '4F.15': ['LAPORAN HASIL', 'AUDIT ENERGI', 'dokumen', ['rapat', 'grafik', 'sertifikat']],
   '4F.18': ['GAMBARAN', 'AUDIT ENERGI', 'buku', ['target', 'kaca', 'dokumen']],
   '4F.19': ['TIM & PERALATAN', 'AUDIT', 'tim', ['ukur', 'kalender', 'helm']],
   '4F.20': ['METODOLOGI', 'AUDIT', 'alur', ['grafik', 'data', 'kaca']],

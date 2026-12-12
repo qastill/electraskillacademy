@@ -29,7 +29,7 @@ const M = ctx.MATERI_S6 || {};
 const html = baca('index.html');
 
 test('judul modul S6 tanpa kode unit', () => {
-  assert.ok(S6.length >= 51, 'jumlah modul S6 ' + S6.length);
+  assert.ok(S6.length >= 49, 'jumlah modul S6 ' + S6.length);
   const berkode = S6.filter(m => /M\.\d{2}[A-Z]{3}\d{2}\.\d{3}\.\d{2}|Panduan GIZ,/.test(m.title)).map(m => m.code);
   assert.deepEqual(berkode, [], 'judul masih memuat kode: ' + berkode.join(', '));
 });
@@ -83,7 +83,11 @@ for (const k of Object.keys(M)) {
       assert.ok(kasus.includes('<section class="esa-dit"'), 'kasus DIT harus di bab Contoh kasus');
     }
     assert.ok(!h.includes('Gambaran unit') && !h.includes('esa-konsep-k'), 'sisa susunan lama');
-    if (L.unitKode) assert.ok(!h.includes(L.unitKode), 'kode unit masih tampil');
+    // Kode unit kompetensi BNSP menjadi acuan modul: tampil bersama nomor urutnya
+    // (seperti kolom NO di sertifikat), bukan disisipkan ke judul. Modul versi GIZ
+    // bukan unit sertifikat, jadi diberi nomor "Versi GIZ · Modul N".
+    if (L.giz) assert.ok(h.includes(`Versi GIZ · Modul ${L.urut} dari ${L.dari}`) && !h.includes(L.unitKode), 'nomor modul versi GIZ');
+    else assert.ok(h.includes(`Unit ${L.urut} dari ${L.dari} · ${L.unitKode}`), 'nomor urut dan kode unit harus tampil');
     assert.ok(!/undefined|NaN|\[object Object\]/.test(h), 'keluaran mengandung nilai rusak');
     assert.ok((h.match(/<svg class="esa-ik/g) || []).length >= kartu.length * 2, 'ikon ilustrasi kurang');
   });

@@ -23,12 +23,12 @@ const kode = Object.keys(M);
 const JENIS = new Set(['mulai', 'proses', 'putus', 'dok', 'selesai']);
 const teks = (v, min = 3) => typeof v === 'string' && v.trim().length >= min;
 
-// 34 unit SKKNI (tiga skema), ditambah modul praktik dari panduan GIZ
-// (satu per berkas sertifikasi-energi/giz/NN.json).
+// 32 unit SKKNI sesuai sertifikat BNSP (9 Manajer Energi, 15 Auditor Energi,
+// 8 PVKE), ditambah modul versi GIZ (satu per berkas sertifikasi-energi/giz/NN.json).
 const GIZ_N = fs.readdirSync(path.join(ROOT, 'sertifikasi-energi/giz')).filter(f => /^\d\d\.json$/.test(f)).length;
 
-test(`ke-${34 + GIZ_N} modul S6 punya data visual`, () => {
-  assert.equal(kode.length, 34 + GIZ_N);
+test(`ke-${32 + GIZ_N} modul S6 punya data visual`, () => {
+  assert.equal(kode.length, 32 + GIZ_N);
   const kosong = kode.filter(k => !M[k].visual);
   assert.deepEqual(kosong, [], 'unit tanpa visual: ' + kosong.join(', '));
 });

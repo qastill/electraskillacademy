@@ -94,6 +94,8 @@ function periksa(kode) {
     cek(x.jelas === undefined, `inti[${i}].jelas (narasi) harus diganti butir`);
     cek(judulFormal(x.judul), `inti[${i}].judul belum judul formal: "${x.judul}"`);
     poin(x.butir, 3, 8, `inti[${i}].butir`, cek);
+    // Perumpamaan wajib di setiap topik: gambaran sehari-hari, 1–2 kalimat.
+    cek(str(x.analogi, 20) && x.analogi.length <= 320, `inti[${i}].analogi wajib (perumpamaan sehari-hari, 20–320 huruf)`);
     // Studi kasus wajib: soal → penyelesaian → hasil → contoh hasil (tabel nyata).
     // Soal, langkah, dan hasil boleh diambil dari contoh hitung pendalaman.
     const S = Object.assign({}, ((L.pendalaman || [])[i] || {}).contoh || {}, x.studi || {});
