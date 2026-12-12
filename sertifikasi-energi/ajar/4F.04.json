@@ -19,7 +19,8 @@
       "Menyusun daftar peralatan termal dan mekanikal beserta nameplate, kondisi, parameter operasi, dan log pemeliharaan.",
       "Memprioritaskan peralatan yang didata rinci dengan menghitung daya × jam operasi.",
       "Menghitung indikator kinerja dari data log: kW/TR dan COP chiller, efisiensi boiler, excess air, specific power, dan kebocoran udara tekan.",
-      "Memverifikasi nameplate terhadap kondisi terpasang dan memberi peringkat keandalan pada setiap data."
+      "Memverifikasi nameplate terhadap kondisi terpasang dan memberi peringkat keandalan pada setiap data.",
+      "Menelaah dokumen pendukung: kajian sebelumnya, rencana ke depan, tarif, harga bahan bakar, dan data ekonomi."
     ],
     "hasil": "Daftar peralatan termal dan mekanikal dengan foto nameplate, log operasi, P&ID atau sketsa skematik, lembar indikator kinerja, dan daftar kesenjangan data yang menjadi rencana pengukuran.",
     "bekal": "Sebaiknya kamu sudah paham pengumpulan data gedung (4F.03) dan tahu bahwa energi = daya × waktu."
@@ -392,7 +393,61 @@
           "k": "Langkah 4",
           "t": "Rencanakan pengukuran."
         }
-      ]
+      ],
+      "analogi": "Seperti memeriksa tagihan belanja yang membengkak: mulai dari pos terbesar seperti sewa dan makan, bukan dari permen, kecuali permen itu dibeli setiap jam sepanjang tahun.",
+      "studi": {
+        "judul": "Peringkat Konsumsi Peralatan Termal dan Mekanikal",
+        "keluaran": {
+          "judul": "Peringkat konsumsi peralatan",
+          "tabel": {
+            "head": [
+              "Kelompok",
+              "Hitungan",
+              "kWh per tahun",
+              "Porsi",
+              "Kumulatif"
+            ],
+            "rows": [
+              [
+                "Kompresor udara",
+                "150 kW × 6.000 jam",
+                "900.000",
+                "54,9%",
+                "54,9%"
+              ],
+              [
+                "Chiller proses",
+                "110 kW × 4.000 jam",
+                "440.000",
+                "26,8%",
+                "81,7%"
+              ],
+              [
+                "Kipas exhaust (40 unit)",
+                "40 × 0,75 kW × 6.000 jam",
+                "180.000",
+                "11,0%",
+                "92,7%"
+              ],
+              [
+                "Pompa pendingin",
+                "15 kW × 8.000 jam",
+                "120.000",
+                "7,3%",
+                "100%"
+              ],
+              [
+                "Total",
+                "—",
+                "1.640.000",
+                "100%",
+                "—"
+              ]
+            ]
+          },
+          "catatan": "Kompresor dan chiller sudah mencakup 81,7%, jadi keduanya didata rinci; kipas dan pompa didata ringkas."
+        }
+      }
     },
     {
       "judul": "Data Chiller dan Tata Udara",
@@ -423,7 +478,59 @@
           "k": "Tanda staging",
           "t": "Tiga chiller yang menyala bersama pada beban 40–45% adalah tanda staging perlu dikaji."
         }
-      ]
+      ],
+      "analogi": "Seperti menilai irit tidaknya mobil dari bensin per kilometer yang benar-benar ditempuh, bukan dari angka di brosur. Chiller dinilai dari pendinginan nyata, bukan TR nameplate.",
+      "studi": {
+        "judul": "Lembar Kinerja Chiller Terukur",
+        "keluaran": {
+          "judul": "Lembar kinerja chiller",
+          "tabel": {
+            "head": [
+              "Parameter",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Aliran air sejuk",
+                "1.500 ÷ 60",
+                "25 L/s"
+              ],
+              [
+                "ΔT air sejuk",
+                "12,0 − 6,8",
+                "5,2 K"
+              ],
+              [
+                "Kapasitas",
+                "25 × 4,19 × 5,2",
+                "544,7 kW"
+              ],
+              [
+                "Kapasitas dalam TR",
+                "544,7 ÷ 3,517",
+                "154,9 TR"
+              ],
+              [
+                "kW/TR",
+                "142 ÷ 154,9",
+                "0,92"
+              ],
+              [
+                "COP",
+                "544,7 ÷ 142",
+                "3,84"
+              ],
+              [
+                "Kesimpulan",
+                "Acuan baik 0,55–0,70 kW/TR",
+                "Di atas acuan; cek beban, kondensor, tube"
+              ]
+            ]
+          },
+          "catatan": "Cek silang: COP = 3,517 ÷ 0,917 = 3,84."
+        }
+      }
     },
     {
       "judul": "Data Boiler dan Sistem Uap",
@@ -450,7 +557,53 @@
           "k": "Rekonsiliasi",
           "t": "Bahan bakar di log dicocokkan dengan tagihan; selisih di atas sekitar ±5% harus dijelaskan."
         }
-      ]
+      ],
+      "analogi": "Seperti memanaskan air dari keran yang sudah hangat: panas berguna hanya kenaikan suhunya, bukan seluruh panas air mendidih. Karena itu entalpi air umpan selalu dikurangkan.",
+      "studi": {
+        "judul": "Lembar Efisiensi Boiler Metode Langsung",
+        "keluaran": {
+          "judul": "Lembar efisiensi boiler",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Kenaikan entalpi",
+                "2.781 − 356",
+                "2.425 kJ/kg"
+              ],
+              [
+                "Energi berguna",
+                "8.000 × 2.425",
+                "19.400 MJ/jam"
+              ],
+              [
+                "Energi bahan bakar",
+                "620 × 38",
+                "23.560 MJ/jam"
+              ],
+              [
+                "Efisiensi langsung",
+                "19.400 ÷ 23.560",
+                "82,3% (basis GCV)"
+              ],
+              [
+                "Bila entalpi air umpan dilupakan",
+                "8.000 × 2.781 ÷ 23.560",
+                "94,4% (tidak wajar)"
+              ],
+              [
+                "Kesimpulan",
+                "Acuan tanpa economizer 80–84%",
+                "Masih dalam kisaran"
+              ]
+            ]
+          }
+        }
+      }
     },
     {
       "judul": "Data Udara Tekan, Pompa, dan Kipas",
@@ -476,8 +629,64 @@
         {
           "k": "Contoh afinitas",
           "t": "Penurunan aliran 20% lewat putaran membuat daya tinggal 0,512 kali semula."
+        },
+        {
+          "k": "Jaringan distribusi",
+          "t": "Nilai jaringan distribusi: penurunan tekanan udara tekan sampai titik pakai terjauh, isolasi pipa air sejuk dan uap, serta kebocoran di sambungan."
         }
-      ]
+      ],
+      "analogi": "Seperti ban sepeda yang bocor halus: pompa harus terus dipakai walau sepeda tidak dikendarai. Lama kompresor bekerja saat pabrik libur menunjukkan besarnya bocor.",
+      "studi": {
+        "judul": "Lembar Biaya Kebocoran Udara Tekan",
+        "keluaran": {
+          "judul": "Lembar biaya kebocoran",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Kebocoran",
+                "95 ÷ (95 + 305)",
+                "23,75%"
+              ],
+              [
+                "Laju bocor",
+                "0,2375 × 15",
+                "3,56 m³/menit"
+              ],
+              [
+                "Specific power",
+                "82 ÷ 15",
+                "5,47 kW per (m³/menit)"
+              ],
+              [
+                "Daya untuk bocor",
+                "3,56 × 5,47",
+                "19,5 kW"
+              ],
+              [
+                "Energi setahun",
+                "19,5 × 6.000 jam",
+                "116.900 kWh"
+              ],
+              [
+                "Biaya setahun",
+                "116.900 × Rp 1.200",
+                "Rp 140 juta"
+              ],
+              [
+                "Kesimpulan",
+                "Target praktik baik < 10%",
+                "Perlu program perbaikan bocor"
+              ]
+            ]
+          },
+          "catatan": "Energi dihitung dari angka tanpa pembulatan (19,475 kW × 6.000 = 116.850 ≈ 116.900 kWh). Tarif Rp 1.200 per kWh adalah ilustrasi."
+        }
+      }
     },
     {
       "judul": "Data Operasi: Set Point, Jam Kerja, dan Log Pemeliharaan",
@@ -507,8 +716,56 @@
         {
           "k": "Log pemeliharaan",
           "t": "Dibaca sebagai petunjuk degradasi, misalnya penambahan refrigeran berulang atau rewind motor yang menurunkan efisiensi sekitar 1–2% setiap kali."
+        },
+        {
+          "k": "Keyakinan operator",
+          "t": "Tanyakan variabel apa yang menurut operator memengaruhi konsumsi, misalnya suhu luar atau volume produksi, lalu uji dugaan itu dengan data log."
+        },
+        {
+          "k": "Pengelolaan energi",
+          "t": "Nilai cara organisasi mengelola sistem ini: ada SOP, penanggung jawab, pemantauan indikator seperti kW/TR, dan tindak lanjut temuan log."
         }
-      ]
+      ],
+      "analogi": "Seperti tagihan listrik rumah yang lebih ditentukan oleh berapa lama AC menyala daripada besar AC-nya: jam kerja dan set point adalah pengali konsumsi.",
+      "studi": {
+        "judul": "Konsumsi Bulanan Dua Chiller dari Log Operasi",
+        "keluaran": {
+          "judul": "Lembar konsumsi chiller dari log",
+          "tabel": {
+            "head": [
+              "Chiller",
+              "Daya rata-rata",
+              "Jam sebulan",
+              "kWh sebulan",
+              "Biaya"
+            ],
+            "rows": [
+              [
+                "Chiller 1",
+                "150 kW",
+                "24 × 30 = 720 jam",
+                "108.000",
+                "Rp 151,2 juta"
+              ],
+              [
+                "Chiller 2",
+                "280 kW",
+                "10 × 26 = 260 jam",
+                "72.800",
+                "Rp 101,9 juta"
+              ],
+              [
+                "Total",
+                "—",
+                "—",
+                "180.800",
+                "Rp 253,1 juta"
+              ]
+            ]
+          },
+          "catatan": "Tarif ilustrasi Rp 1.400 per kWh. Chiller 1 yang dayanya lebih kecil memakai energi lebih besar karena menyala 24 jam."
+        }
+      }
     },
     {
       "judul": "Verifikasi Nameplate dan Klasifikasi Keandalan Data",
@@ -539,7 +796,59 @@
           "k": "Bukti kerja",
           "t": "Rekonsiliasi antarsumber, misalnya BMS dengan pengukuran sesaat, menjadi bukti kerja yang kuat."
         }
-      ]
+      ],
+      "analogi": "Seperti tanggal lahir di kartu identitas: memberi tahu kondisi awal, bukan kesehatanmu sekarang. Nameplate perlu dibandingkan dengan hasil ukur.",
+      "studi": {
+        "judul": "Verifikasi Nameplate Motor Blower Boiler",
+        "keluaran": {
+          "judul": "Lembar verifikasi nameplate",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Nameplate",
+              "Terukur"
+            ],
+            "rows": [
+              [
+                "Tegangan",
+                "400 V",
+                "395 V"
+              ],
+              [
+                "Arus",
+                "68 A",
+                "52 A"
+              ],
+              [
+                "Faktor daya",
+                "0,86",
+                "0,80"
+              ],
+              [
+                "Daya masukan √3 × V × I × PF",
+                "40,5 kW",
+                "28,5 kW"
+              ],
+              [
+                "Daya poros tertulis",
+                "37 kW",
+                "—"
+              ],
+              [
+                "Peringkat keandalan",
+                "3 (nameplate)",
+                "1 (diukur auditor)"
+              ],
+              [
+                "Kesimpulan",
+                "Hanya pembanding",
+                "Dipakai untuk energi blower"
+              ]
+            ]
+          },
+          "catatan": "Daya terukur sekitar 70% dari daya masukan kondisi nameplate. Memakai 37 kW membuat energi blower terlalu besar 8,5 kW."
+        }
+      }
     },
     {
       "judul": "Kesalahan Umum dan Pertanyaan Asesor",
@@ -562,7 +871,54 @@
           "k": "Pertanyaan asesor",
           "t": "Asesor akan meminta kamu menunjukkan daftar peralatan dan menghitung satu indikator dari log."
         }
-      ]
+      ],
+      "analogi": "Seperti menimbang badan dengan sepatu dan jaket: angkanya tampak wajar tetapi salah. Selalu cek apa yang ikut terhitung sebelum percaya hasilnya.",
+      "studi": {
+        "judul": "Uji Kewajaran Efisiensi Boiler HSD",
+        "keluaran": {
+          "judul": "Lembar uji kewajaran boiler",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Uap nameplate",
+              "Uap terukur"
+            ],
+            "rows": [
+              [
+                "Laju uap",
+                "6.000 kg/jam",
+                "5.200 kg/jam"
+              ],
+              [
+                "Kenaikan entalpi",
+                "2.477 kJ/kg",
+                "2.477 kJ/kg"
+              ],
+              [
+                "Energi berguna",
+                "14.862 MJ/jam",
+                "12.880 MJ/jam"
+              ],
+              [
+                "Energi bahan bakar",
+                "16.170 MJ/jam",
+                "16.170 MJ/jam"
+              ],
+              [
+                "Efisiensi langsung",
+                "91,9%",
+                "79,7%"
+              ],
+              [
+                "Kesimpulan",
+                "Tidak wajar tanpa economizer",
+                "Wajar, dipakai"
+              ]
+            ]
+          },
+          "catatan": "Metode langsung sangat peka terhadap laju uap, jadi sumber angka laju uap harus diverifikasi."
+        }
+      }
     }
   ],
   "peta": {
@@ -680,55 +1036,478 @@
       "t": "Minta dokumen sebelum survei",
       "cara": "Minta nameplate per unit, jam operasi, set point, log 12 bulan, log pemeliharaan, dan P&ID. Jangan puas dengan ringkasan kapasitas total.",
       "kenapa": "Kapasitas total tidak cukup untuk audit rinci.",
-      "hasil": "Paket dokumen awal."
+      "hasil": "Paket dokumen awal.",
+      "contoh": {
+        "judul": "Paket dokumen awal PT Sari Rasa",
+        "tabel": {
+          "head": [
+            "Dokumen",
+            "Peralatan",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Nameplate per unit",
+              "Chiller, boiler, kompresor",
+              "Diterima: chiller 200 TR"
+            ],
+            [
+              "Log operasi 12 bulan",
+              "Chiller dan boiler",
+              "Diterima: O₂ gas buang 6%"
+            ],
+            [
+              "Log pemeliharaan",
+              "Semua peralatan",
+              "Menunggu"
+            ],
+            [
+              "P&ID uap dan udara tekan",
+              "Boiler dan kompresor",
+              "Hanya sketsa lama"
+            ],
+            [
+              "Jam operasi dan set point",
+              "Semua peralatan",
+              "6.000 jam per tahun"
+            ],
+            [
+              "Data flow meter air sejuk",
+              "Chiller",
+              "Ada, status kalibrasi belum jelas"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Telaah dokumen pendukung dan rencana ke depan",
+      "cara": "Baca laporan audit atau kajian energi sebelumnya, dokumen desain, catatan pemeliharaan, dan rencana perubahan pabrik. Catat tarif listrik, harga bahan bakar, dan data ekonomi untuk analisis finansial.",
+      "kenapa": "Rekomendasi harus cocok dengan rencana klien dan dihitung dengan tarif serta asumsi ekonomi yang disepakati.",
+      "hasil": "Lembar telaah dokumen pendukung.",
+      "contoh": {
+        "judul": "Lembar telaah dokumen PT Sari Rasa",
+        "tabel": {
+          "head": [
+            "Dokumen",
+            "Isi penting",
+            "Dipakai untuk"
+          ],
+          "rows": [
+            [
+              "Kajian energi sebelumnya",
+              "Usulan VSD kompresor dua tahun lalu, belum dijalankan",
+              "Dihitung ulang dengan data baru"
+            ],
+            [
+              "Rencana ke depan",
+              "Tambahan lini produksi tahun depan",
+              "Cek sisa kapasitas chiller dan kompresor"
+            ],
+            [
+              "Desain dan pemeliharaan",
+              "Chiller desain 200 TR, catatan servis burner",
+              "Pembanding kondisi sekarang"
+            ],
+            [
+              "Tarif listrik",
+              "Rp 1.300 per kWh",
+              "Nilai rupiah kebocoran udara tekan"
+            ],
+            [
+              "Harga gas",
+              "Harga per Nm³ dari faktur gas",
+              "Nilai rupiah perbaikan boiler"
+            ],
+            [
+              "Data ekonomi",
+              "Suku bunga, umur ekonomis, batas masa balik modal",
+              "Analisis finansial rekomendasi"
+            ]
+          ]
+        },
+        "catatan": "Isi kajian dan rencana adalah ilustrasi; tarif Rp 1.300 per kWh juga ilustrasi dari kasus. Data ekonomi diminta dari bagian keuangan klien."
+      }
     },
     {
       "t": "Susun peringkat konsumsi",
       "cara": "Hitung daya rata-rata × jam operasi setiap kelompok peralatan, urutkan, dan tandai yang bersama-sama mencakup sekitar 80%.",
       "kenapa": "Waktu survei terbatas, jadi fokus pada yang terbesar.",
-      "hasil": "Daftar peralatan prioritas."
+      "hasil": "Daftar peralatan prioritas.",
+      "contoh": {
+        "judul": "Peringkat konsumsi listrik PT Sari Rasa",
+        "tabel": {
+          "head": [
+            "Kelompok",
+            "Hitungan",
+            "kWh per tahun",
+            "Porsi",
+            "Kumulatif"
+          ],
+          "rows": [
+            [
+              "Chiller",
+              "120 kW × 6.000 jam",
+              "720.000",
+              "48,0%",
+              "48,0%"
+            ],
+            [
+              "Kompresor udara",
+              "60 kW rata-rata × 6.000 jam",
+              "360.000",
+              "24,0%",
+              "72,0%"
+            ],
+            [
+              "Pompa air sejuk dan kondensor",
+              "30 kW × 6.000 jam",
+              "180.000",
+              "12,0%",
+              "84,0%"
+            ],
+            [
+              "Kipas AHU dan exhaust",
+              "25 kW × 6.000 jam",
+              "150.000",
+              "10,0%",
+              "94,0%"
+            ],
+            [
+              "Lain-lain",
+              "15 kW × 6.000 jam",
+              "90.000",
+              "6,0%",
+              "100%"
+            ],
+            [
+              "Total",
+              "—",
+              "1.500.000",
+              "100%",
+              "—"
+            ]
+          ]
+        },
+        "catatan": "Daya chiller 120 kW dari kasus; daya kelompok lain ilustrasi. Chiller, kompresor, dan pompa (84%) didata rinci. Boiler gas didata rinci terpisah karena energinya berupa bahan bakar."
+      }
     },
     {
       "t": "Buat daftar peralatan",
       "cara": "Buat tabel dengan kolom tag, lokasi, nameplate, kondisi, parameter operasi, jam kerja, dan catatan log. Pisahkan per sistem: tata udara, uap, udara tekan, pompa, dan kipas.",
       "kenapa": "Tabel ini menjadi bukti utama unit dan dasar semua hitungan.",
-      "hasil": "Daftar peralatan termal dan mekanikal."
+      "hasil": "Daftar peralatan termal dan mekanikal.",
+      "contoh": {
+        "judul": "Daftar peralatan termal dan mekanikal",
+        "tabel": {
+          "head": [
+            "Tag dan lokasi",
+            "Nameplate",
+            "Parameter operasi",
+            "Catatan log"
+          ],
+          "rows": [
+            [
+              "Chiller 01, ruang chiller",
+              "200 TR",
+              "Air sejuk 12,2/7,0 °C, 1.200 L/menit, 120 kW",
+              "Kalibrasi flow meter belum jelas"
+            ],
+            [
+              "Boiler 01, ruang boiler",
+              "Boiler gas",
+              "O₂ gas buang 6%",
+              "Burner disebut baru disetel"
+            ],
+            [
+              "Kompresor 01, ruang kompresor",
+              "Sekrup, FAD 12 m³/menit",
+              "Daya loaded 75 kW",
+              "Uji kebocoran saat libur"
+            ]
+          ]
+        },
+        "catatan": "Nomor unit adalah ilustrasi. Semua unit beroperasi 6.000 jam per tahun."
+      }
     },
     {
       "t": "Wawancarai operator",
       "cara": "Tanyakan jam nyala dan mati, set point dan alasannya, override yang biasa dilakukan, dan keluhan. Libatkan operator shift malam.",
       "kenapa": "Kebiasaan nyata sering hanya diketahui operator lapangan.",
-      "hasil": "Catatan wawancara per peralatan."
+      "hasil": "Catatan wawancara per peralatan.",
+      "contoh": {
+        "judul": "Catatan wawancara operator",
+        "tabel": {
+          "head": [
+            "Pertanyaan",
+            "Jawaban operator",
+            "Tindak lanjut"
+          ],
+          "rows": [
+            [
+              "Kapan burner terakhir disetel?",
+              "Baru disetel",
+              "Uji gas buang; log O₂ 6% bertentangan"
+            ],
+            [
+              "Mengapa set point air sejuk 7 °C?",
+              "Mengikuti setelan awal",
+              "Catat set point dari pengendali"
+            ],
+            [
+              "Kompresor bekerja saat libur?",
+              "Ya, tetap terdengar bekerja",
+              "Uji kebocoran saat libur"
+            ],
+            [
+              "Ada keluhan dari shift malam?",
+              "Ruang produksi kadang panas (ilustrasi)",
+              "Pasang logger suhu"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Verifikasi di lapangan",
       "cara": "Foto nameplate, nomor seri, tag, dan gauge saat mesin bekerja. Catat set point aktif di pengendali. Ukur arus, tegangan, faktor daya, putaran, suhu, dan tekanan sederhana.",
       "kenapa": "Nameplate dan SOP sering tidak sama dengan kenyataan.",
-      "hasil": "Foto dan data verifikasi."
+      "hasil": "Foto dan data verifikasi.",
+      "contoh": {
+        "judul": "Data verifikasi lapangan",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Dokumen atau klaim",
+            "Hasil lapangan"
+          ],
+          "rows": [
+            [
+              "Kapasitas chiller",
+              "200 TR nameplate",
+              "Aliran dan ΔT air sejuk dicatat untuk hitung TR nyata"
+            ],
+            [
+              "Daya chiller",
+              "Tampilan BMS",
+              "120 kW terukur auditor"
+            ],
+            [
+              "Burner boiler",
+              "Baru disetel",
+              "O₂ gas buang di log 6%"
+            ],
+            [
+              "Kompresor",
+              "FAD 12 m³/menit",
+              "Daya loaded terukur 75 kW"
+            ],
+            [
+              "Uji kebocoran",
+              "—",
+              "Loaded 80 detik, unloaded 320 detik per siklus"
+            ]
+          ]
+        },
+        "catatan": "Setiap nameplate, nomor seri, dan gauge difoto saat mesin bekerja."
+      }
     },
     {
       "t": "Hitung indikator kinerja dari log",
       "cara": "Hitung kW/TR dan COP chiller, efisiensi dan excess air boiler, specific power dan kebocoran kompresor, serta efisiensi wire-to-water pompa.",
       "kenapa": "Indikator menunjukkan di mana peluang paling besar.",
-      "hasil": "Lembar indikator kinerja."
+      "hasil": "Lembar indikator kinerja.",
+      "contoh": {
+        "judul": "Lembar indikator kinerja",
+        "tabel": {
+          "head": [
+            "Indikator",
+            "Hitungan",
+            "Hasil",
+            "Acuan"
+          ],
+          "rows": [
+            [
+              "Kapasitas chiller",
+              "20 L/s × 4,19 × 5,2 K",
+              "435,8 kW = 123,9 TR",
+              "—"
+            ],
+            [
+              "kW/TR",
+              "120 ÷ 123,9",
+              "0,97",
+              "0,55–0,70 baik"
+            ],
+            [
+              "COP",
+              "435,8 ÷ 120",
+              "3,63",
+              "—"
+            ],
+            [
+              "Excess air boiler",
+              "6 ÷ (21 − 6)",
+              "40%",
+              "10–15% gas alam"
+            ],
+            [
+              "Kebocoran udara tekan",
+              "80 ÷ (80 + 320)",
+              "20%",
+              "< 10%"
+            ],
+            [
+              "Specific power",
+              "75 ÷ 12",
+              "6,25 kW per (m³/menit)",
+              "6–8 wajar"
+            ],
+            [
+              "Biaya kebocoran",
+              "2,4 × 6,25 = 15 kW × 6.000 jam × Rp 1.300",
+              "Rp 117 juta per tahun",
+              "—"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Lakukan uji kewajaran dan rekonsiliasi",
       "cara": "Bandingkan hasil dengan nilai acuan. Cocokkan bahan bakar di log dengan tagihan dan BMS dengan pengukuran sesaat.",
       "kenapa": "Hasil yang tidak wajar biasanya berasal dari data masukan yang salah.",
-      "hasil": "Catatan selisih dan data yang dicurigai."
+      "hasil": "Catatan selisih dan data yang dicurigai.",
+      "contoh": {
+        "judul": "Catatan uji kewajaran",
+        "tabel": {
+          "head": [
+            "Angka",
+            "Nilai",
+            "Uji kewajaran",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "kW/TR dengan TR nameplate",
+              "120 ÷ 200 = 0,60",
+              "Tidak memakai kapasitas nyata",
+              "Ditolak"
+            ],
+            [
+              "kW/TR dengan TR nyata",
+              "0,97",
+              "Mendekati batas boros 1,0",
+              "Diterima, prioritas"
+            ],
+            [
+              "Excess air",
+              "40%",
+              "Bertentangan dengan klaim burner baru disetel",
+              "Uji gas buang"
+            ],
+            [
+              "Gas di log dibanding tagihan",
+              "Selisih 3% (ilustrasi)",
+              "Di bawah ±5%",
+              "Diterima"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Beri peringkat keandalan",
       "cara": "Beri setiap angka kode sumber dan peringkat 1 sampai 4.",
       "kenapa": "Pembaca laporan dan asesor perlu tahu seberapa kuat setiap angka.",
-      "hasil": "Lembar data berperingkat."
+      "hasil": "Lembar data berperingkat.",
+      "contoh": {
+        "judul": "Lembar data berperingkat",
+        "tabel": {
+          "head": [
+            "Data",
+            "Sumber",
+            "Peringkat"
+          ],
+          "rows": [
+            [
+              "Daya chiller 120 kW",
+              "Diukur auditor",
+              "1"
+            ],
+            [
+              "Daya loaded kompresor 75 kW",
+              "Diukur auditor",
+              "1"
+            ],
+            [
+              "Aliran air sejuk 1.200 L/menit",
+              "Flow meter tetap",
+              "2"
+            ],
+            [
+              "O₂ gas buang 6%",
+              "Log operasi",
+              "2"
+            ],
+            [
+              "Kapasitas 200 TR",
+              "Nameplate",
+              "3"
+            ],
+            [
+              "Burner baru disetel",
+              "Pernyataan lisan",
+              "4"
+            ]
+          ]
+        },
+        "catatan": "Peringkat 1 diukur auditor dengan alat terkalibrasi, 2 instrumen tetap atau BMS, 3 nameplate atau desain, 4 estimasi atau lisan."
+      }
     },
     {
       "t": "Ubah kesenjangan menjadi rencana pengukuran",
       "cara": "Daftar semua data peringkat 3 dan 4 pada peralatan prioritas, lalu tentukan alat, titik, dan durasi ukurnya.",
       "kenapa": "Data yang lemah pada peralatan besar harus diperkuat dengan pengukuran.",
-      "hasil": "Usulan rencana pengukuran."
+      "hasil": "Usulan rencana pengukuran.",
+      "contoh": {
+        "judul": "Usulan rencana pengukuran",
+        "tabel": {
+          "head": [
+            "Data yang diperkuat",
+            "Alat",
+            "Titik",
+            "Durasi"
+          ],
+          "rows": [
+            [
+              "Aliran air sejuk (peringkat 2)",
+              "Flow meter ultrasonik",
+              "Pipa air sejuk chiller",
+              "7 hari bersama logger daya"
+            ],
+            [
+              "O₂ dan suhu gas buang",
+              "Analisator gas buang",
+              "Cerobong boiler",
+              "Sesaat pada beberapa tingkat beban"
+            ],
+            [
+              "Klaim burner disetel (peringkat 4)",
+              "Analisator gas buang",
+              "Cerobong boiler",
+              "Bersamaan dengan uji di atas"
+            ],
+            [
+              "Kebocoran udara tekan",
+              "Logger daya kompresor",
+              "Panel kompresor",
+              "Ulang saat libur berikutnya"
+            ]
+          ]
+        },
+        "catatan": "Durasi adalah ilustrasi; rincian titik dan durasi dibahas di unit perencanaan pengukuran."
+      }
     }
   ],
   "rangkuman": [
@@ -738,7 +1517,8 @@
     "Boiler dinilai dari efisiensi dengan basis nilai kalor yang jelas; excess air ≈ O₂ ÷ (21 − O₂).",
     "Udara tekan dinilai dari specific power dan kebocoran; daya pompa dan kipas turun dengan pangkat tiga putaran.",
     "Set point dicatat dari pengendali, dan jam operasi dicek silang dengan hour meter dan BMS.",
-    "Setiap angka diberi sumber dan peringkat keandalan; nameplate hanya pembanding."
+    "Setiap angka diberi sumber dan peringkat keandalan; nameplate hanya pembanding.",
+    "Kajian sebelumnya, rencana ke depan, tarif, harga bahan bakar, dan data ekonomi ditelaah sebelum survei supaya rekomendasi realistis."
   ],
   "cek": [
     {
