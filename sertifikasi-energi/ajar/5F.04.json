@@ -1,7 +1,24 @@
 {
   "kode": "5F.04",
   "tujuan": {
-    "kenapa": "Kontrak ditandatangani sebelum pekerjaan dimulai, bukan sesudah hasilnya terlihat. Rencana M&V adalah kontrak tentang cara menghitung penghematan. Bila caranya baru disepakati setelah angka keluar, pemilik akan memilih cara yang memberi angka kecil dan ESCO akan memilih cara yang memberi angka besar. Rencana yang lengkap dan ditandatangani lebih dulu mencegah sengketa senilai ratusan juta rupiah.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Kontrak ditandatangani sebelum pekerjaan dimulai, bukan sesudah hasilnya terlihat."
+      },
+      {
+        "k": "Fungsi rencana M&V",
+        "t": "Rencana M&V adalah kontrak tentang cara menghitung penghematan."
+      },
+      {
+        "k": "Risiko bila terlambat",
+        "t": "Bila caranya baru disepakati setelah angka keluar, pemilik akan memilih cara yang memberi angka kecil dan ESCO akan memilih cara yang memberi angka besar."
+      },
+      {
+        "k": "Manfaat",
+        "t": "Rencana yang lengkap dan ditandatangani lebih dulu mencegah sengketa senilai ratusan juta rupiah."
+      }
+    ],
     "bisa": [
       "Menyusun rencana M&V lengkap dengan 13 komponen menurut daftar isi IPMVP.",
       "Menulis alasan berangka untuk opsi, kriteria penerimaan model, dan kelas akurasi meter.",
@@ -13,117 +30,521 @@
     "bekal": "Sebaiknya kamu sudah memahami opsi IPMVP, variabel relevan, dan cara membangun serta menguji model baseline."
   },
   "singkatan": [
-    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Proses membuktikan berapa energi yang benar-benar dihemat oleh suatu tindakan." },
-    { "s": "EPIA", "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)", "a": "Tindakan nyata untuk menghemat energi, misalnya retrofit chiller atau VSD pompa." },
-    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol M&V internasional; daftar isi rencananya lazim dirangkum menjadi 13 komponen." },
-    { "s": "ESCO", "p": "Energy Service Company (perusahaan jasa energi)", "a": "Perusahaan yang memasang EPIA dan dibayar dari penghematan yang terbukti." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50015 memberi proses M&V, ISO 50006 mengatur EnB dan EnPI, ISO 50001 meminta metode verifikasi ditetapkan." },
-    { "s": "ASHRAE", "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers", "a": "Himpunan insinyur tata udara; ASHRAE Guideline 14 memberi kriteria statistik model dan kalibrasi simulasi." },
-    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Standar kompetensi resmi; SKKNI 223/2020 unit 004 meminta bukti rencana M&V yang disetujui." },
-    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan angka kinerja energi sebelum perbaikan." },
-    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk menilai kinerja energi." },
-    { "s": "RMSE", "p": "Root Mean Square Error", "a": "Galat rata-rata model; CV(RMSE) adalah RMSE dibagi rata-rata energi, dalam persen." },
-    { "s": "NMBE", "p": "Normalized Mean Bias Error", "a": "Rata-rata selisih model terhadap meter dalam persen; dipakai terutama untuk menilai kalibrasi simulasi." },
-    { "s": "CDD", "p": "Cooling Degree Days (hari derajat pendinginan)", "a": "Ukuran seberapa panas cuaca dibanding suhu dasar; suhu dasarnya dikunci di rencana." },
-    { "s": "RACI", "p": "Responsible, Accountable, Consulted, Informed", "a": "Tabel pembagian peran: yang mengerjakan, yang bertanggung jawab akhir, yang diajak konsultasi, dan yang diberi informasi." },
-    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Blok jam tarif listrik PLN saat beban jaringan tinggi, biasanya dengan harga per kWh lebih mahal." },
-    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Blok jam tarif listrik PLN di luar jam beban puncak." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; tarifnya bisa berubah sehingga aturan harga energi harus ditulis di rencana." },
-    { "s": "HHV", "p": "Higher Heating Value (nilai kalor atas)", "a": "Nilai kalor bahan bakar termasuk panas penguapan air hasil pembakaran." },
-    { "s": "LHV", "p": "Lower Heating Value (nilai kalor bawah)", "a": "Nilai kalor bahan bakar tanpa panas penguapan air hasil pembakaran." },
-    { "s": "VSD", "p": "Variable Speed Drive (pengatur kecepatan motor)", "a": "Alat yang mengatur putaran motor pompa atau kipas sesuai kebutuhan." },
-    { "s": "PDF", "p": "Portable Document Format", "a": "Format berkas dokumen yang sulit diubah, cocok untuk menyimpan rencana bertanda tangan." }
+    {
+      "s": "M&V",
+      "p": "Measurement and Verification (pengukuran dan verifikasi)",
+      "a": "Proses membuktikan berapa energi yang benar-benar dihemat oleh suatu tindakan."
+    },
+    {
+      "s": "EPIA",
+      "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)",
+      "a": "Tindakan nyata untuk menghemat energi, misalnya retrofit chiller atau VSD pompa."
+    },
+    {
+      "s": "IPMVP",
+      "p": "International Performance Measurement and Verification Protocol",
+      "a": "Protokol M&V internasional; daftar isi rencananya lazim dirangkum menjadi 13 komponen."
+    },
+    {
+      "s": "ESCO",
+      "p": "Energy Service Company (perusahaan jasa energi)",
+      "a": "Perusahaan yang memasang EPIA dan dibayar dari penghematan yang terbukti."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50015 memberi proses M&V, ISO 50006 mengatur EnB dan EnPI, ISO 50001 meminta metode verifikasi ditetapkan."
+    },
+    {
+      "s": "ASHRAE",
+      "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+      "a": "Himpunan insinyur tata udara; ASHRAE Guideline 14 memberi kriteria statistik model dan kalibrasi simulasi."
+    },
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Standar kompetensi resmi; SKKNI 223/2020 unit 004 meminta bukti rencana M&V yang disetujui."
+    },
+    {
+      "s": "EnB",
+      "p": "Energy Baseline (baseline energi)",
+      "a": "Acuan angka kinerja energi sebelum perbaikan."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Angka untuk menilai kinerja energi."
+    },
+    {
+      "s": "RMSE",
+      "p": "Root Mean Square Error",
+      "a": "Galat rata-rata model; CV(RMSE) adalah RMSE dibagi rata-rata energi, dalam persen."
+    },
+    {
+      "s": "NMBE",
+      "p": "Normalized Mean Bias Error",
+      "a": "Rata-rata selisih model terhadap meter dalam persen; dipakai terutama untuk menilai kalibrasi simulasi."
+    },
+    {
+      "s": "CDD",
+      "p": "Cooling Degree Days (hari derajat pendinginan)",
+      "a": "Ukuran seberapa panas cuaca dibanding suhu dasar; suhu dasarnya dikunci di rencana."
+    },
+    {
+      "s": "RACI",
+      "p": "Responsible, Accountable, Consulted, Informed",
+      "a": "Tabel pembagian peran: yang mengerjakan, yang bertanggung jawab akhir, yang diajak konsultasi, dan yang diberi informasi."
+    },
+    {
+      "s": "WBP",
+      "p": "Waktu Beban Puncak",
+      "a": "Blok jam tarif listrik PLN saat beban jaringan tinggi, biasanya dengan harga per kWh lebih mahal."
+    },
+    {
+      "s": "LWBP",
+      "p": "Luar Waktu Beban Puncak",
+      "a": "Blok jam tarif listrik PLN di luar jam beban puncak."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik nasional; tarifnya bisa berubah sehingga aturan harga energi harus ditulis di rencana."
+    },
+    {
+      "s": "HHV",
+      "p": "Higher Heating Value (nilai kalor atas)",
+      "a": "Nilai kalor bahan bakar termasuk panas penguapan air hasil pembakaran."
+    },
+    {
+      "s": "LHV",
+      "p": "Lower Heating Value (nilai kalor bawah)",
+      "a": "Nilai kalor bahan bakar tanpa panas penguapan air hasil pembakaran."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive (pengatur kecepatan motor)",
+      "a": "Alat yang mengatur putaran motor pompa atau kipas sesuai kebutuhan."
+    },
+    {
+      "s": "PDF",
+      "p": "Portable Document Format",
+      "a": "Format berkas dokumen yang sulit diubah, cocok untuk menyimpan rencana bertanda tangan."
+    }
   ],
   "kata": [
-    { "t": "Rencana M&V", "a": "Dokumen kontrak teknis yang menjelaskan bagaimana penghematan akan diukur, dihitung, dan dilaporkan. Disetujui sebelum EPIA dipasang.", "contoh": "Lampiran kontrak ESCO berisi model baseline, harga energi, dan jadwal laporan." },
-    { "t": "Kontrak kinerja", "a": "Kontrak yang pembayarannya bergantung pada penghematan terverifikasi.", "contoh": "ESCO menjamin penghematan 450.000 kWh per tahun dan dibayar sesuai hasil." },
-    { "t": "Verifikasi operasional", "a": "Pemeriksaan bahwa EPIA benar terpasang dan bekerja sesuai spesifikasi, sebelum periode pelaporan dimulai.", "contoh": "Memeriksa bahwa VSD benar mengikuti tekanan pipa yang ditetapkan." },
-    { "t": "Periode pelaporan", "a": "Rentang waktu setelah verifikasi operasional lulus, saat penghematan dihitung.", "contoh": "Dua belas bulan mulai dari tanggal berita acara verifikasi operasional, bukan tanggal kontrak." },
-    { "t": "Penyesuaian non-rutin", "a": "Koreksi baseline karena faktor statis berubah, dijalankan dengan prosedur yang sudah ditulis.", "contoh": "Luas ber-AC berubah lebih dari 5%, sehingga pemicu penyesuaian tercapai." },
-    { "t": "Harga energi tetap", "a": "Harga per kWh yang dikunci di rencana untuk menilai penghematan dalam rupiah.", "contoh": "Rp 1.400 per kWh dipakai selama kontrak walau tarif PLN naik." },
-    { "t": "Data isian", "a": "Nilai pengganti untuk data yang hilang, diisi dengan metode yang disepakati dan diberi tanda.", "contoh": "Tiga hari data logger yang hilang diisi dari pola hari serupa dan ditandai." },
-    { "t": "Baseline jangka pendek", "a": "Pengukuran beberapa hari atau minggu pada feeder EPIA saat waktu sebelum pemasangan sempit.", "contoh": "Kompresor diukur dua minggu, mencakup hari kerja dan hari libur." },
-    { "t": "Presisi dan keyakinan", "a": "Presisi adalah lebar rentang hasil; keyakinan adalah peluang nilai sebenarnya ada di rentang itu.", "contoh": "Target 90/10 berarti keyakinan 90% dengan presisi ±10%." },
-    { "t": "Batas bawah rentang keyakinan", "a": "Nilai penghematan terendah yang masih masuk rentang ketidakpastian; dipakai sebagian kontrak untuk menguji jaminan.", "contoh": "Penghematan 500.000 kWh dengan ketidakpastian 20% punya batas bawah 400.000 kWh." },
-    { "t": "Amandemen", "a": "Perubahan resmi rencana M&V yang diberi nomor versi baru, dievaluasi dampaknya, dan ditandatangani semua pihak.", "contoh": "Amandemen versi 1.1 mengubah titik ukur karena panel dipindah." },
-    { "t": "Salinan terkendali", "a": "Salinan dokumen resmi yang dicatat penerimanya, sehingga semua pemegang bisa diberi tahu bila ada versi baru.", "contoh": "Daftar penerima salinan rencana versi 1.0 di bagian teknik, keuangan, dan ESCO." },
-    { "t": "Hash berkas", "a": "Kode unik yang dihitung dari isi berkas; berubah bila isi berkas berubah sedikit saja.", "contoh": "Hash spreadsheet model dicatat di halaman persetujuan untuk membuktikan berkas tidak diubah." }
+    {
+      "t": "Rencana M&V",
+      "a": "Dokumen kontrak teknis yang menjelaskan bagaimana penghematan akan diukur, dihitung, dan dilaporkan. Disetujui sebelum EPIA dipasang.",
+      "contoh": "Lampiran kontrak ESCO berisi model baseline, harga energi, dan jadwal laporan."
+    },
+    {
+      "t": "Kontrak kinerja",
+      "a": "Kontrak yang pembayarannya bergantung pada penghematan terverifikasi.",
+      "contoh": "ESCO menjamin penghematan 450.000 kWh per tahun dan dibayar sesuai hasil."
+    },
+    {
+      "t": "Verifikasi operasional",
+      "a": "Pemeriksaan bahwa EPIA benar terpasang dan bekerja sesuai spesifikasi, sebelum periode pelaporan dimulai.",
+      "contoh": "Memeriksa bahwa VSD benar mengikuti tekanan pipa yang ditetapkan."
+    },
+    {
+      "t": "Periode pelaporan",
+      "a": "Rentang waktu setelah verifikasi operasional lulus, saat penghematan dihitung.",
+      "contoh": "Dua belas bulan mulai dari tanggal berita acara verifikasi operasional, bukan tanggal kontrak."
+    },
+    {
+      "t": "Penyesuaian non-rutin",
+      "a": "Koreksi baseline karena faktor statis berubah, dijalankan dengan prosedur yang sudah ditulis.",
+      "contoh": "Luas ber-AC berubah lebih dari 5%, sehingga pemicu penyesuaian tercapai."
+    },
+    {
+      "t": "Harga energi tetap",
+      "a": "Harga per kWh yang dikunci di rencana untuk menilai penghematan dalam rupiah.",
+      "contoh": "Rp 1.400 per kWh dipakai selama kontrak walau tarif PLN naik."
+    },
+    {
+      "t": "Data isian",
+      "a": "Nilai pengganti untuk data yang hilang, diisi dengan metode yang disepakati dan diberi tanda.",
+      "contoh": "Tiga hari data logger yang hilang diisi dari pola hari serupa dan ditandai."
+    },
+    {
+      "t": "Baseline jangka pendek",
+      "a": "Pengukuran beberapa hari atau minggu pada feeder EPIA saat waktu sebelum pemasangan sempit.",
+      "contoh": "Kompresor diukur dua minggu, mencakup hari kerja dan hari libur."
+    },
+    {
+      "t": "Presisi dan keyakinan",
+      "a": "Presisi adalah lebar rentang hasil; keyakinan adalah peluang nilai sebenarnya ada di rentang itu.",
+      "contoh": "Target 90/10 berarti keyakinan 90% dengan presisi ±10%."
+    },
+    {
+      "t": "Batas bawah rentang keyakinan",
+      "a": "Nilai penghematan terendah yang masih masuk rentang ketidakpastian; dipakai sebagian kontrak untuk menguji jaminan.",
+      "contoh": "Penghematan 500.000 kWh dengan ketidakpastian 20% punya batas bawah 400.000 kWh."
+    },
+    {
+      "t": "Amandemen",
+      "a": "Perubahan resmi rencana M&V yang diberi nomor versi baru, dievaluasi dampaknya, dan ditandatangani semua pihak.",
+      "contoh": "Amandemen versi 1.1 mengubah titik ukur karena panel dipindah."
+    },
+    {
+      "t": "Salinan terkendali",
+      "a": "Salinan dokumen resmi yang dicatat penerimanya, sehingga semua pemegang bisa diberi tahu bila ada versi baru.",
+      "contoh": "Daftar penerima salinan rencana versi 1.0 di bagian teknik, keuangan, dan ESCO."
+    },
+    {
+      "t": "Hash berkas",
+      "a": "Kode unik yang dihitung dari isi berkas; berubah bila isi berkas berubah sedikit saja.",
+      "contoh": "Hash spreadsheet model dicatat di halaman persetujuan untuk membuktikan berkas tidak diubah."
+    }
   ],
   "teori": [
     {
-      "nama": "Kunci metode sebelum ada hasil",
+      "nama": "Alasan Penguncian Metode Sebelum Hasil Diketahui",
       "inti": "Rencana M&V membekukan cara menghitung penghematan sebelum EPIA dipasang.",
-      "jelas": "Ada dua alasan. Pertama, kondisi baseline peralatan lama hanya bisa diukur sebelum peralatan itu dibongkar. Kedua, bila metode disepakati setelah data terlihat, setiap pihak tergoda memilih metode yang menguntungkan dirinya. Dua metode bisa sama-sama masuk akal secara teknis tetapi memberi angka berbeda. ISO 50001:2018 meminta metode verifikasi ditetapkan di rencana aksi, dan klausul 9.1 meminta metode, waktu, dan keakuratan pemantauan ditetapkan. Rencana M&V adalah cara konkret memenuhinya.",
-      "analogi": "Seperti aturan lomba lari yang diumumkan sebelum start. Bila aturan ditentukan setelah pelari sampai di garis akhir, setiap pelari akan meminta aturan yang membuatnya menang."
+      "analogi": "Seperti aturan lomba lari yang diumumkan sebelum start. Bila aturan ditentukan setelah pelari sampai di garis akhir, setiap pelari akan meminta aturan yang membuatnya menang.",
+      "butir": [
+        {
+          "k": "Alasan 1 · Baseline",
+          "t": "Kondisi baseline peralatan lama hanya bisa diukur sebelum peralatan itu dibongkar."
+        },
+        {
+          "k": "Alasan 2 · Godaan",
+          "t": "Bila metode disepakati setelah data terlihat, setiap pihak tergoda memilih metode yang menguntungkan dirinya."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Dua metode bisa sama-sama masuk akal secara teknis tetapi memberi angka berbeda."
+        },
+        {
+          "k": "Dasar ISO 50001:2018",
+          "t": "ISO 50001:2018 meminta metode verifikasi ditetapkan di rencana aksi, dan klausul 9.1 meminta metode, waktu, dan keakuratan pemantauan ditetapkan."
+        },
+        {
+          "k": "Fungsi rencana M&V",
+          "t": "Rencana M&V adalah cara konkret memenuhi tuntutan itu."
+        }
+      ]
     },
     {
-      "nama": "Tiga belas komponen rencana menurut IPMVP",
+      "nama": "Tiga Belas Komponen Rencana M&V menurut IPMVP",
       "inti": "Daftar isi IPMVP dipakai sebagai template, dan setiap komponen diisi angka, nama, dan prosedur.",
-      "jelas": "Komponennya: (1) deskripsi EPIA dan tujuan, (2) opsi dan batas pengukuran, (3) baseline, (4) periode pelaporan, (5) dasar penyesuaian, (6) prosedur analisis, (7) harga energi, (8) spesifikasi alat ukur, (9) tanggung jawab pemantauan, (10) ketidakpastian yang diharapkan, (11) anggaran M&V, (12) format laporan, dan (13) jaminan mutu. Urutannya mengikuti sebab akibat: EPIA menentukan batas, batas menentukan opsi, opsi menentukan data dan model. Kalimat seperti akan dipantau secara berkala tidak cukup.",
-      "analogi": "Seperti resep kue: daftar bahan saja tidak cukup, kamu butuh takaran, urutan, suhu oven, dan siapa yang memanggangnya."
+      "analogi": "Seperti resep kue: daftar bahan saja tidak cukup, kamu butuh takaran, urutan, suhu oven, dan siapa yang memanggangnya.",
+      "butir": [
+        {
+          "k": "Komponen 1–4",
+          "t": "(1) deskripsi EPIA dan tujuan, (2) opsi dan batas pengukuran, (3) baseline, dan (4) periode pelaporan."
+        },
+        {
+          "k": "Komponen 5–8",
+          "t": "(5) dasar penyesuaian, (6) prosedur analisis, (7) harga energi, dan (8) spesifikasi alat ukur."
+        },
+        {
+          "k": "Komponen 9–13",
+          "t": "(9) tanggung jawab pemantauan, (10) ketidakpastian yang diharapkan, (11) anggaran M&V, (12) format laporan, dan (13) jaminan mutu."
+        },
+        {
+          "k": "Urutan sebab akibat",
+          "t": "EPIA menentukan batas, batas menentukan opsi, dan opsi menentukan data serta model."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Kalimat seperti 'akan dipantau secara berkala' tidak cukup sebagai isi rencana."
+        }
+      ]
     },
     {
-      "nama": "Kriteria penerimaan model dan kelayakan Opsi C",
+      "nama": "Kriteria Penerimaan Model dan Kelayakan Opsi C",
       "inti": "Rencana menulis ambang statistik secara eksplisit agar semua pihak menguji model dengan cara yang sama.",
-      "jelas": "Untuk model regresi baseline, materi ini memakai CV(RMSE) ≤ 20% bulanan dan ≤ 30% per jam. Untuk kalibrasi simulasi Opsi D, ASHRAE Guideline 14 lebih ketat: CV(RMSE) ≤ 15% dan NMBE ±5% bulanan. Koefisien harus punya |t| ≥ 2, dan nilai variabel pelaporan harus di dalam rentang baseline. Opsi C layak bila fraksi penghematan cukup besar dibanding variasi meter, aturan praktisnya sekitar 10% ke atas, dan batas ini bisa diturunkan dari statistik model.",
       "analogi": "Seperti nilai kelulusan ujian yang diumumkan di awal semester, bukan ditentukan setelah melihat nilai siswa.",
-      "rumus": "Pendekatan sederhana: U ≈ t × CV(RMSE) ÷ (F × √n), sehingga F minimum = t × CV(RMSE) ÷ (U target × √n). U ketidakpastian relatif penghematan tahunan, t nilai statistik untuk keyakinan (sekitar 1,8 untuk 90%), F fraksi penghematan, n jumlah periode pelaporan. Rumus ASHRAE Guideline 14 menambah faktor 1,26 dan koreksi jumlah data, sehingga syaratnya lebih ketat."
+      "rumus": "Pendekatan sederhana: U ≈ t × CV(RMSE) ÷ (F × √n), sehingga F minimum = t × CV(RMSE) ÷ (U target × √n). U ketidakpastian relatif penghematan tahunan, t nilai statistik untuk keyakinan (sekitar 1,8 untuk 90%), F fraksi penghematan, n jumlah periode pelaporan. Rumus ASHRAE Guideline 14 menambah faktor 1,26 dan koreksi jumlah data, sehingga syaratnya lebih ketat.",
+      "butir": [
+        {
+          "k": "Ambang model regresi",
+          "t": "Untuk model regresi baseline, materi ini memakai CV(RMSE) ≤ 20% untuk data bulanan dan ≤ 30% untuk data per jam."
+        },
+        {
+          "k": "Kalibrasi Opsi D",
+          "t": "Untuk kalibrasi simulasi Opsi D, ASHRAE Guideline 14 lebih ketat: CV(RMSE) ≤ 15% dan NMBE ±5% bulanan."
+        },
+        {
+          "k": "Syarat koefisien",
+          "t": "Setiap koefisien harus punya |t| ≥ 2."
+        },
+        {
+          "k": "Syarat rentang",
+          "t": "Nilai variabel pada periode pelaporan harus berada di dalam rentang baseline."
+        },
+        {
+          "k": "Kelayakan Opsi C",
+          "t": "Opsi C layak bila fraksi penghematan cukup besar dibanding variasi meter; aturan praktisnya sekitar 10% ke atas."
+        },
+        {
+          "k": "Dasar ambang",
+          "t": "Batas sekitar 10% ini bisa diturunkan dari statistik model."
+        }
+      ]
     },
     {
-      "nama": "Akurasi meter dari besar penghematan",
+      "nama": "Penentuan Akurasi Meter Berdasarkan Besar Penghematan",
       "inti": "Penghematan adalah selisih kecil dari dua besaran besar, jadi galat meter harus dibandingkan dengan penghematan, bukan dengan konsumsi.",
-      "jelas": "Meter mengukur konsumsi baseline dan konsumsi pelaporan. Galat acak kedua pengukuran itu digabung dengan akar jumlah kuadrat. Hasilnya dibagi fraksi penghematan untuk mendapat galat relatif terhadap penghematan. Makin kecil fraksi penghematan, makin teliti meter yang dibutuhkan. Cara lain menaikkan fraksi penghematan adalah mempersempit batas pengukuran ke sistem yang diubah.",
       "analogi": "Bila kamu ingin tahu berat sebuah surat dengan menimbang tas sebelum dan sesudah surat dimasukkan, timbangannya harus jauh lebih teliti daripada berat surat itu.",
-      "rumus": "Galat instrumen gabungan = √(e_baseline² + e_pelaporan²), dalam persen konsumsi. Galat relatif terhadap penghematan = galat gabungan ÷ fraksi penghematan. Contoh kelas 1: √(1² + 1²) = 1,41%."
+      "rumus": "Galat instrumen gabungan = √(e_baseline² + e_pelaporan²), dalam persen konsumsi. Galat relatif terhadap penghematan = galat gabungan ÷ fraksi penghematan. Contoh kelas 1: √(1² + 1²) = 1,41%.",
+      "butir": [
+        {
+          "k": "Besaran terukur",
+          "t": "Meter mengukur dua hal: konsumsi baseline dan konsumsi periode pelaporan."
+        },
+        {
+          "k": "Langkah 1",
+          "t": "Gabungkan galat acak kedua pengukuran itu dengan akar jumlah kuadrat."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Bagi hasilnya dengan fraksi penghematan untuk mendapat galat relatif terhadap penghematan."
+        },
+        {
+          "k": "Hubungan",
+          "t": "Makin kecil fraksi penghematan, makin teliti meter yang dibutuhkan."
+        },
+        {
+          "k": "Cara lain",
+          "t": "Fraksi penghematan bisa dinaikkan dengan mempersempit batas pengukuran ke sistem yang diubah."
+        }
+      ]
     },
     {
-      "nama": "Ketidakpastian, jaminan, dan anggaran M&V",
+      "nama": "Ketidakpastian, Jaminan, dan Anggaran M&V",
       "inti": "Rencana menyatakan ketidakpastian dengan angka, menghitung jumlah sampel, dan membandingkan anggaran M&V dengan nilai penghematan pada basis periode yang sama.",
-      "jelas": "Sumber ketidakpastian adalah instrumen, model, sampling, dan estimasi parameter. Bila kontrak menguji jaminan dengan batas bawah rentang keyakinan, ESCO harus mencapai penghematan titik yang lebih tinggi dari jaminan. Jumlah titik logger untuk Opsi A dihitung dari target presisi. Anggaran M&V mencakup biaya awal dan biaya tahunan, dan totalnya dibandingkan dengan nilai penghematan seluruh masa kontrak. Rentang lazimnya 1–5% nilai penghematan.",
       "analogi": "Seperti target nilai rapor: bila guru selalu memotong nilaimu 20% untuk berjaga-jaga, kamu harus belajar sampai nilai aslimu cukup tinggi agar hasil potongannya tetap lulus.",
-      "rumus": "Penghematan titik minimum = jaminan ÷ (1 − u), u ketidakpastian relatif. Jumlah sampel: n = (z × cv ÷ e)², z = 1,645 untuk keyakinan 90%, cv koefisien variasi (0,5 bila belum ada data), e presisi (0,10). Rasio anggaran = (biaya awal + tahun kontrak × biaya tahunan) ÷ (tahun kontrak × nilai penghematan tahunan)."
+      "rumus": "Penghematan titik minimum = jaminan ÷ (1 − u), u ketidakpastian relatif. Jumlah sampel: n = (z × cv ÷ e)², z = 1,645 untuk keyakinan 90%, cv koefisien variasi (0,5 bila belum ada data), e presisi (0,10). Rasio anggaran = (biaya awal + tahun kontrak × biaya tahunan) ÷ (tahun kontrak × nilai penghematan tahunan).",
+      "butir": [
+        {
+          "k": "Sumber ketidakpastian",
+          "t": "Instrumen, model, sampling, dan estimasi parameter."
+        },
+        {
+          "k": "Dampak pada jaminan",
+          "t": "Bila kontrak menguji jaminan dengan batas bawah rentang keyakinan, ESCO harus mencapai penghematan titik yang lebih tinggi dari jaminan."
+        },
+        {
+          "k": "Sampling Opsi A",
+          "t": "Jumlah titik logger untuk Opsi A dihitung dari target presisi."
+        },
+        {
+          "k": "Anggaran M&V",
+          "t": "Anggaran M&V mencakup biaya awal dan biaya tahunan; totalnya dibandingkan dengan nilai penghematan seluruh masa kontrak."
+        },
+        {
+          "k": "Rentang lazim",
+          "t": "Biaya M&V lazimnya 1–5% dari nilai penghematan."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Kedudukan rencana M&V dan landasan standarnya",
+      "judul": "Kedudukan Rencana M&V dan Landasan Standarnya",
       "poin": "Rencana M&V adalah dokumen kontrak teknis yang membekukan cara menghitung penghematan sebelum ada hasil.",
-      "jelas": "Rencana menjelaskan bagaimana penghematan dihitung, dari data apa, dengan model apa, dan oleh siapa. IPMVP menempatkan penyusunan dan persetujuannya sebelum EPIA dipasang. IPMVP memberi daftar komponen, empat opsi, dan enam prinsip: akurat, lengkap, konservatif, konsisten, relevan, dan transparan. ISO 50015 memberi proses M&V tanpa mengunci satu metode. ISO 50006 mengatur EnB, EnPI, dan revisi baseline, sedangkan ASHRAE Guideline 14 memberi kriteria statistik. SKKNI 223/2020 unit 004 meminta bukti berupa rencana M&V yang disetujui.",
-      "ingat": "Metode dikunci dulu, hasil dihitung kemudian."
+      "ingat": "Metode dikunci dulu, hasil dihitung kemudian.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "Rencana M&V menjelaskan bagaimana penghematan dihitung, dari data apa, dengan model apa, dan oleh siapa."
+        },
+        {
+          "k": "Waktu penyusunan",
+          "t": "IPMVP menempatkan penyusunan dan persetujuan rencana sebelum EPIA dipasang."
+        },
+        {
+          "k": "Isi IPMVP",
+          "t": "IPMVP memberi daftar komponen, empat opsi, dan enam prinsip: akurat, lengkap, konservatif, konsisten, relevan, dan transparan."
+        },
+        {
+          "k": "ISO 50015",
+          "t": "Memberi proses M&V tanpa mengunci satu metode."
+        },
+        {
+          "k": "ISO 50006",
+          "t": "Mengatur EnB, EnPI, dan revisi baseline."
+        },
+        {
+          "k": "ASHRAE Guideline 14",
+          "t": "Memberi kriteria statistik untuk model."
+        },
+        {
+          "k": "SKKNI 223/2020",
+          "t": "Unit 004 meminta bukti berupa rencana M&V yang disetujui."
+        }
+      ]
     },
     {
-      "judul": "Tiga belas komponen wajib rencana M&V",
+      "judul": "Tiga Belas Komponen Wajib Rencana M&V",
       "poin": "Pakai daftar isi IPMVP sebagai template dan isi setiap komponen dengan angka, nama, dan prosedur.",
-      "jelas": "Draf yang hanya berbunyi penghematan dihitung dengan Opsi C memakai tagihan PLN belum layak ditandatangani. Draf itu tidak punya model, data baseline, atau prosedur penyesuaian. Susun dengan urutan sebab akibat: EPIA, batas, opsi, baseline dan model, lalu penyesuaian, alat, tanggung jawab, ketidakpastian, anggaran, dan laporan. Komponen yang sering terlupa adalah awal periode pelaporan, harga energi, penanggung biaya kalibrasi, angka ketidakpastian, dan nomor versi. Matriks RACI di komponen 9 menutup celah siapa membeli alat, mengunduh data, dan menanggung kalibrasi.",
-      "ingat": "Niat tidak cukup; tulis angka, nama, dan prosedur."
+      "ingat": "Niat tidak cukup; tulis angka, nama, dan prosedur.",
+      "butir": [
+        {
+          "k": "Contoh draf lemah",
+          "t": "Draf yang hanya berbunyi 'penghematan dihitung dengan Opsi C memakai tagihan PLN' belum layak ditandatangani."
+        },
+        {
+          "k": "Kekurangan draf",
+          "t": "Draf itu tidak punya model, data baseline, atau prosedur penyesuaian."
+        },
+        {
+          "k": "Urutan sebab akibat",
+          "t": "EPIA, batas, opsi, baseline dan model, lalu penyesuaian, alat, tanggung jawab, ketidakpastian, anggaran, dan laporan."
+        },
+        {
+          "k": "Sering terlupa",
+          "t": "Awal periode pelaporan, harga energi, penanggung biaya kalibrasi, angka ketidakpastian, dan nomor versi."
+        },
+        {
+          "k": "Matriks RACI",
+          "t": "Di komponen 9, matriks RACI menutup celah siapa membeli alat, mengunduh data, dan menanggung kalibrasi."
+        }
+      ]
     },
     {
-      "judul": "Opsi, batas, baseline, dan kriteria model",
+      "judul": "Opsi, Batas, Baseline, dan Kriteria Model",
       "poin": "Rencana menulis opsi dengan alasan kuantitatif, periode baseline yang representatif, dan kriteria penerimaan model secara eksplisit.",
-      "jelas": "Opsi A mensyaratkan minimal satu parameter kunci diukur, dan semua estimasi ditulis sumber serta dampak kesalahannya. Opsi B mengukur semua parameter di batas. Opsi D wajib menyebut perangkat lunak, versinya, data kalibrasi, dan kriteria kalibrasi. Periode baseline dipilih karena representatif, lazimnya 12 bulan, dan tidak boleh mencampur dua konfigurasi fasilitas. Bila waktu sempit, ukur baseline jangka pendek yang mencakup variasi harian dan mingguan, lalu tulis keterbatasannya sebagai tambahan ketidakpastian.",
-      "ingat": "Kriteria model ditulis sebelum model diuji."
+      "ingat": "Kriteria model ditulis sebelum model diuji.",
+      "butir": [
+        {
+          "k": "Opsi A",
+          "t": "Minimal satu parameter kunci diukur, dan setiap estimasi ditulis sumber serta dampak kesalahannya."
+        },
+        {
+          "k": "Opsi B",
+          "t": "Semua parameter di batas pengukuran diukur."
+        },
+        {
+          "k": "Opsi D",
+          "t": "Wajib menyebut perangkat lunak, versinya, data kalibrasi, dan kriteria kalibrasi."
+        },
+        {
+          "k": "Periode baseline",
+          "t": "Dipilih karena representatif, lazimnya 12 bulan, dan tidak boleh mencampur dua konfigurasi fasilitas."
+        },
+        {
+          "k": "Baseline jangka pendek",
+          "t": "Bila waktu sempit, ukur baseline jangka pendek yang mencakup variasi harian dan mingguan."
+        },
+        {
+          "k": "Keterbatasan",
+          "t": "Keterbatasan baseline jangka pendek ditulis sebagai tambahan ketidakpastian."
+        }
+      ]
     },
     {
-      "judul": "Penyesuaian, harga energi, alat ukur, dan data hilang",
+      "judul": "Penyesuaian, Harga Energi, Alat Ukur, dan Data Hilang",
       "poin": "Rencana menulis definisi variabel, prosedur non-rutin, aturan harga, spesifikasi alat, dan prosedur data hilang secara rinci.",
-      "jelas": "Penyesuaian rutin menyebut stasiun cuaca, suhu dasar CDD, definisi produksi, dan cara menyelaraskan periode tagihan. Penyesuaian non-rutin memuat daftar faktor statis dan nilainya, pemicu, pelapor dan tenggat, metode hitung, serta cara persetujuan. Harga energi dibekukan: harga tetap, tarif per blok waktu seperti WBP dan LWBP, atau aturan tarif aktual, termasuk biaya beban dan pajak. Nilai kalor bahan bakar dan basis HHV atau LHV juga ditetapkan. Data hilang tidak boleh diisi nol karena akan terbaca sebagai penghematan palsu.",
-      "ingat": "Definisi yang kabur memberi angka berbeda di tangan orang berbeda."
+      "ingat": "Definisi yang kabur memberi angka berbeda di tangan orang berbeda.",
+      "butir": [
+        {
+          "k": "Penyesuaian rutin",
+          "t": "Menyebut stasiun cuaca, suhu dasar CDD, definisi produksi, dan cara menyelaraskan periode tagihan."
+        },
+        {
+          "k": "Penyesuaian non-rutin",
+          "t": "Memuat daftar faktor statis dan nilainya, pemicu, pelapor dan tenggat, metode hitung, serta cara persetujuan."
+        },
+        {
+          "k": "Harga energi",
+          "t": "Harga dibekukan: harga tetap, tarif per blok waktu seperti WBP dan LWBP, atau aturan tarif aktual, termasuk biaya beban dan pajak."
+        },
+        {
+          "k": "Bahan bakar",
+          "t": "Nilai kalor bahan bakar dan basisnya, HHV atau LHV, juga ditetapkan."
+        },
+        {
+          "k": "Data hilang",
+          "t": "Data hilang tidak boleh diisi nol karena akan terbaca sebagai penghematan palsu."
+        }
+      ]
     },
     {
-      "judul": "Ketidakpastian, anggaran M&V, dan pelaporan",
+      "judul": "Ketidakpastian, Anggaran M&V, dan Pelaporan",
       "poin": "Rencana memuat besar ketidakpastian, jumlah sampel, anggaran yang dibandingkan pada basis periode yang sama, dan aturan laporan.",
-      "jelas": "Tulis setiap sumber ketidakpastian dan besarnya, lalu gabungkan dan nyatakan relatif terhadap penghematan dengan target keyakinan dan presisi, misalnya 90/10. Kalimat alat sudah terkalibrasi saja tidak cukup. Untuk sampling, jumlah titik logger sekitar 68 untuk populasi besar pada 90/10 dengan cv 0,5. Biaya M&V seluruh kontrak dibandingkan dengan nilai penghematan seluruh kontrak, bukan satu tahun. Isi minimum laporan, template, frekuensi, tenggat, dan penerimanya juga ditulis.",
-      "ingat": "Bandingkan biaya dan nilai pada periode yang sama."
+      "ingat": "Bandingkan biaya dan nilai pada periode yang sama.",
+      "butir": [
+        {
+          "k": "Ketidakpastian",
+          "t": "Tulis setiap sumber ketidakpastian dan besarnya, lalu gabungkan dan nyatakan relatif terhadap penghematan."
+        },
+        {
+          "k": "Target",
+          "t": "Nyatakan target keyakinan dan presisi, misalnya 90/10."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Kalimat 'alat sudah terkalibrasi' saja tidak cukup."
+        },
+        {
+          "k": "Sampling",
+          "t": "Jumlah titik logger sekitar 68 untuk populasi besar pada 90/10 dengan cv 0,5."
+        },
+        {
+          "k": "Anggaran M&V",
+          "t": "Biaya M&V seluruh kontrak dibandingkan dengan nilai penghematan seluruh kontrak, bukan satu tahun."
+        },
+        {
+          "k": "Pelaporan",
+          "t": "Tulis isi minimum laporan, template, frekuensi, tenggat, dan penerimanya."
+        }
+      ]
     },
     {
-      "judul": "Persetujuan, pengendalian perubahan, dan jebakan",
+      "judul": "Persetujuan, Pengendalian Perubahan, dan Kesalahan Umum",
       "poin": "Rencana berlaku setelah ditandatangani semua pihak sebelum EPIA dipasang, dan perubahan hanya lewat amandemen tertulis.",
-      "jelas": "Alurnya: draf lengkap, tinjauan teknis internal, draf bernomor versi diedarkan, komentar dicatat, versi final ditandatangani, lalu salinan terkendali dibagikan. Halaman persetujuan memuat penanda tangan dan jabatannya, nomor versi, tanggal, dan daftar lampiran dengan tanggal atau hash berkas. Amandemen berlaku ke depan, bukan mundur ke periode yang sudah dilaporkan. Surel atau notulen rapat tidak menggantikan amandemen. Jebakan lain: memilih opsi dari anggaran dulu, lupa mengalikan intersep bulanan dengan 12, dan memakai CDD baseline untuk baseline tersesuaikan.",
-      "ingat": "Tanda tangan dulu, pasang kemudian; ubah hanya lewat amandemen."
+      "ingat": "Tanda tangan dulu, pasang kemudian; ubah hanya lewat amandemen.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Siapkan draf lengkap."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Lakukan tinjauan teknis internal."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Edarkan draf bernomor versi dan catat semua komentar."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Tandatangani versi final, lalu bagikan salinan terkendali."
+        },
+        {
+          "k": "Halaman persetujuan",
+          "t": "Memuat penanda tangan dan jabatannya, nomor versi, tanggal, dan daftar lampiran dengan tanggal atau hash berkas."
+        },
+        {
+          "k": "Amandemen",
+          "t": "Amandemen berlaku ke depan, bukan mundur ke periode yang sudah dilaporkan; surel atau notulen rapat tidak menggantikannya."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Memilih opsi dari anggaran dulu, lupa mengalikan intersep bulanan dengan 12, dan memakai CDD baseline untuk baseline tersesuaikan."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu dokumen rencana M&V. Lima cabangnya adalah lima kelompok isi dokumen. Bacalah dari deskripsi dan metode, lalu penyesuaian serta data dan alat, sampai keluaran yang akan diterima para pihak.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu dokumen rencana M&V."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabangnya adalah lima kelompok isi dokumen."
+      },
+      {
+        "k": "Urutan baca",
+        "t": "Deskripsi dan metode, lalu penyesuaian serta data dan alat, sampai keluaran yang akan diterima para pihak."
+      }
+    ],
     "cabang": [
       "Deskripsi: EPIA dan tujuannya, hasil yang diharapkan dalam angka, serta pihak dan tanggung jawabnya.",
       "Metode: opsi dan batas pengukuran, baseline beserta modelnya, dan periode pelaporan yang dimulai setelah verifikasi operasional.",
@@ -133,41 +554,169 @@
     ]
   },
   "kasus": {
-    "judul": "Melengkapi rencana M&V retrofit chiller PT Kertas Cemerlang",
-    "cerita": "Rudi mewakili PT Kertas Cemerlang (perusahaan fiktif) dalam kontrak lima tahun dengan PT Hemat Daya Mandiri, sebuah ESCO fiktif. ESCO akan meretrofit chiller dan memasang VSD pada pompa air dingin. Draf rencana dari ESCO hanya berbunyi penghematan dihitung dengan Opsi C memakai meter PLN. Rudi harus menguji pilihan opsi, menetapkan kelas meter, menilai anggaran M&V, dan memeriksa apakah jaminan penghematan masuk akal sebelum menandatangani.",
+    "judul": "Kelengkapan Rencana M&V Retrofit Chiller PT Kertas Cemerlang",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Rudi mewakili PT Kertas Cemerlang (perusahaan fiktif) dalam kontrak lima tahun dengan PT Hemat Daya Mandiri, sebuah ESCO fiktif."
+      },
+      {
+        "k": "Pekerjaan",
+        "t": "ESCO akan meretrofit chiller dan memasang VSD pada pompa air dingin."
+      },
+      {
+        "k": "Masalah",
+        "t": "Draf rencana dari ESCO hanya berbunyi penghematan dihitung dengan Opsi C memakai meter PLN."
+      },
+      {
+        "k": "Tugas",
+        "t": "Sebelum menandatangani, Rudi harus menguji pilihan opsi, menetapkan kelas meter, menilai anggaran M&V, dan memeriksa apakah jaminan penghematan masuk akal."
+      }
+    ],
     "data": [
-      ["Konsumsi meter PLN pabrik", "8.000.000 kWh per tahun"],
-      ["Konsumsi sistem chiller (di batas EPIA)", "2.800.000 kWh per tahun"],
-      ["Penghematan yang diharapkan", "560.000 kWh per tahun"],
-      ["Model meter utama", "CV(RMSE) bulanan 9%, pelaporan 12 bulan"],
-      ["Target ketidakpastian", "≤ 50% pada keyakinan 90% (t ≈ 1,8); instrumen ≤ 15% penghematan"],
-      ["Harga energi tetap", "Rp 1.400 per kWh"],
-      ["Biaya M&V Opsi B", "Rp 90 juta awal dan Rp 20 juta per tahun"],
-      ["Jaminan ESCO", "450.000 kWh per tahun, ketidakpastian relatif 15%"]
+      [
+        "Konsumsi meter PLN pabrik",
+        "8.000.000 kWh per tahun"
+      ],
+      [
+        "Konsumsi sistem chiller (di batas EPIA)",
+        "2.800.000 kWh per tahun"
+      ],
+      [
+        "Penghematan yang diharapkan",
+        "560.000 kWh per tahun"
+      ],
+      [
+        "Model meter utama",
+        "CV(RMSE) bulanan 9%, pelaporan 12 bulan"
+      ],
+      [
+        "Target ketidakpastian",
+        "≤ 50% pada keyakinan 90% (t ≈ 1,8); instrumen ≤ 15% penghematan"
+      ],
+      [
+        "Harga energi tetap",
+        "Rp 1.400 per kWh"
+      ],
+      [
+        "Biaya M&V Opsi B",
+        "Rp 90 juta awal dan Rp 20 juta per tahun"
+      ],
+      [
+        "Jaminan ESCO",
+        "450.000 kWh per tahun, ketidakpastian relatif 15%"
+      ]
     ],
     "tanya": "Apakah Opsi C layak, kelas meter berapa yang memadai, apakah anggaran M&V wajar, dan apakah jaminan bisa dipenuhi?",
     "langkah": [
-      { "t": "Hitung fraksi penghematan di meter utama", "isi": "F = 560.000 ÷ 8.000.000 = 7%.", "kenapa": "Opsi C hanya layak bila penghematan cukup besar dibanding konsumsi meter utama." },
-      { "t": "Hitung fraksi minimum untuk Opsi C", "isi": "F minimum = t × CV ÷ (0,5 × √12) = 1,8 × 0,09 ÷ (0,5 × 3,464) = 0,162 ÷ 1,732 = 9,4%. Rumus ASHRAE Guideline 14 yang lebih ketat memberi sekitar 1,8 × 1,26 × 0,09 × 0,312 ÷ 0,5 ≈ 12,7%. Karena 7% di bawah keduanya, Opsi C ditolak.", "kenapa": "Batas kelayakan diturunkan dari statistik model, bukan dari kebiasaan." },
-      { "t": "Persempit batas dan pilih Opsi B", "isi": "Di batas sistem chiller, F = 560.000 ÷ 2.800.000 = 20%. Pilih Opsi B dengan sub-meter pada chiller dan pompa air dingin.", "kenapa": "Batas yang lebih sempit membuat sinyal penghematan jauh lebih besar dibanding derau." },
-      { "t": "Tetapkan kelas meter", "isi": "Kelas 1: galat gabungan √(1² + 1²) = 1,41% konsumsi. Relatif terhadap penghematan: 1,41 ÷ 20 = 7,1%, di bawah target 15%. Meter kelas 1 memadai di batas ini.", "kenapa": "Galat meter dibandingkan dengan penghematan, bukan dengan konsumsi." },
-      { "t": "Nilai anggaran M&V", "isi": "Nilai penghematan = 560.000 × Rp 1.400 = Rp 784 juta per tahun; 5 tahun = Rp 3.920 juta. Biaya M&V = 90 + 5 × 20 = Rp 190 juta. Rasio = 190 ÷ 3.920 = 4,8%.", "kenapa": "Biaya dan nilai dibandingkan pada basis periode yang sama; hasilnya masih dalam rentang lazim 1–5%." },
-      { "t": "Periksa jaminan", "isi": "Penghematan titik minimum = 450.000 ÷ (1 − 0,15) ≈ 529.412 kWh. Perkiraan 560.000 kWh di atas angka itu; batas bawahnya 560.000 × 0,85 = 476.000 kWh, masih di atas jaminan 450.000 kWh.", "kenapa": "Bila jaminan diuji dengan batas bawah rentang keyakinan, ESCO harus mencapai penghematan titik yang lebih tinggi dari jaminan." }
+      {
+        "t": "Hitung fraksi penghematan di meter utama",
+        "isi": "F = 560.000 ÷ 8.000.000 = 7%.",
+        "kenapa": "Opsi C hanya layak bila penghematan cukup besar dibanding konsumsi meter utama."
+      },
+      {
+        "t": "Hitung fraksi minimum untuk Opsi C",
+        "isi": "F minimum = t × CV ÷ (0,5 × √12) = 1,8 × 0,09 ÷ (0,5 × 3,464) = 0,162 ÷ 1,732 = 9,4%. Rumus ASHRAE Guideline 14 yang lebih ketat memberi sekitar 1,8 × 1,26 × 0,09 × 0,312 ÷ 0,5 ≈ 12,7%. Karena 7% di bawah keduanya, Opsi C ditolak.",
+        "kenapa": "Batas kelayakan diturunkan dari statistik model, bukan dari kebiasaan."
+      },
+      {
+        "t": "Persempit batas dan pilih Opsi B",
+        "isi": "Di batas sistem chiller, F = 560.000 ÷ 2.800.000 = 20%. Pilih Opsi B dengan sub-meter pada chiller dan pompa air dingin.",
+        "kenapa": "Batas yang lebih sempit membuat sinyal penghematan jauh lebih besar dibanding derau."
+      },
+      {
+        "t": "Tetapkan kelas meter",
+        "isi": "Kelas 1: galat gabungan √(1² + 1²) = 1,41% konsumsi. Relatif terhadap penghematan: 1,41 ÷ 20 = 7,1%, di bawah target 15%. Meter kelas 1 memadai di batas ini.",
+        "kenapa": "Galat meter dibandingkan dengan penghematan, bukan dengan konsumsi."
+      },
+      {
+        "t": "Nilai anggaran M&V",
+        "isi": "Nilai penghematan = 560.000 × Rp 1.400 = Rp 784 juta per tahun; 5 tahun = Rp 3.920 juta. Biaya M&V = 90 + 5 × 20 = Rp 190 juta. Rasio = 190 ÷ 3.920 = 4,8%.",
+        "kenapa": "Biaya dan nilai dibandingkan pada basis periode yang sama; hasilnya masih dalam rentang lazim 1–5%."
+      },
+      {
+        "t": "Periksa jaminan",
+        "isi": "Penghematan titik minimum = 450.000 ÷ (1 − 0,15) ≈ 529.412 kWh. Perkiraan 560.000 kWh di atas angka itu; batas bawahnya 560.000 × 0,85 = 476.000 kWh, masih di atas jaminan 450.000 kWh.",
+        "kenapa": "Bila jaminan diuji dengan batas bawah rentang keyakinan, ESCO harus mencapai penghematan titik yang lebih tinggi dari jaminan."
+      }
     ],
     "jawaban": "Opsi C tidak layak karena fraksi penghematan di meter utama hanya 7%, di bawah minimum sekitar 9,4%. Rencana diubah ke Opsi B dengan batas sistem chiller (fraksi 20%), memakai meter kelas 1 yang memberi galat instrumen sekitar 7,1% dari penghematan. Anggaran M&V 4,8% dari nilai penghematan lima tahun masih wajar, dan jaminan 450.000 kWh dapat dipenuhi bila penghematan titik minimal sekitar 529.412 kWh.",
-    "pelajaran": "Draf yang hanya menyebut nama opsi belum layak ditandatangani. Setiap keputusan di rencana harus punya angka, dan mempersempit batas pengukuran sering menyelesaikan masalah opsi sekaligus kelas meter."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Draf yang hanya menyebut nama opsi belum layak ditandatangani."
+      },
+      {
+        "k": "Syarat keputusan",
+        "t": "Setiap keputusan di rencana harus punya angka."
+      },
+      {
+        "k": "Strategi",
+        "t": "Mempersempit batas pengukuran sering menyelesaikan masalah opsi sekaligus kelas meter."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Siapkan template 13 komponen", "cara": "Buka daftar isi IPMVP dan buat daftar periksa satu halaman berisi 13 komponen. Tempel di depan draf.", "kenapa": "Verifikator dan asesor memeriksa kelengkapan dengan urutan yang sama.", "hasil": "Kerangka rencana M&V." },
-    { "t": "Isi deskripsi, opsi, dan batas", "cara": "Tulis lingkup EPIA, hasil yang diharapkan dalam kWh, rupiah, dan ton CO2, serta prosedur verifikasi operasional. Tulis opsi beserta alasan berangka, gambar batas, dan perlakuan efek interaktif.", "kenapa": "Bagian awal ini menentukan semua bagian berikutnya.", "hasil": "Komponen 1 dan 2 terisi." },
-    { "t": "Lampirkan baseline dan model", "cara": "Tulis periode baseline, data, faktor statis beserta nilainya, persamaan model, koefisien, statistik, rentang variabel, dan contoh hitung. Lampirkan spreadsheet dengan identitas berkas.", "kenapa": "Tanpa model dan data, tidak ada yang bisa mengulang hitungan.", "hasil": "Komponen 3 dan 6 terisi dengan lampiran." },
-    { "t": "Tetapkan periode pelaporan dan penyesuaian", "cara": "Tulis bahwa periode pelaporan dimulai setelah verifikasi operasional lulus, beserta durasinya. Tulis variabel relevan dan definisinya, faktor statis, pemicu penyesuaian non-rutin, metode, dan cara persetujuan, lengkap dengan satu contoh.", "kenapa": "Prosedur yang lengkap bisa dijalankan tanpa perselisihan saat kondisi berubah.", "hasil": "Komponen 4 dan 5 terisi." },
-    { "t": "Kunci harga energi dan spesifikasi alat", "cara": "Pilih harga tetap, tarif per blok waktu, atau aturan tarif aktual, termasuk biaya beban dan pajak. Tetapkan titik ukur, kelas akurasi dari besar penghematan, interval, kalibrasi, dan prosedur data hilang.", "kenapa": "Harga dan alat yang ditentukan belakangan selalu memicu sengketa.", "hasil": "Komponen 7 dan 8 terisi." },
-    { "t": "Bagi tanggung jawab dan hitung ketidakpastian", "cara": "Susun matriks RACI: siapa membeli alat, mengunduh data, memeriksa kelengkapan mingguan, dan membayar kalibrasi. Hitung ketidakpastian dari setiap sumber dan jumlah sampel bila memakai sampling.", "kenapa": "Celah tanggung jawab dan ketidakpastian yang tidak diangkakan sering menjadi sumber sengketa.", "hasil": "Komponen 9 dan 10 terisi." },
-    { "t": "Hitung anggaran dan atur laporan", "cara": "Hitung biaya awal dan tahunan, lalu bandingkan totalnya dengan nilai penghematan seluruh kontrak. Tetapkan isi minimum laporan, template, frekuensi, tenggat, dan penerima.", "kenapa": "Anggaran yang wajar dan laporan yang jelas membuat M&V berjalan tanpa kejutan.", "hasil": "Komponen 11 dan 12 terisi." },
-    { "t": "Atur jaminan mutu dan sirkulasi", "cara": "Beri nomor versi dan daftar lampiran, lakukan tinjauan teknis internal, lalu edarkan ke pemilik, ESCO, dan verifikator. Catat setiap komentar dan penyelesaiannya di log.", "kenapa": "Semua pihak harus memeriksa versi yang sama.", "hasil": "Komponen 13 terisi dan log komentar." },
-    { "t": "Tanda tangani sebelum EPIA dipasang", "cara": "Terbitkan versi final, minta tanda tangan beserta jabatan, catat tanggal atau hash berkas lampiran, simpan dalam PDF, lalu bagikan salinan terkendali.", "kenapa": "Rencana baru berlaku setelah disetujui semua pihak, dan EPIA baru boleh dipasang sesudahnya.", "hasil": "Rencana M&V bertanda tangan dan terkendali." },
-    { "t": "Kendalikan perubahan dengan amandemen", "cara": "Bila ada perubahan, buat amandemen bernomor versi, evaluasi dampaknya, minta tanda tangan semua pihak, dan berlakukan ke depan.", "kenapa": "Perubahan tanpa amandemen membuat tidak jelas versi mana yang berlaku.", "hasil": "Riwayat versi yang tertib." }
+    {
+      "t": "Siapkan template 13 komponen",
+      "cara": "Buka daftar isi IPMVP dan buat daftar periksa satu halaman berisi 13 komponen. Tempel di depan draf.",
+      "kenapa": "Verifikator dan asesor memeriksa kelengkapan dengan urutan yang sama.",
+      "hasil": "Kerangka rencana M&V."
+    },
+    {
+      "t": "Isi deskripsi, opsi, dan batas",
+      "cara": "Tulis lingkup EPIA, hasil yang diharapkan dalam kWh, rupiah, dan ton CO2, serta prosedur verifikasi operasional. Tulis opsi beserta alasan berangka, gambar batas, dan perlakuan efek interaktif.",
+      "kenapa": "Bagian awal ini menentukan semua bagian berikutnya.",
+      "hasil": "Komponen 1 dan 2 terisi."
+    },
+    {
+      "t": "Lampirkan baseline dan model",
+      "cara": "Tulis periode baseline, data, faktor statis beserta nilainya, persamaan model, koefisien, statistik, rentang variabel, dan contoh hitung. Lampirkan spreadsheet dengan identitas berkas.",
+      "kenapa": "Tanpa model dan data, tidak ada yang bisa mengulang hitungan.",
+      "hasil": "Komponen 3 dan 6 terisi dengan lampiran."
+    },
+    {
+      "t": "Tetapkan periode pelaporan dan penyesuaian",
+      "cara": "Tulis bahwa periode pelaporan dimulai setelah verifikasi operasional lulus, beserta durasinya. Tulis variabel relevan dan definisinya, faktor statis, pemicu penyesuaian non-rutin, metode, dan cara persetujuan, lengkap dengan satu contoh.",
+      "kenapa": "Prosedur yang lengkap bisa dijalankan tanpa perselisihan saat kondisi berubah.",
+      "hasil": "Komponen 4 dan 5 terisi."
+    },
+    {
+      "t": "Kunci harga energi dan spesifikasi alat",
+      "cara": "Pilih harga tetap, tarif per blok waktu, atau aturan tarif aktual, termasuk biaya beban dan pajak. Tetapkan titik ukur, kelas akurasi dari besar penghematan, interval, kalibrasi, dan prosedur data hilang.",
+      "kenapa": "Harga dan alat yang ditentukan belakangan selalu memicu sengketa.",
+      "hasil": "Komponen 7 dan 8 terisi."
+    },
+    {
+      "t": "Bagi tanggung jawab dan hitung ketidakpastian",
+      "cara": "Susun matriks RACI: siapa membeli alat, mengunduh data, memeriksa kelengkapan mingguan, dan membayar kalibrasi. Hitung ketidakpastian dari setiap sumber dan jumlah sampel bila memakai sampling.",
+      "kenapa": "Celah tanggung jawab dan ketidakpastian yang tidak diangkakan sering menjadi sumber sengketa.",
+      "hasil": "Komponen 9 dan 10 terisi."
+    },
+    {
+      "t": "Hitung anggaran dan atur laporan",
+      "cara": "Hitung biaya awal dan tahunan, lalu bandingkan totalnya dengan nilai penghematan seluruh kontrak. Tetapkan isi minimum laporan, template, frekuensi, tenggat, dan penerima.",
+      "kenapa": "Anggaran yang wajar dan laporan yang jelas membuat M&V berjalan tanpa kejutan.",
+      "hasil": "Komponen 11 dan 12 terisi."
+    },
+    {
+      "t": "Atur jaminan mutu dan sirkulasi",
+      "cara": "Beri nomor versi dan daftar lampiran, lakukan tinjauan teknis internal, lalu edarkan ke pemilik, ESCO, dan verifikator. Catat setiap komentar dan penyelesaiannya di log.",
+      "kenapa": "Semua pihak harus memeriksa versi yang sama.",
+      "hasil": "Komponen 13 terisi dan log komentar."
+    },
+    {
+      "t": "Tanda tangani sebelum EPIA dipasang",
+      "cara": "Terbitkan versi final, minta tanda tangan beserta jabatan, catat tanggal atau hash berkas lampiran, simpan dalam PDF, lalu bagikan salinan terkendali.",
+      "kenapa": "Rencana baru berlaku setelah disetujui semua pihak, dan EPIA baru boleh dipasang sesudahnya.",
+      "hasil": "Rencana M&V bertanda tangan dan terkendali."
+    },
+    {
+      "t": "Kendalikan perubahan dengan amandemen",
+      "cara": "Bila ada perubahan, buat amandemen bernomor versi, evaluasi dampaknya, minta tanda tangan semua pihak, dan berlakukan ke depan.",
+      "kenapa": "Perubahan tanpa amandemen membuat tidak jelas versi mana yang berlaku.",
+      "hasil": "Riwayat versi yang tertib."
+    }
   ],
   "rangkuman": [
     "Rencana M&V adalah kontrak teknis cara menghitung penghematan, disetujui semua pihak sebelum EPIA dipasang.",
@@ -179,13 +728,37 @@
     "Perubahan setelah tanda tangan hanya lewat amandemen bernomor versi yang disetujui semua pihak dan berlaku ke depan."
   ],
   "cek": [
-    { "q": "Mengapa rencana M&V harus disetujui sebelum EPIA dipasang?", "a": "Karena kondisi baseline hanya bisa diukur sebelum peralatan lama diganti, dan metode harus dikunci sebelum para pihak melihat hasil yang bisa memengaruhi pilihan mereka." },
-    { "q": "Kapan periode pelaporan seharusnya dimulai?", "a": "Setelah verifikasi operasional lulus, bukan pada tanggal kontrak, agar data mencerminkan kinerja EPIA yang benar-benar terpasang dan bekerja." },
-    { "q": "Komponen mana yang memuat aturan bila luas ber-AC bertambah?", "a": "Komponen 5, dasar penyesuaian. Di sana ditulis faktor statis beserta nilai baseline, pemicu penyesuaian non-rutin, metode hitung, dan cara persetujuannya." },
-    { "q": "Dua model berselisih 60.000 kWh per tahun, harga Rp 1.300 per kWh, kontrak 6 tahun. Berapa nilai yang dipertaruhkan bila metode tidak dibekukan?", "a": "Per tahun 60.000 × Rp 1.300 = Rp 78 juta. Selama 6 tahun = Rp 468 juta." },
-    { "q": "Penghematan diharapkan 5% dari konsumsi di batas. Galat instrumen tidak boleh melebihi 15% penghematan. Apakah meter kelas 1 memadai?", "a": "Tidak. Galat gabungan kelas 1 = √(1² + 1²) = 1,41%, dan 1,41 ÷ 5 = 28%, di atas 15%. Kelas 0,5 memberi 0,71 ÷ 5 ≈ 14%, jadi lulus." },
-    { "q": "Penghematan 1.500.000 kWh per tahun dengan harga tetap Rp 1.200 per kWh, kontrak 4 tahun. Biaya M&V Rp 120 juta awal dan Rp 20 juta per tahun. Berapa rasionya?", "a": "Nilai = 1.500.000 × Rp 1.200 × 4 = Rp 7.200 juta. Biaya = 120 + 4 × 20 = Rp 200 juta. Rasio = 200 ÷ 7.200 ≈ 2,8%, masih wajar." },
-    { "q": "Jaminan penghematan 300.000 kWh dan ketidakpastian relatif 25%. Berapa penghematan titik minimum yang harus dicapai ESCO?", "a": "300.000 ÷ (1 − 0,25) = 400.000 kWh, sehingga batas bawahnya, 400.000 × 0,75, tetap 300.000 kWh." },
-    { "q": "Model bulanan E = 60.000 + 1.500 × CDD kWh. CDD setahun periode pelaporan 1.000. Berapa baseline tahunannya, dan apa kesalahan yang sering terjadi?", "a": "Intersep tahunan = 12 × 60.000 = 720.000 kWh. Bagian cuaca = 1.500 × 1.000 = 1.500.000 kWh. Baseline = 2.220.000 kWh. Kesalahan yang sering terjadi adalah lupa mengalikan intersep dengan 12." }
+    {
+      "q": "Mengapa rencana M&V harus disetujui sebelum EPIA dipasang?",
+      "a": "Karena kondisi baseline hanya bisa diukur sebelum peralatan lama diganti, dan metode harus dikunci sebelum para pihak melihat hasil yang bisa memengaruhi pilihan mereka."
+    },
+    {
+      "q": "Kapan periode pelaporan seharusnya dimulai?",
+      "a": "Setelah verifikasi operasional lulus, bukan pada tanggal kontrak, agar data mencerminkan kinerja EPIA yang benar-benar terpasang dan bekerja."
+    },
+    {
+      "q": "Komponen mana yang memuat aturan bila luas ber-AC bertambah?",
+      "a": "Komponen 5, dasar penyesuaian. Di sana ditulis faktor statis beserta nilai baseline, pemicu penyesuaian non-rutin, metode hitung, dan cara persetujuannya."
+    },
+    {
+      "q": "Dua model berselisih 60.000 kWh per tahun, harga Rp 1.300 per kWh, kontrak 6 tahun. Berapa nilai yang dipertaruhkan bila metode tidak dibekukan?",
+      "a": "Per tahun 60.000 × Rp 1.300 = Rp 78 juta. Selama 6 tahun = Rp 468 juta."
+    },
+    {
+      "q": "Penghematan diharapkan 5% dari konsumsi di batas. Galat instrumen tidak boleh melebihi 15% penghematan. Apakah meter kelas 1 memadai?",
+      "a": "Tidak. Galat gabungan kelas 1 = √(1² + 1²) = 1,41%, dan 1,41 ÷ 5 = 28%, di atas 15%. Kelas 0,5 memberi 0,71 ÷ 5 ≈ 14%, jadi lulus."
+    },
+    {
+      "q": "Penghematan 1.500.000 kWh per tahun dengan harga tetap Rp 1.200 per kWh, kontrak 4 tahun. Biaya M&V Rp 120 juta awal dan Rp 20 juta per tahun. Berapa rasionya?",
+      "a": "Nilai = 1.500.000 × Rp 1.200 × 4 = Rp 7.200 juta. Biaya = 120 + 4 × 20 = Rp 200 juta. Rasio = 200 ÷ 7.200 ≈ 2,8%, masih wajar."
+    },
+    {
+      "q": "Jaminan penghematan 300.000 kWh dan ketidakpastian relatif 25%. Berapa penghematan titik minimum yang harus dicapai ESCO?",
+      "a": "300.000 ÷ (1 − 0,25) = 400.000 kWh, sehingga batas bawahnya, 400.000 × 0,75, tetap 300.000 kWh."
+    },
+    {
+      "q": "Model bulanan E = 60.000 + 1.500 × CDD kWh. CDD setahun periode pelaporan 1.000. Berapa baseline tahunannya, dan apa kesalahan yang sering terjadi?",
+      "a": "Intersep tahunan = 12 × 60.000 = 720.000 kWh. Bagian cuaca = 1.500 × 1.000 = 1.500.000 kWh. Baseline = 2.220.000 kWh. Kesalahan yang sering terjadi adalah lupa mengalikan intersep dengan 12."
+    }
   ]
 }

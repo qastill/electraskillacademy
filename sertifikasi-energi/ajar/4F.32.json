@@ -1,7 +1,20 @@
 {
   "kode": "4F.32",
   "tujuan": {
-    "kenapa": "Boiler bekerja seperti panci di atas kompor: sebagian panas api masuk ke air, sisanya lolos ke samping dan ke atas. Di pabrik, panas yang lolos itu adalah bahan bakar yang sudah dibayar. Audit boiler menghitung berapa panas yang sampai ke uap, ke mana sisanya pergi, dan bagaimana menangkapnya kembali.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Boiler bekerja seperti panci di atas kompor: sebagian panas api masuk ke air, sisanya lolos ke samping dan ke atas."
+      },
+      {
+        "k": "Nilai rugi",
+        "t": "Di pabrik, panas yang lolos itu adalah bahan bakar yang sudah dibayar."
+      },
+      {
+        "k": "Tugas audit",
+        "t": "Audit boiler menghitung berapa panas yang sampai ke uap, ke mana sisanya pergi, dan bagaimana menangkapnya kembali."
+      }
+    ],
     "bisa": [
       "Membaca tabel uap untuk mendapatkan suhu jenuh, entalpi, dan kalor laten pada tekanan tertentu.",
       "Menghitung efisiensi boiler dengan metode langsung dan metode tak langsung.",
@@ -13,142 +26,612 @@
     "bekal": "Sebaiknya kamu sudah paham bahwa panas bisa menaikkan suhu air atau mengubah air menjadi uap, dan tahu satuan kJ serta kkal."
   },
   "singkatan": [
-    { "s": "GCV", "p": "Gross Calorific Value (nilai kalor atas)", "a": "Panas yang dilepas 1 kg bahan bakar bila uap air hasil pembakaran ikut mengembun, dalam kkal/kg." },
-    { "s": "EA", "p": "Excess Air (udara lebih)", "a": "Udara yang dipasok melebihi kebutuhan teoretis pembakaran, dalam persen, dihitung dari kadar O2 gas buang." },
-    { "s": "TDS", "p": "Total Dissolved Solids (padatan terlarut total)", "a": "Kadar padatan yang larut dalam air boiler, dalam ppm; bila terlalu tinggi air berbusa dan membentuk kerak." },
-    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor dengan mengubah frekuensi listrik, sehingga fan berputar sesuai kebutuhan." },
-    { "s": "CO", "p": "Carbon monoxide (karbon monoksida)", "a": "Gas hasil pembakaran tidak sempurna; kenaikannya menandakan udara pembakaran sudah terlalu sedikit." },
-    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama pembangunan Jerman yang ikut menyusun panduan audit energi 2017 untuk Vietnam, sumber modul ini." }
+    {
+      "s": "GCV",
+      "p": "Gross Calorific Value (nilai kalor atas)",
+      "a": "Panas yang dilepas 1 kg bahan bakar bila uap air hasil pembakaran ikut mengembun, dalam kkal/kg."
+    },
+    {
+      "s": "EA",
+      "p": "Excess Air (udara lebih)",
+      "a": "Udara yang dipasok melebihi kebutuhan teoretis pembakaran, dalam persen, dihitung dari kadar O2 gas buang."
+    },
+    {
+      "s": "TDS",
+      "p": "Total Dissolved Solids (padatan terlarut total)",
+      "a": "Kadar padatan yang larut dalam air boiler, dalam ppm; bila terlalu tinggi air berbusa dan membentuk kerak."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Pengatur kecepatan motor dengan mengubah frekuensi listrik, sehingga fan berputar sesuai kebutuhan."
+    },
+    {
+      "s": "CO",
+      "p": "Carbon monoxide (karbon monoksida)",
+      "a": "Gas hasil pembakaran tidak sempurna; kenaikannya menandakan udara pembakaran sudah terlalu sedikit."
+    },
+    {
+      "s": "GIZ",
+      "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit",
+      "a": "Lembaga kerja sama pembangunan Jerman yang ikut menyusun panduan audit energi 2017 untuk Vietnam, sumber modul ini."
+    }
   ],
   "kata": [
-    { "t": "Entalpi", "a": "Kandungan panas per kg air atau uap, dalam kJ/kg atau kkal/kg.", "contoh": "Uap jenuh 7 bar g punya entalpi 2.769 kJ/kg." },
-    { "t": "Kalor laten", "a": "Panas untuk mengubah air menjadi uap pada suhu tetap; panas yang sama dilepas lagi saat uap mengembun.", "contoh": "Kalor laten uap 4 bar g adalah 2.108 kJ/kg." },
-    { "t": "Suhu jenuh", "a": "Suhu didih air pada tekanan tertentu.", "contoh": "Pada 0 bar g suhunya 100 °C, pada 7 bar g suhunya 170 °C." },
-    { "t": "bar g", "a": "Tekanan terukur, yaitu tekanan di atas tekanan udara luar, seperti yang ditunjukkan manometer boiler.", "contoh": "Tekanan absolut kira-kira bar g ditambah 1,013." },
-    { "t": "Air umpan", "a": "Air yang dipompa masuk ke boiler untuk diubah menjadi uap.", "contoh": "Air umpan 80 °C dari tangki kondensat." },
-    { "t": "Udara lebih", "a": "Udara pembakaran yang melebihi kebutuhan teoretis.", "contoh": "O2 gas buang 6% berarti udara lebih 40%." },
-    { "t": "Blowdown", "a": "Pembuangan sebagian air boiler secara sengaja supaya kadar padatan terlarut tetap di bawah batas.", "contoh": "Kontrol blowdown otomatis yang membuka katup sesuai bacaan TDS." },
-    { "t": "Economizer", "a": "Penukar panas di saluran gas buang yang memanaskan air umpan sebelum masuk boiler.", "contoh": "Air umpan naik dari 60 °C ke 90 °C setelah lewat economizer." },
-    { "t": "Diagram Sankey", "a": "Gambar aliran energi yang lebar pitanya sebanding dengan besar energinya.", "contoh": "Pita bahan bakar 100% bercabang menjadi uap 73,8% dan beberapa pita rugi." },
-    { "t": "Steam trap", "a": "Katup otomatis yang membuang kondensat dan udara tanpa melepas uap.", "contoh": "Trap ember terbalik di keluaran pemanas tangki." },
-    { "t": "Kondensat", "a": "Air hasil pengembunan uap setelah melepas kalor laten; suhunya masih tinggi.", "contoh": "Kondensat 85 °C yang dikembalikan ke tangki air umpan." },
-    { "t": "Uap kilat", "a": "Uap yang terbentuk saat kondensat panas bertekanan tinggi dilepas ke tekanan lebih rendah.", "contoh": "Kepulan putih di ujung pipa buang trap." },
-    { "t": "Titik embun asam", "a": "Suhu saat uap asam sulfat dalam gas buang mulai mengembun dan merusak logam.", "contoh": "Gas buang boiler minyak bersulfur tidak boleh didinginkan di bawah suhu ini." },
-    { "t": "Air make-up", "a": "Air baru yang ditambahkan untuk mengganti uap dan kondensat yang tidak kembali.", "contoh": "Air sumur 28 °C yang diolah lalu masuk tangki air umpan." }
+    {
+      "t": "Entalpi",
+      "a": "Kandungan panas per kg air atau uap, dalam kJ/kg atau kkal/kg.",
+      "contoh": "Uap jenuh 7 bar g punya entalpi 2.769 kJ/kg."
+    },
+    {
+      "t": "Kalor laten",
+      "a": "Panas untuk mengubah air menjadi uap pada suhu tetap; panas yang sama dilepas lagi saat uap mengembun.",
+      "contoh": "Kalor laten uap 4 bar g adalah 2.108 kJ/kg."
+    },
+    {
+      "t": "Suhu jenuh",
+      "a": "Suhu didih air pada tekanan tertentu.",
+      "contoh": "Pada 0 bar g suhunya 100 °C, pada 7 bar g suhunya 170 °C."
+    },
+    {
+      "t": "bar g",
+      "a": "Tekanan terukur, yaitu tekanan di atas tekanan udara luar, seperti yang ditunjukkan manometer boiler.",
+      "contoh": "Tekanan absolut kira-kira bar g ditambah 1,013."
+    },
+    {
+      "t": "Air umpan",
+      "a": "Air yang dipompa masuk ke boiler untuk diubah menjadi uap.",
+      "contoh": "Air umpan 80 °C dari tangki kondensat."
+    },
+    {
+      "t": "Udara lebih",
+      "a": "Udara pembakaran yang melebihi kebutuhan teoretis.",
+      "contoh": "O2 gas buang 6% berarti udara lebih 40%."
+    },
+    {
+      "t": "Blowdown",
+      "a": "Pembuangan sebagian air boiler secara sengaja supaya kadar padatan terlarut tetap di bawah batas.",
+      "contoh": "Kontrol blowdown otomatis yang membuka katup sesuai bacaan TDS."
+    },
+    {
+      "t": "Economizer",
+      "a": "Penukar panas di saluran gas buang yang memanaskan air umpan sebelum masuk boiler.",
+      "contoh": "Air umpan naik dari 60 °C ke 90 °C setelah lewat economizer."
+    },
+    {
+      "t": "Diagram Sankey",
+      "a": "Gambar aliran energi yang lebar pitanya sebanding dengan besar energinya.",
+      "contoh": "Pita bahan bakar 100% bercabang menjadi uap 73,8% dan beberapa pita rugi."
+    },
+    {
+      "t": "Steam trap",
+      "a": "Katup otomatis yang membuang kondensat dan udara tanpa melepas uap.",
+      "contoh": "Trap ember terbalik di keluaran pemanas tangki."
+    },
+    {
+      "t": "Kondensat",
+      "a": "Air hasil pengembunan uap setelah melepas kalor laten; suhunya masih tinggi.",
+      "contoh": "Kondensat 85 °C yang dikembalikan ke tangki air umpan."
+    },
+    {
+      "t": "Uap kilat",
+      "a": "Uap yang terbentuk saat kondensat panas bertekanan tinggi dilepas ke tekanan lebih rendah.",
+      "contoh": "Kepulan putih di ujung pipa buang trap."
+    },
+    {
+      "t": "Titik embun asam",
+      "a": "Suhu saat uap asam sulfat dalam gas buang mulai mengembun dan merusak logam.",
+      "contoh": "Gas buang boiler minyak bersulfur tidak boleh didinginkan di bawah suhu ini."
+    },
+    {
+      "t": "Air make-up",
+      "a": "Air baru yang ditambahkan untuk mengganti uap dan kondensat yang tidak kembali.",
+      "contoh": "Air sumur 28 °C yang diolah lalu masuk tangki air umpan."
+    }
   ],
   "teori": [
     {
-      "nama": "Uap membawa panas lewat kalor laten",
+      "nama": "Kalor Laten sebagai Pembawa Panas Uap",
       "inti": "Panas yang paling berguna dari uap adalah kalor laten yang dilepas saat uap mengembun.",
-      "jelas": "Air dipanaskan dalam tiga tahap. Pertama, suhunya naik sampai suhu jenuh; ini panas sensibel. Kedua, suhunya tetap, dan panas dipakai mengubah air menjadi uap; ini kalor laten. Ketiga, setelah semua menjadi uap, suhunya naik lagi menjadi uap panas lanjut. Tekanan menentukan suhu jenuh, jadi mengatur tekanan sama dengan mengatur suhu pemanasan. Makin rendah tekanannya, makin besar kalor laten per kg.",
+      "butir": [
+        {
+          "k": "Tahap 1 · Panas sensibel",
+          "t": "Suhu air naik sampai suhu jenuh."
+        },
+        {
+          "k": "Tahap 2 · Kalor laten",
+          "t": "Suhu tetap, dan panas dipakai mengubah air menjadi uap."
+        },
+        {
+          "k": "Tahap 3 · Panas lanjut",
+          "t": "Setelah semua menjadi uap, suhunya naik lagi menjadi uap panas lanjut."
+        },
+        {
+          "k": "Peran tekanan",
+          "t": "Tekanan menentukan suhu jenuh, jadi mengatur tekanan sama dengan mengatur suhu pemanasan."
+        },
+        {
+          "k": "Hubungan tekanan",
+          "t": "Makin rendah tekanannya, makin besar kalor laten per kg."
+        }
+      ],
       "analogi": "Seperti es batu di gelas: selama masih ada es, suhu minuman tetap dingin walau panas terus masuk. Panas itu dipakai mengubah wujud, bukan menaikkan suhu.",
       "rumus": "Massa uap (kg/jam) = panas yang dibutuhkan (kJ/jam) ÷ kalor laten (kJ/kg). Kalor laten dan entalpi dibaca dari tabel uap pada tekanan kerja."
     },
     {
-      "nama": "Efisiensi boiler metode langsung",
+      "nama": "Efisiensi Boiler Metode Langsung",
       "inti": "Efisiensi adalah panas yang diterima uap dibagi panas yang dibawa bahan bakar.",
-      "jelas": "Metode ini cepat dan hanya butuh meter uap, meter bahan bakar, dan termometer air umpan. Panas yang diterima uap adalah laju uap dikali selisih entalpi uap dan air umpan. Panas bahan bakar adalah laju bahan bakar dalam kg dikali GCV. Kekurangannya, metode ini tidak menunjukkan rugi mana yang membuat efisiensi rendah. Jangan lupa mengurangkan entalpi air umpan.",
+      "butir": [
+        {
+          "k": "Ciri",
+          "t": "Cepat dan hanya butuh meter uap, meter bahan bakar, dan termometer air umpan."
+        },
+        {
+          "k": "Panas uap",
+          "t": "Laju uap dikali selisih entalpi uap dan air umpan."
+        },
+        {
+          "k": "Panas bahan bakar",
+          "t": "Laju bahan bakar dalam kg dikali GCV."
+        },
+        {
+          "k": "Kekurangan",
+          "t": "Tidak menunjukkan rugi mana yang membuat efisiensi rendah."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Jangan lupa mengurangkan entalpi air umpan."
+        }
+      ],
       "analogi": "Seperti menimbang berapa nasi matang yang kamu dapat dari sekarung beras. Kamu tahu hasilnya, tetapi belum tahu ke mana sisanya hilang.",
       "rumus": "η = Q × (hg − hf) ÷ (q × GCV) × 100%. Q laju uap (kg/jam), hg entalpi uap dan hf entalpi air umpan (kkal/kg), q laju bahan bakar (kg/jam), GCV nilai kalor atas (kkal/kg). Entalpi air umpan dalam kkal/kg kira-kira sama dengan suhunya dalam °C."
     },
     {
-      "nama": "Efisiensi boiler metode tak langsung",
+      "nama": "Efisiensi Boiler Metode Tak Langsung",
       "inti": "Hitung setiap rugi panas, lalu efisiensi sama dengan 100% dikurangi jumlah rugi.",
-      "jelas": "Ada tujuh rugi: gas buang kering (q1), penguapan air dari hidrogen (q2), air dalam bahan bakar (q3), uap air dalam udara (q4), bahan bakar tak terbakar di abu terbang dan abu dasar (q5 dan q6), serta radiasi dan lainnya (q7). Datanya analisis bahan bakar, kadar O2 atau CO2 gas buang, suhu gas buang, dan suhu udara. Metode ini lebih berguna bagi auditor karena langsung menunjuk rugi terbesar. Rugi gas buang kering sering menjadi yang terbesar.",
+      "butir": [
+        {
+          "k": "Rugi q1–q4",
+          "t": "Gas buang kering (q1), penguapan air dari hidrogen (q2), air dalam bahan bakar (q3), dan uap air dalam udara (q4)."
+        },
+        {
+          "k": "Rugi q5–q7",
+          "t": "Bahan bakar tak terbakar di abu terbang dan abu dasar (q5 dan q6), serta radiasi dan lainnya (q7); total ada tujuh rugi."
+        },
+        {
+          "k": "Data",
+          "t": "Analisis bahan bakar, kadar O2 atau CO2 gas buang, suhu gas buang, dan suhu udara."
+        },
+        {
+          "k": "Keunggulan",
+          "t": "Lebih berguna bagi auditor karena langsung menunjuk rugi terbesar."
+        },
+        {
+          "k": "Rugi terbesar",
+          "t": "Rugi gas buang kering sering menjadi yang terbesar."
+        }
+      ],
       "analogi": "Seperti mencari tahu ke mana uang jajanmu pergi: kamu catat setiap pengeluaran, lalu sisanya adalah tabunganmu.",
       "rumus": "η = 100% − (q1 + q2 + q3 + q4 + q5 + q6 + q7). Udara lebih EA = O2 × 100 ÷ (21 − O2) %. Rugi gas buang kering ≈ k × (Tf − Ta) ÷ %CO2, dengan k = 0,65 untuk batu bara, 0,56 untuk minyak, dan 0,40 untuk gas alam; Tf suhu gas buang dan Ta suhu udara (°C)."
     },
     {
-      "nama": "Biaya uap memberi harga pada setiap kebocoran",
+      "nama": "Biaya Uap sebagai Dasar Penilaian Kebocoran",
       "inti": "Temuan seperti pipa telanjang atau trap bocor baru berarti setelah diberi nilai rupiah.",
-      "jelas": "Hitung dulu panas yang diterima 1 kg uap. Bagi dengan efisiensi boiler untuk mendapat panas bahan bakar. Ubah menjadi liter bahan bakar, lalu kalikan harganya. Hasilnya biaya per kg uap. Angka ini dikalikan dengan kg uap yang hilang per tahun.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Hitung panas yang diterima 1 kg uap."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Bagi dengan efisiensi boiler untuk mendapat panas bahan bakar."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Ubah menjadi liter bahan bakar, lalu kalikan harganya; hasilnya biaya per kg uap."
+        },
+        {
+          "k": "Pemakaian",
+          "t": "Biaya per kg uap dikalikan dengan kg uap yang hilang per tahun."
+        }
+      ],
       "analogi": "Seperti menghitung harga segelas air isi ulang. Setelah tahu harga per gelas, kamu bisa menghitung berapa rupiah yang terbuang dari keran yang menetes.",
       "rumus": "Sc = (h'' − h') ÷ η × R ÷ (D × GCV). Sc biaya uap (Rp/kg), h'' entalpi uap dan h' entalpi air umpan (kkal/kg), η efisiensi boiler, R harga bahan bakar (Rp/liter), D massa jenis bahan bakar (kg/liter), GCV (kkal/kg)."
     },
     {
-      "nama": "Hemat bahan bakar dari kenaikan efisiensi",
+      "nama": "Penghematan Bahan Bakar dari Kenaikan Efisiensi",
       "inti": "Penghematan bahan bakar tidak sama dengan selisih poin efisiensi.",
-      "jelas": "Kebutuhan panas uap tetap sama sebelum dan sesudah perbaikan. Jadi konsumsi baru sama dengan konsumsi lama dikali efisiensi lama dibagi efisiensi baru. Bila efisiensi naik dari 70% ke 80%, penghematannya 12,5%, bukan 10%. Mengalikan konsumsi dengan selisih poin memberi angka yang terlalu kecil.",
+      "butir": [
+        {
+          "k": "Dasar",
+          "t": "Kebutuhan panas uap tetap sama sebelum dan sesudah perbaikan."
+        },
+        {
+          "k": "Rumus",
+          "t": "Konsumsi baru sama dengan konsumsi lama dikali efisiensi lama dibagi efisiensi baru."
+        },
+        {
+          "k": "Contoh",
+          "t": "Bila efisiensi naik dari 70% ke 80%, penghematannya 12,5%, bukan 10%."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Mengalikan konsumsi dengan selisih poin memberi angka yang terlalu kecil."
+        }
+      ],
       "analogi": "Seperti mobil yang tadinya 10 km per liter menjadi 12 km per liter. Untuk jarak yang sama, bensin yang dihemat dihitung dari perbandingan, bukan dari selisih angkanya saja.",
       "rumus": "Hemat bahan bakar = F × (1 − η lama ÷ η baru). F adalah konsumsi bahan bakar lama per tahun."
     }
   ],
   "inti": [
     {
-      "judul": "Uap dan tabel uap",
+      "judul": "Uap dan Tabel Uap",
       "poin": "Tekanan uap menentukan suhu jenuh, dan tabel uap adalah alat dasar auditor untuk membaca panas air dan uap.",
-      "jelas": "Uap dipakai luas karena membawa panas besar dalam massa kecil, mudah dialirkan lewat pipa, dan mudah dikendalikan. Saat mengembun, uap melepas panas dengan cepat. Tabel uap berisi suhu jenuh, entalpi air, kalor laten, entalpi uap, dan volume uap pada setiap tekanan. Contohnya, pada 0 bar g air mendidih pada 100 °C, dan pada 7 bar g pada 170 °C. Makin tinggi tekanan, kalor laten turun dan volume uap mengecil. Karena itu pabrik sering mengalirkan uap bertekanan tinggi lalu menurunkannya di dekat pemakai.",
+      "butir": [
+        {
+          "k": "Keunggulan uap",
+          "t": "Membawa panas besar dalam massa kecil, mudah dialirkan lewat pipa, dan mudah dikendalikan; saat mengembun, uap melepas panas dengan cepat."
+        },
+        {
+          "k": "Isi tabel uap",
+          "t": "Suhu jenuh, entalpi air, kalor laten, entalpi uap, dan volume uap pada setiap tekanan."
+        },
+        {
+          "k": "Contoh",
+          "t": "Pada 0 bar g air mendidih pada 100 °C, dan pada 7 bar g pada 170 °C."
+        },
+        {
+          "k": "Pengaruh tekanan",
+          "t": "Makin tinggi tekanan, kalor laten turun dan volume uap mengecil."
+        },
+        {
+          "k": "Praktik pabrik",
+          "t": "Uap bertekanan tinggi dialirkan, lalu tekanannya diturunkan di dekat pemakai."
+        }
+      ],
       "ingat": "Massa uap = panas yang dibutuhkan ÷ kalor laten."
     },
     {
-      "judul": "Jenis boiler dan biaya uap",
+      "judul": "Jenis Boiler dan Biaya Uap",
       "poin": "Boiler pipa api cocok untuk skala kecil, boiler pipa air untuk kapasitas dan tekanan tinggi, dan biaya per kg uap dihitung lebih dulu.",
-      "jelas": "Pada boiler pipa api, gas panas mengalir di dalam pipa yang dikelilingi air. Boiler ini murah dan mudah dirawat, tetapi lama menaikkan tekanan. Pada boiler pipa air, air mengalir di dalam pipa yang dipanasi dari luar. Efisiensinya lebih tinggi dan bisa membuat uap panas lanjut, tetapi konstruksinya lebih rumit. Biaya uap dihitung dari panas uap, efisiensi, nilai kalor, dan harga bahan bakar. Angka ini membuat setiap kg uap yang hilang punya nilai rupiah.",
+      "butir": [
+        {
+          "k": "Boiler pipa api",
+          "t": "Gas panas mengalir di dalam pipa yang dikelilingi air."
+        },
+        {
+          "k": "Boiler pipa air",
+          "t": "Air mengalir di dalam pipa yang dipanasi dari luar."
+        },
+        {
+          "k": "Sifat pipa api",
+          "t": "Murah dan mudah dirawat, tetapi lama menaikkan tekanan."
+        },
+        {
+          "k": "Sifat pipa air",
+          "t": "Efisiensinya lebih tinggi dan bisa membuat uap panas lanjut, tetapi konstruksinya lebih rumit."
+        },
+        {
+          "k": "Biaya uap",
+          "t": "Dihitung dari panas uap, efisiensi, nilai kalor, dan harga bahan bakar."
+        },
+        {
+          "k": "Fungsi biaya uap",
+          "t": "Membuat setiap kg uap yang hilang punya nilai rupiah."
+        }
+      ],
       "ingat": "Uap tidak gratis: setiap kg uap membawa bahan bakar yang sudah dibeli."
     },
     {
-      "judul": "Efisiensi metode langsung",
+      "judul": "Efisiensi Metode Langsung",
       "poin": "Panas yang diterima uap dibagi panas bahan bakar, cepat tetapi tidak menunjukkan rugi.",
-      "jelas": "Pilih periode beban stabil, misalnya dua sampai empat jam produksi normal. Catat meter uap dan meter bahan bakar di awal dan akhir periode. Ukur suhu air umpan dan tekanan uap beberapa kali, lalu rata-ratakan. Baca entalpi uap dari tabel uap, dan ambil GCV dari uji laboratorium. Bila bahan bakar diukur dalam liter, kalikan dulu dengan massa jenisnya. Bila meter uap tidak ada, laju uap bisa didekati dari laju air umpan untuk penilaian awal.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Pilih periode beban stabil, misalnya dua sampai empat jam produksi normal."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Catat meter uap dan meter bahan bakar di awal dan akhir periode."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Ukur suhu air umpan dan tekanan uap beberapa kali, lalu rata-ratakan."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Baca entalpi uap dari tabel uap, dan ambil GCV dari uji laboratorium."
+        },
+        {
+          "k": "Bahan bakar cair",
+          "t": "Bila bahan bakar diukur dalam liter, kalikan dulu dengan massa jenisnya."
+        },
+        {
+          "k": "Tanpa meter uap",
+          "t": "Laju uap bisa didekati dari laju air umpan untuk penilaian awal."
+        }
+      ],
       "ingat": "Selalu kurangkan entalpi air umpan dari entalpi uap."
     },
     {
-      "judul": "Efisiensi metode tak langsung",
+      "judul": "Efisiensi Metode Tak Langsung",
       "poin": "Hitung tujuh rugi satu per satu, lalu efisiensi = 100% dikurangi jumlah rugi.",
-      "jelas": "Langkah pertama adalah menghitung udara lebih dari kadar O2 gas buang. Lalu hitung udara teoretis dari kadar C, H, O, dan S bahan bakar, dan udara aktual dari keduanya. Setelah itu hitung rugi gas buang kering, rugi hidrogen, rugi air bahan bakar, rugi uap air udara, dan rugi tak terbakar di abu. Pada contoh panduan, boiler batu bara efisiensinya 75,95% dengan rugi terbesar gas buang kering 11,42%. Boiler minyak diesel efisiensinya 82,76%, dengan rugi hidrogen besar karena kadar hidrogennya hampir 11%.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Hitung udara lebih dari kadar O2 gas buang."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Hitung udara teoretis dari kadar C, H, O, dan S bahan bakar, dan udara aktual dari keduanya."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Hitung rugi gas buang kering, rugi hidrogen, rugi air bahan bakar, rugi uap air udara, dan rugi tak terbakar di abu."
+        },
+        {
+          "k": "Contoh batu bara",
+          "t": "Efisiensi 75,95% dengan rugi terbesar gas buang kering 11,42%."
+        },
+        {
+          "k": "Contoh minyak diesel",
+          "t": "Efisiensi 82,76%, dengan rugi hidrogen besar karena kadar hidrogennya hampir 11%."
+        }
+      ],
       "ingat": "Setiap angka rugi menunjuk satu sasaran perbaikan."
     },
     {
-      "judul": "Diagram Sankey boiler",
+      "judul": "Diagram Sankey Boiler",
       "poin": "Diagram Sankey menggambar energi bahan bakar sebagai pita yang bercabang menjadi uap dan rugi.",
-      "jelas": "Lebar setiap pita sebanding dengan besar energinya, jadi rugi besar langsung terlihat. Pada contoh boiler batu bara panduan, 73,8% energi menjadi uap. Rugi gas buang kering 12,7%, uap air dalam gas buang 8,1%, dan tak terbakar di residu 2,4%. Sisanya air dalam bahan bakar 1,7%, radiasi 1,0%, dan uap air dalam udara 0,3%. Jumlah semua cabang harus kembali ke 100%; bila tidak, ada data yang salah.",
+      "butir": [
+        {
+          "k": "Prinsip",
+          "t": "Lebar setiap pita sebanding dengan besar energinya, jadi rugi besar langsung terlihat."
+        },
+        {
+          "k": "Energi berguna",
+          "t": "Pada contoh boiler batu bara panduan, 73,8% energi menjadi uap."
+        },
+        {
+          "k": "Rugi besar",
+          "t": "Gas buang kering 12,7%, uap air dalam gas buang 8,1%, dan tak terbakar di residu 2,4%."
+        },
+        {
+          "k": "Rugi kecil",
+          "t": "Air dalam bahan bakar 1,7%, radiasi 1,0%, dan uap air dalam udara 0,3%."
+        },
+        {
+          "k": "Pemeriksaan",
+          "t": "Jumlah semua cabang harus kembali ke 100%; bila tidak, ada data yang salah."
+        }
+      ],
       "ingat": "Ubah persen menjadi ton bahan bakar atau rupiah supaya pesannya mengena."
     },
     {
-      "judul": "Isolasi pipa dan peralatan panas",
+      "judul": "Isolasi Pipa dan Peralatan Panas",
       "poin": "Pipa telanjang terus melepas panas, dan rugi itu diubah menjadi kg uap dan rupiah.",
-      "jelas": "Rugi per meter bergantung pada diameter pipa dan selisih suhu uap dengan udara. Menurut tabel panduan, pipa 100 mm telanjang pada selisih 100 °C melepas sekitar 501 W per meter. Flens, katup, dan saringan sering dibiarkan telanjang setelah perawatan. Cara menghitungnya: rugi per meter dikali panjang, dikali 3,6 menjadi kJ/jam, lalu dibagi entalpi uap menjadi uap setara. Kalikan dengan jam operasi dan biaya uap. Tebal isolasi dihitung dari rugi yang masih diizinkan.",
+      "butir": [
+        {
+          "k": "Penentu rugi",
+          "t": "Rugi per meter bergantung pada diameter pipa dan selisih suhu uap dengan udara."
+        },
+        {
+          "k": "Data panduan",
+          "t": "Pipa 100 mm telanjang pada selisih 100 °C melepas sekitar 501 W per meter."
+        },
+        {
+          "k": "Titik terlewat",
+          "t": "Flens, katup, dan saringan sering dibiarkan telanjang setelah perawatan."
+        },
+        {
+          "k": "Rumus uap setara",
+          "t": "Rugi per meter dikali panjang, dikali 3,6 menjadi kJ/jam, lalu dibagi entalpi uap."
+        },
+        {
+          "k": "Nilai rupiah",
+          "t": "Kalikan uap setara dengan jam operasi dan biaya uap."
+        },
+        {
+          "k": "Tebal isolasi",
+          "t": "Dihitung dari rugi yang masih diizinkan."
+        }
+      ],
       "ingat": "Satu katup telanjang tampak kecil, tetapi puluhan katup selama ribuan jam bernilai besar."
     },
     {
-      "judul": "Economizer untuk air umpan",
+      "judul": "Economizer untuk Air Umpan",
       "poin": "Economizer memakai panas gas buang untuk memanaskan air umpan, sehingga bahan bakar berkurang.",
-      "jelas": "Gas buang keluar boiler pada suhu tinggi, dan panasnya terbuang ke cerobong. Economizer dipasang di saluran gas buang, dan air umpan mengalir di dalam pipanya. Panas yang dipulihkan dihitung dari sisi air: massa air dikali 4,19 dikali kenaikan suhu. Hasilnya dibagi efisiensi boiler untuk mendapat energi bahan bakar yang dihemat. Batas pentingnya, gas buang dari bahan bakar bersulfur tidak boleh didinginkan di bawah titik embun asam. Bila dilanggar, economizer dan cerobong cepat bocor karena korosi.",
+      "butir": [
+        {
+          "k": "Masalah",
+          "t": "Gas buang keluar boiler pada suhu tinggi, dan panasnya terbuang ke cerobong."
+        },
+        {
+          "k": "Definisi economizer",
+          "t": "Penukar panas di saluran gas buang; air umpan mengalir di dalam pipanya."
+        },
+        {
+          "k": "Rumus panas pulih",
+          "t": "Massa air dikali 4,19 dikali kenaikan suhu."
+        },
+        {
+          "k": "Energi dihemat",
+          "t": "Panas pulih dibagi efisiensi boiler."
+        },
+        {
+          "k": "Batas",
+          "t": "Gas buang dari bahan bakar bersulfur tidak boleh didinginkan di bawah titik embun asam."
+        },
+        {
+          "k": "Akibat pelanggaran",
+          "t": "Economizer dan cerobong cepat bocor karena korosi."
+        }
+      ],
       "ingat": "Economizer menyerang langsung rugi gas buang, rugi terbesar di banyak boiler."
     },
     {
-      "judul": "Udara lebih, blowdown, ukuran boiler, dan VSD fan",
+      "judul": "Udara Lebih, Blowdown, Ukuran Boiler, dan VSD Fan",
       "poin": "Banyak penghematan boiler hampir tanpa investasi, cukup dengan penyetelan dan kontrol.",
-      "jelas": "Udara terlalu sedikit menyisakan CO, sedangkan udara terlalu banyak ikut dipanaskan lalu dibuang. Setel udara pada beban stabil: kurangi sedikit demi sedikit sambil memantau CO, lalu catat setelan terbaik. Blowdown manual sering berlebihan, sedangkan kontrol otomatis menjaga TDS tepat di bawah batas. Boiler yang terlalu besar sering hidup-mati dan rugi radiasinya menjadi porsi besar. Fan yang diatur dengan damper tetap berputar penuh, jadi VSD menurunkan putarannya sesuai kebutuhan.",
+      "butir": [
+        {
+          "k": "Udara kurang dan lebih",
+          "t": "Udara terlalu sedikit menyisakan CO, sedangkan udara terlalu banyak ikut dipanaskan lalu dibuang."
+        },
+        {
+          "k": "Penyetelan udara",
+          "t": "Pada beban stabil, kurangi udara sedikit demi sedikit sambil memantau CO, lalu catat setelan terbaik."
+        },
+        {
+          "k": "Blowdown",
+          "t": "Blowdown manual sering berlebihan, sedangkan kontrol otomatis menjaga TDS tepat di bawah batas."
+        },
+        {
+          "k": "Boiler kebesaran",
+          "t": "Sering hidup-mati dan rugi radiasinya menjadi porsi besar."
+        },
+        {
+          "k": "VSD fan",
+          "t": "Fan yang diatur damper tetap berputar penuh; VSD menurunkan putarannya sesuai kebutuhan."
+        }
+      ],
       "ingat": "Blowdown minimum B = S × TDS air umpan ÷ (TDS batas − TDS air umpan), dengan S laju uap."
     },
     {
-      "judul": "Peningkatan dan penggantian boiler",
+      "judul": "Peningkatan dan Penggantian Boiler",
       "poin": "Bila penyetelan tidak cukup, pilihannya penganalisis pembakaran kontinu, pemulihan panas, boiler baru, atau biomassa.",
-      "jelas": "Penyetelan udara berkala hanya baik sesaat, karena mutu bahan bakar dan beban terus berubah. Penganalisis kontinu menampilkan O2 dan CO setiap saat, sehingga udara lebih selalu terjaga. Penggantian boiler dinilai dengan rumus hemat F × (1 − η lama ÷ η baru). Peralihan ke biomassa bisa menurunkan biaya dan emisi CO2. Namun pasokan, kadar air, ruang simpan, dan penanganan abu harus dipastikan dulu. Masukkan juga biaya bongkar, pondasi, dan masa henti produksi ke hitungan balik modal.",
+      "butir": [
+        {
+          "k": "Penyetelan berkala",
+          "t": "Hanya baik sesaat, karena mutu bahan bakar dan beban terus berubah."
+        },
+        {
+          "k": "Penganalisis kontinu",
+          "t": "Menampilkan O2 dan CO setiap saat, sehingga udara lebih selalu terjaga."
+        },
+        {
+          "k": "Rumus penggantian",
+          "t": "Hemat = F × (1 − η lama ÷ η baru)."
+        },
+        {
+          "k": "Biomassa",
+          "t": "Peralihan ke biomassa bisa menurunkan biaya dan emisi CO2."
+        },
+        {
+          "k": "Syarat biomassa",
+          "t": "Pasokan, kadar air, ruang simpan, dan penanganan abu harus dipastikan dulu."
+        },
+        {
+          "k": "Balik modal",
+          "t": "Masukkan biaya bongkar, pondasi, dan masa henti produksi ke hitungan balik modal."
+        }
+      ],
       "ingat": "Efisiensi naik dari 70% ke 80% berarti hemat 12,5%, bukan 10%."
     },
     {
-      "judul": "Fungsi dan jenis steam trap",
+      "judul": "Fungsi dan Jenis Steam Trap",
       "poin": "Steam trap membuang kondensat dan udara tanpa melepas uap, dengan tiga prinsip kerja.",
-      "jelas": "Trap mekanis bekerja dengan beda massa jenis uap dan kondensat, misalnya trap pelampung bebas dan ember terbalik. Trap termostatik merasakan perubahan suhu kondensat. Trap termodinamik memakai beda kecepatan uap kilat di bawah cakram. Saat kondensat panas keluar ke tekanan rendah, sebagian langsung menguap menjadi uap kilat. Kepulan putih di ujung pipa buang sebagian besar adalah uap kilat. Jadi kepulan itu belum tentu tanda trap bocor.",
+      "butir": [
+        {
+          "k": "Trap mekanis",
+          "t": "Bekerja dengan beda massa jenis uap dan kondensat, misalnya trap pelampung bebas dan ember terbalik."
+        },
+        {
+          "k": "Trap termostatik",
+          "t": "Merasakan perubahan suhu kondensat."
+        },
+        {
+          "k": "Trap termodinamik",
+          "t": "Memakai beda kecepatan uap kilat di bawah cakram."
+        },
+        {
+          "k": "Definisi uap kilat",
+          "t": "Saat kondensat panas keluar ke tekanan rendah, sebagian langsung menguap menjadi uap kilat."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Kepulan putih di ujung pipa buang sebagian besar adalah uap kilat, jadi belum tentu tanda trap bocor."
+        }
+      ],
       "ingat": "Fraksi uap kilat = (entalpi kondensat tekanan tinggi − entalpi air tekanan rendah) ÷ kalor laten tekanan rendah."
     },
     {
-      "judul": "Memilih, menguji trap, dan mengembalikan kondensat",
+      "judul": "Pemilihan dan Pengujian Steam Trap serta Pengembalian Kondensat",
       "poin": "Pilih trap sesuai penggunaan, uji berkala, dan kembalikan kondensat ke boiler.",
-      "jelas": "Jalur pipa uap kecil memakai trap termodinamik, sedangkan peralatan proses besar memakai trap pelampung atau ember. Trap gagal terbuka melepas uap terus, tetapi proses tampak normal sehingga sering tidak disadari. Trap gagal tertutup menahan kondensat, sehingga pemanasan lambat dan muncul water hammer. Uji trap secara visual, dengan mengukur suhu masuk dan keluar, dengan detektor ultrasonik, atau dengan pemantau permanen. Kondensat yang kembali masih panas dan bebas padatan terlarut. Air make-up, bahan kimia, dan blowdown ikut berkurang.",
+      "butir": [
+        {
+          "k": "Pemilihan trap",
+          "t": "Jalur pipa uap kecil memakai trap termodinamik, sedangkan peralatan proses besar memakai trap pelampung atau ember."
+        },
+        {
+          "k": "Gagal terbuka",
+          "t": "Trap melepas uap terus, tetapi proses tampak normal sehingga sering tidak disadari."
+        },
+        {
+          "k": "Gagal tertutup",
+          "t": "Trap menahan kondensat, sehingga pemanasan lambat dan muncul water hammer."
+        },
+        {
+          "k": "Cara uji",
+          "t": "Visual, mengukur suhu masuk dan keluar, detektor ultrasonik, atau pemantau permanen."
+        },
+        {
+          "k": "Nilai kondensat",
+          "t": "Kondensat yang kembali masih panas dan bebas padatan terlarut."
+        },
+        {
+          "k": "Manfaat tambahan",
+          "t": "Air make-up, bahan kimia, dan blowdown ikut berkurang."
+        }
+      ],
       "ingat": "Trap sehat berbunyi siklis; trap bocor berdesis terus."
     },
     {
-      "judul": "Mengumpulkan data boiler",
+      "judul": "Pengumpulan Data Boiler",
       "poin": "Data metode tak langsung diambil pada beban stabil, dan titik sampling gas buang harus di keluaran boiler.",
-      "jelas": "Data yang dibutuhkan adalah analisis ultimat bahan bakar, GCV bahan bakar dan abu, kadar O2 atau CO2, suhu gas buang, suhu dan kelembapan udara, serta data blowdown. Ukur saat beban stabil, karena saat burner baru menyala bacaan belum mantap. Masukkan probe ke tengah aliran gas sebelum ada udara luar yang masuk. Bila sampling dilakukan setelah sambungan yang bocor, O2 terbaca terlalu tinggi. Ulangi pembacaan, misalnya tiap 10 menit selama 1–2 jam. Ambil sampel bahan bakar dan abu pada hari yang sama.",
+      "butir": [
+        {
+          "k": "Data dibutuhkan",
+          "t": "Analisis ultimat bahan bakar, GCV bahan bakar dan abu, kadar O2 atau CO2, suhu gas buang, suhu dan kelembapan udara, serta data blowdown."
+        },
+        {
+          "k": "Syarat beban",
+          "t": "Ukur saat beban stabil, karena saat burner baru menyala bacaan belum mantap."
+        },
+        {
+          "k": "Posisi probe",
+          "t": "Masukkan probe ke tengah aliran gas sebelum ada udara luar yang masuk."
+        },
+        {
+          "k": "Kesalahan sampling",
+          "t": "Bila sampling dilakukan setelah sambungan yang bocor, O2 terbaca terlalu tinggi."
+        },
+        {
+          "k": "Pengulangan",
+          "t": "Ulangi pembacaan, misalnya tiap 10 menit selama 1–2 jam."
+        },
+        {
+          "k": "Sampel",
+          "t": "Ambil sampel bahan bakar dan abu pada hari yang sama."
+        }
+      ],
       "ingat": "O2 sama tetapi suhu gas buang naik berarti permukaan pemindah panas kotor, bukan masalah pembakaran."
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu audit boiler dan sistem uap. Dua cabang pertama adalah dasar pengetahuan dan cara mengukur efisiensi. Tiga cabang berikutnya adalah tempat mencari penghematan: di pembakaran, di panas yang lolos, dan di jaringan uap serta kondensat.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu audit boiler dan sistem uap."
+      },
+      {
+        "k": "Dasar",
+        "t": "Dua cabang pertama adalah dasar pengetahuan dan cara mengukur efisiensi."
+      },
+      {
+        "k": "Sumber hemat",
+        "t": "Tiga cabang berikutnya adalah tempat mencari penghematan: di pembakaran, di panas yang lolos, dan di jaringan uap serta kondensat."
+      }
+    ],
     "cabang": [
       "Uap dan jenis boiler: baca tabel uap untuk tekanan, suhu, dan entalpi, kenali boiler pipa api dan pipa air, lalu hitung biaya uap per kg.",
       "Efisiensi boiler: metode langsung membagi panas uap dengan panas bahan bakar, metode tak langsung mengurangkan semua rugi dari 100%.",
@@ -158,39 +641,155 @@
     ]
   },
   "kasus": {
-    "judul": "Efisiensi boiler dan trap bocor di PT Tekstil Rapi Jaya",
-    "cerita": "Bayu adalah auditor energi di PT Tekstil Rapi Jaya, pabrik pencelupan kain (perusahaan fiktif). Pabrik memakai boiler minyak yang menghasilkan uap 7 bar g. Bayu mengukur boiler selama tiga jam pada beban stabil. Ia juga menguji steam trap dengan detektor ultrasonik dan menemukan tiga trap gagal terbuka.",
+    "judul": "Efisiensi Boiler dan Kebocoran Steam Trap di PT Tekstil Rapi Jaya",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Bayu adalah auditor energi di PT Tekstil Rapi Jaya, pabrik pencelupan kain (perusahaan fiktif)."
+      },
+      {
+        "k": "Peralatan",
+        "t": "Pabrik memakai boiler minyak yang menghasilkan uap 7 bar g."
+      },
+      {
+        "k": "Pengukuran boiler",
+        "t": "Bayu mengukur boiler selama tiga jam pada beban stabil."
+      },
+      {
+        "k": "Temuan trap",
+        "t": "Ia menguji steam trap dengan detektor ultrasonik dan menemukan tiga trap gagal terbuka."
+      }
+    ],
     "data": [
-      ["Laju uap", "3.000 kg/jam, uap 7 bar g dengan entalpi 661 kkal/kg"],
-      ["Air umpan", "80 °C, sehingga entalpinya sekitar 80 kkal/kg"],
-      ["Bahan bakar minyak", "215 liter/jam, massa jenis 0,95 kg/liter, GCV 9.800 kkal/kg"],
-      ["Harga bahan bakar ilustrasi", "Rp 10.000 per liter"],
-      ["O2 gas buang di keluaran boiler", "8%"],
-      ["Perkiraan uap lolos dari tiga trap", "25 kg/jam"],
-      ["Jam operasi", "6.000 jam per tahun"]
+      [
+        "Laju uap",
+        "3.000 kg/jam, uap 7 bar g dengan entalpi 661 kkal/kg"
+      ],
+      [
+        "Air umpan",
+        "80 °C, sehingga entalpinya sekitar 80 kkal/kg"
+      ],
+      [
+        "Bahan bakar minyak",
+        "215 liter/jam, massa jenis 0,95 kg/liter, GCV 9.800 kkal/kg"
+      ],
+      [
+        "Harga bahan bakar ilustrasi",
+        "Rp 10.000 per liter"
+      ],
+      [
+        "O2 gas buang di keluaran boiler",
+        "8%"
+      ],
+      [
+        "Perkiraan uap lolos dari tiga trap",
+        "25 kg/jam"
+      ],
+      [
+        "Jam operasi",
+        "6.000 jam per tahun"
+      ]
     ],
     "tanya": "Berapa efisiensi boiler, berapa udara lebihnya, berapa biaya uap per kg, dan berapa nilai uap yang lolos dari trap per tahun?",
     "langkah": [
-      { "t": "Hitung panas yang diterima uap", "isi": "Panas ke uap = 3.000 × (661 − 80) = 3.000 × 581 = 1.743.000 kkal/jam.", "kenapa": "Hanya panas yang benar-benar ditambahkan ke air umpan yang dihitung." },
-      { "t": "Hitung panas bahan bakar", "isi": "Massa bahan bakar = 215 × 0,95 = 204,25 kg/jam. Panas bahan bakar = 204,25 × 9.800 = 2.001.650 kkal/jam.", "kenapa": "GCV dinyatakan per kg, jadi liter harus diubah ke kg dulu." },
-      { "t": "Hitung efisiensi langsung", "isi": "η = 1.743.000 ÷ 2.001.650 × 100% ≈ 87,1%. Jadi sekitar 12,9% energi bahan bakar hilang.", "kenapa": "Metode langsung memberi gambaran cepat sebelum mencari rugi satu per satu." },
-      { "t": "Hitung udara lebih", "isi": "EA = 8 × 100 ÷ (21 − 8) = 800 ÷ 13 ≈ 61,5%. Artinya udara dipasok sekitar 61,5% di atas kebutuhan teoretis.", "kenapa": "Udara lebih yang besar ikut dipanaskan lalu dibuang, jadi ini sasaran penyetelan sambil memantau CO." },
-      { "t": "Hitung biaya uap per kg", "isi": "Panas bahan bakar per kg uap = 581 ÷ 0,871 ≈ 667,0 kkal. Panas per liter = 0,95 × 9.800 = 9.310 kkal. Bahan bakar per kg uap = 667,0 ÷ 9.310 ≈ 0,0716 liter. Biaya = 0,0716 × Rp 10.000 ≈ Rp 716 per kg uap.", "kenapa": "Biaya per kg uap dipakai untuk memberi nilai rupiah pada setiap kebocoran." },
-      { "t": "Hitung nilai uap yang lolos dari trap", "isi": "Uap hilang per tahun = 25 × 6.000 = 150.000 kg = 150 ton. Nilai = 150.000 × Rp 716 = Rp 107.400.000 per tahun.", "kenapa": "Trap gagal terbuka tidak mengganggu proses, jadi hanya angka rupiah yang membuatnya diperhatikan." }
+      {
+        "t": "Hitung panas yang diterima uap",
+        "isi": "Panas ke uap = 3.000 × (661 − 80) = 3.000 × 581 = 1.743.000 kkal/jam.",
+        "kenapa": "Hanya panas yang benar-benar ditambahkan ke air umpan yang dihitung."
+      },
+      {
+        "t": "Hitung panas bahan bakar",
+        "isi": "Massa bahan bakar = 215 × 0,95 = 204,25 kg/jam. Panas bahan bakar = 204,25 × 9.800 = 2.001.650 kkal/jam.",
+        "kenapa": "GCV dinyatakan per kg, jadi liter harus diubah ke kg dulu."
+      },
+      {
+        "t": "Hitung efisiensi langsung",
+        "isi": "η = 1.743.000 ÷ 2.001.650 × 100% ≈ 87,1%. Jadi sekitar 12,9% energi bahan bakar hilang.",
+        "kenapa": "Metode langsung memberi gambaran cepat sebelum mencari rugi satu per satu."
+      },
+      {
+        "t": "Hitung udara lebih",
+        "isi": "EA = 8 × 100 ÷ (21 − 8) = 800 ÷ 13 ≈ 61,5%. Artinya udara dipasok sekitar 61,5% di atas kebutuhan teoretis.",
+        "kenapa": "Udara lebih yang besar ikut dipanaskan lalu dibuang, jadi ini sasaran penyetelan sambil memantau CO."
+      },
+      {
+        "t": "Hitung biaya uap per kg",
+        "isi": "Panas bahan bakar per kg uap = 581 ÷ 0,871 ≈ 667,0 kkal. Panas per liter = 0,95 × 9.800 = 9.310 kkal. Bahan bakar per kg uap = 667,0 ÷ 9.310 ≈ 0,0716 liter. Biaya = 0,0716 × Rp 10.000 ≈ Rp 716 per kg uap.",
+        "kenapa": "Biaya per kg uap dipakai untuk memberi nilai rupiah pada setiap kebocoran."
+      },
+      {
+        "t": "Hitung nilai uap yang lolos dari trap",
+        "isi": "Uap hilang per tahun = 25 × 6.000 = 150.000 kg = 150 ton. Nilai = 150.000 × Rp 716 = Rp 107.400.000 per tahun.",
+        "kenapa": "Trap gagal terbuka tidak mengganggu proses, jadi hanya angka rupiah yang membuatnya diperhatikan."
+      }
     ],
     "jawaban": "Efisiensi langsung boiler sekitar 87,1% dengan udara lebih sekitar 61,5%. Biaya uap sekitar Rp 716 per kg, sehingga tiga trap gagal terbuka membuang sekitar 150 ton uap atau Rp 107,4 juta per tahun. Usulannya: ganti atau perbaiki tiga trap itu, lalu setel udara pembakaran sambil memantau O2 dan CO, dan lanjutkan dengan metode tak langsung untuk melihat rugi terbesar.",
-    "pelajaran": "Hitung biaya uap per kg lebih dulu, karena angka itu mengubah setiap temuan menjadi rupiah. Metode langsung memberi angka cepat, tetapi penyebab rugi baru terlihat dengan metode tak langsung."
+    "pelajaran": [
+      {
+        "k": "Biaya uap dulu",
+        "t": "Hitung biaya uap per kg lebih dulu, karena angka itu mengubah setiap temuan menjadi rupiah."
+      },
+      {
+        "k": "Dua metode",
+        "t": "Metode langsung memberi angka cepat, tetapi penyebab rugi baru terlihat dengan metode tak langsung."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Kumpulkan data boiler dan bahan bakar", "cara": "Catat jenis boiler, kapasitas, tekanan kerja, jenis bahan bakar, dan jam operasi. Minta analisis ultimat dan GCV bahan bakar, serta GCV abu untuk bahan bakar padat.", "kenapa": "Rumus efisiensi tak langsung membutuhkan komposisi bahan bakar.", "hasil": "Lembar data boiler dan bahan bakar." },
-    { "t": "Ukur pada beban stabil", "cara": "Pilih periode produksi normal dua sampai empat jam. Catat laju uap, laju bahan bakar, tekanan uap, dan suhu air umpan di awal dan akhir periode.", "kenapa": "Data saat beban berubah tidak mewakili operasi normal.", "hasil": "Data untuk efisiensi metode langsung." },
-    { "t": "Ukur gas buang di titik yang benar", "cara": "Masukkan probe penganalisis ke tengah aliran gas di keluaran boiler, sebelum ada udara bocor. Catat O2, CO2, CO, dan suhu gas buang tiap 10 menit, serta suhu dan kelembapan udara di dekat fan.", "kenapa": "Sampling setelah kebocoran membuat udara lebih tampak terlalu besar.", "hasil": "Data gas buang untuk udara lebih dan rugi gas buang." },
-    { "t": "Hitung efisiensi dua cara", "cara": "Hitung efisiensi langsung dari panas uap dibagi panas bahan bakar. Hitung juga setiap rugi untuk metode tak langsung, lalu gambar diagram Sankey.", "kenapa": "Metode langsung memeriksa hasil, metode tak langsung menunjuk sasaran perbaikan.", "hasil": "Neraca rugi panas dan diagram Sankey." },
-    { "t": "Hitung biaya uap", "cara": "Pakai rumus Sc dengan entalpi uap, entalpi air umpan, efisiensi, harga, massa jenis, dan GCV bahan bakar.", "kenapa": "Biaya uap memberi nilai rupiah pada semua temuan di jaringan uap.", "hasil": "Biaya uap dalam Rp per kg atau per ton." },
-    { "t": "Telusuri jaringan pipa uap", "cara": "Jalan menyusuri pipa dengan termometer inframerah. Catat panjang, diameter, dan suhu bagian yang tidak berisolasi, termasuk flens dan katup.", "kenapa": "Rugi isolasi terjadi setiap jam selama pabrik beroperasi.", "hasil": "Daftar bagian telanjang dengan rugi uap per tahun." },
-    { "t": "Uji dan beri label steam trap", "cara": "Uji setiap trap secara visual, dengan beda suhu masuk dan keluar, atau dengan detektor ultrasonik. Beri nomor tag, catat lokasi, foto, dan statusnya.", "kenapa": "Trap gagal terbuka membuang uap tanpa terlihat mengganggu proses.", "hasil": "Register steam trap dengan status dan perkiraan uap hilang." },
-    { "t": "Periksa blowdown dan kondensat", "cara": "Catat cara dan laju blowdown serta TDS. Ukur berapa kondensat yang kembali ke tangki air umpan dan suhunya.", "kenapa": "Blowdown berlebih dan kondensat yang dibuang adalah panas, air, dan bahan kimia yang hilang.", "hasil": "Hitungan rugi blowdown dan potensi pengembalian kondensat." },
-    { "t": "Susun langkah hemat", "cara": "Urutkan usulan dari rugi terbesar: penyetelan udara, perbaikan trap, isolasi, blowdown otomatis, economizer, lalu penggantian boiler. Hitung hemat bahan bakar dengan rumus F × (1 − η lama ÷ η baru) bila efisiensi berubah.", "kenapa": "Usulan yang murah dan besar dampaknya dikerjakan lebih dulu.", "hasil": "Daftar peluang hemat dengan nilai rupiah dan masa balik modal." }
+    {
+      "t": "Kumpulkan data boiler dan bahan bakar",
+      "cara": "Catat jenis boiler, kapasitas, tekanan kerja, jenis bahan bakar, dan jam operasi. Minta analisis ultimat dan GCV bahan bakar, serta GCV abu untuk bahan bakar padat.",
+      "kenapa": "Rumus efisiensi tak langsung membutuhkan komposisi bahan bakar.",
+      "hasil": "Lembar data boiler dan bahan bakar."
+    },
+    {
+      "t": "Ukur pada beban stabil",
+      "cara": "Pilih periode produksi normal dua sampai empat jam. Catat laju uap, laju bahan bakar, tekanan uap, dan suhu air umpan di awal dan akhir periode.",
+      "kenapa": "Data saat beban berubah tidak mewakili operasi normal.",
+      "hasil": "Data untuk efisiensi metode langsung."
+    },
+    {
+      "t": "Ukur gas buang di titik yang benar",
+      "cara": "Masukkan probe penganalisis ke tengah aliran gas di keluaran boiler, sebelum ada udara bocor. Catat O2, CO2, CO, dan suhu gas buang tiap 10 menit, serta suhu dan kelembapan udara di dekat fan.",
+      "kenapa": "Sampling setelah kebocoran membuat udara lebih tampak terlalu besar.",
+      "hasil": "Data gas buang untuk udara lebih dan rugi gas buang."
+    },
+    {
+      "t": "Hitung efisiensi dua cara",
+      "cara": "Hitung efisiensi langsung dari panas uap dibagi panas bahan bakar. Hitung juga setiap rugi untuk metode tak langsung, lalu gambar diagram Sankey.",
+      "kenapa": "Metode langsung memeriksa hasil, metode tak langsung menunjuk sasaran perbaikan.",
+      "hasil": "Neraca rugi panas dan diagram Sankey."
+    },
+    {
+      "t": "Hitung biaya uap",
+      "cara": "Pakai rumus Sc dengan entalpi uap, entalpi air umpan, efisiensi, harga, massa jenis, dan GCV bahan bakar.",
+      "kenapa": "Biaya uap memberi nilai rupiah pada semua temuan di jaringan uap.",
+      "hasil": "Biaya uap dalam Rp per kg atau per ton."
+    },
+    {
+      "t": "Telusuri jaringan pipa uap",
+      "cara": "Jalan menyusuri pipa dengan termometer inframerah. Catat panjang, diameter, dan suhu bagian yang tidak berisolasi, termasuk flens dan katup.",
+      "kenapa": "Rugi isolasi terjadi setiap jam selama pabrik beroperasi.",
+      "hasil": "Daftar bagian telanjang dengan rugi uap per tahun."
+    },
+    {
+      "t": "Uji dan beri label steam trap",
+      "cara": "Uji setiap trap secara visual, dengan beda suhu masuk dan keluar, atau dengan detektor ultrasonik. Beri nomor tag, catat lokasi, foto, dan statusnya.",
+      "kenapa": "Trap gagal terbuka membuang uap tanpa terlihat mengganggu proses.",
+      "hasil": "Register steam trap dengan status dan perkiraan uap hilang."
+    },
+    {
+      "t": "Periksa blowdown dan kondensat",
+      "cara": "Catat cara dan laju blowdown serta TDS. Ukur berapa kondensat yang kembali ke tangki air umpan dan suhunya.",
+      "kenapa": "Blowdown berlebih dan kondensat yang dibuang adalah panas, air, dan bahan kimia yang hilang.",
+      "hasil": "Hitungan rugi blowdown dan potensi pengembalian kondensat."
+    },
+    {
+      "t": "Susun langkah hemat",
+      "cara": "Urutkan usulan dari rugi terbesar: penyetelan udara, perbaikan trap, isolasi, blowdown otomatis, economizer, lalu penggantian boiler. Hitung hemat bahan bakar dengan rumus F × (1 − η lama ÷ η baru) bila efisiensi berubah.",
+      "kenapa": "Usulan yang murah dan besar dampaknya dikerjakan lebih dulu.",
+      "hasil": "Daftar peluang hemat dengan nilai rupiah dan masa balik modal."
+    }
   ],
   "rangkuman": [
     "Uap melepas panas terutama lewat kalor laten, dan tekanan menentukan suhu jenuhnya; tabel uap adalah alat dasar auditor.",
@@ -202,13 +801,37 @@
     "Steam trap gagal terbuka membuang uap, gagal tertutup menahan kondensat; uji secara berkala dan kembalikan kondensat ke boiler."
   ],
   "cek": [
-    { "q": "Apa tiga fungsi steam trap?", "a": "Membuang kondensat, mencegah uap lolos, dan membuang udara serta gas yang tidak dapat mengembun." },
-    { "q": "Menurut tabel uap, mana yang memberi kalor laten lebih besar per kg: uap 4 bar g atau 10 bar g?", "a": "Uap 4 bar g, yaitu 2.108 kJ/kg, dibanding 2.000 kJ/kg pada 10 bar g." },
-    { "q": "Kadar O2 gas buang di keluaran boiler 6%. Berapa udara lebihnya?", "a": "EA = 6 × 100 ÷ (21 − 6) = 600 ÷ 15 = 40%." },
-    { "q": "Boiler minyak punya suhu gas buang 200 °C, suhu udara 30 °C, dan CO2 10%. Berapa perkiraan rugi gas buang keringnya?", "a": "Rugi ≈ 0,56 × (200 − 30) ÷ 10 = 0,56 × 170 ÷ 10 ≈ 9,5%." },
-    { "q": "Sebuah trap terasa panas di kedua sisi dan detektor ultrasonik menangkap desis tanpa jeda. Apa diagnosisnya?", "a": "Trap gagal terbuka. Uap hidup lolos terus-menerus, jadi trap perlu diperbaiki atau diganti." },
-    { "q": "Boiler memakai 2.000 ton batu bara per tahun dengan efisiensi 75%. Boiler baru berefisiensi 85%. Berapa penghematan batu bara?", "a": "Hemat = 2.000 × (1 − 0,75 ÷ 0,85) ≈ 235,3 ton per tahun. Bukan 200 ton, karena penghematan tidak sama dengan selisih poin efisiensi." },
-    { "q": "Kondensat 7 bar g (entalpi air 721 kJ/kg) dilepas ke 0 bar g (entalpi air 419 kJ/kg, kalor laten 2.257 kJ/kg). Berapa persen yang menjadi uap kilat?", "a": "Fraksi = (721 − 419) ÷ 2.257 = 302 ÷ 2.257 ≈ 13,4%." },
-    { "q": "Mengapa O2 yang diukur di cerobong setelah sambungan bocor bisa menyesatkan?", "a": "Udara luar ikut masuk, sehingga O2 terbaca terlalu tinggi dan udara lebih tampak lebih besar. Auditor bisa salah menyarankan pengurangan udara burner, padahal masalahnya kebocoran saluran." }
+    {
+      "q": "Apa tiga fungsi steam trap?",
+      "a": "Membuang kondensat, mencegah uap lolos, dan membuang udara serta gas yang tidak dapat mengembun."
+    },
+    {
+      "q": "Menurut tabel uap, mana yang memberi kalor laten lebih besar per kg: uap 4 bar g atau 10 bar g?",
+      "a": "Uap 4 bar g, yaitu 2.108 kJ/kg, dibanding 2.000 kJ/kg pada 10 bar g."
+    },
+    {
+      "q": "Kadar O2 gas buang di keluaran boiler 6%. Berapa udara lebihnya?",
+      "a": "EA = 6 × 100 ÷ (21 − 6) = 600 ÷ 15 = 40%."
+    },
+    {
+      "q": "Boiler minyak punya suhu gas buang 200 °C, suhu udara 30 °C, dan CO2 10%. Berapa perkiraan rugi gas buang keringnya?",
+      "a": "Rugi ≈ 0,56 × (200 − 30) ÷ 10 = 0,56 × 170 ÷ 10 ≈ 9,5%."
+    },
+    {
+      "q": "Sebuah trap terasa panas di kedua sisi dan detektor ultrasonik menangkap desis tanpa jeda. Apa diagnosisnya?",
+      "a": "Trap gagal terbuka. Uap hidup lolos terus-menerus, jadi trap perlu diperbaiki atau diganti."
+    },
+    {
+      "q": "Boiler memakai 2.000 ton batu bara per tahun dengan efisiensi 75%. Boiler baru berefisiensi 85%. Berapa penghematan batu bara?",
+      "a": "Hemat = 2.000 × (1 − 0,75 ÷ 0,85) ≈ 235,3 ton per tahun. Bukan 200 ton, karena penghematan tidak sama dengan selisih poin efisiensi."
+    },
+    {
+      "q": "Kondensat 7 bar g (entalpi air 721 kJ/kg) dilepas ke 0 bar g (entalpi air 419 kJ/kg, kalor laten 2.257 kJ/kg). Berapa persen yang menjadi uap kilat?",
+      "a": "Fraksi = (721 − 419) ÷ 2.257 = 302 ÷ 2.257 ≈ 13,4%."
+    },
+    {
+      "q": "Mengapa O2 yang diukur di cerobong setelah sambungan bocor bisa menyesatkan?",
+      "a": "Udara luar ikut masuk, sehingga O2 terbaca terlalu tinggi dan udara lebih tampak lebih besar. Auditor bisa salah menyarankan pengurangan udara burner, padahal masalahnya kebocoran saluran."
+    }
   ]
 }
