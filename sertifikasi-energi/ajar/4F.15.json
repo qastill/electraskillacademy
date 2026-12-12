@@ -1,7 +1,20 @@
 {
   "kode": "4F.15",
   "tujuan": {
-    "kenapa": "Buku kas rumah tangga mencatat ke mana setiap rupiah pergi, sehingga kamu tahu pos mana yang paling layak dihemat. Unit ini melakukan hal yang sama untuk setiap kWh dan liter bahan bakar. Di sinilah semua data audit diolah menjadi daftar peluang hemat energi lengkap dengan hitungan uangnya.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Buku kas rumah tangga mencatat ke mana setiap rupiah pergi, sehingga kamu tahu pos mana yang paling layak dihemat."
+      },
+      {
+        "k": "Padanan",
+        "t": "Unit ini melakukan hal yang sama untuk setiap kWh dan liter bahan bakar."
+      },
+      {
+        "k": "Hasil unit",
+        "t": "Semua data audit diolah menjadi daftar peluang hemat energi lengkap dengan hitungan uangnya."
+      }
+    ],
     "bisa": [
       "Menyusun neraca energi dan menghitung selisih tak terhitung terhadap meter utama.",
       "Mengubah semua jenis energi ke GJ dan TOE, lalu menghitung IKE gedung atau konsumsi spesifik industri.",
@@ -13,124 +26,576 @@
     "bekal": "Sebaiknya kamu sudah punya data hasil pengukuran dari unit sebelumnya dan bisa memakai program lembar kerja seperti Excel."
   },
   "singkatan": [
-    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 015 skema Auditor Energi (SKKNI 53/2018)." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50002 mengatur audit energi dan ISO 50001 sistem manajemen energi." },
-    { "s": "IKE", "p": "Intensitas Konsumsi Energi", "a": "Konsumsi energi setahun dibagi luas lantai, dalam kWh per m² per tahun." },
-    { "s": "TOE", "p": "Tonne of Oil Equivalent (ton setara minyak)", "a": "Satuan energi setara satu ton minyak; 1 TOE = 41,868 GJ = 11,63 MWh." },
-    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Aturan pemerintah pusat; PP 33/2023 memuat ambang wajib manajemen energi." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik; rekeningnya menjadi sumber total konsumsi dan tarif." },
-    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam puncak, umumnya pukul 17.00–22.00, dengan tarif lebih tinggi pada golongan tertentu." },
-    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam di luar WBP, dengan tarif lebih rendah pada golongan tertentu." },
-    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor dengan mengubah frekuensi listrik, pengganti damper atau katup cekik." },
-    { "s": "LED", "p": "Light Emitting Diode", "a": "Lampu hemat energi yang dayanya jauh lebih kecil dari lampu tabung fluoresen." },
-    { "s": "IE3", "p": "International Efficiency kelas 3", "a": "Kelas efisiensi motor listrik yang tergolong efisiensi tinggi." },
-    { "s": "AHU", "p": "Air Handling Unit", "a": "Unit pengolah udara di sistem tata udara gedung." },
-    { "s": "BAS", "p": "Building Automation System", "a": "Sistem otomasi gedung yang bisa menjadwalkan nyala dan mati peralatan." },
-    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia, misalnya SNI 6197 tentang pencahayaan dan SNI 6389 tentang selubung bangunan." },
-    { "s": "OTTV", "p": "Overall Thermal Transfer Value", "a": "Nilai perpindahan panas menyeluruh lewat dinding luar gedung; batasnya 35 W/m² menurut SNI 6389." },
-    { "s": "CO", "p": "Lambang kimia karbon dan oksigen, dipakai dalam CO₂ (karbon dioksida)", "a": "CO₂ adalah gas rumah kaca utama dari pembakaran; penghematan energi dinyatakan juga sebagai ton CO₂ yang dihindari." },
-    { "s": "TR", "p": "Ton of Refrigeration (ton refrigerasi)", "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW. Kinerja chiller ditulis dalam kW/TR." },
-    { "s": "NPV", "p": "Net Present Value (nilai kini bersih)", "a": "Jumlah nilai sekarang penghematan selama umur proyek dikurangi investasi; layak bila lebih dari nol." },
-    { "s": "IRR", "p": "Internal Rate of Return", "a": "Tingkat diskonto yang membuat NPV tepat nol; dibandingkan dengan tingkat pengembalian minimum klien." },
-    { "s": "CCE", "p": "Cost of Conserved Energy", "a": "Biaya untuk setiap kWh yang dihemat; dibandingkan dengan tarif listrik." },
-    { "s": "CRF", "p": "Capital Recovery Factor", "a": "Kebalikan faktor anuitas; dipakai untuk menghitung CCE." },
-    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol internasional untuk membuktikan penghematan energi." },
-    { "s": "ASHRAE", "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers", "a": "Himpunan insinyur tata udara Amerika; ASHRAE Guideline 14 memberi kriteria model baseline." },
-    { "s": "RMSE", "p": "Root Mean Square Error", "a": "Ukuran rata-rata kesalahan model; CV(RMSE) menyatakannya dalam persen terhadap rata-rata konsumsi." },
-    { "s": "NMBE", "p": "Normalized Mean Bias Error", "a": "Ukuran apakah model cenderung terlalu tinggi atau terlalu rendah; untuk data bulanan batasnya ±5%." }
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 015 skema Auditor Energi (SKKNI 53/2018)."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50002 mengatur audit energi dan ISO 50001 sistem manajemen energi."
+    },
+    {
+      "s": "IKE",
+      "p": "Intensitas Konsumsi Energi",
+      "a": "Konsumsi energi setahun dibagi luas lantai, dalam kWh per m² per tahun."
+    },
+    {
+      "s": "TOE",
+      "p": "Tonne of Oil Equivalent (ton setara minyak)",
+      "a": "Satuan energi setara satu ton minyak; 1 TOE = 41,868 GJ = 11,63 MWh."
+    },
+    {
+      "s": "PP",
+      "p": "Peraturan Pemerintah",
+      "a": "Aturan pemerintah pusat; PP 33/2023 memuat ambang wajib manajemen energi."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik; rekeningnya menjadi sumber total konsumsi dan tarif."
+    },
+    {
+      "s": "WBP",
+      "p": "Waktu Beban Puncak",
+      "a": "Jam puncak, umumnya pukul 17.00–22.00, dengan tarif lebih tinggi pada golongan tertentu."
+    },
+    {
+      "s": "LWBP",
+      "p": "Luar Waktu Beban Puncak",
+      "a": "Jam di luar WBP, dengan tarif lebih rendah pada golongan tertentu."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Pengatur kecepatan motor dengan mengubah frekuensi listrik, pengganti damper atau katup cekik."
+    },
+    {
+      "s": "LED",
+      "p": "Light Emitting Diode",
+      "a": "Lampu hemat energi yang dayanya jauh lebih kecil dari lampu tabung fluoresen."
+    },
+    {
+      "s": "IE3",
+      "p": "International Efficiency kelas 3",
+      "a": "Kelas efisiensi motor listrik yang tergolong efisiensi tinggi."
+    },
+    {
+      "s": "AHU",
+      "p": "Air Handling Unit",
+      "a": "Unit pengolah udara di sistem tata udara gedung."
+    },
+    {
+      "s": "BAS",
+      "p": "Building Automation System",
+      "a": "Sistem otomasi gedung yang bisa menjadwalkan nyala dan mati peralatan."
+    },
+    {
+      "s": "SNI",
+      "p": "Standar Nasional Indonesia",
+      "a": "Standar resmi Indonesia, misalnya SNI 6197 tentang pencahayaan dan SNI 6389 tentang selubung bangunan."
+    },
+    {
+      "s": "OTTV",
+      "p": "Overall Thermal Transfer Value",
+      "a": "Nilai perpindahan panas menyeluruh lewat dinding luar gedung; batasnya 35 W/m² menurut SNI 6389."
+    },
+    {
+      "s": "CO",
+      "p": "Lambang kimia karbon dan oksigen, dipakai dalam CO₂ (karbon dioksida)",
+      "a": "CO₂ adalah gas rumah kaca utama dari pembakaran; penghematan energi dinyatakan juga sebagai ton CO₂ yang dihindari."
+    },
+    {
+      "s": "TR",
+      "p": "Ton of Refrigeration (ton refrigerasi)",
+      "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW. Kinerja chiller ditulis dalam kW/TR."
+    },
+    {
+      "s": "NPV",
+      "p": "Net Present Value (nilai kini bersih)",
+      "a": "Jumlah nilai sekarang penghematan selama umur proyek dikurangi investasi; layak bila lebih dari nol."
+    },
+    {
+      "s": "IRR",
+      "p": "Internal Rate of Return",
+      "a": "Tingkat diskonto yang membuat NPV tepat nol; dibandingkan dengan tingkat pengembalian minimum klien."
+    },
+    {
+      "s": "CCE",
+      "p": "Cost of Conserved Energy",
+      "a": "Biaya untuk setiap kWh yang dihemat; dibandingkan dengan tarif listrik."
+    },
+    {
+      "s": "CRF",
+      "p": "Capital Recovery Factor",
+      "a": "Kebalikan faktor anuitas; dipakai untuk menghitung CCE."
+    },
+    {
+      "s": "IPMVP",
+      "p": "International Performance Measurement and Verification Protocol",
+      "a": "Protokol internasional untuk membuktikan penghematan energi."
+    },
+    {
+      "s": "ASHRAE",
+      "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+      "a": "Himpunan insinyur tata udara Amerika; ASHRAE Guideline 14 memberi kriteria model baseline."
+    },
+    {
+      "s": "RMSE",
+      "p": "Root Mean Square Error",
+      "a": "Ukuran rata-rata kesalahan model; CV(RMSE) menyatakannya dalam persen terhadap rata-rata konsumsi."
+    },
+    {
+      "s": "NMBE",
+      "p": "Normalized Mean Bias Error",
+      "a": "Ukuran apakah model cenderung terlalu tinggi atau terlalu rendah; untuk data bulanan batasnya ±5%."
+    }
   ],
   "kata": [
-    { "t": "Neraca energi", "a": "Pembagian total konsumsi energi resmi ke setiap sistem, sehingga terlihat di mana energi terbesar dipakai.", "contoh": "Dari 1.150.000 kWh setahun, chiller memakai 45%, pencahayaan 20%, dan sisanya sistem lain." },
-    { "t": "Faktor beban", "a": "Daya rata-rata yang benar-benar dipakai dibagi daya nominal peralatan.", "contoh": "Motor 90 kW yang rata-rata menarik 72 kW punya faktor beban 0,8." },
-    { "t": "Selisih tak terhitung", "a": "Bagian konsumsi meter yang belum tercakup estimasi per sistem, dalam persen terhadap meter.", "contoh": "Meter 800.000 kWh dan jumlah estimasi 752.000 kWh memberi selisih 6%." },
-    { "t": "Konsumsi spesifik", "a": "Energi per satuan produk, dipakai sebagai indikator kinerja di industri.", "contoh": "Pabrik es memakai 85 kWh per ton es." },
-    { "t": "Peluang hemat energi", "a": "Tindakan yang menurunkan pemakaian energi tanpa mengurangi fungsi atau mutu produk.", "contoh": "Mengganti lampu tabung fluoresen dengan LED." },
-    { "t": "No cost, low cost, high cost", "a": "Tiga kelompok peluang: tanpa belanja berarti, perbaikan dengan payback kurang dari sekitar 2 tahun, dan investasi besar yang perlu NPV.", "contoh": "Mematikan AHU malam hari (no cost), isolasi pipa (low cost), ganti chiller (high cost)." },
-    { "t": "Penghematan ganda", "a": "Kesalahan menjumlahkan penghematan beberapa peluang yang bekerja pada beban yang sama.", "contoh": "Menghitung sensor okupansi terhadap lampu lama padahal lampunya sudah diganti LED." },
-    { "t": "Payback", "a": "Periode pengembalian sederhana: investasi dibagi penghematan rupiah per tahun, hasilnya dalam tahun.", "contoh": "Investasi Rp 50 juta dengan hemat Rp 40 juta per tahun memberi payback 1,25 tahun." },
-    { "t": "Tingkat diskonto", "a": "Persentase per tahun untuk menghitung nilai sekarang uang masa depan, biasanya disepakati dengan bagian keuangan klien.", "contoh": "Klien memakai tingkat diskonto 10% per tahun." },
-    { "t": "Faktor anuitas", "a": "Pengali yang mengubah penghematan tahunan yang sama besar menjadi nilai sekarang.", "contoh": "Untuk 6 tahun pada 10%, faktor anuitasnya 4,3553." },
-    { "t": "Analisis sensitivitas", "a": "Mengubah satu asumsi dalam rentang realistis, sementara yang lain tetap, lalu mencatat perubahan payback atau NPV.", "contoh": "Jam operasi diturunkan dari 6.000 ke 4.500 jam untuk melihat payback baru." },
-    { "t": "Titik impas", "a": "Nilai variabel yang membuat proyek tepat memenuhi kriteria klien.", "contoh": "Jam operasi minimum 4.800 jam per tahun agar payback tidak lebih dari 3 tahun." },
-    { "t": "Faktor emisi grid", "a": "Jumlah CO₂ per MWh listrik dari jaringan; dipakai untuk mengubah kWh hemat menjadi CO₂ yang dihindari.", "contoh": "Kira-kira 0,8 tCO₂ per MWh; selalu pakai angka resmi terbaru dan tulis sumbernya." }
+    {
+      "t": "Neraca energi",
+      "a": "Pembagian total konsumsi energi resmi ke setiap sistem, sehingga terlihat di mana energi terbesar dipakai.",
+      "contoh": "Dari 1.150.000 kWh setahun, chiller memakai 45%, pencahayaan 20%, dan sisanya sistem lain."
+    },
+    {
+      "t": "Faktor beban",
+      "a": "Daya rata-rata yang benar-benar dipakai dibagi daya nominal peralatan.",
+      "contoh": "Motor 90 kW yang rata-rata menarik 72 kW punya faktor beban 0,8."
+    },
+    {
+      "t": "Selisih tak terhitung",
+      "a": "Bagian konsumsi meter yang belum tercakup estimasi per sistem, dalam persen terhadap meter.",
+      "contoh": "Meter 800.000 kWh dan jumlah estimasi 752.000 kWh memberi selisih 6%."
+    },
+    {
+      "t": "Konsumsi spesifik",
+      "a": "Energi per satuan produk, dipakai sebagai indikator kinerja di industri.",
+      "contoh": "Pabrik es memakai 85 kWh per ton es."
+    },
+    {
+      "t": "Peluang hemat energi",
+      "a": "Tindakan yang menurunkan pemakaian energi tanpa mengurangi fungsi atau mutu produk.",
+      "contoh": "Mengganti lampu tabung fluoresen dengan LED."
+    },
+    {
+      "t": "No cost, low cost, high cost",
+      "a": "Tiga kelompok peluang: tanpa belanja berarti, perbaikan dengan payback kurang dari sekitar 2 tahun, dan investasi besar yang perlu NPV.",
+      "contoh": "Mematikan AHU malam hari (no cost), isolasi pipa (low cost), ganti chiller (high cost)."
+    },
+    {
+      "t": "Penghematan ganda",
+      "a": "Kesalahan menjumlahkan penghematan beberapa peluang yang bekerja pada beban yang sama.",
+      "contoh": "Menghitung sensor okupansi terhadap lampu lama padahal lampunya sudah diganti LED."
+    },
+    {
+      "t": "Payback",
+      "a": "Periode pengembalian sederhana: investasi dibagi penghematan rupiah per tahun, hasilnya dalam tahun.",
+      "contoh": "Investasi Rp 50 juta dengan hemat Rp 40 juta per tahun memberi payback 1,25 tahun."
+    },
+    {
+      "t": "Tingkat diskonto",
+      "a": "Persentase per tahun untuk menghitung nilai sekarang uang masa depan, biasanya disepakati dengan bagian keuangan klien.",
+      "contoh": "Klien memakai tingkat diskonto 10% per tahun."
+    },
+    {
+      "t": "Faktor anuitas",
+      "a": "Pengali yang mengubah penghematan tahunan yang sama besar menjadi nilai sekarang.",
+      "contoh": "Untuk 6 tahun pada 10%, faktor anuitasnya 4,3553."
+    },
+    {
+      "t": "Analisis sensitivitas",
+      "a": "Mengubah satu asumsi dalam rentang realistis, sementara yang lain tetap, lalu mencatat perubahan payback atau NPV.",
+      "contoh": "Jam operasi diturunkan dari 6.000 ke 4.500 jam untuk melihat payback baru."
+    },
+    {
+      "t": "Titik impas",
+      "a": "Nilai variabel yang membuat proyek tepat memenuhi kriteria klien.",
+      "contoh": "Jam operasi minimum 4.800 jam per tahun agar payback tidak lebih dari 3 tahun."
+    },
+    {
+      "t": "Faktor emisi grid",
+      "a": "Jumlah CO₂ per MWh listrik dari jaringan; dipakai untuk mengubah kWh hemat menjadi CO₂ yang dihindari.",
+      "contoh": "Kira-kira 0,8 tCO₂ per MWh; selalu pakai angka resmi terbaru dan tulis sumbernya."
+    }
   ],
   "teori": [
     {
-      "nama": "Neraca energi: total resmi dibagi ke setiap sistem",
+      "nama": "Neraca Energi: Pembagian Total Resmi ke Setiap Sistem",
       "inti": "Total konsumsi dari tagihan atau meter utama dibagi ke setiap sistem, dan sisanya harus kecil.",
-      "jelas": "Total diambil dari sumber resmi: tagihan PLN, meter utama, atau faktur bahan bakar. Konsumsi tiap sistem diukur langsung atau diestimasi. Sisa yang belum tercakup disebut selisih tak terhitung, idealnya di bawah 5–10% dari meter. Bila selisihnya besar, jangan menaikkan faktor beban semua motor sampai cocok. Telusuri beban yang terlewat, seperti rugi trafo, penerangan luar, dan pemanas, lalu ukur beban terbesar.",
+      "butir": [
+        {
+          "k": "Total resmi",
+          "t": "Diambil dari sumber resmi: tagihan PLN, meter utama, atau faktur bahan bakar."
+        },
+        {
+          "k": "Konsumsi sistem",
+          "t": "Konsumsi tiap sistem diukur langsung atau diestimasi."
+        },
+        {
+          "k": "Selisih tak terhitung",
+          "t": "Sisa yang belum tercakup, idealnya di bawah 5–10% dari meter."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Menaikkan faktor beban semua motor sampai neraca cocok."
+        },
+        {
+          "k": "Bila selisih besar",
+          "t": "Telusuri beban yang terlewat, seperti rugi trafo, penerangan luar, dan pemanas, lalu ukur beban terbesar."
+        }
+      ],
       "analogi": "Seperti menghitung uang belanja bulanan. Bila total struk jauh lebih kecil dari uang yang keluar dari dompet, pasti ada belanjaan yang lupa dicatat.",
       "rumus": "E = P × jam × faktor beban. E = energi (kWh), P = daya nominal (kW), jam = jam operasi per tahun. Selisih tak terhitung (%) = (meter − jumlah estimasi) ÷ meter × 100. Pembaginya meter, bukan jumlah estimasi."
     },
     {
-      "nama": "Menyetarakan energi: GJ, TOE, dan IKE",
+      "nama": "Penyetaraan Energi dalam GJ, TOE, dan IKE",
       "inti": "Semua jenis energi diubah ke GJ supaya bisa dijumlahkan, lalu dibandingkan dengan ambang atau acuan.",
-      "jelas": "Pabrik sering memakai listrik, batubara, solar, dan gas sekaligus. Listrik diubah dengan 1 kWh = 3,6 MJ. Bahan bakar dikali nilai kalornya. Bila nilai kalor ditulis dalam kkal/kg, kalikan 4,1868 untuk mendapat kJ/kg. Total GJ dibagi 41,868 menjadi TOE, lalu dibandingkan dengan ambang PP 33/2023: 4.000 TOE per tahun untuk industri dan 500 TOE per tahun untuk gedung. Untuk gedung, IKE dihitung dari kWh setahun dibagi luas lantai; listrik genset dihitung dari kWh keluarannya.",
+      "butir": [
+        {
+          "k": "Masalah",
+          "t": "Pabrik sering memakai listrik, batubara, solar, dan gas sekaligus."
+        },
+        {
+          "k": "Konversi listrik",
+          "t": "Listrik diubah dengan 1 kWh = 3,6 MJ."
+        },
+        {
+          "k": "Konversi bahan bakar",
+          "t": "Bahan bakar dikali nilai kalornya. Bila nilai kalor ditulis dalam kkal/kg, kalikan 4,1868 untuk mendapat kJ/kg."
+        },
+        {
+          "k": "Konversi ke TOE",
+          "t": "Total GJ dibagi 41,868 menjadi TOE."
+        },
+        {
+          "k": "Ambang PP 33/2023",
+          "t": "4.000 TOE per tahun untuk industri dan 500 TOE per tahun untuk gedung."
+        },
+        {
+          "k": "IKE gedung",
+          "t": "IKE dihitung dari kWh setahun dibagi luas lantai. Listrik genset dihitung dari kWh keluarannya."
+        }
+      ],
       "analogi": "Seperti menukar rupiah, dolar, dan yen ke satu mata uang dulu sebelum menghitung total isi dompet.",
       "rumus": "GJ listrik = MWh × 3,6. TOE = total GJ ÷ 41,868. 1 kkal = 4,1868 kJ. IKE = kWh per tahun ÷ luas lantai (m²)."
     },
     {
-      "nama": "Hierarki peluang dan penghematan gabungan",
+      "nama": "Hierarki Peluang dan Penghematan Gabungan",
       "inti": "Kurangi kebutuhan dulu, perbaiki operasi kedua, retrofit terakhir, dan hitung setiap peluang dari kondisi yang sudah diperbaiki.",
-      "jelas": "Urutan pertama adalah mengurangi kebutuhan: mematikan, menjadwalkan, atau mengubah set point. Urutan kedua adalah memperbaiki operasi dan pemeliharaan: tuning pembakaran, menambal kebocoran, membersihkan filter, isolasi, dan kapasitor. Urutan ketiga adalah retrofit: LED, VSD, motor IE3, economizer, atau chiller efisien. Retrofit dihitung dari beban yang sudah dikurangi. Bila beberapa peluang bekerja pada sistem yang sama, persentasenya tidak dijumlahkan, tetapi dikalikan sisa bebannya.",
+      "butir": [
+        {
+          "k": "Urutan 1",
+          "t": "Mengurangi kebutuhan: mematikan, menjadwalkan, atau mengubah set point."
+        },
+        {
+          "k": "Urutan 2",
+          "t": "Memperbaiki operasi dan pemeliharaan: tuning pembakaran, menambal kebocoran, membersihkan filter, isolasi, dan kapasitor."
+        },
+        {
+          "k": "Urutan 3",
+          "t": "Retrofit: LED, VSD, motor IE3, economizer, atau chiller efisien."
+        },
+        {
+          "k": "Dasar retrofit",
+          "t": "Retrofit dihitung dari beban yang sudah dikurangi."
+        },
+        {
+          "k": "Penghematan gabungan",
+          "t": "Bila beberapa peluang bekerja pada sistem yang sama, persentasenya tidak dijumlahkan, tetapi dikalikan sisa bebannya."
+        }
+      ],
       "analogi": "Sebelum membeli pompa air baru, tambal dulu ember yang bocor. Pompa baru lalu dihitung dari kebutuhan air setelah ember ditambal.",
       "rumus": "Penghematan gabungan = 1 − (1 − s₁) × (1 − s₂) × dan seterusnya. s₁, s₂ = persentase hemat tiap peluang dalam pecahan. Contoh: 20% dan 15% memberi 1 − 0,8 × 0,85 = 32%, bukan 35%."
     },
     {
-      "nama": "Hukum afinitas untuk pompa dan fan",
+      "nama": "Hukum Afinitas untuk Pompa dan Fan",
       "inti": "Pada pompa dan fan sentrifugal tanpa head statis, daya turun dengan pangkat tiga kecepatan.",
-      "jelas": "Aliran sebanding dengan kecepatan putar. Daya sebanding dengan pangkat tiga kecepatan. Jadi bila aliran cukup 70%, daya dengan VSD menjadi 0,7 × 0,7 × 0,7 = 0,343 kali daya pada aliran penuh. Angka 0,343 dikalikan dengan daya pada aliran penuh, bukan dengan daya saat didamper. Bila sistem punya head statis besar, penghematannya lebih kecil, dan VSD menambah rugi sekitar 2–3%.",
+      "butir": [
+        {
+          "k": "Aliran",
+          "t": "Aliran sebanding dengan kecepatan putar."
+        },
+        {
+          "k": "Daya",
+          "t": "Daya sebanding dengan pangkat tiga kecepatan."
+        },
+        {
+          "k": "Contoh",
+          "t": "Bila aliran cukup 70%, daya dengan VSD menjadi 0,7 × 0,7 × 0,7 = 0,343 kali daya pada aliran penuh."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Mengalikan 0,343 dengan daya saat didamper. Yang benar, angka itu dikalikan dengan daya pada aliran penuh."
+        },
+        {
+          "k": "Head statis",
+          "t": "Bila sistem punya head statis besar, penghematannya lebih kecil."
+        },
+        {
+          "k": "Rugi VSD",
+          "t": "VSD menambah rugi sekitar 2–3%."
+        }
+      ],
       "analogi": "Bersepeda pelan jauh lebih ringan daripada bersepeda cepat. Mengurangi sedikit kecepatan sudah mengurangi banyak tenaga.",
       "rumus": "P₂ = P₁ × (n₂ ÷ n₁)³. P₁ = daya pada aliran penuh, P₂ = daya baru, n₁ dan n₂ = kecepatan lama dan baru. Pada 70% aliran: P₂ = 0,343 × P₁."
     },
     {
-      "nama": "Kelayakan finansial: payback, NPV, IRR, CCE, dan sensitivitas",
+      "nama": "Kelayakan Finansial: Payback, NPV, IRR, CCE, dan Sensitivitas",
       "inti": "Payback menyaring peluang kecil, NPV dan IRR menilai investasi besar dengan nilai waktu uang, dan sensitivitas menguji kekuatan asumsi.",
-      "jelas": "Uang Rp 100 juta hari ini lebih berharga daripada Rp 100 juta lima tahun lagi. Karena itu penghematan masa depan didiskonto. Proyek layak bila NPV lebih dari nol. IRR adalah tingkat diskonto yang membuat NPV nol. Untuk proyek yang saling meniadakan tanpa batasan modal, pilih NPV tertinggi, bukan IRR tertinggi. CCE di bawah tarif berarti menghemat lebih murah daripada membeli listrik. Setelah itu, ubah satu per satu tarif, jam operasi, investasi, dan besar penghematan untuk melihat asumsi mana yang paling menentukan.",
+      "butir": [
+        {
+          "k": "Nilai waktu uang",
+          "t": "Uang Rp 100 juta hari ini lebih berharga daripada Rp 100 juta lima tahun lagi, karena itu penghematan masa depan didiskonto."
+        },
+        {
+          "k": "Syarat layak",
+          "t": "Proyek layak bila NPV lebih dari nol."
+        },
+        {
+          "k": "Definisi IRR",
+          "t": "IRR adalah tingkat diskonto yang membuat NPV nol."
+        },
+        {
+          "k": "Proyek saling meniadakan",
+          "t": "Tanpa batasan modal, pilih NPV tertinggi, bukan IRR tertinggi."
+        },
+        {
+          "k": "Arti CCE",
+          "t": "CCE di bawah tarif berarti menghemat lebih murah daripada membeli listrik."
+        },
+        {
+          "k": "Sensitivitas",
+          "t": "Ubah satu per satu tarif, jam operasi, investasi, dan besar penghematan untuk melihat asumsi mana yang paling menentukan."
+        }
+      ],
       "analogi": "Seperti memilih tabungan: bukan hanya seberapa cepat modal kembali, tetapi juga berapa total nilai yang kamu dapat selama bertahun-tahun.",
       "rumus": "Payback = investasi ÷ penghematan tahunan. NPV = Σ penghematan tahun ke-t ÷ (1 + i)^t − investasi. Faktor anuitas = [1 − (1 + i)^−n] ÷ i. CCE = investasi × CRF ÷ kWh dihemat per tahun, dengan CRF = i(1 + i)^n ÷ [(1 + i)^n − 1]. i = tingkat diskonto, n = umur proyek (tahun), t = tahun ke-."
     }
   ],
   "inti": [
     {
-      "judul": "Kedudukan unit 015 dan bukti yang dicari asesor",
+      "judul": "Kedudukan Unit 015 dan Bukti yang Dicari Asesor",
       "poin": "Unit 015 mengolah semua data audit menjadi neraca energi, daftar peluang, dan hitungan kelayakan, dengan sumber untuk setiap angka.",
-      "jelas": "Unit ini adalah jantung audit energi. Semua data dari unit pengumpulan data dan pengukuran diolah di sini. Hasilnya tiga produk: neraca energi dan IKE, daftar peluang yang dikelompokkan, serta hitungan penghematan, biaya, dan kelayakan. Hasil ini dipakai lagi di rapat penutupan (unit 016) dan laporan audit (unit 017), jadi satu kesalahan akan merambat ke semua rekomendasi. ISO 50002 menekankan tiga hal: asumsi dinyatakan, interaksi antarpeluang diperhitungkan, dan kriteria finansial disepakati sejak awal. Asesor biasanya menunjuk satu peluang dan bertanya dari mana angkanya.",
+      "butir": [
+        {
+          "k": "Kedudukan",
+          "t": "Unit ini adalah jantung audit energi: semua data dari unit pengumpulan data dan pengukuran diolah di sini."
+        },
+        {
+          "k": "Tiga produk",
+          "t": "Neraca energi dan IKE, daftar peluang yang dikelompokkan, serta hitungan penghematan, biaya, dan kelayakan."
+        },
+        {
+          "k": "Pemakaian lanjutan",
+          "t": "Hasilnya dipakai lagi di rapat penutupan (unit 016) dan laporan audit (unit 017), jadi satu kesalahan akan merambat ke semua rekomendasi."
+        },
+        {
+          "k": "Penekanan ISO 50002",
+          "t": "Asumsi dinyatakan, interaksi antarpeluang diperhitungkan, dan kriteria finansial disepakati sejak awal."
+        },
+        {
+          "k": "Pertanyaan asesor",
+          "t": "Asesor biasanya menunjuk satu peluang dan bertanya dari mana angkanya."
+        }
+      ],
       "ingat": "Setiap angka di lembar kerja harus punya kolom sumber."
     },
     {
-      "judul": "Neraca energi, konversi satuan, dan IKE",
+      "judul": "Neraca Energi, Konversi Satuan, dan IKE",
       "poin": "Neraca membagi total konsumsi resmi ke setiap sistem, dan semua jenis energi disamakan dalam GJ atau TOE.",
-      "jelas": "Ambil total dari tagihan PLN, meter utama, atau faktur bahan bakar. Hitung konsumsi tiap sistem dari pengukuran, atau dari daya × jam × faktor beban. Hitung selisih tak terhitung dengan meter sebagai pembagi; idealnya di bawah 5–10%. Ubah semua energi ke GJ, jumlahkan, lalu bagi 41,868 untuk mendapat TOE. Untuk gedung, hitung IKE dan pisahkan beban proses seperti ruang server. Untuk industri, baca konsumsi spesifik bersama model regresi, karena beban tetap membuat kWh per ton naik saat produksi turun.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Ambil total dari tagihan PLN, meter utama, atau faktur bahan bakar."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Hitung konsumsi tiap sistem dari pengukuran, atau dari daya × jam × faktor beban."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Hitung selisih tak terhitung dengan meter sebagai pembagi; idealnya di bawah 5–10%."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Ubah semua energi ke GJ, jumlahkan, lalu bagi 41,868 untuk mendapat TOE."
+        },
+        {
+          "k": "Gedung",
+          "t": "Hitung IKE dan pisahkan beban proses seperti ruang server."
+        },
+        {
+          "k": "Industri",
+          "t": "Baca konsumsi spesifik bersama model regresi, karena beban tetap membuat kWh per ton naik saat produksi turun."
+        }
+      ],
       "ingat": "Peluang yang dihitung di atas neraca yang tidak tertutup tidak bisa dipercaya."
     },
     {
-      "judul": "Mengidentifikasi dan mengelompokkan peluang",
+      "judul": "Identifikasi dan Pengelompokan Peluang",
       "poin": "Cari peluang di sistem terbesar, ikuti hierarki, lalu kelompokkan menjadi no cost, low cost, dan high cost.",
-      "jelas": "Mulailah dari sistem dengan porsi terbesar di neraca. Ikuti urutannya: kurangi kebutuhan, perbaiki operasi dan pemeliharaan, baru retrofit. Hitung setiap peluang dari kondisi yang sudah diperbaiki peluang sebelumnya. Bedakan tiga manfaat: hemat energi (kWh turun), hemat biaya (misalnya beban digeser dari WBP ke LWBP), dan manfaat non-energi. Waspadai peluang yang terlalu bagus, misalnya VSD pada fan yang selalu berjalan penuh. Peluang yang ditolak tetap dicatat beserta alasannya; untuk gedung menengah, 10–20 peluang adalah wajar.",
+      "butir": [
+        {
+          "k": "Titik awal",
+          "t": "Mulailah dari sistem dengan porsi terbesar di neraca."
+        },
+        {
+          "k": "Urutan",
+          "t": "Kurangi kebutuhan, perbaiki operasi dan pemeliharaan, baru retrofit."
+        },
+        {
+          "k": "Dasar hitung",
+          "t": "Hitung setiap peluang dari kondisi yang sudah diperbaiki peluang sebelumnya."
+        },
+        {
+          "k": "Tiga jenis manfaat",
+          "t": "Hemat energi (kWh turun), hemat biaya (misalnya beban digeser dari WBP ke LWBP), dan manfaat non-energi."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Waspadai peluang yang terlalu bagus, misalnya VSD pada fan yang selalu berjalan penuh."
+        },
+        {
+          "k": "Peluang ditolak",
+          "t": "Tetap dicatat beserta alasannya."
+        },
+        {
+          "k": "Jumlah wajar",
+          "t": "Untuk gedung menengah, 10–20 peluang adalah wajar."
+        }
+      ],
       "ingat": "Kapasitor menghapus biaya kelebihan kVARh, bukan menghemat kWh beban."
     },
     {
-      "judul": "Rumus penghematan yang paling sering diuji",
+      "judul": "Rumus Penghematan yang Paling Sering Diuji",
       "poin": "Setiap jenis peluang punya satu rumus inti, dan data masukannya harus data terukur.",
-      "jelas": "Boiler: hemat bahan bakar = konsumsi × (1 − η lama ÷ η baru). VSD: daya baru = daya aliran penuh × (kecepatan baru ÷ kecepatan lama)³. Motor efisien: selisih daya = daya poros × (1 ÷ η lama − 1 ÷ η baru). Kebocoran udara: persen bocor = waktu load ÷ (load + unload). Pemulihan panas: panas yang dihemat dibagi efisiensi boiler. Chiller: selisih kW = TR beban × (kW/TR lama − kW/TR baru). Pakai beban terukur, bukan daya pelat nama, dan pakai tarif pada jam saat penghematan terjadi.",
+      "butir": [
+        {
+          "k": "Boiler",
+          "t": "Hemat bahan bakar = konsumsi × (1 − η lama ÷ η baru)."
+        },
+        {
+          "k": "VSD",
+          "t": "Daya baru = daya aliran penuh × (kecepatan baru ÷ kecepatan lama)³."
+        },
+        {
+          "k": "Motor efisien",
+          "t": "Selisih daya = daya poros × (1 ÷ η lama − 1 ÷ η baru)."
+        },
+        {
+          "k": "Kebocoran udara",
+          "t": "Persen bocor = waktu load ÷ (load + unload)."
+        },
+        {
+          "k": "Pemulihan panas",
+          "t": "Panas yang dihemat dibagi efisiensi boiler."
+        },
+        {
+          "k": "Chiller",
+          "t": "Selisih kW = TR beban × (kW/TR lama − kW/TR baru)."
+        },
+        {
+          "k": "Syarat data",
+          "t": "Pakai beban terukur, bukan daya pelat nama, dan pakai tarif pada jam saat penghematan terjadi."
+        }
+      ],
       "ingat": "Rumus benar dengan data salah tetap memberi angka salah."
     },
     {
-      "judul": "Kelayakan finansial: payback, NPV, IRR, dan CCE",
+      "judul": "Analisis Kelayakan Finansial: Payback, NPV, IRR, dan CCE",
       "poin": "Payback cukup untuk peluang kecil, tetapi investasi besar perlu NPV, IRR, atau CCE.",
-      "jelas": "Simple payback mudah dihitung, tetapi mengabaikan nilai waktu uang dan penghematan setelah modal kembali. NPV menjumlahkan nilai sekarang semua penghematan lalu mengurangkan investasi. Untuk penghematan yang sama tiap tahun, pakai faktor anuitas. IRR dicari dengan mencoba beberapa tingkat diskonto lalu interpolasi. CCE dibandingkan dengan tarif listrik. Angka investasi harus lengkap: peralatan, pembongkaran, pemasangan, pajak, dan kontingensi, dengan sumber harga dan tingkat ketelitian, misalnya ±25% untuk audit rinci.",
+      "butir": [
+        {
+          "k": "Simple payback",
+          "t": "Mudah dihitung, tetapi mengabaikan nilai waktu uang dan penghematan setelah modal kembali."
+        },
+        {
+          "k": "NPV",
+          "t": "NPV menjumlahkan nilai sekarang semua penghematan lalu mengurangkan investasi."
+        },
+        {
+          "k": "Faktor anuitas",
+          "t": "Dipakai untuk penghematan yang sama tiap tahun."
+        },
+        {
+          "k": "IRR",
+          "t": "IRR dicari dengan mencoba beberapa tingkat diskonto lalu interpolasi."
+        },
+        {
+          "k": "CCE",
+          "t": "CCE dibandingkan dengan tarif listrik."
+        },
+        {
+          "k": "Kelengkapan investasi",
+          "t": "Angka investasi harus lengkap: peralatan, pembongkaran, pemasangan, pajak, dan kontingensi."
+        },
+        {
+          "k": "Sumber dan ketelitian",
+          "t": "Tulis sumber harga dan tingkat ketelitian, misalnya ±25% untuk audit rinci."
+        }
+      ],
       "ingat": "Untuk proyek yang saling meniadakan, pilih NPV tertinggi, bukan IRR tertinggi."
     },
     {
-      "judul": "Sensitivitas, jebakan umum, dan pertanyaan asesor",
+      "judul": "Analisis Sensitivitas, Kesalahan Umum, dan Pertanyaan Asesor",
       "poin": "Uji seberapa kuat kelayakan bila asumsi berubah, cari titik impasnya, dan hindari jebakan klasik.",
-      "jelas": "Tetapkan kasus dasar, lalu ubah satu variabel dalam rentang realistis: tarif, jam operasi, investasi, atau besar penghematan. Catat payback atau NPV baru, lalu hitung titik impas variabel yang paling berpengaruh. Bila penghematan sebanding dengan jam, payback berbanding terbalik dengan jam. Jebakan yang sering muncul: penghematan ganda, tarif rata-rata padahal hemat terjadi di WBP, payback sangat singkat tanpa diuji, daya pelat nama, dan faktor emisi tanpa sumber. Untuk verifikasi, sebut opsi IPMVP dan kriteria ASHRAE Guideline 14 untuk data bulanan: CV(RMSE) ≤ 15% dan NMBE dalam ±5%.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Tetapkan kasus dasar."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Ubah satu variabel dalam rentang realistis: tarif, jam operasi, investasi, atau besar penghematan."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Catat payback atau NPV baru, lalu hitung titik impas variabel yang paling berpengaruh."
+        },
+        {
+          "k": "Hubungan jam",
+          "t": "Bila penghematan sebanding dengan jam, payback berbanding terbalik dengan jam."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Penghematan ganda, tarif rata-rata padahal hemat terjadi di WBP, payback sangat singkat tanpa diuji, daya pelat nama, dan faktor emisi tanpa sumber."
+        },
+        {
+          "k": "Opsi verifikasi",
+          "t": "Sebut opsi IPMVP yang dipakai untuk verifikasi."
+        },
+        {
+          "k": "Kriteria ASHRAE",
+          "t": "ASHRAE Guideline 14 untuk data bulanan: CV(RMSE) ≤ 15% dan NMBE dalam ±5%."
+        }
+      ],
       "ingat": "Peluang yang tetap layak di semua skenario lebih aman didanai."
     }
   ],
   "peta": {
-    "baca": "Kotak tengah adalah analisis dan peluang hemat energi. Bacalah cabangnya searah jarum jam seperti urutan kerja: neraca energi menunjukkan tempat mencari, sumber peluang memberi daftar tindakan, perhitungan memberi angka, kelayakan menilai uangnya, dan prioritas menentukan urutan pelaksanaan.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Kotak tengah adalah analisis dan peluang hemat energi."
+      },
+      {
+        "k": "Cara baca",
+        "t": "Baca cabangnya searah jarum jam seperti urutan kerja."
+      },
+      {
+        "k": "Tempat dan tindakan",
+        "t": "Neraca energi menunjukkan tempat mencari, dan sumber peluang memberi daftar tindakan."
+      },
+      {
+        "k": "Angka dan uang",
+        "t": "Perhitungan memberi angka, dan kelayakan menilai uangnya."
+      },
+      {
+        "k": "Prioritas",
+        "t": "Prioritas menentukan urutan pelaksanaan."
+      }
+    ],
     "cabang": [
       "Neraca energi: alokasikan konsumsi ke setiap sistem dengan daya × jam × faktor beban, dan jaga selisihnya di bawah 10%.",
       "Sumber peluang: cari dari perilaku dan operasi, lalu perbaikan dan pemeliharaan, lalu retrofit teknologi.",
@@ -140,38 +605,154 @@
     ]
   },
   "kasus": {
-    "judul": "Apakah VSD pompa di PT Air Jernih Nusantara layak?",
-    "cerita": "Bayu adalah auditor energi di PT Air Jernih Nusantara, pabrik air minum kemasan (perusahaan fiktif). Pompa distribusinya 90 kW dan alirannya diatur dengan katup cekik. Logger menunjukkan pompa berjalan 7.000 jam per tahun: separuh waktu pada aliran penuh dan separuh waktu pada aliran 80% dengan katup dicekik. Sistemnya tidak punya head statis berarti. Manajer keuangan meminta payback, NPV, dan seberapa kuat hasilnya bila jam operasi turun.",
+    "judul": "Kelayakan VSD Pompa di PT Air Jernih Nusantara",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Bayu, auditor energi di PT Air Jernih Nusantara, pabrik air minum kemasan (perusahaan fiktif)."
+      },
+      {
+        "k": "Peralatan",
+        "t": "Pompa distribusinya 90 kW dan alirannya diatur dengan katup cekik."
+      },
+      {
+        "k": "Pola operasi",
+        "t": "Logger menunjukkan pompa berjalan 7.000 jam per tahun: separuh waktu pada aliran penuh dan separuh waktu pada aliran 80% dengan katup dicekik."
+      },
+      {
+        "k": "Kondisi sistem",
+        "t": "Sistemnya tidak punya head statis berarti."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Manajer keuangan meminta payback, NPV, dan seberapa kuat hasilnya bila jam operasi turun."
+      }
+    ],
     "data": [
-      ["Daya pompa pada aliran penuh", "90 kW"],
-      ["Jam pada aliran 80% (katup dicekik)", "3.500 jam per tahun, daya terukur 84 kW"],
-      ["Tarif ilustrasi", "Rp 1.450 per kWh"],
-      ["Investasi VSD terpasang (penawaran vendor)", "Rp 350 juta"],
-      ["Umur proyek dan tingkat diskonto klien", "8 tahun, 10%"],
-      ["Faktor emisi yang dipakai klien", "0,87 tCO₂ per MWh"]
+      [
+        "Daya pompa pada aliran penuh",
+        "90 kW"
+      ],
+      [
+        "Jam pada aliran 80% (katup dicekik)",
+        "3.500 jam per tahun, daya terukur 84 kW"
+      ],
+      [
+        "Tarif ilustrasi",
+        "Rp 1.450 per kWh"
+      ],
+      [
+        "Investasi VSD terpasang (penawaran vendor)",
+        "Rp 350 juta"
+      ],
+      [
+        "Umur proyek dan tingkat diskonto klien",
+        "8 tahun, 10%"
+      ],
+      [
+        "Faktor emisi yang dipakai klien",
+        "0,87 tCO₂ per MWh"
+      ]
     ],
     "tanya": "Berapa penghematan kWh, rupiah, dan CO₂, berapa payback dan NPV, dan berapa jam minimum agar payback tetap di bawah 2 tahun?",
     "langkah": [
-      { "t": "Hitung daya VSD pada aliran 80%", "isi": "90 × 0,8³ = 90 × 0,512 = 46,08 kW. Pada aliran penuh tidak ada penghematan.", "kenapa": "Hukum afinitas dipakai dengan daya pada aliran penuh, bukan daya saat dicekik." },
-      { "t": "Hitung penghematan energi", "isi": "Selisih daya = 84 − 46,08 = 37,92 kW. Penghematan = 37,92 × 3.500 = 132.720 kWh per tahun.", "kenapa": "Penghematan hanya terjadi pada jam ketika aliran di bawah penuh." },
-      { "t": "Ubah ke rupiah dan CO₂", "isi": "Rupiah = 132.720 × Rp 1.450 = Rp 192.444.000, sekitar Rp 192,4 juta per tahun. CO₂ = 132,72 MWh × 0,87 ≈ 115,5 tCO₂ per tahun.", "kenapa": "Manajemen membutuhkan nilai uang, sedangkan laporan juga mencatat emisi yang dihindari." },
-      { "t": "Hitung payback dan kategorinya", "isi": "Payback = 350 ÷ 192,4 ≈ 1,82 tahun. Karena kurang dari sekitar 2 tahun, peluang ini masuk low cost.", "kenapa": "Payback adalah penyaring pertama yang mudah dipahami manajemen." },
-      { "t": "Hitung NPV 8 tahun pada 10%", "isi": "1,1 pangkat −8 = 0,4665. Faktor anuitas = (1 − 0,4665) ÷ 0,1 = 5,335. Nilai sekarang hemat = 192,4 × 5,335 ≈ Rp 1.026,5 juta. NPV = 1.026,5 − 350 ≈ +Rp 676,5 juta.", "kenapa": "NPV memperhitungkan nilai waktu uang dan semua penghematan selama umur proyek." },
-      { "t": "Uji sensitivitas jam operasi", "isi": "Bila jam aliran 80% turun ke 2.500 jam: 37,92 × 2.500 = 94.800 kWh, atau Rp 137,46 juta. Payback = 350 ÷ 137,46 ≈ 2,55 tahun.", "kenapa": "Jam operasi adalah asumsi yang paling mudah berubah, misalnya bila pesanan turun." },
-      { "t": "Hitung titik impas jam", "isi": "Hemat minimum untuk payback 2 tahun = 350 ÷ 2 = Rp 175 juta. Hemat per jam = 37,92 × 1.450 = Rp 54.984. Jam impas = 175.000.000 ÷ 54.984 ≈ 3.183 jam per tahun.", "kenapa": "Titik impas memberi tahu manajemen batas aman asumsi jam operasi." }
+      {
+        "t": "Hitung daya VSD pada aliran 80%",
+        "isi": "90 × 0,8³ = 90 × 0,512 = 46,08 kW. Pada aliran penuh tidak ada penghematan.",
+        "kenapa": "Hukum afinitas dipakai dengan daya pada aliran penuh, bukan daya saat dicekik."
+      },
+      {
+        "t": "Hitung penghematan energi",
+        "isi": "Selisih daya = 84 − 46,08 = 37,92 kW. Penghematan = 37,92 × 3.500 = 132.720 kWh per tahun.",
+        "kenapa": "Penghematan hanya terjadi pada jam ketika aliran di bawah penuh."
+      },
+      {
+        "t": "Ubah ke rupiah dan CO₂",
+        "isi": "Rupiah = 132.720 × Rp 1.450 = Rp 192.444.000, sekitar Rp 192,4 juta per tahun. CO₂ = 132,72 MWh × 0,87 ≈ 115,5 tCO₂ per tahun.",
+        "kenapa": "Manajemen membutuhkan nilai uang, sedangkan laporan juga mencatat emisi yang dihindari."
+      },
+      {
+        "t": "Hitung payback dan kategorinya",
+        "isi": "Payback = 350 ÷ 192,4 ≈ 1,82 tahun. Karena kurang dari sekitar 2 tahun, peluang ini masuk low cost.",
+        "kenapa": "Payback adalah penyaring pertama yang mudah dipahami manajemen."
+      },
+      {
+        "t": "Hitung NPV 8 tahun pada 10%",
+        "isi": "1,1 pangkat −8 = 0,4665. Faktor anuitas = (1 − 0,4665) ÷ 0,1 = 5,335. Nilai sekarang hemat = 192,4 × 5,335 ≈ Rp 1.026,5 juta. NPV = 1.026,5 − 350 ≈ +Rp 676,5 juta.",
+        "kenapa": "NPV memperhitungkan nilai waktu uang dan semua penghematan selama umur proyek."
+      },
+      {
+        "t": "Uji sensitivitas jam operasi",
+        "isi": "Bila jam aliran 80% turun ke 2.500 jam: 37,92 × 2.500 = 94.800 kWh, atau Rp 137,46 juta. Payback = 350 ÷ 137,46 ≈ 2,55 tahun.",
+        "kenapa": "Jam operasi adalah asumsi yang paling mudah berubah, misalnya bila pesanan turun."
+      },
+      {
+        "t": "Hitung titik impas jam",
+        "isi": "Hemat minimum untuk payback 2 tahun = 350 ÷ 2 = Rp 175 juta. Hemat per jam = 37,92 × 1.450 = Rp 54.984. Jam impas = 175.000.000 ÷ 54.984 ≈ 3.183 jam per tahun.",
+        "kenapa": "Titik impas memberi tahu manajemen batas aman asumsi jam operasi."
+      }
     ],
     "jawaban": "VSD menghemat 132.720 kWh atau sekitar Rp 192,4 juta dan 115,5 tCO₂ per tahun. Payback 1,82 tahun (low cost) dan NPV sekitar +Rp 676,5 juta, jadi layak. Payback tetap di bawah 2 tahun selama pompa berjalan pada aliran parsial minimal sekitar 3.183 jam per tahun.",
-    "pelajaran": "Hukum afinitas memberi penghematan besar hanya pada jam aliran parsial. Selalu uji jam operasi, karena asumsi itulah yang paling menentukan kelayakan."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Hukum afinitas memberi penghematan besar hanya pada jam aliran parsial."
+      },
+      {
+        "k": "Uji wajib",
+        "t": "Selalu uji jam operasi, karena asumsi itulah yang paling menentukan kelayakan."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Kumpulkan semua data dan sumbernya", "cara": "Satukan tagihan PLN, faktur bahan bakar, data logger, pelat nama, wawancara operator, dan penawaran vendor. Buat kolom sumber di setiap baris lembar kerja.", "kenapa": "Asesor dan klien harus bisa menelusuri setiap angka.", "hasil": "Lembar data masukan dengan sumber yang jelas." },
-    { "t": "Susun neraca energi", "cara": "Ambil total resmi, lalu isi konsumsi tiap sistem dari pengukuran atau daya × jam × faktor beban. Hitung selisih tak terhitung dengan meter sebagai pembagi. Bila lebih dari 10%, telusuri beban terlewat dan ukur beban terbesar.", "kenapa": "Neraca menunjukkan di mana peluang terbesar berada.", "hasil": "Neraca energi per sistem dengan selisih yang wajar." },
-    { "t": "Hitung TOE dan IKE", "cara": "Ubah semua energi ke GJ, jumlahkan, bagi 41,868, dan bandingkan dengan ambang PP 33/2023. Hitung IKE gedung atau konsumsi spesifik industri.", "kenapa": "Angka ini menunjukkan posisi fasilitas terhadap aturan dan acuan sejenis.", "hasil": "Total TOE, status ambang, dan IKE." },
-    { "t": "Daftar peluang per sistem", "cara": "Mulai dari sistem terbesar. Ikuti hierarki: kurangi kebutuhan, perbaiki operasi, lalu retrofit. Catat juga peluang yang ditolak beserta alasannya.", "kenapa": "Urutan ini mencegah penghematan ganda dan memprioritaskan tindakan murah.", "hasil": "Daftar 10–20 peluang untuk gedung menengah." },
-    { "t": "Hitung setiap peluang", "cara": "Isi kondisi eksisting terukur, usulan, rumus, hemat kWh, rupiah dengan tarif pada jamnya, CO₂ dengan faktor emisi resmi terbaru, dan investasi lengkap dengan sumber harga. Hitung peluang yang berinteraksi secara berurutan.", "kenapa": "Rumus terbuka dan data terukur membuat hasil bisa diperiksa ulang.", "hasil": "Lembar perhitungan per peluang." },
-    { "t": "Nilai kelayakan finansial", "cara": "Hitung payback untuk semua peluang. Untuk investasi besar, hitung NPV, IRR, atau CCE dengan tingkat diskonto yang disepakati klien.", "kenapa": "Manajemen memutuskan investasi berdasarkan ukuran finansial ini.", "hasil": "Payback, NPV, IRR, dan CCE per peluang." },
-    { "t": "Uji sensitivitas", "cara": "Ubah satu per satu tarif, jam operasi, investasi, dan besar penghematan dalam rentang realistis. Hitung titik impas variabel yang paling berpengaruh.", "kenapa": "Manajemen perlu tahu asumsi mana yang paling menentukan.", "hasil": "Tabel kecil sensitivitas dan titik impas." },
-    { "t": "Kelompokkan dan susun tabel master", "cara": "Beri kategori no cost, low cost, atau high cost, lalu urutkan berdasarkan dampak, kemudahan, dan risiko teknis. Tambahkan usulan cara verifikasi untuk setiap peluang.", "kenapa": "Tabel master menjadi satu-satunya sumber angka untuk rapat penutupan dan laporan.", "hasil": "Tabel master peluang yang siap disajikan." }
+    {
+      "t": "Kumpulkan semua data dan sumbernya",
+      "cara": "Satukan tagihan PLN, faktur bahan bakar, data logger, pelat nama, wawancara operator, dan penawaran vendor. Buat kolom sumber di setiap baris lembar kerja.",
+      "kenapa": "Asesor dan klien harus bisa menelusuri setiap angka.",
+      "hasil": "Lembar data masukan dengan sumber yang jelas."
+    },
+    {
+      "t": "Susun neraca energi",
+      "cara": "Ambil total resmi, lalu isi konsumsi tiap sistem dari pengukuran atau daya × jam × faktor beban. Hitung selisih tak terhitung dengan meter sebagai pembagi. Bila lebih dari 10%, telusuri beban terlewat dan ukur beban terbesar.",
+      "kenapa": "Neraca menunjukkan di mana peluang terbesar berada.",
+      "hasil": "Neraca energi per sistem dengan selisih yang wajar."
+    },
+    {
+      "t": "Hitung TOE dan IKE",
+      "cara": "Ubah semua energi ke GJ, jumlahkan, bagi 41,868, dan bandingkan dengan ambang PP 33/2023. Hitung IKE gedung atau konsumsi spesifik industri.",
+      "kenapa": "Angka ini menunjukkan posisi fasilitas terhadap aturan dan acuan sejenis.",
+      "hasil": "Total TOE, status ambang, dan IKE."
+    },
+    {
+      "t": "Daftar peluang per sistem",
+      "cara": "Mulai dari sistem terbesar. Ikuti hierarki: kurangi kebutuhan, perbaiki operasi, lalu retrofit. Catat juga peluang yang ditolak beserta alasannya.",
+      "kenapa": "Urutan ini mencegah penghematan ganda dan memprioritaskan tindakan murah.",
+      "hasil": "Daftar 10–20 peluang untuk gedung menengah."
+    },
+    {
+      "t": "Hitung setiap peluang",
+      "cara": "Isi kondisi eksisting terukur, usulan, rumus, hemat kWh, rupiah dengan tarif pada jamnya, CO₂ dengan faktor emisi resmi terbaru, dan investasi lengkap dengan sumber harga. Hitung peluang yang berinteraksi secara berurutan.",
+      "kenapa": "Rumus terbuka dan data terukur membuat hasil bisa diperiksa ulang.",
+      "hasil": "Lembar perhitungan per peluang."
+    },
+    {
+      "t": "Nilai kelayakan finansial",
+      "cara": "Hitung payback untuk semua peluang. Untuk investasi besar, hitung NPV, IRR, atau CCE dengan tingkat diskonto yang disepakati klien.",
+      "kenapa": "Manajemen memutuskan investasi berdasarkan ukuran finansial ini.",
+      "hasil": "Payback, NPV, IRR, dan CCE per peluang."
+    },
+    {
+      "t": "Uji sensitivitas",
+      "cara": "Ubah satu per satu tarif, jam operasi, investasi, dan besar penghematan dalam rentang realistis. Hitung titik impas variabel yang paling berpengaruh.",
+      "kenapa": "Manajemen perlu tahu asumsi mana yang paling menentukan.",
+      "hasil": "Tabel kecil sensitivitas dan titik impas."
+    },
+    {
+      "t": "Kelompokkan dan susun tabel master",
+      "cara": "Beri kategori no cost, low cost, atau high cost, lalu urutkan berdasarkan dampak, kemudahan, dan risiko teknis. Tambahkan usulan cara verifikasi untuk setiap peluang.",
+      "kenapa": "Tabel master menjadi satu-satunya sumber angka untuk rapat penutupan dan laporan.",
+      "hasil": "Tabel master peluang yang siap disajikan."
+    }
   ],
   "rangkuman": [
     "Unit 015 mengubah data audit menjadi neraca energi, daftar peluang, dan hitungan kelayakan, dengan sumber untuk setiap angka.",
@@ -183,12 +764,33 @@
     "Sensitivitas dan titik impas menunjukkan asumsi mana yang paling menentukan kelayakan."
   ],
   "cek": [
-    { "q": "Sebutkan tiga produk utama unit 015.", "a": "Neraca energi dan IKE, daftar peluang hemat energi yang dikelompokkan, serta hitungan penghematan, biaya, dan kelayakan setiap peluang." },
-    { "q": "Mematikan AHU malam hari lewat BAS yang sudah ada termasuk kelompok apa?", "a": "No cost, karena hanya mengubah operasi tanpa belanja berarti." },
-    { "q": "Meter utama mencatat 800.000 kWh dan jumlah estimasi semua sistem 752.000 kWh. Berapa selisih tak terhitungnya?", "a": "(800.000 − 752.000) ÷ 800.000 × 100 = 6%, masih dalam kisaran wajar 5–10%." },
-    { "q": "Dua peluang pada chiller yang sama menghemat 15% dan 10%. Berapa penghematan gabungannya?", "a": "1 − (1 − 0,15) × (1 − 0,10) = 1 − 0,85 × 0,9 = 0,235, atau 23,5%, bukan 25%." },
-    { "q": "Sebuah fan perlu aliran 70%. Daya pada aliran penuh 75 kW. Berapa daya dengan VSD bila sistem tanpa head statis?", "a": "75 × 0,7³ = 75 × 0,343 ≈ 25,7 kW." },
-    { "q": "Dua proyek saling meniadakan: A punya NPV Rp 400 juta dan IRR 35%, B punya NPV Rp 650 juta dan IRR 22%. Modal tidak dibatasi. Mana yang dipilih?", "a": "B, karena NPV-nya lebih tinggi. Untuk proyek saling meniadakan tanpa batasan modal, NPV menunjukkan tambahan nilai terbesar bagi klien." },
-    { "q": "Payback sebuah peluang 2,4 tahun pada 6.000 jam operasi. Berapa payback bila jam turun menjadi 4.500 jam?", "a": "Penghematan sebanding dengan jam, jadi payback berbanding terbalik. Payback baru = 2,4 × 6.000 ÷ 4.500 = 3,2 tahun." }
+    {
+      "q": "Sebutkan tiga produk utama unit 015.",
+      "a": "Neraca energi dan IKE, daftar peluang hemat energi yang dikelompokkan, serta hitungan penghematan, biaya, dan kelayakan setiap peluang."
+    },
+    {
+      "q": "Mematikan AHU malam hari lewat BAS yang sudah ada termasuk kelompok apa?",
+      "a": "No cost, karena hanya mengubah operasi tanpa belanja berarti."
+    },
+    {
+      "q": "Meter utama mencatat 800.000 kWh dan jumlah estimasi semua sistem 752.000 kWh. Berapa selisih tak terhitungnya?",
+      "a": "(800.000 − 752.000) ÷ 800.000 × 100 = 6%, masih dalam kisaran wajar 5–10%."
+    },
+    {
+      "q": "Dua peluang pada chiller yang sama menghemat 15% dan 10%. Berapa penghematan gabungannya?",
+      "a": "1 − (1 − 0,15) × (1 − 0,10) = 1 − 0,85 × 0,9 = 0,235, atau 23,5%, bukan 25%."
+    },
+    {
+      "q": "Sebuah fan perlu aliran 70%. Daya pada aliran penuh 75 kW. Berapa daya dengan VSD bila sistem tanpa head statis?",
+      "a": "75 × 0,7³ = 75 × 0,343 ≈ 25,7 kW."
+    },
+    {
+      "q": "Dua proyek saling meniadakan: A punya NPV Rp 400 juta dan IRR 35%, B punya NPV Rp 650 juta dan IRR 22%. Modal tidak dibatasi. Mana yang dipilih?",
+      "a": "B, karena NPV-nya lebih tinggi. Untuk proyek saling meniadakan tanpa batasan modal, NPV menunjukkan tambahan nilai terbesar bagi klien."
+    },
+    {
+      "q": "Payback sebuah peluang 2,4 tahun pada 6.000 jam operasi. Berapa payback bila jam turun menjadi 4.500 jam?",
+      "a": "Penghematan sebanding dengan jam, jadi payback berbanding terbalik. Payback baru = 2,4 × 6.000 ÷ 4.500 = 3,2 tahun."
+    }
   ]
 }

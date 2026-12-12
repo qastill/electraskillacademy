@@ -1,7 +1,20 @@
 {
   "kode": "5F.06",
   "tujuan": {
-    "kenapa": "Struk belanja membuktikan diskon dengan membandingkan harga normal dan harga yang kamu bayar. Verifikasi EPIA bekerja dengan cara yang sama: membandingkan energi yang seharusnya terpakai tanpa EPIA dengan energi yang benar-benar terpakai. Tetapi sebelum menghitung diskon, kamu harus yakin barangnya memang ada di kantong belanjamu.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Struk belanja membuktikan diskon dengan membandingkan harga normal dan harga yang kamu bayar."
+      },
+      {
+        "k": "Cara kerja verifikasi",
+        "t": "Verifikasi EPIA bekerja dengan cara yang sama: membandingkan energi yang seharusnya terpakai tanpa EPIA dengan energi yang benar-benar terpakai."
+      },
+      {
+        "k": "Syarat awal",
+        "t": "Sebelum menghitung diskon, kamu harus yakin barangnya memang ada di kantong belanjamu."
+      }
+    ],
     "bisa": [
       "Melakukan verifikasi operasional EPIA lewat inspeksi, uji fungsi, dan pengukuran singkat sebelum penghematan diklaim.",
       "Menghitung baseline tersesuaikan dengan memasukkan variabel periode pelaporan ke model baseline.",
@@ -13,117 +26,501 @@
     "bekal": "Kamu sudah punya model baseline dari rencana M&V dan data periode pelaporan yang lengkap dari unit pengumpulan data."
   },
   "singkatan": [
-    { "s": "EPIA", "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)", "a": "Tindakan hemat energi yang dipasang, misalnya VSD, lampu LED, atau chiller baru." },
-    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Kegiatan membuktikan besarnya penghematan energi dengan data terukur dan metode yang disepakati." },
-    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Pedoman internasional M&V yang merumuskan penghematan dan jenis-jenis penyesuaian." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 untuk sistem manajemen energi dan ISO 50006 untuk baseline dan indikator kinerja energi." },
-    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 223/2020." },
-    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan pemakaian energi sebelum perbaikan, dipakai sebagai pembanding." },
-    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk menilai kinerja energi, misalnya kWh per ton produk." },
-    { "s": "VSD", "p": "Variable Speed Drive", "a": "Alat pengatur kecepatan motor; motor pompa atau fan bisa berputar lebih lambat sehingga dayanya turun." },
-    { "s": "LED", "p": "Light Emitting Diode", "a": "Jenis lampu hemat energi." },
-    { "s": "PID", "p": "Proportional Integral Derivative", "a": "Cara kendali otomatis yang menyetel keluaran, misalnya frekuensi VSD, supaya sesuai target." },
-    { "s": "CDD", "p": "Cooling Degree Days (derajat-hari pendinginan)", "a": "Jumlah selisih suhu rata-rata harian di atas suhu dasar; dipakai sebagai variabel cuaca di model gedung." },
-    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan beban pendinginan; dipakai dalam angka kinerja chiller kW/TR." },
-    { "s": "TRh", "p": "Ton Refrigerasi jam", "a": "Jumlah beban pendinginan selama waktu tertentu, seperti kWh untuk listrik." },
-    { "s": "COP", "p": "Coefficient of Performance", "a": "Perbandingan panas yang dipindahkan mesin pendingin dengan listrik yang dipakainya; makin besar makin efisien." },
-    { "s": "AHU", "p": "Air Handling Unit", "a": "Mesin pengolah dan penghembus udara dingin di gedung." },
-    { "s": "ESCO", "p": "Energy Service Company", "a": "Perusahaan jasa energi yang memasang EPIA dan sering dibayar berdasarkan penghematan." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; meter PLN mencatat listrik yang diambil dari jaringan." }
+    {
+      "s": "EPIA",
+      "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)",
+      "a": "Tindakan hemat energi yang dipasang, misalnya VSD, lampu LED, atau chiller baru."
+    },
+    {
+      "s": "M&V",
+      "p": "Measurement and Verification (pengukuran dan verifikasi)",
+      "a": "Kegiatan membuktikan besarnya penghematan energi dengan data terukur dan metode yang disepakati."
+    },
+    {
+      "s": "IPMVP",
+      "p": "International Performance Measurement and Verification Protocol",
+      "a": "Pedoman internasional M&V yang merumuskan penghematan dan jenis-jenis penyesuaian."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50001 untuk sistem manajemen energi dan ISO 50006 untuk baseline dan indikator kinerja energi."
+    },
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 223/2020."
+    },
+    {
+      "s": "EnB",
+      "p": "Energy Baseline (baseline energi)",
+      "a": "Acuan pemakaian energi sebelum perbaikan, dipakai sebagai pembanding."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Angka untuk menilai kinerja energi, misalnya kWh per ton produk."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Alat pengatur kecepatan motor; motor pompa atau fan bisa berputar lebih lambat sehingga dayanya turun."
+    },
+    {
+      "s": "LED",
+      "p": "Light Emitting Diode",
+      "a": "Jenis lampu hemat energi."
+    },
+    {
+      "s": "PID",
+      "p": "Proportional Integral Derivative",
+      "a": "Cara kendali otomatis yang menyetel keluaran, misalnya frekuensi VSD, supaya sesuai target."
+    },
+    {
+      "s": "CDD",
+      "p": "Cooling Degree Days (derajat-hari pendinginan)",
+      "a": "Jumlah selisih suhu rata-rata harian di atas suhu dasar; dipakai sebagai variabel cuaca di model gedung."
+    },
+    {
+      "s": "TR",
+      "p": "Ton Refrigerasi",
+      "a": "Satuan beban pendinginan; dipakai dalam angka kinerja chiller kW/TR."
+    },
+    {
+      "s": "TRh",
+      "p": "Ton Refrigerasi jam",
+      "a": "Jumlah beban pendinginan selama waktu tertentu, seperti kWh untuk listrik."
+    },
+    {
+      "s": "COP",
+      "p": "Coefficient of Performance",
+      "a": "Perbandingan panas yang dipindahkan mesin pendingin dengan listrik yang dipakainya; makin besar makin efisien."
+    },
+    {
+      "s": "AHU",
+      "p": "Air Handling Unit",
+      "a": "Mesin pengolah dan penghembus udara dingin di gedung."
+    },
+    {
+      "s": "ESCO",
+      "p": "Energy Service Company",
+      "a": "Perusahaan jasa energi yang memasang EPIA dan sering dibayar berdasarkan penghematan."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik nasional; meter PLN mencatat listrik yang diambil dari jaringan."
+    }
   ],
   "kata": [
-    { "t": "Verifikasi operasional", "a": "Pemeriksaan bahwa EPIA benar-benar terpasang dan bekerja sesuai rancangan.", "contoh": "Memeriksa bahwa VSD pompa berjalan otomatis di 40 Hz, bukan dipaksa 50 Hz." },
-    { "t": "Uji fungsi", "a": "Mengubah beban atau kondisi, lalu mengamati apakah EPIA merespons dengan benar.", "contoh": "Ruang dikosongkan, lalu dicek apakah lampu padam setelah waktu tunda." },
-    { "t": "Bypass", "a": "Jalur yang melewati EPIA sehingga EPIA tidak bekerja.", "contoh": "Kontaktor yang menyambung motor langsung ke jaringan tanpa lewat VSD." },
-    { "t": "Hunting", "a": "Kendali yang tidak stabil: frekuensi atau katup naik-turun terus walau kebutuhan stabil.", "contoh": "Frekuensi VSD berganti 38–50 Hz tiap beberapa detik." },
-    { "t": "Baseline tersesuaikan", "a": "Energi yang seharusnya terpakai pada kondisi periode pelaporan bila EPIA tidak ada.", "contoh": "Model diisi produksi bulan ini dan memberi 302.000 kWh." },
-    { "t": "Model baseline", "a": "Persamaan yang menghubungkan energi dengan variabel relevan pada periode baseline.", "contoh": "E = 120.000 + 950·CDD, dengan 120.000 sebagai beban tetap." },
-    { "t": "Rentang model", "a": "Batas nilai variabel yang ada di data baseline; di luar batas itu disebut ekstrapolasi.", "contoh": "Model dibangun dari produksi 800–1.200 ton per bulan." },
-    { "t": "Penyesuaian rutin", "a": "Koreksi baseline karena perubahan variabel yang sudah ada di model; terjadi otomatis saat model dihitung.", "contoh": "Bulan lebih panas sehingga CDD naik dan baseline ikut naik." },
-    { "t": "Faktor statis", "a": "Kondisi yang dianggap tetap selama periode baseline dan pelaporan.", "contoh": "Luas gedung, jumlah lini, jadwal shift, dan jenis produk." },
-    { "t": "Penyesuaian non-rutin", "a": "Koreksi baseline karena faktor statis berubah; dihitung terpisah dan perlu persetujuan para pihak.", "contoh": "Lini baru di dalam batas pengukuran menambah 18.000 kWh per bulan." },
-    { "t": "Kondisi setara", "a": "Prinsip bahwa baseline dan periode pelaporan dibandingkan pada lingkup dan kondisi yang sama.", "contoh": "Beban baru ditambahkan ke baseline, beban yang hilang dikurangkan dari baseline." },
-    { "t": "Intersep", "a": "Angka tetap pada model yang mewakili beban tetap sebulan penuh dalam operasi normal.", "contoh": "Angka 150.000 pada E = 150.000 + 210·P." },
-    { "t": "Penghematan kumulatif", "a": "Jumlah penghematan sejak awal periode pelaporan sampai bulan berjalan.", "contoh": "127.800 kWh ditambah 44.600 kWh bulan ini menjadi 172.400 kWh." },
-    { "t": "Berita acara verifikasi", "a": "Dokumen bertanda tangan para pihak berisi identitas EPIA, daftar periksa, uji fungsi, data ukur, temuan, dan tindak lanjut.", "contoh": "Berita acara mencatat 1.880 lampu terverifikasi dan 120 titik belum diganti." }
+    {
+      "t": "Verifikasi operasional",
+      "a": "Pemeriksaan bahwa EPIA benar-benar terpasang dan bekerja sesuai rancangan.",
+      "contoh": "Memeriksa bahwa VSD pompa berjalan otomatis di 40 Hz, bukan dipaksa 50 Hz."
+    },
+    {
+      "t": "Uji fungsi",
+      "a": "Mengubah beban atau kondisi, lalu mengamati apakah EPIA merespons dengan benar.",
+      "contoh": "Ruang dikosongkan, lalu dicek apakah lampu padam setelah waktu tunda."
+    },
+    {
+      "t": "Bypass",
+      "a": "Jalur yang melewati EPIA sehingga EPIA tidak bekerja.",
+      "contoh": "Kontaktor yang menyambung motor langsung ke jaringan tanpa lewat VSD."
+    },
+    {
+      "t": "Hunting",
+      "a": "Kendali yang tidak stabil: frekuensi atau katup naik-turun terus walau kebutuhan stabil.",
+      "contoh": "Frekuensi VSD berganti 38–50 Hz tiap beberapa detik."
+    },
+    {
+      "t": "Baseline tersesuaikan",
+      "a": "Energi yang seharusnya terpakai pada kondisi periode pelaporan bila EPIA tidak ada.",
+      "contoh": "Model diisi produksi bulan ini dan memberi 302.000 kWh."
+    },
+    {
+      "t": "Model baseline",
+      "a": "Persamaan yang menghubungkan energi dengan variabel relevan pada periode baseline.",
+      "contoh": "E = 120.000 + 950·CDD, dengan 120.000 sebagai beban tetap."
+    },
+    {
+      "t": "Rentang model",
+      "a": "Batas nilai variabel yang ada di data baseline; di luar batas itu disebut ekstrapolasi.",
+      "contoh": "Model dibangun dari produksi 800–1.200 ton per bulan."
+    },
+    {
+      "t": "Penyesuaian rutin",
+      "a": "Koreksi baseline karena perubahan variabel yang sudah ada di model; terjadi otomatis saat model dihitung.",
+      "contoh": "Bulan lebih panas sehingga CDD naik dan baseline ikut naik."
+    },
+    {
+      "t": "Faktor statis",
+      "a": "Kondisi yang dianggap tetap selama periode baseline dan pelaporan.",
+      "contoh": "Luas gedung, jumlah lini, jadwal shift, dan jenis produk."
+    },
+    {
+      "t": "Penyesuaian non-rutin",
+      "a": "Koreksi baseline karena faktor statis berubah; dihitung terpisah dan perlu persetujuan para pihak.",
+      "contoh": "Lini baru di dalam batas pengukuran menambah 18.000 kWh per bulan."
+    },
+    {
+      "t": "Kondisi setara",
+      "a": "Prinsip bahwa baseline dan periode pelaporan dibandingkan pada lingkup dan kondisi yang sama.",
+      "contoh": "Beban baru ditambahkan ke baseline, beban yang hilang dikurangkan dari baseline."
+    },
+    {
+      "t": "Intersep",
+      "a": "Angka tetap pada model yang mewakili beban tetap sebulan penuh dalam operasi normal.",
+      "contoh": "Angka 150.000 pada E = 150.000 + 210·P."
+    },
+    {
+      "t": "Penghematan kumulatif",
+      "a": "Jumlah penghematan sejak awal periode pelaporan sampai bulan berjalan.",
+      "contoh": "127.800 kWh ditambah 44.600 kWh bulan ini menjadi 172.400 kWh."
+    },
+    {
+      "t": "Berita acara verifikasi",
+      "a": "Dokumen bertanda tangan para pihak berisi identitas EPIA, daftar periksa, uji fungsi, data ukur, temuan, dan tindak lanjut.",
+      "contoh": "Berita acara mencatat 1.880 lampu terverifikasi dan 120 titik belum diganti."
+    }
   ],
   "teori": [
     {
-      "nama": "Persamaan umum penghematan IPMVP",
+      "nama": "Persamaan Umum Penghematan menurut IPMVP",
       "inti": "Penghematan adalah baseline yang disesuaikan ke kondisi sekarang, dikurangi energi periode pelaporan.",
-      "jelas": "Energi tahun ini tidak bisa langsung dibandingkan dengan tahun lalu. Produksi, cuaca, atau luas gedung mungkin berubah. Karena itu baseline dibawa dulu ke kondisi periode pelaporan. Hasilnya disebut energi yang dihindari. Persentase penghematan selalu dihitung terhadap baseline tersesuaikan, bukan terhadap konsumsi aktual atau tagihan tahun lalu.",
       "analogi": "Untuk tahu kamu benar-benar hemat uang jajan, bandingkan dengan pengeluaran yang seharusnya terjadi minggu ini, termasuk tambahan karena ada ulang tahun teman.",
-      "rumus": "Penghematan = energi baseline ± penyesuaian − energi periode pelaporan. Bentuk ringkas: Penghematan = E_adj − E_aktual. E_adj adalah baseline tersesuaikan, E_aktual adalah konsumsi terukur. Persentase = penghematan ÷ E_adj × 100%. Contoh: 2.290.000 − 2.000.000 = 290.000 kWh."
+      "rumus": "Penghematan = energi baseline ± penyesuaian − energi periode pelaporan. Bentuk ringkas: Penghematan = E_adj − E_aktual. E_adj adalah baseline tersesuaikan, E_aktual adalah konsumsi terukur. Persentase = penghematan ÷ E_adj × 100%. Contoh: 2.290.000 − 2.000.000 = 290.000 kWh.",
+      "butir": [
+        {
+          "k": "Masalah",
+          "t": "Energi tahun ini tidak bisa langsung dibandingkan dengan tahun lalu, karena produksi, cuaca, atau luas gedung mungkin berubah."
+        },
+        {
+          "k": "Penyelesaian",
+          "t": "Baseline dibawa dulu ke kondisi periode pelaporan."
+        },
+        {
+          "k": "Energi yang dihindari",
+          "t": "Hasil perhitungan dengan cara ini disebut energi yang dihindari."
+        },
+        {
+          "k": "Dasar persentase",
+          "t": "Persentase penghematan selalu dihitung terhadap baseline tersesuaikan, bukan terhadap konsumsi aktual atau tagihan tahun lalu."
+        }
+      ]
     },
     {
-      "nama": "Verifikasi operasional dan hukum afinitas",
+      "nama": "Verifikasi Operasional dan Hukum Afinitas",
       "inti": "Sebelum menghitung, buktikan EPIA ada dan bekerja; untuk pompa dan fan, cocokkan dayanya dengan hukum afinitas.",
-      "jelas": "Verifikasi operasional punya tiga langkah: inspeksi pemasangan, uji fungsi, dan pengukuran singkat. Banyak EPIA terpasang tetapi di-bypass, sehingga penghematannya nol. Pada pompa atau fan di loop tertutup tanpa head statis, daya sebanding dengan pangkat tiga kecepatan. Jadi daya terukur bisa dibandingkan dengan daya yang diharapkan. Verifikasi operasional hanya membuktikan potensi penghematan ada; besarnya tetap harus dihitung.",
       "analogi": "Sebelum menghitung berapa air yang kamu hemat dengan keran baru, pastikan dulu kerannya benar-benar dipasang dan tidak ada yang memakai keran lama di sebelahnya.",
-      "rumus": "P2 = P1 × (n2 ÷ n1)³. P1 adalah daya pada kecepatan awal, P2 daya pada kecepatan baru, n adalah kecepatan atau frekuensi motor. Contoh: 55 kW pada 50 Hz, dijalankan 40 Hz, maka P2 = 55 × 0,8³ = 28,2 kW."
+      "rumus": "P2 = P1 × (n2 ÷ n1)³. P1 adalah daya pada kecepatan awal, P2 daya pada kecepatan baru, n adalah kecepatan atau frekuensi motor. Contoh: 55 kW pada 50 Hz, dijalankan 40 Hz, maka P2 = 55 × 0,8³ = 28,2 kW.",
+      "butir": [
+        {
+          "k": "Tiga langkah",
+          "t": "Verifikasi operasional terdiri atas inspeksi pemasangan, uji fungsi, dan pengukuran singkat."
+        },
+        {
+          "k": "Alasan",
+          "t": "Banyak EPIA terpasang tetapi di-bypass, sehingga penghematannya nol."
+        },
+        {
+          "k": "Hukum afinitas",
+          "t": "Pada pompa atau fan di loop tertutup tanpa head statis, daya sebanding dengan pangkat tiga kecepatan."
+        },
+        {
+          "k": "Pemakaian",
+          "t": "Daya terukur bisa dibandingkan dengan daya yang diharapkan menurut hukum afinitas."
+        },
+        {
+          "k": "Batas verifikasi",
+          "t": "Verifikasi operasional hanya membuktikan potensi penghematan ada; besarnya tetap harus dihitung."
+        }
+      ]
     },
     {
-      "nama": "Baseline tersesuaikan dari model dan rentangnya",
+      "nama": "Baseline Tersesuaikan dari Model dan Rentangnya",
       "inti": "Baseline tersesuaikan didapat dengan memasukkan variabel periode pelaporan ke model baseline.",
-      "jelas": "Model baseline menghubungkan energi dengan variabel relevan. Untuk menghitung baseline tersesuaikan, cukup masukkan nilai variabel bulan ini. Variabel harus memakai sumber, definisi, dan periode yang sama dengan baseline. Nilai variabel juga harus berada di dalam rentang data model. Bila di luar rentang, itu ekstrapolasi yang harus ditandai dan ditangani sesuai rencana.",
       "analogi": "Seperti resep kue untuk 10 sampai 20 orang. Kalau kamu memakainya untuk 100 orang, hasilnya belum teruji dan perlu catatan khusus.",
-      "rumus": "E_adj = a + b·X1 + c·X2. Huruf a adalah intersep (beban tetap), b dan c adalah koefisien, X1 dan X2 adalah variabel bulan ini seperti produksi atau CDD. Untuk setahun, jumlahkan hasil bulanan, sehingga a ikut dikali jumlah bulan."
+      "rumus": "E_adj = a + b·X1 + c·X2. Huruf a adalah intersep (beban tetap), b dan c adalah koefisien, X1 dan X2 adalah variabel bulan ini seperti produksi atau CDD. Untuk setahun, jumlahkan hasil bulanan, sehingga a ikut dikali jumlah bulan.",
+      "butir": [
+        {
+          "k": "Model baseline",
+          "t": "Model yang menghubungkan energi dengan variabel relevan."
+        },
+        {
+          "k": "Cara hitung",
+          "t": "Masukkan nilai variabel bulan ini ke model untuk mendapat baseline tersesuaikan."
+        },
+        {
+          "k": "Syarat konsistensi",
+          "t": "Variabel harus memakai sumber, definisi, dan periode yang sama dengan baseline."
+        },
+        {
+          "k": "Syarat rentang",
+          "t": "Nilai variabel harus berada di dalam rentang data model."
+        },
+        {
+          "k": "Ekstrapolasi",
+          "t": "Nilai di luar rentang adalah ekstrapolasi yang harus ditandai dan ditangani sesuai rencana."
+        }
+      ]
     },
     {
-      "nama": "Penyesuaian rutin dan non-rutin dengan kondisi setara",
+      "nama": "Penyesuaian Rutin dan Non-Rutin dengan Kondisi Setara",
       "inti": "Variabel di dalam model ditangani otomatis; faktor statis yang berubah ditangani terpisah dengan persetujuan.",
-      "jelas": "Penyesuaian rutin terjadi otomatis saat model dihitung, sebesar apa pun perubahan cuaca atau produksinya. Penyesuaian non-rutin dipakai bila faktor statis berubah, misalnya lini baru, lantai baru, atau shift permanen bertambah. Arah tandanya mengikuti kondisi setara: beban baru ditambahkan ke baseline, beban yang hilang dikurangkan. Penyesuaian non-rutin diterapkan sejak tanggal perubahan, hanya untuk bulan yang terdampak. Kegagalan EPIA, seperti VSD di-bypass, bukan penyesuaian.",
       "analogi": "Kalau keluargamu kedatangan sepupu yang tinggal permanen, wajar bila anggaran makan dinaikkan. Tetapi kalau kamu lupa mematikan kompor, itu bukan alasan menaikkan anggaran.",
-      "rumus": "Baseline akhir = E_adj model + penyesuaian non-rutin. Contoh lini baru lima bulan: 18.000 × 5 = 90.000 kWh, lalu 2.650.000 + 90.000 = 2.740.000 kWh."
+      "rumus": "Baseline akhir = E_adj model + penyesuaian non-rutin. Contoh lini baru lima bulan: 18.000 × 5 = 90.000 kWh, lalu 2.650.000 + 90.000 = 2.740.000 kWh.",
+      "butir": [
+        {
+          "k": "Penyesuaian rutin",
+          "t": "Terjadi otomatis saat model dihitung, sebesar apa pun perubahan cuaca atau produksinya."
+        },
+        {
+          "k": "Penyesuaian non-rutin",
+          "t": "Dipakai bila faktor statis berubah, misalnya lini baru, lantai baru, atau shift permanen bertambah."
+        },
+        {
+          "k": "Arah tanda",
+          "t": "Mengikuti kondisi setara: beban baru ditambahkan ke baseline, beban yang hilang dikurangkan."
+        },
+        {
+          "k": "Waktu berlaku",
+          "t": "Penyesuaian non-rutin diterapkan sejak tanggal perubahan, hanya untuk bulan yang terdampak."
+        },
+        {
+          "k": "Bukan penyesuaian",
+          "t": "Kegagalan EPIA, seperti VSD di-bypass, bukan penyesuaian."
+        }
+      ]
     },
     {
-      "nama": "Penghematan tingkat sistem pada Opsi A dan B",
+      "nama": "Penghematan Tingkat Sistem pada Opsi A dan B",
       "inti": "Untuk Opsi A dan B, baseline dihitung dari kinerja lama yang terukur dikali beban periode pelaporan.",
-      "jelas": "Pada chiller, kWh baseline adalah kW/TR lama dikali TRh periode pelaporan. Pada boiler, bahan bakar baseline adalah keluaran panas periode pelaporan dibagi efisiensi lama. Yang dipakai adalah nilai terukur, bukan nameplate atau janji pabrikan. Bila batas pengukuran memasukkan efek interaktif, penghematan lampu juga mengurangi beban pendinginan.",
       "analogi": "Untuk menilai sepeda baru, kamu membandingkan napasmu saat menempuh jalur yang sama, bukan membaca brosur sepedanya.",
-      "rumus": "Penghematan chiller = (kW/TR lama − kW/TR baru terukur) × TRh periode pelaporan. Penghematan pendinginan dari lampu = penghematan lampu ÷ COP. Contoh: (0,85 − 0,60) × 1.800.000 = 450.000 kWh."
+      "rumus": "Penghematan chiller = (kW/TR lama − kW/TR baru terukur) × TRh periode pelaporan. Penghematan pendinginan dari lampu = penghematan lampu ÷ COP. Contoh: (0,85 − 0,60) × 1.800.000 = 450.000 kWh.",
+      "butir": [
+        {
+          "k": "Chiller",
+          "t": "kWh baseline adalah kW/TR lama dikali TRh periode pelaporan."
+        },
+        {
+          "k": "Boiler",
+          "t": "Bahan bakar baseline adalah keluaran panas periode pelaporan dibagi efisiensi lama."
+        },
+        {
+          "k": "Sumber nilai",
+          "t": "Yang dipakai adalah nilai terukur, bukan nameplate atau janji pabrikan."
+        },
+        {
+          "k": "Efek interaktif",
+          "t": "Bila batas pengukuran memasukkan efek interaktif, penghematan lampu juga mengurangi beban pendinginan."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Posisi unit 006 dalam alur M&V",
+      "judul": "Kedudukan Unit 006 dalam Alur M&V",
       "poin": "Unit 006 membuktikan EPIA bekerja, lalu menghitung penghematan dengan penyesuaian yang benar.",
-      "jelas": "Unit 006 berada di antara pengumpulan data (unit 005) dan kaji ulang kinerja (unit 007). Elemennya ada tiga: verifikasi operasional, menghitung penghematan dengan baseline tersesuaikan, dan menerapkan penyesuaian rutin dan non-rutin. IPMVP merumuskan penghematan sebagai baseline ditambah atau dikurangi penyesuaian, lalu dikurangi energi periode pelaporan. ISO 50001 klausul 6.5 mengatur EnB dan EnPI, sedangkan ISO 50006 mendefinisikan variabel relevan dan faktor statis. Pilihan antara energi yang dihindari dan penghematan ternormalisasi harus tertulis di rencana M&V. Membandingkan tagihan mentah tahun lalu dan tahun ini bisa meremehkan atau membesar-besarkan hasil.",
-      "ingat": "Buktikan EPIA bekerja dulu, baru hitung penghematannya."
+      "ingat": "Buktikan EPIA bekerja dulu, baru hitung penghematannya.",
+      "butir": [
+        {
+          "k": "Kedudukan",
+          "t": "Unit 006 berada di antara pengumpulan data (unit 005) dan kaji ulang kinerja (unit 007)."
+        },
+        {
+          "k": "Tiga elemen",
+          "t": "Verifikasi operasional, menghitung penghematan dengan baseline tersesuaikan, dan menerapkan penyesuaian rutin dan non-rutin."
+        },
+        {
+          "k": "Rumus IPMVP",
+          "t": "Penghematan adalah baseline ditambah atau dikurangi penyesuaian, lalu dikurangi energi periode pelaporan."
+        },
+        {
+          "k": "ISO 50001",
+          "t": "Klausul 6.5 mengatur EnB dan EnPI."
+        },
+        {
+          "k": "ISO 50006",
+          "t": "Mendefinisikan variabel relevan dan faktor statis."
+        },
+        {
+          "k": "Pilihan metode",
+          "t": "Pilihan antara energi yang dihindari dan penghematan ternormalisasi harus tertulis di rencana M&V."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Membandingkan tagihan mentah tahun lalu dan tahun ini bisa meremehkan atau membesar-besarkan hasil."
+        }
+      ]
     },
     {
-      "judul": "Verifikasi operasional: inspeksi, uji fungsi, pengukuran singkat",
+      "judul": "Verifikasi Operasional: Inspeksi, Uji Fungsi, dan Pengukuran Singkat",
       "poin": "EPIA harus terbukti ada dan bekerja seperti dirancang sebelum penghematan diklaim.",
-      "jelas": "Siapkan dokumen pembanding: kontrak, gambar terpasang, lembar data, dan rencana M&V. Pertama, inspeksi: cocokkan jumlah, tipe, lokasi, dan nameplate dengan kontrak. Kedua, uji fungsi: ubah beban lalu amati respons, mode otomatis, posisi bypass, dan kestabilan kendali. Ketiga, ukur singkat dengan alat terkalibrasi dan bandingkan dengan perilaku fisis, misalnya hukum afinitas. Keempat, nilai terhadap spesifikasi dan tulis berita acara. Verifikasi diulang berkala sesuai risiko; EPIA kendali lebih berisiko daripada insulasi.",
-      "ingat": "Terpasang belum tentu bekerja; buktikan dengan data."
+      "ingat": "Terpasang belum tentu bekerja; buktikan dengan data.",
+      "butir": [
+        {
+          "k": "Persiapan",
+          "t": "Siapkan dokumen pembanding: kontrak, gambar terpasang, lembar data, dan rencana M&V."
+        },
+        {
+          "k": "Langkah 1 · Inspeksi",
+          "t": "Cocokkan jumlah, tipe, lokasi, dan nameplate dengan kontrak."
+        },
+        {
+          "k": "Langkah 2 · Uji fungsi",
+          "t": "Ubah beban lalu amati respons, mode otomatis, posisi bypass, dan kestabilan kendali."
+        },
+        {
+          "k": "Langkah 3 · Pengukuran",
+          "t": "Ukur singkat dengan alat terkalibrasi dan bandingkan dengan perilaku fisis, misalnya hukum afinitas."
+        },
+        {
+          "k": "Langkah 4 · Penilaian",
+          "t": "Nilai hasilnya terhadap spesifikasi dan tulis berita acara."
+        },
+        {
+          "k": "Frekuensi",
+          "t": "Verifikasi diulang berkala sesuai risiko; EPIA kendali lebih berisiko daripada insulasi."
+        }
+      ]
     },
     {
-      "judul": "Menghitung baseline tersesuaikan dan penghematan",
+      "judul": "Perhitungan Baseline Tersesuaikan dan Penghematan",
       "poin": "Masukkan variabel bulan ini ke model, lalu kurangi dengan konsumsi aktual.",
-      "jelas": "Pertama, pastikan variabel memakai sumber dan definisi yang sama dengan baseline, misalnya suhu dasar CDD yang sama. Kedua, pastikan periodenya selaras dengan tanggal baca meter. Ketiga, cek bahwa nilainya ada di dalam rentang model. Lalu hitung baseline tersesuaikan dan kurangi dengan konsumsi aktual. Persentase dihitung terhadap baseline tersesuaikan. Setelah kWh didapat, baru hitung rupiah dengan harga rencana dan emisi dengan faktor emisi yang disepakati.",
-      "ingat": "Persen penghematan dibagi baseline tersesuaikan, bukan aktual."
+      "ingat": "Persen penghematan dibagi baseline tersesuaikan, bukan aktual.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Pastikan variabel memakai sumber dan definisi yang sama dengan baseline, misalnya suhu dasar CDD yang sama."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Pastikan periodenya selaras dengan tanggal baca meter."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Cek bahwa nilainya ada di dalam rentang model."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Hitung baseline tersesuaikan dan kurangi dengan konsumsi aktual."
+        },
+        {
+          "k": "Dasar persentase",
+          "t": "Persentase dihitung terhadap baseline tersesuaikan."
+        },
+        {
+          "k": "Rupiah dan emisi",
+          "t": "Setelah kWh didapat, baru hitung rupiah dengan harga rencana dan emisi dengan faktor emisi yang disepakati."
+        }
+      ]
     },
     {
-      "judul": "Penyesuaian rutin versus non-rutin",
+      "judul": "Perbedaan Penyesuaian Rutin dan Non-Rutin",
       "poin": "Perubahan variabel model ditangani otomatis, perubahan faktor statis ditangani terpisah dan disetujui.",
-      "jelas": "Bulan terpanas dalam sepuluh tahun tetap ditangani lewat CDD di model; menambah penyesuaian non-rutin berarti menghitungnya dua kali. Penyesuaian non-rutin dipakai untuk lini baru, lini dibongkar, lantai baru, shift permanen, atau PV di belakang meter. Prosedurnya: identifikasi dari log kejadian, kuantifikasi dengan metode yang disepakati, dokumentasikan, minta persetujuan tertulis, lalu terapkan hanya pada bulan terdampak. Untuk PV di belakang meter, konsumsi aktual gedung adalah energi dari jaringan ditambah produksi PV yang dipakai sendiri. Kegagalan EPIA bukan penyesuaian dan harus tampak di laporan.",
-      "ingat": "Beban baru ditambah ke baseline, beban hilang dikurangi dari baseline."
+      "ingat": "Beban baru ditambah ke baseline, beban hilang dikurangi dari baseline.",
+      "butir": [
+        {
+          "k": "Penyesuaian rutin",
+          "t": "Bulan terpanas dalam sepuluh tahun tetap ditangani lewat CDD di model."
+        },
+        {
+          "k": "Penyesuaian non-rutin",
+          "t": "Dipakai untuk lini baru, lini dibongkar, lantai baru, shift permanen, atau PV di belakang meter."
+        },
+        {
+          "k": "Kesalahan hitung ganda",
+          "t": "Menambah penyesuaian non-rutin untuk cuaca berarti menghitungnya dua kali."
+        },
+        {
+          "k": "Prosedur",
+          "t": "Identifikasi dari log kejadian, kuantifikasi dengan metode yang disepakati, dokumentasikan, minta persetujuan tertulis, lalu terapkan hanya pada bulan terdampak."
+        },
+        {
+          "k": "PV di belakang meter",
+          "t": "Konsumsi aktual gedung adalah energi dari jaringan ditambah produksi PV yang dipakai sendiri."
+        },
+        {
+          "k": "Kegagalan EPIA",
+          "t": "Kegagalan EPIA bukan penyesuaian dan harus tampak di laporan."
+        }
+      ]
     },
     {
-      "judul": "Jebakan umum dan cara menghindarinya",
+      "judul": "Kesalahan Umum dan Cara Menghindarinya",
       "poin": "Waspadai klaim sebelum verifikasi, angka nameplate, salah tanda, intersep penuh saat berhenti, dan hasil yang terlalu bagus.",
-      "jelas": "Klaim hanya berlaku untuk EPIA terverifikasi sejak tanggal verifikasinya. Nameplate tidak boleh menggantikan pengukuran, bahkan pada Opsi A. Kejadian beberapa bulan tidak boleh dianualisasi menjadi dua belas bulan. Intersep mewakili beban tetap sebulan penuh, jadi bila pabrik berhenti, perlakuannya mengikuti rencana, misalnya diprorata menurut hari operasi. Hasil jauh di atas estimasi rekayasa wajib diselidiki. Opsi C hanya memberi total semua EPIA, jadi pemisahan per EPIA butuh pengukuran tambahan atau diberi label estimasi.",
-      "ingat": "Hasil yang terlalu bagus sama mencurigakannya dengan hasil yang buruk."
+      "ingat": "Hasil yang terlalu bagus sama mencurigakannya dengan hasil yang buruk.",
+      "butir": [
+        {
+          "k": "Batas klaim",
+          "t": "Klaim hanya berlaku untuk EPIA terverifikasi sejak tanggal verifikasinya."
+        },
+        {
+          "k": "Nameplate",
+          "t": "Nameplate tidak boleh menggantikan pengukuran, bahkan pada Opsi A."
+        },
+        {
+          "k": "Anualisasi",
+          "t": "Kejadian beberapa bulan tidak boleh dianualisasi menjadi dua belas bulan."
+        },
+        {
+          "k": "Intersep",
+          "t": "Intersep mewakili beban tetap sebulan penuh; bila pabrik berhenti, perlakuannya mengikuti rencana, misalnya diprorata menurut hari operasi."
+        },
+        {
+          "k": "Hasil menyimpang",
+          "t": "Hasil jauh di atas estimasi rekayasa wajib diselidiki."
+        },
+        {
+          "k": "Batas Opsi C",
+          "t": "Opsi C hanya memberi total semua EPIA, jadi pemisahan per EPIA butuh pengukuran tambahan atau diberi label estimasi."
+        }
+      ]
     },
     {
-      "judul": "Apa yang ditanya asesor",
+      "judul": "Pertanyaan Asesor dan Bukti yang Diminta",
       "poin": "Asesor menguji berita acara, hitung ulang satu bulan, dan klasifikasi penyesuaian.",
-      "jelas": "Berita acara harus memuat identitas EPIA, daftar periksa, uji fungsi dan kriterianya, data pengukuran, alat ukur dan status kalibrasinya, temuan, serta tanda tangan. Tulisan 'terpasang dan berfungsi baik' tanpa data tidak cukup. Untuk membuktikan VSD tidak di-bypass, tunjukkan posisi kontaktor, mode otomatis, dan data frekuensi yang berubah mengikuti beban. Saat hitung ulang, urutannya: validasi data, cek rentang, hitung baseline tersesuaikan, tambah penyesuaian non-rutin, kurangi aktual, perbarui kumulatif. Untuk tiap skenario, sebutkan jenis penyesuaian, arah tanda, dan siapa yang menyetujui.",
-      "ingat": "Jawab dengan rumus, angka, dan rujukan ke rencana M&V."
+      "ingat": "Jawab dengan rumus, angka, dan rujukan ke rencana M&V.",
+      "butir": [
+        {
+          "k": "Isi berita acara",
+          "t": "Identitas EPIA, daftar periksa, uji fungsi dan kriterianya, data pengukuran, alat ukur dan status kalibrasinya, temuan, serta tanda tangan."
+        },
+        {
+          "k": "Bukti tidak cukup",
+          "t": "Tulisan 'terpasang dan berfungsi baik' tanpa data tidak cukup."
+        },
+        {
+          "k": "Bukti VSD aktif",
+          "t": "Untuk membuktikan VSD tidak di-bypass, tunjukkan posisi kontaktor, mode otomatis, dan data frekuensi yang berubah mengikuti beban."
+        },
+        {
+          "k": "Urutan hitung ulang",
+          "t": "Validasi data, cek rentang, hitung baseline tersesuaikan, tambah penyesuaian non-rutin, kurangi aktual, perbarui kumulatif."
+        },
+        {
+          "k": "Skenario penyesuaian",
+          "t": "Untuk tiap skenario, sebutkan jenis penyesuaian, arah tanda, dan siapa yang menyetujui."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu verifikasi EPIA dan penghematan. Lima cabangnya adalah urutan kerja. Kamu membuktikan EPIA bekerja, menghitung baseline tersesuaikan, menghitung penghematan, menambahkan penyesuaian non-rutin bila perlu, lalu melaporkan hasilnya.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu verifikasi EPIA dan penghematan."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabangnya adalah urutan kerja."
+      },
+      {
+        "k": "Urutan kerja",
+        "t": "Buktikan EPIA bekerja, hitung baseline tersesuaikan, hitung penghematan, tambahkan penyesuaian non-rutin bila perlu, lalu laporkan hasilnya."
+      }
+    ],
     "cabang": [
       "Verifikasi operasional: inspeksi pemasangan, uji fungsi, dan pengukuran singkat untuk membuktikan EPIA bekerja.",
       "Baseline tersesuaikan: model diisi variabel periode pelaporan, dihitung per periode, dan dicek apakah masih dalam rentang model.",
@@ -133,40 +530,167 @@
     ]
   },
   "kasus": {
-    "judul": "Penghematan bulan Agustus di PT Segar Abadi",
-    "cerita": "Rara adalah praktisi M&V di PT Segar Abadi, pabrik minuman kemasan (perusahaan fiktif). ESCO memasang VSD pada pompa air pendingin proses, dan model baseline pabrik memakai produksi sebagai variabel. Pada bulan Agustus, pabrik juga mulai memakai ruang pendingin gudang baru di dalam batas pengukuran. Para pihak sudah menyetujui penyesuaian non-rutin berdasarkan sub-meter ruang itu. Rara harus memastikan VSD bekerja, lalu menghitung penghematan bulan itu.",
+    "judul": "Perhitungan Penghematan Bulan Agustus di PT Segar Abadi",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Rara, praktisi M&V di PT Segar Abadi, pabrik minuman kemasan (perusahaan fiktif)."
+      },
+      {
+        "k": "Proyek",
+        "t": "ESCO memasang VSD pada pompa air pendingin proses."
+      },
+      {
+        "k": "Model baseline",
+        "t": "Model baseline pabrik memakai produksi sebagai variabel."
+      },
+      {
+        "k": "Perubahan",
+        "t": "Pada bulan Agustus, pabrik mulai memakai ruang pendingin gudang baru di dalam batas pengukuran."
+      },
+      {
+        "k": "Kesepakatan",
+        "t": "Para pihak sudah menyetujui penyesuaian non-rutin berdasarkan sub-meter ruang itu."
+      },
+      {
+        "k": "Tugas",
+        "t": "Rara harus memastikan VSD bekerja, lalu menghitung penghematan bulan itu."
+      }
+    ],
     "data": [
-      ["Pompa sebelum VSD", "75 kW pada 50 Hz"],
-      ["Hasil uji VSD", "berjalan otomatis di 42 Hz, terukur 44,1 kW"],
-      ["Model baseline", "E = 95.000 + 180·P kWh per bulan, P = ton produksi, rentang 900–1.300 ton"],
-      ["Produksi Agustus", "1.150 ton"],
-      ["Sub-meter ruang pendingin baru", "12.500 kWh (penyesuaian non-rutin disetujui)"],
-      ["Konsumsi aktual Agustus", "271.300 kWh"],
-      ["Harga valuasi dan faktor emisi", "Rp 1.450 per kWh (ilustrasi) dan 0,87 tCO2 per MWh (angka contoh)"],
-      ["Kumulatif sampai Juli", "96.400 kWh"]
+      [
+        "Pompa sebelum VSD",
+        "75 kW pada 50 Hz"
+      ],
+      [
+        "Hasil uji VSD",
+        "berjalan otomatis di 42 Hz, terukur 44,1 kW"
+      ],
+      [
+        "Model baseline",
+        "E = 95.000 + 180·P kWh per bulan, P = ton produksi, rentang 900–1.300 ton"
+      ],
+      [
+        "Produksi Agustus",
+        "1.150 ton"
+      ],
+      [
+        "Sub-meter ruang pendingin baru",
+        "12.500 kWh (penyesuaian non-rutin disetujui)"
+      ],
+      [
+        "Konsumsi aktual Agustus",
+        "271.300 kWh"
+      ],
+      [
+        "Harga valuasi dan faktor emisi",
+        "Rp 1.450 per kWh (ilustrasi) dan 0,87 tCO2 per MWh (angka contoh)"
+      ],
+      [
+        "Kumulatif sampai Juli",
+        "96.400 kWh"
+      ]
     ],
     "tanya": "Apakah VSD lulus verifikasi operasional, dan berapa penghematan Agustus dalam kWh, persen, rupiah, emisi, serta kumulatifnya?",
     "langkah": [
-      { "t": "Verifikasi VSD dengan hukum afinitas", "isi": "Rasio kecepatan = 42 ÷ 50 = 0,84. Daya diharapkan = 75 × 0,84³ = 75 × 0,5927 = 44,5 kW. Terukur 44,1 kW, sangat dekat dengan perkiraan. Panel menunjukkan mode otomatis dan kontaktor bypass terbuka.", "kenapa": "Penghematan baru boleh diklaim setelah EPIA terbukti bekerja sesuai rancangan." },
-      { "t": "Cek rentang dan hitung baseline tersesuaikan", "isi": "Produksi 1.150 ton ada di dalam rentang 900–1.300 ton. E_adj = 95.000 + 180 × 1.150 = 95.000 + 207.000 = 302.000 kWh.", "kenapa": "Ini penyesuaian rutin: model menghitung energi yang seharusnya terpakai pada produksi bulan ini." },
-      { "t": "Tambahkan penyesuaian non-rutin", "isi": "Baseline akhir = 302.000 + 12.500 = 314.500 kWh.", "kenapa": "Ruang pendingin baru adalah beban baru di luar model, jadi ditambahkan ke baseline sesuai prinsip kondisi setara." },
-      { "t": "Hitung penghematan dan persentasenya", "isi": "Penghematan = 314.500 − 271.300 = 43.200 kWh. Persentase = 43.200 ÷ 314.500 = 13,7%.", "kenapa": "Persentase selalu dihitung terhadap baseline tersesuaikan." },
-      { "t": "Ubah ke rupiah dan emisi", "isi": "Rupiah = 43.200 × Rp 1.450 = Rp 62,64 juta. Emisi = 43,2 MWh × 0,87 = 37,6 tCO2.", "kenapa": "Laporan dinyatakan dalam energi, rupiah dengan harga yang disepakati, dan emisi dengan faktor emisi yang disepakati." },
-      { "t": "Perbarui kumulatif dan bandingkan dengan cara salah", "isi": "Kumulatif = 96.400 + 43.200 = 139.600 kWh. Tanpa penyesuaian non-rutin, penghematan hanya 302.000 − 271.300 = 30.700 kWh. Dengan tanda terbalik, hasilnya (302.000 − 12.500) − 271.300 = 18.200 kWh.", "kenapa": "Perbandingan ini menunjukkan betapa besar pengaruh penyesuaian non-rutin dan arah tandanya." }
+      {
+        "t": "Verifikasi VSD dengan hukum afinitas",
+        "isi": "Rasio kecepatan = 42 ÷ 50 = 0,84. Daya diharapkan = 75 × 0,84³ = 75 × 0,5927 = 44,5 kW. Terukur 44,1 kW, sangat dekat dengan perkiraan. Panel menunjukkan mode otomatis dan kontaktor bypass terbuka.",
+        "kenapa": "Penghematan baru boleh diklaim setelah EPIA terbukti bekerja sesuai rancangan."
+      },
+      {
+        "t": "Cek rentang dan hitung baseline tersesuaikan",
+        "isi": "Produksi 1.150 ton ada di dalam rentang 900–1.300 ton. E_adj = 95.000 + 180 × 1.150 = 95.000 + 207.000 = 302.000 kWh.",
+        "kenapa": "Ini penyesuaian rutin: model menghitung energi yang seharusnya terpakai pada produksi bulan ini."
+      },
+      {
+        "t": "Tambahkan penyesuaian non-rutin",
+        "isi": "Baseline akhir = 302.000 + 12.500 = 314.500 kWh.",
+        "kenapa": "Ruang pendingin baru adalah beban baru di luar model, jadi ditambahkan ke baseline sesuai prinsip kondisi setara."
+      },
+      {
+        "t": "Hitung penghematan dan persentasenya",
+        "isi": "Penghematan = 314.500 − 271.300 = 43.200 kWh. Persentase = 43.200 ÷ 314.500 = 13,7%.",
+        "kenapa": "Persentase selalu dihitung terhadap baseline tersesuaikan."
+      },
+      {
+        "t": "Ubah ke rupiah dan emisi",
+        "isi": "Rupiah = 43.200 × Rp 1.450 = Rp 62,64 juta. Emisi = 43,2 MWh × 0,87 = 37,6 tCO2.",
+        "kenapa": "Laporan dinyatakan dalam energi, rupiah dengan harga yang disepakati, dan emisi dengan faktor emisi yang disepakati."
+      },
+      {
+        "t": "Perbarui kumulatif dan bandingkan dengan cara salah",
+        "isi": "Kumulatif = 96.400 + 43.200 = 139.600 kWh. Tanpa penyesuaian non-rutin, penghematan hanya 302.000 − 271.300 = 30.700 kWh. Dengan tanda terbalik, hasilnya (302.000 − 12.500) − 271.300 = 18.200 kWh.",
+        "kenapa": "Perbandingan ini menunjukkan betapa besar pengaruh penyesuaian non-rutin dan arah tandanya."
+      }
     ],
     "jawaban": "VSD lulus verifikasi operasional karena daya terukur 44,1 kW sesuai perkiraan hukum afinitas 44,5 kW dan berjalan otomatis. Penghematan Agustus 43.200 kWh atau 13,7% dari baseline akhir 314.500 kWh, senilai Rp 62,64 juta dan setara 37,6 tCO2. Kumulatif menjadi 139.600 kWh, dan penyesuaian 12.500 kWh disajikan terpisah dengan bukti persetujuan.",
-    "pelajaran": "Verifikasi operasional dulu, lalu hitung dengan baseline tersesuaikan. Penyesuaian non-rutin yang terlupa atau salah tanda bisa memotong penghematan lebih dari separuhnya."
+    "pelajaran": [
+      {
+        "k": "Urutan kerja",
+        "t": "Verifikasi operasional dulu, lalu hitung dengan baseline tersesuaikan."
+      },
+      {
+        "k": "Perhatian",
+        "t": "Penyesuaian non-rutin yang terlupa atau salah tanda bisa memotong penghematan lebih dari separuhnya."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Siapkan dokumen pembanding", "cara": "Kumpulkan kontrak, gambar terpasang, lembar data, laporan komisioning, model baseline, dan rencana M&V. Buat ceklis verifikasi khusus untuk tiap jenis EPIA.", "kenapa": "Tanpa pembanding, kamu tidak tahu apa yang seharusnya terpasang.", "hasil": "Ceklis verifikasi per jenis EPIA." },
-    { "t": "Inspeksi pemasangan", "cara": "Cocokkan jumlah, tipe, lokasi, dan nameplate EPIA dengan kontrak. Foto sampel dan catat selisih jumlah unit.", "kenapa": "Penghematan hanya dihitung untuk unit yang benar-benar terpasang.", "hasil": "Daftar unit terverifikasi dan selisihnya." },
-    { "t": "Lakukan uji fungsi dan pengukuran singkat", "cara": "Ubah beban atau kondisi, lalu amati respons, mode otomatis, posisi bypass, dan kestabilan kendali. Ukur daya dengan alat terkalibrasi dan bandingkan dengan perilaku fisis yang diharapkan.", "kenapa": "Banyak EPIA terpasang tetapi tidak bekerja seperti dirancang.", "hasil": "Data uji fungsi dan pengukuran singkat." },
-    { "t": "Tulis berita acara verifikasi", "cara": "Tuangkan identitas EPIA, daftar periksa, hasil uji, data ukur, alat dan status kalibrasinya, temuan, serta tindak lanjut. Minta tanda tangan para pihak.", "kenapa": "Berita acara adalah bukti SKKNI yang diminta asesor.", "hasil": "Berita acara verifikasi operasional." },
-    { "t": "Hitung baseline tersesuaikan tiap bulan", "cara": "Validasi data variabel, cek bahwa nilainya ada di dalam rentang model, lalu masukkan ke model baseline di lembar kerja.", "kenapa": "Baseline harus dibawa ke kondisi periode pelaporan sebelum dibandingkan.", "hasil": "Nilai E_adj per bulan." },
-    { "t": "Tinjau log kejadian untuk penyesuaian non-rutin", "cara": "Cari perubahan faktor statis seperti lini baru atau shift tambahan. Kuantifikasi dengan metode yang disepakati, dokumentasikan, dan minta persetujuan tertulis sebelum dimasukkan.", "kenapa": "Penyesuaian sepihak tidak sah dan bisa menjadi sengketa.", "hasil": "Catatan penyesuaian non-rutin yang disetujui." },
-    { "t": "Hitung penghematan dan kumulatif", "cara": "Kurangi baseline akhir dengan konsumsi aktual. Hitung persentase terhadap baseline akhir, lalu ubah ke rupiah dan emisi. Tambahkan ke kumulatif.", "kenapa": "Hasil per bulan dan kumulatif dibandingkan dengan target dan jaminan kontrak.", "hasil": "Tabel penghematan bulanan dan kumulatif." },
-    { "t": "Selidiki hasil yang menyimpang", "cara": "Bandingkan hasil dengan estimasi rekayasa dan pola bulan lain. Bulan yang terlalu kecil atau terlalu besar diperiksa ulang lewat verifikasi operasional dan log kejadian.", "kenapa": "Penyimpangan sering menandai EPIA rusak atau faktor statis yang belum disesuaikan.", "hasil": "Catatan penyelidikan dan verifikasi ulang bila perlu." },
-    { "t": "Simpan perhitungan dengan versi", "cara": "Pisahkan sel data masukan dari sel rumus, simpan koefisien tanpa pembulatan, dan beri nomor versi pada lembar kerja.", "kenapa": "Asesor dan verifikator harus bisa menghitung ulang satu bulan langsung dari lembar kerja.", "hasil": "Lembar kerja penghematan berversi." }
+    {
+      "t": "Siapkan dokumen pembanding",
+      "cara": "Kumpulkan kontrak, gambar terpasang, lembar data, laporan komisioning, model baseline, dan rencana M&V. Buat ceklis verifikasi khusus untuk tiap jenis EPIA.",
+      "kenapa": "Tanpa pembanding, kamu tidak tahu apa yang seharusnya terpasang.",
+      "hasil": "Ceklis verifikasi per jenis EPIA."
+    },
+    {
+      "t": "Inspeksi pemasangan",
+      "cara": "Cocokkan jumlah, tipe, lokasi, dan nameplate EPIA dengan kontrak. Foto sampel dan catat selisih jumlah unit.",
+      "kenapa": "Penghematan hanya dihitung untuk unit yang benar-benar terpasang.",
+      "hasil": "Daftar unit terverifikasi dan selisihnya."
+    },
+    {
+      "t": "Lakukan uji fungsi dan pengukuran singkat",
+      "cara": "Ubah beban atau kondisi, lalu amati respons, mode otomatis, posisi bypass, dan kestabilan kendali. Ukur daya dengan alat terkalibrasi dan bandingkan dengan perilaku fisis yang diharapkan.",
+      "kenapa": "Banyak EPIA terpasang tetapi tidak bekerja seperti dirancang.",
+      "hasil": "Data uji fungsi dan pengukuran singkat."
+    },
+    {
+      "t": "Tulis berita acara verifikasi",
+      "cara": "Tuangkan identitas EPIA, daftar periksa, hasil uji, data ukur, alat dan status kalibrasinya, temuan, serta tindak lanjut. Minta tanda tangan para pihak.",
+      "kenapa": "Berita acara adalah bukti SKKNI yang diminta asesor.",
+      "hasil": "Berita acara verifikasi operasional."
+    },
+    {
+      "t": "Hitung baseline tersesuaikan tiap bulan",
+      "cara": "Validasi data variabel, cek bahwa nilainya ada di dalam rentang model, lalu masukkan ke model baseline di lembar kerja.",
+      "kenapa": "Baseline harus dibawa ke kondisi periode pelaporan sebelum dibandingkan.",
+      "hasil": "Nilai E_adj per bulan."
+    },
+    {
+      "t": "Tinjau log kejadian untuk penyesuaian non-rutin",
+      "cara": "Cari perubahan faktor statis seperti lini baru atau shift tambahan. Kuantifikasi dengan metode yang disepakati, dokumentasikan, dan minta persetujuan tertulis sebelum dimasukkan.",
+      "kenapa": "Penyesuaian sepihak tidak sah dan bisa menjadi sengketa.",
+      "hasil": "Catatan penyesuaian non-rutin yang disetujui."
+    },
+    {
+      "t": "Hitung penghematan dan kumulatif",
+      "cara": "Kurangi baseline akhir dengan konsumsi aktual. Hitung persentase terhadap baseline akhir, lalu ubah ke rupiah dan emisi. Tambahkan ke kumulatif.",
+      "kenapa": "Hasil per bulan dan kumulatif dibandingkan dengan target dan jaminan kontrak.",
+      "hasil": "Tabel penghematan bulanan dan kumulatif."
+    },
+    {
+      "t": "Selidiki hasil yang menyimpang",
+      "cara": "Bandingkan hasil dengan estimasi rekayasa dan pola bulan lain. Bulan yang terlalu kecil atau terlalu besar diperiksa ulang lewat verifikasi operasional dan log kejadian.",
+      "kenapa": "Penyimpangan sering menandai EPIA rusak atau faktor statis yang belum disesuaikan.",
+      "hasil": "Catatan penyelidikan dan verifikasi ulang bila perlu."
+    },
+    {
+      "t": "Simpan perhitungan dengan versi",
+      "cara": "Pisahkan sel data masukan dari sel rumus, simpan koefisien tanpa pembulatan, dan beri nomor versi pada lembar kerja.",
+      "kenapa": "Asesor dan verifikator harus bisa menghitung ulang satu bulan langsung dari lembar kerja.",
+      "hasil": "Lembar kerja penghematan berversi."
+    }
   ],
   "rangkuman": [
     "Verifikasi operasional (inspeksi, uji fungsi, pengukuran singkat) wajib dilakukan sebelum penghematan diklaim.",
@@ -178,13 +702,37 @@
     "Hasil dilaporkan per bulan dan kumulatif, dalam kWh, rupiah, dan emisi, lengkap dengan audit trail."
   ],
   "cek": [
-    { "q": "Apa perbedaan penyesuaian rutin dan non-rutin?", "a": "Penyesuaian rutin menangani variabel yang ada di model, seperti produksi atau CDD, dan terjadi otomatis. Penyesuaian non-rutin menangani perubahan faktor statis di luar model, seperti lini baru, dan dihitung terpisah dengan persetujuan para pihak." },
-    { "q": "Apakah berita acara verifikasi operasional cukup untuk menyatakan besarnya penghematan?", "a": "Tidak. Verifikasi operasional hanya membuktikan EPIA bekerja dan berpotensi menghemat. Besarnya tetap dihitung dari baseline tersesuaikan dan konsumsi terukur." },
-    { "q": "Baseline tersesuaikan 880.000 kWh dan konsumsi aktual 774.400 kWh. Berapa penghematan dan persentasenya?", "a": "Penghematan = 880.000 − 774.400 = 105.600 kWh. Persentase = 105.600 ÷ 880.000 = 12,0%." },
-    { "q": "Fan loop tertutup berdaya 30 kW pada 50 Hz dijalankan VSD pada 35 Hz. Berapa daya yang diharapkan?", "a": "Rasio kecepatan 35 ÷ 50 = 0,7. Daya = 30 × 0,7³ = 30 × 0,343 = 10,3 kW." },
-    { "q": "Bulan ini adalah bulan terpanas dalam sepuluh tahun, dan pemilik meminta penyesuaian non-rutin untuk cuaca. Bagaimana tanggapanmu?", "a": "Tolak. Cuaca sudah ditangani penyesuaian rutin lewat CDD di model. Penyesuaian non-rutin akan menghitungnya dua kali. Yang perlu dicek adalah apakah CDD bulan itu di luar rentang model." },
-    { "q": "Model memberi 510.000 kWh, meter PLN mencatat 402.000 kWh, dan PV di belakang meter memproduksi 51.000 kWh yang dipakai sendiri. Berapa penghematan EPIA?", "a": "Konsumsi aktual gedung = 402.000 + 51.000 = 453.000 kWh. Penghematan = 510.000 − 453.000 = 57.000 kWh." },
-    { "q": "Lini lama yang berkonsumsi rata-rata 30.000 kWh per bulan pada baseline dibongkar permanen. Model memberi 610.000 kWh dan aktual 541.000 kWh. Berapa penghematannya?", "a": "Beban yang hilang dikurangkan dari baseline: 610.000 − 30.000 = 580.000 kWh. Penghematan = 580.000 − 541.000 = 39.000 kWh." },
-    { "q": "Model E = 120.000 + 200·P. Bulan 30 hari, pabrik berhenti 10 hari, produksi 700 ton. Konsumsi sebulan 214.000 kWh, 9.000 kWh di antaranya saat berhenti. Rencana menetapkan intersep diprorata hari operasi. Berapa penghematan yang benar?", "a": "Intersep prorata = 120.000 × 20 ÷ 30 = 80.000 kWh. E_adj = 80.000 + 200 × 700 = 220.000 kWh. Aktual hari operasi = 214.000 − 9.000 = 205.000 kWh. Penghematan = 15.000 kWh. Cara salah dengan intersep penuh memberi 260.000 − 214.000 = 46.000 kWh, terlalu tinggi." }
+    {
+      "q": "Apa perbedaan penyesuaian rutin dan non-rutin?",
+      "a": "Penyesuaian rutin menangani variabel yang ada di model, seperti produksi atau CDD, dan terjadi otomatis. Penyesuaian non-rutin menangani perubahan faktor statis di luar model, seperti lini baru, dan dihitung terpisah dengan persetujuan para pihak."
+    },
+    {
+      "q": "Apakah berita acara verifikasi operasional cukup untuk menyatakan besarnya penghematan?",
+      "a": "Tidak. Verifikasi operasional hanya membuktikan EPIA bekerja dan berpotensi menghemat. Besarnya tetap dihitung dari baseline tersesuaikan dan konsumsi terukur."
+    },
+    {
+      "q": "Baseline tersesuaikan 880.000 kWh dan konsumsi aktual 774.400 kWh. Berapa penghematan dan persentasenya?",
+      "a": "Penghematan = 880.000 − 774.400 = 105.600 kWh. Persentase = 105.600 ÷ 880.000 = 12,0%."
+    },
+    {
+      "q": "Fan loop tertutup berdaya 30 kW pada 50 Hz dijalankan VSD pada 35 Hz. Berapa daya yang diharapkan?",
+      "a": "Rasio kecepatan 35 ÷ 50 = 0,7. Daya = 30 × 0,7³ = 30 × 0,343 = 10,3 kW."
+    },
+    {
+      "q": "Bulan ini adalah bulan terpanas dalam sepuluh tahun, dan pemilik meminta penyesuaian non-rutin untuk cuaca. Bagaimana tanggapanmu?",
+      "a": "Tolak. Cuaca sudah ditangani penyesuaian rutin lewat CDD di model. Penyesuaian non-rutin akan menghitungnya dua kali. Yang perlu dicek adalah apakah CDD bulan itu di luar rentang model."
+    },
+    {
+      "q": "Model memberi 510.000 kWh, meter PLN mencatat 402.000 kWh, dan PV di belakang meter memproduksi 51.000 kWh yang dipakai sendiri. Berapa penghematan EPIA?",
+      "a": "Konsumsi aktual gedung = 402.000 + 51.000 = 453.000 kWh. Penghematan = 510.000 − 453.000 = 57.000 kWh."
+    },
+    {
+      "q": "Lini lama yang berkonsumsi rata-rata 30.000 kWh per bulan pada baseline dibongkar permanen. Model memberi 610.000 kWh dan aktual 541.000 kWh. Berapa penghematannya?",
+      "a": "Beban yang hilang dikurangkan dari baseline: 610.000 − 30.000 = 580.000 kWh. Penghematan = 580.000 − 541.000 = 39.000 kWh."
+    },
+    {
+      "q": "Model E = 120.000 + 200·P. Bulan 30 hari, pabrik berhenti 10 hari, produksi 700 ton. Konsumsi sebulan 214.000 kWh, 9.000 kWh di antaranya saat berhenti. Rencana menetapkan intersep diprorata hari operasi. Berapa penghematan yang benar?",
+      "a": "Intersep prorata = 120.000 × 20 ÷ 30 = 80.000 kWh. E_adj = 80.000 + 200 × 700 = 220.000 kWh. Aktual hari operasi = 214.000 − 9.000 = 205.000 kWh. Penghematan = 15.000 kWh. Cara salah dengan intersep penuh memberi 260.000 − 214.000 = 46.000 kWh, terlalu tinggi."
+    }
   ]
 }
