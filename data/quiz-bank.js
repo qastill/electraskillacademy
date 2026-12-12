@@ -18846,7 +18846,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Citra termal memvisualkan perbedaan suhu permukaan sehingga isolasi rusak, steam trap gagal, dan koneksi listrik panas cepat terdeteksi. Kuantifikasi kehilangan panas tetap perlu perhitungan.",
-   "bab": "inti-1"
+   "bab": "inti-2"
   }
  ],
  "4F.11": [
