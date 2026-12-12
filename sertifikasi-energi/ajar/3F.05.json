@@ -1,7 +1,20 @@
 {
   "kode": "3F.05",
   "tujuan": {
-    "kenapa": "Mobil hemat bahan bakar tetap boros bila dikemudikan kasar, jarang diservis, dan sejak awal salah pilih mesin. Peralatan pabrik juga begitu. Cara mengoperasikan, merawat, merancang, dan membeli peralatan menentukan berapa energi yang terpakai selama belasan sampai puluhan tahun.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Mobil hemat bahan bakar tetap boros bila dikemudikan kasar, jarang diservis, dan sejak awal salah pilih mesin."
+      },
+      {
+        "k": "Kaitan pabrik",
+        "t": "Peralatan pabrik juga begitu."
+      },
+      {
+        "k": "Dampak jangka panjang",
+        "t": "Cara mengoperasikan, merawat, merancang, dan membeli peralatan menentukan berapa energi yang terpakai selama belasan sampai puluhan tahun."
+      }
+    ],
     "bisa": [
       "Menulis kriteria operasi dan pemeliharaan untuk tiap SEU lengkap dengan nilai, toleransi, dan siapa yang boleh mengubahnya.",
       "Menghitung penghematan dari perubahan kriteria operasi, misalnya set point chiller atau tekanan udara tekan.",
@@ -13,124 +26,540 @@
     "bekal": "Sebaiknya kamu sudah tahu daftar SEU dan EnPI dari unit rencana energi (3F.03) serta cara menghitung payback dan NPV (3F.02)."
   },
   "singkatan": [
-    { "s": "SME", "p": "Sistem Manajemen Energi", "a": "Cara kerja yang tertata (aturan, peran, dokumen) supaya pemakaian energi terus membaik." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 adalah standar sistem manajemen energi." },
-    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 005 skema Manajer Energi." },
-    { "s": "SEU", "p": "Significant Energy Use (penggunaan energi signifikan)", "a": "Peralatan atau sistem yang konsumsinya besar atau peluang perbaikannya besar." },
-    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk mengukur kinerja energi, misalnya kW/TR untuk chiller." },
-    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan angka dari periode tertentu untuk membandingkan kinerja." },
-    { "s": "SOP", "p": "Standard Operating Procedure (prosedur operasi standar)", "a": "Petunjuk kerja langkah demi langkah tempat kriteria operasi ditulis." },
-    { "s": "VSD", "p": "Variable Speed Drive (penggerak kecepatan variabel)", "a": "Alat pengatur putaran motor supaya daya mengikuti kebutuhan." },
-    { "s": "LCC", "p": "Life Cycle Cost (biaya siklus hidup)", "a": "Total biaya memiliki alat selama umurnya: harga beli, energi, operasi dan pemeliharaan, dikurangi nilai sisa." },
-    { "s": "NPV", "p": "Net Present Value (nilai bersih sekarang)", "a": "Nilai kini semua penghematan dikurangi investasi; positif berarti layak." },
-    { "s": "COP", "p": "Coefficient of Performance", "a": "Perbandingan pendinginan yang dihasilkan dengan listrik yang dipakai; COP = 3,517 ÷ (kW/TR)." },
-    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW pendinginan." },
-    { "s": "IPLV", "p": "Integrated Part Load Value", "a": "Kinerja chiller rata-rata tertimbang pada beban parsial, lebih mewakili operasi nyata." },
-    { "s": "NPLV", "p": "Non-standard Part Load Value", "a": "Seperti IPLV, tetapi untuk kondisi kerja yang tidak standar." },
-    { "s": "SKEM", "p": "Standar Kinerja Energi Minimum", "a": "Batas efisiensi minimum peralatan pemanfaat energi, disertai label tanda hemat energi, dalam kerangka PP 33/2023." },
-    { "s": "IE2", "p": "International Efficiency kelas 2", "a": "Kelas efisiensi motor listrik yang lebih rendah dari IE3." },
-    { "s": "IE3", "p": "International Efficiency kelas 3", "a": "Kelas efisiensi motor listrik; makin tinggi angka kelasnya, makin efisien motornya." },
-    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Aturan dari pemerintah pusat; PP 33/2023 mengatur konservasi energi." },
-    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia, misalnya SNI 6389:2011 untuk selubung bangunan." },
-    { "s": "OTTV", "p": "Overall Thermal Transfer Value", "a": "Nilai perpindahan panas menyeluruh lewat dinding bangunan; SNI 6389:2011 membatasinya tidak melebihi 35 W/m²." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional yang menetapkan golongan tarif dan biaya kelebihan kVArh." },
-    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam tarif listrik lebih mahal, umumnya pukul 17.00–22.00." },
-    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam tarif listrik lebih murah di luar WBP." },
-    { "s": "PLTS", "p": "Pembangkit Listrik Tenaga Surya", "a": "Panel surya penghasil listrik, misalnya di atap pabrik." },
-    { "s": "LPG", "p": "Liquefied Petroleum Gas (elpiji)", "a": "Bahan bakar gas cair; nilai kalornya sekitar 47,3 MJ per kg." },
-    { "s": "MMBtu", "p": "Million British thermal units", "a": "Satuan energi untuk harga gas; 1 MMBtu = 1,05506 GJ, jadi tidak sama dengan 1 GJ." }
+    {
+      "s": "SME",
+      "p": "Sistem Manajemen Energi",
+      "a": "Cara kerja yang tertata (aturan, peran, dokumen) supaya pemakaian energi terus membaik."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50001 adalah standar sistem manajemen energi."
+    },
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 005 skema Manajer Energi."
+    },
+    {
+      "s": "SEU",
+      "p": "Significant Energy Use (penggunaan energi signifikan)",
+      "a": "Peralatan atau sistem yang konsumsinya besar atau peluang perbaikannya besar."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Angka untuk mengukur kinerja energi, misalnya kW/TR untuk chiller."
+    },
+    {
+      "s": "EnB",
+      "p": "Energy Baseline (baseline energi)",
+      "a": "Acuan angka dari periode tertentu untuk membandingkan kinerja."
+    },
+    {
+      "s": "SOP",
+      "p": "Standard Operating Procedure (prosedur operasi standar)",
+      "a": "Petunjuk kerja langkah demi langkah tempat kriteria operasi ditulis."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive (penggerak kecepatan variabel)",
+      "a": "Alat pengatur putaran motor supaya daya mengikuti kebutuhan."
+    },
+    {
+      "s": "LCC",
+      "p": "Life Cycle Cost (biaya siklus hidup)",
+      "a": "Total biaya memiliki alat selama umurnya: harga beli, energi, operasi dan pemeliharaan, dikurangi nilai sisa."
+    },
+    {
+      "s": "NPV",
+      "p": "Net Present Value (nilai bersih sekarang)",
+      "a": "Nilai kini semua penghematan dikurangi investasi; positif berarti layak."
+    },
+    {
+      "s": "COP",
+      "p": "Coefficient of Performance",
+      "a": "Perbandingan pendinginan yang dihasilkan dengan listrik yang dipakai; COP = 3,517 ÷ (kW/TR)."
+    },
+    {
+      "s": "TR",
+      "p": "Ton Refrigerasi",
+      "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW pendinginan."
+    },
+    {
+      "s": "IPLV",
+      "p": "Integrated Part Load Value",
+      "a": "Kinerja chiller rata-rata tertimbang pada beban parsial, lebih mewakili operasi nyata."
+    },
+    {
+      "s": "NPLV",
+      "p": "Non-standard Part Load Value",
+      "a": "Seperti IPLV, tetapi untuk kondisi kerja yang tidak standar."
+    },
+    {
+      "s": "SKEM",
+      "p": "Standar Kinerja Energi Minimum",
+      "a": "Batas efisiensi minimum peralatan pemanfaat energi, disertai label tanda hemat energi, dalam kerangka PP 33/2023."
+    },
+    {
+      "s": "IE2",
+      "p": "International Efficiency kelas 2",
+      "a": "Kelas efisiensi motor listrik yang lebih rendah dari IE3."
+    },
+    {
+      "s": "IE3",
+      "p": "International Efficiency kelas 3",
+      "a": "Kelas efisiensi motor listrik; makin tinggi angka kelasnya, makin efisien motornya."
+    },
+    {
+      "s": "PP",
+      "p": "Peraturan Pemerintah",
+      "a": "Aturan dari pemerintah pusat; PP 33/2023 mengatur konservasi energi."
+    },
+    {
+      "s": "SNI",
+      "p": "Standar Nasional Indonesia",
+      "a": "Standar resmi Indonesia, misalnya SNI 6389:2011 untuk selubung bangunan."
+    },
+    {
+      "s": "OTTV",
+      "p": "Overall Thermal Transfer Value",
+      "a": "Nilai perpindahan panas menyeluruh lewat dinding bangunan; SNI 6389:2011 membatasinya tidak melebihi 35 W/m²."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik nasional yang menetapkan golongan tarif dan biaya kelebihan kVArh."
+    },
+    {
+      "s": "WBP",
+      "p": "Waktu Beban Puncak",
+      "a": "Jam tarif listrik lebih mahal, umumnya pukul 17.00–22.00."
+    },
+    {
+      "s": "LWBP",
+      "p": "Luar Waktu Beban Puncak",
+      "a": "Jam tarif listrik lebih murah di luar WBP."
+    },
+    {
+      "s": "PLTS",
+      "p": "Pembangkit Listrik Tenaga Surya",
+      "a": "Panel surya penghasil listrik, misalnya di atap pabrik."
+    },
+    {
+      "s": "LPG",
+      "p": "Liquefied Petroleum Gas (elpiji)",
+      "a": "Bahan bakar gas cair; nilai kalornya sekitar 47,3 MJ per kg."
+    },
+    {
+      "s": "MMBtu",
+      "p": "Million British thermal units",
+      "a": "Satuan energi untuk harga gas; 1 MMBtu = 1,05506 GJ, jadi tidak sama dengan 1 GJ."
+    }
   ],
   "kata": [
-    { "t": "Kriteria operasi", "a": "Nilai dan batas yang harus dijaga saat menjalankan SEU.", "contoh": "Set point air chiller 8 ± 0,5 °C atau tekanan udara tekan 6,5 ± 0,2 bar." },
-    { "t": "Pengendalian operasional", "a": "Cara memastikan SEU dijalankan sesuai kriteria: SOP, kewenangan perubahan, pemantauan, alarm, dan tindak lanjut penyimpangan.", "contoh": "Hanya kepala utilitas yang boleh mengubah set point, dan historian memberi alarm bila menyimpang." },
-    { "t": "Manajemen perubahan", "a": "Prosedur untuk menilai dan menyetujui perubahan pada SEU, termasuk dampaknya pada kriteria, EnPI, EnB, dan kompetensi.", "contoh": "Formulir perubahan sebelum menurunkan tekanan kompresor dari 7,5 ke 6,5 bar." },
-    { "t": "Proses alih daya", "a": "Proses yang dikerjakan pihak luar tetapi memengaruhi SEU, dan tetap harus dikendalikan.", "contoh": "Operasi chiller oleh kontraktor dengan kriteria operasi tertulis di kontrak." },
-    { "t": "Faktor beban", "a": "Daya rata-rata yang benar-benar dipakai dibagi daya pengenal peralatan.", "contoh": "Kompresor 200 kW yang rata-rata menyerap 160 kW punya faktor beban 80%." },
-    { "t": "Pendekatan kondensor", "a": "Selisih suhu refrigeran yang mengembun dan air keluar kondensor; naiknya menandakan tabung kotor.", "contoh": "Pendekatan naik 2 °C memicu jadwal pembersihan tabung kondensor." },
-    { "t": "Right-sizing", "a": "Memilih ukuran peralatan sesuai beban nyata, bukan menumpuk margin berlapis.", "contoh": "Pompa dengan beban poros 13,5 kW tidak perlu motor 45 kW." },
-    { "t": "Hukum afinitas", "a": "Pada pompa dan fan, laju alir sebanding putaran, head sebanding kuadrat putaran, dan daya sebanding pangkat tiga putaran.", "contoh": "Pada putaran 80%, daya hanya sekitar 51% dari daya penuh." },
-    { "t": "Biaya siklus hidup", "a": "Total biaya memiliki alat selama umurnya, bukan hanya harga belinya.", "contoh": "Biaya energi motor selama 15 tahun bisa 20 kali harga belinya." },
-    { "t": "Faktor daya", "a": "Perbandingan daya aktif (kW) dan daya semu (kVA); PLN mengenakan biaya kelebihan kVArh bila rata-ratanya di bawah 0,85.", "contoh": "Bank kapasitor menaikkan faktor daya dari 0,78 ke 0,95." },
-    { "t": "kVArh", "a": "Energi reaktif, dihitung dari kWh dikali tan φ, dengan φ sudut faktor daya.", "contoh": "500.000 kWh pada faktor daya 0,78 menghasilkan sekitar 401.100 kVArh." },
-    { "t": "Energi spesifik kompresor", "a": "Listrik yang dipakai untuk menghasilkan satu meter kubik udara tekan.", "contoh": "0,12 kWh per m³, dipakai untuk mengubah volume kebocoran menjadi kWh." },
-    { "t": "Insentif terbalik", "a": "Ketentuan kontrak yang membuat penyedia untung bila pemborosan naik.", "contoh": "Penyedia udara tekan dibayar per m³ tanpa batas kebocoran." }
+    {
+      "t": "Kriteria operasi",
+      "a": "Nilai dan batas yang harus dijaga saat menjalankan SEU.",
+      "contoh": "Set point air chiller 8 ± 0,5 °C atau tekanan udara tekan 6,5 ± 0,2 bar."
+    },
+    {
+      "t": "Pengendalian operasional",
+      "a": "Cara memastikan SEU dijalankan sesuai kriteria: SOP, kewenangan perubahan, pemantauan, alarm, dan tindak lanjut penyimpangan.",
+      "contoh": "Hanya kepala utilitas yang boleh mengubah set point, dan historian memberi alarm bila menyimpang."
+    },
+    {
+      "t": "Manajemen perubahan",
+      "a": "Prosedur untuk menilai dan menyetujui perubahan pada SEU, termasuk dampaknya pada kriteria, EnPI, EnB, dan kompetensi.",
+      "contoh": "Formulir perubahan sebelum menurunkan tekanan kompresor dari 7,5 ke 6,5 bar."
+    },
+    {
+      "t": "Proses alih daya",
+      "a": "Proses yang dikerjakan pihak luar tetapi memengaruhi SEU, dan tetap harus dikendalikan.",
+      "contoh": "Operasi chiller oleh kontraktor dengan kriteria operasi tertulis di kontrak."
+    },
+    {
+      "t": "Faktor beban",
+      "a": "Daya rata-rata yang benar-benar dipakai dibagi daya pengenal peralatan.",
+      "contoh": "Kompresor 200 kW yang rata-rata menyerap 160 kW punya faktor beban 80%."
+    },
+    {
+      "t": "Pendekatan kondensor",
+      "a": "Selisih suhu refrigeran yang mengembun dan air keluar kondensor; naiknya menandakan tabung kotor.",
+      "contoh": "Pendekatan naik 2 °C memicu jadwal pembersihan tabung kondensor."
+    },
+    {
+      "t": "Right-sizing",
+      "a": "Memilih ukuran peralatan sesuai beban nyata, bukan menumpuk margin berlapis.",
+      "contoh": "Pompa dengan beban poros 13,5 kW tidak perlu motor 45 kW."
+    },
+    {
+      "t": "Hukum afinitas",
+      "a": "Pada pompa dan fan, laju alir sebanding putaran, head sebanding kuadrat putaran, dan daya sebanding pangkat tiga putaran.",
+      "contoh": "Pada putaran 80%, daya hanya sekitar 51% dari daya penuh."
+    },
+    {
+      "t": "Biaya siklus hidup",
+      "a": "Total biaya memiliki alat selama umurnya, bukan hanya harga belinya.",
+      "contoh": "Biaya energi motor selama 15 tahun bisa 20 kali harga belinya."
+    },
+    {
+      "t": "Faktor daya",
+      "a": "Perbandingan daya aktif (kW) dan daya semu (kVA); PLN mengenakan biaya kelebihan kVArh bila rata-ratanya di bawah 0,85.",
+      "contoh": "Bank kapasitor menaikkan faktor daya dari 0,78 ke 0,95."
+    },
+    {
+      "t": "kVArh",
+      "a": "Energi reaktif, dihitung dari kWh dikali tan φ, dengan φ sudut faktor daya.",
+      "contoh": "500.000 kWh pada faktor daya 0,78 menghasilkan sekitar 401.100 kVArh."
+    },
+    {
+      "t": "Energi spesifik kompresor",
+      "a": "Listrik yang dipakai untuk menghasilkan satu meter kubik udara tekan.",
+      "contoh": "0,12 kWh per m³, dipakai untuk mengubah volume kebocoran menjadi kWh."
+    },
+    {
+      "t": "Insentif terbalik",
+      "a": "Ketentuan kontrak yang membuat penyedia untung bila pemborosan naik.",
+      "contoh": "Penyedia udara tekan dibayar per m³ tanpa batas kebocoran."
+    }
   ],
   "teori": [
     {
-      "nama": "Siklus pengendalian operasional (klausul 8.1)",
+      "nama": "Siklus Pengendalian Operasional menurut Klausul 8.1",
       "inti": "Kriteria ditetapkan, dikomunikasikan, dipantau, dan hanya diubah lewat manajemen perubahan.",
-      "jelas": "Mulailah dari SEU hasil tinjauan energi. Tentukan parameter yang memengaruhi konsumsi, misalnya set point, tekanan, jadwal, dan mode kendali. Nilai dan toleransinya ditetapkan dari kebutuhan proses, bukan sekadar setelan pabrik. Tulis siapa yang boleh mengubah dan apa yang dilakukan bila menyimpang. Pantau kepatuhannya lewat logsheet atau historian dengan alarm. Pemeliharaan dipicu oleh indikator energi, seperti pendekatan kondensor atau suhu gas buang, bukan hanya oleh jadwal.",
-      "analogi": "Seperti termostat kulkas di rumah: ada angka yang tepat, hanya orang tua yang boleh mengubahnya, dan kalau es mencair, kamu segera memeriksa penyebabnya."
+      "analogi": "Seperti termostat kulkas di rumah: ada angka yang tepat, hanya orang tua yang boleh mengubahnya, dan kalau es mencair, kamu segera memeriksa penyebabnya.",
+      "butir": [
+        {
+          "k": "Langkah 1 · SEU",
+          "t": "Mulai dari SEU hasil tinjauan energi."
+        },
+        {
+          "k": "Langkah 2 · Parameter",
+          "t": "Tentukan parameter yang memengaruhi konsumsi, misalnya set point, tekanan, jadwal, dan mode kendali."
+        },
+        {
+          "k": "Langkah 3 · Nilai",
+          "t": "Tetapkan nilai dan toleransi dari kebutuhan proses, bukan sekadar setelan pabrik."
+        },
+        {
+          "k": "Langkah 4 · Kewenangan",
+          "t": "Tulis siapa yang boleh mengubah dan apa yang dilakukan bila menyimpang."
+        },
+        {
+          "k": "Langkah 5 · Pantau",
+          "t": "Pantau kepatuhan lewat logsheet atau historian dengan alarm."
+        },
+        {
+          "k": "Pemicu pemeliharaan",
+          "t": "Indikator energi, seperti pendekatan kondensor atau suhu gas buang, bukan hanya jadwal."
+        }
+      ]
     },
     {
-      "nama": "Hukum afinitas pompa dan fan",
+      "nama": "Hukum Afinitas Pompa dan Fan",
       "inti": "Daya pompa dan fan sebanding dengan pangkat tiga putarannya.",
-      "jelas": "Bila putaran diturunkan sedikit, daya turun jauh lebih banyak. Pada putaran 80%, daya hanya 0,8 × 0,8 × 0,8 = 0,512 atau sekitar 51% daya penuh. Karena itu VSD sangat menguntungkan untuk beban yang berubah. Jangan lupa rugi VSD sekitar 3%. Hukum pangkat tiga berlaku penuh pada sistem yang didominasi gesekan. Bila ada tekanan statis tetap, penghematannya lebih kecil, jadi kurva sistem perlu diperiksa.",
       "analogi": "Bersepeda pelan jauh lebih ringan daripada sedikit lebih cepat, karena hambatan angin naik sangat tajam saat kecepatan naik.",
-      "rumus": "Q2/Q1 = n2/n1; H2/H1 = (n2/n1)²; P2/P1 = (n2/n1)³. Q = laju alir, H = head, P = daya, n = putaran. Daya input dengan VSD = P2 ÷ (1 − rugi VSD)."
+      "rumus": "Q2/Q1 = n2/n1; H2/H1 = (n2/n1)²; P2/P1 = (n2/n1)³. Q = laju alir, H = head, P = daya, n = putaran. Daya input dengan VSD = P2 ÷ (1 − rugi VSD).",
+      "butir": [
+        {
+          "k": "Prinsip",
+          "t": "Bila putaran diturunkan sedikit, daya turun jauh lebih banyak."
+        },
+        {
+          "k": "Contoh",
+          "t": "Pada putaran 80%, daya hanya 0,8 × 0,8 × 0,8 = 0,512 atau sekitar 51% daya penuh."
+        },
+        {
+          "k": "Manfaat VSD",
+          "t": "Karena itu VSD sangat menguntungkan untuk beban yang berubah."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Jangan lupa rugi VSD sekitar 3%."
+        },
+        {
+          "k": "Batas berlaku",
+          "t": "Hukum pangkat tiga berlaku penuh pada sistem yang didominasi gesekan; bila ada tekanan statis tetap, penghematan lebih kecil, jadi kurva sistem perlu diperiksa."
+        }
+      ]
     },
     {
-      "nama": "Biaya siklus hidup (LCC)",
+      "nama": "Biaya Siklus Hidup (LCC)",
       "inti": "Peralatan dinilai dari total biaya selama umurnya, bukan dari harga beli.",
-      "jelas": "Untuk motor dan pompa, biaya energi selama umur pakai biasanya jauh lebih besar daripada harga beli. Biaya energi tahunan dihitung dari daya input di titik operasi nyata, dikali jam operasi dan tarif. Daya input motor adalah beban poros dibagi efisiensi, bukan daya pengenal. Untuk chiller, pakai kW/TR beban parsial (IPLV atau NPLV), karena sebagian besar jam operasi ada di beban parsial. Selisih investasi dinilai dengan payback dan NPV.",
       "analogi": "Sepatu murah yang jebol tiap tiga bulan bisa lebih mahal dalam setahun daripada sepatu bagus yang awet.",
-      "rumus": "LCC = harga beli + nilai kini biaya energi seumur hidup + nilai kini biaya operasi dan pemeliharaan − nilai sisa. Daya input = beban poros ÷ efisiensi motor. Energi tahunan = daya input × jam operasi."
+      "rumus": "LCC = harga beli + nilai kini biaya energi seumur hidup + nilai kini biaya operasi dan pemeliharaan − nilai sisa. Daya input = beban poros ÷ efisiensi motor. Energi tahunan = daya input × jam operasi.",
+      "butir": [
+        {
+          "k": "Prinsip",
+          "t": "Untuk motor dan pompa, biaya energi selama umur pakai biasanya jauh lebih besar daripada harga beli."
+        },
+        {
+          "k": "Biaya energi tahunan",
+          "t": "Daya input di titik operasi nyata, dikali jam operasi dan tarif."
+        },
+        {
+          "k": "Daya input motor",
+          "t": "Beban poros dibagi efisiensi, bukan daya pengenal."
+        },
+        {
+          "k": "Chiller",
+          "t": "Pakai kW/TR beban parsial (IPLV atau NPLV), karena sebagian besar jam operasi ada di beban parsial."
+        },
+        {
+          "k": "Penilaian investasi",
+          "t": "Selisih investasi dinilai dengan payback dan NPV."
+        }
+      ]
     },
     {
-      "nama": "Aturan praktis untuk menegakkan kriteria",
+      "nama": "Aturan Praktis Penegakan Kriteria Operasi",
       "inti": "Kriteria lebih mudah ditegakkan bila manfaatnya dihitung dengan aturan praktis yang jelas.",
-      "jelas": "Bahan modul memberi beberapa angka acuan. Setiap 1 °C set point air chiller dinaikkan menghemat sekitar 2–3% energi chiller. Setiap 1 °C set point ruang AC dinaikkan menghemat sekitar 3–6%. Setiap 1 bar tekanan udara tekan diturunkan menghemat sekitar 6–7% energi kompresor. Setiap 1 °C pendekatan kondensor naik menambah sekitar 1,5–3% daya chiller. Selalu kalikan dengan konsumsi nyata, yaitu daya pengenal dikali faktor beban, bukan daya pengenal saja.",
       "analogi": "Seperti tahu bahwa setiap jam main gim mengurangi satu jam belajar: angka sederhana membuat aturan lebih mudah dipatuhi.",
-      "rumus": "Penghematan = persen per satuan × besar perubahan × konsumsi tahunan. Konsumsi tahunan = daya pengenal × faktor beban × jam operasi."
+      "rumus": "Penghematan = persen per satuan × besar perubahan × konsumsi tahunan. Konsumsi tahunan = daya pengenal × faktor beban × jam operasi.",
+      "butir": [
+        {
+          "k": "Set point air chiller",
+          "t": "Setiap 1 °C dinaikkan menghemat sekitar 2–3% energi chiller."
+        },
+        {
+          "k": "Set point ruang AC",
+          "t": "Setiap 1 °C dinaikkan menghemat sekitar 3–6%."
+        },
+        {
+          "k": "Tekanan udara tekan",
+          "t": "Setiap 1 bar diturunkan menghemat sekitar 6–7% energi kompresor."
+        },
+        {
+          "k": "Pendekatan kondensor",
+          "t": "Setiap 1 °C naik menambah sekitar 1,5–3% daya chiller."
+        },
+        {
+          "k": "Dasar hitungan",
+          "t": "Angka acuan ini dari bahan modul. Selalu kalikan dengan konsumsi nyata, yaitu daya pengenal dikali faktor beban, bukan daya pengenal saja."
+        }
+      ]
     },
     {
-      "nama": "Penghematan biaya berbeda dari penghematan energi",
+      "nama": "Perbedaan Penghematan Biaya dan Penghematan Energi",
       "inti": "Geser jam pemakaian dan perbaikan faktor daya menurunkan tagihan, tetapi tidak menurunkan kWh.",
-      "jelas": "Klausul 8.3 juga meminta spesifikasi pembelian energi: daya tersambung, golongan tarif, kualitas daya, keandalan, dan akses data. Memindahkan beban dari WBP ke LWBP menurunkan biaya tanpa mengubah kWh. Bank kapasitor menghapus biaya kelebihan kVArh, juga tanpa mengubah kWh. Keduanya sah dan menguntungkan. Namun laporan harus memisahkan kinerja biaya dari kinerja energi fisik, karena EnPI kWh per ton tidak berubah.",
       "analogi": "Belanja di jam diskon membuat pengeluaranmu turun, tetapi jumlah makanan yang kamu makan tetap sama.",
-      "rumus": "kVArh = kWh × tan φ, dengan tan φ = √(1 − pf²) ÷ pf dan pf = faktor daya. Dalam contoh ketentuan pada bahan modul, biaya hanya dikenakan pada kelebihan kVArh di atas 62% dari kWh (setara faktor daya 0,85)."
+      "rumus": "kVArh = kWh × tan φ, dengan tan φ = √(1 − pf²) ÷ pf dan pf = faktor daya. Dalam contoh ketentuan pada bahan modul, biaya hanya dikenakan pada kelebihan kVArh di atas 62% dari kWh (setara faktor daya 0,85).",
+      "butir": [
+        {
+          "k": "Klausul 8.3",
+          "t": "Meminta spesifikasi pembelian energi: daya tersambung, golongan tarif, kualitas daya, keandalan, dan akses data."
+        },
+        {
+          "k": "Geser beban",
+          "t": "Memindahkan beban dari WBP ke LWBP menurunkan biaya tanpa mengubah kWh."
+        },
+        {
+          "k": "Bank kapasitor",
+          "t": "Menghapus biaya kelebihan kVArh, juga tanpa mengubah kWh."
+        },
+        {
+          "k": "Status",
+          "t": "Keduanya sah dan menguntungkan."
+        },
+        {
+          "k": "Pelaporan",
+          "t": "Pisahkan kinerja biaya dari kinerja energi fisik, karena EnPI kWh per ton tidak berubah."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Klausul 8: operasi, desain, dan pengadaan",
+      "judul": "Klausul 8: Operasi, Desain, dan Pengadaan",
       "poin": "Unit 005 memetakan ke klausul 8.1 pengendalian operasional, 8.2 desain, dan 8.3 pengadaan, dan ketiganya harus dibuktikan dengan rekaman.",
-      "jelas": "Elemen pertama menuntut kriteria operasi dan pemeliharaan SEU yang spesifik dan terukur. Kriteria itu dikomunikasikan, dijalankan, dilindungi dari perubahan sembarangan, dan dibuktikan dengan rekaman. Proses alih daya seperti operasi chiller oleh kontraktor tetap harus dikendalikan. Elemen kedua berlaku untuk fasilitas atau peralatan baru, dimodifikasi, atau direnovasi yang dampaknya signifikan. Elemen ketiga menuntut kriteria kinerja energi dalam pembelian, dan pemasok harus diberi tahu. Asesor mencari tabel kriteria, logsheet, formulir perubahan, dan dokumen tender.",
-      "ingat": "Kriteria di SOP belum cukup; harus ada rekaman bahwa kriteria dijalankan."
+      "ingat": "Kriteria di SOP belum cukup; harus ada rekaman bahwa kriteria dijalankan.",
+      "butir": [
+        {
+          "k": "Elemen 1 · Operasi",
+          "t": "Kriteria operasi dan pemeliharaan SEU yang spesifik dan terukur."
+        },
+        {
+          "k": "Syarat kriteria",
+          "t": "Dikomunikasikan, dijalankan, dilindungi dari perubahan sembarangan, dan dibuktikan dengan rekaman."
+        },
+        {
+          "k": "Alih daya",
+          "t": "Proses alih daya seperti operasi chiller oleh kontraktor tetap harus dikendalikan."
+        },
+        {
+          "k": "Elemen 2 · Desain",
+          "t": "Berlaku untuk fasilitas atau peralatan baru, dimodifikasi, atau direnovasi yang dampaknya signifikan."
+        },
+        {
+          "k": "Elemen 3 · Pengadaan",
+          "t": "Kriteria kinerja energi dalam pembelian, dan pemasok harus diberi tahu."
+        },
+        {
+          "k": "Bukti dicari asesor",
+          "t": "Tabel kriteria, logsheet, formulir perubahan, dan dokumen tender."
+        }
+      ]
     },
     {
-      "judul": "Kriteria operasi dan pemeliharaan SEU",
+      "judul": "Kriteria Operasi dan Pemeliharaan SEU",
       "poin": "Kriteria ditulis di SOP, dipantau lewat logsheet atau historian, dan pemeliharaan dipicu indikator energi.",
-      "jelas": "Untuk tiap SEU, tulis parameter, nilai, toleransi, dan siapa yang boleh mengubahnya. Komunikasikan lewat briefing semua shift dan tampilan di dekat panel. Bila logsheet menunjukkan tekanan 8,0 bar padahal kriteria 6,5 ± 0,2 bar selama tiga minggu tanpa tindakan, pengendalian gagal. Pemeliharaan memakai indikator energi seperti pendekatan kondensor, jatuh tekanan filter, O2 dan suhu gas buang boiler, dan laju kebocoran udara tekan. Loop kendali yang dipindah ke manual karena sensor rusak harus dibatasi waktunya dan dikembalikan ke otomatis.",
-      "ingat": "Loop VSD yang dibiarkan manual pada 100% menghapus seluruh penghematannya."
+      "ingat": "Loop VSD yang dibiarkan manual pada 100% menghapus seluruh penghematannya.",
+      "butir": [
+        {
+          "k": "Isi kriteria",
+          "t": "Untuk tiap SEU: parameter, nilai, toleransi, dan siapa yang boleh mengubahnya."
+        },
+        {
+          "k": "Komunikasi",
+          "t": "Lewat briefing semua shift dan tampilan di dekat panel."
+        },
+        {
+          "k": "Contoh gagal",
+          "t": "Logsheet menunjukkan tekanan 8,0 bar padahal kriteria 6,5 ± 0,2 bar selama tiga minggu tanpa tindakan."
+        },
+        {
+          "k": "Indikator pemeliharaan",
+          "t": "Pendekatan kondensor, jatuh tekanan filter, O2 dan suhu gas buang boiler, dan laju kebocoran udara tekan."
+        },
+        {
+          "k": "Loop manual",
+          "t": "Loop kendali yang dipindah ke manual karena sensor rusak harus dibatasi waktunya dan dikembalikan ke otomatis."
+        }
+      ]
     },
     {
-      "judul": "Desain: right-sizing, kendali variabel, dan hukum afinitas",
+      "judul": "Desain: Right-Sizing, Kendali Variabel, dan Hukum Afinitas",
       "poin": "Pertimbangan energi paling murah dilakukan di tahap konsep, sebelum ukuran peralatan dikunci.",
-      "jelas": "Setelah peralatan dipesan, perubahan menjadi mahal, jadi libatkan tim energi sejak studi kelayakan. Tentukan ukuran dari beban nyata, bukan margin berlapis untuk jaga-jaga. Pakai kendali variabel seperti VSD untuk beban yang berubah. Rancang pipa dengan jatuh tekanan rendah, sediakan pemulihan panas, isolasi, dan sub-meter. Untuk gedung, OTTV dibatasi tidak melebihi 35 W/m² sesuai SNI 6389:2011. Motor yang bekerja di bawah sekitar 40% beban mengalami penurunan efisiensi dan faktor daya.",
-      "ingat": "Salah ukuran saat desain membebani tagihan selama 15 sampai 25 tahun."
+      "ingat": "Salah ukuran saat desain membebani tagihan selama 15 sampai 25 tahun.",
+      "butir": [
+        {
+          "k": "Waktu terlibat",
+          "t": "Setelah peralatan dipesan, perubahan menjadi mahal, jadi libatkan tim energi sejak studi kelayakan."
+        },
+        {
+          "k": "Right-sizing",
+          "t": "Tentukan ukuran dari beban nyata, bukan margin berlapis untuk jaga-jaga."
+        },
+        {
+          "k": "Kendali variabel",
+          "t": "Pakai VSD untuk beban yang berubah."
+        },
+        {
+          "k": "Rancangan sistem",
+          "t": "Pipa dengan jatuh tekanan rendah, pemulihan panas, isolasi, dan sub-meter."
+        },
+        {
+          "k": "Batas OTTV",
+          "t": "Untuk gedung, OTTV dibatasi tidak melebihi 35 W/m² sesuai SNI 6389:2011."
+        },
+        {
+          "k": "Motor beban rendah",
+          "t": "Motor di bawah sekitar 40% beban mengalami penurunan efisiensi dan faktor daya."
+        }
+      ]
     },
     {
-      "judul": "Pengadaan peralatan dengan biaya siklus hidup",
+      "judul": "Pengadaan Peralatan Berbasis Biaya Siklus Hidup",
       "poin": "Peralatan untuk SEU dipilih dengan LCC, spesifikasinya terukur, dan pemasok diberi tahu secara tertulis.",
-      "jelas": "Hitung daya input dari beban poros dibagi efisiensi pada titik operasi nyata. Untuk chiller, bandingkan kW/TR beban parsial. Spesifikasi memuat parameter kinerja pada kondisi rating, syarat minimum yang menggugurkan seperti motor minimal IE3 dan label SKEM tertinggi, serta uji verifikasi di lokasi. Pemasok diberi tahu bahwa kinerja energi ikut dinilai, lewat bobot skor teknis atau evaluasi LCC. Kriteria juga dimasukkan ke katalog gudang supaya motor pengganti darurat untuk SEU tidak berefisiensi rendah.",
-      "ingat": "Harga beli hanya sebagian kecil dari biaya memiliki alat."
+      "ingat": "Harga beli hanya sebagian kecil dari biaya memiliki alat.",
+      "butir": [
+        {
+          "k": "Daya input",
+          "t": "Beban poros dibagi efisiensi pada titik operasi nyata."
+        },
+        {
+          "k": "Chiller",
+          "t": "Bandingkan kW/TR beban parsial."
+        },
+        {
+          "k": "Isi spesifikasi",
+          "t": "Parameter kinerja pada kondisi rating, syarat minimum yang menggugurkan seperti motor minimal IE3 dan label SKEM tertinggi, serta uji verifikasi di lokasi."
+        },
+        {
+          "k": "Pemberitahuan pemasok",
+          "t": "Kinerja energi ikut dinilai, lewat bobot skor teknis atau evaluasi LCC."
+        },
+        {
+          "k": "Katalog gudang",
+          "t": "Kriteria dimasukkan ke katalog supaya motor pengganti darurat untuk SEU tidak berefisiensi rendah."
+        }
+      ]
     },
     {
-      "judul": "Pengadaan energi: tarif, faktor daya, dan kontrak",
+      "judul": "Pengadaan Energi: Tarif, Faktor Daya, dan Kontrak",
       "poin": "Pembelian energi juga punya spesifikasi, dan penghematan biaya dicatat terpisah dari penghematan energi.",
-      "jelas": "Spesifikasi listrik mencakup daya tersambung, golongan tarif dan struktur WBP/LWBP, kualitas daya, keandalan, dan akses data. Geser beban ke LWBP menurunkan biaya, tetapi EnPI kWh per ton tidak berubah. Biaya kelebihan kVArh hanya dikenakan pada bagian di atas batas, bukan seluruh kVArh. Saat membandingkan bahan bakar, ubah harga ke rupiah per GJ dan jangan samakan MMBtu dengan GJ. Untuk kontrak panjang seperti PLTS atap bayar per kWh selama 20 tahun, periksa harga, eskalasi, kecocokan profil, dan dampaknya pada EnB.",
-      "ingat": "Hemat rupiah belum tentu hemat kWh; laporkan keduanya terpisah."
+      "ingat": "Hemat rupiah belum tentu hemat kWh; laporkan keduanya terpisah.",
+      "butir": [
+        {
+          "k": "Spesifikasi listrik",
+          "t": "Daya tersambung, golongan tarif dan struktur WBP/LWBP, kualitas daya, keandalan, dan akses data."
+        },
+        {
+          "k": "Geser beban",
+          "t": "Geser ke LWBP menurunkan biaya, tetapi EnPI kWh per ton tidak berubah."
+        },
+        {
+          "k": "Biaya kVArh",
+          "t": "Biaya kelebihan kVArh hanya dikenakan pada bagian di atas batas, bukan seluruh kVArh."
+        },
+        {
+          "k": "Bahan bakar",
+          "t": "Ubah harga ke rupiah per GJ dan jangan samakan MMBtu dengan GJ."
+        },
+        {
+          "k": "Kontrak panjang",
+          "t": "Untuk PLTS atap bayar per kWh selama 20 tahun, periksa harga, eskalasi, kecocokan profil, dan dampaknya pada EnB."
+        }
+      ]
     },
     {
-      "judul": "Jebakan dan pertanyaan asesor",
+      "judul": "Kesalahan Umum dan Pertanyaan Asesor",
       "poin": "Jebakan ada di konsep (kriteria tidak dipantau, loop manual, beli termurah) dan di hitungan (daya pengenal, afinitas salah, satuan keliru).",
-      "jelas": "Jebakan konsep antara lain set point tanpa kewenangan perubahan dan pemeliharaan dinilai dari chiller masih dingin. Jebakan pengadaan antara lain pemasok tidak diberi tahu dan kontrak jasa berisi insentif terbalik. Jebakan hitungan antara lain mengabaikan faktor beban dan rugi VSD, memakai hukum linier atau kuadrat untuk daya, dan lupa mengubah m³ per menit menjadi m³ per jam. Asesor akan bertanya bagaimana kamu tahu kriteria dipatuhi minggu lalu dan berapa loop kendali yang sedang manual. Jawab dengan rekaman, klausul, dan angka dampak.",
-      "ingat": "Asesor menilai apakah kamu menguasai sistemnya, bukan hanya teorinya."
+      "ingat": "Asesor menilai apakah kamu menguasai sistemnya, bukan hanya teorinya.",
+      "butir": [
+        {
+          "k": "Kesalahan konsep",
+          "t": "Set point tanpa kewenangan perubahan, dan pemeliharaan dinilai dari chiller masih dingin."
+        },
+        {
+          "k": "Kesalahan pengadaan",
+          "t": "Pemasok tidak diberi tahu, dan kontrak jasa berisi insentif terbalik."
+        },
+        {
+          "k": "Kesalahan hitungan 1",
+          "t": "Mengabaikan faktor beban dan rugi VSD."
+        },
+        {
+          "k": "Kesalahan hitungan 2",
+          "t": "Memakai hukum linier atau kuadrat untuk daya, dan lupa mengubah m³ per menit menjadi m³ per jam."
+        },
+        {
+          "k": "Pertanyaan asesor",
+          "t": "Bagaimana kamu tahu kriteria dipatuhi minggu lalu, dan berapa loop kendali yang sedang manual."
+        },
+        {
+          "k": "Cara menjawab",
+          "t": "Dengan rekaman, klausul, dan angka dampak."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Kotak tengah adalah operasi menurut klausul 8. Lima cabangnya mengikuti umur sebuah alat: cara mengoperasikannya, cara merawatnya, cara merancangnya, cara membelinya, dan bukti bahwa semuanya dijalankan. Bacalah dari operasi harian sampai bukti untuk asesor.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Kotak tengah adalah operasi menurut klausul 8."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang mengikuti umur sebuah alat: cara mengoperasikan, merawat, merancang, membeli, dan bukti bahwa semuanya dijalankan."
+      },
+      {
+        "k": "Urutan baca",
+        "t": "Dari operasi harian sampai bukti untuk asesor."
+      }
+    ],
     "cabang": [
       "Pengendalian operasional SEU: kriteria seperti set point dan jadwal, dikomunikasikan ke operator, dan dibuktikan dengan rekaman operasi.",
       "Pemeliharaan: interval dan ceklis, kebersihan alat penukar panas, dan kalibrasi kontrol supaya efisiensi tidak merosot.",
@@ -140,38 +569,155 @@
     ]
   },
   "kasus": {
-    "judul": "Memasang VSD pada pompa PT Es Segar",
-    "cerita": "Rudi adalah manajer energi di PT Es Segar, pabrik es dan minuman dingin (perusahaan fiktif). Pompa air pendingin dikendalikan katup throttling yang setengah tertutup sepanjang hari. Data operasi menunjukkan kebutuhan rata-rata hanya 80% putaran. Rudi harus menghitung manfaat VSD dan menuliskannya ke kriteria operasi serta spesifikasi pembelian.",
+    "judul": "Analisis Pemasangan VSD pada Pompa PT Es Segar",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Rudi, manajer energi di PT Es Segar, pabrik es dan minuman dingin (perusahaan fiktif)."
+      },
+      {
+        "k": "Kondisi awal",
+        "t": "Pompa air pendingin dikendalikan katup throttling yang setengah tertutup sepanjang hari."
+      },
+      {
+        "k": "Data operasi",
+        "t": "Kebutuhan rata-rata hanya 80% putaran."
+      },
+      {
+        "k": "Tugas",
+        "t": "Menghitung manfaat VSD dan menuliskannya ke kriteria operasi serta spesifikasi pembelian."
+      }
+    ],
     "data": [
-      ["Daya input pompa pada putaran penuh", "50 kW, tetap karena dikendalikan katup"],
-      ["Putaran rata-rata yang diperlukan dengan VSD", "80%"],
-      ["Rugi VSD", "3%"],
-      ["Jam operasi", "7.000 jam per tahun"],
-      ["Tarif ilustrasi", "Rp 1.300 per kWh"],
-      ["Investasi VSD", "Rp 150 juta, umur 10 tahun, diskonto 10%"]
+      [
+        "Daya input pompa pada putaran penuh",
+        "50 kW, tetap karena dikendalikan katup"
+      ],
+      [
+        "Putaran rata-rata yang diperlukan dengan VSD",
+        "80%"
+      ],
+      [
+        "Rugi VSD",
+        "3%"
+      ],
+      [
+        "Jam operasi",
+        "7.000 jam per tahun"
+      ],
+      [
+        "Tarif ilustrasi",
+        "Rp 1.300 per kWh"
+      ],
+      [
+        "Investasi VSD",
+        "Rp 150 juta, umur 10 tahun, diskonto 10%"
+      ]
     ],
     "tanya": "Berapa penghematan energi dan rupiah, payback, dan NPV pemasangan VSD? Apa yang harus ditulis di SOP?",
     "langkah": [
-      { "t": "Hitung daya pada putaran 80%", "isi": "0,8 × 0,8 × 0,8 = 0,512. Daya pompa = 0,512 × 50 = 25,6 kW.", "kenapa": "Menurut hukum afinitas, daya sebanding pangkat tiga putaran." },
-      { "t": "Tambahkan rugi VSD", "isi": "Daya input = 25,6 ÷ 0,97 = 26,39 kW. Penghematan daya = 50 − 26,39 = 23,61 kW.", "kenapa": "VSD sendiri memakan sekitar 3% energi, jadi harus diperhitungkan supaya klaim tidak berlebihan." },
-      { "t": "Hitung energi dan rupiah per tahun", "isi": "23,61 × 7.000 = 165.270 kWh per tahun. Nilai = 165.270 × Rp 1.300 = Rp 214,9 juta per tahun.", "kenapa": "Penghematan per jam dikali jam operasi memberi penghematan tahunan." },
-      { "t": "Hitung payback dan NPV", "isi": "Payback = 150 ÷ 214,9 = 0,70 tahun, kira-kira 8,4 bulan. Faktor anuitas 10 tahun pada 10% = (1 − 1,1^−10) ÷ 0,1 = 6,1446. NPV = 214,9 × 6,1446 − 150 = Rp 1.170,5 juta.", "kenapa": "Payback cepat dipahami, sedangkan NPV menunjukkan nilai selama umur VSD." },
-      { "t": "Bandingkan dengan cara yang salah", "isi": "Hukum linier: 0,2 × 50 × 7.000 = 70.000 kWh (terlalu kecil). Hukum kuadrat: (1 − 0,64) × 50 × 7.000 = 126.000 kWh (terlalu kecil). Tanpa rugi VSD: 24,4 × 7.000 = 170.800 kWh (terlalu besar).", "kenapa": "Asesor sering menguji apakah kamu memakai pangkat tiga dan rugi VSD dengan benar." },
-      { "t": "Tulis kriteria dan spesifikasi", "isi": "SOP: VSD wajib mode otomatis dengan set point tekanan diferensial, katup throttling dibuka penuh, dan hanya kepala utilitas yang boleh mengubah set point. Spesifikasi pembelian: VSD dengan pelatihan operator dan uji verifikasi daya setelah pemasangan.", "kenapa": "Loop yang dibiarkan manual pada 100% menghapus seluruh penghematan, jadi kriteria harus tertulis dan dipantau." }
+      {
+        "t": "Hitung daya pada putaran 80%",
+        "isi": "0,8 × 0,8 × 0,8 = 0,512. Daya pompa = 0,512 × 50 = 25,6 kW.",
+        "kenapa": "Menurut hukum afinitas, daya sebanding pangkat tiga putaran."
+      },
+      {
+        "t": "Tambahkan rugi VSD",
+        "isi": "Daya input = 25,6 ÷ 0,97 = 26,39 kW. Penghematan daya = 50 − 26,39 = 23,61 kW.",
+        "kenapa": "VSD sendiri memakan sekitar 3% energi, jadi harus diperhitungkan supaya klaim tidak berlebihan."
+      },
+      {
+        "t": "Hitung energi dan rupiah per tahun",
+        "isi": "23,61 × 7.000 = 165.270 kWh per tahun. Nilai = 165.270 × Rp 1.300 = Rp 214,9 juta per tahun.",
+        "kenapa": "Penghematan per jam dikali jam operasi memberi penghematan tahunan."
+      },
+      {
+        "t": "Hitung payback dan NPV",
+        "isi": "Payback = 150 ÷ 214,9 = 0,70 tahun, kira-kira 8,4 bulan. Faktor anuitas 10 tahun pada 10% = (1 − 1,1^−10) ÷ 0,1 = 6,1446. NPV = 214,9 × 6,1446 − 150 = Rp 1.170,5 juta.",
+        "kenapa": "Payback cepat dipahami, sedangkan NPV menunjukkan nilai selama umur VSD."
+      },
+      {
+        "t": "Bandingkan dengan cara yang salah",
+        "isi": "Hukum linier: 0,2 × 50 × 7.000 = 70.000 kWh (terlalu kecil). Hukum kuadrat: (1 − 0,64) × 50 × 7.000 = 126.000 kWh (terlalu kecil). Tanpa rugi VSD: 24,4 × 7.000 = 170.800 kWh (terlalu besar).",
+        "kenapa": "Asesor sering menguji apakah kamu memakai pangkat tiga dan rugi VSD dengan benar."
+      },
+      {
+        "t": "Tulis kriteria dan spesifikasi",
+        "isi": "SOP: VSD wajib mode otomatis dengan set point tekanan diferensial, katup throttling dibuka penuh, dan hanya kepala utilitas yang boleh mengubah set point. Spesifikasi pembelian: VSD dengan pelatihan operator dan uji verifikasi daya setelah pemasangan.",
+        "kenapa": "Loop yang dibiarkan manual pada 100% menghapus seluruh penghematan, jadi kriteria harus tertulis dan dipantau."
+      }
     ],
     "jawaban": "VSD menurunkan daya pompa dari 50 kW ke sekitar 26,39 kW, menghemat sekitar 165.270 kWh atau Rp 214,9 juta per tahun. Payback sekitar 8,4 bulan dan NPV sekitar Rp 1,17 miliar. Penghematan baru nyata bila VSD dijalankan otomatis sesuai kriteria di SOP dan diverifikasi dengan pengukuran daya.",
-    "pelajaran": "Hukum afinitas membuat penurunan putaran kecil memberi penghematan besar. Tetapi hitungan hanya menjadi kenyataan bila kriteria operasinya ditulis, dikunci, dan dipantau. Bila ada tekanan statis tetap, periksa kurva sistem karena penghematannya lebih kecil."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Hukum afinitas membuat penurunan putaran kecil memberi penghematan besar."
+      },
+      {
+        "k": "Syarat",
+        "t": "Hitungan hanya menjadi kenyataan bila kriteria operasinya ditulis, dikunci, dan dipantau."
+      },
+      {
+        "k": "Perhatian",
+        "t": "Bila ada tekanan statis tetap, periksa kurva sistem karena penghematannya lebih kecil."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Pilih SEU dan parameternya", "cara": "Ambil daftar SEU dari tinjauan energi. Untuk tiap SEU, tulis parameter yang memengaruhi konsumsi, seperti set point, tekanan, jadwal, dan mode kendali.", "kenapa": "Pengendalian operasional difokuskan pada pemakai energi terbesar.", "hasil": "Daftar parameter per SEU." },
-    { "t": "Tetapkan nilai, toleransi, dan kewenangan", "cara": "Tentukan nilai dari kebutuhan proses dan data desain. Tulis toleransi, siapa yang boleh mengubah, dan respons bila menyimpang. Hitung manfaatnya dengan aturan praktis.", "kenapa": "Kriteria berangka dan berpemilik lebih mudah ditegakkan.", "hasil": "Tabel kriteria operasi dan pemeliharaan." },
-    { "t": "Masukkan ke SOP dan komunikasikan", "cara": "Tulis kriteria di SOP, tempel di dekat panel, dan sampaikan di briefing semua shift. Termasuk kontraktor yang mengoperasikan SEU.", "kenapa": "Kriteria yang tidak diketahui operator tidak akan dijalankan.", "hasil": "SOP SEU dan rekaman sosialisasi." },
-    { "t": "Pantau kepatuhan", "cara": "Bandingkan logsheet atau tren historian dengan kriteria setiap minggu. Pasang alarm, catat penyimpangan, dan cari penyebabnya.", "kenapa": "Tanpa pemantauan, kriteria hanya tulisan.", "hasil": "Catatan penyimpangan dan tindak lanjut." },
-    { "t": "Atur pemeliharaan berbasis energi", "cara": "Tetapkan pemicu pemeliharaan dari indikator energi, seperti pendekatan kondensor, suhu gas buang, jatuh tekanan filter, dan laju kebocoran.", "kenapa": "Efisiensi merosot pelan-pelan sebelum alat benar-benar rusak.", "hasil": "Jadwal dan pemicu pemeliharaan." },
-    { "t": "Kendalikan perubahan", "cara": "Setiap perubahan terencana pada SEU memakai formulir manajemen perubahan yang menilai dampaknya pada kriteria, EnPI, EnB, dan kompetensi. Perubahan darurat, seperti loop dipindah ke manual, dibatasi waktunya.", "kenapa": "Perubahan yang tidak terkendali sering diam-diam menghapus penghematan.", "hasil": "Formulir dan register perubahan." },
-    { "t": "Tinjau desain proyek baru", "cara": "Libatkan tim energi sejak konsep. Periksa ukuran terhadap beban nyata, kendali variabel, jatuh tekanan, pemulihan panas, isolasi, dan sub-meter. Simpan hasil kajian.", "kenapa": "Klausul 8.2 meminta hasil pertimbangan desain disimpan, dan tahap ini paling murah untuk berhemat.", "hasil": "Catatan kajian desain energi." },
-    { "t": "Masukkan kriteria energi ke pengadaan", "cara": "Tambahkan parameter kinerja, syarat minimum seperti motor IE3, uji verifikasi, dan evaluasi LCC ke template spesifikasi. Beri tahu pemasok secara tertulis dan perbarui katalog gudang.", "kenapa": "Pemasok tidak menawarkan model efisien bila tidak diberi tahu.", "hasil": "Spesifikasi dan dokumen tender berkriteria energi." },
-    { "t": "Periksa spesifikasi pembelian energi", "cara": "Cocokkan daya tersambung dan golongan tarif dengan profil beban. Hitung biaya kelebihan kVArh dan peluang geser beban. Laporkan penghematan biaya terpisah dari kWh.", "kenapa": "Klausul 8.3 juga berlaku untuk energi yang dibeli.", "hasil": "Evaluasi tarif dan kualitas daya." }
+    {
+      "t": "Pilih SEU dan parameternya",
+      "cara": "Ambil daftar SEU dari tinjauan energi. Untuk tiap SEU, tulis parameter yang memengaruhi konsumsi, seperti set point, tekanan, jadwal, dan mode kendali.",
+      "kenapa": "Pengendalian operasional difokuskan pada pemakai energi terbesar.",
+      "hasil": "Daftar parameter per SEU."
+    },
+    {
+      "t": "Tetapkan nilai, toleransi, dan kewenangan",
+      "cara": "Tentukan nilai dari kebutuhan proses dan data desain. Tulis toleransi, siapa yang boleh mengubah, dan respons bila menyimpang. Hitung manfaatnya dengan aturan praktis.",
+      "kenapa": "Kriteria berangka dan berpemilik lebih mudah ditegakkan.",
+      "hasil": "Tabel kriteria operasi dan pemeliharaan."
+    },
+    {
+      "t": "Masukkan ke SOP dan komunikasikan",
+      "cara": "Tulis kriteria di SOP, tempel di dekat panel, dan sampaikan di briefing semua shift. Termasuk kontraktor yang mengoperasikan SEU.",
+      "kenapa": "Kriteria yang tidak diketahui operator tidak akan dijalankan.",
+      "hasil": "SOP SEU dan rekaman sosialisasi."
+    },
+    {
+      "t": "Pantau kepatuhan",
+      "cara": "Bandingkan logsheet atau tren historian dengan kriteria setiap minggu. Pasang alarm, catat penyimpangan, dan cari penyebabnya.",
+      "kenapa": "Tanpa pemantauan, kriteria hanya tulisan.",
+      "hasil": "Catatan penyimpangan dan tindak lanjut."
+    },
+    {
+      "t": "Atur pemeliharaan berbasis energi",
+      "cara": "Tetapkan pemicu pemeliharaan dari indikator energi, seperti pendekatan kondensor, suhu gas buang, jatuh tekanan filter, dan laju kebocoran.",
+      "kenapa": "Efisiensi merosot pelan-pelan sebelum alat benar-benar rusak.",
+      "hasil": "Jadwal dan pemicu pemeliharaan."
+    },
+    {
+      "t": "Kendalikan perubahan",
+      "cara": "Setiap perubahan terencana pada SEU memakai formulir manajemen perubahan yang menilai dampaknya pada kriteria, EnPI, EnB, dan kompetensi. Perubahan darurat, seperti loop dipindah ke manual, dibatasi waktunya.",
+      "kenapa": "Perubahan yang tidak terkendali sering diam-diam menghapus penghematan.",
+      "hasil": "Formulir dan register perubahan."
+    },
+    {
+      "t": "Tinjau desain proyek baru",
+      "cara": "Libatkan tim energi sejak konsep. Periksa ukuran terhadap beban nyata, kendali variabel, jatuh tekanan, pemulihan panas, isolasi, dan sub-meter. Simpan hasil kajian.",
+      "kenapa": "Klausul 8.2 meminta hasil pertimbangan desain disimpan, dan tahap ini paling murah untuk berhemat.",
+      "hasil": "Catatan kajian desain energi."
+    },
+    {
+      "t": "Masukkan kriteria energi ke pengadaan",
+      "cara": "Tambahkan parameter kinerja, syarat minimum seperti motor IE3, uji verifikasi, dan evaluasi LCC ke template spesifikasi. Beri tahu pemasok secara tertulis dan perbarui katalog gudang.",
+      "kenapa": "Pemasok tidak menawarkan model efisien bila tidak diberi tahu.",
+      "hasil": "Spesifikasi dan dokumen tender berkriteria energi."
+    },
+    {
+      "t": "Periksa spesifikasi pembelian energi",
+      "cara": "Cocokkan daya tersambung dan golongan tarif dengan profil beban. Hitung biaya kelebihan kVArh dan peluang geser beban. Laporkan penghematan biaya terpisah dari kWh.",
+      "kenapa": "Klausul 8.3 juga berlaku untuk energi yang dibeli.",
+      "hasil": "Evaluasi tarif dan kualitas daya."
+    }
   ],
   "rangkuman": [
     "Klausul 8 mengatur operasi (8.1), desain (8.2), dan pengadaan (8.3), dan semuanya harus dibuktikan dengan rekaman.",
@@ -183,13 +729,37 @@
     "Penghematan biaya dari tarif atau faktor daya dilaporkan terpisah dari penghematan energi fisik."
   ],
   "cek": [
-    { "q": "Sebutkan tiga bagian klausul 8 ISO 50001 yang menjadi elemen unit ini.", "a": "8.1 perencanaan dan pengendalian operasional, 8.2 desain, dan 8.3 pengadaan." },
-    { "q": "Mengapa set point SEU harus punya kewenangan perubahan yang tertulis?", "a": "Karena bila siapa saja boleh mengubahnya, kriteria hemat energi bisa hilang tanpa diketahui. Kewenangan tertulis dan manajemen perubahan menjaga kriteria tetap berlaku." },
-    { "q": "Chiller menyerap rata-rata 400 kW selama 6.000 jam per tahun. Set point air naik dari 7 °C ke 9 °C, dan anggap setiap 1 °C menghemat 2,5%. Berapa penghematannya?", "a": "Penghematan relatif = 2 × 2,5% = 5%. Konsumsi = 400 × 6.000 = 2.400.000 kWh. Penghematan = 0,05 × 2.400.000 = 120.000 kWh per tahun." },
-    { "q": "Kompresor 150 kW dengan faktor beban 80% beroperasi 6.000 jam per tahun. Tekanan turun 1 bar dan anggap menghemat 7%. Berapa penghematannya?", "a": "Daya rata-rata = 150 × 0,8 = 120 kW. Konsumsi = 120 × 6.000 = 720.000 kWh. Penghematan = 0,07 × 720.000 = 50.400 kWh per tahun." },
-    { "q": "Sebuah fan diturunkan ke putaran 70%. Berapa persen daya penuh yang masih dipakai menurut hukum afinitas, belum termasuk rugi VSD?", "a": "0,7 × 0,7 × 0,7 = 0,343, jadi sekitar 34,3% daya penuh." },
-    { "q": "Beban poros pompa 30 kW, 5.000 jam per tahun. Motor IE2 efisiensi 93%, motor IE3 efisiensi 94,5%. Berapa energi yang dihemat dengan IE3?", "a": "Daya input IE2 = 30 ÷ 0,93 = 32,26 kW. Daya input IE3 = 30 ÷ 0,945 = 31,75 kW. Selisih sekitar 0,512 kW × 5.000 = sekitar 2.560 kWh per tahun." },
-    { "q": "Pabrik memakai 300.000 kWh per bulan pada faktor daya 0,80. Memakai contoh ketentuan di bahan modul (batas bebas 62% dari kWh), berapa kVArh yang dikenai biaya?", "a": "tan φ = √(1 − 0,64) ÷ 0,8 = 0,75. kVArh = 0,75 × 300.000 = 225.000. Batas = 0,62 × 300.000 = 186.000. Yang dikenai biaya hanya kelebihannya, yaitu 39.000 kVArh." },
-    { "q": "Satu titik bocor membuang 0,5 m³ udara tekan per menit. Energi spesifik 0,12 kWh per m³, operasi 8.000 jam per tahun. Berapa energi yang hilang?", "a": "0,5 × 60 = 30 m³ per jam. Volume = 30 × 8.000 = 240.000 m³ per tahun. Energi = 240.000 × 0,12 = 28.800 kWh per tahun." }
+    {
+      "q": "Sebutkan tiga bagian klausul 8 ISO 50001 yang menjadi elemen unit ini.",
+      "a": "8.1 perencanaan dan pengendalian operasional, 8.2 desain, dan 8.3 pengadaan."
+    },
+    {
+      "q": "Mengapa set point SEU harus punya kewenangan perubahan yang tertulis?",
+      "a": "Karena bila siapa saja boleh mengubahnya, kriteria hemat energi bisa hilang tanpa diketahui. Kewenangan tertulis dan manajemen perubahan menjaga kriteria tetap berlaku."
+    },
+    {
+      "q": "Chiller menyerap rata-rata 400 kW selama 6.000 jam per tahun. Set point air naik dari 7 °C ke 9 °C, dan anggap setiap 1 °C menghemat 2,5%. Berapa penghematannya?",
+      "a": "Penghematan relatif = 2 × 2,5% = 5%. Konsumsi = 400 × 6.000 = 2.400.000 kWh. Penghematan = 0,05 × 2.400.000 = 120.000 kWh per tahun."
+    },
+    {
+      "q": "Kompresor 150 kW dengan faktor beban 80% beroperasi 6.000 jam per tahun. Tekanan turun 1 bar dan anggap menghemat 7%. Berapa penghematannya?",
+      "a": "Daya rata-rata = 150 × 0,8 = 120 kW. Konsumsi = 120 × 6.000 = 720.000 kWh. Penghematan = 0,07 × 720.000 = 50.400 kWh per tahun."
+    },
+    {
+      "q": "Sebuah fan diturunkan ke putaran 70%. Berapa persen daya penuh yang masih dipakai menurut hukum afinitas, belum termasuk rugi VSD?",
+      "a": "0,7 × 0,7 × 0,7 = 0,343, jadi sekitar 34,3% daya penuh."
+    },
+    {
+      "q": "Beban poros pompa 30 kW, 5.000 jam per tahun. Motor IE2 efisiensi 93%, motor IE3 efisiensi 94,5%. Berapa energi yang dihemat dengan IE3?",
+      "a": "Daya input IE2 = 30 ÷ 0,93 = 32,26 kW. Daya input IE3 = 30 ÷ 0,945 = 31,75 kW. Selisih sekitar 0,512 kW × 5.000 = sekitar 2.560 kWh per tahun."
+    },
+    {
+      "q": "Pabrik memakai 300.000 kWh per bulan pada faktor daya 0,80. Memakai contoh ketentuan di bahan modul (batas bebas 62% dari kWh), berapa kVArh yang dikenai biaya?",
+      "a": "tan φ = √(1 − 0,64) ÷ 0,8 = 0,75. kVArh = 0,75 × 300.000 = 225.000. Batas = 0,62 × 300.000 = 186.000. Yang dikenai biaya hanya kelebihannya, yaitu 39.000 kVArh."
+    },
+    {
+      "q": "Satu titik bocor membuang 0,5 m³ udara tekan per menit. Energi spesifik 0,12 kWh per m³, operasi 8.000 jam per tahun. Berapa energi yang hilang?",
+      "a": "0,5 × 60 = 30 m³ per jam. Volume = 30 × 8.000 = 240.000 m³ per tahun. Energi = 240.000 × 0,12 = 28.800 kWh per tahun."
+    }
   ]
 }
