@@ -18,7 +18,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/materi-s6.js'), 'utf8'), c
 const M = ctx.MATERI_S6 || {};
 
 // Satuan dan simbol yang lazim, boleh dipakai tanpa entri singkatan.
-const BEBAS = new Set(['GJ', 'MJ', 'TJ', 'MWh', 'GWh', 'MW', 'GW', 'MVA', 'CO2', 'tCO2', 'kgCO2', 'tCO2e', 'NO', 'OK', 'PV', 'DC', 'AC', 'PT', 'CV']);
+const BEBAS = new Set(['GJ', 'MJ', 'TJ', 'MWh', 'GWh', 'MW', 'GW', 'MVA', 'CO2', 'tCO2', 'kgCO2', 'tCO2e', 'NO', 'OK', 'PV', 'DC', 'AC', 'PT', 'CV', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII']);
 
 const teks = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(teks) : v && typeof v === 'object' ? Object.values(v).flatMap(teks) : [];
 const str = (v, min = 1) => typeof v === 'string' && v.trim().length >= min;
