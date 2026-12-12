@@ -1,0 +1,201 @@
+{
+  "kode": "4F.08",
+  "tujuan": {
+    "kenapa": "Memasang alat ukur di panel bertegangan seperti bekerja di tepi jurang. Rencana yang rinci dan prosedur keselamatan adalah pagar pengamannya. Rencana juga menentukan apakah data 7 hari yang kamu bawa pulang benar atau sia-sia karena satu CT terpasang terbalik.",
+    "bisa": [
+      "Menentukan parameter listrik yang direkam: tegangan dan arus per fasa, P, Q, S, PF, THD, ketidakseimbangan, dan profil beban.",
+      "Menghitung daya semu tiga fasa, faktor daya, daya reaktif, kelebihan kVArh, dan perkiraan kapasitor.",
+      "Memilih titik ukur di SLD dan memilih CT sesuai rentang arus.",
+      "Menentukan durasi, interval, dan kebutuhan memori logging.",
+      "Menyusun prosedur keselamatan kerja listrik: izin kerja, JSA, APD, LOTO, dan pendamping berwenang."
+    ],
+    "hasil": "Rencana pengukuran kelistrikan dengan titik ukur yang ditandai di SLD, prosedur pemasangan dan ceklis keselamatan, izin kerja, serta daftar APD.",
+    "bekal": "Sebaiknya kamu sudah memegang data dari tahap pengumpulan data kelistrikan: SLD, rekening PLN 12 bulan, data trafo, dan data kapasitor."
+  },
+  "singkatan": [
+    { "s": "PF", "p": "Power Factor (faktor daya)", "a": "Daya aktif dibagi daya semu; nilai 1 berarti semua arus menghasilkan kerja." },
+    { "s": "THD", "p": "Total Harmonic Distortion", "a": "Ukuran cacat bentuk gelombang: RMS semua harmonisa dibagi RMS komponen dasar 50 Hz, dalam persen." },
+    { "s": "TDD", "p": "Total Demand Distortion", "a": "Seperti THD arus, tetapi dibagi arus beban demand maksimum IL; dipakai IEEE 519-2014 untuk menilai distorsi arus." },
+    { "s": "RMS", "p": "Root Mean Square", "a": "Nilai efektif arus atau tegangan, yaitu nilai yang menghasilkan panas sama dengan arus searah." },
+    { "s": "IL", "p": "Arus beban demand maksimum (load current)", "a": "Arus beban demand maksimum di titik evaluasi, lazimnya rata-rata demand maksimum 12 bulan." },
+    { "s": "SLD", "p": "Single Line Diagram", "a": "Gambar satu garis yang menunjukkan aliran listrik dari trafo ke panel, feeder, dan beban." },
+    { "s": "SEU", "p": "Significant Energy Use", "a": "Penggunaan energi signifikan, misalnya chiller, kompresor, atau lini produksi besar." },
+    { "s": "LVMDP", "p": "Low Voltage Main Distribution Panel", "a": "Panel utama tegangan rendah yang menerima daya dari trafo dan membaginya ke feeder." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Sensor arus yang dijepit pada kabel atau dipasang di panel, dengan rasio seperti 800/5 A." },
+    { "s": "PCC", "p": "Point of Common Coupling", "a": "Titik sambung bersama tempat batas harmonisa IEEE 519-2014 dievaluasi." },
+    { "s": "MCC", "p": "Motor Control Center", "a": "Panel yang berisi starter dan pengaman untuk sekelompok motor." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor elektronik; salah satu sumber harmonisa." },
+    { "s": "UPS", "p": "Uninterruptible Power Supply", "a": "Catu daya cadangan berbaterai; beban elektronik yang juga menghasilkan harmonisa." },
+    { "s": "LED", "p": "Light Emitting Diode", "a": "Lampu hemat energi yang memakai rangkaian elektronik dan ikut menghasilkan harmonisa." },
+    { "s": "DOL", "p": "Direct On Line", "a": "Cara menyalakan motor langsung ke jaringan; arus awalnya besar dan bisa membuat tegangan turun sesaat." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik; meternya mencatat demand 15 menit, kWh WBP dan LWBP, serta kVArh." },
+    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam beban puncak PLN, umumnya 17.00–22.00, dengan tarif berbeda." },
+    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Semua jam di luar WBP." },
+    { "s": "AMR", "p": "Automatic Meter Reading", "a": "Pembacaan meter PLN jarak jauh; datanya bisa diminta untuk dicocokkan dengan hasil logging." },
+    { "s": "PLTS", "p": "Pembangkit Listrik Tenaga Surya", "a": "Sumber listrik dari panel surya; bila ada, diukur serempak dengan sumber lain." },
+    { "s": "IEEE", "p": "Institute of Electrical and Electronics Engineers", "a": "Organisasi profesi yang menerbitkan IEEE 519-2014 tentang batas harmonisa." },
+    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Badan standar kelistrikan dunia; IEC 61000-4-30 mengatur kelas alat kualitas daya, IEC 61010 kategori pengukuran." },
+    { "s": "NEMA", "p": "National Electrical Manufacturers Association", "a": "Asosiasi produsen listrik Amerika; definisi ketidakseimbangan tegangan mengikuti NEMA." },
+    { "s": "NFPA", "p": "National Fire Protection Association", "a": "Asosiasi Amerika yang menerbitkan NFPA 70E tentang batas pendekatan dan busur api." },
+    { "s": "CAT", "p": "Kategori pengukuran (measurement category)", "a": "Tingkat ketahanan alat terhadap lonjakan tegangan menurut IEC 61010; CAT IV di sumber instalasi, CAT III di panel distribusi." },
+    { "s": "IV", "p": "Empat (angka Romawi)", "a": "Dipakai dalam CAT IV, kategori tertinggi untuk sumber instalasi." },
+    { "s": "III", "p": "Tiga (angka Romawi)", "a": "Dipakai dalam CAT III, kategori untuk panel distribusi." },
+    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan seperti sarung tangan isolasi, pelindung wajah, dan pakaian tahan busur api." },
+    { "s": "JSA", "p": "Job Safety Analysis", "a": "Uraian bahaya dan pengendaliannya untuk setiap langkah kerja." },
+    { "s": "LOTO", "p": "Lock Out Tag Out", "a": "Mengunci dan melabeli pemutus yang sudah dipadamkan agar tidak dinyalakan selama pekerjaan." },
+    { "s": "KUK", "p": "Kriteria Unjuk Kerja", "a": "Ukuran yang dipakai asesor untuk menilai apakah kamu kompeten; keselamatan termasuk di dalamnya." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan standar dunia; ISO 50001:2018 klausul 6.6 menuntut alat ukur yang akurat dan terkalibrasi." },
+    { "s": "PIC", "p": "Person in Charge", "a": "Orang yang ditunjuk bertanggung jawab atas satu tugas, misalnya mencatat kejadian operasi selama logging." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini bagian dari skema Auditor Energi SKKNI 53/2018." }
+  ],
+  "kata": [
+    { "t": "Daya aktif (P)", "a": "Daya yang benar-benar menghasilkan kerja, dalam kW.", "contoh": "Motor pompa memakai 45 kW untuk mengalirkan air." },
+    { "t": "Daya reaktif (Q)", "a": "Daya yang bolak-balik antara sumber dan beban induktif tanpa menghasilkan kerja, dalam kVAR.", "contoh": "Motor membutuhkan daya reaktif untuk membangun medan magnet." },
+    { "t": "Daya semu (S)", "a": "Gabungan vektor daya aktif dan reaktif, dalam kVA.", "contoh": "Trafo 1.000 kVA dibebani 623,5 kVA berarti terbebani sekitar 62%." },
+    { "t": "kVArh", "a": "Energi reaktif yang dicatat meter PLN; kelebihannya ditagih bila faktor daya rata-rata di bawah 0,85.", "contoh": "Batas bebas kVArh adalah 0,62 kali kWh." },
+    { "t": "Harmonisa", "a": "Arus atau tegangan dengan frekuensi kelipatan 50 Hz yang membuat gelombang cacat.", "contoh": "Harmonisa ketiga berfrekuensi 150 Hz dan menjumlah di kabel netral." },
+    { "t": "Ketidakseimbangan", "a": "Selisih tegangan atau arus antar fasa, dihitung dari deviasi maksimum terhadap rata-rata.", "contoh": "Tegangan sebaiknya kurang dari 1%, arus kurang dari 10%." },
+    { "t": "Demand 15 menit", "a": "Daya rata-rata dalam satu blok 15 menit yang dimulai pada menit :00, :15, :30, dan :45, seperti dicatat meter PLN.", "contoh": "Demand puncak 820 kW terjadi pada blok 14.15–14.30." },
+    { "t": "Faktor beban", "a": "Daya rata-rata dibagi demand puncak; makin mendekati 1, beban makin merata.", "contoh": "Rata-rata 500 kW dan puncak 820 kW memberi faktor beban 0,61." },
+    { "t": "CT Rogowski", "a": "Sensor arus fleksibel tanpa inti besi yang mudah dipasang tanpa memutus kabel; cocok untuk arus besar, kurang akurat untuk arus kecil.", "contoh": "Rogowski 3.000 A untuk incoming trafo." },
+    { "t": "Kelas A dan kelas S", "a": "Kelas alat kualitas daya menurut IEC 61000-4-30; kelas A untuk kepatuhan dan kontrak, kelas S untuk survei.", "contoh": "Hasil yang akan dipakai sebagai bukti ke pemasok listrik memakai alat kelas A." },
+    { "t": "Event", "a": "Rekaman yang dipicu ambang, lengkap dengan bentuk gelombang di sekitar kejadian.", "contoh": "Tegangan turun di bawah 90% nominal saat motor besar menyala." },
+    { "t": "Izin kerja", "a": "Dokumen tertulis yang mengizinkan pekerjaan berisiko di lokasi dan waktu tertentu, ditandatangani pemberi dan penerima izin.", "contoh": "Izin memasang analyzer di LVMDP pada Sabtu pukul 07.00–09.00." },
+    { "t": "Busur api (arc flash)", "a": "Ledakan panas dan cahaya akibat hubung singkat lewat udara; energinya dinyatakan dalam cal/cm² pada jarak kerja.", "contoh": "Label panel menyebut 12 cal/cm², jadi pakaian tahan busur minimal 12 cal/cm²." },
+    { "t": "Diagram vektor", "a": "Tampilan sudut tegangan dan arus tiap fasa di layar analyzer.", "contoh": "Dipakai untuk memastikan CT dan kabel tegangan tiap fasa berpasangan benar." }
+  ],
+  "teori": [
+    {
+      "nama": "Segitiga daya",
+      "inti": "Daya aktif, reaktif, dan semu berhubungan seperti sisi segitiga siku-siku, bukan dijumlah biasa.",
+      "jelas": "P adalah sisi datar, Q adalah sisi tegak, dan S adalah sisi miringnya. Jadi S² = P² + Q². Kesalahan paling umum adalah menghitung Q sebagai S dikurangi P. Pada sistem tiga fasa, daya semu dihitung dari √3 kali tegangan antarfasa kali arus, bukan 3 kali. Faktor daya adalah P dibagi S.",
+      "analogi": "Seperti menarik koper dengan tali miring: hanya tarikan mendatar yang memindahkan koper (P), tarikan ke atas terbuang (Q), dan tenaga di talimu adalah gabungannya (S).",
+      "rumus": "S = √3 × V × I ÷ 1.000 (kVA), dengan V tegangan antarfasa dalam volt dan I arus per fasa dalam ampere. PF = P ÷ S. Q = √(S² − P²). Kapasitor Qc = P × (tan φ1 − tan φ2), dengan φ1 sudut dari PF awal dan φ2 dari PF target."
+    },
+    {
+      "nama": "Kelebihan kVArh pada rekening PLN",
+      "inti": "PLN menagih kelebihan energi reaktif bila faktor daya rata-rata di bawah 0,85.",
+      "jelas": "Faktor daya 0,85 setara dengan kVArh sebesar 0,62 kali kWh. Jadi batas bebas kVArh adalah 0,62 × kWh. Yang melebihi batas itu ditagih sesuai ketentuan PLN. Bulan yang punya kelebihan kVArh menjadi petunjuk bahwa kapasitor bermasalah. Karena itu rencana harus merekam profil kW, kVAR, dan PF di incoming.",
+      "analogi": "Seperti kuota internet: sampai batas tertentu gratis, kelebihannya dibayar terpisah.",
+      "rumus": "Batas kVArh = 0,62 × kWh. Kelebihan = kVArh − batas. PF rata-rata = kWh ÷ √(kWh² + kVArh²)."
+    },
+    {
+      "nama": "Harmonisa, arus RMS, THD, dan TDD",
+      "inti": "Harmonisa menambah arus RMS, dan batasnya dinilai menurut IEEE 519-2014.",
+      "jelas": "Beban elektronik seperti VSD, UPS, dan lampu LED menghasilkan harmonisa. Harmonisa membuat arus RMS lebih besar dari arus dasarnya, jadi CT dipilih terhadap arus RMS total dan alat harus true RMS. THD membagi harmonisa dengan komponen dasar. TDD membaginya dengan arus demand maksimum IL, sehingga THD tinggi pada beban ringan belum tentu pelanggaran. Batas TDD bergantung pada rasio Isc/IL. Batas THD tegangan menurut IEEE 519-2014 adalah 8% untuk bus sampai 1 kV dan 5% untuk 1–69 kV.",
+      "analogi": "Seperti jalan yang dipenuhi motor kecil di sela mobil: jalannya jadi lebih padat walau jumlah penumpang yang sampai tujuan sama.",
+      "rumus": "I RMS = I1 × √(1 + THD²), dengan I1 arus dasar dan THD dalam pecahan. Isc ≈ arus nominal trafo ÷ impedansi trafo (sumber dianggap tak terhingga). Arus nominal trafo = kVA ÷ (√3 × kV). Batas TDD: Isc/IL < 20: 5%; 20–50: 8%; 50–100: 12%; 100–1.000: 15%; > 1.000: 20%."
+    },
+    {
+      "nama": "Durasi, interval, dan memori logging",
+      "inti": "Rekam minimal satu siklus operasi penuh, dengan interval 1–15 menit yang muat di memori.",
+      "jelas": "Siklus pabrik dan gedung biasanya mingguan, jadi logging minimal 7 hari termasuk hari libur. IEEE 519-2014 juga menilai data seminggu. Interval 15 menit selaras dengan blok demand PLN. Kejadian singkat seperti dip ditangkap dengan perekaman event, bukan dengan interval 1 detik. Memori dihitung sebelum pemasangan karena ukuran rekaman membesar bila harmonisa ikut disimpan.",
+      "analogi": "Seperti merekam kegiatan kelas: rekam satu minggu penuh, bukan hanya hari Senin, dan pastikan kartu memori kamera cukup.",
+      "rumus": "Jumlah rekaman yang muat = memori ÷ ukuran satu rekaman. Kebutuhan = jumlah hari × (1.440 ÷ interval dalam menit). Pilih interval terpendek yang kebutuhannya tidak melebihi kapasitas."
+    },
+    {
+      "nama": "Hierarki pengendalian bahaya listrik",
+      "inti": "Utamakan menghilangkan bahaya; bekerja bertegangan adalah pilihan terakhir.",
+      "jelas": "Bahaya utama di panel adalah sengatan listrik dan busur api. Pilihan pertama adalah memasang alat saat pemadaman terjadwal. Pilihan berikutnya adalah memakai terminal uji CT tanpa membuka bagian bertegangan. Bila tetap harus bertegangan, pakai APD sesuai label busur api, izin kerja, dan pendamping berwenang. Tanpa pendamping, pekerjaan ditunda.",
+      "analogi": "Seperti menyeberang jalan: paling aman lewat jembatan, lalu lewat zebra cross dengan lampu merah, dan paling akhir menyeberang sambil diawasi dengan rompi terang."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Posisi unit dan landasan standar",
+      "poin": "Unit ini mengubah data kelistrikan menjadi rencana pengukuran yang aman dan bisa dijalankan.",
+      "jelas": "Masukannya adalah SLD, rekening PLN, data trafo, dan data kapasitor dari tahap pengumpulan data. Keluarannya dipakai saat pengukuran dijalankan. Asesor menilai tiga hal bersama: parameter yang tepat, titik dan durasi yang representatif, dan keselamatan kerja listrik. Standar yang dipakai antara lain IEEE 519-2014 untuk harmonisa, IEC 61000-4-30 untuk kelas alat, IEC 61010 untuk kategori pengukuran, dan Permenaker No. 12 Tahun 2015 untuk K3 listrik. Rekening PLN juga dicek: kelebihan kVArh muncul bila kVArh melebihi 0,62 kali kWh.",
+      "ingat": "Rencana yang bagus secara teknis tetapi tanpa izin kerja dan pendamping dinilai belum kompeten."
+    },
+    {
+      "judul": "Parameter dan rumus yang wajib dikuasai",
+      "poin": "P, Q, dan S berhubungan secara vektor; kuasai S = √3 × V × I, PF = P ÷ S, dan Q = √(S² − P²).",
+      "jelas": "Parameter dasar adalah tegangan dan arus per fasa. Lalu ada daya aktif, reaktif, semu, faktor daya, THD tegangan dan arus, ketidakseimbangan, arus netral, energi, dan demand 15 menit. Daya semu tiga fasa memakai √3, bukan 3. Daya reaktif dihitung dari akar selisih kuadrat. Harmonisa menambah arus RMS, jadi CT dipilih terhadap arus RMS total. Pada panel beban elektronik, harmonisa ketiga dari ketiga fasa menjumlah di netral, sehingga netral perlu CT tersendiri.",
+      "ingat": "Jangan pernah menghitung Q sebagai S dikurangi P."
+    },
+    {
+      "judul": "Titik ukur di panel",
+      "poin": "Tandai titik ukur di SLD sebelum datang, lalu pilih CT sesuai arusnya.",
+      "jelas": "Prioritas pertama adalah incoming trafo atau LVMDP, tempat profil total dan kualitas daya terlihat. Tempat ini cocok untuk analyzer kelas A. Prioritas kedua adalah feeder SEU seperti chiller, kompresor, dan lini produksi besar, yang dipasangi logger. Feeder kecil cukup diukur sesaat. CT Rogowski cocok untuk arus besar, sedangkan CT inti besi lebih tepat untuk arus kecil. Untuk keluhan kapasitor rusak, tambahkan titik di feeder bank kapasitor dan di input MCC VSD terbesar. Jangan pernah membuka rangkaian sekunder CT yang sedang dialiri arus.",
+      "ingat": "Titik ukur dipilih untuk menjawab pertanyaan audit, bukan karena panelnya mudah dibuka."
+    },
+    {
+      "judul": "Durasi, interval, dan memori",
+      "poin": "Logging minimal 7 hari termasuk hari libur, dengan tren 1–15 menit dan perekaman event untuk kejadian singkat.",
+      "jelas": "Durasi harus mencakup satu siklus operasi penuh, biasanya mingguan. Bila ada pola bulanan, durasi diperpanjang. Interval 15 menit selaras dengan blok demand PLN, dan jam alat disinkronkan dengan meter PLN supaya cocok dengan data AMR dan pembagian WBP dan LWBP. Dip saat motor DOL menyala hanya sepersekian detik, jadi ditangkap dengan event berambang dip, swell, dan interupsi. Hitung memori dulu: bagi memori dengan ukuran rekaman, lalu bandingkan dengan kebutuhan rekaman.",
+      "ingat": "Interval 1 detik selama 7 hari hanya memenuhi memori, bukan menangkap masalah."
+    },
+    {
+      "judul": "Keselamatan kerja listrik",
+      "poin": "Rencana wajib memuat izin kerja, JSA, pengarahan singkat, APD sesuai label busur api, dan pendamping berwenang.",
+      "jelas": "Izin kerja memuat lokasi panel, uraian pekerjaan, bahaya, APD, status isolasi, pelaksana, pendamping, dan masa berlaku. JSA menguraikan bahaya per langkah kerja. Alat dan aksesorinya minimal CAT IV untuk incoming LVMDP dan CAT III untuk panel distribusi. Pakaian tahan busur minimal sama dengan energi insiden di label panel. Bila panel harus dibuka dan bisa dipadamkan, jalankan LOTO: beri tahu pihak terdampak, padamkan, pasang gembok dan label, lalu uji ketiadaan tegangan. Bila pendamping tidak hadir, pekerjaan ditunda.",
+      "ingat": "Pengalaman auditor tidak menggantikan kewenangan pendamping."
+    },
+    {
+      "judul": "Verifikasi, jebakan, dan apa yang ditanya asesor",
+      "poin": "Sebelum pergi, verifikasi urutan fasa, vektor, daya per fasa, PF, dan bandingkan dengan meter panel.",
+      "jelas": "CT punya tanda panah yang harus searah aliran daya. Bila satu CT terbalik, daya fasa itu negatif dan total daya tinggal sekitar sepertiga. Rasio CT yang salah, misalnya 800/5 A disetel 600/5 A, membuat semua energi dan arus terbaca terlalu kecil. Selama logging, cek alat setiap hari dan unduh cadangan data. PIC klien mencatat kejadian operasi dengan jam tersinkron. Jebakan lain adalah memakai THD padahal yang dinilai TDD, dan memakai batas 5% untuk bus 400 V padahal IEEE 519-2014 memberi 8%.",
+      "ingat": "Satu CT terbalik bisa merusak seluruh data 7 hari."
+    }
+  ],
+  "peta": {
+    "baca": "Kotak tengah adalah rencana pengukuran kelistrikan. Bacalah searah: apa yang diukur, di mana, berapa lama, dengan alat apa, lalu bagaimana memasangnya dengan aman. Cabang keselamatan berlaku untuk semua cabang lain.",
+    "cabang": [
+      "Parameter: tegangan dan arus per fasa, P, Q, S, PF, THD, dan ketidakseimbangan.",
+      "Titik ukur: incoming trafo untuk profil total, panel SEU untuk beban besar, dan sub-panel pencahayaan.",
+      "Durasi dan interval: minimal 7 hari, interval 1–15 menit, dan catat kejadian produksi.",
+      "Alat: power analyzer kelas A atau S, CT Rogowski sesuai arus, dan sertifikat kalibrasi yang berlaku.",
+      "Keselamatan: izin kerja dan APD, pendamping berwenang, serta bahaya busur api dan urutan pemasangan."
+    ]
+  },
+  "kasus": {
+    "judul": "Rencana ukur kelistrikan di PT Benang Nusantara",
+    "cerita": "Sari adalah auditor energi yang merencanakan pengukuran di PT Benang Nusantara, pabrik pemintalan benang (perusahaan fiktif). Rekening PLN bulan lalu menunjukkan tagihan kelebihan kVArh. Dari survei awal, ia membaca arus dan daya di incoming LVMDP. Ia juga harus memilih interval logging untuk analyzer yang akan dipasang 10 hari tanpa diunduh, agar dua hari libur ikut terekam.",
+    "data": [
+      ["Rekening PLN sebulan", "250.000 kWh dan 190.000 kVArh"],
+      ["Incoming LVMDP 400 V", "arus rata-rata 900 A per fasa, daya aktif 520 kW"],
+      ["Target faktor daya", "0,95 (tan φ2 ≈ 0,329)"],
+      ["Memori analyzer", "12.000 kB, satu rekaman dengan harmonisa 1,5 kB"],
+      ["Durasi logging", "10 hari tanpa unduhan"]
+    ],
+    "tanya": "Berapa kelebihan kVArh dan faktor daya rata-rata, berapa kapasitor yang kira-kira dibutuhkan, dan berapa interval logging yang aman?",
+    "langkah": [
+      { "t": "Hitung batas dan kelebihan kVArh", "isi": "Batas = 0,62 × 250.000 = 155.000 kVArh. Kelebihan = 190.000 − 155.000 = 35.000 kVArh.", "kenapa": "Kelebihan inilah yang ditagih PLN dan menjadi alasan merekam profil kVAR." },
+      { "t": "Hitung faktor daya rata-rata", "isi": "Energi semu = √(250.000² + 190.000²) ≈ 314.000 kVAh. PF = 250.000 ÷ 314.000 ≈ 0,80.", "kenapa": "PF di bawah 0,85 memastikan kelebihan kVArh memang terjadi." },
+      { "t": "Hitung daya semu dan PF sesaat", "isi": "S = 1,732 × 400 × 900 ÷ 1.000 ≈ 623,5 kVA. PF = 520 ÷ 623,5 ≈ 0,83.", "kenapa": "Daya tiga fasa memakai √3, bukan 3." },
+      { "t": "Hitung daya reaktif", "isi": "Q = √(623,5² − 520²) ≈ 344 kVAR. Jadi tan φ1 = 344 ÷ 520 ≈ 0,662.", "kenapa": "Q dihitung dari segitiga daya, bukan 623,5 − 520." },
+      { "t": "Perkirakan kapasitor", "isi": "Qc = 520 × (0,662 − 0,329) ≈ 173 kVAR.", "kenapa": "Ini perkiraan awal; desain akhir memakai profil kVAR minimum dan maksimum dari logging." },
+      { "t": "Pilih interval logging", "isi": "Kapasitas = 12.000 ÷ 1,5 = 8.000 rekaman. Interval 1 menit butuh 10 × 1.440 = 14.400, tidak muat. Interval 2 menit butuh 10 × 720 = 7.200, muat dengan cadangan 800 rekaman.", "kenapa": "Memori yang penuh di tengah periode membuat hari terakhir hilang; kejadian singkat ditangkap dengan event." }
+    ],
+    "jawaban": "Kelebihan kVArh 35.000 dengan PF rata-rata sekitar 0,80. Pada beban saat survei, PF sekitar 0,83 dan kapasitor yang dibutuhkan untuk PF 0,95 sekitar 173 kVAR sebagai perkiraan awal. Interval logging 2 menit aman untuk 10 hari, dengan perekaman event tetap aktif.",
+    "pelajaran": "Rekening PLN menunjukkan apa yang harus direkam, dan memori alat menentukan seberapa rapat kamu boleh merekam. Angka kapasitor dari satu bacaan sesaat hanya perkiraan sampai profil 7 hari tersedia."
+  },
+  "langkah": [
+    { "t": "Pelajari SLD dan rekening PLN", "cara": "Verifikasi SLD terhadap kondisi lapangan. Hitung PF tiap bulan dari 12 bulan rekening, dan tandai bulan dengan kelebihan kVArh.", "kenapa": "Rekening dan SLD menunjukkan masalah apa yang harus dibuktikan dengan pengukuran.", "hasil": "Daftar pertanyaan audit kelistrikan." },
+    { "t": "Tandai titik ukur di SLD", "cara": "Tandai incoming trafo atau LVMDP, feeder SEU, dan titik khusus seperti feeder bank kapasitor. Pada instalasi dengan genset atau PLTS, tandai setiap sumber untuk diukur serempak.", "kenapa": "Tim jadi tahu panel mana yang dibuka dan izin kerja bisa disusun per panel.", "hasil": "SLD bertanda titik ukur." },
+    { "t": "Pilih parameter dan CT", "cara": "Tentukan parameter per titik: V, I, P, Q, S, PF, THD, ketidakseimbangan, dan arus netral bila perlu. Cek rentang arus tiap titik, lalu pilih Rogowski untuk arus besar dan CT inti besi untuk arus kecil.", "kenapa": "CT yang terlalu besar untuk arus kecil memberi bacaan yang tidak akurat.", "hasil": "Tabel titik, parameter, dan CT." },
+    { "t": "Tetapkan durasi, interval, dan memori", "cara": "Rencanakan minimal 7 hari termasuk hari libur, interval 1–15 menit, dan perekaman event. Hitung kapasitas memori terhadap kebutuhan rekaman, lalu rencanakan unduhan cadangan harian.", "kenapa": "Data harus mencakup satu siklus penuh tanpa celah.", "hasil": "Durasi, interval, dan jadwal unduh data." },
+    { "t": "Siapkan izin kerja, JSA, dan APD", "cara": "Isi izin kerja per panel, susun JSA per langkah, dan siapkan APD sesuai label busur api. Pastikan alat dan aksesori minimal CAT IV di incoming dan CAT III di panel distribusi.", "kenapa": "Keselamatan adalah KUK yang selalu diuji.", "hasil": "Izin kerja, JSA, dan daftar APD." },
+    { "t": "Tetapkan pendamping dan jadwal pemasangan", "cara": "Cantumkan nama dan kontak teknisi listrik berwenang. Jadwalkan pemasangan saat beban rendah atau saat pemadaman terjadwal.", "kenapa": "Tanpa pendamping berwenang, pekerjaan harus ditunda.", "hasil": "Jadwal pemasangan yang disetujui klien." },
+    { "t": "Tulis prosedur pemasangan dan verifikasi", "cara": "Tulis urutan pemasangan langkah demi langkah sesuai manual alat. Tambahkan ceklis verifikasi: urutan fasa, diagram vektor, daya per fasa positif, PF wajar, rasio CT, dan perbandingan dengan meter panel.", "kenapa": "Kesalahan pemasangan harus ditemukan sebelum tim meninggalkan panel.", "hasil": "Prosedur pemasangan dan ceklis verifikasi." },
+    { "t": "Siapkan formulir kejadian operasi", "cara": "Buat formulir baku untuk PIC klien: pergantian shift, mesin besar hidup-mati, gangguan, dan pemadaman, dengan jam yang disinkronkan.", "kenapa": "Kejadian yang tercatat menjelaskan lonjakan atau penurunan pada data.", "hasil": "Formulir log kejadian dan rencana pengukuran kelistrikan yang lengkap." }
+  ],
+  "rangkuman": [
+    "Rencana pengukuran kelistrikan menilai tiga hal bersama: parameter, titik dan durasi, serta keselamatan.",
+    "Daya tiga fasa: S = √3 × V × I; PF = P ÷ S; Q = √(S² − P²), bukan S − P.",
+    "Kelebihan kVArh ditagih bila kVArh melebihi 0,62 × kWh, setara PF rata-rata di bawah 0,85.",
+    "Titik ukur ditandai di SLD: incoming untuk profil total, feeder SEU untuk logger, feeder kecil diukur sesaat.",
+    "Logging minimal 7 hari termasuk libur, interval 1–15 menit, memori dihitung dulu, dan kejadian singkat ditangkap dengan event.",
+    "Keselamatan: izin kerja, JSA, APD sesuai label busur api, kategori alat yang tepat, LOTO, dan pendamping berwenang.",
+    "Setelah pemasangan, verifikasi urutan fasa, vektor, daya per fasa, PF, dan rasio CT sebelum pergi."
+  ],
+  "cek": [
+    { "q": "Tiga hal apa yang selalu dinilai bersama dalam unit ini?", "a": "Parameter yang tepat, titik dan durasi pengukuran yang representatif, serta keselamatan kerja listrik." },
+    { "q": "Mengapa logging kelistrikan minimal 7 hari?", "a": "Supaya satu siklus operasi mingguan, termasuk hari kerja dan hari libur, terekam utuh. IEEE 519-2014 juga menilai data seminggu." },
+    { "q": "Pendamping berwenang mendadak pergi, dan satpam menawarkan kunci panel. Apa yang kamu lakukan?", "a": "Tunda pemasangan sampai pendamping berwenang atau penggantinya hadir. Perbarui jadwal dan catat penundaan sebagai penyimpangan." },
+    { "q": "Rekening mencatat 200.000 kWh dan 110.000 kVArh. Apakah ada kelebihan kVArh?", "a": "Batasnya 0,62 × 200.000 = 124.000 kVArh. Pemakaian 110.000 kVArh di bawah batas, jadi tidak ada kelebihan." },
+    { "q": "Arus dasar 500 A dengan THD arus 40%. Berapa arus RMS totalnya?", "a": "I RMS = 500 × √(1 + 0,4²) = 500 × √1,16 ≈ 539 A. CT dan alat dipilih untuk arus ini." },
+    { "q": "Daya aktual fasa R 150 kW, S 140 kW, T 130 kW. CT fasa S terbalik. Berapa daya yang terekam?", "a": "Terekam 150 − 140 + 130 = 140 kW, padahal aktual 420 kW. Itu hanya sekitar 33% dari nilai sebenarnya." },
+    { "q": "Trafo 1.250 kVA 400 V berimpedansi 6% dengan IL 1.400 A. Berapa Isc/IL dan batas TDD-nya?", "a": "Arus nominal = 1.250 ÷ (1,732 × 0,4) ≈ 1.804 A. Isc ≈ 1.804 ÷ 0,06 ≈ 30.070 A. 30.070 ÷ 1.400 ≈ 21,5, masuk kelompok 20–50, jadi batas TDD 8%." }
+  ]
+}

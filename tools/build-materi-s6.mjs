@@ -105,6 +105,15 @@ function tambahGiz(sk, mulai) {
   }
 }
 
+// Lapisan "ajar": alur belajar tetap 8 bab (tujuan → kata & singkatan → teori →
+// inti → peta konsep → contoh kasus → langkah → rangkuman) yang ditulis ulang
+// dengan bahasa sederhana. Sumber: sertifikasi-energi/ajar/<kode>.json, diperiksa
+// tools/cek-ajar.mjs. Modul tanpa berkas ajar tetap tampil dengan susunan lama.
+for (const code of Object.keys(materi)) {
+  try { materi[code].ajar = JSON.parse(rd(`sertifikasi-energi/ajar/${code}.json`)); }
+  catch (e) { if (e.code !== 'ENOENT') throw new Error(`ajar/${code}.json: ${e.message}`); }
+}
+
 // Tahap 4 "Simulasi Ujikom BNSP" (6F.01) dihapus atas permintaan pemilik: Academy
 // kini hanya memuat tiga skema sertifikasi yang bisa dipilih bebas. Kode 6F.xx
 // tetap tercakup isOldS6 sehingga sisa lamanya dibersihkan dari berkas turunan.

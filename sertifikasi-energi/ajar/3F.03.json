@@ -1,0 +1,194 @@
+{
+  "kode": "3F.03",
+  "tujuan": {
+    "kenapa": "Sebelum diet, kamu mencatat semua yang kamu makan, mencari penyumbang kalori terbesar, lalu menetapkan target. Rencana energi bekerja dengan cara yang sama: catat energinya, temukan pemakai terbesar, buat garis acuan, lalu tetapkan target dan aksinya. Tanpa rencana ini, target hemat energi hanya tebakan yang tidak bisa dibuktikan.",
+    "bisa": [
+      "Menyusun neraca energi dan menentukan SEU dengan kriteria Pareto 80% berdasarkan konsumsi aktual.",
+      "Memilih variabel relevan dan EnPI yang cocok untuk tiap tingkat: organisasi dan tiap SEU.",
+      "Menghitung baseline energi regresi E = a + b·X dan menguji mutunya dengan R², CV(RMSE), dan nilai t.",
+      "Menghitung target tahunan dari model baseline dan menguji apakah rencana aksi cukup menutupnya.",
+      "Menyusun rencana aksi dan rencana pengumpulan data yang lengkap dan bisa diverifikasi."
+    ],
+    "hasil": "Laporan tinjauan energi berisi neraca dan daftar SEU, daftar EnPI dan persamaan EnB beserta uji mutunya, tujuan dan target, rencana aksi dengan PIC dan jadwal, serta rencana pengumpulan data.",
+    "bekal": "Sebaiknya kamu sudah bisa mengubah energi ke GJ atau TOE (unit 3F.01) dan tahu bahwa kebijakan energi tidak memuat angka (unit 3F.02)."
+  },
+  "singkatan": [
+    { "s": "SME", "p": "Sistem Manajemen Energi", "a": "Cara kerja yang tertata (aturan, peran, dokumen) supaya pemakaian energi terus membaik." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 untuk sistem manajemen energi dan ISO 50006 untuk panduan EnPI dan EnB." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 003 skema Manajer Energi." },
+    { "s": "SEU", "p": "Significant Energy Use (penggunaan energi signifikan)", "a": "Peralatan atau sistem yang konsumsinya besar dan/atau peluang perbaikannya besar." },
+    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk mengukur kinerja energi, misalnya kWh per ton atau model regresi." },
+    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan angka dari periode tertentu untuk membandingkan kinerja dan menghitung penghematan." },
+    { "s": "TOE", "p": "Tonne of Oil Equivalent (ton setara minyak)", "a": "Satuan untuk menjumlahkan berbagai jenis energi; dipakai untuk ambang kewajiban PP 33/2023." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Aturan dari pemerintah pusat; PP 33/2023 mengatur konservasi energi." },
+    { "s": "CDD", "p": "Cooling Degree Days (derajat-hari pendinginan)", "a": "Ukuran seberapa panas cuaca dibanding suhu acuan, dipakai untuk menormalisasi energi pendingin." },
+    { "s": "RMSE", "p": "Root Mean Square Error", "a": "Galat rata-rata model: akar dari jumlah kuadrat selisih data terhadap model, dibagi derajat bebasnya." },
+    { "s": "CV", "p": "Coefficient of Variation (koefisien variasi)", "a": "Galat dibagi rata-rata, dalam persen; CV(RMSE) adalah RMSE dibagi rata-rata konsumsi." },
+    { "s": "RSS", "p": "Root Sum Square", "a": "Cara menggabungkan ketidakpastian beberapa alat ukur yang independen: akar dari jumlah kuadratnya." },
+    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol verifikasi penghematan; Option-A dan Option-B mengisolasi peralatan yang diperbaiki." },
+    { "s": "PIC", "p": "Person in Charge (penanggung jawab)", "a": "Orang yang ditunjuk untuk menyelesaikan satu rencana aksi." },
+    { "s": "VSD", "p": "Variable Speed Drive (penggerak kecepatan variabel)", "a": "Alat pengatur kecepatan motor supaya daya mengikuti kebutuhan, misalnya pada pompa." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Trafo pada meter listrik; salah memasukkan rasio CT membuat angka meter keliru berkali-kali lipat." },
+    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan kapasitas pendinginan; EnPI chiller sering ditulis kW/TR." },
+    { "s": "SMART", "p": "Specific, Measurable, Achievable, Relevant, Time-bound", "a": "Syarat target yang baik: spesifik, terukur, bisa dicapai, relevan, dan berbatas waktu." },
+    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam tarif listrik PLN yang lebih mahal, biasanya sore sampai malam." },
+    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam tarif listrik PLN yang lebih murah." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; tagihannya menjadi salah satu sumber data energi." },
+    { "s": "ESDM", "p": "Energi dan Sumber Daya Mineral", "a": "Kementerian yang menerima laporan tahunan manajemen energi." }
+  ],
+  "kata": [
+    { "t": "Tinjauan energi", "a": "Analisis penggunaan dan konsumsi energi berdasarkan pengukuran dan data lain, sampai menemukan SEU dan peluang.", "contoh": "Laporan yang memuat neraca energi, daftar SEU, variabel relevan, dan daftar peluang." },
+    { "t": "Neraca energi", "a": "Tabel yang membandingkan energi masuk dengan pembagiannya ke tiap sistem; selisih tak terhitung idealnya di bawah 10%.", "contoh": "Meter utama 10.000 MWh, jumlah sub-meter 9.400 MWh, selisih 6%." },
+    { "t": "Pareto 80%", "a": "Cara memilih SEU: urutkan pemakai dari terbesar, jumlahkan kumulatif, ambil yang mencakup sekitar 80% konsumsi.", "contoh": "Kompresor, chiller, dan motor lini mencakup 81,6% konsumsi, jadi ketiganya SEU." },
+    { "t": "Variabel relevan", "a": "Faktor terukur yang berubah rutin dan berpengaruh nyata pada konsumsi energi.", "contoh": "Ton produksi, CDD, tingkat hunian kamar hotel." },
+    { "t": "Faktor statis", "a": "Faktor yang memengaruhi energi tetapi biasanya tetap; bila berubah besar, EnB direvisi.", "contoh": "Luas lantai, jumlah lini produksi, jenis mesin." },
+    { "t": "Beban dasar", "a": "Konsumsi yang tetap ada walau produksi nol; dalam model E = a + b·P, beban dasar adalah a.", "contoh": "Penerangan, kompresor yang menyala tanpa beban, dan kebocoran udara tekan." },
+    { "t": "Regresi linier", "a": "Cara mencari garis lurus yang paling dekat dengan titik-titik data.", "contoh": "Garis E = 262 + 0,336·P dari data produksi dan konsumsi bulanan." },
+    { "t": "R²", "a": "Bagian naik turunnya konsumsi yang bisa dijelaskan model; 0,75 berarti 75% terjelaskan.", "contoh": "Model dengan R² 0,91 menjelaskan 91% variasi konsumsi." },
+    { "t": "Nilai t", "a": "Koefisien dibagi galat bakunya; nilai t minimal 2 berarti pengaruh variabel itu nyata.", "contoh": "Koefisien produksi dengan nilai t 6,4 lolos uji." },
+    { "t": "Tujuan energi", "a": "Hasil yang ingin dicapai; belum harus berangka.", "contoh": "Meningkatkan efisiensi sistem penggilingan." },
+    { "t": "Target energi", "a": "Sasaran terukur dan berbatas waktu, sebaiknya ternormalisasi terhadap EnB.", "contoh": "Konsumsi spesifik penggilingan turun dari 38 ke 35 kWh per ton paling lambat Desember 2027." },
+    { "t": "Rencana aksi", "a": "Rencana kegiatan untuk mencapai target: apa, sumber daya, siapa, kapan, dan cara verifikasinya.", "contoh": "Pasang VSD pompa pendingin, PIC kepala utilitas, selesai Juni, verifikasi dengan sub-meter." },
+    { "t": "Keterlacakan", "a": "Kemampuan menelusuri hubungan dari kebijakan ke tujuan, target, rencana aksi, dan data pembuktiannya.", "contoh": "Target 2.000 MWh bisa dicocokkan dengan jumlah penghematan semua rencana aksi." },
+    { "t": "Rencana pengumpulan data", "a": "Daftar data yang dikumpulkan, alat ukurnya, akurasinya, frekuensinya, penanggung jawabnya, dan jadwal kalibrasinya.", "contoh": "Sub-meter kompresor dibaca harian, akurasi ±1%, dikalibrasi tiap tahun." }
+  ],
+  "teori": [
+    {
+      "nama": "Prinsip Pareto untuk memilih SEU",
+      "inti": "Sebagian kecil peralatan biasanya memakai sebagian besar energi.",
+      "jelas": "Urutkan semua pemakai energi dari yang terbesar. Hitung porsi masing-masing terhadap total. Jumlahkan porsinya satu per satu dari atas. Pemakai yang membuat jumlah kumulatif mencapai sekitar 80% ditetapkan sebagai SEU. Dasarnya adalah konsumsi aktual dalam kWh atau GJ, bukan daya terpasang di pelat nama. Pemakai kecil boleh ditambahkan bila peluang perbaikannya besar, asalkan alasannya ditulis.",
+      "analogi": "Saat membereskan kamar, kamu mulai dari tumpukan baju terbesar, bukan dari satu kaus kaki di bawah meja.",
+      "rumus": "Porsi = konsumsi pemakai ÷ total konsumsi × 100%. Kumulatif = jumlah porsi dari pemakai terbesar sampai pemakai itu. SEU = pemakai sampai kumulatif sekitar 80%."
+    },
+    {
+      "nama": "Hierarki EnPI dan jebakan beban dasar",
+      "inti": "EnPI dipilih sesuai tingkat yang dipantau, dan EnPI rasio menyesatkan bila beban dasar besar.",
+      "jelas": "Menurut ISO 50006, EnPI bisa berupa nilai terukur, rasio, model statistik, atau model rekayasa. Di tingkat organisasi dipakai EnPI total. Di tingkat SEU dipakai EnPI khusus, misalnya kW/TR untuk chiller. Rasio seperti kWh per ton mudah dipahami, tetapi berbahaya bila ada beban dasar besar. Saat produksi turun, beban dasar dibagi ke produksi yang lebih sedikit, jadi rasio naik walaupun kinerja tidak berubah. Dalam keadaan seperti itu, pakai EnPI model regresi.",
+      "analogi": "Ongkos parkir motor tetap Rp 5.000 berapa pun jarakmu. Kalau kamu hanya pergi dekat, biaya per kilometer terlihat mahal, padahal motornya tidak bertambah boros.",
+      "rumus": "Rasio = E ÷ P. Dengan E = a + b·P, rasio = a ÷ P + b, sehingga rasio naik saat P turun bila a besar. E = konsumsi, P = produksi, a = beban dasar, b = energi per unit produksi."
+    },
+    {
+      "nama": "Baseline energi regresi linier",
+      "inti": "EnB berbentuk persamaan memprediksi konsumsi pada kondisi apa pun, dan penghematan adalah selisih prediksi dengan aktual.",
+      "jelas": "Data dari periode yang representatif dikumpulkan, minimal 12 bulan dan mencakup musim. Kondisi abnormal dikeluarkan dengan alasan tertulis. Lalu dicari garis lurus yang paling dekat dengan data dengan cara kuadrat terkecil. Hasilnya diuji: R² minimal 0,75, CV(RMSE) maksimal 20% untuk data bulanan, dan nilai t minimal 2. Model yang lolos statistik juga harus masuk akal secara fisik, misalnya b tidak boleh negatif untuk produksi.",
+      "analogi": "Seperti menarik satu garis lurus di antara titik-titik tinggi badan dan umur teman sekelas, supaya kamu bisa menebak tinggi rata-rata pada umur tertentu.",
+      "rumus": "E = a + b·X. b = Sxy ÷ Sxx, dengan Sxy = Σ(x − x̄)(y − ȳ) dan Sxx = Σ(x − x̄)². a = ȳ − b·x̄. RMSE = √(jumlah kuadrat residu ÷ (n − p)), n = jumlah data, p = jumlah parameter. CV(RMSE) = RMSE ÷ rata-rata konsumsi. Syarat mutu: R² ≥ 0,75; CV(RMSE) ≤ 20% (data bulanan); t ≥ 2."
+    },
+    {
+      "nama": "Keterlacakan target ke rencana aksi",
+      "inti": "Target hanya masuk akal bila jumlah penghematan rencana aksi cukup menutupnya.",
+      "jelas": "Ubah target menjadi MWh dengan memakai prediksi dari EnB. Untuk model bulanan, prediksi tahunan menjumlahkan beban dasar 12 kali. Lalu jumlahkan penghematan semua rencana aksi yang sudah disetujui. Bandingkan keduanya. Bila rencana aksi lebih kecil, ada kesenjangan yang harus dilaporkan ke manajemen puncak: tambah aksi dan sumber daya, atau sesuaikan target.",
+      "analogi": "Kalau kamu ingin menabung Rp 1 juta, rencana menabungmu harus benar-benar berjumlah Rp 1 juta, bukan hanya Rp 600 ribu.",
+      "rumus": "Prediksi tahunan = 12 × a + b × produksi setahun (untuk model bulanan). Kebutuhan hemat = prediksi × persen target. Kesenjangan = kebutuhan hemat − jumlah hemat rencana aksi."
+    },
+    {
+      "nama": "Akurasi alat ukur dan gabungan ketidakpastian",
+      "inti": "Target hanya bisa dibuktikan bila galat alat ukur lebih kecil daripada perbaikan yang ingin dilihat.",
+      "jelas": "Setiap alat ukur punya galat. EnPI kWh per ton memakai dua alat: meter energi dan timbangan produksi. Galat keduanya digabung dengan cara RSS. Bila gabungan galat hampir sama dengan target perbaikan, kamu tidak bisa membedakan penghematan dari kesalahan ukur. Solusinya alat diperbaiki, dikalibrasi, atau periode evaluasi diperpanjang.",
+      "analogi": "Kamu tidak bisa membuktikan berat badanmu turun 100 gram dengan timbangan yang bisa meleset 1 kilogram.",
+      "rumus": "Ketidakpastian gabungan = √(u1² + u2²). Contoh dari bahan modul: meter ±1% dan timbangan ±2% menghasilkan √(1 + 4) ≈ ±2,24%."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Klausul 6: dari data ke keputusan",
+      "poin": "Unit 003 memetakan ke klausul 6 ISO 50001: risiko dan peluang, tinjauan energi, EnPI dan EnB, lalu tujuan, target, rencana aksi, dan rencana data.",
+      "jelas": "Unit ini punya empat elemen. Elemen pertama adalah risiko dan peluang (6.1), yang mengambil masukan dari isu dan pihak berkepentingan di unit konteks. Elemen kedua adalah tinjauan energi (6.3). Elemen ketiga adalah EnPI dan EnB (6.4 dan 6.5). Elemen keempat adalah tujuan, target, rencana aksi, dan rencana data (6.2 dan 6.6). Urutannya harus dari data ke keputusan, supaya target punya dasar. Bagi pengguna energi di atas ambang PP 33/2023, yaitu 4.000 TOE untuk industri dan 500 TOE untuk gedung, keluaran unit ini juga menjadi isi program konservasi yang dilaporkan setiap tahun.",
+      "ingat": "Data dulu, target kemudian, bukti di akhir."
+    },
+    {
+      "judul": "Tinjauan energi: neraca, SEU, dan peluang",
+      "poin": "Susun neraca dengan selisih kecil, pilih SEU dari konsumsi aktual, lalu hitung peluang dalam kWh dan rupiah.",
+      "jelas": "Kumpulkan 12 sampai 36 bulan data semua jenis energi dan ubah ke satuan yang sama. Bagi konsumsi ke sistem seperti boiler, chiller, kompresor, motor, dan penerangan. Selisih yang tak terhitung sebaiknya di bawah 10%; selisih lebih besar harus diselidiki, misalnya karena rasio CT salah. Tetapkan SEU dengan Pareto 80% dari konsumsi aktual. Untuk tiap SEU, catat variabel relevan, kinerja saat ini, dan orang yang memengaruhinya. Terakhir, hitung setiap peluang dalam kWh, rupiah, investasi, dan payback.",
+      "ingat": "SEU dipilih dari kWh yang benar-benar terpakai, bukan dari kW di pelat nama."
+    },
+    {
+      "judul": "Variabel relevan, faktor statis, dan memilih EnPI",
+      "poin": "Variabel relevan berubah rutin, faktor statis biasanya tetap, dan jenis EnPI dipilih sesuai sifat sistem.",
+      "jelas": "Variabel relevan contohnya volume produksi, CDD, dan tingkat hunian. Variabel ini masuk ke model EnB bulanan. Faktor statis seperti luas lantai tidak masuk regresi bulanan, tetapi perubahannya memicu revisi EnB. Jangan memilih variabel yang sebenarnya akibat dari konsumsi, seperti jam operasi kompresor, karena pemborosan akan ikut dianggap normal. Pakai EnPI rasio bila beban dasar kecil. Pakai EnPI model regresi bila beban dasar besar atau variabel relevannya banyak.",
+      "ingat": "Pilih pemicu dari luar sistem, misalnya jumlah botol, bukan jam nyala mesin."
+    },
+    {
+      "judul": "Membangun EnB regresi dan menguji mutunya",
+      "poin": "EnB regresi dibangun dari data representatif, lalu diuji dengan R², CV(RMSE), nilai t, dan logika fisik.",
+      "jelas": "Pilih periode yang mencakup musim dan rentang variabel. Samakan periode data, misalnya ubah tagihan PLN 28 sampai 35 hari ke basis per hari. Buat plot sebar untuk melihat pola dan pencilan. Hitung b = Sxy ÷ Sxx dan a = ȳ − b·x̄. Uji dengan R² minimal 0,75, CV(RMSE) maksimal 20% untuk data bulanan, dan t minimal 2. EnB direvisi hanya bila EnPI tidak lagi mencerminkan kinerja, faktor statis berubah besar, atau sesuai metode yang sudah ditetapkan.",
+      "ingat": "Menaikkan EnB supaya target tampak tercapai adalah jebakan yang dicari asesor."
+    },
+    {
+      "judul": "Tujuan, target, rencana aksi, dan rencana data",
+      "poin": "Tujuan memberi arah, target memberi angka dan batas waktu, rencana aksi menutup target, dan rencana data membuktikannya.",
+      "jelas": "Target sebaiknya ternormalisasi, misalnya konsumsi aktual tidak lebih dari 0,94 kali prediksi model. Saat menghitung prediksi tahunan dari model bulanan, beban dasar dijumlahkan 12 kali. Rencana aksi wajib memuat apa, sumber daya, siapa, kapan, dan cara verifikasi. Penghematan di bawah sekitar 10% konsumsi fasilitas sulit dibuktikan dari tagihan, jadi pakai isolasi IPMVP Option-A atau Option-B. Rencana data mencatat alat ukur, akurasi, frekuensi, penanggung jawab, dan jadwal kalibrasi, dengan SEU didahulukan.",
+      "ingat": "Tulis target dalam persen ternormalisasi dan dalam MWh."
+    },
+    {
+      "judul": "Jebakan umum dan pertanyaan asesor",
+      "poin": "Jebakan utama: SEU dari daya terpasang, EnPI di tingkat yang salah, baseline pendek, dan lupa beban dasar.",
+      "jelas": "Jebakan teknis antara lain memakai EnPI total pabrik untuk menilai satu mesin dan memakai baseline tiga bulan yang tidak mencakup musim. Jebakan lain adalah memilih variabel hanya karena R² tertinggi walau tidak bermakna fisik. Jebakan perencanaan adalah mencampur penghematan biaya, seperti geser beban dari WBP ke LWBP, dengan kinerja energi. Asesor akan meminta kamu membuka tinjauan energi sendiri. Ia menanyakan kriteria SEU, alasan memilih variabel, cara menguji EnB, dan keterlacakan target ke rencana aksi.",
+      "ingat": "Jawab pertanyaan variabel dengan tiga hal: alasan fisik, nilai statistik, dan sumber data."
+    }
+  ],
+  "peta": {
+    "baca": "Kotak tengah adalah rencana energi menurut klausul 6. Enam cabangnya adalah urutan kerja. Mulailah dari tinjauan energi, turun ke SEU, lalu EnPI dan EnB sebagai alat ukur, kemudian tujuan dan target, dan berakhir di rencana aksi serta rencana data yang membuktikannya.",
+    "cabang": [
+      "Tinjauan energi: neraca energi per sistem dari data 12 sampai 36 bulan, lalu daftar peluang dan prioritasnya.",
+      "SEU: pemakai energi besar yang dipilih dengan Pareto 80%, lengkap dengan variabel relevan, faktor statis, dan personel yang memengaruhinya.",
+      "EnPI: ukuran kinerja berupa nilai absolut, rasio, atau model; satu untuk tiap SEU ditambah satu untuk total, dan bisa diverifikasi.",
+      "EnB: garis acuan dari periode yang representatif, dinormalisasi dengan regresi, dan hanya direvisi karena pemicu yang sah.",
+      "Tujuan dan target: SMART, terukur, selaras dengan kebijakan, dan dipantau berkala.",
+      "Rencana aksi dan data: PIC, biaya, jadwal, metode verifikasi, serta rencana pengumpulan data dan kalibrasi."
+    ]
+  },
+  "kasus": {
+    "judul": "Rencana energi PT Pakan Makmur",
+    "cerita": "Sari adalah manajer energi di PT Pakan Makmur, pabrik pakan ternak (perusahaan fiktif). Direktur meminta target hemat listrik 5% untuk tahun depan. Sari punya data sub-meter setahun dan contoh data produksi bulanan. Ia harus menentukan SEU, membuat baseline, menghitung target, dan mengecek apakah rencana aksi cukup.",
+    "data": [
+      ["Sub-meter setahun", "kompresor 3.400 MWh, chiller 2.700 MWh, mesin penggiling 2.100 MWh, pompa 800 MWh, penerangan 600 MWh, lain-lain 400 MWh"],
+      ["Contoh produksi bulanan P", "800; 1.000; 1.200; 1.400 ton"],
+      ["Konsumsi bulan yang sama E", "700; 780; 870; 950 MWh"],
+      ["Rencana produksi tahun depan", "13.200 ton"],
+      ["Target", "5% di bawah prediksi baseline"],
+      ["Rencana aksi disetujui", "perbaikan kebocoran udara tekan 240 MWh, optimasi setpoint chiller 150 MWh"]
+    ],
+    "tanya": "Apa saja SEU-nya, bagaimana persamaan baselinenya, berapa target tahunan dalam MWh, dan apakah rencana aksi cukup?",
+    "langkah": [
+      { "t": "Tentukan SEU dengan Pareto", "isi": "Total = 3.400 + 2.700 + 2.100 + 800 + 600 + 400 = 10.000 MWh. Kumulatif: kompresor 34%, tambah chiller 61%, tambah penggiling 82%. Ketiganya SEU.", "kenapa": "Kumulatif sudah melewati 80%, jadi fokus ke tiga pemakai ini memberi dampak terbesar." },
+      { "t": "Hitung rata-rata data", "isi": "x̄ = (800 + 1.000 + 1.200 + 1.400) ÷ 4 = 1.100 ton. ȳ = (700 + 780 + 870 + 950) ÷ 4 = 825 MWh.", "kenapa": "Rumus kuadrat terkecil memakai selisih setiap data terhadap rata-rata." },
+      { "t": "Hitung kemiringan b dan beban dasar a", "isi": "Sxy = (−300)(−125) + (−100)(−45) + (100)(45) + (300)(125) = 84.000. Sxx = 90.000 + 10.000 + 10.000 + 90.000 = 200.000. b = 84.000 ÷ 200.000 = 0,42 MWh per ton. a = 825 − 0,42 × 1.100 = 363 MWh per bulan.", "kenapa": "a menunjukkan beban dasar dan b menunjukkan energi tambahan untuk setiap ton produksi." },
+      { "t": "Hitung prediksi tahunan", "isi": "Model bulanan E = 363 + 0,42·P. Prediksi = 12 × 363 + 0,42 × 13.200 = 4.356 + 5.544 = 9.900 MWh. Kalau beban dasar hanya dijumlah sekali, hasilnya keliru menjadi 5.907 MWh.", "kenapa": "Beban dasar terjadi setiap bulan, jadi harus dihitung 12 kali." },
+      { "t": "Ubah target menjadi MWh", "isi": "Target = 9.900 × 0,95 = 9.405 MWh. Penghematan yang dibutuhkan = 9.900 − 9.405 = 495 MWh.", "kenapa": "Target dalam MWh bisa langsung dibandingkan dengan penghematan rencana aksi." },
+      { "t": "Uji keterlacakan", "isi": "Rencana aksi = 240 + 150 = 390 MWh. Kesenjangan = 495 − 390 = 105 MWh.", "kenapa": "Target yang tidak tertutup rencana aksi tidak akan tercapai dan harus dilaporkan." }
+    ],
+    "jawaban": "SEU adalah kompresor, chiller, dan mesin penggiling (82% kumulatif). Baseline bulanan E = 363 + 0,42·P, sehingga prediksi tahun depan 9.900 MWh dan target 9.405 MWh. Rencana aksi baru menutup 390 dari 495 MWh, jadi Sari melaporkan kesenjangan 105 MWh dan mengusulkan aksi tambahan pada SEU, misalnya pada mesin penggiling.",
+    "pelajaran": "Target harus dihitung dari baseline dengan beban dasar yang benar, lalu dicocokkan dengan jumlah rencana aksi. Untuk latihan ini hanya dipakai empat bulan; EnB sungguhan memakai minimal 12 bulan dan diuji R², CV(RMSE), serta nilai t."
+  },
+  "langkah": [
+    { "t": "Kumpulkan data energi dan variabel", "cara": "Ambil 12 sampai 36 bulan data semua jenis energi dari tagihan, meter, dan sub-meter. Kumpulkan juga data produksi, cuaca, atau hunian untuk periode yang sama.", "kenapa": "Tinjauan energi harus berdasar pengukuran, bukan perkiraan.", "hasil": "Tabel data energi dan variabel per bulan." },
+    { "t": "Susun neraca energi", "cara": "Ubah semua energi ke satuan yang sama, lalu bagi ke tiap sistem. Hitung selisih antara meter utama dan jumlah sistem. Bila lebih dari 10%, selidiki rasio CT, meter rusak, atau beban yang belum terdata.", "kenapa": "Selisih besar bisa menyembunyikan SEU.", "hasil": "Neraca energi per sistem." },
+    { "t": "Tetapkan SEU", "cara": "Urutkan pemakai dari terbesar dan hitung kumulatifnya. Tandai sampai sekitar 80%. Tulis kriteria dan alasan bila ada pemakai kecil yang ditambahkan.", "kenapa": "Klausul 6.3 meminta kriteria dan hasil disimpan.", "hasil": "Daftar SEU dengan kriteria tertulis." },
+    { "t": "Lengkapi data setiap SEU", "cara": "Untuk tiap SEU, catat variabel relevan, faktor statis, EnPI saat ini, dan orang yang memengaruhinya, termasuk operator dan kontraktor.", "kenapa": "Orang dan variabel inilah yang nanti dikendalikan dan dipantau.", "hasil": "Lembar profil SEU." },
+    { "t": "Tetapkan EnPI dan bangun EnB", "cara": "Pilih EnPI untuk organisasi dan tiap SEU. Hitung regresi E = a + b·X dari periode representatif. Uji R², CV(RMSE), nilai t, dan logika fisik. Catat periode, asumsi, dan rentang berlakunya.", "kenapa": "Tanpa EnB yang teruji, penghematan tidak bisa dibuktikan.", "hasil": "Daftar EnPI dan persamaan EnB beserta uji mutunya." },
+    { "t": "Hitung dan prioritaskan peluang", "cara": "Untuk tiap peluang, hitung hemat kWh, nilai rupiah, investasi, dan payback. Pisahkan penghematan biaya murni, seperti geser beban WBP ke LWBP, dari penghematan energi.", "kenapa": "Prioritas yang tertulis membuat keputusan bisa dipertanggungjawabkan.", "hasil": "Daftar peluang berprioritas." },
+    { "t": "Tentukan risiko dan peluang SME", "cara": "Dari isu konteks dan pihak berkepentingan, tulis risiko dan peluang yang bisa mengganggu SME. Rencanakan tindakan dan cara menilai efektivitasnya.", "kenapa": "Klausul 6.1 meminta risiko ditetapkan sebelum tujuan.", "hasil": "Register risiko dan peluang." },
+    { "t": "Tetapkan tujuan, target, dan rencana aksi", "cara": "Tulis tujuan, lalu target yang SMART dan ternormalisasi. Ubah target ke MWh dan cocokkan dengan jumlah penghematan rencana aksi. Setiap aksi diberi PIC, sumber daya, jadwal, dan metode verifikasi.", "kenapa": "Target yang tidak tertutup rencana aksi hanya angka di atas kertas.", "hasil": "Dokumen tujuan, target, dan rencana aksi." },
+    { "t": "Tulis rencana pengumpulan data", "cara": "Untuk setiap titik data, tulis alat ukur, akurasi, frekuensi, penanggung jawab, cara validasi, dan jadwal kalibrasi. Dahulukan SEU dan variabel relevannya. Periksa akurasi gabungan dengan RSS.", "kenapa": "Data yang kurang akurat tidak bisa membuktikan target.", "hasil": "Rencana pengumpulan data dan jadwal kalibrasi." }
+  ],
+  "rangkuman": [
+    "Rencana energi (klausul 6) bergerak dari data ke keputusan: tinjauan energi, SEU, EnPI dan EnB, lalu target dan rencana aksi.",
+    "Neraca energi yang baik punya selisih tak terhitung di bawah 10%.",
+    "SEU dipilih dari konsumsi aktual dengan Pareto sekitar 80%, bukan dari daya terpasang.",
+    "EnPI rasio menyesatkan bila beban dasar besar; gunakan EnPI model regresi E = a + b·X.",
+    "EnB diuji dengan R² ≥ 0,75, CV(RMSE) ≤ 20% untuk data bulanan, nilai t ≥ 2, dan logika fisik.",
+    "Prediksi tahunan dari model bulanan menjumlahkan beban dasar 12 kali.",
+    "Target harus tertutup oleh jumlah penghematan rencana aksi, dan setiap aksi punya PIC, jadwal, sumber daya, serta metode verifikasi.",
+    "Rencana pengumpulan data memastikan alat ukur cukup akurat untuk membuktikan target."
+  ],
+  "cek": [
+    { "q": "Mengapa SEU tidak boleh ditentukan dari daya terpasang?", "a": "Karena yang penting adalah energi yang benar-benar terpakai. Pompa pemadam 250 kW yang hanya diuji 30 menit seminggu memakai sekitar 6.500 kWh per tahun, jadi bukan SEU." },
+    { "q": "Apa beda variabel relevan dan faktor statis? Beri satu contoh masing-masing.", "a": "Variabel relevan berubah rutin dan memengaruhi energi, misalnya ton produksi. Faktor statis biasanya tetap, misalnya luas lantai; bila berubah besar, EnB direvisi." },
+    { "q": "Sub-meter menunjukkan A 500 MWh, B 300 MWh, C 120 MWh, D 80 MWh. SEU mana saja menurut Pareto 80%?", "a": "Total 1.000 MWh. Kumulatif A 50%, A + B 80%. Jadi SEU adalah A dan B." },
+    { "q": "Model EnB E = 200 + 0,4·P (MWh, ton). Produksi turun dari 1.000 ke 800 ton dan konsumsi aktual 520 MWh. Apakah kinerja memburuk?", "a": "Tidak. Prediksi pada 800 ton = 200 + 0,4 × 800 = 520 MWh, sama dengan aktual. Rasio naik dari 600 ke 650 kWh per ton hanya karena beban dasar 200 MWh dibagi ke produksi yang lebih kecil." },
+    { "q": "Model 12 bulan punya jumlah kuadrat residu 2.250 MWh² dan rata-rata konsumsi 300 MWh. Dengan 2 parameter, berapa CV(RMSE) dan apakah lolos?", "a": "RMSE = √(2.250 ÷ (12 − 2)) = √225 = 15 MWh. CV(RMSE) = 15 ÷ 300 = 5%, di bawah batas 20%, jadi lolos untuk kriteria ini." },
+    { "q": "Meter energi punya akurasi ±1,5% dan timbangan ±2%. Berapa ketidakpastian gabungan EnPI kWh per ton?", "a": "√(1,5² + 2²) = √(2,25 + 4) = √6,25 = ±2,5%. Target perbaikan 2% akan sulit dibedakan dari galat ukur." },
+    { "q": "Model bulanan E = 150 + 0,30·P. Rencana produksi 36.000 ton per tahun dan target 6% di bawah prediksi. Berapa penghematan yang dibutuhkan?", "a": "Prediksi = 12 × 150 + 0,30 × 36.000 = 1.800 + 10.800 = 12.600 MWh. Target = 12.600 × 0,94 = 11.844 MWh. Penghematan yang dibutuhkan = 756 MWh." }
+  ]
+}
