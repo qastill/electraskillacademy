@@ -4,787 +4,1556 @@
     "kenapa": [
       {
         "k": "Perumpamaan",
-        "t": "Sekali periksa di dokter hanya menunjukkan detak jantungmu saat itu."
+        "t": "Dokter tidak langsung memberi obat setelah hasil laboratorium keluar. Ia membaca angkanya, membandingkannya dengan nilai normal, lalu menimbang manfaat dan biaya tiap terapi."
       },
       {
-        "k": "Kelebihan rekaman",
-        "t": "Rekaman jantung 24 jam menunjukkan pola yang tidak terlihat pada sekali periksa."
+        "k": "Fungsi unit",
+        "t": "Unit ini mengubah data ukur kelistrikan menjadi daftar peluang hemat energi yang sudah dihitung, dinilai, dan diberi peringkat."
       },
       {
-        "k": "Fungsi power analyzer",
-        "t": "Power analyzer merekam denyut listrik sebuah gedung atau pabrik selama seminggu, supaya kamu bisa melihat kapan listrik terbuang."
+        "k": "Aspek kritis",
+        "t": "Menurut SKKNI, aspek kritis unit ini adalah mengevaluasi peluang peningkatan kinerja energi. Asesor akan memeriksa hitungan dan alasan peringkatmu."
       }
     ],
     "bisa": [
-      "Memasang dan melepas power analyzer di panel dengan urutan yang aman dan alat yang peringkat kategorinya sesuai.",
-      "Memverifikasi pemasangan dengan diagram fasor, tanda daya, faktor daya, dan perbandingan dengan meter panel.",
-      "Merekam profil beban 7 hari dan merekonsiliasi energinya dengan kWh meter PLN.",
-      "Menghitung beban dasar, faktor beban, kebutuhan kapasitor, THD, TDD, dan ketidakseimbangan dari data logging.",
-      "Menyimpan data mentah dengan benar dan menulis temuan kualitas daya dengan angka."
+      "Menjabarkan konsumsi listrik per sumber dan per penggunaan, lalu mengurutkannya dengan analisis Pareto.",
+      "Menganalisis profil beban per waktu dan kinerja peralatan pada berbagai tingkat beban.",
+      "Mengoreksi EnPI dengan kondisi lapangan dan membandingkannya dengan acuan setelah variabel relevan disetarakan.",
+      "Mengidentifikasi peluang dari desain, konfigurasi, usia, kondisi, teknologi terbaik, dan praktik kontrol operasi.",
+      "Menghitung penghematan, investasi, payback, dan NPV, lalu memeringkat peluang tanpa penghematan ganda."
     ],
-    "hasil": "Satu paket pengukuran listrik: berkas logging asli, grafik profil beban hari kerja dan hari libur, nilai PF, THD, dan ketidakseimbangan, hitungan kebutuhan kapasitor, foto pemasangan, dan catatan rekonsiliasi dengan meter PLN.",
-    "bekal": "Sebaiknya kamu sudah tahu arti tegangan, arus, daya (kW), dan energi (kWh), serta pernah melihat panel listrik tiga fasa."
+    "hasil": "Satu lembar analisis sistem kelistrikan: tabel Pareto konsumsi, indikator profil beban, EnPI terkoreksi terhadap acuan, dan daftar peluang terevaluasi yang sudah berperingkat.",
+    "bekal": "Sebaiknya kamu sudah paham kW, kWh, dan faktor daya, serta tahu cara data audit dikumpulkan dan diukur (unit sebelumnya)."
   },
   "singkatan": [
     {
       "s": "SKKNI",
       "p": "Standar Kompetensi Kerja Nasional Indonesia",
-      "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 014 skema Auditor Energi (SKKNI 53/2018)."
+      "a": "Standar resmi yang memuat unit kompetensi auditor energi beserta kriterianya."
+    },
+    {
+      "s": "KUK",
+      "p": "Kriteria Unjuk Kerja",
+      "a": "Rincian hal yang harus bisa kamu tunjukkan pada setiap elemen kompetensi."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Angka yang menunjukkan kinerja energi, misalnya kWh per kiloliter produk."
     },
     {
       "s": "PLN",
       "p": "Perusahaan Listrik Negara",
-      "a": "Pemasok listrik; kWh meter PLN menjadi pembanding data logging."
+      "a": "Pemasok listrik dari jaringan; tagihannya menjadi salah satu sumber data konsumsi."
     },
     {
-      "s": "PF",
-      "p": "Power Factor (faktor daya)",
-      "a": "Perbandingan daya aktif (kW) dengan daya semu (kVA); nilainya 0 sampai 1."
+      "s": "PLTS",
+      "p": "Pembangkit Listrik Tenaga Surya",
+      "a": "Pembangkit dari panel surya, misalnya di atap pabrik; produksinya sering tidak tercatat di tagihan."
     },
     {
-      "s": "DPF",
-      "p": "Displacement Power Factor (faktor daya pergeseran)",
-      "a": "Cosinus sudut antara tegangan dan arus fundamental; inilah yang diperbaiki kapasitor."
-    },
-    {
-      "s": "THD",
-      "p": "Total Harmonic Distortion",
-      "a": "Ukuran cacat bentuk gelombang akibat harmonisa, dibandingkan dengan gelombang dasarnya."
-    },
-    {
-      "s": "TDD",
-      "p": "Total Demand Distortion",
-      "a": "Arus harmonisa dibagi arus beban maksimum; angka ini yang dibandingkan dengan batas IEEE 519."
-    },
-    {
-      "s": "RMS",
-      "p": "Root Mean Square",
-      "a": "Nilai efektif arus atau tegangan bolak-balik, yaitu nilai yang setara dengan arus searah dalam menghasilkan panas."
-    },
-    {
-      "s": "CT",
-      "p": "Current Transformer (trafo arus)",
-      "a": "Sensor arus yang dijepitkan ke kabel; panahnya harus menghadap beban."
-    },
-    {
-      "s": "CAT",
-      "p": "Category (kategori pengukuran)",
-      "a": "Penggolongan lokasi ukur menurut besarnya energi gangguan, dari CAT II sampai CAT IV. Angka Romawi di belakangnya (II, III, IV) menunjukkan tingkatnya: makin besar, makin dekat ke sumber listrik dan makin berbahaya."
-    },
-    {
-      "s": "IEC",
-      "p": "International Electrotechnical Commission",
-      "a": "Badan dunia untuk standar kelistrikan; IEC 61010 mengatur keselamatan alat ukur dan IEC 61000-4-30 metode ukur kualitas daya."
-    },
-    {
-      "s": "IEEE",
-      "p": "Institute of Electrical and Electronics Engineers",
-      "a": "Himpunan insinyur listrik dan elektronika; IEEE 519 memberi batas harmonisa."
-    },
-    {
-      "s": "PCC",
-      "p": "Point of Common Coupling (titik sambung bersama)",
-      "a": "Titik tempat instalasi pelanggan tersambung ke jaringan; kepatuhan harmonisa dinilai di sini."
-    },
-    {
-      "s": "NEMA",
-      "p": "National Electrical Manufacturers Association",
-      "a": "Asosiasi produsen listrik Amerika; NEMA MG 1 menjelaskan dampak ketidakseimbangan tegangan pada motor."
-    },
-    {
-      "s": "MG",
-      "p": "Motors and Generators",
-      "a": "Nama seri standar NEMA MG 1 tentang motor dan generator."
-    },
-    {
-      "s": "APD",
-      "p": "Alat Pelindung Diri",
-      "a": "Perlengkapan keselamatan yang dipilih sesuai risiko busur api di panel."
-    },
-    {
-      "s": "SLD",
-      "p": "Single Line Diagram",
-      "a": "Gambar satu garis yang menunjukkan susunan panel dan aliran listrik di fasilitas."
-    },
-    {
-      "s": "LVMDP",
-      "p": "Low Voltage Main Distribution Panel",
-      "a": "Panel distribusi utama tegangan rendah, biasanya incomer langsung dari trafo."
-    },
-    {
-      "s": "VSD",
-      "p": "Variable Speed Drive",
-      "a": "Pengatur putaran motor; sisi keluarannya bertegangan PWM sehingga konsumsi diukur di sisi masukan."
-    },
-    {
-      "s": "PWM",
-      "p": "Pulse Width Modulation",
-      "a": "Cara VSD membentuk tegangan dari deretan pulsa, sehingga gelombangnya tidak mulus."
+      "s": "MSB",
+      "p": "Main Switchboard (panel distribusi utama)",
+      "a": "Panel utama setelah trafo, tempat alat ukur dipasang untuk merekam beban seluruh pabrik."
     },
     {
       "s": "WBP",
       "p": "Waktu Beban Puncak",
-      "a": "Jam puncak beban jaringan, umumnya pukul 17.00–22.00; pada golongan tarif tertentu harganya lebih mahal."
+      "a": "Jam ketika tarif listrik lebih mahal, biasanya sore sampai malam."
     },
     {
       "s": "LWBP",
       "p": "Luar Waktu Beban Puncak",
-      "a": "Jam di luar WBP, saat harga per kWh lebih murah pada golongan tarif tertentu."
+      "a": "Jam di luar WBP dengan tarif lebih murah."
     },
     {
-      "s": "MCB",
-      "p": "Miniature Circuit Breaker",
-      "a": "Pemutus sirkuit kecil untuk beban satu fasa seperti lampu, AC split, dan stopkontak."
+      "s": "kVA",
+      "p": "Kilovolt-ampere",
+      "a": "Satuan daya semu; dipakai untuk kapasitas dan pembebanan trafo."
+    },
+    {
+      "s": "kVAR",
+      "p": "Kilovolt-ampere reaktif",
+      "a": "Satuan daya reaktif yang dibutuhkan motor dan disediakan kapasitor."
+    },
+    {
+      "s": "kVARh",
+      "p": "Kilovolt-ampere reaktif jam",
+      "a": "Energi reaktif selama satu jam; kelebihannya ditagih PLN bila faktor daya rendah."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive (pengatur kecepatan motor)",
+      "a": "Alat yang mengatur kecepatan motor sesuai kebutuhan, misalnya untuk pompa dan fan."
+    },
+    {
+      "s": "LED",
+      "p": "Light Emitting Diode",
+      "a": "Jenis lampu hemat energi yang menggantikan lampu TL."
+    },
+    {
+      "s": "TL",
+      "p": "Tubular Lamp (lampu tabung fluoresen)",
+      "a": "Lampu tabung lama dengan ballast; daya terukurnya lebih besar dari angka di tabung."
+    },
+    {
+      "s": "IE3",
+      "p": "International Efficiency kelas 3",
+      "a": "Kelas efisiensi motor premium; makin tinggi angkanya, makin efisien motornya."
     },
     {
       "s": "UPS",
       "p": "Uninterruptible Power Supply",
-      "a": "Catu daya cadangan berbaterai; termasuk beban yang menghasilkan harmonisa."
+      "a": "Catu daya cadangan berbaterai; termasuk beban yang menimbulkan harmonisa."
     },
     {
-      "s": "PLC",
-      "p": "Programmable Logic Controller",
-      "a": "Komputer pengendali mesin di pabrik; bisa reset bila terkena sag tegangan."
+      "s": "NPV",
+      "p": "Net Present Value (nilai sekarang bersih)",
+      "a": "Selisih nilai sekarang penghematan dan investasi; positif berarti peluang menambah nilai."
     },
     {
-      "s": "CSV",
-      "p": "Comma-Separated Values",
-      "a": "Format berkas tabel sederhana untuk ekspor data logging."
+      "s": "IRR",
+      "p": "Internal Rate of Return",
+      "a": "Tingkat diskonto yang membuat NPV sama dengan nol."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Lembaga penerbit standar, misalnya ISO 50001 dan ISO 50002 untuk audit energi."
+    },
+    {
+      "s": "SNI",
+      "p": "Standar Nasional Indonesia",
+      "a": "Standar nasional; SNI ISO 50001 adalah padanan resmi ISO 50001."
+    },
+    {
+      "s": "IEEE",
+      "p": "Institute of Electrical and Electronics Engineers",
+      "a": "Lembaga standar kelistrikan; IEEE 519 mengatur batas harmonisa."
+    },
+    {
+      "s": "NEMA",
+      "p": "National Electrical Manufacturers Association",
+      "a": "Lembaga standar peralatan listrik, termasuk ketentuan ketidakseimbangan tegangan motor."
+    },
+    {
+      "s": "IEC",
+      "p": "International Electrotechnical Commission",
+      "a": "Lembaga standar kelistrikan internasional, misalnya kelas efisiensi motor IE3."
+    },
+    {
+      "s": "NEC",
+      "p": "National Electrical Code",
+      "a": "Aturan instalasi listrik Amerika Serikat yang disebut dalam norma unit ini."
+    },
+    {
+      "s": "PUIL",
+      "p": "Persyaratan Umum Instalasi Listrik",
+      "a": "Aturan instalasi listrik di Indonesia."
+    },
+    {
+      "s": "SOP",
+      "p": "Standard Operating Procedure",
+      "a": "Prosedur kerja tertulis, misalnya urutan mematikan peralatan pada hari libur."
+    },
+    {
+      "s": "MCB",
+      "p": "Miniature Circuit Breaker",
+      "a": "Pengaman sirkuit kecil di panel; dipindah untuk meratakan beban antarfasa."
     }
   ],
   "kata": [
     {
-      "t": "Power analyzer",
-      "a": "Alat yang merekam tegangan, arus, daya, faktor daya, harmonisa, dan peristiwa kualitas daya pada tiga fasa sekaligus.",
-      "contoh": "Power analyzer dipasang di incomer LVMDP selama 7 hari."
+      "t": "Penggunaan energi",
+      "a": "Peralatan atau kelompok peralatan yang memakai listrik.",
+      "contoh": "Kompresor udara memakai 1.800.000 kWh per tahun."
     },
     {
-      "t": "Diagram fasor",
-      "a": "Gambar arah dan sudut tegangan dan arus tiap fasa di layar alat. Dipakai untuk memeriksa pemasangan.",
-      "contoh": "Tiga tegangan berbeda 120° dan arus sedikit tertinggal dari tegangannya."
+      "t": "Sumber energi",
+      "a": "Asal listrik yang dipakai: PLN, PLTS, atau genset.",
+      "contoh": "PLTS atap memasok 250.000 kWh yang tidak muncul di tagihan PLN."
+    },
+    {
+      "t": "Selisih tak terhitung",
+      "a": "Total sumber dikurangi jumlah semua penggunaan yang tercatat.",
+      "contoh": "6.000.000 − 5.820.000 = 180.000 kWh, atau 3,0%."
+    },
+    {
+      "t": "Analisis Pareto",
+      "a": "Mengurutkan pengguna dari yang terbesar untuk menentukan fokus analisis.",
+      "contoh": "Tiga pengguna terbesar menyerap 75% listrik pabrik."
     },
     {
       "t": "Profil beban",
-      "a": "Grafik daya terhadap waktu, misalnya rata-rata per jam untuk hari kerja dan hari libur.",
-      "contoh": "Beban naik pukul 07.00, puncak pukul 14.00, dan turun setelah 18.00."
+      "a": "Grafik daya listrik terhadap waktu, misalnya per 15 menit selama seminggu.",
+      "contoh": "Puncak 1.250 kW pada siang hari kerja, 420 kW pada hari Minggu."
     },
     {
       "t": "Beban dasar",
-      "a": "Beban paling rendah, biasanya malam hari atau akhir pekan, saat fasilitas tidak beroperasi.",
-      "contoh": "Gedung kantor efisien punya beban dasar di bawah sekitar 25% beban puncak."
+      "a": "Beban yang tetap menyala ketika produksi berhenti.",
+      "contoh": "Beban hari Minggu 420 kW, atau 33,6% dari puncak."
     },
     {
       "t": "Faktor beban",
-      "a": "Beban rata-rata dibagi beban puncak. Makin tinggi, makin rata pemakaian listriknya.",
-      "contoh": "Rata-rata 520 kW dan puncak 850 kW memberi faktor beban 61%."
+      "a": "Beban rata-rata dibagi beban puncak; makin tinggi, makin rata pemakaiannya.",
+      "contoh": "684,9 ÷ 1.250 = 54,8%."
     },
     {
-      "t": "Harmonisa",
-      "a": "Gelombang tambahan dengan frekuensi kelipatan 50 Hz yang membuat bentuk gelombang arus atau tegangan cacat.",
-      "contoh": "Harmonisa ke-5 berfrekuensi 250 Hz, biasanya dari VSD dan UPS."
+      "t": "Nilai acuan",
+      "a": "Angka kinerja dari proses serupa yang dipakai sebagai pembanding.",
+      "contoh": "Pabrik minuman serupa: 100 kWh/kL pada 6.000 kL per bulan."
     },
     {
-      "t": "Ketidakseimbangan",
-      "a": "Keadaan ketika tegangan atau arus ketiga fasa tidak sama besar.",
-      "contoh": "Arus R 210 A, S 140 A, dan T 150 A pada panel lantai kantor."
+      "t": "Variabel relevan",
+      "a": "Faktor yang memengaruhi konsumsi energi secara nyata, seperti produksi, jam operasi, atau cuaca.",
+      "contoh": "Produksi menjelaskan 93% variasi konsumsi bulanan (R² 0,93)."
     },
     {
-      "t": "Faktor kali meter",
-      "a": "Pengali yang mengubah selisih angka stand kWh meter PLN menjadi energi sebenarnya, karena meter tersambung melalui trafo ukur.",
-      "contoh": "Selisih stand 1.735 dengan faktor kali 50 berarti 86.750 kWh."
+      "t": "Normalisasi",
+      "a": "Menyetarakan EnPI pada kondisi yang sama sebelum dibandingkan.",
+      "contoh": "EnPI dihitung ulang pada produksi 6.000 kL per bulan: 105,3 kWh/kL."
     },
     {
-      "t": "kVARh",
-      "a": "Energi reaktif, yaitu energi yang bolak-balik antara sumber dan beban induktif tanpa menjadi kerja. PLN menagih kelebihannya.",
-      "contoh": "Kelebihan kVARh = kVARh − 0,62 × kWh."
+      "t": "Peluang peningkatan kinerja energi",
+      "a": "Perubahan peralatan atau cara operasi yang menurunkan kWh atau biaya listrik.",
+      "contoh": "VSD pada pompa sirkulasi yang selama ini dicekik katupnya."
     },
     {
-      "t": "Sag dan swell",
-      "a": "Sag adalah penurunan tegangan sesaat, swell adalah kenaikan tegangan sesaat.",
-      "contoh": "Sag sampai 82% selama 0,8 detik setiap kali kompresor besar start."
+      "t": "Perolehan lain",
+      "a": "Manfaat selain energi, seperti keselamatan, keandalan, produktivitas, dan penurunan emisi.",
+      "contoh": "LED mengurangi panas ruang dan frekuensi ganti lampu."
     },
     {
-      "t": "Busur api",
-      "a": "Ledakan energi listrik di udara saat terjadi hubung singkat di panel, yang bisa menimbulkan luka bakar berat.",
-      "contoh": "APD dipilih sesuai risiko busur api di lokasi ukur."
+      "t": "Interaksi peluang",
+      "a": "Pengaruh satu peluang terhadap besar penghematan peluang lain pada sistem yang sama.",
+      "contoh": "Sensor hunian dihitung dari daya LED 36 W, bukan dari TL 82 W."
     },
     {
-      "t": "Salinan kerja",
-      "a": "Duplikat berkas mentah yang dipakai untuk koreksi dan pengolahan. Berkas asli tidak diubah.",
-      "contoh": "Koreksi rasio CT dikerjakan di salinan kerja beserta catatannya."
+      "t": "Periode evaluasi",
+      "a": "Lama waktu penghematan dihitung, misalnya 5 tahun atau sepanjang usia peralatan.",
+      "contoh": "VSD menghemat sekitar Rp 905 juta selama 5 tahun."
     }
   ],
   "teori": [
     {
-      "nama": "Kategori Pengukuran dan Keselamatan (IEC 61010)",
-      "inti": "Alat dan semua aksesorinya harus berperingkat sama atau lebih tinggi dari kategori lokasi ukur.",
+      "nama": "Ruang Lingkup Sistem Kelistrikan dan Kedudukan Unit",
+      "inti": "Unit ini menganalisis data sistem kelistrikan yang sudah terkumpul, dari sumber sampai peralatan pemakai.",
       "butir": [
         {
-          "k": "Prinsip",
-          "t": "Makin dekat ke sumber listrik, makin besar energi gangguan yang mungkin terjadi."
+          "k": "Batasan sistem",
+          "t": "Menurut batasan variabel SKKNI, sistem kelistrikan mencakup pembangkitan, transmisi, distribusi, dan pemanfaat tenaga listrik."
         },
         {
-          "k": "CAT II",
-          "t": "CAT II untuk stopkontak dan alat yang dicolokkan."
+          "k": "Kedudukan unit",
+          "t": "Unit ini dikerjakan setelah data diukur dan sebelum laporan audit disusun. Fokusnya menganalisis, bukan memasang alat ukur."
         },
         {
-          "k": "CAT III",
-          "t": "CAT III untuk panel distribusi dan busbar di dalam gedung."
+          "k": "Tiga elemen",
+          "t": "Elemen 1 menganalisis kinerja, elemen 2 mengidentifikasi peluang, dan elemen 3 mengevaluasi peluang."
         },
         {
-          "k": "CAT IV",
-          "t": "CAT IV untuk asal instalasi, seperti incomer dari trafo dan meter utilitas."
+          "k": "Acuan standar",
+          "t": "Norma unit ini menyebut SNI ISO 50001, ISO 50002, IEEE, NEMA, NEC, IEC, SNI, dan PUIL."
         },
         {
-          "k": "Peringkat sistem",
-          "t": "Peringkat berlaku juga untuk probe, klip, dan CT. Peringkat sistem ditentukan oleh komponen dengan peringkat terendah."
-        },
-        {
-          "k": "Syarat kerja",
-          "t": "Sebelum menyentuh panel, kamu perlu izin kerja, APD, dan pendamping teknisi klien. Tester diuji pada sumber yang diketahui sebelum dan sesudah dipakai."
+          "k": "Peralatan kerja",
+          "t": "Alat pengolah data, komputer, dan perangkat lunak. Sikap kerja yang diminta adalah teliti."
         }
       ],
-      "analogi": "Rantai sekuat mata rantai terlemahnya. Analyzer CAT IV dengan probe CAT II hanya aman seperti probe CAT II."
+      "analogi": "Seperti analis laboratorium yang menerima sampel darah: tugasnya membaca dan menafsirkan hasil, bukan mengambil darahnya lagi."
     },
     {
-      "nama": "Daya Tiga Fasa dan Pemeriksaan Fasor",
-      "inti": "Daya aktif tiga fasa bisa dihitung dari tegangan, arus, dan faktor daya, sehingga tampilan alat bisa dicek dengan hitungan.",
+      "nama": "Besaran Dasar Daya Listrik",
+      "inti": "Daya aktif, daya semu, dan daya reaktif menentukan kWh, pembebanan trafo, dan biaya kelebihan kVARh.",
       "butir": [
         {
-          "k": "Waktu pemeriksaan",
-          "t": "Periksa tampilan fasor sebelum logging dimulai."
+          "k": "Daya aktif",
+          "t": "Daya yang benar-benar menjadi kerja atau panas, dalam kW. Dikali jam menjadi kWh yang ditagih."
         },
         {
-          "k": "Tegangan",
-          "t": "Tiga tegangan harus berurutan dengan beda 120°."
+          "k": "Daya semu",
+          "t": "Gabungan daya aktif dan reaktif, dalam kVA. Kapasitas trafo dan kabel dibatasi oleh angka ini."
         },
         {
-          "k": "Arus",
-          "t": "Arus sedikit tertinggal dari tegangannya."
+          "k": "Faktor daya",
+          "t": "Daya aktif dibagi daya semu. Faktor daya 0,83 berarti 1.250 kW membutuhkan sekitar 1.506 kVA."
         },
         {
-          "k": "Daya dan PF",
-          "t": "Daya tiap fasa harus positif, dan PF wajar sekitar 0,7–0,95 untuk beban induktif."
-        },
-        {
-          "k": "Tanda CT terbalik",
-          "t": "Bila satu fasa dayanya negatif, CT fasa itu terbalik."
-        },
-        {
-          "k": "Cek rumus",
-          "t": "Hitungan rumus di bawah harus mendekati daya yang tampil di layar."
-        }
-      ],
-      "analogi": "Seperti memeriksa tiga roda gerobak sebelum perjalanan jauh: lebih mudah membetulkan satu roda di garasi daripada di tengah jalan seminggu kemudian.",
-      "rumus": "P = √3 × V × I × PF. P = daya aktif (W), V = tegangan antarfasa (V), I = arus per fasa (A), PF = faktor daya. Contoh: √3 × 400 × 520 × 0,85 ≈ 306 kW."
-    },
-    {
-      "nama": "Faktor Daya dan Kompensasi Kapasitor",
-      "inti": "Kapasitor memasok daya reaktif sehingga PF naik, arus turun, dan kapasitas trafo terbebaskan.",
-      "butir": [
-        {
-          "k": "Daya reaktif",
-          "t": "Beban induktif seperti motor membutuhkan daya reaktif."
-        },
-        {
-          "k": "Akibat PF rendah",
-          "t": "Arus lebih besar untuk daya kerja yang sama."
-        },
-        {
-          "k": "Target",
-          "t": "Target PF adalah 0,95 atau lebih."
-        },
-        {
-          "k": "Ketentuan tarif",
-          "t": "Ketentuan tarif PLN membebankan kelebihan kVARh bila PF rata-rata bulanan di bawah 0,85."
+          "k": "Batas tagihan reaktif",
+          "t": "Kelebihan kVARh = kVARh − 0,62 × kWh. Biaya ini dikenakan bila faktor daya rata-rata di bawah 0,85."
         },
         {
           "k": "Kebutuhan kapasitor",
-          "t": "Dihitung dari selisih tangen sudut sebelum dan sesudah."
-        },
-        {
-          "k": "Perhatian",
-          "t": "PF mendahului pada malam hari menandakan kapasitor tetap terlalu besar."
+          "t": "kVAR kapasitor = P × (tan φ1 − tan φ2). Contoh: 1.250 × (0,6720 − 0,3287) ≈ 429 kVAR untuk naik dari 0,83 ke 0,95."
         }
       ],
-      "analogi": "Seperti segelas minuman soda yang berbusa: busanya (daya reaktif) memenuhi gelas tanpa memberi minuman. Kapasitor mengurangi busa supaya gelas berisi lebih banyak minuman (daya aktif).",
-      "rumus": "kVAR kapasitor = P × (tan φ1 − tan φ2). P = daya aktif (kW), φ1 = sudut sebelum (cos φ1 = PF awal), φ2 = sudut sesudah (cos φ2 = PF target). kVA = kW ÷ PF. Kelebihan kVARh = kVARh − 0,62 × kWh. PF rata-rata = kWh ÷ √(kWh² + kVARh²)."
+      "analogi": "Seperti segelas teh tarik: tehnya daya aktif yang diminum, busanya daya reaktif. Gelasnya harus cukup untuk keduanya, seperti trafo yang harus menampung kVA.",
+      "rumus": "kVA = kW ÷ faktor daya; kVAR kapasitor = P × (tan φ1 − tan φ2), dengan φ1 sudut faktor daya awal dan φ2 sudut target."
     },
     {
-      "nama": "Pengukuran Harmonisa: THD, TDD, dan Batas IEEE 519",
-      "inti": "Kepatuhan harmonisa dinilai dengan TDD di PCC, bukan dengan THD di setiap alat.",
+      "nama": "Indikator Kinerja Energi dan Normalisasi",
+      "inti": "EnPI hanya adil dibandingkan bila sumbernya lengkap dan variabel relevannya sudah disetarakan.",
       "butir": [
         {
-          "k": "Definisi THD arus",
-          "t": "Arus harmonisa dibagi arus fundamental saat itu, jadi bisa tampak besar ketika beban ringan."
+          "k": "EnPI rasio",
+          "t": "Konsumsi dibagi keluaran, misalnya kWh per kL. Mudah dihitung, tetapi naik sendiri saat produksi turun."
         },
         {
-          "k": "Definisi TDD",
-          "t": "Arus harmonisa dibagi arus beban maksimum. Inilah yang dibandingkan dengan batas IEEE 519."
+          "k": "Beban tetap",
+          "t": "Bagian konsumsi yang tidak ikut produksi, seperti pencahayaan dan pendingin ruang. Inilah penyebab EnPI rasio menipu."
         },
         {
-          "k": "Dasar batas TDD",
-          "t": "Batas TDD bergantung pada rasio arus hubung singkat terhadap arus beban maksimum."
+          "k": "Model regresi",
+          "t": "E = a + b × P memisahkan beban tetap (a) dari beban per unit produksi (b). R² menunjukkan seberapa baik model menjelaskan data."
         },
         {
-          "k": "Batas TDD",
-          "t": "Rasio di bawah 20 batasnya 5%, 20–50 batasnya 8%, 50–100 batasnya 12%, 100–1.000 batasnya 15%, dan di atas 1.000 batasnya 20%."
+          "k": "Koreksi lapangan",
+          "t": "Tambahkan sumber yang tidak tercatat, betulkan faktor kali meter, dan keluarkan periode abnormal seperti overhaul."
         },
         {
-          "k": "Batas tegangan",
-          "t": "Untuk tegangan sampai 1 kV, batas THD tegangan 8% dan harmonisa individu 5%."
-        },
-        {
-          "k": "Arus netral",
-          "t": "Harmonisa kelipatan tiga menumpuk di netral, sehingga arus netral bisa melebihi arus fasa."
+          "k": "Nilai acuan",
+          "t": "Pembanding dari proses serupa. Kondisi dan sumbernya wajib ditulis agar perbandingannya bisa diperiksa."
         }
       ],
-      "analogi": "Seperti menilai kebisingan sebuah pesta dari pagar rumah, bukan dari samping pengeras suara. Yang penting adalah suara yang sampai ke tetangga.",
-      "rumus": "THD arus = arus harmonisa RMS ÷ arus fundamental. TDD = arus harmonisa RMS ÷ arus beban maksimum. PF sebenarnya = DPF ÷ √(1 + THD arus²), dengan THD arus ditulis sebagai pecahan (35% = 0,35)."
+      "analogi": "Seperti membandingkan nilai ujian dua kelas: baru adil bila soal dan waktu ujiannya sama.",
+      "rumus": "EnPI = E ÷ P; dengan model, EnPI pada produksi P = (a + b × P) ÷ P."
     },
     {
-      "nama": "Profil Beban dan Ketidakseimbangan (NEMA)",
-      "inti": "Profil beban menunjukkan kapan listrik dipakai, dan ketidakseimbangan menunjukkan apakah ketiga fasa dibebani merata.",
+      "nama": "Rugi pada Trafo, Motor, dan Kualitas Daya",
+      "inti": "Efisiensi peralatan listrik berubah dengan tingkat beban dan kualitas dayanya.",
       "butir": [
         {
-          "k": "Data profil",
-          "t": "Profil dibuat dari data minimal 7 hari, dipisah hari kerja dan hari libur."
+          "k": "Rugi trafo",
+          "t": "Rugi = P0 + Pk × (beban/kapasitas)². P0 hilang selama trafo bertegangan, walaupun bebannya kecil."
         },
         {
-          "k": "Hasil baca",
-          "t": "Dari profil kamu baca beban puncak, beban dasar, dan faktor beban."
+          "k": "Motor beban parsial",
+          "t": "Efisiensi motor turun tajam di bawah sekitar 30–40% beban. Motor yang terlalu besar membuang energi."
         },
         {
-          "k": "Beban dasar malam",
-          "t": "Beban dasar malam yang tinggi berarti ada peralatan yang tidak dimatikan."
+          "k": "Hukum afinitas",
+          "t": "Pada pompa atau fan tanpa tekanan statis, daya ∝ (kecepatan)³. Kecepatan 80% hanya butuh sekitar 51% daya."
         },
         {
-          "k": "Definisi",
-          "t": "Ketidakseimbangan dihitung dengan definisi NEMA."
+          "k": "Harmonisa",
+          "t": "VSD dan UPS menimbulkan harmonisa. IEEE 519 membatasinya di titik sambung dengan PLN."
         },
         {
-          "k": "Ketidakseimbangan tegangan",
-          "t": "Motor perlu derating, sekitar 0,88 pada ketidakseimbangan 3%, dan operasi di atas 5% tidak direkomendasikan."
-        },
-        {
-          "k": "Ketidakseimbangan arus",
-          "t": "Nilai di atas 10% mengarah pada redistribusi beban satu fasa dan pemeriksaan netral."
+          "k": "Ketidakseimbangan",
+          "t": "NEMA: motor perlu derating sekitar 0,88 pada ketidakseimbangan tegangan 3%, dan operasi di atas 5% tidak direkomendasikan."
         }
       ],
-      "analogi": "Seperti tiga orang yang mengangkat meja: bila satu orang menanggung jauh lebih berat, ia cepat lelah dan meja miring.",
-      "rumus": "Beban dasar (%) = beban minimum malam ÷ beban puncak × 100. Faktor beban = beban rata-rata ÷ beban puncak. Ketidakseimbangan (%) = deviasi maksimum dari rata-rata ÷ rata-rata × 100."
+      "analogi": "Seperti truk besar yang hanya mengangkut satu karung: bahan bakar habis untuk menggerakkan truknya sendiri, bukan muatannya.",
+      "rumus": "Rugi trafo = P0 + Pk × (S ÷ Sn)²; daya pompa baru = daya awal × (n2 ÷ n1)³."
+    },
+    {
+      "nama": "Kelayakan Tekno-Ekonomi Peluang",
+      "inti": "Peluang dinilai dari hemat, biaya, kriteria ekonomi, perolehan lain, dan lima kriteria pemeringkatan.",
+      "butir": [
+        {
+          "k": "Payback sederhana",
+          "t": "Investasi dibagi hemat rupiah per tahun. Mudah dipahami, tetapi mengabaikan manfaat setelah balik modal."
+        },
+        {
+          "k": "NPV",
+          "t": "Hemat per tahun × faktor anuitas − investasi. Untuk 5 tahun pada diskonto 10%, faktor anuitasnya sekitar 3,791."
+        },
+        {
+          "k": "Kriteria disepakati",
+          "t": "ISO 50002 meminta kriteria evaluasi disepakati dengan organisasi sejak perencanaan audit."
+        },
+        {
+          "k": "Lima kriteria SKKNI",
+          "t": "Kemudahan implementasi, kelayakan teknologi, ketersediaan sumber daya, kelayakan ekonomi, dan kontribusi pada perolehan lain."
+        },
+        {
+          "k": "Ketelitian investasi",
+          "t": "Estimasi biaya untuk audit rinci lazimnya berketelitian sekitar ±25%. Sumber harga wajib ditulis."
+        }
+      ],
+      "analogi": "Seperti memilih kendaraan baru: harga, irit bensin, kenyamanan, dan keamanan dinilai bersama, bukan harga saja.",
+      "rumus": "Payback = investasi ÷ hemat per tahun; NPV = hemat × [1 − (1 + i)^−n] ÷ i − investasi."
     }
   ],
   "inti": [
     {
-      "judul": "Kedudukan Unit 014, Standar, dan Keselamatan",
-      "poin": "Unit 014 menuntut pemasangan power analyzer yang aman, rekaman profil beban dan kualitas daya, lalu verifikasi dan penyimpanan data.",
+      "judul": "Rincian dan Urutan Konsumsi Listrik per Penggunaan dan Sumber",
+      "poin": "Total kWh dijabarkan ke setiap sumber dan penggunaan, lalu diurutkan dari yang terbesar.",
       "butir": [
         {
-          "k": "Elemen 1",
-          "t": "Memasang dan mengoperasikan power analyzer dengan aman."
+          "k": "Per sumber",
+          "t": "Catat PLN, PLTS, dan genset. Sumber yang tidak tercatat di tagihan tetap dipakai beban."
         },
         {
-          "k": "Elemen 2",
-          "t": "Merekam profil beban, PF, THD, dan ketidakseimbangan."
+          "k": "Per penggunaan",
+          "t": "Pakai sub-meter bila ada. Bila tidak, pakai daya terukur dikali jam operasi."
         },
         {
-          "k": "Elemen 3",
-          "t": "Memverifikasi dan menyimpan data."
+          "k": "Cek selisih",
+          "t": "Selisih tak terhitung dibagi total sumber. Idealnya di bawah 5–10%."
         },
         {
-          "k": "Bukti asesor",
-          "t": "Berkas logging, grafik profil beban, dan foto pemasangan."
-        },
-        {
-          "k": "Standar rujukan",
-          "t": "IEC 61010 untuk keselamatan alat, IEC 61000-4-30 untuk metode ukur kualitas daya, IEEE 519 untuk batas harmonisa, dan NEMA MG 1 untuk ketidakseimbangan pada motor."
-        },
-        {
-          "k": "Keselamatan",
-          "t": "Dimulai dari izin kerja, APD sesuai risiko busur api, dan pendamping teknisi klien."
-        },
-        {
-          "k": "Peringkat alat",
-          "t": "Peringkat CAT alat dan semua aksesorinya harus setara dengan lokasi ukur."
+          "k": "Urutan Pareto",
+          "t": "Urutkan dari yang terbesar dan hitung porsi kumulatifnya. Fokuskan analisis pada pengguna teratas."
         }
       ],
-      "ingat": "Peringkat sistem ukur sama dengan peringkat komponen terlemahnya."
+      "analogi": "Rincian konsumsi seperti struk belanja bulanan: jumlah semua baris harus sama dengan totalnya, dan barang termahal diperiksa lebih dulu.",
+      "ingat": "Total sumber harus cocok dengan jumlah penggunaan, kecuali selisih kecil yang tercatat.",
+      "studi": {
+        "judul": "Rincian Konsumsi Listrik PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar rincian konsumsi per sumber",
+          "tabel": {
+            "head": [
+              "Sumber",
+              "kWh per tahun",
+              "Porsi",
+              "Cara pencatatan"
+            ],
+            "rows": [
+              [
+                "PLN",
+                "5.700.000",
+                "95,0%",
+                "Tagihan dan meter utama"
+              ],
+              [
+                "PLTS atap",
+                "250.000",
+                "4,2%",
+                "Meter produksi inverter"
+              ],
+              [
+                "Genset",
+                "50.000",
+                "0,8%",
+                "Log jam operasi dan pemakaian solar"
+              ],
+              [
+                "Total sumber",
+                "6.000.000",
+                "100%",
+                "Dasar rincian penggunaan"
+              ],
+              [
+                "Selisih tak terhitung",
+                "180.000",
+                "3,0%",
+                "Total sumber − jumlah penggunaan"
+              ]
+            ]
+          },
+          "catatan": "Data kasus fiktif. Rincian penggunaan dan urutan Pareto ada di langkah kerja 2."
+        }
+      }
     },
     {
-      "judul": "Pemasangan, Konfigurasi, dan Verifikasi Awal",
-      "poin": "Pasang dengan urutan tetap, lalu periksa fasor, tanda daya, PF, dan arus sebelum logging dimulai.",
+      "judul": "Analisis Pola Kinerja Berdasarkan Waktu dan Variasi Beban",
+      "poin": "Profil per jam dan perilaku peralatan pada beban tinggi dan rendah menunjukkan di mana energi terbuang.",
       "butir": [
         {
-          "k": "Langkah 1",
-          "t": "Pasang netral atau ground lebih dulu."
+          "k": "Profil per waktu",
+          "t": "Bandingkan hari kerja, malam, dan hari libur. Tandai puncak di WBP."
         },
         {
-          "k": "Langkah 2",
-          "t": "Pasang probe tegangan per fasa."
+          "k": "Faktor beban",
+          "t": "Beban rata-rata dibagi puncak. Angka rendah berarti puncak tajam."
         },
         {
-          "k": "Langkah 3",
-          "t": "Pasang CT dengan panah menghadap beban."
+          "k": "Beban dasar",
+          "t": "Beban saat produksi berhenti. Rasio yang tinggi menandakan peralatan tidak dimatikan."
         },
         {
-          "k": "Langkah 4",
-          "t": "Nyalakan alat dan setel konfigurasi: 3 fasa 4 kawat atau 3 fasa 3 kawat, tegangan nominal, frekuensi 50 Hz, jenis dan rasio CT, interval, dan jam."
-        },
-        {
-          "k": "Kabel paralel",
-          "t": "Pada incomer dengan beberapa kabel paralel per fasa, CT harus melingkari semua kabel fasa itu."
-        },
-        {
-          "k": "Beban ber-VSD",
-          "t": "Diukur di sisi masukan 50 Hz."
-        },
-        {
-          "k": "Langkah 5",
-          "t": "Sebelum menekan tombol mulai, cek fasor dan bandingkan arus dengan meter panel."
-        },
-        {
-          "k": "Pelepasan",
-          "t": "Urutannya kebalikan pemasangan: netral dilepas paling akhir."
+          "k": "Variasi beban",
+          "t": "Nilai trafo, motor, dan faktor daya pada beban puncak, normal, dan rendah."
         }
       ],
-      "ingat": "Lima menit memeriksa fasor mencegah seminggu data salah."
+      "analogi": "Profil beban seperti rekaman detak jantung 24 jam: angka rata-rata saja tidak menunjukkan kapan jantung berdetak paling kencang atau tetap cepat saat tidur.",
+      "ingat": "Beban yang tetap tinggi saat produksi libur adalah petunjuk peluang pertama.",
+      "studi": {
+        "judul": "Indikator Profil Beban PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar indikator pola beban",
+          "tabel": {
+            "head": [
+              "Indikator",
+              "Cara hitung",
+              "Nilai",
+              "Arti"
+            ],
+            "rows": [
+              [
+                "Beban rata-rata",
+                "6.000.000 kWh ÷ 8.760 jam",
+                "684,9 kW",
+                "Pemakaian merata setahun"
+              ],
+              [
+                "Faktor beban",
+                "684,9 ÷ 1.250",
+                "54,8%",
+                "Puncak siang cukup tajam"
+              ],
+              [
+                "Rasio beban dasar",
+                "420 ÷ 1.250",
+                "33,6%",
+                "Ada beban yang tidak dimatikan saat libur"
+              ],
+              [
+                "Pembebanan trafo saat puncak",
+                "1.506 kVA ÷ 3.200 kVA",
+                "47,1%",
+                "Dua trafo masih longgar"
+              ],
+              [
+                "Pembebanan trafo saat Minggu",
+                "583 kVA ÷ 3.200 kVA",
+                "18,2%",
+                "Rugi tanpa beban mendominasi"
+              ]
+            ]
+          }
+        }
+      }
     },
     {
-      "judul": "Interval, Durasi, dan Pemeriksaan Harian Logging",
-      "poin": "Rekam profil energi minimal 7 hari dengan interval sekitar 15 menit, periksa setiap hari, lalu cocokkan dengan meter PLN.",
+      "judul": "Pembandingan EnPI dengan Acuan, Variabel Relevan, dan Kondisi Lapangan",
+      "poin": "EnPI dikoreksi dengan temuan lapangan dan disetarakan terhadap variabel relevan sebelum dibandingkan dengan acuan.",
       "butir": [
         {
-          "k": "Interval",
-          "t": "Interval 15 menit selaras dengan periode permintaan pada meter."
+          "k": "Koreksi sumber",
+          "t": "Tambahkan PLTS dan genset yang tidak tercatat di tagihan."
         },
         {
-          "k": "Durasi",
-          "t": "Durasi 7 hari menangkap hari kerja dan akhir pekan, karena pabrik dan gedung punya pola mingguan."
+          "k": "Variabel relevan",
+          "t": "Cari faktor yang memengaruhi konsumsi, misalnya produksi, lewat regresi data bulanan."
         },
         {
-          "k": "Kebutuhan memori",
-          "t": "Interval 1 detik untuk semua parameter memboroskan memori, jadi hitung kebutuhan memori dulu."
+          "k": "Normalisasi",
+          "t": "Hitung EnPI pada kondisi yang sama dengan acuan, misalnya pada produksi yang setara."
         },
         {
-          "k": "Pemeriksaan harian",
-          "t": "Setiap hari periksa memori, baterai, dan posisi CT."
-        },
-        {
-          "k": "Catatan kejadian",
-          "t": "Catat kejadian seperti libur, overhaul, dan pemadaman."
-        },
-        {
-          "k": "Rekonsiliasi",
-          "t": "Di akhir logging, bandingkan energi analyzer dengan kWh meter PLN."
-        },
-        {
-          "k": "Ambang selisih",
-          "t": "Selisih sekitar 2–3% wajar. Selisih belasan persen menandakan galat yang harus ditelusuri."
+          "k": "Bandingkan acuan",
+          "t": "Tulis selisihnya dalam persen, beserta sumber dan kondisi acuan."
         }
       ],
-      "ingat": "Tanpa catatan kejadian, beban rendah karena lini berhenti bisa disangka penghematan."
+      "analogi": "Membandingkan EnPI seperti membandingkan konsumsi bensin dua mobil: baru adil bila jarak tempuh dan kondisi jalannya sudah disetarakan.",
+      "ingat": "EnPI mentah bisa salah dua kali: sumbernya kurang dan produksinya tidak setara.",
+      "studi": {
+        "judul": "Koreksi EnPI PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar koreksi dan pembandingan EnPI",
+          "tabel": {
+            "head": [
+              "Tahap",
+              "EnPI (kWh/kL)",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Dari tagihan PLN saja",
+                "114,0",
+                "PLTS atap dan genset belum masuk"
+              ],
+              [
+                "Dikoreksi sumber lapangan",
+                "120,0",
+                "6.000.000 kWh ÷ 50.000 kL"
+              ],
+              [
+                "Dinormalkan ke 6.000 kL per bulan",
+                "105,3",
+                "Model E = 200.000 + 72 × P"
+              ],
+              [
+                "Acuan pabrik serupa",
+                "100,0",
+                "Produksi 6.000 kL per bulan"
+              ],
+              [
+                "Kesimpulan selisih",
+                "5,3%",
+                "Bukan 20% seperti perbandingan mentah"
+              ]
+            ]
+          },
+          "catatan": "Nilai acuan dan model regresi adalah ilustrasi kasus."
+        }
+      }
     },
     {
-      "judul": "Pengolahan Profil Beban dan Faktor Daya",
-      "poin": "Data diolah menjadi profil per jam hari kerja dan libur untuk membaca puncak, beban dasar, faktor beban, PF, dan pembebanan trafo.",
+      "judul": "Telaah Desain, Konfigurasi, Usia, dan Kondisi Peralatan",
+      "poin": "Peluang dicari dengan menelaah apakah desain dan konfigurasi masih cocok, serta bagaimana usia dan kondisi peralatan.",
       "butir": [
         {
-          "k": "Langkah 1",
-          "t": "Mulailah dari salinan data, bukan berkas asli."
+          "k": "Sesuai keahlian",
+          "t": "Kedalaman telaah mengikuti tujuan audit dan keahlian tim. Bagian di luar keahlian dicatat sebagai batasan."
         },
         {
-          "k": "Langkah 2",
-          "t": "Pisahkan hari kerja dan hari libur, lalu buat rata-rata per jam."
+          "k": "Desain dan konfigurasi",
+          "t": "Periksa jumlah trafo yang bertegangan, ukuran motor, dan cara pengaturan aliran."
         },
         {
-          "k": "Langkah 3",
-          "t": "Hitung beban puncak, beban dasar, rasio beban dasar terhadap puncak, faktor beban, PF per jam, dan pembebanan trafo dalam kVA."
+          "k": "Usia dan kondisi",
+          "t": "Motor yang sering digulung ulang dan kapasitor yang rusak atau menggembung menurunkan kinerja."
         },
         {
-          "k": "Kebutuhan kapasitor",
-          "t": "Bila PF rendah, hitung kebutuhan kapasitor sampai PF 0,95."
-        },
-        {
-          "k": "Bank kapasitor otomatis",
-          "t": "Bila sudah ada bank kapasitor otomatis tetapi PF tetap rendah, periksa tiap tahapnya dulu sebelum menambah kapasitas."
-        },
-        {
-          "k": "Pergeseran beban",
-          "t": "Cari beban yang bisa digeser dari WBP ke LWBP."
+          "k": "Pemeliharaan",
+          "t": "Catat riwayat kerusakan, karena biaya perbaikan menjadi perolehan lain."
         }
       ],
-      "ingat": "PF mendahului di malam hari berarti kapasitor tetap terlalu besar."
+      "analogi": "Dua trafo bertegangan saat beban ringan seperti dua kulkas besar yang dinyalakan untuk sedikit makanan: banyak listrik habis untuk menjalankan kulkasnya sendiri.",
+      "ingat": "Peluang kecil yang mengurangi keandalan tetap dicatat, lengkap dengan alasan peringkatnya.",
+      "studi": {
+        "judul": "Telaah Konfigurasi Trafo PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar banding rugi trafo saat beban rendah",
+          "tabel": {
+            "head": [
+              "Konfigurasi",
+              "Pembebanan per trafo",
+              "Rugi total",
+              "Rugi per tahun"
+            ],
+            "rows": [
+              [
+                "Dua trafo bertegangan",
+                "18,2%",
+                "5,93 kW",
+                "22.249 kWh"
+              ],
+              [
+                "Satu trafo bertegangan",
+                "36,5%",
+                "4,66 kW",
+                "17.484 kWh"
+              ],
+              [
+                "Selisih",
+                "—",
+                "1,27 kW",
+                "4.765 kWh (Rp 6,7 juta)"
+              ]
+            ]
+          },
+          "catatan": "Selama 3.752 jam per tahun pada beban 583 kVA. Data rugi trafo adalah ilustrasi."
+        }
+      }
     },
     {
-      "judul": "Analisis Harmonisa dan Ketidakseimbangan",
-      "poin": "Harmonisa dinilai dengan TDD di PCC, dan ketidakseimbangan dihitung dengan definisi NEMA.",
+      "judul": "Teknologi Terbaik, Praktik Kontrol Operasi, dan Pola Operasi setelah Perbaikan",
+      "poin": "Teknologi dan cara operasi dibandingkan dengan yang terbaik, lalu pola beban setelah perbaikan diperkirakan.",
       "butir": [
         {
-          "k": "THD arus",
-          "t": "THD arus bisa tampak tinggi saat beban ringan, padahal belum tentu melanggar."
+          "k": "Teknologi terbaik",
+          "t": "Contohnya LED, VSD, motor IE3, dan bank kapasitor otomatis dengan reaktor detuning."
         },
         {
-          "k": "Penilaian kepatuhan",
-          "t": "Memakai TDD di PCC, bukan per VSD."
+          "k": "Syarat cocok",
+          "t": "Teknologi harus cocok dengan pola bebannya. VSD tidak menghemat bila motor selalu berputar penuh."
         },
         {
-          "k": "Kesalahan umum",
-          "t": "Menyimpulkan bebas harmonisa dari THD tegangan saja. Ukur juga THD arus dan arus netral."
+          "k": "Praktik kontrol",
+          "t": "Jadwal mematikan beban, interlok antarperalatan, dan pergeseran beban ke LWBP."
         },
         {
-          "k": "Batas kapasitor",
-          "t": "Kapasitor hanya memperbaiki DPF, bukan distorsi."
-        },
-        {
-          "k": "Risiko resonansi",
-          "t": "Kapasitor bisa beresonansi dengan harmonisa ke-5 atau ke-7, sehingga dipakai reaktor detuning."
-        },
-        {
-          "k": "Rumus ketidakseimbangan",
-          "t": "Deviasi maksimum dari rata-rata dibagi rata-rata."
-        },
-        {
-          "k": "Ambang arus",
-          "t": "Ketidakseimbangan arus di atas 10% berarti beban satu fasa perlu dibagi ulang."
+          "k": "Pola ke depan",
+          "t": "Perkirakan beban puncak, kVAR, harmonisa, dan pembebanan trafo setelah semua perbaikan."
         }
       ],
-      "ingat": "THD tegangan rendah belum berarti aman; periksa THD arus dan netral."
+      "analogi": "Memilih teknologi seperti memilih sepatu: sepatu lari terbaik tidak menolong orang yang hanya duduk; teknologi harus cocok dengan cara pemakaiannya.",
+      "ingat": "Setiap usulan mengubah profil beban; ukuran kapasitor dan trafo dikaji untuk kondisi baru.",
+      "studi": {
+        "judul": "Retrofit Pencahayaan LED PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar kondisi sebelum dan sesudah retrofit",
+          "tabel": {
+            "head": [
+              "Uraian",
+              "Sebelum (TL)",
+              "Sesudah (LED)"
+            ],
+            "rows": [
+              [
+                "Daya per armatur",
+                "82 W",
+                "36 W"
+              ],
+              [
+                "Beban 400 armatur",
+                "32,8 kW",
+                "14,4 kW"
+              ],
+              [
+                "Energi per tahun (4.800 jam)",
+                "157.440 kWh",
+                "69.120 kWh"
+              ],
+              [
+                "Beban puncak pabrik",
+                "1.250 kW",
+                "1.231,6 kW"
+              ],
+              [
+                "Kesimpulan hemat",
+                "—",
+                "88.320 kWh per tahun"
+              ]
+            ]
+          }
+        }
+      }
     },
     {
-      "judul": "Verifikasi, Penyimpanan Data, dan Pertanyaan Asesor",
-      "poin": "Berkas asli disimpan tanpa diubah, koreksi dikerjakan di salinan kerja, dan celah data dilaporkan apa adanya.",
+      "judul": "Perhitungan Penghematan Energi, Penghematan Biaya, dan Biaya Investasi",
+      "poin": "Hemat kWh dihitung untuk periode yang disepakati, diubah ke rupiah dengan tarif yang tepat, lalu dibandingkan dengan investasi lengkap.",
       "butir": [
         {
-          "k": "Format",
-          "t": "Simpan data dalam format bawaan alat dan ekspor CSV."
+          "k": "Hemat energi",
+          "t": "Selisih daya dikali jam operasi, untuk per tahun dan untuk periode evaluasi."
         },
         {
-          "k": "Nama berkas",
-          "t": "Memuat lokasi, panel, periode, dan nomor seri alat."
+          "k": "Tarif yang tepat",
+          "t": "Pakai tarif rata-rata untuk beban merata, dan tarif periode untuk beban yang menyala di jam tertentu."
         },
         {
-          "k": "Cadangan",
-          "t": "Cadangkan di dua media."
+          "k": "Hemat biaya saja",
+          "t": "Kapasitor dan pergeseran ke LWBP menurunkan biaya, bukan kWh. Catat sebagai hemat biaya."
         },
         {
-          "k": "Celah data",
-          "t": "Celah data tidak boleh diisi nol atau diinterpolasi diam-diam."
-        },
-        {
-          "k": "Koreksi rasio CT",
-          "t": "Rasio CT yang salah setel dikoreksi dengan faktor rasio benar dibagi rasio tersetel, di salinan kerja dan dengan catatan."
-        },
-        {
-          "k": "Pertanyaan asesor",
-          "t": "Memperagakan pemasangan, membaca fasor, menunjukkan profil beban, menghitung kapasitor, membedakan THD dan TDD, serta menjelaskan rekonsiliasi dengan meter PLN."
+          "k": "Investasi lengkap",
+          "t": "Harga alat, panel, pemasangan, komisioning, dan kontingensi, beserta sumber harganya."
         }
       ],
-      "ingat": "Data asli tidak disentuh; semua koreksi punya catatan."
+      "analogi": "Menghitung investasi seperti menghitung biaya renovasi dapur: harga kompor saja belum cukup; ongkos tukang dan cadangan biaya tak terduga ikut dihitung.",
+      "ingat": "Satu angka hemat tanpa periode, tarif, dan sumber harga belum bisa diperiksa.",
+      "studi": {
+        "judul": "Evaluasi VSD Pompa Sirkulasi PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar hitung peluang VSD",
+          "tabel": {
+            "head": [
+              "Uraian",
+              "Nilai"
+            ],
+            "rows": [
+              [
+                "Daya awal dengan katup dicekik",
+                "49 kW"
+              ],
+              [
+                "Daya dengan VSD pada aliran 80%",
+                "27,45 kW"
+              ],
+              [
+                "Daya hemat",
+                "21,55 kW"
+              ],
+              [
+                "Hemat energi per tahun (6.000 jam)",
+                "129.300 kWh"
+              ],
+              [
+                "Hemat biaya per tahun",
+                "Rp 181,0 juta"
+              ],
+              [
+                "Total investasi lengkap",
+                "Rp 181,5 juta"
+              ],
+              [
+                "Payback",
+                "1,0 tahun"
+              ],
+              [
+                "Hemat biaya 5 tahun",
+                "Rp 905 juta"
+              ]
+            ]
+          },
+          "catatan": "Tarif rata-rata Rp 1.400/kWh dan harga investasi adalah ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Kriteria Ekonomi, Perolehan Lain, Peringkat, dan Interaksi Antarpeluang",
+      "poin": "Peluang dinilai dengan kriteria yang disepakati, diberi peringkat dengan lima kriteria, dan dihitung berurutan.",
+      "butir": [
+        {
+          "k": "Kriteria ekonomi",
+          "t": "Payback, NPV, atau IRR, sesuai yang disepakati dengan klien."
+        },
+        {
+          "k": "Perolehan lain",
+          "t": "Keselamatan, keandalan, produktivitas, dan emisi. Ditulis terpisah dari hemat energi."
+        },
+        {
+          "k": "Peringkat",
+          "t": "Beri skor tiap kriteria SKKNI, kalikan bobot yang disepakati, lalu urutkan."
+        },
+        {
+          "k": "Interaksi",
+          "t": "Hitung peluang pengurang beban lebih dulu. Peluang berikutnya dihitung dari kondisi baru."
+        }
+      ],
+      "analogi": "Peluang yang saling memengaruhi seperti dua diskon belanja: diskon 50% lalu 30% bukan potongan 80%, karena diskon kedua dihitung dari harga yang sudah turun.",
+      "ingat": "Jumlah penghematan gabungan selalu dihitung berurutan, tidak dijumlah mentah.",
+      "studi": {
+        "judul": "Interaksi LED dan Sensor Hunian PT Sejuk Abadi",
+        "keluaran": {
+          "judul": "Lembar interaksi peluang pencahayaan gudang",
+          "tabel": {
+            "head": [
+              "Cara hitung",
+              "Daya per armatur",
+              "Hemat per tahun",
+              "Nilai per tahun"
+            ],
+            "rows": [
+              [
+                "Keliru: terhadap TL lama",
+                "82 W",
+                "17.712 kWh",
+                "Rp 24,8 juta"
+              ],
+              [
+                "Benar: setelah LED",
+                "36 W",
+                "7.776 kWh",
+                "Rp 10,9 juta"
+              ],
+              [
+                "Kelebihan hitung bila keliru",
+                "—",
+                "9.936 kWh",
+                "Rp 13,9 juta"
+              ],
+              [
+                "Kesimpulan kelayakan",
+                "Payback 1,65 tahun",
+                "NPV Rp 23,3 juta",
+                "Peringkat 7"
+              ]
+            ]
+          },
+          "catatan": "150 armatur, jam nyala dipangkas 1.440 jam per tahun. Tarif Rp 1.400/kWh adalah ilustrasi."
+        }
+      }
     }
   ],
   "peta": {
     "baca": [
       {
         "k": "Pusat",
-        "t": "Kotak tengah adalah pengukuran kelistrikan."
+        "t": "Mulailah dari kotak tengah, yaitu analisis sistem kelistrikan."
       },
       {
-        "k": "Urutan cabang",
-        "t": "Kelima cabang adalah urutan kerja dari kiri ke kanan: pasang dengan aman, verifikasi, rekam, olah, lalu tafsirkan."
+        "k": "Cabang",
+        "t": "Tiga cabang pertama menganalisis kinerja; dua cabang terakhir mencari dan mengevaluasi peluang."
       },
       {
-        "k": "Perhatian",
-        "t": "Kesalahan di cabang awal akan merusak semua cabang sesudahnya."
+        "k": "Urutan baca",
+        "t": "Baca searah jarum jam, karena hasil setiap cabang menjadi bahan cabang berikutnya."
       }
     ],
     "cabang": [
-      "Pemasangan aman: izin kerja, APD, dan pendamping siap, tester diuji, lalu netral, probe tegangan, dan CT dipasang berurutan.",
-      "Verifikasi awal: periksa diagram fasor, pastikan daya dan PF tiap fasa positif dan wajar, dan pastikan panah CT ke beban.",
-      "Logging: rekam 7 hari dengan interval 15 menit, periksa setiap hari, dan catat setiap kejadian.",
-      "Pengolahan: buat profil hari kerja dan libur, bandingkan beban dasar dengan puncak, lalu hitung PF, THD, dan ketidakseimbangan.",
-      "Interpretasi: beban malam tinggi berarti alat tidak dimatikan, PF rendah berarti kapasitor kurang, dan harmonisa atau ketidakseimbangan berarti perlu filter atau redistribusi beban."
-    ]
+      "Rincian konsumsi: kWh dijabarkan per penggunaan dan per sumber, lalu diurutkan secara Pareto.",
+      "Pola dan variasi beban: profil per jam, faktor beban, beban dasar, dan kinerja peralatan pada beban parsial.",
+      "EnPI dan acuan: EnPI dikoreksi dengan kondisi lapangan, disetarakan terhadap variabel relevan, lalu dibandingkan dengan acuan.",
+      "Identifikasi peluang: dari desain dan konfigurasi, usia dan pemeliharaan, serta teknologi dan praktik terbaik.",
+      "Evaluasi peluang: hemat kWh dan rupiah, investasi, kriteria ekonomi, peringkat, dan interaksi antarpeluang."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menganalisis Sistem Kelistrikan",
+      "alasan": "Kerjakan dari atas ke bawah. Analisis kinerja menunjukkan di mana mencari, identifikasi menghasilkan daftar peluang, dan evaluasi menentukan urutan pelaksanaannya.",
+      "langkah": [
+        {
+          "k": "Jabarkan dan urutkan konsumsi",
+          "klausul": "KUK 1.1–1.2",
+          "t": "Rinci kWh per sumber dan per penggunaan, cek selisih tak terhitung, lalu urutkan secara Pareto.",
+          "hasil": "Tabel Pareto konsumsi."
+        },
+        {
+          "k": "Analisis pola dan variasi beban",
+          "klausul": "KUK 1.4–1.5",
+          "t": "Olah profil per jam; hitung faktor beban, beban dasar, faktor daya, dan pembebanan trafo pada tiap kondisi beban.",
+          "hasil": "Lembar indikator pola beban."
+        },
+        {
+          "k": "Koreksi dan bandingkan EnPI",
+          "klausul": "KUK 1.3, 1.6, 1.7",
+          "t": "Koreksi EnPI dengan temuan lapangan, setarakan terhadap variabel relevan, lalu bandingkan dengan acuan.",
+          "hasil": "EnPI terkoreksi dan selisihnya terhadap acuan."
+        },
+        {
+          "k": "Telaah peralatan",
+          "klausul": "KUK 2.1–2.3",
+          "t": "Telaah desain, konfigurasi, usia, kondisi, dan pemeliharaan sesuai tujuan audit dan keahlian tim.",
+          "hasil": "Daftar temuan peralatan."
+        },
+        {
+          "k": "Cocokkan teknologi dan praktik",
+          "klausul": "KUK 2.4–2.6",
+          "t": "Bandingkan dengan teknologi dan praktik kontrol terbaik, lalu perkirakan pola beban setelah perbaikan.",
+          "hasil": "Daftar calon peluang."
+        },
+        {
+          "k": "Hitung hemat dan investasi",
+          "klausul": "KUK 3.1–3.3",
+          "t": "Hitung hemat kWh dan rupiah untuk periode yang disepakati, serta investasi lengkap dengan sumber harga.",
+          "hasil": "Lembar hitung per peluang."
+        },
+        {
+          "k": "Nilai, peringkat, dan padukan",
+          "klausul": "KUK 3.4–3.7",
+          "t": "Terapkan kriteria ekonomi, hitung perolehan lain, beri skor lima kriteria, lalu hitung ulang interaksi.",
+          "hasil": "Daftar peluang berperingkat."
+        }
+      ]
+    }
   },
   "kasus": {
-    "judul": "Pembacaan Hasil Logging Gedung Graha Sentosa",
+    "judul": "Analisis Sistem Kelistrikan Pabrik Minuman PT Sejuk Abadi",
     "cerita": [
       {
         "k": "Tokoh",
-        "t": "Sari, auditor energi, memasang power analyzer di incomer LVMDP Gedung Graha Sentosa, sebuah gedung kantor (fiktif)."
+        "t": "Dimas, auditor energi yang menganalisis data audit pabrik minuman PT Sejuk Abadi (perusahaan fiktif)."
       },
       {
-        "k": "Logging",
-        "t": "Logging berjalan 7 hari penuh, Senin sampai Minggu, dengan interval 15 menit."
+        "k": "Data tersedia",
+        "t": "Tagihan 12 bulan, rekaman logger 7 hari di MSB, sub-meter, data produksi, dan daftar peralatan."
       },
       {
-        "k": "Pertanyaan klien",
-        "t": "Pengelola gedung bertanya apakah data itu bisa dipercaya, apakah beban malamnya wajar, dan berapa kapasitor yang dibutuhkan."
+        "k": "Permintaan",
+        "t": "Direktur meminta daftar peluang hemat listrik berperingkat dengan anggaran perbaikan Rp 750 juta."
       },
       {
-        "k": "Data trafo",
-        "t": "Trafo gedung berkapasitas 1.250 kVA."
+        "k": "Kriteria disepakati",
+        "t": "Payback dan NPV 5 tahun pada diskonto 10%, ditambah lima kriteria pemeringkatan berbobot."
       }
     ],
     "data": [
       [
-        "Energi tercatat analyzer (7 hari = 168 jam)",
-        "96.800 kWh"
+        "Sumber listrik setahun",
+        "PLN 5.700.000 kWh, PLTS atap 250.000 kWh, genset 50.000 kWh"
       ],
       [
-        "Selisih stand kWh meter PLN dan faktor kali",
-        "2.470 dan 40"
+        "Produksi",
+        "50.000 kL per tahun; model bulanan E = 200.000 + 72 × P (R² 0,93)"
       ],
       [
-        "Beban puncak",
-        "900 kW pada PF 0,80"
+        "Tiga pengguna terbesar",
+        "Kompresor 1.800.000, pendingin 1.500.000, pompa dan fan 1.200.000 kWh"
       ],
       [
-        "Beban minimum malam",
-        "280 kW"
+        "Profil beban",
+        "Puncak 1.250 kW (faktor daya 0,83); hari Minggu 420 kW (faktor daya 0,72)"
       ],
       [
-        "Target PF",
-        "0,95"
+        "Trafo",
+        "2 × 1.600 kVA paralel"
       ],
       [
-        "Kapasitas trafo",
-        "1.250 kVA"
+        "Tarif (ilustrasi)",
+        "Rata-rata Rp 1.400/kWh; selisih WBP dan LWBP Rp 600/kWh; kelebihan kVARh Rp 1.200/kVARh"
+      ],
+      [
+        "Acuan (ilustrasi)",
+        "Pabrik minuman serupa 100 kWh/kL pada 6.000 kL per bulan"
+      ],
+      [
+        "Anggaran",
+        "Rp 750 juta"
       ]
     ],
-    "tanya": "Apakah data cocok dengan meter PLN, berapa faktor beban dan rasio beban dasarnya, berapa kapasitor yang dibutuhkan, dan bagaimana pembebanan trafo berubah?",
+    "tanya": "Seberapa baik kinerja listrik pabrik dibanding acuan, peluang apa saja yang ada, dan bagaimana urutan pelaksanaannya?",
     "langkah": [
       {
-        "t": "Rekonsiliasi dengan meter PLN",
-        "isi": "Energi PLN = 2.470 × 40 = 98.800 kWh. Selisih = (96.800 − 98.800) ÷ 98.800 × 100% ≈ −2,0%.",
-        "kenapa": "Selisih sekitar 2–3% wajar untuk akurasi CT jepit dan analyzer, jadi data bisa dipakai."
+        "t": "Jabarkan dan urutkan konsumsi",
+        "isi": "Total sumber 6.000.000 kWh; jumlah penggunaan 5.820.000 kWh; selisih 180.000 kWh atau 3,0%. Tiga pengguna terbesar menyerap 75%.",
+        "kenapa": "Rincian yang lengkap menunjukkan di mana analisis paling dalam harus dilakukan."
       },
       {
-        "t": "Hitung beban rata-rata dan faktor beban",
-        "isi": "Beban rata-rata = 96.800 ÷ 168 = 576,2 kW. Faktor beban = 576,2 ÷ 900 = 0,64 atau 64%.",
-        "kenapa": "Faktor beban menunjukkan seberapa rata listrik dipakai sepanjang minggu."
+        "t": "Baca pola dan variasi beban",
+        "isi": "Faktor beban 54,8%, rasio beban dasar 33,6%, pembebanan trafo 47,1% saat puncak dan 18,2% saat Minggu.",
+        "kenapa": "Beban yang tetap tinggi saat libur dan trafo yang longgar adalah petunjuk peluang."
       },
       {
-        "t": "Hitung rasio beban dasar",
-        "isi": "280 ÷ 900 × 100 = 31,1%, di atas sekitar 25% untuk gedung kantor efisien.",
-        "kenapa": "Beban dasar tinggi berarti ada peralatan yang menyala di luar jam kerja dan perlu ditelusuri."
+        "t": "Koreksi dan bandingkan EnPI",
+        "isi": "EnPI 114 kWh/kL dari tagihan menjadi 120 setelah koreksi sumber, lalu 105,3 setelah dinormalkan. Selisih terhadap acuan 5,3%.",
+        "kenapa": "Perbandingan mentah 20% menyesatkan karena sumber kurang dan produksi tidak setara."
       },
       {
-        "t": "Cari tangen sudut sebelum dan sesudah",
-        "isi": "tan φ1 = tan(arccos 0,80) = 0,750. tan φ2 = tan(arccos 0,95) = 0,329.",
-        "kenapa": "Rumus kapasitor memakai selisih tangen sudut, bukan selisih PF."
+        "t": "Identifikasi peluang",
+        "isi": "Tujuh peluang: kapasitor otomatis, VSD pompa sirkulasi, LED, sensor gudang, jadwal hari Minggu, geser pompa tandon ke LWBP, dan motor IE3.",
+        "kenapa": "Setiap peluang berasal dari temuan desain, kondisi, teknologi, atau cara operasi."
       },
       {
-        "t": "Hitung kebutuhan kapasitor",
-        "isi": "kVAR = 900 × (0,750 − 0,329) = 900 × 0,421 ≈ 379 kVAR. Pilih bank kapasitor otomatis bertahap sekitar 400 kVAR.",
-        "kenapa": "Bank bertahap mencegah PF mendahului saat beban malam turun."
+        "t": "Hitung hemat dan investasi",
+        "isi": "Total hemat 336.359 kWh (5,6%) dan Rp 859,0 juta per tahun. Total investasi Rp 727,5 juta, payback gabungan sekitar 0,85 tahun.",
+        "kenapa": "Manajemen memutuskan berdasarkan rupiah dan investasi, bukan kWh saja."
       },
       {
-        "t": "Hitung pembebanan trafo",
-        "isi": "Sebelum: 900 ÷ 0,80 = 1.125 kVA, atau 1.125 ÷ 1.250 = 90%. Sesudah: 900 ÷ 0,95 = 947,4 kVA, atau 75,8%. Kapasitas terbebaskan = 1.125 − 947,4 ≈ 178 kVA.",
-        "kenapa": "PF yang naik membuat trafo lebih longgar untuk tambahan beban."
+        "t": "Beri peringkat dan padukan interaksi",
+        "isi": "Urutan skor: LED 4,70; jadwal 4,55; kapasitor 4,50; VSD 4,30; geser LWBP 3,40; IE3 2,95; sensor 2,80. Sensor dihitung setelah LED: 7.776 kWh, bukan 17.712 kWh.",
+        "kenapa": "Peringkat berbobot dan hitungan berurutan membuat daftar jujur dan bisa diperiksa."
       }
     ],
-    "jawaban": "Data analyzer hanya 2,0% di bawah meter PLN, jadi bisa dipakai. Faktor beban 64% dan beban dasar 31,1% dari puncak, di atas sekitar 25%, sehingga beban malam perlu ditelusuri. Kapasitor yang dibutuhkan sekitar 379 kVAR, dan pembebanan trafo turun dari 90% ke sekitar 76%.",
+    "jawaban": "Kinerja pabrik sekitar 5,3% di bawah acuan setelah koreksi, bukan 20%. Tujuh peluang menghemat 336.359 kWh dan Rp 859,0 juta per tahun dengan investasi Rp 727,5 juta, masih di bawah anggaran Rp 750 juta. Urutan pelaksanaan mengikuti skor: LED, jadwal hari Minggu, kapasitor, VSD, geser ke LWBP, motor IE3, lalu sensor gudang.",
     "pelajaran": [
       {
-        "k": "Prinsip",
-        "t": "Cocokkan data dengan meter PLN sebelum menghitung apa pun."
+        "k": "Data lengkap dulu",
+        "t": "Sumber yang tidak tercatat dan produksi yang tidak setara dapat membalik kesimpulan."
       },
       {
-        "k": "Manfaat data",
-        "t": "Satu set data logging bisa menjawab banyak pertanyaan: beban malam, kapasitor, dan kapasitas trafo."
+        "k": "Hemat biaya bukan kWh",
+        "t": "Kapasitor dan pergeseran ke LWBP dicatat sebagai hemat biaya, bukan hemat energi."
+      },
+      {
+        "k": "Hitung berurutan",
+        "t": "Peluang pada sistem yang sama dihitung dari kondisi setelah peluang sebelumnya."
       }
     ]
   },
   "langkah": [
     {
-      "t": "Pelajari SLD dan sepakati titik ukur",
-      "cara": "Sehari sebelumnya, pelajari SLD dan daftar panel bersama teknisi klien. Sepakati titik ukur, jadwal, izin kerja, pendamping, dan sumber catu daya analyzer. Tanyakan kalender produksi dan hari libur.",
-      "kenapa": "Hari pemasangan tidak habis untuk urusan izin, dan logging tidak terpotong libur panjang.",
-      "hasil": "Daftar titik ukur dan jadwal yang disetujui."
+      "t": "Jabarkan konsumsi per sumber",
+      "cara": "Kumpulkan kWh dari tagihan PLN, meter produksi PLTS, dan log genset. Jumlahkan menjadi total sumber dan hitung porsi masing-masing.",
+      "kenapa": "Sumber yang terlewat membuat EnPI tampak lebih baik dari kenyataan.",
+      "hasil": "Tabel konsumsi per sumber.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Sumber",
+            "kWh per tahun",
+            "Porsi"
+          ],
+          "rows": [
+            [
+              "PLN",
+              "5.700.000",
+              "95,0%"
+            ],
+            [
+              "PLTS atap",
+              "250.000",
+              "4,2%"
+            ],
+            [
+              "Genset",
+              "50.000",
+              "0,8%"
+            ],
+            [
+              "Total sumber",
+              "6.000.000",
+              "100%"
+            ]
+          ]
+        }
+      }
     },
     {
-      "t": "Siapkan alat dan keselamatan",
-      "cara": "Periksa peringkat CAT analyzer, probe, klip, dan CT sesuai lokasi. Kenakan APD sesuai risiko busur api. Uji tester pada sumber yang diketahui, pakai di panel, lalu uji lagi.",
-      "kenapa": "Komponen terlemah menentukan keselamatan, dan tester rusak bisa menyatakan titik bertegangan sebagai aman.",
-      "hasil": "Alat dan APD yang sesuai, serta panel yang sudah diverifikasi tegangannya."
+      "t": "Urutkan penggunaan secara Pareto",
+      "cara": "Isi kWh tiap penggunaan dari sub-meter atau estimasi. Hitung selisih tak terhitung, urutkan dari yang terbesar, dan tambahkan kolom kumulatif.",
+      "kenapa": "Urutan menunjukkan pengguna yang paling layak dianalisis lebih dulu.",
+      "hasil": "Tabel Pareto konsumsi.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Penggunaan",
+            "kWh per tahun",
+            "Porsi",
+            "Kumulatif"
+          ],
+          "rows": [
+            [
+              "Kompresor udara",
+              "1.800.000",
+              "30,0%",
+              "30,0%"
+            ],
+            [
+              "Pendingin proses",
+              "1.500.000",
+              "25,0%",
+              "55,0%"
+            ],
+            [
+              "Pompa dan fan",
+              "1.200.000",
+              "20,0%",
+              "75,0%"
+            ],
+            [
+              "Mesin produksi",
+              "900.000",
+              "15,0%",
+              "90,0%"
+            ],
+            [
+              "Pencahayaan",
+              "300.000",
+              "5,0%",
+              "95,0%"
+            ],
+            [
+              "Kantor dan lain-lain",
+              "120.000",
+              "2,0%",
+              "97,0%"
+            ],
+            [
+              "Selisih tak terhitung",
+              "180.000",
+              "3,0%",
+              "100,0%"
+            ],
+            [
+              "Total",
+              "6.000.000",
+              "100%",
+              "—"
+            ]
+          ]
+        },
+        "catatan": "Selisih 3,0% masih di bawah batas 5–10%, jadi rincian bisa dipakai."
+      }
     },
     {
-      "t": "Pasang alat dengan urutan tetap",
-      "cara": "Pasang netral atau ground, lalu probe tegangan per fasa sesuai label R, S, T, lalu CT dengan panah ke beban. Pastikan catu daya analyzer tidak ikut padam oleh timer.",
-      "kenapa": "Urutan ini menjaga keselamatan dan mencegah fasa tertukar.",
-      "hasil": "Analyzer terpasang dan menyala."
+      "t": "Analisis profil berdasarkan waktu",
+      "cara": "Olah data logger menjadi profil hari kerja dan hari libur. Hitung beban rata-rata, faktor beban, dan rasio beban dasar.",
+      "kenapa": "Pola waktu menunjukkan beban yang menyala tanpa keperluan.",
+      "hasil": "Indikator pola beban per waktu.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Indikator",
+            "Nilai",
+            "Arti"
+          ],
+          "rows": [
+            [
+              "Beban puncak hari kerja",
+              "1.250 kW",
+              "Siang hari, sebagian di WBP"
+            ],
+            [
+              "Beban rata-rata",
+              "684,9 kW",
+              "6.000.000 kWh ÷ 8.760 jam"
+            ],
+            [
+              "Faktor beban",
+              "54,8%",
+              "Puncak cukup tajam"
+            ],
+            [
+              "Rasio beban dasar",
+              "33,6%",
+              "420 kW tetap menyala saat Minggu"
+            ]
+          ]
+        }
+      }
     },
     {
-      "t": "Setel dan verifikasi sebelum logging",
-      "cara": "Setel konfigurasi kawat, tegangan, 50 Hz, rasio CT, interval 15 menit, dan jam. Periksa fasor, tanda daya, PF, dan arus dibanding meter panel. Hitung P = √3 × V × I × PF sebagai pembanding.",
-      "kenapa": "CT terbalik atau rasio salah lebih mudah diperbaiki sekarang daripada setelah seminggu.",
-      "hasil": "Konfigurasi benar dan foto pemasangan sebagai bukti."
+      "t": "Analisis kinerja pada variasi beban",
+      "cara": "Bandingkan faktor daya dan pembebanan trafo saat puncak dan saat beban rendah. Catat peralatan yang bekerja jauh dari titik efisiennya.",
+      "kenapa": "Efisiensi trafo, motor, dan kapasitor berubah dengan tingkat beban.",
+      "hasil": "Tabel kinerja per kondisi beban.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Kondisi",
+            "Beban",
+            "Faktor daya",
+            "Pembebanan trafo"
+          ],
+          "rows": [
+            [
+              "Puncak hari kerja",
+              "1.250 kW (1.506 kVA)",
+              "0,83",
+              "47,1%"
+            ],
+            [
+              "Malam dan hari Minggu",
+              "420 kW (583 kVA)",
+              "0,72",
+              "18,2%"
+            ]
+          ]
+        },
+        "catatan": "Faktor daya 0,83 di bawah 0,85, sehingga ada biaya kelebihan kVARh setiap bulan."
+      }
     },
     {
-      "t": "Jalankan logging dan periksa setiap hari",
-      "cara": "Mulai logging minimal 7 hari. Foto stand kWh meter PLN saat mulai. Setiap hari periksa memori, baterai, dan posisi CT, lalu catat libur, overhaul, dan pemadaman.",
-      "kenapa": "Catatan kejadian dibutuhkan untuk menafsirkan profil dengan benar.",
-      "hasil": "Data logging lengkap dan log kejadian harian."
+      "t": "Koreksi EnPI dan bandingkan dengan acuan",
+      "cara": "Tambahkan sumber yang tidak tercatat, buat model regresi terhadap produksi, lalu hitung EnPI pada produksi setara acuan.",
+      "kenapa": "Perbandingan hanya adil bila sumber lengkap dan variabel relevan setara.",
+      "hasil": "EnPI terkoreksi dan selisih terhadap acuan.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Tahap",
+            "EnPI (kWh/kL)",
+            "Selisih terhadap acuan"
+          ],
+          "rows": [
+            [
+              "Dari tagihan PLN saja",
+              "114,0",
+              "14,0%"
+            ],
+            [
+              "Dikoreksi sumber lapangan",
+              "120,0",
+              "20,0%"
+            ],
+            [
+              "Dinormalkan ke 6.000 kL per bulan",
+              "105,3",
+              "5,3%"
+            ],
+            [
+              "Acuan pabrik serupa",
+              "100,0",
+              "—"
+            ]
+          ]
+        },
+        "catatan": "Pada 6.000 kL: E = 200.000 + 72 × 6.000 = 632.000 kWh; 632.000 ÷ 6.000 ≈ 105,3 kWh/kL."
+      }
     },
     {
-      "t": "Lepas alat dan amankan data",
-      "cara": "Hentikan dan simpan logging, lepas CT, probe fasa, lalu netral paling akhir. Foto stand meter PLN saat selesai. Unduh data, simpan format asli dan CSV, dan cadangkan di dua media.",
-      "kenapa": "Berkas asli adalah bukti yang tidak boleh hilang atau berubah.",
-      "hasil": "Berkas asli dan cadangan dengan nama bermakna."
+      "t": "Identifikasi peluang peningkatan",
+      "cara": "Dari temuan analisis, telaah desain, konfigurasi, usia, kondisi, teknologi, dan cara operasi. Tulis setiap peluang beserta temuan dasarnya.",
+      "kenapa": "Peluang yang punya dasar temuan bisa dipertanggungjawabkan.",
+      "hasil": "Daftar calon peluang.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Kode",
+            "Peluang",
+            "Temuan dasar"
+          ],
+          "rows": [
+            [
+              "P1",
+              "Bank kapasitor otomatis 450 kVAR dengan reaktor detuning",
+              "Faktor daya 0,83, tiga tahap kapasitor rusak"
+            ],
+            [
+              "P2",
+              "VSD pompa sirkulasi",
+              "Katup dicekik, aliran rata-rata 80%"
+            ],
+            [
+              "P3",
+              "LED 400 armatur",
+              "TL 82 W per armatur"
+            ],
+            [
+              "P4",
+              "Sensor hunian 150 armatur gudang",
+              "Gudang sering kosong saat lampu menyala"
+            ],
+            [
+              "P5",
+              "Jadwal mematikan beban hari Minggu",
+              "Beban dasar 420 kW, 80 kW tidak diperlukan"
+            ],
+            [
+              "P6",
+              "Geser pompa tandon 45 kW ke LWBP",
+              "Pompa menyala 17.00–21.00"
+            ],
+            [
+              "P7",
+              "Motor IE3 pompa transfer",
+              "Motor lama tiga kali digulung ulang"
+            ]
+          ]
+        }
+      }
     },
     {
-      "t": "Rekonsiliasi dan olah data",
-      "cara": "Bandingkan energi analyzer dengan selisih stand PLN dikali faktor kali. Di salinan kerja, buat profil per jam hari kerja dan libur, lalu hitung beban dasar, faktor beban, PF, THD, TDD, dan ketidakseimbangan.",
-      "kenapa": "Rekonsiliasi membuktikan data layak sebelum dijadikan temuan.",
-      "hasil": "Grafik profil beban dan tabel indikator."
+      "t": "Hitung hemat energi, biaya, dan investasi",
+      "cara": "Hitung hemat kWh per tahun, ubah ke rupiah dengan tarif yang tepat, dan susun investasi lengkap dengan sumber harga.",
+      "kenapa": "Hemat dan biaya yang lengkap menjadi dasar kriteria ekonomi.",
+      "hasil": "Lembar hitung per peluang.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Hemat kWh per tahun",
+            "Hemat Rp juta per tahun",
+            "Investasi Rp juta"
+          ],
+          "rows": [
+            [
+              "P1 Kapasitor",
+              "0",
+              "355,7",
+              "300,0"
+            ],
+            [
+              "P2 VSD",
+              "129.300",
+              "181,0",
+              "181,5"
+            ],
+            [
+              "P3 LED",
+              "88.320",
+              "123,6",
+              "160,0"
+            ],
+            [
+              "P4 Sensor",
+              "7.776",
+              "10,9",
+              "18,0"
+            ],
+            [
+              "P5 Jadwal Minggu",
+              "99.840",
+              "139,8",
+              "10,0"
+            ],
+            [
+              "P6 Geser ke LWBP",
+              "0",
+              "32,4",
+              "3,0"
+            ],
+            [
+              "P7 Motor IE3",
+              "11.123",
+              "15,6",
+              "55,0"
+            ],
+            [
+              "Total",
+              "336.359",
+              "859,0",
+              "727,5"
+            ]
+          ]
+        },
+        "catatan": "P1 menghapus kelebihan 24.702 kVARh per bulan × Rp 1.200 × 12. P6 menggeser 54.000 kWh per tahun dengan selisih tarif Rp 600/kWh. Semua tarif adalah ilustrasi."
+      }
     },
     {
-      "t": "Tulis temuan dengan angka",
-      "cara": "Tulis setiap temuan dengan angka hasil ukur, standar acuan, dan rekomendasinya, misalnya kebutuhan kapasitor sampai PF 0,95 atau redistribusi beban satu fasa. Laporkan celah data dan keterbatasannya apa adanya.",
-      "kenapa": "Temuan berangka bisa diperiksa ulang dan dijadikan dasar keputusan.",
-      "hasil": "Daftar temuan kualitas daya dan peluang penghematan."
+      "t": "Terapkan kriteria ekonomi dan perolehan lain",
+      "cara": "Hitung payback dan NPV 5 tahun pada diskonto 10% (faktor anuitas 3,791). Tulis perolehan lain setiap peluang secara terpisah.",
+      "kenapa": "Kriteria yang disepakati membuat semua peluang dinilai dengan ukuran yang sama.",
+      "hasil": "Tabel kriteria ekonomi.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Payback (tahun)",
+            "NPV 5 tahun (Rp juta)",
+            "Perolehan lain"
+          ],
+          "rows": [
+            [
+              "P1 Kapasitor",
+              "0,84",
+              "1.048,4",
+              "Kapasitas trafo terbebaskan"
+            ],
+            [
+              "P2 VSD",
+              "1,00",
+              "504,7",
+              "Tekanan pipa lebih stabil"
+            ],
+            [
+              "P3 LED",
+              "1,29",
+              "308,7",
+              "Ruang lebih sejuk, jarang ganti lampu"
+            ],
+            [
+              "P4 Sensor",
+              "1,65",
+              "23,3",
+              "Sedikit"
+            ],
+            [
+              "P5 Jadwal Minggu",
+              "0,07",
+              "519,9",
+              "Sedikit"
+            ],
+            [
+              "P6 Geser ke LWBP",
+              "0,09",
+              "119,8",
+              "Tidak ada"
+            ],
+            [
+              "P7 Motor IE3",
+              "3,53",
+              "4,0",
+              "Keandalan pompa naik"
+            ]
+          ]
+        },
+        "catatan": "P7 hampir impas dalam 5 tahun, tetapi NPV 15 tahun sekitar Rp 63,4 juta."
+      }
+    },
+    {
+      "t": "Beri peringkat dengan lima kriteria",
+      "cara": "Beri skor 1–5 pada kemudahan, teknologi, sumber daya, ekonomi, dan perolehan lain. Kalikan dengan bobot 20/20/15/30/15%, lalu urutkan.",
+      "kenapa": "Peringkat berbobot mengikuti kriteria pemeringkatan SKKNI, bukan payback saja.",
+      "hasil": "Daftar peluang berperingkat.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Skor lima kriteria",
+            "Skor tertimbang",
+            "Peringkat"
+          ],
+          "rows": [
+            [
+              "P3 LED",
+              "5, 5, 5, 4, 5",
+              "4,70",
+              "1"
+            ],
+            [
+              "P5 Jadwal Minggu",
+              "5, 5, 5, 5, 2",
+              "4,55",
+              "2"
+            ],
+            [
+              "P1 Kapasitor",
+              "4, 5, 4, 5, 4",
+              "4,50",
+              "3"
+            ],
+            [
+              "P2 VSD",
+              "3, 5, 4, 5, 4",
+              "4,30",
+              "4"
+            ],
+            [
+              "P6 Geser ke LWBP",
+              "4, 4, 5, 3, 1",
+              "3,40",
+              "5"
+            ],
+            [
+              "P7 Motor IE3",
+              "3, 5, 3, 1, 4",
+              "2,95",
+              "6"
+            ],
+            [
+              "P4 Sensor",
+              "4, 4, 4, 1, 2",
+              "2,80",
+              "7"
+            ]
+          ]
+        },
+        "catatan": "Bobot dan skor adalah ilustrasi yang disepakati dengan klien. Skor ekonomi diambil dari NPV."
+      }
+    },
+    {
+      "t": "Padukan interaksi antarpeluang",
+      "cara": "Cari peluang yang bekerja pada sistem yang sama. Hitung pengurang beban lebih dulu, lalu hitung peluang berikutnya dari kondisi baru.",
+      "kenapa": "Menjumlahkan peluang yang saling memengaruhi membuat total terlalu besar.",
+      "hasil": "Total penghematan gabungan yang jujur.",
+      "contoh": {
+        "judul": "PT Sejuk Abadi",
+        "tabel": {
+          "head": [
+            "Pasangan peluang",
+            "Pengaruh",
+            "Hasil hitung ulang"
+          ],
+          "rows": [
+            [
+              "P3 LED lalu P4 sensor",
+              "Sensor dihitung dari daya LED 36 W",
+              "7.776 kWh, bukan 17.712 kWh"
+            ],
+            [
+              "P2 VSD dan P3 LED lalu P1 kapasitor",
+              "Beban puncak turun ke 1.210 kW",
+              "Butuh ±415 kVAR; bank 450 kVAR tetap cukup"
+            ],
+            [
+              "P5 jadwal Minggu dan trafo",
+              "Beban Minggu turun ke 340 kW",
+              "Bank kapasitor harus bertahap otomatis"
+            ],
+            [
+              "Total gabungan",
+              "Semua dihitung berurutan",
+              "336.359 kWh per tahun"
+            ]
+          ]
+        },
+        "catatan": "Kebutuhan 415 kVAR memakai asumsi faktor daya beban tetap 0,83: 1.210 × (0,6720 − 0,3287) ≈ 415."
+      }
     }
   ],
   "rangkuman": [
-    "Peringkat CAT alat dan semua aksesorinya harus setara lokasi ukur; komponen terlemah menentukan keselamatan.",
-    "Pasang netral, lalu probe tegangan, lalu CT dengan panah ke beban; lepas dengan urutan terbalik.",
-    "Sebelum logging, periksa fasor, tanda daya, PF, dan arus terhadap meter panel.",
-    "Rekam minimal 7 hari dengan interval sekitar 15 menit, periksa setiap hari, dan catat kejadian.",
-    "Cocokkan energi analyzer dengan meter PLN; selisih sekitar 2–3% wajar.",
-    "Kebutuhan kapasitor = P × (tan φ1 − tan φ2), dengan target PF 0,95.",
-    "Kepatuhan harmonisa dinilai dengan TDD di PCC, dan ketidakseimbangan arus di atas 10% perlu redistribusi beban.",
-    "Berkas asli tidak diubah; koreksi dan celah data dicatat terbuka."
+    "Unit ini menganalisis data sistem kelistrikan: pembangkitan, transmisi, distribusi, dan pemanfaat.",
+    "Konsumsi dijabarkan per sumber dan per penggunaan, dicek selisihnya, lalu diurutkan secara Pareto.",
+    "Profil per waktu dan variasi beban menunjukkan beban dasar, puncak, faktor daya, dan pembebanan trafo.",
+    "EnPI dikoreksi dengan kondisi lapangan dan disetarakan terhadap variabel relevan sebelum dibandingkan dengan acuan.",
+    "Peluang berasal dari desain, konfigurasi, usia, kondisi, teknologi terbaik, dan praktik kontrol operasi.",
+    "Setiap peluang dihitung hemat kWh, hemat rupiah, investasi lengkap, payback, NPV, dan perolehan lainnya.",
+    "Peringkat memakai lima kriteria SKKNI, dan peluang yang saling memengaruhi dihitung berurutan."
   ],
   "cek": [
     {
-      "q": "Termasuk kategori pengukuran apa panel distribusi di dalam gedung?",
-      "a": "CAT III. Stopkontak termasuk CAT II, dan incomer dari trafo atau meter utilitas termasuk CAT IV."
+      "q": "Mengapa PLTS atap harus masuk rincian konsumsi walaupun tidak ada di tagihan PLN?",
+      "a": "Karena listriknya tetap dipakai beban. Tanpa PLTS, total konsumsi dan EnPI tampak lebih kecil dari kenyataan."
     },
     {
-      "q": "Saat verifikasi, daya fasa T terbaca negatif dengan PF bertanda negatif, sedangkan fasa lain positif. Apa artinya?",
-      "a": "CT fasa T terbalik. Balik CT agar panahnya menghadap beban, lalu periksa lagi sebelum logging dimulai."
+      "q": "Beban puncak 1.250 kW dan beban hari Minggu 420 kW. Berapa rasio beban dasarnya?",
+      "a": "420 ÷ 1.250 = 33,6%. Angka ini perlu ditelusuri karena produksi sedang libur."
     },
     {
-      "q": "Mengapa logging dilakukan minimal 7 hari?",
-      "a": "Karena gedung dan pabrik punya pola mingguan. Tujuh hari menangkap hari kerja dan akhir pekan, sehingga profil beban mewakili."
+      "q": "Mengapa EnPI kWh/kL bisa naik saat produksi turun walaupun peralatan tidak berubah?",
+      "a": "Karena ada beban tetap yang tidak ikut turun. Beban itu terbagi ke produk yang lebih sedikit."
     },
     {
-      "q": "Arus 600 A per fasa pada 400 V dengan PF 0,9. Berapa daya aktif yang diharapkan?",
-      "a": "P = √3 × 400 × 600 × 0,9 ≈ 374.000 W atau sekitar 374 kW."
+      "q": "Apakah kapasitor bank menghemat kWh beban?",
+      "a": "Tidak. Kapasitor menghapus biaya kelebihan kVARh dan mengurangi rugi kabel, jadi dicatat sebagai hemat biaya."
     },
     {
-      "q": "Arus fasa R 345 A, S 300 A, dan T 255 A. Berapa ketidakseimbangannya dan apa tindak lanjutnya?",
-      "a": "Rata-rata = 900 ÷ 3 = 300 A. Deviasi maksimum = 45 A. Ketidakseimbangan = 45 ÷ 300 = 15%, di atas 10%, jadi beban satu fasa perlu dibagi ulang dan arus netral diperiksa."
+      "q": "Pompa tanpa tekanan statis diturunkan ke 80% kecepatan. Berapa kira-kira dayanya?",
+      "a": "Sekitar 0,8³ = 0,512, atau 51% dari daya awal, menurut hukum afinitas."
     },
     {
-      "q": "Mengapa THD arus yang tinggi pada satu VSD belum tentu melanggar IEEE 519?",
-      "a": "Karena kepatuhan dinilai dengan TDD di PCC, yaitu arus harmonisa dibagi arus beban maksimum di titik sambung pelanggan, bukan THD di setiap alat."
+      "q": "Apa saja lima kriteria pemeringkatan peluang menurut SKKNI?",
+      "a": "Kemudahan implementasi, kelayakan teknologi, ketersediaan sumber daya, kelayakan ekonomi, dan kontribusi pada perolehan lain."
     },
     {
-      "q": "Rasio CT tersetel 1.000/5, padahal CT sebenarnya 1.500/5. Energi tercatat 52.000 kWh. Berapa energi yang benar dan di mana koreksinya dilakukan?",
-      "a": "Faktor koreksi = 1.500 ÷ 1.000 = 1,5. Energi benar = 52.000 × 1,5 = 78.000 kWh. Koreksi dilakukan di salinan kerja dengan catatan, berkas asli tidak diubah."
+      "q": "Mengapa sensor hunian setelah retrofit LED tidak boleh dihitung dari daya TL lama?",
+      "a": "Karena setelah LED dayanya tinggal 36 W. Hitungan dari 82 W memberi 17.712 kWh, padahal yang benar 7.776 kWh."
     }
   ]
 }
