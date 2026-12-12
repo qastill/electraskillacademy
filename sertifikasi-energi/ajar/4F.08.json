@@ -419,6 +419,10 @@
           "t": "Rencana pengukuran yang dipakai saat pengukuran dijalankan."
         },
         {
+          "k": "Kebutuhan sampling",
+          "t": "Ditentukan dari tujuan audit, waktu, dan alat yang tersedia: titik penting di-logging terus-menerus, titik kecil cukup diukur sesaat."
+        },
+        {
           "k": "Penilaian asesor",
           "t": "Tiga hal dinilai bersama: parameter yang tepat, titik dan durasi yang representatif, dan keselamatan kerja listrik."
         },
@@ -438,7 +442,59 @@
           "k": "Cek rekening",
           "t": "Kelebihan kVArh muncul bila kVArh melebihi 0,62 kali kWh."
         }
-      ]
+      ],
+      "analogi": "Rencana pengukuran listrik seperti rencana pendakian gunung: rute, perbekalan, cuaca, dan pemandu disiapkan sebelum berangkat, bukan dipikirkan di tengah jalan.",
+      "studi": {
+        "judul": "Lembar Hitung Kelebihan kVArh Pelanggan Tegangan Menengah",
+        "keluaran": {
+          "judul": "Lembar hitung kelebihan kVArh",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Energi aktif bulan lalu",
+                "Rekening PLN",
+                "300.000 kWh"
+              ],
+              [
+                "Energi reaktif bulan lalu",
+                "Rekening PLN",
+                "240.000 kVArh"
+              ],
+              [
+                "Batas bebas kVArh",
+                "0,62 × 300.000",
+                "186.000 kVArh"
+              ],
+              [
+                "Kelebihan kVArh",
+                "240.000 − 186.000",
+                "54.000 kVArh"
+              ],
+              [
+                "Energi semu",
+                "√(300.000² + 240.000²)",
+                "384.200 kVAh"
+              ],
+              [
+                "Faktor daya rata-rata",
+                "300.000 ÷ 384.200",
+                "0,78"
+              ],
+              [
+                "Kesimpulan",
+                "PF di bawah 0,85",
+                "Kelebihan ditagih; rencana merekam profil kVAR"
+              ]
+            ]
+          },
+          "catatan": "Baris kesimpulan inilah yang masuk ke rencana: incoming direkam profil kW, kVAR, dan PF-nya untuk mendiagnosis kapasitor."
+        }
+      }
     },
     {
       "judul": "Parameter dan Rumus Dasar Pengukuran Kelistrikan",
@@ -469,7 +525,54 @@
           "k": "Arus netral",
           "t": "Pada panel beban elektronik, harmonisa ketiga dari ketiga fasa menjumlah di netral, sehingga netral perlu CT tersendiri."
         }
-      ]
+      ],
+      "analogi": "Segitiga daya seperti berjalan miring menyeberangi lapangan: langkah ke depan (P) dan langkah ke samping (Q) tidak dijumlah biasa, karena jarak yang kamu tempuh (S) adalah sisi miringnya.",
+      "studi": {
+        "judul": "Lembar Hitung Daya dan Kapasitor di Incoming LVMDP",
+        "keluaran": {
+          "judul": "Lembar hitung segitiga daya incoming",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Daya semu S",
+                "1,732 × 400 × 1.200 ÷ 1.000",
+                "831 kVA"
+              ],
+              [
+                "Faktor daya",
+                "700 ÷ 831",
+                "0,84"
+              ],
+              [
+                "Daya reaktif Q",
+                "√(831² − 700²)",
+                "449 kVAR"
+              ],
+              [
+                "tan φ1",
+                "449 ÷ 700",
+                "0,641"
+              ],
+              [
+                "tan φ2 untuk PF 0,95",
+                "Dari faktor daya target",
+                "0,329"
+              ],
+              [
+                "Kapasitor Qc",
+                "700 × (0,641 − 0,329)",
+                "219 kVAR"
+              ]
+            ]
+          },
+          "catatan": "Q bukan 831 − 700 = 131 kVAR. Angka 219 kVAR hanya berlaku pada beban 700 kW saat diukur; desain akhir memakai profil kVAR hasil logging."
+        }
+      }
     },
     {
       "judul": "Penentuan Titik Ukur di Panel",
@@ -499,8 +602,63 @@
         {
           "k": "Larangan",
           "t": "Jangan pernah membuka rangkaian sekunder CT yang sedang dialiri arus."
+        },
+        {
+          "k": "Titik tambahan",
+          "t": "Bila titik yang ada belum cukup, usulkan titik tambahan beserta alatnya, lalu nilai kelayakan pemasangannya: ruang di panel, terminal uji CT, dan kebutuhan pemadaman."
+        },
+        {
+          "k": "Ketepatan dan kalibrasi",
+          "t": "Tetapkan akurasi yang dibutuhkan, gabungkan akurasi alat dan CT dengan akar jumlah kuadrat, dan pastikan sertifikat kalibrasi semua alat masih berlaku."
         }
-      ]
+      ],
+      "analogi": "Memilih titik ukur seperti memasang kamera pengawas: satu di gerbang utama untuk melihat semua yang lewat, lalu di ruang-ruang penting saja, bukan di setiap lorong.",
+      "studi": {
+        "judul": "Lembar Evaluasi Awal Batas TDD Trafo 1.600 kVA",
+        "keluaran": {
+          "judul": "Lembar evaluasi rasio Isc/IL",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Arus nominal trafo",
+                "1.600 ÷ (1,732 × 0,4)",
+                "2.309 A"
+              ],
+              [
+                "Arus hubung singkat Isc",
+                "2.309 ÷ 0,06",
+                "38.490 A"
+              ],
+              [
+                "Arus demand maksimum IL",
+                "Data demand historis",
+                "1.800 A"
+              ],
+              [
+                "Rasio Isc/IL",
+                "38.490 ÷ 1.800",
+                "21,4"
+              ],
+              [
+                "Kelompok IEEE 519-2014",
+                "Rasio 20–50",
+                "Batas TDD 8%"
+              ],
+              [
+                "Data yang diminta di rencana",
+                "Impedansi trafo dan demand maksimum",
+                "Masuk daftar permintaan data"
+              ]
+            ]
+          },
+          "catatan": "Sumber dianggap tak terhingga, sehingga Isc hanya dibatasi impedansi trafo 6%."
+        }
+      }
     },
     {
       "judul": "Penetapan Durasi, Interval, dan Memori Perekaman",
@@ -530,8 +688,58 @@
         {
           "k": "Hitungan memori",
           "t": "Hitung dulu: bagi memori dengan ukuran rekaman, lalu bandingkan dengan kebutuhan rekaman."
+        },
+        {
+          "k": "Data variabel organisasi",
+          "t": "Minta organisasi menyediakan data yang menjelaskan profil, seperti data produksi per shift, jadwal libur, dan log kejadian operasi."
         }
-      ]
+      ],
+      "analogi": "Memilih interval logging seperti memilih resolusi video untuk perjalanan panjang: makin tajam, makin cepat kartu memori penuh, jadi pilih yang cukup jelas tetapi muat sampai akhir.",
+      "studi": {
+        "judul": "Lembar Hitung Interval Logging Empat Belas Hari",
+        "keluaran": {
+          "judul": "Lembar hitung memori analyzer",
+          "tabel": {
+            "head": [
+              "Pilihan",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Kapasitas memori",
+                "16.000 kB ÷ 1,6 kB",
+                "10.000 rekaman"
+              ],
+              [
+                "Interval 2 menit",
+                "14 hari × 720",
+                "10.080 rekaman, melampaui"
+              ],
+              [
+                "Interval 3 menit",
+                "14 hari × 480",
+                "6.720 rekaman, aman"
+              ],
+              [
+                "Cadangan interval 3 menit",
+                "10.000 − 6.720",
+                "3.280 rekaman"
+              ],
+              [
+                "Kekurangan interval 2 menit",
+                "80 rekaman × 2 menit",
+                "± 2,7 jam data terakhir hilang"
+              ],
+              [
+                "Kesimpulan",
+                "Pilih 3 menit, event tetap aktif",
+                "Data 14 hari utuh"
+              ]
+            ]
+          }
+        }
+      }
     },
     {
       "judul": "Prosedur Keselamatan Kerja Listrik",
@@ -562,7 +770,70 @@
           "k": "Pendamping",
           "t": "Bila pendamping tidak hadir, pekerjaan ditunda."
         }
-      ]
+      ],
+      "analogi": "Izin kerja dan pendamping seperti sabuk pengaman dan instruktur saat belajar mengemudi: pengemudi yang sudah mahir pun tidak boleh melewatkannya.",
+      "studi": {
+        "judul": "Analisis Keselamatan Kerja Pemasangan Analyzer di Incoming LVMDP",
+        "soal": "Sari akan memasang power analyzer di incoming LVMDP 400 V PT Benang Nusantara pada pukul 07.00, saat beban rendah sebelum shift pagi. Panel tidak bisa dipadamkan, tidak punya terminal uji CT, dan labelnya menulis energi insiden 8 cal/cm². Susun JSA pemasangannya.",
+        "langkah": [
+          "Telusuri hierarki pengendalian: pemadaman tidak mungkin dan terminal uji CT tidak ada, jadi tersisa pekerjaan bertegangan yang wajib dikendalikan ketat.",
+          "Isi izin kerja: lokasi panel, uraian pekerjaan, bahaya sengatan dan busur api, APD, status isolasi, pelaksana, pendamping, dan masa berlaku.",
+          "Pecah pekerjaan menjadi langkah: pengarahan singkat, membuka pintu panel, memasang CT, memasang penjepit tegangan, lalu menutup panel.",
+          "Tulis bahaya dan pengendalian setiap langkah: pakaian tahan busur minimal 8 cal/cm² sesuai label, serta alat dan aksesori CAT IV untuk incoming.",
+          "Tetapkan syarat berhenti: bila pendamping berwenang tidak hadir, pekerjaan ditunda."
+        ],
+        "hasil": "JSA lima langkah plus syarat berhenti, berisi bahaya, pengendalian, dan pelaksana, yang ditandatangani Sari dan pendamping berwenang sebelum panel dibuka.",
+        "keluaran": {
+          "judul": "JSA pemasangan analyzer di incoming LVMDP",
+          "tabel": {
+            "head": [
+              "Langkah kerja",
+              "Bahaya",
+              "Pengendalian",
+              "Pelaksana"
+            ],
+            "rows": [
+              [
+                "1. Pengarahan singkat",
+                "Salah paham tugas",
+                "Bahas izin kerja, JSA, dan jalur keluar darurat",
+                "Sari dan pendamping"
+              ],
+              [
+                "2. Membuka pintu panel",
+                "Busur api, sengatan listrik",
+                "Pakaian tahan busur minimal 8 cal/cm², pelindung wajah, sarung tangan isolasi",
+                "Teknisi listrik berwenang"
+              ],
+              [
+                "3. Memasang CT Rogowski",
+                "Menyentuh bagian bertegangan",
+                "CT dan aksesori CAT IV, jaga jarak aman",
+                "Teknisi listrik berwenang"
+              ],
+              [
+                "4. Memasang penjepit tegangan",
+                "Hubung singkat antarfasa",
+                "Kabel uji bersekring CAT IV, dipasang satu per satu",
+                "Teknisi listrik berwenang"
+              ],
+              [
+                "5. Menutup panel",
+                "Pintu tertinggal terbuka",
+                "Tutup panel, cek layar analyzer dari luar",
+                "Sari"
+              ],
+              [
+                "Syarat berhenti",
+                "Pendamping tidak hadir",
+                "Pekerjaan ditunda dan dicatat sebagai penyimpangan",
+                "Sari"
+              ]
+            ]
+          },
+          "catatan": "Energi insiden 8 cal/cm² adalah ilustrasi; nilai sebenarnya dibaca dari label panel. Bila panel bisa dipadamkan, LOTO dijalankan dan langkah 2–4 dikerjakan tanpa tegangan."
+        }
+      }
     },
     {
       "judul": "Verifikasi Pemasangan, Kesalahan Umum, dan Pertanyaan Asesor",
@@ -597,7 +868,54 @@
           "k": "Kesalahan 4",
           "t": "Memakai batas 5% untuk bus 400 V, padahal IEEE 519-2014 memberi 8%."
         }
-      ]
+      ],
+      "analogi": "Verifikasi pemasangan seperti mengecek ulang alamat sebelum mengirim paket: satu menit pengecekan menyelamatkan kiriman data tujuh hari dari salah alamat.",
+      "studi": {
+        "judul": "Lembar Verifikasi Pemasangan dengan Satu CT Terbalik",
+        "keluaran": {
+          "judul": "Lembar verifikasi daya per fasa",
+          "tabel": {
+            "head": [
+              "Fasa",
+              "Daya aktual",
+              "Daya terekam",
+              "Gejala di layar"
+            ],
+            "rows": [
+              [
+                "R",
+                "120 kW",
+                "120 kW",
+                "Normal"
+              ],
+              [
+                "S",
+                "110 kW",
+                "−110 kW",
+                "Daya dan PF bertanda negatif"
+              ],
+              [
+                "T",
+                "100 kW",
+                "100 kW",
+                "Normal"
+              ],
+              [
+                "Total",
+                "330 kW",
+                "110 kW",
+                "Hanya 33% dari aktual"
+              ],
+              [
+                "Kesimpulan",
+                "—",
+                "—",
+                "Balik CT fasa S, verifikasi ulang sebelum pergi"
+              ]
+            ]
+          }
+        }
+      }
     }
   ],
   "peta": {
@@ -719,49 +1037,483 @@
       "t": "Pelajari SLD dan rekening PLN",
       "cara": "Verifikasi SLD terhadap kondisi lapangan. Hitung PF tiap bulan dari 12 bulan rekening, dan tandai bulan dengan kelebihan kVArh.",
       "kenapa": "Rekening dan SLD menunjukkan masalah apa yang harus dibuktikan dengan pengukuran.",
-      "hasil": "Daftar pertanyaan audit kelistrikan."
+      "hasil": "Daftar pertanyaan audit kelistrikan.",
+      "contoh": {
+        "judul": "Daftar pertanyaan audit PT Benang Nusantara",
+        "tabel": {
+          "head": [
+            "Data",
+            "Temuan dari meja",
+            "Pertanyaan audit"
+          ],
+          "rows": [
+            [
+              "Rekening bulan lalu",
+              "250.000 kWh dan 190.000 kVArh; batas 155.000 kVArh",
+              "Mengapa ada kelebihan 35.000 kVArh?"
+            ],
+            [
+              "Faktor daya rata-rata",
+              "250.000 ÷ 314.000 ≈ 0,80",
+              "Apakah kapasitor bank bekerja atau rusak?"
+            ],
+            [
+              "Rekening 12 bulan",
+              "Kelebihan kVArh di 7 dari 12 bulan",
+              "Sejak kapan masalah muncul?"
+            ],
+            [
+              "SLD dibanding lapangan",
+              "Satu feeder mesin baru belum tergambar",
+              "Feeder mana yang harus ditambahkan ke SLD?"
+            ],
+            [
+              "Data trafo",
+              "Impedansi trafo belum tersedia",
+              "Minta pelat nama trafo untuk evaluasi TDD"
+            ]
+          ]
+        },
+        "catatan": "Rekening bulan lalu sama dengan data kasus. Jumlah bulan bermasalah dan temuan SLD adalah ilustrasi."
+      }
+    },
+    {
+      "t": "Tentukan kebutuhan dan metode sampling",
+      "cara": "Bandingkan tujuan audit dengan waktu dan alat yang tersedia. Putuskan titik mana yang di-logging terus-menerus, mana yang cukup diukur sesaat, dan kelompok beban mana yang cukup diwakili satu feeder. Tulis alasan bahwa data itu cukup untuk menjawab pertanyaan audit.",
+      "kenapa": "Jumlah analyzer dan hari kunjungan terbatas, jadi alat dipasang di tempat yang paling menjawab pertanyaan audit.",
+      "hasil": "Keputusan metode sampling per titik beserta alasannya.",
+      "contoh": {
+        "judul": "Keputusan metode sampling PT Benang Nusantara",
+        "tabel": {
+          "head": [
+            "Titik atau kelompok beban",
+            "Metode sampling",
+            "Alasan kecukupan data"
+          ],
+          "rows": [
+            [
+              "Incoming LVMDP",
+              "Logging terus-menerus 10 hari dengan analyzer",
+              "Menjawab kelebihan kVArh; dua hari libur ikut terekam"
+            ],
+            [
+              "Feeder bank kapasitor",
+              "Logging bersamaan dengan incoming",
+              "Melihat step kapasitor masuk dan keluar"
+            ],
+            [
+              "Feeder SEU: kompresor dan pemintalan",
+              "Logger daya, periode sama",
+              "Beban besar yang membentuk profil"
+            ],
+            [
+              "Feeder kecil: kantor dan gudang",
+              "Ukur sesaat dengan clamp meter",
+              "Porsinya kecil dan tidak mengubah kesimpulan"
+            ],
+            [
+              "Kesimpulan",
+              "1 analyzer, 3 logger, 1 clamp meter",
+              "Sesuai alat dan waktu yang tersedia"
+            ]
+          ]
+        },
+        "catatan": "Durasi 10 hari sesuai data kasus; jumlah logger adalah ilustrasi."
+      }
     },
     {
       "t": "Tandai titik ukur di SLD",
-      "cara": "Tandai incoming trafo atau LVMDP, feeder SEU, dan titik khusus seperti feeder bank kapasitor. Pada instalasi dengan genset atau PLTS, tandai setiap sumber untuk diukur serempak.",
+      "cara": "Tandai incoming trafo atau LVMDP, feeder SEU, dan titik khusus seperti feeder bank kapasitor. Pada instalasi dengan genset atau PLTS, tandai setiap sumber untuk diukur serempak. Bila perlu titik tambahan, nilai kelayakan pemasangannya bersama teknisi klien.",
       "kenapa": "Tim jadi tahu panel mana yang dibuka dan izin kerja bisa disusun per panel.",
-      "hasil": "SLD bertanda titik ukur."
+      "hasil": "SLD bertanda titik ukur.",
+      "contoh": {
+        "judul": "SLD bertanda titik ukur PT Benang Nusantara",
+        "tabel": {
+          "head": [
+            "Titik di SLD",
+            "Alasan",
+            "Alat",
+            "Kelayakan pemasangan"
+          ],
+          "rows": [
+            [
+              "Incoming LVMDP 400 V",
+              "Profil total dan kualitas daya",
+              "Analyzer kelas A",
+              "Layak; ruang kabel cukup untuk CT Rogowski"
+            ],
+            [
+              "Feeder bank kapasitor",
+              "Diagnosis kelebihan kVArh",
+              "Logger daya",
+              "Titik tambahan; perlu izin kerja sendiri"
+            ],
+            [
+              "Feeder kompresor",
+              "Feeder SEU",
+              "Logger daya",
+              "Layak; terminal uji CT tersedia"
+            ],
+            [
+              "Feeder lini pemintalan",
+              "Feeder SEU",
+              "Logger daya",
+              "Layak; terminal uji CT tersedia"
+            ],
+            [
+              "Panel kantor dan gudang",
+              "Feeder kecil",
+              "Clamp meter",
+              "Diukur sesaat, tanpa pemasangan"
+            ]
+          ]
+        },
+        "catatan": "Daftar feeder adalah ilustrasi untuk pabrik pemintalan PT Benang Nusantara."
+      }
     },
     {
       "t": "Pilih parameter dan CT",
       "cara": "Tentukan parameter per titik: V, I, P, Q, S, PF, THD, ketidakseimbangan, dan arus netral bila perlu. Cek rentang arus tiap titik, lalu pilih Rogowski untuk arus besar dan CT inti besi untuk arus kecil.",
       "kenapa": "CT yang terlalu besar untuk arus kecil memberi bacaan yang tidak akurat.",
-      "hasil": "Tabel titik, parameter, dan CT."
+      "hasil": "Tabel titik, parameter, dan CT.",
+      "contoh": {
+        "judul": "Tabel titik, parameter, dan CT",
+        "tabel": {
+          "head": [
+            "Titik",
+            "Parameter",
+            "Arus terbaca",
+            "CT dipilih"
+          ],
+          "rows": [
+            [
+              "Incoming LVMDP",
+              "V, I, P, Q, S, PF, THD, ketidakseimbangan, arus netral",
+              "900 A rata-rata per fasa",
+              "Rogowski, karena arus besar"
+            ],
+            [
+              "Feeder bank kapasitor",
+              "I, Q, PF, THD arus",
+              "± 250 A",
+              "Rogowski"
+            ],
+            [
+              "Feeder kompresor",
+              "I, P, PF",
+              "± 180 A",
+              "CT inti besi 200/5 A"
+            ],
+            [
+              "Panel kantor",
+              "I, P",
+              "± 40 A",
+              "CT inti besi kecil"
+            ],
+            [
+              "Bacaan awal incoming",
+              "S = 623,5 kVA; PF 0,83; Q 344 kVAR",
+              "—",
+              "Dasar perkiraan kapasitor 173 kVAR"
+            ]
+          ]
+        },
+        "catatan": "Arus incoming dan bacaan awal sama dengan data kasus; arus feeder lain adalah ilustrasi."
+      }
+    },
+    {
+      "t": "Tetapkan akurasi dan periksa kalibrasi alat",
+      "cara": "Tetapkan ketepatan dan ketelitian yang dibutuhkan: analyzer kelas A untuk incoming, kelas S cukup untuk feeder. Gabungkan akurasi alat dan CT dengan akar jumlah kuadrat. Periksa nomor seri, masa berlaku, dan sertifikat kalibrasi setiap alat dan CT.",
+      "kenapa": "Alat tanpa kalibrasi yang berlaku tidak sah sebagai bukti, dan ketidakpastian menentukan seberapa kuat kesimpulan.",
+      "hasil": "Daftar alat dengan akurasi, ketidakpastian, dan status kalibrasi.",
+      "contoh": {
+        "judul": "Daftar alat dan status kalibrasi",
+        "tabel": {
+          "head": [
+            "Alat",
+            "Akurasi",
+            "Berlaku sampai",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Analyzer kelas A, seri 5120",
+              "Daya ±0,5%",
+              "30 Juni 2027",
+              "Berlaku"
+            ],
+            [
+              "CT Rogowski 3 buah",
+              "±1%",
+              "30 Juni 2027",
+              "Berlaku, dikalibrasi bersama analyzer"
+            ],
+            [
+              "Logger daya kelas S, seri 2207",
+              "Daya ±1%",
+              "20 Desember 2026",
+              "Kedaluwarsa, kalibrasi ulang sebelum 8 Februari"
+            ],
+            [
+              "Ketidakpastian daya incoming",
+              "√(0,5² + 1²) ≈ ±1,1%",
+              "—",
+              "Cukup untuk menilai kVArh"
+            ]
+          ]
+        },
+        "catatan": "Akurasi, nomor seri, dan tanggal adalah ilustrasi; baca nilai sebenarnya dari sertifikat kalibrasi."
+      }
     },
     {
       "t": "Tetapkan durasi, interval, dan memori",
       "cara": "Rencanakan minimal 7 hari termasuk hari libur, interval 1–15 menit, dan perekaman event. Hitung kapasitas memori terhadap kebutuhan rekaman, lalu rencanakan unduhan cadangan harian.",
       "kenapa": "Data harus mencakup satu siklus penuh tanpa celah.",
-      "hasil": "Durasi, interval, dan jadwal unduh data."
+      "hasil": "Durasi, interval, dan jadwal unduh data.",
+      "contoh": {
+        "judul": "Lembar hitung durasi, interval, dan memori analyzer",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Kapasitas memori",
+              "12.000 kB ÷ 1,5 kB",
+              "8.000 rekaman"
+            ],
+            [
+              "Durasi",
+              "10 hari tanpa unduhan, dua hari libur ikut",
+              "10 × 1.440 menit"
+            ],
+            [
+              "Interval 1 menit",
+              "10 × 1.440",
+              "14.400 rekaman, tidak muat"
+            ],
+            [
+              "Interval 2 menit",
+              "10 × 720",
+              "7.200 rekaman, muat"
+            ],
+            [
+              "Cadangan",
+              "8.000 − 7.200",
+              "800 rekaman"
+            ],
+            [
+              "Perekaman event",
+              "Ambang dip, swell, dan interupsi",
+              "Tetap aktif"
+            ],
+            [
+              "Kesimpulan",
+              "Interval 2 menit, jam disinkronkan dengan meter PLN",
+              "Siap dipasang"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Siapkan izin kerja, JSA, dan APD",
       "cara": "Isi izin kerja per panel, susun JSA per langkah, dan siapkan APD sesuai label busur api. Pastikan alat dan aksesori minimal CAT IV di incoming dan CAT III di panel distribusi.",
       "kenapa": "Keselamatan adalah KUK yang selalu diuji.",
-      "hasil": "Izin kerja, JSA, dan daftar APD."
+      "hasil": "Izin kerja, JSA, dan daftar APD.",
+      "contoh": {
+        "judul": "Paket izin kerja dan keselamatan",
+        "tabel": {
+          "head": [
+            "Dokumen",
+            "Isi utama",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Izin kerja incoming LVMDP",
+              "Lokasi, uraian, bahaya, APD, status isolasi, pelaksana, pendamping, masa berlaku",
+              "Disetujui"
+            ],
+            [
+              "Izin kerja feeder bank kapasitor",
+              "Isi sama, untuk titik tambahan",
+              "Disetujui"
+            ],
+            [
+              "JSA pemasangan",
+              "Bahaya dan pengendalian per langkah kerja",
+              "Ditandatangani"
+            ],
+            [
+              "Daftar APD",
+              "Pakaian tahan busur sesuai label panel, pelindung wajah, sarung tangan isolasi",
+              "Tersedia"
+            ],
+            [
+              "Kategori alat",
+              "CAT IV untuk incoming, CAT III untuk panel distribusi",
+              "Sudah diperiksa"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Tetapkan pendamping dan jadwal pemasangan",
       "cara": "Cantumkan nama dan kontak teknisi listrik berwenang. Jadwalkan pemasangan saat beban rendah atau saat pemadaman terjadwal.",
       "kenapa": "Tanpa pendamping berwenang, pekerjaan harus ditunda.",
-      "hasil": "Jadwal pemasangan yang disetujui klien."
+      "hasil": "Jadwal pemasangan yang disetujui klien.",
+      "contoh": {
+        "judul": "Jadwal pemasangan yang disetujui klien",
+        "tabel": {
+          "head": [
+            "Waktu",
+            "Kegiatan",
+            "Pendamping",
+            "Kondisi beban"
+          ],
+          "rows": [
+            [
+              "Senin 8 Februari, 06.30",
+              "Pengarahan singkat dan izin kerja",
+              "Teknisi listrik berwenang",
+              "—"
+            ],
+            [
+              "Senin 8 Februari, 07.00",
+              "Pasang analyzer di incoming",
+              "Teknisi listrik berwenang",
+              "Beban rendah sebelum shift"
+            ],
+            [
+              "Senin 8 Februari, 07.45",
+              "Pasang logger feeder kapasitor, kompresor, dan pemintalan",
+              "Teknisi listrik berwenang",
+              "Beban rendah"
+            ],
+            [
+              "Senin 8 Februari, 09.00",
+              "Ukur sesaat panel kantor dan gudang",
+              "Teknisi listrik berwenang",
+              "Beban normal"
+            ],
+            [
+              "Kamis 18 Februari, 07.00",
+              "Lepas alat dan unduh data",
+              "Teknisi listrik berwenang",
+              "Beban rendah"
+            ]
+          ]
+        },
+        "catatan": "Tanggal adalah ilustrasi. Rentang 8–18 Februari 2027 sama dengan 10 hari dan mencakup libur 13–14 Februari."
+      }
     },
     {
       "t": "Tulis prosedur pemasangan dan verifikasi",
       "cara": "Tulis urutan pemasangan langkah demi langkah sesuai manual alat. Tambahkan ceklis verifikasi: urutan fasa, diagram vektor, daya per fasa positif, PF wajar, rasio CT, dan perbandingan dengan meter panel.",
       "kenapa": "Kesalahan pemasangan harus ditemukan sebelum tim meninggalkan panel.",
-      "hasil": "Prosedur pemasangan dan ceklis verifikasi."
+      "hasil": "Prosedur pemasangan dan ceklis verifikasi.",
+      "contoh": {
+        "judul": "Ceklis verifikasi pemasangan di incoming",
+        "tabel": {
+          "head": [
+            "Butir ceklis",
+            "Kriteria",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Urutan fasa",
+              "R, S, T berurutan",
+              "Benar"
+            ],
+            [
+              "Diagram vektor",
+              "Arus mengikuti tegangan fasanya",
+              "Benar"
+            ],
+            [
+              "Daya per fasa",
+              "Ketiganya positif",
+              "Positif semua"
+            ],
+            [
+              "Faktor daya",
+              "Wajar, sekitar 0,83 seperti saat survei",
+              "0,83"
+            ],
+            [
+              "Rasio CT",
+              "Sama dengan setelan analyzer",
+              "Sesuai"
+            ],
+            [
+              "Banding meter panel",
+              "Daya total mendekati meter panel",
+              "520 kW, cocok"
+            ],
+            [
+              "Status",
+              "Semua butir lolos",
+              "Tim boleh meninggalkan panel"
+            ]
+          ]
+        },
+        "catatan": "Daya 520 kW dan PF 0,83 sama dengan bacaan awal di data kasus."
+      }
     },
     {
       "t": "Siapkan formulir kejadian operasi",
-      "cara": "Buat formulir baku untuk PIC klien: pergantian shift, mesin besar hidup-mati, gangguan, dan pemadaman, dengan jam yang disinkronkan.",
+      "cara": "Buat formulir baku untuk PIC klien: pergantian shift, mesin besar hidup-mati, gangguan, dan pemadaman, dengan jam yang disinkronkan. Minta juga data variabel dari organisasi, seperti produksi per shift dan jadwal libur.",
       "kenapa": "Kejadian yang tercatat menjelaskan lonjakan atau penurunan pada data.",
-      "hasil": "Formulir log kejadian dan rencana pengukuran kelistrikan yang lengkap."
+      "hasil": "Formulir log kejadian dan rencana pengukuran kelistrikan yang lengkap.",
+      "contoh": {
+        "judul": "Formulir log kejadian operasi",
+        "tabel": {
+          "head": [
+            "Tanggal dan jam",
+            "Kejadian",
+            "Dampak pada data",
+            "Pencatat"
+          ],
+          "rows": [
+            [
+              "8 Februari, 07.00",
+              "Pergantian shift pagi",
+              "Daya naik bertahap",
+              "PIC utilitas"
+            ],
+            [
+              "9 Februari, 10.15",
+              "Kompresor kedua dihidupkan",
+              "Lonjakan kW dan kVAR",
+              "Operator kompresor"
+            ],
+            [
+              "11 Februari, 14.20",
+              "Pemadaman PLN 5 menit",
+              "Interupsi terekam sebagai event",
+              "PIC utilitas"
+            ],
+            [
+              "13–14 Februari",
+              "Libur akhir pekan",
+              "Beban dasar terlihat",
+              "Satpam"
+            ],
+            [
+              "Setiap hari",
+              "Produksi benang per shift",
+              "Variabel penjelas profil kW",
+              "Bagian produksi"
+            ]
+          ]
+        },
+        "catatan": "Kejadian adalah ilustrasi. Jam formulir disinkronkan dengan jam analyzer dan meter PLN."
+      }
     }
   ],
   "rangkuman": [
@@ -771,7 +1523,8 @@
     "Titik ukur ditandai di SLD: incoming untuk profil total, feeder SEU untuk logger, feeder kecil diukur sesaat.",
     "Logging minimal 7 hari termasuk libur, interval 1–15 menit, memori dihitung dulu, dan kejadian singkat ditangkap dengan event.",
     "Keselamatan: izin kerja, JSA, APD sesuai label busur api, kategori alat yang tepat, LOTO, dan pendamping berwenang.",
-    "Setelah pemasangan, verifikasi urutan fasa, vektor, daya per fasa, PF, dan rasio CT sebelum pergi."
+    "Setelah pemasangan, verifikasi urutan fasa, vektor, daya per fasa, PF, dan rasio CT sebelum pergi.",
+    "Rencana juga memuat metode sampling, titik tambahan yang layak dipasang, akurasi dan kalibrasi alat, serta data variabel dari organisasi."
   ],
   "cek": [
     {
