@@ -106,6 +106,12 @@ function periksa(kode) {
 
   const P = A.peta || {};
   poin(P.baca, 2, 5, 'peta.baca', cek);
+  if (P.urutan !== undefined) {
+    const U = P.urutan || {};
+    cek(judulFormal(U.judul), `peta.urutan.judul belum judul formal: "${U.judul}"`);
+    cek(Array.isArray(U.langkah) && U.langkah.length >= 3 && U.langkah.length <= 9, 'peta.urutan.langkah harus 3–9 langkah');
+    (U.langkah || []).forEach((x, i) => cek(str(x.k, 3) && str(x.t, 10) && str(x.hasil, 5) && (x.klausul === undefined || str(x.klausul, 2)), `peta.urutan.langkah[${i}] harus punya k, t, hasil`));
+  }
   cek(Array.isArray(P.cabang) && P.cabang.length === nMap, `peta.cabang: harus ${nMap} butir, satu per cabang mind map`);
   (P.cabang || []).forEach((x, i) => cek(str(x, 20), `peta.cabang[${i}] kosong`));
 
