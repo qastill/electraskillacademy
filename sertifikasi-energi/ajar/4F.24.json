@@ -1,7 +1,20 @@
 {
   "kode": "4F.24",
   "tujuan": {
-    "kenapa": "Semua listrik pabrik masuk lewat satu pintu: trafo, lalu panel utama, lalu panel cabang. Kalau kamu tidak paham pintu ini, kamu tidak tahu di mana harus mengukur, kapan pabrik paling sibuk, dan mengapa tagihan membengkak. Bayangkan pipa air rumah: sebelum mencari keran bocor, kamu perlu tahu dulu jalur pipanya.",
+    "kenapa": [
+      {
+        "k": "Jalur listrik",
+        "t": "Semua listrik pabrik masuk lewat satu pintu: trafo, lalu panel utama, lalu panel cabang."
+      },
+      {
+        "k": "Risiko bila dilewati",
+        "t": "Tanpa paham pintu ini, kamu tidak tahu di mana harus mengukur, kapan pabrik paling sibuk, dan mengapa tagihan membengkak."
+      },
+      {
+        "k": "Perumpamaan",
+        "t": "Seperti pipa air rumah: sebelum mencari keran bocor, kamu perlu tahu dulu jalur pipanya."
+      }
+    ],
     "bisa": [
       "Membaca diagram satu garis dan menunjuk trafo, panel utama (MSB), dan panel distribusi (DB) di lapangan.",
       "Menghitung pembebanan trafo dan rugi trafo dari data nameplate dan lembar uji.",
@@ -183,81 +196,325 @@
   ],
   "teori": [
     {
-      "nama": "Daya tiga fasa: daya nyata dan daya semu",
+      "nama": "Daya Nyata dan Daya Semu pada Sistem Tiga Fasa",
       "inti": "Daya nyata (kW) adalah yang benar-benar bekerja, daya semu (kVA) adalah yang harus dipikul trafo.",
-      "jelas": "Listrik pabrik umumnya tiga fasa. Dari tegangan dan arus kamu bisa menghitung dua jenis daya. Daya semu menunjukkan beban yang ditanggung trafo dan kabel. Daya nyata menunjukkan daya yang berubah menjadi kerja dan panas. Perbandingan keduanya adalah faktor daya. Makin rendah faktor daya, makin besar kVA untuk kW yang sama.",
       "analogi": "Seperti segelas bir berbusa: busa ikut memenuhi gelas (kVA), tetapi yang diminum hanya cairannya (kW).",
-      "rumus": "P = √3 × V × I × cos φ dan S = √3 × V × I. P = daya nyata (W), S = daya semu (VA), V = tegangan antarfasa (volt), I = arus (ampere), cos φ = faktor daya. Jadi S = P ÷ cos φ."
+      "rumus": "P = √3 × V × I × cos φ dan S = √3 × V × I. P = daya nyata (W), S = daya semu (VA), V = tegangan antarfasa (volt), I = arus (ampere), cos φ = faktor daya. Jadi S = P ÷ cos φ.",
+      "butir": [
+        {
+          "k": "Sistem tiga fasa",
+          "t": "Listrik pabrik umumnya tiga fasa. Dari tegangan dan arus kamu bisa menghitung dua jenis daya."
+        },
+        {
+          "k": "Daya semu",
+          "t": "Daya yang menunjukkan beban yang ditanggung trafo dan kabel."
+        },
+        {
+          "k": "Daya nyata",
+          "t": "Daya yang berubah menjadi kerja dan panas."
+        },
+        {
+          "k": "Faktor daya",
+          "t": "Perbandingan daya nyata dengan daya semu."
+        },
+        {
+          "k": "Akibat faktor daya rendah",
+          "t": "Makin rendah faktor daya, makin besar kVA untuk kW yang sama."
+        }
+      ]
     },
     {
-      "nama": "Rugi trafo naik dengan kuadrat pembebanan",
+      "nama": "Hubungan Rugi Trafo dengan Kuadrat Pembebanan",
       "inti": "Rugi trafo = rugi tetap selama bertegangan + rugi belitan yang naik dengan kuadrat beban.",
-      "jelas": "Trafo punya dua jenis rugi. Rugi tanpa beban muncul dari inti besi selama trafo bertegangan. Rugi berbeban muncul dari panas di belitan karena arus. Panas sebanding kuadrat arus, jadi rugi ini sebanding kuadrat pembebanan. Pada beban rendah, rugi tanpa beban yang paling besar. Karena itu dua trafo paralel yang sama-sama berbeban ringan bisa lebih boros daripada satu trafo.",
       "analogi": "Seperti mobil yang mesinnya dibiarkan menyala: tetap minum bensin walau tidak jalan (rugi tanpa beban), dan makin ngebut makin boros (rugi berbeban).",
-      "rumus": "Pembebanan (%) = kVA beban ÷ kVA nameplate × 100. Rugi total (kW) = rugi tanpa beban + rugi berbeban penuh × (pembebanan)². Pembebanan ditulis sebagai pecahan, misalnya 45% = 0,45. Rugi energi (kWh) = rugi total × jam trafo bertegangan."
+      "rumus": "Pembebanan (%) = kVA beban ÷ kVA nameplate × 100. Rugi total (kW) = rugi tanpa beban + rugi berbeban penuh × (pembebanan)². Pembebanan ditulis sebagai pecahan, misalnya 45% = 0,45. Rugi energi (kWh) = rugi total × jam trafo bertegangan.",
+      "butir": [
+        {
+          "k": "Jenis rugi",
+          "t": "Trafo punya dua jenis rugi: rugi tanpa beban dan rugi berbeban."
+        },
+        {
+          "k": "Rugi tanpa beban",
+          "t": "Muncul dari inti besi selama trafo bertegangan."
+        },
+        {
+          "k": "Rugi berbeban",
+          "t": "Muncul dari panas di belitan karena arus. Panas sebanding kuadrat arus, jadi rugi ini sebanding kuadrat pembebanan."
+        },
+        {
+          "k": "Beban rendah",
+          "t": "Pada beban rendah, rugi tanpa beban yang paling besar."
+        },
+        {
+          "k": "Akibat",
+          "t": "Dua trafo paralel yang sama-sama berbeban ringan bisa lebih boros daripada satu trafo."
+        }
+      ]
     },
     {
-      "nama": "Kurva beban dan faktor beban",
+      "nama": "Kurva Beban dan Faktor Beban",
       "inti": "Kurva beban menunjukkan kapan pabrik paling sibuk; faktor beban menunjukkan seberapa merata pemakaiannya.",
-      "jelas": "Kurva beban adalah grafik daya terhadap waktu. Dari kurva ini kamu membaca beban puncak, beban rata-rata, dan beban dasar. Faktor beban adalah rata-rata dibagi puncak. Faktor beban rendah berarti ada puncak tajam. Beban dasar tinggi saat produksi libur berarti ada peralatan yang lupa dimatikan.",
       "analogi": "Seperti grafik jumlah pengunjung warung: ramai saat makan siang, sepi saat subuh. Warung yang ramai merata lebih mudah dilayani daripada yang ramai sebentar lalu sepi.",
-      "rumus": "Beban rata-rata (kW) = energi sehari (kWh) ÷ 24 jam. Faktor beban = beban rata-rata ÷ beban puncak. Daya semu puncak (kVA) = kW puncak ÷ faktor daya."
+      "rumus": "Beban rata-rata (kW) = energi sehari (kWh) ÷ 24 jam. Faktor beban = beban rata-rata ÷ beban puncak. Daya semu puncak (kVA) = kW puncak ÷ faktor daya.",
+      "butir": [
+        {
+          "k": "Kurva beban",
+          "t": "Grafik daya terhadap waktu, tempat kamu membaca beban puncak, beban rata-rata, dan beban dasar."
+        },
+        {
+          "k": "Faktor beban",
+          "t": "Beban rata-rata dibagi beban puncak."
+        },
+        {
+          "k": "Faktor beban rendah",
+          "t": "Berarti ada puncak tajam."
+        },
+        {
+          "k": "Beban dasar tinggi",
+          "t": "Beban dasar tinggi saat produksi libur berarti ada peralatan yang lupa dimatikan."
+        }
+      ]
     },
     {
       "nama": "Harmonisa dan THD",
       "inti": "Beban nonlinier menghasilkan arus berfrekuensi kelipatan 50 Hz yang menambah panas dan gangguan.",
-      "jelas": "Listrik PLN idealnya berbentuk gelombang sinus 50 Hz. Beban nonlinier menarik arus yang bentuknya tidak sinus. Gelombang itu adalah gabungan gelombang dasar dengan harmonisa ke-3, ke-5, ke-7, dan seterusnya. Arus harmonisa membuat trafo, kabel, dan genset lebih panas, meter salah baca, pemutus trip tanpa sebab, dan faktor daya turun. THD merangkum besar semua harmonisa dalam satu angka persen.",
       "analogi": "Seperti paduan suara yang satu nadanya pas, lalu ada beberapa penyanyi yang ikut bernyanyi dengan nada lebih tinggi. Suaranya jadi kasar dan ruangan makin bising.",
-      "rumus": "Frekuensi harmonisa ke-n = n × frekuensi dasar (pada 50 Hz: ke-3 = 150 Hz, ke-5 = 250 Hz). THD arus = √(jumlah kuadrat arus harmonisa) ÷ arus dasar × 100%. Arus efektif = √(arus dasar² + jumlah kuadrat arus harmonisa)."
+      "rumus": "Frekuensi harmonisa ke-n = n × frekuensi dasar (pada 50 Hz: ke-3 = 150 Hz, ke-5 = 250 Hz). THD arus = √(jumlah kuadrat arus harmonisa) ÷ arus dasar × 100%. Arus efektif = √(arus dasar² + jumlah kuadrat arus harmonisa).",
+      "butir": [
+        {
+          "k": "Gelombang ideal",
+          "t": "Listrik PLN idealnya berbentuk gelombang sinus 50 Hz."
+        },
+        {
+          "k": "Beban nonlinier",
+          "t": "Beban yang menarik arus dengan bentuk tidak sinus."
+        },
+        {
+          "k": "Harmonisa",
+          "t": "Gelombang tidak sinus adalah gabungan gelombang dasar dengan harmonisa ke-3, ke-5, ke-7, dan seterusnya."
+        },
+        {
+          "k": "Dampak",
+          "t": "Arus harmonisa membuat trafo, kabel, dan genset lebih panas, meter salah baca, pemutus trip tanpa sebab, dan faktor daya turun."
+        },
+        {
+          "k": "THD",
+          "t": "Merangkum besar semua harmonisa dalam satu angka persen."
+        }
+      ]
     },
     {
-      "nama": "Tarif rata-rata tertimbang",
+      "nama": "Tarif Rata-rata Tertimbang",
       "inti": "Tarif rata-rata dihitung dari total biaya dibagi total kWh, bukan dengan merata-ratakan tarif.",
-      "jelas": "Tarif PLN membedakan WBP yang mahal dan LWBP yang murah. Setiap pabrik punya porsi WBP dan LWBP yang berbeda. Karena itu tarif rata-rata harus ditimbang dengan konsumsi. Tarif rata-rata dipakai untuk peralatan yang jam kerjanya tidak tetap. Untuk peralatan yang jam kerjanya tetap, pakai tarif jam itu.",
       "analogi": "Kalau kamu membeli 9 kue murah dan 1 kue mahal, harga rata-rata per kue lebih dekat ke harga kue murah, bukan tepat di tengah.",
-      "rumus": "Tarif rata-rata (Rp/kWh) = total biaya listrik (Rp) ÷ total konsumsi listrik (kWh). Penghematan geser beban = energi digeser (kWh) × (tarif WBP − tarif LWBP)."
+      "rumus": "Tarif rata-rata (Rp/kWh) = total biaya listrik (Rp) ÷ total konsumsi listrik (kWh). Penghematan geser beban = energi digeser (kWh) × (tarif WBP − tarif LWBP).",
+      "butir": [
+        {
+          "k": "WBP dan LWBP",
+          "t": "Tarif PLN membedakan WBP yang mahal dan LWBP yang murah."
+        },
+        {
+          "k": "Alasan penimbangan",
+          "t": "Setiap pabrik punya porsi WBP dan LWBP yang berbeda, jadi tarif rata-rata harus ditimbang dengan konsumsi."
+        },
+        {
+          "k": "Jam kerja tidak tetap",
+          "t": "Peralatan yang jam kerjanya tidak tetap memakai tarif rata-rata."
+        },
+        {
+          "k": "Jam kerja tetap",
+          "t": "Peralatan yang jam kerjanya tetap memakai tarif jam itu."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Trafo dan rugi-ruginya",
+      "judul": "Trafo dan Rugi-ruginya",
       "poin": "Trafo membatasi beban lewat kapasitas kVA, dan terus membuang energi lewat rugi tanpa beban dan rugi berbeban.",
-      "jelas": "Trafo adalah alat statis yang mengubah tingkat tegangan. Di pabrik, yang umum adalah trafo step-down. Panduan mengelompokkan trafo menurut tegangan masuk, fungsi, lokasi pemasangan, dan jumlah fasa. Auditor memeriksa dua hal. Pertama, pembebanan: apakah trafo terlalu besar atau hampir penuh. Kedua, rugi: rugi tanpa beban berjalan terus selama trafo bertegangan, sedangkan rugi berbeban naik dengan kuadrat pembebanan. Ambil angka rugi dari lembar uji pabrikan, lalu hitung per blok waktu dari kurva beban.",
-      "ingat": "Trafo cadangan yang bertegangan tetap membuang energi 24 jam sehari."
+      "ingat": "Trafo cadangan yang bertegangan tetap membuang energi 24 jam sehari.",
+      "butir": [
+        {
+          "k": "Definisi trafo",
+          "t": "Alat statis yang mengubah tingkat tegangan. Di pabrik, yang umum adalah trafo step-down."
+        },
+        {
+          "k": "Pengelompokan",
+          "t": "Panduan mengelompokkan trafo menurut tegangan masuk, fungsi, lokasi pemasangan, dan jumlah fasa."
+        },
+        {
+          "k": "Pemeriksaan pembebanan",
+          "t": "Periksa apakah trafo terlalu besar atau hampir penuh."
+        },
+        {
+          "k": "Pemeriksaan rugi",
+          "t": "Rugi tanpa beban berjalan terus selama trafo bertegangan, sedangkan rugi berbeban naik dengan kuadrat pembebanan."
+        },
+        {
+          "k": "Sumber angka rugi",
+          "t": "Ambil angka rugi dari lembar uji pabrikan, lalu hitung per blok waktu dari kurva beban."
+        }
+      ]
     },
     {
-      "judul": "Panel distribusi dan diagram satu garis",
+      "judul": "Panel Distribusi dan Diagram Satu Garis",
       "poin": "MSB membagi dan melindungi daya dari trafo, DB memasok beban akhir, dan diagram satu garis adalah petanya.",
-      "jelas": "MSB dipasang tepat setelah trafo. Isinya pemutus utama, pemutus keluaran, bank kapasitor, dan kadang ATS. DB dipasang setelah MSB dan memasok pompa, motor, serta lampu. Diagram satu garis menunjukkan jalur daya dari trafo sampai beban. Dari diagram ini kamu menyusun rencana titik ukur. Diagram sering tidak mutakhir, jadi cocokkan dulu di lapangan bersama teknisi. Setelah itu jumlahkan energi semua DB dan bandingkan dengan meter MSB untuk mencari beban yang belum tercatat.",
-      "ingat": "Tanpa diagram satu garis, titik ukur bisa tumpang tindih atau terlewat."
+      "ingat": "Tanpa diagram satu garis, titik ukur bisa tumpang tindih atau terlewat.",
+      "butir": [
+        {
+          "k": "MSB",
+          "t": "Dipasang tepat setelah trafo. Isinya pemutus utama, pemutus keluaran, bank kapasitor, dan kadang ATS."
+        },
+        {
+          "k": "DB",
+          "t": "Dipasang setelah MSB dan memasok pompa, motor, serta lampu."
+        },
+        {
+          "k": "Diagram satu garis",
+          "t": "Menunjukkan jalur daya dari trafo sampai beban, dan menjadi dasar rencana titik ukur."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Diagram sering tidak mutakhir, jadi cocokkan dulu di lapangan bersama teknisi."
+        },
+        {
+          "k": "Cek beban tak tercatat",
+          "t": "Jumlahkan energi semua DB dan bandingkan dengan meter MSB untuk mencari beban yang belum tercatat."
+        }
+      ]
     },
     {
-      "judul": "Kurva beban",
+      "judul": "Perekaman dan Analisis Kurva Beban",
       "poin": "Kurva beban adalah grafik daya terhadap waktu untuk membaca puncak, rata-rata, beban dasar, dan faktor beban.",
-      "jelas": "Pasang power analyzer di sisi sekunder trafo atau di MSB. Rekam minimal satu minggu dengan interval 15 menit, termasuk akhir pekan. Plot daya terhadap waktu dan tandai jam shift serta jam WBP. Hitung beban rata-rata dari energi sehari dibagi 24 jam. Bagi rata-rata dengan puncak untuk mendapat faktor beban. Ubah kW puncak menjadi kVA dengan membaginya dengan faktor daya, lalu bandingkan dengan kapasitas trafo.",
-      "ingat": "Beban dasar tinggi saat produksi libur adalah tanda peralatan lupa dimatikan."
+      "ingat": "Beban dasar tinggi saat produksi libur adalah tanda peralatan lupa dimatikan.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Pasang power analyzer di sisi sekunder trafo atau di MSB."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Rekam minimal satu minggu dengan interval 15 menit, termasuk akhir pekan."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Plot daya terhadap waktu dan tandai jam shift serta jam WBP."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Hitung beban rata-rata dari energi sehari dibagi 24 jam."
+        },
+        {
+          "k": "Langkah 5",
+          "t": "Bagi beban rata-rata dengan beban puncak untuk mendapat faktor beban."
+        },
+        {
+          "k": "Langkah 6",
+          "t": "Ubah kW puncak menjadi kVA dengan membaginya dengan faktor daya, lalu bandingkan dengan kapasitas trafo."
+        }
+      ]
     },
     {
-      "judul": "Pengelolaan beban puncak",
+      "judul": "Pengelolaan Beban Puncak",
       "poin": "Panduan memberi empat strategi: geser beban, lepas beban, penyimpanan dingin, dan kapasitor koreksi faktor daya.",
-      "jelas": "Beban puncak membebani trafo dan jaringan walau hanya sebentar. Strategi pertama, geser beban tidak kritis ke luar jam puncak. Strategi kedua, lepas beban tidak esensial saat kebutuhan mendekati batas. Strategi ketiga, buat air dingin atau es di luar jam puncak lalu pakai saat jam puncak. Strategi keempat, pasang bank kapasitor otomatis agar faktor daya baik dan kVA puncak turun. Di Indonesia, tarif PLN membedakan WBP dan LWBP, dan kelebihan kVARh dikenakan biaya bila faktor daya rata-rata di bawah 0,85.",
-      "ingat": "Menggeser beban tidak mengurangi kWh, tetapi mengurangi rupiah."
+      "ingat": "Menggeser beban tidak mengurangi kWh, tetapi mengurangi rupiah.",
+      "butir": [
+        {
+          "k": "Alasan",
+          "t": "Beban puncak membebani trafo dan jaringan walau hanya sebentar."
+        },
+        {
+          "k": "Strategi 1 · Geser beban",
+          "t": "Geser beban tidak kritis ke luar jam puncak."
+        },
+        {
+          "k": "Strategi 2 · Lepas beban",
+          "t": "Lepas beban tidak esensial saat kebutuhan mendekati batas."
+        },
+        {
+          "k": "Strategi 3 · Simpan dingin",
+          "t": "Buat air dingin atau es di luar jam puncak, lalu pakai saat jam puncak."
+        },
+        {
+          "k": "Strategi 4 · Kapasitor",
+          "t": "Pasang bank kapasitor otomatis agar faktor daya baik dan kVA puncak turun."
+        },
+        {
+          "k": "Tarif di Indonesia",
+          "t": "Tarif PLN membedakan WBP dan LWBP, dan kelebihan kVARh dikenakan biaya bila faktor daya rata-rata di bawah 0,85."
+        }
+      ]
     },
     {
-      "judul": "Harmonisa",
+      "judul": "Sumber, Pengukuran, dan Peredaman Harmonisa",
       "poin": "Harmonisa berasal dari beban nonlinier dan menimbulkan panas, salah baca meter, trip palsu, serta resonansi kapasitor.",
-      "jelas": "VSD, UPS, penyearah, lampu LED, dan komputer menarik arus yang tidak sinus. Arus ini mengandung harmonisa ke-3, ke-5, ke-7, dan seterusnya. Saat mengalir melalui trafo dan kabel, arus harmonisa ikut mengotori tegangan bagi beban lain. Ukur dengan power analyzer yang punya fitur harmonisa, saat beban normal. Peredamnya adalah choke AC atau DC, filter pasif, atau drive berharmonisa rendah. Sebelum memasang kapasitor, ukur harmonisa dulu karena kapasitor bisa beresonansi.",
-      "ingat": "Ukur harmonisa sebelum memasang kapasitor."
+      "ingat": "Ukur harmonisa sebelum memasang kapasitor.",
+      "butir": [
+        {
+          "k": "Sumber",
+          "t": "VSD, UPS, penyearah, lampu LED, dan komputer menarik arus yang tidak sinus, berisi harmonisa ke-3, ke-5, ke-7, dan seterusnya."
+        },
+        {
+          "k": "Dampak",
+          "t": "Saat mengalir melalui trafo dan kabel, arus harmonisa ikut mengotori tegangan bagi beban lain."
+        },
+        {
+          "k": "Pengukuran",
+          "t": "Ukur dengan power analyzer yang punya fitur harmonisa, saat beban normal."
+        },
+        {
+          "k": "Peredam",
+          "t": "Choke AC atau DC, filter pasif, atau drive berharmonisa rendah."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Sebelum memasang kapasitor, ukur harmonisa dulu karena kapasitor bisa beresonansi."
+        }
+      ]
     },
     {
-      "judul": "Pengumpulan data dan tarif rata-rata",
+      "judul": "Pengumpulan Data dan Tarif Rata-rata",
       "poin": "Data dikumpulkan berurutan dari diagram satu garis sampai tarif, dan tarif rata-rata dihitung dari total biaya dibagi total kWh.",
-      "jelas": "Panduan meminta delapan kelompok data: diagram satu garis, data trafo, konsumsi dan biaya tahunan, kapasitas operasi maksimum, minimum, dan rata-rata, faktor daya, keseimbangan fasa, konsumsi per area, dan tarif listrik. Dalam panduan asli tarif diambil dari EVN di Vietnam; di Indonesia dipakai tarif PLN. Tarif rata-rata = total biaya ÷ total kWh. Peralatan yang jam kerjanya tetap memakai tarif jam itu, misalnya tarif LWBP untuk pompa malam. Keseimbangan fasa dihitung dari simpangan terbesar dibagi rata-rata ketiga fasa.",
-      "ingat": "Jangan merata-ratakan tarif WBP dan LWBP begitu saja."
+      "ingat": "Jangan merata-ratakan tarif WBP dan LWBP begitu saja.",
+      "butir": [
+        {
+          "k": "Delapan kelompok data",
+          "t": "Diagram satu garis, data trafo, konsumsi dan biaya tahunan, kapasitas operasi maksimum, minimum, dan rata-rata, faktor daya, keseimbangan fasa, konsumsi per area, dan tarif listrik."
+        },
+        {
+          "k": "Sumber tarif",
+          "t": "Dalam panduan asli tarif diambil dari EVN di Vietnam; di Indonesia dipakai tarif PLN."
+        },
+        {
+          "k": "Rumus tarif rata-rata",
+          "t": "Tarif rata-rata = total biaya ÷ total kWh."
+        },
+        {
+          "k": "Jam kerja tetap",
+          "t": "Peralatan yang jam kerjanya tetap memakai tarif jam itu, misalnya tarif LWBP untuk pompa malam."
+        },
+        {
+          "k": "Keseimbangan fasa",
+          "t": "Dihitung dari simpangan terbesar dibagi rata-rata ketiga fasa."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu sistem suplai listrik. Ikuti jalan listrik dari trafo ke panel, lalu lihat kapan beban naik turun di kurva beban. Dua cabang terakhir adalah tindakan: mengelola beban puncak dan meredam harmonisa.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu sistem suplai listrik."
+      },
+      {
+        "k": "Jalur listrik",
+        "t": "Ikuti jalan listrik dari trafo ke panel, lalu lihat kapan beban naik turun di kurva beban."
+      },
+      {
+        "k": "Cabang tindakan",
+        "t": "Dua cabang terakhir adalah tindakan: mengelola beban puncak dan meredam harmonisa."
+      }
+    ],
     "cabang": [
       "Trafo: jenisnya (step-up, step-down, daya, distribusi, ukur), kapasitasnya, dan seberapa besar ia dibebani.",
       "Panel dan diagram satu garis: MSB tepat setelah trafo, DB memasok peralatan, dan diagramnya menjadi dasar rencana titik ukur.",
@@ -267,8 +524,25 @@
     ]
   },
   "kasus": {
-    "judul": "Membaca kurva beban PT Tenun Sari Lestari",
-    "cerita": "Dimas adalah auditor energi yang memeriksa PT Tenun Sari Lestari, pabrik tenun fiktif dengan satu trafo 1.600 kVA. Ia memasang power analyzer di masukan MSB selama seminggu. Ia menemukan pompa pengisi tandon 55 kW yang menyala pukul 17.00–22.00, tepat di WBP. Direktur ingin tahu seberapa sibuk trafo dan berapa rupiah yang bisa dihemat bila pompa dipindah ke malam hari.",
+    "judul": "Analisis Kurva Beban PT Tenun Sari Lestari",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Dimas, auditor energi yang memeriksa PT Tenun Sari Lestari, pabrik tenun fiktif dengan satu trafo 1.600 kVA."
+      },
+      {
+        "k": "Pengukuran",
+        "t": "Dimas memasang power analyzer di masukan MSB selama seminggu."
+      },
+      {
+        "k": "Temuan",
+        "t": "Pompa pengisi tandon 55 kW menyala pukul 17.00–22.00, tepat di WBP."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Direktur ingin tahu seberapa sibuk trafo dan berapa rupiah yang bisa dihemat bila pompa dipindah ke malam hari."
+      }
+    ],
     "data": [
       [
         "Kapasitas trafo",
@@ -329,7 +603,20 @@
       }
     ],
     "jawaban": "Faktor beban 0,67 dan trafo terbebani 81,25% saat puncak. Memindah pompa ke LWBP menghemat sekitar Rp 57,75 juta per tahun dengan tarif ilustrasi, tanpa mengurangi kWh, dan bisa menaikkan faktor beban menjadi sekitar 0,70.",
-    "pelajaran": "Kurva beban membuka peluang hemat yang murah. Penghematan geser beban selalu dihitung dari selisih tarif, dan pembebanan trafo selalu dihitung dalam kVA."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Kurva beban membuka peluang hemat yang murah."
+      },
+      {
+        "k": "Hitungan geser beban",
+        "t": "Penghematan geser beban selalu dihitung dari selisih tarif."
+      },
+      {
+        "k": "Pembebanan trafo",
+        "t": "Pembebanan trafo selalu dihitung dalam kVA."
+      }
+    ]
   },
   "langkah": [
     {
