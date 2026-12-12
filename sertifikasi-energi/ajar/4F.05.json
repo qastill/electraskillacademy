@@ -1,7 +1,20 @@
 {
   "kode": "4F.05",
   "tujuan": {
-    "kenapa": "Peta jalan menunjukkan dari mana listrik masuk dan ke mana ia mengalir. Tanpa single line diagram yang benar, auditor seperti mengemudi tanpa peta. Hampir semua listrik fasilitas lewat trafo, panel, dan kabel, jadi data kelistrikan adalah dasar bagi hampir semua peluang hemat listrik.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Peta jalan menunjukkan dari mana listrik masuk dan ke mana ia mengalir."
+      },
+      {
+        "k": "Fungsi SLD",
+        "t": "Tanpa single line diagram yang benar, auditor seperti mengemudi tanpa peta."
+      },
+      {
+        "k": "Alasan penting",
+        "t": "Hampir semua listrik fasilitas lewat trafo, panel, dan kabel, jadi data kelistrikan adalah dasar bagi hampir semua peluang hemat listrik."
+      }
+    ],
     "bisa": [
       "Mengumpulkan SLD, data trafo, panel, motor, pencahayaan, kapasitor, dan genset.",
       "Membaca rekening PLN untuk menghitung faktor daya, kelebihan kVARh, dan biaya LWBP serta WBP.",
@@ -12,128 +25,564 @@
     "bekal": "Sebaiknya kamu sudah paham satuan kW, kVA, dan kVAR serta cara membaca rekening listrik (4F.03)."
   },
   "singkatan": [
-    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 53/2018 untuk Auditor Energi." },
-    { "s": "SLD", "p": "Single Line Diagram (diagram satu garis)", "a": "Gambar aliran listrik dari titik sambung PLN, trafo, panel, sampai beban." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; rekening dan meternya menjadi sumber data resmi." },
-    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam di luar puncak jaringan PLN, dengan harga lebih rendah." },
-    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam puncak jaringan PLN, dengan harga lebih tinggi dari LWBP." },
-    { "s": "PF", "p": "Power Factor (faktor daya)", "a": "Daya aktif dibagi daya semu; di bawah 0,85 PLN mengenakan biaya kelebihan kVARh." },
-    { "s": "THD", "p": "Total Harmonic Distortion", "a": "Ukuran seberapa jauh gelombang listrik menyimpang dari sinus murni, dalam persen." },
-    { "s": "PCC", "p": "Point of Common Coupling", "a": "Titik sambung bersama antara instalasi pelanggan dan jaringan, tempat batas harmonisa dinilai." },
-    { "s": "IEEE", "p": "Institute of Electrical and Electronics Engineers", "a": "Organisasi insinyur listrik dunia; IEEE 519-2014 memberi batas harmonisa." },
-    { "s": "NEMA", "p": "National Electrical Manufacturers Association", "a": "Asosiasi produsen listrik Amerika; NEMA MG 1 dipakai untuk ketidakseimbangan tegangan motor." },
-    { "s": "MG", "p": "Motors and Generators", "a": "Nama seri standar NEMA MG 1 tentang motor dan generator." },
-    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Badan standar kelistrikan dunia; IEC 60034-30-1 membagi kelas efisiensi motor." },
-    { "s": "IE", "p": "International Efficiency (kelas efisiensi motor)", "a": "Kode kelas efisiensi motor: IE1 standar, IE2 tinggi, IE3 premium, lalu IE4." },
-    { "s": "IE1", "p": "International Efficiency kelas 1 (efisiensi standar)", "a": "Kelas efisiensi motor paling rendah menurut IEC 60034-30-1." },
-    { "s": "IE2", "p": "International Efficiency kelas 2 (efisiensi tinggi)", "a": "Kelas efisiensi motor di atas IE1." },
-    { "s": "IE3", "p": "International Efficiency kelas 3 (efisiensi premium)", "a": "Kelas efisiensi motor di atas IE2." },
-    { "s": "IE4", "p": "International Efficiency kelas 4", "a": "Kelas efisiensi motor di atas IE3 dalam IEC 60034-30-1." },
-    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia; SNI 6197 menjadi kriteria pencahayaan, kantor sekitar 12 W/m²." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 klausul 6.6 menuntut data ukur yang akurat dan berulang." },
-    { "s": "K3", "p": "Keselamatan dan Kesehatan Kerja", "a": "Aturan kerja aman; K3 listrik diatur Permenaker 12/2015." },
-    { "s": "PUIL", "p": "Persyaratan Umum Instalasi Listrik", "a": "Standar nasional instalasi listrik yang ikut menjadi acuan keselamatan." },
-    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan pelindung, termasuk APD tahan busur api untuk panel bertegangan." },
-    { "s": "AMR", "p": "Automatic Meter Reading", "a": "Meter PLN yang merekam dan mengirim data interval secara otomatis." },
-    { "s": "BMS", "p": "Building Management System (sistem manajemen gedung)", "a": "Sistem komputer gedung yang bisa menjadi sumber profil beban." },
-    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Trafo pengecil arus untuk meter; rasionya menentukan faktor kali." },
-    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur putaran motor; motor ber-VSD tidak boleh dihitung dari nameplate × jam." },
-    { "s": "UPS", "p": "Uninterruptible Power Supply", "a": "Catu daya cadangan berbaterai untuk beban penting seperti komputer." },
-    { "s": "LED", "p": "Light Emitting Diode", "a": "Jenis lampu hemat energi." }
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 53/2018 untuk Auditor Energi."
+    },
+    {
+      "s": "SLD",
+      "p": "Single Line Diagram (diagram satu garis)",
+      "a": "Gambar aliran listrik dari titik sambung PLN, trafo, panel, sampai beban."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik nasional; rekening dan meternya menjadi sumber data resmi."
+    },
+    {
+      "s": "LWBP",
+      "p": "Luar Waktu Beban Puncak",
+      "a": "Jam di luar puncak jaringan PLN, dengan harga lebih rendah."
+    },
+    {
+      "s": "WBP",
+      "p": "Waktu Beban Puncak",
+      "a": "Jam puncak jaringan PLN, dengan harga lebih tinggi dari LWBP."
+    },
+    {
+      "s": "PF",
+      "p": "Power Factor (faktor daya)",
+      "a": "Daya aktif dibagi daya semu; di bawah 0,85 PLN mengenakan biaya kelebihan kVARh."
+    },
+    {
+      "s": "THD",
+      "p": "Total Harmonic Distortion",
+      "a": "Ukuran seberapa jauh gelombang listrik menyimpang dari sinus murni, dalam persen."
+    },
+    {
+      "s": "PCC",
+      "p": "Point of Common Coupling",
+      "a": "Titik sambung bersama antara instalasi pelanggan dan jaringan, tempat batas harmonisa dinilai."
+    },
+    {
+      "s": "IEEE",
+      "p": "Institute of Electrical and Electronics Engineers",
+      "a": "Organisasi insinyur listrik dunia; IEEE 519-2014 memberi batas harmonisa."
+    },
+    {
+      "s": "NEMA",
+      "p": "National Electrical Manufacturers Association",
+      "a": "Asosiasi produsen listrik Amerika; NEMA MG 1 dipakai untuk ketidakseimbangan tegangan motor."
+    },
+    {
+      "s": "MG",
+      "p": "Motors and Generators",
+      "a": "Nama seri standar NEMA MG 1 tentang motor dan generator."
+    },
+    {
+      "s": "IEC",
+      "p": "International Electrotechnical Commission",
+      "a": "Badan standar kelistrikan dunia; IEC 60034-30-1 membagi kelas efisiensi motor."
+    },
+    {
+      "s": "IE",
+      "p": "International Efficiency (kelas efisiensi motor)",
+      "a": "Kode kelas efisiensi motor: IE1 standar, IE2 tinggi, IE3 premium, lalu IE4."
+    },
+    {
+      "s": "IE1",
+      "p": "International Efficiency kelas 1 (efisiensi standar)",
+      "a": "Kelas efisiensi motor paling rendah menurut IEC 60034-30-1."
+    },
+    {
+      "s": "IE2",
+      "p": "International Efficiency kelas 2 (efisiensi tinggi)",
+      "a": "Kelas efisiensi motor di atas IE1."
+    },
+    {
+      "s": "IE3",
+      "p": "International Efficiency kelas 3 (efisiensi premium)",
+      "a": "Kelas efisiensi motor di atas IE2."
+    },
+    {
+      "s": "IE4",
+      "p": "International Efficiency kelas 4",
+      "a": "Kelas efisiensi motor di atas IE3 dalam IEC 60034-30-1."
+    },
+    {
+      "s": "SNI",
+      "p": "Standar Nasional Indonesia",
+      "a": "Standar resmi Indonesia; SNI 6197 menjadi kriteria pencahayaan, kantor sekitar 12 W/m²."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50001 klausul 6.6 menuntut data ukur yang akurat dan berulang."
+    },
+    {
+      "s": "K3",
+      "p": "Keselamatan dan Kesehatan Kerja",
+      "a": "Aturan kerja aman; K3 listrik diatur Permenaker 12/2015."
+    },
+    {
+      "s": "PUIL",
+      "p": "Persyaratan Umum Instalasi Listrik",
+      "a": "Standar nasional instalasi listrik yang ikut menjadi acuan keselamatan."
+    },
+    {
+      "s": "APD",
+      "p": "Alat Pelindung Diri",
+      "a": "Perlengkapan pelindung, termasuk APD tahan busur api untuk panel bertegangan."
+    },
+    {
+      "s": "AMR",
+      "p": "Automatic Meter Reading",
+      "a": "Meter PLN yang merekam dan mengirim data interval secara otomatis."
+    },
+    {
+      "s": "BMS",
+      "p": "Building Management System (sistem manajemen gedung)",
+      "a": "Sistem komputer gedung yang bisa menjadi sumber profil beban."
+    },
+    {
+      "s": "CT",
+      "p": "Current Transformer (trafo arus)",
+      "a": "Trafo pengecil arus untuk meter; rasionya menentukan faktor kali."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Pengatur putaran motor; motor ber-VSD tidak boleh dihitung dari nameplate × jam."
+    },
+    {
+      "s": "UPS",
+      "p": "Uninterruptible Power Supply",
+      "a": "Catu daya cadangan berbaterai untuk beban penting seperti komputer."
+    },
+    {
+      "s": "LED",
+      "p": "Light Emitting Diode",
+      "a": "Jenis lampu hemat energi."
+    }
   ],
   "kata": [
-    { "t": "Redline", "a": "Coretan koreksi pada SLD yang menandai beda gambar dengan kenyataan.", "contoh": "Panel tambahan untuk chiller baru digambar dengan tinta merah." },
-    { "t": "Faktor daya", "a": "Perbandingan daya aktif (kW) dengan daya semu (kVA).", "contoh": "620 kW dan 784 kVA memberi faktor daya 0,79." },
-    { "t": "Segitiga daya", "a": "Hubungan daya aktif P, daya reaktif Q, dan daya semu S: S² = P² + Q².", "contoh": "P 620 kW dan Q 480 kVAR memberi S sekitar 784 kVA." },
-    { "t": "tan φ", "a": "Daya reaktif dibagi daya aktif. Pada faktor daya 0,85 nilainya sekitar 0,62.", "contoh": "kVARh bebas = 0,62 × kWh." },
-    { "t": "Profil beban", "a": "Rekaman daya terhadap waktu, biasanya tiap 5–15 menit.", "contoh": "Grafik satu minggu yang menunjukkan puncak pukul 18.30 dan beban malam 380 kW." },
-    { "t": "Beban dasar", "a": "Beban minimum yang tetap bertahan sepanjang malam dan akhir pekan.", "contoh": "380 kW × 720 jam = 273.600 kWh sebulan." },
-    { "t": "Pembebanan trafo", "a": "Daya semu terukur dibagi rating kVA trafo.", "contoh": "1.266 kVA pada trafo 1.600 kVA berarti 79%." },
-    { "t": "Rugi inti dan rugi tembaga", "a": "Rugi inti trafo tetap selama bertegangan; rugi tembaga naik dengan kuadrat beban.", "contoh": "Pada beban 50%, rugi tembaga hanya seperempat rugi nominal." },
-    { "t": "Faktor beban motor", "a": "Daya poros aktual dibagi rating motor.", "contoh": "Motor 37 kW yang hanya memberi 27,5 kW ke poros berbeban 74%." },
-    { "t": "Diversitas", "a": "Tidak semua beban menyala penuh bersamaan, jadi puncak lebih kecil dari daya terpasang.", "contoh": "Daya terpasang 3.200 kW, puncak 1.400 kW, rasio 0,44." },
-    { "t": "Kerapatan daya pencahayaan", "a": "Total daya lampu termasuk ballast atau driver, dibagi luas lantai.", "contoh": "25.760 W ÷ 1.200 m² = 21,5 W/m²." },
-    { "t": "Ketidakseimbangan tegangan", "a": "Deviasi terbesar tegangan antarfasa dari rata-ratanya, dibagi rata-rata.", "contoh": "402, 395, dan 384 V memberi ketidakseimbangan 2,5%." },
-    { "t": "Kompensasi terpusat", "a": "Kapasitor hanya dipasang di panel utama, sehingga memperbaiki faktor daya di meter PLN tetapi tidak di penyulang hilir.", "contoh": "Rekening PF 0,93, tetapi sub-panel lantai 0,72–0,76." },
-    { "t": "Geser beban", "a": "Memindahkan pemakaian dari jam WBP ke LWBP tanpa mengubah total kWh.", "contoh": "Pompa transfer air dijadwalkan mengisi tangki pada siang hari." }
+    {
+      "t": "Redline",
+      "a": "Coretan koreksi pada SLD yang menandai beda gambar dengan kenyataan.",
+      "contoh": "Panel tambahan untuk chiller baru digambar dengan tinta merah."
+    },
+    {
+      "t": "Faktor daya",
+      "a": "Perbandingan daya aktif (kW) dengan daya semu (kVA).",
+      "contoh": "620 kW dan 784 kVA memberi faktor daya 0,79."
+    },
+    {
+      "t": "Segitiga daya",
+      "a": "Hubungan daya aktif P, daya reaktif Q, dan daya semu S: S² = P² + Q².",
+      "contoh": "P 620 kW dan Q 480 kVAR memberi S sekitar 784 kVA."
+    },
+    {
+      "t": "tan φ",
+      "a": "Daya reaktif dibagi daya aktif. Pada faktor daya 0,85 nilainya sekitar 0,62.",
+      "contoh": "kVARh bebas = 0,62 × kWh."
+    },
+    {
+      "t": "Profil beban",
+      "a": "Rekaman daya terhadap waktu, biasanya tiap 5–15 menit.",
+      "contoh": "Grafik satu minggu yang menunjukkan puncak pukul 18.30 dan beban malam 380 kW."
+    },
+    {
+      "t": "Beban dasar",
+      "a": "Beban minimum yang tetap bertahan sepanjang malam dan akhir pekan.",
+      "contoh": "380 kW × 720 jam = 273.600 kWh sebulan."
+    },
+    {
+      "t": "Pembebanan trafo",
+      "a": "Daya semu terukur dibagi rating kVA trafo.",
+      "contoh": "1.266 kVA pada trafo 1.600 kVA berarti 79%."
+    },
+    {
+      "t": "Rugi inti dan rugi tembaga",
+      "a": "Rugi inti trafo tetap selama bertegangan; rugi tembaga naik dengan kuadrat beban.",
+      "contoh": "Pada beban 50%, rugi tembaga hanya seperempat rugi nominal."
+    },
+    {
+      "t": "Faktor beban motor",
+      "a": "Daya poros aktual dibagi rating motor.",
+      "contoh": "Motor 37 kW yang hanya memberi 27,5 kW ke poros berbeban 74%."
+    },
+    {
+      "t": "Diversitas",
+      "a": "Tidak semua beban menyala penuh bersamaan, jadi puncak lebih kecil dari daya terpasang.",
+      "contoh": "Daya terpasang 3.200 kW, puncak 1.400 kW, rasio 0,44."
+    },
+    {
+      "t": "Kerapatan daya pencahayaan",
+      "a": "Total daya lampu termasuk ballast atau driver, dibagi luas lantai.",
+      "contoh": "25.760 W ÷ 1.200 m² = 21,5 W/m²."
+    },
+    {
+      "t": "Ketidakseimbangan tegangan",
+      "a": "Deviasi terbesar tegangan antarfasa dari rata-ratanya, dibagi rata-rata.",
+      "contoh": "402, 395, dan 384 V memberi ketidakseimbangan 2,5%."
+    },
+    {
+      "t": "Kompensasi terpusat",
+      "a": "Kapasitor hanya dipasang di panel utama, sehingga memperbaiki faktor daya di meter PLN tetapi tidak di penyulang hilir.",
+      "contoh": "Rekening PF 0,93, tetapi sub-panel lantai 0,72–0,76."
+    },
+    {
+      "t": "Geser beban",
+      "a": "Memindahkan pemakaian dari jam WBP ke LWBP tanpa mengubah total kWh.",
+      "contoh": "Pompa transfer air dijadwalkan mengisi tangki pada siang hari."
+    }
   ],
   "teori": [
     {
-      "nama": "Segitiga daya dan rumus tiga fasa",
+      "nama": "Segitiga Daya dan Rumus Daya Tiga Fasa",
       "inti": "Daya semu, daya aktif, dan daya reaktif saling terhubung seperti sisi segitiga siku-siku.",
-      "jelas": "Daya semu tiga fasa dihitung dari tegangan antarfasa dan arus, dikali √3. Daya aktif adalah daya semu dikali faktor daya. Rating trafo dinyatakan dalam kVA, jadi beban kW harus dibagi faktor daya dulu sebelum dibandingkan. Rasio kVARh terhadap kWh adalah tan φ, bukan cos φ. Lupa √3 membuat daya terhitung terlalu kecil sekitar 42%.",
       "analogi": "Seperti menarik koper dengan tali miring: tarikanmu (kVA) lebih besar daripada yang benar-benar menggerakkan koper ke depan (kW).",
-      "rumus": "S = √3 × V × I, dengan V tegangan antarfasa (misalnya 400 V, bukan 230 V) dan I arus fasa. P = S × PF. S² = P² + Q². PF dari rekening = kWh ÷ √(kWh² + kVARh²)."
+      "rumus": "S = √3 × V × I, dengan V tegangan antarfasa (misalnya 400 V, bukan 230 V) dan I arus fasa. P = S × PF. S² = P² + Q². PF dari rekening = kWh ÷ √(kWh² + kVARh²).",
+      "butir": [
+        {
+          "k": "Daya semu",
+          "t": "Daya semu tiga fasa dihitung dari tegangan antarfasa dan arus, dikali √3."
+        },
+        {
+          "k": "Daya aktif",
+          "t": "Daya semu dikali faktor daya."
+        },
+        {
+          "k": "Rating trafo",
+          "t": "Dinyatakan dalam kVA, jadi beban kW harus dibagi faktor daya dulu sebelum dibandingkan."
+        },
+        {
+          "k": "Rasio kVARh",
+          "t": "Rasio kVARh terhadap kWh adalah tan φ, bukan cos φ."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Lupa √3 membuat daya terhitung terlalu kecil sekitar 42%."
+        }
+      ]
     },
     {
-      "nama": "Biaya daya reaktif dan kebutuhan kapasitor",
+      "nama": "Biaya Daya Reaktif dan Kebutuhan Kapasitor",
       "inti": "PLN mengenakan biaya kelebihan kVARh bila faktor daya di bawah 0,85, dan kapasitor dipakai untuk memperbaikinya.",
-      "jelas": "Pada faktor daya 0,85, kVARh bebas sama dengan 0,62 × kWh. Sisanya adalah kelebihan yang dibayar. Kebutuhan kapasitor dihitung dari daya aktif dan selisih tan φ sebelum dan sesudah. Kapasitor juga harus dikoreksi ke tegangan kerja, karena daya reaktifnya sebanding kuadrat tegangan. Kapasitor 440 V yang dipasang di 400 V hanya memberi sekitar 83% rating.",
       "analogi": "Seperti busa di gelas minuman: kamu tetap membayar gelasnya penuh, walau sebagian isinya busa yang tidak diminum.",
-      "rumus": "Kelebihan kVARh = kVARh − 0,62 × kWh. Qc = P × (tan φ1 − tan φ2); contoh tan φ untuk PF 0,78 ≈ 0,80 dan untuk PF 0,95 ≈ 0,33. Q pada tegangan lain = Q rating × (V ÷ V rating)²."
+      "rumus": "Kelebihan kVARh = kVARh − 0,62 × kWh. Qc = P × (tan φ1 − tan φ2); contoh tan φ untuk PF 0,78 ≈ 0,80 dan untuk PF 0,95 ≈ 0,33. Q pada tegangan lain = Q rating × (V ÷ V rating)².",
+      "butir": [
+        {
+          "k": "kVARh bebas",
+          "t": "Pada faktor daya 0,85, kVARh bebas sama dengan 0,62 × kWh."
+        },
+        {
+          "k": "Kelebihan",
+          "t": "Sisa kVARh di atas batas bebas adalah kelebihan yang dibayar."
+        },
+        {
+          "k": "Kebutuhan kapasitor",
+          "t": "Dihitung dari daya aktif dan selisih tan φ sebelum dan sesudah."
+        },
+        {
+          "k": "Koreksi tegangan",
+          "t": "Kapasitor harus dikoreksi ke tegangan kerja, karena daya reaktifnya sebanding kuadrat tegangan."
+        },
+        {
+          "k": "Contoh",
+          "t": "Kapasitor 440 V yang dipasang di 400 V hanya memberi sekitar 83% rating."
+        }
+      ]
     },
     {
-      "nama": "Rugi trafo dan penyulang",
+      "nama": "Rugi Trafo dan Rugi Penyulang",
       "inti": "Rugi inti trafo tetap ada sepanjang tahun, sedangkan rugi tembaga dan rugi kabel naik dengan kuadrat arus.",
-      "jelas": "Rugi inti P0 muncul selama trafo bertegangan, 8.760 jam setahun. Rugi tembaga Pk naik dengan kuadrat pembebanan, jadi pada beban 50% hanya seperempat rugi nominal. Efisiensi trafo paling tinggi saat rugi tembaga sama dengan rugi inti. Pembebanan trafo yang ideal sekitar 60–80%. Rugi penyulang tiga fasa juga naik dengan kuadrat arus.",
       "analogi": "Rugi inti seperti biaya langganan internet yang tetap dibayar walau jarang dipakai; rugi tembaga seperti biaya pulsa yang melonjak bila pemakaian melonjak.",
-      "rumus": "Rugi trafo = P0 + Pk × (S ÷ Sn)², dengan Sn rating trafo. Efisiensi maksimum pada S ÷ Sn = √(P0 ÷ Pk). Rugi penyulang = 3 × I² × R, dengan R resistansi per fasa × panjang."
+      "rumus": "Rugi trafo = P0 + Pk × (S ÷ Sn)², dengan Sn rating trafo. Efisiensi maksimum pada S ÷ Sn = √(P0 ÷ Pk). Rugi penyulang = 3 × I² × R, dengan R resistansi per fasa × panjang.",
+      "butir": [
+        {
+          "k": "Rugi inti P0",
+          "t": "Muncul selama trafo bertegangan, 8.760 jam setahun."
+        },
+        {
+          "k": "Rugi tembaga Pk",
+          "t": "Naik dengan kuadrat pembebanan, jadi pada beban 50% hanya seperempat rugi nominal."
+        },
+        {
+          "k": "Efisiensi maksimum",
+          "t": "Tercapai saat rugi tembaga sama dengan rugi inti."
+        },
+        {
+          "k": "Pembebanan ideal",
+          "t": "Sekitar 60–80%."
+        },
+        {
+          "k": "Rugi penyulang",
+          "t": "Rugi penyulang tiga fasa juga naik dengan kuadrat arus."
+        }
+      ]
     },
     {
-      "nama": "Faktor beban motor dan beban terpasang bukan konsumsi",
+      "nama": "Faktor Beban Motor serta Perbedaan Beban Terpasang dan Konsumsi",
       "inti": "Energi dihitung dari daya aktual dan jam operasi, bukan dari nameplate atau daftar beban.",
-      "jelas": "Rating motor di nameplate adalah daya poros keluaran. Faktor beban dihitung dari daya listrik terukur dikali efisiensi, lalu dibagi rating. Daftar beban kontraktor berisi daya terpasang, sedangkan puncak nyata lebih kecil karena diversitas. Rasio puncak terhadap daya terpasang 0,4–0,6 lazim pada gedung komersial. Menghitung energi motor dari nameplate bisa terlalu tinggi 20–40%. Neraca energi dari daya aktual × jam lalu dicocokkan dengan meter utama.",
       "analogi": "Seperti kapasitas kursi bus 40 orang: itu bukan jumlah penumpang setiap hari.",
-      "rumus": "Faktor beban motor = √3 × V × I × PF × η ÷ P rating, dengan η efisiensi motor pada titik beban itu. Energi = daya aktual × jam operasi."
+      "rumus": "Faktor beban motor = √3 × V × I × PF × η ÷ P rating, dengan η efisiensi motor pada titik beban itu. Energi = daya aktual × jam operasi.",
+      "butir": [
+        {
+          "k": "Rating motor",
+          "t": "Rating di nameplate adalah daya poros keluaran."
+        },
+        {
+          "k": "Faktor beban",
+          "t": "Daya listrik terukur dikali efisiensi, lalu dibagi rating."
+        },
+        {
+          "k": "Daya terpasang",
+          "t": "Daftar beban kontraktor berisi daya terpasang, sedangkan puncak nyata lebih kecil karena diversitas."
+        },
+        {
+          "k": "Rasio lazim",
+          "t": "Rasio puncak terhadap daya terpasang 0,4–0,6 lazim pada gedung komersial."
+        },
+        {
+          "k": "Kesalahan nameplate",
+          "t": "Menghitung energi motor dari nameplate bisa terlalu tinggi 20–40%."
+        },
+        {
+          "k": "Neraca energi",
+          "t": "Disusun dari daya aktual × jam, lalu dicocokkan dengan meter utama."
+        }
+      ]
     },
     {
-      "nama": "Acuan kualitas daya",
+      "nama": "Acuan Kualitas Daya",
       "inti": "Hasil ukur dibandingkan dengan batas yang jelas sumbernya.",
-      "jelas": "IEEE 519-2014 membatasi THD tegangan di PCC: 8% untuk sistem sampai 1 kV dan 5% untuk 1–69 kV, dengan batas harmonisa individual 5% dan 3%. NEMA MG 1 menyatakan motor perlu derating bila ketidakseimbangan tegangan di atas 1%. IEC 60034-30-1 membagi kelas efisiensi motor IE1 sampai IE4. Arus netral yang mendekati arus fasa pada panel beban elektronik menandakan harmonisa kelipatan tiga.",
       "analogi": "Seperti termometer badan: angka 37,5 baru berarti setelah dibandingkan dengan batas demam.",
-      "rumus": "Ketidakseimbangan tegangan = deviasi terbesar dari rata-rata ÷ rata-rata × 100%."
+      "rumus": "Ketidakseimbangan tegangan = deviasi terbesar dari rata-rata ÷ rata-rata × 100%.",
+      "butir": [
+        {
+          "k": "IEEE 519-2014",
+          "t": "Membatasi THD tegangan di PCC: 8% untuk sistem sampai 1 kV dan 5% untuk 1–69 kV, dengan batas harmonisa individual 5% dan 3%."
+        },
+        {
+          "k": "NEMA MG 1",
+          "t": "Motor perlu derating bila ketidakseimbangan tegangan di atas 1%."
+        },
+        {
+          "k": "IEC 60034-30-1",
+          "t": "Membagi kelas efisiensi motor IE1 sampai IE4."
+        },
+        {
+          "k": "Tanda harmonisa",
+          "t": "Arus netral yang mendekati arus fasa pada panel beban elektronik menandakan harmonisa kelipatan tiga."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Lingkup unit dan landasan standar",
+      "judul": "Lingkup Unit dan Landasan Standar",
       "poin": "Kumpulkan data peralatan listrik dan data beban, lalu verifikasi di lapangan dengan acuan yang jelas.",
-      "jelas": "Unit ini menuntut tiga kemampuan: mengumpulkan SLD dan data peralatan, mengumpulkan data beban dan profil beban, dan memverifikasinya di lapangan. Bukti yang dilihat asesor adalah SLD yang di-redline, daftar beban, data trafo dan kapasitor, dan rekaman daya dari PLN. Data meter internal klien baru dipakai setelah akurasinya ditunjukkan, sesuai ISO 50001 klausul 6.6. Semua pekerjaan di panel bertegangan mengikuti Permenaker 12/2015 dan PUIL: teknisi berwenang, izin kerja, penilaian bahaya, dan APD.",
-      "ingat": "Data salah di sistem listrik membuat neraca energi tidak pernah cocok."
+      "ingat": "Data salah di sistem listrik membuat neraca energi tidak pernah cocok.",
+      "butir": [
+        {
+          "k": "Kemampuan 1",
+          "t": "Mengumpulkan SLD dan data peralatan."
+        },
+        {
+          "k": "Kemampuan 2",
+          "t": "Mengumpulkan data beban dan profil beban."
+        },
+        {
+          "k": "Kemampuan 3",
+          "t": "Memverifikasinya di lapangan."
+        },
+        {
+          "k": "Bukti asesor",
+          "t": "SLD yang di-redline, daftar beban, data trafo dan kapasitor, dan rekaman daya dari PLN."
+        },
+        {
+          "k": "Meter internal",
+          "t": "Data meter internal klien baru dipakai setelah akurasinya ditunjukkan, sesuai ISO 50001 klausul 6.6."
+        },
+        {
+          "k": "Keselamatan",
+          "t": "Pekerjaan di panel bertegangan mengikuti Permenaker 12/2015 dan PUIL: teknisi berwenang, izin kerja, penilaian bahaya, dan APD."
+        }
+      ]
     },
     {
-      "judul": "Dokumen dan data peralatan: SLD, trafo, panel, motor, pencahayaan",
+      "judul": "Dokumen dan Data Peralatan: SLD, Trafo, Panel, Motor, dan Pencahayaan",
       "poin": "SLD adalah peta, bukan kebenaran; daftar beban adalah daya terpasang, bukan konsumsi.",
-      "jelas": "Telusuri SLD dari hulu ke hilir: meter PLN, trafo, panel utama, panel distribusi, lalu panel beban. Redline setiap perbedaan, terutama panel tambahan yang tidak tergambar. Untuk trafo, catat juga rugi tanpa beban, rugi berbeban, dan pembebanan terukur. Daftar motor mendahulukan motor di atas sekitar 5 kW dan motor berjam operasi panjang. Inventaris lampu mencatat daya termasuk ballast, jumlah, dan jam nyala per zona. Kapasitor dicatat per step, dan genset yang dinyalakan tiap hari untuk memotong WBP dicatat energinya.",
-      "ingat": "Konsumsi = daya aktual × jam operasi, lalu dicocokkan dengan meter utama."
+      "ingat": "Konsumsi = daya aktual × jam operasi, lalu dicocokkan dengan meter utama.",
+      "butir": [
+        {
+          "k": "Penelusuran SLD",
+          "t": "Dari hulu ke hilir: meter PLN, trafo, panel utama, panel distribusi, lalu panel beban."
+        },
+        {
+          "k": "Redline",
+          "t": "Tandai setiap perbedaan, terutama panel tambahan yang tidak tergambar."
+        },
+        {
+          "k": "Data trafo",
+          "t": "Catat juga rugi tanpa beban, rugi berbeban, dan pembebanan terukur."
+        },
+        {
+          "k": "Daftar motor",
+          "t": "Mendahulukan motor di atas sekitar 5 kW dan motor berjam operasi panjang."
+        },
+        {
+          "k": "Inventaris lampu",
+          "t": "Mencatat daya termasuk ballast, jumlah, dan jam nyala per zona."
+        },
+        {
+          "k": "Kapasitor dan genset",
+          "t": "Kapasitor dicatat per step; genset yang dinyalakan tiap hari untuk memotong WBP dicatat energinya."
+        }
+      ]
     },
     {
-      "judul": "Rumus kunci dan nilai acuan",
+      "judul": "Rumus Kunci dan Nilai Acuan Kelistrikan",
       "poin": "Hampir semua hitungan bertumpu pada segitiga daya dan rumus tiga fasa.",
-      "jelas": "Daya semu tiga fasa memakai √3 dan tegangan antarfasa. Faktor daya dihitung dari kWh dan kVARh. Kebutuhan kapasitor dihitung dari selisih tan φ. Rating kapasitor dikoreksi ke tegangan kerja. Rugi trafo terdiri dari rugi inti yang tetap dan rugi tembaga yang naik dengan kuadrat beban. Faktor beban motor memakai efisiensi pada titik beban itu. Kesalahan tersering adalah lupa √3, memakai cos φ ketika yang dibutuhkan tan φ, dan membandingkan kW dengan kVA.",
-      "ingat": "Rumus tiga fasa selalu memakai √3 dan tegangan antarfasa."
+      "ingat": "Rumus tiga fasa selalu memakai √3 dan tegangan antarfasa.",
+      "butir": [
+        {
+          "k": "Daya semu",
+          "t": "Daya semu tiga fasa memakai √3 dan tegangan antarfasa."
+        },
+        {
+          "k": "Faktor daya",
+          "t": "Dihitung dari kWh dan kVARh."
+        },
+        {
+          "k": "Kapasitor",
+          "t": "Kebutuhan dihitung dari selisih tan φ, dan rating dikoreksi ke tegangan kerja."
+        },
+        {
+          "k": "Rugi trafo",
+          "t": "Terdiri dari rugi inti yang tetap dan rugi tembaga yang naik dengan kuadrat beban."
+        },
+        {
+          "k": "Faktor beban motor",
+          "t": "Memakai efisiensi pada titik beban itu."
+        },
+        {
+          "k": "Kesalahan tersering",
+          "t": "Lupa √3, memakai cos φ ketika yang dibutuhkan tan φ, dan membandingkan kW dengan kVA."
+        }
+      ]
     },
     {
-      "judul": "Data beban, faktor daya, dan profil beban",
+      "judul": "Data Beban, Faktor Daya, dan Profil Beban",
       "poin": "Rekening memberi angka bulanan, profil beban memberi pola waktu; keduanya dipakai bersama.",
-      "jelas": "Dari rekening, ambil kWh LWBP, kWh WBP, kVARh, dan daya maksimum per bulan, lalu hitung faktor daya dan biaya reaktif. Penghematan geser beban dihitung dari selisih harga WBP dan LWBP, bukan dari harga penuh. Profil beban diambil dulu dari data AMR, BMS, atau power meter yang sudah ada, minimal satu minggu penuh. Beban dasar dikali seluruh jam periode untuk melihat porsinya. Waktu puncak dicocokkan dengan jadwal peralatan untuk mencari beban yang bisa digeser keluar dari WBP.",
-      "ingat": "Rekaman satu hari belum representatif; ambil minimal satu minggu."
+      "ingat": "Rekaman satu hari belum representatif; ambil minimal satu minggu.",
+      "butir": [
+        {
+          "k": "Data rekening",
+          "t": "Ambil kWh LWBP, kWh WBP, kVARh, dan daya maksimum per bulan, lalu hitung faktor daya dan biaya reaktif."
+        },
+        {
+          "k": "Penghematan geser beban",
+          "t": "Dihitung dari selisih harga WBP dan LWBP, bukan dari harga penuh."
+        },
+        {
+          "k": "Sumber profil beban",
+          "t": "Data AMR, BMS, atau power meter yang sudah ada, minimal satu minggu penuh."
+        },
+        {
+          "k": "Beban dasar",
+          "t": "Dikali seluruh jam periode untuk melihat porsinya."
+        },
+        {
+          "k": "Waktu puncak",
+          "t": "Dicocokkan dengan jadwal peralatan untuk mencari beban yang bisa digeser keluar dari WBP."
+        }
+      ]
     },
     {
-      "judul": "Verifikasi terhadap kondisi lapangan",
+      "judul": "Verifikasi terhadap Kondisi Lapangan",
       "poin": "Verifikasi menjawab satu pertanyaan: apakah dokumen sama dengan kenyataan.",
-      "jelas": "Gunakan redline SLD, foto bertanggal, dan pengukuran sesaat dengan clamp meter atau power analyzer. Periksa kapasitor per step dan hitung kapasitas efektifnya dari arus terukur. Baca display VSD, UPS, dan genset langsung. Lakukan pengamatan malam untuk menemukan beban dasar dan kontrol yang gagal, misalnya lampu luar menyala siang hari. Hubungkan anomali dengan catatan pemeliharaan, misalnya kWh meter internal turun separuh setelah CT diganti. Kesenjangan yang tersisa dicatat dan menjadi masukan rencana pengukuran.",
-      "ingat": "Daftar aset 6 × 50 kVAR tidak berarti 300 kVAR benar-benar bekerja."
+      "ingat": "Daftar aset 6 × 50 kVAR tidak berarti 300 kVAR benar-benar bekerja.",
+      "butir": [
+        {
+          "k": "Alat verifikasi",
+          "t": "Redline SLD, foto bertanggal, dan pengukuran sesaat dengan clamp meter atau power analyzer."
+        },
+        {
+          "k": "Kapasitor",
+          "t": "Periksa per step dan hitung kapasitas efektifnya dari arus terukur."
+        },
+        {
+          "k": "Display peralatan",
+          "t": "Baca display VSD, UPS, dan genset langsung."
+        },
+        {
+          "k": "Pengamatan malam",
+          "t": "Untuk menemukan beban dasar dan kontrol yang gagal, misalnya lampu luar menyala siang hari."
+        },
+        {
+          "k": "Catatan pemeliharaan",
+          "t": "Hubungkan anomali dengannya, misalnya kWh meter internal turun separuh setelah CT diganti."
+        },
+        {
+          "k": "Kesenjangan",
+          "t": "Kesenjangan yang tersisa dicatat dan menjadi masukan rencana pengukuran."
+        }
+      ]
     },
     {
-      "judul": "Jebakan umum dan pertanyaan asesor",
+      "judul": "Kesalahan Umum dan Pertanyaan Asesor",
       "poin": "Jebakan terbesar adalah kesalahan rumus dan asumsi yang menggeser angka cukup jauh.",
-      "jelas": "Lupa √3 membuat daya terlalu kecil sekitar 42%. Memakai nameplate motor membuat energi terlalu tinggi 20–40%. Memakai 0,85 sebagai pengali kVARh bebas membuat biaya reaktif tersembunyi. Jebakan lain: tidak membedakan LWBP dan WBP, mengabaikan genset, dan menganggap ketidakseimbangan 2–3% aman. Asesor akan meminta SLD hasil redline, hitungan pembebanan trafo dan faktor beban motor, serta tafsiran profil beban. Sebelum membuka panel, sebutkan urutan keselamatannya.",
-      "ingat": "Jawaban kuat menyebut sumber data, cara verifikasi, dan dampaknya."
+      "ingat": "Jawaban kuat menyebut sumber data, cara verifikasi, dan dampaknya.",
+      "butir": [
+        {
+          "k": "Kesalahan 1",
+          "t": "Lupa √3 membuat daya terlalu kecil sekitar 42%."
+        },
+        {
+          "k": "Kesalahan 2",
+          "t": "Memakai nameplate motor membuat energi terlalu tinggi 20–40%."
+        },
+        {
+          "k": "Kesalahan 3",
+          "t": "Memakai 0,85 sebagai pengali kVARh bebas membuat biaya reaktif tersembunyi."
+        },
+        {
+          "k": "Kesalahan lain",
+          "t": "Tidak membedakan LWBP dan WBP, mengabaikan genset, dan menganggap ketidakseimbangan 2–3% aman."
+        },
+        {
+          "k": "Permintaan asesor",
+          "t": "SLD hasil redline, hitungan pembebanan trafo dan faktor beban motor, serta tafsiran profil beban."
+        },
+        {
+          "k": "Keselamatan",
+          "t": "Sebelum membuka panel, sebutkan urutan keselamatannya."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu data sistem kelistrikan. Cabang dokumen dan data PLN adalah bahan mentah. Cabang profil beban dan kualitas daya menunjukkan pola dan mutu listrik. Cabang verifikasi menutup semuanya dengan mencocokkan kertas dan kenyataan.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu data sistem kelistrikan."
+      },
+      {
+        "k": "Bahan mentah",
+        "t": "Cabang dokumen dan data PLN adalah bahan mentah."
+      },
+      {
+        "k": "Pola dan mutu",
+        "t": "Cabang profil beban dan kualitas daya menunjukkan pola dan mutu listrik."
+      },
+      {
+        "k": "Penutup",
+        "t": "Cabang verifikasi menutup semuanya dengan mencocokkan kertas dan kenyataan."
+      }
+    ],
     "cabang": [
       "Dokumen: SLD terbaru, data trafo dan panel, serta daftar motor dan lampu.",
       "Dari PLN: kWh, kVARh, dan kVA maksimum, golongan tarif, serta faktor daya bulanan.",
@@ -143,39 +592,155 @@
     ]
   },
   "kasus": {
-    "judul": "Mengumpulkan data kelistrikan di PT Kotak Rapi",
-    "cerita": "Lina mengumpulkan data kelistrikan di PT Kotak Rapi, pabrik kemasan karton (perusahaan fiktif). Rekening PLN selalu memuat biaya kelebihan kVARh, padahal daftar aset menyebut ada kapasitor bank. Kepala teknik juga ingin tahu apakah trafo masih cukup untuk mesin baru. Lina mengumpulkan rekening, data ukur sesaat, dan profil beban satu minggu dari AMR.",
+    "judul": "Pengumpulan Data Kelistrikan di PT Kotak Rapi",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Lina mengumpulkan data kelistrikan di PT Kotak Rapi, pabrik kemasan karton (perusahaan fiktif)."
+      },
+      {
+        "k": "Masalah",
+        "t": "Rekening PLN selalu memuat biaya kelebihan kVARh, padahal daftar aset menyebut ada kapasitor bank."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Kepala teknik ingin tahu apakah trafo masih cukup untuk mesin baru."
+      },
+      {
+        "k": "Data",
+        "t": "Lina mengumpulkan rekening, data ukur sesaat, dan profil beban satu minggu dari AMR."
+      }
+    ],
     "data": [
-      ["Rekening bulan Mei", "LWBP 280.000 kWh, WBP 70.000 kWh, kVARh 290.000"],
-      ["Tarif kelebihan kVARh", "Rp 1.114 per kVARh (tarif ilustrasi)"],
-      ["Beban rata-rata panel utama", "700 kW dengan faktor daya 0,78"],
-      ["Kapasitor", "step 50 kVAR rating 400 V, arus terukur 45 A pada 400 V"],
-      ["Trafo", "1.250 kVA, saat puncak terukur 1.420 A pada 398 V antarfasa"],
-      ["Motor mesin pres", "55 kW; terukur 400 V, 70 A, faktor daya 0,84, efisiensi 94% pada titik beban itu"],
-      ["Profil AMR", "beban minimum malam dan akhir pekan 210 kW; konsumsi 30 hari 350.000 kWh"]
+      [
+        "Rekening bulan Mei",
+        "LWBP 280.000 kWh, WBP 70.000 kWh, kVARh 290.000"
+      ],
+      [
+        "Tarif kelebihan kVARh",
+        "Rp 1.114 per kVARh (tarif ilustrasi)"
+      ],
+      [
+        "Beban rata-rata panel utama",
+        "700 kW dengan faktor daya 0,78"
+      ],
+      [
+        "Kapasitor",
+        "step 50 kVAR rating 400 V, arus terukur 45 A pada 400 V"
+      ],
+      [
+        "Trafo",
+        "1.250 kVA, saat puncak terukur 1.420 A pada 398 V antarfasa"
+      ],
+      [
+        "Motor mesin pres",
+        "55 kW; terukur 400 V, 70 A, faktor daya 0,84, efisiensi 94% pada titik beban itu"
+      ],
+      [
+        "Profil AMR",
+        "beban minimum malam dan akhir pekan 210 kW; konsumsi 30 hari 350.000 kWh"
+      ]
     ],
     "tanya": "Berapa faktor daya dan biaya reaktif bulan Mei, berapa kapasitor yang dibutuhkan, apakah kapasitor yang ada masih sehat, berapa pembebanan trafo dan faktor beban motor, dan berapa porsi beban dasar?",
     "langkah": [
-      { "t": "Hitung faktor daya dan biaya reaktif", "isi": "kWh = 280.000 + 70.000 = 350.000. PF = 350.000 ÷ √(350.000² + 290.000²) ≈ 0,77. kVARh bebas 0,62 × 350.000 = 217.000. Kelebihan 290.000 − 217.000 = 73.000 kVARh. Biaya 73.000 × Rp 1.114 = Rp 81.322.000.", "kenapa": "Biaya ini bisa hilang bila faktor daya dinaikkan ke 0,85 atau lebih." },
-      { "t": "Hitung kebutuhan kapasitor", "isi": "tan φ1 (PF 0,78) ≈ 0,80, tan φ2 (PF 0,95) ≈ 0,33. Qc = 700 × (0,80 − 0,33) = 329 kVAR.", "kenapa": "Angka ini menjadi pembanding kapasitas kapasitor yang benar-benar bekerja." },
-      { "t": "Periksa kesehatan step kapasitor", "isi": "Q efektif = 1,732 × 400 × 45 ÷ 1.000 = 31,2 kVAR dari rating 50 kVAR. Turun (50 − 31,2) ÷ 50 = 38%.", "kenapa": "Kapasitor yang aus menjelaskan mengapa biaya kVARh tetap muncul walau kapasitor terpasang." },
-      { "t": "Hitung pembebanan trafo", "isi": "S = 1,732 × 398 × 1.420 ÷ 1.000 = 979 kVA. Pembebanan 979 ÷ 1.250 = 78%. Bila √3 dilupakan: 398 × 1.420 ÷ 1.000 = 565 kVA, tampak hanya 45%.", "kenapa": "Pembebanan 78% berada di batas atas kisaran ideal 60–80%, jadi mesin baru perlu dikaji hati-hati." },
-      { "t": "Hitung faktor beban motor", "isi": "Daya poros = 1,732 × 400 × 70 × 0,84 × 0,94 ÷ 1.000 = 38,3 kW. Faktor beban 38,3 ÷ 55 = 70%.", "kenapa": "Energi motor dihitung dari daya aktual, bukan 55 kW nameplate." },
-      { "t": "Hitung porsi beban dasar", "isi": "210 kW × 720 jam = 151.200 kWh. Porsi 151.200 ÷ 350.000 = 43%.", "kenapa": "Beban dasar yang besar mengarahkan walk-through malam panel demi panel." }
+      {
+        "t": "Hitung faktor daya dan biaya reaktif",
+        "isi": "kWh = 280.000 + 70.000 = 350.000. PF = 350.000 ÷ √(350.000² + 290.000²) ≈ 0,77. kVARh bebas 0,62 × 350.000 = 217.000. Kelebihan 290.000 − 217.000 = 73.000 kVARh. Biaya 73.000 × Rp 1.114 = Rp 81.322.000.",
+        "kenapa": "Biaya ini bisa hilang bila faktor daya dinaikkan ke 0,85 atau lebih."
+      },
+      {
+        "t": "Hitung kebutuhan kapasitor",
+        "isi": "tan φ1 (PF 0,78) ≈ 0,80, tan φ2 (PF 0,95) ≈ 0,33. Qc = 700 × (0,80 − 0,33) = 329 kVAR.",
+        "kenapa": "Angka ini menjadi pembanding kapasitas kapasitor yang benar-benar bekerja."
+      },
+      {
+        "t": "Periksa kesehatan step kapasitor",
+        "isi": "Q efektif = 1,732 × 400 × 45 ÷ 1.000 = 31,2 kVAR dari rating 50 kVAR. Turun (50 − 31,2) ÷ 50 = 38%.",
+        "kenapa": "Kapasitor yang aus menjelaskan mengapa biaya kVARh tetap muncul walau kapasitor terpasang."
+      },
+      {
+        "t": "Hitung pembebanan trafo",
+        "isi": "S = 1,732 × 398 × 1.420 ÷ 1.000 = 979 kVA. Pembebanan 979 ÷ 1.250 = 78%. Bila √3 dilupakan: 398 × 1.420 ÷ 1.000 = 565 kVA, tampak hanya 45%.",
+        "kenapa": "Pembebanan 78% berada di batas atas kisaran ideal 60–80%, jadi mesin baru perlu dikaji hati-hati."
+      },
+      {
+        "t": "Hitung faktor beban motor",
+        "isi": "Daya poros = 1,732 × 400 × 70 × 0,84 × 0,94 ÷ 1.000 = 38,3 kW. Faktor beban 38,3 ÷ 55 = 70%.",
+        "kenapa": "Energi motor dihitung dari daya aktual, bukan 55 kW nameplate."
+      },
+      {
+        "t": "Hitung porsi beban dasar",
+        "isi": "210 kW × 720 jam = 151.200 kWh. Porsi 151.200 ÷ 350.000 = 43%.",
+        "kenapa": "Beban dasar yang besar mengarahkan walk-through malam panel demi panel."
+      }
     ],
     "jawaban": "Faktor daya Mei sekitar 0,77 dengan biaya kelebihan kVARh Rp 81,3 juta. Kebutuhan kapasitor sekitar 329 kVAR, sedangkan step yang diuji hanya memberi 31,2 kVAR dari 50 kVAR, jadi kapasitor perlu diperiksa semua step-nya. Trafo terbebani 78% saat puncak, motor pres 70%, dan beban dasar 43% dari konsumsi.",
-    "pelajaran": "Daftar aset bukan bukti bahwa peralatan bekerja. Hitung dari data ukur, dan selalu pakai √3 untuk daya tiga fasa."
+    "pelajaran": [
+      {
+        "k": "Perhatian",
+        "t": "Daftar aset bukan bukti bahwa peralatan bekerja."
+      },
+      {
+        "k": "Prinsip",
+        "t": "Hitung dari data ukur, dan selalu pakai √3 untuk daya tiga fasa."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Minta dokumen kelistrikan", "cara": "Minta SLD dalam format yang bisa dicoret, laporan uji trafo, daftar beban, daftar motor, data kapasitor dan genset, serta rekening PLN 12–24 bulan. Ajukan permintaan data AMR ke PLN sejak rapat pembukaan.", "kenapa": "Permintaan data AMR bisa memakan beberapa hari.", "hasil": "Paket dokumen kelistrikan." },
-    { "t": "Rekap rekening PLN", "cara": "Catat kWh LWBP, kWh WBP, kVARh, kVA maksimum, dan biaya per bulan. Hitung faktor daya dan kelebihan kVARh setiap bulan.", "kenapa": "Biaya reaktif dan pola WBP terlihat dari rekap ini.", "hasil": "Rekap rekening dengan faktor daya bulanan." },
-    { "t": "Siapkan keselamatan kerja", "cara": "Ajukan izin kerja, minta pendamping teknisi berwenang, lakukan penilaian bahaya, dan siapkan APD sesuai bahaya busur api.", "kenapa": "Panel bertegangan berbahaya dan diatur Permenaker 12/2015 serta PUIL.", "hasil": "Izin kerja dan jadwal pendampingan." },
-    { "t": "Telusuri dan redline SLD", "cara": "Jalan dari meter PLN ke trafo, panel utama, panel distribusi, dan panel beban. Cocokkan label dan rating, lalu coret setiap perbedaan dan beban baru.", "kenapa": "SLD sering tidak diperbarui setelah penambahan beban.", "hasil": "SLD hasil redline." },
-    { "t": "Inventarisasi peralatan", "cara": "Catat trafo, motor di atas sekitar 5 kW, pencahayaan per area, kapasitor per step, genset, dan UPS. Foto pelat nama dengan tanggal dan lokasi.", "kenapa": "Inventaris menjadi kerangka neraca energi.", "hasil": "Daftar beban dan inventaris pencahayaan." },
-    { "t": "Ukur sesaat dan periksa kapasitor", "cara": "Ukur arus, tegangan, dan faktor daya di trafo, panel, dan motor besar. Ukur arus setiap step kapasitor dan hitung kVAR efektifnya.", "kenapa": "Angka terukur menggantikan asumsi nameplate.", "hasil": "Lembar ukur sesaat dengan pembebanan dan faktor beban." },
-    { "t": "Kumpulkan profil beban", "cara": "Ambil data interval minimal satu minggu dari AMR, BMS, atau power meter yang sudah diverifikasi. Hitung beban dasar dan catat waktu puncak.", "kenapa": "Pola waktu menunjukkan beban dasar dan beban yang bisa digeser.", "hasil": "Profil beban mingguan dan analisis puncak." },
-    { "t": "Lakukan pengamatan malam", "cara": "Datangi panel demi panel di luar jam kerja dengan clamp meter. Catat lampu, AC, dan peralatan yang tetap menyala.", "kenapa": "Beban dasar dan kegagalan kontrol hanya terlihat saat fasilitas seharusnya kosong.", "hasil": "Daftar sumber beban malam." },
-    { "t": "Susun neraca dan daftar kesenjangan", "cara": "Jumlahkan energi tiap kelompok dari daya aktual × jam, bandingkan dengan meter utama, dan catat data yang masih kurang beserta cara menutupnya.", "kenapa": "Selisih neraca adalah petunjuk beban yang belum terdata, bukan alasan mengubah angka.", "hasil": "Neraca energi listrik dan daftar kesenjangan untuk rencana pengukuran." }
+    {
+      "t": "Minta dokumen kelistrikan",
+      "cara": "Minta SLD dalam format yang bisa dicoret, laporan uji trafo, daftar beban, daftar motor, data kapasitor dan genset, serta rekening PLN 12–24 bulan. Ajukan permintaan data AMR ke PLN sejak rapat pembukaan.",
+      "kenapa": "Permintaan data AMR bisa memakan beberapa hari.",
+      "hasil": "Paket dokumen kelistrikan."
+    },
+    {
+      "t": "Rekap rekening PLN",
+      "cara": "Catat kWh LWBP, kWh WBP, kVARh, kVA maksimum, dan biaya per bulan. Hitung faktor daya dan kelebihan kVARh setiap bulan.",
+      "kenapa": "Biaya reaktif dan pola WBP terlihat dari rekap ini.",
+      "hasil": "Rekap rekening dengan faktor daya bulanan."
+    },
+    {
+      "t": "Siapkan keselamatan kerja",
+      "cara": "Ajukan izin kerja, minta pendamping teknisi berwenang, lakukan penilaian bahaya, dan siapkan APD sesuai bahaya busur api.",
+      "kenapa": "Panel bertegangan berbahaya dan diatur Permenaker 12/2015 serta PUIL.",
+      "hasil": "Izin kerja dan jadwal pendampingan."
+    },
+    {
+      "t": "Telusuri dan redline SLD",
+      "cara": "Jalan dari meter PLN ke trafo, panel utama, panel distribusi, dan panel beban. Cocokkan label dan rating, lalu coret setiap perbedaan dan beban baru.",
+      "kenapa": "SLD sering tidak diperbarui setelah penambahan beban.",
+      "hasil": "SLD hasil redline."
+    },
+    {
+      "t": "Inventarisasi peralatan",
+      "cara": "Catat trafo, motor di atas sekitar 5 kW, pencahayaan per area, kapasitor per step, genset, dan UPS. Foto pelat nama dengan tanggal dan lokasi.",
+      "kenapa": "Inventaris menjadi kerangka neraca energi.",
+      "hasil": "Daftar beban dan inventaris pencahayaan."
+    },
+    {
+      "t": "Ukur sesaat dan periksa kapasitor",
+      "cara": "Ukur arus, tegangan, dan faktor daya di trafo, panel, dan motor besar. Ukur arus setiap step kapasitor dan hitung kVAR efektifnya.",
+      "kenapa": "Angka terukur menggantikan asumsi nameplate.",
+      "hasil": "Lembar ukur sesaat dengan pembebanan dan faktor beban."
+    },
+    {
+      "t": "Kumpulkan profil beban",
+      "cara": "Ambil data interval minimal satu minggu dari AMR, BMS, atau power meter yang sudah diverifikasi. Hitung beban dasar dan catat waktu puncak.",
+      "kenapa": "Pola waktu menunjukkan beban dasar dan beban yang bisa digeser.",
+      "hasil": "Profil beban mingguan dan analisis puncak."
+    },
+    {
+      "t": "Lakukan pengamatan malam",
+      "cara": "Datangi panel demi panel di luar jam kerja dengan clamp meter. Catat lampu, AC, dan peralatan yang tetap menyala.",
+      "kenapa": "Beban dasar dan kegagalan kontrol hanya terlihat saat fasilitas seharusnya kosong.",
+      "hasil": "Daftar sumber beban malam."
+    },
+    {
+      "t": "Susun neraca dan daftar kesenjangan",
+      "cara": "Jumlahkan energi tiap kelompok dari daya aktual × jam, bandingkan dengan meter utama, dan catat data yang masih kurang beserta cara menutupnya.",
+      "kenapa": "Selisih neraca adalah petunjuk beban yang belum terdata, bukan alasan mengubah angka.",
+      "hasil": "Neraca energi listrik dan daftar kesenjangan untuk rencana pengukuran."
+    }
   ],
   "rangkuman": [
     "Sistem kelistrikan adalah tulang punggung audit karena hampir semua listrik melewatinya.",
@@ -187,12 +752,33 @@
     "Verifikasi memakai redline, foto bertanggal, pengukuran sesaat, dan pengamatan malam."
   ],
   "cek": [
-    { "q": "Di bawah faktor daya berapa PLN mengenakan biaya kelebihan kVARh?", "a": "Di bawah 0,85." },
-    { "q": "Mengapa SLD tidak boleh langsung dipercaya?", "a": "Karena SLD sering tidak diperbarui setelah penambahan beban. SLD harus ditelusuri di lapangan dan di-redline." },
-    { "q": "Panel 400 V mencatat 500 kW dan 380 kVAR. Berapa kVA, faktor daya, dan arus fasanya?", "a": "S = √(500² + 380²) = 628 kVA. PF = 500 ÷ 628 = 0,80. Arus = 628.000 ÷ (1,732 × 400) ≈ 906 A." },
-    { "q": "Tegangan antarfasa terukur 398 V, 392 V, dan 386 V. Apakah motor perlu derating?", "a": "Rata-rata 392 V, deviasi terbesar 6 V. Ketidakseimbangan 6 ÷ 392 = 1,5%, di atas 1%, jadi perlu derating menurut NEMA MG 1." },
-    { "q": "Kapasitor 50 kVAR rating 440 V dipasang di 400 V. Berapa kVAR yang dihasilkan?", "a": "50 × (400 ÷ 440)² = 50 × 0,826 ≈ 41,3 kVAR." },
-    { "q": "Trafo punya rugi inti 2,4 kW dan rugi tembaga nominal 12 kW. Pada pembebanan berapa efisiensinya maksimum?", "a": "S ÷ Sn = √(2,4 ÷ 12) = √0,2 ≈ 0,45, jadi sekitar 45%." },
-    { "q": "Mengapa penghematan geser beban dihitung dari selisih harga WBP dan LWBP?", "a": "Karena kWh yang digeser tetap dipakai, hanya pindah jam. Yang dihemat hanya selisih harganya." }
+    {
+      "q": "Di bawah faktor daya berapa PLN mengenakan biaya kelebihan kVARh?",
+      "a": "Di bawah 0,85."
+    },
+    {
+      "q": "Mengapa SLD tidak boleh langsung dipercaya?",
+      "a": "Karena SLD sering tidak diperbarui setelah penambahan beban. SLD harus ditelusuri di lapangan dan di-redline."
+    },
+    {
+      "q": "Panel 400 V mencatat 500 kW dan 380 kVAR. Berapa kVA, faktor daya, dan arus fasanya?",
+      "a": "S = √(500² + 380²) = 628 kVA. PF = 500 ÷ 628 = 0,80. Arus = 628.000 ÷ (1,732 × 400) ≈ 906 A."
+    },
+    {
+      "q": "Tegangan antarfasa terukur 398 V, 392 V, dan 386 V. Apakah motor perlu derating?",
+      "a": "Rata-rata 392 V, deviasi terbesar 6 V. Ketidakseimbangan 6 ÷ 392 = 1,5%, di atas 1%, jadi perlu derating menurut NEMA MG 1."
+    },
+    {
+      "q": "Kapasitor 50 kVAR rating 440 V dipasang di 400 V. Berapa kVAR yang dihasilkan?",
+      "a": "50 × (400 ÷ 440)² = 50 × 0,826 ≈ 41,3 kVAR."
+    },
+    {
+      "q": "Trafo punya rugi inti 2,4 kW dan rugi tembaga nominal 12 kW. Pada pembebanan berapa efisiensinya maksimum?",
+      "a": "S ÷ Sn = √(2,4 ÷ 12) = √0,2 ≈ 0,45, jadi sekitar 45%."
+    },
+    {
+      "q": "Mengapa penghematan geser beban dihitung dari selisih harga WBP dan LWBP?",
+      "a": "Karena kWh yang digeser tetap dipakai, hanya pindah jam. Yang dihemat hanya selisih harganya."
+    }
   ]
 }

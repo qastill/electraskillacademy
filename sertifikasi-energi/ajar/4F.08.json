@@ -1,7 +1,20 @@
 {
   "kode": "4F.08",
   "tujuan": {
-    "kenapa": "Memasang alat ukur di panel bertegangan seperti bekerja di tepi jurang. Rencana yang rinci dan prosedur keselamatan adalah pagar pengamannya. Rencana juga menentukan apakah data 7 hari yang kamu bawa pulang benar atau sia-sia karena satu CT terpasang terbalik.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Memasang alat ukur di panel bertegangan seperti bekerja di tepi jurang."
+      },
+      {
+        "k": "Fungsi rencana",
+        "t": "Rencana yang rinci dan prosedur keselamatan adalah pagar pengamannya."
+      },
+      {
+        "k": "Mutu data",
+        "t": "Rencana juga menentukan apakah data 7 hari yang kamu bawa pulang benar atau sia-sia karena satu CT terpasang terbalik."
+      }
+    ],
     "bisa": [
       "Menentukan parameter listrik yang direkam: tegangan dan arus per fasa, P, Q, S, PF, THD, ketidakseimbangan, dan profil beban.",
       "Menghitung daya semu tiga fasa, faktor daya, daya reaktif, kelebihan kVArh, dan perkiraan kapasitor.",
@@ -248,80 +261,360 @@
   ],
   "teori": [
     {
-      "nama": "Segitiga daya",
+      "nama": "Hubungan Daya Aktif, Reaktif, dan Semu dalam Segitiga Daya",
       "inti": "Daya aktif, reaktif, dan semu berhubungan seperti sisi segitiga siku-siku, bukan dijumlah biasa.",
-      "jelas": "P adalah sisi datar, Q adalah sisi tegak, dan S adalah sisi miringnya. Jadi S² = P² + Q². Kesalahan paling umum adalah menghitung Q sebagai S dikurangi P. Pada sistem tiga fasa, daya semu dihitung dari √3 kali tegangan antarfasa kali arus, bukan 3 kali. Faktor daya adalah P dibagi S.",
       "analogi": "Seperti menarik koper dengan tali miring: hanya tarikan mendatar yang memindahkan koper (P), tarikan ke atas terbuang (Q), dan tenaga di talimu adalah gabungannya (S).",
-      "rumus": "S = √3 × V × I ÷ 1.000 (kVA), dengan V tegangan antarfasa dalam volt dan I arus per fasa dalam ampere. PF = P ÷ S. Q = √(S² − P²). Kapasitor Qc = P × (tan φ1 − tan φ2), dengan φ1 sudut dari PF awal dan φ2 dari PF target."
+      "rumus": "S = √3 × V × I ÷ 1.000 (kVA), dengan V tegangan antarfasa dalam volt dan I arus per fasa dalam ampere. PF = P ÷ S. Q = √(S² − P²). Kapasitor Qc = P × (tan φ1 − tan φ2), dengan φ1 sudut dari PF awal dan φ2 dari PF target.",
+      "butir": [
+        {
+          "k": "Sisi segitiga",
+          "t": "P adalah sisi datar, Q adalah sisi tegak, dan S adalah sisi miringnya."
+        },
+        {
+          "k": "Hubungan kuadrat",
+          "t": "Karena itu S² = P² + Q²."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Menghitung Q sebagai S dikurangi P."
+        },
+        {
+          "k": "Sistem tiga fasa",
+          "t": "Daya semu dihitung dari √3 kali tegangan antarfasa kali arus, bukan 3 kali."
+        },
+        {
+          "k": "Faktor daya",
+          "t": "Faktor daya adalah P dibagi S."
+        }
+      ]
     },
     {
-      "nama": "Kelebihan kVArh pada rekening PLN",
+      "nama": "Penagihan Kelebihan kVArh pada Rekening PLN",
       "inti": "PLN menagih kelebihan energi reaktif bila faktor daya rata-rata di bawah 0,85.",
-      "jelas": "Faktor daya 0,85 setara dengan kVArh sebesar 0,62 kali kWh. Jadi batas bebas kVArh adalah 0,62 × kWh. Yang melebihi batas itu ditagih sesuai ketentuan PLN. Bulan yang punya kelebihan kVArh menjadi petunjuk bahwa kapasitor bermasalah. Karena itu rencana harus merekam profil kW, kVAR, dan PF di incoming.",
       "analogi": "Seperti kuota internet: sampai batas tertentu gratis, kelebihannya dibayar terpisah.",
-      "rumus": "Batas kVArh = 0,62 × kWh. Kelebihan = kVArh − batas. PF rata-rata = kWh ÷ √(kWh² + kVArh²)."
+      "rumus": "Batas kVArh = 0,62 × kWh. Kelebihan = kVArh − batas. PF rata-rata = kWh ÷ √(kWh² + kVArh²).",
+      "butir": [
+        {
+          "k": "Kesetaraan",
+          "t": "Faktor daya 0,85 setara dengan kVArh sebesar 0,62 kali kWh."
+        },
+        {
+          "k": "Batas bebas",
+          "t": "Batas bebas kVArh adalah 0,62 × kWh."
+        },
+        {
+          "k": "Penagihan",
+          "t": "kVArh yang melebihi batas itu ditagih sesuai ketentuan PLN."
+        },
+        {
+          "k": "Petunjuk masalah",
+          "t": "Bulan yang punya kelebihan kVArh menjadi petunjuk bahwa kapasitor bermasalah."
+        },
+        {
+          "k": "Akibat bagi rencana",
+          "t": "Rencana harus merekam profil kW, kVAR, dan PF di incoming."
+        }
+      ]
     },
     {
-      "nama": "Harmonisa, arus RMS, THD, dan TDD",
+      "nama": "Harmonisa, Arus RMS, serta Indikator THD dan TDD",
       "inti": "Harmonisa menambah arus RMS, dan batasnya dinilai menurut IEEE 519-2014.",
-      "jelas": "Beban elektronik seperti VSD, UPS, dan lampu LED menghasilkan harmonisa. Harmonisa membuat arus RMS lebih besar dari arus dasarnya, jadi CT dipilih terhadap arus RMS total dan alat harus true RMS. THD membagi harmonisa dengan komponen dasar. TDD membaginya dengan arus demand maksimum IL, sehingga THD tinggi pada beban ringan belum tentu pelanggaran. Batas TDD bergantung pada rasio Isc/IL. Batas THD tegangan menurut IEEE 519-2014 adalah 8% untuk bus sampai 1 kV dan 5% untuk 1–69 kV.",
       "analogi": "Seperti jalan yang dipenuhi motor kecil di sela mobil: jalannya jadi lebih padat walau jumlah penumpang yang sampai tujuan sama.",
-      "rumus": "I RMS = I1 × √(1 + THD²), dengan I1 arus dasar dan THD dalam pecahan. Isc ≈ arus nominal trafo ÷ impedansi trafo (sumber dianggap tak terhingga). Arus nominal trafo = kVA ÷ (√3 × kV). Batas TDD: Isc/IL < 20: 5%; 20–50: 8%; 50–100: 12%; 100–1.000: 15%; > 1.000: 20%."
+      "rumus": "I RMS = I1 × √(1 + THD²), dengan I1 arus dasar dan THD dalam pecahan. Isc ≈ arus nominal trafo ÷ impedansi trafo (sumber dianggap tak terhingga). Arus nominal trafo = kVA ÷ (√3 × kV). Batas TDD: Isc/IL < 20: 5%; 20–50: 8%; 50–100: 12%; 100–1.000: 15%; > 1.000: 20%.",
+      "butir": [
+        {
+          "k": "Sumber harmonisa",
+          "t": "Beban elektronik seperti VSD, UPS, dan lampu LED menghasilkan harmonisa."
+        },
+        {
+          "k": "Dampak pada arus",
+          "t": "Harmonisa membuat arus RMS lebih besar dari arus dasarnya, jadi CT dipilih terhadap arus RMS total dan alat harus true RMS."
+        },
+        {
+          "k": "Definisi THD",
+          "t": "THD membagi harmonisa dengan komponen dasar."
+        },
+        {
+          "k": "Definisi TDD",
+          "t": "TDD membagi harmonisa dengan arus demand maksimum IL, sehingga THD tinggi pada beban ringan belum tentu pelanggaran."
+        },
+        {
+          "k": "Batas TDD",
+          "t": "Batas TDD bergantung pada rasio Isc/IL."
+        },
+        {
+          "k": "Batas THD tegangan",
+          "t": "Menurut IEEE 519-2014, batasnya 8% untuk bus sampai 1 kV dan 5% untuk 1–69 kV."
+        }
+      ]
     },
     {
-      "nama": "Durasi, interval, dan memori logging",
+      "nama": "Penentuan Durasi, Interval, dan Memori Logging",
       "inti": "Rekam minimal satu siklus operasi penuh, dengan interval 1–15 menit yang muat di memori.",
-      "jelas": "Siklus pabrik dan gedung biasanya mingguan, jadi logging minimal 7 hari termasuk hari libur. IEEE 519-2014 juga menilai data seminggu. Interval 15 menit selaras dengan blok demand PLN. Kejadian singkat seperti dip ditangkap dengan perekaman event, bukan dengan interval 1 detik. Memori dihitung sebelum pemasangan karena ukuran rekaman membesar bila harmonisa ikut disimpan.",
       "analogi": "Seperti merekam kegiatan kelas: rekam satu minggu penuh, bukan hanya hari Senin, dan pastikan kartu memori kamera cukup.",
-      "rumus": "Jumlah rekaman yang muat = memori ÷ ukuran satu rekaman. Kebutuhan = jumlah hari × (1.440 ÷ interval dalam menit). Pilih interval terpendek yang kebutuhannya tidak melebihi kapasitas."
+      "rumus": "Jumlah rekaman yang muat = memori ÷ ukuran satu rekaman. Kebutuhan = jumlah hari × (1.440 ÷ interval dalam menit). Pilih interval terpendek yang kebutuhannya tidak melebihi kapasitas.",
+      "butir": [
+        {
+          "k": "Durasi minimum",
+          "t": "Siklus pabrik dan gedung biasanya mingguan, jadi logging minimal 7 hari termasuk hari libur."
+        },
+        {
+          "k": "Acuan standar",
+          "t": "IEEE 519-2014 juga menilai data seminggu."
+        },
+        {
+          "k": "Interval",
+          "t": "Interval 15 menit selaras dengan blok demand PLN."
+        },
+        {
+          "k": "Kejadian singkat",
+          "t": "Kejadian singkat seperti dip ditangkap dengan perekaman event, bukan dengan interval 1 detik."
+        },
+        {
+          "k": "Memori",
+          "t": "Memori dihitung sebelum pemasangan karena ukuran rekaman membesar bila harmonisa ikut disimpan."
+        }
+      ]
     },
     {
-      "nama": "Hierarki pengendalian bahaya listrik",
+      "nama": "Hierarki Pengendalian Bahaya Listrik",
       "inti": "Utamakan menghilangkan bahaya; bekerja bertegangan adalah pilihan terakhir.",
-      "jelas": "Bahaya utama di panel adalah sengatan listrik dan busur api. Pilihan pertama adalah memasang alat saat pemadaman terjadwal. Pilihan berikutnya adalah memakai terminal uji CT tanpa membuka bagian bertegangan. Bila tetap harus bertegangan, pakai APD sesuai label busur api, izin kerja, dan pendamping berwenang. Tanpa pendamping, pekerjaan ditunda.",
-      "analogi": "Seperti menyeberang jalan: paling aman lewat jembatan, lalu lewat zebra cross dengan lampu merah, dan paling akhir menyeberang sambil diawasi dengan rompi terang."
+      "analogi": "Seperti menyeberang jalan: paling aman lewat jembatan, lalu lewat zebra cross dengan lampu merah, dan paling akhir menyeberang sambil diawasi dengan rompi terang.",
+      "butir": [
+        {
+          "k": "Bahaya utama",
+          "t": "Bahaya utama di panel adalah sengatan listrik dan busur api."
+        },
+        {
+          "k": "Pilihan 1",
+          "t": "Memasang alat saat pemadaman terjadwal."
+        },
+        {
+          "k": "Pilihan 2",
+          "t": "Memakai terminal uji CT tanpa membuka bagian bertegangan."
+        },
+        {
+          "k": "Pilihan terakhir",
+          "t": "Bila tetap harus bertegangan, pakai APD sesuai label busur api, izin kerja, dan pendamping berwenang."
+        },
+        {
+          "k": "Syarat mutlak",
+          "t": "Tanpa pendamping, pekerjaan ditunda."
+        }
+      ]
     }
   ],
   "inti": [
     {
-      "judul": "Posisi unit dan landasan standar",
+      "judul": "Kedudukan Unit dan Landasan Standar",
       "poin": "Unit ini mengubah data kelistrikan menjadi rencana pengukuran yang aman dan bisa dijalankan.",
-      "jelas": "Masukannya adalah SLD, rekening PLN, data trafo, dan data kapasitor dari tahap pengumpulan data. Keluarannya dipakai saat pengukuran dijalankan. Asesor menilai tiga hal bersama: parameter yang tepat, titik dan durasi yang representatif, dan keselamatan kerja listrik. Standar yang dipakai antara lain IEEE 519-2014 untuk harmonisa, IEC 61000-4-30 untuk kelas alat, IEC 61010 untuk kategori pengukuran, dan Permenaker No. 12 Tahun 2015 untuk K3 listrik. Rekening PLN juga dicek: kelebihan kVArh muncul bila kVArh melebihi 0,62 kali kWh.",
-      "ingat": "Rencana yang bagus secara teknis tetapi tanpa izin kerja dan pendamping dinilai belum kompeten."
+      "ingat": "Rencana yang bagus secara teknis tetapi tanpa izin kerja dan pendamping dinilai belum kompeten.",
+      "butir": [
+        {
+          "k": "Masukan",
+          "t": "SLD, rekening PLN, data trafo, dan data kapasitor dari tahap pengumpulan data."
+        },
+        {
+          "k": "Keluaran",
+          "t": "Rencana pengukuran yang dipakai saat pengukuran dijalankan."
+        },
+        {
+          "k": "Penilaian asesor",
+          "t": "Tiga hal dinilai bersama: parameter yang tepat, titik dan durasi yang representatif, dan keselamatan kerja listrik."
+        },
+        {
+          "k": "Standar harmonisa",
+          "t": "IEEE 519-2014."
+        },
+        {
+          "k": "Standar alat ukur",
+          "t": "IEC 61000-4-30 untuk kelas alat dan IEC 61010 untuk kategori pengukuran."
+        },
+        {
+          "k": "Regulasi K3",
+          "t": "Permenaker No. 12 Tahun 2015 untuk K3 listrik."
+        },
+        {
+          "k": "Cek rekening",
+          "t": "Kelebihan kVArh muncul bila kVArh melebihi 0,62 kali kWh."
+        }
+      ]
     },
     {
-      "judul": "Parameter dan rumus yang wajib dikuasai",
+      "judul": "Parameter dan Rumus Dasar Pengukuran Kelistrikan",
       "poin": "P, Q, dan S berhubungan secara vektor; kuasai S = √3 × V × I, PF = P ÷ S, dan Q = √(S² − P²).",
-      "jelas": "Parameter dasar adalah tegangan dan arus per fasa. Lalu ada daya aktif, reaktif, semu, faktor daya, THD tegangan dan arus, ketidakseimbangan, arus netral, energi, dan demand 15 menit. Daya semu tiga fasa memakai √3, bukan 3. Daya reaktif dihitung dari akar selisih kuadrat. Harmonisa menambah arus RMS, jadi CT dipilih terhadap arus RMS total. Pada panel beban elektronik, harmonisa ketiga dari ketiga fasa menjumlah di netral, sehingga netral perlu CT tersendiri.",
-      "ingat": "Jangan pernah menghitung Q sebagai S dikurangi P."
+      "ingat": "Jangan pernah menghitung Q sebagai S dikurangi P.",
+      "butir": [
+        {
+          "k": "Parameter dasar",
+          "t": "Tegangan dan arus per fasa."
+        },
+        {
+          "k": "Parameter lain",
+          "t": "Daya aktif, reaktif, semu, faktor daya, THD tegangan dan arus, ketidakseimbangan, arus netral, energi, dan demand 15 menit."
+        },
+        {
+          "k": "Daya semu",
+          "t": "Daya semu tiga fasa memakai √3, bukan 3."
+        },
+        {
+          "k": "Daya reaktif",
+          "t": "Dihitung dari akar selisih kuadrat."
+        },
+        {
+          "k": "Pemilihan CT",
+          "t": "Harmonisa menambah arus RMS, jadi CT dipilih terhadap arus RMS total."
+        },
+        {
+          "k": "Arus netral",
+          "t": "Pada panel beban elektronik, harmonisa ketiga dari ketiga fasa menjumlah di netral, sehingga netral perlu CT tersendiri."
+        }
+      ]
     },
     {
-      "judul": "Titik ukur di panel",
+      "judul": "Penentuan Titik Ukur di Panel",
       "poin": "Tandai titik ukur di SLD sebelum datang, lalu pilih CT sesuai arusnya.",
-      "jelas": "Prioritas pertama adalah incoming trafo atau LVMDP, tempat profil total dan kualitas daya terlihat. Tempat ini cocok untuk analyzer kelas A. Prioritas kedua adalah feeder SEU seperti chiller, kompresor, dan lini produksi besar, yang dipasangi logger. Feeder kecil cukup diukur sesaat. CT Rogowski cocok untuk arus besar, sedangkan CT inti besi lebih tepat untuk arus kecil. Untuk keluhan kapasitor rusak, tambahkan titik di feeder bank kapasitor dan di input MCC VSD terbesar. Jangan pernah membuka rangkaian sekunder CT yang sedang dialiri arus.",
-      "ingat": "Titik ukur dipilih untuk menjawab pertanyaan audit, bukan karena panelnya mudah dibuka."
+      "ingat": "Titik ukur dipilih untuk menjawab pertanyaan audit, bukan karena panelnya mudah dibuka.",
+      "butir": [
+        {
+          "k": "Prioritas 1",
+          "t": "Incoming trafo atau LVMDP, tempat profil total dan kualitas daya terlihat. Tempat ini cocok untuk analyzer kelas A."
+        },
+        {
+          "k": "Prioritas 2",
+          "t": "Feeder SEU seperti chiller, kompresor, dan lini produksi besar, yang dipasangi logger."
+        },
+        {
+          "k": "Feeder kecil",
+          "t": "Cukup diukur sesaat."
+        },
+        {
+          "k": "Pilihan CT",
+          "t": "CT Rogowski cocok untuk arus besar, sedangkan CT inti besi lebih tepat untuk arus kecil."
+        },
+        {
+          "k": "Keluhan kapasitor",
+          "t": "Untuk keluhan kapasitor rusak, tambahkan titik di feeder bank kapasitor dan di input MCC VSD terbesar."
+        },
+        {
+          "k": "Larangan",
+          "t": "Jangan pernah membuka rangkaian sekunder CT yang sedang dialiri arus."
+        }
+      ]
     },
     {
-      "judul": "Durasi, interval, dan memori",
+      "judul": "Penetapan Durasi, Interval, dan Memori Perekaman",
       "poin": "Logging minimal 7 hari termasuk hari libur, dengan tren 1–15 menit dan perekaman event untuk kejadian singkat.",
-      "jelas": "Durasi harus mencakup satu siklus operasi penuh, biasanya mingguan. Bila ada pola bulanan, durasi diperpanjang. Interval 15 menit selaras dengan blok demand PLN, dan jam alat disinkronkan dengan meter PLN supaya cocok dengan data AMR dan pembagian WBP dan LWBP. Dip saat motor DOL menyala hanya sepersekian detik, jadi ditangkap dengan event berambang dip, swell, dan interupsi. Hitung memori dulu: bagi memori dengan ukuran rekaman, lalu bandingkan dengan kebutuhan rekaman.",
-      "ingat": "Interval 1 detik selama 7 hari hanya memenuhi memori, bukan menangkap masalah."
+      "ingat": "Interval 1 detik selama 7 hari hanya memenuhi memori, bukan menangkap masalah.",
+      "butir": [
+        {
+          "k": "Durasi",
+          "t": "Harus mencakup satu siklus operasi penuh, biasanya mingguan."
+        },
+        {
+          "k": "Pola bulanan",
+          "t": "Bila ada pola bulanan, durasi diperpanjang."
+        },
+        {
+          "k": "Interval",
+          "t": "Interval 15 menit selaras dengan blok demand PLN."
+        },
+        {
+          "k": "Sinkronisasi jam",
+          "t": "Jam alat disinkronkan dengan meter PLN supaya cocok dengan data AMR dan pembagian WBP dan LWBP."
+        },
+        {
+          "k": "Kejadian singkat",
+          "t": "Dip saat motor DOL menyala hanya sepersekian detik, jadi ditangkap dengan event berambang dip, swell, dan interupsi."
+        },
+        {
+          "k": "Hitungan memori",
+          "t": "Hitung dulu: bagi memori dengan ukuran rekaman, lalu bandingkan dengan kebutuhan rekaman."
+        }
+      ]
     },
     {
-      "judul": "Keselamatan kerja listrik",
+      "judul": "Prosedur Keselamatan Kerja Listrik",
       "poin": "Rencana wajib memuat izin kerja, JSA, pengarahan singkat, APD sesuai label busur api, dan pendamping berwenang.",
-      "jelas": "Izin kerja memuat lokasi panel, uraian pekerjaan, bahaya, APD, status isolasi, pelaksana, pendamping, dan masa berlaku. JSA menguraikan bahaya per langkah kerja. Alat dan aksesorinya minimal CAT IV untuk incoming LVMDP dan CAT III untuk panel distribusi. Pakaian tahan busur minimal sama dengan energi insiden di label panel. Bila panel harus dibuka dan bisa dipadamkan, jalankan LOTO: beri tahu pihak terdampak, padamkan, pasang gembok dan label, lalu uji ketiadaan tegangan. Bila pendamping tidak hadir, pekerjaan ditunda.",
-      "ingat": "Pengalaman auditor tidak menggantikan kewenangan pendamping."
+      "ingat": "Pengalaman auditor tidak menggantikan kewenangan pendamping.",
+      "butir": [
+        {
+          "k": "Izin kerja",
+          "t": "Memuat lokasi panel, uraian pekerjaan, bahaya, APD, status isolasi, pelaksana, pendamping, dan masa berlaku."
+        },
+        {
+          "k": "JSA",
+          "t": "Menguraikan bahaya per langkah kerja."
+        },
+        {
+          "k": "Kategori alat",
+          "t": "Alat dan aksesorinya minimal CAT IV untuk incoming LVMDP dan CAT III untuk panel distribusi."
+        },
+        {
+          "k": "Pakaian tahan busur",
+          "t": "Tingkat perlindungannya minimal sama dengan energi insiden di label panel."
+        },
+        {
+          "k": "LOTO",
+          "t": "Dijalankan bila panel harus dibuka dan bisa dipadamkan: beri tahu pihak terdampak, padamkan, pasang gembok dan label, lalu uji ketiadaan tegangan."
+        },
+        {
+          "k": "Pendamping",
+          "t": "Bila pendamping tidak hadir, pekerjaan ditunda."
+        }
+      ]
     },
     {
-      "judul": "Verifikasi, jebakan, dan apa yang ditanya asesor",
+      "judul": "Verifikasi Pemasangan, Kesalahan Umum, dan Pertanyaan Asesor",
       "poin": "Sebelum pergi, verifikasi urutan fasa, vektor, daya per fasa, PF, dan bandingkan dengan meter panel.",
-      "jelas": "CT punya tanda panah yang harus searah aliran daya. Bila satu CT terbalik, daya fasa itu negatif dan total daya tinggal sekitar sepertiga. Rasio CT yang salah, misalnya 800/5 A disetel 600/5 A, membuat semua energi dan arus terbaca terlalu kecil. Selama logging, cek alat setiap hari dan unduh cadangan data. PIC klien mencatat kejadian operasi dengan jam tersinkron. Jebakan lain adalah memakai THD padahal yang dinilai TDD, dan memakai batas 5% untuk bus 400 V padahal IEEE 519-2014 memberi 8%.",
-      "ingat": "Satu CT terbalik bisa merusak seluruh data 7 hari."
+      "ingat": "Satu CT terbalik bisa merusak seluruh data 7 hari.",
+      "butir": [
+        {
+          "k": "Arah CT",
+          "t": "Tanda panah pada CT harus searah aliran daya."
+        },
+        {
+          "k": "Kesalahan 1",
+          "t": "Satu CT terbalik: daya fasa itu negatif dan total daya tinggal sekitar sepertiga."
+        },
+        {
+          "k": "Kesalahan 2",
+          "t": "Rasio CT salah, misalnya 800/5 A disetel 600/5 A, membuat semua energi dan arus terbaca terlalu kecil."
+        },
+        {
+          "k": "Pemantauan harian",
+          "t": "Selama logging, cek alat setiap hari dan unduh cadangan data."
+        },
+        {
+          "k": "Catatan operasi",
+          "t": "PIC klien mencatat kejadian operasi dengan jam tersinkron."
+        },
+        {
+          "k": "Kesalahan 3",
+          "t": "Memakai THD padahal yang dinilai TDD."
+        },
+        {
+          "k": "Kesalahan 4",
+          "t": "Memakai batas 5% untuk bus 400 V, padahal IEEE 519-2014 memberi 8%."
+        }
+      ]
     }
   ],
   "peta": {
-    "baca": "Kotak tengah adalah rencana pengukuran kelistrikan. Bacalah searah: apa yang diukur, di mana, berapa lama, dengan alat apa, lalu bagaimana memasangnya dengan aman. Cabang keselamatan berlaku untuk semua cabang lain.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Kotak tengah adalah rencana pengukuran kelistrikan."
+      },
+      {
+        "k": "Urutan baca",
+        "t": "Bacalah searah: apa yang diukur, di mana, berapa lama, dengan alat apa, dan bagaimana memasangnya dengan aman."
+      },
+      {
+        "k": "Cabang keselamatan",
+        "t": "Cabang keselamatan berlaku untuk semua cabang lain."
+      }
+    ],
     "cabang": [
       "Parameter: tegangan dan arus per fasa, P, Q, S, PF, THD, dan ketidakseimbangan.",
       "Titik ukur: incoming trafo untuk profil total, panel SEU untuk beban besar, dan sub-panel pencahayaan.",
@@ -331,8 +624,25 @@
     ]
   },
   "kasus": {
-    "judul": "Rencana ukur kelistrikan di PT Benang Nusantara",
-    "cerita": "Sari adalah auditor energi yang merencanakan pengukuran di PT Benang Nusantara, pabrik pemintalan benang (perusahaan fiktif). Rekening PLN bulan lalu menunjukkan tagihan kelebihan kVArh. Dari survei awal, ia membaca arus dan daya di incoming LVMDP. Ia juga harus memilih interval logging untuk analyzer yang akan dipasang 10 hari tanpa diunduh, agar dua hari libur ikut terekam.",
+    "judul": "Penyusunan Rencana Pengukuran Kelistrikan PT Benang Nusantara",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Sari, auditor energi yang merencanakan pengukuran di PT Benang Nusantara, pabrik pemintalan benang (perusahaan fiktif)."
+      },
+      {
+        "k": "Pemicu",
+        "t": "Rekening PLN bulan lalu menunjukkan tagihan kelebihan kVArh."
+      },
+      {
+        "k": "Data awal",
+        "t": "Dari survei awal, Sari membaca arus dan daya di incoming LVMDP."
+      },
+      {
+        "k": "Tugas",
+        "t": "Sari harus memilih interval logging untuk analyzer yang akan dipasang 10 hari tanpa diunduh, agar dua hari libur ikut terekam."
+      }
+    ],
     "data": [
       [
         "Rekening PLN sebulan",
@@ -389,7 +699,20 @@
       }
     ],
     "jawaban": "Kelebihan kVArh 35.000 dengan PF rata-rata sekitar 0,80. Pada beban saat survei, PF sekitar 0,83 dan kapasitor yang dibutuhkan untuk PF 0,95 sekitar 173 kVAR sebagai perkiraan awal. Interval logging 2 menit aman untuk 10 hari, dengan perekaman event tetap aktif.",
-    "pelajaran": "Rekening PLN menunjukkan apa yang harus direkam, dan memori alat menentukan seberapa rapat kamu boleh merekam. Angka kapasitor dari satu bacaan sesaat hanya perkiraan sampai profil 7 hari tersedia."
+    "pelajaran": [
+      {
+        "k": "Fungsi rekening",
+        "t": "Rekening PLN menunjukkan apa yang harus direkam."
+      },
+      {
+        "k": "Batas memori",
+        "t": "Memori alat menentukan seberapa rapat kamu boleh merekam."
+      },
+      {
+        "k": "Perhatian",
+        "t": "Angka kapasitor dari satu bacaan sesaat hanya perkiraan sampai profil 7 hari tersedia."
+      }
+    ]
   },
   "langkah": [
     {
