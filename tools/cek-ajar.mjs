@@ -41,6 +41,16 @@ const judulFormal = s => typeof s === 'string' && !/\bkamu\b/i.test(s) && s.spli
   return /[\p{Lu}\d/³²·%]/u.test(h) || h.replace(/[,:;)]+$/, '').length <= 2;
 });
 
+// Contoh hasil: tabel isian nyata {judul?, tabel: {head, rows}, catatan?}.
+const tabelContoh = (C, nama, cek) => {
+  cek(C && typeof C === 'object', `${nama} wajib (contoh hasil berupa tabel)`);
+  const T = (C || {}).tabel || {};
+  cek(Array.isArray(T.head) && T.head.length >= 2 && T.head.length <= 5 && T.head.every(h => str(h)), `${nama}.tabel.head harus 2–5 kolom`);
+  cek(Array.isArray(T.rows) && T.rows.length >= 2 && T.rows.length <= 8 && T.rows.every(r => Array.isArray(r) && r.length === (T.head || []).length && r.every(v => str(v))), `${nama}.tabel.rows harus 2–8 baris selebar head`);
+  cek(!C || C.catatan === undefined || str(C.catatan, 8), `${nama}.catatan kosong`);
+  cek(!C || C.judul === undefined || str(C.judul, 3), `${nama}.judul kosong`);
+};
+
 function periksa(kode) {
   const salah = [];
   const f = path.join(DIR, kode + '.json');
@@ -84,10 +94,24 @@ function periksa(kode) {
     cek(x.jelas === undefined, `inti[${i}].jelas (narasi) harus diganti butir`);
     cek(judulFormal(x.judul), `inti[${i}].judul belum judul formal: "${x.judul}"`);
     poin(x.butir, 3, 8, `inti[${i}].butir`, cek);
+    // Studi kasus wajib: soal → penyelesaian → hasil → contoh hasil (tabel nyata).
+    // Soal, langkah, dan hasil boleh diambil dari contoh hitung pendalaman.
+    const S = Object.assign({}, ((L.pendalaman || [])[i] || {}).contoh || {}, x.studi || {});
+    cek(x.studi && typeof x.studi === 'object', `inti[${i}].studi wajib (studi kasus dan contoh hasil)`);
+    cek(str(S.soal, 30), `inti[${i}].studi.soal kosong (dan pendalaman tidak punya contoh hitung)`);
+    cek(Array.isArray(S.langkah) && S.langkah.length >= 2 && S.langkah.length <= 8 && S.langkah.every(t => str(t, 8)), `inti[${i}].studi.langkah harus 2–8 langkah`);
+    cek(str(S.hasil, 15), `inti[${i}].studi.hasil kosong`);
+    tabelContoh(S.keluaran, `inti[${i}].studi.keluaran`, cek);
   });
 
   const P = A.peta || {};
   poin(P.baca, 2, 5, 'peta.baca', cek);
+  if (P.urutan !== undefined) {
+    const U = P.urutan || {};
+    cek(judulFormal(U.judul), `peta.urutan.judul belum judul formal: "${U.judul}"`);
+    cek(Array.isArray(U.langkah) && U.langkah.length >= 3 && U.langkah.length <= 9, 'peta.urutan.langkah harus 3–9 langkah');
+    (U.langkah || []).forEach((x, i) => cek(str(x.k, 3) && str(x.t, 10) && str(x.hasil, 5) && (x.klausul === undefined || str(x.klausul, 2)), `peta.urutan.langkah[${i}] harus punya k, t, hasil`));
+  }
   cek(Array.isArray(P.cabang) && P.cabang.length === nMap, `peta.cabang: harus ${nMap} butir, satu per cabang mind map`);
   (P.cabang || []).forEach((x, i) => cek(str(x, 20), `peta.cabang[${i}] kosong`));
 
@@ -103,6 +127,8 @@ function periksa(kode) {
 
   rentang(A.langkah, 6, 10, 'langkah');
   (A.langkah || []).forEach((x, i) => cek(str(x.t, 5) && str(x.cara, 30) && str(x.kenapa, 10) && str(x.hasil, 5), `langkah[${i}] harus punya t, cara, kenapa, hasil`));
+  // Contoh hasil wajib: tabel isian nyata yang dihasilkan langkah itu.
+  (A.langkah || []).forEach((x, i) => tabelContoh(x.contoh, `langkah[${i}].contoh`, cek));
   rentang(A.rangkuman, 5, 8, 'rangkuman');
   rentang(A.cek, 5, 8, 'cek');
   (A.cek || []).forEach((x, i) => cek(str(x.q, 10) && str(x.a, 10), `cek[${i}] harus punya q dan a`));
