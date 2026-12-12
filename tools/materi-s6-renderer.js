@@ -399,7 +399,15 @@
     ['Langkah demi langkah', 'Cara mengerjakannya di lapangan', 'ceklis'],
     ['Rangkuman & cek diri', 'Ulang inti, uji pemahamanmu', 'bintang']
   ];
-  const kotak = (cls, label, isi) => `<div class="esa-aj-kotak ${cls}"><b>${label}</b><p>${esc(isi)}</p></div>`;
+  // Penjelasan ditulis sebagai poin berlabel ({k, t}): satu gagasan per poin,
+  // labelnya menyebut jenis gagasannya (Definisi, Contoh, Fungsi, …). Teks lama
+  // berupa paragraf tetap bisa ditampilkan.
+  const butir = v => Array.isArray(v)
+    ? `<ul class="esa-aj-butir">${v.map(x => x && typeof x === 'object'
+      ? `<li><b>${esc(x.k)}</b><span>${esc(x.t)}</span></li>`
+      : `<li><span>${esc(x)}</span></li>`).join('')}</ul>`
+    : `<p>${esc(v)}</p>`;
+  const kotak = (cls, label, isi) => `<div class="esa-aj-kotak ${cls}"><b>${label}</b>${butir(isi)}</div>`;
   const htmlAjar = (code, L) => {
     const A = L.ajar, V = L.visual || {}, aksen = WARNA[L.skema] || '#b7800c';
     const B = Array.isArray(L.pendalaman) ? L.pendalaman : [];
@@ -419,7 +427,7 @@
     const Tj = A.tujuan;
     const peta8 = `<ol class="esa-aj-rute">${TAHAP.map((t, i) => `<li${i === 0 ? ' class="kini"' : ''}><span>${i + 1}</span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></li>`).join('')}</ol>`;
     tambah('esa-a-tujuan', 'Bab 1', TAHAP[0][0], TAHAP[0][1], kick(1, 'Mulai dari sini'), 'target',
-      `<div class="esa-analogi esa-anim"><span aria-hidden="true">💡</span><div><b>Kenapa belajar ini?</b><p>${esc(Tj.kenapa)}</p></div></div>
+      `<div class="esa-analogi esa-anim"><span aria-hidden="true">💡</span><div><b>Kenapa belajar ini?</b>${butir(Tj.kenapa)}</div></div>
       <div class="esa-blok">${judulBlok('target', 'Setelah belajar ini, kamu bisa')}<ol class="esa-aj-bisa">${Tj.bisa.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
       ${kotak('hasil', 'Yang kamu hasilkan', Tj.hasil)}${Tj.bekal ? kotak('bekal', 'Bekal sebelum mulai', Tj.bekal) : ''}
       <div class="esa-blok">${judulBlok('alur', 'Rute belajar modul ini')}${peta8}</div>
@@ -440,7 +448,7 @@
     const angka = a => `<div class="esa-angka-k"><b>${esc(a[0])}</b><i>${esc(a[1])}</i><span>${esc(a[2])}</span></div>`;
     tambah('esa-a-teori', 'Bab 3', TAHAP[2][0], A.teori.length + ' teori · rumus dan angka kunci', kick(3), 'lampu',
       `<div class="esa-aj-teori">${A.teori.map((t, i) => `<article class="esa-aj-tk esa-anim" style="--i:${i}"><header><span>${i + 1}</span><h4>${esc(t.nama)}</h4></header>
-        <p class="esa-aj-tinti">${esc(t.inti)}</p><p>${esc(t.jelas)}</p>
+        <p class="esa-aj-tinti">${esc(t.inti)}</p>${butir(t.butir || t.jelas)}
         ${kotak('analogi', 'Perumpamaan', t.analogi)}${t.rumus ? kotak('rumus', 'Rumus', t.rumus) : ''}</article>`).join('')}</div>
       ${Array.isArray(V.angka) && V.angka.length ? `<div class="esa-angka esa-anim">${V.angka.map(angka).join('')}</div>` : ''}
       ${Array.isArray(L.kunci) && L.kunci.length ? `<div class="esa-blok esa-kartu-isi">${judulBlok('rumus', 'Angka dan aturan resmi yang perlu diingat')}${daftar('esa-kunci', L.kunci)}</div>` : ''}`, 'bab');
@@ -453,7 +461,7 @@
       const dalam = b.h ? `<details class="esa-aj-dalam"><summary><span>Pelajari lebih dalam</span><small>Penjelasan lengkap${b.tabel ? ', tabel' : ''}${b.contoh ? ', contoh hitung' : ''}${Array.isArray(b.cek) && b.cek.length ? ', soal cek' : ''} · ± ${mnt} menit</small></summary><div class="esa-aj-dalam-isi"><h4>${esc(b.h)}</h4>${isiBab(b, L)}</div></details>` : '';
       tambah(id, '4.' + (i + 1), x.judul, x.poin, kick(4, `Topik ${i + 1} dari ${A.inti.length}`), ikonBab(x.judul + ' ' + (b.h || '')),
         `<div class="esa-pd-intinya"><span class="esa-pd-lbl">${ikon('lampu')}Intinya</span><p>${esc(x.poin)}</p></div>
-        <div class="esa-aj-jelas">${String(x.jelas).split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).reduce((acc, k, j, arr) => { if (j % 3 === 0) acc.push(arr.slice(j, j + 3).join(' ')); return acc; }, []).map(par => `<p>${esc(par)}</p>`).join('')}</div>
+        <div class="esa-aj-jelas">${butir(x.butir || x.jelas)}</div>
         ${kotak('ingat', 'Ingat', x.ingat)}${dalam}`, 'bab');
       sub.push(tile());
     });
@@ -461,14 +469,14 @@
 
     // Bab 5 — Peta konsep
     tambah('esa-a-peta', 'Bab 5', TAHAP[4][0], L.map.c, kick(5), 'peta',
-      `<p class="esa-aj-saran">${esc(A.peta.baca)}</p>
+      `<div class="esa-aj-saran">${butir(A.peta.baca)}</div>
       <div class="esa-blok" id="esa-m-map"><div class="esa-materi-bar"><h4>${ikon('peta')}Peta konsep: ${esc(L.map.c)}</h4><button type="button" class="esa-materi-mini esa-mind-penuh" onclick="esaMateriPenuh(this)">Layar penuh</button></div>${window.esaMindmap(L.map, A.peta.cabang)}</div>`, 'bab');
     daftar2.push(satu());
 
     // Bab 6 — Contoh kasus (+ grafik, + kasus ujikom DIT bila ada)
     const K = A.kasus;
     tambah('esa-a-kasus', 'Bab 6', TAHAP[5][0], K.judul + (L.dit ? ' · plus kasus DIT KP' + L.dit.kp : ''), kick(6), 'kalkulator',
-      `<div class="esa-aj-kasus"><h4>${esc(K.judul)}</h4><p>${esc(K.cerita)}</p>
+      `<div class="esa-aj-kasus"><h4>${esc(K.judul)}</h4>${butir(K.cerita)}
         <div class="esa-pd-tabel"><table><thead><tr><th>Data yang diketahui</th><th>Nilai</th></tr></thead><tbody>${K.data.map(d => `<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join('')}</tbody></table></div>
         ${kotak('tanya', 'Pertanyaan', K.tanya)}
         <div class="esa-pd-alur esa-aj-langkah-kasus">${judulBlok('kalkulator', 'Penyelesaian langkah demi langkah')}<p class="esa-materi-muted">Coba pikirkan sendiri dulu, lalu buka langkahnya satu per satu.</p>

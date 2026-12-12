@@ -35,12 +35,12 @@ export function bagianMateri(L) {
   const out = A.inti.map((x, i) => {
     const tf = hitung(kata(x.judul), 3);
     hitung(kata(teks([x.poin, x.ingat])), 2, tf);
-    hitung(kata(teks(x.jelas)), 1, tf);
+    hitung(kata(teks([x.butir, x.jelas])), 1, tf);
     if (P[i]) { hitung(kata(P[i].h), 3, tf); hitung(kata(teks(P[i].intinya)), 2, tf); hitung(kata(teks({ ...P[i], h: '', intinya: '' })), 1, tf); }
     return { id: 'inti-' + (i + 1), bab: '4.' + (i + 1), judul: x.judul, tf, faktor: 1 };
   });
   const teori = hitung(kata(teks((A.teori || []).map(t => [t.nama, t.nama, t.inti]))), 2);
-  hitung(kata(teks([(A.teori || []).map(t => [t.jelas, t.rumus]), L.kunci])), 1, teori);
+  hitung(kata(teks([(A.teori || []).map(t => [t.butir, t.jelas, t.rumus]), L.kunci])), 1, teori);
   out.push({ id: 'teori', bab: '3', judul: 'Teori dasar', tf: teori, faktor: 0.8 });
   const langkah = hitung(kata(teks((A.langkah || []).map(l => l.t))), 2);
   hitung(kata(teks([(A.langkah || []).map(l => [l.cara, l.kenapa, l.hasil]), L.salah])), 1, langkah);
