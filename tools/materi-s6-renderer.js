@@ -222,6 +222,10 @@
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     const t = blok.querySelector('.esa-tile[data-p="' + st.ids[st.i] + '"]');
     if (t) t.focus({ preventScroll: true });
+    // Pop-up dibuka dari petunjuk soal kuis: index.html memasang fungsi ini
+    // supaya peserta langsung kembali ke soalnya begitu pop-up ditutup.
+    const sesudah = window.esaSesudahPop;
+    if (typeof sesudah === 'function') { window.esaSesudahPop = null; sesudah(); }
   };
   window.esaPopTombol = function (e) {
     const dlg = e.currentTarget;

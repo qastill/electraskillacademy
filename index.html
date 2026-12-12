@@ -721,6 +721,9 @@ if ('serviceWorker' in navigator) {
 .esa-pop-tempat{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;container-type:inline-size}
 .esa-pop-x{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,17,36,.55);color:#fff;font:400 1.5rem/1 Inter,system-ui,sans-serif;cursor:pointer}
 .esa-pop-x:hover,.esa-pop-x:focus-visible{background:#fff;color:#0b1630;outline:none}
+.esa-pop-balik{flex:none;display:block;width:100%;padding:11px 60px 11px 18px;border:0;border-bottom:1px solid rgba(183,128,12,.35);background:#fbf3df;color:#7a5306;font:700 .86rem/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.esa-pop-balik:hover,.esa-pop-balik:focus-visible{background:#f5e6bf;outline:none}
+.esa-pop-bingkai:has(.esa-pop-balik) .esa-pop-x{top:58px}
 .esa-pop-hero{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:26px 66px 24px 26px;color:#fff;background:radial-gradient(360px 200px at 12% 30%,color-mix(in srgb,var(--w) 55%,transparent),transparent 70%),linear-gradient(150deg,#0b1630,#121c38 60%,#0a1124)}
 .esa-pop-hero::after{content:"";position:absolute;inset:auto -10% -70% 30%;height:150%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 28px);transform:perspective(300px) rotateX(58deg);pointer-events:none}
 .esa-pop-hero>div{position:relative;z-index:1;min-width:0}
@@ -736,7 +739,7 @@ if ('serviceWorker' in navigator) {
 .esa-pop-nav span{font-size:.82rem;font-weight:700}
 .esa-pop-nav small{max-width:100%;font-size:.72rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .esa-pop-nav:disabled{visibility:hidden}
-.esa-pop-pos{font-size:.78rem;color:#6a6c7a;font-variant-numeric:tabular-nums}
+.esa-pop-pos{white-space:nowrap;font-size:.78rem;color:#6a6c7a;font-variant-numeric:tabular-nums}
 html.esa-pop-buka{overflow:hidden}
 /* Isi topik */
 .esa-konsep{display:grid;gap:10px;margin:0 0 10px}
@@ -8733,6 +8736,8 @@ function switchTab(tab) {
   if (tabBtn) tabBtn.classList.add('active');
   const panel = document.getElementById('panel-' + tab);
   if (panel) panel.classList.add('active');
+  // Tombol "Kembali ke soal" tidak diperlukan lagi begitu peserta sudah di tab Kuis.
+  if (tab === 'quiz') { const c = document.getElementById('esa-balik-soal'); if (c) c.remove(); }
 }
 
 // ================================================
@@ -8983,6 +8988,13 @@ function renderQuiz(module) {
   // Now shuffle option positions within each question.
   quiz = quiz.map(shuffleOptions);
 
+  // Modul ini punya bahan untuk dipelajari ulang? (materi per unit, slide, atau video)
+  const materiModulAda = (() => {
+    if (window.MATERI_S6 && window.MATERI_S6[module.code]) return true;
+    const md = typeof esaResolveModuleMedia === 'function' ? esaResolveModuleMedia(module.code) : {};
+    return !!(md.slideUrl || md.videoUrl);
+  })();
+
   list.innerHTML = quiz.map((q, i) => {
     const type = q.type || 'pg';
     // Kuis bertahap: label tahap dipasang di atas soal pertama tiap tahap.
@@ -9019,12 +9031,17 @@ function renderQuiz(module) {
     // Untuk soal hitungan, rumusnya sudah tampil di kotak rumus, jadi hint
     // diarahkan ke langkah pengerjaannya.
     const hintTeks = (q.hint && String(q.hint).trim()) || hintModul || '';
-    const hintHTML = hintTeks ? `
+    // Di bawah petunjuk ada tautan ke materi yang membahas soal ini: soal S6
+    // menunjuk bab rute belajarnya (q.bab), modul lain ke materi atau video
+    // modulnya. Soal pendalaman berasal dari modul lain, jadi tidak ditautkan.
+    const adaMateri = !q.__pendalaman && (!!q.bab || materiModulAda);
+    const hintIsi = hintTeks || (adaMateri ? 'Belum yakin? Pelajari lagi materinya, lalu kembali ke soal ini.' : '');
+    const hintHTML = hintIsi ? `
         <div class="quiz-hint-wrap">
           <button type="button" class="quiz-hint-btn" onclick="esaToggleHint(${i})" id="quiz-hint-btn-${i}" aria-expanded="false" aria-controls="quiz-hint-${i}">
             <span aria-hidden="true">💡</span> Butuh petunjuk?
           </button>
-          <div class="quiz-hint-box" id="quiz-hint-${i}" hidden><strong>Petunjuk:</strong> ${hintTeks}</div>
+          <div class="quiz-hint-box" id="quiz-hint-${i}" hidden><strong>Petunjuk:</strong> ${hintIsi}${adaMateri ? `<div class="quiz-hint-materi" data-bab="${q.bab ? escapeHtml(String(q.bab)) : ''}"></div>` : ''}</div>
         </div>` : '';
 
     return `${tahapHTML}
@@ -9048,6 +9065,10 @@ function renderQuiz(module) {
 
   // Reset catatan hint tiap kali kuis dirender ulang.
   window.esaHintDibuka = new Set();
+  // Sisa navigasi "kembali ke soal" dari kuis sebelumnya ikut dibuang.
+  window.esaSoalAsal = null;
+  window.esaSesudahPop = null;
+  { const c = document.getElementById('esa-balik-soal'); if (c) c.remove(); }
 
   // Reset progress
   const answeredEl = document.getElementById('quiz-answered');
@@ -9094,9 +9115,91 @@ function esaToggleHint(idx) {
   if (akanTampil) {
     window.esaHintDibuka = window.esaHintDibuka || new Set();
     window.esaHintDibuka.add(idx);
+    esaIsiTautanMateri(idx);
   }
 }
 window.esaToggleHint = esaToggleHint;
+
+// Tautan "pelajari lagi" di kotak petunjuk. Diisi saat petunjuk dibuka (bukan
+// saat kuis dirender) karena materi S6 dimuat menyusul. Tujuannya, berurutan:
+//   1. bab rute belajar yang membahas soal ini (soal S6 membawa q.bab), plus
+//      peta konsep karena petunjuk modul S6 merujuk ke mind map;
+//   2. tab Materi modul (materi per unit atau slide PPT);
+//   3. tab Video modul.
+function esaIsiTautanMateri(idx) {
+  const wadah = document.querySelector('#quiz-hint-' + idx + ' .quiz-hint-materi');
+  if (!wadah) return;
+  const tautan = [];
+  const nomorBab = id => {
+    const no = document.querySelector('.esa-tile[data-p="' + id + '"] .esa-tile-no');
+    return no ? 'Bab ' + no.textContent.trim().replace(/^Bab\s*/i, '') : 'Materi';
+  };
+  const bab = wadah.getAttribute('data-bab');
+  const panelBab = bab && document.getElementById('esa-a-' + bab);
+  if (panelBab) {
+    tautan.push({ ikon: '📖', kecil: nomorBab(panelBab.id) + ' · materi yang membahas soal ini', judul: panelBab.getAttribute('data-judul') || 'Materi terkait', ke: panelBab.id });
+    if (document.getElementById('esa-a-peta')) tautan.push({ ikon: '🗺️', kecil: nomorBab('esa-a-peta'), judul: 'Peta konsep', ke: 'esa-a-peta' });
+  } else if (document.getElementById('esa-materi-block')) {
+    tautan.push({ ikon: '📖', kecil: 'Materi modul ini', judul: 'Buka materi & mind map', ke: 'slides' });
+  } else {
+    const adaSlide = !!document.querySelector('#slides-wrap iframe');
+    const adaVideo = !!document.querySelector('#video-player-wrap iframe, #video-player-wrap video, #video-player-wrap .esa-vid-sampul');
+    if (adaSlide) tautan.push({ ikon: '📖', kecil: 'Materi modul ini', judul: 'Buka materi (PPT)', ke: 'slides' });
+    if (adaVideo) tautan.push({ ikon: '▶', kecil: 'Video modul ini', judul: 'Tonton ulang video', ke: 'video' });
+  }
+  wadah.innerHTML = tautan.length ? '<span class="quiz-hint-materi-lbl">Pelajari lagi:</span>' + tautan.map(t =>
+    `<button type="button" class="quiz-hint-link" onclick="esaBukaMateriSoal(${idx},'${t.ke}')"><span class="quiz-hint-link-ikon" aria-hidden="true">${t.ikon}</span><span><small>${escapeHtml(t.kecil)}</small><b>${escapeHtml(t.judul)}</b></span><span class="quiz-hint-link-panah" aria-hidden="true">→</span></button>`
+  ).join('') : '';
+}
+window.esaIsiTautanMateri = esaIsiTautanMateri;
+
+// Buka materi dari soal nomor idx. Jawaban dan waktu kuis tidak berubah; peserta
+// dibawa kembali ke soal yang sama lewat tombol "Kembali ke soal" atau, untuk
+// pop-up materi S6, otomatis begitu pop-up ditutup.
+function esaBukaMateriSoal(idx, ke) {
+  window.esaSoalAsal = idx;
+  if (/^esa-a-/.test(ke) && window.esaMateriKe) {
+    esaKeTab('slides');
+    window.esaMateriKe(ke);
+    const dlg = document.querySelector('#esa-materi-block dialog.esa-pop');
+    const bingkai = dlg && dlg.querySelector('.esa-pop-bingkai');
+    if (bingkai && !bingkai.querySelector('.esa-pop-balik')) {
+      bingkai.insertAdjacentHTML('afterbegin', `<button type="button" class="esa-pop-balik" onclick="esaPopTutup()">← Kembali ke soal ${idx + 1}</button>`);
+    }
+    window.esaSesudahPop = function () {
+      document.querySelectorAll('.esa-pop-balik').forEach(b => b.remove());
+      esaKembaliKeSoal();
+    };
+    return;
+  }
+  esaKeTab(ke);
+  let chip = document.getElementById('esa-balik-soal');
+  if (!chip) {
+    chip = document.createElement('button');
+    chip.type = 'button';
+    chip.id = 'esa-balik-soal';
+    chip.onclick = esaKembaliKeSoal;
+    document.body.appendChild(chip);
+  }
+  chip.textContent = '← Kembali ke soal ' + (idx + 1);
+}
+window.esaBukaMateriSoal = esaBukaMateriSoal;
+
+function esaKembaliKeSoal() {
+  const idx = window.esaSoalAsal;
+  const chip = document.getElementById('esa-balik-soal');
+  if (chip) chip.remove();
+  window.esaSoalAsal = null;
+  if (idx == null) return;
+  switchTab('quiz');
+  const soal = document.getElementById('quiz-' + idx);
+  if (soal) {
+    soal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    soal.classList.add('quiz-item-kembali');
+    setTimeout(() => soal.classList.remove('quiz-item-kembali'), 1600);
+  }
+}
+window.esaKembaliKeSoal = esaKembaliKeSoal;
 
 // Kuis bertahap (jalur dengan TRACK_EXTRA.quizUrut): soal teori dulu, lalu
 // hitungan, lalu studi kasus. Di dalam tiap tahap soal diurutkan dari yang

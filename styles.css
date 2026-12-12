@@ -12206,6 +12206,34 @@ button:active:not(:disabled),
 }
 .quiz-hint-box strong { color: #d4af6a; }
 
+/* Tautan "Pelajari lagi" di dalam petunjuk: langsung ke bab materi yang
+   membahas soal itu, lalu tombol untuk kembali ke soal yang sama. */
+.quiz-hint-materi:empty { display: none; }
+.quiz-hint-materi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.quiz-hint-materi-lbl { flex-basis: 100%; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #b8933f; }
+.quiz-hint-link {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
+  padding: 9px 14px; border-radius: 10px; cursor: pointer; text-align: left;
+  border: 1px solid rgba(212, 175, 106, .55); background: rgba(212, 175, 106, .12);
+  color: inherit; font: inherit;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.quiz-hint-link:hover, .quiz-hint-link:focus-visible { background: rgba(212, 175, 106, .24); border-color: #d4af6a; outline: none; transform: translateY(-1px); }
+.quiz-hint-link > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; }
+.quiz-hint-link small { font-size: 11.5px; line-height: 1.35; opacity: .75; }
+.quiz-hint-link b { font-size: 14px; line-height: 1.35; font-weight: 700; }
+.quiz-hint-link-ikon { font-size: 18px; line-height: 1; }
+.quiz-hint-link-panah { margin-left: auto; color: #b8933f; font-weight: 700; }
+#esa-balik-soal {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 950;
+  transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #d4af6a; background: #12172a; color: #f3e2b8;
+  font: 700 14px/1.2 Inter, system-ui, sans-serif; box-shadow: 0 10px 30px rgba(5, 10, 23, .35);
+}
+#esa-balik-soal:hover, #esa-balik-soal:focus-visible { background: #d4af6a; color: #12172a; outline: none; }
+.quiz-item.quiz-item-kembali { border-color: #d4af6a; box-shadow: 0 0 0 3px rgba(212, 175, 106, .35); transition: box-shadow .3s ease; }
+@media (max-width: 640px) { .quiz-hint-link { width: 100%; } }
+
 /* ===== Jalur menuju sertifikat (muncul tiap kuis selesai) =====
    Menjawab pertanyaan peserta "sertifikatnya bagaimana?" tepat di momen mereka
    paling ingin tahu: begitu satu kuis selesai. */
