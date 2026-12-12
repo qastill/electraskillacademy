@@ -18237,7 +18237,8 @@ window.QUIZ_BANK = {
     "Hasil audit internal tahun berjalan"
    ],
    "a": 3,
-   "explain": "Konteks organisasi (klausul 4) terdiri dari pemahaman organisasi dan konteksnya, pihak berkepentingan, serta penetapan ruang lingkup SME. Hasil audit internal adalah bagian evaluasi kinerja (klausul 9), bukan konteks."
+   "explain": "Konteks organisasi (klausul 4) terdiri dari pemahaman organisasi dan konteksnya, pihak berkepentingan, serta penetapan ruang lingkup SME. Hasil audit internal adalah bagian evaluasi kinerja (klausul 9), bukan konteks.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18249,7 +18250,8 @@ window.QUIZ_BANK = {
     "Kebiasaan karyawan mematikan lampu"
    ],
    "a": 1,
-   "explain": "Isu eksternal datang dari luar kendali organisasi: regulasi, tarif, iklim, pasokan energi, pasar. Shift, usia mesin, dan perilaku karyawan adalah isu internal."
+   "explain": "Isu eksternal datang dari luar kendali organisasi: regulasi, tarif, iklim, pasokan energi, pasar. Shift, usia mesin, dan perilaku karyawan adalah isu internal.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18261,7 +18263,8 @@ window.QUIZ_BANK = {
     "Jumlah personel tim energi"
    ],
    "a": 1,
-   "explain": "Batasan adalah batas fisik, lokasi, atau organisasi yang masuk SME. Ruang lingkup adalah aktivitas yang dicakup. Keduanya harus dinyatakan agar jelas energi mana yang dikelola."
+   "explain": "Batasan adalah batas fisik, lokasi, atau organisasi yang masuk SME. Ruang lingkup adalah aktivitas yang dicakup. Keduanya harus dinyatakan agar jelas energi mana yang dikelola.",
+   "bab": "inti-5"
   }
  ],
  "3F.02": [
@@ -18275,7 +18278,8 @@ window.QUIZ_BANK = {
     "Anggaran investasi energi lima tahun"
    ],
    "a": 1,
-   "explain": "Kebijakan energi adalah pernyataan niat manajemen puncak: komitmen peningkatan berkelanjutan kinerja energi dan SME, ketersediaan informasi dan sumber daya, pemenuhan kewajiban, dukungan pembelian produk dan desain hemat energi. Angka target ada di tujuan dan target, bukan di kebijakan."
+   "explain": "Kebijakan energi adalah pernyataan niat manajemen puncak: komitmen peningkatan berkelanjutan kinerja energi dan SME, ketersediaan informasi dan sumber daya, pemenuhan kewajiban, dukungan pembelian produk dan desain hemat energi. Angka target ada di tujuan dan target, bukan di kebijakan.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18287,7 +18291,8 @@ window.QUIZ_BANK = {
     "Auditor internal"
    ],
    "a": 2,
-   "explain": "Klausul 5 Kepemimpinan menempatkan tanggung jawab pada manajemen puncak: mengesahkan kebijakan, menetapkan tim energi, menyediakan sumber daya, dan menetapkan tujuan. Manajer energi memimpin tim, tetapi komitmen harus datang dari pimpinan tertinggi."
+   "explain": "Klausul 5 Kepemimpinan menempatkan tanggung jawab pada manajemen puncak: mengesahkan kebijakan, menetapkan tim energi, menyediakan sumber daya, dan menetapkan tujuan. Manajer energi memimpin tim, tetapi komitmen harus datang dari pimpinan tertinggi.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18299,7 +18304,8 @@ window.QUIZ_BANK = {
     "Tagihan listrik 12 bulan"
    ],
    "a": 1,
-   "explain": "Asesor mencari bukti bahwa manajemen puncak terlibat dan peran ditetapkan: SK tim energi, kebijakan bertanda tangan, notulen. Spanduk dan tagihan mendukung unit lain (kesadaran, evaluasi kinerja)."
+   "explain": "Asesor mencari bukti bahwa manajemen puncak terlibat dan peran ditetapkan: SK tim energi, kebijakan bertanda tangan, notulen. Spanduk dan tagihan mendukung unit lain (kesadaran, evaluasi kinerja).",
+   "bab": "inti-1"
   }
  ],
  "3F.03": [
@@ -18313,7 +18319,8 @@ window.QUIZ_BANK = {
     "Energi yang dipakai di luar jam kerja"
    ],
    "a": 1,
-   "explain": "ISO 50001 mendefinisikan SEU berdasarkan konsumsi substansial dan/atau potensi perbaikan yang besar. Kriteria dan ambang ditetapkan organisasi, misalnya 80% konsumsi (prinsip Pareto)."
+   "explain": "ISO 50001 mendefinisikan SEU berdasarkan konsumsi substansial dan/atau potensi perbaikan yang besar. Kriteria dan ambang ditetapkan organisasi, misalnya 80% konsumsi (prinsip Pareto).",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18325,7 +18332,8 @@ window.QUIZ_BANK = {
     "3,33 ton per MWh"
    ],
    "a": 1,
-   "explain": "EnPI = 12.000.000 kWh / 40.000 ton = 300 kWh/ton. Intensitas energi per unit produk memungkinkan perbandingan antar periode meski volume produksi berubah. Rasio ton per MWh adalah kebalikannya dan tidak lazim dipakai."
+   "explain": "EnPI = 12.000.000 kWh / 40.000 ton = 300 kWh/ton. Intensitas energi per unit produk memungkinkan perbandingan antar periode meski volume produksi berubah. Rasio ton per MWh adalah kebalikannya dan tidak lazim dipakai.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18337,7 +18345,8 @@ window.QUIZ_BANK = {
     "Tarif listrik naik"
    ],
    "a": 1,
-   "explain": "Normalisasi menyesuaikan EnB terhadap variabel relevan (produksi, hari derajat, okupansi) agar perbandingan apel dengan apel. ISO 50006 menjelaskan bahwa EnB direvisi bila terjadi perubahan besar pada proses, pola operasi, atau sistem energi."
+   "explain": "Normalisasi menyesuaikan EnB terhadap variabel relevan (produksi, hari derajat, okupansi) agar perbandingan apel dengan apel. ISO 50006 menjelaskan bahwa EnB direvisi bila terjadi perubahan besar pada proses, pola operasi, atau sistem energi.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18349,7 +18358,8 @@ window.QUIZ_BANK = {
     "Audit internal, tinjauan manajemen, tindakan korektif"
    ],
    "a": 1,
-   "explain": "Tinjauan energi dimulai dari analisis sumber dan konsumsi energi, menentukan SEU beserta variabel relevan dan kinerjanya saat ini, lalu mengidentifikasi dan memprioritaskan peluang. Keluarannya menjadi dasar EnPI, EnB, tujuan, dan target."
+   "explain": "Tinjauan energi dimulai dari analisis sumber dan konsumsi energi, menentukan SEU beserta variabel relevan dan kinerjanya saat ini, lalu mengidentifikasi dan memprioritaskan peluang. Keluarannya menjadi dasar EnPI, EnB, tujuan, dan target.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18361,7 +18371,8 @@ window.QUIZ_BANK = {
     "Nama vendor"
    ],
    "a": 1,
-   "explain": "Klausul 6.2 ISO 50001: rencana aksi memuat apa yang dilakukan, sumber daya, siapa yang bertanggung jawab, kapan selesai, bagaimana hasil dievaluasi, dan metode verifikasi peningkatan kinerja energi."
+   "explain": "Klausul 6.2 ISO 50001: rencana aksi memuat apa yang dilakukan, sumber daya, siapa yang bertanggung jawab, kapan selesai, bagaimana hasil dievaluasi, dan metode verifikasi peningkatan kinerja energi.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18373,7 +18384,8 @@ window.QUIZ_BANK = {
     "500 kWh per tahun"
    ],
    "a": 1,
-   "explain": "PP 33/2023 menggantikan PP 70/2009. Ambang untuk industri turun dari 6.000 TOE menjadi 4.000 TOE per tahun. Angka 6.000 TOE kini menjadi ambang penyedia energi, dan bangunan gedung dikenai ambang 500 TOE per tahun. Pengguna di atas ambang wajib menunjuk manajer energi, menyusun program, melakukan audit berkala, dan melapor. Rinciannya diatur Permen ESDM 8/2025 tentang Manajemen Energi: audit energi paling sedikit 1 kali dalam 3 tahun dan laporan tahunan paling lambat 30 Juni tahun berikutnya."
+   "explain": "PP 33/2023 menggantikan PP 70/2009. Ambang untuk industri turun dari 6.000 TOE menjadi 4.000 TOE per tahun. Angka 6.000 TOE kini menjadi ambang penyedia energi, dan bangunan gedung dikenai ambang 500 TOE per tahun. Pengguna di atas ambang wajib menunjuk manajer energi, menyusun program, melakukan audit berkala, dan melapor. Rinciannya diatur Permen ESDM 8/2025 tentang Manajemen Energi: audit energi paling sedikit 1 kali dalam 3 tahun dan laporan tahunan paling lambat 30 Juni tahun berikutnya.",
+   "bab": "inti-1"
   }
  ],
  "3F.04": [
@@ -18387,7 +18399,8 @@ window.QUIZ_BANK = {
     "Mengganti operator dengan kontraktor"
    ],
    "a": 1,
-   "explain": "Klausul 7.2: organisasi menentukan kompetensi yang diperlukan, memastikan personel kompeten berdasarkan pendidikan, pelatihan, atau pengalaman, mengambil tindakan bila ada kesenjangan, dan menyimpan bukti."
+   "explain": "Klausul 7.2: organisasi menentukan kompetensi yang diperlukan, memastikan personel kompeten berdasarkan pendidikan, pelatihan, atau pengalaman, mengambil tindakan bila ada kesenjangan, dan menyimpan bukti.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18399,7 +18412,8 @@ window.QUIZ_BANK = {
     "Profil LinkedIn tim energi"
    ],
    "a": 1,
-   "explain": "Standar menyebut dokumen wajib: lingkup dan batasan, kebijakan, tujuan dan target, rencana aksi, tinjauan energi, EnPI dan metode penentuannya, EnB, rencana pengumpulan data, hasil pemantauan, audit internal, tinjauan manajemen, ketidaksesuaian."
+   "explain": "Standar menyebut dokumen wajib: lingkup dan batasan, kebijakan, tujuan dan target, rencana aksi, tinjauan energi, EnPI dan metode penentuannya, EnB, rencana pengumpulan data, hasil pemantauan, audit internal, tinjauan manajemen, ketidaksesuaian.",
+   "bab": "inti-4"
   }
  ],
  "3F.05": [
@@ -18413,7 +18427,8 @@ window.QUIZ_BANK = {
     "Mengganti SEU dengan yang baru setiap 5 tahun"
    ],
    "a": 1,
-   "explain": "Klausul 8.1: untuk SEU, organisasi menetapkan kriteria operasi dan pemeliharaan (misalnya set point chiller, tekanan kompresor, jadwal), mengomunikasikan kriteria, dan menjalankan serta memelihara sesuai kriteria tersebut."
+   "explain": "Klausul 8.1: untuk SEU, organisasi menetapkan kriteria operasi dan pemeliharaan (misalnya set point chiller, tekanan kompresor, jadwal), mengomunikasikan kriteria, dan menjalankan serta memelihara sesuai kriteria tersebut.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18425,7 +18440,8 @@ window.QUIZ_BANK = {
     "Menyerahkan sepenuhnya ke bagian pembelian"
    ],
    "a": 1,
-   "explain": "Klausul 8.3: organisasi menetapkan kriteria evaluasi kinerja energi untuk pengadaan peralatan yang berdampak signifikan, memberi tahu pemasok bahwa kinerja energi menjadi kriteria, dan mempertimbangkan umur operasi yang direncanakan."
+   "explain": "Klausul 8.3: organisasi menetapkan kriteria evaluasi kinerja energi untuk pengadaan peralatan yang berdampak signifikan, memberi tahu pemasok bahwa kinerja energi menjadi kriteria, dan mempertimbangkan umur operasi yang direncanakan.",
+   "bab": "inti-4"
   }
  ],
  "3F.06": [
@@ -18439,7 +18455,8 @@ window.QUIZ_BANK = {
     "Memiliki tampilan digital"
    ],
    "a": 1,
-   "explain": "Klausul 9.1: pemantauan dan pengukuran harus memakai peralatan yang memberi data akurat dan dapat diulang, dengan rekaman kalibrasi. Tanpa ini EnPI tidak dapat dipercaya."
+   "explain": "Klausul 9.1: pemantauan dan pengukuran harus memakai peralatan yang memberi data akurat dan dapat diulang, dengan rekaman kalibrasi. Tanpa ini EnPI tidak dapat dipercaya.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18451,7 +18468,8 @@ window.QUIZ_BANK = {
     "Tidak bisa disimpulkan tanpa data tarif"
    ],
    "a": 1,
-   "explain": "(320−300)/300 = 6,7% lebih boros dari baseline. Penyimpangan signifikan (significant deviation) harus diinvestigasi dan ditanggapi, sesuai klausul 9.1. Tarif tidak diperlukan untuk menilai kinerja energi fisik."
+   "explain": "(320−300)/300 = 6,7% lebih boros dari baseline. Penyimpangan signifikan (significant deviation) harus diinvestigasi dan ditanggapi, sesuai klausul 9.1. Tarif tidak diperlukan untuk menilai kinerja energi fisik.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18463,7 +18481,8 @@ window.QUIZ_BANK = {
     "Sertifikasi ISO 9001"
    ],
    "a": 1,
-   "explain": "Organisasi harus mengevaluasi pemenuhan kewajiban kepatuhan terkait efisiensi, penggunaan, dan konsumsi energi pada interval terencana, serta menyimpan hasilnya."
+   "explain": "Organisasi harus mengevaluasi pemenuhan kewajiban kepatuhan terkait efisiensi, penggunaan, dan konsumsi energi pada interval terencana, serta menyimpan hasilnya.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -18475,7 +18494,8 @@ window.QUIZ_BANK = {
     "Nilai terendah tahun lalu"
    ],
    "a": 0,
-   "explain": "Regresi (E = a + b·P) memisahkan beban tetap (a) dan beban variabel per unit produksi (b), sehingga EnB dapat dinormalisasi terhadap produksi. Kualitas model dinilai dari R² dan CV(RMSE)."
+   "explain": "Regresi (E = a + b·P) memisahkan beban tetap (a) dan beban variabel per unit produksi (b), sehingga EnB dapat dinormalisasi terhadap produksi. Kualitas model dinilai dari R² dan CV(RMSE).",
+   "bab": "inti-3"
   }
  ],
  "3F.07": [
@@ -18489,7 +18509,8 @@ window.QUIZ_BANK = {
     "Audit internal hanya memeriksa dokumen keuangan"
    ],
    "a": 1,
-   "explain": "Audit internal (klausul 9.2) memeriksa apakah SME sesuai persyaratan ISO 50001 dan organisasi, diterapkan efektif, serta meningkatkan kinerja energi. Audit energi (ISO 50002/SNI 6196) adalah kajian teknis penggunaan energi dan peluang penghematan."
+   "explain": "Audit internal (klausul 9.2) memeriksa apakah SME sesuai persyaratan ISO 50001 dan organisasi, diterapkan efektif, serta meningkatkan kinerja energi. Audit energi (ISO 50002/SNI 6196) adalah kajian teknis penggunaan energi dan peluang penghematan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18501,7 +18522,8 @@ window.QUIZ_BANK = {
     "Rencana liburan direksi"
    ],
    "a": 0,
-   "explain": "Klausul 9.3 merinci masukan: status tindakan sebelumnya, perubahan isu internal/eksternal, kebijakan, kinerja energi, hasil pemantauan, audit, kepatuhan, kecukupan sumber daya, dan peluang peningkatan. Keluarannya: keputusan tentang peluang peningkatan dan perubahan SME."
+   "explain": "Klausul 9.3 merinci masukan: status tindakan sebelumnya, perubahan isu internal/eksternal, kebijakan, kinerja energi, hasil pemantauan, audit, kepatuhan, kecukupan sumber daya, dan peluang peningkatan. Keluarannya: keputusan tentang peluang peningkatan dan perubahan SME.",
+   "bab": "inti-4"
   }
  ],
  "3F.08": [
@@ -18515,7 +18537,8 @@ window.QUIZ_BANK = {
     "Mencatat sebagai peluang investasi"
    ],
    "a": 1,
-   "explain": "Klausul 10.1: tanggapi ketidaksesuaian (koreksi), evaluasi perlunya tindakan menghilangkan penyebab, laksanakan, tinjau efektivitas, dan ubah SME bila perlu. Koreksi saja tanpa akar penyebab akan berulang."
+   "explain": "Klausul 10.1: tanggapi ketidaksesuaian (koreksi), evaluasi perlunya tindakan menghilangkan penyebab, laksanakan, tinjau efektivitas, dan ubah SME bila perlu. Koreksi saja tanpa akar penyebab akan berulang.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18527,7 +18550,8 @@ window.QUIZ_BANK = {
     "Kerusakan peralatan"
    ],
    "a": 1,
-   "explain": "Ketidaksesuaian adalah tidak terpenuhinya persyaratan. Kenaikan tagihan atau kerusakan alat bisa menjadi gejala, tetapi ketidaksesuaiannya adalah persyaratan mana yang tidak dipenuhi."
+   "explain": "Ketidaksesuaian adalah tidak terpenuhinya persyaratan. Kenaikan tagihan atau kerusakan alat bisa menjadi gejala, tetapi ketidaksesuaiannya adalah persyaratan mana yang tidak dipenuhi.",
+   "bab": "inti-1"
   }
  ],
  "3F.09": [
@@ -18541,7 +18565,8 @@ window.QUIZ_BANK = {
     "Pergantian konsultan"
    ],
    "a": 1,
-   "explain": "Klausul 10.2: organisasi harus terus meningkatkan kesesuaian, kecukupan, dan efektivitas SME, serta menunjukkan peningkatan kinerja energi yang berkelanjutan. Buktinya adalah tren EnPI."
+   "explain": "Klausul 10.2: organisasi harus terus meningkatkan kesesuaian, kecukupan, dan efektivitas SME, serta menunjukkan peningkatan kinerja energi yang berkelanjutan. Buktinya adalah tren EnPI.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18553,7 +18578,8 @@ window.QUIZ_BANK = {
     "Tidak pernah, baseline harus tetap"
    ],
    "a": 1,
-   "explain": "ISO 50001 6.5: EnB direvisi jika EnPI tidak lagi mencerminkan kinerja, terjadi perubahan besar pada faktor statis, atau sesuai metode yang ditetapkan sebelumnya. Revisi harus didokumentasikan."
+   "explain": "ISO 50001 6.5: EnB direvisi jika EnPI tidak lagi mencerminkan kinerja, terjadi perubahan besar pada faktor statis, atau sesuai metode yang ditetapkan sebelumnya. Revisi harus didokumentasikan.",
+   "bab": "inti-3"
   }
  ],
  "4F.01": [
@@ -18567,7 +18593,8 @@ window.QUIZ_BANK = {
     "Listrik, termal, mekanikal"
    ],
    "a": 1,
-   "explain": "Audit awal memakai data sekunder dan pengamatan singkat untuk peluang kasar; audit rinci menambah pengukuran dan analisis kelayakan; investment grade memakai pengukuran intensif dan analisis finansial yang cukup untuk keputusan investasi besar."
+   "explain": "Audit awal memakai data sekunder dan pengamatan singkat untuk peluang kasar; audit rinci menambah pengukuran dan analisis kelayakan; investment grade memakai pengukuran intensif dan analisis finansial yang cukup untuk keputusan investasi besar.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18579,7 +18606,8 @@ window.QUIZ_BANK = {
     "Tarif konsultan"
    ],
    "a": 1,
-   "explain": "Tanpa tujuan dan lingkup yang jelas, tim tidak tahu sistem mana yang diukur dan sedalam apa. Lingkup menentukan tim, alat, durasi, dan biaya."
+   "explain": "Tanpa tujuan dan lingkup yang jelas, tim tidak tahu sistem mana yang diukur dan sedalam apa. Lingkup menentukan tim, alat, durasi, dan biaya.",
+   "bab": "inti-2"
   }
  ],
  "4F.02": [
@@ -18593,7 +18621,8 @@ window.QUIZ_BANK = {
     "Rekomendasi investasi"
    ],
    "a": 1,
-   "explain": "Rapat pembukaan menyelaraskan harapan dan mendapatkan komitmen akses. Hasil dan rekomendasi baru disampaikan di rapat penutupan setelah analisis."
+   "explain": "Rapat pembukaan menyelaraskan harapan dan mendapatkan komitmen akses. Hasil dan rekomendasi baru disampaikan di rapat penutupan setelah analisis.",
+   "bab": "inti-1"
   }
  ],
  "4F.03": [
@@ -18607,7 +18636,8 @@ window.QUIZ_BANK = {
     "Rupiah per bulan"
    ],
    "a": 1,
-   "explain": "IKE adalah energi per luas lantai per satuan waktu, lazimnya kWh/m²/tahun untuk perbandingan dengan standar efisiensi gedung. Luas yang dipakai adalah luas lantai kotor atau luas ber-AC sesuai acuan yang dinyatakan."
+   "explain": "IKE adalah energi per luas lantai per satuan waktu, lazimnya kWh/m²/tahun untuk perbandingan dengan standar efisiensi gedung. Luas yang dipakai adalah luas lantai kotor atau luas ber-AC sesuai acuan yang dinyatakan.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18619,7 +18649,8 @@ window.QUIZ_BANK = {
     "1 minggu"
    ],
    "a": 2,
-   "explain": "Dua belas bulan menangkap siklus musiman (musim hujan/kemarau, libur, puncak okupansi). Dua puluh empat bulan lebih baik untuk melihat tren."
+   "explain": "Dua belas bulan menangkap siklus musiman (musim hujan/kemarau, libur, puncak okupansi). Dua puluh empat bulan lebih baik untuk melihat tren.",
+   "bab": "inti-5"
   }
  ],
  "4F.04": [
@@ -18633,7 +18664,8 @@ window.QUIZ_BANK = {
     "Suhu ruangan"
    ],
    "a": 0,
-   "explain": "kW/TR menunjukkan daya listrik yang dibutuhkan untuk tiap ton pendinginan; makin kecil makin efisien. COP = kapasitas pendinginan / daya masukan. Keduanya butuh pengukuran aliran air, ΔT, dan daya listrik."
+   "explain": "kW/TR menunjukkan daya listrik yang dibutuhkan untuk tiap ton pendinginan; makin kecil makin efisien. COP = kapasitas pendinginan / daya masukan. Keduanya butuh pengukuran aliran air, ΔT, dan daya listrik.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18645,7 +18677,8 @@ window.QUIZ_BANK = {
     "Metode nameplate"
    ],
    "a": 1,
-   "explain": "Metode tidak langsung menghitung efisiensi = 100% − jumlah kerugian (gas buang kering, uap air, CO, radiasi, blowdown). Metode langsung membandingkan energi uap keluar dengan energi bahan bakar masuk."
+   "explain": "Metode tidak langsung menghitung efisiensi = 100% − jumlah kerugian (gas buang kering, uap air, CO, radiasi, blowdown). Metode langsung membandingkan energi uap keluar dengan energi bahan bakar masuk.",
+   "bab": "inti-3"
   }
  ],
  "4F.05": [
@@ -18659,7 +18692,8 @@ window.QUIZ_BANK = {
     "Frekuensi tidak stabil"
    ],
    "a": 1,
-   "explain": "PF rendah berarti arus lebih besar untuk daya aktif yang sama, rugi jaringan naik, kapasitas trafo terpakai sia-sia, dan PLN mengenakan kelebihan kVARh bila PF di bawah 0,85. Kompensasi dengan kapasitor bank."
+   "explain": "PF rendah berarti arus lebih besar untuk daya aktif yang sama, rugi jaringan naik, kapasitas trafo terpakai sia-sia, dan PLN mengenakan kelebihan kVARh bila PF di bawah 0,85. Kompensasi dengan kapasitor bank.",
+   "bab": "teori"
   },
   {
    "type": "theory",
@@ -18671,7 +18705,8 @@ window.QUIZ_BANK = {
     "Foto gedung"
    ],
    "a": 1,
-   "explain": "SLD menunjukkan topologi, kapasitas trafo, pembagian beban, dan titik ukur yang mungkin. Tanpa SLD, perencanaan titik pengukuran tidak aman dan tidak efisien."
+   "explain": "SLD menunjukkan topologi, kapasitas trafo, pembagian beban, dan titik ukur yang mungkin. Tanpa SLD, perencanaan titik pengukuran tidak aman dan tidak efisien.",
+   "bab": "inti-1"
   }
  ],
  "4F.06": [
@@ -18685,7 +18720,8 @@ window.QUIZ_BANK = {
     "Kualitas udara dalam ruang"
    ],
    "a": 1,
-   "explain": "OTTV mengukur beban panas yang masuk lewat selubung; nilai besar berarti beban AC besar. SNI 6389:2011 menetapkan batas 35 W/m²."
+   "explain": "OTTV mengukur beban panas yang masuk lewat selubung; nilai besar berarti beban AC besar. SNI 6389:2011 menetapkan batas 35 W/m².",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18697,7 +18733,8 @@ window.QUIZ_BANK = {
     "5 lux"
    ],
    "a": 1,
-   "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum sekitar 12 W/m². Lux meter dipakai pada bidang kerja (±0,8 m dari lantai)."
+   "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum sekitar 12 W/m². Lux meter dipakai pada bidang kerja (±0,8 m dari lantai).",
+   "bab": "inti-2"
   }
  ],
  "4F.07": [
@@ -18711,7 +18748,8 @@ window.QUIZ_BANK = {
     "Tinggi tangki"
    ],
    "a": 1,
-   "explain": "Specific power = kW / (m³/menit) adalah indikator utama kompresor. Kebocoran diukur dengan uji beban/tanpa beban saat pabrik berhenti."
+   "explain": "Specific power = kW / (m³/menit) adalah indikator utama kompresor. Kebocoran diukur dengan uji beban/tanpa beban saat pabrik berhenti.",
+   "bab": "inti-2"
   }
  ],
  "4F.08": [
@@ -18725,7 +18763,8 @@ window.QUIZ_BANK = {
     "Meminta satpam membantu"
    ],
    "a": 1,
-   "explain": "Pemasangan pada panel berenergi berisiko arc flash dan sengatan. Prosedur keselamatan, APD, dan pendamping berwenang wajib; kerja aman adalah KUK yang selalu ditanyakan asesor."
+   "explain": "Pemasangan pada panel berenergi berisiko arc flash dan sengatan. Prosedur keselamatan, APD, dan pendamping berwenang wajib; kerja aman adalah KUK yang selalu ditanyakan asesor.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -18737,7 +18776,8 @@ window.QUIZ_BANK = {
     "Cukup satu pembacaan"
    ],
    "a": 1,
-   "explain": "Pola beban berubah per shift dan per hari kerja/libur. Logging seminggu menangkap seluruh siklus; interval pendek menangkap puncak."
+   "explain": "Pola beban berubah per shift dan per hari kerja/libur. Logging seminggu menangkap seluruh siklus; interval pendek menangkap puncak.",
+   "bab": "inti-4"
   }
  ],
  "4F.09": [
@@ -18751,7 +18791,8 @@ window.QUIZ_BANK = {
     "Matikan lift"
    ],
    "a": 1,
-   "explain": "Prinsip audit: kurangi beban dulu, baru perbaiki sistem. Beban panas selubung barat adalah sumber masalah; mengganti chiller tanpa mengurangi beban adalah investasi yang salah urutan."
+   "explain": "Prinsip audit: kurangi beban dulu, baru perbaiki sistem. Beban panas selubung barat adalah sumber masalah; mengganti chiller tanpa mengurangi beban adalah investasi yang salah urutan.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18763,7 +18804,8 @@ window.QUIZ_BANK = {
     "Renovasi fasad"
    ],
    "a": 1,
-   "explain": "Peluang perilaku dan operasional tidak butuh investasi: jadwal, set point, disiplin mematikan. Biasanya 5–15% penghematan dan menjadi rekomendasi pertama."
+   "explain": "Peluang perilaku dan operasional tidak butuh investasi: jadwal, set point, disiplin mematikan. Biasanya 5–15% penghematan dan menjadi rekomendasi pertama.",
+   "bab": "inti-1"
   }
  ],
  "4F.10": [
@@ -18777,7 +18819,8 @@ window.QUIZ_BANK = {
     "Mengukur lux"
    ],
    "a": 1,
-   "explain": "Citra termal memvisualkan perbedaan suhu permukaan sehingga isolasi rusak, steam trap gagal, dan koneksi listrik panas cepat terdeteksi. Kuantifikasi kehilangan panas tetap perlu perhitungan."
+   "explain": "Citra termal memvisualkan perbedaan suhu permukaan sehingga isolasi rusak, steam trap gagal, dan koneksi listrik panas cepat terdeteksi. Kuantifikasi kehilangan panas tetap perlu perhitungan.",
+   "bab": "inti-1"
   }
  ],
  "4F.11": [
@@ -18791,7 +18834,8 @@ window.QUIZ_BANK = {
     "Faktor daya naik"
    ],
    "a": 1,
-   "explain": "Ketidakseimbangan tegangan kecil menimbulkan ketidakseimbangan arus yang jauh lebih besar; NEMA merekomendasikan ketidakseimbangan tegangan di bawah 1%. Periksa distribusi beban satu fasa dan koneksi."
+   "explain": "Ketidakseimbangan tegangan kecil menimbulkan ketidakseimbangan arus yang jauh lebih besar; NEMA merekomendasikan ketidakseimbangan tegangan di bawah 1%. Periksa distribusi beban satu fasa dan koneksi.",
+   "bab": "inti-2"
   }
  ],
  "4F.12": [
@@ -18805,7 +18849,8 @@ window.QUIZ_BANK = {
     "Di ruang panel"
    ],
    "a": 1,
-   "explain": "Set point terlalu rendah adalah pemborosan umum. Pengukuran di zona hunian saat puncak menunjukkan kondisi nyata, dan kenaikan set point 1 °C menghemat sekitar 3–6% energi AC."
+   "explain": "Set point terlalu rendah adalah pemborosan umum. Pengukuran di zona hunian saat puncak menunjukkan kondisi nyata, dan kenaikan set point 1 °C menghemat sekitar 3–6% energi AC.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18817,7 +18862,8 @@ window.QUIZ_BANK = {
     "Baterai cadangan saja"
    ],
    "a": 1,
-   "explain": "Hasil ukur tanpa kalibrasi tidak dapat dipertanggungjawabkan. Nomor seri dan tanggal kalibrasi dicantumkan di laporan sebagai bagian dari ketertelusuran."
+   "explain": "Hasil ukur tanpa kalibrasi tidak dapat dipertanggungjawabkan. Nomor seri dan tanggal kalibrasi dicantumkan di laporan sebagai bagian dari ketertelusuran.",
+   "bab": "inti-5"
   }
  ],
  "4F.13": [
@@ -18831,7 +18877,8 @@ window.QUIZ_BANK = {
     "Tidak bisa disimpulkan"
    ],
    "a": 1,
-   "explain": "O₂ ideal gas sekitar 2–3%, bahan bakar cair 3–4%. O₂ 8% berarti udara berlebih sekitar 60%, membawa panas keluar cerobong. Suhu gas buang tinggi juga menandakan fouling. Keduanya adalah peluang no/low cost."
+   "explain": "O₂ ideal gas sekitar 2–3%, bahan bakar cair 3–4%. O₂ 8% berarti udara berlebih sekitar 60%, membawa panas keluar cerobong. Suhu gas buang tinggi juga menandakan fouling. Keduanya adalah peluang no/low cost.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -18843,7 +18890,8 @@ window.QUIZ_BANK = {
     "0,6 kW/TR"
    ],
    "a": 1,
-   "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial."
+   "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial.",
+   "bab": "inti-3"
   }
  ],
  "4F.14": [
@@ -18857,7 +18905,8 @@ window.QUIZ_BANK = {
     "Beban kapasitif"
    ],
    "a": 1,
-   "explain": "Beban elektronik menarik arus non-sinus. IEEE 519 membatasi distorsi; THD arus tinggi menaikkan rugi dan dapat mengganggu kapasitor bank (resonansi). Solusi: reaktor, filter aktif/pasif."
+   "explain": "Beban elektronik menarik arus non-sinus. IEEE 519 membatasi distorsi; THD arus tinggi menaikkan rugi dan dapat mengganggu kapasitor bank (resonansi). Solusi: reaktor, filter aktif/pasif.",
+   "bab": "inti-5"
   }
  ],
  "4F.15": [
@@ -18871,7 +18920,8 @@ window.QUIZ_BANK = {
     "Rp 1,2 juta"
    ],
    "a": 1,
-   "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini."
+   "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18883,7 +18933,8 @@ window.QUIZ_BANK = {
     "Umur peralatan"
    ],
    "a": 1,
-   "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR."
+   "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -18895,7 +18946,8 @@ window.QUIZ_BANK = {
     "Tidak masalah"
    ],
    "a": 1,
-   "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya."
+   "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya.",
+   "bab": "inti-2"
   }
  ],
  "4F.16": [
@@ -18909,7 +18961,8 @@ window.QUIZ_BANK = {
     "Mengabaikan karena laporan sudah selesai"
    ],
    "a": 1,
-   "explain": "Rapat penutupan justru dimaksudkan untuk klarifikasi fakta sebelum laporan final. Data yang disepakati bersama membuat rekomendasi lebih mungkin diimplementasikan."
+   "explain": "Rapat penutupan justru dimaksudkan untuk klarifikasi fakta sebelum laporan final. Data yang disepakati bersama membuat rekomendasi lebih mungkin diimplementasikan.",
+   "bab": "inti-1"
   }
  ],
  "4F.17": [
@@ -18923,7 +18976,8 @@ window.QUIZ_BANK = {
     "Berdasarkan nama auditor"
    ],
    "a": 1,
-   "explain": "Pengelompokan menurut biaya memungkinkan klien langsung mengeksekusi yang tanpa biaya, sambil merencanakan anggaran untuk yang besar. Setiap rekomendasi harus terukur dan dapat diverifikasi."
+   "explain": "Pengelompokan menurut biaya memungkinkan klien langsung mengeksekusi yang tanpa biaya, sambil merencanakan anggaran untuk yang besar. Setiap rekomendasi harus terukur dan dapat diverifikasi.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -18935,7 +18989,8 @@ window.QUIZ_BANK = {
     "CV auditor"
    ],
    "a": 1,
-   "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana."
+   "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana.",
+   "bab": "inti-1"
   }
  ],
  "4F.18": [
@@ -18949,7 +19004,8 @@ window.QUIZ_BANK = {
     "inspeksi keselamatan kerja di area produksi yang berisiko tinggi"
    ],
    "a": 1,
-   "explain": "Panduan menyebut audit energi sebagai diagnosis kondisi fasilitas terkait kinerja dan konsumsi energinya. Dari diagnosis itu ditetapkan langkah untuk menaikkan efisiensi atau beralih ke sumber energi yang lebih murah. Pemeriksaan izin usaha adalah urusan administrasi, uji mutu produk adalah urusan pengendalian mutu, dan inspeksi keselamatan adalah urusan K3; ketiganya bisa bersinggungan dengan audit tetapi bukan inti audit energi."
+   "explain": "Panduan menyebut audit energi sebagai diagnosis kondisi fasilitas terkait kinerja dan konsumsi energinya. Dari diagnosis itu ditetapkan langkah untuk menaikkan efisiensi atau beralih ke sumber energi yang lebih murah. Pemeriksaan izin usaha adalah urusan administrasi, uji mutu produk adalah urusan pengendalian mutu, dan inspeksi keselamatan adalah urusan K3; ketiganya bisa bersinggungan dengan audit tetapi bukan inti audit energi.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18961,7 +19017,8 @@ window.QUIZ_BANK = {
     "menyusun rencana aksi untuk efisiensi lebih tinggi, biaya energi lebih rendah, atau keduanya"
    ],
    "a": 3,
-   "explain": "Panduan menyatakan tujuan menyeluruh audit adalah mendukung fasilitas menyusun garis besar rencana aksi untuk efisiensi energi yang lebih tinggi atau biaya energi yang lebih rendah, dan kadang keduanya. Mengganti semua peralatan bukan tujuan karena banyak langkah hemat justru tanpa investasi. Sekadar memenuhi pelaporan tanpa perubahan tidak menghasilkan penghematan, dan pengurangan karyawan tidak berkaitan dengan efisiensi energi."
+   "explain": "Panduan menyatakan tujuan menyeluruh audit adalah mendukung fasilitas menyusun garis besar rencana aksi untuk efisiensi energi yang lebih tinggi atau biaya energi yang lebih rendah, dan kadang keduanya. Mengganti semua peralatan bukan tujuan karena banyak langkah hemat justru tanpa investasi. Sekadar memenuhi pelaporan tanpa perubahan tidak menghasilkan penghematan, dan pengurangan karyawan tidak berkaitan dengan efisiensi energi.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18973,7 +19030,8 @@ window.QUIZ_BANK = {
     "rancangan teknis lengkap untuk pemasangan peralatan pemulihan panas buang"
    ],
    "a": 0,
-   "explain": "Audit tingkat 1 adalah penilaian cepat atas konsumsi dan kinerja energi yang memberi rencana aksi dan titik fokus bagi audit tingkat 2, sehingga dapat dipakai sebagai penunjuk arah. Daftar langkah hemat dengan analisis biaya dan prioritas investasi, serta penilaian rinci tiap sistem seperti pompa, fan, dan uap, adalah ciri audit tingkat 2. Rancangan teknis pemasangan alat bahkan berada di luar audit, yaitu tahap rekayasa proyek."
+   "explain": "Audit tingkat 1 adalah penilaian cepat atas konsumsi dan kinerja energi yang memberi rencana aksi dan titik fokus bagi audit tingkat 2, sehingga dapat dipakai sebagai penunjuk arah. Daftar langkah hemat dengan analisis biaya dan prioritas investasi, serta penilaian rinci tiap sistem seperti pompa, fan, dan uap, adalah ciri audit tingkat 2. Rancangan teknis pemasangan alat bahkan berada di luar audit, yaitu tahap rekayasa proyek.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18985,7 +19043,8 @@ window.QUIZ_BANK = {
     "rekomendasi yang dihasilkan kurang spesifik"
    ],
    "a": 2,
-   "explain": "Panduan menuliskan kekurangan audit tingkat 2 hanya satu, yaitu biayanya tinggi. Keyakinan rendah justru kekurangan audit tingkat 1. Gambaran yang terlalu umum juga sifat audit tingkat 1, karena tingkat 2 memberi gambaran kinerja yang lebih akurat. Rekomendasi yang kurang spesifik bertentangan dengan kelebihan tingkat 2, yang menghasilkan rekomendasi perbaikan lebih spesifik lengkap dengan analisis biaya."
+   "explain": "Panduan menuliskan kekurangan audit tingkat 2 hanya satu, yaitu biayanya tinggi. Keyakinan rendah justru kekurangan audit tingkat 1. Gambaran yang terlalu umum juga sifat audit tingkat 1, karena tingkat 2 memberi gambaran kinerja yang lebih akurat. Rekomendasi yang kurang spesifik bertentangan dengan kelebihan tingkat 2, yang menghasilkan rekomendasi perbaikan lebih spesifik lengkap dengan analisis biaya.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18997,7 +19056,8 @@ window.QUIZ_BANK = {
     "prosedur akreditasi bagi lembaga yang menyelenggarakan sertifikasi auditor"
    ],
    "a": 1,
-   "explain": "Karena auditor diasumsikan sudah memiliki pengetahuan energi yang memadai, panduan dirancang untuk memberi pendekatan sistematis: metodologi dan pendekatan audit serta alat pendukung berupa ceklis, kuesioner, dan analisis data. Teori dasar dari awal tidak menjadi fokus. Daftar harga peralatan tidak dimuat karena cepat usang, dan prosedur akreditasi lembaga sertifikasi bukan topik panduan teknis audit."
+   "explain": "Karena auditor diasumsikan sudah memiliki pengetahuan energi yang memadai, panduan dirancang untuk memberi pendekatan sistematis: metodologi dan pendekatan audit serta alat pendukung berupa ceklis, kuesioner, dan analisis data. Teori dasar dari awal tidak menjadi fokus. Daftar harga peralatan tidak dimuat karena cepat usang, dan prosedur akreditasi lembaga sertifikasi bukan topik panduan teknis audit.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19009,7 +19069,8 @@ window.QUIZ_BANK = {
     "mencapai 2.000 TOE atau lebih"
    ],
    "a": 0,
-   "explain": "UU 50/2010/QH12 di Vietnam mewajibkan audit bagi pengguna energi intensif dengan konsumsi mulai 1.000 TOE per tahun untuk industri dan 500 TOE per tahun untuk komersial. Angka 500 TOE adalah ambang komersial, bukan industri. Angka 4.000 TOE adalah ambang industri dan transportasi di Indonesia menurut PP 33/2023, sehingga tidak boleh dicampur dengan contoh Vietnam. Angka 2.000 TOE tidak disebut dalam panduan."
+   "explain": "UU 50/2010/QH12 di Vietnam mewajibkan audit bagi pengguna energi intensif dengan konsumsi mulai 1.000 TOE per tahun untuk industri dan 500 TOE per tahun untuk komersial. Angka 500 TOE adalah ambang komersial, bukan industri. Angka 4.000 TOE adalah ambang industri dan transportasi di Indonesia menurut PP 33/2023, sehingga tidak boleh dicampur dengan contoh Vietnam. Angka 2.000 TOE tidak disebut dalam panduan.",
+   "bab": "inti-3"
   }
  ],
  "4F.19": [
@@ -19023,7 +19084,8 @@ window.QUIZ_BANK = {
     "merek alat ukur yang akan disewa"
    ],
    "a": 2,
-   "explain": "Panduan menyatakan tujuan audit harus didefinisikan dengan jelas sebelum perencanaan audit, karena tujuan menentukan lingkup, kedalaman, dan sumber daya. Daftar langkah hemat dan besar penghematan baru diketahui setelah data dikumpulkan dan dianalisis, sehingga tidak bisa ditetapkan di awal. Merek alat bukan dasar perencanaan; yang penting adalah jenis parameter yang harus diukur."
+   "explain": "Panduan menyatakan tujuan audit harus didefinisikan dengan jelas sebelum perencanaan audit, karena tujuan menentukan lingkup, kedalaman, dan sumber daya. Daftar langkah hemat dan besar penghematan baru diketahui setelah data dikumpulkan dan dianalisis, sehingga tidak bisa ditetapkan di awal. Merek alat bukan dasar perencanaan; yang penting adalah jenis parameter yang harus diukur.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19035,7 +19097,8 @@ window.QUIZ_BANK = {
     "struktur organisasi perusahaan yang diaudit"
    ],
    "a": 0,
-   "explain": "Panduan mendefinisikan rencana audit sebagai uraian strategi dan prosedur audit, termasuk langkah persiapan, jadwal tiap langkah, dan tugas anggota tim. Hasil pengukuran dan temuan adalah isi laporan audit, bukan rencana. Anggaran investasi langkah hemat dihitung pada tahap analisis, dan struktur organisasi klien hanya informasi pendukung yang dikumpulkan lewat kuesioner."
+   "explain": "Panduan mendefinisikan rencana audit sebagai uraian strategi dan prosedur audit, termasuk langkah persiapan, jadwal tiap langkah, dan tugas anggota tim. Hasil pengukuran dan temuan adalah isi laporan audit, bukan rencana. Anggaran investasi langkah hemat dihitung pada tahap analisis, dan struktur organisasi klien hanya informasi pendukung yang dikumpulkan lewat kuesioner.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19047,7 +19110,8 @@ window.QUIZ_BANK = {
     "sumber daya manusia, keuangan, waktu, dan alat ukur"
    ],
    "a": 3,
-   "explain": "Panduan menyebut sumber daya audit terdiri atas sumber daya manusia, keuangan, waktu, dan alat ukur yang tersedia, ditambah prosedur dan perlengkapan keselamatan yang harus disiapkan. Listrik, bahan bakar, air, dan udara tekan adalah jenis energi atau utilitas yang diaudit. Daftar jabatan orang hanya satu bagian dari sumber daya manusia, sedangkan laporan, ceklis, dan kuesioner adalah dokumen kerja, bukan sumber daya."
+   "explain": "Panduan menyebut sumber daya audit terdiri atas sumber daya manusia, keuangan, waktu, dan alat ukur yang tersedia, ditambah prosedur dan perlengkapan keselamatan yang harus disiapkan. Listrik, bahan bakar, air, dan udara tekan adalah jenis energi atau utilitas yang diaudit. Daftar jabatan orang hanya satu bagian dari sumber daya manusia, sedangkan laporan, ceklis, dan kuesioner adalah dokumen kerja, bukan sumber daya.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19059,7 +19123,8 @@ window.QUIZ_BANK = {
     "pengganti ceklis pengumpulan data di lapangan"
    ],
    "a": 1,
-   "explain": "Panduan menegaskan rencana audit adalah alat komunikasi yang vital untuk memastikan audit konsisten, lengkap, dan efektif dalam memakai sumber daya. Rencana tidak menggantikan perjanjian kerja yang mengatur hak dan kewajiban para pihak. Rencana juga bukan laporan akhir, dan tidak menggantikan ceklis, karena ceklis justru salah satu langkah yang dijadwalkan di dalam rencana."
+   "explain": "Panduan menegaskan rencana audit adalah alat komunikasi yang vital untuk memastikan audit konsisten, lengkap, dan efektif dalam memakai sumber daya. Rencana tidak menggantikan perjanjian kerja yang mengatur hak dan kewajiban para pihak. Rencana juga bukan laporan akhir, dan tidak menggantikan ceklis, karena ceklis justru salah satu langkah yang dijadwalkan di dalam rencana.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19071,7 +19136,8 @@ window.QUIZ_BANK = {
     "bekerja di perusahaan konsultan yang terakreditasi"
    ],
    "a": 2,
-   "explain": "Panduan menulis bahwa sertifikat auditor energi adalah bukti auditor telah mengikuti pelatihan dan lulus ujian. Syarat sepuluh audit tidak disebut; yang disebut sebagai kriteria penyaringan adalah ikut sedikitnya dua audit. Gelar magister tidak disyaratkan, karena latar sarjana teknik sudah diutamakan. Tempat bekerja di konsultan terakreditasi juga bukan isi sertifikat."
+   "explain": "Panduan menulis bahwa sertifikat auditor energi adalah bukti auditor telah mengikuti pelatihan dan lulus ujian. Syarat sepuluh audit tidak disebut; yang disebut sebagai kriteria penyaringan adalah ikut sedikitnya dua audit. Gelar magister tidak disyaratkan, karena latar sarjana teknik sudah diutamakan. Tempat bekerja di konsultan terakreditasi juga bukan isi sertifikat.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19083,7 +19149,8 @@ window.QUIZ_BANK = {
     "sumber daya manusia dan sumber daya teknis"
    ],
    "a": 3,
-   "explain": "Bagian 1.2 panduan menyatakan sumber daya yang diperlukan untuk audit adalah sumber daya manusia dan sumber daya teknis, dan keduanya harus disiapkan dengan baik untuk menjamin mutu audit. Anggaran promosi tidak relevan, sedangkan anggaran perjalanan hanya bagian dari biaya. Data produksi adalah bahan analisis, bukan sumber daya audit, dan komputer hanya alat bantu kantor."
+   "explain": "Bagian 1.2 panduan menyatakan sumber daya yang diperlukan untuk audit adalah sumber daya manusia dan sumber daya teknis, dan keduanya harus disiapkan dengan baik untuk menjamin mutu audit. Anggaran promosi tidak relevan, sedangkan anggaran perjalanan hanya bagian dari biaya. Data produksi adalah bahan analisis, bukan sumber daya audit, dan komputer hanya alat bantu kantor.",
+   "bab": "inti-1"
   }
  ],
  "4F.20": [
@@ -19097,7 +19164,8 @@ window.QUIZ_BANK = {
     "Benchmarking, pengurangan konsumsi, lalu neraca energi"
    ],
    "a": 1,
-   "explain": "Pendekatan panduan dimulai dengan benchmarking untuk mengetahui seberapa jauh kinerja pabrik dari pembanding, lalu neraca energi untuk menemukan di mana rugi terjadi, baru kemudian merumuskan pengurangan konsumsi dengan memperkecil rugi itu. Menaruh neraca di depan benchmarking membuat auditor tidak tahu besar target yang dikejar. Merancang pengurangan konsumsi sebelum neraca disusun berarti mengusulkan langkah tanpa mengetahui lokasi rugi."
+   "explain": "Pendekatan panduan dimulai dengan benchmarking untuk mengetahui seberapa jauh kinerja pabrik dari pembanding, lalu neraca energi untuk menemukan di mana rugi terjadi, baru kemudian merumuskan pengurangan konsumsi dengan memperkecil rugi itu. Menaruh neraca di depan benchmarking membuat auditor tidak tahu besar target yang dikejar. Merancang pengurangan konsumsi sebelum neraca disusun berarti mengusulkan langkah tanpa mengetahui lokasi rugi.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19109,7 +19177,8 @@ window.QUIZ_BANK = {
     "Benchmarking antarperusahaan dalam satu kawasan"
    ],
    "a": 2,
-   "explain": "Panduan menyebut pembanding ‘sesuatu yang sebanding’ bisa internal, seperti kinerja pada waktu yang sama tahun lalu, atau eksternal, seperti fasilitas sejenis di tempat lain. Membandingkan dengan periode yang sama tahun lalu di pabrik sendiri termasuk internal. Pembanding pabrik sejenis, praktik terbaik internasional, dan benchmark kawasan semuanya melibatkan pihak luar sehingga termasuk benchmarking eksternal."
+   "explain": "Panduan menyebut pembanding ‘sesuatu yang sebanding’ bisa internal, seperti kinerja pada waktu yang sama tahun lalu, atau eksternal, seperti fasilitas sejenis di tempat lain. Membandingkan dengan periode yang sama tahun lalu di pabrik sendiri termasuk internal. Pembanding pabrik sejenis, praktik terbaik internasional, dan benchmark kawasan semuanya melibatkan pihak luar sehingga termasuk benchmarking eksternal.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19121,7 +19190,8 @@ window.QUIZ_BANK = {
     "Energi masuk sama dengan energi berguna dikurangi rugi-rugi"
    ],
    "a": 0,
-   "explain": "Neraca energi berangkat dari kekekalan energi: semua energi yang masuk ke sistem keluar sebagai energi berguna atau sebagai rugi. Dengan mengukur masukan dan keluaran berguna, rugi dapat dihitung dan dipilah per lokasi. Rumusan energi berguna = masuk + rugi atau masuk = berguna − rugi membalik tanda sehingga rugi menjadi negatif. Rugi = masuk × efisiensi justru menghasilkan energi berguna, bukan rugi."
+   "explain": "Neraca energi berangkat dari kekekalan energi: semua energi yang masuk ke sistem keluar sebagai energi berguna atau sebagai rugi. Dengan mengukur masukan dan keluaran berguna, rugi dapat dihitung dan dipilah per lokasi. Rumusan energi berguna = masuk + rugi atau masuk = berguna − rugi membalik tanda sehingga rugi menjadi negatif. Rugi = masuk × efisiensi justru menghasilkan energi berguna, bukan rugi.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19133,7 +19203,8 @@ window.QUIZ_BANK = {
     "Melakukan pekerjaan yang sama dengan energi lebih sedikit tanpa menurunkan kenyamanan atau mutu"
    ],
    "a": 3,
-   "explain": "Panduan mendefinisikan efisiensi energi sebagai mengurangi energi yang diperlukan untuk menghasilkan produk dan jasa, yaitu pekerjaan yang sama dengan energi lebih sedikit tanpa mengorbankan kenyamanan atau mutu. Mengurangi produksi menurunkan tagihan tetapi bukan efisiensi karena keluaran ikut turun. Menurunkan suhu sampai mutu turun melanggar syarat mutu. Mengganti semua peralatan adalah salah satu cara, bukan definisi, dan belum tentu layak."
+   "explain": "Panduan mendefinisikan efisiensi energi sebagai mengurangi energi yang diperlukan untuk menghasilkan produk dan jasa, yaitu pekerjaan yang sama dengan energi lebih sedikit tanpa mengorbankan kenyamanan atau mutu. Mengurangi produksi menurunkan tagihan tetapi bukan efisiensi karena keluaran ikut turun. Menurunkan suhu sampai mutu turun melanggar syarat mutu. Mengganti semua peralatan adalah salah satu cara, bukan definisi, dan belum tentu layak.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19145,7 +19216,8 @@ window.QUIZ_BANK = {
     "Kunjungan pendahuluan, rapat penutupan, dan sertifikasi"
    ],
    "a": 2,
-   "explain": "Panduan menyebut prosedur audit biasanya terdiri atas persiapan, pengumpulan data, serta interpretasi data dan temuan yang dituangkan dalam laporan. Pemasangan alat hemat dan verifikasi adalah tahap implementasi setelah audit. Benchmarking adalah bagian dari analisis, bukan langkah prosedur tersendiri, dan kalibrasi termasuk persiapan. Kunjungan pendahuluan juga bagian dari persiapan, sedangkan sertifikasi tidak termasuk prosedur audit."
+   "explain": "Panduan menyebut prosedur audit biasanya terdiri atas persiapan, pengumpulan data, serta interpretasi data dan temuan yang dituangkan dalam laporan. Pemasangan alat hemat dan verifikasi adalah tahap implementasi setelah audit. Benchmarking adalah bagian dari analisis, bukan langkah prosedur tersendiri, dan kalibrasi termasuk persiapan. Kunjungan pendahuluan juga bagian dari persiapan, sedangkan sertifikasi tidak termasuk prosedur audit.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19157,7 +19229,8 @@ window.QUIZ_BANK = {
     "Jumlah langkah hemat yang sudah dilaksanakan"
    ],
    "a": 1,
-   "explain": "EnPI paling praktis adalah intensitas energi atau konsumsi energi spesifik, yaitu energi (MJ, kWh, atau TOE) dibagi volume produksi, umumnya dalam ton. Indikator ini dapat dibandingkan antarperiode dan antarpabrik walau volume produksi berbeda. Total biaya bergantung pada tarif dan volume, daya terpasang tidak mencerminkan pemakaian sebenarnya, dan jumlah langkah hemat bukan ukuran kinerja energi."
+   "explain": "EnPI paling praktis adalah intensitas energi atau konsumsi energi spesifik, yaitu energi (MJ, kWh, atau TOE) dibagi volume produksi, umumnya dalam ton. Indikator ini dapat dibandingkan antarperiode dan antarpabrik walau volume produksi berbeda. Total biaya bergantung pada tarif dan volume, daya terpasang tidak mencerminkan pemakaian sebenarnya, dan jumlah langkah hemat bukan ukuran kinerja energi.",
+   "bab": "inti-8"
   }
  ],
  "4F.21": [
@@ -19171,7 +19244,8 @@ window.QUIZ_BANK = {
     "status organisasi beserta aliran dan konsumsi energinya, serta solusi penghematan energi"
    ],
    "a": 3,
-   "explain": "Panduan menyebut dua isi pokok laporan: status organisasi (informasi umum, proses produksi, aliran energi, konsumsi, EPI tahunan, rugi energi) dan solusi penghematan energi (langkah per golongan, evaluasi efektivitas, analisis ekonomi). Daftar pemasok energi bukan isi pokok. Pemisahan hasil ukur listrik dan termal hanya cara menyusun data, dan rencana audit adalah dokumen sebelum audit, bukan isi laporan."
+   "explain": "Panduan menyebut dua isi pokok laporan: status organisasi (informasi umum, proses produksi, aliran energi, konsumsi, EPI tahunan, rugi energi) dan solusi penghematan energi (langkah per golongan, evaluasi efektivitas, analisis ekonomi). Daftar pemasok energi bukan isi pokok. Pemisahan hasil ukur listrik dan termal hanya cara menyusun data, dan rencana audit adalah dokumen sebelum audit, bukan isi laporan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19183,7 +19257,8 @@ window.QUIZ_BANK = {
     "data mentah hasil pengukuran per jam"
    ],
    "a": 1,
-   "explain": "Templat menyebut ringkasan berisi ringkasan konsumsi energi perusahaan, ringkasan langkah hemat dengan prioritasnya, dan usulan langkah terpilih untuk dilaksanakan dan diinvestasikan. Riwayat dan struktur organisasi ada di bagian informasi umum. Daftar alat ukur ada di pendahuluan. Data mentah per jam masuk lampiran sebagai profil beban, bukan ringkasan."
+   "explain": "Templat menyebut ringkasan berisi ringkasan konsumsi energi perusahaan, ringkasan langkah hemat dengan prioritasnya, dan usulan langkah terpilih untuk dilaksanakan dan diinvestasikan. Riwayat dan struktur organisasi ada di bagian informasi umum. Daftar alat ukur ada di pendahuluan. Data mentah per jam masuk lampiran sebagai profil beban, bukan ringkasan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19195,7 +19270,8 @@ window.QUIZ_BANK = {
     "nilai kalor bahan bakar dan faktor emisi CO₂"
    ],
    "a": 0,
-   "explain": "Tabel ringkasan memuat untuk setiap langkah: penghematan listrik (kWh/tahun), penghematan bahan bakar (ton/tahun), perkiraan investasi, penghematan biaya per tahun, dan masa pengembalian dalam tahun, ditutup baris total. Data operator dan lembur tidak termasuk laporan energi. Tarif per blok waktu dan konsumsi bulanan ada di bagian energi, sedangkan nilai kalor dan faktor emisi ada di bagian kendala dan lampiran."
+   "explain": "Tabel ringkasan memuat untuk setiap langkah: penghematan listrik (kWh/tahun), penghematan bahan bakar (ton/tahun), perkiraan investasi, penghematan biaya per tahun, dan masa pengembalian dalam tahun, ditutup baris total. Data operator dan lembur tidak termasuk laporan energi. Tarif per blok waktu dan konsumsi bulanan ada di bagian energi, sedangkan nilai kalor dan faktor emisi ada di bagian kendala dan lampiran.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19207,7 +19283,8 @@ window.QUIZ_BANK = {
     "langkah wajib, dianjurkan, dan pilihan"
    ],
    "a": 2,
-   "explain": "Panduan mengelompokkan langkah hemat menurut besar investasinya: tanpa investasi (misalnya memperbaiki cara operasi), investasi rendah (misalnya pengatur waktu, lampu hemat energi), dan investasi tinggi (misalnya inverter motor, penggantian chiller). Pembagian listrik-termal-air adalah pembagian sistem. Jangka waktu dipakai pada rencana aksi, bukan golongan langkah. Kategori wajib-dianjurkan-pilihan tidak disebut panduan."
+   "explain": "Panduan mengelompokkan langkah hemat menurut besar investasinya: tanpa investasi (misalnya memperbaiki cara operasi), investasi rendah (misalnya pengatur waktu, lampu hemat energi), dan investasi tinggi (misalnya inverter motor, penggantian chiller). Pembagian listrik-termal-air adalah pembagian sistem. Jangka waktu dipakai pada rencana aksi, bukan golongan langkah. Kategori wajib-dianjurkan-pilihan tidak disebut panduan.",
+   "bab": "inti-9"
   },
   {
    "type": "theory",
@@ -19219,7 +19296,8 @@ window.QUIZ_BANK = {
     "1 tahun dan 5 tahun"
    ],
    "a": 3,
-   "explain": "Templat panduan meminta usulan rencana aksi bagi perusahaan dalam dua jangka, yaitu rencana 1 tahun dan rencana 5 tahun. Rencana 1 tahun cocok untuk langkah yang segera dapat dijalankan, sedangkan rencana 5 tahun untuk langkah berinvestasi tinggi. Jangka 3 dan 6 bulan, 1 bulan dan 1 tahun, atau 2 dan 10 tahun tidak disebut dalam templat."
+   "explain": "Templat panduan meminta usulan rencana aksi bagi perusahaan dalam dua jangka, yaitu rencana 1 tahun dan rencana 5 tahun. Rencana 1 tahun cocok untuk langkah yang segera dapat dijalankan, sedangkan rencana 5 tahun untuk langkah berinvestasi tinggi. Jangka 3 dan 6 bulan, 1 bulan dan 1 tahun, atau 2 dan 10 tahun tidak disebut dalam templat.",
+   "bab": "inti-10"
   },
   {
    "type": "theory",
@@ -19231,7 +19309,8 @@ window.QUIZ_BANK = {
     "salinan tagihan listrik bulanan"
    ],
    "a": 0,
-   "explain": "Templat menyebut deskripsi proses berupa diagram alir atau deskripsi kotak hitam proses produksi, lengkap dengan aliran masuk dan keluar energi, bahan, dan air, serta pengguna energi tidak efisien dan potensi penghematannya. Daftar karyawan tidak menggambarkan aliran energi. Foto tanpa keterangan tidak bisa dianalisis, dan tagihan listrik termasuk data energi atau lampiran."
+   "explain": "Templat menyebut deskripsi proses berupa diagram alir atau deskripsi kotak hitam proses produksi, lengkap dengan aliran masuk dan keluar energi, bahan, dan air, serta pengguna energi tidak efisien dan potensi penghematannya. Daftar karyawan tidak menggambarkan aliran energi. Foto tanpa keterangan tidak bisa dianalisis, dan tagihan listrik termasuk data energi atau lampiran.",
+   "bab": "inti-5"
   }
  ],
  "4F.22": [
@@ -19245,7 +19324,8 @@ window.QUIZ_BANK = {
     "Alat ini sekaligus menyimpan data tagihan dari perusahaan listrik"
    ],
    "a": 0,
-   "explain": "Panduan menekankan bahwa alat ukur portabel dipasang pada jalur ketika mesin bekerja, tanpa harus menghentikan motor. Tang melingkari kabel sehingga rangkaian tidak perlu diputus dan produksi tidak terganggu. Anggapan bahwa tang selalu lebih teliti daripada meter tetap tidak benar; meter tetap kelas tertentu bisa lebih teliti. Bekerja di dekat panel bertegangan tetap memerlukan APD dan prosedur K3 listrik, dan tang tidak terhubung dengan data tagihan."
+   "explain": "Panduan menekankan bahwa alat ukur portabel dipasang pada jalur ketika mesin bekerja, tanpa harus menghentikan motor. Tang melingkari kabel sehingga rangkaian tidak perlu diputus dan produksi tidak terganggu. Anggapan bahwa tang selalu lebih teliti daripada meter tetap tidak benar; meter tetap kelas tertentu bisa lebih teliti. Bekerja di dekat panel bertegangan tetap memerlukan APD dan prosedur K3 listrik, dan tang tidak terhubung dengan data tagihan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19257,7 +19337,8 @@ window.QUIZ_BANK = {
     "Menggantikan kebutuhan akan diagram satu garis instalasi"
    ],
    "a": 1,
-   "explain": "Power analyzer menurut panduan menganalisis sistem satu dan tiga fasa untuk Volt, Ampere, Watt, VAR, VA, Hz, dan kWh, dengan tang otomatis 20 A, 200 A, dan 1.000 A, serta dapat merekam data selama periode tertentu. Tang ampere biasa hanya membaca arus sesaat sehingga tidak memberi faktor daya maupun energi. Suhu sambungan diperiksa dengan termometer inframerah atau kamera termal. Diagram satu garis tetap diperlukan untuk merencanakan titik ukur."
+   "explain": "Power analyzer menurut panduan menganalisis sistem satu dan tiga fasa untuk Volt, Ampere, Watt, VAR, VA, Hz, dan kWh, dengan tang otomatis 20 A, 200 A, dan 1.000 A, serta dapat merekam data selama periode tertentu. Tang ampere biasa hanya membaca arus sesaat sehingga tidak memberi faktor daya maupun energi. Suhu sambungan diperiksa dengan termometer inframerah atau kamera termal. Diagram satu garis tetap diperlukan untuk merencanakan titik ukur.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19269,7 +19350,8 @@ window.QUIZ_BANK = {
     "Mengukur suhu permukaan lampu lalu mengonversinya menjadi lumen"
    ],
    "a": 2,
-   "explain": "Panduan menjelaskan lux meter terdiri atas sel fotovoltaik yang peka cahaya; cahaya yang jatuh diubah menjadi pulsa listrik lalu ditampilkan sebagai lux, yaitu lumen per meter persegi di bidang ukur. Mengalikan arus dengan efikasi hanya memberi perkiraan lumen keluaran lampu, bukan cahaya yang tiba di bidang kerja. Jumlah lampu per luas dan suhu permukaan lampu tidak mengukur iluminansi."
+   "explain": "Panduan menjelaskan lux meter terdiri atas sel fotovoltaik yang peka cahaya; cahaya yang jatuh diubah menjadi pulsa listrik lalu ditampilkan sebagai lux, yaitu lumen per meter persegi di bidang ukur. Mengalikan arus dengan efikasi hanya memberi perkiraan lumen keluaran lampu, bukan cahaya yang tiba di bidang kerja. Jumlah lampu per luas dan suhu permukaan lampu tidak mengukur iluminansi.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19281,7 +19363,8 @@ window.QUIZ_BANK = {
     "Mengukur laju aliran bahan bakar cair ke pembakar"
    ],
    "a": 1,
-   "explain": "Panduan menyebut penganalisis gas buang penting untuk sistem boiler, yaitu untuk menghitung jumlah udara berlebih dalam gas buang dan kerugian akibat pembakaran yang tidak tuntas. Kadar O₂ menunjukkan kelebihan udara, sedangkan CO menunjukkan bahan bakar yang tidak terbakar sempurna. Tekanan uap diukur dengan manometer, kualitas air umpan dengan alat uji air, dan laju bahan bakar dengan flowmeter, bukan dengan alat ini."
+   "explain": "Panduan menyebut penganalisis gas buang penting untuk sistem boiler, yaitu untuk menghitung jumlah udara berlebih dalam gas buang dan kerugian akibat pembakaran yang tidak tuntas. Kadar O₂ menunjukkan kelebihan udara, sedangkan CO menunjukkan bahan bakar yang tidak terbakar sempurna. Tekanan uap diukur dengan manometer, kualitas air umpan dengan alat uji air, dan laju bahan bakar dengan flowmeter, bukan dengan alat ini.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19293,7 +19376,8 @@ window.QUIZ_BANK = {
     "Stroboskop hanya dapat dipakai ketika motor dalam keadaan berhenti"
    ],
    "a": 0,
-   "explain": "Panduan membedakan tachometer kontak yang hanya dipakai di bagian yang mudah dijangkau, dan stroboskop yang bekerja tanpa kontak langsung, lebih canggih, dan lebih aman. Lampu kedip disetel sampai poros tampak diam sehingga putaran terbaca tanpa menyentuh bagian berputar. Stroboskop tidak mengukur daya. Putaran memang diukur karena berubah menurut frekuensi suplai, beban, dan slip, dan pengukuran dilakukan saat motor berputar."
+   "explain": "Panduan membedakan tachometer kontak yang hanya dipakai di bagian yang mudah dijangkau, dan stroboskop yang bekerja tanpa kontak langsung, lebih canggih, dan lebih aman. Lampu kedip disetel sampai poros tampak diam sehingga putaran terbaca tanpa menyentuh bagian berputar. Stroboskop tidak mengukur daya. Putaran memang diukur karena berubah menurut frekuensi suplai, beban, dan slip, dan pengukuran dilakukan saat motor berputar.",
+   "bab": "inti-6"
   },
   {
    "type": "theory",
@@ -19305,7 +19389,8 @@ window.QUIZ_BANK = {
     "Pemancar dan penerima ditempel di luar pipa sehingga aliran terbaca tanpa membuka pipa"
    ],
    "a": 3,
-   "explain": "Flowmeter ultrasonik memakai efek Doppler atau prinsip gelombang ultrasonik; pemancar dan penerima dipasang berseberangan di luar pipa, dan alat langsung menampilkan laju aliran air atau fluida di dalamnya. Tidak ada pemotongan pipa dan tidak ada bagian yang masuk ke aliran, berbeda dengan meter baling-baling. Alat ini justru dirancang untuk cairan di dalam pipa, sehingga anggapan bahwa ia hanya untuk udara keliru."
+   "explain": "Flowmeter ultrasonik memakai efek Doppler atau prinsip gelombang ultrasonik; pemancar dan penerima dipasang berseberangan di luar pipa, dan alat langsung menampilkan laju aliran air atau fluida di dalamnya. Tidak ada pemotongan pipa dan tidak ada bagian yang masuk ke aliran, berbeda dengan meter baling-baling. Alat ini justru dirancang untuk cairan di dalam pipa, sehingga anggapan bahwa ia hanya untuk udara keliru.",
+   "bab": "inti-6"
   }
  ],
  "4F.23": [
@@ -19319,7 +19404,8 @@ window.QUIZ_BANK = {
     "Rencana pemasaran dan target penjualan tahun depan"
    ],
    "a": 1,
-   "explain": "Panduan mendaftar nama dan alamat, narahubung, kegiatan utama, tahun mulai beroperasi, kapasitas produksi desain dan aktual, jumlah karyawan (manajer, teknis, produksi), serta bagan organisasi dan tata letak. Kapasitas desain dan aktual penting karena memengaruhi konsumsi energi spesifik. Harga saham, daftar pemasok kemasan, dan rencana pemasaran tidak dipakai dalam analisis energi."
+   "explain": "Panduan mendaftar nama dan alamat, narahubung, kegiatan utama, tahun mulai beroperasi, kapasitas produksi desain dan aktual, jumlah karyawan (manajer, teknis, produksi), serta bagan organisasi dan tata letak. Kapasitas desain dan aktual penting karena memengaruhi konsumsi energi spesifik. Harga saham, daftar pemasok kemasan, dan rencana pemasaran tidak dipakai dalam analisis energi.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19331,7 +19417,8 @@ window.QUIZ_BANK = {
     "Menggantikan kebutuhan pengukuran di lapangan"
    ],
    "a": 2,
-   "explain": "Dengan data bulanan tiga tahun dan data produksi, auditor dapat melihat status konsumsi energi tahun-tahun lalu, memperkirakan konsumsi ke depan, serta mengetahui jenis dan biaya energi, termasuk potensi hemat biaya dan emisi bila beralih ke energi lain. Ukuran kabel dan efisiensi motor memerlukan pengukuran pada peralatan. Data tagihan tidak menggantikan pengukuran lapangan, hanya melengkapinya."
+   "explain": "Dengan data bulanan tiga tahun dan data produksi, auditor dapat melihat status konsumsi energi tahun-tahun lalu, memperkirakan konsumsi ke depan, serta mengetahui jenis dan biaya energi, termasuk potensi hemat biaya dan emisi bila beralih ke energi lain. Ukuran kabel dan efisiensi motor memerlukan pengukuran pada peralatan. Data tagihan tidak menggantikan pengukuran lapangan, hanya melengkapinya.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19343,7 +19430,8 @@ window.QUIZ_BANK = {
     "Karena tagihan batu bara selalu dinyatakan dalam MJ"
    ],
    "a": 0,
-   "explain": "Nilai kalor batu bara dan biomassa dapat berbeda jauh menurut jenis bahan bakar, persentase air, dan abu, sehingga konsumsi energi aktual atau konversinya ke TOE bisa meleset bila memakai angka umum. Karena itu auditor meminta hasil uji sampel dari pabrik atau pemasok, atau mengirim sampel ke laboratorium. Keduanya justru perlu dikonversi ke TOE, nilai kalornya tidak sama dengan minyak bakar, dan tagihan umumnya dalam ton."
+   "explain": "Nilai kalor batu bara dan biomassa dapat berbeda jauh menurut jenis bahan bakar, persentase air, dan abu, sehingga konsumsi energi aktual atau konversinya ke TOE bisa meleset bila memakai angka umum. Karena itu auditor meminta hasil uji sampel dari pabrik atau pemasok, atau mengirim sampel ke laboratorium. Keduanya justru perlu dikonversi ke TOE, nilai kalornya tidak sama dengan minyak bakar, dan tagihan umumnya dalam ton.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19355,7 +19443,8 @@ window.QUIZ_BANK = {
     "Pelatihan serta pertukaran informasi"
    ],
    "a": 3,
-   "explain": "Panduan memetakan enam kriteria ke PDCA: kebijakan energi dan organisasi pada Plan, pelatihan dan pertukaran informasi pada Do, pemeriksaan dan evaluasi pada Check, serta investasi pada Act. Kebijakan dan organisasi adalah perencanaan. Pemeriksaan termasuk Check dan investasi termasuk Act, sehingga pasangan lain tidak tepat."
+   "explain": "Panduan memetakan enam kriteria ke PDCA: kebijakan energi dan organisasi pada Plan, pelatihan dan pertukaran informasi pada Do, pemeriksaan dan evaluasi pada Check, serta investasi pada Act. Kebijakan dan organisasi adalah perencanaan. Pemeriksaan termasuk Check dan investasi termasuk Act, sehingga pasangan lain tidak tepat.",
+   "bab": "inti-7"
   },
   {
    "type": "theory",
@@ -19367,7 +19456,8 @@ window.QUIZ_BANK = {
     "1 sampai 5, dengan 5 tingkat terendah"
    ],
    "a": 1,
-   "explain": "Panduan menetapkan setiap kriteria diberi skor dari 0 sampai 4, dengan 0 menunjukkan tingkat manajemen terendah dan 4 tertinggi. Skala 1–10, 0–100%, dan 1–5 tidak dipakai dalam matriks ini. Membalik arah skala juga keliru, karena skor makin tinggi berarti pengelolaan makin baik."
+   "explain": "Panduan menetapkan setiap kriteria diberi skor dari 0 sampai 4, dengan 0 menunjukkan tingkat manajemen terendah dan 4 tertinggi. Skala 1–10, 0–100%, dan 1–5 tidak dipakai dalam matriks ini. Membalik arah skala juga keliru, karena skor makin tinggi berarti pengelolaan makin baik.",
+   "bab": "inti-7"
   },
   {
    "type": "theory",
@@ -19379,7 +19469,8 @@ window.QUIZ_BANK = {
     "Mengenali status manajemen energi perusahaan dan mengusulkan perbaikan efisiensi melalui perbaikan pengelolaan"
    ],
    "a": 3,
-   "explain": "Panduan menyebut alat ini membantu auditor mengenali status manajemen energi dan mengusulkan peningkatan efisiensi melalui perbaikan manajemen. Penilaian ini melengkapi, bukan menggantikan, audit peralatan. Auditor tidak menetapkan denda, dan efisiensi boiler atau chiller dihitung dengan pengukuran teknis pada bab sistem."
+   "explain": "Panduan menyebut alat ini membantu auditor mengenali status manajemen energi dan mengusulkan peningkatan efisiensi melalui perbaikan manajemen. Penilaian ini melengkapi, bukan menggantikan, audit peralatan. Auditor tidak menetapkan denda, dan efisiensi boiler atau chiller dihitung dengan pengukuran teknis pada bab sistem.",
+   "bab": "inti-7"
   }
  ],
  "4F.24": [
@@ -19393,7 +19484,8 @@ window.QUIZ_BANK = {
     "Trafo daya di gardu induk pembangkit"
    ],
    "a": 0,
-   "explain": "Panduan mengelompokkan trafo menurut tegangan masuk; trafo step-down menurunkan tegangan tinggi menjadi tegangan rendah dan disebut sebagai jenis yang populer. Trafo step-up justru menaikkan tegangan, biasanya di sisi pembangkit. Trafo ukur hanya menurunkan tegangan dan arus untuk alat ukur, bukan memasok beban. Trafo daya di gardu induk menyalurkan daya besar pada jaringan transmisi, bukan di sisi pelanggan."
+   "explain": "Panduan mengelompokkan trafo menurut tegangan masuk; trafo step-down menurunkan tegangan tinggi menjadi tegangan rendah dan disebut sebagai jenis yang populer. Trafo step-up justru menaikkan tegangan, biasanya di sisi pembangkit. Trafo ukur hanya menurunkan tegangan dan arus untuk alat ukur, bukan memasok beban. Trafo daya di gardu induk menyalurkan daya besar pada jaringan transmisi, bukan di sisi pelanggan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19405,7 +19497,8 @@ window.QUIZ_BANK = {
     "Mengubah arus bolak-balik menjadi arus searah untuk motor"
    ],
    "a": 1,
-   "explain": "Menurut panduan, MSB dipasang tepat setelah trafo step-down dan fungsi utamanya memutus suplai untuk melindungi sistem pengguna listrik. Di dalamnya ada lemari untuk ACB/MCCB utama, MCCB/MCB keluaran, kapasitor kompensasi, atau ATS. Menaikkan tegangan adalah tugas trafo step-up. Panel tidak mengukur pencahayaan, dan motor industri umumnya memakai arus bolak-balik, bukan penyearah di MSB."
+   "explain": "Menurut panduan, MSB dipasang tepat setelah trafo step-down dan fungsi utamanya memutus suplai untuk melindungi sistem pengguna listrik. Di dalamnya ada lemari untuk ACB/MCCB utama, MCCB/MCB keluaran, kapasitor kompensasi, atau ATS. Menaikkan tegangan adalah tugas trafo step-up. Panel tidak mengukur pencahayaan, dan motor industri umumnya memakai arus bolak-balik, bukan penyearah di MSB.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19417,7 +19510,8 @@ window.QUIZ_BANK = {
     "Untuk menentukan warna isolasi kabel tiap fasa"
    ],
    "a": 2,
-   "explain": "Panduan menyebut diagram satu garis membantu auditor memahami rancangan dan struktur sistem distribusi, lalu menyusun rencana survei untuk mengukur secara logis dan efektif. Diagram tidak menggantikan pengukuran karena tidak memberi beban aktual dan sering tidak mutakhir. Tagihan dihitung dari meter dan tarif, bukan dari dokumen rancangan, dan warna isolasi kabel tidak berkaitan dengan tujuan audit energi."
+   "explain": "Panduan menyebut diagram satu garis membantu auditor memahami rancangan dan struktur sistem distribusi, lalu menyusun rencana survei untuk mengukur secara logis dan efektif. Diagram tidak menggantikan pengukuran karena tidak memberi beban aktual dan sering tidak mutakhir. Tagihan dihitung dari meter dan tarif, bukan dari dokumen rancangan, dan warna isolasi kabel tidak berkaitan dengan tujuan audit energi.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19429,7 +19523,8 @@ window.QUIZ_BANK = {
     "Profil tegangan suplai"
    ],
    "a": 1,
-   "explain": "Panduan membedakan dua kurva: bila daya diplot untuk tiap jam dalam 24 jam, hasilnya kurva beban per jam; bila diplot untuk tiap hari dalam sebulan, hasilnya kurva beban harian. Kurva durasi beban mengurutkan beban dari terbesar ke terkecil, bukan menurut waktu kalender. Profil tegangan menggambarkan tegangan, bukan kebutuhan daya, sehingga bukan kurva beban."
+   "explain": "Panduan membedakan dua kurva: bila daya diplot untuk tiap jam dalam 24 jam, hasilnya kurva beban per jam; bila diplot untuk tiap hari dalam sebulan, hasilnya kurva beban harian. Kurva durasi beban mengurutkan beban dari terbesar ke terkecil, bukan menurut waktu kalender. Profil tegangan menggambarkan tegangan, bukan kebutuhan daya, sehingga bukan kurva beban.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19441,7 +19536,8 @@ window.QUIZ_BANK = {
     "bentuk gelombang arusnya tidak sama dengan bentuk gelombang tegangan suplai"
    ],
    "a": 3,
-   "explain": "Panduan mendefinisikan beban nonlinier sebagai beban yang arusnya tidak memiliki bentuk gelombang yang sama dengan tegangan suplai; beban inilah sumber arus harmonisa. Besar arus terhadap nominal tidak menentukan linier atau tidaknya beban. Faktor daya 1,0 dapat dimiliki beban resistif linier. Beban yang berubah sepanjang hari berkaitan dengan kurva beban, bukan dengan bentuk gelombang."
+   "explain": "Panduan mendefinisikan beban nonlinier sebagai beban yang arusnya tidak memiliki bentuk gelombang yang sama dengan tegangan suplai; beban inilah sumber arus harmonisa. Besar arus terhadap nominal tidak menentukan linier atau tidaknya beban. Faktor daya 1,0 dapat dimiliki beban resistif linier. Beban yang berubah sepanjang hari berkaitan dengan kurva beban, bukan dengan bentuk gelombang.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -19453,7 +19549,8 @@ window.QUIZ_BANK = {
     "Umur kapasitor dan trafo menjadi lebih panjang"
    ],
    "a": 0,
-   "explain": "Panduan mendaftar dampak harmonisa: panas berlebih pada peralatan distribusi, kabel, trafo, dan genset; kesalahan meter; rugi internal naik sehingga komponen cepat gagal dan umurnya pendek; trip palsu pemutus; dan faktor daya sistem turun sehingga muncul denda. Jadi harmonisa justru menurunkan faktor daya, menaikkan rugi, dan memperpendek umur peralatan, kebalikan dari ketiga pengecoh."
+   "explain": "Panduan mendaftar dampak harmonisa: panas berlebih pada peralatan distribusi, kabel, trafo, dan genset; kesalahan meter; rugi internal naik sehingga komponen cepat gagal dan umurnya pendek; trip palsu pemutus; dan faktor daya sistem turun sehingga muncul denda. Jadi harmonisa justru menurunkan faktor daya, menaikkan rugi, dan memperpendek umur peralatan, kebalikan dari ketiga pengecoh.",
+   "bab": "inti-5"
   }
  ],
  "4F.25": [
@@ -19467,7 +19564,8 @@ window.QUIZ_BANK = {
     "683 lumen per watt"
    ],
    "a": 0,
-   "explain": "Panduan mendefinisikan lux sebagai satuan metrik iluminansi permukaan; 1 lux sama dengan 1 lumen per meter persegi. Candela adalah satuan intensitas cahaya, bukan iluminansi. Watt per meter persegi menyatakan kerapatan daya listrik atau radiasi, bukan cahaya yang dirasakan mata. Angka 683 lumen per watt adalah padanan fotometrik 1 watt pada 555 nm, bukan definisi lux."
+   "explain": "Panduan mendefinisikan lux sebagai satuan metrik iluminansi permukaan; 1 lux sama dengan 1 lumen per meter persegi. Candela adalah satuan intensitas cahaya, bukan iluminansi. Watt per meter persegi menyatakan kerapatan daya listrik atau radiasi, bukan cahaya yang dirasakan mata. Angka 683 lumen per watt adalah padanan fotometrik 1 watt pada 555 nm, bukan definisi lux.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19479,7 +19577,8 @@ window.QUIZ_BANK = {
     "umur lampu dalam jam nyala"
    ],
    "a": 1,
-   "explain": "Menurut panduan, CRI mengukur seberapa tepat sekumpulan warna uji ditampilkan oleh lampu dibanding lampu uji, dan kecocokan sempurna diberi nilai 100. Warna cahaya dalam kelvin adalah suhu warna, besaran yang berbeda. Lumen per watt adalah efikasi. Umur lampu dinyatakan dalam jam dan tidak berkaitan dengan ketepatan warna."
+   "explain": "Menurut panduan, CRI mengukur seberapa tepat sekumpulan warna uji ditampilkan oleh lampu dibanding lampu uji, dan kecocokan sempurna diberi nilai 100. Warna cahaya dalam kelvin adalah suhu warna, besaran yang berbeda. Lumen per watt adalah efikasi. Umur lampu dinyatakan dalam jam dan tidak berkaitan dengan ketepatan warna.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19491,7 +19590,8 @@ window.QUIZ_BANK = {
     "panas yang dilepaskan lampu ke ruangan"
    ],
    "a": 2,
-   "explain": "Panduan menyebut suhu warna sebagai penampakan warna lampu dan cahaya yang dihasilkannya, misalnya kekuningan atau kebiruan. Suhu warna bukan suhu fisik kaca lampu dan bukan panas yang dilepas ke ruangan. Ketepatan menampilkan warna benda adalah indeks renderasi warna; dua lampu bersuhu warna sama dapat memiliki CRI yang berbeda."
+   "explain": "Panduan menyebut suhu warna sebagai penampakan warna lampu dan cahaya yang dihasilkannya, misalnya kekuningan atau kebiruan. Suhu warna bukan suhu fisik kaca lampu dan bukan panas yang dilepas ke ruangan. Ketepatan menampilkan warna benda adalah indeks renderasi warna; dua lampu bersuhu warna sama dapat memiliki CRI yang berbeda.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19503,7 +19603,8 @@ window.QUIZ_BANK = {
     "Merkuri tekanan tinggi (HPMV)"
    ],
    "a": 1,
-   "explain": "Panduan mencantumkan natrium tekanan rendah dengan efikasi 101–175 lm/W (rata-rata 150), renderasi warna buruk, untuk jalan raya, terowongan, kanal, dan penerangan jalan. Halogen justru berefikasi rendah (rata-rata 20 lm/W) dengan renderasi istimewa. CFL rata-rata 60 lm/W dengan renderasi sangat baik. Merkuri tekanan tinggi rata-rata 50 lm/W dengan renderasi cukup."
+   "explain": "Panduan mencantumkan natrium tekanan rendah dengan efikasi 101–175 lm/W (rata-rata 150), renderasi warna buruk, untuk jalan raya, terowongan, kanal, dan penerangan jalan. Halogen justru berefikasi rendah (rata-rata 20 lm/W) dengan renderasi istimewa. CFL rata-rata 60 lm/W dengan renderasi sangat baik. Merkuri tekanan tinggi rata-rata 50 lm/W dengan renderasi cukup.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19515,7 +19616,8 @@ window.QUIZ_BANK = {
     "lampu tetap menyala ketika tidak dibutuhkan"
    ],
    "a": 3,
-   "explain": "Panduan mendefinisikan rugi pemakaian berlebih sebagai lampu yang dibiarkan menyala ketika tidak diperlukan; penangkalnya adalah timer, saklar senja, dan sensor hunian. Cahaya terperangkap di luminer adalah rugi luminer. Cahaya tambahan untuk mengatasi distribusi yang buruk adalah rugi iluminansi berlebih. Energi yang menjadi panas termasuk rugi konversi listrik menjadi cahaya."
+   "explain": "Panduan mendefinisikan rugi pemakaian berlebih sebagai lampu yang dibiarkan menyala ketika tidak diperlukan; penangkalnya adalah timer, saklar senja, dan sensor hunian. Cahaya terperangkap di luminer adalah rugi luminer. Cahaya tambahan untuk mengatasi distribusi yang buruk adalah rugi iluminansi berlebih. Energi yang menjadi panas termasuk rugi konversi listrik menjadi cahaya.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19527,7 +19629,8 @@ window.QUIZ_BANK = {
     "Karena luminer selalu dipasang menempel pada dinding"
    ],
    "a": 0,
-   "explain": "Panduan menegaskan bahwa lampu hanya sebagian sistem; warna dinding, daya pantul, desain jendela, dan sekat ruang dapat berpengaruh sama besar terhadap cahaya yang tiba di titik kerja. Itulah sebabnya ada rugi ruang dan perawatan berupa pengecatan ulang. Tarif listrik tidak dihitung per luas ruang. Lux meter dapat dipakai di luar ruangan, dan luminer tidak selalu menempel di dinding."
+   "explain": "Panduan menegaskan bahwa lampu hanya sebagian sistem; warna dinding, daya pantul, desain jendela, dan sekat ruang dapat berpengaruh sama besar terhadap cahaya yang tiba di titik kerja. Itulah sebabnya ada rugi ruang dan perawatan berupa pengecatan ulang. Tarif listrik tidak dihitung per luas ruang. Lux meter dapat dipakai di luar ruangan, dan luminer tidak selalu menempel di dinding.",
+   "bab": "inti-4"
   }
  ],
  "4F.26": [
@@ -19541,7 +19644,8 @@ window.QUIZ_BANK = {
     "Torsi awalnya dapat diatur dengan tahanan luar pada rotor"
    ],
    "a": 1,
-   "explain": "Keunggulan rotor sangkar adalah kesederhanaan konstruksi: harganya murah, mudah dioperasikan, perawatannya ringan, dan keandalannya tinggi. Pengaturan torsi awal dengan tahanan luar justru ciri motor rotor belitan. Kecepatan motor induksi pada dasarnya mengikuti frekuensi jaringan, jadi butuh VSD untuk diatur lebar. Efisiensi di atas 98% untuk semua beban tidak realistis; efisiensi motor turun tajam pada beban rendah."
+   "explain": "Keunggulan rotor sangkar adalah kesederhanaan konstruksi: harganya murah, mudah dioperasikan, perawatannya ringan, dan keandalannya tinggi. Pengaturan torsi awal dengan tahanan luar justru ciri motor rotor belitan. Kecepatan motor induksi pada dasarnya mengikuti frekuensi jaringan, jadi butuh VSD untuk diatur lebar. Efisiensi di atas 98% untuk semua beban tidak realistis; efisiensi motor turun tajam pada beban rendah.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19553,7 +19657,8 @@ window.QUIZ_BANK = {
     "Torsi sebanding pangkat tiga kecepatan"
    ],
    "a": 2,
-   "explain": "Pada pompa dan fan sentrifugal torsi naik sebanding kuadrat kecepatan, sehingga daya (torsi × kecepatan) naik sebanding pangkat tiga kecepatan. Pangkat tiga adalah hubungan daya, bukan torsi, sehingga pengecoh itu mencampuradukkan keduanya. Torsi tetap adalah ciri beban torsi konstan seperti konveyor dan oven putar. Torsi yang berbanding terbalik dengan kecepatan adalah ciri beban daya tetap seperti mesin perkakas."
+   "explain": "Pada pompa dan fan sentrifugal torsi naik sebanding kuadrat kecepatan, sehingga daya (torsi × kecepatan) naik sebanding pangkat tiga kecepatan. Pangkat tiga adalah hubungan daya, bukan torsi, sehingga pengecoh itu mencampuradukkan keduanya. Torsi tetap adalah ciri beban torsi konstan seperti konveyor dan oven putar. Torsi yang berbanding terbalik dengan kecepatan adalah ciri beban daya tetap seperti mesin perkakas.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19565,7 +19670,8 @@ window.QUIZ_BANK = {
     "Biaya energi dan investasi masing-masing sekitar 50%"
    ],
    "a": 0,
-   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup motor. Menukar porsi energi dengan investasi adalah kekeliruan yang sering terjadi karena harga beli paling terasa saat pengadaan. Perawatan hanya sekitar 3%, bukan setengah, dan pembagian rata 50:50 tidak sesuai data. Implikasinya, efisiensi jauh lebih menentukan daripada harga beli."
+   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup motor. Menukar porsi energi dengan investasi adalah kekeliruan yang sering terjadi karena harga beli paling terasa saat pengadaan. Perawatan hanya sekitar 3%, bukan setengah, dan pembagian rata 50:50 tidak sesuai data. Implikasinya, efisiensi jauh lebih menentukan daripada harga beli.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19577,7 +19683,8 @@ window.QUIZ_BANK = {
     "Efisiensi turun tajam ketika motor dibebani sekitar 30–40% nominal"
    ],
    "a": 3,
-   "explain": "Efisiensi motor relatif datar di daerah beban tinggi tetapi menurun tajam ketika beban tinggal sekitar 30–40% dari daya nominal, karena rugi inti dan gesekan hampir tetap sementara daya keluaran kecil. Karena itu efisiensi tidak naik ketika beban diturunkan, tidak sama di semua beban, dan tidak mencapai puncak pada beban 25%. Inilah dasar mengapa motor kebesaran merugikan."
+   "explain": "Efisiensi motor relatif datar di daerah beban tinggi tetapi menurun tajam ketika beban tinggal sekitar 30–40% dari daya nominal, karena rugi inti dan gesekan hampir tetap sementara daya keluaran kecil. Karena itu efisiensi tidak naik ketika beban diturunkan, tidak sama di semua beban, dan tidak mencapai puncak pada beban 25%. Inilah dasar mengapa motor kebesaran merugikan.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19589,7 +19696,8 @@ window.QUIZ_BANK = {
     "Motor yang kecepatannya paling dekat dengan 750 rpm"
    ],
    "a": 1,
-   "explain": "Panduan menyatakan bahwa pada daya nominal yang sama, motor berkecepatan lebih tinggi (jumlah kutub lebih sedikit) memiliki efisiensi lebih tinggi. Kutub lebih banyak tidak membuat motor lebih efisien; motor kecepatan rendah justru cenderung sedikit lebih rendah efisiensinya dan faktor dayanya. Daya sama tidak menjamin efisiensi sama, dan angka 750 rpm tidak punya keistimewaan dalam hal efisiensi."
+   "explain": "Panduan menyatakan bahwa pada daya nominal yang sama, motor berkecepatan lebih tinggi (jumlah kutub lebih sedikit) memiliki efisiensi lebih tinggi. Kutub lebih banyak tidak membuat motor lebih efisien; motor kecepatan rendah justru cenderung sedikit lebih rendah efisiensinya dan faktor dayanya. Daya sama tidak menjamin efisiensi sama, dan angka 750 rpm tidak punya keistimewaan dalam hal efisiensi.",
+   "bab": "teori"
   },
   {
    "type": "theory",
@@ -19601,7 +19709,8 @@ window.QUIZ_BANK = {
     "Hanya bila tarif listrik naik lebih dari 50%"
    ],
    "a": 2,
-   "explain": "Motor efisiensi tinggi lebih mahal, sehingga payback-nya cepat bila yang diperhitungkan hanya selisih harga, yaitu saat pemasangan baru atau mengganti motor yang rusak atau habis umur. Mengganti motor sehat yang belum habis umurnya belum tentu layak secara finansial karena seluruh harga motor baru harus ditutup penghematan. Mengganti semua motor tanpa analisis mengabaikan jam operasi, sedangkan syarat umur tiga tahun atau kenaikan tarif 50% tidak disebut panduan."
+   "explain": "Motor efisiensi tinggi lebih mahal, sehingga payback-nya cepat bila yang diperhitungkan hanya selisih harga, yaitu saat pemasangan baru atau mengganti motor yang rusak atau habis umur. Mengganti motor sehat yang belum habis umurnya belum tentu layak secara finansial karena seluruh harga motor baru harus ditutup penghematan. Mengganti semua motor tanpa analisis mengabaikan jam operasi, sedangkan syarat umur tiga tahun atau kenaikan tarif 50% tidak disebut panduan.",
+   "bab": "inti-4"
   }
  ],
  "4F.27": [
@@ -19615,7 +19724,8 @@ window.QUIZ_BANK = {
     "Di atas 2,04 mH₂O"
    ],
    "a": 2,
-   "explain": "Panduan membagi fan untuk tekanan di bawah 1,4 mH₂O, blower 1,4–14 mH₂O, dan kompresor di atas 14 mH₂O. Rentang 1,4–14 mH₂O adalah blower, dan di atas 14 mH₂O adalah kompresor. Angka 2,04 mH₂O adalah batas tipikal beda tekanan fan sentrifugal, bukan batas bawah golongan tertentu, sehingga tidak tepat dipakai sebagai definisi fan."
+   "explain": "Panduan membagi fan untuk tekanan di bawah 1,4 mH₂O, blower 1,4–14 mH₂O, dan kompresor di atas 14 mH₂O. Rentang 1,4–14 mH₂O adalah blower, dan di atas 14 mH₂O adalah kompresor. Angka 2,04 mH₂O adalah batas tipikal beda tekanan fan sentrifugal, bukan batas bawah golongan tertentu, sehingga tidak tepat dipakai sebagai definisi fan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19627,7 +19737,8 @@ window.QUIZ_BANK = {
     "Aksial hanya untuk gas panas, sentrifugal hanya untuk udara bersih"
    ],
    "a": 0,
-   "explain": "Fan aksial mengalirkan udara sejajar poros dengan volume besar pada tekanan rendah, sedangkan fan sentrifugal menghasilkan tekanan lebih tinggi dengan aliran lebih kecil (umumnya Δp di bawah 2,04 mH₂O). Membalik karakter keduanya adalah kesalahan umum. Perbedaannya bukan sekadar bentuk rumah karena prinsip alirannya berbeda, dan pembatasan berdasarkan jenis gas tidak disebut panduan."
+   "explain": "Fan aksial mengalirkan udara sejajar poros dengan volume besar pada tekanan rendah, sedangkan fan sentrifugal menghasilkan tekanan lebih tinggi dengan aliran lebih kecil (umumnya Δp di bawah 2,04 mH₂O). Membalik karakter keduanya adalah kesalahan umum. Perbedaannya bukan sekadar bentuk rumah karena prinsip alirannya berbeda, dan pembatasan berdasarkan jenis gas tidak disebut panduan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19639,7 +19750,8 @@ window.QUIZ_BANK = {
     "Fan sentrifugal sudu lurus"
    ],
    "a": 3,
-   "explain": "Panduan mencantumkan rentang efisiensi: sentrifugal sudu berongga 75–86%, sentrifugal sudu cembung 50–73%, sentrifugal sudu lurus 50–60%, dan aksial 60–86%. Sudu lurus memiliki batas atas terendah (60%), sehingga rentangnya paling rendah. Sudu cembung masih bisa mencapai 73%, sedangkan aksial dan sudu berongga dapat mencapai 86%."
+   "explain": "Panduan mencantumkan rentang efisiensi: sentrifugal sudu berongga 75–86%, sentrifugal sudu cembung 50–73%, sentrifugal sudu lurus 50–60%, dan aksial 60–86%. Sudu lurus memiliki batas atas terendah (60%), sehingga rentangnya paling rendah. Sudu cembung masih bisa mencapai 73%, sedangkan aksial dan sudu berongga dapat mencapai 86%.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19651,7 +19763,8 @@ window.QUIZ_BANK = {
     "Jumlah efisiensi fan dan motor dikurangi rugi transmisi"
    ],
    "a": 1,
-   "explain": "Efisiensi berantai dikalikan: η = η fan × η transmisi × η motor, karena keluaran satu tahap menjadi masukan tahap berikutnya. Rata-rata efisiensi menghasilkan angka yang terlalu tinggi. Mengambil efisiensi terendah mengabaikan rugi tahap lainnya. Menjumlahkan efisiensi tidak bermakna fisik dan bisa menghasilkan angka di atas 100%."
+   "explain": "Efisiensi berantai dikalikan: η = η fan × η transmisi × η motor, karena keluaran satu tahap menjadi masukan tahap berikutnya. Rata-rata efisiensi menghasilkan angka yang terlalu tinggi. Mengambil efisiensi terendah mengabaikan rugi tahap lainnya. Menjumlahkan efisiensi tidak bermakna fisik dan bisa menghasilkan angka di atas 100%.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19663,7 +19776,8 @@ window.QUIZ_BANK = {
     "Sekitar 95%"
    ],
    "a": 0,
-   "explain": "Menurut diagram Sankey, total rugi sekitar 30% (transmisi dan distribusi 8%, motor 4,5%, penggerak 3,5%, fan 2,5%, katup 7%, saluran 2,5%, kebocoran 2%), sehingga daya berguna sekitar 70%. Angka 30% adalah total rugi, bukan daya berguna. Angka 87% adalah porsi biaya energi dalam biaya siklus hidup fan. Angka 95% adalah efisiensi minimal transmisi sabuk bergerigi."
+   "explain": "Menurut diagram Sankey, total rugi sekitar 30% (transmisi dan distribusi 8%, motor 4,5%, penggerak 3,5%, fan 2,5%, katup 7%, saluran 2,5%, kebocoran 2%), sehingga daya berguna sekitar 70%. Angka 30% adalah total rugi, bukan daya berguna. Angka 87% adalah porsi biaya energi dalam biaya siklus hidup fan. Angka 95% adalah efisiensi minimal transmisi sabuk bergerigi.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19675,7 +19789,8 @@ window.QUIZ_BANK = {
     "Hemat sebanding pangkat tiga pengurangan aliran"
    ],
    "a": 2,
-   "explain": "Pada resirkulasi fan tetap memindahkan seluruh udara pada kecepatan penuh, hanya sebagian yang diputar balik, sehingga daya praktis tetap 100%. Kecepatan stabil bukan ukuran hemat. Aliran ke proses memang turun, tetapi energi untuk udara yang diputar balik tetap terbuang, sehingga tidak setara inverter. Penghematan pangkat tiga hanya terjadi bila kecepatan fan diturunkan."
+   "explain": "Pada resirkulasi fan tetap memindahkan seluruh udara pada kecepatan penuh, hanya sebagian yang diputar balik, sehingga daya praktis tetap 100%. Kecepatan stabil bukan ukuran hemat. Aliran ke proses memang turun, tetapi energi untuk udara yang diputar balik tetap terbuang, sehingga tidak setara inverter. Penghematan pangkat tiga hanya terjadi bila kecepatan fan diturunkan.",
+   "bab": "inti-1"
   }
  ],
  "4F.28": [
@@ -19689,7 +19804,8 @@ window.QUIZ_BANK = {
     "Aliran kecil dengan tekanan tinggi"
    ],
    "a": 3,
-   "explain": "Pompa volumetrik (piston, roda gigi, ulir, rotari) memindahkan volume tetap per putaran sehingga cocok untuk aliran kecil bertekanan tinggi. Aliran besar dengan tekanan rendah adalah ciri pompa sudu seperti sentrifugal dan aksial. Aliran besar dan tekanan tinggi sekaligus tidak disebut sebagai ciri kelompok mana pun. Karakter kedua kelompok jelas berbeda, sehingga tidak bisa disamakan."
+   "explain": "Pompa volumetrik (piston, roda gigi, ulir, rotari) memindahkan volume tetap per putaran sehingga cocok untuk aliran kecil bertekanan tinggi. Aliran besar dengan tekanan rendah adalah ciri pompa sudu seperti sentrifugal dan aksial. Aliran besar dan tekanan tinggi sekaligus tidak disebut sebagai ciri kelompok mana pun. Karakter kedua kelompok jelas berbeda, sehingga tidak bisa disamakan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19701,7 +19817,8 @@ window.QUIZ_BANK = {
     "Diameter pipa isap saja"
    ],
    "a": 1,
-   "explain": "Pompa selalu bekerja di perpotongan kurva pompa (head yang dapat diberikan) dengan kurva sistem (head yang dibutuhkan). Titik efisiensi maksimum adalah titik yang diinginkan, tetapi pompa belum tentu bekerja di sana. Daya pelat nama hanya kapasitas motor. Diameter pipa isap memengaruhi kurva sistem, tetapi bukan satu-satunya penentu titik operasi."
+   "explain": "Pompa selalu bekerja di perpotongan kurva pompa (head yang dapat diberikan) dengan kurva sistem (head yang dibutuhkan). Titik efisiensi maksimum adalah titik yang diinginkan, tetapi pompa belum tentu bekerja di sana. Daya pelat nama hanya kapasitas motor. Diameter pipa isap memengaruhi kurva sistem, tetapi bukan satu-satunya penentu titik operasi.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19713,7 +19830,8 @@ window.QUIZ_BANK = {
     "Head sistem setengah head tiap pompa, dan aliran tetap"
    ],
    "a": 0,
-   "explain": "Pada susunan paralel, H = H₁ = H₂ dan Q total = Q₁ + Q₂ pada head tersebut. Menjumlahkan head dengan aliran tetap adalah ciri susunan seri. Menjumlahkan keduanya sekaligus tidak sesuai hukum kekekalan energi. Head setengah tidak punya dasar. Perlu diingat, aliran total paralel lebih kecil dari jumlah aliran tiap pompa bila dijalankan sendiri, karena kurva sistem naik."
+   "explain": "Pada susunan paralel, H = H₁ = H₂ dan Q total = Q₁ + Q₂ pada head tersebut. Menjumlahkan head dengan aliran tetap adalah ciri susunan seri. Menjumlahkan keduanya sekaligus tidak sesuai hukum kekekalan energi. Head setengah tidak punya dasar. Perlu diingat, aliran total paralel lebih kecil dari jumlah aliran tiap pompa bila dijalankan sendiri, karena kurva sistem naik.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19725,7 +19843,8 @@ window.QUIZ_BANK = {
     "50%"
    ],
    "a": 2,
-   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup pompa. Angka 14% adalah porsi investasi dan 3% porsi perawatan. Angka 50% tidak sesuai data. Konsekuensinya, efisiensi dan cara operasi pompa jauh lebih berpengaruh terhadap biaya daripada harga beli."
+   "explain": "Panduan menunjukkan biaya energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3% dari biaya siklus hidup pompa. Angka 14% adalah porsi investasi dan 3% porsi perawatan. Angka 50% tidak sesuai data. Konsekuensinya, efisiensi dan cara operasi pompa jauh lebih berpengaruh terhadap biaya daripada harga beli.",
+   "bab": "inti-6"
   },
   {
    "type": "theory",
@@ -19737,7 +19856,8 @@ window.QUIZ_BANK = {
     "Efisiensi pompa naik karena tekanan lebih tinggi"
    ],
    "a": 1,
-   "explain": "Katup cekik menambah hambatan sehingga kurva sistem menjadi lebih curam, titik operasi bergeser ke head lebih tinggi pada aliran lebih kecil, efisiensi pompa turun, dan daya hampir tidak berkurang karena selisih head dibuang di katup. Penurunan pangkat tiga hanya terjadi bila kecepatan diturunkan. Kurva pompa tidak berubah oleh katup. Tekanan lebih tinggi tidak menaikkan efisiensi."
+   "explain": "Katup cekik menambah hambatan sehingga kurva sistem menjadi lebih curam, titik operasi bergeser ke head lebih tinggi pada aliran lebih kecil, efisiensi pompa turun, dan daya hampir tidak berkurang karena selisih head dibuang di katup. Penurunan pangkat tiga hanya terjadi bila kecepatan diturunkan. Kurva pompa tidak berubah oleh katup. Tekanan lebih tinggi tidak menaikkan efisiensi.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19749,7 +19869,8 @@ window.QUIZ_BANK = {
     "Bukan strategi hemat energi karena cairan dipompa tanpa dibutuhkan"
    ],
    "a": 3,
-   "explain": "Panduan menyatakan resirkulasi atau by-pass bukan strategi hemat energi: pompa tetap memompa aliran penuh dan sebagiannya hanya diputar kembali ke sumber. Tetap di BEP tidak berarti hemat bila sebagian kerjanya terbuang. Aliran ke proses memang berkurang, tetapi daya tidak turun seperti pada VSD. Diameter jalur by-pass tidak mengubah fakta bahwa energi terbuang."
+   "explain": "Panduan menyatakan resirkulasi atau by-pass bukan strategi hemat energi: pompa tetap memompa aliran penuh dan sebagiannya hanya diputar kembali ke sumber. Tetap di BEP tidak berarti hemat bila sebagian kerjanya terbuang. Aliran ke proses memang berkurang, tetapi daya tidak turun seperti pada VSD. Diameter jalur by-pass tidak mengubah fakta bahwa energi terbuang.",
+   "bab": "inti-4"
   }
  ],
  "4F.29": [
@@ -19763,7 +19884,8 @@ window.QUIZ_BANK = {
     "Sekitar 75%"
    ],
    "a": 0,
-   "explain": "Panduan menyebut 70–90% energi yang dikonsumsi sistem udara tekan hilang, dan diagram Sankey-nya menunjukkan hanya sekitar 10% yang menjadi daya berguna. Angka 32% adalah porsi rugi pada proses kompresi itu sendiri, pos rugi terbesar, bukan energi berguna. Angka 75% adalah porsi biaya energi dalam biaya umur kompresor, besaran yang berbeda. Angka 50% tidak berasal dari data panduan dan terlalu optimistis untuk sistem udara tekan pada umumnya."
+   "explain": "Panduan menyebut 70–90% energi yang dikonsumsi sistem udara tekan hilang, dan diagram Sankey-nya menunjukkan hanya sekitar 10% yang menjadi daya berguna. Angka 32% adalah porsi rugi pada proses kompresi itu sendiri, pos rugi terbesar, bukan energi berguna. Angka 75% adalah porsi biaya energi dalam biaya umur kompresor, besaran yang berbeda. Angka 50% tidak berasal dari data panduan dan terlalu optimistis untuk sistem udara tekan pada umumnya.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -19775,7 +19897,8 @@ window.QUIZ_BANK = {
     "Pemasangan jaringan pipa, sekitar 40%"
    ],
    "a": 2,
-   "explain": "Menurut data UNIDO yang dikutip panduan, energi menyumbang sekitar 75% biaya umur kompresor, investasi 15%, dan perawatan 10%. Investasi dan perawatan memang ada tetapi jauh lebih kecil. Biaya pipa 40% tidak tercantum dalam pembagian tersebut. Pelajarannya: memilih kompresor yang lebih efisien walaupun sedikit lebih mahal biasanya menguntungkan, karena listrik mendominasi biaya."
+   "explain": "Menurut data UNIDO yang dikutip panduan, energi menyumbang sekitar 75% biaya umur kompresor, investasi 15%, dan perawatan 10%. Investasi dan perawatan memang ada tetapi jauh lebih kecil. Biaya pipa 40% tidak tercantum dalam pembagian tersebut. Pelajarannya: memilih kompresor yang lebih efisien walaupun sedikit lebih mahal biasanya menguntungkan, karena listrik mendominasi biaya.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -19787,7 +19910,8 @@ window.QUIZ_BANK = {
     "Tekanan buang gauge dibagi tekanan atmosfer standar"
    ],
    "a": 1,
-   "explain": "Rasio kompresi ε = P₂/P₁ dengan P₂ tekanan buang dan P₁ tekanan hisap, keduanya absolut. Selisih tekanan adalah kenaikan tekanan, bukan rasio. Membalik pembagi menghasilkan angka di bawah 1 yang tidak bermakna sebagai rasio kompresi. Membagi tekanan gauge dengan tekanan atmosfer memberi angka lebih kecil satu satuan daripada rasio yang benar, misalnya 6,9 alih-alih 7,9 untuk kompresor 7 bar(g)."
+   "explain": "Rasio kompresi ε = P₂/P₁ dengan P₂ tekanan buang dan P₁ tekanan hisap, keduanya absolut. Selisih tekanan adalah kenaikan tekanan, bukan rasio. Membalik pembagi menghasilkan angka di bawah 1 yang tidak bermakna sebagai rasio kompresi. Membagi tekanan gauge dengan tekanan atmosfer memberi angka lebih kecil satu satuan daripada rasio yang benar, misalnya 6,9 alih-alih 7,9 untuk kompresor 7 bar(g).",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19799,7 +19923,8 @@ window.QUIZ_BANK = {
     "Karena yang dilaporkan biasanya efisiensi isotermal, yang lebih rendah dari adiabatik"
    ],
    "a": 3,
-   "explain": "Panduan menjelaskan bahwa perhitungan daya isotermal tidak memasukkan daya untuk mengatasi gesekan dan umumnya menghasilkan efisiensi lebih rendah daripada efisiensi adiabatik, dan nilai yang dilaporkan biasanya efisiensi isotermal. Karena itu penawaran harus dibandingkan pada basis yang sama, dan pembanding paling praktis adalah daya spesifik kW per m³/menit. Klaim tentang tekanan uji 3 bar dan rugi kebocoran jaringan tidak ada dasarnya, sedangkan efisiensi volumetrik justru di bawah 100%."
+   "explain": "Panduan menjelaskan bahwa perhitungan daya isotermal tidak memasukkan daya untuk mengatasi gesekan dan umumnya menghasilkan efisiensi lebih rendah daripada efisiensi adiabatik, dan nilai yang dilaporkan biasanya efisiensi isotermal. Karena itu penawaran harus dibandingkan pada basis yang sama, dan pembanding paling praktis adalah daya spesifik kW per m³/menit. Klaim tentang tekanan uji 3 bar dan rugi kebocoran jaringan tidak ada dasarnya, sedangkan efisiensi volumetrik justru di bawah 100%.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19811,7 +19936,8 @@ window.QUIZ_BANK = {
     "Sirip pendingin aftercooler dan kipas ruang kompresor"
    ],
    "a": 0,
-   "explain": "Panduan mendaftar lokasi bocor yang umum: kopling, selang, tabung, dan fitting; regulator tekanan; trap kondensat dan katup penutup yang terbuka; serta sambungan pipa, sambungan lepas-pasang, dan seal ulir. Dinding tangki jarang bocor karena dirancang sebagai bejana tekan. Rotor dan bantalan berada di dalam kompresor dan bukan jalur kebocoran ke luar sistem. Sirip aftercooler dan kipas tidak berhubungan dengan bocor udara tekan."
+   "explain": "Panduan mendaftar lokasi bocor yang umum: kopling, selang, tabung, dan fitting; regulator tekanan; trap kondensat dan katup penutup yang terbuka; serta sambungan pipa, sambungan lepas-pasang, dan seal ulir. Dinding tangki jarang bocor karena dirancang sebagai bejana tekan. Rotor dan bantalan berada di dalam kompresor dan bukan jalur kebocoran ke luar sistem. Sirip aftercooler dan kipas tidak berhubungan dengan bocor udara tekan.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19823,7 +19949,8 @@ window.QUIZ_BANK = {
     "kompresor tidak lagi memerlukan filter hisap"
    ],
    "a": 2,
-   "explain": "Panduan menyebut bahwa mengoperasikan kompresor pada 100 psig alih-alih 120 psig menghemat sekitar 10% energi sekaligus mengurangi laju kebocoran, karena aliran lewat lubang bocor bergantung pada tekanan sistem. Suhu udara hisap ditentukan lokasi pipa hisap, bukan tekanan buang. Kondensat tetap terbentuk saat udara didinginkan. Filter hisap tetap diperlukan untuk melindungi kompresor dari debu pada tekanan berapa pun."
+   "explain": "Panduan menyebut bahwa mengoperasikan kompresor pada 100 psig alih-alih 120 psig menghemat sekitar 10% energi sekaligus mengurangi laju kebocoran, karena aliran lewat lubang bocor bergantung pada tekanan sistem. Suhu udara hisap ditentukan lokasi pipa hisap, bukan tekanan buang. Kondensat tetap terbentuk saat udara didinginkan. Filter hisap tetap diperlukan untuk melindungi kompresor dari debu pada tekanan berapa pun.",
+   "bab": "inti-7"
   }
  ],
  "4F.30": [
@@ -19837,7 +19964,8 @@ window.QUIZ_BANK = {
     "gedung kantor yang memakai chiller berpendingin air"
    ],
    "a": 1,
-   "explain": "Panduan menyebut sistem unitary hanya mengondisikan ruang terbatas seperti kamar pribadi dan ruang kecil, dengan empat jenis umum: jendela, split, multi-split, dan kabinet. Hotel, gedung kantor besar, dan beban ratusan ton refrigerasi adalah wilayah sistem sentral, karena memasang unit di setiap ruang menjadi sangat mahal dan chiller dapat melayani seluruh gedung."
+   "explain": "Panduan menyebut sistem unitary hanya mengondisikan ruang terbatas seperti kamar pribadi dan ruang kecil, dengan empat jenis umum: jendela, split, multi-split, dan kabinet. Hotel, gedung kantor besar, dan beban ratusan ton refrigerasi adalah wilayah sistem sentral, karena memasang unit di setiap ruang menjadi sangat mahal dan chiller dapat melayani seluruh gedung.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19849,7 +19977,8 @@ window.QUIZ_BANK = {
     "katup ekspansi"
    ],
    "a": 2,
-   "explain": "Proses 2–3 adalah kondensasi di kondensor: gas superpanas bertekanan tinggi mencair dan cairannya didinginkan lanjut (subcooled). Evaporator adalah tempat cairan bertekanan rendah menyerap panas dan menguap (4–1). Kompresor menaikkan tekanan dan suhu uap (1–2). Katup ekspansi menurunkan tekanan dan mengatur aliran ke evaporator (3–4)."
+   "explain": "Proses 2–3 adalah kondensasi di kondensor: gas superpanas bertekanan tinggi mencair dan cairannya didinginkan lanjut (subcooled). Evaporator adalah tempat cairan bertekanan rendah menyerap panas dan menguap (4–1). Kompresor menaikkan tekanan dan suhu uap (1–2). Katup ekspansi menurunkan tekanan dan mengatur aliran ke evaporator (3–4).",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19861,7 +19990,8 @@ window.QUIZ_BANK = {
     "membuang panas ke udara luar"
    ],
    "a": 0,
-   "explain": "Panduan menjelaskan bahwa cairan bertekanan tinggi yang sudah didinginkan lanjut melewati perangkat ekspansi, yang menurunkan tekanannya sekaligus mengendalikan aliran ke evaporator. Menaikkan suhu uap adalah akibat kompresi. Pemisahan oli dilakukan oil separator, bukan perangkat ekspansi. Pembuangan panas ke luar terjadi di kondensor."
+   "explain": "Panduan menjelaskan bahwa cairan bertekanan tinggi yang sudah didinginkan lanjut melewati perangkat ekspansi, yang menurunkan tekanannya sekaligus mengendalikan aliran ke evaporator. Menaikkan suhu uap adalah akibat kompresi. Pemisahan oli dilakukan oil separator, bukan perangkat ekspansi. Pembuangan panas ke luar terjadi di kondensor.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19873,7 +20003,8 @@ window.QUIZ_BANK = {
     "Suhu evaporasi naik dan suhu kondensasi turun"
    ],
    "a": 3,
-   "explain": "COP Carnot membesar bila pembilang Te naik dan penyebut Tc − Te mengecil. Menaikkan suhu evaporasi dan menurunkan suhu kondensasi melakukan keduanya. Kondisi sebaliknya memperlebar selisih suhu sehingga COP turun. Kenaikan keduanya sebesar sama membuat selisih tetap, hanya Te naik sedikit, sehingga pengaruhnya kecil. Kondensasi yang naik selalu menurunkan COP."
+   "explain": "COP Carnot membesar bila pembilang Te naik dan penyebut Tc − Te mengecil. Menaikkan suhu evaporasi dan menurunkan suhu kondensasi melakukan keduanya. Kondisi sebaliknya memperlebar selisih suhu sehingga COP turun. Kenaikan keduanya sebesar sama membuat selisih tetap, hanya Te naik sedikit, sehingga pengaruhnya kecil. Kondensasi yang naik selalu menurunkan COP.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -19885,7 +20016,8 @@ window.QUIZ_BANK = {
     "Karena evaporator berhenti menyerap panas di bawah 50% beban"
    ],
    "a": 1,
-   "explain": "Panduan menjelaskan bahwa pada beban sebagian, kenaikan suhu evaporasi dan penurunan suhu kondensasi memang menaikkan COP secara teori, tetapi penyimpangan dari titik desain dan rugi mekanis yang menjadi bagian lebih besar dari total daya meniadakan efek itu. Refrigeran tidak berubah jenis. COP Carnot justru naik karena selisih suhu mengecil. Evaporator tetap menyerap panas pada beban rendah."
+   "explain": "Panduan menjelaskan bahwa pada beban sebagian, kenaikan suhu evaporasi dan penurunan suhu kondensasi memang menaikkan COP secara teori, tetapi penyimpangan dari titik desain dan rugi mekanis yang menjadi bagian lebih besar dari total daya meniadakan efek itu. Refrigeran tidak berubah jenis. COP Carnot justru naik karena selisih suhu mengecil. Evaporator tetap menyerap panas pada beban rendah.",
+   "bab": "inti-8"
   },
   {
    "type": "theory",
@@ -19897,7 +20029,8 @@ window.QUIZ_BANK = {
     "3.412 Btu/jam atau 1 kW"
    ],
    "a": 2,
-   "explain": "Satu ton refrigerasi didefinisikan sebagai 12.000 Btu/jam, setara 3,517 kW kapasitas pendinginan. Angka 1.000 kcal/jam = 1,163 kW adalah konversi kalori, bukan definisi TR. TR adalah satuan kapasitas pendinginan, bukan daya listrik kompresor. Angka 3.412 Btu/jam adalah padanan 1 kW, faktor yang dipakai untuk mengubah COP menjadi EER."
+   "explain": "Satu ton refrigerasi didefinisikan sebagai 12.000 Btu/jam, setara 3,517 kW kapasitas pendinginan. Angka 1.000 kcal/jam = 1,163 kW adalah konversi kalori, bukan definisi TR. TR adalah satuan kapasitas pendinginan, bukan daya listrik kompresor. Angka 3.412 Btu/jam adalah padanan 1 kW, faktor yang dipakai untuk mengubah COP menjadi EER.",
+   "bab": "inti-1"
   }
  ],
  "4F.31": [
@@ -19911,7 +20044,8 @@ window.QUIZ_BANK = {
     "Sekitar 100%"
    ],
    "a": 0,
-   "explain": "Panduan menyebut konsumsi daya kompresor hampir 70% dari total daya sistem refrigerasi, sehingga rancangan dan operasi kompresor yang tepat adalah kunci efisiensi. Angka 21% adalah porsi kipas udara pasok dalam contoh aliran energi, dan 8,3% adalah porsi masing-masing pompa atau kipas menara pendingin. Angka 100% mengabaikan pompa, kipas, dan peralatan bantu lain yang juga menyerap daya."
+   "explain": "Panduan menyebut konsumsi daya kompresor hampir 70% dari total daya sistem refrigerasi, sehingga rancangan dan operasi kompresor yang tepat adalah kunci efisiensi. Angka 21% adalah porsi kipas udara pasok dalam contoh aliran energi, dan 8,3% adalah porsi masing-masing pompa atau kipas menara pendingin. Angka 100% mengabaikan pompa, kipas, dan peralatan bantu lain yang juga menyerap daya.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19923,7 +20057,8 @@ window.QUIZ_BANK = {
     "Membekukan produk per butir, dengan kecepatan konveyor yang bisa disesuaikan dengan permintaan"
    ],
    "a": 3,
-   "explain": "IQF membekukan produk satu per satu, bukan berkelompok, di atas konveyor yang kecepatannya dapat diatur sesuai kebutuhan; bentuknya bisa spiral, lurus, atau impingement. Pembekuan dalam blok di antara pelat adalah contact freezer. Penyimpanan produk beku dilakukan di cold storage. Es serpih dibuat oleh flake ice machine."
+   "explain": "IQF membekukan produk satu per satu, bukan berkelompok, di atas konveyor yang kecepatannya dapat diatur sesuai kebutuhan; bentuknya bisa spiral, lurus, atau impingement. Pembekuan dalam blok di antara pelat adalah contact freezer. Penyimpanan produk beku dilakukan di cold storage. Es serpih dibuat oleh flake ice machine.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -19935,7 +20070,8 @@ window.QUIZ_BANK = {
     "pompa dan kipas saja, karena kompresor dihitung terpisah"
    ],
    "a": 1,
-   "explain": "Panduan menyatakan bahwa selain kompresor, daya juga dipakai pompa air dingin, pompa air kondensor, kipas menara pendingin, dan kipas evaporator, sehingga konsumsi energi total adalah jumlah semuanya. Kompresor saja memberi kW/TR yang terlalu baik. Lampu ruang mesin bukan bagian dari proses pendinginan. Mengecualikan kompresor menghilangkan konsumen terbesar."
+   "explain": "Panduan menyatakan bahwa selain kompresor, daya juga dipakai pompa air dingin, pompa air kondensor, kipas menara pendingin, dan kipas evaporator, sehingga konsumsi energi total adalah jumlah semuanya. Kompresor saja memberi kW/TR yang terlalu baik. Lampu ruang mesin bukan bagian dari proses pendinginan. Mengecualikan kompresor menghilangkan konsumen terbesar.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -19947,7 +20083,8 @@ window.QUIZ_BANK = {
     "Karena suhu evaporasi lebih rendah selalu menaikkan kapasitas kompresor"
    ],
    "a": 0,
-   "explain": "Menurut analisis tekanan-entalpi dalam panduan, kenaikan suhu evaporasi membuat kerja kompresi (h6 − h5) lebih kecil daripada (h2 − h1), sedangkan efek pendinginan (h5 − h7) lebih besar daripada (h1 − h4), sehingga COP naik. Jumlah refrigeran tidak berubah. Suhu evaporasi justru menentukan tekanan hisap. Suhu evaporasi lebih rendah menurunkan kapasitas, seperti terlihat pada penurunan dari 67,58 TR di 5 °C ke 23,12 TR di −20 °C."
+   "explain": "Menurut analisis tekanan-entalpi dalam panduan, kenaikan suhu evaporasi membuat kerja kompresi (h6 − h5) lebih kecil daripada (h2 − h1), sedangkan efek pendinginan (h5 − h7) lebih besar daripada (h1 − h4), sehingga COP naik. Jumlah refrigeran tidak berubah. Suhu evaporasi justru menentukan tekanan hisap. Suhu evaporasi lebih rendah menurunkan kapasitas, seperti terlihat pada penurunan dari 67,58 TR di 5 °C ke 23,12 TR di −20 °C.",
+   "bab": "inti-6"
   },
   {
    "type": "theory",
@@ -19959,7 +20096,8 @@ window.QUIZ_BANK = {
     "0 °C"
    ],
    "a": 2,
-   "explain": "Panduan menyatakan beda suhu 2 °C di titik terdingin adalah rancangan optimal, sehingga bila beda suhunya lebih dari 2 °C masih ada ruang perbaikan, misalnya dengan memperbesar evaporator. Angka 10 °C jauh terlalu besar dan menandakan evaporator kecil atau berlapis es. Angka 5,5 °C adalah besaran kenaikan suhu evaporasi IQF yang menghemat 20–25%, bukan beda suhu desain. Beda 0 °C mustahil karena panas memerlukan beda suhu untuk berpindah."
+   "explain": "Panduan menyatakan beda suhu 2 °C di titik terdingin adalah rancangan optimal, sehingga bila beda suhunya lebih dari 2 °C masih ada ruang perbaikan, misalnya dengan memperbesar evaporator. Angka 10 °C jauh terlalu besar dan menandakan evaporator kecil atau berlapis es. Angka 5,5 °C adalah besaran kenaikan suhu evaporasi IQF yang menghemat 20–25%, bukan beda suhu desain. Beda 0 °C mustahil karena panas memerlukan beda suhu untuk berpindah.",
+   "bab": "inti-6"
   },
   {
    "type": "theory",
@@ -19971,7 +20109,8 @@ window.QUIZ_BANK = {
     "Kondensor kotor, ada udara di kondensor, kondensor terlalu kecil, dan operasi tidak efisien"
    ],
    "a": 3,
-   "explain": "Panduan mendaftar empat penyebab tekanan kondensor tinggi: kondensor kurang terawat (kotor), udara di dalam kondensor, kondensor terlalu kecil, dan pengoperasian kondensor yang tidak efisien. Ukuran evaporator dan suhu produk memengaruhi sisi tekanan rendah. Kompresor kecil dan pipa hisap besar tidak menaikkan tekanan kondensasi. Pintu tertutup dan isolasi tebal justru mengurangi beban."
+   "explain": "Panduan mendaftar empat penyebab tekanan kondensor tinggi: kondensor kurang terawat (kotor), udara di dalam kondensor, kondensor terlalu kecil, dan pengoperasian kondensor yang tidak efisien. Ukuran evaporator dan suhu produk memengaruhi sisi tekanan rendah. Kompresor kecil dan pipa hisap besar tidak menaikkan tekanan kondensasi. Pintu tertutup dan isolasi tebal justru mengurangi beban.",
+   "bab": "inti-7"
   }
  ],
  "4F.32": [
@@ -19985,7 +20124,8 @@ window.QUIZ_BANK = {
     "uap selalu lebih efisien daripada pemanas listrik pada semua penggunaan"
    ],
    "a": 2,
-   "explain": "Panduan menyebut lima kelebihan uap: risiko rendah, murah, koefisien perpindahan panas tinggi, mudah didistribusikan, dan mudah dikendalikan. Uap tetap memerlukan pengolahan air (mutu air umpan, blowdown), jadi pernyataan biaya hampir nol keliru. Suhu uap jenuh justru ditentukan oleh tekanannya, sehingga uap tidak bisa dipakai pada suhu sembarang tanpa mengatur tekanan. Klaim selalu lebih efisien dari pemanas listrik adalah generalisasi yang tidak dinyatakan buku."
+   "explain": "Panduan menyebut lima kelebihan uap: risiko rendah, murah, koefisien perpindahan panas tinggi, mudah didistribusikan, dan mudah dikendalikan. Uap tetap memerlukan pengolahan air (mutu air umpan, blowdown), jadi pernyataan biaya hampir nol keliru. Suhu uap jenuh justru ditentukan oleh tekanannya, sehingga uap tidak bisa dipakai pada suhu sembarang tanpa mengatur tekanan. Klaim selalu lebih efisien dari pemanas listrik adalah generalisasi yang tidak dinyatakan buku.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -19997,7 +20137,8 @@ window.QUIZ_BANK = {
     "menurunkan tekanan sistem karena volume uap jauh lebih besar"
    ],
    "a": 0,
-   "explain": "Antara titik cair jenuh dan uap jenuh, air berada di daerah dua fase: suhu tetap pada suhu jenuh dan panas yang masuk dipakai sebagai kalor laten untuk mengubah fase. Suhu baru naik lagi setelah seluruh air menjadi uap dan pemanasan berlanjut ke daerah panas lanjut. Titik kritis adalah pertemuan garis cair jenuh dan uap jenuh, bukan tujuan setiap pemanasan. Pada proses bertekanan tetap, tekanan memang dijaga konstan, jadi tidak turun."
+   "explain": "Antara titik cair jenuh dan uap jenuh, air berada di daerah dua fase: suhu tetap pada suhu jenuh dan panas yang masuk dipakai sebagai kalor laten untuk mengubah fase. Suhu baru naik lagi setelah seluruh air menjadi uap dan pemanasan berlanjut ke daerah panas lanjut. Titik kritis adalah pertemuan garis cair jenuh dan uap jenuh, bukan tujuan setiap pemanasan. Pada proses bertekanan tetap, tekanan memang dijaga konstan, jadi tidak turun.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20009,7 +20150,8 @@ window.QUIZ_BANK = {
     "efisiensi termal lebih tinggi dan mampu menghasilkan uap panas lanjut"
    ],
    "a": 3,
-   "explain": "Boiler pipa air memiliki efisiensi termal lebih tinggi, desain yang dapat disesuaikan, dan mampu menghasilkan uap panas lanjut; kekurangannya konstruksi dan sistem kendali yang lebih rumit. Murah dan mudah dioperasikan untuk skala kecil adalah kelebihan boiler pipa api. Waktu pengisian air dan kenaikan tekanan yang lama adalah kekurangan boiler pipa api, bukan kelebihan. Boiler pipa air tetap memerlukan blowdown, bahkan jenis berdrum melakukannya di banyak titik."
+   "explain": "Boiler pipa air memiliki efisiensi termal lebih tinggi, desain yang dapat disesuaikan, dan mampu menghasilkan uap panas lanjut; kekurangannya konstruksi dan sistem kendali yang lebih rumit. Murah dan mudah dioperasikan untuk skala kecil adalah kelebihan boiler pipa api. Waktu pengisian air dan kenaikan tekanan yang lama adalah kekurangan boiler pipa api, bukan kelebihan. Boiler pipa air tetap memerlukan blowdown, bahkan jenis berdrum melakukannya di banyak titik.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20021,7 +20163,8 @@ window.QUIZ_BANK = {
     "membutuhkan pengukuran O₂ dan CO₂ gas buang secara kontinu"
    ],
    "a": 1,
-   "explain": "Metode langsung hanya membandingkan panas yang diterima uap dengan panas bahan bakar, sehingga hasilnya satu angka total tanpa rincian rugi. Kelebihannya justru parameter dan alat ukurnya sedikit serta perhitungannya cepat. Analisis ultimat, analisis abu, serta O₂ dan CO₂ gas buang adalah kebutuhan metode tak langsung. Metode langsung berlaku untuk semua bahan bakar; contoh di panduan memakai minyak."
+   "explain": "Metode langsung hanya membandingkan panas yang diterima uap dengan panas bahan bakar, sehingga hasilnya satu angka total tanpa rincian rugi. Kelebihannya justru parameter dan alat ukurnya sedikit serta perhitungannya cepat. Analisis ultimat, analisis abu, serta O₂ dan CO₂ gas buang adalah kebutuhan metode tak langsung. Metode langsung berlaku untuk semua bahan bakar; contoh di panduan memakai minyak.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -20033,7 +20176,8 @@ window.QUIZ_BANK = {
     "air yang terkandung di dalam bahan bakar"
    ],
    "a": 2,
-   "explain": "Pada contoh tersebut gas buang kering membawa 12,7% energi bahan bakar, rugi terbesar, disusul uap air dari hidrogen 8,1%. Radiasi dan rugi lain hanya 1,0%, uap air dari udara 0,3%, dan air dalam bahan bakar 1,7%. Karena itu perbaikan pembakaran (udara lebih) dan pemulihan panas gas buang biasanya menjadi prioritas pertama audit boiler."
+   "explain": "Pada contoh tersebut gas buang kering membawa 12,7% energi bahan bakar, rugi terbesar, disusul uap air dari hidrogen 8,1%. Radiasi dan rugi lain hanya 1,0%, uap air dari udara 0,3%, dan air dalam bahan bakar 1,7%. Karena itu perbaikan pembakaran (udara lebih) dan pemulihan panas gas buang biasanya menjadi prioritas pertama audit boiler.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -20045,7 +20189,8 @@ window.QUIZ_BANK = {
     "menahan kondensat di peralatan, membuang uap berlebih, dan menurunkan suhu"
    ],
    "a": 0,
-   "explain": "Steam trap adalah katup otomatis dengan tiga fungsi: membuang kondensat, mencegah kehilangan uap, dan membuang udara serta gas yang tidak dapat mengembun. Menaikkan tekanan dan mengatur suhu adalah tugas boiler dan katup kendali. Mengurangi blowdown dan memanaskan air umpan adalah manfaat tidak langsung dari pengembalian kondensat, bukan fungsi trap. Menahan kondensat di peralatan justru tanda trap gagal tertutup."
+   "explain": "Steam trap adalah katup otomatis dengan tiga fungsi: membuang kondensat, mencegah kehilangan uap, dan membuang udara serta gas yang tidak dapat mengembun. Menaikkan tekanan dan mengatur suhu adalah tugas boiler dan katup kendali. Mengurangi blowdown dan memanaskan air umpan adalah manfaat tidak langsung dari pengembalian kondensat, bukan fungsi trap. Menahan kondensat di peralatan justru tanda trap gagal tertutup.",
+   "bab": "inti-10"
   }
  ],
  "4F.33": [
@@ -20059,7 +20204,8 @@ window.QUIZ_BANK = {
     "mengeringkan udara pembakaran sebelum masuk ke boiler"
    ],
    "a": 1,
-   "explain": "Panduan mendefinisikan tungku sebagai peralatan untuk melelehkan logam yang akan dicor atau memanaskan bahan untuk mengubah bentuknya (rolling, forging) atau sifatnya (perlakuan panas). Menghasilkan uap bertekanan adalah fungsi boiler. Mendinginkan produk bukan tugas tungku, dan mengeringkan udara pembakaran adalah salah satu pemanfaatan economizer boiler, bukan fungsi utama tungku."
+   "explain": "Panduan mendefinisikan tungku sebagai peralatan untuk melelehkan logam yang akan dicor atau memanaskan bahan untuk mengubah bentuknya (rolling, forging) atau sifatnya (perlakuan panas). Menghasilkan uap bertekanan adalah fungsi boiler. Mendinginkan produk bukan tugas tungku, dan mengeringkan udara pembakaran adalah salah satu pemanfaatan economizer boiler, bukan fungsi utama tungku.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20071,7 +20217,8 @@ window.QUIZ_BANK = {
     "menahan rugi panas ke sekitar dan bersifat inert secara kimia terhadap proses"
    ],
    "a": 3,
-   "explain": "Refraktori melapisi ruang bakar untuk mencegah panas lolos ke sekitar dan harus tahan terhadap reaksi kimia proses. Pengaturan rasio udara-bahan bakar adalah tugas instrumentasi dan kendali. Memindahkan bahan adalah fungsi sistem muat-bongkar. Memulihkan panas gas buang adalah fungsi penukar panas. Mutu dan tebal refraktori langsung menentukan rugi dinding dan panas yang tersimpan di struktur."
+   "explain": "Refraktori melapisi ruang bakar untuk mencegah panas lolos ke sekitar dan harus tahan terhadap reaksi kimia proses. Pengaturan rasio udara-bahan bakar adalah tugas instrumentasi dan kendali. Memindahkan bahan adalah fungsi sistem muat-bongkar. Memulihkan panas gas buang adalah fungsi penukar panas. Mutu dan tebal refraktori langsung menentukan rugi dinding dan panas yang tersimpan di struktur.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20083,7 +20230,8 @@ window.QUIZ_BANK = {
     "minyak, gas, dan batu bara"
    ],
    "a": 0,
-   "explain": "Berdasarkan cara pemulihan panas buang, tungku dibagi menjadi rekuperatif (panas dipindahkan terus-menerus lewat dinding penukar panas) dan regeneratif (panas disimpan di massa penyimpan lalu dilepas bergantian). Radiasi dan konveksi adalah klasifikasi berdasarkan cara perpindahan panas. Batch dan kontinu berdasarkan cara memuat bahan. Minyak, gas, dan batu bara berdasarkan jenis bahan bakar."
+   "explain": "Berdasarkan cara pemulihan panas buang, tungku dibagi menjadi rekuperatif (panas dipindahkan terus-menerus lewat dinding penukar panas) dan regeneratif (panas disimpan di massa penyimpan lalu dilepas bergantian). Radiasi dan konveksi adalah klasifikasi berdasarkan cara perpindahan panas. Batch dan kontinu berdasarkan cara memuat bahan. Minyak, gas, dan batu bara berdasarkan jenis bahan bakar.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20095,7 +20243,8 @@ window.QUIZ_BANK = {
     "suhu akhir stok dibagi suhu operasi tungku"
    ],
    "a": 2,
-   "explain": "Metode langsung membagi panas yang diserap stok, Q = m × Cp × (t2 − t1), dengan panas dalam bahan bakar yang dikonsumsi. Mengurangkan rugi dari 100% adalah metode tak langsung, dan memakai rugi gas buang saja mengabaikan rugi lain. Panas gas buang dibagi panas bahan bakar adalah persen rugi, bukan efisiensi. Perbandingan suhu tidak memperhitungkan massa dan kalor jenis bahan."
+   "explain": "Metode langsung membagi panas yang diserap stok, Q = m × Cp × (t2 − t1), dengan panas dalam bahan bakar yang dikonsumsi. Mengurangkan rugi dari 100% adalah metode tak langsung, dan memakai rugi gas buang saja mengabaikan rugi lain. Panas gas buang dibagi panas bahan bakar adalah persen rugi, bukan efisiensi. Perbandingan suhu tidak memperhitungkan massa dan kalor jenis bahan.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -20107,7 +20256,8 @@ window.QUIZ_BANK = {
     "tekanan negatif membuat gas buang keluar lewat pintu dan membahayakan operator"
    ],
    "a": 1,
-   "explain": "Bila tekanan di dalam tungku negatif, udara dingin masuk lewat celah dan bukaan, tidak terukur oleh pengendali, sehingga rasio udara-bahan bakar terganggu dan logam bisa tidak mencapai suhu yang diinginkan atau suhunya tidak merata. Tekanan positif tidak menaikkan suhu nyala secara langsung dan tidak mengurangi kebutuhan refraktori. Gas keluar lewat pintu justru terjadi bila tekanan terlalu positif, bukan negatif."
+   "explain": "Bila tekanan di dalam tungku negatif, udara dingin masuk lewat celah dan bukaan, tidak terukur oleh pengendali, sehingga rasio udara-bahan bakar terganggu dan logam bisa tidak mencapai suhu yang diinginkan atau suhunya tidak merata. Tekanan positif tidak menaikkan suhu nyala secara langsung dan tidak mengurangi kebutuhan refraktori. Gas keluar lewat pintu justru terjadi bila tekanan terlalu positif, bukan negatif.",
+   "bab": "inti-8"
   },
   {
    "type": "theory",
@@ -20119,7 +20269,8 @@ window.QUIZ_BANK = {
     "coating keramik hanya bertahan sampai 600 °C sehingga cocok untuk tungku anil"
    ],
    "a": 0,
-   "explain": "Emisivitas refraktori biasa menurun saat suhu naik, sedangkan emisivitas coating keramik justru naik sedikit; karena itu perpindahan panas ke bahan lebih cepat dan merata, serta umur refraktori lebih panjang. Coating ini tahan lama sampai sekitar 1.350 °C, bukan 600 °C. Coating tidak dimaksudkan menurunkan suhu tungku, dan tidak menggantikan fungsi isolasi dinding."
+   "explain": "Emisivitas refraktori biasa menurun saat suhu naik, sedangkan emisivitas coating keramik justru naik sedikit; karena itu perpindahan panas ke bahan lebih cepat dan merata, serta umur refraktori lebih panjang. Coating ini tahan lama sampai sekitar 1.350 °C, bukan 600 °C. Coating tidak dimaksudkan menurunkan suhu tungku, dan tidak menggantikan fungsi isolasi dinding.",
+   "bab": "inti-9"
   }
  ],
  "4F.34": [
@@ -20133,7 +20284,8 @@ window.QUIZ_BANK = {
     "bagian pemasaran dan penjualan"
    ],
    "a": 0,
-   "explain": "Panduan menyatakan manajer atau spesialis keselamatan bertanggung jawab memastikan kinerja keselamatan di pabrik, sehingga auditor harus berdiskusi dengan mereka untuk menetapkan praktik kerja aman. Bagian pembelian dan pemasaran tidak memegang informasi bahaya proses. Petugas keamanan gerbang mengatur akses masuk, tetapi bukan pihak yang menilai bahaya listrik, kimia, atau bejana tekan."
+   "explain": "Panduan menyatakan manajer atau spesialis keselamatan bertanggung jawab memastikan kinerja keselamatan di pabrik, sehingga auditor harus berdiskusi dengan mereka untuk menetapkan praktik kerja aman. Bagian pembelian dan pemasaran tidak memegang informasi bahaya proses. Petugas keamanan gerbang mengatur akses masuk, tetapi bukan pihak yang menilai bahaya listrik, kimia, atau bejana tekan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20145,7 +20297,8 @@ window.QUIZ_BANK = {
     "getaran motor dan bising trafo"
    ],
    "a": 2,
-   "explain": "Panduan menyebut kecelakaan listrik dapat terjadi karena sengatan listrik (electric shock) atau busur api (arc flash). Korsleting lampu dan baterai bocor adalah kejadian khusus yang tidak disebut. Petir dan banjir adalah bahaya alam. Getaran motor dan bising trafo adalah gejala kondisi peralatan, bukan penyebab kecelakaan listrik yang dibahas."
+   "explain": "Panduan menyebut kecelakaan listrik dapat terjadi karena sengatan listrik (electric shock) atau busur api (arc flash). Korsleting lampu dan baterai bocor adalah kejadian khusus yang tidak disebut. Petir dan banjir adalah bahaya alam. Getaran motor dan bising trafo adalah gejala kondisi peralatan, bukan penyebab kecelakaan listrik yang dibahas.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20157,7 +20310,8 @@ window.QUIZ_BANK = {
     "berlengan pendek agar tangan leluasa bergerak"
    ],
    "a": 1,
-   "explain": "Panduan meminta pakaian dari bahan tahan busur api dan tidak mudah terbakar (arc-rated, flame-resistant), bersifat non-konduktif, dengan lengan dan celana panjang. Bahan sintetis tipis berbahaya karena dapat meleleh dan menempel di kulit saat busur api. Warna terang tidak menggantikan syarat bahan, dan lengan pendek membuat kulit terpapar panas busur."
+   "explain": "Panduan meminta pakaian dari bahan tahan busur api dan tidak mudah terbakar (arc-rated, flame-resistant), bersifat non-konduktif, dengan lengan dan celana panjang. Bahan sintetis tipis berbahaya karena dapat meleleh dan menempel di kulit saat busur api. Warna terang tidak menggantikan syarat bahan, dan lengan pendek membuat kulit terpapar panas busur.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20169,7 +20323,8 @@ window.QUIZ_BANK = {
     "membaca label dan piktogram bahaya GHS pada kemasan"
    ],
    "a": 3,
-   "explain": "Panduan mengakui bahwa mengenali bahan kimia dari nama dan strukturnya membutuhkan pengetahuan lanjut dan pelatihan panjang, sehingga auditor cukup mengenali bahaya dari label (piktogram GHS) untuk memilih APD yang tepat. Menghafal rumus tidak praktis. Mencium bau bahan justru berbahaya karena dapat menghirup zat beracun. Harga bahan tidak memberi informasi bahaya."
+   "explain": "Panduan mengakui bahwa mengenali bahan kimia dari nama dan strukturnya membutuhkan pengetahuan lanjut dan pelatihan panjang, sehingga auditor cukup mengenali bahaya dari label (piktogram GHS) untuk memilih APD yang tepat. Menghafal rumus tidak praktis. Mencium bau bahan justru berbahaya karena dapat menghirup zat beracun. Harga bahan tidak memberi informasi bahaya.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -20181,7 +20336,8 @@ window.QUIZ_BANK = {
     "jarak antarbejana yang terlalu jauh"
    ],
    "a": 2,
-   "explain": "Panduan menyebut penyebab umum ledakan bejana tekan adalah operasi pada kondisi tekanan berlebih (overpressure). Karena itu usulan hemat yang mengubah kondisi operasi harus memeriksa batas tekanan. Suhu ruang rendah, warna cat, dan jarak antarbejana tidak disebut sebagai penyebab umum dan tidak berkaitan langsung dengan kegagalan akibat tekanan."
+   "explain": "Panduan menyebut penyebab umum ledakan bejana tekan adalah operasi pada kondisi tekanan berlebih (overpressure). Karena itu usulan hemat yang mengubah kondisi operasi harus memeriksa batas tekanan. Suhu ruang rendah, warna cat, dan jarak antarbejana tidak disebut sebagai penyebab umum dan tidak berkaitan langsung dengan kegagalan akibat tekanan.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20193,7 +20349,8 @@ window.QUIZ_BANK = {
     "perlengkapan pilihan yang dipakai bila cuaca cerah"
    ],
    "a": 0,
-   "explain": "Panduan menyusun pengendalian berjenjang: pertama tinjau dan cari alternatif agar pekerjaan dilakukan dari tanah; kedua bila bahaya tidak bisa dihilangkan, pasang tangga, pagar, penghalang, dan pembatas gerak; ketiga sebagai pertahanan terakhir pakai harness, lanyard, peredam kejut, tali hidup, dan angkur. Harness bukan langkah pertama, bukan pengganti pagar, dan bukan perlengkapan pilihan."
+   "explain": "Panduan menyusun pengendalian berjenjang: pertama tinjau dan cari alternatif agar pekerjaan dilakukan dari tanah; kedua bila bahaya tidak bisa dihilangkan, pasang tangga, pagar, penghalang, dan pembatas gerak; ketiga sebagai pertahanan terakhir pakai harness, lanyard, peredam kejut, tali hidup, dan angkur. Harness bukan langkah pertama, bukan pengganti pagar, dan bukan perlengkapan pilihan.",
+   "bab": "inti-5"
   }
  ],
  "5F.01": [
@@ -20207,7 +20364,8 @@ window.QUIZ_BANK = {
     "Estimasi vendor"
    ],
    "a": 1,
-   "explain": "Penghematan = (Energi baseline ± penyesuaian) − Energi periode pelaporan. Penyesuaian membawa baseline ke kondisi periode pelaporan (produksi, cuaca), sehingga yang dibandingkan adil."
+   "explain": "Penghematan = (Energi baseline ± penyesuaian) − Energi periode pelaporan. Penyesuaian membawa baseline ke kondisi periode pelaporan (produksi, cuaca), sehingga yang dibandingkan adil.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20219,7 +20377,8 @@ window.QUIZ_BANK = {
     "Opsi D"
    ],
    "a": 2,
-   "explain": "IPMVP Option C: Whole Facility, cocok bila penghematan diharapkan di atas sekitar 10% konsumsi total sehingga terlihat di meter utama. Option A dan B adalah retrofit isolation (mengukur sistem yang diubah saja), Option D simulasi terkalibrasi."
+   "explain": "IPMVP Option C: Whole Facility, cocok bila penghematan diharapkan di atas sekitar 10% konsumsi total sehingga terlihat di meter utama. Option A dan B adalah retrofit isolation (mengukur sistem yang diubah saja), Option D simulasi terkalibrasi.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20231,7 +20390,8 @@ window.QUIZ_BANK = {
     "Tidak perlu M&V"
    ],
    "a": 1,
-   "explain": "Penghematan lampu kecil dibanding total gedung sehingga tidak terlihat di meter utama (Option C tidak sensitif). Option A mengukur parameter kunci (daya) dan mengestimasi jam nyala; bila jam nyala juga diukur dengan logger, itu Option B."
+   "explain": "Penghematan lampu kecil dibanding total gedung sehingga tidak terlihat di meter utama (Option C tidak sensitif). Option A mengukur parameter kunci (daya) dan mengestimasi jam nyala; bila jam nyala juga diukur dengan logger, itu Option B.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20243,7 +20403,8 @@ window.QUIZ_BANK = {
     "Semua kasus"
    ],
    "a": 0,
-   "explain": "Option D memakai model simulasi bangunan yang dikalibrasi dengan data aktual; tepat untuk bangunan baru tanpa baseline atau saat efek EPIA tidak bisa dipisahkan."
+   "explain": "Option D memakai model simulasi bangunan yang dikalibrasi dengan data aktual; tepat untuk bangunan baru tanpa baseline atau saat efek EPIA tidak bisa dipisahkan.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20255,7 +20416,8 @@ window.QUIZ_BANK = {
     "Efek cuaca"
    ],
    "a": 1,
-   "explain": "Jika batas pengukuran hanya pencahayaan, penghematan AC akibat lampu lebih dingin berada di luar batas; harus diestimasi atau batas diperluas. Rencana M&V harus menyatakan bagaimana efek interaktif ditangani."
+   "explain": "Jika batas pengukuran hanya pencahayaan, penghematan AC akibat lampu lebih dingin berada di luar batas; harus diestimasi atau batas diperluas. Rencana M&V harus menyatakan bagaimana efek interaktif ditangani.",
+   "bab": "inti-3"
   }
  ],
  "5F.02": [
@@ -20269,7 +20431,8 @@ window.QUIZ_BANK = {
     "Nama operator"
    ],
    "a": 1,
-   "explain": "Variabel independen dipakai untuk penyesuaian rutin. Faktor statis (luas, jenis peralatan, jadwal tetap) tidak masuk model tetapi dipantau; jika berubah, perlu penyesuaian non-rutin."
+   "explain": "Variabel independen dipakai untuk penyesuaian rutin. Faktor statis (luas, jenis peralatan, jadwal tetap) tidak masuk model tetapi dipantau; jika berubah, perlu penyesuaian non-rutin.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20281,7 +20444,8 @@ window.QUIZ_BANK = {
     "Jumlah unit AC"
    ],
    "a": 1,
-   "explain": "CDD = Σ max(0, T_rata-rata harian − T_dasar). Makin panas periode, makin besar CDD, makin besar energi pendinginan. Suhu dasar dipilih yang memberi korelasi terbaik."
+   "explain": "CDD = Σ max(0, T_rata-rata harian − T_dasar). Makin panas periode, makin besar CDD, makin besar energi pendinginan. Suhu dasar dipilih yang memberi korelasi terbaik.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20293,7 +20457,8 @@ window.QUIZ_BANK = {
     "Tagihan"
    ],
    "a": 1,
-   "explain": "EnPI harus sensitif terhadap EPIA dan ternormalisasi terhadap variabel relevan. kW/TR langsung menggambarkan kinerja chiller; kWh gedung per karyawan terlalu kasar."
+   "explain": "EnPI harus sensitif terhadap EPIA dan ternormalisasi terhadap variabel relevan. kW/TR langsung menggambarkan kinerja chiller; kWh gedung per karyawan terlalu kasar.",
+   "bab": "inti-1"
   }
  ],
  "5F.03": [
@@ -20307,7 +20472,8 @@ window.QUIZ_BANK = {
     "Dipilih setelah EPIA dipasang"
    ],
    "a": 1,
-   "explain": "Baseline harus menangkap variasi musiman dan operasi normal sebelum EPIA. Periode pendek menghasilkan model yang tidak mewakili kondisi periode pelaporan."
+   "explain": "Baseline harus menangkap variasi musiman dan operasi normal sebelum EPIA. Periode pendek menghasilkan model yang tidak mewakili kondisi periode pelaporan.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20319,7 +20485,8 @@ window.QUIZ_BANK = {
     "Garis terlihat lurus"
    ],
    "a": 0,
-   "explain": "R² menunjukkan porsi variasi yang dijelaskan model; CV(RMSE) menunjukkan besar galat relatif; t-stat menguji apakah koefisien berbeda nyata dari nol. Model buruk membuat penghematan tenggelam dalam galat."
+   "explain": "R² menunjukkan porsi variasi yang dijelaskan model; CV(RMSE) menunjukkan besar galat relatif; t-stat menguji apakah koefisien berbeda nyata dari nol. Model buruk membuat penghematan tenggelam dalam galat.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -20331,7 +20498,8 @@ window.QUIZ_BANK = {
     "Galat model"
    ],
    "a": 1,
-   "explain": "Intersep adalah konsumsi saat produksi nol: pencahayaan, AC kantor, utilitas siaga. Kemiringan 85 kWh/ton adalah energi variabel per unit produk."
+   "explain": "Intersep adalah konsumsi saat produksi nol: pencahayaan, AC kantor, utilitas siaga. Kemiringan 85 kWh/ton adalah energi variabel per unit produk.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20343,7 +20511,8 @@ window.QUIZ_BANK = {
     "Koefisien regresi"
    ],
    "a": 1,
-   "explain": "CV(RMSE) menormalkan galat model terhadap rata-rata data sehingga bisa dibandingkan antar kasus. Acuan: ≤ 20% untuk data bulanan, ≤ 30% untuk data jam."
+   "explain": "CV(RMSE) menormalkan galat model terhadap rata-rata data sehingga bisa dibandingkan antar kasus. Acuan: ≤ 20% untuk data bulanan, ≤ 30% untuk data jam.",
+   "bab": "inti-4"
   }
  ],
  "5F.04": [
@@ -20357,7 +20526,8 @@ window.QUIZ_BANK = {
     "Jadwal rapat"
    ],
    "a": 1,
-   "explain": "IPMVP merinci isi rencana M&V. Rencana disepakati sebelum EPIA dipasang supaya tidak ada perdebatan metode saat hasil keluar."
+   "explain": "IPMVP merinci isi rencana M&V. Rencana disepakati sebelum EPIA dipasang supaya tidak ada perdebatan metode saat hasil keluar.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20369,7 +20539,8 @@ window.QUIZ_BANK = {
     "Agar ada tanda tangan"
    ],
    "a": 1,
-   "explain": "Begitu EPIA terpasang, data kondisi sebelum hilang selamanya. Tanpa baseline terukur, penghematan hanya bisa diestimasi dan diperdebatkan."
+   "explain": "Begitu EPIA terpasang, data kondisi sebelum hilang selamanya. Tanpa baseline terukur, penghematan hanya bisa diestimasi dan diperdebatkan.",
+   "bab": "inti-1"
   }
  ],
  "5F.05": [
@@ -20383,7 +20554,8 @@ window.QUIZ_BANK = {
     "Mengulang seluruh periode"
    ],
    "a": 1,
-   "explain": "Penanganan data hilang harus transparan dan konsisten dengan rencana M&V. Nol akan membesarkan penghematan palsu; dokumentasi menjaga kredibilitas."
+   "explain": "Penanganan data hilang harus transparan dan konsisten dengan rencana M&V. Nol akan membesarkan penghematan palsu; dokumentasi menjaga kredibilitas.",
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -20395,7 +20567,8 @@ window.QUIZ_BANK = {
     "Merek sama dengan PLN"
    ],
    "a": 0,
-   "explain": "Jika penghematan 8% diukur dengan meter berakurasi ±5%, hasilnya tidak bermakna. Pilih akurasi yang membuat ketidakpastian jauh lebih kecil dari penghematan."
+   "explain": "Jika penghematan 8% diukur dengan meter berakurasi ±5%, hasilnya tidak bermakna. Pilih akurasi yang membuat ketidakpastian jauh lebih kecil dari penghematan.",
+   "bab": "teori"
   }
  ],
  "5F.06": [
@@ -20409,7 +20582,8 @@ window.QUIZ_BANK = {
     "Tidak bisa dihitung"
    ],
    "a": 0,
-   "explain": "Penghematan = baseline tersesuaikan − aktual = 980.000 − 850.000 = 130.000 kWh. Baseline tersesuaikan adalah hasil model baseline yang dimasukkan variabel relevan bulan Juli."
+   "explain": "Penghematan = baseline tersesuaikan − aktual = 980.000 − 850.000 = 130.000 kWh. Baseline tersesuaikan adalah hasil model baseline yang dimasukkan variabel relevan bulan Juli.",
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -20421,7 +20595,8 @@ window.QUIZ_BANK = {
     "Setiap bulan"
    ],
    "a": 1,
-   "explain": "Perubahan produksi dan cuaca ditangani penyesuaian rutin lewat variabel model. Perubahan faktor statis berada di luar model dan harus dihitung terpisah, didokumentasikan, dan disepakati."
+   "explain": "Perubahan produksi dan cuaca ditangani penyesuaian rutin lewat variabel model. Perubahan faktor statis berada di luar model dan harus dihitung terpisah, didokumentasikan, dan disepakati.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20433,7 +20608,8 @@ window.QUIZ_BANK = {
     "Menandatangani kontrak"
    ],
    "a": 1,
-   "explain": "Banyak EPIA \"terpasang tapi di-bypass\". Verifikasi operasional (inspeksi, uji fungsi, pengukuran singkat) adalah langkah wajib sebelum analisis."
+   "explain": "Banyak EPIA \"terpasang tapi di-bypass\". Verifikasi operasional (inspeksi, uji fungsi, pengukuran singkat) adalah langkah wajib sebelum analisis.",
+   "bab": "inti-2"
   },
   {
    "type": "theory",
@@ -20445,7 +20621,8 @@ window.QUIZ_BANK = {
     "0"
    ],
    "a": 0,
-   "explain": "Baseline tersesuaikan = 40.000 + 2,5 × 900.000 = 2.290.000 kWh. Penghematan = 2.290.000 − 2.000.000 = 290.000 kWh."
+   "explain": "Baseline tersesuaikan = 40.000 + 2,5 × 900.000 = 2.290.000 kWh. Penghematan = 2.290.000 − 2.000.000 = 290.000 kWh.",
+   "bab": "inti-4"
   }
  ],
  "5F.07": [
@@ -20459,7 +20636,8 @@ window.QUIZ_BANK = {
     "Tidak ada ketidakpastian"
    ],
    "a": 1,
-   "explain": "IPMVP mengakui tiga sumber: instrumen, pemodelan, dan sampling. Laporan yang baik menyatakan penghematan sebagai nilai dengan rentang keyakinan, misalnya 12% ± 3% pada tingkat keyakinan 80%."
+   "explain": "IPMVP mengakui tiga sumber: instrumen, pemodelan, dan sampling. Laporan yang baik menyatakan penghematan sebagai nilai dengan rentang keyakinan, misalnya 12% ± 3% pada tingkat keyakinan 80%.",
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -20471,7 +20649,8 @@ window.QUIZ_BANK = {
     "Menghentikan pelaporan"
    ],
    "a": 1,
-   "explain": "Urutan: apakah EPIA beroperasi, apakah ada perubahan non-rutin yang belum disesuaikan, apakah data lengkap, apakah model masih valid. Mengubah baseline tanpa dasar adalah pelanggaran integritas."
+   "explain": "Urutan: apakah EPIA beroperasi, apakah ada perubahan non-rutin yang belum disesuaikan, apakah data lengkap, apakah model masih valid. Mengubah baseline tanpa dasar adalah pelanggaran integritas.",
+   "bab": "inti-3"
   }
  ],
  "5F.08": [
@@ -20485,7 +20664,8 @@ window.QUIZ_BANK = {
     "Menghapus data"
    ],
    "a": 1,
-   "explain": "Transparansi adalah inti M&V: data mentah, model, koefisien, penyesuaian, dan asumsi disertakan agar hasil dapat diaudit, terutama pada kontrak berbasis kinerja."
+   "explain": "Transparansi adalah inti M&V: data mentah, model, koefisien, penyesuaian, dan asumsi disertakan agar hasil dapat diaudit, terutama pada kontrak berbasis kinerja.",
+   "bab": "inti-1"
   },
   {
    "type": "theory",
@@ -20497,7 +20677,8 @@ window.QUIZ_BANK = {
     "Jumlah karyawan"
    ],
    "a": 0,
-   "explain": "Penghematan finansial memakai tarif yang disepakati di rencana (bukan tarif aktual yang berubah-ubah, kecuali disepakati), dan emisi memakai faktor emisi grid resmi (tCO₂/MWh)."
+   "explain": "Penghematan finansial memakai tarif yang disepakati di rencana (bukan tarif aktual yang berubah-ubah, kecuali disepakati), dan emisi memakai faktor emisi grid resmi (tCO₂/MWh).",
+   "bab": "inti-3"
   }
  ]
 };

@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { pencocok } from './bab-materi.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -112,6 +113,14 @@ function tambahGiz(sk, mulai) {
 for (const code of Object.keys(materi)) {
   try { materi[code].ajar = JSON.parse(rd(`sertifikasi-energi/ajar/${code}.json`)); }
   catch (e) { if (e.code !== 'ENOENT') throw new Error(`ajar/${code}.json: ${e.message}`); }
+}
+
+// Setiap soal kuis S6 diberi `bab`: bagian rute belajar yang paling membahasnya
+// (inti-N, teori, atau langkah). Petunjuk soal memakainya untuk menautkan
+// langsung ke bab itu (lihat tools/bab-materi.mjs).
+for (const code of Object.keys(materi)) {
+  const cocok = pencocok(materi[code]);
+  for (const q of [].concat(bankS6[code] || [], bank[code] || [])) { const r = cocok(q); if (r) q.bab = r.id; }
 }
 
 // Tahap 4 "Simulasi Ujikom BNSP" (6F.01) dihapus atas permintaan pemilik: Academy
