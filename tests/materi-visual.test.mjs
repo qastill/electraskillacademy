@@ -75,7 +75,7 @@ test('renderer menggambar semua bagian visual', () => {
   assert.equal(typeof ctx.window.esaMateriS6Html, 'function');
   for (const k of kode) {
     const html = ctx.window.esaMateriS6Html(k);
-    for (const tanda of ['esa-m-sekilas', 'esa-m-ipo', 'esa-m-alur', 'esa-m-grafik', 'esa-istilah', 'esa-mindtree punya-detail', 'fl-putus']) {
+    for (const tanda of ['esa-a-tujuan', 'esa-m-ipo', 'esa-m-alur', 'esa-m-grafik', 'esa-aj-singkatan', 'esa-angka', 'esa-mindtree punya-detail', 'fl-putus']) {
       assert.ok(html.includes(tanda), `${k}: bagian ${tanda} tidak tergambar`);
     }
     assert.ok(!/undefined|NaN|\[object Object\]/.test(html), `${k}: keluaran mengandung nilai rusak`);

@@ -1,0 +1,200 @@
+{
+  "kode": "4F.29",
+  "tujuan": {
+    "kenapa": "Udara tekan sering dianggap gratis karena diambil dari udara sekitar. Padahal ini salah satu energi termahal di pabrik: hanya sekitar 10% listrik kompresor yang menjadi kerja berguna. Sistem udara tekan seperti ember bocor yang diisi pompa tangan: tambal dulu lubangnya, baru atur kekuatan memompa.",
+    "bisa": [
+      "Menjelaskan komponen sistem udara tekan dan membedakan kompresor torak dan sekrup.",
+      "Menghitung rasio kompresi dengan tekanan absolut dan kapasitas nyata (FAD) dari uji pump-up.",
+      "Menghitung efisiensi isotermal, efisiensi volumetrik, dan daya spesifik kompresor.",
+      "Menghitung persentase kebocoran dari uji load-unload serta dampak tekanan setel, suhu hisap, dan filter terhadap daya.",
+      "Memprioritaskan langkah hemat udara tekan, termasuk pemulihan panas, berdasarkan data lapangan."
+    ],
+    "hasil": "Formulir data kompresor yang terisi, hasil uji pump-up dan uji kebocoran, nilai daya spesifik, serta daftar usulan hemat dengan penghematan kWh, rupiah, dan payback.",
+    "bekal": "Cukup tahu bahwa tekanan diukur dalam bar dan bahwa energi = daya × jam."
+  },
+  "singkatan": [
+    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama Jerman yang menerbitkan panduan audit energi 2017 untuk Vietnam, sumber modul ini." },
+    { "s": "FAD", "p": "Free Air Delivery", "a": "Volume udara yang benar-benar dikirim kompresor, dinyatakan pada kondisi udara bebas atau normal." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur putaran motor yang menyesuaikan kecepatan kompresor dengan kebutuhan udara." },
+    { "s": "VNEEP", "p": "Vietnam National Energy Efficiency Program", "a": "Program efisiensi energi nasional Vietnam; diagram Sankey udara tekan di panduan bersumber dari program ini (contoh Vietnam)." },
+    { "s": "UNIDO", "p": "United Nations Industrial Development Organization", "a": "Badan Perserikatan Bangsa-Bangsa untuk pembangunan industri; panduan mengutip data biaya umur kompresor dan potensi panas dari UNIDO." }
+  ],
+  "kata": [
+    { "t": "Tekanan absolut", "a": "Tekanan yang diukur dari ruang hampa: tekanan gauge ditambah tekanan atmosfer sekitar 1,013 bar.", "contoh": "7 bar gauge sama dengan 8,013 bar absolut." },
+    { "t": "Tekanan gauge, bar(g)", "a": "Tekanan yang terbaca di manometer, relatif terhadap udara luar.", "contoh": "Kompresor disetel pada 7,5 bar(g)." },
+    { "t": "Rasio kompresi", "a": "Tekanan buang absolut dibagi tekanan hisap absolut.", "contoh": "8,013 ÷ 1,013 ≈ 7,9, bukan 7." },
+    { "t": "Nm³ (meter kubik normal)", "a": "Volume udara yang dihitung pada kondisi normal 0 °C dan 1,013 bar, supaya hasil ukur bisa dibandingkan.", "contoh": "FAD 9,2 Nm³/menit." },
+    { "t": "Uji pump-up", "a": "Uji kapasitas dengan mengisi tangki bervolume diketahui dari tekanan awal ke tekanan akhir dan mencatat waktunya.", "contoh": "Tangki 4 m³ diisi dari 0 ke 7 bar(g) dalam 160 detik." },
+    { "t": "Daya spesifik", "a": "Daya listrik saat berbeban dibagi FAD, dalam kW per m³/menit. Makin kecil makin efisien.", "contoh": "60 kW ÷ 10 m³/menit = 6,0 kW per m³/menit." },
+    { "t": "Efisiensi isotermal", "a": "Daya ideal bila suhu udara dijaga tetap selama dikompresi, dibagi daya masukan terukur.", "contoh": "35,1 kW ÷ 60 kW ≈ 58,5%." },
+    { "t": "Uji load-unload", "a": "Uji kebocoran saat semua pemakai berhenti: perbandingan waktu berbeban dan tanpa beban menunjukkan besar bocor.", "contoh": "Berbeban 18 detik, tanpa beban 42 detik: bocor 30%." },
+    { "t": "Receiver (tangki penampung)", "a": "Tangki yang menyimpan udara tekan dan meredam naik-turun tekanan.", "contoh": "Tangki 2 m³ di samping ruang kompresor." },
+    { "t": "Intercooler dan aftercooler", "a": "Penukar panas di antara tahap kompresi (intercooler) dan setelah tahap terakhir (aftercooler).", "contoh": "Aftercooler menurunkan suhu udara dan mengembunkan uap air." },
+    { "t": "mmWC", "a": "Milimeter kolom air, satuan tekanan kecil; 250 mmWC kira-kira 0,025 bar.", "contoh": "Filter hisap kotor menambah rugi tekanan 250 mmWC." },
+    { "t": "Trap kondensat", "a": "Katup otomatis yang membuang air embun tanpa ikut membuang udara.", "contoh": "Mengganti drain manual yang dibiarkan sedikit terbuka." },
+    { "t": "Modulasi", "a": "Cara kompresor menyesuaikan keluarannya dengan kebutuhan, misalnya load-unload, katup hisap, atau VSD.", "contoh": "Hanya kompresor terkecil yang memodulasi, yang lain berbeban penuh." },
+    { "t": "Pemulihan panas", "a": "Mengambil panas buang kompresor, misalnya dari pendingin oli, untuk dipakai lagi.", "contoh": "Memanaskan air umpan boiler dengan panas oli kompresor." }
+  ],
+  "teori": [
+    {
+      "nama": "Rasio kompresi dan tekanan absolut",
+      "inti": "Daya kompresor naik bila rasio tekanan naik dan bila suhu hisap naik.",
+      "jelas": "Rasio kompresi adalah tekanan buang dibagi tekanan hisap. Keduanya harus dalam tekanan absolut, yaitu tekanan gauge ditambah sekitar 1,013 bar. Panduan memberi deret indeks daya pada 3, 4, 5, 6, dan 7 bar: 2,08; 2,73; 3,06; 3,71; dan 4,11. Artinya menaikkan tekanan dari 3 ke 7 bar hampir menggandakan daya untuk udara yang sama. Udara hisap yang panas juga menambah daya karena udaranya lebih renggang.",
+      "analogi": "Seperti memompa ban sepeda: makin keras ban yang kamu inginkan, makin berat setiap tekanan pompa.",
+      "rumus": "ε = P₂ ÷ P₁, dengan P₂ = tekanan buang absolut dan P₁ = tekanan hisap absolut. Tekanan absolut = tekanan gauge + 1,013 bar."
+    },
+    {
+      "nama": "Kapasitas nyata dari uji pump-up",
+      "inti": "FAD diukur dari waktu yang dibutuhkan kompresor untuk mengisi tangki bervolume diketahui.",
+      "jelas": "Kapasitas di pelat nama sering lebih besar dari kenyataan karena keausan atau filter hisap tersumbat. Pada uji pump-up, kompresor mengisi tangki dan pipa bervolume V dari tekanan awal ke tekanan akhir. Waktunya dicatat dengan stopwatch, dan suhu tangki dicatat di awal dan akhir. Hasilnya debit pada kondisi normal 0 °C dan 1,013 bar.",
+      "analogi": "Seperti mengukur kecepatan keran dengan menghitung berapa detik sebuah ember berukuran tertentu terisi penuh.",
+      "rumus": "Q = 22,4 × V ÷ (µ·R × Δτ) × (Pb/Tb − Pa/Ta). Q = debit (Nm³/s), V = volume tangki dan pipa (m³), Pa dan Pb = tekanan absolut awal dan akhir (Pa), Ta dan Tb = suhu awal dan akhir (K), Δτ = waktu isi (s), µ·R ≈ 8.314 J/(kmol·K) dari µ = 29 kg/kmol dan R = 286,7 J/(kg·K)."
+    },
+    {
+      "nama": "Efisiensi isotermal dan daya spesifik",
+      "inti": "Daya spesifik adalah pembanding paling praktis antar-kompresor menurut panduan.",
+      "jelas": "Efisiensi isotermal membandingkan daya ideal dengan daya terukur. Daya ideal tidak memasukkan gesekan, jadi angkanya lebih rendah dari efisiensi adiabatik. Saat membandingkan penawaran, pastikan basis efisiensinya sama. Efisiensi volumetrik membandingkan FAD dengan volume yang dipindahkan piston; angka rendah menandakan katup bocor atau ring aus. Untuk praktik sehari-hari, pakai daya spesifik dan bandingkan hanya kompresor dengan tugas dan tekanan kerja yang sama.",
+      "analogi": "Seperti membandingkan motor dari kilometer per liter: lebih mudah dan adil daripada menebak dari ukuran mesinnya.",
+      "rumus": "Daya isotermal (kW) = P₁ × Q₁ × ln r ÷ 36,7, dengan P₁ = tekanan hisap absolut (kg/cm²), Q₁ = FAD (m³/jam), r = rasio kompresi, ln = logaritma natural. Efisiensi isotermal = daya isotermal ÷ daya terukur. Daya spesifik = daya saat berbeban (kW) ÷ FAD (m³/menit)."
+    },
+    {
+      "nama": "Uji kebocoran load-unload",
+      "inti": "Saat semua pemakai berhenti, waktu berbeban kompresor hanya dipakai untuk mengganti udara yang bocor.",
+      "jelas": "Lakukan uji saat istirahat atau akhir pekan, ketika tidak ada mesin yang memakai udara. Catat waktu berbeban dan tanpa beban selama beberapa siklus. Perbandingan keduanya menunjukkan persen bocor. Sistem yang dikelola baik bocornya di bawah 10%. Pabrik tanpa program perbaikan bisa membuang 20–30% keluaran kompresor.",
+      "analogi": "Seperti ban sepeda yang bocor halus: kalau kamu harus memompa sepertiga waktu walau sepeda tidak dipakai, sepertiga tenagamu habis untuk bocor.",
+      "rumus": "% bocor = T × 100 ÷ (T + t). Volume bocor = Q × T ÷ (T + t). T = waktu berbeban (s), t = waktu tanpa beban (s), Q = FAD kompresor. Daya bocor = volume bocor × daya spesifik."
+    },
+    {
+      "nama": "Aliran energi dan pemulihan panas",
+      "inti": "Hanya sekitar 10% listrik kompresor menjadi daya berguna, dan sekitar 85% berubah menjadi panas yang bisa dipakai lagi.",
+      "jelas": "Diagram Sankey udara tekan di panduan bersumber dari VNEEP, sebuah contoh Vietnam: rugi proses kompresi 32%, kebocoran 20%, pipa dan katup 16%, transmisi 8%, penggerak 5%, tangki 5%, motor 4%, dan daya berguna sekitar 10%. Menurut data UNIDO dalam panduan, energi sekitar 75% dari biaya umur kompresor, investasi 15%, dan perawatan 10%. Rata-rata sekitar 85% energi masukan tersedia sebagai panas. Panas ini layak dipulihkan bila ada pemakai panas di dekatnya pada jam yang sama.",
+      "analogi": "Seperti merebus air dengan panci tanpa tutup: sebagian besar panas hilang ke udara, kecuali kamu menangkapnya untuk menghangatkan sesuatu yang lain.",
+      "rumus": "Panas yang dapat dipulihkan ≈ 0,85 × energi listrik kompresor. Bahan bakar boiler yang dihemat = panas dipulihkan ÷ efisiensi boiler."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Komponen sistem udara tekan dan jenis kompresor",
+      "poin": "Sistem udara tekan adalah rangkaian dari filter hisap sampai titik pakai, dan torak serta sekrup punya titik boros yang berbeda.",
+      "jelas": "Rangkaiannya dimulai dari filter dan kompresor, lalu intercooler, pendingin, pengering, pemisah air, dan tangki penampung. Dari tangki, udara mengalir lewat pipa ke titik pakai. Setiap komponen menimbulkan rugi, dan operator sering menaikkan tekanan setel untuk menutupinya. Kompresor dibagi menjadi perpindahan positif (torak, sekrup, lobe, vane) dan dinamik (sentrifugal, aksial). Torak sederhana dan mampu rasio tinggi, tetapi bising, bergetar, dan alirannya tidak rata. Sekrup efisien pada beban penuh, tetapi tetap boros bila sering berputar tanpa beban.",
+      "ingat": "Peluang hemat sering ada di luar ruang kompresor."
+    },
+    {
+      "judul": "Rasio kompresi, daya, dan uji kapasitas pump-up",
+      "poin": "Rasio kompresi dihitung dengan tekanan absolut, dan FAD nyata diukur dengan uji pump-up.",
+      "jelas": "Hisap 1,013 bar absolut dan buang 7 bar gauge memberi rasio 8,013 ÷ 1,013 ≈ 7,9, bukan 7. Daya naik bila rasio tekanan dan suhu hisap naik. Uji pump-up mengisi tangki bervolume diketahui dari tekanan awal ke akhir. Catat waktu dan suhu, lalu hitung debit pada kondisi normal. Bandingkan dengan pelat nama. Contoh panduan memberi FAD 8,0 Nm³/menit, hanya 80% dari pelat nama 10 m³/menit, sehingga filter hisap, katup, dan keausan perlu diperiksa.",
+      "ingat": "Rasio kompresi selalu dengan tekanan absolut."
+    },
+    {
+      "judul": "Efisiensi kompresor: isotermal, volumetrik, dan daya spesifik",
+      "poin": "Efisiensi isotermal dan volumetrik menilai kompresor, tetapi daya spesifik adalah pembanding paling praktis.",
+      "jelas": "Daya isotermal = P₁ × Q₁ × ln r ÷ 36,7. Pakai tombol ln, bukan log, di kalkulator. Bila keliru memakai log basis 10, hasilnya tidak masuk akal. Efisiensi volumetrik = FAD ÷ perpindahan piston; untuk torak, perpindahan = π × D²/4 × L × S × χ × n. Daya spesifik = daya saat berbeban ÷ FAD. Ambil daya dari power analyzer saat berbeban dan FAD dari uji pump-up. Bandingkan hanya kompresor dengan tekanan kerja yang sama.",
+      "ingat": "Daya spesifik makin kecil makin baik."
+    },
+    {
+      "judul": "Rugi tekanan pipa, kebocoran, dan suhu udara hisap",
+      "poin": "Pipa sempit, kebocoran, dan udara hisap panas sama-sama memaksa kompresor bekerja lebih keras.",
+      "jelas": "Tabel panduan menunjukkan rugi per 100 m pipa: diameter 40 mm kehilangan 1,80 bar (setara 9,5 kW), sedangkan 80 mm hanya 0,04 bar (0,2 kW). Kebocoran umum terjadi di kopling, selang, fitting, regulator, trap kondensat, sambungan pipa, dan seal ulir. Ukur dengan uji load-unload saat semua pemakai berhenti. Udara hisap panas menambah daya: relatif terhadap 15,5 °C, udara 43,3 °C menambah 5,8%. Panduan memberi dua kaidah, 1% per 4 °C dan di bagian lain 1,5% per 5 °C, jadi sebutkan mana yang kamu pakai.",
+      "ingat": "Target bocor di bawah 10%."
+    },
+    {
+      "judul": "Diagram aliran energi dan struktur biaya",
+      "poin": "Hanya sekitar 10% listrik menjadi daya berguna, dan energi sekitar 75% dari biaya umur kompresor.",
+      "jelas": "Diagram Sankey panduan bersumber dari VNEEP, contoh dari Vietnam. Rugi terbesar ada di proses kompresi (32%), lalu kebocoran (20%) dan pipa serta katup (16%). Jadi untuk 1 kWh kerja berguna, pabrik membayar sekitar 10 kWh listrik. Data UNIDO dalam panduan: energi 75%, investasi 15%, perawatan 10%. Karena itu kompresor yang sedikit lebih mahal tetapi lebih efisien hampir selalu menguntungkan. Kejar dulu rugi di sisi distribusi, yaitu bocor dan pipa, karena perbaikannya murah dan cepat.",
+      "ingat": "Meniup debu baju dengan udara tekan sangat mahal."
+    },
+    {
+      "judul": "Lokasi, udara hisap, filter, dan pendingin antar-tahap",
+      "poin": "Udara hisap yang sejuk, kering, dan bersih membuat kompresor lebih hemat.",
+      "jelas": "Ruang kompresor tertutup bisa 8–10 °C lebih panas dari udara luar karena panas kompresor sendiri. Pindahkan pipa hisap ke luar, di sisi yang teduh; kaidahnya, turun 4 °C menghemat sekitar 1%. Filter hisap yang tersumbat menurunkan tekanan hisap sehingga rasio kompresi naik. Setiap kenaikan rugi 250 mmWC menambah daya sekitar 2%. Pasang pengukur beda tekanan di filter sebagai dasar penggantian. Periksa juga intercooler dan aftercooler, karena pendinginan yang kurang menaikkan daya.",
+      "ingat": "Udara hisap sejuk dan filter bersih adalah penghematan termurah."
+    },
+    {
+      "judul": "Tekanan setel, modulasi kompresor, dan rugi distribusi",
+      "poin": "Setel tekanan serendah mungkin yang aman; setiap turun 1 bar menghemat 6–10% daya.",
+      "jelas": "Tekanan setel yang tepat adalah tekanan terendah yang masih memenuhi pemakai paling kritis, ditambah rugi jaringan. Panduan juga menyebut operasi pada 100 psig alih-alih 120 psig menghemat sekitar 10%. Tekanan lebih rendah juga mengurangi laju bocor. Perbaiki dulu filter kotor atau pipa sempit, baru turunkan tekanan. Bila ada beberapa kompresor, hanya satu yang semestinya memodulasi: yang terkecil bila ukurannya berbeda, atau yang daya tanpa bebannya terendah bila jenisnya berbeda. Rugi tekanan distribusi pada sistem yang baik jauh di bawah 10% tekanan buang.",
+      "ingat": "Jangan naikkan tekanan seluruh pabrik demi satu pemakai."
+    },
+    {
+      "judul": "Kebocoran, kondensat, pemakaian terkendali, dan perawatan",
+      "poin": "Penghematan termurah datang dari kebiasaan: tutup bocor, buang kondensat dengan benar, dan pakai udara tekan hanya untuk tugas yang tepat.",
+      "jelas": "Bocor kecil sulit didengar di ruang bising, jadi pakai detektor ultrasonik. Beri label dan foto setiap titik bocor, perbaiki, lalu ulangi uji load-unload untuk membuktikan hasilnya. Drain manual yang dibiarkan sedikit terbuka adalah bocor permanen; ganti dengan trap otomatis. Jangan pakai udara tekan untuk agitasi, pengangkutan pneumatik, atau udara pembakaran; pakai blower bertekanan rendah. Rawat kompresor: cek oli harian, ganti filter oli bulanan, periksa filter udara, trap, dan pengering.",
+      "ingat": "Program bocor harus diulang, karena bocor baru selalu muncul."
+    },
+    {
+      "judul": "Pemulihan panas kompresor",
+      "poin": "Rata-rata sekitar 85% energi listrik kompresor menjadi panas yang bisa dipakai lagi.",
+      "jelas": "Menurut panduan (sumber UNIDO), sekitar 85% energi masukan tersedia sebagai panas. Pada kompresor sekrup berpendingin fluida, potensinya mendekati 95%. Panas terbesar ada di pendingin oli (sekitar 72%), lalu aftercooler (15%) dan rugi motor (9%). Pemulihan layak bila ada kebutuhan panas, waktunya cocok dengan jam operasi kompresor, jaraknya dekat, dan suhunya sesuai. Panas oli cocok untuk air hangat, pengeringan, atau pemanasan awal air umpan boiler, bukan untuk uap.",
+      "ingat": "Panas baru bernilai bila ada yang memakainya pada jam yang sama."
+    },
+    {
+      "judul": "Pengumpulan data sistem udara tekan",
+      "poin": "Kumpulkan data tiap kompresor, waktu dan daya load-unload, suhu hisap, kondensat, dan tekanan minimum pemakai.",
+      "jelas": "Panduan menyediakan formulir untuk data dasar kompresor, komponen seperti pengering, drain, dan filter beserta titik embunnya, tangki dan katup pengaman, pengendali induk, distribusi, ruang kompresor, dan kebutuhan udara per shift. Setiap butir punya kegunaan: waktu load-unload untuk bocor, daya load dan unload untuk daya spesifik, suhu hisap untuk menilai lokasi hisap. Untuk pipa, catat diameter, bahan, panjang, dan apakah pipa turun diambil dari atas header. Yang paling penting, catat tekanan minimum yang benar-benar dibutuhkan setiap pemakai.",
+      "ingat": "Mulai dari FAD, lalu daya spesifik, lalu bocor."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu audit sistem udara tekan. Kenali dulu komponen dan jenis kompresor, lalu ukur kinerjanya. Cabang kebocoran dan distribusi serta cabang tekanan, hisap, dan kontrol adalah sumber hemat utama, dan cabang terakhir menunjukkan cara memakai panas yang terbuang.",
+    "cabang": [
+      "Komponen dan jenis kompresor: torak, sekrup, dan sentrifugal, dengan intercooler, aftercooler, pengering, tangki, dan jaringan pipa.",
+      "Kinerja kompresor: rasio kompresi P₂/P₁ dengan tekanan absolut, FAD dari uji pump-up, serta efisiensi isotermal dan volumetrik.",
+      "Kebocoran dan distribusi: persen bocor = T × 100 ÷ (T + t), target di bawah 10%, dan rugi tekanan jaringan jauh di bawah 10% tekanan buang.",
+      "Tekanan, hisap, dan kontrol: turun 1 bar menghemat 6–10%, udara hisap sejuk menghemat sekitar 1% per 4 °C, dan hanya satu kompresor yang memodulasi.",
+      "Pemulihan panas: sekitar 85% energi masukan menjadi panas untuk air panas, pengeringan proses, atau pemanasan awal air umpan boiler."
+    ]
+  },
+  "kasus": {
+    "judul": "Kompresor dan kebocoran di PT Kemas Prima Plastik",
+    "cerita": "Dewi adalah auditor energi di PT Kemas Prima Plastik, pabrik kemasan fiktif. Kompresor sekrup utama berpelat nama 12 m³/menit dan bekerja 7.200 jam per tahun. Dewi melakukan uji pump-up pada pagi hari, lalu uji load-unload saat istirahat siang ketika semua mesin berhenti. Manajer pabrik ingin tahu kondisi kompresor dan berapa uang yang hilang lewat bocor.",
+    "data": [
+      ["Volume tangki dan pipa uji", "4,0 m³"],
+      ["Uji pump-up", "0 ke 7 bar(g) dalam 160 detik, suhu tangki 35 °C di awal dan akhir"],
+      ["Daya listrik saat berbeban", "70 kW (power analyzer)"],
+      ["Uji load-unload", "Berbeban 15 detik, tanpa beban 35 detik per siklus"],
+      ["Operasi dan tarif", "7.200 jam per tahun, tarif ilustrasi Rp 1.500/kWh"],
+      ["Biaya program perbaikan bocor (fiktif)", "Rp 45.000.000"]
+    ],
+    "tanya": "Berapa FAD dan daya spesifik kompresor, berapa persen kebocorannya, dan berapa penghematan serta payback bila bocor ditekan ke 10%?",
+    "langkah": [
+      { "t": "Hitung rasio kompresi akhir", "isi": "Tekanan akhir = 7 + 1,013 = 8,013 bar abs. Rasio = 8,013 ÷ 1,013 ≈ 7,9.", "kenapa": "Rasio kompresi harus memakai tekanan absolut, bukan gauge." },
+      { "t": "Hitung FAD dari uji pump-up", "isi": "T = 273 + 35 = 308 K. Pb − Pa = 7 bar = 700.000 Pa. Q = 22,4 × 4,0 × 700.000 ÷ (8.314 × 308 × 160) ≈ 0,1531 Nm³/s. FAD = 0,1531 × 60 ≈ 9,2 Nm³/menit, sekitar 77% dari pelat nama 12 m³/menit.", "kenapa": "Kapasitas nyata harus diukur; angka 77% menandakan filter hisap atau keausan perlu diperiksa." },
+      { "t": "Hitung daya spesifik", "isi": "70 kW ÷ 9,2 m³/menit ≈ 7,61 kW per m³/menit.", "kenapa": "Daya spesifik dipakai untuk mengubah volume bocor menjadi kW." },
+      { "t": "Hitung persen dan volume bocor", "isi": "% bocor = 15 × 100 ÷ (15 + 35) = 30%. Volume bocor = 9,2 × 15 ÷ 50 = 2,76 m³/menit.", "kenapa": "Saat semua mesin berhenti, waktu berbeban hanya dipakai untuk mengganti udara yang bocor." },
+      { "t": "Hitung daya dan energi bocor", "isi": "Daya bocor = 2,76 × 7,61 ≈ 21,0 kW. Energi bocor = 21,0 × 7.200 ≈ 151.200 kWh per tahun.", "kenapa": "Angka energi membuat besarnya pemborosan terlihat oleh manajemen." },
+      { "t": "Hitung penghematan bila bocor 10%", "isi": "Bocor target = 9,2 × 10% = 0,92 m³/menit. Selisih = 2,76 − 0,92 = 1,84 m³/menit. Hemat = 1,84 × 7,61 ≈ 14,0 kW × 7.200 = 100.800 kWh per tahun = Rp 151.200.000.", "kenapa": "Target di bawah 10% adalah ciri sistem yang dikelola baik menurut panduan." },
+      { "t": "Hitung payback", "isi": "45.000.000 ÷ 151.200.000 ≈ 0,30 tahun, sekitar 3,6 bulan.", "kenapa": "Payback pendek membuat program bocor menjadi langkah pertama yang mudah disetujui." }
+    ],
+    "jawaban": "FAD sekitar 9,2 Nm³/menit (77% pelat nama) dengan daya spesifik sekitar 7,61 kW per m³/menit. Kebocoran 30% membuang sekitar 151.200 kWh per tahun. Menekan bocor ke 10% menghemat sekitar 100.800 kWh atau Rp 151,2 juta per tahun dengan payback sekitar 3,6 bulan.",
+    "pelajaran": "Ukur FAD dulu, lalu daya spesifik, lalu bocor. Program bocor adalah langkah hemat udara tekan yang paling cepat kembali modal, asalkan diulang berkala."
+  },
+  "langkah": [
+    { "t": "Isi formulir data kompresor", "cara": "Catat jenis kompresor, jumlah tahap, ada VSD atau tidak, daya pengenal, kapasitas, tekanan hisap dan tekanan load-unload. Catat juga tangki, pengering, drain, filter, dan pengendali induk.", "kenapa": "Data dasar menentukan cara kontrol dan pembanding hasil ukur.", "hasil": "Formulir data kompresor dan komponen." },
+    { "t": "Uji kapasitas dengan pump-up", "cara": "Isolasi tangki dan pipa bervolume diketahui. Kosongkan sampai tekanan awal, lalu isi sampai tekanan akhir. Catat waktu dengan stopwatch serta suhu awal dan akhir.", "kenapa": "Kapasitas pelat nama sering lebih besar dari kenyataan.", "hasil": "FAD nyata tiap kompresor." },
+    { "t": "Ukur daya dan hitung daya spesifik", "cara": "Pasang power analyzer dan catat daya saat load dan unload. Bagi daya saat load dengan FAD.", "kenapa": "Daya spesifik adalah pembanding paling praktis antar-kompresor.", "hasil": "Daya spesifik dan daya tanpa beban." },
+    { "t": "Uji kebocoran load-unload", "cara": "Lakukan saat semua pemakai berhenti. Catat waktu berbeban dan tanpa beban selama beberapa siklus, lalu hitung persen dan volume bocor.", "kenapa": "Bocor sering menjadi pemborosan terbesar di sisi distribusi.", "hasil": "Persen bocor, volume bocor, dan energi bocor per tahun." },
+    { "t": "Cari titik bocor", "cara": "Telusuri jaringan dengan detektor ultrasonik. Beri label dan foto setiap titik, terutama kopling, selang, fitting, regulator, dan drain.", "kenapa": "Bocor yang tidak ditemukan tidak bisa diperbaiki.", "hasil": "Daftar titik bocor untuk perbaikan." },
+    { "t": "Periksa tekanan dan distribusi", "cara": "Ukur tekanan di keluaran kompresor dan di pemakai terjauh. Tanyakan tekanan minimum yang benar-benar dibutuhkan setiap pemakai. Catat diameter dan panjang pipa.", "kenapa": "Tekanan setel yang terlalu tinggi sering hanya menutupi rugi pipa atau filter.", "hasil": "Rugi tekanan jaringan dan peluang turun tekanan." },
+    { "t": "Periksa udara hisap, filter, dan pendingin", "cara": "Ukur suhu udara hisap dan suhu udara luar di sisi teduh. Ukur beda tekanan filter hisap. Periksa suhu air dan kebersihan intercooler dan aftercooler.", "kenapa": "Udara panas, filter kotor, dan pendinginan buruk menaikkan daya.", "hasil": "Catatan kondisi hisap dan pendinginan." },
+    { "t": "Nilai peluang pemulihan panas", "cara": "Cari pemakai panas di dekat ruang kompresor: air panas, pengeringan, atau air umpan boiler. Cocokkan jam kebutuhannya dengan jam operasi kompresor.", "kenapa": "Sekitar 85% energi masukan menjadi panas yang bisa dipakai lagi.", "hasil": "Usulan pemulihan panas bila layak." },
+    { "t": "Urutkan usulan dan hitung penghematan", "cara": "Urutkan: kurangi bocor dan pemakaian tidak perlu, perkecil rugi tekanan, turunkan tekanan setel, perbaiki udara hisap, atur modulasi, lalu pulihkan panas. Hitung kWh, rupiah, dan payback tiap usulan.", "kenapa": "Urutan ini mendahulukan langkah murah dan mencegah kompresor baru yang kebesaran.", "hasil": "Daftar usulan udara tekan yang diprioritaskan." }
+  ],
+  "rangkuman": [
+    "Udara tekan sangat mahal: hanya sekitar 10% listrik kompresor menjadi daya berguna (pola Sankey contoh Vietnam dari VNEEP).",
+    "Rasio kompresi dihitung dengan tekanan absolut, dan FAD nyata diukur dengan uji pump-up.",
+    "Daya spesifik (kW per m³/menit) adalah pembanding paling praktis antar-kompresor.",
+    "Persen bocor = T × 100 ÷ (T + t); sistem yang baik bocornya di bawah 10%.",
+    "Turunkan tekanan setel sesuai kebutuhan nyata: setiap 1 bar menghemat 6–10% daya.",
+    "Udara hisap sejuk (sekitar 1% per 4 °C) dan filter bersih (sekitar 2% per 250 mmWC) menurunkan daya.",
+    "Sekitar 85% energi masukan kompresor menjadi panas yang bisa dipulihkan bila ada pemakai pada jam yang sama."
+  ],
+  "cek": [
+    { "q": "Mengapa udara tekan disebut salah satu energi termahal di pabrik?", "a": "Karena hanya sekitar 10% listrik kompresor menjadi kerja berguna; sisanya hilang sebagai panas, rugi transmisi, rugi pipa, dan kebocoran." },
+    { "q": "Kompresor menghisap udara atmosfer dan membuang pada 6 bar(g). Berapa rasio kompresinya?", "a": "(6 + 1,013) ÷ 1,013 = 7,013 ÷ 1,013 ≈ 6,9." },
+    { "q": "Saat semua pemakai berhenti, kompresor berbeban 12 detik dan tanpa beban 48 detik per siklus. Berapa persen bocornya?", "a": "12 × 100 ÷ (12 + 48) = 20%. Ini di atas target 10%." },
+    { "q": "Beberapa kompresor sejenis tetapi berbeda ukuran bekerja bersama. Kompresor mana yang sebaiknya memodulasi?", "a": "Hanya kompresor terkecil. Unit lain bekerja mendekati beban penuh." },
+    { "q": "Kompresor 110 kW beroperasi 6.000 jam per tahun. Suhu hisap bisa diturunkan 12 °C dengan memindah pipa hisap. Dengan kaidah 1% per 4 °C, berapa energi yang dihemat?", "a": "12 ÷ 4 × 1% = 3%. Energi = 110 × 6.000 × 3% = 19.800 kWh per tahun." },
+    { "q": "Kompresor menghisap pada 1,033 kg/cm² abs, FAD 480 m³/jam, rasio kompresi 7, dan daya terukur 50 kW. Berapa efisiensi isotermalnya?", "a": "ln 7 ≈ 1,946. Daya isotermal = 1,033 × 480 × 1,946 ÷ 36,7 ≈ 26,3 kW. Efisiensi = 26,3 ÷ 50 ≈ 52,6%." },
+    { "q": "Kompresor berdaya rata-rata 60 kW, 7.000 jam per tahun. Tekanan setel bisa turun 1 bar. Berapa rentang penghematannya, dan mengapa harus memperbaiki rugi pipa dulu?", "a": "Energi = 60 × 7.000 = 420.000 kWh; hemat 6–10% = 25.200–42.000 kWh per tahun. Rugi pipa dan filter harus diperbaiki dulu agar pemakai terjauh tetap mendapat tekanan cukup setelah tekanan setel diturunkan." }
+  ]
+}

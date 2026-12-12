@@ -1,0 +1,182 @@
+{
+  "kode": "4F.26",
+  "tujuan": {
+    "kenapa": "Di kebanyakan pabrik, motor listrik adalah pemakai listrik terbesar. Motor memutar pompa, fan, kompresor, dan konveyor sepanjang hari. Motor yang kebesaran atau alirannya dicekik katup ibarat truk 10 ton yang dipakai mengantar satu galon air: mesinnya tetap boros, kerjanya sedikit.",
+    "bisa": [
+      "Membedakan jenis motor induksi dan tiga jenis beban motor, lalu menjelaskan dampaknya pada penghematan.",
+      "Menghitung daya motor tiga fase dari tegangan, arus, dan faktor daya, lalu menghitung faktor bebannya.",
+      "Menghitung biaya operasi tahunan dan membandingkan motor yang ukurannya berbeda.",
+      "Menghitung penghematan dan payback motor efisiensi tinggi dan VSD dengan hukum afinitas beserta batasannya.",
+      "Mengisi lembar pengumpulan data motor dan membaca diagram beban untuk menemukan operasi yang boros."
+    ],
+    "hasil": "Lembar data motor yang terisi, dengan hitungan faktor beban, biaya operasi tahunan, serta penghematan dan payback untuk setiap usulan.",
+    "bekal": "Cukup tahu bahwa energi = daya × jam, dan bahwa listrik pabrik umumnya tiga fase."
+  },
+  "singkatan": [
+    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama Jerman yang menerbitkan panduan audit energi 2017 untuk Vietnam, sumber modul ini." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik di Indonesia; jaringannya berfrekuensi 50 Hz." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Alat elektronik yang mengubah frekuensi dan tegangan ke motor sehingga kecepatannya bisa diatur; sering disebut inverter." },
+    { "s": "VFD", "p": "Variable Frequency Drive", "a": "Nama lain VSD, menekankan bahwa yang diubah adalah frekuensi listrik." },
+    { "s": "LCC", "p": "Life Cycle Cost (biaya siklus hidup)", "a": "Total biaya sebuah peralatan sejak dibeli sampai dibuang: investasi, energi, dan perawatan." },
+    { "s": "PECSME", "p": "Promoting Energy Conservation in Small and Medium-scale Enterprises", "a": "Program efisiensi energi untuk usaha kecil dan menengah di Vietnam; panduan mengutip pembagian biaya motor dari program ini." },
+    { "s": "VND", "p": "Vietnamese Dong", "a": "Mata uang Vietnam; angka VND di panduan adalah contoh Vietnam." },
+    { "s": "AC", "p": "Alternating Current (arus bolak-balik)", "a": "Jenis listrik dari jaringan; motor induksi adalah motor AC." }
+  ],
+  "kata": [
+    { "t": "Motor induksi", "a": "Motor AC yang rotornya berputar karena arus induksi dari medan magnet stator.", "contoh": "Motor tiga fase yang memutar pompa air pendingin." },
+    { "t": "Rotor sangkar", "a": "Rotor berupa batang logam yang disatukan cincin di kedua ujung; sederhana, murah, dan andal.", "contoh": "Hampir semua motor pompa dan fan di pabrik memakai rotor sangkar." },
+    { "t": "Rotor belitan", "a": "Rotor berupa kumparan yang ujungnya dikeluarkan lewat cincin geser dan sikat; torsi awalnya bisa diatur.", "contoh": "Motor crane atau penghancur dengan start berat." },
+    { "t": "Torsi", "a": "Gaya putar pada poros, dalam newton-meter. Daya poros = torsi × kecepatan putar.", "contoh": "Motor 22 kW pada 1.480 rpm punya torsi nominal sekitar 142 newton-meter." },
+    { "t": "Kecepatan sinkron", "a": "Kecepatan putar medan magnet stator; rotor berputar sedikit di bawahnya.", "contoh": "Motor 4 kutub di jaringan 50 Hz: 1.500 rpm, rotornya sekitar 1.480 rpm." },
+    { "t": "Faktor beban", "a": "Daya yang benar-benar dipakai beban dibagi daya nominal motor, dalam persen.", "contoh": "Beban 7,5 hp pada motor 10 hp berarti faktor beban 75%." },
+    { "t": "Efisiensi operasi", "a": "Efisiensi motor pada beban sebenarnya: efisiensi beban penuh dikali faktor penurunan dari kurva efisiensi.", "contoh": "86,3% × 98% = 84,6% untuk motor 15 hp yang dibebani 50%." },
+    { "t": "Motor efisiensi tinggi", "a": "Motor dengan rugi tembaga, besi, dan gesekan lebih kecil, sehingga menyerap listrik lebih sedikit untuk kerja yang sama.", "contoh": "Motor 30 hp dengan efisiensi 92,6% dibanding motor standar 89,5%." },
+    { "t": "Hukum afinitas", "a": "Pada pompa dan fan sentrifugal: aliran sebanding kecepatan, head sebanding kuadrat kecepatan, daya sebanding pangkat tiga kecepatan.", "contoh": "Kecepatan 80% membuat daya tinggal sekitar 50%." },
+    { "t": "Head statis", "a": "Bagian head yang tidak bergantung aliran, misalnya beda tinggi air yang harus diangkat.", "contoh": "Pompa yang mengisi tangki di atap gedung setinggi 30 m." },
+    { "t": "Diagram beban", "a": "Grafik daya peralatan terhadap waktu dari rekaman alat ukur daya.", "contoh": "Rekaman per menit yang menunjukkan pompa tetap menyala saat kompresor mati." },
+    { "t": "Interlok", "a": "Rangkaian kontrol yang membuat satu peralatan hanya menyala bila peralatan lain menyala.", "contoh": "Pompa air pendingin otomatis mati saat kompresor berhenti." },
+    { "t": "Payback sederhana", "a": "Lama modal kembali: biaya investasi dibagi penghematan biaya per tahun.", "contoh": "Selisih harga Rp 6 juta dengan hemat Rp 6 juta per tahun kembali dalam sekitar 1 tahun." }
+  ],
+  "teori": [
+    {
+      "nama": "Efisiensi motor dan faktor beban",
+      "inti": "Efisiensi motor hampir datar pada beban tinggi, tetapi turun tajam di bawah sekitar 30–40% beban.",
+      "jelas": "Efisiensi adalah daya keluaran poros dibagi daya listrik masukan. Motor punya rugi tetap, yaitu rugi inti dan gesekan, yang hampir sama pada beban berapa pun. Motor juga punya rugi tembaga yang naik bersama beban. Pada beban rendah, rugi tetap menjadi bagian besar dari daya masukan. Karena itu motor yang kebesaran bekerja di daerah efisiensi rendah. Panduan menyarankan faktor beban operasi normal sekitar 60–100%.",
+      "analogi": "Seperti menyalakan kompor besar untuk memasak satu telur: gasnya tetap banyak terbuang walau masakannya sedikit.",
+      "rumus": "η (%) = daya keluaran ÷ daya masukan × 100. Faktor beban = daya beban ÷ daya nominal motor. Daya listrik (kW) = hp × 0,746 × faktor beban ÷ η operasi, dengan 0,746 = kW per hp."
+    },
+    {
+      "nama": "Daya motor tiga fase dari hasil ukur",
+      "inti": "Konsumsi motor dihitung dari daya terukur, bukan dari pelat nama.",
+      "jelas": "Pelat nama hanya menunjukkan kemampuan maksimum motor. Beban sebenarnya sering jauh lebih rendah. Ukur tegangan, arus, dan faktor daya dengan alat ukur daya tiga fase. Lalu hitung daya masukan. Kalikan dengan efisiensi untuk mendapat daya poros, lalu bagi dengan daya nominal untuk mendapat faktor beban.",
+      "analogi": "Seperti menimbang belanjaan dengan timbangan, bukan menebak dari ukuran tasnya.",
+      "rumus": "P = √3 × V × I × cos φ. P = daya masukan (W), V = tegangan antarfase (V), I = arus (A), cos φ = faktor daya. Energi tahunan (kWh) = P (kW) × jam operasi per tahun."
+    },
+    {
+      "nama": "Biaya siklus hidup motor",
+      "inti": "Biaya listrik jauh lebih besar daripada harga beli motor selama umurnya.",
+      "jelas": "LCC terdiri dari biaya investasi, biaya energi, dan biaya perawatan. Panduan GIZ mengutip pembagian dari program PECSME, sebuah contoh Vietnam: energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3%. Artinya setiap Rp 1 harga beli diikuti hampir Rp 6 biaya listrik. Jadi efisiensi dan cara pakai lebih menentukan daripada harga beli. Untuk laporan audit, hitung biaya energi secara rinci dari data motor.",
+      "analogi": "Seperti membeli printer murah yang tintanya mahal: harga printer kecil dibanding biaya tinta bertahun-tahun.",
+      "rumus": "Cara cepat (proporsi contoh Vietnam): total LCC = biaya investasi ÷ 0,14, lalu biaya energi = 0,83 × total LCC. Cara rinci: biaya energi = daya listrik × jam operasi × tarif × umur."
+    },
+    {
+      "nama": "Jenis beban dan hukum afinitas",
+      "inti": "Penghematan dari menurunkan kecepatan bergantung pada jenis beban yang diputar motor.",
+      "jelas": "Beban torsi konstan seperti konveyor dan oven putar dayanya turun sebanding kecepatan. Beban torsi berubah seperti pompa dan fan sentrifugal dayanya turun sebanding pangkat tiga kecepatan. Beban daya tetap seperti mesin perkakas dayanya hampir tidak berubah. Hukum pangkat tiga hanya berlaku utuh bila sistem tidak punya head statis. Rugi inverter beberapa persen juga mengurangi penghematan.",
+      "analogi": "Mengayuh sepeda melawan angin: sedikit lebih pelan saja sudah terasa jauh lebih ringan, karena hambatan angin naik sangat cepat dengan kecepatan.",
+      "rumus": "Q₂ = Q₁ × (N₂/N₁); H₂ = H₁ × (N₂/N₁)²; P₂ = P₁ × (N₂/N₁)³. Q = aliran, H = head, P = daya, N = kecepatan putar. Contoh: kecepatan 80% memberi daya 0,8³ = 0,512, sekitar 50%."
+    },
+    {
+      "nama": "Kecepatan sinkron dan jumlah kutub",
+      "inti": "Kecepatan motor induksi ditentukan oleh frekuensi jaringan dan jumlah kutub.",
+      "jelas": "Medan magnet stator berputar pada kecepatan sinkron. Rotor selalu sedikit lebih lambat; selisihnya disebut slip. Di jaringan PLN 50 Hz, motor 2 kutub berputar sekitar 3.000 rpm dan motor 4 kutub sekitar 1.500 rpm. Pada daya nominal yang sama, motor berkecepatan lebih tinggi umumnya sedikit lebih efisien.",
+      "analogi": "Seperti komidi putar yang ditarik tali: kudanya selalu tertinggal sedikit dari tangan yang menarik.",
+      "rumus": "Kecepatan sinkron (rpm) = 120 × f ÷ p, dengan f = frekuensi (Hz) dan p = jumlah kutub. Torsi (newton-meter) = kW × 9.550 ÷ rpm."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Mengenal motor induksi dan jenis beban motor",
+      "poin": "Motor rotor sangkar paling umum di pabrik, dan jenis beban menentukan seberapa besar penghematan bila kecepatan diturunkan.",
+      "jelas": "Motor listrik mengubah listrik menjadi putaran poros. Rotor sangkar disukai karena sederhana, murah, mudah dirawat, dan andal. Rotor belitan kini hanya dipakai untuk beban khusus dengan start berat. Kecepatan motor ditentukan frekuensi dan jumlah kutub. Sebelum mengusulkan langkah hemat, kenali bebannya. Konveyor adalah torsi konstan, pompa dan fan sentrifugal adalah torsi berubah, dan mesin perkakas adalah daya tetap.",
+      "ingat": "Jangan pakai hukum pangkat tiga untuk konveyor."
+    },
+    {
+      "judul": "Aliran energi dan biaya siklus hidup motor",
+      "poin": "Biaya energi sekitar 83% dari LCC motor menurut contoh Vietnam yang dikutip panduan, jauh di atas harga beli.",
+      "jelas": "Listrik yang masuk ke motor tidak semuanya menjadi daya poros. Sebagian hilang sebagai panas di belitan dan inti. Sebagian hilang karena gesekan bantalan dan kipas pendingin. Setelah poros, energi masih hilang di sabuk, pompa, katup, dan pipa. Semua rugi itu tetap dibayar di meter PLN. Karena itu panduan menunjukkan energi sekitar 83%, investasi 14%, dan perawatan 3% dari LCC, berdasarkan data program PECSME di Vietnam.",
+      "ingat": "Rp 1 harga beli diikuti hampir Rp 6 biaya listrik."
+    },
+    {
+      "judul": "Memilih motor dengan ukuran yang tepat",
+      "poin": "Motor yang kebesaran bekerja di daerah efisiensi rendah; pilih motor dengan faktor beban sekitar 60–100%.",
+      "jelas": "Faktor beban adalah daya beban dibagi daya nominal motor. Efisiensi hampir datar dari 50% sampai 100% beban, lalu turun tajam di bawah sekitar 30–40%. Selisih efisiensinya mungkin hanya 1–3 poin persen. Namun motor industri sering menyala 6.000–8.000 jam setahun, sehingga selisih kecil menjadi ribuan kWh. Contoh panduan: beban 7,5 hp memakai 52.395 kWh per tahun dengan motor 15 hp, tetapi 51.526 kWh dengan motor 10 hp. Panduan menghitung selisihnya 1.451.730 VND per tahun dengan tarif contoh Vietnam 1.671 VND/kWh.",
+      "ingat": "Faktor beban rendah berarti efisiensi rendah."
+    },
+    {
+      "judul": "Motor efisiensi tinggi",
+      "poin": "Motor efisiensi tinggi lebih unggul 2–5 poin efisiensi dan 20–30% lebih mahal, paling layak saat motor lama rusak.",
+      "jelas": "Untuk daya poros yang sama, motor efisiensi tinggi menyerap listrik lebih sedikit. Selisih efisiensinya paling besar pada motor kecil, sekitar 4–5 poin. Pada motor besar sekitar 2 poin. Motor ini juga cenderung lebih awet karena lebih dingin. Payback cepat bila yang dihitung hanya selisih harga, yaitu saat pemasangan baru atau saat motor lama rusak. Mengganti motor sehat berarti seluruh harga motor baru harus ditutup penghematan. Hitung selisih daya dengan daya poros × (1/η standar − 1/η tinggi).",
+      "ingat": "Ganti dengan motor efisiensi tinggi saat motor lama gagal."
+    },
+    {
+      "judul": "Penggerak kecepatan variabel (VSD)",
+      "poin": "Mencekik aliran dengan katup atau damper membuang energi; VSD menurunkan kecepatan sehingga daya turun mendekati pangkat tiga.",
+      "jelas": "Banyak pompa dan fan kebesaran, lalu alirannya dicekik dengan katup atau damper. Motor tetap berputar penuh, dan selisih head dibuang menjadi panas dan bising di katup. VSD mengubah frekuensi ke motor sehingga kecepatan mengikuti kebutuhan. Katup bisa dibuka penuh. Menurut tabel panduan, kecepatan 90% berarti daya sekitar 73%, 80% berarti 50%, dan 70% berarti 34%. Batasannya: bila ada head statis, penghematan lebih kecil dari pangkat tiga.",
+      "ingat": "Pangkat tiga hanya utuh bila tidak ada head statis."
+    },
+    {
+      "judul": "Mengoptimalkan operasi motor",
+      "poin": "Diagram beban membongkar peralatan yang menyala tanpa dibutuhkan, dan perbaikannya sering hampir tanpa investasi.",
+      "jelas": "Optimasi operasi berarti menyalakan motor hanya saat dibutuhkan, dengan jumlah unit dan kecepatan yang sesuai. Contoh panduan adalah sistem tata udara: kompresor bekerja putus-sambung, tetapi pompa air pendingin sekitar 13–14 kW menyala terus. Pola ini hanya terlihat bila daya direkam dengan interval pendek. Cari tiga hal: peralatan pendukung yang tetap menyala, beban kosong yang lama, dan unit yang menyala melebihi kebutuhan. Solusinya interlok, penjadwalan, sensor, atau menyalakan unit sesuai beban.",
+      "ingat": "Motor yang menyala tanpa kerja berguna tetap dibayar penuh."
+    },
+    {
+      "judul": "Pengumpulan data sistem motor",
+      "poin": "Penilaian motor harus berdasar daya terukur, strategi kontrol, dan parameter proses.",
+      "jelas": "Panduan meminta tiga kelompok data. Pertama, diagram beban: daya aktual, selisihnya dengan daya desain, dan waktu operasi. Kedua, strategi kontrol seperti katup, damper, by-pass, atau VSD. Ketiga, parameter proses seperti tekanan dan aliran. Pasang alat ukur daya tiga fase di panel motor dan rekam selama periode yang mewakili. Hitung daya dengan P = √3 × V × I × cos φ bila hanya punya tegangan, arus, dan faktor daya. Jam operasi diambil dari wawancara, logbook, dan rekaman.",
+      "ingat": "Pelat nama menunjukkan kemampuan, bukan pemakaian."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu audit sistem motor listrik. Dua cabang pertama adalah dasar: kenali motor dan bebannya, lalu pahami bahwa biaya listrik mendominasi. Tiga cabang berikutnya adalah tiga jalan hemat: ukuran yang tepat, motor efisiensi tinggi, dan VSD beserta pola operasi.",
+    "cabang": [
+      "Jenis motor dan beban: rotor sangkar dan rotor belitan, beban torsi konstan seperti konveyor, dan beban yang torsinya sebanding kuadrat kecepatan seperti pompa dan fan.",
+      "Biaya siklus hidup: energi sekitar 83%, investasi sekitar 14%, dan perawatan sekitar 3%, menurut contoh Vietnam dalam panduan.",
+      "Pembebanan dan ukuran: efisiensi adalah keluaran dibagi masukan, turun tajam pada beban 30–40%, jadi ukuran dipilih dari kurva efisiensi.",
+      "Motor efisiensi tinggi: lebih unggul 2–5 poin efisiensi, 20–30% lebih mahal, dan paling layak dipasang saat motor lama rusak.",
+      "VSD dan pola operasi: aliran sebanding kecepatan dan daya sebanding pangkat tiga, menggantikan katup atau damper yang dicekik, dan menyelaraskan operasi dengan beban."
+    ]
+  },
+  "kasus": {
+    "judul": "Pompa air pendingin PT Dingin Abadi yang alirannya dicekik",
+    "cerita": "Rudi adalah auditor energi di PT Dingin Abadi, pabrik minuman fiktif. Ia menemukan pompa sirkulasi air pendingin tertutup dengan motor 45 kW yang alirannya diatur dengan katup setengah tertutup. Sistemnya tertutup, jadi tidak ada head statis. Data produksi menunjukkan kebutuhan aliran rata-rata hanya 80% dari aliran penuh. Rudi ingin tahu apakah VSD layak dipasang.",
+    "data": [
+      ["Motor pompa", "45 kW, efisiensi 93%"],
+      ["Hasil ukur", "400 V, 62 A, cos φ 0,86"],
+      ["Kebutuhan aliran rata-rata", "80% dari aliran penuh"],
+      ["Jam operasi", "7.000 jam per tahun"],
+      ["Tarif ilustrasi", "Rp 1.500 per kWh"],
+      ["Harga VSD terpasang (fiktif)", "Rp 90.000.000"]
+    ],
+    "tanya": "Berapa faktor beban motor saat ini, berapa penghematan per tahun dengan VSD, dan berapa payback-nya?",
+    "langkah": [
+      { "t": "Hitung daya masukan dari hasil ukur", "isi": "P = √3 × 400 × 62 × 0,86 = 36.941 W ≈ 36,94 kW.", "kenapa": "Konsumsi harus dihitung dari daya terukur, bukan dari pelat nama 45 kW." },
+      { "t": "Hitung faktor beban", "isi": "Daya poros = 36,94 × 0,93 = 34,36 kW. Faktor beban = 34,36 ÷ 45 ≈ 76%.", "kenapa": "Faktor beban 76% berarti ukuran motor wajar; masalahnya ada pada cara mengatur aliran." },
+      { "t": "Tentukan kecepatan dan daya dengan VSD", "isi": "Aliran sebanding kecepatan, jadi kecepatan ≈ 80%. Rasio daya = 0,8³ = 0,512. Daya dengan VSD ≈ 36,94 × 0,512 = 18,91 kW.", "kenapa": "Hukum pangkat tiga boleh dipakai karena sistemnya tertutup tanpa head statis." },
+      { "t": "Hitung penghematan energi", "isi": "Daya hemat = 36,94 − 18,91 = 18,03 kW. Energi hemat = 18,03 × 7.000 = 126.210 kWh per tahun, sebelum dikurangi rugi inverter.", "kenapa": "Energi adalah daya dikali jam operasi." },
+      { "t": "Hitung nilai rupiah dan payback", "isi": "126.210 × Rp 1.500 = Rp 189.315.000 per tahun. Payback = 90.000.000 ÷ 189.315.000 ≈ 0,48 tahun, sekitar 5,7 bulan.", "kenapa": "Manajemen menilai usulan dari payback." },
+      { "t": "Bandingkan dengan hitungan keliru", "isi": "Bila dihitung linear (daya turun 20%), hematnya hanya 36,94 × 0,20 × 7.000 ≈ 51.716 kWh. Bila ada head statis, hasil nyata harus dihitung dari kurva sistem.", "kenapa": "Langkah ini menunjukkan mengapa jenis beban dan head statis harus dicek dulu." }
+    ],
+    "jawaban": "Motor dibebani sekitar 76%, jadi ukurannya wajar. VSD menghemat sekitar 126.210 kWh atau Rp 189 juta per tahun dengan tarif ilustrasi, sebelum dikurangi rugi inverter, dengan payback sekitar 0,48 tahun.",
+    "pelajaran": "Mulailah dari daya terukur, lalu cek jenis beban dan head statis sebelum memakai hukum pangkat tiga. Katup yang dicekik adalah tanda kuat peluang VSD."
+  },
+  "langkah": [
+    { "t": "Susun daftar motor dari pelat nama", "cara": "Untuk setiap motor, catat nama dan kode, daya nominal, efisiensi, kecepatan, tegangan, beban yang digerakkan, dan cara kontrolnya. Tandai bila efisiensi berasal dari estimasi.", "kenapa": "Daftar ini menunjukkan motor mana yang paling besar dan paling lama menyala.", "hasil": "Lembar data motor per unit." },
+    { "t": "Pilih motor prioritas", "cara": "Urutkan motor berdasarkan daya dan jam operasi. Dahulukan motor besar yang menyala lama, dan motor yang alirannya dicekik katup atau damper.", "kenapa": "Waktu audit terbatas, jadi fokus pada peluang terbesar.", "hasil": "Daftar motor yang akan diukur." },
+    { "t": "Ukur daya dan rekam profil beban", "cara": "Pasang alat ukur daya tiga fase di panel motor. Ukur V, I, cos φ, dan kW. Rekam selama periode yang mewakili, misalnya satu shift atau satu hari, dan catat kondisi proses.", "kenapa": "Beban sebenarnya sering jauh berbeda dari pelat nama.", "hasil": "Diagram beban dan daya operasi tiap motor." },
+    { "t": "Hitung faktor beban dan efisiensi operasi", "cara": "Hitung daya masukan, kalikan efisiensi untuk daya poros, lalu bagi daya nominal. Ambil faktor penurunan efisiensi dari kurva bila beban rendah.", "kenapa": "Faktor beban rendah menandakan motor kebesaran.", "hasil": "Faktor beban dan efisiensi operasi tiap motor." },
+    { "t": "Periksa cara kontrol dan jenis beban", "cara": "Catat bukaan katup atau damper, jalur by-pass, dan siklus hidup-mati. Tentukan apakah bebannya torsi konstan, torsi berubah, atau daya tetap, dan apakah ada head statis.", "kenapa": "Ini menentukan apakah VSD layak dan rumus mana yang dipakai.", "hasil": "Catatan kontrol dan jenis beban." },
+    { "t": "Baca diagram beban peralatan yang terkait", "cara": "Bandingkan rekaman peralatan utama dan pendukung, misalnya kompresor dan pompa air pendingin. Cari peralatan yang menyala saat tidak dibutuhkan dan beban kosong yang lama.", "kenapa": "Penghematan tanpa investasi sering ada di pola operasi.", "hasil": "Daftar operasi yang tidak optimal." },
+    { "t": "Hitung biaya operasi dan penghematan", "cara": "Hitung energi dan biaya tahunan tiap motor. Hitung penghematan tiap usulan: ukuran tepat, motor efisiensi tinggi, VSD, atau interlok. Pakai jam operasi dan tarif yang sama untuk semua usulan.", "kenapa": "Usulan hanya bisa dibandingkan bila dasarnya sama.", "hasil": "Tabel penghematan kWh dan rupiah." },
+    { "t": "Nilai kelayakan finansial", "cara": "Hitung payback setiap usulan. Untuk motor efisiensi tinggi, bedakan pemasangan saat motor rusak (selisih harga) dan penggantian motor sehat (harga penuh).", "kenapa": "Usulan yang paybacknya terlalu panjang sulit disetujui.", "hasil": "Daftar usulan dengan payback, diurutkan dari yang paling menarik." }
+  ],
+  "rangkuman": [
+    "Motor rotor sangkar paling umum di pabrik karena sederhana, murah, dan andal.",
+    "Biaya energi sekitar 83% dari biaya siklus hidup motor menurut contoh Vietnam yang dikutip panduan.",
+    "Efisiensi motor turun tajam di bawah sekitar 30–40% beban, jadi motor kebesaran boros.",
+    "Daya motor dihitung dari hasil ukur: P = √3 × V × I × cos φ, bukan dari pelat nama.",
+    "Motor efisiensi tinggi lebih unggul 2–5 poin efisiensi dan paling layak dipasang saat motor lama rusak.",
+    "VSD pada pompa dan fan menurunkan daya mendekati pangkat tiga kecepatan, kecuali ada head statis.",
+    "Diagram beban membongkar peralatan yang menyala tanpa dibutuhkan, dan interlok sering memperbaikinya dengan murah."
+  ],
+  "cek": [
+    { "q": "Sebutkan contoh beban torsi konstan dan beban torsi berubah.", "a": "Torsi konstan: konveyor, oven putar, pompa vakum. Torsi berubah: pompa sentrifugal dan fan." },
+    { "q": "Berapa kecepatan sinkron motor 6 kutub di jaringan 50 Hz?", "a": "120 × 50 ÷ 6 = 1.000 rpm. Rotornya berputar sedikit di bawah angka itu." },
+    { "q": "Mengapa konsumsi motor tidak boleh dihitung dari daya pelat nama?", "a": "Pelat nama hanya menunjukkan kemampuan maksimum. Beban sebenarnya sering lebih rendah, sehingga konsumsi dan penghematan menjadi terlalu besar." },
+    { "q": "Pompa sentrifugal tanpa head statis diperlambat ke 90%. Berapa kira-kira daya yang tersisa?", "a": "0,9³ = 0,729, jadi sekitar 73% dari daya semula." },
+    { "q": "Harga beli dan pasang motor Rp 35 juta. Dengan proporsi contoh Vietnam dalam panduan, berapa perkiraan biaya energi seumur motor?", "a": "Total LCC = 35 juta ÷ 0,14 = Rp 250 juta. Biaya energi = 0,83 × 250 juta = Rp 207,5 juta." },
+    { "q": "Motor 20 hp akan diganti saat rusak: standar η 88,3% atau efisiensi tinggi η 92,0%. Beban 75%, 5.000 jam per tahun. Berapa energi yang dihemat?", "a": "Daya poros = 20 × 0,746 × 0,75 = 11,19 kW. Standar = 11,19 ÷ 0,883 = 12,67 kW. Efisiensi tinggi = 11,19 ÷ 0,920 = 12,16 kW. Selisih ≈ 0,51 kW × 5.000 ≈ 2.548 kWh per tahun." },
+    { "q": "Pompa pengisi tangki atap setinggi 30 m akan dipasangi VSD. Bolehkah penghematannya dihitung langsung dengan pangkat tiga?", "a": "Tidak. Sistem ini punya head statis besar yang tetap harus dipenuhi, jadi kecepatan tidak bisa turun sebanyak perkiraan. Penghematan nyata harus dihitung dari kurva sistem dan lebih kecil dari pangkat tiga." }
+  ]
+}

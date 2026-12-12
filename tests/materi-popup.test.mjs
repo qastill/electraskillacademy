@@ -3,9 +3,8 @@
 //
 // Permintaan yang memicu tes ini: semua episode S6 bersampul seragam, judul tanpa
 // kode unit SKKNI, kartu dan halaman modul tanpa baris kategori/tingkat, tab
-// Video polos, materi disusun sebagai SATU daftar bab per topik bahasan (rumus,
-// istilah, flow chart, grafik, langkah praktik, kesalahan umum terpadu di bab
-// yang relevan, bukan dipisah per jenis), tiap bab dibuka lewat pop-up, dan
+// Video polos, materi disusun sebagai rute 8 bab tetap (lihat di bawah), tiap
+// bab dibuka lewat pop-up, dan
 // kuis disajikan bertahap dari teori ke hitungan ke studi kasus.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -45,42 +44,48 @@ test('tiap modul S6 punya sampul seragam yang berkasnya ada', () => {
 
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Permintaan berikutnya: materi "tidak runut, tidak sistemik". Setiap modul kini
+// memakai rute 8 bab yang SAMA (pola modul kompetensi ILO/CBLM): tujuan → kata &
+// singkatan → teori dasar → inti per topik → peta konsep → contoh kasus → langkah
+// demi langkah → rangkuman & cek diri. Isi pendalaman lama tidak hilang: tetap
+// utuh sebagai "Pelajari lebih dalam" di sub-bab inti yang sesuai.
 for (const k of Object.keys(M)) {
-  test(`${k}: materi berupa satu daftar bab yang membuka pop-up`, () => {
-    const L = M[k];
+  test(`${k}: materi berupa rute 8 bab tetap yang membuka pop-up`, () => {
+    const L = M[k], A = L.ajar;
+    assert.ok(A && Array.isArray(A.inti), 'modul belum punya lapisan ajar (sertifikasi-energi/ajar/' + k + '.json)');
     const h = ctx.esaMateriS6Html(k);
     assert.match(h, /<dialog class="esa-pop"/, 'tidak ada dialog pop-up');
-    const kartu = (h.match(/class="esa-tile esa-tile-bab"/g) || []).length;
-    const panel = (h.match(/<article class="esa-panel"/g) || []).length;
     const bab = Array.isArray(L.pendalaman) ? L.pendalaman.length : 0;
-    assert.equal(kartu, 1 + bab + (L.dit ? 1 : 0), 'bab = gambaran unit + bab topik + DIT');
-    assert.equal(kartu, panel, 'setiap kartu bab harus punya panel pop-up');
-    for (const [, id] of h.matchAll(/onclick="esaPop\('([\w-]+)'\)"/g)) {
-      assert.ok(h.includes(`<article class="esa-panel" id="${id}"`), 'panel tidak ada: ' + id);
-    }
-    // Tidak ada lagi pengelompokan per jenis (peta materi / panel rumus / panel mind map terpisah).
-    for (const kata of ['Peta materi', 'id="esa-m-konsep"', 'id="esa-m-kunci"', 'id="esa-m-praktik"', 'id="esa-m-tujuan"',
-      'esa-pendalaman', 'esa-materi-ujian', 'Simulasi ujian', 'esa-vids', 'esa-materi-nav']) {
-      assert.ok(!h.includes(kata), 'masih ada ' + kata);
-    }
-    if (L.unitKode) assert.ok(!h.includes(L.unitKode), 'kode unit masih tampil');
-    // Lengkap dan tidak ganda: tiap butir umum unit ada di salah satu bab, dan
-    // jumlah butir di daftar konsep/rumus/praktik/kesalahan sama persis dengan data.
-    const tanpaDit = h.replace(/<section class="esa-dit"[\s\S]*?<\/section>/, '');
-    const butirDi = re => [...tanpaDit.matchAll(re)].reduce((n, m) => n + (m[1].match(/<li>/g) || []).length, 0);
-    assert.equal((tanpaDit.match(/class="esa-konsep-k/g) || []).length, (L.konsep || []).length, 'jumlah konsep');
-    assert.equal(butirDi(/<ul class="esa-kunci">([\s\S]*?)<\/ul>/g), (L.kunci || []).length, 'jumlah rumus/angka kunci');
-    assert.equal(butirDi(/<ol class="esa-praktik">([\s\S]*?)<\/ol>/g), (L.praktik || []).length, 'jumlah langkah praktik');
-    assert.equal(butirDi(/<ul class="esa-salah">([\s\S]*?)<\/ul>/g), (L.salah || []).length, 'jumlah kesalahan umum');
-    for (const x of L.konsep || []) assert.ok(h.includes('<p>' + escHtml(x) + '</p>'), 'konsep hilang: ' + x.slice(0, 60));
-    for (const jenis of ['kunci', 'praktik', 'salah']) {
-      for (const x of L[jenis] || []) assert.ok(h.includes('<li>' + escHtml(x) + '</li>'), `${jenis} hilang: ${x.slice(0, 60)}`);
-    }
+    const urutan = ['esa-a-tujuan', 'esa-a-kata', 'esa-a-teori', ...Array.from({ length: bab }, (_, i) => 'esa-a-inti-' + (i + 1)), 'esa-a-peta', 'esa-a-kasus', 'esa-a-langkah', 'esa-a-rangkum'];
+    const kartu = [...h.matchAll(/class="esa-tile[^"]*" data-p="([\w-]+)"/g)].map(m => m[1]);
+    assert.deepEqual(kartu, urutan, 'urutan bab harus tetap');
+    for (const id of kartu) assert.ok(h.includes(`<article class="esa-panel" id="${id}"`), 'panel tidak ada: ' + id);
+    const kicker = [...h.matchAll(/<span class="esa-pop-kicker">([^<]*)/g)].map(m => m[1]);
+    assert.ok(kicker[0].startsWith('Bab 1 dari 8 · Tujuan belajar') && kicker.at(-1).startsWith('Bab 8 dari 8 · Rangkuman'), 'label bab');
+    // Pendalaman ke-i utuh di sub-bab inti ke-i.
+    (L.pendalaman || []).forEach((b, i) => {
+      const isi = h.slice(h.indexOf(`id="esa-a-inti-${i + 1}"`), h.indexOf(i + 1 < bab ? `id="esa-a-inti-${i + 2}"` : 'id="esa-a-peta"', h.indexOf(`id="esa-a-inti-${i + 1}"`) + 1));
+      assert.ok(isi.includes(escHtml(b.h)) && isi.includes('esa-aj-dalam'), `pendalaman "${b.h}" tidak di sub-bab ${i + 1}`);
+      if (b.intinya) assert.ok(isi.includes(escHtml(b.intinya)), 'intinya pendalaman hilang');
+    });
+    // Kamus: semua singkatan dan kata tampil di bab 2.
+    for (const x of A.singkatan) assert.ok(h.includes(`<td><b>${escHtml(x.s)}</b></td>`), 'singkatan hilang: ' + x.s);
+    for (const x of A.kata) assert.ok(h.includes(`<dt>${escHtml(x.t)}</dt>`), 'kata hilang: ' + x.t);
+    // Butir resmi modul tetap lengkap: angka kunci di teori, kesalahan umum di langkah.
+    for (const x of L.kunci || []) assert.ok(h.includes('<li>' + escHtml(x) + '</li>'), 'kunci hilang: ' + x.slice(0, 60));
+    for (const x of L.salah || []) assert.ok(h.includes('<li>' + escHtml(x) + '</li>'), 'kesalahan umum hilang: ' + x.slice(0, 60));
     if (L.visual && L.visual.alur) assert.equal((h.match(/<ol class="esa-flow">/g) || []).length, 1, 'flow chart');
     if (L.visual && L.visual.grafik) assert.equal((h.match(/<figure class="esa-grafik/g) || []).length, 1, 'grafik');
     assert.equal((h.match(/class="esa-mindwrap/g) || []).length, 1, 'peta konsep');
-    // Ilustrasi: kartu dan kepala pop-up memakai ikon SVG.
-    assert.ok((h.match(/<svg class="esa-ik/g) || []).length >= kartu * 2, 'ikon ilustrasi kurang');
+    // Kasus DIT (persiapan presentasi ujikom) masuk bab Contoh kasus.
+    if (L.dit) {
+      const kasus = h.slice(h.indexOf('id="esa-a-kasus"'), h.indexOf('id="esa-a-langkah"', h.indexOf('id="esa-a-kasus"')));
+      assert.ok(kasus.includes('<section class="esa-dit"'), 'kasus DIT harus di bab Contoh kasus');
+    }
+    assert.ok(!h.includes('Gambaran unit') && !h.includes('esa-konsep-k'), 'sisa susunan lama');
+    if (L.unitKode) assert.ok(!h.includes(L.unitKode), 'kode unit masih tampil');
+    assert.ok(!/undefined|NaN|\[object Object\]/.test(h), 'keluaran mengandung nilai rusak');
+    assert.ok((h.match(/<svg class="esa-ik/g) || []).length >= kartu.length * 2, 'ikon ilustrasi kurang');
   });
 }
 

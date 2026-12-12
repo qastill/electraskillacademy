@@ -1,0 +1,189 @@
+{
+  "kode": "5F.05",
+  "tujuan": {
+    "kenapa": "Bayangkan kamu sedang diet dan menimbang badan tiap minggu. Kalau timbangannya miring atau catatannya hilang, kamu tidak bisa tahu apakah dietmu berhasil. M&V juga begitu: penghematan energi hanya bisa dipercaya bila alat ukurnya benar dan datanya lengkap serta tercatat rapi.",
+    "bisa": [
+      "Memeriksa pemasangan alat ukur M&V dengan ceklis komisioning, termasuk rasio dan arah CT serta jam logger.",
+      "Mengumpulkan data energi dan variabel relevan dengan interval, periode, dan jam yang selaras.",
+      "Menghitung kelengkapan data per interval dan menandai nilai aneh seperti outlier, nilai beku, dan rollover.",
+      "Mengisi data hilang dengan urutan metode yang ditetapkan rencana, tanpa pernah mengisi nol.",
+      "Menyimpan data mentah dan versi bersih secara terpisah dengan log perubahan yang bisa ditelusuri."
+    ],
+    "hasil": "Satu set data periode pelaporan yang lengkap, beserta berita acara komisioning, log kalibrasi, log kejadian, dan catatan data hilang dan penanganannya.",
+    "bekal": "Kamu sudah paham isi rencana M&V dan tahu bahwa penghematan dihitung dari baseline tersesuaikan dikurangi konsumsi periode pelaporan."
+  },
+  "singkatan": [
+    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Kegiatan membuktikan besarnya penghematan energi dengan data terukur dan metode yang disepakati." },
+    { "s": "EPIA", "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)", "a": "Tindakan hemat energi yang dipasang, misalnya VSD, lampu LED, atau perbaikan kebocoran udara tekan." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Alat pengatur kecepatan motor supaya motor hanya berputar secepat yang dibutuhkan." },
+    { "s": "LED", "p": "Light Emitting Diode", "a": "Jenis lampu hemat energi." },
+    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Pedoman internasional tentang cara melakukan M&V, termasuk kalibrasi dan penanganan data hilang." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 untuk sistem manajemen energi dan ISO 50015 untuk M&V kinerja energi." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 223/2020." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Trafo yang mengecilkan arus besar, misalnya 400 A menjadi 5 A, supaya bisa dibaca meter." },
+    { "s": "KAN", "p": "Komite Akreditasi Nasional", "a": "Lembaga yang mengakreditasi laboratorium kalibrasi di Indonesia." },
+    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia; SNI ISO/IEC 17025 mengatur kemampuan laboratorium kalibrasi." },
+    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Badan dunia pembuat standar kelistrikan, misalnya standar kelas akurasi meter dan CT." },
+    { "s": "NTP", "p": "Network Time Protocol", "a": "Layanan jam internet yang dipakai sebagai satu acuan waktu untuk semua logger." },
+    { "s": "UTC", "p": "Coordinated Universal Time", "a": "Waktu acuan dunia; WIB sama dengan UTC ditambah tujuh jam." },
+    { "s": "WIB", "p": "Waktu Indonesia Barat", "a": "Zona waktu Indonesia bagian barat, misalnya Jawa dan Sumatra." },
+    { "s": "CDD", "p": "Cooling Degree Days (derajat-hari pendinginan)", "a": "Jumlah selisih suhu rata-rata harian di atas suhu dasar; makin besar, makin banyak kebutuhan pendinginan." },
+    { "s": "BAS", "p": "Building Automation System", "a": "Sistem otomatis pengendali gedung yang juga menyimpan tren data." },
+    { "s": "IQR", "p": "Interquartile Range (rentang antarkuartil)", "a": "Selisih kuartil ketiga dan kuartil pertama, dipakai untuk menandai nilai yang terlalu jauh dari pola." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; tagihan dan meter utamanya sering menjadi sumber data pembanding." },
+    { "s": "ESCO", "p": "Energy Service Company", "a": "Perusahaan jasa energi yang memasang tindakan hemat energi dan sering dibayar berdasarkan penghematan." }
+  ],
+  "kata": [
+    { "t": "Periode pelaporan", "a": "Masa setelah EPIA terpasang, saat penghematan diukur.", "contoh": "Dua belas bulan setelah VSD pompa mulai bekerja." },
+    { "t": "Baseline tersesuaikan", "a": "Perkiraan konsumsi energi seandainya EPIA tidak dipasang, dihitung memakai kondisi periode pelaporan.", "contoh": "Model baseline diisi produksi bulan ini dan menghasilkan 520.000 kWh." },
+    { "t": "Variabel relevan", "a": "Faktor yang berubah rutin dan memengaruhi konsumsi energi secara nyata.", "contoh": "Ton produksi, CDD, atau jumlah tamu hotel." },
+    { "t": "Komisioning alat ukur", "a": "Rangkaian pemeriksaan setelah alat ukur dipasang, supaya datanya bisa dinyatakan sah.", "contoh": "Memeriksa titik ukur, rasio dan arah CT, sertifikat kalibrasi, jam logger, lalu uji silang." },
+    { "t": "Ketertelusuran kalibrasi", "a": "Rantai bukti bahwa hasil kalibrasi alat terhubung ke standar acuan nasional atau internasional.", "contoh": "Sertifikat kalibrasi dari laboratorium terakreditasi KAN." },
+    { "t": "Uji silang", "a": "Membandingkan bacaan alat terpasang dengan alat acuan terkalibrasi pada titik dan waktu yang sama.", "contoh": "Meter membaca 150 kW, power analyzer acuan membaca 152 kW." },
+    { "t": "Kelengkapan data", "a": "Jumlah interval yang terekam valid dibagi jumlah interval yang seharusnya ada, dalam persen.", "contoh": "2.736 dari 2.880 interval terekam berarti kelengkapan 95%." },
+    { "t": "Outlier", "a": "Nilai yang jauh menyimpang dari pola dan perlu dijelaskan sebelum diputuskan.", "contoh": "Satu hari tercatat 5.900 kWh, padahal biasanya sekitar 4.500 kWh." },
+    { "t": "Nilai beku", "a": "Nilai yang sama persis berulang selama banyak interval, biasanya karena gangguan komunikasi.", "contoh": "Meter mencatat 37,25 kWh tiap interval selama tiga hari." },
+    { "t": "Rollover register", "a": "Register meter kembali ke nol setelah mencapai batas digitnya, sehingga selisih bacaan tampak negatif sangat besar.", "contoh": "Meter gas lima digit melompat dari 99.950 ke 00.120 m³." },
+    { "t": "Register kumulatif", "a": "Penghitung total energi di dalam meter yang terus bertambah walau komunikasi logger putus.", "contoh": "Stand meter awal dan akhir bulan dipakai untuk tahu total energi selama celah." },
+    { "t": "Log kejadian", "a": "Catatan operator tentang hal yang memengaruhi konsumsi selama periode pelaporan.", "contoh": "Lini 2 berhenti 3 hari karena perbaikan mesin." },
+    { "t": "Audit trail", "a": "Jejak perubahan data dari data mentah sampai hasil akhir.", "contoh": "Log perubahan mencatat siapa mengoreksi data CT, kapan, dan dengan rumus apa." },
+    { "t": "Versi bersih", "a": "Salinan data yang sudah dikoreksi dan diisi celahnya, disimpan terpisah dari data mentah.", "contoh": "Folder bersih berisi data yang rasio CT-nya sudah dibetulkan, sedangkan folder mentah tetap utuh." }
+  ],
+  "teori": [
+    {
+      "nama": "Penghematan adalah selisih dua angka besar",
+      "inti": "Galat kecil pada data konsumsi bisa menjadi galat besar pada penghematan.",
+      "jelas": "Penghematan dihitung dari baseline tersesuaikan dikurangi konsumsi periode pelaporan. Kedua angka itu besar dan hampir sama. Penghematan biasanya hanya 5–20% dari konsumsi. Jadi galat pada konsumsi terbawa utuh ke selisih yang kecil. Galat meter 2% bisa membuat klaim penghematan melambung belasan persen.",
+      "analogi": "Bayangkan kamu mengukur tinggi badan adikmu yang naik 2 cm dalam setahun. Kalau penggarisnya meleset 1 cm, hasil pertumbuhannya meleset 50%.",
+      "rumus": "Penghematan = baseline tersesuaikan − konsumsi periode pelaporan. Contoh: 520.000 − 468.000 = 52.000 kWh. Bila meter membaca 2% terlalu rendah, konsumsi tercatat 468.000 × 0,98 = 458.640 kWh dan penghematan tercatat 61.360 kWh, melambung 18%."
+    },
+    {
+      "nama": "Komisioning dan ketertelusuran kalibrasi",
+      "inti": "Alat ukur harus terbukti benar sebelum datanya dipakai, terutama sebelum baseline direkam.",
+      "jelas": "Komisioning memeriksa titik ukur, rasio dan arah CT, sertifikat kalibrasi, konfigurasi logger, jam, dan uji silang. Hasilnya dituangkan dalam berita acara. Kalibrasi harus tertelusur, yaitu dibuktikan dengan sertifikat laboratorium terakreditasi KAN berdasarkan SNI ISO/IEC 17025. Kelas akurasi meter dan CT harus sesuai yang ditulis di rencana M&V. Data baseline tidak bisa diulang setelah EPIA terpasang, jadi kesalahan pasang harus ketahuan lebih dulu.",
+      "analogi": "Seperti menera timbangan pasar sebelum dipakai berjualan. Kalau baru ketahuan salah setelah sebulan, semua transaksi sebelumnya jadi diperdebatkan.",
+      "rumus": "Faktor koreksi rasio CT = rasio sebenarnya ÷ rasio terkonfigurasi. Contoh: CT 400/5 A (rasio 80) tetapi logger disetel 200/5 A (rasio 40), maka faktor koreksi = 80 ÷ 40 = 2. Pada beban tiga fasa seimbang dengan satu CT terbalik, logger membaca P/3 + P/3 − P/3 = P/3, dengan P = daya sebenarnya."
+    },
+    {
+      "nama": "Data energi dan variabel harus selaras",
+      "inti": "Interval, periode, dan jam data energi harus sama dengan data variabel yang dipakai model.",
+      "jelas": "Model M&V menghubungkan energi dengan variabel seperti produksi atau CDD. Kalau periodenya berbeda, hubungan itu menjadi salah walau angkanya lengkap. Tagihan PLN mengikuti tanggal baca meter, jadi CDD dijumlahkan menurut tanggal yang sama. Semua logger memakai satu acuan waktu, misalnya WIB dari NTP. Pergeseran tetap tujuh jam hampir selalu berarti satu sumber menyimpan UTC.",
+      "analogi": "Seperti mencocokkan foto dan keterangannya di album. Kalau keterangannya bergeser satu halaman, semua foto jadi salah nama.",
+      "rumus": "Energi satu interval = kW rata-rata × lama interval dalam jam. Untuk interval 15 menit, kWh = kW × 0,25. Kapasitas logger (hari) = jumlah rekaman per kanal ÷ jumlah rekaman per hari."
+    },
+    {
+      "nama": "Pemeriksaan kualitas data: kelengkapan dan outlier",
+      "inti": "Data dihitung kelengkapannya per interval, lalu nilai aneh ditandai sebagai kandidat untuk diselidiki.",
+      "jelas": "Kelengkapan dihitung per interval, bukan per hari. Target kelengkapan yang umum adalah 95% atau lebih. Aturan 1,5 × IQR menandai nilai yang terlalu jauh dari pola. Nilai beku dan rollover register juga ditandai. Semua tanda itu baru kandidat masalah. Keputusan diambil setelah dicocokkan dengan log kejadian.",
+      "analogi": "Seperti guru yang memeriksa absen kelas. Murid yang tidak hadir dicatat dulu, lalu ditanya alasannya, bukan langsung dihukum.",
+      "rumus": "Kelengkapan (%) = interval terekam valid ÷ interval seharusnya × 100. Interval 15 menit memberi 96 interval per hari. IQR = Q3 − Q1. Pagar bawah = Q1 − 1,5 × IQR, pagar atas = Q3 + 1,5 × IQR. Q1 adalah kuartil pertama, Q3 kuartil ketiga."
+    },
+    {
+      "nama": "Urutan pengisian data hilang dan koreksi kalibrasi",
+      "inti": "Celah diisi mulai dari sumber terukur lain, lalu interpolasi, lalu model; tidak pernah dengan nol.",
+      "jelas": "Pilihan pertama adalah sumber terukur lain, misalnya register kumulatif meter. Pilihan kedua, untuk celah pendek, adalah interpolasi. Pilihan ketiga, untuk celah panjang, adalah model periode pelaporan. Model baseline tidak boleh dipakai mengisi celah setelah EPIA, karena penghematan hari itu akan terhapus. Mengisi nol lebih buruk, karena penghematan menjadi melambung. Bila meter terbukti membaca terlalu tinggi, nilai benar didapat dengan membagi, bukan mengalikan.",
+      "analogi": "Kalau satu halaman buku harianmu hilang, kamu lebih dulu mencari foto atau pesan di hari itu. Baru kalau tidak ada, kamu menebak dari kebiasaanmu sehari-hari.",
+      "rumus": "Energi celah = (stand register akhir − stand register awal) − energi interval yang terekam. Koreksi kalibrasi: bila meter membaca g terlalu tinggi, nilai benar = bacaan ÷ (1 + g). Contoh: 480.000 ÷ 1,025 = 468.293 kWh, bukan 480.000 × 0,975."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Mengapa pengumpulan data menentukan kepercayaan M&V",
+      "poin": "Penghematan berasal dari dua angka data, jadi alat dan data yang salah membuat klaim penghematan salah.",
+      "jelas": "Pengumpulan data M&V punya tiga bagian: memasang atau memeriksa alat ukur, mengumpulkan data periode pelaporan, dan memeriksa kualitas data. SKKNI 223/2020 unit 005 menuntut ketiganya. IPMVP meminta alat dikalibrasi dan data hilang ditangani sesuai rencana serta diungkapkan di laporan. ISO 50001 klausul 9.1 meminta data alat ukur yang akurat dan dapat diulang. ISO 50015 meminta setiap penyimpangan dari rencana dicatat dan dinilai dampaknya. Karena itu asesor menagih tiga bukti nyata: data logger, log kalibrasi, dan catatan data hilang.",
+      "ingat": "Galat kecil di meter bisa menjadi galat besar di penghematan."
+    },
+    {
+      "judul": "Memasang dan mengomisioning alat ukur",
+      "poin": "Komisioning memastikan alat mengukur yang dimaksud rencana, dan dilakukan sebelum baseline direkam.",
+      "jelas": "Urutannya tetap. Cocokkan titik ukur dengan batas pengukuran. Periksa rasio dan arah CT per fasa. Periksa sertifikat kalibrasi. Periksa konfigurasi logger: interval, satuan kanal, dan zona waktu. Sinkronkan jam, lalu lakukan uji silang dengan alat acuan, misalnya dalam toleransi ±2% bila rencana menetapkan begitu. Satu fasa berdaya negatif berarti CT fasa itu terbalik. Selisih tetap terhadap alat acuan menandakan rasio CT salah.",
+      "ingat": "Foto pelat CT dan tulis berita acara sebelum panel ditutup."
+    },
+    {
+      "judul": "Mengumpulkan data energi dan variabel relevan",
+      "poin": "Data energi dan data variabel harus punya interval, periode, dan jam yang sama.",
+      "jelas": "Ada dua kelompok data: data energi dari meter, logger, atau tagihan, dan data variabel seperti produksi atau CDD. Keduanya memakai definisi, satuan, dan sumber yang sama dengan periode baseline. Bila energi berinterval 15 menit tetapi produksi hanya bulanan, interval analisis bersama harus disepakati tertulis. Membagi rata produksi bulanan ke setiap 15 menit sama dengan membuat data palsu. Logger yang menyimpan kW rata-rata diubah ke kWh dengan dikali 0,25 jam per interval. Operator juga mengisi log kejadian, termasuk kejadian yang menurunkan konsumsi.",
+      "ingat": "Lengkap saja tidak cukup; data juga harus selaras."
+    },
+    {
+      "judul": "Memeriksa kualitas data",
+      "poin": "Data mentah diperiksa kelengkapan, nilai aneh, dan kecocokan antarsumbernya sebelum dipakai.",
+      "jelas": "Pertama, amankan salinan data mentah. Kedua, periksa satuan, interval, dan zona waktu. Ketiga, hitung kelengkapan per interval: bulan 30 hari dengan interval 15 menit punya 2.880 interval. Keempat, tandai nilai nol, beku, negatif, rollover, dan outlier. Kelima, cocokkan meter M&V dengan sumber acuan seperti tagihan PLN. Keenam, selidiki setiap tanda dengan log kejadian. Hari dengan penghematan negatif tidak boleh dibuang bila tidak ada bukti galat atau kejadian.",
+      "ingat": "Uji statistik hanya menandai; keputusan diambil setelah penyelidikan."
+    },
+    {
+      "judul": "Mengisi data hilang dan mengoreksi kalibrasi",
+      "poin": "Celah diisi dengan urutan metode dari rencana, ditandai, dan dampaknya dilaporkan.",
+      "jelas": "Pilihan pertama adalah register kumulatif meter, karena total energi celah jadi diketahui pasti. Pilihan kedua adalah interpolasi untuk celah pendek. Pilihan ketiga adalah model periode pelaporan untuk celah panjang. Jangan pakai model baseline, karena penghematan hari itu akan hilang. Jangan pernah mengisi nol. Bila meter terbukti membaca 2,5% terlalu tinggi, nilai benar adalah bacaan dibagi 1,025. Saat meter dilepas untuk kalibrasi, pasang meter pengganti dan catat stand serta waktu pergantiannya.",
+      "ingat": "Isi celah dengan bukti, bukan dengan nol."
+    },
+    {
+      "judul": "Mengelola data dan menghadapi asesor",
+      "poin": "Data mentah disimpan utuh, versi bersih dibuat terpisah, dan setiap perubahan dicatat.",
+      "jelas": "Unduhan mentah tidak boleh diubah. Versi bersih dibuat di berkas terpisah. Log perubahan dan skrip pengolahan disimpan di luar berkas data. Backup dibuat di lokasi lain. Ambang kelengkapan 95% untuk bulan 30 hari hanya memberi ruang 1,5 hari data hilang, jadi pemeriksaan mingguan jauh lebih aman daripada unduhan bulanan. Untuk volume gas, tekanan gauge ditambah 1,01325 bar dan suhu diubah ke kelvin. Asesor biasanya meminta ceklis komisioning, log kalibrasi, hitungan kelengkapan, dan bukti data mentah masih utuh.",
+      "ingat": "Verifikator harus bisa menelusuri angka dari data mentah sampai hasil."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu pengumpulan data M&V. Lima cabangnya mengikuti perjalanan data. Data lahir dari alat, dikumpulkan, diperiksa kualitasnya, celahnya diisi, lalu disimpan dan dikelola sampai diserahkan ke verifikator.",
+    "cabang": [
+      "Alat: alat ukur harus sesuai spesifikasi rencana, terpasang benar, terkalibrasi, dan jamnya sinkron.",
+      "Data: yang direkam adalah energi per interval, variabel relevan seperti produksi atau CDD, dan log kejadian.",
+      "Kualitas: sebelum dipakai, data diperiksa kelengkapannya, nilai anehnya, dan kecocokannya dengan sumber lain.",
+      "Data hilang: celah pendek diisi interpolasi, celah panjang diisi model, dan dampaknya selalu didokumentasikan.",
+      "Pengelolaan: jadwal unduh yang rutin, backup di tempat lain, dan audit trail menjaga data tetap utuh dan bisa dilacak."
+    ]
+  },
+  "kasus": {
+    "judul": "Logger mati tiga hari di PT Benang Sejahtera",
+    "cerita": "Dimas adalah teknisi M&V di PT Benang Sejahtera, pabrik pemintalan benang (perusahaan fiktif). Pabrik memasang VSD pada kompresor dan dibayar berdasarkan penghematan. Pada bulan Mei, modem logger rusak selama 3 hari 6 jam, dan ada 18 interval tunggal yang hilang. Setelah itu, kalibrasi ulang menunjukkan meter membaca 1,5% terlalu tinggi. Rencana M&V menetapkan ambang kelengkapan 95%, pengisian celah dari register kumulatif, dan koreksi kalibrasi untuk bulan itu.",
+    "data": [
+      ["Interval logger", "15 menit, bulan Mei 31 hari"],
+      ["Celah panjang", "3 hari 6 jam, ditambah 18 interval tunggal hilang"],
+      ["Stand register 1 Mei pukul 00.00", "2.384.500 kWh"],
+      ["Stand register 1 Juni pukul 00.00", "2.565.100 kWh"],
+      ["Jumlah interval terekam", "162.900 kWh"],
+      ["Hasil kalibrasi ulang", "meter membaca 1,5% terlalu tinggi"],
+      ["Baseline tersesuaikan Mei", "205.000 kWh"]
+    ],
+    "tanya": "Berapa kelengkapan data Mei, berapa energi selama celah, berapa konsumsi terkoreksi, dan berapa penghematan yang sah?",
+    "langkah": [
+      { "t": "Hitung interval seharusnya", "isi": "31 hari × 96 interval per hari = 2.976 interval.", "kenapa": "Kelengkapan dihitung per interval, jadi kita perlu tahu jumlah interval yang seharusnya ada." },
+      { "t": "Hitung kelengkapan", "isi": "Celah panjang = (3 × 24 + 6) jam = 78 jam = 78 × 4 = 312 interval. Total hilang = 312 + 18 = 330 interval. Kelengkapan = (2.976 − 330) ÷ 2.976 = 88,9%.", "kenapa": "Angka 88,9% di bawah ambang 95%, jadi prosedur celah panjang dari rencana wajib dijalankan." },
+      { "t": "Cari energi celah dari register", "isi": "Total Mei = 2.565.100 − 2.384.500 = 180.600 kWh. Energi celah = 180.600 − 162.900 = 17.700 kWh.", "kenapa": "Register kumulatif tetap menghitung walau modem putus, jadi ini pilihan pengisian pertama dan paling pasti." },
+      { "t": "Koreksi kalibrasi", "isi": "Meter membaca 1,5% terlalu tinggi, jadi nilai benar = 180.600 ÷ 1,015 = 177.931,0 kWh.", "kenapa": "Bacaan sama dengan nilai benar dikali 1,015, sehingga koreksinya adalah membagi, bukan mengalikan dengan 0,985." },
+      { "t": "Hitung penghematan yang sah", "isi": "Penghematan = 205.000 − 177.931,0 = 27.069,0 kWh.", "kenapa": "Penghematan adalah baseline tersesuaikan dikurangi konsumsi periode pelaporan yang sudah diisi dan dikoreksi." },
+      { "t": "Bandingkan dengan cara yang salah", "isi": "Bila celah diisi nol, konsumsi menjadi 162.900 kWh dan penghematan 205.000 − 162.900 = 42.100 kWh. Klaim itu melambung 42.100 − 27.069 = 15.031 kWh.", "kenapa": "Perbandingan ini menunjukkan mengapa mengisi nol dilarang: penghematan menjadi jauh terlalu besar." }
+    ],
+    "jawaban": "Kelengkapan data Mei 88,9%, di bawah ambang 95%. Energi celah 17.700 kWh diketahui dari register, total konsumsi terkoreksi 177.931,0 kWh, dan penghematan yang sah 27.069,0 kWh. Interval isian ditandai, sumbernya dicatat sebagai register kumulatif, dan koreksi kalibrasi dicatat di log perubahan.",
+    "pelajaran": "Register kumulatif sering menjadi penyelamat ketika logger mati. Mengisi celah dengan nol membuat penghematan melambung dan tidak akan lolos verifikasi."
+  },
+  "langkah": [
+    { "t": "Baca rencana M&V yang disetujui", "cara": "Catat titik ukur, spesifikasi dan kelas akurasi alat, interval, variabel relevan, ambang kelengkapan, dan metode pengisian celah. Tandai hal yang belum diatur.", "kenapa": "Semua pekerjaan data harus mengikuti rencana yang disepakati para pihak.", "hasil": "Daftar kebutuhan alat dan aturan data." },
+    { "t": "Komisioning alat ukur", "cara": "Jalankan ceklis: titik ukur, rasio dan arah CT, sertifikat kalibrasi KAN, konfigurasi logger, jam, dan uji silang. Perbaiki semua temuan sebelum baseline atau periode pelaporan dimulai.", "kenapa": "Kesalahan pasang yang terlambat ketahuan tidak bisa diukur ulang.", "hasil": "Berita acara komisioning bertanda tangan para pihak." },
+    { "t": "Tetapkan acuan waktu dan jadwal unduh", "cara": "Sinkronkan semua logger ke satu acuan waktu, misalnya WIB dari NTP. Hitung kapasitas memori logger, lalu pilih jadwal unduh yang jauh di bawah batas itu.", "kenapa": "Jam yang berbeda membuat data energi dan variabel tidak sejajar.", "hasil": "Jadwal unduh dan catatan selisih jam." },
+    { "t": "Kumpulkan data energi, variabel, dan log kejadian", "cara": "Unduh data logger, minta data produksi dengan definisi tertulis, ambil data cuaca, dan pastikan operator mengisi log kejadian.", "kenapa": "Model butuh energi dan variabel yang selaras, dan log kejadian menjadi dasar penyesuaian non-rutin.", "hasil": "Data mentah periode pelaporan dan log kejadian." },
+    { "t": "Periksa kualitas data setiap minggu", "cara": "Jalankan skrip untuk mencari celah, nilai beku, rollover, dan outlier. Hitung kelengkapan per interval dan cocokkan meter dengan tagihan.", "kenapa": "Celah yang cepat ketahuan masih bisa diselamatkan.", "hasil": "Daftar kandidat masalah dan angka kelengkapan." },
+    { "t": "Selidiki dan isi celah sesuai rencana", "cara": "Cocokkan setiap kandidat dengan log kejadian. Isi celah memakai register kumulatif, interpolasi, atau model periode pelaporan sesuai urutan rencana, lalu tandai data isian.", "kenapa": "Pengisian yang terdokumentasi menjaga penghematan tetap jujur dan bisa diperiksa.", "hasil": "Catatan data hilang dan penanganannya." },
+    { "t": "Terapkan koreksi pada versi bersih", "cara": "Salin data mentah ke versi bersih, lalu terapkan koreksi CT, kalibrasi, dan isian. Catat setiap perubahan di log perubahan yang disimpan di luar berkas data.", "kenapa": "Data mentah yang utuh membuktikan tidak ada manipulasi.", "hasil": "Versi bersih dan log perubahan." },
+    { "t": "Simpan, backup, dan serahkan", "cara": "Simpan data di folder bersama perusahaan per periode, buat backup di lokasi lain, lalu susun paket serah terima untuk perhitungan penghematan.", "kenapa": "Verifikator harus bisa mengulang perhitungan dari data mentah.", "hasil": "Paket data periode pelaporan beserta log kalibrasi dan log kejadian." }
+  ],
+  "rangkuman": [
+    "Penghematan adalah selisih dua angka besar, jadi galat kecil di data bisa menjadi galat besar di penghematan.",
+    "Alat ukur dikomisioning sebelum baseline direkam: titik ukur, CT, kalibrasi tertelusur KAN, konfigurasi, jam, dan uji silang.",
+    "Data energi dan variabel harus selaras dalam interval, periode, dan jam.",
+    "Kelengkapan dihitung per interval dengan target 95% atau lebih, dan nilai aneh ditandai lalu diselidiki dengan log kejadian.",
+    "Data hilang diisi dari register kumulatif, interpolasi, atau model periode pelaporan, tidak pernah dengan nol.",
+    "Koreksi meter yang membaca terlalu tinggi dilakukan dengan membagi bacaan, misalnya ÷ 1,025.",
+    "Data mentah disimpan utuh, versi bersih dibuat terpisah, dan setiap perubahan tercatat di log perubahan."
+  ],
+  "cek": [
+    { "q": "Mengapa celah data tidak boleh diisi nol?", "a": "Karena konsumsi menjadi terlalu kecil sehingga penghematan melambung. Celah harus diisi sesuai metode di rencana dan ditandai." },
+    { "q": "Apa tiga bukti portofolio utama untuk unit pengumpulan data M&V?", "a": "Data logger periode pelaporan, log kalibrasi alat ukur, serta catatan data hilang dan penanganannya." },
+    { "q": "Logger menyimpan kW rata-rata setiap 15 menit. Jumlah 96 nilai kW dalam sehari adalah 18.400. Berapa energi hari itu?", "a": "Energi = 18.400 × 0,25 = 4.600 kWh." },
+    { "q": "Bulan 30 hari, interval 15 menit, ada 200 interval hilang. Berapa kelengkapannya dan apakah lolos ambang 95%?", "a": "Interval seharusnya 30 × 96 = 2.880. Kelengkapan = (2.880 − 200) ÷ 2.880 = 93,1%. Tidak lolos, jadi prosedur celah dari rencana dijalankan." },
+    { "q": "Q1 data kWh harian 4.200 dan Q3 4.800. Apakah nilai 5.900 dan 3.500 kWh ditandai aturan 1,5 × IQR?", "a": "IQR = 600, pagar bawah 4.200 − 900 = 3.300, pagar atas 4.800 + 900 = 5.700. Nilai 5.900 ditandai untuk diselidiki, sedangkan 3.500 masih di dalam pagar." },
+    { "q": "Pada beban tiga fasa seimbang, satu CT terbalik dan logger mencatat 35 kW. Berapa daya sebenarnya?", "a": "Logger membaca P/3 + P/3 − P/3 = P/3. Jadi daya sebenarnya 3 × 35 = 105 kW." },
+    { "q": "Meter terbukti membaca 2% terlalu tinggi dan mencatat 250.000 kWh. Berapa energi terkoreksi, dan mengapa bukan 245.000 kWh?", "a": "Nilai benar = 250.000 ÷ 1,02 = 245.098 kWh. Bacaan adalah nilai benar dikali 1,02, jadi koreksinya membagi dengan 1,02, bukan mengalikan dengan 0,98." }
+  ]
+}

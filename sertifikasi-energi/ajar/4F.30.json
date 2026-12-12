@@ -1,0 +1,195 @@
+{
+  "kode": "4F.30",
+  "tujuan": {
+    "kenapa": "AC dan chiller sering menjadi pemakai listrik terbesar di gedung. Mesin pendingin bekerja seperti pompa yang memindahkan panas dari dalam ruang ke luar. Kalau kamu tahu cara mengukur seberapa hemat pompa itu, kamu bisa menemukan listrik yang terbuang dan cara menghematnya.",
+    "bisa": [
+      "Membedakan sistem tata udara unitary dan sentral, serta menjelaskan empat proses siklus refrigerasi.",
+      "Menghitung kapasitas pendinginan, COP, kW/TR, dan EER dari data yang diukur di lapangan.",
+      "Menghitung COP Carnot dengan suhu dalam kelvin dan membandingkannya dengan COP aktual.",
+      "Menjelaskan mengapa kondensor dan evaporator kotor membuat konsumsi daya naik.",
+      "Menyusun daftar langkah hemat tata udara beserta perkiraan kWh yang dihemat."
+    ],
+    "hasil": "Lembar data AC atau chiller yang terisi, hitungan kapasitas, COP, kW/TR, dan EER aktual dibandingkan dengan desain, serta daftar peluang hemat dengan perkiraan kWh per tahun.",
+    "bekal": "Sebaiknya kamu sudah paham arti kW dan kWh, serta tahu bahwa panas selalu mengalir dari benda panas ke benda dingin."
+  },
+  "singkatan": [
+    { "s": "AC", "p": "Air Conditioning (tata udara)", "a": "Mesin atau sistem yang mengatur suhu dan kelembapan udara di dalam ruang." },
+    { "s": "HVAC", "p": "Heating, Ventilation, and Air Conditioning", "a": "Sebutan untuk seluruh sistem pemanas, ventilasi, dan tata udara di sebuah gedung." },
+    { "s": "COP", "p": "Coefficient of Performance (koefisien kinerja)", "a": "Pendinginan yang dihasilkan dibagi daya listrik yang dipakai; makin besar makin hemat." },
+    { "s": "TR", "p": "Ton of Refrigeration (ton refrigerasi)", "a": "Satuan kapasitas pendinginan; 1 TR sama dengan 3,517 kW atau 12.000 Btu/jam." },
+    { "s": "EER", "p": "Energy Efficiency Ratio (rasio efisiensi energi)", "a": "Kapasitas pendinginan dalam Btu/jam dibagi daya dalam watt; makin besar makin hemat." },
+    { "s": "PIC", "p": "Power Input per Capacity", "a": "Daya kompresor per satuan pendinginan, yaitu kebalikan dari COP; makin kecil makin hemat." },
+    { "s": "LED", "p": "Light Emitting Diode", "a": "Jenis lampu hemat energi yang mengeluarkan panas jauh lebih sedikit daripada lampu lama." },
+    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama pembangunan Jerman yang ikut menyusun panduan audit energi 2017 untuk Vietnam, sumber modul ini." }
+  ],
+  "kata": [
+    { "t": "Tata udara", "a": "Proses mengendalikan kondisi udara di suatu ruang, terutama suhu dan kelembapannya.", "contoh": "AC split di kamar hotel menjaga suhu kamar tetap 24 °C." },
+    { "t": "Sistem unitary", "a": "Sistem AC yang hanya melayani ruang terbatas, dan setiap unit punya kompresor serta kondensor sendiri.", "contoh": "AC jendela, AC split, AC multi-split, dan AC kabinet." },
+    { "t": "Chiller", "a": "Mesin pendingin besar yang membuat air dingin untuk dialirkan ke unit pengolah udara di seluruh gedung.", "contoh": "Chiller berpendingin air 300 TR di ruang mesin sebuah mal." },
+    { "t": "Refrigeran", "a": "Fluida kerja di dalam mesin pendingin yang menguap pada suhu rendah dan mengembun pada suhu tinggi.", "contoh": "R-32, R-410A, R-22, atau amonia." },
+    { "t": "Evaporator", "a": "Penukar panas tempat refrigeran menyerap panas dari ruang atau air dan menguap.", "contoh": "Koil di unit dalam AC split yang terasa dingin." },
+    { "t": "Kondensor", "a": "Penukar panas tempat refrigeran membuang panas ke udara luar atau air pendingin dan mencair.", "contoh": "Unit luar AC split yang meniupkan udara panas." },
+    { "t": "Entalpi", "a": "Kandungan energi per kg refrigeran, dalam kJ/kg.", "contoh": "Selisih entalpi masuk dan keluar evaporator menunjukkan efek pendinginan per kg." },
+    { "t": "Suhu jenuh", "a": "Suhu saat refrigeran mendidih atau mengembun pada tekanan tertentu, dibaca dari tabel refrigeran.", "contoh": "Tekanan hisap yang terbaca di manifold gauge diubah menjadi suhu evaporasi." },
+    { "t": "Beban pendinginan", "a": "Jumlah panas per satuan waktu yang harus dibuang AC agar suhu ruang tetap.", "contoh": "Panas matahari lewat kaca, lampu, komputer, dan orang di dalam ruang." },
+    { "t": "Beban sensibel", "a": "Bagian beban yang menurunkan suhu udara, tanpa menghitung pengembunan uap air.", "contoh": "Dihitung dari laju udara dan beda suhu udara balik dan udara pasok." },
+    { "t": "Fouling", "a": "Lapisan kotoran, kerak, atau lumut di permukaan penukar panas yang menghambat perpindahan panas.", "contoh": "Debu tebal di sirip kondensor AC split di atap." },
+    { "t": "Beban sebagian", "a": "Keadaan saat mesin bekerja di bawah kapasitas penuhnya.", "contoh": "Chiller 500 TR yang malam hari hanya melayani 200 TR, atau 40% kapasitasnya." }
+  ],
+  "teori": [
+    {
+      "nama": "Siklus refrigerasi kompresi uap",
+      "inti": "Semua AC dan chiller memindahkan panas dengan empat proses yang sama: kompresi, kondensasi, ekspansi, dan evaporasi.",
+      "jelas": "Di titik 1 ke 2, kompresor menaikkan tekanan uap refrigeran, dan suhunya ikut naik. Di titik 2 ke 3, kondensor membuang panas ke udara luar atau air, sehingga refrigeran mencair. Di titik 3 ke 4, katup ekspansi menurunkan tekanan dan mengatur aliran. Di titik 4 ke 1, evaporator menyerap panas dari ruang, sehingga refrigeran menguap lagi. Panas yang dibuang kondensor sama dengan panas yang diserap evaporator ditambah kerja kompresor.",
+      "analogi": "Seperti spons yang menyerap air di satu ember, lalu diperas di ember lain. Evaporator adalah tempat menyerap, kondensor adalah tempat memeras, dan kompresor adalah tanganmu yang memeras.",
+      "rumus": "Efek pendinginan per kg = h1 − h4. Kerja kompresi per kg = h2 − h1. Panas kondensor per kg = h2 − h3. Di sini h adalah entalpi (kJ/kg) di titik 1 sampai 4, dan h4 = h3 karena ekspansi tidak mengubah entalpi."
+    },
+    {
+      "nama": "COP Carnot: batas ideal mesin pendingin",
+      "inti": "Makin sempit jarak suhu evaporasi dan kondensasi, makin tinggi COP yang mungkin dicapai.",
+      "jelas": "COP adalah pendinginan yang berguna dibagi daya listrik. COP Carnot adalah COP mesin ideal tanpa rugi. Nilainya hanya bergantung pada suhu evaporasi dan suhu kondensasi. Suhu wajib dalam kelvin, yaitu derajat Celsius ditambah 273,15. COP aktual selalu lebih rendah dari COP Carnot karena ada gesekan dan rugi lain.",
+      "analogi": "Seperti pompa yang memindahkan air dari kolam bawah ke kolam atas. Makin jauh jarak kedua kolam, makin berat kerja pompa untuk jumlah air yang sama.",
+      "rumus": "COP Carnot = Te ÷ (Tc − Te). Te adalah suhu evaporasi dalam kelvin, Tc adalah suhu kondensasi dalam kelvin. COP aktual dari entalpi = (h1 − h4) ÷ (h2 − h1)."
+    },
+    {
+      "nama": "Empat cara menyebut efisiensi yang sama",
+      "inti": "COP, kW/TR, EER, dan PIC menyatakan kinerja yang sama dalam satuan berbeda.",
+      "jelas": "COP adalah kW pendinginan per kW listrik, jadi makin besar makin baik. kW/TR adalah kW listrik per TR pendinginan, jadi makin kecil makin baik. EER adalah Btu/jam pendinginan per watt listrik, jadi makin besar makin baik. PIC adalah kebalikan COP, jadi makin kecil makin baik. Kapasitas nyata chiller dihitung dari laju air dingin dan selisih suhunya.",
+      "analogi": "Seperti menyebut kecepatan mobil dalam km per jam atau meter per detik. Angkanya beda, tetapi kecepatannya sama.",
+      "rumus": "Q = m × Cp × (ti − to). Q adalah kapasitas pendinginan (kW), m laju massa air (kg/s), Cp kalor jenis air sekitar 4,18 kJ/(kg·°C), ti dan to suhu air masuk dan keluar evaporator. COP = Q ÷ P, dengan P daya listrik (kW). kW/TR = 3,517 ÷ COP. EER = 3,412 × COP. PIC = 1 ÷ COP. 1 TR = 3,517 kW = 12.000 Btu/jam."
+    },
+    {
+      "nama": "Urutan hemat: kurangi beban, rawat, lalu sesuaikan",
+      "inti": "Panas yang dicegah masuk tidak perlu dibuang oleh kompresor.",
+      "jelas": "Langkah pertama adalah menahan panas dari luar, misalnya dengan kaca ganda atau lapisan reflektif dan menjaga pintu tertutup. Langkah kedua adalah mengeluarkan sumber panas dari ruang ber-AC. Langkah ketiga adalah membersihkan kondensor dan evaporator. Langkah keempat adalah mencocokkan kapasitas mesin dengan beban. Setiap kW beban yang berkurang menghemat listrik sebesar beban itu dibagi COP.",
+      "analogi": "Seperti menimba air dari perahu bocor. Menambal bocornya dulu jauh lebih murah daripada membeli pompa yang lebih besar.",
+      "rumus": "Beban konduksi kaca Q = U × A × ΔT. U adalah nilai U kaca (W/(m²·K)), A luas kaca (m²), ΔT selisih suhu luar dan dalam (°C). Daya listrik yang dihemat = penurunan beban ÷ COP."
+    },
+    {
+      "nama": "Beban sebagian tidak selalu efisien",
+      "inti": "Mesin yang terlalu besar untuk bebannya sering bekerja jauh dari titik efisiennya.",
+      "jelas": "Saat beban turun, suhu evaporasi naik dan suhu kondensasi turun. Secara teori COP naik. Namun rugi mekanis kompresor menjadi bagian yang lebih besar dari total daya. Akibatnya efisiensi di beban sebagian sering justru lebih rendah. Karena itu profil beban harus direkam sebelum menilai atau mengganti mesin.",
+      "analogi": "Seperti bus besar yang hanya membawa tiga penumpang. Bus itu tetap memakai banyak bahan bakar, jadi bahan bakar per penumpang menjadi besar."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Sistem unitary dan sistem sentral",
+      "poin": "Sistem unitary cocok untuk ruang kecil, sedangkan sistem sentral dengan chiller dipakai untuk gedung besar.",
+      "jelas": "Tata udara mengatur suhu dan kelembapan ruang. Sistem unitary hanya melayani ruang terbatas, seperti kamar atau ruang kecil. Contohnya AC jendela, split, multi-split, dan kabinet. Untuk gedung besar seperti kantor dan hotel, memasang unit di setiap ruang menjadi sangat mahal. Karena itu dipakai chiller berkapasitas ratusan TR yang membuat air dingin untuk seluruh gedung. Chiller bisa berpendingin udara atau berpendingin air dengan menara pendingin. Biasakan mengubah semua kapasitas ke kW: 1 TR = 12.000 Btu/jam = 3,517 kW.",
+      "ingat": "Jenis sistem menentukan data apa yang bisa dibaca dan alat ukur apa yang perlu kamu bawa."
+    },
+    {
+      "judul": "Siklus refrigerasi kompresi uap",
+      "poin": "Refrigeran menyerap panas di evaporator dan membuangnya di kondensor, dengan kompresor sebagai pemompa panas.",
+      "jelas": "Siklus punya sisi tekanan tinggi dan sisi tekanan rendah. Di titik 1 ke 2, kompresor menaikkan tekanan uap, dan suhunya ikut naik. Tekanan harus naik supaya refrigeran lebih panas dari udara luar dan bisa membuang panas. Di titik 2 ke 3, kondensor membuang panas dan refrigeran mencair. Di titik 3 ke 4, katup ekspansi menurunkan tekanan tanpa mengubah entalpi. Di titik 4 ke 1, evaporator menyerap panas dan refrigeran menguap kembali.",
+      "ingat": "1–2 kompresor, 2–3 kondensor, 3–4 ekspansi, 4–1 evaporator."
+    },
+    {
+      "judul": "COP Carnot dan COP aktual",
+      "poin": "COP adalah pendinginan dibagi daya; COP naik bila suhu evaporasi naik dan suhu kondensasi turun.",
+      "jelas": "Bila chiller menghasilkan 500 kW pendinginan dengan daya 100 kW, COP-nya 5. Artinya 1 kW listrik memindahkan 5 kW panas. COP Carnot adalah batas ideal, dihitung dari suhu evaporasi dan kondensasi dalam kelvin. COP aktual dihitung dari entalpi refrigeran atau dari kapasitas dibagi daya. COP aktual selalu lebih rendah dari COP Carnot. Mesin yang baik biasanya mencapai lebih dari separuh COP Carnot.",
+      "ingat": "Ubah derajat Celsius ke kelvin dulu, baru masukkan ke rumus Carnot."
+    },
+    {
+      "judul": "Kapasitas, kW/TR, dan EER di lapangan",
+      "poin": "Kapasitas nyata dihitung dari laju dan beda suhu air dingin, lalu dibagi daya yang diukur pada saat yang sama.",
+      "jelas": "Katalog chiller biasanya memakai kW/TR, sedangkan brosur AC split memakai EER atau COP. Kamu harus bisa mengubah satu ke yang lain. Kapasitas dihitung dengan Q = m × Cp × (ti − to). Laju air bisa diukur dengan flowmeter ultrasonik jepit. Untuk air, 1 m³/jam kira-kira 0,278 kg/s. Laju alir, suhu, dan daya harus direkam serentak, karena beban berubah sepanjang hari.",
+      "ingat": "Pada COP 5,0: kW/TR sekitar 0,70, EER sekitar 17,1, dan PIC 0,20."
+    },
+    {
+      "judul": "Tiga langkah menilai kinerja",
+      "poin": "Kumpulkan informasi sistem, kumpulkan data operasi, lalu hitung kapasitas dan COP untuk dibandingkan dengan desain.",
+      "jelas": "Langkah pertama: catat jenis HVAC, kapasitas desain, jenis refrigeran, dan COP desain dari pelat nama atau dokumen. Langkah kedua: catat tekanan masuk dan keluar kompresor, suhu evaporasi, suhu kondensasi, dan daya listrik. Langkah ketiga: ubah tekanan menjadi suhu jenuh dan entalpi dengan tabel refrigeran, lalu hitung COP. Bandingkan hasilnya dengan desain dalam satuan yang sama. Selisih kW/TR dikali beban rata-rata dan jam operasi memberi energi yang terbuang.",
+      "ingat": "Tekanan yang sama berarti suhu berbeda untuk refrigeran berbeda, jadi catat jenis refrigerannya."
+    },
+    {
+      "judul": "Mencegah panas masuk dan sumber panas internal",
+      "poin": "Kaca yang baik, pintu tertutup, dan memindahkan sumber panas keluar ruang menurunkan beban sejak awal.",
+      "jelas": "Setiap kW panas yang masuk harus dipompa keluar oleh kompresor. Data panduan menunjukkan kaca tunggal meloloskan sekitar 85% panas matahari dengan nilai U sekitar 6. Kaca ganda berlapis selektif dengan isian gas hanya meloloskan sekitar 25% panas dengan nilai U sekitar 1. Menjaga pintu dan jendela tertutup adalah langkah tanpa biaya. Sumber panas di dalam, seperti mesin fotokopi atau oven, bisa ditemukan dengan kamera termal. Pindahkan ke luar ruang ber-AC supaya energinya tidak terbuang dua kali.",
+      "ingat": "Listrik yang dihemat AC = penurunan beban dibagi COP."
+    },
+    {
+      "judul": "Merawat kondensor dan evaporator",
+      "poin": "Penukar panas yang kotor memperlebar jarak suhu, sehingga konsumsi daya per TR naik dan kapasitas turun.",
+      "jelas": "Kondensor kotor tidak bisa membuang panas dengan baik, jadi suhu kondensasi naik. Evaporator kotor tidak bisa menyerap panas dengan baik, jadi suhu evaporasi turun. Data panduan untuk kompresor yang sama: normal 0,69 kW/ton, kondensor kotor 0,84, evaporator kotor 0,82, dan keduanya kotor 0,96 kW/ton. Kenaikan terakhir itu sekitar 38,7%, dan kapasitas turun dari 17,0 menjadi 12,7 ton. Cara termurah mendeteksinya adalah mencatat suhu evaporasi dan kondensasi setiap minggu.",
+      "ingat": "Suhu kondensasi naik beberapa derajat pada beban yang sama berarti kondensor minta dibersihkan."
+    },
+    {
+      "judul": "Menyesuaikan kapasitas dengan beban",
+      "poin": "Mesin yang terlalu besar sering bekerja di beban sebagian dengan efisiensi rendah.",
+      "jelas": "Beban gedung kantor tinggi di siang hari dan rendah di pagi atau malam. Bila kapasitas terpasang jauh di atas beban rata-rata, mesin hampir selalu bekerja di beban sebagian. Rugi mekanis kompresor lalu menjadi bagian besar dari total daya. Rekam laju, suhu, dan daya chiller tiap 15 menit selama minimal satu minggu kerja. Dari situ terlihat berapa jam mesin bekerja di beban rendah. Pilihan perbaikannya adalah membagi menjadi beberapa unit kecil atau memperbaiki kontrol kapasitas.",
+      "ingat": "Tanpa kurva beban sebagian dari pabrikan, tulis penghematan sebagai perkiraan dengan asumsi yang jelas."
+    },
+    {
+      "judul": "Mengumpulkan data tata udara",
+      "poin": "Data terdiri atas informasi sistem, informasi operasi, dan data beban.",
+      "jelas": "Informasi sistem jarang berubah: jenis, kapasitas desain, refrigeran, dan COP desain. Informasi operasi diambil saat mesin bekerja: tekanan, suhu evaporasi dan kondensasi, serta daya. Data beban untuk chiller adalah laju dan suhu air dingin. Untuk unit split, data bebannya adalah laju udara serta suhu udara pasok dan balik. Rumus sisi udara memakai Cp udara sekitar 1,005 kJ/(kg·°C) dan hanya memberi beban sensibel. Catat juga jam operasi, suhu udara luar, dan kondisi fisik penukar panas.",
+      "ingat": "COP dari sisi udara adalah COP sensibel, yaitu batas bawah COP total."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu audit sistem tata udara. Dua cabang pertama menjelaskan mesinnya: jenis sistem dan cara kerjanya. Cabang ketiga adalah alat ukurnya, dan dua cabang terakhir adalah langkah hematnya.",
+    "cabang": [
+      "Jenis sistem: unitary untuk ruang kecil, sentral dengan chiller untuk gedung besar, dipilih sesuai luas dan beban panas.",
+      "Siklus refrigerasi: kompresi, kondensasi, ekspansi, dan evaporasi, dengan sisi tekanan tinggi dan sisi tekanan rendah.",
+      "Indikator kinerja: COP = Qeva ÷ P, kW/TR = 3,517 ÷ COP, dan EER = 3,412 × COP.",
+      "Kurangi beban panas: kaca ganda dan reflektif, pintu tertutup, dan sumber panas dikeluarkan dari ruang ber-AC.",
+      "Rawat dan sesuaikan: bersihkan kondensor dan evaporator, pantau suhunya, dan cocokkan kapasitas dengan beban."
+    ]
+  },
+  "kasus": {
+    "judul": "Seberapa boros chiller Hotel Sejuk Bahari?",
+    "cerita": "Dimas adalah teknisi energi di Hotel Sejuk Bahari (hotel fiktif). Hotel memakai satu chiller berpendingin air dengan COP desain 5,8. Tagihan listrik terus naik, jadi Dimas mengukur kinerja chiller pada siang hari. Ia merekam laju air dingin, suhu air masuk dan keluar, dan daya kompresor pada waktu yang sama.",
+    "data": [
+      ["Laju air dingin", "25 kg/s"],
+      ["Suhu air masuk evaporator", "12,5 °C"],
+      ["Suhu air keluar evaporator", "7,0 °C"],
+      ["Daya listrik kompresor", "125 kW"],
+      ["COP desain", "5,8"],
+      ["Beban rata-rata dan jam operasi", "150 TR, 4.000 jam per tahun"],
+      ["Tarif listrik ilustrasi", "Rp 1.500 per kWh"],
+      ["Suhu evaporasi dan kondensasi di panel", "5 °C dan 42 °C; buku log bulan-bulan lalu mencatat suhu kondensasi lebih rendah"]
+    ],
+    "tanya": "Berapa kapasitas, COP, kW/TR, dan EER aktual chiller, dan berapa energi serta biaya yang terbuang dibanding kondisi desain?",
+    "langkah": [
+      { "t": "Hitung kapasitas pendinginan", "isi": "Q = 25 × 4,18 × (12,5 − 7,0) = 25 × 4,18 × 5,5 = 574,75 kW, dibulatkan 574,8 kW. Dalam TR: 574,75 ÷ 3,517 ≈ 163,4 TR.", "kenapa": "Kapasitas nyata harus diukur dari sisi air, bukan disalin dari pelat nama." },
+      { "t": "Hitung COP dan kW/TR aktual", "isi": "COP = 574,75 ÷ 125 ≈ 4,60. kW/TR = 125 ÷ 163,4 ≈ 0,765.", "kenapa": "Daya dan kapasitas diukur serentak, jadi perbandingannya sahih." },
+      { "t": "Hitung EER", "isi": "EER = 3,412 × 4,60 ≈ 15,7 Btu/jam per W.", "kenapa": "Laporan sering perlu EER supaya bisa dibandingkan dengan brosur." },
+      { "t": "Ubah COP desain ke kW/TR", "isi": "kW/TR desain = 3,517 ÷ 5,8 ≈ 0,606. Selisih = 0,765 − 0,606 = 0,159 kW/TR. Persentase = 0,159 ÷ 0,606 ≈ 26,2% lebih boros.", "kenapa": "Desain dan hasil ukur harus dibandingkan dalam satuan yang sama." },
+      { "t": "Hitung energi dan biaya terbuang", "isi": "Kelebihan daya = 0,159 × 150 = 23,85 kW. Energi = 23,85 × 4.000 = 95.400 kWh per tahun. Biaya = 95.400 × Rp 1.500 = Rp 143.100.000 per tahun.", "kenapa": "Angka kWh dan rupiah membuat manajemen paham besarnya masalah." },
+      { "t": "Cari penyebabnya", "isi": "Panel menunjukkan suhu evaporasi 5 °C dan suhu kondensasi 42 °C. COP Carnot = 278,15 ÷ (315,15 − 278,15) = 278,15 ÷ 37 ≈ 7,52. COP aktual 4,60 hanya sekitar 61% dari batas ideal. Buku log menunjukkan suhu kondensasi bulan-bulan sebelumnya lebih rendah, jadi kondensor dicurigai kotor.", "kenapa": "Selisih dengan desain hanya petunjuk; penyebabnya harus ditelusuri sebelum memberi usulan." }
+    ],
+    "jawaban": "Kapasitas chiller sekitar 574,8 kW (163,4 TR), COP 4,60, konsumsi spesifik 0,765 kW/TR, dan EER sekitar 15,7. Chiller sekitar 26% lebih boros dari desain dan membuang sekitar 95.400 kWh atau Rp 143,1 juta per tahun. Usulan pertama adalah membersihkan tabung kondensor dan memeriksa menara pendingin, lalu mengukur ulang.",
+    "pelajaran": "Ukur laju, suhu, dan daya pada waktu yang sama, lalu bandingkan dengan desain dalam satuan yang sama. Selisih kW/TR yang kecil pun menjadi ribuan kWh bila dikalikan beban dan jam operasi."
+  },
+  "langkah": [
+    { "t": "Kumpulkan informasi sistem", "cara": "Minta daftar inventaris AC dan chiller. Catat jenis sistem, kapasitas desain, jenis refrigeran, dan COP desain dari pelat nama, katalog, atau dokumen serah terima.", "kenapa": "Data desain menjadi pembanding hasil pengukuran nanti.", "hasil": "Lembar data sistem tata udara." },
+    { "t": "Catat data operasi", "cara": "Baca tekanan hisap dan buang, suhu evaporasi, dan suhu kondensasi dari layar panel chiller. Pada unit kecil, ukur tekanan dengan manifold gauge lalu ubah menjadi suhu jenuh dengan tabel refrigeran.", "kenapa": "Suhu evaporasi dan kondensasi menunjukkan seberapa berat kerja kompresor.", "hasil": "Tabel tekanan dan suhu operasi beserta waktunya." },
+    { "t": "Ukur daya listrik", "cara": "Pasang pencatat daya di kompresor dan peralatan bantu. Rekam pada interval yang sama dengan pengukuran suhu, misalnya tiap 15 menit.", "kenapa": "COP hanya sahih bila daya dan beban diukur bersamaan.", "hasil": "Rekaman daya kompresor per interval." },
+    { "t": "Ukur beban pendinginan", "cara": "Untuk chiller, ukur laju air dingin dengan flowmeter ultrasonik jepit dan suhu air masuk serta keluar. Untuk unit split, ukur laju udara di beberapa titik kisi dan suhu udara pasok serta balik. Catat juga suhu udara luar.", "kenapa": "Kapasitas nyata sering berbeda dari angka pelat nama.", "hasil": "Kapasitas pendinginan aktual dalam kW dan TR." },
+    { "t": "Hitung indikator kinerja", "cara": "Hitung Q = m × Cp × (ti − to), lalu COP = Q ÷ P, kW/TR = 3,517 ÷ COP, dan EER = 3,412 × COP. Hitung juga COP Carnot dengan suhu dalam kelvin sebagai pembanding.", "kenapa": "Angka-angka ini menunjukkan seberapa hemat mesin bekerja.", "hasil": "Tabel COP, kW/TR, dan EER aktual." },
+    { "t": "Bandingkan dengan desain dan cari penyebab", "cara": "Ubah COP desain ke kW/TR. Bila selisihnya besar, periksa kebersihan kondensor dan evaporator, muatan refrigeran, dan pola beban.", "kenapa": "Usulan hemat harus menyasar penyebab, bukan gejala.", "hasil": "Daftar penyebab dugaan beserta buktinya." },
+    { "t": "Periksa beban panas ruang", "cara": "Telusuri ruang ber-AC. Catat kaca yang terkena matahari, pintu yang terus terbuka, dan sumber panas internal yang terlihat di kamera termal.", "kenapa": "Panas yang dicegah masuk adalah energi yang tidak perlu dibuang.", "hasil": "Daftar sumber beban panas yang bisa dikurangi." },
+    { "t": "Rekam profil beban", "cara": "Rekam laju, suhu, dan daya chiller tiap 15 menit selama minimal satu minggu kerja. Hitung berapa jam mesin bekerja di beban rendah.", "kenapa": "Mesin yang kebesaran perlu solusi berbeda dari mesin yang kotor.", "hasil": "Grafik profil beban dan kW/TR per tingkat beban." },
+    { "t": "Susun peluang hemat", "cara": "Untuk setiap usulan, hitung selisih daya dikali jam operasi untuk mendapat kWh per tahun, lalu kalikan tarif. Tulis asumsi dan metode hitungnya.", "kenapa": "Manajemen memutuskan berdasarkan angka hemat dan biaya.", "hasil": "Daftar peluang hemat dengan perkiraan kWh dan rupiah." }
+  ],
+  "rangkuman": [
+    "Sistem unitary melayani ruang kecil, sedangkan chiller sentral melayani gedung besar; 1 TR = 3,517 kW = 12.000 Btu/jam.",
+    "Siklus refrigerasi: 1–2 kompresi, 2–3 kondensasi, 3–4 ekspansi, 4–1 evaporasi.",
+    "COP Carnot = Te ÷ (Tc − Te) dengan suhu dalam kelvin; COP aktual selalu lebih rendah.",
+    "kW/TR = 3,517 ÷ COP, EER = 3,412 × COP, PIC = 1 ÷ COP.",
+    "Kapasitas nyata dihitung dari Q = m × Cp × (ti − to), diukur serentak dengan daya.",
+    "Kondensor dan evaporator yang sama-sama kotor menaikkan konsumsi dari 0,69 ke 0,96 kW/ton menurut data panduan.",
+    "Urutan hemat: cegah panas masuk, keluarkan sumber panas, rawat penukar panas, lalu sesuaikan kapasitas dengan beban."
+  ],
+  "cek": [
+    { "q": "Komponen apa yang bekerja pada proses 2–3 siklus refrigerasi, dan apa yang terjadi di sana?", "a": "Kondensor. Gas refrigeran bertekanan tinggi membuang panas ke udara atau air pendingin, lalu mencair." },
+    { "q": "Sebuah AC split berkapasitas 36.000 Btu/jam. Berapa kapasitasnya dalam TR dan kW?", "a": "36.000 ÷ 12.000 = 3 TR. Dalam kW: 3 × 3,517 ≈ 10,55 kW pendinginan." },
+    { "q": "Chiller punya COP 4,5. Berapa kW/TR dan EER-nya?", "a": "kW/TR = 3,517 ÷ 4,5 ≈ 0,78. EER = 3,412 × 4,5 ≈ 15,4 Btu/jam per W." },
+    { "q": "Seorang peserta menghitung COP Carnot dengan suhu evaporasi 5 °C dan kondensasi 40 °C, lalu mendapat 5 ÷ 35 ≈ 0,14. Apa kesalahannya?", "a": "Ia memakai derajat Celsius. Suhu harus diubah ke kelvin: 278,15 ÷ (313,15 − 278,15) = 278,15 ÷ 35 ≈ 7,95." },
+    { "q": "Mengapa kondensor kotor menaikkan konsumsi daya per TR?", "a": "Panas tidak terbuang dengan baik, sehingga suhu dan tekanan kondensasi naik. Jarak suhu yang harus diatasi kompresor melebar, jadi daya per TR naik dan kapasitas turun." },
+    { "q": "Unit split mengalirkan udara 0,3 kg/s dengan suhu udara balik 27 °C dan suhu pasok 16 °C. Dayanya 1,2 kW. Berapa COP sensibelnya?", "a": "Beban sensibel = 0,3 × 1,005 × (27 − 16) ≈ 3,32 kW. COP sensibel = 3,32 ÷ 1,2 ≈ 2,8. COP total lebih tinggi karena beban laten belum dihitung." },
+    { "q": "Chiller melayani rata-rata 200 TR selama 3.000 jam per tahun. Setelah dibersihkan, konsumsinya turun dari 0,84 ke 0,69 kW/TR. Berapa energi yang dihemat per tahun?", "a": "Selisih = 0,84 − 0,69 = 0,15 kW/TR. Daya = 0,15 × 200 = 30 kW. Energi = 30 × 3.000 = 90.000 kWh per tahun." }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "kode": "4F.13",
+  "tujuan": {
+    "kenapa": "Dokter tidak cukup berkata pasiennya tampak pucat. Ia mengukur suhu, tekanan darah, dan detak jantung, lalu mencatat angkanya. Unit ini mengajarkan hal yang sama untuk boiler, chiller, kompresor, pompa, dan fan: dari kesan saat survei menjadi angka efisiensi yang bisa dibuktikan.",
+    "bisa": [
+      "Mengukur gas buang boiler (O₂, CO, CO₂, suhu) di titik sampling yang sah dan pada tiga tingkat beban.",
+      "Menghitung udara berlebih, efisiensi tidak langsung boiler, dan penghematan bahan bakar dari rasio efisiensi.",
+      "Menghitung kapasitas chiller dari aliran dan ΔT, lalu kW/TR dan COP, serta memeriksanya dengan neraca kalor.",
+      "Menghitung FAD, kebocoran, dan daya spesifik kompresor, serta efisiensi pompa dan fan.",
+      "Menyusun log pengukuran lengkap dan memverifikasi data sebelum dianalisis."
+    ],
+    "hasil": "Satu berkas pengukuran: data gas buang per tingkat beban, lembar hitungan efisiensi boiler, kW/TR chiller, daya spesifik kompresor, efisiensi pompa dan fan, log pengukuran, dan data mentah dengan rumus terbuka.",
+    "bekal": "Sebaiknya kamu sudah paham arti kW dan kWh, dan sudah tahu rencana pengumpulan data dari tahap audit sebelumnya."
+  },
+  "singkatan": [
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini adalah unit 013 skema Auditor Energi (SKKNI 53/2018)." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50002 mengatur audit energi dan ISO 1217 mendefinisikan FAD kompresor." },
+    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Badan dunia untuk standar kelistrikan; bersama ISO menerbitkan ISO/IEC 17025 tentang laboratorium kalibrasi." },
+    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia; SNI 6196:2011 memuat alur audit energi." },
+    { "s": "IKE", "p": "Intensitas Konsumsi Energi", "a": "Pemakaian energi dibagi ukuran tertentu, misalnya per meter persegi atau per ton produk." },
+    { "s": "ASME", "p": "American Society of Mechanical Engineers", "a": "Himpunan insinyur mesin Amerika yang menerbitkan standar uji boiler ASME PTC 4." },
+    { "s": "PTC", "p": "Performance Test Code", "a": "Kode uji kinerja; PTC 4 khusus untuk boiler." },
+    { "s": "AHRI", "p": "Air-Conditioning, Heating, and Refrigeration Institute", "a": "Lembaga yang menetapkan kondisi rating chiller lewat standar AHRI 550/590." },
+    { "s": "IPLV", "p": "Integrated Part Load Value", "a": "Angka kinerja chiller yang menimbang beban 100%, 75%, 50%, dan 25%, karena chiller jarang bekerja penuh." },
+    { "s": "KAN", "p": "Komite Akreditasi Nasional", "a": "Lembaga yang mengakreditasi laboratorium kalibrasi di Indonesia." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Aturan pemerintah pusat; PP 33/2023 mengatur konservasi energi, termasuk audit energi berkala." },
+    { "s": "ESDM", "p": "Energi dan Sumber Daya Mineral", "a": "Kementerian yang mengurus energi; Permen ESDM 8/2025 memuat rincian manajemen energi." },
+    { "s": "TOE", "p": "Tonne of Oil Equivalent (ton setara minyak)", "a": "Satuan untuk menjumlahkan semua jenis energi; dipakai pada ambang wajib manajemen energi." },
+    { "s": "CO", "p": "Karbon monoksida", "a": "Gas hasil pembakaran yang tidak sempurna; CO₂ adalah karbon dioksida, hasil pembakaran yang sempurna." },
+    { "s": "HHV", "p": "Higher Heating Value (nilai kalor atas)", "a": "Nilai kalor bahan bakar yang ikut menghitung panas pengembunan uap air." },
+    { "s": "LHV", "p": "Lower Heating Value (nilai kalor bawah)", "a": "Nilai kalor bahan bakar tanpa panas pengembunan uap air." },
+    { "s": "NK", "p": "Nilai Kalor", "a": "Jumlah panas yang dilepas satu satuan bahan bakar saat dibakar; dipakai di rumus efisiensi langsung." },
+    { "s": "EA","p": "Excess Air (udara berlebih)", "a": "Udara pembakaran di atas kebutuhan teoretis, dihitung dari kadar O₂ gas buang." },
+    { "s": "TDS", "p": "Total Dissolved Solids (padatan terlarut total)", "a": "Kadar zat yang larut di air boiler; dipakai untuk menghitung blowdown." },
+    { "s": "TR", "p": "Ton of Refrigeration (ton refrigerasi)", "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW = 12.000 Btu per jam." },
+    { "s": "COP", "p": "Coefficient of Performance", "a": "Kapasitas pendinginan dibagi daya listrik; makin besar makin efisien." },
+    { "s": "FAD", "p": "Free Air Delivery", "a": "Debit udara yang benar-benar dihasilkan kompresor, dinyatakan pada kondisi udara hisap (mengacu ISO 1217)." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur putaran motor, sehingga pompa atau fan tidak perlu dicekik katup atau damper." },
+    { "s": "AHU", "p": "Air Handling Unit", "a": "Unit pengolah udara di sistem tata udara gedung, berisi fan dan koil pendingin." },
+    { "s": "BMS", "p": "Building Management System", "a": "Sistem pemantau dan pengendali peralatan gedung; angkanya perlu diverifikasi sebelum dipakai." },
+    { "s": "SCADA", "p": "Supervisory Control and Data Acquisition", "a": "Sistem pemantau dan pengendali proses di pabrik, mirip BMS di gedung." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Sensor arus pada power logger atau meter; rasionya harus disetel benar." },
+    { "s": "CSV", "p": "Comma-Separated Values", "a": "Format berkas tabel sederhana yang bisa dibuka di program lembar kerja mana pun." },
+    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan keselamatan seperti sarung tangan tahan panas, kacamata, dan pelindung telinga." },
+    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Cara membuktikan penghematan; mengacu ISO 50015 dan IPMVP." },
+    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol internasional untuk mengukur dan membuktikan penghematan energi." }
+  ],
+  "kata": [
+    { "t": "Gas buang", "a": "Gas hasil pembakaran yang keluar lewat cerobong boiler. Kadar O₂ dan suhunya menunjukkan berapa panas yang terbuang.", "contoh": "Analyzer membaca O₂ 6% dan suhu gas 240 °C di cerobong boiler gas." },
+    { "t": "Udara berlebih", "a": "Udara pembakaran di atas kebutuhan teoretis. Sedikit diperlukan agar pembakaran sempurna, tetapi kelebihannya membawa panas keluar.", "contoh": "O₂ 6% berarti udara berlebih sekitar 40%." },
+    { "t": "Efisiensi tidak langsung", "a": "Efisiensi boiler yang dihitung dari 100% dikurangi semua kerugian.", "contoh": "Kerugian total 22,83% memberi efisiensi 77,17%." },
+    { "t": "Efisiensi langsung", "a": "Efisiensi boiler yang dihitung dari panas uap keluar dibagi panas bahan bakar masuk.", "contoh": "Dipakai bila ada meter uap dan meter bahan bakar yang bisa dipercaya." },
+    { "t": "Blowdown", "a": "Pembuangan sebagian air boiler supaya kadar padatan terlarutnya tetap di bawah batas.", "contoh": "TDS air umpan 200 ppm dan air boiler 3.000 ppm memberi blowdown sekitar 7,1%." },
+    { "t": "Economizer", "a": "Penukar panas yang memakai panas gas buang untuk memanaskan air umpan, sehingga suhu gas buang turun.", "contoh": "Economizer menurunkan suhu gas buang dari 240 °C ke 160 °C." },
+    { "t": "ΔT (delta T)", "a": "Selisih suhu air masuk dan air keluar sebuah alat.", "contoh": "Air sejuk masuk 12,5 °C dan keluar 7,0 °C, jadi ΔT 5,5 K." },
+    { "t": "kW/TR", "a": "Daya listrik chiller untuk setiap satu ton refrigerasi. Makin kecil makin efisien.", "contoh": "Chiller berpendingin air yang baik sekitar 0,6–0,75 kW/TR." },
+    { "t": "Neraca kalor", "a": "Pemeriksaan bahwa panas yang masuk sama dengan panas yang keluar.", "contoh": "Panas kondensor kira-kira sama dengan panas evaporator ditambah daya kompresor." },
+    { "t": "Daya spesifik", "a": "Daya listrik kompresor dibagi FAD, dalam kW per m³/menit.", "contoh": "Kompresor sekrup injeksi oli yang baik sekitar 5,5–6,5 kW per m³/menit pada 7 bar(g)." },
+    { "t": "Pump-up test", "a": "Uji pengisian tangki: tangki diisolasi, lalu waktu kenaikan tekanannya diukur untuk menaksir FAD.", "contoh": "Tangki 1,5 m³ naik dari 5,0 ke 7,5 bar(g) dalam 50 detik." },
+    { "t": "Head", "a": "Tinggi tekan pompa dalam meter air, dari selisih tekanan hisap dan tekan (1 bar ≈ 10,2 m air) ditambah beda elevasi.", "contoh": "Selisih manometer 4 bar setara sekitar 40,8 m air." },
+    { "t": "Nm³ (normal meter kubik)", "a": "Volume gas yang disetarakan pada kondisi normal, supaya angka gas bisa dibandingkan.", "contoh": "Konsumsi gas boiler 900.000 Nm³ per tahun." },
+    { "t": "Baseline", "a": "Data kondisi awal sebelum perbaikan, yang nanti menjadi pembanding untuk membuktikan penghematan.", "contoh": "Efisiensi boiler 77,2% hasil audit menjadi baseline sebelum economizer dipasang." }
+  ],
+  "teori": [
+    {
+      "nama": "Efisiensi boiler: metode langsung dan metode kerugian (ASME PTC 4)",
+      "inti": "Efisiensi boiler bisa dihitung dari keluaran dibanding masukan, atau dari 100% dikurangi semua kerugian.",
+      "jelas": "Metode langsung membandingkan panas uap yang keluar dengan panas bahan bakar yang masuk. Metode tidak langsung menjumlahkan semua kerugian, lalu mengurangkannya dari 100%. Kerugian itu antara lain gas buang kering, uap air dari hidrogen bahan bakar, CO, radiasi, dan blowdown. Kedua hasil harus dibandingkan. Bila selisihnya lebih dari 3–5 poin, ada pengukuran yang keliru, biasanya meter uap atau meter bahan bakar. Selalu tulis basis nilai kalornya, HHV atau LHV.",
+      "analogi": "Untuk tahu sisa uang jajanmu, kamu bisa menghitung uang di dompet, atau menghitung uang awal dikurangi semua belanjaan. Bila dua cara ini jauh berbeda, ada catatan yang salah.",
+      "rumus": "Langsung: η = ṁ_uap × (h_uap − h_umpan) ÷ (ṁ_bb × NK). ṁ_uap = laju uap, h_uap dan h_umpan = entalpi uap dan air umpan, ṁ_bb = laju bahan bakar, NK = nilai kalor bahan bakar. Tidak langsung: η = 100 − jumlah semua kerugian (%)."
+    },
+    {
+      "nama": "Udara berlebih dan rugi gas buang",
+      "inti": "Kadar O₂ di gas buang menunjukkan udara berlebih, dan suhu gas menunjukkan panas yang terbuang ke cerobong.",
+      "jelas": "Udara mengandung sekitar 21% O₂. Bila gas buang masih mengandung banyak O₂, berarti terlalu banyak udara yang ikut dipanaskan lalu dibuang. Target praktis O₂ adalah 2–3% untuk gas dan 3–4% untuk minyak. Batas bawahnya adalah CO, yang harus tetap rendah, umumnya 100–200 ppm atau kurang. Rugi gas buang kering makin besar bila suhu gas makin tinggi. Kaidah cepatnya: suhu gas buang turun 20 °C menaikkan efisiensi sekitar 1%, dan O₂ turun 1% menaikkan efisiensi sekitar 0,5–1%.",
+      "analogi": "Seperti memasak dengan jendela dapur terbuka lebar. Sedikit angin membantu api menyala, tetapi angin yang terlalu banyak membawa pergi panas dari panci.",
+      "rumus": "EA (%) ≈ O₂ ÷ (21 − O₂) × 100. O₂ = kadar oksigen gas buang (%), 21 = kadar oksigen udara (%). Rugi gas buang kering (%) ≈ k × (T_gas − T_udara) ÷ CO₂%. k ≈ 0,37 untuk gas dan 0,56 untuk minyak, T_gas = suhu gas buang, T_udara = suhu udara pembakaran, CO₂% = kadar CO₂ gas buang."
+    },
+    {
+      "nama": "Penghematan dari rasio efisiensi",
+      "inti": "Penghematan bahan bakar dihitung dari 1 − η_lama ÷ η_baru, bukan dari selisih efisiensi.",
+      "jelas": "Untuk menghasilkan uap yang sama, bahan bakar yang dibutuhkan sebanding dengan 1 dibagi efisiensi. Jadi bila efisiensi naik, bahan bakar turun menurut rasionya. Contohnya, efisiensi naik dari 80% ke 85%. Penghematannya 1 − 80 ÷ 85 = 5,9%, bukan 5%. Kesalahan ini sering muncul di laporan dan sering ditanya asesor.",
+      "analogi": "Motor yang tadinya 40 km per liter menjadi 50 km per liter. Untuk jarak yang sama, bensinmu turun 20%, bukan 25%, karena yang dihitung adalah rasio.",
+      "rumus": "Fraksi hemat = 1 − η_lama ÷ η_baru. η_lama = efisiensi sebelum perbaikan, η_baru = efisiensi sesudah perbaikan."
+    },
+    {
+      "nama": "Kapasitas chiller dari aliran dan ΔT",
+      "inti": "Kapasitas chiller diukur dari aliran air dan selisih suhu, lalu dibagi daya listrik untuk mendapat kW/TR.",
+      "jelas": "Nameplate hanya berlaku pada beban penuh dan kondisi rating AHRI, yaitu air sejuk keluar 6,7 °C dan air kondensor masuk 29,4 °C. Di lapangan, kapasitas harus diukur. Setiap kilogram air yang didinginkan 1 K melepas 4,186 kJ. Jadi aliran dikali 4,186 dikali ΔT memberi kapasitas dalam kW. Hasilnya diperiksa dengan neraca kalor: panas kondensor kira-kira sama dengan panas evaporator ditambah daya kompresor, dengan selisih dalam ±3–5%.",
+      "analogi": "Untuk tahu seberapa kuat kipas angin mendinginkan kamar, kamu tidak cukup membaca kotaknya. Kamu ukur berapa banyak udara yang lewat dan berapa derajat suhunya turun.",
+      "rumus": "Q (kW) = ṁ (kg/s) × 4,186 × ΔT (K). TR = Q ÷ 3,517. kW/TR = daya listrik ÷ TR. COP = 3,517 ÷ (kW/TR). ṁ = aliran massa air (untuk air, 1 L/s ≈ 1 kg/s), 4,186 = kalor jenis air (kJ/kg·K), ΔT = selisih suhu masuk dan keluar."
+    },
+    {
+      "nama": "Kompresor, pompa, dan fan: keluaran berguna dibagi daya listrik",
+      "inti": "Kinerja kompresor dinilai dengan daya spesifik, sedangkan pompa dan fan dengan daya hidraulik atau daya udara dibagi daya listrik.",
+      "jelas": "Kompresor dinilai dari berapa kW yang dipakai untuk setiap m³/menit FAD. FAD ditaksir dengan pump-up test. Kebocoran diukur saat pabrik tidak memakai udara, dari perbandingan waktu load dan unload. Setiap penurunan tekanan 1 bar menghemat sekitar 7% daya. Pompa dinilai dari daya hidraulik dibagi daya listrik (wire-to-water), wajarnya 60–75%. Fan dinilai dari daya udara dibagi daya listrik, biasanya 50–70%.",
+      "analogi": "Seperti menilai pekerja: bukan dari seberapa lelah dia, tetapi dari berapa banyak hasil kerja untuk setiap jam yang dibayar.",
+      "rumus": "FAD = V × (P₂ − P₁) ÷ (P_atm × t). V = volume tangki dan pipa terisolasi (m³), P₁ dan P₂ = tekanan awal dan akhir (bar), P_atm ≈ 1,013 bar, t = waktu pengisian (menit). Kebocoran = kapasitas × T_load ÷ (T_load + T_unload). Daya hidraulik pompa P = ρ × g × Q × H (watt), ρ = massa jenis air, g = 9,81, Q = debit (m³/s), H = head (m). Daya udara fan = Q × Δp (watt), Δp = beda tekanan (Pa)."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Posisi unit 013 dan landasan standarnya",
+      "poin": "Unit 013 mengubah pengamatan survei menjadi angka efisiensi yang bisa dipertanggungjawabkan, mengikuti rencana pengumpulan data.",
+      "jelas": "Unit ini termasuk tahap audit rinci. Ada tiga elemen: mengukur, menghitung efisiensi, lalu merekam dan memverifikasi. Dalam alur SNI 6196:2011, pengukuran dilakukan setelah audit awal menunjukkan IKE di atas target, atau bila ada peluang yang perlu dihitung. Menurut ISO 50002, pengukuran mengikuti rencana pengumpulan data yang disepakati: apa, di mana, bagaimana, berapa lama, seberapa teliti, dan siapa penanggung jawabnya. Standar acuannya mudah dihafal berpasangan: boiler ASME PTC 4, chiller AHRI 550/590, kompresor ISO 1217, kalibrasi ISO/IEC 17025. Dasar hukumnya PP 33/2023 dengan rincian di Permen ESDM 8/2025: pengguna di atas ambang 4.000 TOE per tahun (industri) atau 500 TOE per tahun (gedung) wajib menjalankan manajemen energi, termasuk audit energi paling sedikit 1 kali dalam 3 tahun.",
+      "ingat": "Asesor menilai prosedur, kalibrasi, kondisi beban, dan verifikasi silang, bukan hanya angka akhir."
+    },
+    {
+      "judul": "Gas buang dan efisiensi boiler",
+      "poin": "O₂ menunjukkan udara berlebih, suhu gas menunjukkan panas terbuang, dan keduanya menghasilkan efisiensi tidak langsung.",
+      "jelas": "Pakai analyzer gas buang portabel dan lakukan kalibrasi nol di udara bersih. Masukkan probe ke aliran inti, sekitar sepertiga sampai setengah diameter cerobong. Titik sampling harus di hulu kemungkinan kebocoran udara, karena udara bocor membuat O₂ terbaca terlalu tinggi. Tunggu bacaan stabil 1–3 menit, lalu catat O₂, CO, CO₂, suhu gas, suhu udara, dan beban. Ulangi pada minimal tiga tingkat beban, karena efisiensi berubah terhadap beban. Lalu hitung udara berlebih, rugi gas buang kering, jumlahkan semua kerugian, dan kurangkan dari 100%.",
+      "ingat": "O₂ tinggi bersama suhu gas rendah yang tidak wajar adalah tanda titik sampling salah."
+    },
+    {
+      "judul": "Chiller: dari aliran dan ΔT menjadi kW/TR",
+      "poin": "Kapasitas chiller diukur, bukan dibaca dari nameplate, lalu kW/TR diverifikasi dengan neraca kalor kondensor.",
+      "jelas": "Pasang flow meter ultrasonik di pipa air sejuk pada ruas pipa yang lurus. Pasang sensor suhu berpasangan yang terkalibrasi di masuk dan keluar evaporator. Pasang power logger tiga fasa di feeder chiller. Rekam serentak dengan interval 1–15 menit selama 24–72 jam, termasuk puncak sore dan beban parsial. Hitung kapasitas, TR, kW/TR, dan COP. Catat suhu air kondensor, karena setiap kenaikan 1 °C menaikkan daya sekitar 2–3%. Jangan menilai chiller dari satu titik beban parsial; buat kurva kW/TR terhadap beban dan suhu kondensor.",
+      "ingat": "Tanpa suhu air kondensor, angka kW/TR tidak bisa dibandingkan."
+    },
+    {
+      "judul": "Kompresor udara: FAD, kebocoran, dan daya spesifik",
+      "poin": "Kompresor dinilai dengan daya spesifik, yaitu kW per m³/menit FAD pada tekanan kerja tertentu.",
+      "jelas": "FAD ditaksir dengan pump-up test: tangki diisolasi, dikosongkan sampai P₁, lalu waktu kenaikan ke P₂ diukur. Ulangi 2–3 kali. Kebocoran diukur saat tidak ada pemakaian udara, misalnya hari libur, dari perbandingan waktu load dan unload. Sistem terawat biasanya bocor di bawah 10%, tetapi 20–30% umum ditemukan. Daya direkam dengan power logger tiga fasa selama beberapa siklus penuh, karena daya unload masih 20–30% daya penuh. Jatuh tekanan dari kompresor ke titik pakai sebaiknya tidak lebih dari 0,5–1 bar.",
+      "ingat": "Ampere sesaat satu fasa tidak sah untuk menghitung daya kompresor."
+    },
+    {
+      "judul": "Pompa, fan, uap, dan instrumentasi pendukung",
+      "poin": "Efisiensi pompa dan fan dihitung dari daya hidraulik atau daya udara dibagi daya listrik terukur.",
+      "jelas": "Untuk pompa, ukur debit, tekanan hisap dan tekan, serta daya listrik, lalu hitung efisiensi wire-to-water. Nilai wajarnya 60–75%. Katup tekan yang tercekik membuang energi sebesar debit dikali jatuh tekanan di katup; remedinya VSD atau pemangkasan impeler. Untuk fan, ukur aliran dengan tabung pitot atau anemometer dan beda tekanan dengan manometer. Untuk uap, periksa steam trap dengan kamera termal dan stetoskop ultrasonik, dan hitung rugi pipa telanjang. Semua kerugian panas dibagi efisiensi boiler untuk mendapat bahan bakar yang hilang.",
+      "ingat": "Bukaan katup tekan di bawah 50% hampir selalu tanda pompa terlalu besar."
+    },
+    {
+      "judul": "Merekam, memverifikasi, dan menjawab asesor",
+      "poin": "Data pengukuran menjadi baseline M&V, jadi harus lengkap, tertelusur, dan lolos uji konsistensi.",
+      "jelas": "Log pengukuran memuat identitas alat dan titik ukur, waktu, kondisi beban, bahan bakar, bacaan mentah, alat dan status kalibrasinya, serta nama pengukur. Data disimpan dalam format asli dan CSV, dengan rumus terbuka dan asumsi tertulis. Sebelum diolah, periksa celah data, saring periode start-up dan shutdown, dan buang nilai yang mustahil secara fisik. Kriteria lolos: neraca kalor chiller dalam ±3–5%, dua metode boiler berbeda tidak lebih dari 3–5 poin, pump-up test berulang dalam ±5%, dan logger dibanding clamp meter dalam ±2–3%. Keselamatan juga ditanya: izin kerja, pendamping operator, dan APD.",
+      "ingat": "Jawab asesor dengan data mentah, kondisi operasi tercatat, dan pemeriksaan silang."
+    }
+  ],
+  "peta": {
+    "baca": "Kotak tengah adalah pengukuran termal dan mekanikal. Empat cabang pertama adalah empat kelompok peralatan yang diukur, masing-masing dengan besaran dan angka kinerjanya. Cabang terakhir, rekaman, mengikat semuanya supaya hasilnya bisa dihitung ulang orang lain.",
+    "cabang": [
+      "Boiler: ukur O₂, CO, dan suhu gas buang, hitung udara berlebih, lalu jumlahkan kerugian untuk mendapat efisiensi.",
+      "Chiller: aliran dan ΔT memberi kapasitas dalam TR, daya listrik memberi kW/TR, dan suhu kondensor wajib dicatat sebagai pembanding.",
+      "Kompresor: ukur kW dan FAD, hitung daya spesifik, dan hitung persentase kebocoran saat pabrik tidak memakai udara.",
+      "Pompa dan fan: ukur kW, aliran, dan head atau beda tekanan, hitung efisiensi sistem, lalu tandai kandidat VSD.",
+      "Rekaman: simpan data mentah per 15 menit, kondisi beban saat diukur, dan nomor seri alat beserta kalibrasinya."
+    ]
+  },
+  "kasus": {
+    "judul": "Berapa gas yang dihemat economizer di PT Benang Lestari?",
+    "cerita": "Dimas adalah auditor energi yang mengukur boiler gas di PT Benang Lestari, pabrik pemintalan benang (perusahaan fiktif). Ia memasukkan probe analyzer di hulu sambungan cerobong, pada beban normal yang stabil. Manajer pabrik bertanya berapa gas yang bisa dihemat bila dipasang economizer. Pemasok economizer memperkirakan suhu gas buang turun ke 150 °C.",
+    "data": [
+      ["O₂ gas buang", "5%"],
+      ["CO₂ gas buang", "9,5%"],
+      ["Suhu gas buang / suhu udara pembakaran", "230 °C / 32 °C"],
+      ["Kerugian lain (uap air, CO, radiasi, blowdown)", "10,5% + 0,2% + 1,5% + 2,0%"],
+      ["Konstanta k untuk gas", "0,37"],
+      ["Konsumsi gas per tahun", "1.200.000 Nm³"]
+    ],
+    "tanya": "Berapa udara berlebih dan efisiensi boiler sekarang, berapa efisiensinya setelah economizer, dan berapa Nm³ gas yang dihemat per tahun?",
+    "langkah": [
+      { "t": "Hitung udara berlebih", "isi": "EA = 5 ÷ (21 − 5) × 100 = 5 ÷ 16 × 100 = 31,3%.", "kenapa": "Udara berlebih menunjukkan seberapa banyak udara ekstra yang ikut dipanaskan lalu dibuang." },
+      { "t": "Hitung rugi gas buang kering sekarang", "isi": "0,37 × (230 − 32) ÷ 9,5 = 0,37 × 198 ÷ 9,5 = 7,71%.", "kenapa": "Ini kerugian terbesar yang bisa dikurangi oleh economizer." },
+      { "t": "Hitung efisiensi tidak langsung sekarang", "isi": "Kerugian lain = 10,5 + 0,2 + 1,5 + 2,0 = 14,2%. Total kerugian = 7,71 + 14,2 = 21,91%. Efisiensi = 100 − 21,91 = 78,09%.", "kenapa": "Metode tidak langsung memakai 100% dikurangi semua kerugian." },
+      { "t": "Hitung efisiensi setelah economizer", "isi": "Rugi gas kering baru = 0,37 × (150 − 32) ÷ 9,5 = 0,37 × 118 ÷ 9,5 = 4,60%. Total kerugian = 4,60 + 14,2 = 18,80%. Efisiensi = 100 − 18,80 = 81,20%.", "kenapa": "Economizer hanya mengubah suhu gas buang; kerugian lain dianggap tetap." },
+      { "t": "Hitung fraksi hemat dari rasio", "isi": "Fraksi hemat = 1 − 78,09 ÷ 81,20 = 1 − 0,9617 = 0,0383, atau 3,83%.", "kenapa": "Bahan bakar sebanding dengan 1 ÷ efisiensi, jadi penghematan memakai rasio, bukan selisih." },
+      { "t": "Hitung gas yang dihemat", "isi": "1.200.000 × 0,0383 ≈ 46.000 Nm³ per tahun. Bila salah memakai selisih 3,11 poin, hasilnya hanya 1.200.000 × 0,0311 = 37.320 Nm³.", "kenapa": "Perbandingan ini menunjukkan seberapa jauh angka bisa meleset bila rumusnya salah." },
+      { "t": "Periksa kewajaran", "isi": "Suhu gas turun 230 − 150 = 80 °C. Kaidah cepat: 80 ÷ 20 × 1% ≈ 4% kenaikan efisiensi. Hasil hitungan 3,1 poin masih sejalan.", "kenapa": "Kaidah cepat membantu menangkap salah ketik atau salah rumus." }
+    ],
+    "jawaban": "Udara berlebih 31,3%. Efisiensi boiler sekarang 78,09% dan naik menjadi 81,20% dengan economizer. Gas yang dihemat sekitar 3,83% atau 46.000 Nm³ per tahun.",
+    "pelajaran": "Hitung efisiensi dari jumlah kerugian, lalu hitung penghematan dari rasio efisiensi. Memakai selisih efisiensi membuat penghematan terlihat lebih kecil dari yang sebenarnya."
+  },
+  "langkah": [
+    { "t": "Siapkan rencana dan alat", "cara": "Baca rencana pengumpulan data: titik ukur, tingkat beban, durasi logging, dan penanggung jawab. Siapkan analyzer gas buang, flow meter ultrasonik, sensor suhu, power logger, dan clamp meter, lengkap dengan sertifikat kalibrasi. Kirim jadwal tertulis ke kepala utilitas seminggu sebelumnya.", "kenapa": "Produksi perlu diatur supaya beban yang dibutuhkan tersedia.", "hasil": "Daftar alat terkalibrasi dan jadwal pengukuran yang disetujui pabrik." },
+    { "t": "Urus izin kerja dan keselamatan", "cara": "Minta izin kerja, pendamping operator berlisensi, dan pakai APD. Ketahui letak katup pengaman dan prosedur darurat.", "kenapa": "Boiler bertekanan dan panel listrik berbahaya, dan auditor tidak boleh mengubah operasi di luar wewenangnya.", "hasil": "Izin kerja dan catatan briefing keselamatan." },
+    { "t": "Ukur gas buang boiler pada tiga tingkat beban", "cara": "Kalibrasi nol analyzer di udara bersih. Masukkan probe ke aliran inti, di hulu kebocoran udara, dan sekat lubangnya. Catat O₂, CO, CO₂, suhu gas, suhu udara, dan beban setelah bacaan stabil.", "kenapa": "Efisiensi berubah terhadap beban, dan titik yang salah memberi O₂ palsu.", "hasil": "Data gas buang per tingkat beban." },
+    { "t": "Lakukan logging chiller 24–72 jam", "cara": "Pasang flow meter di ruas pipa lurus, sensor suhu berpasangan di evaporator dan kondensor, dan power logger tiga fasa. Rekam serentak dengan interval 1–15 menit.", "kenapa": "Kinerja chiller berubah terhadap beban dan suhu kondensor sepanjang hari.", "hasil": "Deret waktu aliran, suhu, dan daya chiller." },
+    { "t": "Ukur kompresor, pompa, dan fan", "cara": "Rekam daya kompresor beberapa siklus penuh, lakukan pump-up test 2–3 kali, dan uji kebocoran saat pabrik tidak memakai udara. Untuk pompa dan fan, ukur debit, tekanan, dan daya listrik, serta catat posisi katup atau damper.", "kenapa": "Daya spesifik dan efisiensi sistem hanya bisa dihitung dari data terukur.", "hasil": "Data FAD, siklus load dan unload, debit, tekanan, dan daya." },
+    { "t": "Hitung efisiensi dan indikator kinerja", "cara": "Hitung udara berlebih dan efisiensi tidak langsung boiler, kapasitas dan kW/TR chiller, FAD, kebocoran, dan daya spesifik kompresor, serta efisiensi pompa dan fan. Pakai lembar kerja dengan rumus terbuka.", "kenapa": "Angka inilah yang menjadi dasar peluang penghematan.", "hasil": "Lembar perhitungan efisiensi per peralatan." },
+    { "t": "Verifikasi silang hasil", "cara": "Tutup neraca kalor chiller, bandingkan dua metode efisiensi boiler bila data uap ada, ulangi pump-up test, dan bandingkan logger dengan clamp meter. Saring transien dan buang nilai yang mustahil secara fisik.", "kenapa": "Data yang tidak lolos verifikasi akan membuat analisis dan M&V keliru.", "hasil": "Data yang sudah lolos kriteria, atau catatan ukur ulang." },
+    { "t": "Lengkapi log dan serahkan ke analisis", "cara": "Isi log pengukuran: peralatan, titik ukur, waktu, beban, bahan bakar, alat dan nomor seri, status kalibrasi, kejadian khusus, dan nama pengukur. Lampirkan foto titik ukur dan sertifikat kalibrasi. Simpan data mentah dalam format asli dan CSV.", "kenapa": "Data ini akan menjadi baseline M&V dan harus bisa dihitung ulang orang lain.", "hasil": "Paket data mentah, log pengukuran, dan lembar perhitungan yang tertelusur." }
+  ],
+  "rangkuman": [
+    "Unit 013 mengubah pengamatan survei menjadi angka efisiensi yang bisa dibuktikan, mengikuti rencana pengumpulan data.",
+    "Gas buang diukur di aliran inti, di hulu kebocoran udara, pada minimal tiga tingkat beban; udara berlebih ≈ O₂ ÷ (21 − O₂) × 100.",
+    "Efisiensi tidak langsung = 100 − jumlah kerugian, dan penghematan bahan bakar dihitung dari 1 − η_lama ÷ η_baru.",
+    "Kapasitas chiller = ṁ × 4,186 × ΔT, TR = kW ÷ 3,517, lalu kW/TR diverifikasi dengan neraca kalor kondensor dalam ±3–5%.",
+    "Kompresor dinilai dengan daya spesifik; FAD dari pump-up test dan kebocoran dari siklus load dan unload saat pabrik berhenti.",
+    "Efisiensi pompa dan fan = daya hidraulik atau daya udara dibagi daya listrik terukur.",
+    "Semua data disimpan mentah, dengan rumus terbuka, kondisi beban, dan nomor seri alat, karena menjadi baseline M&V."
+  ],
+  "cek": [
+    { "q": "Mengapa kapasitas chiller tidak boleh dibaca dari nameplate?", "a": "Karena nameplate berlaku pada beban penuh dan kondisi rating AHRI. Di lapangan beban dan suhu kondensor berbeda, jadi kapasitas harus diukur dari aliran dan ΔT." },
+    { "q": "Pasangkan standar ini dengan peralatannya: ASME PTC 4, AHRI 550/590, ISO 1217.", "a": "ASME PTC 4 untuk uji kinerja boiler, AHRI 550/590 untuk rating chiller, dan ISO 1217 untuk definisi FAD kompresor." },
+    { "q": "Gas buang boiler mengandung O₂ 4%. Berapa udara berlebihnya?", "a": "EA = 4 ÷ (21 − 4) × 100 = 4 ÷ 17 × 100 ≈ 23,5%." },
+    { "q": "Aliran air sejuk 50 L/s, ΔT 5 K, daya chiller 200 kW. Berapa TR dan kW/TR-nya?", "a": "Q = 50 × 4,186 × 5 = 1.046,5 kW. TR = 1.046,5 ÷ 3,517 ≈ 297,6 TR. kW/TR = 200 ÷ 297,6 ≈ 0,67." },
+    { "q": "Kompresor 15 m³/menit saat pabrik libur bersiklus 2 menit load dan 6 menit unload. Berapa kebocorannya?", "a": "Kebocoran = 15 × 2 ÷ (2 + 6) = 3,75 m³/menit, atau 25% kapasitas, jauh di atas sistem terawat yang di bawah 10%." },
+    { "q": "Efisiensi boiler naik dari 80% ke 85%. Berapa persen bahan bakar yang dihemat, dan mengapa bukan 5%?", "a": "Hemat = 1 − 80 ÷ 85 ≈ 5,9%. Bukan 5% karena bahan bakar sebanding dengan 1 ÷ efisiensi untuk uap yang sama, jadi yang dipakai rasio, bukan selisih." },
+    { "q": "Power logger membaca 250 kW, clamp meter terkalibrasi 247 kW, dan layar BMS 210 kW. Angka mana yang dipakai?", "a": "Logger, karena selisihnya dengan clamp meter (250 − 247) ÷ 247 ≈ 1,2%, masih dalam ±2–3%. Selisih BMS sekitar 15% dicatat sebagai temuan, dan konfigurasi meternya, misalnya rasio CT, perlu diperiksa." }
+  ]
+}
