@@ -370,7 +370,54 @@
           "k": "Bukti untuk asesor",
           "t": "Asesor menagih tiga bukti nyata: data logger, log kalibrasi, dan catatan data hilang."
         }
-      ]
+      ],
+      "analogi": "Seperti menimbang oleh-oleh dengan cara menimbang koper sebelum dan sesudah diisi. Timbangan yang meleset sedikit saja membuat berat oleh-oleh yang kecil itu salah jauh.",
+      "studi": {
+        "judul": "Lembar Hitung Dampak Galat Meter terhadap Klaim Penghematan",
+        "keluaran": {
+          "judul": "Lembar hitung galat meter 2%",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Penghematan sebenarnya",
+                "520.000 − 468.000",
+                "52.000 kWh"
+              ],
+              [
+                "Konsumsi tercatat (meter −2%)",
+                "468.000 × 0,98",
+                "458.640 kWh"
+              ],
+              [
+                "Penghematan tercatat",
+                "520.000 − 458.640",
+                "61.360 kWh"
+              ],
+              [
+                "Kelebihan klaim",
+                "61.360 − 52.000",
+                "9.360 kWh"
+              ],
+              [
+                "Kelebihan relatif",
+                "9.360 ÷ 52.000",
+                "18%"
+              ],
+              [
+                "Kesimpulan",
+                "Galat meter 2% menjadi galat klaim 18%",
+                "Kalibrasi dan komisioning wajib"
+              ]
+            ]
+          },
+          "catatan": "Baris pertama memakai konsumsi sebenarnya, baris kedua dan ketiga memakai bacaan meter. Selisih keduanya (9.360 kWh) adalah klaim yang tidak sah."
+        }
+      }
     },
     {
       "judul": "Pemasangan dan Komisioning Alat Ukur",
@@ -404,8 +451,59 @@
         {
           "k": "Tanda rasio salah",
           "t": "Selisih tetap terhadap alat acuan menandakan rasio CT salah."
+        },
+        {
+          "k": "Alat non-listrik",
+          "t": "Flow meter butuh lurusan pipa hulu dan hilir sesuai manual, sensor ΔT harus pasangan terkalibrasi, dan volume gas dikoreksi ke kondisi standar."
         }
-      ]
+      ],
+      "analogi": "Komisioning seperti mencoba sepatu di toko sebelum dipakai lari maraton. Kalau baru ketahuan kekecilan di tengah lomba, larinya tidak bisa diulang dari awal.",
+      "studi": {
+        "judul": "Berita Acara Koreksi Rasio CT Feeder Pompa",
+        "keluaran": {
+          "judul": "Temuan verifikasi dan koreksi rasio CT",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Isi atau hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Rasio di konfigurasi logger",
+                "CT 200/5 A → 200 ÷ 5",
+                "40"
+              ],
+              [
+                "Rasio CT terpasang (pelat nama)",
+                "CT 400/5 A → 400 ÷ 5",
+                "80"
+              ],
+              [
+                "Faktor koreksi",
+                "80 ÷ 40",
+                "2"
+              ],
+              [
+                "Energi tercatat seminggu",
+                "Data mentah logger",
+                "18.600 kWh"
+              ],
+              [
+                "Energi terkoreksi",
+                "18.600 × 2",
+                "37.200 kWh"
+              ],
+              [
+                "Tindak lanjut",
+                "Koreksi di versi bersih, mentah disimpan",
+                "Konfigurasi logger diperbaiki"
+              ]
+            ]
+          },
+          "catatan": "Faktor koreksi berupa perkalian karena daya sebanding dengan arus. Tanggal perbaikan konfigurasi ditulis di berita acara supaya verifikator tahu sejak kapan data sah tanpa koreksi."
+        }
+      }
     },
     {
       "judul": "Pengumpulan Data Energi dan Variabel Relevan",
@@ -439,8 +537,59 @@
         {
           "k": "Log kejadian",
           "t": "Operator mengisi log kejadian, termasuk kejadian yang menurunkan konsumsi."
+        },
+        {
+          "k": "Periode tagihan",
+          "t": "Tagihan PLN mengikuti tanggal baca meter, jadi CDD dan produksi dijumlahkan menurut tanggal baca yang sama, bukan bulan kalender."
         }
-      ]
+      ],
+      "analogi": "Seperti mencocokkan catatan makan dengan catatan berat badan. Kalau catatan makan memakai tanggal kemarin, kamu akan menyalahkan menu yang salah walau semua angkanya lengkap.",
+      "studi": {
+        "judul": "Lembar Hitung Kapasitas Memori dan Jadwal Unduh Logger",
+        "keluaran": {
+          "judul": "Lembar hitung kapasitas logger 8 kanal",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Rekaman per kanal",
+                "262.144 ÷ 8",
+                "32.768 rekaman"
+              ],
+              [
+                "Rekaman per jam",
+                "60 ÷ 5",
+                "12 rekaman"
+              ],
+              [
+                "Rekaman per hari",
+                "12 × 24",
+                "288 rekaman"
+              ],
+              [
+                "Kapasitas memori",
+                "32.768 ÷ 288",
+                "113,8 hari"
+              ],
+              [
+                "Batas maksimum unduh",
+                "Dibulatkan ke bawah",
+                "113 hari"
+              ],
+              [
+                "Kesimpulan",
+                "Unduh bulanan jauh di bawah batas",
+                "Aman, sekaligus cek baterai dan jam"
+              ]
+            ]
+          },
+          "catatan": "Kapasitas dibulatkan ke bawah karena pada hari ke-114 data lama mulai tertimpa."
+        }
+      }
     },
     {
       "judul": "Prosedur Pemeriksaan Kualitas Data",
@@ -474,8 +623,59 @@
         {
           "k": "Perhatian",
           "t": "Hari dengan penghematan negatif tidak boleh dibuang bila tidak ada bukti galat atau kejadian."
+        },
+        {
+          "k": "Koreksi rollover",
+          "t": "Selisih register yang negatif besar dikoreksi dengan menambahkan kapasitas register, misalnya 100.000 m³ untuk register lima digit."
         }
-      ]
+      ],
+      "analogi": "Seperti guru memeriksa lembar jawaban sebelum memberi nilai. Halaman kosong dihitung, jawaban aneh ditandai, lalu siswanya ditanya dulu sebelum diputuskan salah.",
+      "studi": {
+        "judul": "Lembar Kelengkapan Data Logger Bulan 30 Hari",
+        "keluaran": {
+          "judul": "Lembar hitung kelengkapan data",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Interval seharusnya",
+                "30 × 96",
+                "2.880 interval"
+              ],
+              [
+                "Lama celah panjang",
+                "2 × 24 + 18",
+                "66 jam"
+              ],
+              [
+                "Interval celah panjang",
+                "66 × 4",
+                "264 interval"
+              ],
+              [
+                "Total interval hilang",
+                "264 + 24",
+                "288 interval"
+              ],
+              [
+                "Kelengkapan",
+                "(2.880 − 288) ÷ 2.880",
+                "90,0%"
+              ],
+              [
+                "Status",
+                "90,0% < ambang 95%",
+                "Prosedur celah panjang dijalankan"
+              ]
+            ]
+          },
+          "catatan": "Satu jam berisi 4 interval 15 menit, jadi jam celah dikali 4. Data isian ditandai dan dampaknya pada ketidakpastian dilaporkan."
+        }
+      }
     },
     {
       "judul": "Pengisian Data Hilang dan Koreksi Kalibrasi",
@@ -510,7 +710,59 @@
           "k": "Meter pengganti",
           "t": "Saat meter dilepas untuk kalibrasi, pasang meter pengganti dan catat stand serta waktu pergantiannya."
         }
-      ]
+      ],
+      "analogi": "Register kumulatif seperti odometer mobil yang tetap menghitung kilometer walau aplikasi pencatat perjalanan mati. Selisih angka odometer memberi tahu pasti jarak yang tidak tercatat.",
+      "studi": {
+        "judul": "Catatan Pengisian Celah dari Register Kumulatif",
+        "keluaran": {
+          "judul": "Catatan data hilang bulan Maret",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Isi atau hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Stand register 1 Maret 00.00",
+                "Bacaan meter",
+                "1.245.600 kWh"
+              ],
+              [
+                "Stand register 1 April 00.00",
+                "Bacaan meter",
+                "1.398.300 kWh"
+              ],
+              [
+                "Total Maret",
+                "1.398.300 − 1.245.600",
+                "152.700 kWh"
+              ],
+              [
+                "Interval terekam di luar celah",
+                "Jumlah data logger",
+                "146.900 kWh"
+              ],
+              [
+                "Energi celah 2 hari",
+                "152.700 − 146.900",
+                "5.800 kWh"
+              ],
+              [
+                "Pembagian per interval",
+                "Pola beban hari serupa (estimasi)",
+                "Ditandai sebagai isian"
+              ],
+              [
+                "Status",
+                "Sumber: register kumulatif",
+                "Total pasti, hanya pembagian diestimasi"
+              ]
+            ]
+          },
+          "catatan": "Total Maret dan energi celah adalah angka terukur. Hanya cara membagi 5.800 kWh ke tiap interval yang merupakan perkiraan."
+        }
+      }
     },
     {
       "judul": "Pengelolaan Data dan Pertanyaan Asesor",
@@ -545,7 +797,49 @@
           "k": "Pertanyaan asesor",
           "t": "Asesor biasanya meminta ceklis komisioning, log kalibrasi, hitungan kelengkapan, dan bukti data mentah masih utuh."
         }
-      ]
+      ],
+      "analogi": "Seperti menyimpan nota belanja asli di map dan menulis rekapnya di buku lain. Siapa pun bisa mencocokkan rekap dengan nota aslinya tanpa ada yang dicoret.",
+      "studi": {
+        "judul": "Matriks Toleransi Data Hilang dan Jadwal Pemeriksaan Logger",
+        "keluaran": {
+          "judul": "Perbandingan cara pemeriksaan logger",
+          "tabel": {
+            "head": [
+              "Cara pemeriksaan",
+              "Celah terlama sebelum ketahuan",
+              "Dibanding toleransi"
+            ],
+            "rows": [
+              [
+                "Toleransi ambang 95%",
+                "30 × 5% = 1,5 hari = 144 interval",
+                "Batas yang boleh hilang"
+              ],
+              [
+                "Hanya saat unduh bulanan",
+                "Sampai 30 hari",
+                "Jauh di atas toleransi"
+              ],
+              [
+                "Cek mingguan dengan skrip",
+                "Paling lambat 7 hari",
+                "Lebih aman, masih bisa melewati batas"
+              ],
+              [
+                "Cek mingguan dan peringatan harian",
+                "Kurang dari 1 hari",
+                "Di bawah toleransi"
+              ],
+              [
+                "Kesimpulan",
+                "Pakai cek mingguan dan peringatan harian",
+                "Celah tertangkap sebelum melewati 1,5 hari"
+              ]
+            ]
+          },
+          "catatan": "1,5 hari × 96 interval per hari = 144 interval. Celah yang ketahuan cepat masih bisa diisi dari register sebelum stand berikutnya hilang dari ingatan operator."
+        }
+      }
     }
   ],
   "peta": {
@@ -567,7 +861,7 @@
       "Alat: alat ukur harus sesuai spesifikasi rencana, terpasang benar, terkalibrasi, dan jamnya sinkron.",
       "Data: yang direkam adalah energi per interval, variabel relevan seperti produksi atau CDD, dan log kejadian.",
       "Kualitas: sebelum dipakai, data diperiksa kelengkapannya, nilai anehnya, dan kecocokannya dengan sumber lain.",
-      "Data hilang: celah pendek diisi interpolasi, celah panjang diisi model, dan dampaknya selalu didokumentasikan.",
+      "Data hilang: celah diisi lebih dulu dari register kumulatif, lalu interpolasi untuk celah pendek atau model periode pelaporan untuk celah panjang, dan dampaknya selalu didokumentasikan.",
       "Pengelolaan: jadwal unduh yang rutin, backup di tempat lain, dan audit trail menjaga data tetap utuh dan bisa dilacak."
     ]
   },
@@ -675,49 +969,409 @@
       "t": "Baca rencana M&V yang disetujui",
       "cara": "Catat titik ukur, spesifikasi dan kelas akurasi alat, interval, variabel relevan, ambang kelengkapan, dan metode pengisian celah. Tandai hal yang belum diatur.",
       "kenapa": "Semua pekerjaan data harus mengikuti rencana yang disepakati para pihak.",
-      "hasil": "Daftar kebutuhan alat dan aturan data."
+      "hasil": "Daftar kebutuhan alat dan aturan data.",
+      "contoh": {
+        "judul": "Daftar kebutuhan alat dan aturan data, PT Benang Sejahtera",
+        "tabel": {
+          "head": [
+            "Butir rencana M&V",
+            "Ketentuan",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Titik ukur",
+              "Feeder kompresor ber-VSD di panel utilitas",
+              "Diatur"
+            ],
+            [
+              "Alat ukur",
+              "Meter kWh dengan register kumulatif dan logger",
+              "Diatur"
+            ],
+            [
+              "Interval data",
+              "15 menit (96 interval per hari)",
+              "Diatur"
+            ],
+            [
+              "Ambang kelengkapan",
+              "95% per bulan",
+              "Diatur"
+            ],
+            [
+              "Pengisian celah",
+              "Register kumulatif dahulu, lalu metode berikutnya",
+              "Diatur"
+            ],
+            [
+              "Koreksi kalibrasi",
+              "Diterapkan untuk bulan hasil kalibrasi",
+              "Diatur"
+            ],
+            [
+              "Interval analisis produksi",
+              "Belum ditulis",
+              "Usulkan amendemen rencana"
+            ]
+          ]
+        },
+        "catatan": "Ketentuan diambil dari rencana M&V kasus. Baris terakhir adalah contoh hal yang belum diatur dan harus ditandai."
+      }
     },
     {
       "t": "Komisioning alat ukur",
       "cara": "Jalankan ceklis: titik ukur, rasio dan arah CT, sertifikat kalibrasi KAN, konfigurasi logger, jam, dan uji silang. Perbaiki semua temuan sebelum baseline atau periode pelaporan dimulai.",
       "kenapa": "Kesalahan pasang yang terlambat ketahuan tidak bisa diukur ulang.",
-      "hasil": "Berita acara komisioning bertanda tangan para pihak."
+      "hasil": "Berita acara komisioning bertanda tangan para pihak.",
+      "contoh": {
+        "judul": "Berita acara komisioning meter kompresor",
+        "tabel": {
+          "head": [
+            "Butir ceklis",
+            "Hasil pemeriksaan",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Titik ukur dan batas",
+              "Kabel ditelusuri dari panel ke kompresor",
+              "Lulus"
+            ],
+            [
+              "Rasio CT",
+              "Pelat 400/5 A, logger disetel 400/5 A",
+              "Lulus"
+            ],
+            [
+              "Arah CT",
+              "Daya fasa R, S, dan T positif dan wajar",
+              "Lulus"
+            ],
+            [
+              "Kalibrasi",
+              "Sertifikat lab terakreditasi KAN, masih berlaku",
+              "Lulus"
+            ],
+            [
+              "Jam logger",
+              "Selisih 4 detik terhadap NTP, dicatat",
+              "Lulus"
+            ],
+            [
+              "Uji silang",
+              "Meter 148,5 kW, analyzer 150,0 kW: −1,0%",
+              "Lulus (toleransi ±2%)"
+            ],
+            [
+              "Kesimpulan",
+              "Data sah sejak berita acara ditandatangani",
+              "Ditandatangani para pihak"
+            ]
+          ]
+        },
+        "catatan": "Angka uji silang ilustrasi: (148,5 − 150,0) ÷ 150,0 = −1,0%, masih di dalam toleransi ±2% yang ditetapkan rencana."
+      }
     },
     {
       "t": "Tetapkan acuan waktu dan jadwal unduh",
       "cara": "Sinkronkan semua logger ke satu acuan waktu, misalnya WIB dari NTP. Hitung kapasitas memori logger, lalu pilih jadwal unduh yang jauh di bawah batas itu.",
       "kenapa": "Jam yang berbeda membuat data energi dan variabel tidak sejajar.",
-      "hasil": "Jadwal unduh dan catatan selisih jam."
+      "hasil": "Jadwal unduh dan catatan selisih jam.",
+      "contoh": {
+        "judul": "Jadwal unduh dan catatan jam logger",
+        "tabel": {
+          "head": [
+            "Hal",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Acuan waktu",
+              "WIB dari NTP; stempel waktu = akhir interval"
+            ],
+            [
+              "Memori per kanal",
+              "131.072 rekaman ÷ 4 kanal = 32.768 rekaman"
+            ],
+            [
+              "Rekaman per hari",
+              "96 (interval 15 menit)"
+            ],
+            [
+              "Kapasitas memori",
+              "32.768 ÷ 96 = 341,3 hari"
+            ],
+            [
+              "Jadwal unduh",
+              "Bulanan, tanggal 1 pukul 00.00, bersama stand register"
+            ],
+            [
+              "Pemeriksaan jarak jauh",
+              "Mingguan lewat modem"
+            ],
+            [
+              "Selisih jam saat unduh April",
+              "+3 detik, dicatat"
+            ]
+          ]
+        },
+        "catatan": "Spesifikasi memori logger adalah ilustrasi. Unduh bulanan jauh di bawah kapasitas 341 hari, sehingga data tidak tertimpa."
+      }
     },
     {
       "t": "Kumpulkan data energi, variabel, dan log kejadian",
       "cara": "Unduh data logger, minta data produksi dengan definisi tertulis, ambil data cuaca, dan pastikan operator mengisi log kejadian.",
       "kenapa": "Model butuh energi dan variabel yang selaras, dan log kejadian menjadi dasar penyesuaian non-rutin.",
-      "hasil": "Data mentah periode pelaporan dan log kejadian."
+      "hasil": "Data mentah periode pelaporan dan log kejadian.",
+      "contoh": {
+        "judul": "Data mentah periode pelaporan bulan Mei",
+        "tabel": {
+          "head": [
+            "Data",
+            "Sumber",
+            "Isi bulan Mei"
+          ],
+          "rows": [
+            [
+              "Energi interval 15 menit",
+              "Logger kompresor",
+              "162.900 kWh terekam"
+            ],
+            [
+              "Stand register awal",
+              "Meter, 1 Mei 00.00",
+              "2.384.500 kWh"
+            ],
+            [
+              "Stand register akhir",
+              "Meter, 1 Juni 00.00",
+              "2.565.100 kWh"
+            ],
+            [
+              "Variabel produksi",
+              "Bagian perencanaan produksi",
+              "Rekap harian 31 hari, ton benang baik"
+            ],
+            [
+              "Baseline tersesuaikan",
+              "Model baseline diisi kondisi Mei",
+              "205.000 kWh"
+            ],
+            [
+              "Log kejadian 1",
+              "Operator utilitas",
+              "Modem logger rusak 3 hari 6 jam"
+            ],
+            [
+              "Log kejadian 2",
+              "Teknisi M&V",
+              "Kalibrasi ulang: meter +1,5%"
+            ]
+          ]
+        },
+        "catatan": "Semua angka berasal dari data contoh kasus. Definisi produksi ditulis supaya sama dengan periode baseline."
+      }
     },
     {
       "t": "Periksa kualitas data setiap minggu",
       "cara": "Jalankan skrip untuk mencari celah, nilai beku, rollover, dan outlier. Hitung kelengkapan per interval dan cocokkan meter dengan tagihan.",
       "kenapa": "Celah yang cepat ketahuan masih bisa diselamatkan.",
-      "hasil": "Daftar kandidat masalah dan angka kelengkapan."
+      "hasil": "Daftar kandidat masalah dan angka kelengkapan.",
+      "contoh": {
+        "judul": "Hasil pemeriksaan kualitas data Mei",
+        "tabel": {
+          "head": [
+            "Pemeriksaan",
+            "Hitungan atau temuan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Interval seharusnya",
+              "31 × 96",
+              "2.976 interval"
+            ],
+            [
+              "Celah panjang",
+              "(3 × 24 + 6) jam × 4",
+              "312 interval"
+            ],
+            [
+              "Interval tunggal hilang",
+              "Tersebar sepanjang bulan",
+              "18 interval"
+            ],
+            [
+              "Total hilang",
+              "312 + 18",
+              "330 interval"
+            ],
+            [
+              "Kelengkapan",
+              "(2.976 − 330) ÷ 2.976",
+              "88,9%"
+            ],
+            [
+              "Cek silang register",
+              "180.600 kWh register vs 162.900 kWh logger",
+              "Selisih 17.700 kWh"
+            ],
+            [
+              "Status",
+              "88,9% < ambang 95%",
+              "Jalankan prosedur celah panjang"
+            ]
+          ]
+        },
+        "catatan": "Interval terekam valid = 2.976 − 330 = 2.646. Selisih register dan logger menunjukkan berapa energi yang ada di dalam celah."
+      }
     },
     {
       "t": "Selidiki dan isi celah sesuai rencana",
       "cara": "Cocokkan setiap kandidat dengan log kejadian. Isi celah memakai register kumulatif, interpolasi, atau model periode pelaporan sesuai urutan rencana, lalu tandai data isian.",
       "kenapa": "Pengisian yang terdokumentasi menjaga penghematan tetap jujur dan bisa diperiksa.",
-      "hasil": "Catatan data hilang dan penanganannya."
+      "hasil": "Catatan data hilang dan penanganannya.",
+      "contoh": {
+        "judul": "Catatan data hilang dan penanganannya",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Penyebab (log kejadian)",
+              "Modem logger rusak 3 hari 6 jam, ditambah 18 interval tunggal"
+            ],
+            [
+              "Total Mei dari register",
+              "2.565.100 − 2.384.500 = 180.600 kWh"
+            ],
+            [
+              "Energi interval terekam",
+              "162.900 kWh"
+            ],
+            [
+              "Energi celah",
+              "180.600 − 162.900 = 17.700 kWh"
+            ],
+            [
+              "Metode",
+              "Register kumulatif, pilihan pertama di rencana"
+            ],
+            [
+              "Pembagian ke 330 interval",
+              "Pola beban hari serupa (estimasi), ditandai isian"
+            ],
+            [
+              "Status",
+              "Total celah pasti; tidak ada interval diisi nol"
+            ]
+          ]
+        },
+        "catatan": "Yang diestimasi hanya pembagian 17.700 kWh ke tiap interval; jumlahnya sudah pasti dari register."
+      }
     },
     {
       "t": "Terapkan koreksi pada versi bersih",
       "cara": "Salin data mentah ke versi bersih, lalu terapkan koreksi CT, kalibrasi, dan isian. Catat setiap perubahan di log perubahan yang disimpan di luar berkas data.",
       "kenapa": "Data mentah yang utuh membuktikan tidak ada manipulasi.",
-      "hasil": "Versi bersih dan log perubahan."
+      "hasil": "Versi bersih dan log perubahan.",
+      "contoh": {
+        "judul": "Log perubahan versi bersih bulan Mei",
+        "tabel": {
+          "head": [
+            "No",
+            "Perubahan",
+            "Rumus",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "1",
+              "Salin data mentah ke versi bersih",
+              "Tanpa perubahan nilai",
+              "162.900 kWh"
+            ],
+            [
+              "2",
+              "Isi 330 interval celah",
+              "162.900 + 17.700",
+              "180.600 kWh"
+            ],
+            [
+              "3",
+              "Koreksi kalibrasi meter +1,5%",
+              "180.600 ÷ 1,015",
+              "177.931,0 kWh"
+            ],
+            [
+              "4",
+              "Hitung penghematan",
+              "205.000 − 177.931,0",
+              "27.069,0 kWh"
+            ],
+            [
+              "5",
+              "Pembanding bila celah diisi nol",
+              "205.000 − 162.900",
+              "42.100 kWh (ditolak)"
+            ]
+          ]
+        },
+        "catatan": "Koreksi kalibrasi membagi dengan 1,015, bukan mengalikan 0,985. Isian nol akan melambungkan klaim 42.100 − 27.069 = 15.031 kWh. Log ini disimpan di luar berkas data, beserta nama pengubah dan tanggalnya."
+      }
     },
     {
       "t": "Simpan, backup, dan serahkan",
       "cara": "Simpan data di folder bersama perusahaan per periode, buat backup di lokasi lain, lalu susun paket serah terima untuk perhitungan penghematan.",
       "kenapa": "Verifikator harus bisa mengulang perhitungan dari data mentah.",
-      "hasil": "Paket data periode pelaporan beserta log kalibrasi dan log kejadian."
+      "hasil": "Paket data periode pelaporan beserta log kalibrasi dan log kejadian.",
+      "contoh": {
+        "judul": "Paket serah terima data periode Mei",
+        "tabel": {
+          "head": [
+            "Isi paket",
+            "Keterangan"
+          ],
+          "rows": [
+            [
+              "Data mentah",
+              "Unduhan logger Mei, folder hanya-baca"
+            ],
+            [
+              "Versi bersih",
+              "330 interval isian ditandai, terkoreksi kalibrasi"
+            ],
+            [
+              "Log perubahan",
+              "Lima baris perubahan beserta rumus dan skrip"
+            ],
+            [
+              "Log kejadian",
+              "Modem rusak 3 hari 6 jam; kalibrasi ulang"
+            ],
+            [
+              "Log kalibrasi",
+              "Sertifikat kalibrasi ulang: meter +1,5%"
+            ],
+            [
+              "Catatan data hilang",
+              "Kelengkapan 88,9%; celah 17.700 kWh dari register"
+            ],
+            [
+              "Backup",
+              "Salinan di server lokasi lain"
+            ],
+            [
+              "Berita acara serah terima",
+              "Daftar isi berkas, ditandatangani Dimas dan penerima"
+            ]
+          ]
+        },
+        "catatan": "Dengan paket ini verifikator bisa mengulang hitungan dari data mentah sampai penghematan 27.069,0 kWh."
+      }
     }
   ],
   "rangkuman": [
