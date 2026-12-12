@@ -466,7 +466,7 @@ window.QUIZ_HINTS = {
   '4F.11': 'Buka kembali mind map "Survei kelistrikan": cabang Panel dan trafo, Motor, dan Kapasitor bank memuat petunjuknya.',
   '4F.12': 'Buka kembali mind map "Analisis data survei gedung": cabang Penerapan SME, Rincian dan urutan konsumsi, dan Pembanding acuan memuat petunjuknya.',
   '4F.13': 'Buka kembali mind map "Analisis termal dan mekanikal": cabang Rincian dan urutan, Acuan dan koreksi, dan Waktu dan beban memuat petunjuknya.',
-  '4F.14': 'Buka kembali mind map "Pengukuran kelistrikan": cabang Pemasangan aman, Verifikasi awal, dan Logging memuat petunjuknya.',
+  '4F.14': 'Buka kembali mind map "Analisis sistem kelistrikan": cabang Rincian konsumsi, Pola dan variasi beban, dan EnPI dan acuan memuat petunjuknya.',
   '4F.15': 'Buka kembali mind map "Melaporkan hasil audit energi": cabang Persyaratan laporan, Relevansi pengukuran, dan Rangkuman analisis memuat petunjuknya.',
   '4F.18': 'Buka kembali mind map "Audit energi: gambaran umum": cabang Tujuan panduan, Sasaran pembaca, dan Mengapa audit energi memuat petunjuknya.',
   '4F.19': 'Buka kembali mind map "Rencana dan sumber daya audit": cabang Rencana audit, Langkah kunci terjadwal, dan Auditor memuat petunjuknya.',

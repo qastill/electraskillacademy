@@ -18945,7 +18945,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Beban elektronik menarik arus non-sinus. IEEE 519 membatasi distorsi; THD arus tinggi menaikkan rugi dan dapat mengganggu kapasitor bank (resonansi). Solusi: reaktor, filter aktif/pasif.",
-   "bab": "inti-5"
+   "bab": "inti-4"
   }
  ],
  "4F.15": [
