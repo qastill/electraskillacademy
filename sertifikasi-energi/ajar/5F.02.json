@@ -343,7 +343,54 @@
           "t": "Bila berubah, dilakukan penyesuaian non-rutin."
         }
       ],
-      "ingat": "Berubah rutin masuk model; jarang berubah dipantau."
+      "analogi": "Seperti menilai tagihan pulsa: jumlah telepon tiap bulan adalah variabel relevan yang masuk hitungan, sedangkan paket langganan adalah faktor statis yang jarang berubah, tetapi bila diganti seluruh tagihan ikut berubah.",
+      "ingat": "Berubah rutin masuk model; jarang berubah dipantau.",
+      "studi": {
+        "judul": "Lembar Hitung Penghematan Gedung dengan Penyesuaian CDD",
+        "keluaran": {
+          "judul": "Lembar hitung penghematan bulan pelaporan",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Hitungan",
+              "Nilai (kWh)"
+            ],
+            "rows": [
+              [
+                "Energi bulan baseline (CDD 100)",
+                "60.000 + 900 × 100",
+                "150.000"
+              ],
+              [
+                "Konsumsi terukur bulan pelaporan",
+                "Meter gedung",
+                "171.000"
+              ],
+              [
+                "Perbandingan mentah",
+                "171.000 − 150.000",
+                "+21.000 (tampak boros)"
+              ],
+              [
+                "Baseline tersesuaikan (CDD 140)",
+                "60.000 + 900 × 140",
+                "186.000"
+              ],
+              [
+                "Faktor statis: luas ber-AC, jam kerja",
+                "Tidak berubah",
+                "Tanpa penyesuaian non-rutin"
+              ],
+              [
+                "Penghematan",
+                "186.000 − 171.000",
+                "15.000 (8,1%)"
+              ]
+            ]
+          },
+          "catatan": "CDD adalah variabel relevan, jadi masuk model sebagai penyesuaian rutin. Cek silang: 15.000 ÷ 186.000 = 8,1%."
+        }
+      }
     },
     {
       "judul": "Pemilihan EnPI yang Sensitif",
@@ -374,7 +421,55 @@
           "t": "Pakai EnPI model atau rasio konsumsi aktual terhadap prediksi model."
         }
       ],
-      "ingat": "SEC turun belum tentu hemat; periksa dengan model."
+      "analogi": "Seperti memeriksa kesehatan jantung dengan detak nadi, bukan dengan berat badan: ukuran yang dipilih harus bergerak langsung ketika bagian yang diperbaiki berubah.",
+      "ingat": "SEC turun belum tentu hemat; periksa dengan model.",
+      "studi": {
+        "judul": "Perbandingan EnPI Rasio dan EnPI Model",
+        "keluaran": {
+          "judul": "Lembar uji EnPI",
+          "tabel": {
+            "head": [
+              "EnPI",
+              "Bulan baseline (2.000 ton)",
+              "Bulan pelaporan (3.000 ton)",
+              "Kesimpulan"
+            ],
+            "rows": [
+              [
+                "Energi (kWh)",
+                "150.000 + 90 × 2.000 = 330.000",
+                "420.000 (terukur)",
+                "Naik karena produksi naik"
+              ],
+              [
+                "SEC (kWh per ton)",
+                "330.000 ÷ 2.000 = 165",
+                "420.000 ÷ 3.000 = 140",
+                "Turun 15,2%, tampak hemat"
+              ],
+              [
+                "Beban dasar per ton",
+                "150.000 ÷ 2.000 = 75",
+                "150.000 ÷ 3.000 = 50",
+                "Turun 25 tanpa perbaikan"
+              ],
+              [
+                "Prediksi model (kWh)",
+                "330.000",
+                "150.000 + 90 × 3.000 = 420.000",
+                "Sama dengan aktual"
+              ],
+              [
+                "Rasio aktual ÷ prediksi",
+                "1,00",
+                "420.000 ÷ 420.000 = 1,00",
+                "Tidak ada penghematan"
+              ]
+            ]
+          },
+          "catatan": "Penurunan SEC 25 kWh per ton sama persis dengan penurunan bagian beban dasar per ton. Jadi seluruh penurunan SEC hanya efek produksi."
+        }
+      }
     },
     {
       "judul": "Pengujian Kandidat Variabel Relevan",
@@ -405,7 +500,49 @@
           "t": "R² bisa rendah walau hubungannya nyata; cari data harian atau batasi rentang model."
         }
       ],
-      "ingat": "Korelasi tanpa makna fisik itu menyesatkan."
+      "analogi": "Seperti memilih saksi di pengadilan: saksi harus benar-benar melihat kejadian (makna fisik) dan ceritanya konsisten (statistik). Dua saksi yang hanya saling mengulang cerita cukup dipanggil satu.",
+      "ingat": "Korelasi tanpa makna fisik itu menyesatkan.",
+      "studi": {
+        "judul": "Matriks Penyaringan Kandidat Variabel Relevan Pabrik Tenun",
+        "keluaran": {
+          "judul": "Matriks saringan variabel",
+          "tabel": {
+            "head": [
+              "Kandidat",
+              "Korelasi (r dan r²)",
+              "Uji lain",
+              "Keputusan"
+            ],
+            "rows": [
+              [
+                "Produksi kain",
+                "0,91; r² = 0,83",
+                "Makna fisik kuat: mesin tenun memproses kain",
+                "Dipakai"
+              ],
+              [
+                "Pekerja hadir",
+                "0,88; r² = 0,77",
+                "Kolinear (r = 0,95); t = 3,2 ÷ 2,5 = 1,28",
+                "Ditolak"
+              ],
+              [
+                "Suhu luar",
+                "0,12; r² = 0,014",
+                "Hanya menjelaskan 1,4% variasi",
+                "Ditolak"
+              ],
+              [
+                "Kesimpulan",
+                "—",
+                "Model satu variabel",
+                "Variabel relevan: produksi kain"
+              ]
+            ]
+          },
+          "catatan": "r² adalah porsi variasi energi yang dijelaskan satu variabel. Pekerja gagal dua saringan: kolinear dan |t| di bawah 2."
+        }
+      }
     },
     {
       "judul": "Variabel Cuaca: CDD, Suhu Dasar, dan Suhu Bola Basah",
@@ -436,7 +573,67 @@
           "t": "Dipakai untuk menara pendingin dan sistem penguapan."
         }
       ],
-      "ingat": "Hari sejuk bernilai nol, bukan negatif."
+      "analogi": "Seperti menghitung kelebihan muatan truk per hari: hari truk setengah kosong tidak mengurangi kelebihan muatan hari lain, jadi setiap hari dihitung sendiri lalu dijumlahkan.",
+      "ingat": "Hari sejuk bernilai nol, bukan negatif.",
+      "studi": {
+        "judul": "Lembar Hitung CDD Harian Lima Hari",
+        "keluaran": {
+          "judul": "Lembar hitung CDD (suhu dasar 27 °C)",
+          "tabel": {
+            "head": [
+              "Hari",
+              "Suhu rata-rata (°C)",
+              "Suhu − 27 °C",
+              "CDD harian"
+            ],
+            "rows": [
+              [
+                "Hari 1",
+                "27,5",
+                "+0,5",
+                "0,5"
+              ],
+              [
+                "Hari 2",
+                "28,2",
+                "+1,2",
+                "1,2"
+              ],
+              [
+                "Hari 3",
+                "26,4",
+                "−0,6",
+                "0 (dipotong nol)"
+              ],
+              [
+                "Hari 4",
+                "29,1",
+                "+2,1",
+                "2,1"
+              ],
+              [
+                "Hari 5",
+                "27,8",
+                "+0,8",
+                "0,8"
+              ],
+              [
+                "Jumlah",
+                "139,0 (rata-rata 27,8)",
+                "—",
+                "4,6 °C·hari"
+              ],
+              [
+                "Cara salah: rata-rata periode",
+                "27,8",
+                "(27,8 − 27) × 5",
+                "4,0 (kurang 13%)"
+              ]
+            ]
+          },
+          "catatan": "Selisih 4,6 − 4,0 = 0,6 °C·hari, atau 0,6 ÷ 4,6 = 13%. Hari 3 yang sejuk ikut mengurangi hari panas bila memakai rata-rata periode."
+        }
+      }
     },
     {
       "judul": "Sumber Data, Akurasi Alat, dan Ukuran Sampel",
@@ -463,7 +660,59 @@
           "t": "Setiap aliran data punya penanggung jawab, frekuensi, cara validasi, dan tempat simpan."
         }
       ],
-      "ingat": "Makin kecil penghematan, makin teliti alatnya."
+      "analogi": "Seperti mengukur tinggi badan anak yang tumbuh 1 cm: penggaris dengan garis skala tiap 5 cm tidak akan pernah melihat pertumbuhan itu.",
+      "ingat": "Makin kecil penghematan, makin teliti alatnya.",
+      "studi": {
+        "judul": "Rencana Sampling Logger Jam Nyala 200 Sirkuit",
+        "keluaran": {
+          "judul": "Rencana sampling logger",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Rumus atau dasar",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Populasi",
+                "N",
+                "200 sirkuit penerangan homogen"
+              ],
+              [
+                "Target",
+                "Keyakinan 90%, presisi 10%, cv 0,5",
+                "z = 1,645; e = 0,10"
+              ],
+              [
+                "Sampel awal",
+                "n₀ = (1,645 × 0,5 ÷ 0,10)²",
+                "67,7"
+              ],
+              [
+                "Koreksi populasi",
+                "67,7 × 200 ÷ (67,7 + 200)",
+                "50,6"
+              ],
+              [
+                "Jumlah logger",
+                "Dibulatkan ke atas",
+                "51 sirkuit dipilih acak"
+              ],
+              [
+                "Hemat logger",
+                "68 − 51",
+                "17 unit (sekitar 33% dari 51)"
+              ],
+              [
+                "Pemeriksaan",
+                "Hitung cv aktual setelah data terkumpul",
+                "Tambah sampel bila cv di atas 0,5"
+              ]
+            ]
+          },
+          "catatan": "cv adalah koefisien variasi jam nyala antarsirkuit. Nilai 0,5 dipakai bila belum ada data."
+        }
+      }
     },
     {
       "judul": "Kesalahan Umum dan Urutan Kerja",
@@ -494,7 +743,50 @@
           "t": "Jawab dengan angka, alasan fisik, dan dokumen tempat keputusan dicatat."
         }
       ],
-      "ingat": "Angka, alasan fisik, lalu dokumen."
+      "analogi": "Seperti takaran garam yang salah di awal memasak: satu kesalahan kecil, misalnya rasio CT yang keliru, merusak semua hasil yang dibuat sesudahnya.",
+      "ingat": "Angka, alasan fisik, lalu dokumen.",
+      "studi": {
+        "judul": "Formulir Koreksi Rasio CT pada Data Logger",
+        "keluaran": {
+          "judul": "Formulir koreksi data logger",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Nilai"
+            ],
+            "rows": [
+              [
+                "Rasio CT di pengaturan logger",
+                "200/5 A"
+              ],
+              [
+                "Rasio CT yang terpasang",
+                "300/5 A"
+              ],
+              [
+                "Faktor koreksi",
+                "(300 ÷ 5) ÷ (200 ÷ 5) = 60 ÷ 40 = 1,5"
+              ],
+              [
+                "Energi tercatat",
+                "4.800 kWh"
+              ],
+              [
+                "Energi benar",
+                "4.800 × 1,5 = 7.200 kWh"
+              ],
+              [
+                "Energi tidak tercatat",
+                "2.400 kWh (33% dari energi benar)"
+              ],
+              [
+                "Tindakan",
+                "Pengaturan logger diperbaiki; koreksi dicatat di log data"
+              ]
+            ]
+          }
+        }
+      }
     }
   ],
   "peta": {
@@ -524,7 +816,7 @@
       "EnPI: ukuran kinerja yang harus bergerak saat EPIA bekerja, berupa rasio atau model, sejalan dengan ISO 50006.",
       "Variabel independen: penggerak konsumsi yang berubah rutin, seperti produksi, CDD atau HDD, okupansi, dan jam operasi.",
       "Faktor statis: hal yang biasanya tetap, seperti luas dan peralatan serta jadwal tetap, yang dipantau untuk penyesuaian non-rutin.",
-      "Uji variabel: tiga saringan sebelum dipakai, yaitu korelasi dengan makna fisik, signifikansi statistik, dan ketersediaan data.",
+      "Uji variabel: empat saringan sebelum dipakai, yaitu makna fisik, kekuatan hubungan (korelasi), signifikansi statistik (|t| ≥ 2), dan ketersediaan data.",
       "Data dan alat: meter, logger, data cuaca dan produksi, beserta akurasi dan kalibrasinya."
     ]
   },
@@ -628,49 +920,347 @@
       "t": "Tetapkan EnPI dan batasnya",
       "cara": "Tulis EnPI untuk EPIA kamu, misalnya kW/TR untuk chiller atau model regresi untuk pabrik. Pastikan batas EnPI sama dengan batas EPIA dan arah perbaikannya jelas.",
       "kenapa": "EnPI yang tidak sensitif bisa membaik atau memburuk karena hal lain.",
-      "hasil": "EnPI terpilih beserta alasan sensitivitasnya."
+      "hasil": "EnPI terpilih beserta alasan sensitivitasnya.",
+      "contoh": {
+        "judul": "Penetapan EnPI PT Tirta Segar",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Batas EPIA",
+              "Sistem pendingin produksi"
+            ],
+            [
+              "EnPI yang dilaporkan manajer",
+              "SEC pabrik: 145 → 125 kWh per ton"
+            ],
+            [
+              "Kelemahan EnPI itu",
+              "Beban dasar 180.000 kWh per bulan membuat SEC turun sendiri"
+            ],
+            [
+              "EnPI terpilih",
+              "Rasio aktual ÷ prediksi model E = 180.000 + 70 × P"
+            ],
+            [
+              "Arah perbaikan",
+              "Di bawah 1,00 berarti lebih hemat"
+            ],
+            [
+              "Nilai bulan pelaporan",
+              "375.000 ÷ 390.000 = 0,96"
+            ]
+          ]
+        },
+        "catatan": "Model masih memakai meter seluruh pabrik. Langkah 7 menunjukkan mengapa batas sebaiknya dipersempit ke sistem pendingin."
+      }
     },
     {
       "t": "Susun daftar kandidat variabel",
       "cara": "Tanyakan operator dan lihat tinjauan energi: apa yang membuat mesin bekerja lebih berat? Tulis kandidat seperti produksi, CDD, jam operasi, dan jenis produk.",
       "kenapa": "Kandidat yang baik datang dari mekanisme fisik, bukan dari data yang kebetulan ada.",
-      "hasil": "Daftar kandidat variabel."
+      "hasil": "Daftar kandidat variabel.",
+      "contoh": {
+        "judul": "Daftar kandidat variabel",
+        "tabel": {
+          "head": [
+            "Kandidat",
+            "Alasan fisik",
+            "Sumber data"
+          ],
+          "rows": [
+            [
+              "Produksi (ton)",
+              "Pendingin bekerja untuk memproses produk",
+              "Laporan gudang"
+            ],
+            [
+              "Jumlah karyawan",
+              "Diduga memengaruhi beban kantor dan lampu",
+              "Data kepegawaian"
+            ],
+            [
+              "Suhu luar (CDD)",
+              "Pendingin bekerja lebih berat saat udara panas",
+              "Stasiun cuaca terdekat"
+            ],
+            [
+              "Jenis produk",
+              "Produk tertentu mungkin butuh pendinginan lebih lama",
+              "Jadwal produksi"
+            ]
+          ]
+        },
+        "catatan": "Kandidat berasal dari wawancara operator. Suhu luar dan jenis produk adalah kandidat ilustrasi; kasus ini menguji produksi dan karyawan."
+      }
     },
     {
       "t": "Kumpulkan 12–24 bulan data",
       "cara": "Kumpulkan data energi dan kandidat variabel dengan periode dan resolusi yang sama. Selaraskan dengan tanggal baca meter PLN dan cocokkan data produksi dengan laporan gudang.",
       "kenapa": "Data yang tidak selaras membuat hubungan tampak lemah atau palsu.",
-      "hasil": "Tabel data bulanan yang bersih."
+      "hasil": "Tabel data bulanan yang bersih.",
+      "contoh": {
+        "judul": "Tabel data bulanan",
+        "tabel": {
+          "head": [
+            "Data",
+            "Periode",
+            "Resolusi dan penyelarasan",
+            "Sumber"
+          ],
+          "rows": [
+            [
+              "Energi listrik",
+              "24 bulan",
+              "Bulanan, sesuai tanggal baca meter PLN",
+              "Tagihan PLN"
+            ],
+            [
+              "Produksi",
+              "24 bulan",
+              "Bulanan, periode sama dengan tagihan",
+              "Laporan gudang"
+            ],
+            [
+              "Jumlah karyawan",
+              "24 bulan",
+              "Bulanan, periode sama",
+              "Data kepegawaian"
+            ],
+            [
+              "Contoh baris: bulan baseline",
+              "1 bulan",
+              "2.400 ton; 348.000 kWh",
+              "Gudang dan tagihan"
+            ]
+          ]
+        },
+        "catatan": "Energi bulan baseline 348.000 kWh sama dengan 180.000 + 70 × 2.400 dari model."
+      }
     },
     {
       "t": "Uji setiap kandidat",
       "cara": "Buat plot sebar energi terhadap setiap kandidat. Hitung korelasi, periksa |t| ≥ 2 di dalam model, dan cek korelasi antarvariabel.",
       "kenapa": "Hanya variabel yang bermakna fisik dan signifikan yang boleh masuk model.",
-      "hasil": "Variabel relevan terpilih dengan justifikasi statistik dan fisik."
+      "hasil": "Variabel relevan terpilih dengan justifikasi statistik dan fisik.",
+      "contoh": {
+        "judul": "Hasil uji kandidat",
+        "tabel": {
+          "head": [
+            "Kandidat",
+            "t-statistik",
+            "Korelasi antarvariabel",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "Produksi",
+              "70 ÷ 14 = 5,0",
+              "r = 0,93 dengan karyawan",
+              "Dipakai"
+            ],
+            [
+              "Jumlah karyawan",
+              "1,5 ÷ 1,2 = 1,25",
+              "r = 0,93 dengan produksi",
+              "Ditolak: |t| < 2 dan kolinear"
+            ],
+            [
+              "Kesimpulan",
+              "—",
+              "—",
+              "Model E = 180.000 + 70 × P"
+            ]
+          ]
+        },
+        "catatan": "Korelasi 0,93 di atas 0,9, jadi cukup satu variabel. Produksi dipilih karena paling dekat dengan mekanisme fisik."
+      }
     },
     {
       "t": "Tentukan variabel cuaca bila perlu",
       "cara": "Hitung CDD harian untuk beberapa suhu dasar, jumlahkan per bulan, dan pilih suhu dasar dengan R² terbaik yang masuk akal. Catat nama stasiun cuaca.",
       "kenapa": "Beban AC mengikuti cuaca, dan suhu dasar harus dikunci sebelum ada hasil.",
-      "hasil": "Suhu dasar dan sumber data cuaca yang disepakati."
+      "hasil": "Suhu dasar dan sumber data cuaca yang disepakati.",
+      "contoh": {
+        "judul": "Uji variabel cuaca",
+        "tabel": {
+          "head": [
+            "Suhu dasar",
+            "t koefisien CDD",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "24 °C",
+              "1,1",
+              "Tidak signifikan"
+            ],
+            [
+              "26 °C",
+              "1,4",
+              "Tidak signifikan"
+            ],
+            [
+              "27 °C",
+              "1,6",
+              "Tidak signifikan"
+            ],
+            [
+              "Sumber cuaca",
+              "Stasiun BMKG terdekat, dikunci di rencana",
+              "Dipakai bila CDD diuji ulang"
+            ],
+            [
+              "Kesimpulan",
+              "Semua |t| < 2",
+              "CDD tidak masuk model; cukup produksi"
+            ]
+          ]
+        },
+        "catatan": "Angka t di tabel ini ilustrasi. Hasilnya sejalan dengan kasus: variabel relevan cukup produksi."
+      }
     },
     {
       "t": "Daftar faktor statis",
       "cara": "Catat luas ber-AC, jumlah shift, set point, jumlah mesin, dan jam operasional penyewa beserta nilai dan tanggalnya. Tulis cara dan frekuensi memantaunya.",
       "kenapa": "Faktor statis yang terlupa membuat penghematan hilang tanpa penjelasan.",
-      "hasil": "Daftar faktor statis dengan nilai baseline."
+      "hasil": "Daftar faktor statis dengan nilai baseline.",
+      "contoh": {
+        "judul": "Daftar faktor statis",
+        "tabel": {
+          "head": [
+            "Faktor statis",
+            "Nilai baseline",
+            "Cara dan frekuensi pantau"
+          ],
+          "rows": [
+            [
+              "Jumlah shift",
+              "3 shift",
+              "Jadwal kerja, dicek bulanan"
+            ],
+            [
+              "Jumlah lini pengisian",
+              "4 lini",
+              "Daftar aset, dicek per triwulan"
+            ],
+            [
+              "Set point air pendingin",
+              "7 °C",
+              "Log operator, dicek mingguan"
+            ],
+            [
+              "Luas gudang berpendingin",
+              "1.200 m²",
+              "Denah gedung, dicek tahunan"
+            ],
+            [
+              "Jam operasi kantor",
+              "08.00–17.00",
+              "Kebijakan perusahaan, dicek tahunan"
+            ]
+          ]
+        },
+        "catatan": "Nilai baseline di tabel ini ilustrasi. Bila salah satunya berubah, lakukan penyesuaian non-rutin."
+      }
     },
     {
       "t": "Tentukan alat ukur dan akurasinya",
       "cara": "Turunkan kelas akurasi dari besar penghematan. Gabungkan galat CT, meter, dan logger dengan akar jumlah kuadrat. Hitung jumlah sampel logger bila memakai sampling.",
       "kenapa": "Alat yang galatnya sebesar penghematan tidak bisa membuktikan apa pun.",
-      "hasil": "Daftar alat ukur, akurasi, dan jumlah sampel."
+      "hasil": "Daftar alat ukur, akurasi, dan jumlah sampel.",
+      "contoh": {
+        "judul": "Penentuan alat ukur",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Fraksi penghematan di meter pabrik",
+              "15.000 ÷ 390.000",
+              "3,8%"
+            ],
+            [
+              "Galat meter maksimum",
+              "10% × 3,8%",
+              "0,38% konsumsi"
+            ],
+            [
+              "Meter kelas 1 yang ada",
+              "±1% lebih besar dari 0,38%",
+              "Tidak memadai"
+            ],
+            [
+              "Meter kelas 0,2S",
+              "±0,2% lebih kecil dari 0,38%",
+              "Memadai"
+            ],
+            [
+              "Rantai CT 0,2, meter 0,2S, logger 0,1%",
+              "√(0,2² + 0,2² + 0,1²)",
+              "0,3%, di bawah 0,38%"
+            ],
+            [
+              "Alternatif",
+              "Sub-meter di batas sistem pendingin",
+              "Fraksi naik, syarat kelas lebih longgar"
+            ]
+          ]
+        },
+        "catatan": "Galat CT dan logger pada baris kelima adalah ilustrasi. Galat independen digabung dengan akar jumlah kuadrat, bukan dijumlahkan."
+      }
     },
     {
       "t": "Atur pemasangan dan kalibrasi",
       "cara": "Isi formulir pemasangan logger: nomor alat, rasio CT, fasa, arah CT, interval, dan foto. Tetapkan penanggung jawab, jadwal unduh data, dan jadwal kalibrasi tertelusur.",
       "kenapa": "Data yang tidak diperiksa sejak awal bisa salah sepanjang periode.",
-      "hasil": "Formulir pemasangan dan jadwal kalibrasi."
+      "hasil": "Formulir pemasangan dan jadwal kalibrasi.",
+      "contoh": {
+        "judul": "Formulir pemasangan logger",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Nomor alat",
+              "Logger L-01"
+            ],
+            [
+              "Titik ukur",
+              "Panel sistem pendingin produksi"
+            ],
+            [
+              "Rasio CT dan fasa",
+              "300/5 A, tiga fasa, panah CT ke arah beban"
+            ],
+            [
+              "Interval rekam",
+              "15 menit"
+            ],
+            [
+              "Penanggung jawab",
+              "Bima, analis energi"
+            ],
+            [
+              "Jadwal unduh data",
+              "Mingguan, dicek kelengkapannya"
+            ],
+            [
+              "Kalibrasi",
+              "Tahunan, sertifikat tertelusur dilampirkan"
+            ]
+          ]
+        },
+        "catatan": "Isian formulir ini ilustrasi. Foto pemasangan dilampirkan untuk membuktikan rasio CT dan arah CT."
+      }
     }
   ],
   "rangkuman": [

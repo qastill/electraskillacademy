@@ -71,6 +71,11 @@
       "a": "Galat rata-rata model dalam satuan energi; CV(RMSE) adalah RMSE dibagi rata-rata energi, dalam persen."
     },
     {
+      "s": "CV",
+      "p": "Coefficient of Variation (koefisien variasi)",
+      "a": "Simpangan dibagi rata-rata; CV(RMSE) adalah RMSE dibagi rata-rata konsumsi, dinyatakan dalam persen."
+    },
+    {
       "s": "CDD",
       "p": "Cooling Degree Days (hari derajat pendinginan)",
       "a": "Ukuran seberapa panas cuaca dibanding suhu dasar; sering menjadi variabel model gedung."
@@ -297,7 +302,55 @@
           "t": "Dalam kontrak, baseline dibekukan dan disetujui sebelum EPIA, dan setiap revisi disimpan sebagai versi baru."
         }
       ],
-      "ingat": "Representatif lebih penting daripada data yang paling banyak."
+      "analogi": "Seperti memilih foto paspor: kamu memakai foto wajah sehari-hari yang terbaru, bukan foto saat sakit atau saat berkostum pesta, supaya petugas bisa mengenali wajahmu yang biasa.",
+      "ingat": "Representatif lebih penting daripada data yang paling banyak.",
+      "studi": {
+        "judul": "Lembar Pengecualian Data Baseline dan Dampaknya",
+        "keluaran": {
+          "judul": "Lembar pengecualian data baseline",
+          "tabel": {
+            "head": [
+              "Skenario",
+              "Baseline (kWh per bulan)",
+              "Pelaporan (kWh)",
+              "Penghematan (kWh)"
+            ],
+            "rows": [
+              [
+                "Baseline bersih (11 bulan normal)",
+                "400.000",
+                "372.000",
+                "28.000"
+              ],
+              [
+                "Baseline tercemar (overhaul ikut)",
+                "(11 × 400.000 + 90.000) ÷ 12 = 374.167",
+                "372.000",
+                "2.167"
+              ],
+              [
+                "Selisih",
+                "25.833 (6,5%)",
+                "—",
+                "25.833 hilang dari klaim"
+              ],
+              [
+                "Catatan pengecualian",
+                "Overhaul sekali waktu, 90.000 kWh",
+                "—",
+                "Dikeluarkan, alasan ditulis"
+              ],
+              [
+                "Kesimpulan",
+                "Pakai baseline bersih",
+                "—",
+                "28.000"
+              ]
+            ]
+          },
+          "catatan": "Cek silang: 28.000 − 2.167 = 25.833, sama dengan selisih baseline. Satu bulan tidak normal menghapus hampir seluruh penghematan."
+        }
+      }
     },
     {
       "judul": "Penyusunan Model Regresi Baseline",
@@ -328,7 +381,59 @@
           "t": "Untuk gedung yang konsumsinya datar lalu naik di atas suhu tertentu, dihitung per hari."
         }
       ],
-      "ingat": "Buat plot sebar dulu, baru pilih bentuk model."
+      "analogi": "Seperti tarif ojek: ada ongkos buka pintu yang tetap (intersep a) ditambah ongkos per kilometer (koefisien b), sehingga total ongkos bisa ditebak dari jaraknya.",
+      "ingat": "Buat plot sebar dulu, baru pilih bentuk model.",
+      "studi": {
+        "judul": "Lembar Hitung Model Regresi dan Penghematan",
+        "keluaran": {
+          "judul": "Lembar hitung model baseline",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Rumus",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Koefisien b",
+                "102.000.000 ÷ 1.200.000",
+                "85 kWh per ton"
+              ],
+              [
+                "Intersep a",
+                "400.000 − 85 × 2.500",
+                "187.500 kWh per bulan"
+              ],
+              [
+                "Model",
+                "E = a + b × P",
+                "E = 187.500 + 85 × P"
+              ],
+              [
+                "Baseline tersesuaikan (3.100 ton)",
+                "187.500 + 85 × 3.100",
+                "451.000 kWh"
+              ],
+              [
+                "Konsumsi aktual",
+                "Meter",
+                "418.000 kWh"
+              ],
+              [
+                "Penghematan",
+                "451.000 − 418.000",
+                "33.000 kWh (7,3%)"
+              ],
+              [
+                "Rentang validitas",
+                "Bandingkan 3.100 ton dengan rentang baseline",
+                "Bila di luar, catat sebagai ekstrapolasi"
+              ]
+            ]
+          },
+          "catatan": "Garis regresi selalu melewati titik rata-rata (2.500 ton; 400.000 kWh): 187.500 + 85 × 2.500 = 400.000."
+        }
+      }
     },
     {
       "judul": "Pengujian Validitas Model",
@@ -359,7 +464,61 @@
           "t": "R² tinggi dengan banyak variabel tidak signifikan."
         }
       ],
-      "ingat": "R² tinggi saja belum cukup."
+      "analogi": "Seperti dokter yang tidak cukup melihat suhu badan saja: tekanan darah, detak jantung, dan hasil lab juga diperiksa sebelum pasien dinyatakan sehat. R² hanyalah satu pemeriksaan.",
+      "ingat": "R² tinggi saja belum cukup.",
+      "studi": {
+        "judul": "Lembar Uji Validitas Model Satu Variabel",
+        "keluaran": {
+          "judul": "Lembar uji validitas model",
+          "tabel": {
+            "head": [
+              "Uji",
+              "Hitungan",
+              "Hasil",
+              "Acuan dan status"
+            ],
+            "rows": [
+              [
+                "R²",
+                "1 − 6,0 × 10⁹ ÷ 4,8 × 10¹⁰",
+                "0,875",
+                "≥ 0,75, lolos"
+              ],
+              [
+                "R² terkoreksi",
+                "1 − 0,125 × 11 ÷ 10",
+                "0,863",
+                "Untuk membandingkan model"
+              ],
+              [
+                "RMSE",
+                "√(6,0 × 10⁹ ÷ 10)",
+                "24.495 kWh",
+                "—"
+              ],
+              [
+                "CV(RMSE)",
+                "24.495 ÷ 400.000",
+                "6,1%",
+                "≤ 20% bulanan, lolos"
+              ],
+              [
+                "t-statistik dan residual",
+                "Belum dihitung",
+                "—",
+                "Wajib diperiksa sebelum dipakai"
+              ],
+              [
+                "Status",
+                "—",
+                "—",
+                "Lolos uji statistik keseluruhan"
+              ]
+            ]
+          },
+          "catatan": "Derajat bebas = 12 − 2 = 10 karena model punya dua parameter (intersep dan kemiringan)."
+        }
+      }
     },
     {
       "judul": "Perhitungan Manual Statistik Model",
@@ -386,7 +545,67 @@
           "t": "Hitungan manual membantu menemukan kesalahan input, seperti kolom tertukar atau bulan yang terlewat."
         }
       ],
-      "ingat": "Bisa menghitung manual berarti bisa memeriksa perangkat lunak."
+      "analogi": "Seperti menghitung ulang struk belanja dengan kalkulator: kamu tidak membuang mesin kasir, tetapi langsung tahu bila ada barang yang terketik dua kali.",
+      "ingat": "Bisa menghitung manual berarti bisa memeriksa perangkat lunak.",
+      "studi": {
+        "judul": "Lembar Pemeriksaan Manual Statistik Model",
+        "keluaran": {
+          "judul": "Lembar pemeriksaan manual",
+          "tabel": {
+            "head": [
+              "Statistik",
+              "Hitungan manual",
+              "Hasil",
+              "Acuan"
+            ],
+            "rows": [
+              [
+                "Jumlah kuadrat regresi",
+                "85 × 102.000.000",
+                "8,67 × 10⁹",
+                "—"
+              ],
+              [
+                "R²",
+                "8,67 × 10⁹ ÷ 1,0 × 10¹⁰",
+                "0,867",
+                "≥ 0,75"
+              ],
+              [
+                "Jumlah kuadrat residual",
+                "1,0 × 10¹⁰ − 8,67 × 10⁹",
+                "1,33 × 10⁹",
+                "—"
+              ],
+              [
+                "RMSE",
+                "√(1,33 × 10⁹ ÷ 10)",
+                "11.533 kWh",
+                "—"
+              ],
+              [
+                "CV(RMSE)",
+                "11.533 ÷ 400.000",
+                "2,9%",
+                "≤ 20% bulanan"
+              ],
+              [
+                "t-statistik",
+                "85 ÷ 12",
+                "7,1",
+                "≥ 2"
+              ],
+              [
+                "Selang 95% koefisien",
+                "85 ± 2,228 × 12",
+                "58,3–111,7 kWh per ton",
+                "Lebar: hindari ekstrapolasi"
+              ]
+            ]
+          },
+          "catatan": "Bila angka spreadsheet berbeda dari lembar ini, periksa kolom yang tertukar atau bulan yang terlewat."
+        }
+      }
     },
     {
       "judul": "Dokumentasi, Rentang Validitas, dan Ketidakpastian",
@@ -413,7 +632,54 @@
           "t": "Dari model, meter, dan sampling digabung dengan akar jumlah kuadrat."
         }
       ],
-      "ingat": "Orang lain harus bisa mendapat angka yang sama dari berkasmu."
+      "analogi": "Dokumentasi model seperti resep yang ditulis lengkap: orang lain bisa memasak ulang dan mendapat rasa yang sama. Rentang validitas seperti tepi peta: di luar tepinya, kamu hanya menebak.",
+      "ingat": "Orang lain harus bisa mendapat angka yang sama dari berkasmu.",
+      "studi": {
+        "judul": "Pernyataan Ketidakpastian Model Baseline Tahunan",
+        "keluaran": {
+          "judul": "Pernyataan ketidakpastian",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Galat baku 12 bulan",
+                "18.000 × √12",
+                "62.354 kWh"
+              ],
+              [
+                "Ketidakpastian model (90%)",
+                "1,812 × 62.354",
+                "±113.000 kWh"
+              ],
+              [
+                "Relatif terhadap penghematan",
+                "113.000 ÷ 450.000",
+                "±25%"
+              ],
+              [
+                "Komponen meter",
+                "Dari spesifikasi meter",
+                "±15.000 kWh"
+              ],
+              [
+                "Latihan penggabungan",
+                "√(40.000² + 15.000²)",
+                "±42.700 kWh"
+              ],
+              [
+                "Kesimpulan",
+                "Komponen model jauh lebih besar",
+                "Perbaiki model dulu, bukan meter"
+              ]
+            ]
+          },
+          "catatan": "Bila komponen model ±113.000 kWh digabung dengan meter ±15.000 kWh, hasilnya √(113.000² + 15.000²) ≈ ±114.000 kWh: meter hampir tidak menambah ketidakpastian."
+        }
+      }
     },
     {
       "judul": "Kesalahan Umum dan Urutan Kerja",
@@ -440,7 +706,55 @@
           "t": "Susun data, bersihkan dengan catatan, plot, regresi, uji, validasi silang bila datanya cukup, tetapkan rentang validitas, hitung ketidakpastian, lalu bekukan baseline sebelum EPIA dipasang."
         }
       ],
-      "ingat": "Kunci metode sebelum melihat hasil."
+      "analogi": "Seperti wasit yang mengubah aturan offside setelah gol tercipta: walau alasannya terdengar teknis, hasil pertandingan tidak lagi bisa dipercaya.",
+      "ingat": "Kunci metode sebelum melihat hasil.",
+      "studi": {
+        "judul": "Lembar Hitung Baseline Model Change-Point Harian",
+        "keluaran": {
+          "judul": "Lembar hitung baseline bulan 30 hari",
+          "tabel": {
+            "head": [
+              "Kelompok hari",
+              "Suhu (°C)",
+              "Energi per hari (kWh)",
+              "Energi sebulan (kWh)"
+            ],
+            "rows": [
+              [
+                "Hari panas, 18 hari",
+                "27,0",
+                "4.200 + 310 × 3,5 = 5.285",
+                "95.130"
+              ],
+              [
+                "Hari sejuk, 12 hari",
+                "22,0",
+                "4.200 (di bawah 23,5 °C)",
+                "50.400"
+              ],
+              [
+                "Total cara benar",
+                "—",
+                "—",
+                "145.530"
+              ],
+              [
+                "Cara salah: suhu rata-rata",
+                "25,0",
+                "4.200 + 310 × 1,5 = 4.665",
+                "139.950"
+              ],
+              [
+                "Selisih",
+                "—",
+                "—",
+                "5.580 (3,8% terlalu rendah)"
+              ]
+            ]
+          },
+          "catatan": "Intersep harian 4.200 kWh dikali jumlah hari. Memakai suhu rata-rata bulanan meremehkan baseline, sehingga penghematan ikut diremehkan."
+        }
+      }
     }
   ],
   "peta": {
@@ -570,49 +884,372 @@
       "t": "Susun tabel data bulanan",
       "cara": "Kumpulkan energi dan variabel relevan untuk 12–24 bulan sebelum EPIA. Selaraskan periode tagihan PLN dengan periode produksi, misalnya dengan alokasi proporsional jumlah hari.",
       "kenapa": "Data yang tidak selaras membuat model salah sejak awal.",
-      "hasil": "Tabel energi dan variabel per bulan."
+      "hasil": "Tabel energi dan variabel per bulan.",
+      "contoh": {
+        "judul": "Tabel data bulanan PT Baja Ringan Perkasa",
+        "tabel": {
+          "head": [
+            "Bulan",
+            "Produksi (ton)",
+            "Energi (kWh)",
+            "Catatan"
+          ],
+          "rows": [
+            [
+              "Bulan produksi terendah",
+              "1.400",
+              "289.000",
+              "Batas bawah rentang"
+            ],
+            [
+              "Bulan produksi tertinggi",
+              "2.300",
+              "358.000",
+              "Batas atas rentang"
+            ],
+            [
+              "Bulan overhaul",
+              "Sangat rendah",
+              "Sangat rendah",
+              "Overhaul sekali waktu"
+            ],
+            [
+              "Sepuluh bulan lain",
+              "Bervariasi",
+              "Bervariasi",
+              "Diselaraskan dengan periode tagihan PLN"
+            ],
+            [
+              "Rata-rata 12 bulan normal",
+              "x̄ = 1.800",
+              "ȳ = 320.000",
+              "Tanpa bulan overhaul"
+            ],
+            [
+              "Jumlah data",
+              "13 bulan",
+              "13 bulan",
+              "12 normal dan 1 overhaul"
+            ]
+          ]
+        },
+        "catatan": "Energi bulan terendah dan tertinggi adalah ilustrasi; rata-rata dan rentang produksi sama dengan data kasus."
+      }
     },
     {
       "t": "Pilih periode dan bersihkan anomali",
       "cara": "Pilih 12 bulan berurutan yang mewakili operasi normal. Keluarkan bulan uji coba EPIA dan overhaul sekali waktu, beri penanda untuk kejadian yang berulang, dan tulis alasan setiap keputusan.",
       "kenapa": "Baseline tidak boleh memuat efek EPIA atau kejadian yang tidak normal.",
-      "hasil": "Data baseline bersih beserta catatan pengecualian."
+      "hasil": "Data baseline bersih beserta catatan pengecualian.",
+      "contoh": {
+        "judul": "Catatan pemilihan periode baseline",
+        "tabel": {
+          "head": [
+            "Data",
+            "Keputusan",
+            "Alasan tertulis"
+          ],
+          "rows": [
+            [
+              "12 bulan normal",
+              "Dipakai",
+              "Mewakili operasi normal, produksi 1.400–2.300 ton"
+            ],
+            [
+              "Bulan overhaul",
+              "Dikeluarkan",
+              "Sekali waktu, konsumsi sangat rendah, tidak berulang"
+            ],
+            [
+              "Uji coba VSD",
+              "Tidak ada di periode ini",
+              "VSD belum dipasang selama baseline"
+            ],
+            [
+              "Variabel penanda",
+              "Tidak diperlukan",
+              "Tidak ada kejadian tidak normal yang berulang"
+            ],
+            [
+              "Status",
+              "Data baseline bersih 12 bulan",
+              "Catatan pengecualian ditandatangani Lestari"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Buat plot sebar",
       "cara": "Plot energi terhadap setiap variabel sebelum menjalankan regresi. Perhatikan apakah polanya lurus, datar lalu naik, atau ada titik yang menyimpang.",
       "kenapa": "Bentuk model harus sesuai pola data.",
-      "hasil": "Grafik sebar dan pilihan bentuk model."
+      "hasil": "Grafik sebar dan pilihan bentuk model.",
+      "contoh": {
+        "judul": "Hasil pembacaan plot sebar",
+        "tabel": {
+          "head": [
+            "Pengamatan",
+            "Temuan",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "Pola titik",
+              "Lurus naik seiring produksi",
+              "Model linier E = a + b × P"
+            ],
+            [
+              "Titik menyimpang",
+              "Bulan overhaul jauh di bawah garis",
+              "Sudah dikeluarkan di langkah 2"
+            ],
+            [
+              "Pola datar lalu naik",
+              "Tidak tampak",
+              "Model change-point tidak perlu"
+            ],
+            [
+              "Rentang produksi",
+              "1.400–2.300 ton",
+              "Dicatat sebagai rentang validitas"
+            ]
+          ]
+        }
+      }
     },
     {
       "t": "Jalankan regresi",
       "cara": "Gunakan fungsi LINEST atau fitur analisis data bawaan spreadsheet. Hitung juga b = Sxy ÷ Sxx dan a = ȳ − b × x̄ secara manual untuk memastikan hasilnya sama.",
       "kenapa": "Hitungan manual mendeteksi kolom yang tertukar atau data yang terbaca sebagai teks.",
-      "hasil": "Persamaan model baseline."
+      "hasil": "Persamaan model baseline.",
+      "contoh": {
+        "judul": "Persamaan model baseline",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Rumus",
+            "Hasil manual",
+            "Hasil spreadsheet"
+          ],
+          "rows": [
+            [
+              "Koefisien b",
+              "63.000.000 ÷ 900.000",
+              "70 kWh per ton",
+              "70 (cocok)"
+            ],
+            [
+              "Intersep a",
+              "320.000 − 70 × 1.800",
+              "194.000 kWh per bulan",
+              "194.000 (cocok)"
+            ],
+            [
+              "Model",
+              "—",
+              "E = 194.000 + 70 × P",
+              "Sama"
+            ],
+            [
+              "Urutan koefisien LINEST",
+              "Terbalik dari urutan kolom",
+              "Diperiksa",
+              "Tidak tertukar"
+            ]
+          ]
+        },
+        "catatan": "Kolom hasil spreadsheet adalah ilustrasi pemeriksaan silang: angka manual dan spreadsheet harus sama."
+      }
     },
     {
       "t": "Uji statistik dan residual",
       "cara": "Hitung R², R² terkoreksi, CV(RMSE), dan t-statistik tiap koefisien. Plot residual terhadap bulan dan terhadap nilai prediksi.",
       "kenapa": "Model harus lolos semua lapis uji, bukan hanya R².",
-      "hasil": "Tabel uji statistik dan plot residual."
+      "hasil": "Tabel uji statistik dan plot residual.",
+      "contoh": {
+        "judul": "Tabel uji statistik",
+        "tabel": {
+          "head": [
+            "Uji",
+            "Hitungan",
+            "Hasil",
+            "Acuan dan status"
+          ],
+          "rows": [
+            [
+              "R²",
+              "4,41 × 10⁹ ÷ 5,0 × 10⁹",
+              "0,882",
+              "≥ 0,75, lolos"
+            ],
+            [
+              "R² terkoreksi",
+              "1 − 0,118 × 11 ÷ 10",
+              "0,870",
+              "Pembanding model lain"
+            ],
+            [
+              "CV(RMSE)",
+              "7.681 ÷ 320.000",
+              "2,4%",
+              "≤ 20% bulanan, lolos"
+            ],
+            [
+              "t koefisien produksi",
+              "70 ÷ 9",
+              "7,8",
+              "≥ 2, lolos"
+            ],
+            [
+              "Residual",
+              "Plot terhadap bulan dan prediksi",
+              "Acak, tanpa pola musim",
+              "Lolos"
+            ],
+            [
+              "Status",
+              "—",
+              "—",
+              "Model diterima"
+            ]
+          ]
+        },
+        "catatan": "Hasil plot residual adalah ilustrasi; plot tetap wajib dilampirkan. RMSE = √(5,9 × 10⁸ ÷ 10) ≈ 7.681 kWh."
+      }
     },
     {
       "t": "Perbaiki bila gagal",
       "cara": "Bila model gagal, coba variabel lain, suhu dasar CDD lain, atau data mingguan. Pilih model paling sederhana yang lolos semua uji.",
       "kenapa": "Model yang tidak lolos uji tidak boleh dipakai untuk mengklaim penghematan.",
-      "hasil": "Model akhir yang lolos uji."
+      "hasil": "Model akhir yang lolos uji.",
+      "contoh": {
+        "judul": "Catatan perbaikan model",
+        "tabel": {
+          "head": [
+            "Kandidat model",
+            "Hasil uji",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "E = 194.000 + 70 × P",
+              "Lolos semua uji",
+              "Dipilih, paling sederhana"
+            ],
+            [
+              "Tambah variabel CDD",
+              "t CDD 0,8; R² terkoreksi turun",
+              "Ditolak"
+            ],
+            [
+              "Data mingguan",
+              "Tidak diperlukan",
+              "Tidak dicoba"
+            ],
+            [
+              "Kesimpulan",
+              "Model satu variabel produksi",
+              "Menjadi model akhir"
+            ]
+          ]
+        },
+        "catatan": "Baris CDD adalah ilustrasi. Variabel dengan |t| di bawah 1 selalu menurunkan R² terkoreksi."
+      }
     },
     {
       "t": "Tetapkan rentang validitas dan ketidakpastian",
       "cara": "Catat nilai minimum dan maksimum setiap variabel. Hitung ketidakpastian model untuk periode pelaporan dan gabungkan dengan galat meter.",
       "kenapa": "Para pihak perlu tahu batas pemakaian model dan seberapa yakin hasilnya.",
-      "hasil": "Pernyataan rentang validitas dan ketidakpastian."
+      "hasil": "Pernyataan rentang validitas dan ketidakpastian.",
+      "contoh": {
+        "judul": "Pernyataan rentang validitas dan ketidakpastian",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Rentang validitas produksi",
+              "Minimum dan maksimum baseline",
+              "1.400–2.300 ton per bulan"
+            ],
+            [
+              "Bulan pelaporan",
+              "2.100 ton",
+              "Di dalam rentang, bukan ekstrapolasi"
+            ],
+            [
+              "Selang 95% koefisien",
+              "70 ± 2,228 × 9",
+              "49,9–90,1 kWh per ton"
+            ],
+            [
+              "Ketidakpastian model 12 bulan (90%)",
+              "1,812 × 7.681 × √12",
+              "±48.200 kWh"
+            ],
+            [
+              "Komponen meter",
+              "1% × 12 × 320.000 kWh",
+              "±38.400 kWh"
+            ],
+            [
+              "Gabungan",
+              "√(48.200² + 38.400²)",
+              "±61.600 kWh per tahun"
+            ]
+          ]
+        },
+        "catatan": "Galat meter ±1% adalah ilustrasi. t = 1,812 untuk keyakinan 90% dengan derajat bebas 10."
+      }
     },
     {
       "t": "Dokumentasikan dan bekukan",
       "cara": "Tulis lembar dokumentasi satu halaman: sumber data, periode, pengecualian, model, statistik, rentang, dan ketidakpastian. Beri nama berkas dengan tanggal dan nomor versi, lalu simpan salinan beku saat baseline disetujui sebelum EPIA dipasang.",
       "kenapa": "Baseline yang terdokumentasi dan beku mencegah sengketa di kemudian hari.",
-      "hasil": "Spreadsheet model bersama lembar dokumentasi bertanda versi."
+      "hasil": "Spreadsheet model bersama lembar dokumentasi bertanda versi.",
+      "contoh": {
+        "judul": "Lembar dokumentasi model satu halaman",
+        "tabel": {
+          "head": [
+            "Bagian",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Sumber data",
+              "Tagihan PLN dan laporan produksi, 13 bulan"
+            ],
+            [
+              "Periode dan pengecualian",
+              "12 bulan normal; 1 bulan overhaul dikeluarkan beralasan"
+            ],
+            [
+              "Model",
+              "E = 194.000 + 70 × P kWh per bulan"
+            ],
+            [
+              "Statistik",
+              "R² 0,882; CV(RMSE) 2,4%; t 7,8"
+            ],
+            [
+              "Rentang dan ketidakpastian",
+              "1.400–2.300 ton; ±61.600 kWh per tahun (90%)"
+            ],
+            [
+              "Nama berkas",
+              "baseline-baja-ringan-v1.0, salinan beku"
+            ],
+            [
+              "Status",
+              "Disetujui dan dibekukan sebelum VSD dipasang"
+            ]
+          ]
+        },
+        "catatan": "Nama berkas adalah ilustrasi. Setiap revisi disimpan sebagai versi baru, bukan menimpa versi beku."
+      }
     }
   ],
   "rangkuman": [
