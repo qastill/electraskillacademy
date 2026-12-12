@@ -63,6 +63,8 @@
     + (b.contoh ? kata([b.contoh.soal].concat(b.contoh.langkah || [], [b.contoh.hasil]).join(' ')) : 0)
     + (b.tips || []).reduce((n, x) => n + kata(x), 0)) / 170));
   const tabel = T => T && Array.isArray(T.head) ? `<div class="esa-pd-tabel"><table><thead><tr>${T.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(T.rows || []).map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  // Contoh keluaran satu langkah kerja: tabel isian nyata dari kasus modul.
+  const contohHasil = C => C && C.tabel ? `<div class="esa-aj-contoh"><b class="esa-aj-contoh-j">Contoh hasil${C.judul ? ' · ' + esc(C.judul) : ''}</b><table class="esa-aj-contoh-t"><thead><tr>${C.tabel.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(C.tabel.rows || []).map(rw => `<tr${/^(total|jumlah|status|kesimpulan)/i.test(rw[0]) ? ' class="jml"' : ''}>${rw.map((c, j) => `<td data-l="${esc(C.tabel.head[j] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>${C.catatan ? `<p class="esa-aj-contoh-c">${esc(C.catatan)}</p>` : ''}</div>` : '';
   // Kerangka satu panel pop-up: pita judul bergambar + isi.
   const panel = (id, judul, kicker, ik, warna, isi, jenis) =>
     `<article class="esa-panel" id="${id}" data-judul="${esc(judul)}"${jenis ? ` data-jenis="${jenis}"` : ''}>
@@ -457,12 +459,18 @@
     // Bab 4 — Inti materi, satu sub-bab per topik pendalaman
     const sub = [];
     A.inti.forEach((x, i) => {
-      const b = B[i] || {}, id = 'esa-a-inti-' + (i + 1), mnt = b.h ? menitBaca(b) : 0;
+      const b0 = B[i] || {}, id = 'esa-a-inti-' + (i + 1), mnt = b0.h ? menitBaca(b0) : 0;
+      // Studi kasus topik: soal, penyelesaian, dan contoh hasil nyata. Contoh hitung
+      // pendalaman dipakai bila ajar tidak menulis soalnya sendiri, lalu tidak diulang
+      // di "Pelajari lebih dalam".
+      const S = x.studi ? Object.assign({}, b0.contoh || {}, x.studi) : null;
+      const b = S ? Object.assign({}, b0, { contoh: undefined }) : b0;
+      const studi = S && S.soal ? `<div class="esa-pd-contoh esa-aj-studi">${judulBlok('kalkulator', 'Studi kasus' + (S.judul ? ': ' + esc(S.judul) : ''))}<p class="esa-contoh-soal">${esc(S.soal)}</p><button type="button" class="esa-buka-jawab" onclick="esaBukaJawab(this)" aria-expanded="false">Coba kerjakan dulu, lalu lihat penyelesaian dan contoh hasilnya</button><div class="esa-contoh-jalan" hidden><ol>${(S.langkah || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol><div class="esa-contoh-hasil"><span>Hasil</span><p>${esc(S.hasil)}</p></div>${contohHasil(S.keluaran)}</div></div>` : '';
       const dalam = b.h ? `<details class="esa-aj-dalam"><summary><span>Pelajari lebih dalam</span><small>Penjelasan lengkap${b.tabel ? ', tabel' : ''}${b.contoh ? ', contoh hitung' : ''}${Array.isArray(b.cek) && b.cek.length ? ', soal cek' : ''} · ± ${mnt} menit</small></summary><div class="esa-aj-dalam-isi"><h4>${esc(b.h)}</h4>${isiBab(b, L)}</div></details>` : '';
       tambah(id, '4.' + (i + 1), x.judul, x.poin, kick(4, `Topik ${i + 1} dari ${A.inti.length}`), ikonBab(x.judul + ' ' + (b.h || '')),
         `<div class="esa-pd-intinya"><span class="esa-pd-lbl">${ikon('lampu')}Intinya</span><p>${esc(x.poin)}</p></div>
         <div class="esa-aj-jelas">${butir(x.butir || x.jelas)}</div>
-        ${kotak('ingat', 'Ingat', x.ingat)}${dalam}`, 'bab');
+        ${kotak('ingat', 'Ingat', x.ingat)}${studi}${dalam}`, 'bab');
       sub.push(tile());
     });
     daftar2.push(grup(4, A.inti.length + ' topik · ' + TAHAP[3][1]) + sub.join(''));
@@ -488,9 +496,9 @@
     daftar2.push(satu());
 
     // Bab 7 — Langkah demi langkah
-    const ipo = V.masuk && V.keluar ? `<div class="esa-blok" id="esa-m-ipo">${judulBlok('alur', 'Masukan dan keluaran')}<div class="esa-ipo esa-anim"><div class="esa-ipo-k masuk"><h5>Yang kamu butuhkan</h5><ul>${V.masuk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><span class="esa-ipo-panah" aria-hidden="true"></span><div class="esa-ipo-k proses"><h5>Kerjakan</h5><p>${A.langkah.length} langkah di bawah</p></div><span class="esa-ipo-panah" aria-hidden="true"></span><div class="esa-ipo-k keluar"><h5>Yang kamu hasilkan</h5><ul>${V.keluar.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>` : '';
+    const ipo = V.masuk && V.keluar ? `<div class="esa-blok" id="esa-m-ipo">${judulBlok('alur', 'Masukan dan keluaran')}<div class="esa-ipo esa-anim"><div class="esa-ipo-k masuk"><h5>Yang kamu butuhkan</h5><ul>${V.masuk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><span class="esa-ipo-panah" aria-hidden="true"></span><div class="esa-ipo-k proses"><h5>Kerjakan ${A.langkah.length} langkah</h5><ol>${A.langkah.map(l => `<li>${esc(l.t)}</li>`).join('')}</ol></div><span class="esa-ipo-panah" aria-hidden="true"></span><div class="esa-ipo-k keluar"><h5>Yang kamu hasilkan</h5><ul>${V.keluar.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>` : '';
     tambah('esa-a-langkah', 'Bab 7', TAHAP[6][0], A.langkah.length + ' langkah kerja' + (V.alur ? ' · flow chart' : ''), kick(7), 'ceklis',
-      `${ipo}<div class="esa-pd-alur">${judulBlok('ceklis', 'Kerjakan berurutan')}<ol class="esa-stepper">${A.langkah.map((l, i) => `<li class="esa-pd-langkah${i ? ' tunda' : ''}"><span class="esa-step-no">${i + 1}</span><div><h5>${esc(l.t)}</h5><p>${esc(l.cara)}</p><p class="esa-aj-kenapa"><i>Kenapa:</i> ${esc(l.kenapa)}</p><p class="esa-aj-hasil"><i>Hasilnya:</i> ${esc(l.hasil)}</p></div></li>`).join('')}</ol>
+      `${ipo}<div class="esa-pd-alur">${judulBlok('ceklis', 'Kerjakan berurutan')}<ol class="esa-stepper">${A.langkah.map((l, i) => `<li class="esa-pd-langkah${i ? ' tunda' : ''}"><span class="esa-step-no">${i + 1}</span><div><h5>${esc(l.t)}</h5><p>${esc(l.cara)}</p><p class="esa-aj-kenapa"><i>Kenapa:</i> ${esc(l.kenapa)}</p><p class="esa-aj-hasil"><i>Hasilnya:</i> ${esc(l.hasil)}</p>${contohHasil(l.contoh)}</div></li>`).join('')}</ol>
         <div class="esa-step-aksi"><button type="button" class="esa-step-lanjut" onclick="esaLangkahLanjut(this)">Lanjut ke langkah 2 dari ${A.langkah.length} ↓</button><button type="button" class="esa-step-semua" onclick="esaLangkahSemua(this)">Tampilkan semua langkah</button></div></div>
       ${alurDari(V)}${Array.isArray(L.salah) && L.salah.length ? `<div class="esa-blok esa-kartu-isi salah">${judulBlok('risiko', 'Hindari kesalahan ini')}${daftar('esa-salah', L.salah)}</div>` : ''}`, 'bab');
     daftar2.push(satu());

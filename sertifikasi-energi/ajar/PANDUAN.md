@@ -33,7 +33,9 @@ Diperiksa oleh `node tools/cek-ajar.mjs`; dirakit ke `data/materi-s6.js` oleh
   "singkatan": [{ "s": "SME", "p": "Sistem Manajemen Energi", "a": "Arti dalam 1 kalimat sederhana." }],
   "kata": [{ "t": "Ruang lingkup", "a": "Arti sederhana 1–2 kalimat.", "contoh": "Contoh pemakaian yang konkret." }],
   "teori": [{ "nama": "Definisi Isu Internal dan Isu Eksternal", "inti": "1 kalimat", "butir": [{ "k": "Isu internal", "t": "Isu yang berasal dari dalam organisasi, misalnya …" }], "analogi": "Perumpamaan sehari-hari", "rumus": "opsional: rumus + arti tiap simbol" }],
-  "inti": [{ "judul": "Identifikasi Isu Internal dan Eksternal", "poin": "1 kalimat inti", "butir": [{ "k": "Langkah 1 · PESTLE", "t": "…" }], "ingat": "1 kalimat untuk diingat" }],
+  "inti": [{ "judul": "Identifikasi Isu Internal dan Eksternal", "poin": "1 kalimat inti", "butir": [{ "k": "Langkah 1 · PESTLE", "t": "…" }], "ingat": "1 kalimat untuk diingat",
+    "studi": { "judul": "Register Kepatuhan Gedung 18 Lantai", "soal": "opsional bila pendalaman punya contoh hitung", "langkah": ["opsional"], "hasil": "opsional",
+      "keluaran": { "judul": "Entri register kewajiban kepatuhan", "tabel": { "head": ["Persyaratan", "Isi kewajiban", "Bukti"], "rows": [["PP 33/2023", "…", "…"]] }, "catatan": "opsional" } } }],
   "peta": { "baca": [{ "k": "Pusat", "t": "…" }, { "k": "Urutan baca", "t": "…" }], "cabang": ["1–2 kalimat per cabang map.b, urutan sama"] },
   "kasus": {
     "judul": "Penentuan Kewajiban Manajemen Energi PT Kardus Jaya", "cerita": [{ "k": "Tokoh", "t": "…" }, { "k": "Permintaan", "t": "…" }],
@@ -42,7 +44,8 @@ Diperiksa oleh `node tools/cek-ajar.mjs`; dirakit ke `data/materi-s6.js` oleh
     "langkah": [{ "t": "Apa yang dilakukan", "isi": "Isi/hitungan lengkap dengan angka", "kenapa": "Alasan langkah ini" }],
     "jawaban": "Jawaban akhir", "pelajaran": [{ "k": "Prinsip", "t": "…" }]
   },
-  "langkah": [{ "t": "Judul langkah (kata kerja)", "cara": "2–4 kalimat", "kenapa": "1 kalimat", "hasil": "Hasil langkah ini" }],
+  "langkah": [{ "t": "Judul langkah (kata kerja)", "cara": "2–4 kalimat", "kenapa": "1 kalimat", "hasil": "Hasil langkah ini",
+    "contoh": { "judul": "PT Kardus Jaya", "tabel": { "head": ["Kolom 1", "Kolom 2"], "rows": [["…", "…"], ["…", "…"]] }, "catatan": "opsional" } }],
   "rangkuman": ["5–8 kalimat ringkas"],
   "cek": [{ "q": "Pertanyaan", "a": "Jawaban" }]
 }
@@ -54,6 +57,23 @@ pendalaman modul (urutan sama), `peta.cabang` = jumlah cabang `map.b`,
 `cek` 5–8 (dari mudah ke sulit). Poin berlabel: `tujuan.kenapa` 2–4,
 `teori[].butir` 3–6, `inti[].butir` 3–8, `peta.baca` 2–5, `kasus.cerita` 2–6,
 `kasus.pelajaran` 1–3.
+
+## Studi kasus dan contoh hasil
+
+Setiap topik inti dan setiap langkah kerja wajib menunjukkan **seperti apa hasil
+kerjanya**, bukan hanya menyebut nama dokumennya.
+
+- `inti[].studi`: studi kasus topik itu. Soal, langkah, dan hasil diambil dari
+  contoh hitung pendalaman bila ada (tidak perlu ditulis ulang); bila tidak ada,
+  tulis sendiri `soal` (kasus konkret dengan angka), `langkah` (2–8), dan `hasil`.
+  `keluaran` wajib: tabel isian nyata yang dihasilkan kasus itu (register, lembar
+  hitung, matriks, notulen, daftar periksa), 2–5 kolom dan 2–8 baris.
+- `langkah[].contoh`: tabel isian nyata yang dihasilkan langkah kerja itu, memakai
+  data contoh kasus modul supaya angkanya nyambung dari langkah ke langkah.
+- Semua angka di tabel harus cocok dengan soal dan hitungannya (hitung ulang).
+  Baris yang diawali "Total", "Jumlah", "Status", atau "Kesimpulan" ditebalkan.
+- Angka ilustrasi diberi catatan; aturan dan angka resmi hanya yang sudah ada di
+  modul atau pendalamannya.
 
 ## Poin, bukan narasi
 
