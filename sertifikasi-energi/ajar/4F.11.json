@@ -1,0 +1,194 @@
+{
+  "kode": "4F.11",
+  "tujuan": {
+    "kenapa": "Kabel panas, lampu redup, dan motor berdengung adalah gejala, seperti batuk dan demam pada tubuh. Survei kelistrikan membaca gejala itu sebelum berubah menjadi gangguan atau pemborosan. Hasilnya juga menentukan ke mana alat ukur yang jumlahnya terbatas akan dipasang.",
+    "bisa": [
+      "Menyusuri sistem listrik dari sumber ke beban dan mencocokkan SLD dengan kondisi nyata.",
+      "Menghitung ketidakseimbangan tegangan dan arus serta menilai dampaknya pada motor.",
+      "Mengenali gejala harmonisa dan menghitung arus netral, THD, dan TDD.",
+      "Memeriksa kapasitor bank, menghitung kebutuhan kompensasi, dan memperkirakan risiko resonansi.",
+      "Menghitung faktor beban motor dan pembebanan trafo dari pengukuran, serta menilai hasil termografi panel."
+    ],
+    "hasil": "Ceklis survei kelistrikan, foto termal panel berpasangan dengan foto visual, catatan beban (arus tiga fasa dan netral, faktor daya), serta daftar kandidat VSD, motor efisiensi tinggi, dan panel yang perlu logger.",
+    "bekal": "Sebaiknya kamu sudah memahami daya aktif, reaktif, dan semu, faktor daya, serta rencana pengukuran kelistrikan."
+  },
+  "singkatan": [
+    { "s": "SLD", "p": "Single Line Diagram (diagram satu garis)", "a": "Gambar ringkas jaringan listrik dari sambungan PLN, trafo, panel utama, sampai panel cabang dan beban besar." },
+    { "s": "LVMDP", "p": "Low Voltage Main Distribution Panel", "a": "Panel utama tegangan rendah setelah trafo; biasanya tempat kapasitor bank dan meter utama." },
+    { "s": "MCC", "p": "Motor Control Center", "a": "Panel berisi starter dan proteksi untuk sekelompok motor." },
+    { "s": "SEU", "p": "Significant Energy Use", "a": "Penggunaan energi signifikan: peralatan atau sistem yang memakai porsi energi besar atau punya peluang hemat besar." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Trafo yang menurunkan arus besar agar bisa dibaca meter; rasio yang salah setel membuat bacaan meter keliru." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik; meternya dipakai untuk verifikasi silang dan tagihannya mencatat kWh dan kVArh." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor elektronik; hemat energi, tetapi juga sumber harmonisa." },
+    { "s": "UPS", "p": "Uninterruptible Power Supply", "a": "Catu daya cadangan berbaterai; termasuk beban non-linier." },
+    { "s": "LED", "p": "Light Emitting Diode", "a": "Lampu hemat energi yang menyala instan; driver elektroniknya menghasilkan harmonisa." },
+    { "s": "RMS", "p": "Root Mean Square", "a": "Nilai efektif arus atau tegangan; alat true RMS membaca benar pada gelombang terdistorsi." },
+    { "s": "THD", "p": "Total Harmonic Distortion", "a": "Akar jumlah kuadrat semua harmonisa dibagi nilai fundamental, dalam persen." },
+    { "s": "TDD", "p": "Total Demand Distortion", "a": "Akar jumlah kuadrat arus harmonisa dibagi arus beban maksimum IL, dalam persen; dipakai untuk menilai batas arus." },
+    { "s": "IL", "p": "Arus beban maksimum (load current)", "a": "Arus beban maksimum di titik sambung bersama; pembagi dalam TDD." },
+    { "s": "PCC", "p": "Point of Common Coupling", "a": "Titik sambung bersama antara pelanggan dan jaringan utilitas; batas IEEE 519 dinilai di sini." },
+    { "s": "IEEE", "p": "Institute of Electrical and Electronics Engineers", "a": "Organisasi profesi yang menerbitkan IEEE 519-2014 tentang batas harmonisa." },
+    { "s": "NEMA", "p": "National Electrical Manufacturers Association", "a": "Asosiasi produsen listrik Amerika; standar motornya memuat definisi ketidakseimbangan tegangan dan batas derating." },
+    { "s": "IE", "p": "International Efficiency (kelas efisiensi motor)", "a": "Kelas efisiensi motor: IE1 standar, IE2 tinggi, IE3 premium, IE4 super premium." },
+    { "s": "IE1", "p": "International Efficiency kelas 1", "a": "Kelas efisiensi motor standar." },
+    { "s": "IE2", "p": "International Efficiency kelas 2", "a": "Kelas efisiensi motor tinggi." },
+    { "s": "IE3", "p": "International Efficiency kelas 3", "a": "Kelas efisiensi motor premium; efisiensinya sekitar 2–4% lebih tinggi dari IE1." },
+    { "s": "IE4", "p": "International Efficiency kelas 4", "a": "Kelas efisiensi motor super premium." },
+    { "s": "ANSI", "p": "American National Standards Institute", "a": "Lembaga standar Amerika; bersama NETA dipakai sebagai acuan golongan prioritas termografi." },
+    { "s": "NETA", "p": "International Electrical Testing Association", "a": "Asosiasi pengujian kelistrikan; kriterianya menggolongkan prioritas perbaikan dari selisih suhu." },
+    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan keselamatan sesuai risiko busur api, seperti sarung tangan isolasi dan pelindung wajah." },
+    { "s": "LOTO", "p": "Lock Out Tag Out", "a": "Mengunci dan melabeli pemutus yang sudah dipadamkan selama pekerjaan." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan standar dunia; ISO 50001:2018 klausul 6.3 dan 6.6 memakai hasil survei ini." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini bagian dari skema Auditor Energi (Kepmenaker 53/2018)." }
+  ],
+  "kata": [
+    { "t": "Ketidakseimbangan", "a": "Keadaan ketika tegangan atau arus ketiga fasa tidak sama besar, dinyatakan dalam persen deviasi maksimum dari rata-rata.", "contoh": "Tegangan 395, 388, dan 402 V memberi ketidakseimbangan 1,77%." },
+    { "t": "Derating", "a": "Menurunkan beban maksimum yang boleh dipikul motor agar suhu belitannya tetap aman.", "contoh": "Motor yang dipasok tegangan timpang 2% tidak boleh dibebani penuh." },
+    { "t": "Harmonisa", "a": "Komponen arus atau tegangan dengan frekuensi kelipatan 50 Hz.", "contoh": "Harmonisa ke-5 berfrekuensi 250 Hz, banyak dihasilkan VSD 6-pulsa." },
+    { "t": "Harmonisa triplen", "a": "Harmonisa kelipatan tiga (ke-3, ke-9, dan seterusnya) yang saling menjumlah di kabel netral.", "contoh": "Tiap fasa membawa 30 A harmonisa ke-3, jadi netral membawa 90 A." },
+    { "t": "Beban non-linier", "a": "Beban yang menarik arus tidak berbentuk sinus mulus.", "contoh": "VSD, UPS, komputer, dan driver LED." },
+    { "t": "Faktor daya", "a": "Daya aktif (kW) dibagi daya semu (kVA).", "contoh": "PLN membebankan kelebihan kVArh bila faktor daya rata-rata di bawah 0,85." },
+    { "t": "Kapasitor bank", "a": "Kumpulan kapasitor yang menyediakan daya reaktif di dekat beban untuk memperbaiki faktor daya.", "contoh": "Kapasitor 500 kVAr dibagi beberapa step yang dinyalakan regulator." },
+    { "t": "Regulator faktor daya", "a": "Pengendali otomatis yang menyalakan atau mematikan step kapasitor sesuai kebutuhan beban.", "contoh": "Tanpa regulator, kapasitor tetap menyala di malam hari dan faktor daya menjadi kapasitif." },
+    { "t": "Resonansi paralel", "a": "Keadaan ketika kapasitor dan induktansi jaringan memperbesar harmonisa pada orde tertentu.", "contoh": "Kapasitor sering putus sekeringnya setelah VSD baru dipasang." },
+    { "t": "Reaktor detuning", "a": "Induktor yang dipasang seri dengan kapasitor agar rangkaian tertala di bawah harmonisa ke-5.", "contoh": "Reaktor p = 7% menala rangkaian sekitar 189 Hz, atau orde 3,78." },
+    { "t": "Faktor beban motor", "a": "Daya keluaran motor saat ini dibagi daya nominalnya.", "contoh": "Motor 45 kW yang hanya menarik 19 kW berbeban sekitar 39%." },
+    { "t": "Slip", "a": "Selisih kecepatan sinkron medan magnet dan kecepatan putar rotor; makin besar saat beban makin besar.", "contoh": "Motor 4 kutub 50 Hz punya kecepatan sinkron 1.500 rpm." },
+    { "t": "Termografi", "a": "Pemeriksaan suhu permukaan dengan kamera inframerah untuk menemukan titik panas.", "contoh": "Terminal fasa S 78 °C sementara fasa lain 41 °C." },
+    { "t": "Suhu pantul", "a": "Suhu benda di sekitar yang pancarannya dipantulkan permukaan yang diukur; harus dimasukkan ke kamera.", "contoh": "Lampu panas di atas panel bisa terpantul di busbar mengilap." }
+  ],
+  "teori": [
+    {
+      "nama": "Ketidakseimbangan menurut NEMA dan dampak kuadratnya",
+      "inti": "Ketidakseimbangan tegangan di atas 1% menuntut derating motor, dan di atas 5% motor tidak dianjurkan beroperasi.",
+      "jelas": "Hitung rata-rata tegangan tiga fasa. Cari fasa yang paling jauh dari rata-rata. Bagi selisih itu dengan rata-rata, lalu kalikan 100%. Dampaknya kuadratis: ketidakseimbangan 3% menaikkan suhu belitan sekitar 18%. Ketidakseimbangan arus biasanya beberapa kali lebih besar dari ketidakseimbangan tegangan penyebabnya. Ambang 1% dan 5% berlaku untuk tegangan.",
+      "analogi": "Seperti tiga orang mengangkat meja: bila satu orang mengangkat jauh lebih tinggi, meja miring dan dua orang lain menanggung beban berlebih.",
+      "rumus": "Ketidakseimbangan (%) = deviasi maksimum dari rata-rata ÷ rata-rata × 100. Kenaikan suhu belitan ≈ 2 × (ketidakseimbangan %)². Rugi kabel sebanding dengan jumlah kuadrat arus tiap fasa."
+    },
+    {
+      "nama": "Harmonisa, arus netral, THD, dan TDD",
+      "inti": "Harmonisa triplen menjumlah di netral, dan batas arus IEEE 519-2014 dinilai dengan TDD di PCC.",
+      "jelas": "Pada beban tiga fasa seimbang, arus dasar di netral saling meniadakan. Harmonisa triplen justru menjumlah, sehingga netral bisa lebih panas dari fasa. THD membagi arus harmonisa dengan arus dasar, jadi pada beban rendah THD tampak besar. TDD membaginya dengan arus beban maksimum IL, sehingga lebih adil. Batas THD tegangan di PCC sampai 1 kV adalah 8% dan 5% per harmonisa individu; untuk 1–69 kV, 5% dan 3%. Pengukuran di panel internal hanya indikasi, bukan bukti pelanggaran.",
+      "analogi": "Seperti tiga keran yang airnya bergantian mengalir ke satu saluran: aliran biasa bergantian dan tidak menumpuk, tetapi kotoran tertentu (triplen) datang bersamaan dan menumpuk di saluran bersama.",
+      "rumus": "Arus netral triplen = 3 × arus triplen per fasa. Ih = √(jumlah kuadrat arus harmonisa). THD arus = Ih ÷ arus dasar × 100%. TDD = Ih ÷ IL × 100%. Batas TDD menurut Isc/IL (Isc arus hubung singkat): < 20: 5%; 20–50: 8%; 50–100: 12%; 100–1.000: 15%; > 1.000: 20%."
+    },
+    {
+      "nama": "Kompensasi daya reaktif dan resonansi",
+      "inti": "Kapasitor menaikkan faktor daya, tetapi di pabrik yang banyak VSD kapasitor biasa bisa beresonansi.",
+      "jelas": "Kapasitor menyediakan daya reaktif di dekat beban sehingga tidak ditarik dari PLN. PLN membebankan kelebihan kVArh bila faktor daya rata-rata di bawah 0,85, setara kVArh lebih dari 0,62 × kWh. Kapasitor dan induktansi trafo membentuk rangkaian yang punya orde resonansi. Bila orde itu dekat 5 atau 7 dan ada VSD 6-pulsa, risiko resonansi tinggi. Solusinya reaktor detuning, bukan sekadar mengganti kapasitor yang rusak.",
+      "analogi": "Seperti mendorong ayunan tepat di iramanya: dorongan kecil membuat ayunan makin tinggi. Kapasitor yang tertala pada harmonisa membuat harmonisa itu membesar.",
+      "rumus": "Qc = P × (tan φ1 − tan φ2), dengan φ1 dari faktor daya awal dan φ2 dari target. Orde resonansi h ≈ √(Ssc ÷ Qc), dengan Ssc daya hubung singkat ≈ kVA trafo ÷ impedansi trafo dan Qc daya kapasitor dalam kVAr."
+    },
+    {
+      "nama": "Beban aktual dari pengukuran, bukan pelat nama",
+      "inti": "Faktor beban motor dihitung dari daya masukan terukur atau metode slip; pembebanan trafo dihitung dalam kVA.",
+      "jelas": "Arus motor tidak turun sebanding beban, karena arus magnetisasi tetap ada. Jadi arus 45% pelat nama tidak berarti beban 45%. Motor di bawah 50% beban kehilangan efisiensi dan faktor daya, sehingga menjadi kandidat penggantian ukuran atau VSD. Kapasitas trafo dinyatakan dalam kVA, jadi kW harus dibagi faktor daya. Dua trafo paralel berbeban rendah bisa dievaluasi untuk dijalankan satu saja, asalkan keandalan dijaga.",
+      "analogi": "Seperti menilai seberapa lapar seseorang dari berapa banyak ia makan, bukan dari ukuran piringnya.",
+      "rumus": "Faktor beban = P masuk ÷ (P pelat nama ÷ η beban penuh). Metode slip: faktor beban ≈ (ns − n) ÷ (ns − n pelat nama), dengan ns kecepatan sinkron, n kecepatan terukur. Pembebanan trafo = (kW ÷ faktor daya) ÷ kVA rating. Rugi trafo = P0 + Pcu × (beban relatif)², dengan P0 rugi inti dan Pcu rugi tembaga beban penuh."
+    },
+    {
+      "nama": "Termografi panel sebanding kuadrat arus",
+      "inti": "Pemindaian termal hanya sahih pada beban tinggi, karena panas sambungan sebanding kuadrat arus.",
+      "jelas": "Sambungan longgar punya hambatan lebih besar, sehingga lebih panas. Panas itu berasal dari rugi I²R. Pada beban 20%, kenaikan suhu hanya sekitar 4% dari beban penuh, jadi cacat serius tampak normal. Pindai minimal pada 40% beban dan idealnya dekat puncak. Golongkan hasilnya dengan kriteria ANSI/NETA: 1–3 °C selidiki, 4–15 °C jadwalkan perbaikan, di atas 15 °C perbaiki segera.",
+      "analogi": "Seperti mencari ban bocor halus: saat ban kempis, bocornya tidak terdengar. Pompa dulu sampai keras, baru desisnya terdengar.",
+      "rumus": "Selisih suhu pada beban penuh ≈ selisih terukur × (100% ÷ beban saat ukur)²."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Landasan, lingkup, dan keselamatan survei kelistrikan",
+      "poin": "Survei kelistrikan adalah jalan kaki terencana dari sumber ke beban, dengan keselamatan didahulukan dan setiap angka diverifikasi silang.",
+      "jelas": "Mulailah dari meja dengan mempelajari SLD. Lalu susuri meter utama, trafo, LVMDP dan kapasitor bank, panel distribusi dan MCC, sampai motor dan pencahayaan. Setiap perbedaan antara SLD dan kondisi nyata dicatat sebagai temuan. Panel bertegangan hanya dibuka teknisi listrik klien yang berwenang, dengan izin kerja dan APD. Bandingkan meter panel dengan alat portabel terkalibrasi dan meter PLN. Selisih yang berkelipatan rapi, misalnya tepat tiga kali, biasanya berarti rasio CT salah disetel.",
+      "ingat": "Temuan berbahaya dilaporkan saat itu juga, tidak menunggu rapat penutupan."
+    },
+    {
+      "judul": "Ketidakseimbangan: rumus, ambang, dan dampak",
+      "poin": "Ketidakseimbangan tegangan di atas 1% menuntut derating, di atas 5% motor tidak dianjurkan beroperasi.",
+      "jelas": "Ukur tegangan antarfasa ketiga fasa pada waktu yang sama. Untuk arus, ukur ketiga fasa dan netral serentak dengan clamp meter true RMS. Hitung deviasi maksimum dari rata-rata dibagi rata-rata. Dampaknya kuadratis pada suhu belitan dan rugi kabel. Bandingkan beberapa titik: bila LVMDP seimbang tetapi MCC timpang, sumbernya ada di dalam pabrik. Penyebab umumnya beban satu fasa yang menumpuk di fasa tertentu, sambungan longgar, atau kabel berpenampang berbeda.",
+      "ingat": "Kecil di angka, besar di dampak."
+    },
+    {
+      "judul": "Harmonisa: gejala, besaran, dan batas IEEE 519",
+      "poin": "Kenali gejala harmonisa di lapangan, ukur THD dan TDD, lalu nilai terhadap batas IEEE 519-2014 di PCC.",
+      "jelas": "Beban non-linier seperti VSD, UPS, komputer, dan driver LED menghasilkan harmonisa. VSD 6-pulsa terutama menghasilkan harmonisa ke-5 dan ke-7, sedangkan komputer menghasilkan harmonisa ke-3. Gejalanya: netral lebih panas dari fasa, kapasitor sering rusak, pemutus trip tanpa sebab jelas, trafo panas pada beban sedang, dan alat biasa menyimpang dari alat true RMS. Yang dibandingkan dengan batas arus adalah TDD, bukan THD. Hasil di panel internal hanya indikasi yang dikonfirmasi di PCC.",
+      "ingat": "Netral lebih besar dari fasa adalah tanda kuat harmonisa triplen."
+    },
+    {
+      "judul": "Kapasitor bank, faktor daya, dan resonansi",
+      "poin": "Periksa setelan, kondisi fisik, dan risiko resonansi kapasitor bank, bukan hanya faktor dayanya.",
+      "jelas": "Bersama teknisi, baca setelan regulator, hitung step aktif dibanding step terpasang, dan periksa kapasitor yang menggembung, bocor, atau panas. Ukur arus tiap step, lalu bandingkan faktor daya di regulator dengan rasio kVArh terhadap kWh di tagihan PLN. Step yang disambung tetap tanpa regulator membuat faktor daya kapasitif dan tegangan naik di malam hari. Bila orde resonansi dekat 5 atau 7 dan ada VSD, usulkan kajian harmonisa dan reaktor detuning. Mengganti dengan unit yang sama hanya mengulang kerusakan.",
+      "ingat": "Kapasitor yang sering rusak adalah gejala, bukan penyakitnya."
+    },
+    {
+      "judul": "Motor, trafo, dan pencahayaan: mencatat beban aktual",
+      "poin": "Beban aktual dinilai dari pengukuran, bukan dari pelat nama atau arus saja.",
+      "jelas": "Faktor beban motor dihitung dari daya masukan terukur, atau dengan metode slip bila power analyzer tidak tersedia. Catat juga kelas IE, metode start, cara pengaturan aliran, dan jam operasi untuk menyaring kandidat VSD dan motor efisiensi tinggi. Pembebanan trafo dihitung dalam kVA, dan catat suhu minyak, kipas pendingin, serta kebersihan radiator. Untuk pencahayaan, hitung armatur per sirkuit, periksa jenis lampu dan ballast, lalu verifikasi dengan daya sirkuit di panel. UPS yang hanya terbebani 15% efisiensinya bisa turun dari 95% ke 88%.",
+      "ingat": "Pelat nama yang pudar ditulis tidak terbaca, bukan ditebak."
+    },
+    {
+      "judul": "Termografi panel, jebakan umum, dan pertanyaan asesor",
+      "poin": "Termografi sahih bila dilakukan pada beban tinggi, dengan setelan kamera benar dan arus beban dicatat.",
+      "jelas": "Pindai saat beban minimal 40% dan idealnya dekat puncak, lewat panel yang dibuka personel berwenang atau jendela inframerah. Setel emisivitas dan suhu pantul, catat arus dan suhu lingkungan, dan pasangkan setiap citra dengan foto visual. Golongkan selisih suhu komponen serupa dengan kriteria ANSI/NETA. Jebakan umum: membuka panel tanpa izin, menilai motor dari arus saja, mengabaikan netral, memakai alat yang bukan true RMS, menyebut pelanggaran IEEE 519 dari panel internal, dan menambah kapasitor tanpa memeriksa harmonisa.",
+      "ingat": "Pemindaian pagi saat beban 20% harus diulang di jam puncak."
+    }
+  ],
+  "peta": {
+    "baca": "Kotak tengah adalah survei kelistrikan. Empat cabang pertama adalah bagian sistem yang kamu amati sambil berjalan dari sumber ke beban. Cabang terakhir adalah gejala yang menghubungkan semuanya ke masalah mutu daya dan pemborosan.",
+    "cabang": [
+      "Panel dan trafo: cari koneksi panas dengan kamera termal, hitung pembebanan trafo, dan ukur arus netral.",
+      "Motor: bandingkan beban aktual dengan pelat nama, catat metode start dan VSD, serta periksa getaran dan suhu.",
+      "Kapasitor bank: hitung step aktif, periksa kondisi fisik kapasitor, dan cek apakah faktor daya target tercapai.",
+      "Pencahayaan: catat jenis lampu dan ballast, kontrol seperti sensor dan timer, serta kondisi dan kebersihannya.",
+      "Gejala: netral panas menandakan harmonisa, arus timpang menandakan ketidakseimbangan, dan arus kecil menandakan motor terlalu besar."
+    ]
+  },
+  "kasus": {
+    "judul": "Menyusuri panel PT Plastik Sentosa",
+    "cerita": "Yudi adalah auditor energi yang menyurvei sistem kelistrikan PT Plastik Sentosa, pabrik kemasan plastik (perusahaan fiktif). Pabrik baru memasang banyak VSD, dan sejak itu sekering kapasitor bank sering putus. Di MCC utilitas, ia mengukur tegangan tiga fasa dan daya motor pompa transfer. Pagi hari, termografi menunjukkan satu sambungan sedikit lebih panas saat beban baru 50%.",
+    "data": [
+      ["Tegangan antarfasa MCC utilitas", "402, 392, dan 389 V"],
+      ["Motor pompa transfer", "45 kW, efisiensi beban penuh 93%, daya masuk terukur 19 kW"],
+      ["Trafo", "1.250 kVA, impedansi 5%, beban 820 kW pada faktor daya 0,80"],
+      ["Kapasitor bank di bus tegangan rendah", "500 kVAr tanpa reaktor"],
+      ["Termografi pukul 08.00", "selisih 4 °C terhadap fasa lain pada beban 50%"]
+    ],
+    "tanya": "Apakah tegangan MCC timpang, apakah motor terlalu besar, berapa pembebanan trafo, apakah kapasitor berisiko resonansi, dan bagaimana golongan sambungan panas itu?",
+    "langkah": [
+      { "t": "Hitung ketidakseimbangan tegangan", "isi": "Rata-rata = (402 + 392 + 389) ÷ 3 = 1.183 ÷ 3 ≈ 394,33 V. Deviasi maksimum = 402 − 394,33 = 7,67 V. Ketidakseimbangan = 7,67 ÷ 394,33 × 100% ≈ 1,94%. Kenaikan suhu belitan ≈ 2 × 1,94² ≈ 7,6%.", "kenapa": "Di atas 1%, motor di MCC ini perlu derating dan beban satu fasa harus ditelusuri." },
+      { "t": "Hitung faktor beban motor", "isi": "Daya masukan nominal = 45 ÷ 0,93 = 48,4 kW. Faktor beban = 19 ÷ 48,4 ≈ 39%.", "kenapa": "Di bawah 50% beban, efisiensi dan faktor daya motor turun, jadi motor ini kandidat penggantian ukuran atau VSD." },
+      { "t": "Hitung pembebanan trafo", "isi": "Daya semu = 820 ÷ 0,80 = 1.025 kVA. Pembebanan = 1.025 ÷ 1.250 = 82%.", "kenapa": "Kapasitas trafo dalam kVA, jadi kW harus dibagi faktor daya." },
+      { "t": "Periksa risiko resonansi", "isi": "Ssc ≈ 1.250 ÷ 0,05 = 25.000 kVA. Ssc ÷ Qc = 25.000 ÷ 500 = 50. Orde resonansi h ≈ √50 ≈ 7,1.", "kenapa": "Orde 7,1 sangat dekat harmonisa ke-7 dari VSD 6-pulsa, jadi sekering yang sering putus kemungkinan akibat resonansi." },
+      { "t": "Perkirakan selisih suhu pada beban penuh", "isi": "Rasio arus = 100% ÷ 50% = 2. Faktor pengali = 2² = 4. Selisih pada beban penuh ≈ 4 × 4 = 16 °C.", "kenapa": "Panas sambungan sebanding kuadrat arus, jadi selisih kecil di beban rendah bisa menjadi besar di beban puncak." }
+    ],
+    "jawaban": "Tegangan MCC timpang 1,94%, di atas ambang 1%, sehingga motor perlu derating dan beban satu fasa perlu diseimbangkan. Motor pompa transfer hanya berbeban 39% dan menjadi kandidat penggantian ukuran atau VSD. Trafo terbebani 82%. Kapasitor 500 kVAr beresonansi dekat orde ke-7, jadi usulannya kajian harmonisa dan reaktor detuning. Sambungan panas diperkirakan 16 °C pada beban penuh, masuk golongan perbaiki segera, dan pemindaian diulang di jam puncak.",
+    "pelajaran": "Setiap gejala di lapangan bisa diberi angka dengan rumus sederhana. Angka itulah yang mengubah dugaan menjadi temuan dan menentukan panel mana yang perlu logger."
+  },
+  "langkah": [
+    { "t": "Pelajari SLD dan rekening PLN", "cara": "Minta SLD terbaru dan rekening 12 bulan sebelum kunjungan. Hitung rasio kVArh terhadap kWh setiap bulan dan tandai bulan dengan kelebihan kVArh.", "kenapa": "SLD adalah peta survei, dan rekening menunjukkan kapan kapasitor bermasalah.", "hasil": "Peta jalur survei dan daftar dugaan awal." },
+    { "t": "Urus izin kerja dan pendamping", "cara": "Minta izin kerja dan jadwal teknisi listrik berwenang sejak rapat pembukaan. Siapkan APD sesuai risiko busur api, kamera termal, dan clamp meter true RMS.", "kenapa": "Panel bertegangan hanya dibuka personel berwenang, dan prosesnya bisa memakan setengah hari.", "hasil": "Izin kerja, pendamping, dan alat siap." },
+    { "t": "Susuri dari sumber ke beban", "cara": "Jalani urutan meter utama, trafo, LVMDP dan kapasitor bank, panel distribusi dan MCC, lalu motor dan pencahayaan. Tandai perbedaan SLD dengan kondisi nyata dan foto label setiap panel.", "kenapa": "Urutan ini mengikuti aliran daya, sehingga terlihat di titik mana masalah mulai muncul.", "hasil": "SLD yang sudah ditandai perbedaannya." },
+    { "t": "Ukur tegangan dan arus tiga fasa serta netral", "cara": "Ukur tegangan antarfasa dan arus ketiga fasa serta netral secara serentak di panel utama dan MCC. Bandingkan meter panel dengan alat portabel dan meter PLN.", "kenapa": "Ketidakseimbangan, harmonisa, dan rasio CT yang salah terungkap dari angka ini.", "hasil": "Catatan beban per panel dengan waktu dan alat." },
+    { "t": "Periksa kapasitor bank", "cara": "Baca setelan regulator, hitung step aktif, periksa kondisi fisik, ukur arus tiap step, dan hitung orde resonansinya.", "kenapa": "Kapasitor yang rusak atau beresonansi membuat biaya kVArh dan kerusakan berulang.", "hasil": "Status kapasitor bank dan risiko resonansi." },
+    { "t": "Catat beban motor, trafo, dan pencahayaan", "cara": "Ukur daya masukan motor utama dan hitung faktor bebannya. Hitung pembebanan trafo dalam kVA. Hitung armatur per sirkuit dan verifikasi dengan daya sirkuit.", "kenapa": "Beban aktual menyaring kandidat VSD, motor efisiensi tinggi, dan penggantian lampu.", "hasil": "Daftar faktor beban dan kandidat perbaikan." },
+    { "t": "Pindai termal panel saat beban tinggi", "cara": "Jadwalkan termografi di jam beban puncak. Setel emisivitas dan suhu pantul, catat arus beban, dan pasangkan setiap citra dengan foto visual. Golongkan selisih suhu dengan kriteria ANSI/NETA.", "kenapa": "Pada beban rendah, cacat serius bisa tampak normal.", "hasil": "Foto termal panel dengan golongan prioritas." },
+    { "t": "Laporkan temuan berbahaya dan tentukan titik logger", "cara": "Laporkan segera titik panas ekstrem atau kapasitor menggembung ke penanggung jawab kelistrikan. Pilih panel yang perlu logger dari gejala yang ditemukan.", "kenapa": "Keselamatan didahulukan, dan alat ukur yang terbatas harus dipasang di tempat yang paling berarti.", "hasil": "Ceklis survei lengkap dan daftar titik pengukuran rinci." }
+  ],
+  "rangkuman": [
+    "Survei kelistrikan menyusuri sistem dari sumber ke beban dan mencocokkan SLD dengan kondisi nyata.",
+    "Ketidakseimbangan = deviasi maksimum ÷ rata-rata × 100%; di atas 1% derating, di atas 5% motor tidak dianjurkan beroperasi.",
+    "Harmonisa triplen menjumlah di netral; batas arus IEEE 519-2014 dinilai dengan TDD di PCC, bukan di panel internal.",
+    "Kapasitor bank diperiksa setelan, kondisi, dan risiko resonansinya: h ≈ √(Ssc ÷ Qc).",
+    "Faktor beban motor dihitung dari daya terukur atau slip; motor di bawah 50% beban kehilangan efisiensi dan faktor daya.",
+    "Termografi sahih pada beban tinggi, karena kenaikan suhu sambungan sebanding kuadrat arus.",
+    "Panel dibuka hanya oleh personel berwenang dengan izin kerja dan APD, dan setiap angka diverifikasi silang."
+  ],
+  "cek": [
+    { "q": "Mengapa survei kelistrikan mengikuti urutan dari sumber ke beban?", "a": "Karena urutan itu mengikuti aliran daya, sehingga SLD bisa dicocokkan langkah demi langkah dan terlihat di titik mana masalah mulai muncul." },
+    { "q": "Tiap fasa membawa harmonisa ke-3 sebesar 25 A. Berapa arus netral dari harmonisa ini?", "a": "Harmonisa triplen menjumlah di netral, jadi arus netral = 3 × 25 = 75 A, walaupun arus dasar ketiga fasa seimbang." },
+    { "q": "Arus fasa terukur 150, 128, dan 190 A. Berapa ketidakseimbangan arusnya?", "a": "Rata-rata = 468 ÷ 3 = 156 A. Deviasi maksimum = 190 − 156 = 34 A. Ketidakseimbangan = 34 ÷ 156 × 100% ≈ 21,8%." },
+    { "q": "PCC 380 V menunjukkan THD tegangan 7,2%. Apakah melanggar IEEE 519-2014?", "a": "Tidak. Untuk PCC sampai 1 kV, batas THD tegangan 8%. Nilai 7,2% masih dalam batas, tetapi dekat batas sehingga perlu dipantau." },
+    { "q": "Motor 4 kutub 50 Hz punya pelat nama 1.470 rpm dan terukur 1.485 rpm. Berapa faktor bebannya menurut metode slip?", "a": "Kecepatan sinkron 1.500 rpm. Faktor beban = (1.500 − 1.485) ÷ (1.500 − 1.470) = 15 ÷ 30 = 50%." },
+    { "q": "Beban 600 kW dengan faktor daya 0,80. Berapa kapasitor yang dibutuhkan untuk mencapai 0,95?", "a": "tan φ1 = tan(arccos 0,80) = 0,75 dan tan φ2 = tan(arccos 0,95) ≈ 0,329. Qc = 600 × (0,75 − 0,329) ≈ 253 kVAr." },
+    { "q": "Penyulang membawa arus dasar 180 A dengan harmonisa ke-5 40 A, ke-7 30 A, dan ke-11 12 A. IL = 350 A. Berapa THD arus dan TDD-nya?", "a": "Ih = √(40² + 30² + 12²) = √2.644 ≈ 51,4 A. THD arus = 51,4 ÷ 180 ≈ 28,6%. TDD = 51,4 ÷ 350 ≈ 14,7%. Yang dibandingkan dengan batas IEEE 519 adalah TDD." }
+  ]
+}
