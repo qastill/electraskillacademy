@@ -18876,7 +18876,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Selisih daya (46−18) W × 500 = 14 kW. Energi = 14 kW × 3.000 jam = 42.000 kWh. Biaya = 42.000 × 1.445 = Rp 60,69 juta per tahun. Payback = investasi dibagi angka ini.",
-   "bab": "inti-1"
+   "bab": "inti-8"
   },
   {
    "type": "theory",
@@ -18889,7 +18889,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Payback = investasi / penghematan per tahun, dalam tahun. Sederhana tetapi mengabaikan nilai waktu uang; untuk investasi besar lengkapi dengan NPV dan IRR.",
-   "bab": "inti-5"
+   "bab": "inti-8"
   }
  ],
  "4F.13": [
@@ -18904,7 +18904,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "O₂ ideal gas sekitar 2–3%, bahan bakar cair 3–4%. O₂ 8% berarti udara berlebih sekitar 60%, membawa panas keluar cerobong. Suhu gas buang tinggi juga menandakan fouling. Keduanya adalah peluang no/low cost.",
-   "bab": "inti-2"
+   "bab": "inti-3"
   },
   {
    "type": "theory",
@@ -18917,7 +18917,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial.",
-   "bab": "inti-3"
+   "bab": "inti-5"
   },
   {
    "type": "theory",
@@ -18930,7 +18930,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Neraca yang baik menyisakan selisih kecil (biasanya di bawah 5–10%). Selisih besar berarti ada beban yang belum terukur atau asumsi jam operasi salah; rekomendasi yang dibangun di atasnya tidak dapat dipercaya.",
-   "bab": "inti-4"
+   "bab": "inti-1"
   }
  ],
  "4F.14": [
@@ -18960,7 +18960,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Rapat penutupan justru dimaksudkan untuk klarifikasi fakta sebelum laporan final. Data yang disepakati bersama membuat rekomendasi lebih mungkin diimplementasikan.",
-   "bab": "langkah"
+   "bab": "inti-8"
   },
   {
    "type": "theory",
@@ -18973,7 +18973,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Pengelompokan menurut biaya memungkinkan klien langsung mengeksekusi yang tanpa biaya, sambil merencanakan anggaran untuk yang besar. Setiap rekomendasi harus terukur dan dapat diverifikasi.",
-   "bab": "inti-1"
+   "bab": "inti-4"
   },
   {
    "type": "theory",
@@ -18986,7 +18986,7 @@ window.QUIZ_BANK = {
    ],
    "a": 1,
    "explain": "Pengambil keputusan membaca ringkasan eksekutif, bukan lampiran. Isinya harus langsung menjawab: berapa boros, berapa bisa dihemat, berapa biayanya, mulai dari mana.",
-   "bab": "inti-1"
+   "bab": "inti-6"
   }
  ],
  "4F.18": [
