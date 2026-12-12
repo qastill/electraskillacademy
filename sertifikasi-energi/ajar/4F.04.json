@@ -1,0 +1,196 @@
+{
+  "kode": "4F.04",
+  "tujuan": {
+    "kenapa": "Montir yang baik membaca buku servis dan pelat spesifikasi sebelum menyentuh mesin. Chiller, boiler, kompresor, dan pompa juga punya buku servis: nameplate, log operasi, dan gambar pipa. Sistem ini sering memakan sebagian besar energi gedung atau pabrik, jadi datanya harus lengkap dan benar sebelum diukur.",
+    "bisa": [
+      "Menyusun daftar peralatan termal dan mekanikal beserta nameplate, kondisi, parameter operasi, dan log pemeliharaan.",
+      "Memprioritaskan peralatan yang didata rinci dengan menghitung daya × jam operasi.",
+      "Menghitung indikator kinerja dari data log: kW/TR dan COP chiller, efisiensi boiler, excess air, specific power, dan kebocoran udara tekan.",
+      "Memverifikasi nameplate terhadap kondisi terpasang dan memberi peringkat keandalan pada setiap data."
+    ],
+    "hasil": "Daftar peralatan termal dan mekanikal dengan foto nameplate, log operasi, P&ID atau sketsa skematik, lembar indikator kinerja, dan daftar kesenjangan data yang menjadi rencana pengukuran.",
+    "bekal": "Sebaiknya kamu sudah paham pengumpulan data gedung (4F.03) dan tahu bahwa energi = daya × waktu."
+  },
+  "singkatan": [
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 53/2018 untuk Auditor Energi." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50002 untuk audit energi, ISO 50001 untuk sistem manajemen energi, ISO 50006 untuk baseline dan indikator." },
+    { "s": "SNI", "p": "Standar Nasional Indonesia", "a": "Standar resmi Indonesia; SNI 6196 mengatur audit energi gedung." },
+    { "s": "IKE", "p": "Intensitas Konsumsi Energi", "a": "Energi per luas lantai per tahun; bila di atas target, audit rinci dilakukan." },
+    { "s": "SEU", "p": "Significant Energy Use (penggunaan energi signifikan)", "a": "Pemakai energi yang konsumsinya besar atau peluangnya besar, menurut ISO 50001." },
+    { "s": "P&ID", "p": "Piping and Instrumentation Diagram", "a": "Gambar pipa yang memuat tag peralatan, katup, instrumen, bypass, PRV, dan steam trap." },
+    { "s": "PRV", "p": "Pressure Reducing Valve (katup penurun tekanan)", "a": "Katup yang menurunkan tekanan uap dari header ke cabang." },
+    { "s": "BMS", "p": "Building Management System (sistem manajemen gedung)", "a": "Sistem komputer yang mengatur dan mencatat peralatan; angkanya harus dicek kalibrasinya." },
+    { "s": "AHU", "p": "Air Handling Unit", "a": "Mesin yang meniupkan udara dingin ke ruangan lewat saluran udara." },
+    { "s": "FCU", "p": "Fan Coil Unit", "a": "Unit kipas dan koil kecil yang mendinginkan satu ruangan." },
+    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan kapasitas pendinginan; 1 TR = 3,517 kW = 12.000 BTU per jam." },
+    { "s": "BTU", "p": "British Thermal Unit", "a": "Satuan energi panas; 12.000 BTU per jam sama dengan 1 TR." },
+    { "s": "COP", "p": "Coefficient of Performance", "a": "Kapasitas pendinginan dibagi daya listrik; makin besar makin efisien." },
+    { "s": "FAD", "p": "Free Air Delivery", "a": "Debit udara nyata yang dihasilkan kompresor, dalam m³ per menit." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur putaran motor; menurunkan putaran jauh lebih hemat daripada menutup katup." },
+    { "s": "GCV", "p": "Gross Calorific Value (nilai kalor kotor)", "a": "Nilai kalor yang memasukkan panas pengembunan uap air." },
+    { "s": "NCV", "p": "Net Calorific Value (nilai kalor bersih)", "a": "Nilai kalor tanpa panas pengembunan uap air; basisnya harus disebut." },
+    { "s": "CO", "p": "Karbon monoksida", "a": "Gas hasil pembakaran yang tidak sempurna; termasuk kerugian boiler." },
+    { "s": "TDS", "p": "Total Dissolved Solids (padatan terlarut total)", "a": "Kadar zat terlarut dalam air boiler; dijaga dengan blowdown." },
+    { "s": "HSD", "p": "High Speed Diesel", "a": "Solar untuk mesin diesel dan boiler minyak." },
+    { "s": "SOP", "p": "Standard Operating Procedure (prosedur operasi baku)", "a": "Panduan tertulis cara mengoperasikan peralatan; set point di SOP bisa berbeda dari yang aktif." },
+    { "s": "PF", "p": "Power Factor (faktor daya)", "a": "Perbandingan daya aktif dengan daya semu; dipakai untuk menghitung daya motor." }
+  ],
+  "kata": [
+    { "t": "Nameplate", "a": "Pelat spesifikasi pabrik pada peralatan, berlaku untuk kondisi baru pada kondisi uji.", "contoh": "Chiller 500 TR, 0,60 kW/TR, refrigeran R-22, tahun 2008." },
+    { "t": "Kondisi terpasang", "a": "Keadaan peralatan di lapangan saat ini, termasuk penggantian komponen dan keausan.", "contoh": "Kompresor chiller sudah diganti dengan kapasitas 400 TR." },
+    { "t": "Set point", "a": "Nilai target yang diatur pada pengendali.", "contoh": "Suhu air sejuk 7 °C atau tekanan udara tekan 7 bar(g)." },
+    { "t": "Range dan approach", "a": "Range = suhu air masuk menara − suhu air keluar. Approach = suhu air keluar − suhu bola basah udara luar.", "contoh": "Masuk 37 °C, keluar 31 °C, bola basah 28 °C: range 6 K, approach 3 K." },
+    { "t": "Low ΔT syndrome", "a": "Beda suhu air sejuk jauh di bawah desain, misalnya di bawah 3 K.", "contoh": "Air sejuk masuk 9 °C dan keluar 7 °C, sehingga pompa dan chiller bekerja tidak efisien." },
+    { "t": "Entalpi", "a": "Kandungan energi per kilogram fluida, dibaca dari tabel uap.", "contoh": "Uap jenuh 10 bar(g) sekitar 2.781 kJ/kg; air umpan 85 °C sekitar 356 kJ/kg." },
+    { "t": "Excess air", "a": "Udara pembakaran yang melebihi kebutuhan teoretis.", "contoh": "O₂ gas buang 7% berarti excess air sekitar 50%." },
+    { "t": "Blowdown", "a": "Pembuangan sebagian air boiler supaya kadar padatan terlarut tetap di bawah batas.", "contoh": "Sekitar 421 kg per jam untuk boiler 8.000 kg uap per jam." },
+    { "t": "Steam trap", "a": "Katup otomatis yang membuang kondensat tanpa membiarkan uap lolos.", "contoh": "Steam trap yang bocor membuang uap mahal ke saluran." },
+    { "t": "Nm³", "a": "Normal meter kubik: volume gas yang dikoreksi ke kondisi suhu dan tekanan acuan.", "contoh": "Konsumsi gas boiler 620 Nm³ per jam." },
+    { "t": "Specific power", "a": "Daya listrik kompresor dibagi FAD, dalam kW per (m³/menit).", "contoh": "68 kW ÷ 11,2 m³/menit = 6,07, masih wajar." },
+    { "t": "Wire-to-water", "a": "Efisiensi gabungan motor dan pompa: daya hidraulik dibagi daya listrik.", "contoh": "9,81 kW hidraulik ÷ 17,5 kW listrik = 56%." },
+    { "t": "Hour meter", "a": "Penghitung jam operasi pada mesin, sumber independen untuk memeriksa pernyataan operator.", "contoh": "Hour meter kompresor menunjukkan jam loaded dan unloaded." },
+    { "t": "Peringkat keandalan", "a": "Urutan kepercayaan sumber data: diukur auditor, instrumen tetap atau BMS, nameplate, lalu estimasi atau lisan.", "contoh": "Daya blower terukur 28,5 kW diberi peringkat 1." }
+  ],
+  "teori": [
+    {
+      "nama": "Prioritas berdasarkan daya × jam operasi",
+      "inti": "Peralatan yang didata rinci dipilih dari perkiraan konsumsinya, bukan dari besarnya nameplate.",
+      "jelas": "Waktu survei sering hanya dua hari untuk ratusan peralatan. Hitung perkiraan konsumsi setiap kelompok: daya rata-rata dikali jam operasi setahun. Urutkan dari yang terbesar. Kelompok teratas yang bersama-sama mencakup sekitar 80% konsumsi didata rinci, sisanya didata ringkas. Cara ini sejalan dengan penentuan SEU dalam ISO 50001. Peralatan kecil yang menyala hampir sepanjang tahun bisa lebih besar konsumsinya daripada peralatan besar yang jarang menyala.",
+      "analogi": "Seperti menghitung pulsa: telepon singkat tapi sering bisa lebih mahal daripada satu telepon panjang.",
+      "rumus": "Energi (kWh) = daya rata-rata (kW) × jam operasi. Porsi = energi kelompok ÷ total energi × 100%."
+    },
+    {
+      "nama": "Kinerja chiller: kapasitas aktual, kW/TR, dan COP",
+      "inti": "Kinerja chiller dihitung dari kapasitas pendinginan nyata, bukan dari TR nameplate.",
+      "jelas": "Kapasitas nyata dihitung dari aliran air sejuk dan beda suhunya. Ubah ke TR dengan membagi 3,517. Lalu bagi daya listrik dengan TR nyata. Chiller sentrifugal berpendingin air yang baik biasanya 0,55–0,70 kW/TR, dan di atas 1,0 kW/TR menandakan masalah. ΔT air sejuk yang sehat sekitar 5–6 K. Approach menara pendingin yang baik 3–5 K. Kesalahan klasik adalah membagi daya dengan TR nameplate sehingga chiller tampak sangat efisien.",
+      "analogi": "Seperti menilai irit tidaknya motor: kamu membagi bensin dengan jarak yang benar-benar ditempuh, bukan dengan jarak yang tertulis di brosur.",
+      "rumus": "Q (kW) = aliran (L/s) × 4,19 × ΔT (K); 4,19 adalah kalor jenis air dalam kJ/kg·K. TR = Q ÷ 3,517. kW/TR = daya listrik ÷ TR. COP = Q ÷ daya listrik = 3,517 ÷ (kW/TR)."
+    },
+    {
+      "nama": "Efisiensi boiler dan pembakaran",
+      "inti": "Efisiensi boiler dihitung langsung dari uap dan bahan bakar, atau tidak langsung dari kerugian, dengan basis nilai kalor yang jelas.",
+      "jelas": "Metode langsung membagi energi berguna dengan energi bahan bakar. Energi berguna adalah laju uap dikali kenaikan entalpi dari air umpan ke uap. Metode tidak langsung adalah 100% dikurangi kerugian: gas buang kering, uap air, CO, radiasi, dan blowdown. O₂ gas buang boiler gas alam yang baik sekitar 2–3%, setara excess air 10–15%. Efisiensi boiler gas basis GCV sekitar 80–84% tanpa economizer dan 86–90% dengan economizer. Metode langsung sangat peka terhadap laju uap, jadi sumbernya harus diverifikasi.",
+      "analogi": "Seperti menanak nasi: dari semua gas di tabung, berapa yang benar-benar masuk ke nasi, dan berapa yang hilang ke udara sekitar.",
+      "rumus": "Efisiensi langsung = laju uap × (entalpi uap − entalpi air umpan) ÷ (laju bahan bakar × nilai kalor). Excess air ≈ O₂ ÷ (21 − O₂). Blowdown = uap × TDS umpan ÷ (TDS boiler − TDS umpan)."
+    },
+    {
+      "nama": "Udara tekan dan hukum afinitas pompa serta kipas",
+      "inti": "Udara tekan dinilai dari specific power dan kebocoran; pompa dan kipas dinilai dari efisiensi dan cara pengaturannya.",
+      "jelas": "Specific power sekitar 6–8 kW per (m³/menit) pada 7 bar(g) tergolong wajar. Kebocoran diuji saat tidak ada pemakaian udara, sehingga semua udara yang dihasilkan hanya mengisi kebocoran. Target praktik baik kebocoran di bawah 10%. Tiap penurunan tekanan 1 bar menghemat sekitar 6–8% daya. Untuk pompa dan kipas, hukum afinitas menunjukkan daya turun dengan pangkat tiga putaran. Karena itu menurunkan putaran dengan VSD jauh lebih hemat daripada menutup katup.",
+      "analogi": "Seperti mengayuh sepeda: sedikit memperlambat kayuhan membuat kakimu jauh lebih ringan, bukan hanya sedikit lebih ringan.",
+      "rumus": "Specific power = daya loaded ÷ FAD. Kebocoran (%) = waktu loaded ÷ (loaded + unloaded) × 100. Daya hidraulik (kW) = Q (m³/s) × H (m) × 9,81. Hukum afinitas: aliran ∝ putaran, head ∝ putaran², daya ∝ putaran³."
+    },
+    {
+      "nama": "Verifikasi nameplate dan peringkat keandalan data",
+      "inti": "Setiap angka diberi sumber dan peringkat keandalan, dari pengukuran auditor sampai pernyataan lisan.",
+      "jelas": "Nameplate menggambarkan kondisi baru, bukan kondisi sekarang. Kompresor bisa sudah diganti, impeler dipangkas, refrigeran diretrofit, atau motor di-rewind. Daya nameplate motor adalah daya poros keluaran, bukan daya listrik masukan. Karena itu daya dihitung dari tegangan, arus, dan faktor daya yang terukur. Peringkat keandalan: 1 pengukuran auditor dengan alat terkalibrasi, 2 instrumen tetap atau BMS, 3 nameplate atau desain, 4 estimasi atau lisan.",
+      "analogi": "Seperti berat badan yang tertulis di kartu pelajar lama: angka itu benar saat dicatat, tetapi timbangan hari ini yang menunjukkan keadaan sebenarnya.",
+      "rumus": "Daya masukan motor tiga fasa (kW) = √3 × V × I × PF ÷ 1.000, dengan V tegangan (V), I arus (A), PF faktor daya."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Lingkup data termal-mekanikal dan landasan standarnya",
+      "poin": "Kumpulkan data peralatan dan data operasinya, lalu verifikasi terhadap kondisi terpasang, mulai dari konsumsi terbesar.",
+      "jelas": "Unit ini meliputi boiler dan sistem uap, chiller dan tata udara, pompa, kipas, kompresor udara, dan jaringan distribusinya. Bukti kompetensinya adalah daftar peralatan dengan nameplate, log operasi, dan P&ID atau skematik. Dalam SNI 6196, pekerjaan ini termasuk audit rinci. Dalam ISO 50002, ia berada di tahap pengumpulan data, dan auditor wajib mencatat keandalan data. Variabel relevan untuk chiller di iklim tropis antara lain suhu udara luar, okupansi, dan jam operasi. Urutan kerja yang efisien: kaji dokumen, wawancarai operator, verifikasi di lapangan, lalu rencanakan pengukuran.",
+      "ingat": "Daya × jam menentukan siapa yang didata rinci."
+    },
+    {
+      "judul": "Data chiller dan tata udara",
+      "poin": "Kinerja chiller dinilai dari kapasitas aktual dan kW/TR, bukan dari nameplate.",
+      "jelas": "Catat kapasitas dan daya desain, refrigeran, tahun, jumlah unit, dan logika staging. Dari log atau BMS, kumpulkan aliran dan suhu air sejuk dan air kondensor, daya kompresor, dan jam operasi per unit. Untuk AHU dan FCU, catat daya kipas, set point, beda tekanan filter, posisi damper udara luar, dan jadwal nyata. Nameplate berlaku pada kondisi uji, padahal air kondensor di iklim tropis lebih panas. Chiller gedung juga lebih sering bekerja pada beban parsial. Tiga chiller yang menyala bersama pada beban 40–45% adalah tanda staging perlu dikaji.",
+      "ingat": "Bagi daya dengan TR nyata, bukan TR nameplate."
+    },
+    {
+      "judul": "Data boiler dan sistem uap",
+      "poin": "Data boiler harus cukup untuk menghitung efisiensi, dan kerugian di distribusi uap juga dicatat.",
+      "jelas": "Catat kapasitas, tekanan dan suhu uap, bahan bakar dan nilai kalornya dengan basis GCV atau NCV, jenis burner, economizer, suhu air umpan, blowdown, serta meter bahan bakar dan uap. Dari log, kumpulkan O₂ dan suhu gas buang, laju uap, dan bahan bakar harian. Air umpan di bawah 80 °C menandakan kondensat tidak dikembalikan. Untuk distribusi, kumpulkan P&ID atau buat sketsa: header, PRV, isolasi, steam trap, dan nasib kondensat. Bahan bakar di log dicocokkan dengan tagihan, dan selisih di atas sekitar ±5% harus dijelaskan.",
+      "ingat": "Kerugian besar sering terjadi di luar boiler."
+    },
+    {
+      "judul": "Udara tekan, pompa, dan kipas",
+      "poin": "Udara tekan dinilai dari specific power dan kebocoran; pompa dan kipas dari efisiensi dan cara pengaturannya.",
+      "jelas": "Untuk kompresor, catat tipe, daya, FAD, set point load dan unload, mode kontrol, jam loaded dan unloaded, pengering, tangki, dan tekanan di titik pakai terjauh. Uji kebocoran saat pabrik libur atau istirahat shift. Untuk pompa, catat nameplate, aliran, head dari selisih manometer, daya, putaran, dan mode kontrol. Pompa yang diatur dengan katup throttling sering bekerja jauh dari titik efisiensi terbaik. Hukum afinitas menunjukkan penurunan aliran 20% lewat putaran membuat daya tinggal 0,512 kali semula.",
+      "ingat": "Daya kipas dan pompa turun dengan pangkat tiga putaran, bukan lurus."
+    },
+    {
+      "judul": "Data operasi: set point, jam kerja, dan log pemeliharaan",
+      "poin": "Data operasi adalah pengali konsumsi dan sering lebih menentukan daripada nameplate.",
+      "jelas": "Langkahnya lima. Minta jadwal resmi dan log 12 bulan. Wawancarai operator dengan pertanyaan terstruktur, termasuk operator shift malam. Cek silang dengan hour meter, tren BMS, dan catatan satpam. Catat set point yang aktif di pengendali, bukan yang tertulis di SOP. Pilah jam operasi per zona dan per periode. Log pemeliharaan dibaca sebagai petunjuk degradasi, misalnya penambahan refrigeran berulang atau rewind motor yang menurunkan efisiensi sekitar 1–2% setiap kali.",
+      "ingat": "Petunjuk dari log adalah alasan untuk mengukur, bukan kesimpulan."
+    },
+    {
+      "judul": "Verifikasi nameplate dan klasifikasi keandalan data",
+      "poin": "Bandingkan nameplate dengan kondisi terpasang, lalu beri setiap angka sumber dan peringkat keandalan.",
+      "jelas": "Potret nameplate, nomor seri, tag, kondisi fisik, dan gauge saat peralatan bekerja. Bandingkan dengan daftar aset dan berkas modifikasi. Ukur arus, tegangan, faktor daya, putaran, suhu, dan tekanan dengan alat terkalibrasi. Contoh dari bahan modul: motor blower bernameplate 37 kW ternyata hanya menyerap sekitar 28,5 kW. Pompa yang terukur 2.900 rpm padahal tercatat 1.450 rpm berarti motornya sudah diganti. Rekonsiliasi antarsumber, misalnya BMS dengan pengukuran sesaat, menjadi bukti kerja yang kuat.",
+      "ingat": "Nameplate adalah pembanding, bukan kenyataan."
+    },
+    {
+      "judul": "Jebakan umum dan pertanyaan asesor",
+      "poin": "Kebanyakan jebakan berasal dari data yang tidak diverifikasi dan rumus yang tertukar.",
+      "jelas": "Jebakan hitung: membagi dengan TR nameplate, lupa mengurangkan entalpi air umpan, mencampur GCV dan NCV, menghitung excess air dengan O₂ ÷ 21, dan menukar range dengan approach. Jebakan data: memakai daya nameplate motor sebagai daya listrik, mencatat kapasitas chiller tanpa jumlah unit yang menyala, dan percaya angka BMS tanpa status kalibrasi. Selalu lakukan uji kewajaran. Boiler tanpa economizer dengan efisiensi di atas 90% patut dicurigai. Asesor akan meminta kamu menunjukkan daftar peralatan dan menghitung satu indikator dari log.",
+      "ingat": "Sebelum memakai angka, tanyakan: ini dari nameplate, BMS, atau hasil ukur?"
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu data termal dan mekanikal. Tiga cabang pertama adalah tiga sistem besar: tata udara, sistem uap, dan udara tekan. Dua cabang terakhir berlaku untuk semua sistem: bagaimana peralatan dijalankan, dan apakah datanya sesuai kenyataan.",
+    "cabang": [
+      "Tata udara: chiller dengan TR, kW, dan refrigerannya, AHU dan FCU, serta pompa dan cooling tower.",
+      "Sistem uap: boiler dengan kapasitas dan bahan bakarnya, distribusi dan isolasi, serta steam trap dan kondensat.",
+      "Udara tekan: kompresor dengan kW, FAD, dan tekanan, pengering dan tangki, serta jaringan dan kebocorannya.",
+      "Parameter operasi: set point, jam kerja, log pemeliharaan, dan P&ID yang menunjukkan cara peralatan dijalankan.",
+      "Verifikasi: nameplate dibandingkan kondisi aktual, modifikasi dicatat, dan setiap unit difoto beserta nomor serinya."
+    ]
+  },
+  "kasus": {
+    "judul": "Membaca data chiller, boiler, dan kompresor di PT Sari Rasa",
+    "cerita": "Bayu mengumpulkan data termal dan mekanikal di PT Sari Rasa, pabrik makanan ringan (perusahaan fiktif). Kepala teknik bangga karena layar BMS menunjukkan chiller sangat efisien. Operator boiler menyebut burner baru disetel. Bayu ingin memeriksa semua klaim itu dengan data log dan uji sederhana sebelum menyusun rencana pengukuran.",
+    "data": [
+      ["Chiller (nameplate 200 TR)", "aliran air sejuk 1.200 L/menit, masuk 12,2 °C, keluar 7,0 °C, daya terukur 120 kW"],
+      ["Boiler gas", "O₂ gas buang tercatat 6% di log"],
+      ["Kompresor sekrup", "daya loaded 75 kW, FAD 12 m³/menit"],
+      ["Uji kebocoran saat libur", "loaded 80 detik, unloaded 320 detik per siklus"],
+      ["Operasi dan tarif", "6.000 jam per tahun, tarif ilustrasi Rp 1.300 per kWh"]
+    ],
+    "tanya": "Berapa kW/TR dan COP chiller yang sebenarnya, berapa excess air boiler, dan berapa biaya kebocoran udara tekan per tahun?",
+    "langkah": [
+      { "t": "Hitung kapasitas chiller aktual", "isi": "Aliran 1.200 ÷ 60 = 20 L/s. ΔT = 12,2 − 7,0 = 5,2 K. Q = 20 × 4,19 × 5,2 = 435,8 kW. TR = 435,8 ÷ 3,517 = 123,9 TR.", "kenapa": "Kinerja harus dihitung dari pendinginan yang benar-benar dihasilkan." },
+      { "t": "Hitung kW/TR dan COP", "isi": "kW/TR = 120 ÷ 123,9 = 0,97. COP = 435,8 ÷ 120 = 3,63. Bila dibagi TR nameplate: 120 ÷ 200 = 0,60, tampak sangat baik padahal salah.", "kenapa": "Angka 0,97 mendekati batas boros 1,0 kW/TR, jauh di atas kisaran baik 0,55–0,70." },
+      { "t": "Hitung excess air boiler", "isi": "Excess air ≈ 6 ÷ (21 − 6) = 6 ÷ 15 = 40%.", "kenapa": "Acuan gas alam 10–15%, jadi klaim burner baru disetel perlu dicek dengan uji gas buang." },
+      { "t": "Hitung kebocoran udara tekan", "isi": "Kebocoran = 80 ÷ (80 + 320) = 20%. Laju bocor 0,20 × 12 = 2,4 m³/menit. Specific power 75 ÷ 12 = 6,25 kW per (m³/menit).", "kenapa": "Saat tidak ada pemakaian, semua udara yang dihasilkan hanya mengisi kebocoran." },
+      { "t": "Hitung biaya kebocoran", "isi": "Daya untuk bocor 2,4 × 6,25 = 15 kW. Energi 15 × 6.000 = 90.000 kWh per tahun. Biaya 90.000 × Rp 1.300 = Rp 117 juta per tahun.", "kenapa": "Angka rupiah membuat temuan mudah dipahami manajemen." },
+      { "t": "Beri peringkat keandalan", "isi": "Daya chiller dan daya kompresor diberi peringkat 1 (diukur). Aliran air sejuk dari flow meter tetap diberi peringkat 2 dan dimasukkan ke rencana pengukuran ultrasonik. O₂ dari log diberi peringkat 2.", "kenapa": "Kesimpulan hanya kuat bila sumber datanya jelas." }
+    ],
+    "jawaban": "Chiller bekerja pada 0,97 kW/TR (COP 3,63), bukan 0,60 seperti kesan dari TR nameplate. Excess air boiler sekitar 40%, jauh di atas acuan 10–15%. Kebocoran udara tekan 20% menyerap 15 kW atau sekitar Rp 117 juta per tahun. Ketiganya masuk rencana pengukuran prioritas.",
+    "pelajaran": "Angka nameplate dan klaim lisan bisa sangat menyesatkan. Hitung dari data nyata dan beri setiap angka sumbernya."
+  },
+  "langkah": [
+    { "t": "Minta dokumen sebelum survei", "cara": "Minta nameplate per unit, jam operasi, set point, log 12 bulan, log pemeliharaan, dan P&ID. Jangan puas dengan ringkasan kapasitas total.", "kenapa": "Kapasitas total tidak cukup untuk audit rinci.", "hasil": "Paket dokumen awal." },
+    { "t": "Susun peringkat konsumsi", "cara": "Hitung daya rata-rata × jam operasi setiap kelompok peralatan, urutkan, dan tandai yang bersama-sama mencakup sekitar 80%.", "kenapa": "Waktu survei terbatas, jadi fokus pada yang terbesar.", "hasil": "Daftar peralatan prioritas." },
+    { "t": "Buat daftar peralatan", "cara": "Buat tabel dengan kolom tag, lokasi, nameplate, kondisi, parameter operasi, jam kerja, dan catatan log. Pisahkan per sistem: tata udara, uap, udara tekan, pompa, dan kipas.", "kenapa": "Tabel ini menjadi bukti utama unit dan dasar semua hitungan.", "hasil": "Daftar peralatan termal dan mekanikal." },
+    { "t": "Wawancarai operator", "cara": "Tanyakan jam nyala dan mati, set point dan alasannya, override yang biasa dilakukan, dan keluhan. Libatkan operator shift malam.", "kenapa": "Kebiasaan nyata sering hanya diketahui operator lapangan.", "hasil": "Catatan wawancara per peralatan." },
+    { "t": "Verifikasi di lapangan", "cara": "Foto nameplate, nomor seri, tag, dan gauge saat mesin bekerja. Catat set point aktif di pengendali. Ukur arus, tegangan, faktor daya, putaran, suhu, dan tekanan sederhana.", "kenapa": "Nameplate dan SOP sering tidak sama dengan kenyataan.", "hasil": "Foto dan data verifikasi." },
+    { "t": "Hitung indikator kinerja dari log", "cara": "Hitung kW/TR dan COP chiller, efisiensi dan excess air boiler, specific power dan kebocoran kompresor, serta efisiensi wire-to-water pompa.", "kenapa": "Indikator menunjukkan di mana peluang paling besar.", "hasil": "Lembar indikator kinerja." },
+    { "t": "Lakukan uji kewajaran dan rekonsiliasi", "cara": "Bandingkan hasil dengan nilai acuan. Cocokkan bahan bakar di log dengan tagihan dan BMS dengan pengukuran sesaat.", "kenapa": "Hasil yang tidak wajar biasanya berasal dari data masukan yang salah.", "hasil": "Catatan selisih dan data yang dicurigai." },
+    { "t": "Beri peringkat keandalan", "cara": "Beri setiap angka kode sumber dan peringkat 1 sampai 4.", "kenapa": "Pembaca laporan dan asesor perlu tahu seberapa kuat setiap angka.", "hasil": "Lembar data berperingkat." },
+    { "t": "Ubah kesenjangan menjadi rencana pengukuran", "cara": "Daftar semua data peringkat 3 dan 4 pada peralatan prioritas, lalu tentukan alat, titik, dan durasi ukurnya.", "kenapa": "Data yang lemah pada peralatan besar harus diperkuat dengan pengukuran.", "hasil": "Usulan rencana pengukuran." }
+  ],
+  "rangkuman": [
+    "Sistem termal dan mekanikal sering memakan sebagian besar energi, jadi datanya didahulukan.",
+    "Peralatan yang didata rinci dipilih dari daya × jam operasi, sampai sekitar 80% konsumsi.",
+    "Chiller dinilai dari kW/TR aktual: Q = L/s × 4,19 × ΔT, TR = Q ÷ 3,517; yang baik 0,55–0,70 kW/TR.",
+    "Boiler dinilai dari efisiensi dengan basis nilai kalor yang jelas; excess air ≈ O₂ ÷ (21 − O₂).",
+    "Udara tekan dinilai dari specific power dan kebocoran; daya pompa dan kipas turun dengan pangkat tiga putaran.",
+    "Set point dicatat dari pengendali, dan jam operasi dicek silang dengan hour meter dan BMS.",
+    "Setiap angka diberi sumber dan peringkat keandalan; nameplate hanya pembanding."
+  ],
+  "cek": [
+    { "q": "Berapa kW pendinginan dalam 1 TR?", "a": "3,517 kW, setara 12.000 BTU per jam." },
+    { "q": "Apa beda range dan approach menara pendingin?", "a": "Range = suhu air masuk − suhu air keluar menara. Approach = suhu air keluar − suhu bola basah udara luar." },
+    { "q": "Data komisioning chiller menyebut 0,8 kW/TR. Berapa COP-nya?", "a": "COP = 3,517 ÷ 0,8 = 4,40." },
+    { "q": "Kipas AHU 22 kW pada kecepatan penuh. Aliran diturunkan 30% dengan VSD. Berapa daya barunya?", "a": "22 × 0,7³ = 22 × 0,343 = 7,5 kW." },
+    { "q": "Aliran air sejuk 1.400 L/menit, suhu masuk 12,4 °C, keluar 6,9 °C, daya 130 kW. Berapa kW/TR aktualnya?", "a": "Q = 23,33 L/s × 4,19 × 5,5 = 537,7 kW = 152,9 TR. kW/TR = 130 ÷ 152,9 = 0,85." },
+    { "q": "Boiler menghasilkan uap 5.000 kg/jam (entalpi 2.781 kJ/kg) dari air umpan 356 kJ/kg, dengan gas 400 Nm³/jam bernilai kalor 38 MJ/Nm³. Berapa efisiensi langsungnya?", "a": "Energi berguna 5.000 × 2.425 = 12.125 MJ/jam. Energi gas 400 × 38 = 15.200 MJ/jam. Efisiensi 12.125 ÷ 15.200 = 79,8% basis GCV." },
+    { "q": "Mengapa daya nameplate motor tidak boleh dipakai sebagai daya listrik aktual?", "a": "Karena daya nameplate adalah daya poros keluaran pada kondisi uji. Daya listrik nyata dihitung dari √3 × V × I × PF yang terukur, dan bisa jauh berbeda." }
+  ]
+}

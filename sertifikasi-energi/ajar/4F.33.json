@@ -1,0 +1,196 @@
+{
+  "kode": "4F.33",
+  "tujuan": {
+    "kenapa": "Tungku industri bekerja seperti oven di dapur, tetapi suhunya bisa di atas 1.000 °C. Pada suhu setinggi itu, sebagian besar panas justru lolos lewat gas buang, pintu, dan dinding, bukan masuk ke bahan. Karena efisiensi tungku sering rendah, setiap rugi yang berhasil kamu tekan bisa menghemat banyak bahan bakar.",
+    "bisa": [
+      "Menjelaskan komponen utama dan klasifikasi tungku industri.",
+      "Menghitung efisiensi tungku dengan metode langsung dari panas yang diserap bahan.",
+      "Menghitung rugi gas buang, rugi hidrogen dan kelembapan, rugi bukaan, dan rugi dinding, lalu menyusun neraca panas.",
+      "Memilih langkah hemat untuk pembakaran, pemulihan panas, bukaan, dinding, suhu operasi, dan beban.",
+      "Menyusun daftar data dan titik ukur untuk audit tungku."
+    ],
+    "hasil": "Neraca panas tungku yang memuat panas ke bahan, rugi gas buang, rugi hidrogen dan kelembapan, rugi bukaan dan dinding, disertai daftar langkah hemat dan perkiraan penghematannya.",
+    "bekal": "Sebaiknya kamu sudah paham rumus panas Q = m × Cp × ΔT dan cara menghitung udara lebih dari kadar O2 gas buang."
+  },
+  "singkatan": [
+    { "s": "GCV", "p": "Gross Calorific Value (nilai kalor atas)", "a": "Panas yang dilepas 1 kg bahan bakar bila uap air hasil pembakaran ikut mengembun, dalam kkal/kg." },
+    { "s": "EA", "p": "Excess Air (udara lebih)", "a": "Udara pembakaran yang melebihi kebutuhan teoretis, dalam persen, dihitung dari kadar O2 gas buang." },
+    { "s": "CO", "p": "Carbon monoxide (karbon monoksida)", "a": "Gas hasil pembakaran tidak sempurna; kenaikannya menandakan udara pembakaran sudah terlalu sedikit." },
+    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama pembangunan Jerman yang ikut menyusun panduan audit energi 2017 untuk Vietnam, sumber modul ini." }
+  ],
+  "kata": [
+    { "t": "Stok", "a": "Bahan atau muatan yang dipanaskan di dalam tungku.", "contoh": "Billet baja yang dipanaskan sebelum dicanai." },
+    { "t": "Refraktori", "a": "Bahan tahan api pelapis ruang bakar yang menahan panas dan tidak bereaksi dengan bahan proses.", "contoh": "Bata tahan api atau serat keramik di dinding tungku." },
+    { "t": "Tungku batch", "a": "Tungku yang diisi satu muatan, dipanaskan, lalu dibongkar sebelum muatan berikutnya.", "contoh": "Tungku perlakuan panas yang dinyalakan setiap pagi." },
+    { "t": "Tungku kontinu", "a": "Tungku yang bahannya masuk dan keluar terus-menerus.", "contoh": "Tungku tipe pusher atau walking beam di pabrik baja canai." },
+    { "t": "Rekuperator", "a": "Penukar panas yang memindahkan panas gas buang ke udara pembakaran secara terus-menerus lewat dinding pemisah.", "contoh": "Udara pembakaran naik dari 40 °C ke 300 °C sebelum masuk burner." },
+    { "t": "Regenerator", "a": "Penukar panas yang menyimpan panas gas buang di massa penyimpan, lalu melepasnya ke udara pembakaran secara bergantian.", "contoh": "Tumpukan bata yang dipanaskan gas buang, lalu alirannya dibalik." },
+    { "t": "Infiltrasi udara", "a": "Udara luar yang masuk ke tungku lewat pintu atau celah tanpa melewati burner.", "contoh": "Udara dingin terisap lewat pintu karena tekanan tungku negatif." },
+    { "t": "Emisivitas", "a": "Perbandingan pancaran panas suatu permukaan terhadap benda hitam ideal, bernilai antara 0 dan 1.", "contoh": "Emisivitas 0,8 untuk permukaan dalam tungku." },
+    { "t": "Neraca panas", "a": "Daftar semua panas yang masuk dan keluar tungku dalam satu satuan dan dalam persen.", "contoh": "Masukan 100% terbagi menjadi panas ke baja 30% dan berbagai rugi." },
+    { "t": "Zona perendaman", "a": "Bagian akhir tungku tempat suhu bahan diratakan sampai ke inti sebelum dikeluarkan.", "contoh": "Suhu operasi tungku diukur di dinding samping zona ini." },
+    { "t": "Dekarburisasi", "a": "Hilangnya karbon dari permukaan baja karena dipanaskan terlalu tinggi atau terlalu lama.", "contoh": "Permukaan baja menjadi lebih lunak dan mutu produk turun." },
+    { "t": "Konsumsi spesifik", "a": "Bahan bakar per satuan produk, misalnya liter per ton.", "contoh": "Tungku memakai 48,6 liter minyak per ton baja." }
+  ],
+  "teori": [
+    {
+      "nama": "Efisiensi tungku metode langsung",
+      "inti": "Efisiensi adalah panas yang diserap bahan dibagi panas bahan bakar pada periode yang sama.",
+      "jelas": "Panas ke bahan dihitung dari massa bahan, kalor jenisnya, dan kenaikan suhunya. Panas bahan bakar adalah massa bahan bakar dikali GCV. Karena suhu tungku sangat tinggi, efisiensi sekitar 25–30% bukan hal aneh. Metode ini hanya memberi satu angka total. Untuk tahu penyebab rugi, kamu perlu metode tak langsung.",
+      "analogi": "Seperti menghitung berapa bagian panas kompor yang benar-benar masuk ke masakan, bukan ke udara dapur.",
+      "rumus": "η = panas ke stok ÷ panas bahan bakar × 100%. Panas ke stok Q = m × Cp × (t2 − t1). m massa stok (kg), Cp kalor jenis stok (kkal/kg·°C), t2 suhu akhir dan t1 suhu awal bahan (°C). Panas bahan bakar = massa bahan bakar (kg) × GCV (kkal/kg)."
+    },
+    {
+      "nama": "Rugi gas buang, hidrogen, dan kelembapan",
+      "inti": "Gas buang yang keluar panas membawa rugi terbesar, dan air di gas buang membawa rugi penguapan.",
+      "jelas": "Rugi gas buang bergantung pada massa gas buang dan suhunya. Udara lebih yang besar menambah massa gas buang, jadi rugi ikut naik. Hidrogen dalam bahan bakar terbakar menjadi air, dan 1 kg hidrogen menghasilkan 9 kg air. Air itu harus diuapkan dan dipanaskan sampai suhu gas buang. Rugi hidrogen tidak bisa dihilangkan, tetapi mengecil bila suhu gas buang turun.",
+      "analogi": "Seperti membuka jendela mobil saat AC menyala: makin banyak udara yang lewat dan makin besar beda suhunya, makin banyak energi yang hilang.",
+      "rumus": "Rugi gas buang (%) = m × Cp × ΔT × 100 ÷ GCV, dengan m massa gas buang per kg bahan bakar dan Cp sekitar 0,24 kkal/kg·°C. Rugi hidrogen (%) = 9 × H2 × [584 + 0,45 × (Tfg − Tamb)] × 100 ÷ GCV. Rugi kelembapan memakai rumus yang sama dengan kadar air menggantikan 9 × H2. Angka 584 kkal/kg adalah panas penguapan air, 0,45 kalor jenis uap air, Tfg suhu gas buang, Tamb suhu udara sekitar."
+    },
+    {
+      "nama": "Rugi radiasi bukaan dan rugi dinding",
+      "inti": "Bagian dalam tungku yang sangat panas memancarkan radiasi lewat setiap bukaan, dan dinding melepas panas lewat permukaannya.",
+      "jelas": "Pancaran radiasi naik sangat tajam di atas 1.000 °C, jadi bukaan kecil pun membuang banyak panas. Rugi bukaan dihitung dari faktor benda hitam, emisivitas, faktor radiasi bukaan, dan luas bukaan. Faktor-faktor itu dibaca dari kurva standar. Rugi dinding dihitung per zona dari laju rugi per m² dikali luasnya. Rugi bukaan sebanding dengan lama bukaan terbuka.",
+      "analogi": "Seperti membuka pintu oven panas: wajahmu langsung terasa panas karena radiasi, walau pintunya hanya dibuka sebentar.",
+      "rumus": "Rugi bukaan (kkal/jam) = faktor benda hitam × emisivitas × faktor radiasi bukaan × luas bukaan. Rugi dinding (kkal/jam) = jumlah (laju rugi per m² × luas tiap zona). Persen rugi = rugi × 100 ÷ (bahan bakar × GCV)."
+    },
+    {
+      "nama": "Neraca panas: masukan sama dengan keluaran",
+      "inti": "Semua panas yang masuk harus sama dengan panas ke bahan ditambah semua rugi.",
+      "jelas": "Masukan berasal dari bahan bakar dan listrik; 1 kWh listrik setara 860 kkal. Keluaran berguna adalah panas ke bahan. Rugi yang dihitung adalah gas buang, hidrogen dan kelembapan, air pendingin, bukaan, dan dinding. Sisa dari 100% disebut rugi tak terhitung, misalnya panas tersimpan, pembakaran tak sempurna, rambatan lantai, dan kerak. Bila sisa itu sangat besar, periksa ulang datamu.",
+      "analogi": "Seperti buku kas: uang masuk harus sama dengan uang keluar ditambah saldo. Bila tidak cocok, ada catatan yang salah.",
+      "rumus": "Rugi tak terhitung (%) = 100 − (panas ke bahan + semua rugi terhitung) dalam persen. Rugi air pendingin = laju air × kenaikan suhu × 1 kkal/kg·°C."
+    },
+    {
+      "nama": "Memulihkan panas gas buang",
+      "inti": "Panas gas buang bisa dipakai memanaskan udara pembakaran atau bahan, sehingga bahan bakar berkurang.",
+      "jelas": "Udara pembakaran yang sudah panas tidak perlu dipanaskan lagi oleh bahan bakar. Panas yang dibawanya dihitung dari massa udara, kalor jenisnya, dan kenaikan suhunya. Perkiraan awal bahan bakar yang dihemat adalah panas itu dibagi GCV. Udara panas bervolume lebih besar, jadi saluran dan blower harus diperiksa. Pada minyak berat bersulfur tinggi, pemanas udara bisa tersumbat dan terkorosi.",
+      "analogi": "Seperti memakai air hangat sisa merebus telur untuk mencuci piring, daripada membuangnya lalu memanaskan air baru.",
+      "rumus": "Panas udara = massa udara × 0,24 × (suhu udara panas − suhu udara awal), dalam kkal/jam. Bahan bakar dihemat (kg/jam) ≈ panas udara ÷ GCV."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Komponen utama tungku",
+      "poin": "Tungku terdiri dari sistem pemanas, refraktori, sistem muat-bongkar, penukar panas, serta instrumentasi dan kendali.",
+      "jelas": "Tungku dipakai untuk melelehkan logam, memanaskan bahan agar bisa dibentuk, atau mengubah sifat bahan lewat perlakuan panas. Sistem pemanas bisa membakar bahan bakar atau memakai listrik. Refraktori menahan panas di dalam. Sistem muat-bongkar membuka pintu, sehingga panas memancar keluar dan udara dingin masuk. Penukar panas memanfaatkan panas buang. Instrumentasi dan kendali mengatur bahan bakar, gas buang, dan muatan.",
+      "ingat": "Setiap komponen terkait satu jenis rugi, jadi periksa kelimanya satu per satu."
+    },
+    {
+      "judul": "Klasifikasi tungku",
+      "poin": "Tungku dikelompokkan menurut bahan bakar, cara memuat, cara perpindahan panas, dan cara memulihkan panas buang.",
+      "jelas": "Menurut bahan bakar ada tungku minyak, gas, dan batu bara. Menurut cara memuat ada tungku batch, periodik, dan kontinu seperti pusher dan walking beam. Menurut perpindahan panas ada tungku radiasi dan konveksi. Menurut pemulihan panas ada tungku rekuperatif dan regeneratif. Tungku batch sering dipanaskan dan didinginkan, jadi panas tersimpan di strukturnya besar. Tungku kontinu lebih stabil, tetapi bukaannya terbuka lebih lama.",
+      "ingat": "Di tungku batch, fokus pada panas tersimpan; di tungku kontinu, fokus pada bukaan dan gas buang."
+    },
+    {
+      "judul": "Efisiensi metode langsung",
+      "poin": "Panas yang diserap stok dibagi panas bahan bakar pada periode yang sama.",
+      "jelas": "Hitung panas ke stok dengan Q = m × Cp × (t2 − t1). Jangan lupa mengurangkan suhu awal bahan. Hitung panas bahan bakar dari massanya dikali GCV; bila dalam liter, kalikan dulu dengan massa jenis. Kunci ketelitiannya adalah massa stok yang benar-benar dipanaskan, suhu yang terukur dengan pirometer, dan konsumsi bahan bakar pada jam yang sama. Pada contoh panduan, tungku yang memanaskan baja dari 30 °C ke 850 °C efisiensinya sekitar 29%.",
+      "ingat": "Efisiensi langsung hanya angka total; penyebabnya dicari dengan metode tak langsung."
+    },
+    {
+      "judul": "Rugi gas buang, kelembapan, dan hidrogen",
+      "poin": "Rugi gas buang biasanya yang terbesar, dan bertambah bila udara lebih besar.",
+      "jelas": "Rugi gas buang dihitung dari massa gas per kg bahan bakar, Cp sekitar 0,24, dan selisih suhu gas buang dengan udara. Rugi hidrogen dan kelembapan dihitung dari panas untuk menguapkan air, yaitu 584 ditambah 0,45 kali selisih suhu. Pada contoh panduan, tungku minyak dengan gas buang 650 °C punya rugi gas buang 27,1% dan rugi hidrogen 9,1%. Rugi kelembapannya sangat kecil karena minyak hampir tidak mengandung air. Cara menekannya adalah mengurangi udara lebih dan menurunkan suhu gas buang.",
+      "ingat": "Rugi hidrogen tidak bisa dihindari, tetapi mengecil bila suhu gas buang turun."
+    },
+    {
+      "judul": "Rugi bukaan dan rugi dinding",
+      "poin": "Bukaan memancarkan radiasi besar, dan dinding melepas panas lewat permukaan; keduanya dihitung dengan faktor dari kurva.",
+      "jelas": "Faktor benda hitam dibaca dari kurva pada suhu tungku. Faktor radiasi bukaan dibaca dari rasio lebar bukaan terhadap tebal dinding dan bentuk bukaannya. Rugi dinding dihitung terpisah untuk zona pemanas dan perendaman serta area lain. Suhu permukaan rata-rata diambil dari beberapa titik, lalu laju rugi per m² dibaca dari kurva. Rugi yang sulit diukur, seperti panas tersimpan dan kerak, dimasukkan sebagai rugi tak terhitung.",
+      "ingat": "Pintu yang menyala juga tanda infiltrasi udara, yang menambah rugi gas buang."
+    },
+    {
+      "judul": "Neraca panas tungku",
+      "poin": "Neraca panas menyandingkan semua masukan dengan panas ke bahan dan semua rugi.",
+      "jelas": "Mulailah dari masukan: bahan bakar dikali GCV, ditambah listrik dikali 860 kkal per kWh. Hitung panas ke bahan dan setiap rugi dengan rumusnya, lalu ubah ke persen. Jangan lupa rugi air pendingin rol dan bantalan, yang tidak keluar lewat cerobong. Pada contoh panduan, efisiensinya 30%, rugi gas buang 40,4% menjadi yang terbesar, dan rugi tak terhitung 13,9%. Rugi terbesar menjadi prioritas perbaikan.",
+      "ingat": "Jumlah masukan harus sama dengan jumlah keluaran."
+    },
+    {
+      "judul": "Pembakaran, distribusi panas, dan pemulihan panas",
+      "poin": "Langkah pertama adalah pembakaran sempurna dengan udara lebih minimum, panas yang merata, dan pemulihan panas gas buang.",
+      "jelas": "Pembakaran yang baik butuh infiltrasi udara terkendali, tekanan udara terjaga, bahan bakar bermutu, udara lebih terpantau, dan rasio udara-bahan bakar otomatis. Nyala api tidak boleh menyentuh benda padat atau saling mengganggu. Permukaan pemindah panas dijaga bersih dengan soot blower. Panas gas buang bisa memanaskan awal bahan, memanaskan udara pembakaran, atau dipakai proses lain. Udara panas bervolume lebih besar, jadi saluran dan blower harus diperiksa dulu.",
+      "ingat": "Udara lebih dihitung dari O2: EA = O2 × 100 ÷ (21 − O2)."
+    },
+    {
+      "judul": "Dinding, bukaan, tekanan, dan suhu operasi",
+      "poin": "Tekan rugi dinding dan bukaan, jaga tekanan tungku sedikit positif, dan pakai suhu optimum dengan kendali otomatis.",
+      "jelas": "Pilih refraktori yang tepat, tambah bata isolasi, dan jadwalkan operasi agar tungku jarang dipanaskan dan didinginkan. Buat bukaan sekecil mungkin, segel celahnya, dan buka pintu sejarang dan sesingkat mungkin. Bila tekanan di dalam negatif, udara dingin terisap masuk, jadi tekanan dijaga sedikit positif dengan damper cerobong. Suhu yang terlalu tinggi menambah rugi, oksidasi, dekarburisasi, dan tegangan refraktori. Panduan memberi contoh suhu operasi: tungku pemanas ulang slab 1.200 °C dan tungku anil tipe bogie 650–750 °C.",
+      "ingat": "Pintu yang terbuka seperempat waktu membuang sekitar seperempat rugi pintu yang terbuka terus."
+    },
+    {
+      "judul": "Beban, susunan, waktu tinggal, coating, dan refraktori",
+      "poin": "Ada beban yang memberi konsumsi bahan bakar per ton paling rendah.",
+      "jelas": "Tungku yang kurang beban tetap menanggung rugi dinding, bukaan, dan gas buang yang hampir sama, jadi efisiensinya rendah. Beban berlebih membuat bahan tidak mencapai suhu yang benar. Susun bahan agar terkena radiasi dan gas panas dari semua sisi. Keluarkan bahan segera setelah sifat yang dibutuhkan tercapai, karena waktu tinggal berlebih menambah oksidasi. Coating keramik emisivitas tinggi mempercepat perpindahan panas dan tahan sampai 1.350 °C. Bandingkan kinerja dengan konsumsi per ton, bukan per jam.",
+      "ingat": "Konsumsi spesifik = bahan bakar per jam ÷ produksi per jam."
+    },
+    {
+      "judul": "Pengumpulan data dan daftar periksa",
+      "poin": "Data diukur di enam titik utama, ditambah konsumsi bahan bakar, produksi, ukuran bukaan, dan luas permukaan.",
+      "jelas": "Suhu operasi diukur di dinding samping zona perendaman. Suhu dan komposisi gas buang diukur di keluaran menuju cerobong, setelah pemanas awal. Suhu dan kelembapan udara diukur di sekitar tungku. Suhu permukaan rata-rata diukur terpisah untuk zona pemanas dan perendaman serta area lain. Daftar periksa umum mencakup mencegah infiltrasi, mengatur udara lebih, menjaga tekanan sedikit positif, memasang pemulih panas, dan memakai serat keramik untuk tungku batch. Ukur saat tungku berjalan pada produksi normal.",
+      "ingat": "Tanpa luas permukaan dan ukuran bukaan, rumus rugi tidak bisa dihitung."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu audit tungku industri. Cabang pertama mengenalkan tungkunya, cabang kedua dan ketiga menghitung efisiensi dan rugi. Dua cabang terakhir adalah langkah hemat: yang berupa cara operasi dan yang berupa perangkat.",
+    "cabang": [
+      "Komponen dan jenis tungku: pemanas bahan bakar atau listrik, refraktori, sistem muat, penukar panas, serta tungku batch, periodik, dan kontinu.",
+      "Efisiensi tungku: metode langsung membagi panas stok Q = m × Cp × (t2 − t1) dengan panas bahan bakar; metode tak langsung mengurangkan semua rugi dari masukan.",
+      "Rugi panas utama: gas buang, hidrogen dan kelembapan, radiasi lewat bukaan, serta permukaan dinding, atap, dan lantai.",
+      "Langkah hemat operasi: udara lebih minimum, tekanan tungku sedikit positif, suhu optimum dengan kendali otomatis, serta beban, susunan, dan waktu tinggal optimum.",
+      "Langkah hemat perangkat: pemanas awal bahan dan udara, refraktori, bata isolasi, serat keramik, dan coating keramik emisivitas tinggi."
+    ]
+  },
+  "kasus": {
+    "judul": "Tungku pemanas ulang PT Baja Tempa Nusantara",
+    "cerita": "Sinta adalah auditor energi di PT Baja Tempa Nusantara, pabrik penempaan baja (perusahaan fiktif). Tungku pemanas ulangnya berbahan bakar minyak dan belum punya pemulih panas. Sinta mengukur produksi, konsumsi bahan bakar, dan gas buang pada jam yang sama. Ia ingin tahu seberapa efisien tungku itu dan berapa hemat bila dipasang rekuperator.",
+    "data": [
+      ["Baja yang dipanaskan", "8.000 kg/jam, Cp 0,13 kkal/kg·°C, dari 30 °C ke 1.130 °C"],
+      ["Bahan bakar minyak", "380 kg/jam, GCV 10.000 kkal/kg"],
+      ["Gas buang", "7.000 kg/jam, Cp 0,24 kkal/kg·°C, suhu 700 °C"],
+      ["Suhu udara sekitar", "35 °C"],
+      ["O2 gas buang", "9%"],
+      ["Rencana rekuperator", "udara pembakaran 6.620 kg/jam dipanaskan dari 35 °C ke 280 °C"],
+      ["Jam operasi dan harga minyak ilustrasi", "6.000 jam per tahun, Rp 10.000 per kg"]
+    ],
+    "tanya": "Berapa efisiensi langsung tungku, berapa udara lebih dan rugi gas buangnya, dan berapa perkiraan hemat bahan bakar dari rekuperator?",
+    "langkah": [
+      { "t": "Hitung panas ke baja", "isi": "Q = 8.000 × 0,13 × (1.130 − 30) = 8.000 × 0,13 × 1.100 = 1.144.000 kkal/jam.", "kenapa": "Suhu awal harus dikurangkan, karena yang dihitung hanya panas yang ditambahkan tungku." },
+      { "t": "Hitung panas bahan bakar dan efisiensi", "isi": "Panas bahan bakar = 380 × 10.000 = 3.800.000 kkal/jam. η = 1.144.000 ÷ 3.800.000 × 100% ≈ 30,1%.", "kenapa": "Efisiensi langsung menunjukkan berapa bagian bahan bakar yang sampai ke baja." },
+      { "t": "Hitung udara lebih", "isi": "EA = 9 × 100 ÷ (21 − 9) = 900 ÷ 12 = 75%.", "kenapa": "Udara lebih yang besar menambah massa gas buang dan rugi panasnya." },
+      { "t": "Hitung rugi gas buang", "isi": "Rugi = 7.000 × 0,24 × (700 − 35) = 7.000 × 0,24 × 665 = 1.117.200 kkal/jam. Persen = 1.117.200 ÷ 3.800.000 × 100% ≈ 29,4%.", "kenapa": "Rugi gas buang biasanya yang terbesar, jadi ini sasaran utama." },
+      { "t": "Perkirakan hemat dari rekuperator", "isi": "Panas udara = 6.620 × 0,24 × (280 − 35) = 6.620 × 0,24 × 245 = 389.256 kkal/jam. Bahan bakar setara = 389.256 ÷ 10.000 ≈ 38,93 kg/jam, atau 38,93 ÷ 380 ≈ 10,2%.", "kenapa": "Panas yang dibawa udara panas tidak perlu lagi dipasok bahan bakar." },
+      { "t": "Hitung hemat tahunan", "isi": "38,93 × 6.000 = 233.580 kg minyak per tahun, sekitar 233,6 ton. Nilai = 233.580 × Rp 10.000 = Rp 2.335.800.000 per tahun.", "kenapa": "Angka tahunan dibandingkan dengan biaya rekuperator untuk menghitung balik modal." }
+    ],
+    "jawaban": "Efisiensi langsung tungku sekitar 30,1%, udara lebih 75%, dan rugi gas buang sekitar 29,4% dari masukan. Rekuperator yang memanaskan udara pembakaran ke 280 °C diperkirakan menghemat sekitar 38,9 kg minyak per jam (10,2%), atau sekitar 233,6 ton senilai Rp 2,34 miliar per tahun. Angka ini perkiraan awal; desain rinci, ukuran saluran, dan blower perlu diperiksa pemasok. Langkah murah yang dikerjakan lebih dulu adalah menurunkan udara lebih sambil memantau CO.",
+    "pelajaran": "Pada tungku, gas buang adalah rugi terbesar. Kurangi udara lebih dan pulihkan panas gas buang sebelum memikirkan langkah lain."
+  },
+  "langkah": [
+    { "t": "Kenali tungku dan komponennya", "cara": "Catat jenis tungku, bahan bakar, cara memuat, suhu operasi, dan ada tidaknya pemulih panas. Minta gambar tungku untuk menghitung luas setiap zona.", "kenapa": "Jenis tungku menentukan rugi mana yang perlu difokuskan.", "hasil": "Lembar data tungku dan gambar dengan luas zona." },
+    { "t": "Siapkan alat ukur", "cara": "Bawa penganalisis gas, termokopel tahan suhu tinggi, termometer inframerah, higrometer, meteran, dan stopwatch.", "kenapa": "Setiap rumus rugi membutuhkan data dari alat yang berbeda.", "hasil": "Perlengkapan ukur yang lengkap." },
+    { "t": "Ukur produksi dan bahan bakar", "cara": "Catat massa bahan yang dipanaskan per jam, suhu awal dan akhirnya, serta konsumsi bahan bakar pada jam yang sama saat produksi normal.", "kenapa": "Data ini menjadi dasar efisiensi langsung dan masukan neraca.", "hasil": "Panas ke bahan, panas bahan bakar, dan efisiensi langsung." },
+    { "t": "Ukur gas buang", "cara": "Ukur suhu, O2, CO2, dan CO di keluaran gas buang menuju cerobong, setelah pemanas awal. Ukur juga suhu dan kelembapan udara sekitar.", "kenapa": "Gas buang biasanya rugi terbesar.", "hasil": "Udara lebih, rugi gas buang, serta rugi hidrogen dan kelembapan." },
+    { "t": "Ukur dinding dan bukaan", "cara": "Ukur suhu permukaan di beberapa titik per zona, lalu rata-ratakan. Ukur ukuran setiap bukaan dan catat berapa kali dan berapa lama pintu terbuka.", "kenapa": "Rugi dinding dan bukaan hanya bisa dihitung dari data ini.", "hasil": "Rugi dinding per zona dan rugi bukaan." },
+    { "t": "Susun neraca panas", "cara": "Ubah semua pos menjadi kkal/jam dan persen dari masukan. Tambahkan rugi air pendingin bila ada. Hitung sisa sebagai rugi tak terhitung.", "kenapa": "Neraca menunjukkan rugi mana yang paling besar.", "hasil": "Neraca panas tungku lengkap." },
+    { "t": "Periksa cara operasi", "cara": "Bandingkan suhu operasi dengan suhu optimum, periksa tekanan tungku, susunan bahan, beban, dan waktu tinggal. Hitung konsumsi spesifik pada beberapa tingkat beban.", "kenapa": "Banyak penghematan tungku datang dari cara operasi tanpa investasi besar.", "hasil": "Daftar temuan operasi dan beban terbaik." },
+    { "t": "Susun langkah hemat", "cara": "Urutkan dari rugi terbesar: penyetelan udara lebih, disiplin pintu, tekanan positif, rekuperator atau pemanas awal bahan, lalu refraktori, isolasi, dan coating. Hitung hemat bahan bakar per tahun dan nilainya.", "kenapa": "Manajemen perlu tahu mana yang murah dan mana yang butuh investasi.", "hasil": "Daftar langkah hemat dengan perkiraan penghematan." }
+  ],
+  "rangkuman": [
+    "Tungku bekerja pada suhu sangat tinggi, sehingga efisiensi bahan bakarnya sering hanya sekitar 25–30%.",
+    "Efisiensi langsung = panas ke stok ÷ panas bahan bakar, dengan panas stok Q = m × Cp × (t2 − t1).",
+    "Rugi gas buang biasanya yang terbesar dan naik bila udara lebih bertambah.",
+    "Rugi hidrogen dan kelembapan memakai panas penguapan 584 kkal/kg ditambah 0,45 × (Tfg − Tamb).",
+    "Rugi bukaan dihitung dari faktor benda hitam, emisivitas, faktor radiasi, dan luas; rugi dinding dihitung per zona.",
+    "Neraca panas menyandingkan semua masukan dengan panas ke bahan dan semua rugi; sisanya rugi tak terhitung.",
+    "Langkah hemat: udara lebih minimum, pemulihan panas, pintu jarang dibuka, tekanan sedikit positif, suhu optimum, dan beban yang tepat."
+  ],
+  "cek": [
+    { "q": "Sebutkan lima komponen utama tungku industri.", "a": "Sistem pemanas, refraktori, sistem muat-bongkar, penukar panas, serta instrumentasi dan kendali." },
+    { "q": "Apa beda rekuperator dan regenerator?", "a": "Rekuperator memindahkan panas gas buang ke udara pembakaran terus-menerus lewat dinding pemisah. Regenerator menyimpan panas di massa penyimpan, lalu melepasnya ke udara secara bergantian." },
+    { "q": "O2 gas buang tungku terukur 5%. Berapa udara lebihnya?", "a": "EA = 5 × 100 ÷ (21 − 5) = 500 ÷ 16 ≈ 31,3%." },
+    { "q": "Mengapa tekanan di dalam tungku dijaga sedikit positif?", "a": "Supaya udara dingin tidak terisap masuk lewat celah dan bukaan. Udara itu mengacaukan rasio udara-bahan bakar dan membuat suhu bahan tidak merata." },
+    { "q": "Tungku memanaskan 5.000 kg/jam baja (Cp 0,13 kkal/kg·°C) dari 30 °C ke 830 °C dengan minyak 200 kg/jam, GCV 10.000 kkal/kg. Berapa efisiensi langsungnya?", "a": "Panas ke baja = 5.000 × 0,13 × 800 = 520.000 kkal/jam. Panas bahan bakar = 200 × 10.000 = 2.000.000 kkal/jam. η = 520.000 ÷ 2.000.000 × 100% = 26%." },
+    { "q": "Tungku memakai 240 liter/jam saat memproses 4 ton/jam dan 300 liter/jam saat memproses 6 ton/jam. Beban mana yang lebih hemat?", "a": "4 ton/jam: 240 ÷ 4 = 60 liter/ton. 6 ton/jam: 300 ÷ 6 = 50 liter/ton. Beban 6 ton/jam lebih hemat sekitar 16,7% per ton, walau konsumsi per jamnya lebih besar." },
+    { "q": "Mengapa menaikkan suhu tungku untuk mengejar produksi bisa merugikan?", "a": "Rugi panas per jam bertambah, oksidasi dan dekarburisasi meningkat, dan refraktori menerima tegangan lebih besar. Lebih baik memakai suhu optimum dengan kendali otomatis dan mengatur jadwal." }
+  ]
+}

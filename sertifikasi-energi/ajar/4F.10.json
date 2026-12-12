@@ -1,0 +1,190 @@
+{
+  "kode": "4F.10",
+  "tujuan": {
+    "kenapa": "Ember bocor tetap terisi bila keran dibuka lebih besar, tetapi airnya terbuang. Pabrik juga begitu: boiler dan kompresor tetap memenuhi kebutuhan, padahal sebagian uap, udara tekan, dan panas lolos lewat kebocoran. Survei termal dan mekanikal adalah saat kamu berjalan menyusuri pipa dan mesin untuk menemukan kebocoran itu, lalu memberinya angka.",
+    "bisa": [
+      "Mengamati kondisi boiler, jaringan uap, chiller, cooling tower, pompa, fan, dan kompresor dengan ceklis.",
+      "Mencatat parameter operasi aktual dan membandingkannya dengan nilai desain pada beban yang sebanding.",
+      "Memakai kamera termal dan detektor ultrasonik dengan prosedur yang membuat buktinya sah.",
+      "Menghitung kerugian dari kondensat terbuang, kebocoran udara tekan, tekanan berlebih, dan katup yang dicekik.",
+      "Menghindari jebakan hitung: membagi kerugian panas dengan efisiensi boiler, memakai daya terukur, dan memakai jam operasi nyata."
+    ],
+    "hasil": "Ceklis survei termal dan mekanikal per peralatan (nilai desain, nilai aktual, deviasi, dugaan penyebab), foto termal dan visual berpasangan, label titik bocor bernomor, dan perkiraan kerugian tiap temuan.",
+    "bekal": "Sebaiknya kamu sudah memahami rencana pengukuran termal dan mekanikal, serta arti efisiensi boiler, kW/TR, dan FAD."
+  },
+  "singkatan": [
+    { "s": "FAD", "p": "Free Air Delivery", "a": "Laju udara yang dihasilkan kompresor, dinyatakan pada kondisi udara bebas, dalam m³ per menit." },
+    { "s": "TDS", "p": "Total Dissolved Solids", "a": "Kadar padatan terlarut dalam air, dalam ppm; menentukan berapa banyak blowdown yang dibutuhkan." },
+    { "s": "CO", "p": "Karbon monoksida", "a": "Gas dari pembakaran tidak sempurna; diukur bersama O₂ di gas buang boiler." },
+    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan kapasitas pendinginan; 1 TR setara 3,517 kW." },
+    { "s": "BEP", "p": "Best Efficiency Point", "a": "Titik aliran dan head pada kurva pompa tempat efisiensinya tertinggi." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor; pengganti katup cekik pada pompa dan fan." },
+    { "s": "RH", "p": "Relative Humidity (kelembapan relatif)", "a": "Persentase uap air di udara dibanding jumlah maksimum pada suhu itu." },
+    { "s": "AHU", "p": "Air Handling Unit", "a": "Mesin pengolah udara yang memakai air dingin dari chiller." },
+    { "s": "SEU", "p": "Significant Energy Use", "a": "Penggunaan energi signifikan: peralatan atau proses yang konsumsinya besar atau peluang perbaikannya besar." },
+    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan keselamatan seperti helm, sarung tangan, pelindung telinga, dan kacamata." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan standar dunia; ISO 50002 mengatur audit energi, ISO 50001 sistem manajemen energi, ISO 18434-1 termografi pemantauan kondisi." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Aturan dari pemerintah pusat; PP 33/2023 mengatur konservasi energi dan ambang kewajiban manajemen energi." },
+    { "s": "TOE", "p": "Tonne of Oil Equivalent (ton setara minyak)", "a": "Satuan untuk menjumlahkan semua jenis energi; 1 TOE = 41,868 GJ." },
+    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Cara membuktikan penghematan setelah tindakan dilakukan." },
+    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol M&V; Opsi A mengukur parameter kunci, Opsi B mengukur semua parameter secara kontinu pada satu sistem." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini bagian dari skema Auditor Energi SKKNI No. 53 Tahun 2018." }
+  ],
+  "kata": [
+    { "t": "Nilai desain", "a": "Nilai parameter menurut data pabrikan atau hasil komisioning, dipakai sebagai pembanding.", "contoh": "Suhu gas buang 225 °C pada beban 60% menurut data komisioning." },
+    { "t": "Deviasi", "a": "Selisih antara nilai aktual dan nilai desain pada kondisi beban yang sebanding.", "contoh": "Suhu gas buang terukur 320 °C, desain 225 °C: deviasi 95 °C." },
+    { "t": "Steam trap", "a": "Katup otomatis yang membuang kondensat dan menahan uap.", "contoh": "Trap bocor membuang uap; trap mampet menahan kondensat." },
+    { "t": "Kondensat", "a": "Uap yang sudah mengembun menjadi air panas; bila dikembalikan ke boiler, energi dan airnya terpakai ulang.", "contoh": "Kondensat 80 °C yang dibuang ke saluran membuang energi dan air olahan." },
+    { "t": "Blowdown", "a": "Pembuangan sebagian air boiler untuk menjaga TDS di bawah batas.", "contoh": "Blowdown 3–5% laju uap dengan kontrol TDS; lebih dari 8% tergolong boros." },
+    { "t": "Fouling", "a": "Kerak atau kotoran yang menghambat perpindahan panas.", "contoh": "Suhu gas buang naik padahal O₂ tetap, tanda permukaan pemindah panas kotor." },
+    { "t": "Daya spesifik", "a": "Daya listrik kompresor per laju udara, dalam kW per (m³/menit); makin kecil makin efisien.", "contoh": "Kompresor sekrup 7 bar(g) yang baik sekitar 5,5–6,5 kW/(m³/menit)." },
+    { "t": "Approach", "a": "Selisih suhu yang menunjukkan seberapa baik penukar kalor bekerja.", "contoh": "Approach cooling tower = suhu air keluar − suhu bola basah; sehat 3–5 K." },
+    { "t": "Range cooling tower", "a": "Suhu air masuk dikurangi suhu air keluar menara pendingin.", "contoh": "Air masuk 37 °C dan keluar 31 °C memberi range 6 K." },
+    { "t": "Staging", "a": "Pengaturan jumlah chiller atau kipas yang menyala sesuai beban aktual.", "contoh": "Dua chiller berbeban 60% lebih efisien daripada tiga chiller berbeban 40%." },
+    { "t": "Throttling", "a": "Mengatur aliran dengan mencekik katup, sehingga energi dibuang sebagai rugi tekanan.", "contoh": "Tekanan 5,0 bar sebelum katup dan 3,4 bar sesudahnya: 1,6 bar dibuang." },
+    { "t": "Slip sabuk", "a": "Selisih putaran teoretis dan putaran terukur pada transmisi sabuk, dalam persen putaran teoretis.", "contoh": "Slip sehat 1–3%; di atas itu sabuk perlu diperiksa." },
+    { "t": "Emisivitas", "a": "Kemampuan permukaan memancarkan radiasi panas, dari 0 sampai 1.", "contoh": "Logam mengilap 0,1–0,3; pita atau cat matte sekitar 0,95." },
+    { "t": "Jam kalender", "a": "8.760 jam setahun; tidak boleh dipakai untuk peralatan yang beroperasi lebih singkat.", "contoh": "Kompresor yang beroperasi 7.000 jam dihitung dengan 7.000 jam." }
+  ],
+  "teori": [
+    {
+      "nama": "Kerugian panas dibagi efisiensi boiler",
+      "inti": "Panas yang hilang di jaringan uap berasal dari bahan bakar yang lebih banyak, karena boiler tidak 100% efisien.",
+      "jelas": "Saat kondensat dibuang atau isolasi rusak, panas hilang dari uap. Untuk membuat panas itu, boiler membakar bahan bakar. Karena efisiensi boiler misalnya 80%, bahan bakar yang dibutuhkan lebih besar dari panasnya. Jadi kerugian panas selalu dibagi efisiensi boiler untuk mendapat bahan bakar yang dihemat. Lupa membagi efisiensi adalah jebakan paling umum di unit ini.",
+      "analogi": "Bila ibumu hanya bisa membawa pulang 80% belanjaan karena sebagian tercecer, untuk mendapat 8 kg beras ia harus membeli 10 kg.",
+      "rumus": "Energi kondensat (kJ) = massa (kg) × 4,19 kJ/kg·K × (suhu kondensat − suhu air make-up). Bahan bakar = kerugian panas ÷ η boiler. Penghematan dari kenaikan efisiensi = F × (1 − η lama ÷ η baru), dengan F konsumsi bahan bakar."
+    },
+    {
+      "nama": "Kebocoran dan tekanan udara tekan",
+      "inti": "Udara tekan sering bocor 20–30% di pabrik tanpa program perbaikan, dan tekanan berlebih menambah konsumsi sekitar 6–8% per bar.",
+      "jelas": "Kebocoran total diukur saat tidak ada pemakaian, misalnya akhir pekan. Pada uji beban dan tanpa beban, waktu kompresor berbeban hanya dipakai untuk mengisi kebocoran. Titik bocor dicari dengan detektor ultrasonik 38–40 kHz, lalu diberi label dan difoto. Sebelum menurunkan tekanan setel, periksa rugi tekanan di filter dan pengering (wajar 0,3–0,5 bar) dan tanyakan alasan operator. Urutan rekomendasi: kurangi permintaan, perbaiki distribusi, baru sesuaikan pasokan.",
+      "analogi": "Seperti balon yang bocor halus: kamu harus terus meniup hanya supaya balon tidak kempis.",
+      "rumus": "Kebocoran = FAD × waktu berbeban ÷ waktu total. Kerugian (kWh) = laju bocor (m³/menit) × daya spesifik (kW per m³/menit) × jam operasi kompresor. Daya spesifik = daya terukur ÷ FAD. Suhu hisap: konsumsi naik sekitar 1% per 3 °C."
+    },
+    {
+      "nama": "Approach chiller dan cooling tower",
+      "inti": "Approach yang membesar menandakan penukar kalor kotor, dan setiap derajat kelebihan menambah konsumsi chiller sekitar 2–3%.",
+      "jelas": "Approach kondensor dan evaporator yang bersih umumnya 1–3 K. Bila tabung kotor, approach membesar dan kompresor bekerja lebih berat. Setiap 1 °C kenaikan suhu kondensasi, atau 1 °C penurunan suhu air dingin, menambah konsumsi sekitar 2–3%. Cooling tower dinilai dari range, approach, dan efektivitas; approach sehat 3–5 K. Chiller sekrup paling efisien pada beban 60–80%, jadi jumlah chiller yang menyala harus mengikuti beban.",
+      "analogi": "Seperti kulkas yang kisi belakangnya berdebu: ia tetap dingin, tetapi motornya bekerja lebih lama dan lebih keras.",
+      "rumus": "Approach kondensor = suhu jenuh kondensasi − suhu air kondensor keluar. Approach evaporator = suhu air dingin keluar − suhu jenuh evaporasi. Cooling tower: range = air masuk − air keluar; approach = air keluar − bola basah; efektivitas = range ÷ (range + approach)."
+    },
+    {
+      "nama": "Rugi katup cekik, beban motor, dan slip sabuk",
+      "inti": "Energi yang dibuang di katup cekik bisa dihitung, dan beban motor dihitung dari daya terukur, bukan rasio arus.",
+      "jelas": "Katup yang dicekik membuang beda tekanan menjadi panas dan suara. Energi hidraulik itu dihitung lalu dibagi efisiensi pompa dan motor untuk mendapat daya listrik. Solusinya berjenjang: matikan pompa berlebih, lalu pasang VSD atau potong impeler. Faktor beban motor dihitung dari daya terukur, karena cos φ turun pada beban rendah sehingga rasio arus menyesatkan. Slip sabuk sehat 1–3%.",
+      "analogi": "Mencekik katup seperti mengerem sambil menginjak gas: mobil melaju pelan, tetapi bensin tetap terbakar banyak.",
+      "rumus": "Daya hidraulik terbuang (W) = ρ × g × Q × ΔH, dengan ρ = 1.000 kg/m³, g = 9,81 m/s², Q dalam m³/s, ΔH dalam m (1 bar ≈ 10,2 m). Daya listrik = daya hidraulik ÷ (η pompa × η motor). Daya motor = √3 × V × I × cos φ; faktor beban = daya terukur ÷ (kW pelat nama ÷ η motor). Slip = (putaran teoretis − putaran terukur) ÷ putaran teoretis; putaran teoretis fan = putaran motor × diameter puli motor ÷ diameter puli fan."
+    },
+    {
+      "nama": "Kamera termal mengukur radiasi, bukan suhu",
+      "inti": "Bukti termografi baru sah bila emisivitas dan suhu pantul disetel dan divalidasi dengan termometer kontak.",
+      "jelas": "Kamera menghitung suhu dari radiasi inframerah dengan memakai emisivitas yang disetel. Logam mengilap memantulkan lingkungan, sehingga tampak jauh lebih dingin; pipa stainless 140 °C bisa terbaca 60 °C. Karena itu tempelkan pita matte sekitar 0,95, setel emisivitas dan suhu pantul, dan validasi dengan termometer kontak terkalibrasi. Setiap citra termal dipasangkan dengan foto visual, nomor tag, waktu, kondisi beban, dan rentang skala warna.",
+      "analogi": "Seperti melihat wajahmu di cermin lalu mengira cermin itu berwajah: yang terlihat adalah pantulan, bukan permukaan aslinya."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Landasan dan lingkup survei termal-mekanikal",
+      "poin": "Survei ini mengamati peralatan, mencatat parameter aktual, dan membandingkannya dengan nilai desain.",
+      "jelas": "Unit ini menuntut tiga elemen: mengamati boiler, chiller, pompa, kompresor, isolasi, dan kebocoran; mencatat parameter operasi aktual; dan mengidentifikasi penyimpangan dari desain. Dalam ISO 50002, survei ini adalah kunjungan lapangan setelah rencana pengukuran disusun. Hasilnya mengisi tinjauan energi ISO 50001 klausul 6.3. Bukti yang diterima asesor adalah ceklis dengan kolom nilai desain, nilai aktual, deviasi, dan penyebab, serta foto termal dan visual berpasangan. Auditor hanya mengamati dan mencatat; pesawat uap dioperasikan operator bersertifikat sesuai Undang-Undang Uap 1930.",
+      "ingat": "Isi nilai desain di ceklis sebelum berangkat, supaya deviasi langsung terlihat di lapangan."
+    },
+    {
+      "judul": "Sistem uap: boiler, isolasi, steam trap, kondensat, blowdown",
+      "poin": "Catat parameter boiler pada beban yang diketahui, lalu periksa isolasi, steam trap, kondensat, dan blowdown.",
+      "jelas": "Ukur O₂ dan CO gas buang sebelum titik masuk udara dilusi. Target O₂ adalah 2–3% untuk gas dan 3–4% untuk bahan bakar cair. Suhu gas buang yang naik pada O₂ tetap menandakan fouling, dan setiap 20 °C kenaikan setara sekitar 1 poin efisiensi. Steam trap sehat panas di sisi masuk dan lebih dingin di sisi keluar; trap bocor panas di kedua sisi; trap mampet dingin di kedua sisi. Kondensat yang dibuang membawa energi sensibel, air olahan, dan bahan kimia. Semua kerugian panas dibagi efisiensi boiler untuk menjadi bahan bakar.",
+      "ingat": "Trap gagal di pabrik tanpa program survei lazim 15–30% populasi."
+    },
+    {
+      "judul": "Udara tekan: kebocoran, tekanan setel, suhu hisap, daya spesifik",
+      "poin": "Ukur kebocoran saat tidak ada pemakaian, periksa tekanan dan suhu hisap, lalu kurangi permintaan sebelum menambah pasokan.",
+      "jelas": "Kebocoran total diukur dengan uji beban dan tanpa beban atau dengan pressure decay saat pabrik libur. Titik bocor dicari dengan detektor ultrasonik, diberi label bernomor, dan difoto. Tekanan setel yang lebih tinggi dari kebutuhan menaikkan konsumsi sekitar 6–8% per bar. Suhu hisap yang tinggi menaikkan konsumsi sekitar 1% per 3 °C. Daya spesifik kompresor sekrup 7 bar(g) yang baik sekitar 5,5–6,5 kW/(m³/menit). Membeli kompresor baru saat kebocoran masih besar adalah langkah yang salah urutan.",
+      "ingat": "Perbaiki bocor dulu, baru bicara kompresor baru."
+    },
+    {
+      "judul": "Chiller dan cooling tower: approach, set point, staging",
+      "poin": "Baca kinerja chiller dari approach, set point air dingin, dan kW/TR; nilai cooling tower dari range, approach, dan efektivitas.",
+      "jelas": "Dari panel chiller, catat suhu air dingin dan air kondensor masuk-keluar, suhu jenuh evaporasi dan kondensasi, daya, dan set point aktif. Approach bersih umumnya 1–3 K. Setiap 1 °C kenaikan suhu kondensasi atau penurunan suhu air dingin menambah konsumsi sekitar 2–3%. kW/TR chiller berpendingin air yang baik sekitar 0,6–0,75 pada beban penuh. Tiga chiller yang menyala bersama pada beban rendah lebih boros daripada dua chiller berbeban 60%. Isolasi pipa air dingin yang basah menandakan vapor barrier gagal.",
+      "ingat": "Penyimpangan beberapa derajat bisa menambah konsumsi chiller belasan persen."
+    },
+    {
+      "judul": "Pompa, fan, dan transmisi: throttling, bypass, slip, beban motor",
+      "poin": "Pompa dan fan sering membuang energi lewat katup cekik, bypass permanen, atau unit paralel yang tidak perlu.",
+      "jelas": "Tempatkan titik kerja aktual pada kurva pabrikan dan lihat jaraknya dari BEP. Head dihitung dari tekanan buang dikurangi tekanan hisap, dengan 1 bar ≈ 10,2 m. Energi di katup cekik dihitung dari ρ × g × Q × ΔH, lalu dibagi efisiensi pompa dan motor. Daya pompa sebanding pangkat tiga putaran, jadi VSD sangat efektif. Faktor beban motor dihitung dari daya terukur; motor di bawah 50% beban kehilangan efisiensi dan faktor daya. Slip sabuk lebih dari 3% layak dicatat sebagai penyimpangan.",
+      "ingat": "Tanyakan kapan katup terakhir dibuka penuh; jawabannya sering tidak pernah."
+    },
+    {
+      "judul": "Termografi dan ultrasonik: prosedur agar bukti sah",
+      "poin": "Setel emisivitas dan suhu pantul, validasi dengan termometer kontak, dan pakai ultrasonik dari kasar ke halus.",
+      "jelas": "Kamera termal mengukur radiasi, bukan suhu. Tempelkan pita matte beremisivitas sekitar 0,95 di titik ukur, setel emisivitas dan suhu pantul, catat jarak dan suhu lingkungan, lalu validasi dengan termometer kontak. Setiap citra didampingi foto visual, nomor tag, waktu, kondisi beban, dan rentang skala warna. Detektor ultrasonik dimulai dengan sensitivitas tinggi, lalu diturunkan sambil mendekat. Konfirmasi dengan air sabun untuk udara tekan, atau pola suara siklis untuk steam trap. Catat nomor seri dan status kalibrasi semua alat.",
+      "ingat": "Foto termal tanpa emisivitas dan referensi kontak tidak sah sebagai bukti."
+    },
+    {
+      "judul": "Jebakan umum dan apa yang ditanya asesor",
+      "poin": "Jebakan terbesar adalah lupa membagi efisiensi boiler, memakai pelat nama, salah konversi, dan memakai jam kalender.",
+      "jelas": "Penghematan efisiensi dihitung dengan 1 − η lama ÷ η baru, bukan selisih poin. Pakai daya terukur, bukan daya pelat nama, dan jangan menyamakan rasio arus dengan faktor beban. Ingat konversi 1 bar ≈ 10,2 m dan 1 kWh = 3,6 MJ. Pakai jam operasi nyata, bukan 8.760 jam. Asesor juga menanyakan urutan keselamatan masuk ruang boiler: izin kerja, pendamping berlisensi, APD, dan tidak menyentuh bagian bertekanan. Untuk verifikasi perbaikan pada satu sistem, jawabannya IPMVP Opsi A atau B.",
+      "ingat": "Tulis satuan di setiap langkah hitungan."
+    }
+  ],
+  "peta": {
+    "baca": "Kotak tengah adalah survei termal dan mekanikal. Empat cabang pertama adalah sistem yang kamu telusuri, masing-masing dengan kebocoran atau penyimpangan khasnya. Cabang terakhir adalah alat yang membuat kebocoran dan panas menjadi terlihat.",
+    "cabang": [
+      "Sistem uap: periksa isolasi pipa dan flens, steam trap yang bocor atau mampet, dan apakah kondensat kembali ke boiler.",
+      "Chiller dan cooling tower: periksa suhu kondensor, fouling pada tabung, serta nozzle dan kipas menara pendingin.",
+      "Udara tekan: cari kebocoran dengan ultrasonik, bandingkan tekanan dengan kebutuhan, dan periksa drain serta pengering.",
+      "Pompa, fan, motor: cari katup yang dicekik, sabuk dan bearing yang bermasalah, dan motor yang terlalu besar.",
+      "Alat survei: kamera termal, detektor ultrasonik, dan termometer inframerah, dengan setelan dan kalibrasi yang benar."
+    ]
+  },
+  "kasus": {
+    "judul": "Kebocoran yang tak terlihat di PT Kertas Mulia",
+    "cerita": "Hendra adalah auditor energi yang menyurvei PT Kertas Mulia, pabrik kertas tisu (perusahaan fiktif). Di belakang pabrik ia melihat kabut uap dari saluran drainase: sebagian kondensat dibuang. Pada hari Minggu, ia melakukan uji kebocoran udara tekan saat semua mesin berhenti. Ia juga menemukan tekanan setel kompresor 1 bar lebih tinggi dari kebutuhan.",
+    "data": [
+      ["Boiler gas", "8 t uap per jam, 7.500 jam per tahun, efisiensi 82%"],
+      ["Kondensat terbuang", "25% dari laju uap, suhu 80 °C; air make-up 30 °C"],
+      ["Harga gas ilustrasi", "Rp 100.000 per GJ"],
+      ["Kompresor", "FAD 14 m³ per menit, daya terukur 80 kW, 7.000 jam per tahun"],
+      ["Uji kebocoran hari Minggu", "berbeban 12 menit dari 48 menit pengamatan; target setelah perbaikan 8% kapasitas"],
+      ["Tekanan setel", "dapat diturunkan 1 bar; kaidah 7% per bar; tarif ilustrasi Rp 1.445 per kWh"]
+    ],
+    "tanya": "Berapa nilai kondensat yang dibuang, berapa penghematan dari perbaikan kebocoran, dan berapa penghematan dari penurunan tekanan?",
+    "langkah": [
+      { "t": "Hitung massa kondensat terbuang", "isi": "0,25 × 8.000 kg per jam × 7.500 jam = 15.000.000 kg per tahun.", "kenapa": "Kerugian panas berawal dari berapa banyak air panas yang dibuang." },
+      { "t": "Hitung energi sensibelnya", "isi": "Selisih suhu = 80 − 30 = 50 K. Energi = 15.000.000 × 4,19 × 50 = 3.142.500.000 kJ = 3.142,5 GJ.", "kenapa": "Energi ini harus diganti boiler untuk memanaskan air make-up yang dingin." },
+      { "t": "Ubah ke bahan bakar dan rupiah", "isi": "Bahan bakar = 3.142,5 ÷ 0,82 ≈ 3.832 GJ per tahun. Nilai = 3.832 × Rp 100.000 ≈ Rp 383,2 juta per tahun.", "kenapa": "Kerugian panas wajib dibagi efisiensi boiler; tanpa itu hasilnya keliru hanya 3.142,5 GJ." },
+      { "t": "Hitung kebocoran udara tekan", "isi": "Kebocoran = 14 × 12 ÷ 48 = 3,5 m³ per menit, atau 25% kapasitas. Target 8% × 14 = 1,12 m³ per menit. Pengurangan = 3,5 − 1,12 = 2,38 m³ per menit.", "kenapa": "Uji dilakukan saat tidak ada pemakaian, jadi waktu berbeban hanya untuk mengisi kebocoran." },
+      { "t": "Ubah kebocoran ke kWh dan rupiah", "isi": "Daya spesifik = 80 ÷ 14 ≈ 5,71 kW/(m³/menit). Daya hemat = 2,38 × 5,71 ≈ 13,6 kW. Energi = 13,6 × 7.000 = 95.200 kWh per tahun. Nilai = 95.200 × Rp 1.445 ≈ Rp 137,6 juta per tahun.", "kenapa": "Jam yang dipakai adalah jam operasi kompresor, bukan 8.760 jam kalender." },
+      { "t": "Hitung penurunan tekanan", "isi": "Konsumsi = 80 kW × 7.000 jam = 560.000 kWh. Penghematan = 560.000 × 7% = 39.200 kWh per tahun.", "kenapa": "Daya terukur 80 kW dipakai, bukan daya pelat nama, dan alasan operator menyetel tekanan tinggi sudah ditanyakan." }
+    ],
+    "jawaban": "Kondensat yang dibuang bernilai sekitar 3.832 GJ gas atau Rp 383,2 juta per tahun, belum termasuk air olahan dan bahan kimia. Perbaikan kebocoran dari 25% ke 8% menghemat sekitar 95.200 kWh atau Rp 137,6 juta per tahun. Penurunan tekanan 1 bar menghemat sekitar 39.200 kWh per tahun.",
+    "pelajaran": "Kerugian panas selalu dibagi efisiensi boiler, dan kerugian udara tekan memakai jam operasi nyata. Bila dua tindakan udara tekan digabung, hitung yang kedua dari konsumsi setelah tindakan pertama agar penghematan tidak dihitung dua kali."
+  },
+  "langkah": [
+    { "t": "Siapkan ceklis berisi nilai desain", "cara": "Isi ceklis per peralatan dengan nilai desain dari manual atau data komisioning. Minta salinan akte izin pesawat uap dan sertifikat operator.", "kenapa": "Deviasi hanya terlihat bila ada pembanding.", "hasil": "Ceklis siap isi untuk setiap peralatan." },
+    { "t": "Pastikan izin dan keselamatan", "cara": "Urus izin kerja, minta pendamping berlisensi, dan siapkan APD sebelum masuk ruang boiler dan kompresor. Jangan menyentuh bagian bertekanan atau membuka panel bertegangan sendiri.", "kenapa": "Auditor mengamati, tidak mengoperasikan peralatan.", "hasil": "Izin kerja dan pendamping tersedia." },
+    { "t": "Telusuri jalur uap dan udara tekan", "cara": "Jalani jaringan pipa dengan kamera termal dan detektor ultrasonik. Periksa isolasi, flens, steam trap, saluran kondensat, dan titik bocor udara tekan.", "kenapa": "Kebocoran uap dan udara tekan sering tidak terlihat atau tidak terdengar.", "hasil": "Daftar titik temuan sepanjang jalur." },
+    { "t": "Tandai dan dokumentasikan temuan", "cara": "Pasang label tahan panas bernomor di setiap titik bocor. Ambil citra termal dengan emisivitas dan suhu pantul yang benar, berpasangan dengan foto visual dan nomor tag.", "kenapa": "Label dan foto sah memudahkan perbaikan dan uji ulang.", "hasil": "Foto termal dan titik bocor bernomor." },
+    { "t": "Catat parameter operasi aktual", "cara": "Catat O₂, CO, dan suhu gas buang, TDS, suhu dan approach chiller, tekanan dan daya kompresor, serta tekanan, aliran, dan daya pompa. Tulis alat, waktu, dan kondisi beban.", "kenapa": "Nilai aktual tanpa kondisi beban tidak bisa dibandingkan dengan desain.", "hasil": "Kolom nilai aktual di ceklis." },
+    { "t": "Bandingkan dengan desain dan kebutuhan proses", "cara": "Hitung deviasi tiap parameter. Tanyakan ke operator alasan penyimpangan, misalnya tekanan tinggi untuk satu mesin tertentu.", "kenapa": "Penyimpangan bisa disengaja untuk proses, dan solusinya bisa lokal.", "hasil": "Daftar deviasi dan dugaan penyebabnya." },
+    { "t": "Jalankan uji khusus", "cara": "Lakukan uji kebocoran udara tekan saat pabrik libur dengan semua pemakai berhenti. Ulangi foto termal yang tidak sah saat beban normal dengan setelan yang benar.", "kenapa": "Uji yang dilakukan pada kondisi salah memberi angka salah.", "hasil": "Persentase kebocoran dan citra termal yang sah." },
+    { "t": "Perkirakan kerugian tiap temuan", "cara": "Hitung kWh, GJ, dan rupiah setiap temuan dengan satuan di setiap langkah. Bagi kerugian panas dengan efisiensi boiler, pakai daya terukur dan jam operasi nyata.", "kenapa": "Angka kerugian menentukan prioritas pengukuran rinci dan rekomendasi.", "hasil": "Daftar temuan berangka, diprioritaskan untuk pengukuran rinci." }
+  ],
+  "rangkuman": [
+    "Survei termal dan mekanikal mengamati peralatan, mencatat parameter aktual, dan membandingkannya dengan nilai desain.",
+    "Semua kerugian panas di jaringan uap dibagi efisiensi boiler untuk menjadi bahan bakar yang dihemat.",
+    "Udara tekan lazim bocor 20–30% tanpa program perbaikan; tekanan berlebih menambah sekitar 6–8% per bar.",
+    "Setiap 1 °C kenaikan suhu kondensor menambah konsumsi chiller sekitar 2–3%; approach bersih 1–3 K.",
+    "Katup cekik, bypass, dan pompa paralel yang tidak perlu membuang energi; beban motor dihitung dari daya terukur.",
+    "Kamera termal mengukur radiasi: setel emisivitas dan suhu pantul, lalu validasi dengan termometer kontak.",
+    "Pakai jam operasi nyata, bukan 8.760 jam, dan tulis satuan di setiap langkah hitungan."
+  ],
+  "cek": [
+    { "q": "Steam trap: sisi masuk dan sisi keluar sama-sama dingin. Apa diagnosisnya?", "a": "Trap mampet: kondensat tertahan dan tidak mengalir. Trap bocor justru panas di kedua sisi dengan suara aliran kontinu." },
+    { "q": "Mengapa auditor tidak boleh menyetel sendiri katup atau burner boiler saat survei?", "a": "Kewenangan mengoperasikan pesawat uap ada pada operator bersertifikat sesuai Undang-Undang Uap 1930 dan peraturan ketenagakerjaan. Auditor hanya mengamati, mencatat, dan memverifikasi dokumen." },
+    { "q": "Boiler gas terbaca O₂ 4,5%. Berapa udara berlebihnya, dan apakah sesuai target?", "a": "Udara berlebih ≈ 4,5 ÷ (21 − 4,5) ≈ 27,3%. Target O₂ gas 2–3% (udara berlebih sekitar 10–15%), jadi rugi gas buang terlalu tinggi." },
+    { "q": "Cooling tower: air masuk 37 °C, air keluar 31 °C, bola basah 27 °C. Berapa range, approach, dan efektivitasnya?", "a": "Range = 37 − 31 = 6 K. Approach = 31 − 27 = 4 K, masih dalam kisaran sehat 3–5 K. Efektivitas = 6 ÷ (6 + 4) = 60%." },
+    { "q": "Boiler 10 t per jam, TDS air pengisi 300 ppm, batas TDS air boiler 3.000 ppm. Berapa blowdown minimum?", "a": "Blowdown = 10 × 300 ÷ (3.000 − 300) ≈ 1,11 t per jam, atau sekitar 11,1% laju uap." },
+    { "q": "Motor 37 kW dengan efisiensi 92% terukur 400 V, 50 A, cos φ 0,8. Berapa faktor bebannya?", "a": "Daya aktual = √3 × 400 × 50 × 0,8 ≈ 27,7 kW. Daya masukan nominal = 37 ÷ 0,92 ≈ 40,2 kW. Faktor beban ≈ 27,7 ÷ 40,2 ≈ 69%." },
+    { "q": "Motor 1.475 rpm, puli motor 200 mm, puli fan 400 mm, putaran fan terukur 715 rpm. Berapa slip sabuknya?", "a": "Putaran teoretis = 1.475 × 200 ÷ 400 = 737,5 rpm. Slip = (737,5 − 715) ÷ 737,5 ≈ 3,1%, sedikit di atas kisaran sehat 1–3%, jadi dicatat sebagai penyimpangan." }
+  ]
+}

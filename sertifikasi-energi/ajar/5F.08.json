@@ -1,0 +1,188 @@
+{
+  "kode": "5F.08",
+  "tujuan": {
+    "kenapa": "Hasil percobaan sains di kelas baru dipercaya bila temanmu bisa mengulangnya dan mendapat angka yang sama. Laporan M&V juga begitu. Laporan yang baik bisa dihitung ulang oleh orang lain dari lampirannya, dan arsipnya tetap bisa dibuka bertahun-tahun kemudian saat ada audit atau sengketa.",
+    "bisa": [
+      "Menyusun laporan M&V berlapis yang memuat data, metode, penyesuaian, hasil penghematan, dan ketidakpastian.",
+      "Menghitung angka ringkasan eksekutif: kWh, rupiah dengan harga rencana, emisi, dan TOE.",
+      "Mengubah rentang ketidakpastian ke tingkat keyakinan lain dan memeriksa syarat ASHRAE Guideline 14.",
+      "Melakukan uji reproduksi sebelum laporan terbit dan menangani revisi dengan nomor versi baru.",
+      "Menyimpan dokumentasi M&V dengan daftar induk, arsip hanya-baca, nilai hash, dan cadangan supaya bisa diaudit pihak ketiga."
+    ],
+    "hasil": "Laporan M&V yang diterbitkan, lembar kerja model dengan rumus terbuka, dan arsip bertanggal yang bisa ditelusuri dari angka ringkasan sampai data mentah.",
+    "bekal": "Kamu sudah bisa menghitung penghematan dengan penyesuaian rutin dan non-rutin serta menghitung ketidakpastiannya."
+  },
+  "singkatan": [
+    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Kegiatan membuktikan besarnya penghematan energi dengan data terukur dan metode yang disepakati." },
+    { "s": "EPIA", "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)", "a": "Tindakan hemat energi yang dipasang, misalnya chiller baru atau VSD." },
+    { "s": "VSD", "p": "Variable Speed Drive", "a": "Alat pengatur kecepatan motor supaya motor hanya berputar secepat yang dibutuhkan." },
+    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Pedoman internasional M&V yang menetapkan isi minimum laporan dan enam prinsip M&V." },
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50001 mengatur informasi terdokumentasi dan ISO 50015 mengatur proses M&V." },
+    { "s": "SKKNI", "p": "Standar Kompetensi Kerja Nasional Indonesia", "a": "Daftar kemampuan kerja resmi; unit ini berasal dari SKKNI 223/2020." },
+    { "s": "ASHRAE", "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers", "a": "Himpunan ahli tata udara di Amerika; ASHRAE Guideline 14 memberi syarat kuantitatif ketidakpastian." },
+    { "s": "TOE", "p": "Tonne of Oil Equivalent (ton setara minyak)", "a": "Satuan untuk menyetarakan berbagai energi; 1 TOE setara 41,868 GJ, dan untuk listrik energi final 1 TOE = 11,63 MWh." },
+    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam beban puncak pada tarif PLN, umumnya 17.00–22.00, dengan harga listrik lebih tinggi." },
+    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam di luar beban puncak pada tarif PLN, dengan harga listrik lebih rendah." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional yang menetapkan blok tarif WBP dan LWBP." },
+    { "s": "ESCO", "p": "Energy Service Company", "a": "Perusahaan jasa energi yang sering dibayar dengan bagi hasil dari nilai penghematan terverifikasi." },
+    { "s": "CDD", "p": "Cooling Degree Days (derajat-hari pendinginan)", "a": "Variabel cuaca di model gedung; makin panas, makin besar nilainya." },
+    { "s": "RMSE", "p": "Root Mean Square Error (akar rata-rata kuadrat galat)", "a": "Ukuran besarnya galat model regresi." },
+    { "s": "CV", "p": "Coefficient of Variation (koefisien variasi)", "a": "Simpangan dibagi rata-rata; CV(RMSE) adalah RMSE dibagi rata-rata konsumsi." },
+    { "s": "NMBE", "p": "Normalized Mean Bias Error", "a": "Rata-rata galat model dibagi rata-rata konsumsi; menunjukkan model cenderung terlalu tinggi atau rendah." },
+    { "s": "CT", "p": "Current Transformer (trafo arus)", "a": "Trafo yang mengecilkan arus supaya bisa dibaca meter; faktor pengalinya sering salah ketik di lembar kerja." },
+    { "s": "CSV", "p": "Comma-Separated Values", "a": "Format berkas teks terbuka untuk tabel data, bisa dibuka hampir semua program." },
+    { "s": "PDF", "p": "Portable Document Format", "a": "Format dokumen siap cetak; angka di PDF pindaian tidak bisa langsung diolah." }
+  ],
+  "kata": [
+    { "t": "Reproduksibilitas", "a": "Kemampuan pihak lain menghitung ulang hasil dari data dan metode yang dilampirkan, lalu mendapat angka yang sama.", "contoh": "Verifikator memakai lampiran CSV dan koefisien model, lalu mendapat penghematan yang sama persis." },
+    { "t": "Uji reproduksi", "a": "Pemeriksaan oleh rekan yang tidak menyusun perhitungan; ia menghitung ulang dari lampiran sebelum laporan final.", "contoh": "Rekan satu tim menghitung ulang bulan Mei dan menandatangani hasilnya." },
+    { "t": "Ringkasan eksekutif", "a": "Bagian depan laporan untuk direksi berisi penghematan kWh, rupiah, dan emisi terhadap target, ketidakpastian, dan status EPIA.", "contoh": "Satu halaman berisi 630 MWh ± 69 MWh pada keyakinan 80% dan nilai Rp 775,5 juta." },
+    { "t": "Jembatan konversi", "a": "Rekonsiliasi yang menunjukkan cara angka dengan format lama diubah ke format baru, supaya periode tetap bisa dibandingkan.", "contoh": "Tabel yang mengubah hasil tahun pertama dari kWh ke GJ setelah amendemen." },
+    { "t": "Valuasi", "a": "Mengubah kWh hemat menjadi rupiah dengan harga yang disepakati di rencana.", "contoh": "630.000 kWh dinilai dengan harga rencana per blok WBP dan LWBP." },
+    { "t": "Faktor emisi jaringan", "a": "Jumlah CO2 per MWh listrik dari sistem kelistrikan tertentu, diambil dari publikasi resmi untuk sistem dan tahun yang relevan.", "contoh": "Laporan menulis nilai, satuan tCO2/MWh, sumber, dan tahun acuan faktor emisi." },
+    { "t": "Galat baku", "a": "Simpangan baku perkiraan penghematan; rentang pada keyakinan sekitar 68% kira-kira sama dengan satu galat baku.", "contoh": "Rentang ±95.000 kWh pada keyakinan 90% dibagi 1,645 memberi galat baku 57.750 kWh." },
+    { "t": "Bagian penyimpangan", "a": "Bagian laporan yang mendaftar semua penyimpangan dari rencana beserta alasan, persetujuan, dan dampaknya.", "contoh": "Penggantian meter bulan Juni dan celah data 2 hari, ditulis lengkap dengan dampaknya." },
+    { "t": "Pemeriksa independen", "a": "Rekan yang tidak ikut menyusun perhitungan dan bertugas melakukan uji reproduksi.", "contoh": "Insinyur dari tim lain yang memeriksa laporan sebelum ditandatangani." },
+    { "t": "Daftar induk dokumen", "a": "Daftar semua dokumen M&V berisi kode, judul, versi, tanggal, status, lokasi, penanggung jawab, dan masa retensi.", "contoh": "Baris laporan nomor 2025-03 versi 2, disetujui, lokasi utama dan cadangan tercatat." },
+    { "t": "Nilai hash", "a": "Sidik jari digital sebuah berkas; bila satu byte saja berubah, nilai hash ikut berubah.", "contoh": "Hash data mentah dicatat saat laporan terbit, lalu dicocokkan lagi dua tahun kemudian." },
+    { "t": "Cadangan 3-2-1", "a": "Tiga salinan data, pada dua jenis media berbeda, dengan satu salinan di lokasi terpisah.", "contoh": "Server kantor, disk eksternal, dan penyimpanan awan milik perusahaan." },
+    { "t": "Retensi dokumen", "a": "Lama penyimpanan arsip supaya tetap bisa diaudit.", "contoh": "Masa kontrak tujuh tahun ditambah periode retensi yang disepakati." },
+    { "t": "Audit trail", "a": "Jejak yang menghubungkan angka ringkasan dengan rekap hasil, lembar kerja, data tervalidasi, data mentah, dan sertifikat kalibrasi.", "contoh": "Angka penghematan Mei ditelusuri sampai berkas CSV logger dan sertifikat kalibrasi meter." }
+  ],
+  "teori": [
+    {
+      "nama": "Reproduksibilitas dan prinsip IPMVP",
+      "inti": "Laporan M&V harus bisa dihitung ulang oleh pihak lain dari lampirannya dan menghasilkan angka yang sama.",
+      "jelas": "Pembaca laporan M&V punya kepentingan berbeda: ESCO ingin dibayar, klien ingin hemat, dan pemberi insentif ingin bukti. Angka yang tidak bisa dihitung ulang akan selalu dicurigai. Karena itu laporan disusun menurut enam prinsip IPMVP: Accurate, Complete, Conservative, Consistent, Relevant, dan Transparent. Transparent mewajibkan data dan perhitungan dilampirkan. Consistent mewajibkan format, satuan, dan tingkat keyakinan tetap antarperiode.",
+      "analogi": "Seperti resep kue yang ditulis lengkap. Siapa pun yang mengikutinya harus menghasilkan kue yang sama, bukan hanya kamu yang membuatnya."
+    },
+    {
+      "nama": "Laporan berlapis dengan isi minimum",
+      "inti": "Ringkasan untuk direksi, metode dan data untuk tim teknik dan verifikator, lampiran untuk auditor, dengan angka yang identik.",
+      "jelas": "IPMVP menetapkan isi minimum: data periode pelaporan, uraian dan perhitungan penyesuaian, penghematan dalam energi dan uang dengan harga yang dipakai, ketidakpastian, dan penyimpangan dari rencana. Bagian penyimpangan wajib ada walau isinya 'tidak ada'. Penyesuaian non-rutin yang belum disetujui disajikan terpisah sebagai usulan. Bulan dengan penghematan negatif ditampilkan apa adanya. Visual utamanya adalah kurva baseline tersesuaikan dan konsumsi aktual, bukan grafik tagihan rupiah antartahun.",
+      "analogi": "Seperti rapor sekolah: halaman depan berisi nilai akhir untuk orang tua, halaman dalam berisi rincian nilai untuk guru, dan semua angkanya harus sama.",
+      "rumus": "Penghematan = (baseline tersesuaikan model + penyesuaian non-rutin disetujui) − konsumsi aktual. Persentase = penghematan ÷ baseline akhir. Kontribusi penyesuaian = penyesuaian non-rutin ÷ penghematan. Contoh: 120.000 ÷ 790.000 = 15,2%."
+    },
+    {
+      "nama": "Rumus valuasi, emisi, dan TOE",
+      "inti": "Rupiah, emisi, dan TOE dihitung dari penghematan energi terverifikasi dengan faktor yang ditetapkan rencana.",
+      "jelas": "Nilai rupiah memakai harga rencana yang disepakati di awal, bukan tarif aktual. Bila rencana menetapkan valuasi per blok tarif, kWh hemat dipisah menjadi bagian WBP dan LWBP. Emisi dihitung dari MWh hemat, jadi ubah kWh ke MWh lebih dulu. MWh tidak sama dengan TOE. Setiap faktor ditulis lengkap dengan nilai, satuan, sumber, dan tahun acuan.",
+      "analogi": "Seperti mengubah tabungan ke berbagai mata uang. Kursnya harus tertulis jelas supaya orang lain bisa mengecek hitunganmu.",
+      "rumus": "Nilai rupiah = kWh hemat × harga rencana, atau (kWh WBP × harga WBP) + (kWh LWBP × harga LWBP). Emisi (tCO2) = MWh hemat × faktor emisi jaringan (tCO2/MWh). TOE = MWh ÷ 11,63 untuk listrik berbasis energi final."
+    },
+    {
+      "nama": "Menyajikan ketidakpastian pada tingkat keyakinan",
+      "inti": "Ketidakpastian selalu ditulis bersama tingkat keyakinannya, dihitung relatif terhadap penghematan.",
+      "jelas": "Lebar rentang sebanding dengan nilai z atau t. Untuk mengubah tingkat keyakinan, kalikan rentang dengan perbandingan z baru dibagi z lama. Kesalahan umum adalah membalik perbandingan ini. Ketidakpastian relatif dibagi penghematan, bukan baseline. ASHRAE Guideline 14 mensyaratkan ketidakpastian penghematan tahunan pada keyakinan 68% di bawah 50% dari penghematan. Untuk beberapa gedung dengan galat saling bebas, ketidakpastian digabung dengan akar jumlah kuadrat.",
+      "analogi": "Seperti ramalan cuaca yang berkata 'hujan 70%'. Angka tanpa tingkat keyakinan tidak berarti apa-apa.",
+      "rumus": "Rentang baru = rentang lama × (z baru ÷ z lama); z = 1,645 untuk 90% dan 1,282 untuk 80%. Galat baku ≈ rentang 90% ÷ 1,645, dan rentang 68% ≈ 1 × galat baku. Ketidakpastian agregat = √(Σ uᵢ²), dengan uᵢ ketidakpastian tiap gedung."
+    },
+    {
+      "nama": "Dokumentasi yang dapat diaudit",
+      "inti": "Arsip disimpan terpusat, terkendali versinya, terlindung dari perubahan, dan punya cadangan teruji.",
+      "jelas": "Dokumentasi M&V disimpan di repositori milik organisasi, bukan di laptop pribadi. Daftar induk mencatat setiap berkas, versinya, status, lokasi, dan penanggung jawab. Integritas dijaga dengan arsip hanya-baca, log akses, dan nilai hash yang dicatat saat laporan terbit. Ketersediaan dijaga dengan cadangan 3-2-1 dan uji pemulihan berkala. ISO 50001 klausul 7.5 mengatur informasi terdokumentasi, dan klausul 9.1 mewajibkan hasil pemantauan dan pengukuran disimpan.",
+      "analogi": "Seperti menyimpan ijazah: aslinya disimpan rapi dan tidak dicoret, fotokopinya ada di beberapa tempat, dan kamu tahu persis di mana masing-masing berada."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Mengapa laporan M&V harus dapat direproduksi",
+      "poin": "Laporan menutup siklus M&V dan harus bisa dihitung ulang orang lain dari lampirannya.",
+      "jelas": "Unit 008 punya dua elemen: menyusun laporan M&V dan menyimpan dokumentasi agar bisa diaudit pihak ketiga. Bukti utamanya adalah laporan M&V yang diterbitkan. IPMVP menetapkan isi minimum laporan dan enam prinsipnya. ISO 50015 menempatkan pelaporan sebagai bagian proses M&V. ASHRAE Guideline 14 mensyaratkan ketidakpastian tahunan pada keyakinan 68% di bawah 50% dari penghematan. Lampiran yang lengkap membuat perdebatan pindah dari opini ke data.",
+      "ingat": "Angka yang tidak bisa dihitung ulang akan selalu dicurigai."
+    },
+    {
+      "judul": "Struktur dan isi minimum laporan",
+      "poin": "Laporan berlapis melayani direksi, tim teknik, dan auditor dengan angka yang identik.",
+      "jelas": "Ringkasan eksekutif memuat penghematan kWh, rupiah, dan emisi terhadap target, ketidakpastian, dan status EPIA. Bagian metode memuat opsi IPMVP, batas, periode, serta model dan statistiknya seperti R², CV(RMSE), dan NMBE. Bagian data memuat kelengkapan dan penanganan data hilang. Bagian faktor acuan memuat harga energi, faktor emisi, dan konversi TOE beserta sumbernya. Template yang sama dipakai tiap periode; perubahan format hanya lewat amendemen dan jembatan konversi. Penyesuaian non-rutin yang belum disetujui disajikan terpisah.",
+      "ingat": "Bagian penyimpangan wajib ada, walau isinya 'tidak ada'."
+    },
+    {
+      "judul": "Rumus pelaporan: valuasi, emisi, TOE, dan ketidakpastian",
+      "poin": "Rupiah, emisi, dan TOE dihitung dari kWh terverifikasi dengan faktor dari rencana, dan ketidakpastian ditulis bersama keyakinannya.",
+      "jelas": "Nilai kontraktual memakai harga rencana; nilai pada tarif aktual hanya boleh sebagai informasi tambahan berlabel. Bila valuasi per blok tarif, kWh hemat dipisah antara WBP dan LWBP memakai data interval. Emisi dihitung dari MWh, bukan kWh. TOE listrik energi final adalah MWh dibagi 11,63. Untuk mengubah rentang dari keyakinan 90% ke 80%, kalikan dengan 1,282 ÷ 1,645. Ketidakpastian relatif dihitung terhadap penghematan: ±74.000 kWh pada 790.000 kWh berarti ±9,4%, bukan ±1,5%.",
+      "ingat": "Tulis setiap faktor dengan nilai, satuan, sumber, dan tahun."
+    },
+    {
+      "judul": "Uji reproduksi dan kendali mutu sebelum terbit",
+      "poin": "Orang yang tidak menyusun perhitungan menghitung ulang dari lampiran; laporan baru terbit bila angkanya cocok.",
+      "jelas": "Pemeriksa menghitung ulang satu atau beberapa bulan sampel dari koefisien dan data lampiran. Ia juga memeriksa kumulatif, penyesuaian, valuasi, dan konversi, lalu menandatangani hasilnya. Kesalahan yang sering tertangkap adalah koefisien terbulatkan atau salah ketik, sel rumus bergeser, periode variabel tidak selaras, dan faktor pengali CT salah. Bila tenggat sempit, kirim laporan berlabel draf, bukan final tanpa pemeriksaan. Kesalahan setelah terbit diperbaiki lewat revisi bernomor versi baru, dan versi asli tetap diarsipkan.",
+      "ingat": "Lebih baik draf yang jujur daripada final yang salah."
+    },
+    {
+      "judul": "Menyimpan dokumentasi agar dapat diaudit",
+      "poin": "Arsip disimpan di repositori organisasi dengan daftar induk, arsip hanya-baca, nilai hash, dan cadangan teruji.",
+      "jelas": "Daftar induk membuat auditor bisa menelusuri angka ringkasan ke rekap, lembar kerja, data tervalidasi, data mentah, dan catatan kalibrasi. Data mentah disimpan dalam format terbuka seperti CSV dengan kamus data: satuan, faktor pengali, zona waktu, dan penanda data hilang. Data disimpan sekurang-kurangnya selama masa kontrak ditambah periode retensi. Kerahasiaan dijaga dengan akses terkendali dan laporan umum berisi agregat, sementara verifikator tetap bisa melihat data rinci. Setelah laporan final disetujui, periode ditutup: versi final dan datanya dikunci dan hash-nya dicatat.",
+      "ingat": "Data mentah jangan pernah dihapus sebelum masa retensi selesai."
+    },
+    {
+      "judul": "Jebakan umum dan apa yang ditanya asesor",
+      "poin": "Jebakan pelaporan berpusat pada hal yang disembunyikan atau diubah diam-diam.",
+      "jelas": "Jebakan isi laporan: hanya angka tanpa model, format berubah tiap periode, faktor emisi dan harga tanpa sumber, dan bagian ketidakpastian dihapus atas permintaan klien. Jebakan data: bulan negatif disembunyikan, penyesuaian yang belum disetujui dimasukkan, data diserahkan sebagai PDF pindaian, dan revisi menimpa berkas lama. Asesor biasanya memilih satu angka bulanan dan memintamu menelusurinya sampai data mentah dan sertifikat kalibrasi. Ia juga bertanya dari mana faktor emisi berasal, siapa menyetujui versi mana, dan bagaimana membuktikan data tidak diubah.",
+      "ingat": "Tunjukkan bukti, bukan niat."
+    }
+  ],
+  "peta": {
+    "baca": "Mulailah dari kotak tengah, yaitu laporan M&V. Lima cabangnya adalah lima bagian laporan, dari depan sampai belakang. Pembaca bergerak dari ringkasan, ke metode, ke data dan penyesuaian, ke hasil, lalu ke lampiran dan arsip sebagai buktinya.",
+    "cabang": [
+      "Ringkasan: penghematan dibandingkan target, dalam kWh, rupiah, dan tCO2, beserta status EPIA.",
+      "Metode: opsi dan batas pengukuran, model baseline dan statistiknya, serta periode yang dipakai.",
+      "Data dan penyesuaian: data periode pelaporan, penanganan data hilang, serta penyesuaian rutin dan non-rutin.",
+      "Hasil: penghematan per periode dan kumulatif, rentang ketidakpastian, dan grafik baseline tersesuaikan dibanding aktual.",
+      "Lampiran dan arsip: data mentah, catatan kalibrasi, dan aturan retensi supaya laporan bisa diaudit."
+    ]
+  },
+  "kasus": {
+    "judul": "Ringkasan eksekutif laporan tahunan PT Gelas Cemerlang",
+    "cerita": "Sinta adalah praktisi M&V yang menyusun laporan tahunan untuk PT Gelas Cemerlang, pabrik botol kaca (perusahaan fiktif). Tahun ini ada satu penyesuaian non-rutin yang sudah disetujui untuk mesin pemotong baru. Ada juga usulan penyesuaian untuk gudang berpendingin yang belum disetujui saat laporan jatuh tempo. Rencana M&V menetapkan valuasi per blok tarif, faktor emisi, dan pelaporan ketidakpastian pada keyakinan 80%. Sinta harus menghitung angka ringkasan eksekutif.",
+    "data": [
+      ["Baseline tersesuaikan dari model", "3.960.000 kWh"],
+      ["Penyesuaian non-rutin disetujui", "+90.000 kWh (mesin pemotong baru)"],
+      ["Usulan penyesuaian belum disetujui", "+45.000 kWh (gudang berpendingin)"],
+      ["Konsumsi aktual", "3.420.000 kWh"],
+      ["Pembagian penghematan per blok", "WBP 150.000 kWh dan LWBP 480.000 kWh"],
+      ["Harga rencana", "WBP Rp 1.650 dan LWBP Rp 1.100 per kWh (ilustrasi)"],
+      ["Faktor emisi di rencana", "0,85 tCO2 per MWh (angka contoh)"],
+      ["Ketidakpastian dari analisis", "±88.000 kWh pada keyakinan 90%"]
+    ],
+    "tanya": "Berapa penghematan terverifikasi, persentase, kontribusi penyesuaian, nilai rupiah, emisi, TOE, dan rentang ketidakpastian pada keyakinan 80%?",
+    "langkah": [
+      { "t": "Hitung baseline akhir dan penghematan", "isi": "Baseline akhir = 3.960.000 + 90.000 = 4.050.000 kWh. Penghematan = 4.050.000 − 3.420.000 = 630.000 kWh.", "kenapa": "Hanya penyesuaian non-rutin yang sudah disetujui yang boleh masuk angka terverifikasi." },
+      { "t": "Hitung persentase dan kontribusi penyesuaian", "isi": "Persentase = 630.000 ÷ 4.050.000 = 15,6%. Kontribusi penyesuaian = 90.000 ÷ 630.000 = 14,3%. Tanpa penyesuaian, angkanya 3.960.000 − 3.420.000 = 540.000 kWh.", "kenapa": "Pembaca berhak tahu berapa bagian penghematan yang berasal dari penyesuaian non-rutin." },
+      { "t": "Sajikan usulan yang belum disetujui secara terpisah", "isi": "Usulan +45.000 kWh tidak ditambahkan ke 630.000 kWh. Ia ditulis di bagian terpisah sebagai usulan, lengkap dengan perhitungan dan status persetujuannya.", "kenapa": "Memasukkan penyesuaian yang belum disetujui akan membesar-besarkan angka terverifikasi." },
+      { "t": "Hitung nilai rupiah per blok tarif", "isi": "WBP = 150.000 × Rp 1.650 = Rp 247,5 juta. LWBP = 480.000 × Rp 1.100 = Rp 528 juta. Total = Rp 775,5 juta.", "kenapa": "Rencana menetapkan valuasi per blok, jadi kWh hemat dinilai dengan harga rencana tiap blok, bukan tarif aktual." },
+      { "t": "Hitung emisi dan TOE", "isi": "630.000 kWh = 630 MWh. Emisi = 630 × 0,85 = 535,5 tCO2. TOE = 630 ÷ 11,63 = 54,2 TOE.", "kenapa": "Emisi dan TOE dihitung dari MWh, dan faktornya ditulis lengkap dengan sumber dan tahun." },
+      { "t": "Ubah ketidakpastian ke keyakinan 80% dan cek Guideline 14", "isi": "Rentang 80% = 88.000 × 1,282 ÷ 1,645 = 68.581 kWh, atau 68.581 ÷ 630.000 = 10,9%. Galat baku = 88.000 ÷ 1,645 = 53.495 kWh, yaitu 8,5% dari penghematan, di bawah 50%.", "kenapa": "Rencana meminta pelaporan pada keyakinan 80%, dan syarat ASHRAE Guideline 14 diperiksa pada keyakinan 68%." }
+    ],
+    "jawaban": "Ringkasan eksekutif: penghematan terverifikasi 630 MWh (±69 MWh pada keyakinan 80%), atau 15,6% dari baseline akhir, dengan 14,3% berasal dari penyesuaian non-rutin yang disetujui. Nilainya Rp 775,5 juta pada harga rencana per blok, setara 535,5 tCO2 dan 54,2 TOE. Usulan penyesuaian 45.000 kWh disajikan terpisah, dan ketidakpastian memenuhi syarat ASHRAE Guideline 14.",
+    "pelajaran": "Ringkasan eksekutif yang baik singkat, tetapi setiap angkanya bisa ditelusuri ke rumus, faktor, dan persetujuan. Penyesuaian yang belum disetujui tidak pernah dicampur ke angka terverifikasi."
+  },
+  "langkah": [
+    { "t": "Buka template laporan tetap", "cara": "Pakai template yang sama dengan periode sebelumnya: ringkasan, deskripsi EPIA, metode, data, penyesuaian, hasil, faktor acuan, penyimpangan, dan lampiran.", "kenapa": "Format yang tetap membuat hasil antarperiode bisa dibandingkan.", "hasil": "Kerangka laporan periode ini." },
+    { "t": "Isi metode, data, dan penyesuaian", "cara": "Tulis opsi, batas, periode, model dan statistiknya, kelengkapan data, penanganan data hilang, serta penyesuaian rutin dan non-rutin dengan persetujuannya.", "kenapa": "Pembaca perlu tahu cara angka dihitung dan batas keabsahannya.", "hasil": "Bagian metode, data, dan penyesuaian." },
+    { "t": "Hitung hasil dalam kWh, rupiah, emisi, dan TOE", "cara": "Hitung penghematan per periode dan kumulatif. Ubah ke rupiah dengan harga rencana, ke tCO2 dengan faktor emisi rencana, dan ke TOE. Tulis sumber setiap faktor.", "kenapa": "Direksi, keuangan, dan pemerintah membutuhkan satuan yang berbeda dari angka yang sama.", "hasil": "Tabel hasil dan bagian faktor acuan." },
+    { "t": "Nyatakan ketidakpastian dan penyimpangan", "cara": "Tulis rentang ketidakpastian pada tingkat keyakinan dari rencana. Daftar semua penyimpangan dari rencana beserta alasan, persetujuan, dan dampaknya, termasuk bulan bernilai negatif.", "kenapa": "Ketidakpastian dan penyimpangan adalah bagian wajib laporan.", "hasil": "Bagian ketidakpastian dan penyimpangan." },
+    { "t": "Buat grafik baseline tersesuaikan dan aktual", "cara": "Gambar kurva bulanan baseline tersesuaikan dan konsumsi aktual dalam satuan energi yang sama, tambahkan kurva kumulatif, dan beri anotasi pada kejadian penting.", "kenapa": "Area di antara dua kurva menunjukkan penghematan dengan jelas tanpa dicampur pengaruh tarif.", "hasil": "Grafik hasil yang beranotasi." },
+    { "t": "Jalankan uji reproduksi", "cara": "Minta rekan yang tidak menyusun perhitungan menghitung ulang bulan sampel, kumulatif, penyesuaian, valuasi, dan konversi dari lampiran. Perbaiki bila ada selisih, lalu minta ia menandatangani.", "kenapa": "Kesalahan ketik koefisien atau sel bergeser sering baru tertangkap di tahap ini.", "hasil": "Berita uji reproduksi bertanda tangan." },
+    { "t": "Terbitkan laporan final", "cara": "Minta persetujuan para pihak, beri nomor versi, lalu distribusikan salinan terkendali dengan catatan penerima.", "kenapa": "Salinan terkendali bisa ditarik bila kelak terbit revisi.", "hasil": "Laporan M&V yang diterbitkan." },
+    { "t": "Arsipkan dan tutup periode", "cara": "Kunci versi final dan data yang dipakai di arsip hanya-baca, catat nilai hash dan lokasinya di daftar induk, dan pastikan cadangan 3-2-1 berjalan.", "kenapa": "Auditor harus bisa membuktikan data tidak berubah bertahun-tahun kemudian.", "hasil": "Arsip bertanggal yang dapat diaudit." }
+  ],
+  "rangkuman": [
+    "Laporan M&V harus bisa dihitung ulang pihak lain dari lampirannya dan menghasilkan angka yang sama.",
+    "Laporan disusun berlapis dengan template tetap, dan angka di semua lapis harus identik.",
+    "Bagian penyimpangan wajib ada, bulan negatif ditampilkan apa adanya, dan penyesuaian yang belum disetujui disajikan terpisah.",
+    "Rupiah memakai harga rencana, emisi = MWh × faktor emisi, dan TOE listrik = MWh ÷ 11,63, semuanya dengan sumber.",
+    "Ketidakpastian ditulis bersama tingkat keyakinannya dan dihitung relatif terhadap penghematan.",
+    "Uji reproduksi oleh pemeriksa independen dilakukan sebelum terbit; revisi memakai nomor versi baru tanpa menimpa versi lama.",
+    "Arsip disimpan di repositori organisasi dengan daftar induk, arsip hanya-baca, nilai hash, dan cadangan 3-2-1 selama masa retensi."
+  ],
+  "cek": [
+    { "q": "Prinsip IPMVP mana yang paling langsung mewajibkan data mentah, model, dan perhitungan dilampirkan?", "a": "Prinsip Transparent, karena semua data dan perhitungan harus diungkap supaya pihak lain bisa memeriksa dan mengulangnya." },
+    { "q": "Usulan penyesuaian non-rutin 70.000 kWh belum disetujui saat laporan jatuh tempo. Bagaimana menyajikannya?", "a": "Sajikan penghematan terverifikasi tanpa penyesuaian itu. Usulan 70.000 kWh ditulis terpisah lengkap dengan perhitungan dan status persetujuannya." },
+    { "q": "Penghematan 900 MWh dan faktor emisi di rencana 0,85 tCO2 per MWh. Berapa penurunan emisi dan TOE-nya?", "a": "Emisi = 900 × 0,85 = 765 tCO2. TOE = 900 ÷ 11,63 = 77,4 TOE." },
+    { "q": "Tiga gedung punya ketidakpastian saling bebas ±50, ±40, dan ±30 MWh. Berapa ketidakpastian program?", "a": "√(50² + 40² + 30²) = √5.000 = ±70,7 MWh. Penjumlahan biasa ±120 MWh hanya tepat bila galatnya berkorelasi sempurna." },
+    { "q": "Rentang ketidakpastian ±120.000 kWh pada keyakinan 90%, penghematan 1.000.000 kWh. Berapa rentang pada keyakinan 80% dan berapa relatifnya?", "a": "Rentang 80% = 120.000 × 1,282 ÷ 1,645 = 93.520 kWh. Relatif = 93.520 ÷ 1.000.000 = 9,4%." },
+    { "q": "Model E = 180.000 + 70·P + 1.000·CDD kWh per bulan. Lampiran: P = 1.100 ton, CDD = 150, aktual 380.000 kWh. Laporan menulis penghematan 23.000 kWh. Apakah lolos uji reproduksi?", "a": "E_adj = 180.000 + 77.000 + 150.000 = 407.000 kWh. Penghematan = 407.000 − 380.000 = 27.000 kWh. Selisih 4.000 kWh dengan laporan, jadi uji gagal dan lembar kerja harus diperiksa sebelum terbit." },
+    { "q": "Sistem M&V merekam 16 kanal tiap 15 menit selama kontrak 5 tahun, satu nilai CSV rata-rata 25 byte. Berapa ukuran data mentahnya, dan apakah layak dihapus untuk menghemat ruang?", "a": "Jumlah nilai = 16 × 35.040 × 5 = 2.803.200. Ukuran = 2.803.200 × 25 = 70.080.000 byte, sekitar 70 megabyte. Sangat kecil, jadi tidak ada alasan menghapus data sebelum masa retensi selesai." }
+  ]
+}
