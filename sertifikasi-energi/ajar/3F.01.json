@@ -84,6 +84,11 @@
       "s": "K3",
       "p": "Keselamatan dan Kesehatan Kerja",
       "a": "Bidang yang diatur ISO 45001; strukturnya sama dengan ISO 50001."
+    },
+    {
+      "s": "SI",
+      "p": "Système International d’Unités (Sistem Satuan Internasional)",
+      "a": "Sistem satuan resmi dunia; satuan energinya joule (J), sehingga kWh, GJ, dan TOE semuanya bisa diubah ke joule."
     }
   ],
   "kata": [
@@ -233,19 +238,27 @@
       "nama": "Penyetaraan Energi dalam Satuan TOE",
       "inti": "Semua jenis energi dijumlahkan dalam satu satuan supaya bisa dibandingkan dengan ambang aturan.",
       "analogi": "Seperti menukar rupiah, dolar, dan yen ke satu mata uang dulu sebelum menghitung total uang di dompet.",
-      "rumus": "TOE = total GJ ÷ 41,868. Listrik: MWh × 3,6 = GJ, atau kWh ÷ 11.630 = TOE. Bahan bakar: volume × nilai kalor (misalnya solar 36 MJ per liter) = MJ, lalu ÷ 1.000 = GJ.",
+      "rumus": "Langsung ke TOE: MWh ÷ 11,63 · kWh ÷ 11.630 · GJ ÷ 41,868 · MJ ÷ 41.868 · liter solar (36 MJ/liter) ÷ 1.163. Lewat GJ: MWh × 3,6 = GJ; volume × nilai kalor = MJ, ÷ 1.000 = GJ; total GJ ÷ 41,868 = TOE.",
       "butir": [
         {
           "k": "Masalah",
           "t": "Listrik diukur dalam kWh, gas dalam meter kubik atau GJ, dan solar dalam liter, sehingga tidak bisa langsung dijumlahkan."
         },
         {
-          "k": "Langkah 1",
-          "t": "Ubah semua jenis energi ke GJ."
+          "k": "Asal angka 3,6",
+          "t": "1 kWh = 1.000 watt × 3.600 detik = 3.600.000 joule = 3,6 MJ. Jadi 1 MWh = 3,6 GJ. Angka 3,6 hanyalah jumlah detik dalam satu jam dibagi 1.000."
         },
         {
-          "k": "Langkah 2",
-          "t": "Jumlahkan, lalu bagi dengan 41,868 untuk mendapatkan TOE."
+          "k": "Alasan lewat GJ",
+          "t": "Joule adalah satuan energi SI untuk semua bentuk energi, dan TOE sendiri didefinisikan dalam joule: 1 TOE = 41,868 GJ. GJ menjadi satuan antara yang memudahkan cek silang."
+        },
+        {
+          "k": "Jalan langsung",
+          "t": "Setiap jenis energi boleh langsung dibagi faktornya menjadi TOE, lalu dijumlahkan. Hasilnya sama persis dengan lewat GJ, karena membagi total sama dengan membagi tiap bagian lalu menjumlahkannya."
+        },
+        {
+          "k": "Faktor langsung",
+          "t": "MWh ÷ 11,63 (sebab 41,868 ÷ 3,6 = 11,63); GJ ÷ 41,868; liter solar ÷ 1.163 (sebab 41.868 MJ ÷ 36 MJ per liter = 1.163 liter)."
         },
         {
           "k": "Ambang PP 33/2023",
@@ -365,8 +378,8 @@
     },
     {
       "judul": "Perhitungan TOE dan Pemeriksaan Ambang Kewajiban",
-      "poin": "Jumlahkan semua energi dalam GJ, bagi 41,868, lalu bandingkan dengan ambang PP 33/2023.",
-      "ingat": "1 TOE = 41,868 GJ = 11.630 kWh.",
+      "poin": "Ubah setiap jenis energi langsung ke TOE lalu jumlahkan, cek silang lewat GJ, kemudian bandingkan dengan ambang PP 33/2023.",
+      "ingat": "1 TOE = 41,868 GJ = 11,63 MWh = 1.163 liter solar (36 MJ/liter).",
       "butir": [
         {
           "k": "Kedudukan",
@@ -374,15 +387,23 @@
         },
         {
           "k": "Listrik",
-          "t": "Ubah MWh ke GJ dengan mengalikan 3,6."
+          "t": "MWh ÷ 11,63 = TOE, atau kWh ÷ 11.630 = TOE."
+        },
+        {
+          "k": "Gas dan panas",
+          "t": "GJ ÷ 41,868 = TOE."
         },
         {
           "k": "Bahan bakar",
-          "t": "Kalikan volumenya dengan nilai kalor."
+          "t": "Volume × nilai kalor = MJ, lalu ÷ 41.868 = TOE. Untuk solar 36 MJ per liter, cukup liter ÷ 1.163."
         },
         {
-          "k": "Konversi TOE",
-          "t": "Jumlahkan semuanya, lalu bagi dengan 41,868."
+          "k": "Cek silang lewat GJ",
+          "t": "Ubah semua ke GJ (MWh × 3,6), jumlahkan, lalu bagi 41,868. Hasilnya harus sama dengan jalan langsung; bila beda, ada faktor yang salah ketik."
+        },
+        {
+          "k": "Pembulatan",
+          "t": "Simpan dua desimal pada hasil antara dan bulatkan di akhir, supaya selisih pembulatan tidak menumpuk."
         },
         {
           "k": "Pembanding",
@@ -540,28 +561,28 @@
     "tanya": "Berapa total energi pabrik dalam TOE, apakah pabrik wajib manajemen energi, dan bagaimana menulis batasannya?",
     "langkah": [
       {
-        "t": "Ubah listrik ke GJ",
-        "isi": "14.000 MWh × 3,6 = 50.400 GJ.",
-        "kenapa": "Listrik harus disamakan satuannya dengan gas sebelum dijumlahkan."
+        "t": "Ubah listrik langsung ke TOE",
+        "isi": "14.000 MWh ÷ 11,63 = 1.203,78 TOE.",
+        "kenapa": "1 TOE = 11,63 MWh (41,868 GJ ÷ 3,6 GJ per MWh), jadi cukup satu kali bagi."
       },
       {
-        "t": "Ubah solar ke GJ",
-        "isi": "40.000 liter × 36 MJ = 1.440.000 MJ = 1.440 GJ.",
-        "kenapa": "Solar diukur dalam liter, jadi dikalikan nilai kalornya dulu."
+        "t": "Ubah gas langsung ke TOE",
+        "isi": "120.000 GJ ÷ 41,868 = 2.866,15 TOE.",
+        "kenapa": "Gas sudah tercatat dalam GJ, dan 1 TOE = 41,868 GJ."
       },
       {
-        "t": "Jumlahkan semua energi",
-        "isi": "50.400 + 120.000 + 1.440 = 171.840 GJ.",
-        "kenapa": "Ambang kewajiban berlaku untuk total semua jenis energi, bukan per jenis."
+        "t": "Ubah solar langsung ke TOE",
+        "isi": "40.000 liter ÷ 1.163 = 34,39 TOE.",
+        "kenapa": "Dengan nilai kalor 36 MJ per liter, 1 TOE = 41.868 MJ ÷ 36 = 1.163 liter solar."
       },
       {
-        "t": "Ubah ke TOE",
-        "isi": "171.840 GJ ÷ 41,868 = 4.104,3 TOE per tahun.",
-        "kenapa": "Ambang dalam PP 33/2023 ditulis dalam TOE."
+        "t": "Jumlahkan dan cek silang",
+        "isi": "1.203,78 + 2.866,15 + 34,39 = 4.104,32 ≈ 4.104,3 TOE per tahun. Cek lewat GJ: 14.000 × 3,6 = 50.400 GJ; 40.000 × 36 MJ = 1.440 GJ; 50.400 + 120.000 + 1.440 = 171.840 GJ; 171.840 ÷ 41,868 = 4.104,3 TOE. Hasilnya sama.",
+        "kenapa": "Ambang berlaku untuk total semua jenis energi. Dua jalan yang memberi angka sama membuktikan tidak ada faktor yang salah."
       },
       {
         "t": "Bandingkan dengan ambang",
-        "isi": "4.104,3 TOE lebih besar dari ambang industri 4.000 TOE, jadi pabrik wajib. Jika gas lupa dihitung, totalnya hanya 51.840 ÷ 41,868 = 1.238,2 TOE dan pabrik tampak tidak wajib.",
+        "isi": "4.104,3 TOE lebih besar dari ambang industri 4.000 TOE, jadi pabrik wajib. Jika gas lupa dihitung, totalnya hanya 1.203,78 + 34,39 = 1.238,2 TOE dan pabrik tampak tidak wajib.",
         "kenapa": "Langkah ini menunjukkan mengapa tidak boleh ada jenis energi yang terlewat."
       },
       {
@@ -579,6 +600,10 @@
       {
         "k": "Alasan",
         "t": "Satu jenis energi yang terlewat bisa membalik kesimpulan."
+      },
+      {
+        "k": "Tips hitung cepat",
+        "t": "Ingat tiga pembagi: MWh ÷ 11,63, GJ ÷ 41,868, dan liter solar ÷ 1.163. Hitung langsung ke TOE, lalu cek silang lewat GJ."
       }
     ]
   },
@@ -591,7 +616,7 @@
     },
     {
       "t": "Hitung total dalam TOE",
-      "cara": "Ubah setiap jenis energi ke GJ, jumlahkan, lalu bagi dengan 41,868. Bandingkan dengan ambang PP 33/2023 sesuai jenis organisasi.",
+      "cara": "Bagi setiap jenis energi dengan faktornya: MWh ÷ 11,63, GJ ÷ 41,868, liter solar ÷ 1.163. Jumlahkan, cek silang lewat total GJ ÷ 41,868, lalu bandingkan dengan ambang PP 33/2023 sesuai jenis organisasi.",
       "kenapa": "Hasilnya menentukan apakah organisasi wajib atau sukarela.",
       "hasil": "Lembar hitungan TOE dan status kewajiban."
     },
