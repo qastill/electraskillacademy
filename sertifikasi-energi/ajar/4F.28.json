@@ -1,7 +1,20 @@
 {
   "kode": "4F.28",
   "tujuan": {
-    "kenapa": "Pompa memindahkan air bersih, air pendingin, air umpan boiler, dan cairan proses di hampir setiap pabrik dan gedung. Banyak pompa kebesaran lalu alirannya dicekik katup. Itu seperti membuka keran penuh lalu memencet ujung selang: pompa bekerja keras, energinya habis di jepitan.",
+    "kenapa": [
+      {
+        "k": "Peran pompa",
+        "t": "Pompa memindahkan air bersih, air pendingin, air umpan boiler, dan cairan proses di hampir setiap pabrik dan gedung."
+      },
+      {
+        "k": "Masalah umum",
+        "t": "Banyak pompa kebesaran, lalu alirannya dicekik katup."
+      },
+      {
+        "k": "Perumpamaan",
+        "t": "Itu seperti membuka keran penuh lalu memencet ujung selang: pompa bekerja keras, energinya habis di jepitan."
+      }
+    ],
     "bisa": [
       "Membedakan pompa volumetrik dan pompa sudu, lalu menjelaskan kurva pompa, kurva sistem, titik operasi, dan BEP.",
       "Menghitung head total, daya hidrolik, daya poros, dan efisiensi pompa dari data ukur.",
@@ -13,133 +26,601 @@
     "bekal": "Sebaiknya sudah paham daya motor tiga fase dan hukum afinitas dari modul sistem motor listrik."
   },
   "singkatan": [
-    { "s": "GIZ", "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit", "a": "Lembaga kerja sama Jerman yang menerbitkan panduan audit energi 2017 untuk Vietnam, sumber modul ini." },
-    { "s": "BEP", "p": "Best Efficiency Point", "a": "Titik aliran tempat efisiensi pompa paling tinggi." },
-    { "s": "VSD", "p": "Variable Speed Drive", "a": "Pengatur kecepatan motor sehingga kecepatan pompa mengikuti kebutuhan." },
-    { "s": "VFD", "p": "Variable Frequency Drive", "a": "VSD elektrik yang mengubah frekuensi listrik ke motor; sering disebut inverter." },
-    { "s": "LCC", "p": "Life Cycle Cost (biaya siklus hidup)", "a": "Total biaya pompa selama umurnya: investasi, energi, dan perawatan." },
-    { "s": "PECSME", "p": "Promoting Energy Conservation in Small and Medium-scale Enterprises", "a": "Program efisiensi energi untuk usaha kecil dan menengah di Vietnam; panduan mengutip diagram biaya pompa dari program ini." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik di Indonesia dengan tarif yang membedakan WBP dan LWBP." },
-    { "s": "WBP", "p": "Waktu Beban Puncak", "a": "Jam tarif listrik PLN yang lebih mahal, umumnya pukul 17.00–22.00." },
-    { "s": "LWBP", "p": "Luar Waktu Beban Puncak", "a": "Jam di luar beban puncak dengan tarif listrik lebih murah." }
+    {
+      "s": "GIZ",
+      "p": "Deutsche Gesellschaft für Internationale Zusammenarbeit",
+      "a": "Lembaga kerja sama Jerman yang menerbitkan panduan audit energi 2017 untuk Vietnam, sumber modul ini."
+    },
+    {
+      "s": "BEP",
+      "p": "Best Efficiency Point",
+      "a": "Titik aliran tempat efisiensi pompa paling tinggi."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Pengatur kecepatan motor sehingga kecepatan pompa mengikuti kebutuhan."
+    },
+    {
+      "s": "VFD",
+      "p": "Variable Frequency Drive",
+      "a": "VSD elektrik yang mengubah frekuensi listrik ke motor; sering disebut inverter."
+    },
+    {
+      "s": "LCC",
+      "p": "Life Cycle Cost (biaya siklus hidup)",
+      "a": "Total biaya pompa selama umurnya: investasi, energi, dan perawatan."
+    },
+    {
+      "s": "PECSME",
+      "p": "Promoting Energy Conservation in Small and Medium-scale Enterprises",
+      "a": "Program efisiensi energi untuk usaha kecil dan menengah di Vietnam; panduan mengutip diagram biaya pompa dari program ini."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik di Indonesia dengan tarif yang membedakan WBP dan LWBP."
+    },
+    {
+      "s": "WBP",
+      "p": "Waktu Beban Puncak",
+      "a": "Jam tarif listrik PLN yang lebih mahal, umumnya pukul 17.00–22.00."
+    },
+    {
+      "s": "LWBP",
+      "p": "Luar Waktu Beban Puncak",
+      "a": "Jam di luar beban puncak dengan tarif listrik lebih murah."
+    }
   ],
   "kata": [
-    { "t": "Pompa volumetrik", "a": "Pompa yang memindahkan volume tetap per putaran atau langkah, untuk aliran kecil bertekanan tinggi.", "contoh": "Pompa piston, roda gigi, ulir, dan pompa dosing bahan kimia." },
-    { "t": "Pompa sudu", "a": "Pompa yang memberi energi ke cairan lewat impeler bersudu yang berputar, untuk aliran besar bertekanan lebih rendah.", "contoh": "Pompa sentrifugal air pendingin." },
-    { "t": "Head", "a": "Energi per satuan berat cairan yang diberikan pompa, dinyatakan dalam meter kolom cairan.", "contoh": "1 bar tekanan air setara sekitar 10,2 m." },
-    { "t": "Head statis", "a": "Bagian head yang tidak bergantung aliran: beda tinggi dan beda tekanan antara sumber dan tujuan.", "contoh": "Mengangkat air 19,8 m ke tangki yang tekanannya 1 bar lebih tinggi: sekitar 30 m." },
-    { "t": "Rugi gesek", "a": "Kehilangan head karena gesekan cairan dengan pipa, katup, dan belokan; naik kira-kira sebanding kuadrat aliran.", "contoh": "Rugi gesek 20 m pada 150 m³/jam turun menjadi 9,8 m pada 105 m³/jam." },
-    { "t": "Kurva pompa", "a": "Grafik head yang mampu diberikan pompa pada tiap aliran; head turun bila aliran naik.", "contoh": "Kurva dari lembar data pabrikan pompa." },
-    { "t": "Kurva sistem", "a": "Grafik head yang dibutuhkan sistem pada tiap aliran: head statis ditambah rugi gesek.", "contoh": "H = 30 + 0,00089 × Q² dengan Q dalam m³/jam." },
-    { "t": "Titik operasi", "a": "Perpotongan kurva pompa dan kurva sistem, tempat pompa benar-benar bekerja.", "contoh": "Pompa bekerja pada 150 m³/jam dan head 50 m." },
-    { "t": "Daya hidrolik", "a": "Daya yang benar-benar diberikan ke cairan, dalam kW.", "contoh": "0,04 m³/s × 350 kPa = 14 kW." },
-    { "t": "Efisiensi kawat-ke-air", "a": "Daya hidrolik dibagi daya listrik: gabungan efisiensi motor, transmisi, dan pompa.", "contoh": "14 kW ÷ 22 kW ≈ 63,6%." },
-    { "t": "Katup cekik", "a": "Katup yang ditutup sebagian untuk mengurangi aliran, sehingga sebagian head dibuang sebagai rugi tekanan.", "contoh": "Katup buang yang hanya terbuka 35%." },
-    { "t": "By-pass (resirkulasi)", "a": "Jalur yang mengembalikan sebagian aliran buang ke sumber, sehingga pompa tetap memompa penuh.", "contoh": "30% aliran kembali ke tangki lewat pipa by-pass." },
-    { "t": "Trimming impeler", "a": "Memangkas diameter impeler secara merata agar aliran, head, dan daya turun permanen.", "contoh": "Impeler 280 mm dipangkas menjadi 255 mm." },
-    { "t": "Flowmeter ultrasonik", "a": "Alat ukur aliran yang dijepit di luar pipa tanpa memotong pipa.", "contoh": "Mengukur aliran air pendingin di ruas pipa lurus." }
+    {
+      "t": "Pompa volumetrik",
+      "a": "Pompa yang memindahkan volume tetap per putaran atau langkah, untuk aliran kecil bertekanan tinggi.",
+      "contoh": "Pompa piston, roda gigi, ulir, dan pompa dosing bahan kimia."
+    },
+    {
+      "t": "Pompa sudu",
+      "a": "Pompa yang memberi energi ke cairan lewat impeler bersudu yang berputar, untuk aliran besar bertekanan lebih rendah.",
+      "contoh": "Pompa sentrifugal air pendingin."
+    },
+    {
+      "t": "Head",
+      "a": "Energi per satuan berat cairan yang diberikan pompa, dinyatakan dalam meter kolom cairan.",
+      "contoh": "1 bar tekanan air setara sekitar 10,2 m."
+    },
+    {
+      "t": "Head statis",
+      "a": "Bagian head yang tidak bergantung aliran: beda tinggi dan beda tekanan antara sumber dan tujuan.",
+      "contoh": "Mengangkat air 19,8 m ke tangki yang tekanannya 1 bar lebih tinggi: sekitar 30 m."
+    },
+    {
+      "t": "Rugi gesek",
+      "a": "Kehilangan head karena gesekan cairan dengan pipa, katup, dan belokan; naik kira-kira sebanding kuadrat aliran.",
+      "contoh": "Rugi gesek 20 m pada 150 m³/jam turun menjadi 9,8 m pada 105 m³/jam."
+    },
+    {
+      "t": "Kurva pompa",
+      "a": "Grafik head yang mampu diberikan pompa pada tiap aliran; head turun bila aliran naik.",
+      "contoh": "Kurva dari lembar data pabrikan pompa."
+    },
+    {
+      "t": "Kurva sistem",
+      "a": "Grafik head yang dibutuhkan sistem pada tiap aliran: head statis ditambah rugi gesek.",
+      "contoh": "H = 30 + 0,00089 × Q² dengan Q dalam m³/jam."
+    },
+    {
+      "t": "Titik operasi",
+      "a": "Perpotongan kurva pompa dan kurva sistem, tempat pompa benar-benar bekerja.",
+      "contoh": "Pompa bekerja pada 150 m³/jam dan head 50 m."
+    },
+    {
+      "t": "Daya hidrolik",
+      "a": "Daya yang benar-benar diberikan ke cairan, dalam kW.",
+      "contoh": "0,04 m³/s × 350 kPa = 14 kW."
+    },
+    {
+      "t": "Efisiensi kawat-ke-air",
+      "a": "Daya hidrolik dibagi daya listrik: gabungan efisiensi motor, transmisi, dan pompa.",
+      "contoh": "14 kW ÷ 22 kW ≈ 63,6%."
+    },
+    {
+      "t": "Katup cekik",
+      "a": "Katup yang ditutup sebagian untuk mengurangi aliran, sehingga sebagian head dibuang sebagai rugi tekanan.",
+      "contoh": "Katup buang yang hanya terbuka 35%."
+    },
+    {
+      "t": "By-pass (resirkulasi)",
+      "a": "Jalur yang mengembalikan sebagian aliran buang ke sumber, sehingga pompa tetap memompa penuh.",
+      "contoh": "30% aliran kembali ke tangki lewat pipa by-pass."
+    },
+    {
+      "t": "Trimming impeler",
+      "a": "Memangkas diameter impeler secara merata agar aliran, head, dan daya turun permanen.",
+      "contoh": "Impeler 280 mm dipangkas menjadi 255 mm."
+    },
+    {
+      "t": "Flowmeter ultrasonik",
+      "a": "Alat ukur aliran yang dijepit di luar pipa tanpa memotong pipa.",
+      "contoh": "Mengukur aliran air pendingin di ruas pipa lurus."
+    }
   ],
   "teori": [
     {
-      "nama": "Daya pompa dan head",
+      "nama": "Daya Pompa dan Head",
       "inti": "Daya pompa sebanding massa jenis, aliran, dan head, dibagi efisiensi.",
-      "jelas": "Pompa memberi energi berupa head untuk mengangkat cairan, menaikkan tekanan, dan melawan gesekan pipa. Head total adalah beda tinggi, ditambah beda tekanan, ditambah rugi gesek. Daya hidrolik adalah daya yang masuk ke cairan. Bagi dengan efisiensi pompa untuk mendapat daya poros, lalu bagi dengan efisiensi motor untuk mendapat daya listrik. Efisiensi pompa umumnya 0,7–0,85. Ingat, efisiensi selalu membagi, bukan mengali.",
+      "butir": [
+        {
+          "k": "Definisi head",
+          "t": "Energi yang diberikan pompa untuk mengangkat cairan, menaikkan tekanan, dan melawan gesekan pipa."
+        },
+        {
+          "k": "Head total",
+          "t": "Beda tinggi, ditambah beda tekanan, ditambah rugi gesek."
+        },
+        {
+          "k": "Daya hidrolik",
+          "t": "Daya yang masuk ke cairan."
+        },
+        {
+          "k": "Rantai daya",
+          "t": "Daya hidrolik dibagi efisiensi pompa menjadi daya poros; daya poros dibagi efisiensi motor menjadi daya listrik."
+        },
+        {
+          "k": "Nilai umum",
+          "t": "Efisiensi pompa umumnya 0,7–0,85."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Efisiensi selalu membagi, bukan mengali."
+        }
+      ],
       "analogi": "Seperti mengangkat ember air ke lantai atas: makin banyak ember (aliran) dan makin tinggi lantainya (head), makin besar tenagamu.",
       "rumus": "P (kW) = ρ × Q × H ÷ (102 × η). ρ = massa jenis (kg/m³, air sekitar 1.000), Q = aliran (m³/s), H = head (m), η = efisiensi; 102 = 1.000 ÷ 9,81. Untuk air: daya hidrolik (kW) = Q (m³/s) × Δp (kPa); 1 bar ≈ 10,2 m = 100 kPa. Nomogram: Pu (kW) = 0,163 × Q (m³/menit) × H (m)."
     },
     {
-      "nama": "Kurva pompa, kurva sistem, dan titik operasi",
+      "nama": "Kurva Pompa, Kurva Sistem, dan Titik Operasi",
       "inti": "Pompa selalu bekerja di perpotongan kurva pompa dan kurva sistem, dan idealnya dekat BEP.",
-      "jelas": "Kurva pompa menunjukkan head yang mampu diberikan pompa. Kurva sistem menunjukkan head yang dibutuhkan pipa. Titik operasi adalah perpotongan keduanya. Bila katup dicekik, kurva sistem menjadi lebih curam dan titik operasi bergeser ke kiri, menjauh dari BEP. Bila kecepatan diturunkan, kurva pompa turun. Kurva sistem bisa ditulis dari satu titik ukur.",
+      "butir": [
+        {
+          "k": "Kurva pompa",
+          "t": "Kurva yang menunjukkan head yang mampu diberikan pompa."
+        },
+        {
+          "k": "Kurva sistem",
+          "t": "Kurva yang menunjukkan head yang dibutuhkan pipa."
+        },
+        {
+          "k": "Titik operasi",
+          "t": "Perpotongan kurva pompa dan kurva sistem."
+        },
+        {
+          "k": "Efek katup dicekik",
+          "t": "Kurva sistem menjadi lebih curam dan titik operasi bergeser ke kiri, menjauh dari BEP."
+        },
+        {
+          "k": "Efek kecepatan turun",
+          "t": "Kurva pompa turun."
+        },
+        {
+          "k": "Cara membuat kurva",
+          "t": "Kurva sistem bisa ditulis dari satu titik ukur."
+        }
+      ],
       "analogi": "Seperti dua orang tarik tambang: posisi akhir tali ditentukan oleh kekuatan keduanya, bukan oleh satu orang saja.",
       "rumus": "H sistem = head statis + k × Q², dengan k = rugi gesek ÷ Q² pada titik ukur. Pompa paralel: H = H₁ = H₂ dan Q total = Q₁ + Q₂ pada head itu."
     },
     {
-      "nama": "Hukum afinitas dan batas head statis",
+      "nama": "Hukum Afinitas dan Batas Head Statis",
       "inti": "Pangkat tiga hanya berlaku penuh pada sistem murni gesekan.",
-      "jelas": "Untuk pompa sentrifugal yang sama, aliran sebanding kecepatan, head sebanding kuadrat, dan daya sebanding pangkat tiga. Hubungan yang sama berlaku kira-kira untuk diameter impeler saat trimming. Pada sirkulasi tertutup tanpa head statis, perkiraan pangkat tiga aman dipakai. Bila ada head statis, head minimum tetap harus dipenuhi. Kecepatan tidak bisa turun sebanyak perkiraan, dan penghematan nyata lebih kecil.",
+      "butir": [
+        {
+          "k": "Hukum afinitas",
+          "t": "Untuk pompa sentrifugal yang sama, aliran sebanding kecepatan, head sebanding kuadrat, dan daya sebanding pangkat tiga."
+        },
+        {
+          "k": "Trimming impeler",
+          "t": "Hubungan yang sama berlaku kira-kira untuk diameter impeler saat trimming."
+        },
+        {
+          "k": "Tanpa head statis",
+          "t": "Pada sirkulasi tertutup tanpa head statis, perkiraan pangkat tiga aman dipakai."
+        },
+        {
+          "k": "Dengan head statis",
+          "t": "Head minimum tetap harus dipenuhi, sehingga kecepatan tidak bisa turun sebanyak perkiraan."
+        },
+        {
+          "k": "Akibat",
+          "t": "Penghematan nyata lebih kecil dari perkiraan pangkat tiga."
+        }
+      ],
       "analogi": "Seperti sepeda di jalan datar dibanding jalan menanjak: di jalan datar, mengayuh pelan sangat menghemat tenaga; di tanjakan, kamu tetap harus mengayuh cukup kuat agar tidak mundur.",
       "rumus": "Q₂ = Q₁ × (N₂/N₁); H₂ = H₁ × (N₂/N₁)²; P₂ = P₁ × (N₂/N₁)³. Dengan head statis: H baru = head statis + rugi gesek × (Q baru/Q lama)², lalu rasio daya hidrolik = (Q baru × H baru) ÷ (Q lama × H lama)."
     },
     {
-      "nama": "Cara kontrol aliran",
+      "nama": "Metode Kontrol Aliran Pompa",
       "inti": "Mengubah kurva pompa dengan kecepatan jauh lebih hemat daripada mengubah kurva sistem dengan katup.",
-      "jelas": "Panduan membedakan dua pendekatan. Pendekatan pertama mengubah pipa dengan katup: head naik, efisiensi turun, daya hampir tetap. By-pass bahkan bukan strategi hemat sama sekali. Pendekatan kedua mengubah pompa: hidup-mati berdasarkan level, VSD, atau beberapa pompa. Pada sistem head statis tinggi, panduan menyarankan beberapa pompa ketimbang mengatur kecepatan di seluruh rentang.",
+      "butir": [
+        {
+          "k": "Dua pendekatan",
+          "t": "Panduan membedakan kontrol yang mengubah pipa dan kontrol yang mengubah pompa."
+        },
+        {
+          "k": "Mengubah pipa",
+          "t": "Memakai katup: head naik, efisiensi turun, daya hampir tetap."
+        },
+        {
+          "k": "By-pass",
+          "t": "Bukan strategi hemat sama sekali."
+        },
+        {
+          "k": "Mengubah pompa",
+          "t": "Hidup-mati berdasarkan level, VSD, atau beberapa pompa."
+        },
+        {
+          "k": "Head statis tinggi",
+          "t": "Panduan menyarankan beberapa pompa ketimbang mengatur kecepatan di seluruh rentang."
+        }
+      ],
       "analogi": "Seperti mengatur kecepatan mobil: menahan rem sambil menginjak gas (katup) jauh lebih boros daripada mengangkat kaki dari pedal gas (VSD).",
       "rumus": "Daya listrik terbuang di katup = 1.000 × Q × Δh ÷ 102 ÷ η pompa ÷ η motor, dengan Δh = beda tekanan sebelum dan sesudah katup dalam meter."
     },
     {
-      "nama": "Biaya siklus hidup dan diagram Sankey pompa",
+      "nama": "Biaya Siklus Hidup dan Diagram Sankey Pompa",
       "inti": "Energi sekitar 83% dari biaya pompa seumur hidup, dan hanya sekitar 70% listrik menjadi daya berguna.",
-      "jelas": "Panduan mengutip pembagian biaya siklus hidup pompa dari PECSME, sebuah contoh Vietnam: energi sekitar 83%, investasi 14%, dan perawatan 3%. Diagram Sankey pompa di panduan menunjukkan rugi: transmisi dan distribusi listrik 8%, motor 4,5%, penggerak 3,5%, pompa 2,5%, katup 7%, pipa 2,5%, dan kebocoran 2%. Sisanya, sekitar 70%, adalah daya berguna. Angka Sankey adalah pola contoh, bukan nilai pasti setiap pabrik.",
+      "butir": [
+        {
+          "k": "Biaya siklus hidup",
+          "t": "Menurut contoh Vietnam dari PECSME yang dikutip panduan: energi sekitar 83%, investasi 14%, dan perawatan 3%."
+        },
+        {
+          "k": "Rugi listrik dan penggerak",
+          "t": "Diagram Sankey pompa di panduan: transmisi dan distribusi listrik 8%, motor 4,5%, penggerak 3,5%."
+        },
+        {
+          "k": "Rugi hidrolik",
+          "t": "Pompa 2,5%, katup 7%, pipa 2,5%, dan kebocoran 2%."
+        },
+        {
+          "k": "Daya berguna",
+          "t": "Sisanya, sekitar 70%, adalah daya berguna."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Angka Sankey adalah pola contoh, bukan nilai pasti setiap pabrik."
+        }
+      ],
       "analogi": "Seperti membeli mobil: harga mobil hanya sebagian kecil dari bensin yang kamu bayar selama bertahun-tahun.",
       "rumus": "Total LCC ≈ biaya investasi ÷ 0,14; biaya energi ≈ 0,83 × total LCC (proporsi contoh Vietnam). Rugi tahap (kW) ≈ daya listrik terukur × persen rugi tahap."
     }
   ],
   "inti": [
     {
-      "judul": "Jenis pompa dan komponen sistem",
+      "judul": "Jenis Pompa dan Komponen Sistem",
       "poin": "Pompa volumetrik untuk aliran kecil bertekanan tinggi, pompa sudu untuk aliran besar bertekanan lebih rendah.",
-      "jelas": "Pompa memindahkan cairan dengan menambahkan head. Pompa volumetrik seperti piston, roda gigi, ulir, dan rotari dipakai untuk dosing atau oli bertekanan. Pompa sudu seperti sentrifugal dan aksial dipakai untuk air bersih, air pendingin, dan sirkulasi proses. Sistem pompa terdiri atas motor, pompa, katup, dan pipa. Nilai keempatnya bersama, karena efisiensi total = η motor × η transmisi × η pompa. Satu bagian yang buruk menarik turun semuanya.",
+      "butir": [
+        {
+          "k": "Fungsi pompa",
+          "t": "Pompa memindahkan cairan dengan menambahkan head."
+        },
+        {
+          "k": "Pompa volumetrik",
+          "t": "Piston, roda gigi, ulir, dan rotari; dipakai untuk dosing atau oli bertekanan."
+        },
+        {
+          "k": "Pompa sudu",
+          "t": "Sentrifugal dan aksial; dipakai untuk air bersih, air pendingin, dan sirkulasi proses."
+        },
+        {
+          "k": "Komponen sistem",
+          "t": "Sistem pompa terdiri atas motor, pompa, katup, dan pipa."
+        },
+        {
+          "k": "Efisiensi total",
+          "t": "Efisiensi total = η motor × η transmisi × η pompa, jadi keempat komponen dinilai bersama."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Satu bagian yang buruk menarik turun semuanya."
+        }
+      ],
       "ingat": "Motor efisien tidak menolong pompa yang dicekik."
     },
     {
-      "judul": "Daya pompa, head, dan nomogram",
+      "judul": "Perhitungan Daya Pompa, Head, dan Nomogram",
       "poin": "P = ρ × Q × H ÷ (102 × η), dan head mencakup beda tekanan, beda tinggi, dan rugi gesek.",
-      "jelas": "Ubah aliran dari m³/jam ke m³/s dengan membagi 3.600. Ubah tekanan ke meter: 1 bar ≈ 10,2 m. Jumlahkan beda tinggi, beda tekanan, dan rugi gesek untuk mendapat head total. Panduan menyebut gabungan ini head statis, padahal dalam bahasa teknik umum ini head total; yang benar-benar statis hanya beda tinggi dan beda tekanan. Hitung daya hidrolik, bagi efisiensi pompa untuk daya poros, lalu bagi efisiensi motor untuk daya listrik. Nomogram panduan memakai Pu = 0,163 × Q × H dengan Q dalam m³/menit.",
+      "butir": [
+        {
+          "k": "Langkah 1",
+          "t": "Ubah aliran dari m³/jam ke m³/s dengan membagi 3.600."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Ubah tekanan ke meter: 1 bar ≈ 10,2 m."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Jumlahkan beda tinggi, beda tekanan, dan rugi gesek untuk mendapat head total."
+        },
+        {
+          "k": "Perhatian istilah",
+          "t": "Panduan menyebut gabungan ini head statis, padahal dalam bahasa teknik umum ini head total; yang benar-benar statis hanya beda tinggi dan beda tekanan."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Hitung daya hidrolik, bagi efisiensi pompa untuk daya poros, lalu bagi efisiensi motor untuk daya listrik."
+        },
+        {
+          "k": "Rumus nomogram",
+          "t": "Nomogram panduan memakai Pu = 0,163 × Q × H dengan Q dalam m³/menit."
+        }
+      ],
       "ingat": "Efisiensi membagi, bukan mengali."
     },
     {
-      "judul": "Titik operasi, kurva sistem, dan pompa paralel",
+      "judul": "Titik Operasi, Kurva Sistem, dan Pompa Paralel",
       "poin": "Pompa bekerja di perpotongan kurva pompa dan kurva sistem; pompa paralel berbagi head dan menjumlahkan aliran.",
-      "jelas": "Titik operasi sebaiknya dekat BEP. Bila jauh, efisiensi turun dan getaran, panas, serta keausan bantalan naik. Kurva sistem ditulis H = head statis + k × Q², dan k dihitung dari satu titik ukur. Pada pompa paralel, head sama dan aliran dijumlahkan. Namun kurva sistem naik dengan aliran, jadi dua pompa paralel selalu memberi kurang dari dua kali aliran satu pompa. Contoh panduan: dua pompa identik hanya memberi sekitar 120 m³/jam, bukan 200 m³/jam.",
+      "butir": [
+        {
+          "k": "Sasaran",
+          "t": "Titik operasi sebaiknya dekat BEP."
+        },
+        {
+          "k": "Akibat jauh dari BEP",
+          "t": "Efisiensi turun, serta getaran, panas, dan keausan bantalan naik."
+        },
+        {
+          "k": "Rumus kurva sistem",
+          "t": "H = head statis + k × Q², dan k dihitung dari satu titik ukur."
+        },
+        {
+          "k": "Pompa paralel",
+          "t": "Head sama dan aliran dijumlahkan."
+        },
+        {
+          "k": "Batas paralel",
+          "t": "Kurva sistem naik dengan aliran, jadi dua pompa paralel selalu memberi kurang dari dua kali aliran satu pompa."
+        },
+        {
+          "k": "Contoh panduan",
+          "t": "Dua pompa identik hanya memberi sekitar 120 m³/jam, bukan 200 m³/jam."
+        }
+      ],
       "ingat": "Dua pompa paralel tidak memberi dua kali aliran."
     },
     {
-      "judul": "Metode kontrol aliran pompa",
+      "judul": "Metode Kontrol Aliran Pompa",
       "poin": "Katup cekik dan resirkulasi membuang energi, sedangkan VSD menurunkan daya dengan tajam.",
-      "jelas": "Katup cekik menambah hambatan sehingga kurva sistem lebih curam. Head naik, efisiensi turun, dan daya hampir tidak berubah. Selisih head dibuang di katup sebagai panas, bising, dan getaran. Resirkulasi lebih buruk lagi karena pompa tetap memompa penuh. VSD menurunkan kurva pompa sehingga katup bisa dibuka penuh. Contoh panduan: titik operasi bergeser dari aliran 10 dan head 10 ke aliran 7 dan head 6,4, sehingga daya hidrolik relatif turun dari 100 ke sekitar 45. Ukur tekanan sebelum dan sesudah katup untuk menghitung rugi katup.",
+      "butir": [
+        {
+          "k": "Katup cekik",
+          "t": "Menambah hambatan sehingga kurva sistem lebih curam; head naik, efisiensi turun, dan daya hampir tidak berubah."
+        },
+        {
+          "k": "Energi terbuang",
+          "t": "Selisih head dibuang di katup sebagai panas, bising, dan getaran."
+        },
+        {
+          "k": "Resirkulasi",
+          "t": "Lebih buruk lagi karena pompa tetap memompa penuh."
+        },
+        {
+          "k": "VSD",
+          "t": "Menurunkan kurva pompa sehingga katup bisa dibuka penuh."
+        },
+        {
+          "k": "Contoh panduan",
+          "t": "Titik operasi bergeser dari aliran 10 dan head 10 ke aliran 7 dan head 6,4, sehingga daya hidrolik relatif turun dari 100 ke sekitar 45."
+        },
+        {
+          "k": "Cara ukur rugi katup",
+          "t": "Ukur tekanan sebelum dan sesudah katup."
+        }
+      ],
       "ingat": "By-pass bukan strategi hemat."
     },
     {
-      "judul": "Hukum afinitas dan batasnya pada sistem ber-head statis",
+      "judul": "Hukum Afinitas dan Batasnya pada Sistem dengan Head Statis",
       "poin": "Pangkat tiga hanya benar pada sistem murni gesekan; dengan head statis, penghematan VSD jauh lebih kecil.",
-      "jelas": "Pada sirkulasi tertutup, kurva sistem melewati titik nol, jadi kecepatan 80% memberi daya hampir 50%. Bila ada head statis, head minimum tetap harus dipenuhi. Bila kecepatan diturunkan terlalu jauh, head pompa bisa di bawah head statis dan aliran berhenti. Cara yang benar: pisahkan head statis dan rugi gesek, hitung head baru, lalu hitung rasio daya hidrolik. Contoh panduan dengan head statis 25 m dan gesek 20 m: pada aliran 60%, daya nyata sekitar 43%, bukan 21,6%.",
+      "butir": [
+        {
+          "k": "Sirkulasi tertutup",
+          "t": "Kurva sistem melewati titik nol, jadi kecepatan 80% memberi daya hampir 50%."
+        },
+        {
+          "k": "Ada head statis",
+          "t": "Head minimum tetap harus dipenuhi."
+        },
+        {
+          "k": "Bahaya",
+          "t": "Bila kecepatan diturunkan terlalu jauh, head pompa bisa di bawah head statis dan aliran berhenti."
+        },
+        {
+          "k": "Langkah 1",
+          "t": "Pisahkan head statis dan rugi gesek."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Hitung head baru, lalu hitung rasio daya hidrolik."
+        },
+        {
+          "k": "Contoh panduan",
+          "t": "Dengan head statis 25 m dan gesek 20 m, pada aliran 60% daya nyata sekitar 43%, bukan 21,6%."
+        }
+      ],
       "ingat": "Pisahkan head statis sebelum memakai pangkat tiga."
     },
     {
-      "judul": "Aliran energi pompa: biaya siklus hidup dan diagram Sankey",
+      "judul": "Aliran Energi Pompa: Biaya Siklus Hidup dan Diagram Sankey",
       "poin": "Energi sekitar 83% dari biaya siklus hidup pompa (contoh Vietnam), dan rugi di katup termasuk yang terbesar.",
-      "jelas": "Pembagian biaya pompa sama dengan motor: energi 83%, investasi 14%, perawatan 3%, menurut data PECSME di Vietnam yang dikutip panduan. Setiap Rp 1 harga beli diikuti hampir Rp 6 biaya listrik. Diagram Sankey pompa sama polanya dengan fan: sekitar 30% hilang dan 70% menjadi daya berguna. Rugi katup 7% hampir sebesar rugi kabel dan trafo 8%. Pakai pola ini sebagai daftar periksa, lalu ukur rugi sebenarnya untuk usulan.",
+      "butir": [
+        {
+          "k": "Biaya siklus hidup",
+          "t": "Sama dengan motor: energi 83%, investasi 14%, perawatan 3%, menurut data PECSME di Vietnam yang dikutip panduan."
+        },
+        {
+          "k": "Perbandingan biaya",
+          "t": "Setiap Rp 1 harga beli diikuti hampir Rp 6 biaya listrik."
+        },
+        {
+          "k": "Pola Sankey",
+          "t": "Sama polanya dengan fan: sekitar 30% hilang dan 70% menjadi daya berguna."
+        },
+        {
+          "k": "Rugi katup",
+          "t": "Rugi katup 7% hampir sebesar rugi kabel dan trafo 8%."
+        },
+        {
+          "k": "Cara pakai",
+          "t": "Pakai pola ini sebagai daftar periksa, lalu ukur rugi sebenarnya untuk usulan."
+        }
+      ],
       "ingat": "Rugi katup hampir sebesar rugi kabel dan trafo."
     },
     {
-      "judul": "Memilih pompa yang tepat dan mengatur kecepatan",
+      "judul": "Pemilihan Pompa yang Tepat dan Pengaturan Kecepatan",
       "poin": "Pompa kebesaran sangat umum; untuk pompa terpasang, turunkan kecepatan dengan VSD atau pangkas impelernya.",
-      "jelas": "Pompa kebesaran muncul karena perancang, pemasok, dan pabrik masing-masing menambah cadangan. Akibatnya katup dicekik, titik kerja menjauh dari BEP, dan listrik dibayar untuk head yang tidak dibutuhkan. Panduan menyarankan VSD atau penggerak multi-kecepatan, menurunkan kecepatan lewat puli, atau trimming impeler bila kebutuhannya stabil. VFD paling umum sekarang karena presisi dan mudah dihubungkan ke sensor. Rugi VFD sendiri beberapa persen dari daya.",
+      "butir": [
+        {
+          "k": "Penyebab kebesaran",
+          "t": "Perancang, pemasok, dan pabrik masing-masing menambah cadangan."
+        },
+        {
+          "k": "Akibat",
+          "t": "Katup dicekik, titik kerja menjauh dari BEP, dan listrik dibayar untuk head yang tidak dibutuhkan."
+        },
+        {
+          "k": "Saran panduan",
+          "t": "VSD atau penggerak multi-kecepatan, menurunkan kecepatan lewat puli, atau trimming impeler bila kebutuhannya stabil."
+        },
+        {
+          "k": "VFD",
+          "t": "Paling umum sekarang karena presisi dan mudah dihubungkan ke sensor."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Rugi VFD sendiri beberapa persen dari daya."
+        }
+      ],
       "ingat": "Cadangan kecil dari banyak pihak menjadi pompa kebesaran."
     },
     {
-      "judul": "Pompa paralel, menghapus katup kontrol dan by-pass, serta start/stop",
+      "judul": "Pompa Paralel, Penghapusan Katup Kontrol dan By-pass, serta Start/Stop",
       "poin": "Matikan sebagian pompa saat beban rendah, hapus katup kontrol dan by-pass, dan pompa di luar jam beban puncak.",
-      "jelas": "Pompa paralel memungkinkan sebagian pompa dimatikan, sehingga yang menyala tetap dekat BEP. Katup kontrol yang selalu terbuka sebagian bekerja seperti katup cekik dan menimbulkan getaran, korosi, dan erosi. Pindahkan fungsi kontrolnya ke kecepatan pompa. By-pass membuat pompa memompa cairan yang tidak dibutuhkan, jadi tutup dan atur dengan kecepatan. Start/stop mematikan pompa saat tidak dibutuhkan. Menggeser pemompaan ke LWBP tidak mengurangi kWh, tetapi mengurangi rupiah.",
+      "butir": [
+        {
+          "k": "Pompa paralel",
+          "t": "Memungkinkan sebagian pompa dimatikan, sehingga yang menyala tetap dekat BEP."
+        },
+        {
+          "k": "Katup kontrol",
+          "t": "Katup yang selalu terbuka sebagian bekerja seperti katup cekik dan menimbulkan getaran, korosi, dan erosi; pindahkan fungsi kontrolnya ke kecepatan pompa."
+        },
+        {
+          "k": "By-pass",
+          "t": "Membuat pompa memompa cairan yang tidak dibutuhkan, jadi tutup dan atur dengan kecepatan."
+        },
+        {
+          "k": "Start/stop",
+          "t": "Mematikan pompa saat tidak dibutuhkan."
+        },
+        {
+          "k": "Geser ke LWBP",
+          "t": "Tidak mengurangi kWh, tetapi mengurangi rupiah."
+        }
+      ],
       "ingat": "Geser ke LWBP menghemat rupiah; start/stop menghemat kWh."
     },
     {
-      "judul": "Trimming impeler dan perbaikan sistem pipa",
+      "judul": "Trimming Impeler dan Perbaikan Sistem Pipa",
       "poin": "Trimming menurunkan aliran, head, dan daya pompa kebesaran yang bebannya stabil, maksimal 25% diameter.",
-      "jelas": "Sebagai pendekatan, aliran sebanding diameter impeler, head sebanding kuadrat, dan daya sebanding pangkat tiga. Pangkas 10% memberi aliran 90%, head 81%, dan daya sekitar 73%. Panduan memberi aturan: jangan dipakai bila aliran berubah-ubah, jangan pangkas lebih dari 25%, pangkas merata, dan buka katup buang penuh setelahnya. Head sistem juga bisa diturunkan dengan pipa lebih besar dan belokan berjari-jari panjang. Sebagai gambaran umum, rugi gesek kira-kira berbanding terbalik dengan pangkat lima diameter pipa.",
+      "butir": [
+        {
+          "k": "Pendekatan",
+          "t": "Aliran sebanding diameter impeler, head sebanding kuadrat, dan daya sebanding pangkat tiga."
+        },
+        {
+          "k": "Contoh",
+          "t": "Pangkas 10% memberi aliran 90%, head 81%, dan daya sekitar 73%."
+        },
+        {
+          "k": "Syarat 1",
+          "t": "Jangan dipakai bila aliran berubah-ubah."
+        },
+        {
+          "k": "Syarat 2",
+          "t": "Jangan pangkas lebih dari 25%, pangkas merata, dan buka katup buang penuh setelahnya."
+        },
+        {
+          "k": "Perbaikan pipa",
+          "t": "Head sistem bisa diturunkan dengan pipa lebih besar dan belokan berjari-jari panjang."
+        },
+        {
+          "k": "Gambaran umum",
+          "t": "Rugi gesek kira-kira berbanding terbalik dengan pangkat lima diameter pipa."
+        }
+      ],
       "ingat": "Trimming hanya untuk beban stabil, maksimal 25%."
     },
     {
-      "judul": "Langkah pengukuran dan pengumpulan data pompa",
+      "judul": "Langkah Pengukuran dan Pengumpulan Data Pompa",
       "poin": "Efisiensi pompa dinilai dari daya listrik, tekanan isap dan buang, dan aliran yang diukur bersamaan.",
-      "jelas": "Siapkan alat ukur daya tiga fase, pengukur tekanan, dan flowmeter ultrasonik. Kumpulkan pelat nama, lembar spesifikasi, kurva pompa, dan diagram aliran proses. Ukur daya motor, tekanan isap dan buang, serta aliran. Bila tekanan isap negatif, beda tekanan bertambah: misalnya 3,2 − (−0,3) = 3,5 bar. Bila tidak ada ruas pipa lurus, perkirakan aliran dari kurva pompa. Diskusikan pola operasi dengan operator, lalu periksa katup cekik, katup kontrol, dan by-pass di seluruh jaringan.",
+      "butir": [
+        {
+          "k": "Alat ukur",
+          "t": "Alat ukur daya tiga fase, pengukur tekanan, dan flowmeter ultrasonik."
+        },
+        {
+          "k": "Langkah 1",
+          "t": "Kumpulkan pelat nama, lembar spesifikasi, kurva pompa, dan diagram aliran proses."
+        },
+        {
+          "k": "Langkah 2",
+          "t": "Ukur daya motor, tekanan isap dan buang, serta aliran."
+        },
+        {
+          "k": "Tekanan isap negatif",
+          "t": "Beda tekanan bertambah: misalnya 3,2 − (−0,3) = 3,5 bar."
+        },
+        {
+          "k": "Tanpa pipa lurus",
+          "t": "Bila tidak ada ruas pipa lurus, perkirakan aliran dari kurva pompa."
+        },
+        {
+          "k": "Langkah 3",
+          "t": "Diskusikan pola operasi dengan operator."
+        },
+        {
+          "k": "Langkah 4",
+          "t": "Periksa katup cekik, katup kontrol, dan by-pass di seluruh jaringan."
+        }
+      ],
       "ingat": "Perhatikan tanda negatif tekanan isap."
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu audit sistem pompa. Kenali jenis dan komponennya, lalu cara menghitung daya, head, dan titik operasi. Cabang kontrol aliran menunjukkan di mana energi terbuang, cabang langkah hemat menunjukkan cara memperbaikinya, dan cabang terakhir berisi pengukuran dan data yang kamu butuhkan.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu audit sistem pompa."
+      },
+      {
+        "k": "Dasar",
+        "t": "Kenali jenis dan komponennya, lalu cara menghitung daya, head, dan titik operasi."
+      },
+      {
+        "k": "Kontrol aliran",
+        "t": "Cabang ini menunjukkan di mana energi terbuang."
+      },
+      {
+        "k": "Langkah hemat",
+        "t": "Cabang ini menunjukkan cara memperbaikinya."
+      },
+      {
+        "k": "Pengukuran",
+        "t": "Cabang terakhir berisi pengukuran dan data yang kamu butuhkan."
+      }
+    ],
     "cabang": [
       "Jenis dan komponen: pompa volumetrik untuk aliran kecil bertekanan tinggi, pompa sudu untuk aliran besar bertekanan rendah, serta motor, pompa, katup, dan pipa.",
       "Daya, head, dan titik operasi: P = ρ × Q × H ÷ (102 × η), titik operasi di perpotongan kurva pompa dan kurva sistem, dan pompa paralel berbagi head sambil menjumlahkan aliran.",
@@ -149,37 +630,151 @@
     ]
   },
   "kasus": {
-    "judul": "VSD untuk pompa transfer PT Segar Tirta yang punya head statis",
-    "cerita": "Bayu adalah auditor energi di PT Segar Tirta, pabrik air minum fiktif. Pompa transfer memindahkan air dari bak bawah ke tangki proses yang 19,8 m lebih tinggi dan bertekanan 1 bar. Pada aliran penuh 150 m³/jam, head total terukur 50 m. Selama 4.000 jam per tahun, kebutuhan hanya 70% dan aliran dicekik katup. Pemasok VSD menjanjikan daya turun ke 34%, dan Bayu ingin memeriksa janji itu.",
+    "judul": "Evaluasi VSD untuk Pompa Transfer dengan Head Statis di PT Segar Tirta",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Bayu adalah auditor energi di PT Segar Tirta, pabrik air minum fiktif."
+      },
+      {
+        "k": "Sistem",
+        "t": "Pompa transfer memindahkan air dari bak bawah ke tangki proses yang 19,8 m lebih tinggi dan bertekanan 1 bar."
+      },
+      {
+        "k": "Data ukur",
+        "t": "Pada aliran penuh 150 m³/jam, head total terukur 50 m."
+      },
+      {
+        "k": "Pola operasi",
+        "t": "Selama 4.000 jam per tahun, kebutuhan hanya 70% dan aliran dicekik katup."
+      },
+      {
+        "k": "Masalah",
+        "t": "Pemasok VSD menjanjikan daya turun ke 34%, dan Bayu ingin memeriksa janji itu."
+      }
+    ],
     "data": [
-      ["Aliran penuh dan head total", "150 m³/jam pada 50 m"],
-      ["Beda tinggi dan tekanan tujuan", "19,8 m dan 1 bar (≈ 10,2 m)"],
-      ["Daya listrik terukur", "30 kW, η motor 92%"],
-      ["Kebutuhan saat beban rendah", "70% aliran (105 m³/jam) selama 4.000 jam per tahun"],
-      ["Tarif ilustrasi", "Rp 1.500 per kWh"]
+      [
+        "Aliran penuh dan head total",
+        "150 m³/jam pada 50 m"
+      ],
+      [
+        "Beda tinggi dan tekanan tujuan",
+        "19,8 m dan 1 bar (≈ 10,2 m)"
+      ],
+      [
+        "Daya listrik terukur",
+        "30 kW, η motor 92%"
+      ],
+      [
+        "Kebutuhan saat beban rendah",
+        "70% aliran (105 m³/jam) selama 4.000 jam per tahun"
+      ],
+      [
+        "Tarif ilustrasi",
+        "Rp 1.500 per kWh"
+      ]
     ],
     "tanya": "Berapa efisiensi pompa sekarang, apakah janji daya 34% masuk akal, dan berapa perkiraan penghematan yang jujur?",
     "langkah": [
-      { "t": "Hitung daya hidrolik dan efisiensi pompa", "isi": "Q = 150 ÷ 3.600 = 0,0417 m³/s. Daya hidrolik = 1.000 × 0,0417 × 50 ÷ 102 ≈ 20,42 kW. Daya poros = 30 × 0,92 = 27,6 kW. Efisiensi pompa = 20,42 ÷ 27,6 ≈ 74%.", "kenapa": "Efisiensi 74% masih dalam rentang umum 0,7–0,85, jadi pompanya sendiri cukup baik." },
-      { "t": "Pisahkan head statis dan rugi gesek", "isi": "Head statis = 19,8 + 10,2 = 30 m. Rugi gesek = 50 − 30 = 20 m.", "kenapa": "Hanya rugi gesek yang turun bila aliran turun; head statis tetap." },
-      { "t": "Uji perkiraan pangkat tiga", "isi": "Afinitas murni untuk 70%: head = 50 × 0,7² = 24,5 m dan daya = 0,7³ = 34,3%. Tetapi 24,5 m lebih kecil dari head statis 30 m, jadi pada kecepatan itu air tidak akan sampai ke tangki.", "kenapa": "Janji 34% berasal dari pangkat tiga murni yang tidak berlaku di sistem ini." },
-      { "t": "Hitung head dan daya yang benar", "isi": "Head dibutuhkan = 30 + 20 × 0,7² = 30 + 9,8 = 39,8 m. Rasio daya hidrolik = (105 × 39,8) ÷ (150 × 50) = 4.179 ÷ 7.500 ≈ 55,7%.", "kenapa": "Cara ini mengikuti kurva sistem nyata, sesuai panduan." },
-      { "t": "Hitung penghematan energi", "isi": "Anggap efisiensi tetap: daya hemat ≈ 30 × (1 − 0,557) ≈ 13,28 kW. Energi ≈ 13,28 × 4.000 ≈ 53.100 kWh per tahun. Perkiraan pangkat tiga yang keliru memberi 30 × (1 − 0,343) × 4.000 = 78.840 kWh.", "kenapa": "Angka yang dibesar-besarkan membuat payback tampak lebih pendek dari kenyataan." },
-      { "t": "Hitung nilai rupiah dan beri catatan", "isi": "53.100 × Rp 1.500 ≈ Rp 79,7 juta per tahun. Ini batas atas, karena efisiensi pompa bisa turun di titik baru dan VSD punya rugi beberapa persen.", "kenapa": "Laporan harus jujur tentang anggapan yang dipakai; pada sistem head statis tinggi, panduan juga menyarankan menimbang beberapa pompa." }
+      {
+        "t": "Hitung daya hidrolik dan efisiensi pompa",
+        "isi": "Q = 150 ÷ 3.600 = 0,0417 m³/s. Daya hidrolik = 1.000 × 0,0417 × 50 ÷ 102 ≈ 20,42 kW. Daya poros = 30 × 0,92 = 27,6 kW. Efisiensi pompa = 20,42 ÷ 27,6 ≈ 74%.",
+        "kenapa": "Efisiensi 74% masih dalam rentang umum 0,7–0,85, jadi pompanya sendiri cukup baik."
+      },
+      {
+        "t": "Pisahkan head statis dan rugi gesek",
+        "isi": "Head statis = 19,8 + 10,2 = 30 m. Rugi gesek = 50 − 30 = 20 m.",
+        "kenapa": "Hanya rugi gesek yang turun bila aliran turun; head statis tetap."
+      },
+      {
+        "t": "Uji perkiraan pangkat tiga",
+        "isi": "Afinitas murni untuk 70%: head = 50 × 0,7² = 24,5 m dan daya = 0,7³ = 34,3%. Tetapi 24,5 m lebih kecil dari head statis 30 m, jadi pada kecepatan itu air tidak akan sampai ke tangki.",
+        "kenapa": "Janji 34% berasal dari pangkat tiga murni yang tidak berlaku di sistem ini."
+      },
+      {
+        "t": "Hitung head dan daya yang benar",
+        "isi": "Head dibutuhkan = 30 + 20 × 0,7² = 30 + 9,8 = 39,8 m. Rasio daya hidrolik = (105 × 39,8) ÷ (150 × 50) = 4.179 ÷ 7.500 ≈ 55,7%.",
+        "kenapa": "Cara ini mengikuti kurva sistem nyata, sesuai panduan."
+      },
+      {
+        "t": "Hitung penghematan energi",
+        "isi": "Anggap efisiensi tetap: daya hemat ≈ 30 × (1 − 0,557) ≈ 13,28 kW. Energi ≈ 13,28 × 4.000 ≈ 53.100 kWh per tahun. Perkiraan pangkat tiga yang keliru memberi 30 × (1 − 0,343) × 4.000 = 78.840 kWh.",
+        "kenapa": "Angka yang dibesar-besarkan membuat payback tampak lebih pendek dari kenyataan."
+      },
+      {
+        "t": "Hitung nilai rupiah dan beri catatan",
+        "isi": "53.100 × Rp 1.500 ≈ Rp 79,7 juta per tahun. Ini batas atas, karena efisiensi pompa bisa turun di titik baru dan VSD punya rugi beberapa persen.",
+        "kenapa": "Laporan harus jujur tentang anggapan yang dipakai; pada sistem head statis tinggi, panduan juga menyarankan menimbang beberapa pompa."
+      }
     ],
     "jawaban": "Efisiensi pompa sekitar 74%. Janji daya 34% tidak masuk akal karena head statis 30 m; daya nyata pada 70% aliran sekitar 55,7%. Perkiraan hemat yang jujur sekitar 53.100 kWh atau Rp 79,7 juta per tahun sebagai batas atas, bukan 78.840 kWh.",
-    "pelajaran": "Sebelum memakai pangkat tiga, pisahkan head statis dan rugi gesek. Pada sistem yang mengangkat cairan, penghematan VSD jauh lebih kecil dari perkiraan pangkat tiga."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Sebelum memakai pangkat tiga, pisahkan head statis dan rugi gesek."
+      },
+      {
+        "k": "Alasan",
+        "t": "Pada sistem yang mengangkat cairan, penghematan VSD jauh lebih kecil dari perkiraan pangkat tiga."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Kumpulkan dokumen pompa", "cara": "Minta pelat nama, lembar spesifikasi, kurva pompa, dan diagram aliran proses. Catat jenis pompa dan cairan yang dipompa.", "kenapa": "Kurva pompa sangat membantu bila aliran tidak bisa diukur langsung.", "hasil": "Lembar data pompa bagian desain." },
-    { "t": "Ukur daya listrik motor", "cara": "Pasang alat ukur daya tiga fase di panel motor dan ukur kW pada operasi normal.", "kenapa": "Daya terukur adalah dasar efisiensi dan penghematan.", "hasil": "Daya listrik operasi." },
-    { "t": "Ukur tekanan isap dan buang", "cara": "Baca tekanan di sisi isap dan buang pompa dalam bar(g), serta suhunya. Perhatikan tanda negatif pada sisi isap.", "kenapa": "Beda tekanan menentukan head yang diberikan pompa.", "hasil": "Beda tekanan dan head pompa." },
-    { "t": "Ukur aliran", "cara": "Pakai flowmeter ultrasonik di ruas pipa lurus. Bila tidak ada, baca aliran dari kurva pompa berdasarkan head terukur.", "kenapa": "Tanpa aliran, daya hidrolik dan efisiensi tidak bisa dihitung.", "hasil": "Laju aliran aktual." },
-    { "t": "Hitung efisiensi pompa dan kawat-ke-air", "cara": "Hitung daya hidrolik = Q × Δp. Bagi dengan daya listrik × η motor untuk efisiensi pompa, dan dengan daya listrik saja untuk efisiensi kawat-ke-air.", "kenapa": "Efisiensi di bawah rentang umum menandakan titik kerja jauh dari BEP atau impeler aus.", "hasil": "Nilai efisiensi pompa." },
-    { "t": "Periksa katup, by-pass, dan pola operasi", "cara": "Telusuri jaringan pipa. Ukur tekanan sebelum dan sesudah katup cekik atau katup kontrol. Catat jalur by-pass dan jam operasi. Diskusikan pola beban dengan operator.", "kenapa": "Katup dan by-pass adalah sumber rugi yang paling sering ditemukan.", "hasil": "Daftar rugi katup dan by-pass beserta besarnya." },
-    { "t": "Pisahkan head statis dan rugi gesek", "cara": "Hitung beda tinggi dan beda tekanan tujuan sebagai head statis. Sisanya adalah rugi gesek. Tulis kurva sistem H = head statis + k × Q².", "kenapa": "Ini menentukan apakah hukum pangkat tiga boleh dipakai.", "hasil": "Kurva sistem pompa." },
-    { "t": "Pilih langkah hemat yang sesuai", "cara": "Beban stabil dan pompa kebesaran: trimming atau puli. Beban berubah tanpa head statis: VSD. Head statis tinggi: beberapa pompa. Tambahkan penghapusan by-pass, start/stop, dan geser ke LWBP bila memungkinkan.", "kenapa": "Langkah yang salah bisa memberi penghematan jauh di bawah perkiraan.", "hasil": "Daftar usulan per pompa." },
-    { "t": "Hitung penghematan dan payback", "cara": "Hitung daya baru dari kurva sistem nyata, kalikan jam operasi dan tarif, lalu bagi investasi dengan penghematan rupiah. Tuliskan anggapan yang dipakai.", "kenapa": "Angka yang jujur membuat usulan dipercaya.", "hasil": "Tabel penghematan kWh, rupiah, dan payback." }
+    {
+      "t": "Kumpulkan dokumen pompa",
+      "cara": "Minta pelat nama, lembar spesifikasi, kurva pompa, dan diagram aliran proses. Catat jenis pompa dan cairan yang dipompa.",
+      "kenapa": "Kurva pompa sangat membantu bila aliran tidak bisa diukur langsung.",
+      "hasil": "Lembar data pompa bagian desain."
+    },
+    {
+      "t": "Ukur daya listrik motor",
+      "cara": "Pasang alat ukur daya tiga fase di panel motor dan ukur kW pada operasi normal.",
+      "kenapa": "Daya terukur adalah dasar efisiensi dan penghematan.",
+      "hasil": "Daya listrik operasi."
+    },
+    {
+      "t": "Ukur tekanan isap dan buang",
+      "cara": "Baca tekanan di sisi isap dan buang pompa dalam bar(g), serta suhunya. Perhatikan tanda negatif pada sisi isap.",
+      "kenapa": "Beda tekanan menentukan head yang diberikan pompa.",
+      "hasil": "Beda tekanan dan head pompa."
+    },
+    {
+      "t": "Ukur aliran",
+      "cara": "Pakai flowmeter ultrasonik di ruas pipa lurus. Bila tidak ada, baca aliran dari kurva pompa berdasarkan head terukur.",
+      "kenapa": "Tanpa aliran, daya hidrolik dan efisiensi tidak bisa dihitung.",
+      "hasil": "Laju aliran aktual."
+    },
+    {
+      "t": "Hitung efisiensi pompa dan kawat-ke-air",
+      "cara": "Hitung daya hidrolik = Q × Δp. Bagi dengan daya listrik × η motor untuk efisiensi pompa, dan dengan daya listrik saja untuk efisiensi kawat-ke-air.",
+      "kenapa": "Efisiensi di bawah rentang umum menandakan titik kerja jauh dari BEP atau impeler aus.",
+      "hasil": "Nilai efisiensi pompa."
+    },
+    {
+      "t": "Periksa katup, by-pass, dan pola operasi",
+      "cara": "Telusuri jaringan pipa. Ukur tekanan sebelum dan sesudah katup cekik atau katup kontrol. Catat jalur by-pass dan jam operasi. Diskusikan pola beban dengan operator.",
+      "kenapa": "Katup dan by-pass adalah sumber rugi yang paling sering ditemukan.",
+      "hasil": "Daftar rugi katup dan by-pass beserta besarnya."
+    },
+    {
+      "t": "Pisahkan head statis dan rugi gesek",
+      "cara": "Hitung beda tinggi dan beda tekanan tujuan sebagai head statis. Sisanya adalah rugi gesek. Tulis kurva sistem H = head statis + k × Q².",
+      "kenapa": "Ini menentukan apakah hukum pangkat tiga boleh dipakai.",
+      "hasil": "Kurva sistem pompa."
+    },
+    {
+      "t": "Pilih langkah hemat yang sesuai",
+      "cara": "Beban stabil dan pompa kebesaran: trimming atau puli. Beban berubah tanpa head statis: VSD. Head statis tinggi: beberapa pompa. Tambahkan penghapusan by-pass, start/stop, dan geser ke LWBP bila memungkinkan.",
+      "kenapa": "Langkah yang salah bisa memberi penghematan jauh di bawah perkiraan.",
+      "hasil": "Daftar usulan per pompa."
+    },
+    {
+      "t": "Hitung penghematan dan payback",
+      "cara": "Hitung daya baru dari kurva sistem nyata, kalikan jam operasi dan tarif, lalu bagi investasi dengan penghematan rupiah. Tuliskan anggapan yang dipakai.",
+      "kenapa": "Angka yang jujur membuat usulan dipercaya.",
+      "hasil": "Tabel penghematan kWh, rupiah, dan payback."
+    }
   ],
   "rangkuman": [
     "Pompa volumetrik untuk aliran kecil bertekanan tinggi, pompa sudu untuk aliran besar bertekanan lebih rendah.",
@@ -191,12 +786,33 @@
     "Energi sekitar 83% dari biaya siklus hidup pompa (contoh Vietnam), dan hanya sekitar 70% listrik menjadi daya berguna."
   ],
   "cek": [
-    { "q": "Pompa dosing bahan kimia bertekanan tinggi termasuk pompa volumetrik atau pompa sudu?", "a": "Pompa volumetrik, karena melayani aliran kecil bertekanan tinggi." },
-    { "q": "Mengapa by-pass bukan strategi hemat energi?", "a": "Karena pompa tetap memompa penuh, lalu sebagian cairan dikembalikan ke sumber. Energi dipakai untuk memompa cairan yang tidak dibutuhkan." },
-    { "q": "Pompa air mengalirkan 2,5 m³/menit pada head 24 m. Berapa daya teoretisnya dengan rumus nomogram?", "a": "Pu = 0,163 × 2,5 × 24 ≈ 9,78 kW." },
-    { "q": "Pompa air mengalirkan 90 m³/jam pada head 25 m dengan efisiensi pompa 0,75. Berapa daya hidrolik dan daya porosnya?", "a": "Q = 90 ÷ 3.600 = 0,025 m³/s. Daya hidrolik = 1.000 × 0,025 × 25 ÷ 102 ≈ 6,13 kW. Daya poros = 6,13 ÷ 0,75 ≈ 8,17 kW." },
-    { "q": "Pompa mengalirkan 120 m³/jam. Tekanan isap −0,4 bar(g), buang 2,8 bar(g), daya listrik 18 kW, η motor 90%. Berapa efisiensi pompanya?", "a": "Δp = 2,8 − (−0,4) = 3,2 bar = 320 kPa. Q = 0,0333 m³/s. Daya hidrolik = 0,0333 × 320 ≈ 10,67 kW. Daya poros = 18 × 0,9 = 16,2 kW. Efisiensi ≈ 10,67 ÷ 16,2 ≈ 65,8%." },
-    { "q": "Impeler 250 mm dengan daya 40 kW dipangkas menjadi 230 mm. Operasi 5.000 jam per tahun. Berapa perkiraan energi yang dihemat?", "a": "Rasio = 230 ÷ 250 = 0,92 (pangkas 8%, di bawah batas 25%). Daya baru = 40 × 0,92³ ≈ 31,15 kW. Hemat ≈ 8,85 kW × 5.000 ≈ 44.260 kWh per tahun." },
-    { "q": "Kebutuhan aliran sebuah pompa berubah-ubah sepanjang hari. Apakah trimming impeler cocok? Apa pilihan yang lebih baik?", "a": "Tidak cocok, karena trimming menurunkan aliran secara permanen. Pilihan yang lebih baik adalah VSD, atau beberapa pompa paralel bila sistemnya ber-head statis tinggi." }
+    {
+      "q": "Pompa dosing bahan kimia bertekanan tinggi termasuk pompa volumetrik atau pompa sudu?",
+      "a": "Pompa volumetrik, karena melayani aliran kecil bertekanan tinggi."
+    },
+    {
+      "q": "Mengapa by-pass bukan strategi hemat energi?",
+      "a": "Karena pompa tetap memompa penuh, lalu sebagian cairan dikembalikan ke sumber. Energi dipakai untuk memompa cairan yang tidak dibutuhkan."
+    },
+    {
+      "q": "Pompa air mengalirkan 2,5 m³/menit pada head 24 m. Berapa daya teoretisnya dengan rumus nomogram?",
+      "a": "Pu = 0,163 × 2,5 × 24 ≈ 9,78 kW."
+    },
+    {
+      "q": "Pompa air mengalirkan 90 m³/jam pada head 25 m dengan efisiensi pompa 0,75. Berapa daya hidrolik dan daya porosnya?",
+      "a": "Q = 90 ÷ 3.600 = 0,025 m³/s. Daya hidrolik = 1.000 × 0,025 × 25 ÷ 102 ≈ 6,13 kW. Daya poros = 6,13 ÷ 0,75 ≈ 8,17 kW."
+    },
+    {
+      "q": "Pompa mengalirkan 120 m³/jam. Tekanan isap −0,4 bar(g), buang 2,8 bar(g), daya listrik 18 kW, η motor 90%. Berapa efisiensi pompanya?",
+      "a": "Δp = 2,8 − (−0,4) = 3,2 bar = 320 kPa. Q = 0,0333 m³/s. Daya hidrolik = 0,0333 × 320 ≈ 10,67 kW. Daya poros = 18 × 0,9 = 16,2 kW. Efisiensi ≈ 10,67 ÷ 16,2 ≈ 65,8%."
+    },
+    {
+      "q": "Impeler 250 mm dengan daya 40 kW dipangkas menjadi 230 mm. Operasi 5.000 jam per tahun. Berapa perkiraan energi yang dihemat?",
+      "a": "Rasio = 230 ÷ 250 = 0,92 (pangkas 8%, di bawah batas 25%). Daya baru = 40 × 0,92³ ≈ 31,15 kW. Hemat ≈ 8,85 kW × 5.000 ≈ 44.260 kWh per tahun."
+    },
+    {
+      "q": "Kebutuhan aliran sebuah pompa berubah-ubah sepanjang hari. Apakah trimming impeler cocok? Apa pilihan yang lebih baik?",
+      "a": "Tidak cocok, karena trimming menurunkan aliran secara permanen. Pilihan yang lebih baik adalah VSD, atau beberapa pompa paralel bila sistemnya ber-head statis tinggi."
+    }
   ]
 }

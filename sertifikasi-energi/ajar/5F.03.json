@@ -1,7 +1,24 @@
 {
   "kode": "5F.03",
   "tujuan": {
-    "kenapa": "Sebelum merenovasi rumah, kamu memotret kondisinya dulu supaya hasil renovasi bisa dibandingkan. Baseline energi adalah foto sebelum itu. Bedanya, baseline bukan gambar diam, melainkan rumus yang bisa menebak konsumsi energi pada kondisi apa pun. Bila fotonya buram atau salah ambil, semua perbandingan sesudahnya ikut salah selama bertahun-tahun kontrak.",
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Sebelum merenovasi rumah, kamu memotret kondisinya dulu supaya hasil renovasi bisa dibandingkan."
+      },
+      {
+        "k": "Fungsi baseline",
+        "t": "Baseline energi adalah foto sebelum itu."
+      },
+      {
+        "k": "Sifat baseline",
+        "t": "Baseline bukan gambar diam, melainkan rumus yang bisa menebak konsumsi energi pada kondisi apa pun."
+      },
+      {
+        "k": "Risiko bila salah",
+        "t": "Bila fotonya buram atau salah ambil, semua perbandingan sesudahnya ikut salah selama bertahun-tahun kontrak."
+      }
+    ],
     "bisa": [
       "Memilih periode baseline 12 bulan yang mewakili operasi normal dan menulis alasan setiap data yang dikeluarkan.",
       "Menghitung model regresi E = a + b × X dari ringkasan data, lalu menafsirkan intersep dan koefisiennya.",
@@ -13,103 +30,434 @@
     "bekal": "Sebaiknya kamu sudah tahu apa itu variabel relevan dan faktor statis, serta rumus dasar penghematan M&V."
   },
   "singkatan": [
-    { "s": "M&V", "p": "Measurement and Verification (pengukuran dan verifikasi)", "a": "Proses membuktikan berapa energi yang benar-benar dihemat oleh suatu tindakan." },
-    { "s": "EPIA", "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)", "a": "Tindakan nyata untuk menghemat energi, misalnya memasang VSD atau mengganti chiller." },
-    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan angka kinerja energi sebelum perbaikan." },
-    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk menilai kinerja energi, misalnya kWh per ton atau sebuah model regresi." },
-    { "s": "IPMVP", "p": "International Performance Measurement and Verification Protocol", "a": "Protokol M&V internasional; memberi empat kriteria periode baseline." },
-    { "s": "ISO", "p": "International Organization for Standardization", "a": "Badan dunia pembuat standar; ISO 50006 mengatur EnB dan EnPI, ISO 50001 menyebut kapan baseline direvisi." },
-    { "s": "ASHRAE", "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers", "a": "Himpunan insinyur tata udara; ASHRAE Guideline 14 memberi kriteria statistik model dan batas ketidakpastian." },
-    { "s": "RMSE", "p": "Root Mean Square Error", "a": "Galat rata-rata model dalam satuan energi; CV(RMSE) adalah RMSE dibagi rata-rata energi, dalam persen." },
-    { "s": "CDD", "p": "Cooling Degree Days (hari derajat pendinginan)", "a": "Ukuran seberapa panas cuaca dibanding suhu dasar; sering menjadi variabel model gedung." },
-    { "s": "LINEST", "p": "fungsi regresi linier di spreadsheet (nama fungsi, bukan singkatan resmi)", "a": "Fungsi yang menghitung koefisien regresi dan statistiknya; urutan koefisiennya terbalik dari urutan kolom masukan." },
-    { "s": "VSD", "p": "Variable Speed Drive (pengatur kecepatan motor)", "a": "Alat yang mengatur putaran motor pompa atau kipas sesuai kebutuhan." },
-    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; tagihannya menjadi sumber data energi bulanan." }
+    {
+      "s": "M&V",
+      "p": "Measurement and Verification (pengukuran dan verifikasi)",
+      "a": "Proses membuktikan berapa energi yang benar-benar dihemat oleh suatu tindakan."
+    },
+    {
+      "s": "EPIA",
+      "p": "Energy Performance Improvement Action (tindakan peningkatan kinerja energi)",
+      "a": "Tindakan nyata untuk menghemat energi, misalnya memasang VSD atau mengganti chiller."
+    },
+    {
+      "s": "EnB",
+      "p": "Energy Baseline (baseline energi)",
+      "a": "Acuan angka kinerja energi sebelum perbaikan."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Angka untuk menilai kinerja energi, misalnya kWh per ton atau sebuah model regresi."
+    },
+    {
+      "s": "IPMVP",
+      "p": "International Performance Measurement and Verification Protocol",
+      "a": "Protokol M&V internasional; memberi empat kriteria periode baseline."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan dunia pembuat standar; ISO 50006 mengatur EnB dan EnPI, ISO 50001 menyebut kapan baseline direvisi."
+    },
+    {
+      "s": "ASHRAE",
+      "p": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+      "a": "Himpunan insinyur tata udara; ASHRAE Guideline 14 memberi kriteria statistik model dan batas ketidakpastian."
+    },
+    {
+      "s": "RMSE",
+      "p": "Root Mean Square Error",
+      "a": "Galat rata-rata model dalam satuan energi; CV(RMSE) adalah RMSE dibagi rata-rata energi, dalam persen."
+    },
+    {
+      "s": "CDD",
+      "p": "Cooling Degree Days (hari derajat pendinginan)",
+      "a": "Ukuran seberapa panas cuaca dibanding suhu dasar; sering menjadi variabel model gedung."
+    },
+    {
+      "s": "LINEST",
+      "p": "fungsi regresi linier di spreadsheet (nama fungsi, bukan singkatan resmi)",
+      "a": "Fungsi yang menghitung koefisien regresi dan statistiknya; urutan koefisiennya terbalik dari urutan kolom masukan."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive (pengatur kecepatan motor)",
+      "a": "Alat yang mengatur putaran motor pompa atau kipas sesuai kebutuhan."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik nasional; tagihannya menjadi sumber data energi bulanan."
+    }
   ],
   "kata": [
-    { "t": "Periode baseline", "a": "Rentang waktu sebelum EPIA yang datanya dipakai untuk membangun model. Lazimnya 12 bulan berurutan tepat sebelum EPIA.", "contoh": "Januari sampai Desember tahun lalu, sebelum chiller baru dipasang." },
-    { "t": "Siklus operasi penuh", "a": "Rentang waktu yang memuat konsumsi tertinggi sampai terendah yang normal.", "contoh": "Musim kemarau dan musim hujan, atau musim ramai dan sepi produksi." },
-    { "t": "Variabel penanda", "a": "Variabel bernilai 0 atau 1 untuk menandai kondisi khusus di dalam model.", "contoh": "Nilai 1 untuk bulan overhaul tahunan, 0 untuk bulan lain." },
-    { "t": "Regresi linier", "a": "Cara mencari garis lurus yang paling cocok dengan data, dengan membuat jumlah kuadrat selisihnya sekecil mungkin.", "contoh": "Garis E = 187.500 + 85 × P yang paling dekat dengan 12 titik data bulanan." },
-    { "t": "Intersep (a)", "a": "Nilai energi saat variabel bernilai nol; ditafsirkan sebagai beban dasar.", "contoh": "187.500 kWh per bulan untuk lampu, kompresor idle, dan kantor." },
-    { "t": "Koefisien (b)", "a": "Tambahan energi untuk setiap satu satuan variabel.", "contoh": "85 kWh untuk setiap ton produk tambahan." },
-    { "t": "R²", "a": "Porsi variasi energi yang dijelaskan model, antara 0 dan 1.", "contoh": "R² = 0,875 berarti 87,5% naik-turunnya energi dijelaskan oleh produksi." },
-    { "t": "CV(RMSE)", "a": "Galat model dibagi rata-rata energi, dalam persen. Makin kecil makin baik.", "contoh": "CV(RMSE) 6,1% berarti galat model rata-rata sekitar 6% dari konsumsi." },
-    { "t": "Residual", "a": "Selisih antara energi terukur dan prediksi model untuk setiap data.", "contoh": "Agustus terukur 425.000 kWh, model memprediksi 410.000 kWh, residualnya +15.000 kWh." },
-    { "t": "Derajat bebas", "a": "Jumlah data dikurangi jumlah parameter model.", "contoh": "Model dua parameter dari 12 data punya derajat bebas 10." },
-    { "t": "Rentang validitas", "a": "Nilai terkecil dan terbesar tiap variabel selama baseline. Model hanya bisa diandalkan di dalam rentang ini.", "contoh": "Produksi baseline 1.800–2.900 ton per bulan." },
-    { "t": "Ekstrapolasi", "a": "Memakai model untuk nilai variabel di luar rentang data baseline.", "contoh": "Model dibangun dari produksi sampai 2.900 ton, lalu dipakai untuk 3.600 ton." },
-    { "t": "Model change-point", "a": "Model yang datar di bawah suatu suhu lalu naik lurus di atasnya.", "contoh": "Gedung yang AC-nya baru bekerja keras di atas 23,5 °C." }
+    {
+      "t": "Periode baseline",
+      "a": "Rentang waktu sebelum EPIA yang datanya dipakai untuk membangun model. Lazimnya 12 bulan berurutan tepat sebelum EPIA.",
+      "contoh": "Januari sampai Desember tahun lalu, sebelum chiller baru dipasang."
+    },
+    {
+      "t": "Siklus operasi penuh",
+      "a": "Rentang waktu yang memuat konsumsi tertinggi sampai terendah yang normal.",
+      "contoh": "Musim kemarau dan musim hujan, atau musim ramai dan sepi produksi."
+    },
+    {
+      "t": "Variabel penanda",
+      "a": "Variabel bernilai 0 atau 1 untuk menandai kondisi khusus di dalam model.",
+      "contoh": "Nilai 1 untuk bulan overhaul tahunan, 0 untuk bulan lain."
+    },
+    {
+      "t": "Regresi linier",
+      "a": "Cara mencari garis lurus yang paling cocok dengan data, dengan membuat jumlah kuadrat selisihnya sekecil mungkin.",
+      "contoh": "Garis E = 187.500 + 85 × P yang paling dekat dengan 12 titik data bulanan."
+    },
+    {
+      "t": "Intersep (a)",
+      "a": "Nilai energi saat variabel bernilai nol; ditafsirkan sebagai beban dasar.",
+      "contoh": "187.500 kWh per bulan untuk lampu, kompresor idle, dan kantor."
+    },
+    {
+      "t": "Koefisien (b)",
+      "a": "Tambahan energi untuk setiap satu satuan variabel.",
+      "contoh": "85 kWh untuk setiap ton produk tambahan."
+    },
+    {
+      "t": "R²",
+      "a": "Porsi variasi energi yang dijelaskan model, antara 0 dan 1.",
+      "contoh": "R² = 0,875 berarti 87,5% naik-turunnya energi dijelaskan oleh produksi."
+    },
+    {
+      "t": "CV(RMSE)",
+      "a": "Galat model dibagi rata-rata energi, dalam persen. Makin kecil makin baik.",
+      "contoh": "CV(RMSE) 6,1% berarti galat model rata-rata sekitar 6% dari konsumsi."
+    },
+    {
+      "t": "Residual",
+      "a": "Selisih antara energi terukur dan prediksi model untuk setiap data.",
+      "contoh": "Agustus terukur 425.000 kWh, model memprediksi 410.000 kWh, residualnya +15.000 kWh."
+    },
+    {
+      "t": "Derajat bebas",
+      "a": "Jumlah data dikurangi jumlah parameter model.",
+      "contoh": "Model dua parameter dari 12 data punya derajat bebas 10."
+    },
+    {
+      "t": "Rentang validitas",
+      "a": "Nilai terkecil dan terbesar tiap variabel selama baseline. Model hanya bisa diandalkan di dalam rentang ini.",
+      "contoh": "Produksi baseline 1.800–2.900 ton per bulan."
+    },
+    {
+      "t": "Ekstrapolasi",
+      "a": "Memakai model untuk nilai variabel di luar rentang data baseline.",
+      "contoh": "Model dibangun dari produksi sampai 2.900 ton, lalu dipakai untuk 3.600 ton."
+    },
+    {
+      "t": "Model change-point",
+      "a": "Model yang datar di bawah suatu suhu lalu naik lurus di atasnya.",
+      "contoh": "Gedung yang AC-nya baru bekerja keras di atas 23,5 °C."
+    }
   ],
   "teori": [
     {
-      "nama": "Empat kriteria periode baseline (IPMVP dan ISO 50006)",
+      "nama": "Empat Kriteria Periode Baseline menurut IPMVP dan ISO 50006",
       "inti": "Periode baseline harus mewakili operasi normal, mencakup satu siklus penuh, kondisinya diketahui, dan lazimnya tepat sebelum EPIA.",
-      "jelas": "Kriteria pertama: mewakili seluruh mode operasi fasilitas. Kriteria kedua: mencakup satu siklus penuh, dari konsumsi tertinggi sampai terendah, biasanya 12 bulan. Kriteria ketiga: hanya memuat periode yang semua faktor tetap dan variabelnya diketahui. Kriteria keempat: lazimnya tepat sebelum EPIA dipasang. Bulan yang tercemar uji coba EPIA dikeluarkan, dan setiap pengecualian ditulis alasannya.",
+      "butir": [
+        {
+          "k": "Kriteria 1 · Representatif",
+          "t": "Mewakili seluruh mode operasi fasilitas."
+        },
+        {
+          "k": "Kriteria 2 · Siklus penuh",
+          "t": "Mencakup satu siklus penuh, dari konsumsi tertinggi sampai terendah, biasanya 12 bulan."
+        },
+        {
+          "k": "Kriteria 3 · Kondisi diketahui",
+          "t": "Hanya memuat periode yang semua faktor tetap dan variabelnya diketahui."
+        },
+        {
+          "k": "Kriteria 4 · Waktu",
+          "t": "Lazimnya tepat sebelum EPIA dipasang."
+        },
+        {
+          "k": "Pengecualian",
+          "t": "Bulan yang tercemar uji coba EPIA dikeluarkan, dan setiap pengecualian ditulis alasannya."
+        }
+      ],
       "analogi": "Seperti mengukur berat badan normalmu: jangan menimbang saat baru sembuh sakit atau sehabis pesta, dan timbanglah selama cukup lama agar terlihat polanya."
     },
     {
-      "nama": "Regresi linier kuadrat terkecil",
+      "nama": "Regresi Linier Kuadrat Terkecil",
       "inti": "Garis E = a + b × X dicari agar jumlah kuadrat selisih data terhadap garis sekecil mungkin.",
-      "jelas": "E adalah energi, X variabel relevan seperti produksi. Koefisien b dihitung dari Sxy dibagi Sxx. Intersep a dihitung dari rata-rata energi dikurangi b dikali rata-rata variabel. Garis yang dihasilkan selalu melewati titik rata-rata data. Untuk lebih dari satu variabel dipakai regresi berganda E = a + b₁ × X₁ + b₂ × X₂.",
+      "butir": [
+        {
+          "k": "Simbol",
+          "t": "E adalah energi, X variabel relevan seperti produksi."
+        },
+        {
+          "k": "Koefisien b",
+          "t": "Dihitung dari Sxy dibagi Sxx."
+        },
+        {
+          "k": "Intersep a",
+          "t": "Rata-rata energi dikurangi b dikali rata-rata variabel."
+        },
+        {
+          "k": "Sifat garis",
+          "t": "Garis yang dihasilkan selalu melewati titik rata-rata data."
+        },
+        {
+          "k": "Regresi berganda",
+          "t": "Untuk lebih dari satu variabel: E = a + b₁ × X₁ + b₂ × X₂."
+        }
+      ],
       "analogi": "Seperti merentangkan seutas tali di antara titik-titik di papan, lalu menggesernya sampai tarikan dari semua titik paling seimbang.",
       "rumus": "b = Sxy ÷ Sxx dan a = ȳ − b × x̄. Sxx = Σ(x − x̄)², jumlah kuadrat simpangan variabel. Sxy = Σ(x − x̄)(y − ȳ), jumlah hasil kali simpangan variabel dan energi. x̄ rata-rata variabel, ȳ rata-rata energi."
     },
     {
-      "nama": "Uji validitas model berlapis",
+      "nama": "Uji Validitas Model secara Berlapis",
       "inti": "Model diuji dari kewajaran fisik, signifikansi koefisien, statistik keseluruhan, sampai pola residual.",
-      "jelas": "Lapis pertama: tanda dan besar koefisien harus masuk akal secara fisik. Lapis kedua: setiap koefisien harus punya |t| ≥ 2. Lapis ketiga: R² ≥ 0,75 dan CV(RMSE) ≤ 20% untuk data bulanan atau ≤ 30% untuk data per jam. Lapis keempat: residual harus tampak acak, tanpa pola musim dan tanpa autokorelasi. Pilih model paling sederhana yang lolos semua uji.",
+      "butir": [
+        {
+          "k": "Lapis 1 · Kewajaran fisik",
+          "t": "Tanda dan besar koefisien harus masuk akal secara fisik."
+        },
+        {
+          "k": "Lapis 2 · Signifikansi",
+          "t": "Setiap koefisien harus punya |t| ≥ 2."
+        },
+        {
+          "k": "Lapis 3 · Statistik keseluruhan",
+          "t": "R² ≥ 0,75 dan CV(RMSE) ≤ 20% untuk data bulanan atau ≤ 30% untuk data per jam."
+        },
+        {
+          "k": "Lapis 4 · Residual",
+          "t": "Harus tampak acak, tanpa pola musim dan tanpa autokorelasi."
+        },
+        {
+          "k": "Prinsip pilih",
+          "t": "Pilih model paling sederhana yang lolos semua uji."
+        }
+      ],
       "analogi": "Seperti memeriksa mobil bekas: bodinya wajar, mesinnya hidup, hasil uji emisinya lolos, dan tidak ada bunyi aneh saat dicoba jalan.",
       "rumus": "R² = 1 − (jumlah kuadrat residual ÷ jumlah kuadrat total). R² terkoreksi = 1 − (1 − R²) × (n − 1) ÷ (n − k − 1). RMSE = √(jumlah kuadrat residual ÷ (n − p)). CV(RMSE) = RMSE ÷ ȳ. t = koefisien ÷ galat baku. Jumlah kuadrat residual adalah jumlah kuadrat selisih data terhadap model, jumlah kuadrat total (Syy) adalah jumlah kuadrat simpangan energi dari rata-ratanya, n jumlah data, k jumlah variabel, p jumlah parameter (k + 1)."
     },
     {
-      "nama": "Ketidakpastian model dan akar jumlah kuadrat",
+      "nama": "Ketidakpastian Model dan Akar Jumlah Kuadrat",
       "inti": "Ketidakpastian dari model, pengukuran, dan sampling digabung dengan akar jumlah kuadrat, dan galat acak bulanan tumbuh sebanding akar jumlah bulan.",
-      "jelas": "Prediksi model tidak pernah sempurna, meter punya galat, dan sampling hanya mengukur sebagian. Bila sumber-sumber itu independen, galatnya digabung dengan akar jumlah kuadrat. Galat acak bulanan yang dijumlahkan selama m bulan tumbuh sebanding √m, bukan m, karena sebagian saling menghapus. ASHRAE Guideline 14 mensyaratkan ketidakpastian penghematan kurang dari 50% penghematan tahunan pada keyakinan 68%.",
+      "butir": [
+        {
+          "k": "Sumber ketidakpastian",
+          "t": "Prediksi model tidak pernah sempurna, meter punya galat, dan sampling hanya mengukur sebagian."
+        },
+        {
+          "k": "Penggabungan",
+          "t": "Bila sumber-sumber itu independen, galatnya digabung dengan akar jumlah kuadrat."
+        },
+        {
+          "k": "Galat acak bulanan",
+          "t": "Dijumlahkan selama m bulan tumbuh sebanding √m, bukan m, karena sebagian saling menghapus."
+        },
+        {
+          "k": "Ambang ASHRAE Guideline 14",
+          "t": "Ketidakpastian penghematan kurang dari 50% penghematan tahunan pada keyakinan 68%."
+        }
+      ],
       "analogi": "Bila kamu melempar koin 12 kali, kelebihan gambar atau angka tidak bertambah 12 kali lipat, karena sebagian lemparan saling mengimbangi.",
       "rumus": "Galat baku m bulan ≈ RMSE × √m. Ketidakpastian pada keyakinan tertentu = t × galat baku, misalnya t = 1,812 untuk 90% dengan derajat bebas 10. Gabungan komponen independen = √(u₁² + u₂²)."
     }
   ],
   "inti": [
     {
-      "judul": "Landasan dan pemilihan periode baseline",
+      "judul": "Landasan dan Pemilihan Periode Baseline",
       "poin": "Periode baseline harus mewakili operasi normal, mencakup satu siklus penuh, dan bebas dari efek EPIA.",
-      "jelas": "Rumus penghematan adalah baseline tersesuaikan dikurangi energi periode pelaporan, jadi kualitas penghematan bergantung pada kualitas baseline. Pilih 12 bulan berurutan yang mencakup musim tinggi dan rendah. Keluarkan bulan yang tercemar uji coba EPIA. Overhaul sekali waktu dikeluarkan dengan catatan; overhaul yang berulang setiap tahun bisa dipertahankan dengan variabel penanda. Jangan memilih tahun dengan konsumsi tertinggi hanya karena diminta klien. Dalam kontrak, baseline dibekukan dan disetujui sebelum EPIA, dan setiap revisi disimpan sebagai versi baru.",
+      "butir": [
+        {
+          "k": "Landasan",
+          "t": "Penghematan = baseline tersesuaikan − energi periode pelaporan, jadi kualitas penghematan bergantung pada kualitas baseline."
+        },
+        {
+          "k": "Panjang periode",
+          "t": "Pilih 12 bulan berurutan yang mencakup musim tinggi dan rendah."
+        },
+        {
+          "k": "Bulan tercemar",
+          "t": "Keluarkan bulan yang tercemar uji coba EPIA."
+        },
+        {
+          "k": "Overhaul",
+          "t": "Overhaul sekali waktu dikeluarkan dengan catatan; overhaul yang berulang setiap tahun bisa dipertahankan dengan variabel penanda."
+        },
+        {
+          "k": "Kesalahan umum",
+          "t": "Memilih tahun dengan konsumsi tertinggi hanya karena diminta klien."
+        },
+        {
+          "k": "Pembekuan",
+          "t": "Dalam kontrak, baseline dibekukan dan disetujui sebelum EPIA, dan setiap revisi disimpan sebagai versi baru."
+        }
+      ],
       "ingat": "Representatif lebih penting daripada data yang paling banyak."
     },
     {
-      "judul": "Membangun model regresi baseline",
+      "judul": "Penyusunan Model Regresi Baseline",
       "poin": "Model paling umum adalah E = a + b × X, dengan a beban dasar dan b energi per satuan variabel.",
-      "jelas": "Hitung b = Sxy ÷ Sxx, lalu a = ȳ − b × x̄. Intersep a adalah energi yang tetap terpakai walau produksi nol. Koefisien b adalah tambahan energi untuk setiap ton. Di spreadsheet, fungsi LINEST menampilkan koefisien dengan urutan terbalik dari kolom masukan, jadi periksa urutannya. Variabel penanda hanya berguna bila kondisinya bervariasi selama baseline. Untuk gedung yang konsumsinya datar lalu naik di atas suhu tertentu, pakai model change-point yang dihitung per hari.",
+      "butir": [
+        {
+          "k": "Rumus koefisien",
+          "t": "b = Sxy ÷ Sxx, lalu a = ȳ − b × x̄."
+        },
+        {
+          "k": "Arti intersep a",
+          "t": "Energi yang tetap terpakai walau produksi nol."
+        },
+        {
+          "k": "Arti koefisien b",
+          "t": "Tambahan energi untuk setiap ton."
+        },
+        {
+          "k": "Perhatian LINEST",
+          "t": "Di spreadsheet, LINEST menampilkan koefisien dengan urutan terbalik dari kolom masukan, jadi periksa urutannya."
+        },
+        {
+          "k": "Variabel penanda",
+          "t": "Hanya berguna bila kondisinya bervariasi selama baseline."
+        },
+        {
+          "k": "Model change-point",
+          "t": "Untuk gedung yang konsumsinya datar lalu naik di atas suhu tertentu, dihitung per hari."
+        }
+      ],
       "ingat": "Buat plot sebar dulu, baru pilih bentuk model."
     },
     {
-      "judul": "Menguji validitas model",
+      "judul": "Pengujian Validitas Model",
       "poin": "Uji berlapis: kewajaran fisik, |t| ≥ 2, R² ≥ 0,75, CV(RMSE) ≤ 20% bulanan, dan residual acak.",
-      "jelas": "Intersep tidak boleh negatif bila memang ada beban dasar. Selang kepercayaan memakai nilai t sesuai derajat bebas, bukan selalu 1,96. R² terkoreksi dipakai untuk membandingkan model dengan jumlah variabel berbeda. Residual tidak boleh berpola; uji Durbin-Watson yang mendekati 2 menandakan tidak ada autokorelasi. R² rendah tidak otomatis buruk bila variasi datanya kecil dan CV(RMSE) tetap kecil. Sebaliknya, R² tinggi dengan banyak variabel tidak signifikan adalah tanda overfit.",
+      "butir": [
+        {
+          "k": "Intersep",
+          "t": "Tidak boleh negatif bila memang ada beban dasar."
+        },
+        {
+          "k": "Selang kepercayaan",
+          "t": "Memakai nilai t sesuai derajat bebas, bukan selalu 1,96."
+        },
+        {
+          "k": "R² terkoreksi",
+          "t": "Dipakai untuk membandingkan model dengan jumlah variabel berbeda."
+        },
+        {
+          "k": "Residual",
+          "t": "Tidak boleh berpola; uji Durbin-Watson yang mendekati 2 menandakan tidak ada autokorelasi."
+        },
+        {
+          "k": "R² rendah",
+          "t": "Tidak otomatis buruk bila variasi datanya kecil dan CV(RMSE) tetap kecil."
+        },
+        {
+          "k": "Tanda overfit",
+          "t": "R² tinggi dengan banyak variabel tidak signifikan."
+        }
+      ],
       "ingat": "R² tinggi saja belum cukup."
     },
     {
-      "judul": "Menghitung statistik model secara manual",
+      "judul": "Perhitungan Manual Statistik Model",
       "poin": "Semua statistik utama bisa dihitung dari Sxx, Sxy, Syy, dan galat baku.",
-      "jelas": "Untuk model satu variabel, jumlah kuadrat yang dijelaskan regresi sama dengan b × Sxy. R² = (b × Sxy) ÷ Syy. Jumlah kuadrat residual = Syy dikurangi jumlah kuadrat regresi, lalu RMSE = akar dari jumlah kuadrat residual dibagi derajat bebas. CV(RMSE) = RMSE ÷ ȳ. t = koefisien ÷ galat baku. Selang kepercayaan 95% = koefisien ± t kritis × galat baku, dengan t kritis 2,228 untuk derajat bebas 10. Hitungan manual membantu menemukan kesalahan input, seperti kolom tertukar atau bulan yang terlewat.",
+      "butir": [
+        {
+          "k": "Jumlah kuadrat regresi",
+          "t": "Untuk model satu variabel, sama dengan b × Sxy; R² = (b × Sxy) ÷ Syy."
+        },
+        {
+          "k": "RMSE",
+          "t": "Jumlah kuadrat residual = Syy − jumlah kuadrat regresi; RMSE = akar dari jumlah kuadrat residual dibagi derajat bebas."
+        },
+        {
+          "k": "CV(RMSE) dan t",
+          "t": "CV(RMSE) = RMSE ÷ ȳ; t = koefisien ÷ galat baku."
+        },
+        {
+          "k": "Selang kepercayaan 95%",
+          "t": "Koefisien ± t kritis × galat baku, dengan t kritis 2,228 untuk derajat bebas 10."
+        },
+        {
+          "k": "Manfaat",
+          "t": "Hitungan manual membantu menemukan kesalahan input, seperti kolom tertukar atau bulan yang terlewat."
+        }
+      ],
       "ingat": "Bisa menghitung manual berarti bisa memeriksa perangkat lunak."
     },
     {
-      "judul": "Dokumentasi, rentang validitas, dan ketidakpastian",
+      "judul": "Dokumentasi, Rentang Validitas, dan Ketidakpastian",
       "poin": "Dokumentasi harus cukup lengkap agar pihak ketiga bisa mengulang hasil, termasuk rentang validitas dan ketidakpastian.",
-      "jelas": "Simpan data mentah dan sumbernya, setiap perlakuan data beserta alasannya, bentuk model, koefisien, statistik, plot residual, dan rentang minimum serta maksimum tiap variabel. Gunakan berkas kerja dengan rumus terbuka. Data hilang tidak boleh diisi nol atau diisi prediksi model yang sama. Pencilan diselidiki penyebabnya dulu, misalnya tagihan estimasi, dan tidak dibuang hanya karena residualnya besar. Ketidakpastian dari model, meter, dan sampling digabung dengan akar jumlah kuadrat.",
+      "butir": [
+        {
+          "k": "Isi dokumentasi",
+          "t": "Data mentah dan sumbernya, setiap perlakuan data beserta alasannya, bentuk model, koefisien, statistik, plot residual, dan rentang minimum serta maksimum tiap variabel."
+        },
+        {
+          "k": "Berkas kerja",
+          "t": "Gunakan berkas kerja dengan rumus terbuka."
+        },
+        {
+          "k": "Data hilang",
+          "t": "Tidak boleh diisi nol atau diisi prediksi model yang sama."
+        },
+        {
+          "k": "Pencilan",
+          "t": "Diselidiki penyebabnya dulu, misalnya tagihan estimasi, dan tidak dibuang hanya karena residualnya besar."
+        },
+        {
+          "k": "Ketidakpastian",
+          "t": "Dari model, meter, dan sampling digabung dengan akar jumlah kuadrat."
+        }
+      ],
       "ingat": "Orang lain harus bisa mendapat angka yang sama dari berkasmu."
     },
     {
-      "judul": "Jebakan umum dan urutan kerja",
+      "judul": "Kesalahan Umum dan Urutan Kerja",
       "poin": "Jebakan terbesar: periode tidak representatif, overfit, suhu rata-rata bulanan di model change-point, ekstrapolasi, dan mengubah data setelah hasil keluar.",
-      "jelas": "Baseline enam bulan kemarau tidak boleh dipakai untuk pelaporan musim hujan. Mengubah data atau suhu dasar setelah hasil keluar adalah pelanggaran paling serius. Lupa mengalikan intersep model harian dengan jumlah hari membuat baseline salah besar. Bila produksi pelaporan melewati rentang baseline, catat sebagai ekstrapolasi dan sepakati perlakuannya. Urutan kerja yang aman: susun data, bersihkan dengan catatan, plot, regresi, uji, validasi silang bila datanya cukup, tetapkan rentang validitas, hitung ketidakpastian, lalu bekukan baseline sebelum EPIA dipasang.",
+      "butir": [
+        {
+          "k": "Kesalahan 1 · Periode",
+          "t": "Baseline enam bulan kemarau tidak boleh dipakai untuk pelaporan musim hujan."
+        },
+        {
+          "k": "Kesalahan 2 · Mengubah data",
+          "t": "Mengubah data atau suhu dasar setelah hasil keluar adalah pelanggaran paling serius."
+        },
+        {
+          "k": "Kesalahan 3 · Model harian",
+          "t": "Lupa mengalikan intersep model harian dengan jumlah hari membuat baseline salah besar."
+        },
+        {
+          "k": "Kesalahan 4 · Ekstrapolasi",
+          "t": "Bila produksi pelaporan melewati rentang baseline, catat sebagai ekstrapolasi dan sepakati perlakuannya."
+        },
+        {
+          "k": "Urutan kerja aman",
+          "t": "Susun data, bersihkan dengan catatan, plot, regresi, uji, validasi silang bila datanya cukup, tetapkan rentang validitas, hitung ketidakpastian, lalu bekukan baseline sebelum EPIA dipasang."
+        }
+      ],
       "ingat": "Kunci metode sebelum melihat hasil."
     }
   ],
   "peta": {
-    "baca": "Mulailah dari kotak tengah, yaitu baseline energi. Bacalah cabang searah jarum jam: pilih periode, bangun model, uji validitasnya, waspadai jebakan, lalu dokumentasikan. Urutan ini sama dengan urutan kerja di lapangan.",
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu baseline energi."
+      },
+      {
+        "k": "Urutan baca",
+        "t": "Searah jarum jam: pilih periode, bangun model, uji validitasnya, waspadai jebakan, lalu dokumentasikan."
+      },
+      {
+        "k": "Kaitan lapangan",
+        "t": "Urutan ini sama dengan urutan kerja di lapangan."
+      }
+    ],
     "cabang": [
       "Periode: 12 bulan yang representatif, mencakup rentang variabel lengkap, dengan setiap pengecualian dinyatakan.",
       "Model: persamaan E = a + b × X, dengan intersep sebagai beban dasar dan koefisien sebagai energi per satuan variabel.",
@@ -119,38 +467,153 @@
     ]
   },
   "kasus": {
-    "judul": "Membangun baseline PT Baja Ringan Perkasa",
-    "cerita": "Lestari adalah analis M&V di PT Baja Ringan Perkasa, pabrik rangka atap (perusahaan fiktif). Pabrik akan memasang VSD pada sistem pendingin mesin. Lestari punya 13 bulan data, tetapi satu bulan adalah overhaul sekali waktu dengan konsumsi sangat rendah, jadi bulan itu dikeluarkan dengan catatan tertulis. Dari 12 bulan normal, ia menghitung ringkasan data dan harus membangun serta menguji model, lalu menghitung penghematan bulan pertama pelaporan.",
+    "judul": "Penyusunan Baseline Energi PT Baja Ringan Perkasa",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Lestari, analis M&V di PT Baja Ringan Perkasa, pabrik rangka atap (perusahaan fiktif)."
+      },
+      {
+        "k": "Proyek",
+        "t": "Pabrik akan memasang VSD pada sistem pendingin mesin."
+      },
+      {
+        "k": "Data",
+        "t": "Lestari punya 13 bulan data, tetapi satu bulan adalah overhaul sekali waktu dengan konsumsi sangat rendah."
+      },
+      {
+        "k": "Perlakuan data",
+        "t": "Bulan overhaul itu dikeluarkan dengan catatan tertulis."
+      },
+      {
+        "k": "Tugas",
+        "t": "Dari 12 bulan normal, Lestari menghitung ringkasan data, membangun serta menguji model, lalu menghitung penghematan bulan pertama pelaporan."
+      }
+    ],
     "data": [
-      ["Jumlah data baseline", "12 bulan normal (1 bulan overhaul dikeluarkan)"],
-      ["Rata-rata produksi dan energi", "x̄ = 1.800 ton, ȳ = 320.000 kWh per bulan"],
-      ["Sxx dan Sxy", "900.000 ton² dan 63.000.000 kWh·ton"],
-      ["Syy (jumlah kuadrat total)", "5,0 × 10⁹ kWh²"],
-      ["Galat baku koefisien produksi", "9 kWh per ton"],
-      ["Rentang produksi baseline", "1.400–2.300 ton per bulan"],
-      ["Bulan pelaporan", "produksi 2.100 ton, konsumsi 318.000 kWh"]
+      [
+        "Jumlah data baseline",
+        "12 bulan normal (1 bulan overhaul dikeluarkan)"
+      ],
+      [
+        "Rata-rata produksi dan energi",
+        "x̄ = 1.800 ton, ȳ = 320.000 kWh per bulan"
+      ],
+      [
+        "Sxx dan Sxy",
+        "900.000 ton² dan 63.000.000 kWh·ton"
+      ],
+      [
+        "Syy (jumlah kuadrat total)",
+        "5,0 × 10⁹ kWh²"
+      ],
+      [
+        "Galat baku koefisien produksi",
+        "9 kWh per ton"
+      ],
+      [
+        "Rentang produksi baseline",
+        "1.400–2.300 ton per bulan"
+      ],
+      [
+        "Bulan pelaporan",
+        "produksi 2.100 ton, konsumsi 318.000 kWh"
+      ]
     ],
     "tanya": "Bagaimana model baseline-nya, apakah model lolos uji, dan berapa penghematan bulan pelaporan itu?",
     "langkah": [
-      { "t": "Hitung koefisien dan intersep", "isi": "b = Sxy ÷ Sxx = 63.000.000 ÷ 900.000 = 70 kWh per ton. a = ȳ − b × x̄ = 320.000 − 70 × 1.800 = 194.000 kWh per bulan. Model: E = 194.000 + 70 × P.", "kenapa": "Rumus kuadrat terkecil memberi garis yang paling dekat dengan data dan selalu melewati titik rata-rata." },
-      { "t": "Hitung R²", "isi": "Jumlah kuadrat regresi = b × Sxy = 70 × 63.000.000 = 4,41 × 10⁹. R² = 4,41 × 10⁹ ÷ 5,0 × 10⁹ = 0,882.", "kenapa": "R² menunjukkan berapa bagian variasi energi yang dijelaskan produksi; acuannya ≥ 0,75." },
-      { "t": "Hitung RMSE dan CV(RMSE)", "isi": "Jumlah kuadrat residual = 5,0 × 10⁹ − 4,41 × 10⁹ = 5,9 × 10⁸. Derajat bebas = 12 − 2 = 10. RMSE = √(5,9 × 10⁸ ÷ 10) ≈ 7.681 kWh. CV(RMSE) = 7.681 ÷ 320.000 ≈ 2,4%.", "kenapa": "CV(RMSE) mengukur galat model relatif terhadap konsumsi; acuannya ≤ 20% untuk data bulanan." },
-      { "t": "Uji signifikansi koefisien", "isi": "t = 70 ÷ 9 ≈ 7,8, jauh di atas 2. Selang 95% = 70 ± 2,228 × 9 = 70 ± 20,1, yaitu sekitar 49,9 sampai 90,1 kWh per ton.", "kenapa": "Koefisien harus terbukti berbeda dari nol, dan selang yang cukup lebar mengingatkan agar model tidak diekstrapolasi." },
-      { "t": "Periksa rentang validitas", "isi": "Produksi pelaporan 2.100 ton berada di dalam rentang baseline 1.400–2.300 ton, jadi bukan ekstrapolasi.", "kenapa": "Model hanya bisa diandalkan di dalam rentang data yang pernah teramati." },
-      { "t": "Hitung penghematan", "isi": "Baseline tersesuaikan = 194.000 + 70 × 2.100 = 341.000 kWh. Penghematan = 341.000 − 318.000 = 23.000 kWh, yaitu 23.000 ÷ 341.000 = 6,7%.", "kenapa": "Penghematan selalu dihitung terhadap baseline yang disesuaikan dengan produksi periode pelaporan." }
+      {
+        "t": "Hitung koefisien dan intersep",
+        "isi": "b = Sxy ÷ Sxx = 63.000.000 ÷ 900.000 = 70 kWh per ton. a = ȳ − b × x̄ = 320.000 − 70 × 1.800 = 194.000 kWh per bulan. Model: E = 194.000 + 70 × P.",
+        "kenapa": "Rumus kuadrat terkecil memberi garis yang paling dekat dengan data dan selalu melewati titik rata-rata."
+      },
+      {
+        "t": "Hitung R²",
+        "isi": "Jumlah kuadrat regresi = b × Sxy = 70 × 63.000.000 = 4,41 × 10⁹. R² = 4,41 × 10⁹ ÷ 5,0 × 10⁹ = 0,882.",
+        "kenapa": "R² menunjukkan berapa bagian variasi energi yang dijelaskan produksi; acuannya ≥ 0,75."
+      },
+      {
+        "t": "Hitung RMSE dan CV(RMSE)",
+        "isi": "Jumlah kuadrat residual = 5,0 × 10⁹ − 4,41 × 10⁹ = 5,9 × 10⁸. Derajat bebas = 12 − 2 = 10. RMSE = √(5,9 × 10⁸ ÷ 10) ≈ 7.681 kWh. CV(RMSE) = 7.681 ÷ 320.000 ≈ 2,4%.",
+        "kenapa": "CV(RMSE) mengukur galat model relatif terhadap konsumsi; acuannya ≤ 20% untuk data bulanan."
+      },
+      {
+        "t": "Uji signifikansi koefisien",
+        "isi": "t = 70 ÷ 9 ≈ 7,8, jauh di atas 2. Selang 95% = 70 ± 2,228 × 9 = 70 ± 20,1, yaitu sekitar 49,9 sampai 90,1 kWh per ton.",
+        "kenapa": "Koefisien harus terbukti berbeda dari nol, dan selang yang cukup lebar mengingatkan agar model tidak diekstrapolasi."
+      },
+      {
+        "t": "Periksa rentang validitas",
+        "isi": "Produksi pelaporan 2.100 ton berada di dalam rentang baseline 1.400–2.300 ton, jadi bukan ekstrapolasi.",
+        "kenapa": "Model hanya bisa diandalkan di dalam rentang data yang pernah teramati."
+      },
+      {
+        "t": "Hitung penghematan",
+        "isi": "Baseline tersesuaikan = 194.000 + 70 × 2.100 = 341.000 kWh. Penghematan = 341.000 − 318.000 = 23.000 kWh, yaitu 23.000 ÷ 341.000 = 6,7%.",
+        "kenapa": "Penghematan selalu dihitung terhadap baseline yang disesuaikan dengan produksi periode pelaporan."
+      }
     ],
     "jawaban": "Model baseline E = 194.000 + 70 × P kWh per bulan. Model lolos uji: R² 0,882, CV(RMSE) sekitar 2,4%, dan t sekitar 7,8; residual tetap harus diperiksa polanya. Penghematan bulan pelaporan 23.000 kWh atau sekitar 6,7% dari baseline tersesuaikan.",
-    "pelajaran": "Model yang baik dibangun dari periode yang bersih, diuji dengan beberapa angka sekaligus, dan hanya dipakai di dalam rentang datanya. Satu bulan overhaul yang dibiarkan masuk bisa merusak seluruh model."
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Model yang baik dibangun dari periode yang bersih, diuji dengan beberapa angka sekaligus, dan hanya dipakai di dalam rentang datanya."
+      },
+      {
+        "k": "Perhatian",
+        "t": "Satu bulan overhaul yang dibiarkan masuk bisa merusak seluruh model."
+      }
+    ]
   },
   "langkah": [
-    { "t": "Susun tabel data bulanan", "cara": "Kumpulkan energi dan variabel relevan untuk 12–24 bulan sebelum EPIA. Selaraskan periode tagihan PLN dengan periode produksi, misalnya dengan alokasi proporsional jumlah hari.", "kenapa": "Data yang tidak selaras membuat model salah sejak awal.", "hasil": "Tabel energi dan variabel per bulan." },
-    { "t": "Pilih periode dan bersihkan anomali", "cara": "Pilih 12 bulan berurutan yang mewakili operasi normal. Keluarkan bulan uji coba EPIA dan overhaul sekali waktu, beri penanda untuk kejadian yang berulang, dan tulis alasan setiap keputusan.", "kenapa": "Baseline tidak boleh memuat efek EPIA atau kejadian yang tidak normal.", "hasil": "Data baseline bersih beserta catatan pengecualian." },
-    { "t": "Buat plot sebar", "cara": "Plot energi terhadap setiap variabel sebelum menjalankan regresi. Perhatikan apakah polanya lurus, datar lalu naik, atau ada titik yang menyimpang.", "kenapa": "Bentuk model harus sesuai pola data.", "hasil": "Grafik sebar dan pilihan bentuk model." },
-    { "t": "Jalankan regresi", "cara": "Gunakan fungsi LINEST atau fitur analisis data bawaan spreadsheet. Hitung juga b = Sxy ÷ Sxx dan a = ȳ − b × x̄ secara manual untuk memastikan hasilnya sama.", "kenapa": "Hitungan manual mendeteksi kolom yang tertukar atau data yang terbaca sebagai teks.", "hasil": "Persamaan model baseline." },
-    { "t": "Uji statistik dan residual", "cara": "Hitung R², R² terkoreksi, CV(RMSE), dan t-statistik tiap koefisien. Plot residual terhadap bulan dan terhadap nilai prediksi.", "kenapa": "Model harus lolos semua lapis uji, bukan hanya R².", "hasil": "Tabel uji statistik dan plot residual." },
-    { "t": "Perbaiki bila gagal", "cara": "Bila model gagal, coba variabel lain, suhu dasar CDD lain, atau data mingguan. Pilih model paling sederhana yang lolos semua uji.", "kenapa": "Model yang tidak lolos uji tidak boleh dipakai untuk mengklaim penghematan.", "hasil": "Model akhir yang lolos uji." },
-    { "t": "Tetapkan rentang validitas dan ketidakpastian", "cara": "Catat nilai minimum dan maksimum setiap variabel. Hitung ketidakpastian model untuk periode pelaporan dan gabungkan dengan galat meter.", "kenapa": "Para pihak perlu tahu batas pemakaian model dan seberapa yakin hasilnya.", "hasil": "Pernyataan rentang validitas dan ketidakpastian." },
-    { "t": "Dokumentasikan dan bekukan", "cara": "Tulis lembar dokumentasi satu halaman: sumber data, periode, pengecualian, model, statistik, rentang, dan ketidakpastian. Beri nama berkas dengan tanggal dan nomor versi, lalu simpan salinan beku saat baseline disetujui sebelum EPIA dipasang.", "kenapa": "Baseline yang terdokumentasi dan beku mencegah sengketa di kemudian hari.", "hasil": "Spreadsheet model bersama lembar dokumentasi bertanda versi." }
+    {
+      "t": "Susun tabel data bulanan",
+      "cara": "Kumpulkan energi dan variabel relevan untuk 12–24 bulan sebelum EPIA. Selaraskan periode tagihan PLN dengan periode produksi, misalnya dengan alokasi proporsional jumlah hari.",
+      "kenapa": "Data yang tidak selaras membuat model salah sejak awal.",
+      "hasil": "Tabel energi dan variabel per bulan."
+    },
+    {
+      "t": "Pilih periode dan bersihkan anomali",
+      "cara": "Pilih 12 bulan berurutan yang mewakili operasi normal. Keluarkan bulan uji coba EPIA dan overhaul sekali waktu, beri penanda untuk kejadian yang berulang, dan tulis alasan setiap keputusan.",
+      "kenapa": "Baseline tidak boleh memuat efek EPIA atau kejadian yang tidak normal.",
+      "hasil": "Data baseline bersih beserta catatan pengecualian."
+    },
+    {
+      "t": "Buat plot sebar",
+      "cara": "Plot energi terhadap setiap variabel sebelum menjalankan regresi. Perhatikan apakah polanya lurus, datar lalu naik, atau ada titik yang menyimpang.",
+      "kenapa": "Bentuk model harus sesuai pola data.",
+      "hasil": "Grafik sebar dan pilihan bentuk model."
+    },
+    {
+      "t": "Jalankan regresi",
+      "cara": "Gunakan fungsi LINEST atau fitur analisis data bawaan spreadsheet. Hitung juga b = Sxy ÷ Sxx dan a = ȳ − b × x̄ secara manual untuk memastikan hasilnya sama.",
+      "kenapa": "Hitungan manual mendeteksi kolom yang tertukar atau data yang terbaca sebagai teks.",
+      "hasil": "Persamaan model baseline."
+    },
+    {
+      "t": "Uji statistik dan residual",
+      "cara": "Hitung R², R² terkoreksi, CV(RMSE), dan t-statistik tiap koefisien. Plot residual terhadap bulan dan terhadap nilai prediksi.",
+      "kenapa": "Model harus lolos semua lapis uji, bukan hanya R².",
+      "hasil": "Tabel uji statistik dan plot residual."
+    },
+    {
+      "t": "Perbaiki bila gagal",
+      "cara": "Bila model gagal, coba variabel lain, suhu dasar CDD lain, atau data mingguan. Pilih model paling sederhana yang lolos semua uji.",
+      "kenapa": "Model yang tidak lolos uji tidak boleh dipakai untuk mengklaim penghematan.",
+      "hasil": "Model akhir yang lolos uji."
+    },
+    {
+      "t": "Tetapkan rentang validitas dan ketidakpastian",
+      "cara": "Catat nilai minimum dan maksimum setiap variabel. Hitung ketidakpastian model untuk periode pelaporan dan gabungkan dengan galat meter.",
+      "kenapa": "Para pihak perlu tahu batas pemakaian model dan seberapa yakin hasilnya.",
+      "hasil": "Pernyataan rentang validitas dan ketidakpastian."
+    },
+    {
+      "t": "Dokumentasikan dan bekukan",
+      "cara": "Tulis lembar dokumentasi satu halaman: sumber data, periode, pengecualian, model, statistik, rentang, dan ketidakpastian. Beri nama berkas dengan tanggal dan nomor versi, lalu simpan salinan beku saat baseline disetujui sebelum EPIA dipasang.",
+      "kenapa": "Baseline yang terdokumentasi dan beku mencegah sengketa di kemudian hari.",
+      "hasil": "Spreadsheet model bersama lembar dokumentasi bertanda versi."
+    }
   ],
   "rangkuman": [
     "Periode baseline lazimnya 12 bulan yang representatif, mencakup satu siklus penuh, dan bebas dari efek EPIA.",
@@ -162,13 +625,37 @@
     "Baseline didokumentasikan dengan rumus terbuka, dibekukan, dan disetujui sebelum EPIA dipasang."
   ],
   "cek": [
-    { "q": "Mengapa bulan uji coba EPIA harus dikeluarkan dari baseline?", "a": "Karena konsumsi bulan itu sudah turun akibat EPIA. Bila ikut dihitung, baseline terlalu rendah dan penghematan diremehkan." },
-    { "q": "Apa arti intersep dalam model E = 194.000 + 70 × P?", "a": "Intersep 194.000 kWh per bulan adalah beban dasar, yaitu energi yang tetap terpakai walau produksi nol, misalnya penerangan, kompresor idle, dan kantor." },
-    { "q": "Mengapa R² tinggi belum menjamin model baik?", "a": "Karena R² selalu naik bila variabel ditambah, walau variabel itu tidak bermakna. Periksa juga t-statistik, R² terkoreksi, CV(RMSE), dan residual." },
-    { "q": "Model E = 80.000 + 55 × P + 300 × CDD. Bulan pelaporan P = 2.000 ton dan CDD = 250. Berapa baseline tersesuaikannya?", "a": "80.000 + 55 × 2.000 + 300 × 250 = 80.000 + 110.000 + 75.000 = 265.000 kWh." },
-    { "q": "Model satu variabel dari 12 data punya jumlah kuadrat residual 4,0 × 10⁹ kWh² dan rata-rata energi 500.000 kWh. Berapa CV(RMSE)-nya?", "a": "Derajat bebas = 12 − 2 = 10. RMSE = √(4,0 × 10⁹ ÷ 10) = 20.000 kWh. CV(RMSE) = 20.000 ÷ 500.000 = 4%." },
-    { "q": "Model dua variabel dari 12 data punya R² 0,90. Berapa R² terkoreksinya?", "a": "1 − (1 − 0,90) × (12 − 1) ÷ (12 − 2 − 1) = 1 − 0,10 × 11 ÷ 9 ≈ 0,878." },
-    { "q": "Model harian E = 3.500 + 250 × max(0, T − 24). Dalam 30 hari, 20 hari bersuhu 27 °C dan 10 hari bersuhu 23 °C. Berapa baseline bulan itu?", "a": "Hari panas: 3.500 + 250 × 3 = 4.250 kWh, dikali 20 = 85.000 kWh. Hari sejuk: 3.500 kWh, dikali 10 = 35.000 kWh. Total 120.000 kWh." },
-    { "q": "RMSE model bulanan 15.000 kWh dan periode pelaporan 12 bulan. Berapa galat baku tahunannya kira-kira?", "a": "15.000 × √12 ≈ 15.000 × 3,464 ≈ 51.962 kWh, bukan 15.000 × 12 = 180.000 kWh, karena galat acak sebagian saling menghapus." }
+    {
+      "q": "Mengapa bulan uji coba EPIA harus dikeluarkan dari baseline?",
+      "a": "Karena konsumsi bulan itu sudah turun akibat EPIA. Bila ikut dihitung, baseline terlalu rendah dan penghematan diremehkan."
+    },
+    {
+      "q": "Apa arti intersep dalam model E = 194.000 + 70 × P?",
+      "a": "Intersep 194.000 kWh per bulan adalah beban dasar, yaitu energi yang tetap terpakai walau produksi nol, misalnya penerangan, kompresor idle, dan kantor."
+    },
+    {
+      "q": "Mengapa R² tinggi belum menjamin model baik?",
+      "a": "Karena R² selalu naik bila variabel ditambah, walau variabel itu tidak bermakna. Periksa juga t-statistik, R² terkoreksi, CV(RMSE), dan residual."
+    },
+    {
+      "q": "Model E = 80.000 + 55 × P + 300 × CDD. Bulan pelaporan P = 2.000 ton dan CDD = 250. Berapa baseline tersesuaikannya?",
+      "a": "80.000 + 55 × 2.000 + 300 × 250 = 80.000 + 110.000 + 75.000 = 265.000 kWh."
+    },
+    {
+      "q": "Model satu variabel dari 12 data punya jumlah kuadrat residual 4,0 × 10⁹ kWh² dan rata-rata energi 500.000 kWh. Berapa CV(RMSE)-nya?",
+      "a": "Derajat bebas = 12 − 2 = 10. RMSE = √(4,0 × 10⁹ ÷ 10) = 20.000 kWh. CV(RMSE) = 20.000 ÷ 500.000 = 4%."
+    },
+    {
+      "q": "Model dua variabel dari 12 data punya R² 0,90. Berapa R² terkoreksinya?",
+      "a": "1 − (1 − 0,90) × (12 − 1) ÷ (12 − 2 − 1) = 1 − 0,10 × 11 ÷ 9 ≈ 0,878."
+    },
+    {
+      "q": "Model harian E = 3.500 + 250 × max(0, T − 24). Dalam 30 hari, 20 hari bersuhu 27 °C dan 10 hari bersuhu 23 °C. Berapa baseline bulan itu?",
+      "a": "Hari panas: 3.500 + 250 × 3 = 4.250 kWh, dikali 20 = 85.000 kWh. Hari sejuk: 3.500 kWh, dikali 10 = 35.000 kWh. Total 120.000 kWh."
+    },
+    {
+      "q": "RMSE model bulanan 15.000 kWh dan periode pelaporan 12 bulan. Berapa galat baku tahunannya kira-kira?",
+      "a": "15.000 × √12 ≈ 15.000 × 3,464 ≈ 51.962 kWh, bukan 15.000 × 12 = 180.000 kWh, karena galat acak sebagian saling menghapus."
+    }
   ]
 }

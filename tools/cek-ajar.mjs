@@ -22,7 +22,24 @@ const BEBAS = new Set(['GJ', 'MJ', 'TJ', 'MWh', 'GWh', 'MW', 'GW', 'MVA', 'CO2',
 
 const teks = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(teks) : v && typeof v === 'object' ? Object.values(v).flatMap(teks) : [];
 const str = (v, min = 1) => typeof v === 'string' && v.trim().length >= min;
-const kalimat = s => String(s).split(/[.!?](?:\s|$)/).filter(x => x.trim()).length;
+// Poin berlabel {k, t}: satu gagasan per poin, label pendek (1–5 kata).
+const poin = (arr, a, b, nama, cek) => {
+  cek(Array.isArray(arr) && arr.length >= a && arr.length <= b, `${nama}: harus daftar poin ${a}–${b} butir (ada ${Array.isArray(arr) ? arr.length : 'bukan daftar'})`);
+  (Array.isArray(arr) ? arr : []).forEach((x, i) => {
+    cek(x && str(x.k, 2) && x.k.length <= 40 && x.k.trim().split(/\s+/).length <= 5, `${nama}[${i}].k harus label pendek (1–5 kata)`);
+    cek(x && str(x.t, 8) && x.t.length <= 260, `${nama}[${i}].t harus satu gagasan (8–260 huruf)`);
+  });
+};
+// Judul formal: setiap kata diawali huruf besar kecuali kata tugas (Judul Bab
+// gaya akademik), dan tanpa sapaan "kamu".
+const TUGAS = new Set('dan atau di ke dari yang untuk pada dengan sebagai dalam terhadap oleh serta tentang per bagi antara secara tanpa melalui menurut hingga sampai sebelum sesudah setelah saat ketika selama agar supaya karena bila jika akibat vs dan/atau'.split(' '));
+const judulFormal = s => typeof s === 'string' && !/\bkamu\b/i.test(s) && s.split(/\s+/).every((w, i) => {
+  const h = w.replace(/^[("“'«·–-]+/, '');
+  if (!h || !/^\p{L}/u.test(h)) return true;
+  if (/^\p{Lu}/u.test(h)) return true;
+  if (i > 0 && TUGAS.has(h.toLowerCase().replace(/[,:;)]+$/, ''))) return true;
+  return /[\p{Lu}\d/³²·%]/u.test(h) || h.replace(/[,:;)]+$/, '').length <= 2;
+});
 
 function periksa(kode) {
   const salah = [];
@@ -37,7 +54,7 @@ function periksa(kode) {
 
   cek(A.kode === kode, `kode harus "${kode}"`);
   const T = A.tujuan || {};
-  cek(str(T.kenapa, 40), 'tujuan.kenapa kosong/terlalu pendek');
+  poin(T.kenapa, 2, 4, 'tujuan.kenapa', cek);
   rentang(T.bisa, 3, 5, 'tujuan.bisa');
   (T.bisa || []).forEach((x, i) => cek(str(x, 15), `tujuan.bisa[${i}] kosong`));
   cek(str(T.hasil, 15), 'tujuan.hasil kosong');
@@ -54,23 +71,31 @@ function periksa(kode) {
 
   rentang(A.teori, 3, 5, 'teori');
   (A.teori || []).forEach((x, i) => {
-    cek(str(x.nama, 3) && str(x.inti, 10) && str(x.jelas, 60) && str(x.analogi, 20), `teori[${i}] harus punya nama, inti, jelas, analogi`);
+    cek(str(x.nama, 3) && str(x.inti, 10) && str(x.analogi, 20), `teori[${i}] harus punya nama, inti, analogi`);
+    cek(x.jelas === undefined, `teori[${i}].jelas (narasi) harus diganti butir`);
+    cek(judulFormal(x.nama), `teori[${i}].nama belum judul formal: "${x.nama}"`);
+    poin(x.butir, 3, 6, `teori[${i}].butir`, cek);
     cek(x.rumus === undefined || typeof x.rumus === 'string', `teori[${i}].rumus harus teks`);
   });
 
   cek(Array.isArray(A.inti) && A.inti.length === nPd, `inti: harus ${nPd} butir, satu per pendalaman (ada ${Array.isArray(A.inti) ? A.inti.length : 0})`);
   (A.inti || []).forEach((x, i) => {
     cek(str(x.judul, 3) && str(x.poin, 15) && str(x.ingat, 10), `inti[${i}] harus punya judul, poin, ingat`);
-    cek(str(x.jelas, 120) && kalimat(x.jelas) >= 3, `inti[${i}].jelas terlalu pendek (minimal 3 kalimat)`);
+    cek(x.jelas === undefined, `inti[${i}].jelas (narasi) harus diganti butir`);
+    cek(judulFormal(x.judul), `inti[${i}].judul belum judul formal: "${x.judul}"`);
+    poin(x.butir, 3, 8, `inti[${i}].butir`, cek);
   });
 
   const P = A.peta || {};
-  cek(str(P.baca, 40), 'peta.baca kosong');
+  poin(P.baca, 2, 5, 'peta.baca', cek);
   cek(Array.isArray(P.cabang) && P.cabang.length === nMap, `peta.cabang: harus ${nMap} butir, satu per cabang mind map`);
   (P.cabang || []).forEach((x, i) => cek(str(x, 20), `peta.cabang[${i}] kosong`));
 
   const K = A.kasus || {};
-  cek(str(K.judul, 5) && str(K.cerita, 60) && str(K.tanya, 15) && str(K.jawaban, 20) && str(K.pelajaran, 15), 'kasus harus punya judul, cerita, tanya, jawaban, pelajaran');
+  cek(str(K.judul, 5) && str(K.tanya, 15) && str(K.jawaban, 20), 'kasus harus punya judul, tanya, jawaban');
+  cek(judulFormal(K.judul), `kasus.judul belum judul formal: "${K.judul}"`);
+  poin(K.cerita, 2, 6, 'kasus.cerita', cek);
+  poin(K.pelajaran, 1, 3, 'kasus.pelajaran', cek);
   rentang(K.data, 2, 8, 'kasus.data');
   (K.data || []).forEach((x, i) => cek(Array.isArray(x) && x.length === 2 && str(x[0]) && str(x[1]), `kasus.data[${i}] harus [label, nilai]`));
   rentang(K.langkah, 4, 7, 'kasus.langkah');
