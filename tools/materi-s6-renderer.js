@@ -366,7 +366,7 @@
   const bungkus = (code, L, aksen, T, P, total, intro, daftarHtml, ekstra, satuan = 'bab') =>
     `<section class="esa-materi esa-materi-pop${ekstra ? ' ' + ekstra : ''}" id="esa-materi-block" data-kode="${esc(code)}" aria-label="Materi unit kompetensi">
       <header class="esa-mh" style="--w:${aksen}">
-        <div class="esa-mh-teks"><span class="esa-mh-kicker">Materi belajar</span><h3>${esc(L.unitNama)}</h3>
+        <div class="esa-mh-teks"><span class="esa-mh-kicker">${L.urut ? (L.giz ? `Versi GIZ · Modul ${L.urut} dari ${L.dari}` : `Unit ${L.urut} dari ${L.dari} · ${esc(L.unitKode)}`) : 'Materi belajar'}</span><h3>${esc(L.unitNama)}</h3>
         <p>${esc(intro)}</p></div>
         <div class="esa-mh-prog" aria-live="polite"><span><b class="esa-prog-n">0</b> dari ${total} ${satuan} dibuka</span><i><em></em></i></div>
       </header>
@@ -434,8 +434,9 @@
       ${kotak('hasil', 'Yang kamu hasilkan', Tj.hasil)}${Tj.bekal ? kotak('bekal', 'Bekal sebelum mulai', Tj.bekal) : ''}
       <div class="esa-blok">${judulBlok('alur', 'Rute belajar modul ini')}${peta8}</div>
       <div class="esa-blok esa-aj-unit">${judulBlok('sertifikat', L.sumber ? 'Sumber modul' : 'Unit kompetensi yang diuji')}
-        <p><b>${esc(L.unitNama)}</b><br><span class="esa-materi-muted">${esc([L.skemaNama, L.skkni].filter(Boolean).join(' · '))}</span></p>
+        <p>${L.urut && !L.giz ? `<span class="esa-aj-kodeunit">Unit ${L.urut} dari ${L.dari} · ${esc(L.unitKode)}</span><br>` : ''}<b>${esc(L.unitNama)}</b><br><span class="esa-materi-muted">${esc([L.skemaNama, L.skkni].filter(Boolean).join(' · '))}</span></p>
         ${Array.isArray(L.elemen) && L.elemen.length ? `<p class="esa-materi-muted">${L.sumber ? 'Yang dipelajari' : 'Elemen kompetensi'}:</p><ol>${L.elemen.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+        ${Array.isArray(L.kuk) && L.kuk.length ? `<details class="esa-aj-kuk"><summary>Kriteria unjuk kerja resmi (yang dinilai asesor)</summary>${L.kuk.map((e, i) => `<p><b>${i + 1}. ${esc(e.nama)}</b></p><ul>${e.kuk.map(k => `<li>${esc(k)}</li>`).join('')}</ul>`).join('')}</details>` : ''}
         ${L.bukti ? `<p class="esa-materi-muted"><b>${L.sumber ? 'Hasil kerja yang diharapkan' : 'Bukti yang dicari asesor'}:</b> ${esc(L.bukti)}</p>` : ''}</div>`, 'pembuka');
     daftar2.push(satu());
 
@@ -470,7 +471,7 @@
       tambah(id, '4.' + (i + 1), x.judul, x.poin, kick(4, `Topik ${i + 1} dari ${A.inti.length}`), ikonBab(x.judul + ' ' + (b.h || '')),
         `<div class="esa-pd-intinya"><span class="esa-pd-lbl">${ikon('lampu')}Intinya</span><p>${esc(x.poin)}</p></div>
         <div class="esa-aj-jelas">${butir(x.butir || x.jelas)}</div>
-        ${kotak('ingat', 'Ingat', x.ingat)}${studi}${dalam}`, 'bab');
+        ${x.analogi ? kotak('analogi', 'Perumpamaan', x.analogi) : ''}${kotak('ingat', 'Ingat', x.ingat)}${studi}${dalam}`, 'bab');
       sub.push(tile());
     });
     daftar2.push(grup(4, A.inti.length + ' topik · ' + TAHAP[3][1]) + sub.join(''));

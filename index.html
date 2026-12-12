@@ -868,6 +868,11 @@ html.esa-pop-buka{overflow:hidden}
 .esa-aj-contoh-t{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.45}.esa-aj-contoh-t th{background:#f3ecdc;color:#1a1d2e;text-align:left;font-weight:700;padding:6px 8px;border:1px solid rgba(26,29,46,.12)}.esa-aj-contoh-t td{padding:6px 8px;border:1px solid rgba(26,29,46,.1);vertical-align:top;color:#2a2d3e;background:#fff}.esa-aj-contoh-t tr.jml td{font-weight:700;background:#fbf6ea}
 @container (max-width:600px){.esa-aj-contoh-t thead{display:none}.esa-aj-contoh-t,.esa-aj-contoh-t tbody,.esa-aj-contoh-t tr,.esa-aj-contoh-t td{display:block;width:auto}.esa-aj-contoh-t tr{border:1px solid rgba(26,29,46,.12);border-radius:8px;margin-bottom:8px;overflow:hidden;background:#fff}.esa-aj-contoh-t td{border:0;border-top:1px solid rgba(26,29,46,.06);padding:5px 10px}.esa-aj-contoh-t td:first-child{border-top:0;background:#f8f3e6;font-weight:700}.esa-aj-contoh-t td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6f3f;font-weight:700}}
 .esa-materi .esa-aj-contoh-c{margin:6px 0 0;font-size:.8rem;color:#6a6d7e;font-style:italic}
+.esa-materi .esa-aj-kodeunit{display:inline-block;margin-bottom:4px;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:#8a6410;background:#fbf2dc;border-radius:6px;padding:2px 8px}
+.esa-materi .esa-aj-kuk{margin-top:10px;border:1px solid #ece4d2;border-radius:10px;padding:8px 12px;background:#fffdf8}
+.esa-materi .esa-aj-kuk summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#5a4a1e}
+.esa-materi .esa-aj-kuk p{margin:10px 0 4px;font-size:.86rem}
+.esa-materi .esa-aj-kuk ul{margin:0 0 4px;padding-left:18px;font-size:.84rem;color:#4b4e5e}
 .esa-aj-akhir .esa-contoh-hasil{margin:0 0 10px}
 .esa-materi ul.esa-aj-rangkum{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .esa-materi .esa-aj-rangkum li{position:relative;margin:0;padding:10px 12px 10px 38px;border-radius:10px;background:#fbf9f4;font-size:.95rem;line-height:1.55}
@@ -6907,6 +6912,7 @@ function esaCrsCard(d) {
       srcBadge + durBadge + passBadge + progBar +
     '</div>' +
     '<div class="crs-card-body">' +
+      (it.label ? '<div class="crs-card-kode">' + esaCrsEsc(it.label) + '</div>' : '') +
       '<div class="crs-card-title">' + esaCrsEsc(it.title) + '</div>' +
       (ringkas ? '' : '<div class="crs-card-cat">' + esaCrsEsc(it.category) + '</div>' +
       '<div class="crs-card-track">' +
@@ -6928,6 +6934,8 @@ function esaModuleCardHtml(m, trackId, levelId) {
   var meta = (typeof TRACKS_META !== 'undefined') ? TRACKS_META[trackId] : null;
   return esaCrsCard(esaCrsDecorate({
     code: m.code,
+    // Label acuan modul S6: nomor urut + kode unit kompetensi BNSP (atau Versi GIZ).
+    label: m.kodeUnit ? 'Unit ' + m.urut + ' · ' + m.kodeUnit : (m.giz ? 'Versi GIZ · Modul ' + m.urut : ''),
     title: m.title || '',
     category: m.category || 'Umum',
     jp: m.jp || 0,
@@ -7486,8 +7494,7 @@ function renderLevels(trackId) {
 
   // --- Panel tingkat aktif ---
   const a = active;
-  const grid = a.total
-    ? `<div class="crs-grid esa-modgrid">${a.modules.map(m => {
+  const kartuModul = list => list.map(m => {
         try { return esaModuleCardHtml(m, trackId, a.lvl.id); }
         catch (e) {
           return `<button class="module-card" data-module-code="${m.code}" onclick="openModul('${m.code}','${trackId}','${a.lvl.id}')">
@@ -7496,7 +7503,14 @@ function renderLevels(trackId) {
             <div class="module-meta">${escapeHtml(m.category || 'Umum')}</div></div>
           </button>`;
         }
-      }).join('')}</div>`
+      }).join('');
+  // Modul versi GIZ (pendalaman praktik) ditaruh di bawah unit kompetensi BNSP.
+  const modUnit = a.modules.filter(m => !m.giz), modGiz = a.modules.filter(m => m.giz);
+  const grid = a.total
+    ? `<div class="crs-grid esa-modgrid">${kartuModul(modUnit)}</div>` + (modGiz.length ? `
+      <div class="esa-giz-head"><span>Versi GIZ · ${modGiz.length} modul pendalaman</span><h4>Panduan Praktik Audit Energi (MOIT/GIZ 2017)</h4>
+        <p>Bukan unit sertifikat BNSP. Dipakai sesudah unit 1–${modUnit.length} untuk memperdalam audit per sistem: alat ukur, listrik, motor, pompa, fan, udara tekan, tata udara, boiler, dan lainnya.</p></div>
+      <div class="crs-grid esa-modgrid">${kartuModul(modGiz)}</div>` : '')
     : `<div class="crs-empty"><h4>Modul tingkat ini sedang disiapkan</h4>
         <p>Kurikulumnya sudah dirancang, videonya menyusul. Sementara itu, tingkat di bawahnya bisa kamu selesaikan dulu.</p></div>`;
 

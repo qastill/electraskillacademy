@@ -716,8 +716,6 @@ window.MODULE_THUMBS = {
   '4F.13': '/img/modul/4F.13.webp',
   '4F.14': '/img/modul/4F.14.webp',
   '4F.15': '/img/modul/4F.15.webp',
-  '4F.16': '/img/modul/4F.16.webp',
-  '4F.17': '/img/modul/4F.17.webp',
   '4F.18': '/img/modul/4F.18.webp',
   '4F.19': '/img/modul/4F.19.webp',
   '4F.20': '/img/modul/4F.20.webp',

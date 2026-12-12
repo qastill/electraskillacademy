@@ -235,7 +235,7 @@ export const TRACK_PAGES = [
     "slug": "energy-auditor",
     "name": "Energy Auditor",
     "tagline": "Materi ujikom Manajer Energi, Auditor Energi, dan M&V.",
-    "desc": "Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi, ditambah 17 modul praktik audit energi per sistem dari panduan audit energi GIZ.",
+    "desc": "Persiapan sertifikasi BNSP tiga skema LSP Energi: Manajer Energi (SKKNI 33/2023), Auditor Energi (SKKNI 53/2018), dan Pengukuran & Verifikasi Kinerja Energi (SKKNI 223/2020). Satu modul per unit kompetensi, ditambah 17 modul versi GIZ untuk pendalaman praktik audit energi per sistem.",
     "comingSoon": false,
     "keywords": [
       "energy auditor",
@@ -256,8 +256,8 @@ export const TRACK_PAGES = [
         "id": "L4",
         "tier": "Level 4 · Advance",
         "name": "Auditor Energi",
-        "subtitle": "SKKNI 53/2018 · 17 unit kompetensi + 17 modul praktik",
-        "desc": "Tujuh belas unit Auditor Energi dari perencanaan audit, rapat pembukaan, pengumpulan data, perencanaan dan pelaksanaan pengukuran gedung, termal-mekanikal, dan kelistrikan, survei lapangan, analisis peluang hemat energi, rapat penutupan, sampai penyusunan laporan audit energi. Dilanjutkan 17 modul praktik dari Energy Audit Guidebook (MOIT/GIZ, 2017): metodologi dan template laporan, alat ukur, lalu audit per sistem (listrik, pencahayaan, motor, fan, pompa, udara tekan, tata udara, refrigerasi, boiler, tungku) dan keselamatan kerja."
+        "subtitle": "SKKNI 53/2018 · 15 unit kompetensi + 17 modul versi GIZ",
+        "desc": "Lima belas unit Auditor Energi sesuai sertifikat BNSP: merencanakan audit, rapat pembukaan, mengumpulkan data (gedung, termal-mekanikal, kelistrikan), merencanakan pengukuran, survei lapangan, menganalisis data dan peluang hemat, sampai melaporkan hasil audit dan rapat penutupan. Di bawahnya ada 17 modul versi GIZ dari Energy Audit Guidebook (MOIT/GIZ, 2017) sebagai pendalaman praktik per sistem: alat ukur, listrik, pencahayaan, motor, fan, pompa, udara tekan, tata udara, refrigerasi, boiler, tungku, dan keselamatan kerja."
       },
       {
         "id": "L5",

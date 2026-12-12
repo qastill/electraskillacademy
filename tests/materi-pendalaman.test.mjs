@@ -1,4 +1,4 @@
-// Penjaga materi pendalaman 51 modul S6 (Energy Audit Academy). Sumbernya 52
+// Penjaga materi pendalaman 49 modul S6 (Energy Audit Academy). Sumbernya 50
 // berkas: satu sumber unit ujikom (6F01) tetap ada tetapi tidak lagi menjadi modul.
 // Dijalankan: node --test tests/materi-pendalaman.test.mjs
 //
@@ -22,15 +22,16 @@ ctx.document = { getElementById: () => null, querySelector: () => null, querySel
 for (const f of ['data/app-data.js', 'data/materi-s6.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 const S6 = ctx.window.CURRICULUM.S6;
 
-test('semua 52 sumber materi lolos pemeriksa pendalaman', () => {
+test('semua 50 sumber materi lolos pemeriksa pendalaman', () => {
   const daftar = semuaBerkas();
-  assert.equal(daftar.length, 52);
+  assert.equal(daftar.length, 50);
   const masalah = daftar.flatMap(cekBerkas);
   assert.deepEqual(masalah, [], masalah.slice(0, 15).join('\n'));
 });
 
-test('51 modul S6 membawa materi pendalaman bentuk baru', () => {
-  assert.equal(S6.length, 51);
+test('49 modul S6 membawa materi pendalaman bentuk baru', () => {
+  // 9 Manajer Energi + 15 Auditor Energi (SKKNI 53/2018) + 8 PVKE + 17 versi GIZ.
+  assert.equal(S6.length, 49);
   assert.ok(!S6.some(m => /^6F\./.test(m.code)), 'modul Simulasi Ujikom (6F) muncul lagi');
   let bab = 0, contoh = 0;
   for (const m of S6) {
@@ -47,7 +48,9 @@ test('51 modul S6 membawa materi pendalaman bentuk baru', () => {
     for (const s of ['esa-pd-intinya', 'esa-pd-langkah', 'esa-pd-tips', 'Tips lapangan Indonesia', 'esa-pd-cek', 'Cek pemahaman']) assert.ok(html.includes(s), `${m.code}: renderer tanpa ${s}`);
     assert.ok(!/undefined|NaN|\[object Object\]/.test(html), `${m.code}: renderer menghasilkan undefined/NaN/[object Object]`);
   }
-  assert.ok(bab >= 350, `jumlah bab ${bab}`);
+  // Batas bawah naik-turun mengikuti jumlah unit resmi: unit Auditor lama 016–017
+  // dilebur ke unit 015 SKKNI 53/2018, jadi lantainya 340 (rata-rata ≥ 7 bab/modul).
+  assert.ok(bab >= 340, `jumlah bab ${bab}`);
   assert.ok(contoh / bab >= 0.6, `bab dengan contoh hitung hanya ${contoh}/${bab}`);
 });
 
@@ -58,7 +61,8 @@ test('bank soal sumber memakai materi pendalaman bentuk baru', () => {
   const c = vm.createContext({}); c.window = c;
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'sertifikasi-energi/bank-soal.js'), 'utf8'), c);
   const unit = Object.values(c.window.BANK_S6).flatMap(s => Object.values(s));
-  assert.equal(unit.length, 35);
+  // 9 + 15 + 8 unit SKKNI ditambah satu sumber unit ujikom (6F01).
+  assert.equal(unit.length, 33);
   assert.ok(unit.every(u => u.pendalaman.every(b => b.intinya && b.tips && b.cek && typeof b.p[0] === 'object')));
 });
 
