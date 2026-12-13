@@ -16,6 +16,7 @@ node tests/sertifikat-share.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs      # tanpa browser
 node tests/module-thumbs.test.mjs    # tanpa browser
 node tests/acuan-s6.test.mjs         # tanpa browser: pustaka standar/SKKNI/regulasi S6
+node tests/ai-tutor-konteks.test.mjs # tanpa browser/jaringan: Tanya AI memakai judul+cuplikan bab, riwayat, mode rinci
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 

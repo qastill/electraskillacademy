@@ -171,7 +171,7 @@
   };
   const kembalikan = blok => {
     const tempat = blok.querySelector('.esa-pop-tempat'), simpan = blok.querySelector('.esa-panels');
-    if (tempat && simpan) Array.from(tempat.children).forEach(c => simpan.appendChild(c));
+    if (tempat && simpan) Array.from(tempat.children).forEach(c => { if (c.classList.contains('esa-baca-cta')) c.remove(); else simpan.appendChild(c); });
   };
   // Animasi isi panel tiap kali dibuka: elemen .esa-anim muncul bergiliran,
   // angka kunci dihitung naik, mind map lebar dimulai dari tengah.
@@ -206,8 +206,13 @@
     if (seb) { seb.disabled = st.i <= 0; seb.querySelector('small').textContent = judulDi(st.i - 1); }
     if (ses) { ses.disabled = st.i >= st.ids.length - 1; ses.querySelector('small').textContent = judulDi(st.i + 1); }
     const pos = dlg.querySelector('.esa-pop-pos');
-    if (pos) pos.textContent = (st.i + 1) + ' / ' + st.ids.length;
-    if (!dlg.open) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
+    if (pos) pos.textContent = 'Bab ' + (st.i + 1) + ' dari ' + st.ids.length;
+    const bar = dlg.querySelector('.esa-baca-prog em');
+    if (bar) bar.style.width = ((st.i + 1) / st.ids.length * 100).toFixed(1) + '%';
+    setTopik(dlg, 'Bab ' + (st.i + 1) + ' · ' + (panelEl.getAttribute('data-judul') || ''));
+    if (panelEl.getAttribute('data-jenis') !== 'dit') tempat.appendChild(ajakanAi());
+    if (!dlg.open) { catatRiwayat(); if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
+    tempat.scrollTop = 0; // dialog tertutup (display:none) mengabaikan scrollTop; ulangi setelah terbuka
     document.documentElement.classList.add('esa-pop-buka');
     const x = dlg.querySelector('.esa-pop-x');
     if (x) x.focus({ preventScroll: true });
@@ -218,7 +223,10 @@
   window.esaPopTutup = function () { const blok = blokMateri(), dlg = blok && blok.querySelector('dialog.esa-pop'); if (dlg && dlg.open) dlg.close(); };
   window.esaPopSelesai = function () {
     const blok = blokMateri();
-    document.documentElement.classList.remove('esa-pop-buka');
+    const dlgM = blok && blok.querySelector('dialog.esa-pop');
+    if (dlgM && dlgM.hasAttribute('data-tutup-dari-back')) dlgM.removeAttribute('data-tutup-dari-back'); else lepasRiwayat();
+    if (dlgM) dlgM.querySelector('.esa-pop-bingkai').classList.remove('ai-buka');
+    if (!document.querySelector('dialog.esa-pop[open]')) document.documentElement.classList.remove('esa-pop-buka');
     if (!blok) return;
     kembalikan(blok);
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
@@ -286,6 +294,201 @@
     if (!blok.hasAttribute('data-acuan-siap')) { blok.setAttribute('data-acuan-siap', ''); try { tautkan(blok, blok.getAttribute('data-kode')); } catch (e) { /* tautan acuan opsional */ } }
   };
 
+  // ---------- Kolom "Tanya AI" di halaman baca ----------
+  // Halaman baca bab (dan halaman acuan) punya kolom AI sendiri yang membaca isi
+  // bab yang sedang dibuka: judul bab dan cuplikan teksnya ikut dikirim sebagai
+  // konteks ke /api/ai-tutor (kuota sama dengan Asisten Modul, dijaga server).
+  // Di layar lebar kolomnya selalu tampil di kanan; di layar sempit dibuka dari
+  // tombol "Tanya AI" di bilah atas dan menutupi halaman.
+  const SARAN_BAB = [
+    ['Jelaskan sederhana', 'Jelaskan isi bab ini dengan bahasa sederhana, langkah demi langkah, seperti ke teman yang baru belajar.'],
+    ['Beri analogi', 'Beri analogi sehari-hari untuk konsep utama di bab ini, lalu hubungkan kembali ke istilah teknisnya.'],
+    ['Contoh kasus Indonesia', 'Beri satu contoh kasus nyata di pabrik atau gedung di Indonesia untuk bab ini, lengkap dengan angka dan langkah penyelesaiannya.'],
+    ['3 soal latihan BNSP', 'Buat 3 soal latihan seperti uji kompetensi BNSP tentang bab ini, lalu beri kunci jawaban dan pembahasannya.'],
+    ['Pertanyaan asesor', 'Apa saja yang biasa ditanyakan asesor tentang bab ini dan bagaimana cara menjawabnya dengan bukti yang tepat?'],
+    ['Kaitan standar & regulasi', 'Kaitkan bab ini dengan klausul ISO 50001, SKKNI, dan regulasi Indonesia yang relevan. Sebutkan nomor klausul atau pasalnya.']
+  ];
+  const SARAN_ACUAN = [
+    ['Ringkas dokumen ini', 'Ringkas dokumen ini: tujuannya, siapa yang wajib memakainya, dan bagian terpenting untuk auditor energi.'],
+    ['Jelaskan bagian yang dibuka', 'Jelaskan bagian yang sedang saya buka di dokumen ini dengan bahasa sederhana dan contoh penerapannya.'],
+    ['Bukti untuk auditor', 'Bukti dokumen dan rekaman apa yang biasanya diminta auditor untuk memenuhi dokumen ini?'],
+    ['Contoh penerapan', 'Beri contoh penerapan dokumen ini di perusahaan Indonesia, termasuk kesalahan yang sering terjadi.']
+  ];
+  const aiKolom = jenis => {
+    const saran = jenis === 'acuan' ? SARAN_ACUAN : SARAN_BAB;
+    return `<aside class="esa-ai" aria-label="Tanya AI">
+      <div class="esa-ai-kepala"><span class="esa-ai-av" aria-hidden="true">✦</span><div><b>Tanya AI</b><small>${jenis === 'acuan' ? 'Tutor yang membaca dokumen ini bersamamu' : 'Tutor yang membaca bab ini bersamamu'}</small></div>
+        <button type="button" class="esa-ai-tutup" data-ai-tutup aria-label="Tutup Tanya AI"><span aria-hidden="true">←</span> Kembali ke ${jenis === 'acuan' ? 'dokumen' : 'materi'}</button></div>
+      <div class="esa-ai-konteks"><span>Sedang dibahas</span><b class="esa-ai-topik">—</b></div>
+      <div class="esa-ai-pesan" aria-live="polite">
+        <div class="esa-ai-sapa"><p><b>Halo! Saya siap membantu memahami ${jenis === 'acuan' ? 'dokumen' : 'bab'} ini.</b></p>
+          <p>Saya ikut membaca ${jenis === 'acuan' ? 'isi dokumen' : 'isi bab'} yang sedang terbuka, jadi kamu bisa langsung bertanya, misalnya:</p>
+          <ul><li>bagian mana yang belum jelas,</li><li>minta contoh hitung dengan angka lain,</li><li>minta soal latihan beserta pembahasannya,</li><li>kaitan dengan klausul standar atau pasal regulasi.</li></ul>
+          <p class="esa-ai-redup">Jawaban AI bisa keliru. Untuk angka resmi, cocokkan dengan naskah standar atau regulasinya.</p></div>
+      </div>
+      <div class="esa-ai-saran" role="group" aria-label="Contoh pertanyaan">${saran.map(s => `<button type="button" data-ai-tanya="${esc(s[1])}">${esc(s[0])}</button>`).join('')}</div>
+      <form class="esa-ai-form" data-ai-form>
+        <label class="esa-ai-label" for="esa-ai-q-${jenis}">Pertanyaanmu</label>
+        <textarea id="esa-ai-q-${jenis}" rows="3" placeholder="Tulis pertanyaan tentang ${jenis === 'acuan' ? 'dokumen' : 'bab'} ini… (Enter untuk kirim, Shift+Enter untuk baris baru)"></textarea>
+        <div class="esa-ai-bawah"><label class="esa-ai-rinci"><input type="checkbox" checked> Jawaban rinci</label><span class="esa-ai-kuota"></span><button type="submit" class="esa-ai-kirim">Kirim <span aria-hidden="true">➤</span></button></div>
+      </form>
+    </aside>`;
+  };
+  // Ajakan di akhir tiap bab: tombol besar ke kolom AI.
+  const ajakanAi = () => {
+    const d = document.createElement('div');
+    d.className = 'esa-baca-cta';
+    d.innerHTML = `<div class="esa-baca-cta-teks"><span aria-hidden="true">✦</span><div><b>Masih ada yang belum jelas di bab ini?</b><p>Tanya AI membaca bab ini bersamamu. Pilih pertanyaan cepat atau tulis sendiri.</p></div></div>
+      <div class="esa-ai-saran">${SARAN_BAB.map(s => `<button type="button" data-ai-tanya="${esc(s[1])}">${esc(s[0])}</button>`).join('')}</div>
+      <button type="button" class="esa-baca-cta-buka" data-ai-buka>Tanya AI tentang bab ini</button>`;
+    return d;
+  };
+  const emailAi = () => {
+    try { if (typeof getAIEmail === 'function') return getAIEmail(); } catch (e) { /* lanjut */ }
+    try { const u = JSON.parse(localStorage.getItem('esa_logged_in_user') || 'null'); if (u && u.email) return String(u.email).toLowerCase(); } catch (e) { /* lanjut */ }
+    return '';
+  };
+  // Jawaban model hanya boleh memakai tag teks sederhana; atribut dibuang.
+  const BOLEH = new Set(['B', 'STRONG', 'I', 'EM', 'BR', 'P', 'UL', 'OL', 'LI', 'CODE', 'H4', 'H5', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'SUB', 'SUP', 'BLOCKQUOTE']);
+  const bersihkan = html => {
+    let s = String(html || '');
+    if (!/<[a-z][^>]*>/i.test(s)) s = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+    const t = document.createElement('template');
+    t.innerHTML = s;
+    const jalan = el => Array.from(el.childNodes).forEach(n => {
+      if (n.nodeType === 3) return;
+      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg)$/i.test(n.nodeName)) { n.remove(); return; }
+      jalan(n);
+      if (!BOLEH.has(n.nodeName)) { n.replaceWith(...Array.from(n.childNodes)); return; }
+      Array.from(n.attributes).forEach(a => n.removeAttribute(a.name));
+    });
+    jalan(t.content);
+    return t.innerHTML;
+  };
+  // Konteks yang dikirim: judul modul, judul bab/dokumen, dan cuplikan teksnya.
+  const konteksAi = kolom => {
+    const dlg = kolom.closest('dialog'), tempat = dlg && dlg.querySelector('.esa-pop-tempat');
+    const blok = blokMateri(), kode = blok ? blok.getAttribute('data-kode') : '';
+    const L = kode && window.MATERI_S6 ? window.MATERI_S6[kode] : null;
+    let judul = '', teks = '';
+    if (dlg && dlg.id === 'esa-acuan-dlg') {
+      const h = tempat && tempat.querySelector('.esa-ac-hero h3'), sor = tempat && tempat.querySelector('.esa-ac-sorot');
+      judul = (h ? h.textContent : 'Pustaka acuan') + (sor ? ' · ' + (sor.querySelector('h5,summary') || sor).textContent.trim().slice(0, 80) : '');
+      teks = ((sor ? sor.textContent + ' ' : '') + (tempat ? tempat.textContent : ''));
+    } else {
+      const pn = tempat && tempat.querySelector('.esa-panel');
+      judul = pn ? (pn.getAttribute('data-judul') || '') : '';
+      teks = pn ? pn.textContent : '';
+    }
+    return { kode, modul: L ? L.unitNama : '', judul, teks: teks.replace(/\s+/g, ' ').trim().slice(0, 3500) };
+  };
+  const setTopik = (dlg, t) => { const el = dlg && dlg.querySelector('.esa-ai-topik'); if (el) el.textContent = t || '—'; };
+  const bukaAi = (dlg, fokus) => {
+    if (!dlg) return;
+    const bingkai = dlg.querySelector('.esa-pop-bingkai');
+    bingkai.classList.add('ai-buka');
+    const t = dlg.querySelector('.esa-baca-ai-buka');
+    if (t) t.setAttribute('aria-expanded', 'true');
+    if (fokus) { const q = dlg.querySelector('.esa-ai-form textarea'); if (q) setTimeout(() => q.focus({ preventScroll: true }), 30); }
+  };
+  const tutupAi = dlg => {
+    if (!dlg) return;
+    dlg.querySelector('.esa-pop-bingkai').classList.remove('ai-buka');
+    const t = dlg.querySelector('.esa-baca-ai-buka');
+    if (t) { t.setAttribute('aria-expanded', 'false'); t.focus({ preventScroll: true }); }
+  };
+  // Teks elemen dengan spasi di antara potongan (badge nomor + judul tidak menempel)
+  function teksRapi(el) {
+    const w = document.createTreeWalker(el, 4), out = [];
+    while (w.nextNode()) out.push(w.currentNode.nodeValue);
+    return out.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  const tanyaAi = (kolom, q) => {
+    q = String(q || '').trim();
+    const pesan = kolom.querySelector('.esa-ai-pesan'), kirim = kolom.querySelector('.esa-ai-kirim');
+    if (!q || kolom.hasAttribute('data-sibuk')) return;
+    const tambah = (cls, html) => { const d = document.createElement('div'); d.className = 'esa-ai-msg ' + cls; d.innerHTML = html; pesan.appendChild(d); pesan.scrollTop = pesan.scrollHeight; return d; };
+    tambah('tanya', esc(q));
+    const email = emailAi();
+    if (!email) {
+      tambah('catatan', 'Masuk dulu untuk memakai Tanya AI. Gratis, 50 pertanyaan per akun. <button type="button" data-ai-masuk>Masuk / daftar</button>');
+      return;
+    }
+    const K = konteksAi(kolom), rinci = !!(kolom.querySelector('.esa-ai-rinci input') || {}).checked;
+    const riwayat = Array.from(pesan.querySelectorAll('.esa-ai-msg.tanya')).slice(-3, -1).map(el => {
+      const a = el.nextElementSibling;
+      return { q: teksRapi(el).slice(0, 300), a: a && a.classList.contains('jawab') ? teksRapi(a).slice(0, 700) : '' };
+    });
+    const tunggu = tambah('jawab', '<span class="esa-ai-titik" aria-label="AI sedang menulis"><i></i><i></i><i></i></span>');
+    kolom.setAttribute('data-sibuk', '');
+    if (kirim) kirim.disabled = true;
+    const selesai = () => { kolom.removeAttribute('data-sibuk'); if (kirim) kirim.disabled = false; pesan.scrollTop = pesan.scrollHeight; };
+    fetch('/api/ai-tutor', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, question: q, moduleTitle: K.modul, moduleCode: K.kode, babJudul: K.judul, konteks: K.teks, rinci, riwayat })
+    }).then(r => r.json().catch(() => ({})).then(data => ({ r, data }))).then(({ r, data }) => {
+      if (typeof data.remaining === 'number') {
+        const lim = typeof AI_LIMIT_PER_USER === 'number' ? AI_LIMIT_PER_USER : 50;
+        kolom.querySelector('.esa-ai-kuota').textContent = 'Sisa ' + data.remaining + '/' + lim + ' pertanyaan';
+        try { _aiRemainingServer = data.remaining; } catch (e) { /* halaman tanpa Asisten Modul */ }
+        try { if (typeof setAICount === 'function') setAICount(lim - data.remaining); if (typeof updateAIQuotaHint === 'function') updateAIQuotaHint(); } catch (e) { /* lanjut */ }
+      }
+      if (r.status === 429 && data.error === 'limit_reached') { tunggu.className = 'esa-ai-msg catatan'; tunggu.innerHTML = 'Kuota Tanya AI untuk akun ini sudah habis. Hubungi admin untuk menambah kuota.'; }
+      else if (r.status === 401) { tunggu.className = 'esa-ai-msg catatan'; tunggu.innerHTML = 'Sesi login berakhir. <button type="button" data-ai-masuk>Masuk lagi</button>'; }
+      else if (r.ok && data.answer) tunggu.innerHTML = bersihkan(data.answer);
+      else { tunggu.className = 'esa-ai-msg catatan'; tunggu.textContent = data.error && r.status === 429 ? String(data.error) : 'Maaf, AI sedang tidak bisa menjawab. Coba lagi sebentar.'; }
+      selesai();
+    }).catch(() => { tunggu.className = 'esa-ai-msg catatan'; tunggu.textContent = 'Koneksi bermasalah. Coba lagi.'; selesai(); });
+  };
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', e => {
+      const t = e.target.closest && e.target.closest('[data-ai-tanya],[data-ai-buka],[data-ai-tutup],[data-ai-masuk],.esa-baca-ai-buka');
+      if (!t) return;
+      const dlg = t.closest('dialog');
+      if (t.hasAttribute('data-ai-masuk')) { if (typeof window.esaShowAuthModal === 'function') window.esaShowAuthModal(); return; }
+      if (t.hasAttribute('data-ai-tutup')) { tutupAi(dlg); return; }
+      if (t.classList.contains('esa-baca-ai-buka')) { if (dlg.querySelector('.esa-pop-bingkai').classList.contains('ai-buka')) tutupAi(dlg); else bukaAi(dlg, true); return; }
+      if (t.hasAttribute('data-ai-buka')) { bukaAi(dlg, true); return; }
+      const kolom = dlg && dlg.querySelector('.esa-ai');
+      if (kolom) { bukaAi(dlg, false); tanyaAi(kolom, t.getAttribute('data-ai-tanya')); }
+    });
+    document.addEventListener('submit', e => {
+      const f = e.target.closest && e.target.closest('[data-ai-form]');
+      if (!f) return;
+      e.preventDefault();
+      const q = f.querySelector('textarea');
+      tanyaAi(f.closest('.esa-ai'), q.value);
+      q.value = ''; q.style.height = '';
+    });
+    document.addEventListener('keydown', e => {
+      const q = e.target;
+      if (!q.closest || !q.closest('[data-ai-form]') || q.tagName !== 'TEXTAREA') return;
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); q.form.requestSubmit ? q.form.requestSubmit() : q.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
+      if (e.key === 'Escape') { e.stopPropagation(); }
+    });
+    document.addEventListener('input', e => {
+      const q = e.target;
+      if (q.tagName === 'TEXTAREA' && q.closest && q.closest('[data-ai-form]')) { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 220) + 'px'; }
+    });
+    // Esc saat kolom AI menutupi halaman (layar sempit): tutup kolom AI dulu, halaman tetap terbuka.
+    document.addEventListener('cancel', e => {
+      const dlg = e.target;
+      if (!dlg || !dlg.classList || !dlg.classList.contains('esa-pop')) return;
+      const bingkai = dlg.querySelector('.esa-pop-bingkai'), ai = dlg.querySelector('.esa-ai');
+      if (bingkai && ai && bingkai.classList.contains('ai-buka') && getComputedStyle(ai).position === 'absolute') { e.preventDefault(); tutupAi(dlg); }
+    }, true);
+  }
+  // Tombol Back peramban/HP menutup halaman baca, bukan meninggalkan modul.
+  const hist = { abaikan: 0 };
+  const catatRiwayat = () => { try { history.pushState({ esaBaca: (history.state && history.state.esaBaca || 0) + 1 }, ''); } catch (e) { /* lanjut */ } };
+  const lepasRiwayat = () => { try { if (history.state && history.state.esaBaca) { hist.abaikan++; history.back(); } } catch (e) { /* lanjut */ } };
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('popstate', () => {
+    if (hist.abaikan) { hist.abaikan--; return; }
+    const buka = Array.from(document.querySelectorAll('dialog.esa-pop[open]'));
+    const atas = buka.find(d => d.id === 'esa-acuan-dlg') || buka[0];
+    if (atas) { atas.setAttribute('data-tutup-dari-back', ''); atas.close(); }
+  });
+
   // ---------- Pustaka acuan: standar, SKKNI, dan regulasi ----------
   // window.ACUAN_S6_INDEX (kecil, ikut berkas ini) memuat kode, alias, dan nomor
   // bagian tiap dokumen. Isi lengkapnya (window.ACUAN_S6) ada di
@@ -311,7 +514,7 @@
     const NUM = '(?:[A-Z]\\.\\d+(?:\\.\\d+)*|\\d+(?:\\.\\d+)*[a-z]?)';
     const SAMBUNG = '\\s*(?:,|;|dan|atau|&|–|—|-|s\\.d\\.?|sampai)\\s*';
     // Grup: 1 awalan, 2 alias, 3 kata klausul/pasal, 4 deret nomor.
-    const re = alias.length ? new RegExp('(^|[^A-Za-z0-9])(?:(' + alias.map(lolos).join('|') + ')(?![0-9A-Za-z]|[-/][0-9])|([Kk]lausul|[Cc]lause|[Pp]asal)\\s+(' + NUM + '(?:' + SAMBUNG + NUM + '(?![0-9A-Za-z]))*))', 'g') : null;
+    const re = alias.length ? new RegExp('(^|[^A-Za-z0-9])(?:(' + alias.map(lolos).join('|') + ')(?![0-9A-Za-z]|[-/][0-9])|((?:[Ss]ub-?)?[Kk]lausul|[Cc]lause|[Pp]asal)\\s+(' + NUM + '(?:' + SAMBUNG + NUM + '(?![0-9A-Za-z]))*))', 'g') : null;
     IDX = { I, byId, peta, re, NUM: new RegExp(NUM, 'g') };
     return IDX;
   };
@@ -425,7 +628,10 @@
     d.id = 'esa-acuan-dlg';
     d.className = 'esa-pop esa-acuan-pop';
     d.setAttribute('aria-label', 'Pustaka acuan');
-    d.innerHTML = `<div class="esa-pop-bingkai"><button type="button" class="esa-pop-x" aria-label="Tutup" data-ac-tutup>×</button><div class="esa-pop-tempat"></div>
+    d.innerHTML = `<div class="esa-pop-bingkai"><header class="esa-baca-atas" style="--w:#2a9d8f"><button type="button" class="esa-pop-x esa-baca-kembali" aria-label="Kembali ke materi" data-ac-tutup><span aria-hidden="true">←</span><b>Kembali</b></button>
+      <div class="esa-baca-judul"><small>Pustaka acuan</small><b class="esa-ac-judul-atas">Standar, SKKNI, dan regulasi</b></div>
+      <button type="button" class="esa-baca-ai-buka" aria-expanded="false"><span aria-hidden="true">✦</span> Tanya AI</button></header>
+      <div class="esa-baca-badan"><div class="esa-pop-tempat"></div>${aiKolom('acuan')}</div>
       <footer class="esa-pop-kaki"><button type="button" class="esa-pop-nav sebelum" data-ac-balik><span>‹ Kembali</span><small></small></button><span class="esa-pop-pos"></span><button type="button" class="esa-pop-nav sesudah" data-ac-semua><span>Semua acuan ›</span><small>Daftar lengkap pustaka</small></button></footer></div>`;
     d.addEventListener('click', e => {
       if (e.target === d) { d.close(); return; }
@@ -440,6 +646,8 @@
     });
     d.addEventListener('close', () => {
       ac.riwayat = [];
+      if (d.hasAttribute('data-tutup-dari-back')) d.removeAttribute('data-tutup-dari-back'); else lepasRiwayat();
+      d.querySelector('.esa-pop-bingkai').classList.remove('ai-buka');
       if (!document.querySelector('dialog.esa-pop[open]')) document.documentElement.classList.remove('esa-pop-buka');
     });
     document.body.appendChild(d);
@@ -452,6 +660,8 @@
     if (det) det.open = true;
     d.querySelectorAll('.esa-ac-sorot').forEach(x => x.classList.remove('esa-ac-sorot'));
     el.classList.add('esa-ac-sorot');
+    const kd = d.querySelector('.esa-ac-hero h3');
+    setTopik(d, (kd ? kd.textContent + ' · ' : '') + teksRapi(el.querySelector('h5,summary') || el).slice(0, 90));
     if (gulir) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
   };
   const p = t => t ? `<p>${esc(t)}</p>` : '';
@@ -460,10 +670,14 @@
     const info = [['Nama asli', D.namaAsli], ['Penerbit', D.penerbit], ['Terbit', D.terbit], ['Status', D.status], ['Padanan', D.padanan]].filter(x => x[1]);
     const struktur = D.struktur || [];
     const nBagian = struktur.reduce((n, s) => n + 1 + (s.isi || []).length, 0);
+    // Klausul tanpa sub-klausul punya satu butir bernomor sama dengan bagiannya:
+    // id butir itu diberi akhiran supaya lompatan ke nomornya mendarat di bagian.
+    const pakai = new Set(struktur.map(s => idBagian(s.no)));
+    const idButir = no => { let id = idBagian(no), n = 1; while (pakai.has(id)) id = idBagian(no) + '-' + (++n); pakai.add(id); return id; };
     const bagian = struktur.map((s, i) => `<details class="esa-ac-bag" id="${idBagian(s.no)}"${i === 0 && struktur.length < 4 ? ' open' : ''}>
         <summary><span class="esa-ac-no">${esc(labelNo(D, s.no))}</span><b>${esc(s.judul)}</b><small>${(s.isi || []).length ? (s.isi || []).length + ' butir' : ''}</small></summary>
         <div class="esa-ac-bag-isi">${p(s.inti)}${Array.isArray(s.poin) && s.poin.length ? `<ul>${s.poin.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        ${(s.isi || []).map(x => `<div class="esa-ac-klausul" id="${idBagian(x.no)}"><h5><span class="esa-ac-no">${esc(labelNo(D, x.no))}</span>${esc(x.judul)}</h5>${p(x.inti)}
+        ${(s.isi || []).map(x => `<div class="esa-ac-klausul" id="${idButir(x.no)}"><h5><span class="esa-ac-no">${esc(labelNo(D, x.no))}</span>${esc(x.judul)}</h5>${p(x.inti)}
           ${Array.isArray(x.poin) && x.poin.length ? `<ul>${x.poin.map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : ''}
           ${x.bukti ? `<p class="esa-ac-bukti"><b>Bukti yang biasa diminta:</b> ${esc(x.bukti)}</p>` : ''}
           ${x.contoh ? `<p class="esa-ac-contoh"><b>Contoh:</b> ${esc(x.contoh)}</p>` : ''}</div>`).join('')}</div></details>`).join('');
@@ -499,7 +713,10 @@
     const d = dialogAcuan(), tempat = d.querySelector('.esa-pop-tempat');
     const X = indeksAc();
     if (id !== '*' && !X.byId[id]) return;
-    if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+    if (!d.open) { catatRiwayat(); if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+    const judulAtas = d.querySelector('.esa-ac-judul-atas');
+    if (judulAtas) judulAtas.textContent = id === '*' ? 'Standar, SKKNI, dan regulasi' : X.byId[id].kode + ' · ' + X.byId[id].nama;
+    setTopik(d, id === '*' ? 'Daftar semua acuan' : X.byId[id].kode + (no ? ' · ' + no : ''));
     document.documentElement.classList.add('esa-pop-buka');
     const lalu = ac.riwayat[ac.riwayat.length - 1];
     if (!lalu || lalu[0] !== id || lalu[1] !== (no || '')) ac.riwayat.push([id, no || '']);
@@ -508,20 +725,20 @@
     seb.querySelector('small').textContent = prev ? (prev[0] === '*' ? 'Semua acuan' : X.byId[prev[0]].kode) + (prev[1] ? ' · ' + prev[1] : '') : '';
     d.querySelector('[data-ac-semua]').disabled = id === '*';
     d.querySelector('.esa-pop-pos').textContent = id === '*' ? '' : X.byId[id].kode;
-    if (id === '*') { tempat.innerHTML = htmlSemua(); tempat.scrollTop = 0; d.setAttribute('aria-label', 'Pustaka acuan'); return; }
+    if (id === '*') { tempat.innerHTML = '<article class="esa-ac-kertas">' + htmlSemua() + '</article>'; tempat.scrollTop = 0; d.setAttribute('aria-label', 'Pustaka acuan'); return; }
     d.setAttribute('aria-label', X.byId[id].kode);
     const tampil = () => {
       const D = window.ACUAN_S6 && window.ACUAN_S6[id];
-      if (!D) { tempat.innerHTML = `<div class="esa-pop-isi"><p>Isi acuan belum bisa dimuat. Periksa koneksi lalu coba lagi.</p></div>`; return; }
-      tempat.innerHTML = htmlDok(D);
+      if (!D) { tempat.innerHTML = `<div class="esa-pop-isi esa-ac-kertas"><p>Isi acuan belum bisa dimuat. Periksa koneksi lalu coba lagi.</p></div>`; return; }
+      tempat.innerHTML = '<article class="esa-ac-kertas">' + htmlDok(D) + '</article>';
       tautkan(tempat.querySelector('.esa-ac-isi'), null);
       tempat.scrollTop = 0;
       if (no) lompatKe(no, true);
     };
     if (window.ACUAN_S6) tampil();
-    else { tempat.innerHTML = '<div class="esa-pop-isi"><p class="esa-materi-muted">Memuat isi acuan…</p></div>'; muatAcuan(tampil); }
+    else { tempat.innerHTML = '<div class="esa-pop-isi esa-ac-kertas"><p class="esa-materi-muted">Memuat isi acuan…</p></div>'; muatAcuan(tampil); }
   };
-  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('.esa-acuan-taut');
     if (!t) return;
     e.preventDefault();
@@ -539,7 +756,7 @@
     </section>`;
   };
   // Chip di halaman modul berada di luar dialog acuan: tangani kliknya di sini.
-  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('#esa-materi-block [data-ac-buka]');
     if (t) window.esaAcuan(t.getAttribute('data-ac-buka'));
   });
@@ -633,13 +850,20 @@
       ${daftarHtml}
       ${blokAcuan(L)}
       <div class="esa-panels" hidden>${P.join('')}</div>
-      <dialog class="esa-pop" aria-label="Materi" onclick="esaPopTombol(event)" onkeydown="esaPopTombol(event)" onclose="esaPopSelesai()">
+      <dialog class="esa-pop esa-baca" aria-label="Materi" onclick="esaPopTombol(event)" onkeydown="esaPopTombol(event)" onclose="esaPopSelesai()">
         <div class="esa-pop-bingkai">
-          <button type="button" class="esa-pop-x" aria-label="Tutup" onclick="esaPopTutup()">×</button>
-          <div class="esa-pop-tempat"></div>
+          <header class="esa-baca-atas" style="--w:${aksen}">
+            <button type="button" class="esa-pop-x esa-baca-kembali" aria-label="Kembali ke daftar bab" onclick="esaPopTutup()"><span aria-hidden="true">←</span><b>Daftar bab</b></button>
+            <div class="esa-baca-judul"><small>${L.giz ? 'Versi GIZ' : esc(L.unitKode || 'Materi')}</small><b>${esc(L.unitNama)}</b></div>
+            <div class="esa-baca-prog"><span class="esa-pop-pos"></span><i><em></em></i></div>
+            <button type="button" class="esa-baca-ai-buka" aria-expanded="false"><span aria-hidden="true">✦</span> Tanya AI</button>
+          </header>
+          <div class="esa-baca-badan">
+            <div class="esa-pop-tempat"></div>
+            ${aiKolom('bab')}
+          </div>
           <footer class="esa-pop-kaki">
             <button type="button" class="esa-pop-nav sebelum" onclick="esaPopGeser(-1)"><span>‹ Bab sebelumnya</span><small></small></button>
-            <span class="esa-pop-pos"></span>
             <button type="button" class="esa-pop-nav sesudah" onclick="esaPopGeser(1)"><span>Bab berikutnya ›</span><small></small></button>
           </footer>
         </div>

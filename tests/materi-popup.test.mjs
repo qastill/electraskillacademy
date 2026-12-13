@@ -54,7 +54,13 @@ for (const k of Object.keys(M)) {
     const L = M[k], A = L.ajar;
     assert.ok(A && Array.isArray(A.inti), 'modul belum punya lapisan ajar (sertifikasi-energi/ajar/' + k + '.json)');
     const h = ctx.esaMateriS6Html(k);
-    assert.match(h, /<dialog class="esa-pop"/, 'tidak ada dialog pop-up');
+    assert.match(h, /<dialog class="esa-pop[ "]/, 'tidak ada dialog pop-up');
+    // Permintaan lanjutan: bab tidak lagi tampil sebagai pop-up kecil di tengah, melainkan
+    // halaman baca penuh (kembali ke daftar bab, progres bab) dengan kolom Tanya AI besar.
+    assert.match(h, /<dialog class="esa-pop esa-baca"/, 'bab harus dibuka sebagai halaman baca penuh');
+    assert.ok(h.includes('class="esa-baca-atas"') && h.includes('esa-baca-kembali') && h.includes('class="esa-baca-prog"'), 'bilah atas halaman baca');
+    assert.ok(/<aside class="esa-ai"[^>]*>[\s\S]*?<form class="esa-ai-form" data-ai-form[\s\S]*?<textarea[\s\S]*?<\/aside>/.test(h), 'kolom Tanya AI dengan kolom tulis');
+    assert.ok((h.match(/data-ai-tanya=/g) || []).length >= 6, 'saran pertanyaan cepat di kolom AI');
     const bab = Array.isArray(L.pendalaman) ? L.pendalaman.length : 0;
     const urutan = ['esa-a-tujuan', 'esa-a-kata', 'esa-a-teori', ...Array.from({ length: bab }, (_, i) => 'esa-a-inti-' + (i + 1)), 'esa-a-peta', 'esa-a-kasus', 'esa-a-langkah', 'esa-a-rangkum'];
     const kartu = [...h.matchAll(/class="esa-tile[^"]*" data-p="([\w-]+)"/g)].map(m => m[1]);

@@ -32,21 +32,30 @@ for (const d of I) {
   const ada = new Set();
   for (const s of D.struktur || []) { ada.add(String(s.no)); for (const x of s.isi || []) ada.add(String(x.no)); }
   for (const n of d.no) assert.ok(ada.has(n), `${d.id}: nomor ${n} di indeks tidak ada di isi`);
-  // id elemen di dialog dibentuk dari nomor; nomor ganda membuat lompatan salah sasaran.
+  // id elemen di dialog dibentuk dari nomor; nomor ganda membuat lompatan salah
+  // sasaran. Satu pengecualian: klausul tanpa sub-klausul boleh punya satu butir
+  // bernomor sama dengan bagiannya (perender mengarahkan lompatan ke bagiannya).
+  const kunci = n => String(n).replace(/[^A-Za-z0-9]+/g, '-');
   const nomor = [];
-  for (const s of D.struktur || []) { nomor.push(String(s.no)); for (const x of s.isi || []) nomor.push(String(x.no)); }
-  const id = nomor.map(n => n.replace(/[^A-Za-z0-9]+/g, '-'));
-  const ganda = id.filter((x, i) => id.indexOf(x) !== i);
+  for (const s of D.struktur || []) {
+    nomor.push(kunci(s.no));
+    const sama = (s.isi || []).filter(x => kunci(x.no) === kunci(s.no));
+    assert.ok(sama.length <= 1, `${d.id}: bagian ${s.no} punya ${sama.length} butir bernomor sama`);
+    for (const x of s.isi || []) if (kunci(x.no) !== kunci(s.no)) nomor.push(kunci(x.no));
+  }
+  const ganda = nomor.filter((x, i) => nomor.indexOf(x) !== i);
   assert.equal(ganda.length, 0, `${d.id}: nomor bagian ganda ${ganda.slice(0, 5).join(', ')}`);
 }
 console.log(`PASS isi    : ${I.length} dokumen, ${I.reduce((n, d) => n + d.no.length, 0)} bagian bernomor, tanpa nomor ganda`);
 
 const SK = { manajer: 'skkni-33-2023', auditor: 'skkni-53-2018', pv: 'skkni-223-2020' };
 for (const [k, L] of Object.entries(M)) {
-  assert.ok(Array.isArray(L.acuan) && L.acuan.length, `${k}: tidak punya daftar acuan`);
-  assert.equal(L.acuan[0], SK[L.skema], `${k}: acuan pertama harus SKKNI skemanya`);
+  assert.ok(Array.isArray(L.acuan), `${k}: tidak punya daftar acuan`);
+  for (const id of L.acuan) assert.ok(A[id], `${k}: acuan ${id} tidak ada isinya`);
+  // Modul versi GIZ (skema "giz") bukan unit SKKNI, jadi tidak punya SKKNI sendiri.
+  if (SK[L.skema]) assert.equal(L.acuan[0], SK[L.skema], `${k}: acuan pertama harus SKKNI skemanya`);
 }
-console.log(`PASS modul  : ${Object.keys(M).length} modul menautkan SKKNI skemanya lebih dulu`);
+console.log(`PASS modul  : ${Object.keys(M).length} modul punya daftar acuan; unit SKKNI menautkan SKKNI skemanya lebih dulu`);
 
 const teks = L => JSON.stringify([L.ajar, L.pendalaman, L.konsep, L.kunci, L.praktik, L.salah, L.map, L.visual, L.dit]);
 const iso = I.find(d => d.id === 'iso-50001');
