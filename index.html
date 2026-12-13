@@ -538,6 +538,55 @@ if ('serviceWorker' in navigator) {
 #view-modul .ai-tutor-messages::-webkit-scrollbar { width: 4px; }
 #view-modul .ai-tutor-messages::-webkit-scrollbar-track { background: transparent; }
 #view-modul .ai-tutor-messages::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.3); border-radius: 2px; }
+/* Halaman modul: daftar "Selanjutnya" dihapus; Asisten Modul jadi kolom besar
+   setinggi layar, dari atas sampai bawah, menempel saat halaman digulir. */
+@media (min-width: 1200px) {
+  #view-modul .modul-main-inner { grid-template-columns: minmax(0,1fr) 430px !important; }
+}
+#view-modul .modul-side { position: sticky; top: 90px; height: calc(100vh - 110px); max-height: none; gap: 0; }
+#view-modul .modul-side .ai-tutor-sidebar {
+  position: static !important; top: auto !important; margin: 0 !important;
+  height: 100% !important; max-height: none !important; min-height: 0 !important; flex: 1 1 auto !important;
+}
+#view-modul .ai-tutor-header { padding: 20px 22px !important; }
+#view-modul .ai-tutor-avatar { width: 50px !important; height: 50px !important; min-width: 50px !important; font-size: 22px !important; }
+#view-modul .ai-tutor-name { font-size: 17px !important; }
+#view-modul .ai-tutor-status { font-size: 12.5px !important; }
+#view-modul .ai-tutor-messages { padding: 20px !important; gap: 14px !important; min-height: 0 !important; }
+#view-modul .ai-msg.bot, #view-modul .ai-msg.user { font-size: 15px !important; line-height: 1.72 !important; padding: 14px 18px !important; }
+#view-modul .ai-tutor-suggestions { padding: 12px 18px !important; gap: 8px !important; }
+#view-modul .ai-suggestion-chip { font-size: 13px !important; padding: 8px 14px !important; }
+#view-modul .ai-tutor-input-row { padding: 14px 18px 8px !important; align-items: flex-end !important; gap: 10px !important; background: #fff; flex-shrink: 0; }
+#view-modul #ai-input {
+  display: block; min-height: 72px; max-height: 200px; resize: vertical; border-radius: 14px !important;
+  padding: 12px 14px !important; font: 14.5px/1.55 Inter, system-ui, sans-serif !important;
+}
+#view-modul .ai-tutor-send { width: 48px !important; height: 48px !important; border-radius: 14px !important; }
+#view-modul .modul-side, #view-modul .modul-side .ai-tutor-sidebar, #view-modul .ai-tutor-suggestions { min-width: 0; }
+@media (max-width: 1080px) {
+  #view-modul .modul-side { position: static; height: auto; }
+  #view-modul .modul-side .ai-tutor-sidebar { height: 78vh !important; min-height: 520px !important; }
+}
+@media (max-width: 640px) {
+  #view-modul .modul-side .ai-tutor-sidebar { height: 82vh !important; min-height: 480px !important; }
+  #view-modul .ai-tutor-suggestions { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; }
+  #view-modul .ai-tutor-suggestions::-webkit-scrollbar { display: none; }
+}
+/* Daftar modul skema Manajer Energi dikelompokkan sesuai studi kasus DIT (KP1–KP3) */
+.esa-kp + .esa-kp { margin-top: 34px; }
+.esa-kp-head { display: flex; align-items: center; gap: 16px; margin: 6px 0 16px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(135deg, #1a1d2e, #252940); color: #fff; }
+.esa-kp-no { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #ffd84a, #d4a017); color: #1a1206; font: 800 1rem/1 Inter, system-ui, sans-serif; letter-spacing: .02em; }
+.esa-kp-teks { flex: 1; min-width: 0; }
+.esa-kp-teks small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffd84a; }
+.esa-kp-teks h4 { margin: 3px 0 2px; font-size: 1.25rem; color: #fff; }
+.esa-kp-teks p { margin: 0; font-size: .88rem; line-height: 1.45; color: rgba(255,255,255,.72); }
+.esa-kp-lulus { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: .8rem; font-weight: 700; color: #fff; white-space: nowrap; }
+@media (max-width: 640px) {
+  .esa-kp-head { flex-wrap: wrap; gap: 12px; padding: 12px 14px; }
+  .esa-kp-no { width: 44px; height: 44px; font-size: .9rem; }
+  .esa-kp-teks { flex-basis: calc(100% - 60px); }
+  .esa-kp-lulus { margin-left: 56px; }
+}
 
 </style>
 <link rel="stylesheet" href="/academy-lobby.css?v=17">
@@ -2153,17 +2202,15 @@ html.esa-pop-buka{overflow:hidden}
         </div>
       </div>
 
-      <!-- Sidebar: daftar tonton berikutnya + asisten modul -->
+      <!-- Sidebar: asisten modul penuh setinggi layar (daftar "Selanjutnya" dihapus;
+           pindah modul lewat tombol Modul Sebelumnya/Berikutnya di bawah konten) -->
       <aside class="modul-side">
-        <!-- Selanjutnya — pola daftar samping YouTube: thumbnail dulu, judul menyusul -->
-        <div class="upnext" id="upnext"></div>
-
         <div class="ai-tutor-sidebar">
         <div class="ai-tutor-header">
           <div class="ai-tutor-avatar">⚡</div>
           <div class="ai-tutor-info">
             <div class="ai-tutor-name">Asisten Modul</div>
-            <div class="ai-tutor-status"><span class="ai-status-dot"></span>Siap bantu</div>
+            <div class="ai-tutor-status"><span class="ai-status-dot"></span>Siap bantu · tanya apa saja soal modul ini</div>
           </div>
         </div>
         <div class="ai-tutor-messages" id="ai-messages">
@@ -2175,14 +2222,17 @@ html.esa-pop-buka{overflow:hidden}
           <button class="ai-suggestion-chip" onclick="askAI('Jelaskan konsep utama modul ini')">Jelaskan konsep</button>
           <button class="ai-suggestion-chip" onclick="askAI('Beri contoh aplikasi di PLN')">Contoh di PLN</button>
           <button class="ai-suggestion-chip" onclick="askAI('Ringkas materi dalam 3 poin')">Ringkas 3 poin</button>
+          <button class="ai-suggestion-chip" onclick="askAI('Beri 3 soal latihan uji kompetensi BNSP untuk modul ini beserta pembahasannya')">Soal latihan BNSP</button>
+          <button class="ai-suggestion-chip" onclick="askAI('Pertanyaan apa yang biasa diajukan asesor untuk unit ini, dan bukti apa yang harus saya siapkan?')">Pertanyaan asesor</button>
+          <button class="ai-suggestion-chip" onclick="askAI('Klausul standar dan regulasi apa yang terkait modul ini? Jelaskan singkat.')">Kaitan standar</button>
         </div>
         <div class="ai-tutor-input-row">
-          <input type="text" class="ai-tutor-input" id="ai-input" placeholder="Ketik pertanyaan..." onkeypress="if(event.key==='Enter') sendAI()">
+          <textarea class="ai-tutor-input" id="ai-input" rows="2" placeholder="Ketik pertanyaan tentang modul ini… (Enter untuk kirim, Shift+Enter baris baru)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();sendAI()}"></textarea>
           <button class="ai-tutor-send" onclick="sendAI()" aria-label="Kirim">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-4 14-2-6-6-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           </button>
         </div>
-        <div id="ai-quota-hint" style="font-size:0.72rem;color:rgba(245,240,230,0.55);margin-top:8px;text-align:right;letter-spacing:0.04em;">Sisa kuota tanya: 50/50</div>
+        <div id="ai-quota-hint" style="font-size:0.74rem;color:#7a7d8c;padding:0 18px 12px;text-align:right;letter-spacing:0.02em;">Sisa kuota tanya: 50/50</div>
         </div>
       </aside>
     </div>
@@ -7655,7 +7705,7 @@ function renderLevels(trackId) {
   // Modul versi GIZ (pendalaman praktik) ditaruh di bawah unit kompetensi BNSP.
   const modUnit = a.modules.filter(m => !m.giz), modGiz = a.modules.filter(m => m.giz);
   const grid = a.total
-    ? `<div class="crs-grid esa-modgrid">${kartuModul(modUnit)}</div>` + (modGiz.length ? `
+    ? esaGridUnitDit(modUnit, trackId, a.lvl.id, kartuModul) + (modGiz.length ? `
       <div class="esa-giz-head"><span>Versi GIZ · ${modGiz.length} modul pendalaman</span><h4>Panduan Praktik Audit Energi (MOIT/GIZ 2017)</h4>
         <p>Bukan unit sertifikat BNSP. Dipakai sesudah unit 1–${modUnit.length} untuk memperdalam audit per sistem: alat ukur, listrik, motor, pompa, fan, udara tekan, tata udara, boiler, dan lainnya.</p></div>
       <div class="crs-grid esa-modgrid">${kartuModul(modGiz)}</div>` : '')
@@ -7687,6 +7737,45 @@ function renderLevels(trackId) {
   const lab = praktik ? `<div class="journey-bagian" id="journey-praktik" data-bagian="praktik"${bagian === 'praktik' ? '' : ' hidden'}>${praktik}</div>` : '';
   list.innerHTML = hero + teori + lab;
 }
+
+// Kelompok unit sesuai tugas praktik DIT (FR.IA.04A) ujikom. Skema Manajer Energi
+// diuji lewat tiga studi kasus yang dipresentasikan: KP1 perencanaan, KP2 dukungan
+// dan operasi, KP3 evaluasi dan peningkatan. Daftar modul dikelompokkan sama supaya
+// peserta belajar per bahan presentasi. Kunci: jalur_tingkat.
+const ESA_KELOMPOK_DIT = {
+  S6_L3: [
+    { kp: 'KP1', judul: 'Pendahuluan', isi: 'Konteks organisasi, kepemimpinan dan komitmen, serta rencana energi', dit: 'Bahan presentasi DIT studi kasus 1 (perencanaan)', kode: ['3F.01', '3F.02', '3F.03'] },
+    { kp: 'KP2', judul: 'Dukungan', isi: 'Dukungan sistem manajemen energi dan pelaksanaan operasinya', dit: 'Bahan presentasi DIT studi kasus 2 (dukungan dan operasi)', kode: ['3F.04', '3F.05'] },
+    { kp: 'KP3', judul: 'Evaluasi', isi: 'Evaluasi kinerja energi dan sistem, tindakan perbaikan, dan peningkatan berkelanjutan', dit: 'Bahan presentasi DIT studi kasus 3 (evaluasi dan peningkatan)', kode: ['3F.06', '3F.07', '3F.08', '3F.09'] }
+  ]
+};
+window.ESA_KELOMPOK_DIT = ESA_KELOMPOK_DIT;
+
+function esaGridUnitDit(modUnit, trackId, levelId, kartuModul) {
+  const kel = ESA_KELOMPOK_DIT[trackId + '_' + levelId];
+  if (!kel) return `<div class="crs-grid esa-modgrid">${kartuModul(modUnit)}</div>`;
+  const lulus = m => typeof window.esaIsModulePassed === 'function' && window.esaIsModulePassed(m.code);
+  const terpakai = new Set();
+  const nomorUnit = m => modUnit.indexOf(m) + 1;
+  const bagian = kel.map(k => {
+    const isi = modUnit.filter(m => k.kode.includes(m.code));
+    if (!isi.length) return '';
+    isi.forEach(m => terpakai.add(m.code));
+    const rentang = isi.length > 1 ? `Unit ${nomorUnit(isi[0])}–${nomorUnit(isi[isi.length - 1])}` : `Unit ${nomorUnit(isi[0])}`;
+    const sudah = isi.filter(lulus).length;
+    return `<section class="esa-kp" data-kp="${k.kp}">
+      <div class="esa-kp-head">
+        <span class="esa-kp-no">${k.kp}</span>
+        <div class="esa-kp-teks"><small>${escapeHtml(rentang)} · ${escapeHtml(k.dit)}</small><h4>${escapeHtml(k.judul)}</h4><p>${escapeHtml(k.isi)}</p></div>
+        <span class="esa-kp-lulus">${sudah}/${isi.length} lulus</span>
+      </div>
+      <div class="crs-grid esa-modgrid">${kartuModul(isi)}</div>
+    </section>`;
+  }).join('');
+  const sisa = modUnit.filter(m => !terpakai.has(m.code));
+  return bagian + (sisa.length ? `<div class="crs-grid esa-modgrid">${kartuModul(sisa)}</div>` : '');
+}
+window.esaGridUnitDit = esaGridUnitDit;
 
 function toggleLevel(levelId) {
   // Akordeon lama sudah diganti pemilih tingkat; jaga pemanggil lama tetap jalan.
@@ -8796,7 +8885,6 @@ function openModul(code, trackId, levelId) {
   renderSlide(module);
 
   // Daftar tonton berikutnya di sidebar
-  try { renderUpNext(code, trackId, levelId); } catch (e) { /* fail-soft */ }
 
   // Quiz terbuka untuk semua. Bank soal dimuat saat dibutuhkan; renderQuiz()
   // sendiri sudah aman kalau QUIZ_BANK kosong (jatuh ke QUIZ_TEMPLATE).
@@ -9507,14 +9595,14 @@ function updateAIQuotaHint() {
   if (!el) return;
   if (!getAIEmail()) {
     el.textContent = 'Masuk untuk jawaban AI penuh';
-    el.style.color = 'rgba(245,240,230,0.55)';
+    el.style.color = '#7a7d8c';
     return;
   }
   const left = aiQuotaRemaining();
   el.textContent = left > 0
     ? `Sisa kuota tanya: ${left}/${AI_LIMIT_PER_USER}`
     : `Kuota tanya habis (0/${AI_LIMIT_PER_USER})`;
-  el.style.color = left <= 5 ? '#ef9090' : 'rgba(245,240,230,0.55)';
+  el.style.color = left <= 5 ? '#c0392b' : '#7a7d8c';
 }
 
 function askAI(question) {
@@ -9649,57 +9737,6 @@ function generateAIResponse(q) {
   }
   // Fallback
   return `Pertanyaan bagus! Untuk${moduleCtx}, coba buka tab Video untuk penjelasan visual, atau Materi PPT untuk detail text. Kalau masih bingung, boleh tanya lagi dengan lebih spesifik — mau jawaban konsep, rumus, contoh, atau aplikasi lapangan?`;
-}
-
-// ================================================
-// SELANJUTNYA — daftar modul berikutnya di tingkat ini
-// ------------------------------------------------
-// Mengikuti daftar samping halaman tonton YouTube: thumbnail kecil di kiri,
-// judul di kanan, modul yang sedang dibuka ditandai. Tujuannya satu — begitu
-// video habis, langkah berikutnya sudah terlihat tanpa perlu dicari.
-// ================================================
-function renderUpNext(currentCode, trackId, levelId) {
-  const box = document.getElementById('upnext');
-  if (!box) return;
-
-  let list = [];
-  if (levelId === 'L1') list = CURRICULUM['L1'] || [];
-  else if (levelId === 'L2') list = CURRICULUM['L2'] || [];
-  else list = (CURRICULUM[trackId] || []).filter(m => m.level === levelId);
-
-  const i = list.findIndex(m => m.code === currentCode);
-  if (i < 0 || list.length < 2) { box.innerHTML = ''; return; }
-
-  // Modul yang sedang dibuka plus enam sesudahnya.
-  const sekitar = list.slice(i, i + 7);
-  const lvlName = (typeof LEVELS !== 'undefined')
-    ? ((LEVELS.find(l => l.id === levelId) || {}).name || levelId) : levelId;
-  const lvlOvr = (typeof LEVEL_OVERRIDES !== 'undefined') ? LEVEL_OVERRIDES[trackId + '_' + levelId] : null;
-  const lvlNameTampil = (lvlOvr && typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId] && TRACK_EXTRA[trackId].customStages) ? lvlOvr.name : lvlName;
-
-  const baris = sekitar.map(m => {
-    const aktif = m.code === currentCode;
-    const media = (typeof esaResolveModuleMedia === 'function') ? esaResolveModuleMedia(m.code) : {};
-    const thumb = (typeof esaMediaThumb === 'function') ? esaMediaThumb(media) : null;
-    const lulus = typeof window.esaIsModulePassed === 'function' && window.esaIsModulePassed(m.code);
-    const cover = (typeof esaCrsCover === 'function') ? esaCrsCover(m.category || 'Umum') : '#1a1d2e';
-    const img = (thumb && typeof esaThumbImg === 'function') ? esaThumbImg(thumb) : '';
-    return '<button type="button" class="upnext-row' + (aktif ? ' is-active' : '') + '"' +
-      ' onclick="openModul(\'' + m.code + '\',\'' + trackId + '\',\'' + levelId + '\')">' +
-      '<span class="upnext-thumb" style="background:' + cover + '">' + img +
-        (lulus ? '<span class="upnext-tick">✓</span>' : '') +
-      '</span>' +
-      '<span class="upnext-text">' +
-        '<span class="upnext-title">' + escapeHtml(m.title) + '</span>' +
-        '<span class="upnext-meta">' + (trackId === 'S6' ? '' : escapeHtml(m.code) + ' · ') + (m.jp || '—') + ' JP' +
-          (aktif ? ' · sedang dibuka' : '') + '</span>' +
-      '</span></button>';
-  }).join('');
-
-  box.innerHTML =
-    '<div class="upnext-head"><b>Selanjutnya</b>' +
-    '<span>' + escapeHtml(lvlNameTampil) + ' · modul ' + (i + 1) + ' dari ' + list.length + '</span></div>' +
-    baris;
 }
 
 // ================================================

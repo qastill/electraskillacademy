@@ -17,6 +17,7 @@ node tests/youtube-map.test.mjs      # tanpa browser
 node tests/module-thumbs.test.mjs    # tanpa browser
 node tests/acuan-s6.test.mjs         # tanpa browser: pustaka standar/SKKNI/regulasi S6
 node tests/ai-tutor-konteks.test.mjs # tanpa browser/jaringan: Tanya AI memakai judul+cuplikan bab, riwayat, mode rinci
+node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per KP DIT, halaman modul tanpa Selanjutnya
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
