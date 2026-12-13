@@ -18,6 +18,7 @@ node tests/module-thumbs.test.mjs    # tanpa browser
 node tests/acuan-s6.test.mjs         # tanpa browser: pustaka standar/SKKNI/regulasi S6
 node tests/ai-tutor-konteks.test.mjs # tanpa browser/jaringan: Tanya AI memakai judul+cuplikan bab, riwayat, mode rinci
 node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per KP DIT, halaman modul tanpa Selanjutnya
+node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul sesuai DESIGN.md
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -165,3 +166,11 @@ Data Center Power): 64 modul per Academy dengan sebaran L3 18 / L4 16 / L5 15 /
 L6 15, kode modul sesuai prefix unik, tampil di lobi, dan ikon panggungnya ada.
 Juga memastikan `ACADEMY_CATEGORIES` (6 kelompok) mencakup persis Academy yang
 ada di lobi, tanpa satu pun masuk dua kelompok.
+
+### `modul-desain.test.mjs` — halaman modul tetap mengikuti DESIGN.md
+Halaman modul dipoles: tab dan tombol aksi memakai ikon SVG (bukan emoji),
+tombol emas bertulisan navy, tombol "Modul berikutnya" yang terkunci memakai
+gembok dan keterangan alasan (bukan sekadar dipudarkan), hero S6 diisi chip
+unit/kelompok DIT/status kuis, dan di HP tab menggulir ke panel yang
+bertumpuk. Tes ini menjaga keputusan itu, urutan pemuatan `modul-desain.css`
+(paling akhir di `<head>`), serta sembilan bagian `DESIGN.md`.
