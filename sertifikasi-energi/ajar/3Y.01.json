@@ -1,0 +1,580 @@
+{
+  "kode": "3Y.01",
+  "tujuan": {
+    "kenapa": [
+      { "k": "Perumpamaan", "t": "Program audit seperti jadwal servis armada truk: truk yang paling sering jalan jauh dan pernah mogok diservis lebih sering, truk cadangan cukup diperiksa ringan." },
+      { "k": "Fungsi audit internal", "t": "Audit internal memberi tahu manajemen apakah SMEn benar-benar meningkatkan kinerja energi, bukan hanya rapi di atas kertas." },
+      { "k": "Risiko tanpa program", "t": "Tanpa program berbasis risiko, waktu auditor habis untuk area kecil, sedangkan SEU terbesar hanya diperiksa sekilas." },
+      { "k": "Isi unit", "t": "Unit ini mengajarkan tujuh prinsip audit, jenis audit, dan cara menyusun program audit internal SMEn tahunan sesuai ISO 19011:2026 dan klausul 9.2 ISO 50001:2018." }
+    ],
+    "bisa": [
+      "Menjelaskan tujuh prinsip audit ISO 19011:2026 dan memberi contoh penerapannya di audit SMEn.",
+      "Membedakan audit pihak pertama, kedua, ketiga, serta audit gabungan, bersama, dan terintegrasi.",
+      "Menghitung skor risiko program dan skor tiap unit audit, lalu menetapkan frekuensi dan durasinya.",
+      "Menghitung kebutuhan jam-auditor dan memetakan auditor supaya tidak ada yang mengaudit pekerjaannya sendiri.",
+      "Memeriksa apakah program memenuhi enam kewajiban klausul 9.2.2 ISO 50001:2018 dan menyusun indikator pemantauannya."
+    ],
+    "hasil": "Program audit internal SMEn tahunan berisi tujuan, register risiko dan peluang, matriks skor tiap unit audit, jadwal 12 bulan, hitungan jam-auditor, matriks penugasan auditor, dan indikator pemantauan.",
+    "bekal": "Sebaiknya kamu sudah mengenal susunan klausul ISO 50001:2018 serta arti SEU, EnPI, dan EnB dari modul Manajer Energi ISO 50001."
+  },
+  "singkatan": [
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Organisasi internasional penyusun standar, termasuk ISO 19011 dan ISO 50001." },
+    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Organisasi standar bidang kelistrikan; bersama ISO menerbitkan ISO/IEC 17021-1 untuk lembaga sertifikasi." },
+    { "s": "SMEn", "p": "Sistem Manajemen Energi", "a": "Cara organisasi mengelola energi secara teratur dan terus membaik, mengikuti ISO 50001." },
+    { "s": "SEU", "p": "Significant Energy Use (penggunaan energi signifikan)", "a": "Penggunaan energi yang besar porsinya atau besar peluang perbaikannya, misalnya boiler atau mesin injeksi." },
+    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk mengukur kinerja energi, misalnya kWh per ton produk." },
+    { "s": "EnB", "p": "Energy Baseline (garis dasar energi)", "a": "Kinerja energi pada periode acuan yang dipakai sebagai pembanding EnPI." },
+    { "s": "TI", "p": "Teknologi Informasi", "a": "Perangkat dan aplikasi komputer, misalnya aplikasi rapat daring untuk audit jarak jauh." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Peraturan pelaksana undang-undang; PP 33/2023 mengatur konservasi energi di Indonesia." },
+    { "s": "K3", "p": "Keselamatan dan Kesehatan Kerja", "a": "Upaya melindungi pekerja dari kecelakaan dan penyakit akibat kerja." }
+  ],
+  "kata": [
+    { "t": "Audit", "a": "Proses sistematis dan mandiri untuk mengumpulkan bukti dan menilainya terhadap kriteria.", "contoh": "Tim memeriksa catatan operasi boiler dan membandingkannya dengan prosedur operasi." },
+    { "t": "Bukti audit", "a": "Catatan, pernyataan fakta, atau informasi lain yang bisa diverifikasi dan relevan dengan kriteria audit.", "contoh": "20 lembar catatan harian kompresor dengan tanggal yang dicatat auditor." },
+    { "t": "Kriteria audit", "a": "Acuan pembanding bukti audit.", "contoh": "Klausul ISO 50001, kebijakan energi, prosedur operasi chiller, target EnPI, dan PP 33/2023." },
+    { "t": "Lingkup audit", "a": "Batas audit: lokasi, proses, SEU, dan periode yang diperiksa.", "contoh": "Area mesin injeksi gedung B, periode Januari sampai Februari." },
+    { "t": "Program audit", "a": "Susunan satu atau lebih audit dalam jangka waktu tertentu untuk tujuan tertentu.", "contoh": "Tujuh audit internal SMEn sepanjang 2027 dengan 30 jam audit lapangan." },
+    { "t": "Rencana audit", "a": "Jadwal dan rincian kegiatan untuk satu audit.", "contoh": "Audit mesin injeksi bulan Maret: rapat pembuka pukul 08.00, wawancara operator, penutupan pukul 15.00." },
+    { "t": "Pengelola program audit", "a": "Orang atau tim yang ditunjuk untuk menetapkan, menjalankan, memantau, dan meninjau program audit.", "contoh": "Koordinator sistem manajemen terintegrasi pabrik." },
+    { "t": "Auditee", "a": "Organisasi atau bagian organisasi yang diaudit.", "contoh": "Bagian utilitas saat ruang kompresor diaudit." },
+    { "t": "Tenaga ahli", "a": "Orang yang memberi pengetahuan teknis kepada tim audit, tetapi tidak bertindak sebagai auditor.", "contoh": "Insinyur boiler dari pabrik lain yang menjelaskan cara membaca neraca uap." },
+    { "t": "Audit gabungan", "a": "Audit dua atau lebih sistem manajemen sekaligus pada satu auditee.", "contoh": "Audit ISO 50001 dan ISO 14001 dalam satu kunjungan." },
+    { "t": "Audit bersama", "a": "Audit oleh dua atau lebih organisasi pengaudit terhadap satu auditee.", "contoh": "Dua pelanggan besar mengirim satu tim gabungan ke pemasok yang sama." },
+    { "t": "Interval terencana", "a": "Jarak waktu antaraudit yang ditetapkan lebih dulu dalam program.", "contoh": "Unit mesin injeksi diaudit tiap Maret dan September." },
+    { "t": "Jam-auditor", "a": "Satuan beban kerja audit: satu auditor bekerja satu jam.", "contoh": "Dua auditor selama 6 jam sama dengan 12 jam-auditor." },
+    { "t": "Manajemen terkait", "a": "Manajer yang bertanggung jawab atas area yang diaudit dan pihak yang perlu menerima hasil audit.", "contoh": "Kepala produksi injeksi menerima laporan audit unit mesin injeksi." }
+  ],
+  "teori": [
+    {
+      "nama": "Tujuh Prinsip Audit ISO 19011:2026",
+      "inti": "Tujuh prinsip membuat hasil audit bisa dipercaya dan dipakai untuk keputusan.",
+      "butir": [
+        { "k": "Sikap auditor", "t": "Integritas, penyajian yang adil, kecermatan profesional, dan kerahasiaan mengatur sikap dan perilaku auditor." },
+        { "k": "Objektivitas", "t": "Independensi berarti auditor bebas dari benturan kepentingan dan tidak mengaudit pekerjaannya sendiri." },
+        { "k": "Cara bekerja", "t": "Pendekatan berbasis bukti dan pendekatan berbasis risiko mengatur cara audit dikerjakan dan disimpulkan." },
+        { "k": "Sejarah", "t": "Edisi 2011 memuat enam prinsip; edisi 2018 menambah pendekatan berbasis risiko; edisi 2026 tetap tujuh." },
+        { "k": "Arah edisi 2026", "t": "Pemikiran risiko dibawa lebih tegas ke rancangan program, termasuk pilihan audit di lokasi, jarak jauh, atau hibrida." }
+      ],
+      "analogi": "Seperti wasit sepak bola: ia harus jujur, adil, teliti, tidak membela tim mana pun, memutuskan berdasarkan kejadian nyata, dan paling waspada di dekat kotak penalti."
+    },
+    {
+      "nama": "Jenis Audit Menurut Pihak Pelaksana dan Cakupan",
+      "inti": "Jenis audit dibedakan menurut siapa pengauditnya dan berapa sistem atau pengaudit yang terlibat.",
+      "butir": [
+        { "k": "Pihak pertama", "t": "Audit internal oleh organisasi sendiri atau pihak luar atas namanya; audit klausul 9.2 ISO 50001 termasuk di sini." },
+        { "k": "Pihak kedua", "t": "Audit oleh pihak berkepentingan, biasanya pelanggan terhadap pemasoknya." },
+        { "k": "Pihak ketiga", "t": "Audit oleh pihak independen seperti lembaga sertifikasi atau regulator; lembaga sertifikasi bekerja dengan ISO/IEC 17021-1 dan ISO 50003:2021." },
+        { "k": "Gabungan", "t": "Dua atau lebih sistem manajemen diaudit sekaligus pada satu auditee." },
+        { "k": "Bersama", "t": "Dua atau lebih organisasi pengaudit mengaudit satu auditee." },
+        { "k": "Terintegrasi", "t": "Sistem yang sudah menyatu diaudit sekali per proses dengan sudut pandang beberapa standar." }
+      ],
+      "analogi": "Seperti pemeriksaan kesehatan: kamu menimbang badan sendiri (pihak pertama), perusahaan tempat melamar memeriksamu (pihak kedua), atau dokter independen membuat surat keterangan (pihak ketiga)."
+    },
+    {
+      "nama": "Siklus Pengelolaan Program Audit",
+      "inti": "Program audit dikelola dalam siklus dari tujuan sampai perbaikan, seperti siklus rencana, kerjakan, periksa, dan tindak lanjuti.",
+      "butir": [
+        { "k": "Tetapkan tujuan", "t": "Tujuan program yang terukur menjadi arah semua keputusan berikutnya." },
+        { "k": "Tentukan risiko", "t": "Risiko dan peluang program ditentukan dengan menimbang bukti, lalu diberi pengendalian." },
+        { "k": "Susun program", "t": "Unit audit, frekuensi, durasi, metode, auditor, dan sumber daya ditetapkan." },
+        { "k": "Laksanakan", "t": "Tiap audit diberi tujuan, lingkup, kriteria, ketua tim, dan catatannya disimpan." },
+        { "k": "Pantau", "t": "Indikator program dipantau selama siklus, misalnya tiap triwulan." },
+        { "k": "Tinjau dan perbaiki", "t": "Di akhir siklus, tercapainya tujuan dinilai, hasilnya dilaporkan ke manajemen puncak, dan program diperbaiki." }
+      ],
+      "analogi": "Seperti mengelola jadwal pertandingan liga satu musim: tujuan musim, risiko cedera, jadwal laga, evaluasi tengah musim, dan perbaikan untuk musim berikutnya."
+    },
+    {
+      "nama": "Skor Risiko Tertimbang untuk Unit Audit",
+      "inti": "Skor tiap unit menentukan seberapa sering dan seberapa lama unit itu diaudit.",
+      "butir": [
+        { "k": "Faktor 1", "t": "Bobot SEU: nilai 3 bila pangsa energi di atas 30%, 2 bila 10 sampai 30%, 1 bila di bawah 10%." },
+        { "k": "Faktor 2", "t": "Perubahan sejak audit lalu: nilai 3 bila ada peralatan atau proses baru, 2 bila kecil, 1 bila tidak ada." },
+        { "k": "Faktor 3", "t": "Hasil audit lalu: nilai 3 bila ada ketidaksesuaian mayor atau berulang, 2 bila minor, 1 bila tanpa temuan." },
+        { "k": "Aturan frekuensi", "t": "Skor 2,5 ke atas: dua kali setahun, 6 jam. Skor 1,75 sampai di bawah 2,5: sekali, 4 jam. Di bawah 1,75: sekali, 3 jam." },
+        { "k": "Status angka", "t": "Bobot, batas skor, dan durasi ini aturan internal contoh, bukan angka dari standar." }
+      ],
+      "analogi": "Seperti nilai rapor yang terdiri dari ulangan, tugas, dan ujian dengan bobot berbeda: nilai akhirnya menentukan siapa yang perlu les tambahan.",
+      "rumus": "Skor unit = 0,5 × nilai SEU + 0,25 × nilai perubahan + 0,25 × nilai hasil audit lalu. Skor risiko program = kemungkinan × dampak (skala 1–5). Pemakaian jam auditor = kebutuhan ÷ ketersediaan × 100%."
+    },
+    {
+      "nama": "Persyaratan Audit Internal dalam ISO 50001:2018",
+      "inti": "Klausul 9.2 meminta audit internal terencana yang menilai kinerja energi, kesesuaian, dan efektivitas SMEn.",
+      "butir": [
+        { "k": "Tujuan 1", "t": "Memberi informasi apakah SMEn meningkatkan kinerja energi; tujuan ini khas ISO 50001." },
+        { "k": "Tujuan 2", "t": "Memberi informasi apakah SMEn sesuai dengan persyaratan organisasi, kebijakan energi, tujuan, target, dan standar." },
+        { "k": "Tujuan 3", "t": "Memberi informasi apakah SMEn diterapkan dan dipelihara secara efektif." },
+        { "k": "Enam kewajiban", "t": "Program, kriteria dan lingkup, auditor objektif dan tidak memihak, lapor ke manajemen terkait, tindakan, serta simpan informasi terdokumentasi." },
+        { "k": "Interval", "t": "Standar tidak menetapkan angka frekuensi; praktik lazim mencakup semua klausul dan semua SEU dalam 12 bulan." }
+      ],
+      "analogi": "Seperti pemeriksaan kendaraan berkala: tidak hanya melihat surat-suratnya lengkap, tetapi juga mengecek apakah mesinnya benar-benar irit dan aman.",
+      "rumus": "Peningkatan kinerja energi (%) = (EnB − EnPI ternormalisasi) ÷ EnB × 100."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Tujuh Prinsip Audit dan Penerapannya pada SMEn",
+      "poin": "ISO 19011:2026 tetap memakai tujuh prinsip audit, dan pendekatan berbasis risiko sudah ada sejak edisi 2018.",
+      "butir": [
+        { "k": "Kedudukan standar", "t": "ISO 19011 adalah pedoman yang tidak bisa disertifikasi; edisi keempat terbit Mei 2026 menggantikan edisi 2018." },
+        { "k": "Susunan", "t": "Klausul 4 prinsip audit, klausul 5 program audit, klausul 6 pelaksanaan audit, klausul 7 kompetensi dan evaluasi auditor." },
+        { "k": "Integritas", "t": "Jujur, etis, dan menolak hadiah dari pihak yang diaudit." },
+        { "k": "Penyajian yang adil", "t": "Laporan sesuai keadaan, termasuk ukuran sampel dan hambatan audit." },
+        { "k": "Kecermatan profesional", "t": "Teliti, misalnya menghitung ulang EnPI dari data mentah." },
+        { "k": "Kerahasiaan", "t": "Data auditee dijaga, termasuk berkas dan rekaman rapat pada audit jarak jauh." },
+        { "k": "Independensi", "t": "Auditor tidak mengaudit area atau dokumen yang ia buat sendiri." },
+        { "k": "Bukti dan risiko", "t": "Kesimpulan harus bisa diverifikasi, dan upaya audit difokuskan pada SEU serta area yang berubah." }
+      ],
+      "analogi": "Prinsip audit seperti aturan main wasit: tanpa aturan itu, keputusan wasit tidak dipercaya, sekalipun ia hafal semua peraturan permainan.",
+      "ingat": "Edisi 2026 tidak punya prinsip kedelapan; yang berubah adalah penerapan pemikiran risiko dalam rancangan program.",
+      "studi": {
+        "judul": "Penyajian Temuan Sampel Catatan Kompresor",
+        "keluaran": {
+          "judul": "Catatan bukti audit unit kompresor",
+          "tabel": {
+            "head": ["Butir", "Isi", "Prinsip yang dijaga"],
+            "rows": [
+              ["Populasi", "365 lembar catatan harian setahun", "Pendekatan berbasis bukti"],
+              ["Sampel", "20 lembar (20 ÷ 365 = 5,5%), tanggal dicatat", "Pendekatan berbasis bukti"],
+              ["Hasil", "3 dari 20 lembar tidak terisi (15% sampel)", "Penyajian yang adil"],
+              ["Auditor", "Dari bagian mutu, bukan dari utilitas", "Independensi"],
+              ["Kesimpulan", "Pengisian catatan harian belum konsisten; perlu ditelusuri penyebabnya", "Kecermatan profesional"]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh pendalaman. Laporan tidak menulis bahwa 15% catatan setahun kosong."
+        }
+      }
+    },
+    {
+      "judul": "Jenis Audit: Pihak Pertama, Kedua, Ketiga, Gabungan, dan Terintegrasi",
+      "poin": "Jenis audit ditentukan oleh siapa pengauditnya dan berapa sistem atau pengaudit yang terlibat.",
+      "butir": [
+        { "k": "Pihak pertama", "t": "Audit internal; hasilnya menjadi masukan tinjauan manajemen di klausul 9.3." },
+        { "k": "Pihak kedua", "t": "Pelanggan mengaudit pemasok, misalnya merek pakaian global mengaudit pabrik garmen di Jawa Tengah." },
+        { "k": "Pihak ketiga", "t": "Audit sertifikasi, akreditasi, atau regulator; sertifikasi ISO 50003 dibahas di modul 3Y.04." },
+        { "k": "Bukan audit sistem", "t": "Audit energi menurut PP 33/2023 adalah kajian teknis peluang hemat energi, bukan audit sistem manajemen." },
+        { "k": "Gabungan", "t": "Satu tim mengaudit ISO 50001 dan ISO 14001 dalam satu kunjungan." },
+        { "k": "Bersama", "t": "Dua atau lebih organisasi pengaudit mengaudit satu auditee." },
+        { "k": "Terintegrasi", "t": "Kendali operasi boiler diperiksa sekali untuk energi, lingkungan, dan K3; syaratnya sistem sudah menyatu dan tim kompeten di tiap disiplin." }
+      ],
+      "analogi": "Audit gabungan seperti satu kali kunjungan ke klinik untuk cek gigi dan cek mata sekaligus; audit bersama seperti dua dokter dari dua rumah sakit memeriksa satu pasien bersama.",
+      "ingat": "Audit internal SMEn adalah audit pihak pertama, dan audit energi wajib bukan audit sistem manajemen.",
+      "studi": {
+        "judul": "Perbandingan Waktu Audit Terpisah dan Audit Gabungan",
+        "keluaran": {
+          "judul": "Lembar hitung hari-auditor tiga standar",
+          "tabel": {
+            "head": ["Komponen", "Audit terpisah", "Audit gabungan"],
+            "rows": [
+              ["ISO 50001", "4 hari", "Termasuk klausul khusus"],
+              ["ISO 14001", "3 hari", "Termasuk klausul khusus"],
+              ["ISO 45001", "3 hari", "Termasuk klausul khusus"],
+              ["Klausul khusus (70%)", "7 hari", "7 hari"],
+              ["Klausul bersama", "30% × 10 = 3 hari", "1,5 hari"],
+              ["Total", "10 hari", "8,5 hari (hemat 15%)"]
+            ]
+          },
+          "catatan": "Angka ilustrasi internal, bukan aturan resmi penghitungan waktu audit sertifikasi."
+        }
+      }
+    },
+    {
+      "judul": "Tujuan, Risiko, dan Peluang Program Audit",
+      "poin": "Program dimulai dari tujuan yang terukur, lalu risiko dan peluangnya ditentukan dan diberi pengendalian.",
+      "butir": [
+        { "k": "Program", "t": "Susunan audit selama jangka waktu tertentu, lazimnya satu tahun; rencana audit untuk satu audit dibahas di modul 3Y.02." },
+        { "k": "Tujuan terukur", "t": "Contohnya semua SEU diaudit paling sedikit sekali dalam 12 bulan dan EnPI diverifikasi." },
+        { "k": "Risiko umum", "t": "Tujuan kurang tepat, sumber daya kurang, auditor tidak kompeten, atau komunikasi buruk." },
+        { "k": "Risiko edisi 2026", "t": "Kurang dukungan manajemen puncak, auditee atau bukti tidak tersedia, serta alat TI yang tidak aman atau tidak efektif." },
+        { "k": "Ditentukan", "t": "Risiko kini ditentukan dengan menimbang bukti, bukan sekadar dipertimbangkan." },
+        { "k": "Peluang", "t": "Audit gabungan, data meter daring, dan pendampingan auditor baru oleh auditor senior." },
+        { "k": "Matriks", "t": "Skor kemungkinan × dampak skala 1–5; contoh golongan: 15 ke atas tinggi, 8–14 sedang, 7 ke bawah rendah." }
+      ],
+      "analogi": "Menyusun program audit seperti merencanakan mudik: tentukan tujuan dan tanggal tiba, kenali risiko macet dan ban bocor, lalu siapkan jalur alternatif dan ban cadangan.",
+      "ingat": "Risiko tinggi harus punya pengendalian sebelum program disetujui, lalu risiko sisanya dinilai ulang.",
+      "studi": {
+        "judul": "Register Risiko Program Audit Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Register risiko dan pengendalian program",
+          "tabel": {
+            "head": ["Risiko", "Skor awal", "Pengendalian", "Skor sisa"],
+            "rows": [
+              ["R1 Auditor belum paham sistem uap", "4 × 4 = 16 (tinggi)", "Pelatihan teknis boiler dan tenaga ahli", "2 × 4 = 8 (sedang)"],
+              ["R2 Auditor mengaudit pekerjaannya sendiri", "3 × 5 = 15 (tinggi)", "Matriks bagian asal auditor", "1 × 5 = 5 (rendah)"],
+              ["R3 Data EnPI belum siap", "3 × 4 = 12 (sedang)", "Minta data dua minggu sebelum audit", "2 × 4 = 8 (sedang)"],
+              ["R6 Aplikasi rapat daring tidak aman", "2 × 3 = 6 (rendah)", "Pakai aplikasi yang disetujui", "1 × 3 = 3 (rendah)"]
+            ]
+          },
+          "catatan": "Batas golongan adalah aturan internal contoh. Skor sisa R2 dan R3 adalah ilustrasi tambahan."
+        }
+      }
+    },
+    {
+      "judul": "Program Audit Internal SMEn Tahunan Berbasis Risiko",
+      "poin": "Waktu audit dibagi menurut skor risiko tiap unit: bobot SEU, perubahan, dan hasil audit lalu.",
+      "butir": [
+        { "k": "Isi program", "t": "Unit audit, frekuensi, durasi, bulan, auditor, kriteria, lingkup, dan metode, termasuk bila sebagian audit jarak jauh." },
+        { "k": "Unit audit", "t": "Bisa berupa SEU, area fisik, atau proses sistem seperti tinjauan energi, EnPI, dan EnB." },
+        { "k": "Alasan", "t": "Waktu auditor terbatas, jadi boiler 38% energi tidak boleh diperiksa sedangkal penerangan kantor 4%." },
+        { "k": "Tiga faktor", "t": "Bobot SEU, perubahan sejak audit lalu, dan hasil audit lalu, masing-masing bernilai 1 sampai 3." },
+        { "k": "Bobot", "t": "Contoh internal: 0,5 untuk SEU, 0,25 untuk perubahan, dan 0,25 untuk hasil audit lalu." },
+        { "k": "Menyebar jadwal", "t": "Hindari bulan puncak produksi; unit dua kali setahun dibuat berjarak sekitar enam bulan." },
+        { "k": "Cakupan", "t": "Semua klausul 4–10 dan semua SEU sebaiknya tercakup dalam satu siklus 12 bulan." }
+      ],
+      "analogi": "Seperti dokter yang menjadwalkan kontrol: pasien dengan penyakit berat dan obat baru dipanggil lebih sering daripada pasien sehat.",
+      "ingat": "Simpan matriks skor bersama program, karena itulah alasan tertulis mengapa unit tertentu diaudit lebih sering.",
+      "studi": {
+        "judul": "Matriks Skor Unit Audit Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Matriks skor dan frekuensi program tahunan",
+          "tabel": {
+            "head": ["Unit audit", "Nilai SEU, perubahan, hasil lalu", "Skor", "Frekuensi × jam"],
+            "rows": [
+              ["A Sistem uap boiler", "3, 3, 2", "2,75", "2 × 6 = 12"],
+              ["B Mesin pemintalan", "2, 1, 3", "2,00", "1 × 4 = 4"],
+              ["C Kompresor udara", "2, 3, 2", "2,25", "1 × 4 = 4"],
+              ["D Chiller dan tata udara", "2, 1, 1", "1,50", "1 × 3 = 3"],
+              ["E Penerangan dan gedung", "1, 1, 1", "1,00", "1 × 3 = 3"],
+              ["F Tinjauan energi, EnPI, EnB", "3, 2, 2", "2,50", "2 × 6 = 12"],
+              ["G Kepemimpinan dan dukungan", "1, 2, 1", "1,25", "1 × 3 = 3"],
+              ["Total", "-", "-", "9 audit, 41 jam"]
+            ]
+          },
+          "catatan": "Angka ilustrasi pabrik tekstil fiktif di Bandung; aturan skor adalah contoh internal."
+        }
+      }
+    },
+    {
+      "judul": "Sumber Daya dan Peran Pengelola Program Audit",
+      "poin": "Pengelola program memastikan auditor cukup, kompeten, dan objektif sebelum program diajukan.",
+      "butir": [
+        { "k": "Siapa pengelola", "t": "Orang atau tim yang ditunjuk, sering wakil manajemen atau koordinator sistem manajemen terintegrasi." },
+        { "k": "Tugas", "t": "Menetapkan tujuan, menentukan risiko, memilih tim, menyediakan sumber daya, menyimpan catatan, memantau, dan meninjau." },
+        { "k": "Penekanan 2026", "t": "Pengelola harus mencegah pengaruh yang tidak semestinya terhadap jalannya program." },
+        { "k": "Kompetensi", "t": "Paham prinsip dan metode audit, standar, konteks organisasi, persyaratan hukum, serta SEU, EnPI, dan EnB." },
+        { "k": "Sumber daya", "t": "Jam auditor, biaya, waktu auditee, alat, dan teknologi seperti aplikasi rapat daring dan akses data meter." },
+        { "k": "Objektivitas", "t": "Setiap auditor dipetakan ke unit yang boleh dan tidak boleh ia audit menurut bagian asalnya." },
+        { "k": "Tenaga ahli", "t": "Membantu tim untuk SEU teknis, tetapi tidak membuat kesimpulan audit." }
+      ],
+      "analogi": "Pengelola program seperti pelatih tim: ia memilih pemain sesuai posisi, mengatur jam bermain, dan tidak menurunkan pemain untuk menilai timnya sendiri.",
+      "ingat": "Hitung jam-auditor sebelum program diajukan; program yang kekurangan auditor pasti gagal di tengah tahun.",
+      "studi": {
+        "judul": "Hitungan Jam-Auditor dan Matriks Penugasan Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Lembar hitung kecukupan sumber daya",
+          "tabel": {
+            "head": ["Komponen", "Hitungan", "Hasil"],
+            "rows": [
+              ["Jam lapangan", "41 jam × 2 auditor", "82 jam-auditor"],
+              ["Persiapan dan pelaporan", "9 audit × 4 jam-auditor", "36 jam-auditor"],
+              ["Kebutuhan total", "82 + 36", "118 jam-auditor"],
+              ["Ketersediaan", "6 auditor × 24 jam", "144 jam-auditor"],
+              ["Status", "118 ÷ 144 × 100%", "81,9%, cadangan 26 jam-auditor"]
+            ]
+          },
+          "catatan": "Angka ilustrasi; jam per auditor disepakati tertulis dengan atasan masing-masing."
+        }
+      }
+    },
+    {
+      "judul": "Pemantauan dan Peninjauan Program Audit",
+      "poin": "Program dipantau dengan indikator selama siklus, lalu ditinjau di akhir siklus untuk diperbaiki.",
+      "butir": [
+        { "k": "Pelaksanaan", "t": "Tiap audit diberi tujuan, lingkup, kriteria, metode, dan ketua tim; catatan program disimpan." },
+        { "k": "Catatan program", "t": "Jadwal, rencana, laporan, ketidaksesuaian, tindakan korektif, dan evaluasi auditor." },
+        { "k": "Yang dipantau", "t": "Kepatuhan jadwal, tercapainya tujuan, kinerja tim audit, dan umpan balik manajemen, auditee, serta auditor." },
+        { "k": "Indikator", "t": "Audit tepat waktu, SEU teraudit, tindakan korektif tepat waktu, dan skor umpan balik auditee." },
+        { "k": "Peninjauan", "t": "Menilai tren hasil, kesesuaian prosedur, kebutuhan pihak berkepentingan, dan efektivitas pengendalian risiko." },
+        { "k": "Keluaran", "t": "Laporan ke manajemen puncak dan perbaikan program tahun berikutnya." },
+        { "k": "Perhatian", "t": "Ketidaksesuaian yang turun belum tentu baik; cek juga apakah waktu audit dipotong." }
+      ],
+      "analogi": "Seperti memantau perjalanan dengan peta daring: selama jalan kamu cek posisi (pemantauan), setelah tiba kamu menilai rute untuk perjalanan berikutnya (peninjauan).",
+      "ingat": "Target yang tidak tercapai dicari penyebabnya dan diperbaiki, bukan diturunkan agar terlihat tercapai.",
+      "studi": {
+        "judul": "Indikator Program Audit Akhir Tahun Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Lembar pemantauan indikator program",
+          "tabel": {
+            "head": ["Indikator", "Target", "Hasil", "Status"],
+            "rows": [
+              ["Audit tepat waktu", "≥ 90%", "7 ÷ 9 = 77,8%", "Tidak tercapai"],
+              ["SEU teraudit", "100%", "4 ÷ 4 = 100%", "Tercapai"],
+              ["Tindakan korektif tepat waktu", "≥ 85%", "18 ÷ 22 = 81,8%", "Tidak tercapai"],
+              ["Ketidaksesuaian per audit", "Di bawah 3,0", "22 ÷ 8 = 2,75", "Tercapai"],
+              ["Keputusan", "-", "Latih dua auditor baru, pasang pengingat tenggat", "Dilaporkan ke manajemen puncak"]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Persyaratan Klausul 9.2 ISO 50001 dan Pelaporan ke Manajemen",
+      "poin": "Audit internal harus terencana, objektif, menilai kinerja energi, dan hasilnya dilaporkan ke manajemen terkait.",
+      "butir": [
+        { "k": "Klausul 9.2.1", "t": "Audit pada interval terencana untuk menilai peningkatan kinerja energi, kesesuaian, dan efektivitas SMEn." },
+        { "k": "9.2.2 a)", "t": "Program memuat frekuensi, metode, tanggung jawab, persyaratan perencanaan, dan pelaporan." },
+        { "k": "9.2.2 b)", "t": "Kriteria dan lingkup tiap audit ditetapkan." },
+        { "k": "9.2.2 c)", "t": "Auditor dipilih dan audit dilakukan agar objektif dan tidak memihak." },
+        { "k": "9.2.2 d) dan e)", "t": "Hasil dilaporkan ke manajemen terkait, dan tindakan yang perlu diambil dijalankan." },
+        { "k": "9.2.2 f)", "t": "Informasi terdokumentasi tentang program dan hasil audit disimpan." },
+        { "k": "Manajemen terkait", "t": "Edisi 2018 memakai istilah ini, tidak hanya manajemen puncak; ringkasannya masuk tinjauan manajemen klausul 9.3." },
+        { "k": "Tindak lanjut", "t": "Ketidaksesuaian ditindaklanjuti menurut klausul 10.1, dibahas di modul 3Y.04." }
+      ],
+      "analogi": "Klausul 9.2 seperti aturan ujian sekolah: jadwalnya diumumkan, soalnya jelas, pengawasnya bukan guru kelas sendiri, dan hasilnya dilaporkan ke orang tua.",
+      "ingat": "Laporan audit internal SMEn harus menyebut status kinerja energi, bukan hanya daftar ketidaksesuaian.",
+      "studi": {
+        "judul": "Status Kinerja Energi dalam Laporan Audit Internal",
+        "keluaran": {
+          "judul": "Ringkasan laporan ke manajemen terkait",
+          "tabel": {
+            "head": ["Butir laporan", "Isi", "Penerima"],
+            "rows": [
+              ["EnPI pemintalan", "1.250 menjadi 1.190 kWh per ton, membaik 4,8% (target 5%)", "Kepala produksi pemintalan"],
+              ["Cakupan audit SEU", "38 + 22 + 14 + 12 = 86% energi pabrik", "Tim energi"],
+              ["Ketidaksesuaian", "Daftar temuan beserta tenggat tindakan korektif", "Manajer area terkait"],
+              ["Ringkasan tahunan", "Status program, kinerja energi, dan tren temuan", "Tinjauan manajemen (klausul 9.3)"]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh pendalaman."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      { "k": "Pusat", "t": "Mulailah dari kotak tengah, yaitu audit internal SMEn berbasis ISO 19011:2026." },
+      { "k": "Dasar", "t": "Dua cabang pertama adalah dasar: prinsip audit dan jenis audit." },
+      { "k": "Inti kerja", "t": "Cabang ketiga dan keempat adalah inti kerja pengelola: tujuan, risiko, program, dan sumber daya." },
+      { "k": "Penutup siklus", "t": "Cabang kelima menghubungkan semuanya ke klausul 9.2 ISO 50001 dan peninjauan program." }
+    ],
+    "cabang": [
+      "Prinsip audit: integritas, penyajian yang adil, kecermatan, dan kerahasiaan; independensi dan pendekatan berbasis bukti; serta pendekatan berbasis risiko yang sudah ada sejak 2018.",
+      "Jenis audit: pihak pertama adalah audit internal; pihak kedua oleh pelanggan dan pihak ketiga oleh lembaga independen; serta audit gabungan, bersama, dan terintegrasi.",
+      "Tujuan, risiko, dan peluang: tujuan program yang terukur, register risiko dengan skor kemungkinan × dampak, dan peluang seperti audit gabungan dan data meter daring.",
+      "Program tahunan berbasis risiko: skor dari bobot SEU, perubahan, dan hasil audit lalu menentukan frekuensi dan durasi, lalu dicocokkan dengan jam-auditor dan peran pengelola.",
+      "Klausul 9.2 dan peninjauan: interval terencana, kriteria dan lingkup, auditor objektif, laporan ke manajemen terkait, serta pemantauan indikator dan peninjauan program."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Program Audit Internal SMEn",
+      "alasan": "Tujuan dan risiko harus diketahui lebih dulu, karena keduanya menentukan unit, frekuensi, dan auditor yang dibutuhkan.",
+      "langkah": [
+        { "k": "Tetapkan tujuan", "klausul": "ISO 19011 klausul 5", "t": "Turunkan tujuan terukur dari kebijakan energi, kebutuhan manajemen, dan persyaratan hukum.", "hasil": "Daftar tujuan dan indikator program" },
+        { "k": "Tentukan risiko dan peluang", "klausul": "ISO 19011 klausul 5", "t": "Nilai risiko program dengan kemungkinan × dampak dan beri pengendalian.", "hasil": "Register risiko dan peluang" },
+        { "k": "Beri skor unit audit", "klausul": "ISO 19011 klausul 5", "t": "Nilai bobot SEU, perubahan, dan hasil audit lalu tiap unit.", "hasil": "Matriks skor unit audit" },
+        { "k": "Tetapkan frekuensi dan jadwal", "klausul": "ISO 50001 9.2.2 a)", "t": "Turunkan frekuensi dan durasi dari skor, lalu sebar ke 12 bulan.", "hasil": "Jadwal audit tahunan" },
+        { "k": "Hitung sumber daya dan petakan auditor", "klausul": "ISO 50001 9.2.2 c)", "t": "Bandingkan kebutuhan dan ketersediaan jam-auditor, lalu tugaskan auditor yang objektif.", "hasil": "Lembar jam-auditor dan matriks penugasan" },
+        { "k": "Ajukan dan komunikasikan", "klausul": "ISO 50001 9.2.2 a)", "t": "Minta persetujuan manajemen dan kirim program ke auditee.", "hasil": "Program yang disetujui" },
+        { "k": "Pantau, tinjau, dan laporkan", "klausul": "ISO 50001 9.2.2 d) dan f)", "t": "Pantau indikator tiap triwulan, tinjau di akhir siklus, dan laporkan ke manajemen.", "hasil": "Laporan peninjauan dan program baru" }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Penyusunan Program Audit Internal SMEn PT Kemas Plastik Nusantara",
+    "cerita": [
+      { "k": "Tokoh", "t": "Hendra, koordinator sistem manajemen terintegrasi PT Kemas Plastik Nusantara, pabrik kemasan plastik injeksi di Tangerang (perusahaan fiktif)." },
+      { "k": "Kondisi", "t": "Pabrik memegang sertifikat ISO 50001 dan ISO 14001; konsumsi energinya di atas ambang wajib manajemen energi PP 33/2023." },
+      { "k": "Masalah lama", "t": "Program tahun lalu memberi waktu sama untuk semua area, dan auditor dari produksi mengaudit mesin injeksi bagiannya sendiri." },
+      { "k": "Permintaan", "t": "Direktur pabrik meminta program 2027 berbasis risiko, objektif, dan realistis terhadap jam auditor yang tersedia." }
+    ],
+    "data": [
+      ["Pangsa energi", "Mesin injeksi 46%, chiller proses 20%, kompresor 15%, gedung dan penerangan 9%, lain-lain 10%"],
+      ["SEU", "Mesin injeksi, chiller proses, dan kompresor"],
+      ["Nilai faktor (SEU, perubahan, hasil lalu)", "A injeksi 3, 2, 3; B chiller 2, 3, 1; C kompresor 2, 1, 2; D gedung 1, 1, 1; E tinjauan energi 3, 1, 2; F kepemimpinan 1, 3, 1"],
+      ["Bobot skor (aturan internal)", "SEU 0,5; perubahan 0,25; hasil audit lalu 0,25"],
+      ["Aturan frekuensi (aturan internal)", "Skor ≥ 2,5: 2 kali × 6 jam; 1,75 sampai < 2,5: 1 kali × 4 jam; < 1,75: 1 kali × 3 jam"],
+      ["Auditor tersedia", "4 orang × 20 jam per tahun; 2 auditor per audit; persiapan dan pelaporan 4 jam-auditor per audit"]
+    ],
+    "tanya": "Berapa skor dan frekuensi tiap unit, berapa kebutuhan jam-auditor, cukupkah auditor yang ada, dan bagaimana penugasan auditor yang objektif?",
+    "langkah": [
+      { "t": "Tetapkan tujuan program", "isi": "Tujuan 2027: ketiga SEU dan semua klausul 4–10 diaudit dalam 12 bulan, EnPI mesin injeksi diverifikasi, dan kepatuhan jadwal ≥ 90%.", "kenapa": "Tujuan terukur menjadi dasar memilih unit, frekuensi, dan indikator pemantauan." },
+      { "t": "Hitung skor tiap unit", "isi": "A = 0,5 × 3 + 0,25 × 2 + 0,25 × 3 = 1,5 + 0,5 + 0,75 = 2,75. B = 1,0 + 0,75 + 0,25 = 2,0. C = 1,0 + 0,25 + 0,5 = 1,75. D = 0,5 + 0,25 + 0,25 = 1,0. E = 1,5 + 0,25 + 0,5 = 2,25. F = 0,5 + 0,75 + 0,25 = 1,5.", "kenapa": "Skor membuat pembagian waktu audit bisa dijelaskan, bukan berdasarkan kebiasaan." },
+      { "t": "Tetapkan frekuensi dan jam", "isi": "A: 2 × 6 = 12 jam. B, C, dan E: masing-masing 1 × 4 = 4 jam. D dan F: masing-masing 1 × 3 = 3 jam. Jumlah audit 2 + 1 + 1 + 1 + 1 + 1 = 7. Jam lapangan 12 + 4 + 4 + 3 + 4 + 3 = 30 jam.", "kenapa": "Mesin injeksi punya pangsa terbesar dan temuan berulang, jadi diaudit dua kali." },
+      { "t": "Hitung kebutuhan sumber daya", "isi": "Lapangan 30 × 2 = 60 jam-auditor. Persiapan 7 × 4 = 28 jam-auditor. Kebutuhan 60 + 28 = 88. Tersedia 4 × 20 = 80. Pemakaian 88 ÷ 80 × 100% = 110%, kurang 8 jam-auditor.", "kenapa": "Program yang melebihi jam tersedia pasti tertunda di tengah tahun." },
+      { "t": "Atasi kekurangan auditor", "isi": "Wati dari bagian personalia dan K3 dilatih sebagai auditor kelima. Ketersediaan menjadi 5 × 20 = 100 jam-auditor. Pemakaian 88 ÷ 100 × 100% = 88%, cadangan 12 jam-auditor.", "kenapa": "Menambah auditor lebih baik daripada memangkas audit SEU." },
+      { "t": "Petakan auditor secara objektif", "isi": "Sari (produksi injeksi) tidak mengaudit A, Joko (utilitas) tidak mengaudit B dan C, Wati tidak mengaudit F karena mengelola kompetensi. Beban per audit = jam lapangan + 2. Rina 19, Tono 16, Sari 17, Joko 16, Wati 20; total 88 jam-auditor.", "kenapa": "Klausul 9.2.2 c) meminta audit objektif dan tidak memihak, dan tak ada auditor yang melebihi 20 jam." }
+    ],
+    "jawaban": "Skor: injeksi 2,75 (dua kali, 12 jam), tinjauan energi 2,25, chiller 2,0, kompresor 1,75 (masing-masing sekali, 4 jam), kepemimpinan 1,5 dan gedung 1,0 (masing-masing sekali, 3 jam). Program berisi 7 audit, 30 jam lapangan, dan butuh 88 jam-auditor. Empat auditor (80 jam) tidak cukup, jadi satu auditor baru dilatih sehingga pemakaian menjadi 88% dengan penugasan yang objektif.",
+    "pelajaran": [
+      { "k": "Berbasis risiko", "t": "Skor tertulis membuat pembagian waktu audit adil terhadap risiko dan mudah dijelaskan ke auditor sertifikasi." },
+      { "k": "Realistis", "t": "Program harus dicocokkan dengan jam auditor sebelum disetujui." },
+      { "k": "Objektif", "t": "Matriks bagian asal auditor mencegah auditor mengaudit pekerjaannya sendiri." }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Tetapkan tujuan program audit",
+      "cara": "Turunkan tujuan dari kebijakan energi, kebutuhan manajemen, persyaratan hukum, dan risiko. Tulis setiap tujuan dengan indikator dan target yang bisa diukur.",
+      "kenapa": "Tujuan menjadi arah pemilihan unit, frekuensi, dan indikator pemantauan.",
+      "hasil": "Daftar tujuan program dengan indikator dan target.",
+      "contoh": {
+        "judul": "Tujuan program 2027 PT Kemas Plastik Nusantara",
+        "tabel": {
+          "head": ["Tujuan program", "Indikator", "Target"],
+          "rows": [
+            ["Semua SEU teraudit", "SEU teraudit dalam 12 bulan", "3 dari 3 (100%)"],
+            ["Semua klausul tercakup", "Klausul 4–10 teraudit", "100%"],
+            ["Verifikasi kinerja energi", "EnPI mesin injeksi dihitung ulang dari data mentah", "2 kali setahun"],
+            ["Program berjalan sesuai rencana", "Audit tepat waktu", "≥ 90%"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tentukan risiko dan peluang program",
+      "cara": "Daftar hal yang bisa menggagalkan program dan kesempatan untuk memperbaikinya. Beri skor kemungkinan × dampak, lalu tetapkan pengendalian untuk risiko tinggi.",
+      "kenapa": "Risiko yang tidak dikendalikan sejak awal biasanya muncul di tengah tahun sebagai audit yang batal.",
+      "hasil": "Register risiko dan peluang program.",
+      "contoh": {
+        "judul": "Register risiko dan peluang program 2027",
+        "tabel": {
+          "head": ["Risiko atau peluang", "Kemungkinan × dampak", "Skor", "Tindakan"],
+          "rows": [
+            ["Jam auditor kurang (88 lawan 80)", "4 × 4", "16 (tinggi)", "Latih auditor kelima"],
+            ["Auditor produksi mengaudit mesin injeksi", "3 × 5", "15 (tinggi)", "Matriks bagian asal auditor"],
+            ["Data EnPI injeksi belum lengkap", "3 × 3", "9 (sedang)", "Minta data dua minggu sebelum audit"],
+            ["Peluang: audit gabungan dengan ISO 14001", "-", "-", "Gabungkan audit unit kepemimpinan"]
+          ]
+        },
+        "catatan": "Batas golongan memakai contoh internal: 15 ke atas tinggi, 8–14 sedang, 7 ke bawah rendah."
+      }
+    },
+    {
+      "t": "Daftar unit audit dan beri skor",
+      "cara": "Bagi lingkup SMEn menjadi unit audit berupa SEU, area, atau proses sistem. Beri nilai 1–3 untuk bobot SEU, perubahan, dan hasil audit lalu, lalu hitung skor tertimbangnya.",
+      "kenapa": "Skor membuat pembagian waktu audit bisa dijelaskan dan diperiksa ulang.",
+      "hasil": "Matriks skor unit audit.",
+      "contoh": {
+        "judul": "Matriks skor unit audit 2027",
+        "tabel": {
+          "head": ["Unit audit", "Nilai SEU, perubahan, hasil lalu", "Hitungan", "Skor"],
+          "rows": [
+            ["A Mesin injeksi (46%)", "3, 2, 3", "1,5 + 0,5 + 0,75", "2,75"],
+            ["B Chiller proses (20%)", "2, 3, 1", "1,0 + 0,75 + 0,25", "2,00"],
+            ["C Kompresor (15%)", "2, 1, 2", "1,0 + 0,25 + 0,5", "1,75"],
+            ["D Gedung dan penerangan (9%)", "1, 1, 1", "0,5 + 0,25 + 0,25", "1,00"],
+            ["E Tinjauan energi, EnPI, EnB", "3, 1, 2", "1,5 + 0,25 + 0,5", "2,25"],
+            ["F Kepemimpinan, dukungan, perbaikan", "1, 3, 1", "0,5 + 0,75 + 0,25", "1,50"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tetapkan frekuensi, durasi, dan bulan",
+      "cara": "Turunkan frekuensi dan durasi dari skor memakai aturan internal. Sebar audit ke 12 bulan dengan menghindari puncak produksi dan perawatan besar.",
+      "kenapa": "Interval terencana adalah kewajiban klausul 9.2.1, dan jadwal yang tersebar memudahkan auditee.",
+      "hasil": "Jadwal audit tahunan.",
+      "contoh": {
+        "judul": "Jadwal audit internal SMEn 2027",
+        "tabel": {
+          "head": ["Unit audit", "Frekuensi × jam", "Bulan"],
+          "rows": [
+            ["E Tinjauan energi, EnPI, EnB", "1 × 4 = 4", "Februari"],
+            ["A Mesin injeksi", "2 × 6 = 12", "Maret dan September"],
+            ["B Chiller proses", "1 × 4 = 4", "Mei"],
+            ["C Kompresor", "1 × 4 = 4", "Juli"],
+            ["F Kepemimpinan, dukungan, perbaikan", "1 × 3 = 3", "Oktober"],
+            ["D Gedung dan penerangan", "1 × 3 = 3", "November"],
+            ["Total", "7 audit, 30 jam", "Februari sampai November"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung sumber daya dan petakan auditor",
+      "cara": "Kalikan jam lapangan dengan jumlah auditor per tim, tambahkan jam persiapan dan pelaporan, lalu bandingkan dengan jam tersedia. Tugaskan auditor menurut bagian asalnya agar tidak ada yang mengaudit pekerjaannya sendiri.",
+      "kenapa": "Klausul 9.2.2 c) meminta audit objektif, dan program tanpa auditor yang cukup tidak akan berjalan.",
+      "hasil": "Lembar jam-auditor dan matriks penugasan auditor.",
+      "contoh": {
+        "judul": "Matriks penugasan auditor 2027",
+        "tabel": {
+          "head": ["Auditor", "Bagian asal", "Audit yang ditugaskan", "Jam-auditor"],
+          "rows": [
+            ["Rina", "Mutu", "A Maret, C, F", "8 + 6 + 5 = 19"],
+            ["Tono", "Gudang dan perencanaan produksi", "A Maret, A September", "8 + 8 = 16"],
+            ["Sari", "Produksi injeksi", "B, C, D", "6 + 6 + 5 = 17"],
+            ["Joko", "Utilitas", "D, E, F", "5 + 6 + 5 = 16"],
+            ["Wati (auditor baru)", "Personalia dan K3", "A September, B, E", "8 + 6 + 6 = 20"],
+            ["Total", "5 auditor", "14 penugasan", "88 dari 100 jam-auditor (88%)"]
+          ]
+        },
+        "catatan": "Beban per audit per auditor = jam lapangan + 2 jam persiapan dan pelaporan. Sari tidak mengaudit A, Joko tidak mengaudit B dan C, Wati tidak mengaudit F."
+      }
+    },
+    {
+      "t": "Ajukan program untuk disetujui",
+      "cara": "Susun program dalam satu dokumen berisi tujuan, unit, jadwal, metode, kriteria, auditor, dan sumber daya. Minta persetujuan direktur dan kirim ke semua auditee.",
+      "kenapa": "Persetujuan manajemen adalah bentuk dukungan yang mengendalikan risiko jadwal dikalahkan produksi.",
+      "hasil": "Program audit internal yang disetujui dan dikomunikasikan.",
+      "contoh": {
+        "judul": "Ringkasan isi program yang diajukan",
+        "tabel": {
+          "head": ["Isi program", "Keterangan"],
+          "rows": [
+            ["Tujuan", "Ketiga SEU dan klausul 4–10 teraudit; EnPI injeksi diverifikasi; jadwal ≥ 90%"],
+            ["Unit dan frekuensi", "6 unit, 7 audit, 30 jam lapangan"],
+            ["Metode", "Di lokasi; unit E hibrida dengan data meter daring lewat aplikasi yang disetujui bagian TI"],
+            ["Kriteria", "ISO 50001:2018, kebijakan energi, prosedur operasi SEU, target EnPI, PP 33/2023"],
+            ["Sumber daya", "5 auditor, 88 dari 100 jam-auditor"],
+            ["Persetujuan", "Direktur pabrik, Januari 2027"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Pantau program tiap triwulan",
+      "cara": "Hitung indikator program setiap akhir triwulan dan bandingkan dengan target. Bila ada yang meleset, cari penyebabnya dan sesuaikan program saat itu juga.",
+      "kenapa": "Masalah yang ketahuan di tengah tahun masih bisa diperbaiki sebelum siklus berakhir.",
+      "hasil": "Laporan pemantauan triwulan.",
+      "contoh": {
+        "judul": "Pemantauan program sampai akhir Juni 2027",
+        "tabel": {
+          "head": ["Indikator", "Target", "Hasil sampai Juni", "Status"],
+          "rows": [
+            ["Audit tepat waktu", "≥ 90%", "3 dari 3 = 100%", "Tercapai"],
+            ["SEU teraudit", "3 dari 3 di akhir tahun", "2 dari 3 = 66,7%", "Sesuai jadwal"],
+            ["Tindakan korektif tepat waktu", "≥ 85%", "5 dari 6 = 83,3%", "Belum tercapai"],
+            ["Umpan balik auditee", "≥ 4,0 dari 5", "4,3", "Tercapai"]
+          ]
+        },
+        "catatan": "Audit sampai Juni: tinjauan energi (Februari), mesin injeksi (Maret), dan chiller (Mei)."
+      }
+    },
+    {
+      "t": "Tinjau dan perbaiki program di akhir siklus",
+      "cara": "Nilai tercapainya tujuan, tren temuan, dan efektivitas pengendalian risiko. Laporkan ke manajemen puncak dan masukkan perbaikannya ke program tahun berikutnya.",
+      "kenapa": "Peninjauan menutup siklus dan membuat program terus membaik.",
+      "hasil": "Laporan peninjauan program dan keputusan untuk program 2028.",
+      "contoh": {
+        "judul": "Peninjauan program akhir 2027",
+        "tabel": {
+          "head": ["Hal yang ditinjau", "Hasil", "Keputusan untuk 2028"],
+          "rows": [
+            ["Audit tepat waktu", "6 dari 7 = 85,7% (target 90%)", "Geser audit Juli yang bentrok dengan perawatan tahunan"],
+            ["Tindakan korektif tepat waktu", "15 dari 17 = 88,2%", "Pertahankan pengingat tenggat"],
+            ["EnPI mesin injeksi", "0,860 menjadi 0,830 kWh per kg, membaik 3,5% (target 4%)", "Unit A tetap dua kali; fokus pada setpoint suhu"],
+            ["Sumber daya", "Pemakaian 88%, tanpa kekurangan", "Pertahankan lima auditor"]
+          ]
+        },
+        "catatan": "Peningkatan EnPI = (0,860 − 0,830) ÷ 0,860 × 100% = 3,5%. Angka ilustrasi."
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 19011:2026 adalah pedoman edisi keempat yang tetap memuat tujuh prinsip audit; pendekatan berbasis risiko sudah ada sejak 2018.",
+    "Audit internal SMEn adalah audit pihak pertama; audit gabungan memeriksa beberapa sistem sekaligus, audit bersama melibatkan beberapa organisasi pengaudit.",
+    "Program audit dikelola dalam siklus: tujuan, risiko dan peluang, susun, laksanakan, pantau, lalu tinjau dan perbaiki.",
+    "Skor unit dari bobot SEU, perubahan, dan hasil audit lalu menentukan frekuensi dan durasi audit.",
+    "Kebutuhan jam-auditor harus dihitung dan dicocokkan dengan jam tersedia sebelum program disetujui.",
+    "Auditor tidak boleh mengaudit bagian atau pekerjaannya sendiri; matriks bagian asal mencegahnya.",
+    "Klausul 9.2 ISO 50001:2018 meminta interval terencana, kriteria dan lingkup, auditor objektif, laporan ke manajemen terkait, tindakan, dan bukti tersimpan.",
+    "Laporan audit internal harus menyebut apakah kinerja energi membaik, bukan hanya daftar ketidaksesuaian."
+  ],
+  "cek": [
+    { "q": "Sebutkan tujuh prinsip audit dalam ISO 19011:2026.", "a": "Integritas, penyajian yang adil, kecermatan profesional, kerahasiaan, independensi, pendekatan berbasis bukti, dan pendekatan berbasis risiko." },
+    { "q": "Jenis audit apa yang terjadi bila pelanggan mengaudit pemasoknya?", "a": "Audit pihak kedua, karena pengauditnya punya kepentingan terhadap auditee." },
+    { "q": "Apa beda program audit dan rencana audit?", "a": "Program mengatur rangkaian audit selama satu siklus, misalnya setahun. Rencana audit mengatur rincian satu audit." },
+    { "q": "Unit bernilai SEU 3, perubahan 1, hasil lalu 3. Berapa skornya dengan bobot 0,5; 0,25; 0,25?", "a": "Skor = 1,5 + 0,25 + 0,75 = 2,5, sehingga diaudit dua kali setahun menurut aturan contoh." },
+    { "q": "Program butuh 96 jam-auditor dan lima auditor tersedia 18 jam masing-masing. Cukupkah?", "a": "Ketersediaan 5 × 18 = 90 jam-auditor. Pemakaian 96 ÷ 90 × 100% = 106,7%, jadi kurang 6 jam-auditor dan perlu auditor tambahan atau jadwal diatur ulang." },
+    { "q": "Mengapa kepala bagian tidak boleh mengaudit areanya sendiri walaupun paling paham?", "a": "Karena melanggar prinsip independensi dan klausul 9.2.2 c) yang meminta audit objektif dan tidak memihak. Pengetahuan teknisnya bisa dipakai lewat tenaga ahli lain yang tidak memimpin area itu." },
+    { "q": "Laporan audit internal hanya berisi daftar ketidaksesuaian. Apa yang kurang menurut klausul 9.2.1 ISO 50001:2018?", "a": "Informasi apakah SMEn meningkatkan kinerja energi, misalnya perbandingan EnPI terhadap EnB, yang merupakan tujuan audit internal paling khas ISO 50001." }
+  ]
+}

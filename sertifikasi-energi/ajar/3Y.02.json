@@ -1,0 +1,1451 @@
+{
+  "kode": "3Y.02",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Persiapan audit seperti dokter yang membaca rekam medis sebelum pasien masuk, sehingga waktu periksa yang singkat dipakai untuk hal paling penting."
+      },
+      {
+        "k": "Risiko tanpa persiapan",
+        "t": "Tanpa persiapan, auditor bisa tiba saat personel kunci cuti, data meter belum siap, atau area berisiko tinggi hanya diperiksa sebentar."
+      },
+      {
+        "k": "Isi unit",
+        "t": "Unit ini mengajarkan cara memulai audit, meninjau dokumen SMEn, menyusun rencana audit, daftar periksa, sampling, dan pembagian tugas tim."
+      }
+    ],
+    "bisa": [
+      "Menilai kelayakan audit dari kecukupan informasi, kerja sama auditee, serta waktu dan sumber daya dalam jam-auditor.",
+      "Meninjau kebijakan energi, tinjauan energi, SEU, EnPI, EnB, dan rencana aksi, lalu menghitung cakupan SEU dan kemajuan EnPI.",
+      "Menyusun rencana audit berbasis risiko dengan alokasi jam per proses, auditor per klausul, dan sesi di lokasi atau jarak jauh.",
+      "Menulis daftar periksa klausul 4–10 ISO 50001 berisi pertanyaan terbuka dan bukti yang dicari.",
+      "Menghitung ukuran sampel statistik dan sampel lokasi, lalu membagi tugas tim dengan matriks independensi."
+    ],
+    "hasil": "Paket persiapan audit internal SMEn: catatan kontak dan uji kelayakan, catatan tinjauan dokumen, rencana audit berbasis risiko, daftar periksa klausul 4–10, rencana sampling, dan matriks tugas tim.",
+    "bekal": "Sebaiknya kamu sudah memahami persyaratan ISO 50001 dan prinsip serta program audit dari modul 3Y.01."
+  },
+  "singkatan": [
+    {
+      "s": "SMEn",
+      "p": "Sistem Manajemen Energi",
+      "a": "Cara organisasi mengelola energi secara teratur agar kinerja energinya terus membaik, mengikuti ISO 50001."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Badan internasional penyusun standar, misalnya ISO 50001 untuk SMEn dan ISO 19011 untuk pedoman audit."
+    },
+    {
+      "s": "IEC",
+      "p": "International Electrotechnical Commission",
+      "a": "Badan internasional penyusun standar kelistrikan; bersama ISO menerbitkan beberapa dokumen gabungan."
+    },
+    {
+      "s": "TS",
+      "p": "Technical Specification (spesifikasi teknis)",
+      "a": "Jenis dokumen ISO atau IEC yang memberi pedoman teknis, misalnya ISO/IEC TS 17012:2024 tentang audit jarak jauh."
+    },
+    {
+      "s": "SEU",
+      "p": "Significant Energy Use (penggunaan energi signifikan)",
+      "a": "Pemakaian energi yang besar atau berpeluang besar diperbaiki, menurut kriteria yang ditetapkan organisasi."
+    },
+    {
+      "s": "EnPI",
+      "p": "Energy Performance Indicator (indikator kinerja energi)",
+      "a": "Ukuran kinerja energi, misalnya kWh per ton produk."
+    },
+    {
+      "s": "EnB",
+      "p": "Energy Baseline (baseline energi)",
+      "a": "Rujukan kuantitatif kinerja energi pada periode dasar yang menjadi pembanding EnPI."
+    },
+    {
+      "s": "IAF",
+      "p": "International Accreditation Forum",
+      "a": "Forum badan akreditasi dunia yang menerbitkan dokumen wajib bagi lembaga sertifikasi."
+    },
+    {
+      "s": "MD",
+      "p": "Mandatory Document (dokumen wajib)",
+      "a": "Dokumen wajib IAF; IAF MD 1 mengatur sampling lokasi pada sertifikasi organisasi banyak lokasi."
+    },
+    {
+      "s": "PP",
+      "p": "Peraturan Pemerintah",
+      "a": "Peraturan di bawah undang-undang, misalnya PP 33/2023 tentang konservasi energi."
+    },
+    {
+      "s": "TI",
+      "p": "Teknologi Informasi",
+      "a": "Sarana komputer, jaringan, dan aplikasi, misalnya platform panggilan video untuk sesi audit jarak jauh."
+    },
+    {
+      "s": "WIB",
+      "p": "Waktu Indonesia Barat",
+      "a": "Zona waktu Jakarta dan Sumatra; dipakai saat menulis jam di rencana audit."
+    },
+    {
+      "s": "WITA",
+      "p": "Waktu Indonesia Tengah",
+      "a": "Zona waktu Bali, Sulawesi, dan Kalimantan bagian timur, satu jam lebih awal dari WIB."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik utama di Indonesia; rekeningnya menjadi salah satu sumber data energi."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Auditee",
+      "a": "Organisasi atau bagian yang diaudit.",
+      "contoh": "Pabrik PT Sinar Kemasan dan tim manajemen energinya adalah auditee audit internal SMEn."
+    },
+    {
+      "t": "Kriteria audit",
+      "a": "Persyaratan yang menjadi pembanding bukti audit.",
+      "contoh": "ISO 50001:2018 dengan Amandemen 1:2024 dan prosedur SMEn perusahaan."
+    },
+    {
+      "t": "Lingkup audit",
+      "a": "Batas audit: lokasi, proses, unit, dan periode yang diperiksa.",
+      "contoh": "Seluruh pabrik di Cikarang, periode data energi tahun 2025."
+    },
+    {
+      "t": "Kelayakan audit",
+      "a": "Keyakinan bahwa audit bisa mencapai tujuannya dengan informasi, kerja sama, waktu, dan sumber daya yang ada.",
+      "contoh": "Audit ditunda karena data submeter SEU baru tersedia 75%."
+    },
+    {
+      "t": "Rencana audit",
+      "a": "Uraian kegiatan satu audit: tujuan, lingkup, kriteria, lokasi, jadwal, metode, dan peran tim.",
+      "contoh": "Jadwal dua hari dengan slot per proses dan nama auditor tiap slot."
+    },
+    {
+      "t": "Jam-auditor",
+      "a": "Satuan beban kerja audit: satu auditor bekerja satu jam.",
+      "contoh": "Dua auditor selama 2 hari × 7 jam memberi 28 jam-auditor."
+    },
+    {
+      "t": "Skor risiko",
+      "a": "Angka prioritas sebuah area untuk menentukan seberapa dalam area itu diperiksa.",
+      "contoh": "Mesin injeksi sebagai SEU terbesar diberi skor 3 dari skala 1–3."
+    },
+    {
+      "t": "Daftar periksa",
+      "a": "Dokumen kerja berisi pertanyaan, rujukan klausul, bukti yang dicari, dan sampel. Alat bantu, bukan batas audit.",
+      "contoh": "Baris klausul 6.3: tunjukkan cara SEU ditetapkan dan data yang dipakai."
+    },
+    {
+      "t": "Bukti objektif",
+      "a": "Data yang mendukung keberadaan atau kebenaran sesuatu.",
+      "contoh": "Sertifikat kalibrasi meter kompresor dengan nomor seri yang cocok."
+    },
+    {
+      "t": "Populasi",
+      "a": "Seluruh rekaman atau kejadian yang ingin disimpulkan dari sampel.",
+      "contoh": "240 perintah kerja pemeliharaan SEU selama setahun."
+    },
+    {
+      "t": "Sampling berbasis pertimbangan",
+      "a": "Memilih sampel dengan keahlian auditor dan alasan risiko.",
+      "contoh": "Memilih bulan dengan penyimpangan EnPI terbesar."
+    },
+    {
+      "t": "Sampling statistik",
+      "a": "Memilih sampel secara acak dengan tingkat keyakinan dan laju deviasi yang ditetapkan, sehingga hasilnya bisa digeneralisasi.",
+      "contoh": "59 perintah kerja dipilih acak untuk keyakinan 95% dan deviasi 5%."
+    },
+    {
+      "t": "Audit hibrida",
+      "a": "Audit yang memadukan kegiatan di lokasi dan kegiatan jarak jauh.",
+      "contoh": "Wawancara direktur lewat panggilan video, observasi boiler di lokasi."
+    },
+    {
+      "t": "Dokumen kerja",
+      "a": "Bahan yang dipakai tim selama audit, misalnya daftar periksa, rencana sampling, dan formulir catatan bukti.",
+      "contoh": "Formulir catatan bukti berisi nomor dokumen dan nama yang diwawancara."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Alur Persiapan Audit Menurut ISO 19011:2026",
+      "inti": "Persiapan satu audit terdiri atas memulai audit (6.2) dan menyiapkan kegiatan audit (6.3).",
+      "butir": [
+        {
+          "k": "Edisi",
+          "t": "ISO 19011:2026 terbit Mei 2026 dan menggantikan edisi 2018."
+        },
+        {
+          "k": "Subklausul 6.1",
+          "t": "Memberi gambaran umum alur satu audit, dari penugasan sampai tindak lanjut."
+        },
+        {
+          "k": "Subklausul 6.2",
+          "t": "Memulai audit: ketua tim menghubungi auditee dan menilai kelayakan audit (6.2.3)."
+        },
+        {
+          "k": "Subklausul 6.3",
+          "t": "Menyiapkan kegiatan: tinjau dokumen (6.3.1), rencana audit (6.3.2), bagi tugas (6.3.3), dokumen kerja (6.3.4)."
+        },
+        {
+          "k": "Kriteria SMEn",
+          "t": "Audit internal SMEn memakai ISO 50001:2018 dengan Amandemen 1:2024 dan prosedur organisasi."
+        },
+        {
+          "k": "Dasar kewajiban",
+          "t": "ISO 50001 klausul 9.2 mewajibkan audit internal terencana dengan auditor yang objektif dan tidak berpihak."
+        }
+      ],
+      "analogi": "Seperti persiapan mendaki gunung: cek cuaca dan izin lebih dulu (kelayakan), baca peta jalur (tinjau dokumen), lalu susun jadwal dan bagi tugas rombongan."
+    },
+    {
+      "nama": "Dokumen Inti Sistem Manajemen Energi yang Ditinjau",
+      "inti": "Tinjauan awal menyasar dokumen yang menunjukkan cara organisasi mengelola dan mengukur kinerja energi.",
+      "butir": [
+        {
+          "k": "Kebijakan energi",
+          "t": "Komitmen manajemen untuk meningkatkan kinerja energi serta menyediakan informasi dan sumber daya."
+        },
+        {
+          "k": "Tinjauan energi",
+          "t": "Analisis pemakaian dan konsumsi energi, daftar SEU, variabel relevan, dan peluang perbaikan."
+        },
+        {
+          "k": "EnPI dan EnB",
+          "t": "Cara mengukur kinerja energi dan pembandingnya pada periode dasar, termasuk normalisasi dan kriteria revisi."
+        },
+        {
+          "k": "Rencana aksi",
+          "t": "Langkah perbaikan dengan penanggung jawab, sumber daya, jadwal, dan cara verifikasi hasil."
+        },
+        {
+          "k": "Rencana data energi",
+          "t": "Apa yang diukur untuk tiap SEU, seberapa sering, dan dengan alat apa."
+        }
+      ],
+      "analogi": "Seperti membaca rapor, catatan kesehatan, dan rencana belajar siswa sebelum bertemu orang tuanya.",
+      "rumus": "Cakupan SEU (%) = energi semua SEU ÷ total energi × 100. Perbaikan EnPI (%) = (EnB − EnPI) ÷ EnB × 100."
+    },
+    {
+      "nama": "Pendekatan Berbasis Risiko dalam Perencanaan Audit",
+      "inti": "Waktu audit dibagi menurut risiko, bukan sama rata per klausul.",
+      "butir": [
+        {
+          "k": "Risiko audit",
+          "t": "Risiko audit gagal mencapai tujuan, misalnya personel kunci tidak ada atau data belum siap."
+        },
+        {
+          "k": "Risiko pada SMEn",
+          "t": "Area yang perlu diuji lebih dalam: SEU besar, perubahan peralatan, EnPI memburuk, temuan lama terbuka."
+        },
+        {
+          "k": "Jadwal per proses",
+          "t": "Satu kunjungan ke area SEU memeriksa beberapa klausul sekaligus, misalnya 6.3, 7.2, 8.1, dan 9.1."
+        },
+        {
+          "k": "Rencana luwes",
+          "t": "Rencana boleh disesuaikan bila ada informasi baru selama audit, dengan sepengetahuan auditee."
+        }
+      ],
+      "analogi": "Seperti satpam yang lebih sering berkeliling di gudang barang mahal daripada di lorong kosong.",
+      "rumus": "Jam area = (skor area ÷ total skor) × jam pengumpulan bukti. Contoh: (3 ÷ 16) × 24 = 4,5 jam-auditor."
+    },
+    {
+      "nama": "Dasar Statistik Ukuran Sampel Audit",
+      "inti": "Ukuran sampel statistik ditentukan oleh tingkat keyakinan dan laju deviasi yang ditoleransi.",
+      "butir": [
+        {
+          "k": "Tingkat keyakinan",
+          "t": "Seberapa yakin auditor bahwa kesimpulan sampel berlaku untuk populasi, misalnya 95%."
+        },
+        {
+          "k": "Laju deviasi",
+          "t": "Persentase kesalahan tertinggi yang masih diterima, misalnya 5% rekaman tidak lengkap."
+        },
+        {
+          "k": "Syarat penerimaan",
+          "t": "Rumus tanpa kesalahan: populasi diterima hanya bila semua sampel sesuai."
+        },
+        {
+          "k": "Contoh angka",
+          "t": "Keyakinan 95% dan deviasi 5% memberi 59 sampel; 95% dan 10% memberi 29 sampel."
+        },
+        {
+          "k": "Sampel lokasi",
+          "t": "Acuan praktis untuk lokasi serupa adalah akar jumlah lokasi dibulatkan ke atas, mengikuti pola IAF MD 1."
+        }
+      ],
+      "analogi": "Seperti mencicipi beberapa sendok sup dari panci yang sudah diaduk: bila semua sendok enak, kamu cukup yakin seluruh panci enak.",
+      "rumus": "n = ln(1 − keyakinan) ÷ ln(1 − deviasi), dibulatkan ke atas. Sampel lokasi = √jumlah lokasi, dibulatkan ke atas."
+    },
+    {
+      "nama": "Independensi dan Objektivitas Auditor Internal",
+      "inti": "Auditor internal tidak boleh menilai pekerjaan atau bagiannya sendiri.",
+      "butir": [
+        {
+          "k": "Syarat ISO 50001",
+          "t": "Klausul 9.2 meminta auditor dipilih agar audit objektif dan tidak berpihak."
+        },
+        {
+          "k": "Aturan praktis",
+          "t": "Insinyur utilitas tidak mengaudit kompresor yang ia kelola; kepala produksi tidak mengaudit lininya sendiri."
+        },
+        {
+          "k": "Audit silang",
+          "t": "Organisasi kecil memakai auditor dari bagian lain atau dari perusahaan saudara."
+        },
+        {
+          "k": "Tenaga ahli",
+          "t": "Ahli teknis boleh mendampingi, tetapi kesimpulan tetap dibuat auditor."
+        }
+      ],
+      "analogi": "Seperti wasit sepak bola yang tidak boleh memimpin pertandingan tim yang dilatih saudaranya sendiri."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Memulai Audit: Kontak dengan Auditee dan Uji Kelayakan",
+      "poin": "Ketua tim menghubungi auditee untuk menyepakati hal praktis, lalu menilai apakah audit layak dijalankan.",
+      "butir": [
+        {
+          "k": "Penugasan",
+          "t": "Ketua tim menerima tujuan, lingkup, kriteria, dan perkiraan waktu dari pengelola program audit."
+        },
+        {
+          "k": "Isi kontak awal",
+          "t": "Saluran komunikasi, kewenangan, tujuan, lingkup, kriteria, metode, susunan tim, dan akses dokumen."
+        },
+        {
+          "k": "Hal praktis",
+          "t": "Tanggal, jam gilir, aturan keselamatan, izin area, alat pelindung diri, serta peran pemandu dan pengamat."
+        },
+        {
+          "k": "Kerahasiaan",
+          "t": "Data energi sering memuat biaya dan kapasitas produksi, jadi aturan kerahasiaan disepakati sejak awal."
+        },
+        {
+          "k": "Syarat kelayakan",
+          "t": "Informasi cukup, auditee bekerja sama, serta waktu dan sumber daya memadai, termasuk sarana TI."
+        },
+        {
+          "k": "Bila tidak layak",
+          "t": "Ketua tim melapor ke pengelola program dan mengusulkan alternatif, misalnya menggeser tanggal."
+        }
+      ],
+      "analogi": "Seperti menelepon tuan rumah sebelum bertamu: memastikan ia ada di rumah, pintu bisa dibuka, dan waktunya cocok.",
+      "ingat": "Bandingkan jam-auditor dibutuhkan dengan yang tersedia sebelum menyusun jadwal.",
+      "studi": {
+        "judul": "Uji Kelayakan Waktu dan Data Audit",
+        "keluaran": {
+          "judul": "Lembar uji kelayakan",
+          "tabel": {
+            "head": [
+              "Butir uji",
+              "Hitungan",
+              "Hasil",
+              "Status"
+            ],
+            "rows": [
+              [
+                "Jam-auditor dibutuhkan",
+                "20 + 4",
+                "24",
+                "Dasar"
+              ],
+              [
+                "Jam-auditor tersedia",
+                "2 × 7 × 1,5",
+                "21",
+                "Kurang 3"
+              ],
+              [
+                "Kelengkapan data SEU",
+                "9 ÷ 12 × 100%",
+                "75%",
+                "Belum lengkap"
+              ],
+              [
+                "Usulan tambah setengah hari",
+                "21 + 2 × 7 × 0,5",
+                "28",
+                "Cukup"
+              ],
+              [
+                "Kesimpulan",
+                "Tambah waktu dan lengkapi data",
+                "Layak setelah perbaikan",
+                "Dilaporkan ke pengelola program"
+              ]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh pendalaman."
+        }
+      }
+    },
+    {
+      "judul": "Tinjauan Informasi Terdokumentasi SMEn",
+      "poin": "Tim membaca dokumen inti SMEn untuk memahami sistem, menemukan celah awal, dan menentukan area berisiko.",
+      "butir": [
+        {
+          "k": "Dua keperluan",
+          "t": "Memahami operasi auditee untuk menyiapkan dokumen kerja, dan mendeteksi celah kelengkapan dokumen."
+        },
+        {
+          "k": "Dokumen inti",
+          "t": "Kebijakan energi, tinjauan energi, daftar SEU, EnPI, EnB, rencana aksi, dan rencana pengumpulan data energi."
+        },
+        {
+          "k": "Uji cakupan SEU",
+          "t": "Jumlahkan energi semua SEU, bagi dengan total energi, lalu bandingkan dengan kriteria organisasi."
+        },
+        {
+          "k": "Uji kemajuan EnPI",
+          "t": "Hitung persen perbaikan terhadap EnB dan bandingkan dengan target."
+        },
+        {
+          "k": "Satuan seragam",
+          "t": "Listrik dan bahan bakar disetarakan ke GJ dulu; 1 MWh sama dengan 3,6 GJ."
+        },
+        {
+          "k": "Sifat hasil",
+          "t": "Hasil tinjauan adalah catatan persiapan dan pertanyaan, bukan temuan audit."
+        }
+      ],
+      "analogi": "Seperti montir yang membaca buku servis mobil sebelum membuka kap mesin, supaya tahu bagian mana yang sering bermasalah.",
+      "ingat": "Celah dokumen menjadi pertanyaan di daftar periksa, lalu dibuktikan di lapangan.",
+      "studi": {
+        "judul": "Uji Cakupan SEU dan Kemajuan EnPI PT Sinar Kemasan",
+        "keluaran": {
+          "judul": "Catatan persiapan dari tinjauan dokumen",
+          "tabel": {
+            "head": [
+              "Uji",
+              "Hitungan",
+              "Hasil",
+              "Tindak lanjut"
+            ],
+            "rows": [
+              [
+                "Total energi",
+                "36.000 × 3,6 + 60.000",
+                "189.600 GJ",
+                "Dasar uji"
+              ],
+              [
+                "Energi semua SEU",
+                "54.432 + 23.328 + 18.144 + 60.000",
+                "155.904 GJ",
+                "Dasar uji"
+              ],
+              [
+                "Cakupan SEU",
+                "155.904 ÷ 189.600 × 100%",
+                "82,2%",
+                "Sesuai kriteria 80%"
+              ],
+              [
+                "EnPI listrik",
+                "36.000.000 ÷ 12.000",
+                "3.000 kWh/ton",
+                "Dasar uji"
+              ],
+              [
+                "Perbaikan EnPI",
+                "(3.150 − 3.000) ÷ 3.150 × 100%",
+                "4,8%",
+                "Di bawah target 5%"
+              ],
+              [
+                "Kesimpulan",
+                "Area berisiko",
+                "Klausul 6.2, 6.4, 6.5, 9.1",
+                "Diberi waktu lebih"
+              ]
+            ]
+          },
+          "catatan": "Kriteria SEU 80% adalah kriteria contoh milik organisasi, bukan angka dari standar."
+        }
+      }
+    },
+    {
+      "judul": "Rencana Audit Berbasis Risiko",
+      "poin": "Rencana audit menyusun jadwal per proses dan membagi jam menurut skor risiko tiap area.",
+      "butir": [
+        {
+          "k": "Isi rencana",
+          "t": "Tujuan, lingkup, kriteria, lokasi fisik dan virtual, jadwal, metode termasuk sampling, serta peran tim."
+        },
+        {
+          "k": "Dua jenis risiko",
+          "t": "Risiko audit gagal mencapai tujuan, dan risiko pada SMEn yang perlu diuji lebih dalam."
+        },
+        {
+          "k": "Tanda risiko tinggi",
+          "t": "SEU besar, perubahan peralatan, EnPI memburuk, dan temuan audit lalu yang masih terbuka."
+        },
+        {
+          "k": "Jadwal per proses",
+          "t": "Satu kunjungan ke area SEU memeriksa klausul 6.3, 7.2, 8.1, dan 9.1 sekaligus."
+        },
+        {
+          "k": "Rumus alokasi",
+          "t": "Jam area = skor area ÷ total skor × jam pengumpulan bukti."
+        },
+        {
+          "k": "Sisihkan rapat",
+          "t": "Jam rapat pembukaan, penutupan, dan diskusi tim dikurangkan lebih dulu."
+        },
+        {
+          "k": "Luwes",
+          "t": "Rencana boleh disesuaikan bila muncul informasi baru selama audit, dengan sepengetahuan auditee."
+        }
+      ],
+      "analogi": "Seperti membagi waktu belajar menjelang ujian: bab yang paling sulit dan paling banyak keluar diberi jam terbanyak.",
+      "ingat": "Jumlahkan kembali semua alokasi untuk memastikan totalnya sama dengan jam yang tersedia.",
+      "studi": {
+        "judul": "Alokasi Jam Audit per Area PT Sinar Kemasan",
+        "keluaran": {
+          "judul": "Tabel alokasi jam berbasis risiko",
+          "tabel": {
+            "head": [
+              "Area",
+              "Skor risiko",
+              "Hitungan",
+              "Jam-auditor"
+            ],
+            "rows": [
+              [
+                "Perencanaan energi",
+                "3",
+                "3 × 1,5",
+                "4,5"
+              ],
+              [
+                "Mesin injeksi (SEU)",
+                "3",
+                "3 × 1,5",
+                "4,5"
+              ],
+              [
+                "Kepemimpinan",
+                "2",
+                "2 × 1,5",
+                "3"
+              ],
+              [
+                "Pengering resin (SEU)",
+                "2",
+                "2 × 1,5",
+                "3"
+              ],
+              [
+                "Chiller dan kompresor (SEU)",
+                "2",
+                "2 × 1,5",
+                "3"
+              ],
+              [
+                "Pemantauan dan kalibrasi",
+                "2",
+                "2 × 1,5",
+                "3"
+              ],
+              [
+                "Pengadaan dan dukungan",
+                "1 + 1",
+                "2 × 1,5",
+                "3"
+              ],
+              [
+                "Total",
+                "16",
+                "24 ÷ 16 = 1,5 per poin",
+                "24"
+              ]
+            ]
+          },
+          "catatan": "Pengadaan dan dukungan masing-masing 1,5 jam-auditor, digabung dalam satu baris."
+        }
+      }
+    },
+    {
+      "judul": "Audit Jarak Jauh dan Hibrida",
+      "poin": "Setiap kegiatan di rencana audit ditandai sebagai di lokasi, jarak jauh, atau hibrida, lengkap dengan pengendalian risikonya.",
+      "butir": [
+        {
+          "k": "Definisi jarak jauh",
+          "t": "Mengumpulkan bukti memakai sarana TI tanpa auditor hadir fisik di tempat kegiatan."
+        },
+        {
+          "k": "Definisi hibrida",
+          "t": "Satu audit yang memadukan kegiatan di lokasi dan kegiatan jarak jauh."
+        },
+        {
+          "k": "Perubahan edisi 2026",
+          "t": "Metode jarak jauh masuk ke seluruh siklus audit dan didefinisikan dengan acuan ISO/IEC TS 17012:2024."
+        },
+        {
+          "k": "Cocok jarak jauh",
+          "t": "Tinjauan dokumen, wawancara manajemen, dan data EnPI yang dilihat langsung dari sistem pemantauan."
+        },
+        {
+          "k": "Tetap di lokasi",
+          "t": "Observasi operasi SEU, kebocoran udara tekan, insulasi pipa uap, dan setelan panel."
+        },
+        {
+          "k": "Risiko utama",
+          "t": "Koneksi putus, keaslian bukti, keamanan informasi, dan kelelahan layar."
+        },
+        {
+          "k": "Zona waktu",
+          "t": "Untuk lokasi di WIB dan WITA, tulis zona waktu di setiap jam rencana."
+        }
+      ],
+      "analogi": "Seperti konsultasi dokter lewat video: cocok untuk membahas hasil laboratorium, tetapi untuk memeriksa perut pasien dokter tetap perlu bertemu langsung.",
+      "ingat": "Data dilihat langsung dari sistem sumbernya, bukan hanya berkas kiriman.",
+      "studi": {
+        "judul": "Pembagian Sesi di Lokasi dan Jarak Jauh",
+        "keluaran": {
+          "judul": "Penandaan sesi di rencana audit",
+          "tabel": {
+            "head": [
+              "Area",
+              "Jam-auditor",
+              "Cara",
+              "Pengendalian"
+            ],
+            "rows": [
+              [
+                "Kepemimpinan",
+                "3",
+                "Jarak jauh",
+                "Kamera aktif, notulen disepakati"
+              ],
+              [
+                "Perencanaan energi",
+                "4,5",
+                "Jarak jauh",
+                "Berbagi layar dari sistem sumber"
+              ],
+              [
+                "Pengadaan dan dukungan",
+                "3",
+                "Jarak jauh",
+                "Dokumen versi terkendali"
+              ],
+              [
+                "Mesin injeksi, pengering, chiller, kompresor",
+                "10,5",
+                "Di lokasi",
+                "Alat pelindung diri dan pemandu"
+              ],
+              [
+                "Pemantauan dan kalibrasi",
+                "3",
+                "Di lokasi",
+                "Cocokkan nomor seri meter"
+              ],
+              [
+                "Total",
+                "24",
+                "10,5 jarak jauh (43,8%), 13,5 di lokasi",
+                "1 hari di lokasi (13,5 ÷ 14)"
+              ]
+            ]
+          },
+          "catatan": "Kapasitas tim 2 auditor × 7 jam = 14 jam-auditor per hari."
+        }
+      }
+    },
+    {
+      "judul": "Daftar Periksa Klausul 4–10 ISO 50001",
+      "poin": "Daftar periksa memetakan setiap klausul 4–10 ke pertanyaan terbuka, bukti yang dicari, sumber, dan sampel.",
+      "butir": [
+        {
+          "k": "Kedudukan",
+          "t": "Dokumen kerja menurut ISO 19011 subklausul 6.3.4; alat bantu yang tidak membatasi auditor."
+        },
+        {
+          "k": "Cakupan",
+          "t": "Klausul 4 konteks, 5 kepemimpinan, 6 perencanaan, 7 dukungan, 8 operasi, 9 evaluasi kinerja, 10 perbaikan."
+        },
+        {
+          "k": "Amandemen 2024",
+          "t": "Klausul 4.1 dan 4.2 kini juga meminta pertimbangan perubahan iklim."
+        },
+        {
+          "k": "Pertanyaan terbuka",
+          "t": "Gunakan kata tunjukkan, bagaimana, atau apa dasarnya, bukan pertanyaan ya atau tidak."
+        },
+        {
+          "k": "Bukti yang dicari",
+          "t": "Untuk SMEn, bukti kuat biasanya angka: data meter SEU, perhitungan EnPI, dan verifikasi rencana aksi."
+        },
+        {
+          "k": "Triangulasi",
+          "t": "Cocokkan dokumen, wawancara, dan observasi, misalnya kriteria operasi chiller dengan setelan panelnya."
+        },
+        {
+          "k": "Hak cipta",
+          "t": "Tulis pertanyaan dengan kata sendiri dan jangan menyalin kalimat standar."
+        }
+      ],
+      "analogi": "Seperti daftar belanja: membantu agar tidak ada yang terlupa, tetapi kamu tetap boleh membeli obat bila ternyata ada yang sakit.",
+      "ingat": "Setiap baris daftar periksa menyebut klausul, pertanyaan, bukti, dan sampelnya.",
+      "studi": {
+        "judul": "Daftar Periksa Area Mesin Injeksi",
+        "keluaran": {
+          "judul": "Cuplikan daftar periksa area mesin injeksi",
+          "tabel": {
+            "head": [
+              "Klausul",
+              "Pertanyaan",
+              "Bukti yang dicari",
+              "Sampel"
+            ],
+            "rows": [
+              [
+                "6.3",
+                "Tunjukkan data yang dipakai menetapkan mesin injeksi sebagai SEU.",
+                "Lembar kerja tinjauan energi, data submeter",
+                "Data 12 bulan"
+              ],
+              [
+                "7.2",
+                "Bagaimana kompetensi operator mesin injeksi dipastikan?",
+                "Matriks kompetensi, rekaman pelatihan",
+                "3 operator acak"
+              ],
+              [
+                "8.1",
+                "Kriteria operasi apa yang berlaku dan di mana ditampilkan?",
+                "Instruksi kerja, setelan suhu dan tekanan di panel",
+                "2 mesin terbesar"
+              ],
+              [
+                "9.1",
+                "Bagaimana penyimpangan EnPI area ini diselidiki?",
+                "Laporan EnPI bulanan, analisis penyimpangan",
+                "Bulan EnPI terburuk"
+              ],
+              [
+                "Waktu",
+                "270 − 60 menit observasi = 210 menit",
+                "210 ÷ 9 pertanyaan",
+                "23,3 menit per pertanyaan"
+              ]
+            ]
+          },
+          "catatan": "Daftar lengkap area ini berisi 9 pertanyaan; paling banyak 10 agar setiap pertanyaan mendapat minimal 20 menit."
+        }
+      }
+    },
+    {
+      "judul": "Metode Sampling dan Ukuran Sampel",
+      "poin": "Sampel dipilih dengan pertimbangan risiko atau secara statistik, dan ukurannya dihitung dari tingkat keyakinan serta laju deviasi.",
+      "butir": [
+        {
+          "k": "Alasan sampling",
+          "t": "Waktu audit terbatas, sehingga auditor memeriksa sebagian rekaman dan menarik kesimpulan."
+        },
+        {
+          "k": "Berbasis pertimbangan",
+          "t": "Sampel dipilih karena risiko, misalnya bulan EnPI terburuk; hasilnya tidak bisa digeneralisasi secara statistik."
+        },
+        {
+          "k": "Statistik",
+          "t": "Sampel dipilih acak dari populasi seragam dengan keyakinan dan deviasi yang ditetapkan sebelumnya."
+        },
+        {
+          "k": "Rumus",
+          "t": "n = ln(1 − keyakinan) ÷ ln(1 − deviasi), dibulatkan ke atas; 95% dan 5% memberi 59."
+        },
+        {
+          "k": "Sampling bertingkat",
+          "t": "Populasi campuran dibagi menjadi kelompok seragam, lalu sampel dibagi sebanding ukuran kelompok."
+        },
+        {
+          "k": "Sampel lokasi",
+          "t": "Acuan praktis lokasi serupa adalah akar jumlah lokasi dibulatkan ke atas, mengikuti pola IAF MD 1."
+        },
+        {
+          "k": "Catat",
+          "t": "Tulis populasi, metode, ukuran, dan angka acak di dokumen kerja agar bisa ditelusuri."
+        }
+      ],
+      "analogi": "Seperti mencicipi sup: aduk dulu pancinya (acak), lalu ambil beberapa sendok; bila semuanya pas, kamu cukup yakin seluruh panci pas.",
+      "ingat": "Sampel yang disodorkan auditee bukan sampel acak.",
+      "studi": {
+        "judul": "Rencana Sampling Perintah Kerja Pemeliharaan SEU",
+        "keluaran": {
+          "judul": "Rencana sampling",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Populasi",
+                "96 kompresor + 144 chiller",
+                "240 perintah kerja"
+              ],
+              [
+                "Keyakinan dan deviasi",
+                "Ditetapkan auditor",
+                "95% dan 5%"
+              ],
+              [
+                "Ukuran sampel",
+                "ln 0,05 ÷ ln 0,95 = 58,40",
+                "59"
+              ],
+              [
+                "Sampel kompresor",
+                "59 × 96 ÷ 240 = 23,6",
+                "24"
+              ],
+              [
+                "Sampel chiller",
+                "59 × 144 ÷ 240 = 35,4",
+                "35"
+              ],
+              [
+                "Total",
+                "24 + 35",
+                "59, dipilih acak"
+              ]
+            ]
+          },
+          "catatan": "Bila satu sampel tidak sesuai, kesimpulan keyakinan 95% tidak berlaku dan temuan dievaluasi."
+        }
+      }
+    },
+    {
+      "judul": "Pembagian Tugas Tim dan Dokumen Kerja",
+      "poin": "Tugas dibagi menurut kompetensi, independensi, dan beban yang seimbang, lalu dokumen kerja disiapkan dan dijaga kerahasiaannya.",
+      "butir": [
+        {
+          "k": "Pertimbangan",
+          "t": "Ketidakberpihakan dan objektivitas, kompetensi, serta pemakaian sumber daya yang efektif."
+        },
+        {
+          "k": "Peran",
+          "t": "Auditor dalam pelatihan didampingi auditor berpengalaman; tenaga ahli memberi masukan teknis tanpa membuat kesimpulan."
+        },
+        {
+          "k": "Independensi",
+          "t": "Auditor tidak mengaudit pekerjaan atau bagiannya sendiri, sesuai ISO 50001 klausul 9.2."
+        },
+        {
+          "k": "Pengarahan",
+          "t": "Rencana, tugas, sampling, keselamatan, cara mencatat bukti, dan cara komunikasi tim."
+        },
+        {
+          "k": "Dokumen kerja",
+          "t": "Daftar periksa, rencana sampling, formulir catatan bukti, daftar hadir, dan templat temuan."
+        },
+        {
+          "k": "Penyimpanan",
+          "t": "Paling tidak sampai audit selesai, atau lebih lama sesuai program audit, dengan akses terbatas."
+        }
+      ],
+      "analogi": "Seperti membagi tugas kerja kelompok: setiap anak mengerjakan bagian yang ia kuasai, tetapi tidak boleh menilai hasil kerjanya sendiri.",
+      "ingat": "Periksa setiap pasangan auditor dan area dengan matriks independensi.",
+      "studi": {
+        "judul": "Matriks Tugas Tim Audit PT Sinar Kemasan",
+        "keluaran": {
+          "judul": "Matriks tugas dan independensi",
+          "tabel": {
+            "head": [
+              "Area",
+              "Jam-auditor",
+              "Auditor",
+              "Cek independensi"
+            ],
+            "rows": [
+              [
+                "Mesin injeksi",
+                "4,5",
+                "Rina",
+                "Bayu dikecualikan karena area kerjanya"
+              ],
+              [
+                "Kepemimpinan, pemantauan, dukungan",
+                "3 + 3 + 1,5",
+                "Rina",
+                "Bebas konflik"
+              ],
+              [
+                "Perencanaan energi",
+                "4,5",
+                "Bayu",
+                "Bebas konflik"
+              ],
+              [
+                "Pengering, chiller, kompresor, pengadaan",
+                "3 + 3 + 1,5",
+                "Bayu",
+                "Bebas konflik"
+              ],
+              [
+                "Total",
+                "24",
+                "Rina 12, Bayu 12",
+                "Seimbang dan bebas konflik"
+              ]
+            ]
+          },
+          "catatan": "Matriks ditandatangani ketua tim dan disimpan bersama rencana audit."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah, yaitu persiapan audit internal SMEn."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang mengikuti urutan kerja persiapan, dari memulai audit sampai dokumen kerja."
+      },
+      {
+        "k": "Urutan baca",
+        "t": "Baca searah jarum jam: memulai audit, tinjauan dokumen, rencana audit, daftar periksa dan sampling, lalu tim dan dokumen kerja."
+      }
+    ],
+    "cabang": [
+      "Memulai audit: kontak awal dan saluran komunikasi, kesepakatan akses, keselamatan, dan kerahasiaan, serta uji kelayakan dari informasi, kerja sama, dan waktu.",
+      "Tinjauan dokumen SMEn: kebijakan energi dan lingkup, tinjauan energi dengan SEU, EnPI, dan EnB, serta rencana aksi dan hasil audit lalu.",
+      "Rencana audit: jadwal per proses berbasis risiko, auditor per klausul yang bebas konflik, dan sesi di lokasi, jarak jauh, atau hibrida.",
+      "Daftar periksa dan sampling: pertanyaan per klausul 4–10, bukti yang dicari beserta sumbernya, dan sampel berbasis pertimbangan atau statistik.",
+      "Tim dan dokumen kerja: peran ketua, auditor, dan tenaga ahli, pengarahan tim sebelum audit, serta formulir, rencana sampel, dan aturan kerahasiaan."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyiapkan Audit Internal SMEn",
+      "alasan": "Setiap langkah memakai hasil langkah sebelumnya: rencana tidak bisa tajam sebelum dokumen ditinjau, dan dokumen kerja mengikuti rencana.",
+      "langkah": [
+        {
+          "k": "Kontak awal",
+          "klausul": "ISO 19011 6.2",
+          "t": "Menyepakati tujuan, lingkup, kriteria, jadwal, akses, keselamatan, dan kerahasiaan dengan auditee.",
+          "hasil": "Catatan kontak awal"
+        },
+        {
+          "k": "Uji kelayakan",
+          "klausul": "ISO 19011 6.2.3",
+          "t": "Membandingkan jam-auditor dibutuhkan dan tersedia, kelengkapan data, dan kesiapan auditee.",
+          "hasil": "Lembar uji kelayakan"
+        },
+        {
+          "k": "Tinjauan dokumen",
+          "klausul": "ISO 19011 6.3.1",
+          "t": "Membaca kebijakan, tinjauan energi, SEU, EnPI, EnB, dan rencana aksi, lalu menghitung uji cepat.",
+          "hasil": "Catatan persiapan dan area berisiko"
+        },
+        {
+          "k": "Rencana audit",
+          "klausul": "ISO 19011 6.3.2",
+          "t": "Memberi skor risiko, membagi jam per proses, menandai sesi di lokasi atau jarak jauh.",
+          "hasil": "Rencana audit yang disepakati"
+        },
+        {
+          "k": "Pembagian tugas",
+          "klausul": "ISO 19011 6.3.3",
+          "t": "Memasangkan auditor dan area menurut kompetensi dan independensi, lalu memberi pengarahan.",
+          "hasil": "Matriks tugas dan independensi"
+        },
+        {
+          "k": "Dokumen kerja",
+          "klausul": "ISO 19011 6.3.4",
+          "t": "Menulis daftar periksa klausul 4–10, rencana sampling, dan formulir catatan bukti.",
+          "hasil": "Daftar periksa dan rencana sampling"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Persiapan Audit Internal SMEn PT Sinar Kemasan",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Rina, auditor dari bagian mutu, ditunjuk sebagai ketua tim audit internal SMEn PT Sinar Kemasan, pabrik kemasan plastik di Cikarang (perusahaan fiktif)."
+      },
+      {
+        "k": "Tim",
+        "t": "Rina dibantu Bayu, insinyur produksi yang bertanggung jawab atas mesin injeksi."
+      },
+      {
+        "k": "Penugasan",
+        "t": "Pengelola program meminta audit seluruh klausul 4–10 ISO 50001 dalam 2 hari dengan 2 auditor."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Manajemen ingin audit menyorot EnPI yang tahun ini nyaris meleset dari target."
+      }
+    ],
+    "data": [
+      [
+        "Energi setahun",
+        "Listrik 36.000 MWh dan gas 60.000 GJ"
+      ],
+      [
+        "SEU tercatat",
+        "Injeksi 15.120 MWh, chiller 6.480 MWh, kompresor 5.040 MWh, pengering resin 60.000 GJ gas"
+      ],
+      [
+        "Produksi dan EnB",
+        "12.000 ton; EnB 3.150 kWh per ton; target perbaikan 5%"
+      ],
+      [
+        "Kebutuhan audit",
+        "24 jam-auditor bukti dan 4 jam-auditor rapat"
+      ],
+      [
+        "Waktu tersedia",
+        "2 auditor × 7 jam × 2 hari"
+      ],
+      [
+        "Perintah kerja pemeliharaan SEU",
+        "96 kompresor dan 144 chiller"
+      ]
+    ],
+    "tanya": "Apakah audit layak, seberapa baik cakupan SEU dan kemajuan EnPI, bagaimana jam dibagi per area, berapa porsi jarak jauh, berapa sampel perintah kerja, dan bagaimana tugas dibagi?",
+    "langkah": [
+      {
+        "t": "Uji kelayakan waktu",
+        "isi": "Tersedia 2 × 7 × 2 = 28 jam-auditor. Kebutuhan 24 + 4 = 28 jam-auditor. Waktu pas tanpa cadangan, sehingga Rina meminta data dikirim lebih awal agar tinjauan dokumen selesai sebelum audit.",
+        "kenapa": "Kelayakan memastikan audit bisa mencapai tujuannya sebelum tim memakai waktu."
+      },
+      {
+        "t": "Hitung cakupan SEU dan kemajuan EnPI",
+        "isi": "Total energi = 36.000 × 3,6 + 60.000 = 189.600 GJ. SEU = 54.432 + 23.328 + 18.144 + 60.000 = 155.904 GJ, cakupan 82,2%. EnPI = 36.000.000 ÷ 12.000 = 3.000 kWh per ton; perbaikan (3.150 − 3.000) ÷ 3.150 = 4,8%.",
+        "kenapa": "Uji cepat menunjukkan area berisiko untuk diberi waktu lebih."
+      },
+      {
+        "t": "Bagi jam menurut skor risiko",
+        "isi": "Total skor 16, jam per poin 24 ÷ 16 = 1,5. Perencanaan energi dan injeksi 4,5 jam; kepemimpinan, pengering, chiller dan kompresor, pemantauan 3 jam; pengadaan dan dukungan 1,5 jam.",
+        "kenapa": "Area berisiko tinggi seperti perencanaan energi dan SEU terbesar butuh pemeriksaan lebih dalam."
+      },
+      {
+        "t": "Tandai sesi jarak jauh",
+        "isi": "Kepemimpinan 3 + perencanaan energi 4,5 + pengadaan 1,5 + dukungan 1,5 = 10,5 jam-auditor jarak jauh, porsi 10,5 ÷ 24 = 43,8%. Sisa 13,5 jam-auditor di lokasi, cukup 1 hari (13,5 ÷ 14 = 0,96).",
+        "kenapa": "Kegiatan dokumen dan wawancara bisa jarak jauh, observasi SEU harus di lokasi."
+      },
+      {
+        "t": "Hitung sampel perintah kerja",
+        "isi": "n = ln 0,05 ÷ ln 0,95 = 58,40, dibulatkan 59. Kompresor 59 × 96 ÷ 240 = 23,6, jadi 24; chiller 59 × 144 ÷ 240 = 35,4, jadi 35.",
+        "kenapa": "Sampel acak bertingkat memberi keyakinan 95% untuk seluruh 240 perintah kerja."
+      },
+      {
+        "t": "Bagi tugas bebas konflik",
+        "isi": "Bayu tidak boleh mengaudit injeksi. Rina: injeksi 4,5 + kepemimpinan 3 + pemantauan 3 + dukungan 1,5 = 12. Bayu: perencanaan energi 4,5 + pengering 3 + chiller dan kompresor 3 + pengadaan 1,5 = 12.",
+        "kenapa": "Independensi dijaga dan beban kerja seimbang."
+      }
+    ],
+    "jawaban": "Audit layak dengan waktu pas 28 jam-auditor. Cakupan SEU 82,2% memenuhi kriteria 80%, tetapi perbaikan EnPI 4,8% di bawah target 5%, sehingga perencanaan energi diberi 4,5 jam-auditor. Porsi jarak jauh 43,8% dan kehadiran di lokasi 1 hari. Sampel 59 perintah kerja (24 kompresor, 35 chiller). Rina dan Bayu masing-masing 12 jam-auditor tanpa konflik kepentingan.",
+    "pelajaran": [
+      {
+        "k": "Prinsip",
+        "t": "Persiapan yang baik memakai data untuk menentukan di mana waktu audit paling berguna."
+      },
+      {
+        "k": "Independensi",
+        "t": "Keahlian teknis tidak menghapus konflik kepentingan; pasangkan auditor dengan area yang tidak ia kelola."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Kirim kontak awal ke auditee",
+      "cara": "Kirim surel resmi ke ketua tim manajemen energi dua sampai tiga minggu sebelum audit. Sebutkan tujuan, lingkup, kriteria, tim, usulan tanggal, dan daftar dokumen yang diminta. Tanyakan aturan keselamatan, akses area, dan area yang menjadi perhatian manajemen.",
+      "kenapa": "Kontak awal mencegah audit macet karena personel, data, atau izin area belum siap.",
+      "hasil": "Catatan kontak awal yang disepakati auditee.",
+      "contoh": {
+        "judul": "Catatan kontak awal PT Sinar Kemasan",
+        "tabel": {
+          "head": [
+            "Hal",
+            "Kesepakatan"
+          ],
+          "rows": [
+            [
+              "Orang kontak",
+              "Ketua tim manajemen energi"
+            ],
+            [
+              "Lingkup dan kriteria",
+              "Seluruh pabrik; ISO 50001:2018 dengan Amandemen 1:2024"
+            ],
+            [
+              "Tanggal",
+              "2 hari kerja, observasi SEU di hari kedua"
+            ],
+            [
+              "Dokumen diminta",
+              "Tinjauan energi, daftar SEU, data EnPI 12 bulan, rencana aksi"
+            ],
+            [
+              "Keselamatan",
+              "Alat pelindung diri, izin ruang panel dan ruang chiller"
+            ],
+            [
+              "Area perhatian",
+              "EnPI tahun ini nyaris meleset dari target"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Uji kelayakan audit",
+      "cara": "Hitung jam-auditor yang dibutuhkan, termasuk rapat, dan bandingkan dengan jam-auditor yang tersedia. Periksa kelengkapan data energi, ketersediaan personel kunci, dan sarana TI untuk sesi jarak jauh.",
+      "kenapa": "Audit yang tidak layak harus dilaporkan dan diberi alternatif sebelum waktu tim terpakai.",
+      "hasil": "Lembar uji kelayakan dengan status layak atau tidak layak.",
+      "contoh": {
+        "judul": "Lembar uji kelayakan PT Sinar Kemasan",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Hitungan",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Jam-auditor dibutuhkan",
+              "24 bukti + 4 rapat = 28",
+              "Dasar"
+            ],
+            [
+              "Jam-auditor tersedia",
+              "2 × 7 × 2 = 28",
+              "Pas, tanpa cadangan"
+            ],
+            [
+              "Data energi 12 bulan",
+              "Rekening PLN dan submeter SEU lengkap",
+              "Siap"
+            ],
+            [
+              "Sarana sesi jarak jauh",
+              "Platform video dan akses sistem pemantauan",
+              "Diuji sehari sebelum audit"
+            ],
+            [
+              "Kesimpulan",
+              "Layak, data dikirim lebih awal",
+              "Disetujui pengelola program"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tinjau informasi terdokumentasi SMEn",
+      "cara": "Baca kebijakan energi, lingkup, tinjauan energi, daftar SEU, EnPI, EnB, rencana aksi, dan hasil audit lalu. Hitung cakupan SEU dan kemajuan EnPI. Catat celah sebagai pertanyaan, bukan temuan.",
+      "kenapa": "Tinjauan awal menunjukkan area berisiko yang perlu waktu lebih banyak.",
+      "hasil": "Catatan persiapan berisi uji cepat dan area berisiko.",
+      "contoh": {
+        "judul": "Catatan tinjauan dokumen",
+        "tabel": {
+          "head": [
+            "Dokumen",
+            "Hasil tinjauan",
+            "Pertanyaan untuk lapangan"
+          ],
+          "rows": [
+            [
+              "Kebijakan energi",
+              "Disahkan direktur tahun lalu",
+              "Apakah operator SEU mengenalnya?"
+            ],
+            [
+              "Daftar SEU",
+              "Cakupan 82,2%, kriteria 80%",
+              "Bagaimana data submeter diolah?"
+            ],
+            [
+              "EnPI dan EnB",
+              "Perbaikan 4,8%, target 5%",
+              "Apakah EnPI dinormalisasi produksi?"
+            ],
+            [
+              "Rencana aksi",
+              "Tiga aksi selesai",
+              "Bagaimana penghematannya diverifikasi?"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Susun rencana audit berbasis risiko",
+      "cara": "Beri skor risiko tiap area dari SEU, perubahan, kinerja, dan temuan lalu. Sisihkan jam rapat, lalu bagi jam bukti menurut skor. Susun jadwal per proses dengan nama auditor dan auditee di setiap slot.",
+      "kenapa": "Area dengan risiko terbesar mendapat pemeriksaan paling dalam.",
+      "hasil": "Rencana audit dengan alokasi jam per area.",
+      "contoh": {
+        "judul": "Cuplikan rencana audit",
+        "tabel": {
+          "head": [
+            "Waktu",
+            "Area",
+            "Klausul",
+            "Auditor"
+          ],
+          "rows": [
+            [
+              "Hari 1, 08.00–08.30",
+              "Rapat pembukaan",
+              "Konfirmasi rencana",
+              "Rina dan Bayu"
+            ],
+            [
+              "Hari 1, 08.30–11.30",
+              "Kepemimpinan dan kebijakan",
+              "4, 5, 6.1, 9.3, 10",
+              "Rina"
+            ],
+            [
+              "Hari 1, 08.30–13.00",
+              "Perencanaan energi",
+              "6.2–6.6",
+              "Bayu"
+            ],
+            [
+              "Hari 2, 08.00–12.30",
+              "Mesin injeksi (SEU)",
+              "6.3, 7.2, 8.1, 9.1",
+              "Rina"
+            ],
+            [
+              "Hari 2, 12.00–15.00",
+              "Chiller dan kompresor (SEU)",
+              "6.3, 8.1, 8.2, 9.1",
+              "Bayu"
+            ]
+          ]
+        },
+        "catatan": "Sesi hari pertama dilakukan jarak jauh; observasi SEU dipusatkan di hari kedua di lokasi."
+      }
+    },
+    {
+      "t": "Tandai sesi di lokasi dan jarak jauh",
+      "cara": "Tandai setiap slot sebagai di lokasi, jarak jauh, atau hibrida. Sepakati platform, cara berbagi data, izin rekaman, dan rencana cadangan bila koneksi putus. Hitung porsi jarak jauh untuk menentukan jumlah hari di lokasi.",
+      "kenapa": "Kegiatan dokumen bisa jarak jauh, sedangkan observasi SEU butuh kehadiran fisik.",
+      "hasil": "Rencana audit dengan tanda metode dan pengendaliannya.",
+      "contoh": {
+        "judul": "Ringkasan metode audit",
+        "tabel": {
+          "head": [
+            "Metode",
+            "Area",
+            "Jam-auditor"
+          ],
+          "rows": [
+            [
+              "Jarak jauh",
+              "Kepemimpinan, perencanaan energi, pengadaan, dukungan",
+              "10,5"
+            ],
+            [
+              "Di lokasi",
+              "Mesin injeksi, pengering, chiller, kompresor, pemantauan",
+              "13,5"
+            ],
+            [
+              "Porsi jarak jauh",
+              "10,5 ÷ 24 × 100%",
+              "43,8%"
+            ],
+            [
+              "Hari di lokasi",
+              "13,5 ÷ 14",
+              "1 hari"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tulis daftar periksa per proses",
+      "cara": "Untuk setiap area, tulis baris klausul, pertanyaan terbuka, bukti yang dicari, sumber, dan sampel. Pastikan semua klausul 4–10 tercakup di seluruh daftar. Batasi jumlah pertanyaan sesuai waktu area.",
+      "kenapa": "Daftar periksa menjaga cakupan klausul tanpa membatasi auditor.",
+      "hasil": "Daftar periksa per proses yang mencakup klausul 4–10.",
+      "contoh": {
+        "judul": "Rekap cakupan klausul di daftar periksa",
+        "tabel": {
+          "head": [
+            "Klausul",
+            "Area yang memeriksa",
+            "Jumlah pertanyaan"
+          ],
+          "rows": [
+            [
+              "4 dan 5",
+              "Kepemimpinan dan kebijakan",
+              "6"
+            ],
+            [
+              "6",
+              "Perencanaan energi, area SEU",
+              "12"
+            ],
+            [
+              "7",
+              "Dukungan, area SEU",
+              "6"
+            ],
+            [
+              "8",
+              "Area SEU, pengadaan",
+              "9"
+            ],
+            [
+              "9",
+              "Pemantauan, perencanaan energi, manajemen",
+              "8"
+            ],
+            [
+              "10",
+              "Penutupan bersama manajemen",
+              "3"
+            ],
+            [
+              "Total",
+              "Semua area",
+              "44"
+            ]
+          ]
+        },
+        "catatan": "Jumlah pertanyaan adalah contoh ilustrasi."
+      }
+    },
+    {
+      "t": "Susun rencana sampling",
+      "cara": "Tetapkan populasi untuk setiap jenis rekaman. Pilih sampling pertimbangan untuk data berisiko dan sampling statistik untuk rekaman berulang yang banyak. Hitung ukuran sampel, bagi sebanding per kelompok, lalu catat angka acaknya.",
+      "kenapa": "Dasar sampel yang tercatat membuat kesimpulan audit bisa dipertanggungjawabkan.",
+      "hasil": "Rencana sampling di dokumen kerja.",
+      "contoh": {
+        "judul": "Rencana sampling PT Sinar Kemasan",
+        "tabel": {
+          "head": [
+            "Rekaman",
+            "Metode",
+            "Ukuran sampel"
+          ],
+          "rows": [
+            [
+              "Perintah kerja pemeliharaan SEU (240)",
+              "Statistik bertingkat, 95% dan 5%",
+              "59 (24 kompresor, 35 chiller)"
+            ],
+            [
+              "Data EnPI bulanan (12)",
+              "Pertimbangan: bulan terburuk, setelah perubahan, normal",
+              "3 bulan"
+            ],
+            [
+              "Rekaman pelatihan operator SEU",
+              "Pertimbangan: operator gilir malam",
+              "3 operator"
+            ],
+            [
+              "Sertifikat kalibrasi meter SEU",
+              "Semua meter SEU karena jumlahnya sedikit",
+              "Semua"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Bagi tugas, beri pengarahan, dan siapkan dokumen kerja",
+      "cara": "Pasangkan auditor dan area dengan matriks independensi dan beban seimbang. Adakan pengarahan tim tentang rencana, sampling, keselamatan, dan cara mencatat bukti. Simpan dokumen kerja di folder dengan akses terbatas.",
+      "kenapa": "Independensi dan pemahaman bersama membuat audit objektif dan efisien.",
+      "hasil": "Matriks tugas, notulen pengarahan, dan paket dokumen kerja.",
+      "contoh": {
+        "judul": "Paket dokumen kerja",
+        "tabel": {
+          "head": [
+            "Dokumen",
+            "Pemegang",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Rencana audit",
+              "Rina",
+              "Dikirim ke auditee"
+            ],
+            [
+              "Matriks tugas dan independensi",
+              "Rina",
+              "Ditandatangani"
+            ],
+            [
+              "Daftar periksa per proses",
+              "Rina dan Bayu",
+              "Siap"
+            ],
+            [
+              "Rencana sampling dan angka acak",
+              "Bayu",
+              "Siap"
+            ],
+            [
+              "Formulir catatan bukti",
+              "Rina dan Bayu",
+              "Siap, akses terbatas"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 19011:2026 membagi persiapan menjadi memulai audit (6.2) dan menyiapkan kegiatan audit (6.3).",
+    "Audit layak bila informasi cukup, auditee bekerja sama, serta waktu dan sumber daya, termasuk sarana TI, memadai.",
+    "Tinjauan dokumen SMEn menyasar kebijakan energi, tinjauan energi, SEU, EnPI, EnB, dan rencana aksi; hasilnya catatan persiapan, bukan temuan.",
+    "Rencana audit disusun per proses dan berbasis risiko: jam area = skor area ÷ total skor × jam bukti.",
+    "Edisi 2026 memasukkan audit jarak jauh dan hibrida ke seluruh siklus; observasi SEU tetap paling baik di lokasi.",
+    "Daftar periksa memetakan klausul 4–10 ISO 50001 ke pertanyaan terbuka dan bukti yang dicari, tetapi tidak membatasi auditor.",
+    "Sampling statistik: n = ln(1 − keyakinan) ÷ ln(1 − deviasi), misalnya 59 untuk 95% dan 5%; sampling pertimbangan memakai alasan risiko.",
+    "Tugas dibagi menurut kompetensi dan independensi; auditor tidak mengaudit pekerjaannya sendiri."
+  ],
+  "cek": [
+    {
+      "q": "Apa tiga hal yang dinilai saat menentukan kelayakan audit?",
+      "a": "Kecukupan informasi untuk merencanakan dan melaksanakan audit, kerja sama auditee, serta kecukupan waktu dan sumber daya, termasuk sarana TI untuk sesi jarak jauh."
+    },
+    {
+      "q": "Mengapa celah yang terlihat saat tinjauan dokumen belum boleh ditulis sebagai ketidaksesuaian?",
+      "a": "Karena kesesuaian harus dibuktikan di lapangan lewat wawancara, observasi, dan rekaman. Celah itu menjadi pertanyaan di daftar periksa."
+    },
+    {
+      "q": "Total energi 50.000 GJ dan energi SEU 38.000 GJ. Berapa cakupan SEU?",
+      "a": "38.000 ÷ 50.000 × 100 = 76%. Bila kriteria organisasi 80%, area ini disiapkan untuk digali di lapangan."
+    },
+    {
+      "q": "Jam bukti 30 jam-auditor, total skor 20. Berapa jam untuk area berskor 4?",
+      "a": "30 ÷ 20 = 1,5 jam per poin, jadi 4 × 1,5 = 6 jam-auditor."
+    },
+    {
+      "q": "Berapa ukuran sampel statistik untuk keyakinan 90% dan deviasi 10%?",
+      "a": "n = ln 0,10 ÷ ln 0,90 = 21,85, dibulatkan ke atas menjadi 22 rekaman."
+    },
+    {
+      "q": "Sebuah jaringan ritel punya 10 gerai serupa. Berapa gerai yang diaudit dengan acuan akar jumlah lokasi?",
+      "a": "√10 = 3,16, dibulatkan ke atas menjadi 4 gerai. Sebagian dipilih karena risiko, sisanya acak."
+    },
+    {
+      "q": "Kepala pemeliharaan adalah satu dari dua auditor terlatih. Bagaimana tugasnya diatur?",
+      "a": "Ia memeriksa area yang tidak ia kelola, misalnya tim manajemen energi dan pengadaan, sedangkan pemeliharaan SEU diperiksa auditor lain. Alasannya dicatat di program audit."
+    }
+  ]
+}

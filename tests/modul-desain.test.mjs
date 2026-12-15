@@ -81,7 +81,7 @@ assert.ok(!/color:\s*#fff/i.test(primer[0]), 'tombol utama tidak boleh bertulisa
 // 8. Chip hero S6
 assert.match(html, /if \(_ringkas\) esaIsiMetaRingkas\(module, trackId, levelId\);/, 'hero S6 diisi chip info');
 const chipFn = potong('function esaIsiMetaRingkas', '\n}');
-for (const kata of ['Unit <strong>', 'ESA_KELOMPOK_DIT', 'data-status-quiz'])
+for (const kata of ["(module.iso ? 'Modul' : 'Unit') + ' <strong>'", 'ESA_KELOMPOK_DIT', 'data-status-quiz'])
   assert.ok(chipFn.includes(kata), 'esaIsiMetaRingkas harus memuat ' + kata);
 
 // 9. Kuning terang di CSS materi

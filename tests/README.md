@@ -19,6 +19,7 @@ node tests/acuan-s6.test.mjs         # tanpa browser: pustaka standar/SKKNI/regu
 node tests/ai-tutor-konteks.test.mjs # tanpa browser/jaringan: Tanya AI memakai judul+cuplikan bab, riwayat, mode rinci
 node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per KP DIT, halaman modul tanpa Selanjutnya
 node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul sesuai DESIGN.md
+node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, katalog pelatihan, pemuat per berkas)
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -174,3 +175,15 @@ gembok dan keterangan alasan (bukan sekadar dipudarkan), hero S6 diisi chip
 unit/kelompok DIT/status kuis, dan di HP tab menggulir ke panel yang
 bertumpuk. Tes ini menjaga keputusan itu, urutan pemuatan `modul-desain.css`
 (paling akhir di `<head>`), serta sembilan bagian `DESIGN.md`.
+
+### `jalur-iso.test.mjs` — jalur S24 ISO & Sistem Manajemen Terintegrasi
+S24 adalah katalog pelatihan ISO (ISO 50001 lanjutan, 55001, 14001, 45001,
+integrasi, optimasi sistem utilitas, karbon, dan air), bukan skema BNSP. Sumber
+kebenarannya `sertifikasi-energi/iso/paket.json`. Tes ini memastikan
+`CURRICULUM.S24` sama persis dengan rencana (30 modul dalam empat paket, urutan
+dan judul), setiap kelompok paket menutup modulnya tepat sekali, setiap modul
+punya lapisan ajar, pendalaman, acuan tertaut, dan 30 soal (6 latihan + 24 di
+`quiz-bank-iso.js`), setiap pelatihan di katalog menunjuk modul yang ada dan
+ke-16 pelatihan yang diminta pemilik tercakup, materi dan bank soal S6 dan S24
+dimuat per berkas tanpa saling menimpa, perender materi terpasang sekali, dan
+halaman memakai bahasa "paket pelatihan", bukan "skema sertifikasi".

@@ -539,6 +539,16 @@ window.YOUTUBE_MAP = {
   '5F.06': 'CavzRlFkkvk',
   '5F.07': 'Wa4BM8CLhqY',
   '5F.08': 'FLdDg9DfNI8',
+  '3Y.01': 'jUckeGq2yq8',
+  '3Y.02': 'cQF8pq3NL_Y',
+  '3Y.03': 'ryZ-eL50uS8',
+  '3Y.04': 'gX_X6gR2PO0',
+  '3Y.05': '87eqDogMAYM',
+  '3Y.06': 'PMRBmrNh58U',
+  '4Y.01': 'iutqVhwdzFo',
+  '4Y.02': 'pAfpFQyQ-Ng',
+  '4Y.03': 'pAiMjpdN-vQ',
+  '4Y.04': 'OubjXJhuSYU',
 };
 
 // Playlist channel (opsional) — dipakai untuk tombol "Buka playlist di YouTube"

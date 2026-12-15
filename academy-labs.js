@@ -30,6 +30,8 @@
     S4:  { vlab: ['power-sys', 'measure'], calc: ['protection-coord'] },
     S5:  { vlab: ['dsp'], calc: [] },
     S6:  { vlab: ['measure'], calc: ['max-demand'] },
+    // S24 (ISO) memakai simulator ekonomi dan M&V milik S6: payback, LCC, baseline.
+    S24: { sim: ['energy-payback', 'energy-mv', 'lighting-retrofit', 'chiller-eff', 'pf-correction'], vlab: ['measure'], calc: [] },
     S7:  { vlab: ['machines', 'power-sys'], calc: [] },
     S8:  { vlab: ['measure'], calc: ['arc-flash'] },
     S9:  { vlab: [], calc: ['cs-iec-60364', 'cable-pulling'] },
@@ -111,6 +113,10 @@
       .filter((s) => s.jalur === trackId && s.working !== false)
       .map((s) => bentuk('sim', s));
     const peta = PETA[trackId] || {};
+    for (const id of peta.sim || []) {
+      const lab = cari('sim', id);
+      if (lab && !hasil.some((h) => h.id === lab.id)) hasil.push(lab);
+    }
     for (const jenis of ['vlab', 'calc']) {
       for (const id of peta[jenis] || []) {
         const lab = cari(jenis, id);

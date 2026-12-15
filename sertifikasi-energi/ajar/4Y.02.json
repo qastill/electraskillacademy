@@ -1,0 +1,612 @@
+{
+  "kode": "4Y.02",
+  "tujuan": {
+    "kenapa": [
+      { "k": "Perumpamaan", "t": "Klausul 4 sampai 7 seperti persiapan mudik: cek jalan dan cuaca, tanya siapa yang ikut, tentukan rute dan anggaran, lalu siapkan mobil, sopir, dan peta." },
+      { "k": "Risiko tanpa persiapan", "t": "Tanpa konteks, kriteria, dan data yang jelas, keputusan perbaikan atau penggantian aset diambil berdasarkan kebiasaan atau suara terkeras." },
+      { "k": "Isi unit", "t": "Unit ini membahas persyaratan ISO 55001:2024 klausul 4 sampai 7 dan cara menyusun bukti kerjanya untuk satu organisasi." }
+    ],
+    "bisa": [
+      "Menjelaskan isi klausul 4 sampai 7 ISO 55001:2024 dan perubahan pentingnya dibanding edisi 2014.",
+      "Menghitung cakupan lingkup, skor keputusan berbobot, skor risiko, dan batas jam henti dari target ketersediaan.",
+      "Menyusun SAMP ringkas, tujuan terukur, dan rencana manajemen aset yang punya biaya, jadwal, dan penanggung jawab.",
+      "Menghitung kebutuhan teknisi, kelengkapan data register, dan skor kekritisan aset.",
+      "Menyiapkan daftar informasi terdokumentasi yang lazim diperiksa pada klausul 4 sampai 7."
+    ],
+    "hasil": "Paket perencanaan sistem manajemen aset: pernyataan lingkup dengan cakupan aset, matriks kriteria berbobot, kebijakan dan matriks peran, register risiko, SAMP dan tujuan terukur, perhitungan kebutuhan teknisi, serta register aset berhierarki dengan skor kekritisan.",
+    "bekal": "Sebaiknya kamu sudah memahami prinsip dan istilah dasar manajemen aset dari modul 4Y.01."
+  },
+  "singkatan": [
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Organisasi internasional penyusun standar, termasuk ISO 55001 tentang sistem manajemen aset." },
+    { "s": "SAMP", "p": "Strategic Asset Management Plan (rencana strategis manajemen aset)", "a": "Dokumen yang menerjemahkan tujuan organisasi menjadi tujuan dan pendekatan manajemen aset; di edisi 2024 diatur di klausul 6.2.1." },
+    { "s": "BUMD", "p": "Badan Usaha Milik Daerah", "a": "Perusahaan milik pemerintah daerah, misalnya Perumda air minum, yang asetnya juga dapat dikelola dengan ISO 55001." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Pemasok listrik nasional; tarif listriknya memengaruhi biaya operasi pompa dan peralatan." },
+    { "s": "CMMS", "p": "Computerized Maintenance Management System", "a": "Perangkat lunak untuk mencatat aset, perintah kerja, dan riwayat pemeliharaan." }
+  ],
+  "kata": [
+    { "t": "Sistem manajemen aset", "a": "Kumpulan kebijakan, proses, peran, data, dan alat untuk mengelola aset. Sistem ini bukan asetnya sendiri.", "contoh": "Prosedur penilaian risiko, register aset, dan rapat tinjauan bulanan di sebuah Perumda." },
+    { "t": "Pemangku kepentingan", "a": "Orang atau organisasi yang dapat memengaruhi atau dipengaruhi keputusan aset.", "contoh": "Pelanggan, pemerintah daerah pemilik, bank pemberi pinjaman, dan karyawan." },
+    { "t": "Lingkup", "a": "Batas bagian organisasi dan portofolio aset yang diatur sistem manajemen aset.", "contoh": "Instalasi pengolahan, stasiun pompa, reservoir, dan pipa transmisi; pipa distribusi dikecualikan dulu." },
+    { "t": "Portofolio aset", "a": "Kumpulan aset yang berada dalam lingkup sistem.", "contoh": "Seluruh pompa, panel, reservoir, dan pipa transmisi milik satu utilitas air." },
+    { "t": "Kriteria keputusan", "a": "Ukuran berbobot untuk membandingkan pilihan secara konsisten.", "contoh": "Biaya siklus hidup 35%, risiko layanan 30%, energi 20%, kemudahan pelaksanaan 15%." },
+    { "t": "Kebijakan manajemen aset", "a": "Pernyataan arah dan komitmen pimpinan puncak tentang pengelolaan aset.", "contoh": "Kami memilih opsi dengan biaya siklus hidup terendah yang tetap memenuhi target layanan dan keselamatan." },
+    { "t": "Tujuan manajemen aset", "a": "Hasil terukur yang ingin dicapai lewat pengelolaan aset, lengkap dengan tenggat dan sumber daya.", "contoh": "Ketersediaan pompa transmisi minimal 98% per tahun." },
+    { "t": "Rencana manajemen aset", "a": "Rencana kegiatan, sumber daya, penanggung jawab, jadwal, dan cara menilai hasil untuk mencapai tujuan.", "contoh": "Rencana ganti dua pompa transmisi tahun depan dengan anggaran dan penanggung jawab." },
+    { "t": "Ketersediaan", "a": "Persentase waktu aset siap dipakai dalam satu periode.", "contoh": "Ketersediaan 98% setahun berarti jam henti paling banyak 175,2 jam." },
+    { "t": "Register aset", "a": "Daftar terstruktur semua aset dalam lingkup beserta atribut wajibnya.", "contoh": "Tag P-01, stasiun Cibening, pasang 2004, 250 kW, kondisi sedang, kelas A." },
+    { "t": "Hierarki aset", "a": "Susunan bertingkat dari sistem, fasilitas, unit, sampai komponen.", "contoh": "Sistem transmisi, stasiun pompa Cibening, pompa P-01, motor pompa." },
+    { "t": "Kekritisan", "a": "Ukuran seberapa besar akibat bila aset gagal, dipakai untuk menentukan prioritas.", "contoh": "Pompa P-01 skor 12,6 masuk kelas A, sehingga dipantau kondisinya setiap bulan." },
+    { "t": "Informasi terdokumentasi", "a": "Informasi yang harus dikendalikan dan dipelihara beserta medianya.", "contoh": "Kebijakan, SAMP, register aset, dan catatan pelatihan dengan nomor versi." },
+    { "t": "Pengetahuan tacit", "a": "Pengetahuan di kepala orang yang belum ditulis.", "contoh": "Cara teknisi senior mengenali bunyi bantalan pompa yang mulai rusak." }
+  ],
+  "teori": [
+    {
+      "nama": "Struktur Harmonis ISO 55001:2024 Klausul 4 sampai 7",
+      "inti": "Klausul 4 sampai 7 berisi konteks, kepemimpinan, perencanaan, dan dukungan, sama polanya dengan standar sistem manajemen lain.",
+      "butir": [
+        { "k": "Edisi", "t": "ISO 55001 edisi kedua terbit Juli 2024 dan menggantikan edisi 2014." },
+        { "k": "Klausul 4", "t": "Konteks: isu (4.1), pemangku kepentingan (4.2), lingkup (4.3), sistem (4.4), dan pengambilan keputusan (4.5)." },
+        { "k": "Klausul 5", "t": "Kepemimpinan: komitmen pimpinan (5.1), kebijakan (5.2), serta peran, tanggung jawab, dan wewenang (5.3)." },
+        { "k": "Klausul 6", "t": "Perencanaan: risiko dan peluang (6.1), SAMP, tujuan, dan rencana (6.2), serta perencanaan perubahan (6.3)." },
+        { "k": "Klausul 7", "t": "Dukungan: sumber daya, kompetensi, kesadaran, komunikasi (7.1–7.4), informasi terdokumentasi (7.5), data (7.6), pengetahuan (7.7)." },
+        { "k": "Hak cipta", "t": "Teks standar dilindungi hak cipta; modul ini menjelaskan isinya dengan kata-kata sendiri." }
+      ],
+      "analogi": "Seperti denah rumah tipe sama di satu perumahan: letak ruang tamu dan dapur sama, tetapi isi perabotnya berbeda tiap rumah."
+    },
+    {
+      "nama": "Perubahan Utama Edisi 2024 Dibanding Edisi 2014",
+      "inti": "Edisi 2024 menambah kerangka keputusan, memindahkan SAMP, dan menulis ulang klausul data.",
+      "butir": [
+        { "k": "Klausul 4.5 baru", "t": "Kerangka pengambilan keputusan: nilai yang ingin diperoleh, kriteria, serta metode, proses, dan alat." },
+        { "k": "SAMP pindah", "t": "Persyaratan SAMP pindah dari 4.4 ke 6.2.1 dan disederhanakan sebagai dokumen kunci perencanaan." },
+        { "k": "Perubahan iklim", "t": "Organisasi menimbang apakah perubahan iklim relevan bagi konteksnya di klausul 4.1." },
+        { "k": "Klausul 6.3 baru", "t": "Perubahan pada sistem manajemen aset harus direncanakan." },
+        { "k": "Data dan dokumen", "t": "Informasi terdokumentasi kini di 7.5, data dan informasi ditulis ulang di 7.6, dan pengetahuan ditambah di 7.7." }
+      ],
+      "analogi": "Seperti buku resep edisi baru: bab utamanya tetap, tetapi ada bab baru tentang cara memilih menu dan beberapa resep dipindah ke bab lain."
+    },
+    {
+      "nama": "Garis Pandang dari Rencana Organisasi ke Pekerjaan Lapangan",
+      "inti": "Setiap pekerjaan aset harus bisa ditelusuri ke tujuan organisasi lewat SAMP, tujuan, dan rencana.",
+      "butir": [
+        { "k": "Rencana organisasi", "t": "Rencana bisnis perusahaan menjadi masukan dari luar sistem." },
+        { "k": "SAMP", "t": "SAMP menerjemahkan rencana organisasi menjadi pendekatan dan tujuan manajemen aset." },
+        { "k": "Tujuan", "t": "Tujuan manajemen aset terukur, punya tenggat, dan didukung sumber daya." },
+        { "k": "Rencana", "t": "Rencana manajemen aset menjabarkan kegiatan, biaya, penanggung jawab, dan jadwal." },
+        { "k": "Pelaksanaan", "t": "Perintah kerja di lapangan dijalankan menurut rencana di klausul 8." }
+      ],
+      "analogi": "Seperti target nilai rapor: cita-cita masuk universitas menjadi target nilai, lalu menjadi jadwal belajar harian.",
+      "rumus": "Batas jam henti per tahun = 8.760 jam × (100% − target ketersediaan)."
+    },
+    {
+      "nama": "Nilai, Risiko, dan Kriteria Keputusan",
+      "inti": "Keputusan aset yang baik memakai kriteria berbobot dan skor risiko dengan skala yang sama.",
+      "butir": [
+        { "k": "Nilai", "t": "Manfaat yang ingin diperoleh dari aset, diturunkan dari kebutuhan pemangku kepentingan." },
+        { "k": "Kriteria berbobot", "t": "Skor tertimbang adalah jumlah bobot kali skor opsi; jumlah bobot harus 100%." },
+        { "k": "Skor risiko", "t": "Skor risiko adalah kemungkinan kali konsekuensi, masing-masing skala 1 sampai 5." },
+        { "k": "Ambang kelas", "t": "Ambang kelas risiko dan kekritisan ditetapkan organisasi, lalu dipakai seragam." }
+      ],
+      "analogi": "Seperti memilih sepeda motor: harga, irit bensin, dan keamanan diberi bobot dulu, baru tiap motor dinilai.",
+      "rumus": "Skor tertimbang = jumlah (bobot × skor). Skor risiko = kemungkinan × konsekuensi."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Konteks Organisasi, Pemangku Kepentingan, dan Lingkup Sistem",
+      "poin": "Organisasi memahami isu dan pemangku kepentingan, lalu menetapkan lingkup sistem secara tertulis.",
+      "butir": [
+        { "k": "Isu internal", "t": "Hal dari dalam organisasi, misalnya usia aset, keuangan, budaya kerja, dan mutu data." },
+        { "k": "Isu eksternal", "t": "Hal dari luar, misalnya regulasi, tarif listrik PLN, pertumbuhan pelanggan, dan cuaca ekstrem." },
+        { "k": "Perubahan iklim", "t": "Edisi 2024 meminta organisasi menimbang apakah perubahan iklim relevan, misalnya banjir rob di pesisir utara Jawa." },
+        { "k": "Pemangku kepentingan", "t": "Pelanggan, pemilik daerah, bank, dan karyawan; kebutuhan yang dipilih menjadi persyaratan sistem." },
+        { "k": "Lingkup", "t": "Menyebut bagian organisasi dan portofolio aset yang tercakup, serta aset yang dikecualikan beserta alasannya." },
+        { "k": "Rumus cakupan", "t": "Cakupan lingkup = nilai penggantian aset dalam lingkup ÷ nilai penggantian seluruh aset × 100; ini alat bantu, bukan syarat standar." },
+        { "k": "Sistem (4.4)", "t": "Organisasi membangun, menerapkan, memelihara, dan meningkatkan sistem manajemen aset beserta prosesnya." }
+      ],
+      "analogi": "Lingkup seperti pagar kebun: jelas tanaman mana yang kamu rawat dan siram, dan tanaman di luar pagar dicatat agar suatu hari ikut dirawat.",
+      "ingat": "Aset yang dikecualikan dari lingkup harus disebut dan diberi alasan secara tertulis.",
+      "studi": {
+        "judul": "Cakupan Lingkup Perumda Air Minum Tirta Mandala",
+        "keluaran": {
+          "judul": "Lembar hitung cakupan lingkup",
+          "tabel": {
+            "head": ["Kelompok aset", "Nilai penggantian (miliar Rp)", "Status lingkup", "Alasan"],
+            "rows": [
+              ["Instalasi pengolahan air", "180", "Masuk", "Inti layanan"],
+              ["Stasiun pompa", "60", "Masuk", "Risiko layanan tinggi"],
+              ["Reservoir", "45", "Masuk", "Inti layanan"],
+              ["Pipa transmisi", "150", "Masuk", "Data lokasi lengkap"],
+              ["Pipa distribusi", "270", "Dikecualikan dulu", "Lokasi baru 40% terpetakan"],
+              ["Kendaraan dan gedung kantor", "35", "Dikecualikan", "Risiko kecil terhadap layanan"],
+              ["Total dalam lingkup", "435 dari 740", "Cakupan 58,8%", "435 ÷ 740 × 100"]
+            ]
+          },
+          "catatan": "Organisasi dan angka fiktif untuk latihan. Lingkup ditinjau ulang setelah pemetaan pipa distribusi selesai."
+        }
+      }
+    },
+    {
+      "judul": "Kerangka Pengambilan Keputusan dan Kriteria Berbobot",
+      "poin": "Klausul 4.5 yang baru meminta keputusan aset memakai nilai, kriteria, dan metode yang disepakati.",
+      "butir": [
+        { "k": "Alasan klausul baru", "t": "Pada edisi 2014 kriteria keputusan hanya disebut sekilas, sehingga keputusan sering diambil berdasarkan kebiasaan." },
+        { "k": "Kerangka (4.5.1)", "t": "Menentukan nilai yang ingin diperoleh dari aset; kerangkanya sesuai jenis, ukuran, dan kerumitan organisasi." },
+        { "k": "Kriteria (4.5.2)", "t": "Ukuran pembanding seperti biaya siklus hidup, risiko layanan, energi, keselamatan, dan lingkungan." },
+        { "k": "Metode dan alat (4.5.3)", "t": "Daftar periksa untuk keputusan kecil, analisis biaya siklus hidup dan multikriteria untuk investasi besar." },
+        { "k": "Rumus", "t": "Skor tertimbang = jumlah (bobot × skor opsi), dengan jumlah bobot 100%." },
+        { "k": "Perhatian", "t": "Bobot disahkan pimpinan sebelum opsi dinilai, agar tidak diatur untuk memenangkan opsi tertentu." }
+      ],
+      "analogi": "Seperti juri lomba masak yang menyepakati bobot rasa, tampilan, dan kebersihan sebelum mencicipi, sehingga penilaiannya adil.",
+      "ingat": "Bobot ditetapkan dulu, skor diberikan kemudian, dan semuanya disimpan sebagai bukti keputusan.",
+      "studi": {
+        "judul": "Pemilihan Opsi Pompa Transmisi Berumur 22 Tahun",
+        "keluaran": {
+          "judul": "Matriks kriteria keputusan berbobot",
+          "tabel": {
+            "head": ["Kriteria (bobot)", "Overhaul", "Ganti pompa efisien", "Tambah pompa cadangan"],
+            "rows": [
+              ["Biaya siklus hidup (35%)", "4 → 1,40", "3 → 1,05", "2 → 0,70"],
+              ["Risiko gangguan layanan (30%)", "2 → 0,60", "4 → 1,20", "5 → 1,50"],
+              ["Konsumsi energi (20%)", "2 → 0,40", "5 → 1,00", "2 → 0,40"],
+              ["Kemudahan pelaksanaan (15%)", "5 → 0,75", "3 → 0,45", "2 → 0,30"],
+              ["Total skor tertimbang", "3,15", "3,70", "2,90"],
+              ["Kesimpulan", "Peringkat 2", "Usulan utama", "Peringkat 3"]
+            ]
+          },
+          "catatan": "Skor 1–5 dan bobot adalah contoh; bobot nyata disahkan direksi setiap tahun."
+        }
+      }
+    },
+    {
+      "judul": "Kepemimpinan, Kebijakan, serta Peran dan Wewenang",
+      "poin": "Pimpinan puncak memiliki sistem manajemen aset, menetapkan kebijakan, dan membagi peran dengan jelas.",
+      "butir": [
+        { "k": "Komitmen (5.1)", "t": "Pimpinan memastikan kebijakan, SAMP, dan tujuan selaras dengan arah organisasi, sumber daya tersedia, dan kriteria dipakai." },
+        { "k": "Kebijakan (5.2)", "t": "Sesuai tujuan organisasi, memberi kerangka tujuan, memuat komitmen memenuhi persyaratan dan peningkatan berkelanjutan." },
+        { "k": "Penyebaran kebijakan", "t": "Kebijakan didokumentasikan, dikomunikasikan di dalam organisasi, dan tersedia bagi pemangku kepentingan bila sesuai." },
+        { "k": "Ciri kebijakan baik", "t": "Bisa dipakai menguji keputusan nyata, bukan slogan seperti mengelola aset sebaik-baiknya." },
+        { "k": "Peran minimal (5.3)", "t": "Ada pihak yang memastikan sistem memenuhi standar dan pihak yang melaporkan kinerja ke pimpinan puncak." },
+        { "k": "Uji matriks peran", "t": "Setiap tugas penting punya tepat satu penanggung jawab akhir." }
+      ],
+      "analogi": "Seperti kapten tim sepak bola: pelatih menetapkan strategi, kapten memastikan tiap pemain tahu posisinya, dan satu orang ditunjuk sebagai penendang penalti.",
+      "ingat": "Tanda tangan kebijakan belum cukup; kepemimpinan terlihat dari rapat, anggaran, dan keputusan.",
+      "studi": {
+        "judul": "Penunjukan Pelapor Kinerja Sistem di Perumda Air Minum Tirta Mandala",
+        "soal": "Di Tirta Mandala, laporan kinerja aset disusun bagian produksi dan rencana penggantian disusun bagian perencanaan. Tidak ada yang menggabungkannya untuk direksi. Lima tugas penting perlu diperiksa: kebijakan, bobot kriteria, SAMP, rencana pemeliharaan, dan laporan kinerja. Tentukan penanggung jawab akhir tiap tugas.",
+        "langkah": [
+          "Daftar lima tugas penting klausul 5 dan 6.",
+          "Untuk tiap tugas, tanyakan siapa yang menanggung akibat bila tugas gagal.",
+          "Pastikan setiap tugas punya tepat satu penanggung jawab akhir.",
+          "Tuangkan peran pelapor kinerja dalam surat keputusan direksi dan komunikasikan ke semua kepala bagian."
+        ],
+        "hasil": "Kelima tugas kini masing-masing punya satu penanggung jawab akhir, dan Kepala Divisi Aset resmi menjadi pelapor kinerja sistem ke direksi.",
+        "keluaran": {
+          "judul": "Matriks penanggung jawab akhir",
+          "tabel": {
+            "head": ["Tugas", "Penanggung jawab akhir", "Pelaksana", "Bukti"],
+            "rows": [
+              ["Menetapkan kebijakan manajemen aset", "Direksi", "Kepala Divisi Aset", "Kebijakan bertanda tangan"],
+              ["Mengesahkan bobot kriteria keputusan", "Direksi", "Kepala Divisi Aset", "Notulen rapat anggaran"],
+              ["Menyusun SAMP dan tujuan", "Kepala Divisi Aset", "Bagian pemeliharaan dan keuangan", "SAMP versi berlaku"],
+              ["Menyusun rencana pemeliharaan tahunan", "Kepala Bagian Pemeliharaan", "Tim pemeliharaan", "Rencana tahunan"],
+              ["Melaporkan kinerja sistem ke direksi", "Kepala Divisi Aset", "Petugas data aset", "Surat keputusan direksi dan laporan bulanan"]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Risiko, Peluang, dan Perencanaan Perubahan",
+      "poin": "Risiko dan peluang sistem dinilai dengan skala yang sama, dan setiap perubahan sistem direncanakan.",
+      "butir": [
+        { "k": "Risiko sistem (6.1)", "t": "Contohnya data aset tidak lengkap, teknisi senior pensiun, atau anggaran dipotong." },
+        { "k": "Sumber", "t": "Isu di 4.1, persyaratan di 4.2, dan isu iklim seperti banjir dan kemarau bila relevan." },
+        { "k": "Rumus", "t": "Skor risiko = kemungkinan × konsekuensi, masing-masing skala 1 sampai 5." },
+        { "k": "Ambang contoh", "t": "15 ke atas tinggi, 8 sampai 14 sedang, 7 ke bawah rendah; ambang ditetapkan organisasi." },
+        { "k": "Risiko sisa", "t": "Sesudah tindakan, risiko dinilai ulang; penurunan skor menunjukkan keefektifan tindakan." },
+        { "k": "Perubahan (6.3)", "t": "Reorganisasi, ganti perangkat lunak, atau perluasan lingkup direncanakan: tujuan, akibat, sumber daya, dan tanggung jawab." }
+      ],
+      "analogi": "Seperti memasang ban serep di mobil: kemungkinan perjalanan terhenti turun, tetapi bila kedua ban kempis, kamu tetap terhenti di jalan.",
+      "ingat": "Satu skala risiko untuk seluruh organisasi membuat prioritas anggaran adil.",
+      "studi": {
+        "judul": "Penilaian Ulang Risiko Pompa Transmisi tanpa Cadangan",
+        "keluaran": {
+          "judul": "Entri register risiko dan peluang",
+          "tabel": {
+            "head": ["Risiko", "Sebelum (K × C)", "Tindakan", "Sesudah (K × C)", "Penurunan"],
+            "rows": [
+              ["Pompa transmisi utama tanpa cadangan", "3 × 5 = 15, tinggi", "Pasang pompa cadangan", "1 × 5 = 5, rendah", "66,7%"],
+              ["Teknisi senior pensiun", "4 × 4 = 16, tinggi", "Program pendampingan", "2 × 4 = 8, sedang", "50%"],
+              ["Register aset tidak lengkap", "4 × 3 = 12, sedang", "Pengisian data kelas A", "2 × 3 = 6, rendah", "50%"]
+            ]
+          },
+          "catatan": "K adalah kemungkinan dan C adalah konsekuensi. Angka ilustrasi untuk latihan."
+        }
+      }
+    },
+    {
+      "judul": "SAMP, Tujuan, dan Rencana Manajemen Aset",
+      "poin": "SAMP di 6.2.1 menghubungkan rencana organisasi dengan tujuan terukur di 6.2.2 dan rencana kerja di 6.2.3.",
+      "butir": [
+        { "k": "SAMP edisi 2024", "t": "Dipindah ke 6.2.1 dan disederhanakan sebagai dokumen kunci yang mendukung perencanaan organisasi." },
+        { "k": "Isi SAMP lazim", "t": "Konteks, kondisi portofolio, tujuan beberapa tahun, pendekatan per kelompok aset, dan kebutuhan sumber daya." },
+        { "k": "Tujuan (6.2.2)", "t": "Selaras dengan kebijakan dan SAMP, terukur, dipantau, didokumentasikan, dan didukung sumber daya." },
+        { "k": "Rencana (6.2.3)", "t": "Menyebut kegiatan, sumber daya, penanggung jawab, jadwal, dan cara menilai hasil, dengan menimbang risiko dan biaya." },
+        { "k": "Rumus jam henti", "t": "Batas jam henti = 8.760 × (100% − target ketersediaan)." },
+        { "k": "Rumus energi", "t": "Energi tahunan = volume air × energi spesifik; selisih sebelum dan sesudah adalah penghematan." }
+      ],
+      "analogi": "SAMP seperti rencana tabungan keluarga: cita-cita rumah sendiri diterjemahkan menjadi target tabungan, lalu menjadi pos pengeluaran bulanan.",
+      "ingat": "Tujuan tanpa angka, tenggat, dan anggaran hanyalah keinginan.",
+      "studi": {
+        "judul": "Penjabaran Tujuan Ketersediaan dan Energi Spesifik",
+        "keluaran": {
+          "judul": "Lembar target tujuan manajemen aset",
+          "tabel": {
+            "head": ["Tujuan", "Hitungan", "Angka pantau", "Penanggung jawab"],
+            "rows": [
+              ["Ketersediaan pompa transmisi minimal 98%", "8.760 × 2%", "Jam henti paling banyak 175,2 jam per pompa", "Kepala Bagian Pemeliharaan"],
+              ["Energi spesifik dari 0,45 ke 0,42 kWh per meter kubik", "30.000.000 × 0,45 dan × 0,42", "13.500.000 menjadi 12.600.000 kWh", "Kepala Bagian Produksi"],
+              ["Penghematan energi", "13.500.000 − 12.600.000", "900.000 kWh per tahun (6,7%)", "Kepala Divisi Aset"],
+              ["Kelengkapan data register 95%", "Lihat topik register aset", "Dipantau bulanan", "Petugas data aset"]
+            ]
+          },
+          "catatan": "Volume 30 juta meter kubik per tahun adalah angka ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Sumber Daya, Kompetensi, Kesadaran, Komunikasi, dan Pengetahuan",
+      "poin": "Rencana hanya berjalan bila orang, anggaran, alat, kompetensi, dan pengetahuannya cukup.",
+      "butir": [
+        { "k": "Sumber daya (7.1)", "t": "Orang, anggaran, alat, ruang, dan sistem informasi ditentukan dan disediakan untuk sistem dan rencana." },
+        { "k": "Rumus teknisi", "t": "Kebutuhan teknisi = total jam kerja setahun ÷ jam efektif per teknisi, dibulatkan ke atas." },
+        { "k": "Kompetensi (7.2)", "t": "Kompetensi ditentukan per peran, kesenjangan ditutup lewat pelatihan atau rekrutmen, dan buktinya disimpan." },
+        { "k": "Kesadaran (7.3)", "t": "Orang tahu kebijakan, kontribusinya pada tujuan, dan akibat bila tidak memenuhi persyaratan." },
+        { "k": "Komunikasi (7.4)", "t": "Ditentukan apa, kapan, kepada siapa, dan bagaimana, baik internal maupun eksternal." },
+        { "k": "Pengetahuan (7.7)", "t": "Klausul baru: pengetahuan ditentukan, dipelihara, dibuat tersedia, dan diperbarui." },
+        { "k": "Risiko pengetahuan", "t": "Pengetahuan tacit teknisi senior yang pensiun ditangani dengan pendampingan dan rekaman prosedur." }
+      ],
+      "analogi": "Seperti dapur rumah makan: resep bagus tidak berguna bila jumlah juru masak kurang, bumbunya habis, atau resep rahasia hanya ada di kepala koki yang pensiun.",
+      "ingat": "Hitung kebutuhan orang dari beban kerja nyata, lalu bulatkan ke atas.",
+      "studi": {
+        "judul": "Kebutuhan Teknisi Perumda Air Minum Tirta Mandala",
+        "keluaran": {
+          "judul": "Lembar hitung kebutuhan teknisi",
+          "tabel": {
+            "head": ["Komponen", "Dasar hitungan", "Jam per tahun"],
+            "rows": [
+              ["Pemeliharaan terencana pompa", "120 × 4 × 6", "2.880"],
+              ["Pemeliharaan terencana panel listrik", "80 × 2 × 4", "640"],
+              ["Perbaikan korektif", "Riwayat tiga tahun", "2.400"],
+              ["Inspeksi dan perbaikan pipa transmisi", "Rencana tahunan", "6.000"],
+              ["Total beban kerja", "Jumlah", "11.920"],
+              ["Kebutuhan teknisi", "11.920 ÷ 1.600 = 7,45", "8 orang"],
+              ["Kesimpulan", "8 − 6 teknisi yang ada", "Kurang 2 orang"]
+            ]
+          },
+          "catatan": "Jam efektif 1.600 jam berasal dari 2.000 jam kerja × 80% produktif (asumsi ilustrasi)."
+        }
+      }
+    },
+    {
+      "judul": "Register Aset, Hierarki, dan Kekritisan",
+      "poin": "Klausul 7.6 yang ditulis ulang meminta data aset ditentukan atribut, mutu, dan sumbernya.",
+      "butir": [
+        { "k": "Isi 7.6", "t": "Data dan informasi yang dibutuhkan, atribut, standar mutu, sumber, serta cara kumpul, simpan, analisis, dan perbaikan mutu." },
+        { "k": "Data dan informasi", "t": "Data adalah fakta mentah; informasi adalah data yang sudah diolah untuk keputusan." },
+        { "k": "Register", "t": "Setiap aset punya tag unik dan atribut wajib, misalnya lokasi, induk, tahun pasang, kapasitas, kondisi, kekritisan." },
+        { "k": "Hierarki", "t": "Tingkat 1 sistem, tingkat 2 fasilitas, tingkat 3 unit, tingkat 4 komponen." },
+        { "k": "Kekritisan", "t": "Konsekuensi tertimbang (layanan, keselamatan, lingkungan, biaya) dikali kemungkinan gagal, lalu dikelompokkan A, B, C." },
+        { "k": "Rumus kelengkapan", "t": "Kelengkapan = isian terisi ÷ (jumlah aset × atribut wajib) × 100." },
+        { "k": "Perhatian", "t": "Data teknis dan keuangan memakai tag yang sama agar nilai buku dan riwayat pemeliharaan bisa dicocokkan." }
+      ],
+      "analogi": "Register berhierarki seperti kartu keluarga dan silsilah: setiap orang punya nomor induk, tahu siapa induknya, dan bisa dijumlahkan per keluarga.",
+      "ingat": "Isi data aset kelas A lebih dulu; data kelas C boleh diperkirakan asalkan ditandai.",
+      "studi": {
+        "judul": "Skor Kekritisan dan Kelengkapan Data Register",
+        "keluaran": {
+          "judul": "Kutipan register aset dengan kekritisan",
+          "tabel": {
+            "head": ["Aset", "Konsekuensi tertimbang", "Kemungkinan", "Skor dan kelas"],
+            "rows": [
+              ["Pompa transmisi P-01", "2,0 + 1,2 + 0,6 + 0,4 = 4,2", "3", "12,6; kelas A"],
+              ["Panel motor stasiun Cibening", "1,6 + 1,5 + 0,4 + 0,3 = 3,8", "3", "11,4; kelas B"],
+              ["Pompa booster P-17", "1,2 + 0,6 + 0,4 + 0,2 = 2,4", "2", "4,8; kelas C"],
+              ["Kelengkapan register", "8.150 ÷ (1.250 × 8)", "Target 95%", "81,5%; kurang 1.350 isian"]
+            ]
+          },
+          "catatan": "Bobot konsekuensi 0,4; 0,3; 0,2; 0,1. Kelas A 12 ke atas, B 6 sampai di bawah 12, C di bawah 6 (ambang ilustrasi)."
+        }
+      }
+    },
+    {
+      "judul": "Pengendalian Informasi Terdokumentasi",
+      "poin": "Pada edisi 2024 informasi terdokumentasi diatur di 7.5 dan harus dibuat, diperbarui, serta dikendalikan.",
+      "butir": [
+        { "k": "Perpindahan nomor", "t": "Edisi 2014 menaruh informasi terdokumentasi di 7.6; edisi 2024 di 7.5." },
+        { "k": "Isi", "t": "Dokumen yang diminta standar ditambah dokumen yang dibutuhkan organisasi agar sistem efektif." },
+        { "k": "Membuat dan memperbarui", "t": "Identitas, format, tinjauan, dan persetujuan sebelum dokumen dipakai." },
+        { "k": "Mengendalikan", "t": "Distribusi, akses, penyimpanan, versi, masa simpan, pemusnahan, dan dokumen dari luar." },
+        { "k": "Dokumen lazim", "t": "Lingkup, kebijakan, SAMP, tujuan, rencana manajemen aset, dan bukti kompetensi." },
+        { "k": "Kaitan 7.6", "t": "Isi register diatur 7.6, sedangkan versi, akses, dan cadangannya dikendalikan menurut 7.5." }
+      ],
+      "analogi": "Seperti buku resep di dapur rumah makan: hanya satu edisi berlaku yang boleh ada di meja masak, dan edisi lama ditarik agar takaran tidak tertukar.",
+      "ingat": "Satu daftar induk dokumen memudahkan auditor dan mencegah versi usang beredar.",
+      "studi": {
+        "judul": "Temuan Prosedur Usang di Stasiun Pompa",
+        "soal": "Saat audit internal, ditemukan prosedur overhaul pompa versi 2019 di lemari operator. Versi berlaku 2023 memuat nilai torsi baut yang berbeda. Susun tindakan perbaikan dan daftar induk dokumen untuk klausul 4 sampai 7.",
+        "langkah": [
+          "Tarik semua salinan versi 2019 dari lokasi kerja.",
+          "Pastikan versi 2023 tersedia di lokasi, misalnya lewat tautan elektronik di perangkat operator.",
+          "Perbarui daftar distribusi dan selidiki mengapa penarikan versi lama tidak berjalan.",
+          "Susun daftar induk dokumen klausul 4 sampai 7 dengan pemilik dan masa tinjau."
+        ],
+        "hasil": "Versi usang ditarik, versi berlaku tersedia di lokasi, dan daftar induk dokumen menjadi alat kendali utama.",
+        "keluaran": {
+          "judul": "Daftar induk dokumen klausul 4 sampai 7",
+          "tabel": {
+            "head": ["Dokumen", "Klausul", "Pemilik", "Masa tinjau"],
+            "rows": [
+              ["Pernyataan lingkup", "4.3", "Kepala Divisi Aset", "Tahunan"],
+              ["Kriteria keputusan berbobot", "4.5", "Kepala Divisi Aset", "Tahunan bersama anggaran"],
+              ["Kebijakan manajemen aset", "5.2", "Direksi", "Tahunan"],
+              ["SAMP", "6.2.1", "Kepala Divisi Aset", "Tahunan, revisi besar lima tahunan"],
+              ["Tujuan dan rencana manajemen aset", "6.2.2 dan 6.2.3", "Kepala bagian terkait", "Tahunan, dipantau bulanan"],
+              ["Bukti kompetensi", "7.2", "Bagian sumber daya manusia", "Setiap pelatihan"],
+              ["Prosedur overhaul pompa", "7.5", "Kepala Bagian Pemeliharaan", "Saat ada perubahan teknis"]
+            ]
+          },
+          "catatan": "Daftar wajib yang pasti tetap dicocokkan dengan teks standar resmi."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      { "k": "Pusat", "t": "Mulailah dari kotak tengah, yaitu ISO 55001:2024 klausul 4 sampai 7." },
+      { "k": "Cabang", "t": "Lima cabang mengikuti urutan klausul: konteks, kepemimpinan, perencanaan, dukungan, serta data dan dokumen." },
+      { "k": "Urutan baca", "t": "Baca dari konteks ke data, karena setiap cabang memakai hasil cabang sebelumnya." }
+    ],
+    "cabang": [
+      "Konteks dan lingkup: isu internal, eksternal, dan iklim, pemangku kepentingan beserta kebutuhannya, lalu lingkup, sistem, dan kerangka keputusan.",
+      "Kepemimpinan: komitmen dan keselarasan pimpinan, kebijakan manajemen aset, serta peran, tanggung jawab, dan wewenang.",
+      "Perencanaan: risiko dan peluang, SAMP, tujuan, dan rencana manajemen aset, serta perencanaan perubahan.",
+      "Dukungan: sumber daya dan kompetensi, kesadaran dan komunikasi, serta pengetahuan yang dipelihara.",
+      "Data dan dokumen: register aset dan hierarki, kekritisan dan mutu data, serta informasi terdokumentasi yang terkendali."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Persyaratan Klausul 4 sampai 7",
+      "alasan": "Setiap langkah memakai hasil langkah sebelumnya, sehingga garis pandang dari konteks sampai data tetap utuh.",
+      "langkah": [
+        { "k": "Isu dan pemangku kepentingan", "klausul": "4.1–4.2", "t": "Petakan isu internal, eksternal, iklim, dan kebutuhan pemangku kepentingan.", "hasil": "Daftar isu dan persyaratan" },
+        { "k": "Lingkup dan sistem", "klausul": "4.3–4.4", "t": "Tetapkan batas organisasi dan portofolio aset, termasuk pengecualian.", "hasil": "Pernyataan lingkup" },
+        { "k": "Kerangka keputusan", "klausul": "4.5", "t": "Sepakati nilai, kriteria berbobot, serta metode dan alat.", "hasil": "Matriks kriteria berbobot" },
+        { "k": "Kepemimpinan", "klausul": "5.1–5.3", "t": "Tetapkan kebijakan dan matriks peran dengan satu penanggung jawab akhir per tugas.", "hasil": "Kebijakan dan surat keputusan peran" },
+        { "k": "Risiko dan perubahan", "klausul": "6.1 dan 6.3", "t": "Nilai risiko dan peluang, lalu siapkan cara merencanakan perubahan.", "hasil": "Register risiko dan formulir perubahan" },
+        { "k": "SAMP, tujuan, rencana", "klausul": "6.2.1–6.2.3", "t": "Turunkan rencana organisasi ke SAMP, tujuan terukur, dan rencana kerja.", "hasil": "SAMP dan rencana manajemen aset" },
+        { "k": "Dukungan", "klausul": "7.1–7.4, 7.7", "t": "Hitung sumber daya, tutup kesenjangan kompetensi, atur komunikasi dan pengetahuan.", "hasil": "Rencana sumber daya dan kompetensi" },
+        { "k": "Data dan dokumen", "klausul": "7.5–7.6", "t": "Bangun register berhierarki dengan kekritisan, lalu kendalikan dokumennya.", "hasil": "Register aset dan daftar induk dokumen" }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Penyusunan Perencanaan Sistem Manajemen Aset PT Sinar Utilitas Kawasan",
+    "cerita": [
+      { "k": "Tokoh", "t": "Rani, Kepala Divisi Aset PT Sinar Utilitas Kawasan, pengelola listrik dan air bersih sebuah kawasan industri di Karawang (perusahaan fiktif)." },
+      { "k": "Pemicu", "t": "Penyewa kawasan mengeluh gangguan listrik, dan direksi ingin menerapkan ISO 55001:2024." },
+      { "k": "Tugas", "t": "Rani harus menyiapkan lingkup, kriteria keputusan, risiko, tujuan, kebutuhan teknisi, dan register aset." },
+      { "k": "Permintaan direksi", "t": "Semua angka harus bisa dihitung ulang dan ditelusuri ke data." }
+    ],
+    "data": [
+      ["Nilai penggantian aset", "Gardu induk Rp 210 miliar, jaringan 20 kV Rp 180 miliar, instalasi air Rp 90 miliar, penerangan jalan Rp 80 miliar, gedung dan kendaraan Rp 40 miliar"],
+      ["Bobot kriteria keputusan", "Biaya siklus hidup 40%, risiko layanan 40%, energi 20%"],
+      ["Opsi trafo utama 60 MVA", "Perbaiki: skor 4, 2, 2; ganti trafo rugi rendah: skor 3, 4, 5"],
+      ["Risiko trafo tanpa cadangan", "Kemungkinan 3, konsekuensi 5"],
+      ["Target ketersediaan trafo", "99,5% per tahun"],
+      ["Beban kerja pemeliharaan", "12.800 jam per tahun; jam efektif 1.600 jam per teknisi; ada 7 teknisi"],
+      ["Register aset", "1.600 aset × 9 atribut wajib; 12.240 isian terisi; target 95%"],
+      ["Skor konsekuensi trafo T-1", "Layanan 5, keselamatan 4, lingkungan 3, biaya 4 (bobot 0,4; 0,3; 0,2; 0,1); kemungkinan 3"]
+    ],
+    "tanya": "Berapa cakupan lingkup, opsi trafo mana yang dipilih, berapa skor risiko trafo, berapa batas jam henti, berapa kekurangan teknisi, berapa kelengkapan data, dan apa kelas kekritisan trafo T-1?",
+    "langkah": [
+      { "t": "Hitung cakupan lingkup", "isi": "Lingkup mencakup gardu induk, jaringan 20 kV, dan instalasi air. Dalam lingkup = 210 + 180 + 90 = Rp 480 miliar. Total = 480 + 80 + 40 = Rp 600 miliar. Cakupan = 480 ÷ 600 × 100 = 80%.", "kenapa": "Lingkup harus jelas dan aset yang dikecualikan, yaitu penerangan jalan serta gedung dan kendaraan, dicatat beserta alasannya." },
+      { "t": "Bandingkan opsi trafo dengan kriteria berbobot", "isi": "Perbaiki = 0,4 × 4 + 0,4 × 2 + 0,2 × 2 = 1,6 + 0,8 + 0,4 = 2,8. Ganti trafo rugi rendah = 0,4 × 3 + 0,4 × 4 + 0,2 × 5 = 1,2 + 1,6 + 1,0 = 3,8. Opsi ganti unggul.", "kenapa": "Klausul 4.5 meminta keputusan memakai kriteria yang disepakati, bukan harga termurah saja." },
+      { "t": "Nilai risiko trafo tanpa cadangan", "isi": "Skor = 3 × 5 = 15, kelas tinggi menurut ambang 15 ke atas. Tindakan: siapkan trafo cadangan bergerak dan kontrak sewa darurat.", "kenapa": "Risiko tinggi wajib punya tindakan, penanggung jawab, dan tenggat di klausul 6.1." },
+      { "t": "Ubah target ketersediaan menjadi jam henti", "isi": "Batas jam henti = 8.760 × (100% − 99,5%) = 8.760 × 0,005 = 43,8 jam per tahun.", "kenapa": "Angka jam henti bisa dipantau setiap bulan, sedangkan persen tahunan baru terlihat di akhir tahun." },
+      { "t": "Hitung kebutuhan teknisi", "isi": "Kebutuhan = 12.800 ÷ 1.600 = 8 teknisi. Ada 7 teknisi, jadi kurang 1 orang.", "kenapa": "Klausul 7.1 meminta sumber daya ditentukan dan disediakan berdasarkan beban kerja nyata." },
+      { "t": "Ukur kelengkapan data dan kekritisan trafo", "isi": "Isian wajib = 1.600 × 9 = 14.400. Kelengkapan = 12.240 ÷ 14.400 × 100 = 85%. Target 95% = 13.680 isian, jadi kurang 1.440 isian. Trafo T-1: konsekuensi = 2,0 + 1,2 + 0,6 + 0,4 = 4,2; skor = 4,2 × 3 = 12,6, kelas A.", "kenapa": "Klausul 7.6 meminta mutu data ditetapkan dan diperbaiki; kekritisan menentukan aset mana yang datanya dilengkapi lebih dulu." }
+    ],
+    "jawaban": "Cakupan lingkup 80% (Rp 480 miliar dari Rp 600 miliar). Opsi ganti trafo rugi rendah dipilih dengan skor 3,8 dibanding 2,8. Skor risiko trafo tanpa cadangan 15 (tinggi). Batas jam henti trafo 43,8 jam per tahun. Kebutuhan teknisi 8 orang, kurang 1. Kelengkapan data 85%, kurang 1.440 isian menuju 95%. Trafo T-1 berskor kekritisan 12,6 dan masuk kelas A.",
+    "pelajaran": [
+      { "k": "Garis pandang", "t": "Lingkup, kriteria, risiko, tujuan, sumber daya, dan data saling terhubung; satu angka yang salah menular ke langkah berikutnya." },
+      { "k": "Bukti", "t": "Setiap angka disimpan bersama hitungan dan sumber datanya agar bisa diperiksa auditor." },
+      { "k": "Prioritas", "t": "Kekritisan dan skor risiko menentukan aset mana yang didahulukan dalam anggaran dan pengisian data." }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Petakan isu dan pemangku kepentingan",
+      "cara": "Kumpulkan isu internal dan eksternal, termasuk perubahan iklim. Daftar pemangku kepentingan dan kebutuhan mereka. Tandai kebutuhan yang dijadikan persyaratan sistem.",
+      "kenapa": "Isu dan persyaratan menjadi dasar lingkup, kriteria, dan risiko.",
+      "hasil": "Daftar isu dan persyaratan pemangku kepentingan.",
+      "contoh": {
+        "judul": "Isu dan persyaratan PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Jenis", "Isi", "Persyaratan atau dampak"],
+          "rows": [
+            ["Isu internal", "Trafo utama berumur 25 tahun", "Risiko gagal naik"],
+            ["Isu eksternal", "Hujan lebat dan genangan di kawasan", "Gangguan jaringan 20 kV meningkat"],
+            ["Pemangku kepentingan", "Penyewa pabrik di kawasan", "Pasokan listrik andal sesuai kontrak"],
+            ["Pemangku kepentingan", "Direksi dan pemegang saham", "Biaya operasi terkendali"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tetapkan lingkup dan hitung cakupan",
+      "cara": "Pilih bagian organisasi dan kelompok aset yang masuk lingkup. Catat aset yang dikecualikan dan alasannya. Hitung cakupan dari nilai penggantian.",
+      "kenapa": "Lingkup tertulis menentukan aset yang diatur dan diaudit.",
+      "hasil": "Pernyataan lingkup dengan cakupan 80%.",
+      "contoh": {
+        "judul": "Lingkup PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Kelompok aset", "Nilai (miliar Rp)", "Status"],
+          "rows": [
+            ["Gardu induk", "210", "Masuk"],
+            ["Jaringan 20 kV", "180", "Masuk"],
+            ["Instalasi air bersih", "90", "Masuk"],
+            ["Penerangan jalan", "80", "Dikecualikan, ditinjau tahun depan"],
+            ["Gedung dan kendaraan", "40", "Dikecualikan, risiko layanan kecil"],
+            ["Total dalam lingkup", "480 dari 600", "Cakupan 80%"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Sahkan kerangka dan kriteria keputusan",
+      "cara": "Tentukan nilai yang ingin diperoleh dari aset. Tetapkan kriteria dan bobotnya, lalu minta direksi mengesahkan sebelum opsi dinilai. Hitung skor tertimbang setiap opsi.",
+      "kenapa": "Klausul 4.5 meminta keputusan konsisten dan dapat ditelusuri.",
+      "hasil": "Matriks kriteria berbobot dan opsi terpilih.",
+      "contoh": {
+        "judul": "Opsi trafo utama 60 MVA",
+        "tabel": {
+          "head": ["Kriteria (bobot)", "Perbaiki", "Ganti trafo rugi rendah"],
+          "rows": [
+            ["Biaya siklus hidup (40%)", "4 → 1,6", "3 → 1,2"],
+            ["Risiko layanan (40%)", "2 → 0,8", "4 → 1,6"],
+            ["Energi (20%)", "2 → 0,4", "5 → 1,0"],
+            ["Total skor tertimbang", "2,8", "3,8"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tetapkan kebijakan dan matriks peran",
+      "cara": "Tulis kebijakan singkat yang bisa menguji keputusan. Susun matriks peran dengan satu penanggung jawab akhir per tugas. Tuangkan peran pelapor kinerja di surat keputusan direksi.",
+      "kenapa": "Klausul 5 meminta pimpinan puncak memiliki sistem dan perannya jelas.",
+      "hasil": "Kebijakan bertanda tangan dan matriks peran.",
+      "contoh": {
+        "judul": "Matriks peran PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Tugas", "Penanggung jawab akhir", "Pelaksana"],
+          "rows": [
+            ["Kebijakan manajemen aset", "Direksi", "Rani"],
+            ["Bobot kriteria keputusan", "Direksi", "Rani"],
+            ["Rencana pemeliharaan gardu", "Kepala Bagian Gardu", "Tim gardu"],
+            ["Laporan kinerja sistem", "Rani", "Petugas data aset"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Nilai risiko dan peluang",
+      "cara": "Beri skor kemungkinan dan konsekuensi 1 sampai 5. Kalikan dan kelompokkan memakai ambang organisasi. Tetapkan tindakan untuk risiko tinggi, lalu nilai ulang.",
+      "kenapa": "Klausul 6.1 meminta risiko dan peluang ditangani lewat tindakan yang direncanakan.",
+      "hasil": "Register risiko dan peluang.",
+      "contoh": {
+        "judul": "Register risiko PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Risiko", "Skor", "Kelas", "Tindakan"],
+          "rows": [
+            ["Trafo utama tanpa cadangan", "3 × 5 = 15", "Tinggi", "Trafo cadangan bergerak dan kontrak sewa darurat"],
+            ["Data register tidak lengkap", "4 × 3 = 12", "Sedang", "Pengisian data aset kelas A"],
+            ["Genangan merusak kabel tanah", "3 × 4 = 12", "Sedang", "Perbaikan saluran dan pemeriksaan sambungan"]
+          ]
+        },
+        "catatan": "Ambang: 15 ke atas tinggi, 8 sampai 14 sedang, 7 ke bawah rendah."
+      }
+    },
+    {
+      "t": "Susun SAMP, tujuan, dan rencana",
+      "cara": "Turunkan rencana bisnis ke SAMP ringkas. Tulis tujuan dengan angka, tenggat, dan anggaran. Jabarkan menjadi rencana kerja per kelompok aset.",
+      "kenapa": "Klausul 6.2 menjaga garis pandang dari tujuan organisasi ke pekerjaan lapangan.",
+      "hasil": "SAMP, tujuan terukur, dan rencana manajemen aset.",
+      "contoh": {
+        "judul": "Tujuan dan rencana PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Tujuan", "Angka pantau", "Rencana", "Penanggung jawab"],
+          "rows": [
+            ["Ketersediaan trafo minimal 99,5%", "Jam henti paling banyak 43,8 jam per tahun", "Ganti trafo utama dengan trafo rugi rendah", "Kepala Bagian Gardu"],
+            ["Kelengkapan data 95%", "13.680 dari 14.400 isian", "Survei lapangan aset kelas A", "Petugas data aset"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung sumber daya dan kesenjangan kompetensi",
+      "cara": "Jumlahkan jam kerja dari rencana. Bagi dengan jam efektif per teknisi dan bulatkan ke atas. Bandingkan kompetensi yang dibutuhkan dengan yang dimiliki.",
+      "kenapa": "Klausul 7.1 dan 7.2 meminta sumber daya dan kompetensi cukup untuk menjalankan rencana.",
+      "hasil": "Rencana sumber daya dan pelatihan.",
+      "contoh": {
+        "judul": "Kebutuhan teknisi PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Uraian", "Hitungan", "Hasil"],
+          "rows": [
+            ["Beban kerja setahun", "Dari rencana pemeliharaan", "12.800 jam"],
+            ["Kebutuhan teknisi", "12.800 ÷ 1.600", "8 orang"],
+            ["Teknisi yang ada", "Data kepegawaian", "7 orang"],
+            ["Kesimpulan", "8 − 7", "Kurang 1 teknisi"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Bangun register, hierarki, dan kekritisan",
+      "cara": "Tetapkan aturan tag dan atribut wajib. Susun hierarki sistem, fasilitas, unit, dan komponen. Hitung kekritisan dan kelengkapan data.",
+      "kenapa": "Klausul 7.6 meminta data yang lengkap dan dapat dipercaya untuk keputusan.",
+      "hasil": "Register aset berhierarki dengan kelas kekritisan.",
+      "contoh": {
+        "judul": "Kutipan register PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Tingkat hierarki", "Contoh", "Catatan"],
+          "rows": [
+            ["Tingkat 1 sistem", "Sistem kelistrikan kawasan", "Induk semua aset listrik"],
+            ["Tingkat 2 fasilitas", "Gardu induk utama", "Induk trafo T-1"],
+            ["Tingkat 3 unit", "Trafo T-1 60 MVA", "Skor 4,2 × 3 = 12,6; kelas A"],
+            ["Tingkat 4 komponen", "Pengubah sadapan trafo T-1", "Riwayat perbaikan dijumlahkan ke T-1"],
+            ["Kelengkapan register", "12.240 ÷ 14.400", "85%; kurang 1.440 isian"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Kendalikan informasi terdokumentasi",
+      "cara": "Buat daftar induk dokumen dengan nomor, versi, pemilik, dan masa tinjau. Atur hak ubah dan riwayat versi. Tarik dokumen usang dari lokasi kerja.",
+      "kenapa": "Klausul 7.5 meminta dokumen tersedia, terlindungi, dan versinya terkendali.",
+      "hasil": "Daftar induk dokumen yang mutakhir.",
+      "contoh": {
+        "judul": "Daftar induk dokumen PT Sinar Utilitas Kawasan",
+        "tabel": {
+          "head": ["Dokumen", "Klausul", "Versi", "Pemilik"],
+          "rows": [
+            ["Pernyataan lingkup", "4.3", "1.0", "Rani"],
+            ["Kebijakan manajemen aset", "5.2", "1.0", "Direksi"],
+            ["SAMP", "6.2.1", "1.0", "Rani"],
+            ["Register aset", "7.6", "Elektronik, riwayat versi aktif", "Petugas data aset"]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 55001 edisi kedua terbit Juli 2024; klausul 4 sampai 7 berisi konteks, kepemimpinan, perencanaan, dan dukungan.",
+    "Klausul 4 menetapkan isu, termasuk perubahan iklim, pemangku kepentingan, lingkup tertulis, dan sistem manajemen aset.",
+    "Klausul 4.5 yang baru meminta kerangka keputusan: nilai, kriteria berbobot, serta metode, proses, dan alat.",
+    "Pimpinan puncak menunjukkan kepemimpinan, menetapkan kebijakan, dan memastikan setiap tugas punya satu penanggung jawab akhir.",
+    "SAMP kini di 6.2.1 dan disederhanakan; tujuan di 6.2.2 harus terukur dan didukung sumber daya, lalu dijabarkan di rencana 6.2.3.",
+    "Klausul 6.1 menilai risiko dan peluang, sedangkan 6.3 yang baru meminta perubahan sistem direncanakan.",
+    "Kebutuhan teknisi dihitung dari beban kerja dibagi jam efektif lalu dibulatkan ke atas; pengetahuan dipelihara menurut 7.7.",
+    "Informasi terdokumentasi di 7.5, sedangkan data aset di 7.6 dibangun dari register bertag unik, hierarki, kekritisan, dan ukuran mutu data."
+  ],
+  "cek": [
+    { "q": "Di klausul mana SAMP berada pada ISO 55001:2024?", "a": "Di klausul 6.2.1. Pada edisi 2014 persyaratan SAMP ada di 4.4." },
+    { "q": "Apa tiga isi klausul 4.5 yang baru?", "a": "Kerangka untuk menentukan nilai yang ingin diperoleh dari aset (4.5.1), kriteria keputusan (4.5.2), serta metode, proses, dan alat (4.5.3)." },
+    { "q": "Nilai aset total Rp 900 miliar dan dalam lingkup Rp 630 miliar. Berapa cakupan lingkupnya?", "a": "Cakupan = 630 ÷ 900 × 100 = 70%." },
+    { "q": "Target ketersediaan 99%. Berapa batas jam henti setahun?", "a": "8.760 × 1% = 87,6 jam per tahun." },
+    { "q": "Bobot 50%, 30%, 20% dan skor opsi 4, 2, 5. Berapa skor tertimbangnya?", "a": "0,5 × 4 + 0,3 × 2 + 0,2 × 5 = 2,0 + 0,6 + 1,0 = 3,6." },
+    { "q": "Beban kerja 14.000 jam dan jam efektif 1.600 jam per teknisi. Ada 7 teknisi. Berapa kekurangannya?", "a": "14.000 ÷ 1.600 = 8,75, dibulatkan ke atas menjadi 9 teknisi. Kekurangan = 9 − 7 = 2 orang." },
+    { "q": "Register 1.000 aset dengan 8 atribut wajib, dan 7.200 isian terisi. Berapa kelengkapannya, dan berapa isian lagi untuk mencapai 95%?", "a": "Isian wajib 8.000. Kelengkapan = 7.200 ÷ 8.000 × 100 = 90%. Target 95% = 7.600 isian, jadi kurang 400 isian." },
+    { "q": "Mengapa bobot kriteria harus disahkan sebelum opsi dinilai, dan bukti apa yang disimpan?", "a": "Agar bobot tidak diatur untuk memenangkan opsi tertentu. Bukti yang disimpan adalah notulen pengesahan bobot dan lembar skor setiap keputusan besar." }
+  ]
+}

@@ -20676,5 +20676,805 @@ window.QUIZ_BANK = {
    "explain": "Penghematan finansial memakai tarif yang disepakati di rencana (bukan tarif aktual yang berubah-ubah, kecuali disepakati), dan emisi memakai faktor emisi grid resmi (tCO₂/MWh).",
    "bab": "inti-3"
   }
+ ],
+ "3Y.01": [
+  {
+   "type": "theory",
+   "q": "Berapa jumlah prinsip audit dalam ISO 19011:2026, dan bagaimana kedudukan pendekatan berbasis risiko?",
+   "opts": [
+    "enam prinsip; edisi 2026 menambah pendekatan berbasis risiko sebagai prinsip ketujuh",
+    "delapan prinsip; edisi 2026 menambah prinsip keamanan informasi",
+    "tujuh prinsip; pendekatan berbasis risiko sudah masuk sejak edisi 2018 dan tetap dipakai",
+    "lima prinsip; kerahasiaan dan independensi digabung menjadi satu"
+   ],
+   "a": 2,
+   "explain": "ISO 19011:2026 tetap memuat tujuh prinsip: integritas, penyajian yang adil, kecermatan profesional, kerahasiaan, independensi, pendekatan berbasis bukti, dan pendekatan berbasis risiko. Pendekatan berbasis risiko ditambahkan pada edisi 2018, sedangkan edisi 2011 memuat enam. Tidak ada prinsip kedelapan, dan tidak ada prinsip yang digabung.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud prinsip penyajian yang adil dalam audit?",
+   "opts": [
+    "temuan, kesimpulan, dan laporan menggambarkan kegiatan audit secara benar dan akurat, termasuk hambatan yang dialami",
+    "setiap auditee mendapat jumlah temuan yang sama agar tidak ada yang merasa dirugikan",
+    "laporan audit hanya memuat hal positif supaya auditee tetap termotivasi",
+    "auditor membagi waktu audit sama rata ke semua bagian"
+   ],
+   "a": 0,
+   "explain": "Penyajian yang adil berarti laporan sesuai keadaan sebenarnya, termasuk hambatan dan perbedaan pendapat yang belum selesai. Menyamakan jumlah temuan atau hanya menulis hal positif justru tidak adil terhadap bukti. Membagi waktu sama rata bertentangan dengan pendekatan berbasis risiko dan tidak ada hubungannya dengan prinsip ini.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Jenis audit apa yang terjadi bila merek pakaian internasional mengirim timnya untuk mengaudit data energi pabrik garmen pemasoknya di Jawa Tengah?",
+   "opts": [
+    "audit pihak pertama",
+    "audit pihak ketiga",
+    "audit terintegrasi",
+    "audit pihak kedua"
+   ],
+   "a": 3,
+   "explain": "Pelanggan yang mengaudit pemasoknya melakukan audit pihak kedua, karena ia punya kepentingan terhadap auditee. Audit pihak pertama adalah audit internal oleh organisasi sendiri. Audit pihak ketiga dilakukan pihak independen seperti lembaga sertifikasi. Audit terintegrasi menggambarkan cara mengaudit sistem yang sudah menyatu, bukan siapa pengauditnya.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda audit gabungan (combined audit) dengan audit bersama (joint audit)?",
+   "opts": [
+    "audit gabungan dilakukan dua lembaga sertifikasi, audit bersama dilakukan satu auditor",
+    "audit gabungan memeriksa dua atau lebih sistem manajemen pada satu auditee, audit bersama melibatkan dua atau lebih organisasi pengaudit pada satu auditee",
+    "audit gabungan hanya untuk pihak ketiga, audit bersama hanya untuk audit internal",
+    "keduanya sama, hanya terjemahannya yang berbeda"
+   ],
+   "a": 1,
+   "explain": "Audit gabungan berarti beberapa sistem manajemen, misalnya ISO 50001 dan ISO 14001, diaudit sekaligus pada satu auditee. Audit bersama berarti beberapa organisasi pengaudit bekerja sama mengaudit satu auditee. Keduanya bisa terjadi di audit pihak pertama, kedua, maupun ketiga, dan maknanya jelas berbeda, bukan sekadar soal terjemahan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut klausul 9.2.1 ISO 50001:2018, informasi apa yang khas SMEn dan harus diberikan oleh audit internal?",
+   "opts": [
+    "apakah biaya energi turun setiap bulan",
+    "apakah semua karyawan sudah ikut pelatihan hemat energi",
+    "apakah SMEn meningkatkan kinerja energi",
+    "apakah tagihan listrik sesuai dengan meter pemasok"
+   ],
+   "a": 2,
+   "explain": "Klausul 9.2.1 meminta audit internal memberi informasi apakah SMEn meningkatkan kinerja energi, selain kesesuaian dan efektivitas sistem. Biaya energi bisa naik karena tarif walau kinerja membaik, jadi bukan ukuran yang diminta. Pelatihan semua karyawan dan pencocokan tagihan bisa menjadi bukti pendukung, tetapi bukan tujuan audit internal yang disebut klausul itu.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan program audit dan rencana audit?",
+   "opts": [
+    "program mengatur rangkaian audit dalam jangka waktu tertentu, rencana audit mengatur rincian satu audit",
+    "program dibuat auditor, rencana audit dibuat manajemen puncak",
+    "program hanya untuk audit pihak ketiga, rencana audit untuk audit internal",
+    "program berisi temuan audit, rencana audit berisi tindakan korektif"
+   ],
+   "a": 0,
+   "explain": "Program audit mengatur audit apa, kapan, siapa, dan berapa lama selama satu siklus, biasanya setahun. Rencana audit mengatur jadwal rinci satu audit. Program disusun pengelola program, bukan auditor biasa, dan rencana disusun ketua tim. Keduanya dipakai di semua jenis audit, dan temuan serta tindakan korektif adalah hasil audit, bukan isi program atau rencana.",
+   "bab": "inti-3"
+  }
+ ],
+ "3Y.02": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 19011:2026, apa tiga hal yang dinilai ketua tim saat menentukan kelayakan audit?",
+   "opts": [
+    "jumlah temuan audit lalu, jumlah karyawan, dan luas lahan pabrik",
+    "kecukupan informasi untuk merencanakan, kerja sama auditee, serta kecukupan waktu dan sumber daya",
+    "biaya audit, jarak ke lokasi, dan jumlah klausul yang diaudit",
+    "persetujuan direktur, sertifikat ISO yang dimiliki, dan jumlah SEU"
+   ],
+   "a": 1,
+   "explain": "Kelayakan audit dinilai dari tiga hal: informasi cukup dan sesuai untuk merencanakan dan melaksanakan audit, kerja sama auditee yang memadai, serta waktu dan sumber daya yang cukup, termasuk sarana teknologi informasi untuk sesi jarak jauh. Jumlah temuan lalu, luas lahan, biaya, jarak, atau sertifikat yang dimiliki bisa memengaruhi perencanaan, tetapi bukan tiga syarat kelayakan itu.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa tujuan tinjauan informasi terdokumentasi pada tahap persiapan audit?",
+   "opts": [
+    "memahami operasi auditee, menyiapkan dokumen kerja, dan mendeteksi celah awal",
+    "menetapkan ketidaksesuaian final sebelum auditor datang",
+    "menggantikan kunjungan lapangan agar audit lebih singkat",
+    "menilai kinerja pribadi ketua tim manajemen energi"
+   ],
+   "a": 0,
+   "explain": "Subklausul 6.3.1 menyebut tinjauan dokumen dipakai untuk memahami operasi auditee dan menyiapkan kegiatan serta dokumen kerja, sekaligus melihat kelengkapan dokumen untuk mendeteksi celah. Ketidaksesuaian final baru ditetapkan setelah bukti dikumpulkan di lapangan. Tinjauan dokumen tidak menggantikan wawancara dan observasi, dan audit menilai sistem, bukan kinerja pribadi seseorang.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana sifat daftar periksa sebagai dokumen kerja audit yang benar?",
+   "opts": [
+    "daftar periksa menjadi batas audit, sehingga hal di luar daftar tidak boleh ditanyakan",
+    "daftar periksa wajib berisi pertanyaan ya atau tidak agar cepat diisi",
+    "daftar periksa adalah alat bantu yang tidak membatasi auditor menggali bukti lain",
+    "daftar periksa harus disalin persis dari kalimat standar ISO 50001"
+   ],
+   "a": 2,
+   "explain": "Dokumen kerja, termasuk daftar periksa, membantu auditor menjaga cakupan dan mencatat bukti, tetapi tidak boleh membatasi lingkup audit. Bila bukti mengarah ke masalah di luar daftar, auditor tetap menggalinya. Pertanyaan ya atau tidak membuat bukti jarang tercatat. Menyalin kalimat standar juga tidak dianjurkan karena hak cipta dan karena pertanyaan harus disesuaikan dengan proses auditee.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan utama antara sampling berbasis pertimbangan dan sampling statistik?",
+   "opts": [
+    "sampling pertimbangan selalu memakai sampel lebih besar daripada sampling statistik",
+    "sampling statistik hanya boleh dipakai oleh lembaga sertifikasi",
+    "sampling pertimbangan memakai pemilihan acak, sedangkan statistik memakai keahlian auditor",
+    "sampling statistik memberi kesimpulan dengan tingkat keyakinan terukur, sedangkan sampling pertimbangan bergantung pada keahlian auditor"
+   ],
+   "a": 3,
+   "explain": "Sampling statistik memakai pemilihan acak, tingkat keyakinan, dan laju deviasi yang ditoleransi, sehingga hasilnya bisa digeneralisasi ke populasi dengan keyakinan terukur. Sampling berbasis pertimbangan memilih sampel dengan keahlian dan risiko, sehingga hasilnya tidak bisa digeneralisasi secara statistik. Ukuran sampelnya tidak selalu lebih besar, keduanya boleh dipakai audit internal, dan peran acak serta keahlian justru terbalik pada pengecoh itu.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Dokumen SMEn mana yang memuat analisis pemakaian energi, daftar SEU, variabel relevan, dan peluang perbaikan kinerja energi?",
+   "opts": [
+    "kebijakan energi",
+    "tinjauan energi",
+    "notulen tinjauan manajemen",
+    "rencana audit"
+   ],
+   "a": 1,
+   "explain": "Tinjauan energi (ISO 50001 klausul 6.3) berisi analisis pemakaian dan konsumsi energi, penetapan SEU beserta variabel relevan dan kinerjanya, serta peluang perbaikan yang diprioritaskan. Kebijakan energi memuat komitmen manajemen, bukan analisis data. Notulen tinjauan manajemen berisi masukan dan keputusan manajemen. Rencana audit adalah dokumen milik tim audit, bukan dokumen SMEn auditee.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Prinsip apa yang dilanggar bila insinyur utilitas mengaudit sistem kompresor yang ia kelola sendiri?",
+   "opts": [
+    "kerahasiaan, karena ia membuka data kompresor",
+    "pendekatan berbasis bukti, karena ia tidak mengambil sampel",
+    "independensi dan objektivitas, karena ia menilai pekerjaannya sendiri",
+    "kecermatan profesional, karena ia tidak membawa alat ukur"
+   ],
+   "a": 2,
+   "explain": "ISO 50001 klausul 9.2 meminta auditor dipilih agar audit objektif dan tidak berpihak, sejalan dengan prinsip independensi di ISO 19011. Menilai pekerjaan sendiri membuat auditor cenderung membenarkan keadaan. Kerahasiaan menyangkut perlindungan informasi, pendekatan berbasis bukti menyangkut cara menarik kesimpulan, dan kecermatan profesional tidak ditentukan oleh membawa alat ukur.",
+   "bab": "teori"
+  }
+ ],
+ "3Y.03": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 19011:2026, apa yang menjadi bukti audit dalam pelaksanaan audit internal SMEn?",
+   "opts": [
+    "semua dokumen yang diserahkan auditee sebelum audit",
+    "pendapat auditor berdasarkan pengalaman di pabrik sejenis",
+    "informasi yang relevan dengan kriteria audit dan dapat diverifikasi",
+    "jawaban lisan manajer energi saat rapat pembukaan"
+   ],
+   "a": 2,
+   "explain": "Bukti audit adalah informasi yang relevan dengan kriteria audit dan dapat diverifikasi, misalnya rekaman, pernyataan fakta yang dicocokkan, atau hasil observasi. Dokumen yang diserahkan sebelum audit baru sumber informasi, belum tentu bukti. Pendapat auditor bukan bukti. Jawaban lisan perlu dikuatkan dengan observasi atau rekaman sebelum dipakai.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa peran pemandu yang ditunjuk auditee selama audit internal SMEn?",
+   "opts": [
+    "menilai kesesuaian bersama auditor dan ikut menandatangani temuan",
+    "membantu tim mengatur jadwal, mengantar ke lokasi, menjelaskan aturan K3, dan menyaksikan audit atas nama auditee",
+    "menjawab semua pertanyaan auditor agar operator tidak terganggu",
+    "menggantikan ketua tim memimpin rapat pembukaan"
+   ],
+   "a": 1,
+   "explain": "Pemandu membantu tim audit: mengatur waktu wawancara, mengantar ke lokasi, memastikan aturan K3 dan keamanan dipatuhi, dan menyaksikan audit atas nama auditee. Ia bukan anggota tim, sehingga tidak menilai atau menandatangani temuan. Menjawab pertanyaan untuk operator justru memengaruhi bukti. Rapat pembukaan dipimpin ketua tim audit, bukan pemandu.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang termasuk alasan sah merevisi EnB menurut ISO 50001:2018 klausul 6.5?",
+   "opts": [
+    "produksi bulan ini naik 15% dibanding rata-rata baseline",
+    "EnPI memburuk selama tiga bulan berturut-turut",
+    "cuaca lebih panas sehingga beban chiller naik",
+    "ada perubahan besar pada faktor statis, misalnya penambahan lini produksi"
+   ],
+   "a": 3,
+   "explain": "Klausul 6.5 menyebut tiga alasan revisi EnB: EnPI tidak lagi mencerminkan kinerja energi organisasi, perubahan besar faktor statis, atau metode yang sudah ditetapkan. Penambahan lini produksi adalah perubahan faktor statis. Kenaikan produksi dan cuaca panas adalah perubahan variabel relevan yang ditangani dengan normalisasi. EnPI yang memburuk tanpa perubahan kondisi harus diselidiki, bukan ditutupi dengan revisi.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan jejak audit bawah ke atas pada audit SMEn?",
+   "opts": [
+    "penelusuran yang dimulai dari mesin atau kegiatan di lapangan lalu naik ke kriteria operasi, SEU, dan sasaran",
+    "penelusuran yang dimulai dari kebijakan energi lalu turun ke lapangan",
+    "pemeriksaan dokumen dari klausul 10 mundur ke klausul 4",
+    "wawancara yang dimulai dari operator lalu ke direktur"
+   ],
+   "a": 0,
+   "explain": "Jejak bawah ke atas dimulai dari hal nyata di lapangan, misalnya kompresor baru, lalu naik ke kriteria operasi, tinjauan energi, SEU, dan sasaran. Penelusuran dari kebijakan turun ke lapangan adalah arah atas ke bawah. Membaca klausul mundur bukan jejak bukti. Urutan narasumber dari operator ke direktur hanya urutan wawancara, bukan penelusuran keterkaitan sistem.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Data apa yang harus dicakup rencana pengumpulan data energi menurut ISO 50001:2018 klausul 6.6?",
+   "opts": [
+    "hanya tagihan listrik PLN dua belas bulan terakhir",
+    "daftar seluruh peralatan pabrik beserta harga belinya",
+    "variabel relevan SEU, konsumsi SEU dan organisasi, kriteria operasi SEU, faktor statis bila berlaku, dan data rencana aksi",
+    "hasil audit internal dan tinjauan manajemen tahun lalu"
+   ],
+   "a": 2,
+   "explain": "Klausul 6.6 meminta rencana pengumpulan data mencakup variabel relevan untuk SEU, konsumsi energi SEU dan organisasi, kriteria operasi SEU, faktor statis bila berlaku, dan data yang diminta rencana aksi. Tagihan PLN saja tidak cukup karena tidak memperlihatkan SEU. Daftar harga peralatan bukan data kinerja energi. Hasil audit dan tinjauan manajemen adalah masukan klausul 9, bukan isi rencana data.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang diminta ISO 50001:2018 klausul 8.3 saat organisasi membeli peralatan yang berdampak signifikan pada kinerja energi?",
+   "opts": [
+    "memilih pemasok dengan harga beli paling rendah",
+    "memberi tahu pemasok bahwa kinerja energi menjadi salah satu kriteria evaluasi dan menilai kinerja energi sepanjang umur operasi",
+    "membeli hanya dari pemasok yang bersertifikat ISO 50001",
+    "meminta persetujuan regulator sebelum setiap pembelian"
+   ],
+   "a": 1,
+   "explain": "Klausul 8.3 meminta organisasi memberi tahu pemasok bahwa kinerja energi menjadi salah satu kriteria evaluasi dan menetapkan kriteria untuk menilai kinerja energi sepanjang umur operasi yang direncanakan. Harga beli termurah justru sering kalah dalam biaya siklus hidup. Standar tidak mewajibkan pemasok bersertifikat ISO 50001. Persetujuan regulator untuk setiap pembelian tidak diminta oleh klausul ini.",
+   "bab": "inti-6"
+  }
+ ],
+ "3Y.04": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 19011, apa yang dimaksud dengan temuan audit?",
+   "opts": [
+    "hasil evaluasi bukti audit terhadap kriteria audit",
+    "daftar pertanyaan yang disiapkan auditor sebelum audit",
+    "kesimpulan akhir tim audit tentang seluruh sistem",
+    "rekomendasi solusi yang diberikan auditor kepada auditee"
+   ],
+   "a": 0,
+   "explain": "Temuan audit adalah hasil membandingkan bukti audit dengan kriteria audit, dan hasilnya bisa kesesuaian, ketidaksesuaian, atau peluang perbaikan. Daftar pertanyaan adalah daftar periksa yang disiapkan sebelum audit. Kesimpulan audit disusun sesudah semua temuan ditinjau, jadi berbeda dari temuan. Rekomendasi solusi bukan temuan dan sebaiknya tidak ditulis auditor dalam pernyataan ketidaksesuaian.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut definisi ISO/IEC 17021-1 yang dipakai dalam audit sertifikasi, kapan sebuah ketidaksesuaian digolongkan mayor?",
+   "opts": [
+    "bila menyangkut lebih dari tiga halaman dokumen",
+    "bila ditemukan oleh ketua tim audit, bukan anggota",
+    "bila memengaruhi kemampuan sistem manajemen mencapai hasil yang dituju",
+    "bila auditee tidak setuju dengan temuan tersebut"
+   ],
+   "a": 2,
+   "explain": "Ketidaksesuaian mayor didefinisikan sebagai ketidaksesuaian yang memengaruhi kemampuan sistem manajemen mencapai hasil yang dituju. Jumlah halaman dokumen bukan ukuran dampak. Siapa yang menemukan tidak mengubah golongan, karena golongan ditentukan oleh dampak dan risikonya. Ketidaksetujuan auditee dicatat sebagai pendapat yang berbeda, bukan alasan menaikkan golongan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang membedakan peluang perbaikan dari ketidaksesuaian minor dalam audit SMEn?",
+   "opts": [
+    "peluang perbaikan wajib ditutup lebih cepat daripada ketidaksesuaian minor",
+    "peluang perbaikan diberikan pada hal yang sudah memenuhi persyaratan tetapi bisa dibuat lebih baik",
+    "peluang perbaikan hanya boleh ditulis oleh lembaga sertifikasi",
+    "peluang perbaikan adalah ketidaksesuaian yang buktinya kurang kuat"
+   ],
+   "a": 1,
+   "explain": "Peluang perbaikan bukan ketidaksesuaian; persyaratan sudah terpenuhi, dan auditor melihat cara yang lebih baik. Auditee tidak wajib menindaklanjutinya, jadi tidak ada kewajiban menutup lebih cepat. Auditor internal juga boleh menulis peluang perbaikan. Ketidaksesuaian dengan bukti lemah seharusnya diverifikasi dulu, bukan diturunkan menjadi peluang perbaikan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Siapa yang memimpin rapat penutupan audit dan apa salah satu hal yang wajib dijelaskan dalam rapat itu?",
+   "opts": [
+    "wakil manajemen energi, yang menjelaskan rencana investasi tahun depan",
+    "direktur auditee, yang mengumumkan sanksi bagi bagian yang mendapat temuan",
+    "pengelola program audit, yang membagikan nilai kinerja tiap auditor",
+    "ketua tim audit, yang menjelaskan bahwa bukti audit diambil dari sampel"
+   ],
+   "a": 3,
+   "explain": "Rapat penutupan dipimpin ketua tim audit. Ia memaparkan temuan dan kesimpulan serta menjelaskan bahwa bukti berbasis sampel sehingga ada ketidakpastian. Wakil manajemen energi adalah peserta dari auditee, bukan pemimpin rapat. Pengumuman sanksi bertentangan dengan tujuan audit sebagai alat perbaikan. Nilai kinerja auditor adalah urusan evaluasi auditor, bukan agenda rapat penutupan.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Untuk siapa ISO 50003:2021 ditujukan dan dengan standar apa ia dipakai?",
+   "opts": [
+    "untuk lembaga sertifikasi SMEn, dipakai bersama ISO/IEC 17021-1",
+    "untuk organisasi pengguna energi, dipakai bersama ISO 50006",
+    "untuk auditor energi, dipakai bersama ISO 50002",
+    "untuk konsultan, dipakai bersama ISO 50005"
+   ],
+   "a": 0,
+   "explain": "ISO 50003:2021 memuat persyaratan bagi lembaga yang mengaudit dan menyertifikasi SMEn, dan menambahkan hal khusus energi pada ISO/IEC 17021-1. Organisasi pengguna energi menerapkan ISO 50001, bukan ISO 50003. ISO 50002 mengatur audit energi teknis, dan ISO 50005 mengatur penerapan bertahap, sehingga keduanya bukan pasangan ISO 50003.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Berapa bobot ketiga faktor kompleksitas SMEn dalam ISO 50003:2021, yaitu konsumsi energi tahunan, jumlah jenis energi, dan jumlah SEU?",
+   "opts": [
+    "masing-masing sepertiga",
+    "40%, 30%, dan 30%",
+    "30%, 30%, dan 40%",
+    "25%, 25%, dan 50%"
+   ],
+   "a": 3,
+   "explain": "Edisi 2021 memberi bobot 25% untuk konsumsi energi tahunan, 25% untuk jumlah jenis energi, dan 50% untuk jumlah SEU. Bobot 30%, 30%, dan 40% adalah susunan edisi 2014 yang sudah diganti; edisi 2021 memindahkan bobot ke SEU. Pembagian sepertiga dan 40/30/30 tidak dipakai dalam standar ini.",
+   "bab": "inti-8"
+  }
+ ],
+ "3Y.05": [
+  {
+   "type": "theory",
+   "q": "Apa kedudukan ISO 50005:2021 dibandingkan dengan ISO 50001:2018?",
+   "opts": [
+    "Persyaratan pengganti ISO 50001 khusus untuk UMKM",
+    "Pedoman penerapan bertahap yang sejalan dengan ISO 50001 tetapi tidak memuat semua persyaratannya",
+    "Standar sertifikasi tingkat dasar sebelum sertifikasi ISO 50001",
+    "Panduan audit energi untuk bangunan gedung"
+   ],
+   "a": 1,
+   "explain": "ISO 50005 adalah pedoman berisi saran untuk menerapkan SMEn sedikit demi sedikit. Ia sejalan dengan ISO 50001, tetapi tidak mencakup semua persyaratannya. Ia tidak menggantikan ISO 50001 dan tidak ada sertifikasi tingkat dasar ISO 50005. Panduan audit energi gedung adalah topik lain dan tidak terkait dengan model kematangan ini.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Berapa jumlah elemen inti dan jumlah tingkat kematangan per elemen dalam ISO 50005?",
+   "opts": [
+    "10 elemen dengan 3 tingkat",
+    "12 elemen dengan 5 tingkat",
+    "12 elemen dengan 4 tingkat",
+    "7 elemen dengan 4 tingkat"
+   ],
+   "a": 2,
+   "explain": "ISO 50005 memakai dua belas elemen inti, dan setiap elemen dinilai pada empat tingkat kematangan, dari level 1 sampai level 4. Pasangan 10 dan 3, 12 dan 5, atau 7 dan 4 tidak sesuai dengan susunan standar. Angka 7 kadang tertukar dengan jumlah klausul persyaratan ISO 50001, yaitu klausul 4 sampai 10.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Gambaran mana yang paling sesuai untuk level 1 dalam model kematangan ISO 50005?",
+   "opts": [
+    "Dukungan awal pimpinan, kesadaran tentang pemakaian energi, dan sebagian data seperti tagihan, tanpa praktik sistematis",
+    "Kebijakan energi tertulis, tim formal, dan analisis dasar konsumsi serta biaya",
+    "Praktik sistematis sudah menjadi kebiasaan di seluruh organisasi",
+    "Unsur inti ISO 50001 berjalan dan fokus pada peningkatan berkelanjutan"
+   ],
+   "a": 0,
+   "explain": "Level 1 adalah tahap memulai: ada dukungan awal pimpinan, kesadaran, dan sebagian data energi seperti tagihan, tetapi belum ada praktik yang sistematis. Kebijakan energi, tim formal, dan analisis dasar adalah ciri level 2. Praktik sistematis yang menjadi kebiasaan adalah ciri level 3. Unsur inti ISO 50001 yang berjalan dengan fokus peningkatan adalah ciri level 4.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud bahwa kriteria tingkat kematangan ISO 50005 bersifat kumulatif?",
+   "opts": [
+    "Nilai semua elemen dijumlahkan menjadi satu skor organisasi",
+    "Organisasi boleh memilih kriteria mana saja dari tingkat mana pun",
+    "Tingkat organisasi ditentukan oleh elemen dengan nilai tertinggi",
+    "Kriteria suatu tingkat mencakup kriteria semua tingkat di bawahnya"
+   ],
+   "a": 3,
+   "explain": "Kumulatif berarti bertumpuk: elemen baru diakui di level 3 bila kriteria level 1, 2, dan 3 terpenuhi. Menjumlahkan semua elemen menjadi satu skor bukan arti kumulatif dan bukan cara standar. Memilih kriteria acak dari tingkat mana pun justru melanggar aturan ini. Elemen dengan nilai tertinggi juga tidak mewakili tingkat organisasi, karena setiap elemen dinilai sendiri-sendiri.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Siapa yang menjadi sasaran utama ISO 50005 menurut ruang lingkupnya?",
+   "opts": [
+    "Hanya perusahaan yang sudah bersertifikat ISO 50001",
+    "Organisasi kecil dan menengah, walaupun semua jenis organisasi boleh memakainya",
+    "Hanya pengguna energi di atas ambang PP 33/2023",
+    "Hanya lembaga sertifikasi dan auditor energi"
+   ],
+   "a": 1,
+   "explain": "ISO 50005 ditujukan terutama untuk organisasi kecil dan menengah yang belum mampu menerapkan ISO 50001 sekaligus, tetapi organisasi lain boleh memakainya. Perusahaan bersertifikat ISO 50001 justru sudah melewati tahap bertahap ini. ISO 50005 tidak terkait dengan ambang PP 33/2023. Standar ini juga bukan pedoman bagi lembaga sertifikasi atau auditor.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud SEU dalam penerapan SMEn di UMKM?",
+   "opts": [
+    "Pemakai energi yang memakai porsi energi besar dan berpeluang besar untuk dihemat, dengan kriteria yang ditetapkan organisasi",
+    "Satuan energi umum yang dipakai untuk menjumlahkan listrik dan bahan bakar",
+    "Sertifikat energi usaha yang dikeluarkan pemerintah",
+    "Semua peralatan listrik dengan daya di atas 1 kW"
+   ],
+   "a": 0,
+   "explain": "SEU adalah pemakai energi signifikan, yaitu peralatan atau proses yang memakai energi besar dan punya peluang hemat besar. Kriterianya ditetapkan organisasi, misalnya Pareto 80%. Satuan untuk menjumlahkan energi adalah TOE atau kWh setara, bukan SEU. SEU bukan sertifikat pemerintah. Batas daya 1 kW juga bukan definisi SEU, karena yang dinilai adalah porsi energinya.",
+   "bab": "inti-4"
+  }
+ ],
+ "3Y.06": [
+  {
+   "type": "theory",
+   "q": "Apa yang dijelaskan oleh ISO 50047:2016?",
+   "opts": [
+    "Persyaratan sertifikasi sistem manajemen energi untuk badan sertifikasi",
+    "Pendekatan untuk menentukan penghematan energi di organisasi, dengan atau tanpa sistem manajemen energi ISO 50001",
+    "Protokol rinci M&V proyek retrofit lengkap dengan pilihan opsi pengukuran",
+    "Metode menghitung inventarisasi emisi gas rumah kaca organisasi"
+   ],
+   "a": 1,
+   "explain": "ISO 50047:2016 menjelaskan pendekatan menentukan penghematan energi di organisasi dan bisa dipakai dengan maupun tanpa ISO 50001. Persyaratan sertifikasi sistem manajemen energi ada di ISO 50001 dan standar badan sertifikasi, bukan di sini. Metode rinci M&V proyek dinyatakan di luar lingkup standar ini. Inventarisasi emisi diatur standar lain seperti ISO 14064-1.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Dua pendekatan apa yang dibedakan dalam ISO 50047 untuk menentukan penghematan energi?",
+   "opts": [
+    "Pendekatan teoretis dan pendekatan empiris",
+    "Pendekatan tahunan dan pendekatan bulanan",
+    "Pendekatan biaya dan pendekatan emisi",
+    "Pendekatan berbasis organisasi (top-down) dan pendekatan berbasis EPIA (bottom-up)"
+   ],
+   "a": 3,
+   "explain": "ISO 50047 membedakan pendekatan berbasis organisasi, yang membandingkan konsumsi seluruh batas dengan baseline ternormalisasi, dan pendekatan berbasis EPIA, yang menjumlahkan penghematan per tindakan. Tahunan atau bulanan hanya resolusi data, bukan pendekatan. Biaya dan emisi adalah cara menyajikan hasil. Teoretis dan empiris bukan istilah pembagian dalam standar ini.",
+   "bab": "teori"
+  },
+  {
+   "type": "theory",
+   "q": "Apa pembeda utama penghematan tingkat organisasi dibanding penghematan tingkat proyek?",
+   "opts": [
+    "Batasnya: organisasi memakai konsumsi seluruh batas organisasi, proyek hanya sistem yang diperbaiki",
+    "Satuannya: organisasi memakai rupiah, proyek memakai kWh",
+    "Periodenya: organisasi selalu lima tahun, proyek selalu satu bulan",
+    "Pelakunya: organisasi dihitung pemerintah, proyek dihitung pemasok"
+   ],
+   "a": 0,
+   "explain": "Perbedaan pokoknya ada pada batas. Penghematan organisasi dihitung dari konsumsi seluruh batas organisasi sehingga memuat semua perubahan, sedangkan penghematan proyek hanya untuk sistem yang diperbaiki. Satuan energi dan rupiah bisa dipakai di keduanya. Periode tidak ditetapkan lima tahun atau sebulan. Siapa yang menghitung tidak menentukan tingkatnya.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut prinsip akuntansi energi, energi apa saja yang harus dicatat di dalam batas penentuan penghematan?",
+   "opts": [
+    "Hanya listrik PLN, karena paling mudah diukur",
+    "Hanya energi yang menjadi pengguna energi signifikan",
+    "Semua jenis energi yang melintasi batas, termasuk pembangkitan sendiri dan energi yang diekspor",
+    "Hanya bahan bakar fosil, karena energi terbarukan tidak dihitung"
+   ],
+   "a": 2,
+   "explain": "Akuntansi energi mencakup semua jenis energi dalam batas, dicatat saat melintasi batas, termasuk pembangkitan sendiri seperti PLTS dan energi yang diekspor. Hanya mencatat listrik atau hanya pengguna energi signifikan membuat sebagian konsumsi hilang. Energi terbarukan setempat tetap dicatat, walau dalam baris terpisah, sehingga mengabaikannya juga keliru.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud faktor statis dalam penentuan penghematan energi?",
+   "opts": [
+    "Variabel yang berubah setiap bulan, misalnya produksi",
+    "Kondisi yang memengaruhi konsumsi tetapi biasanya tidak berubah, misalnya jumlah lini atau luas gedung",
+    "Faktor konversi energi seperti 41,868 GJ per TOE",
+    "Tarif listrik yang ditetapkan pemerintah setiap tahun"
+   ],
+   "a": 1,
+   "explain": "Faktor statis adalah kondisi yang memengaruhi konsumsi tetapi biasanya tetap, seperti luas gedung, jumlah lini, atau jenis produk. Produksi bulanan justru variabel relevan yang ditangani penyesuaian rutin. Faktor konversi TOE adalah angka penyetaraan satuan, bukan faktor statis. Tarif berpengaruh pada rupiah, bukan pada konsumsi energi.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Kapan penyesuaian nonrutin diperlukan dalam penentuan penghematan organisasi?",
+   "opts": [
+    "Saat faktor statis berubah, misalnya lini produksi baru atau satu unit ditutup",
+    "Setiap bulan saat produksi naik atau turun",
+    "Saat tarif listrik berubah",
+    "Saat laporan tahunan harus dikirim lebih cepat"
+   ],
+   "a": 0,
+   "explain": "Penyesuaian nonrutin dipakai saat faktor statis berubah, seperti lini baru, perluasan gedung, atau unit ditutup, karena perubahan itu tidak ada dalam model baseline. Naik turun produksi bulanan sudah ditangani penyesuaian rutin lewat model. Perubahan tarif hanya memengaruhi nilai rupiah. Jadwal laporan tidak mengubah konsumsi energi.",
+   "bab": "inti-5"
+  }
+ ],
+ "4Y.01": [
+  {
+   "type": "theory",
+   "q": "Apa arti aset menurut ISO 55000:2024 bila dijelaskan dengan kata sendiri?",
+   "opts": [
+    "barang berwujud yang tercatat di neraca keuangan",
+    "sesuatu yang punya nilai nyata atau potensial bagi organisasi",
+    "mesin dan bangunan yang berumur lebih dari satu tahun",
+    "peralatan yang punya jadwal pemeliharaan"
+   ],
+   "a": 1,
+   "explain": "ISO 55000 memakai arti aset yang luas: sesuatu yang punya nilai nyata atau potensial bagi organisasi, berwujud maupun tidak. Neraca keuangan hanya memuat aset menurut aturan akuntansi, sehingga data atau merek bisa tidak tercatat. Batas umur satu tahun dan adanya jadwal pemeliharaan adalah kebiasaan administrasi, bukan dasar arti aset.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud manajemen aset dalam ISO 55000?",
+   "opts": [
+    "kegiatan pemeliharaan preventif dan korektif oleh bagian teknik",
+    "pencatatan aset tetap dan penyusutannya oleh bagian akuntansi",
+    "kegiatan terkoordinasi organisasi untuk mewujudkan nilai dari aset",
+    "pemilihan pemasok aset dengan harga beli termurah"
+   ],
+   "a": 2,
+   "explain": "Manajemen aset adalah kegiatan terkoordinasi untuk mewujudkan nilai dari aset, melibatkan pengadaan, operasi, pemeliharaan, keuangan, dan orang. Pemeliharaan hanya satu tahap siklus hidup. Pencatatan penyusutan adalah fungsi akuntansi. Memilih harga beli termurah justru sering mengabaikan biaya energi dan risiko sepanjang umur aset.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud portofolio aset dalam kosakata ISO 55000?",
+   "opts": [
+    "kumpulan aset yang masuk lingkup sistem manajemen aset",
+    "seluruh aset milik grup perusahaan tanpa kecuali",
+    "aset dengan nilai buku tertinggi",
+    "aset yang sudah habis disusutkan"
+   ],
+   "a": 0,
+   "explain": "Portofolio aset adalah aset yang berada dalam lingkup sistem manajemen aset. Lingkup itu ditetapkan organisasi berdasarkan nilai dan risiko, jadi tidak harus seluruh aset grup. Nilai buku tertinggi bukan dasar lingkup, karena aset bernilai buku rendah bisa sangat kritis. Status penyusutan adalah urusan akuntansi dan tidak menentukan portofolio.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan peran ISO 55000:2024 dan ISO 55001:2024?",
+   "opts": [
+    "ISO 55000 memuat persyaratan audit, sedangkan ISO 55001 hanya memuat kosakata",
+    "keduanya memuat persyaratan yang sama tetapi untuk sektor yang berbeda",
+    "ISO 55000 khusus sektor publik, sedangkan ISO 55001 khusus sektor swasta",
+    "ISO 55000 memuat kosakata, ikhtisar, dan prinsip, sedangkan ISO 55001 memuat persyaratan sistem yang bisa diaudit"
+   ],
+   "a": 3,
+   "explain": "ISO 55000 adalah dokumen dasar berisi kosakata, ikhtisar, dan prinsip, tanpa persyaratan yang diaudit. Persyaratan sistem manajemen aset yang dipakai untuk audit dan sertifikasi ada di ISO 55001. Peran keduanya tidak terbalik, tidak dibedakan per sektor, dan keduanya berlaku untuk semua jenis dan ukuran organisasi.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang termasuk perubahan utama ISO 55000 edisi 2024 dibanding edisi 2014?",
+   "opts": [
+    "dihapusnya konsep nilai dari kosakata",
+    "diperkenalkannya outcome, integrasi sistem manajemen, dan kematangan, serta dihapusnya lampiran",
+    "pembatasan lingkup hanya untuk aset fisik",
+    "penambahan persyaratan sertifikasi personel auditor"
+   ],
+   "a": 1,
+   "explain": "Edisi 2024 merevisi prinsip, memperkenalkan outcome manajemen aset, merumuskan ulang manfaat, memperkenalkan konsep integrasi sistem manajemen dan kematangan, serta menghapus lampiran. Nilai justru tetap menjadi prinsip inti. Lingkupnya tetap semua jenis aset, termasuk yang tidak berwujud. ISO 55000 juga tidak mengatur sertifikasi personel.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi SAMP dalam kerangka rencana manajemen aset?",
+   "opts": [
+    "mencatat semua perintah kerja harian teknisi",
+    "menggantikan kebijakan manajemen aset",
+    "menjelaskan cara tujuan organisasi diubah menjadi sasaran manajemen aset dan pendekatan menyusun rencana",
+    "menghitung penyusutan aset untuk laporan pajak"
+   ],
+   "a": 2,
+   "explain": "SAMP adalah rencana strategis yang menjembatani tujuan organisasi dengan sasaran manajemen aset, serta menjelaskan pendekatan menyusun rencana manajemen aset dan peran sistem manajemen aset. Perintah kerja harian ada di tingkat paling bawah. Kebijakan tetap ada di atas SAMP sebagai pernyataan arah pimpinan. Penyusutan pajak adalah urusan akuntansi.",
+   "bab": "inti-4"
+  }
+ ],
+ "4Y.02": [
+  {
+   "type": "theory",
+   "q": "Pada ISO 55001:2024, persyaratan rencana strategis manajemen aset (SAMP) ditempatkan di klausul mana?",
+   "opts": [
+    "4.4 Sistem manajemen aset",
+    "6.2.1 Rencana strategis manajemen aset",
+    "7.6 Data dan informasi",
+    "8.1 Perencanaan dan pengendalian operasional"
+   ],
+   "a": 1,
+   "explain": "Edisi 2024 memindahkan persyaratan SAMP ke 6.2.1 dan menyederhanakannya sebagai dokumen kunci perencanaan. Klausul 4.4 adalah tempat SAMP pada edisi 2014, jadi pilihan itu mencerminkan edisi lama. Klausul 7.6 berisi data dan informasi aset, sedangkan 8.1 berisi pengendalian operasional, bukan rencana strategis.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Apa isi klausul 4.5 yang ditambahkan pada ISO 55001:2024?",
+   "opts": [
+    "Daftar aset yang wajib disertifikasi pihak ketiga",
+    "Kewajiban memakai perangkat lunak pemeliharaan tertentu",
+    "Kerangka pengambilan keputusan: nilai yang ingin diperoleh, kriteria, serta metode, proses, dan alat",
+    "Ketentuan audit internal dan tinjauan manajemen"
+   ],
+   "a": 2,
+   "explain": "Klausul 4.5 berisi kerangka pengambilan keputusan manajemen aset dengan tiga subklausul: kerangka dan nilai, kriteria, serta metode, proses, dan alat. Standar tidak mewajibkan sertifikasi aset satu per satu dan tidak menentukan merek perangkat lunak. Audit internal dan tinjauan manajemen berada di klausul 9, bukan 4.5.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang terutama diatur oleh klausul 7.6 data dan informasi pada ISO 55001:2024?",
+   "opts": [
+    "Penentuan data dan informasi aset yang dibutuhkan, atribut, mutu, sumber, dan cara mengelolanya",
+    "Format surat keputusan direksi untuk peran manajemen aset",
+    "Jumlah minimal teknisi per seratus aset",
+    "Kewajiban mempublikasikan laporan keuangan aset ke publik"
+   ],
+   "a": 0,
+   "explain": "Klausul 7.6 ditulis ulang pada edisi 2024 dan meminta organisasi menentukan data dan informasi yang dibutuhkan, atribut, standar mutu, sumber, serta pengumpulan, penyimpanan, analisis, dan perbaikan mutunya. Format surat keputusan tidak diatur standar. Standar juga tidak menetapkan rasio teknisi atau kewajiban publikasi laporan keuangan.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Pada ISO 55001:2024, klausul yang mengatur informasi terdokumentasi adalah klausul nomor berapa?",
+   "opts": [
+    "4.3",
+    "6.3",
+    "7.6",
+    "7.5"
+   ],
+   "a": 3,
+   "explain": "Edisi 2024 mengikuti struktur harmonis, sehingga informasi terdokumentasi berada di 7.5. Pada edisi 2014 informasi terdokumentasi ada di 7.6, sehingga pilihan 7.6 adalah jebakan edisi lama; di edisi 2024, 7.6 berisi data dan informasi. Klausul 4.3 berisi lingkup dan 6.3 berisi perencanaan perubahan.",
+   "bab": "teori"
+  },
+  {
+   "type": "theory",
+   "q": "Apa maksud klausul 7.7 pengetahuan yang baru pada ISO 55001:2024?",
+   "opts": [
+    "Organisasi wajib mengirim semua karyawan ke pelatihan auditor",
+    "Organisasi menentukan, memelihara, membuat tersedia, dan memperbarui pengetahuan yang dibutuhkan untuk sistem dan aset",
+    "Organisasi harus membeli basis data pengetahuan dari pihak luar",
+    "Organisasi cukup menyimpan manual pabrikan semua peralatan"
+   ],
+   "a": 1,
+   "explain": "Klausul 7.7 meminta organisasi menentukan pengetahuan yang dibutuhkan, memeliharanya, membuatnya tersedia, dan memperbaruinya. Pelatihan auditor untuk semua karyawan tidak diminta. Standar tidak mewajibkan membeli basis data. Manual pabrikan hanya sebagian kecil pengetahuan; pengetahuan tacit teknisi senior justru sering menjadi risiko terbesar.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Urutan garis pandang yang benar dari arah organisasi sampai pekerjaan di lapangan adalah yang mana?",
+   "opts": [
+    "Rencana organisasi, SAMP, tujuan manajemen aset, rencana manajemen aset, perintah kerja",
+    "Perintah kerja, rencana manajemen aset, SAMP, rencana organisasi, tujuan manajemen aset",
+    "SAMP, perintah kerja, rencana organisasi, tujuan manajemen aset, rencana manajemen aset",
+    "Tujuan manajemen aset, rencana organisasi, perintah kerja, SAMP, rencana manajemen aset"
+   ],
+   "a": 0,
+   "explain": "Garis pandang bergerak dari atas ke bawah: rencana organisasi menjadi masukan SAMP, SAMP menurunkan tujuan manajemen aset, tujuan dijabarkan dalam rencana manajemen aset, lalu dilaksanakan lewat perintah kerja. Urutan lain membalik hubungan sebab akibat, misalnya menyusun SAMP sesudah perintah kerja, sehingga pekerjaan lapangan tidak bisa ditelusuri ke tujuan organisasi.",
+   "bab": "inti-5"
+  }
+ ],
+ "4Y.03": [
+  {
+   "type": "theory",
+   "q": "Pada ISO 55001:2024, subklausul mana yang memuat persyaratan tindakan prediktif?",
+   "opts": [
+    "10.1 Peningkatan berkelanjutan",
+    "10.2 Ketidaksesuaian dan tindakan korektif",
+    "10.3 Tindakan prediktif",
+    "9.3 Tinjauan manajemen"
+   ],
+   "a": 2,
+   "explain": "Edisi 2024 menyusun klausul 10 menjadi 10.1 peningkatan berkelanjutan, 10.2 ketidaksesuaian dan tindakan korektif, dan 10.3 tindakan prediktif. Tindakan prediktif adalah subklausul baru yang menggantikan tindakan pencegahan di edisi 2014. Klausul 10.1 dan 10.2 membahas hal lain, dan tinjauan manajemen di klausul 9.3 bukan tempat persyaratan tindakan prediktif.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Di klausul mana ISO 55001:2024 menempatkan perencanaan perubahan yang pada edisi 2014 masih menjadi bagian klausul 8.2?",
+   "opts": [
+    "Klausul 6.3 tentang perencanaan perubahan",
+    "Klausul 8.3 tentang proses dari pihak luar",
+    "Klausul 9.2 tentang audit internal",
+    "Klausul 10.2 tentang tindakan korektif"
+   ],
+   "a": 0,
+   "explain": "Edisi 2024 mengikuti struktur harmonis dan menambahkan klausul 6.3 tentang perencanaan perubahan. Klausul 8.2 kini berjudul pengendalian perubahan dan berfokus pada pelaksanaan perubahan terencana serta akibat perubahan yang tidak disengaja. Klausul 8.3 mengatur pihak luar, 9.2 mengatur audit, dan 10.2 mengatur tindakan korektif, jadi ketiganya bukan tempat perencanaan perubahan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa cakupan klausul 8.3 ISO 55001:2024 dibanding klausul alih daya pada edisi 2014?",
+   "opts": [
+    "Hanya tenaga kerja kontrak untuk pemeliharaan",
+    "Hanya pembelian aset bernilai besar",
+    "Audit oleh lembaga sertifikasi eksternal",
+    "Proses, produk, teknologi, dan jasa yang disediakan pihak luar"
+   ],
+   "a": 3,
+   "explain": "Edisi 2024 memperluas klausul alih daya menjadi proses, produk, teknologi, dan jasa yang disediakan pihak luar, misalnya kontraktor, layanan analisis getaran, perangkat lunak berbasis awan, dan pemasok suku cadang. Tenaga kerja kontrak hanya sebagian kecil cakupannya. Pembelian aset besar dan audit sertifikasi tidak menjadi batas cakupan klausul ini.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah pernyataan yang benar tentang tindakan prediktif dalam ISO 55001:2024?",
+   "opts": [
+    "Tindakan prediktif sama dengan memasang sensor getaran di semua mesin",
+    "Tindakan prediktif adalah proses mengantisipasi kebutuhan tindakan dan keputusan di masa depan pada aset, portofolio, dan sistem manajemen",
+    "Tindakan prediktif hanya dijalankan setelah ketidaksesuaian terjadi",
+    "Tindakan prediktif menggantikan kewajiban audit internal"
+   ],
+   "a": 1,
+   "explain": "Tindakan prediktif di 10.3 meminta organisasi mengantisipasi secara proaktif kebutuhan tindakan dan keputusan berdasarkan data, tren, risiko, dan peluang, tidak hanya di tingkat aset. Sensor getaran adalah alat pemeliharaan prediktif yang hanya satu bagian kecil. Tindakan setelah ketidaksesuaian adalah tindakan korektif di 10.2. Audit internal tetap wajib di 9.2 dan tidak digantikan.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan interval P-F dalam pemeliharaan berbasis kondisi?",
+   "opts": [
+    "Jarak waktu dari saat tanda awal kerusakan dapat dideteksi sampai aset gagal berfungsi",
+    "Jarak waktu antara dua perawatan preventif berturut-turut",
+    "Rata-rata waktu perbaikan setelah aset gagal",
+    "Umur ekonomis aset sejak dibeli sampai dibuang"
+   ],
+   "a": 0,
+   "explain": "Titik P adalah saat kerusakan potensial mulai terdeteksi dan titik F adalah saat aset gagal berfungsi. Jarak keduanya disebut interval P-F dan menjadi dasar selang inspeksi. Jarak antarperawatan preventif adalah interval preventif, rata-rata waktu perbaikan adalah MTTR, dan umur ekonomis adalah konsep biaya siklus hidup.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Apa penekanan baru klausul 8.1 ISO 55001:2024 tentang perencanaan dan pengendalian operasional?",
+   "opts": [
+    "Kewajiban memakai perangkat lunak CMMS merek tertentu",
+    "Angka minimal kepatuhan pemeliharaan terencana 90%",
+    "Penyebutan tegas proses siklus hidup aset, dari pengadaan sampai pelepasan",
+    "Larangan mengalihdayakan pekerjaan pemeliharaan"
+   ],
+   "a": 2,
+   "explain": "Edisi 2024 menyebut tegas proses siklus hidup: penciptaan atau pengadaan, pemanfaatan, pemeliharaan, peningkatan, pembaruan, dan pelepasan. Standar tidak mewajibkan perangkat lunak tertentu dan tidak menetapkan angka kepatuhan; angka 90% hanya contoh sasaran yang ditetapkan organisasi. Alih daya juga tidak dilarang, melainkan dikendalikan lewat klausul 8.3.",
+   "bab": "inti-1"
+  }
+ ],
+ "4Y.04": [
+  {
+   "type": "theory",
+   "q": "Menurut klausul 4.1, isu internal dan eksternal dipilih bila memengaruhi hasil yang diharapkan dari SML. Apa tiga hasil yang diharapkan itu?",
+   "opts": [
+    "laba naik, biaya turun, dan pangsa pasar bertambah",
+    "sertifikat terbit, audit lulus, dan dokumen lengkap",
+    "kinerja lingkungan meningkat, kewajiban penaatan terpenuhi, dan tujuan lingkungan tercapai",
+    "jumlah keluhan nol, emisi nol, dan limbah nol"
+   ],
+   "a": 2,
+   "explain": "Hasil yang diharapkan dari SML adalah peningkatan kinerja lingkungan, pemenuhan kewajiban penaatan, dan tercapainya tujuan lingkungan. Laba dan pangsa pasar adalah hasil bisnis, bukan hasil SML. Sertifikat dan dokumen hanyalah sarana pembuktian. Target serba nol tidak diminta standar dan sering tidak realistis.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Kondisi lingkungan apa saja yang ditegaskan di klausul 4.1 ISO 14001:2026 untuk ditimbang dalam konteks organisasi?",
+   "opts": [
+    "iklim, tingkat pencemaran, ketersediaan sumber daya alam, serta keanekaragaman hayati dan kesehatan ekosistem",
+    "harga bahan bakar, nilai tukar rupiah, dan suku bunga bank",
+    "jumlah karyawan, struktur organisasi, dan jam kerja",
+    "kebisingan kantor, pencahayaan ruang, dan suhu ruang rapat"
+   ],
+   "a": 0,
+   "explain": "Edisi 2026 menegaskan empat kelompok kondisi lingkungan: iklim, tingkat pencemaran, ketersediaan sumber daya alam, serta keanekaragaman hayati dan kesehatan ekosistem. Harga bahan bakar dan suku bunga adalah isu ekonomi. Jumlah karyawan adalah isu internal organisasi. Kebisingan dan pencahayaan kantor lebih dekat ke urusan K3 dan kenyamanan kerja, bukan kondisi lingkungan alam.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Dari pasangan berikut, mana yang menempatkan aspek dan dampak lingkungan dengan benar?",
+   "opts": [
+    "aspek: sungai tercemar; dampak: pembuangan air limbah",
+    "aspek: pembuangan air limbah; dampak: penurunan mutu air sungai",
+    "aspek: IPAL; dampak: baku mutu air limbah",
+    "aspek: kebijakan lingkungan; dampak: sertifikat ISO 14001"
+   ],
+   "a": 1,
+   "explain": "Aspek adalah penyebab, yaitu bagian kegiatan yang berinteraksi dengan lingkungan, sedangkan dampak adalah perubahan lingkungan yang ditimbulkannya. Pembuangan air limbah menyebabkan penurunan mutu air sungai. Pasangan pertama terbalik. IPAL adalah sarana pengendalian dan baku mutu adalah kewajiban hukum. Kebijakan dan sertifikat bukan aspek maupun dampak.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan kewajiban penaatan dalam ISO 14001?",
+   "opts": [
+    "hanya undang-undang dan peraturan pemerintah pusat",
+    "semua harapan pihak berkepentingan tanpa kecuali",
+    "target kinerja lingkungan yang ditetapkan sendiri oleh direksi",
+    "persyaratan hukum yang wajib dipenuhi dan persyaratan lain yang dipilih organisasi untuk dipenuhi"
+   ],
+   "a": 3,
+   "explain": "Kewajiban penaatan mencakup persyaratan hukum, termasuk peraturan daerah dan persetujuan teknis, serta persyaratan lain yang dipilih organisasi, misalnya kode etik pembeli. Membatasinya pada peraturan pusat melewatkan perda dan izin. Tidak semua harapan pihak berkepentingan wajib dipenuhi. Target direksi adalah tujuan lingkungan, bukan kewajiban penaatan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa isi klausul 6.3 yang baru ditambahkan pada ISO 14001:2026?",
+   "opts": [
+    "evaluasi kewajiban penaatan secara berkala",
+    "kesiapsiagaan dan tanggap darurat",
+    "perencanaan perubahan agar perubahan yang memengaruhi SML dijalankan secara terencana dan terkendali",
+    "penetapan tujuan lingkungan dan rencana pencapaiannya"
+   ],
+   "a": 2,
+   "explain": "Klausul 6.3 adalah klausul baru tentang perencanaan perubahan. Di edisi 2015 hal ini hanya tersirat di klausul aspek. Evaluasi penaatan berada di klausul 9, tanggap darurat di klausul 8, dan tujuan lingkungan di klausul 6.2. Ketiganya sudah ada sejak edisi 2015 sehingga bukan klausul baru.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Komitmen apa saja yang wajib dimuat dalam kebijakan lingkungan menurut klausul 5.2?",
+   "opts": [
+    "target nol limbah, nol emisi, dan nol keluhan",
+    "melindungi lingkungan termasuk mencegah pencemaran, memenuhi kewajiban penaatan, dan peningkatan berkelanjutan SML",
+    "meraih sertifikat, lulus audit, dan mendapat PROPER emas",
+    "mengurangi biaya energi, air, dan bahan baku sebesar 10% per tahun"
+   ],
+   "a": 1,
+   "explain": "Klausul 5.2 meminta tiga komitmen inti: perlindungan lingkungan termasuk pencegahan pencemaran, pemenuhan kewajiban penaatan, dan peningkatan berkelanjutan SML untuk memperbaiki kinerja lingkungan. Target nol dan angka 10% adalah tujuan yang boleh dipilih, bukan isi wajib kebijakan. Sertifikat dan PROPER emas adalah pengakuan, bukan komitmen kebijakan.",
+   "bab": "inti-3"
+  }
  ]
 };

@@ -1,0 +1,1378 @@
+{
+ "kode": "3Y.06",
+ "tujuan": {
+  "kenapa": [
+   {
+    "k": "Perumpamaan",
+    "t": "Menentukan penghematan organisasi seperti menilai diet sekeluarga: timbangan seluruh keluarga dibandingkan dengan berat yang seharusnya bila tidak berdiet."
+   },
+   {
+    "k": "Masalah di lapangan",
+    "t": "Banyak pabrik membandingkan tagihan tahun ini dan tahun lalu begitu saja. Saat produksi naik, pabrik tampak boros padahal efisiensinya membaik."
+   },
+   {
+    "k": "Kegunaan",
+    "t": "Angka penghematan organisasi dipakai untuk tinjauan manajemen, target tahun berikutnya, dan laporan tahunan manajemen energi."
+   },
+   {
+    "k": "Isi modul",
+    "t": "Modul ini mengikuti ISO 50047:2016, didukung ISO 50015:2014 dan ISO 50006:2023, dengan contoh pabrik dan gedung di Indonesia."
+   }
+  ],
+  "bisa": [
+   "Membedakan penghematan tingkat organisasi (top-down) dan tingkat proyek atau EPIA (bottom-up), serta membaca persentasenya sesuai batas.",
+   "Menetapkan tujuan, batas, akuntansi energi, periode baseline, dan periode pelaporan tanpa hitung ganda.",
+   "Menghitung penghematan dengan perbandingan langsung, rasio EnPI, model regresi, dan penjumlahan per langkah, lalu memilih yang tepat.",
+   "Menerapkan penyesuaian rutin dan nonrutin, mengoreksi tumpang tindih, dan menyatakan rentang ketidakpastian.",
+   "Menyajikan penghematan dalam GJ, TOE, dan rupiah untuk laporan tahunan manajemen energi."
+  ],
+  "hasil": "Lembar penentuan penghematan organisasi berisi batas dan akuntansi energi, baseline disesuaikan, daftar penyesuaian nonrutin, tabel rekonsiliasi top-down dan bottom-up, rentang ketidakpastian, serta ringkasan hemat dalam GJ, TOE, dan rupiah.",
+  "bekal": "Sebaiknya kamu sudah mengenal EnPI dan baseline energi dari modul manajer energi ISO 50001 (3F) dan konsep baseline M&V (5F)."
+ },
+ "singkatan": [
+  {
+   "s": "ISO",
+   "p": "International Organization for Standardization",
+   "a": "Organisasi internasional penyusun standar, termasuk keluarga ISO 50000 tentang manajemen energi."
+  },
+  {
+   "s": "TOE",
+   "p": "Tonne of oil equivalent (ton setara minyak)",
+   "a": "Satuan untuk menjumlahkan berbagai jenis energi; 1 TOE sama dengan 41,868 GJ atau 11,63 MWh."
+  },
+  {
+   "s": "EPIA",
+   "p": "Energy performance improvement action (tindakan peningkatan kinerja energi)",
+   "a": "Satu tindakan atau proyek untuk memperbaiki kinerja energi, misalnya memasang VSD pada pompa."
+  },
+  {
+   "s": "EnPI",
+   "p": "Energy performance indicator (indikator kinerja energi)",
+   "a": "Angka kinerja energi, misalnya MWh per ton produk."
+  },
+  {
+   "s": "EnB",
+   "p": "Energy baseline (baseline energi)",
+   "a": "Acuan kuantitatif kinerja energi pada periode baseline, dipakai sebagai pembanding."
+  },
+  {
+   "s": "SMEn",
+   "p": "Sistem manajemen energi",
+   "a": "Cara kerja terstruktur untuk mengelola energi, misalnya menurut ISO 50001."
+  },
+  {
+   "s": "M&V",
+   "p": "Measurement and verification (pengukuran dan verifikasi)",
+   "a": "Kegiatan mengukur dan membuktikan penghematan energi; metodenya dibahas di ISO 50015 dan modul 5F."
+  },
+  {
+   "s": "PLN",
+   "p": "Perusahaan Listrik Negara",
+   "a": "Pemasok listrik utama di Indonesia; meter dan tagihannya menjadi data listrik utama."
+  },
+  {
+   "s": "PLTS",
+   "p": "Pembangkit listrik tenaga surya",
+   "a": "Pembangkit dari panel surya, misalnya PLTS atap yang listriknya dipakai sendiri."
+  },
+  {
+   "s": "CHP",
+   "p": "Combined heat and power (kogenerasi)",
+   "a": "Pembangkit yang menghasilkan listrik dan panas sekaligus dari satu bahan bakar."
+  },
+  {
+   "s": "VSD",
+   "p": "Variable speed drive (pengatur kecepatan motor)",
+   "a": "Alat yang mengatur putaran motor sesuai kebutuhan sehingga pompa atau kipas lebih hemat."
+  },
+  {
+   "s": "LED",
+   "p": "Light emitting diode",
+   "a": "Jenis lampu hemat energi yang menggantikan lampu neon atau lampu pijar."
+  },
+  {
+   "s": "CDD",
+   "p": "Cooling degree days (derajat hari pendinginan)",
+   "a": "Ukuran seberapa panas cuaca dalam satu periode, dipakai sebagai variabel model konsumsi pendingin."
+  },
+  {
+   "s": "PP",
+   "p": "Peraturan Pemerintah",
+   "a": "Jenis peraturan; PP 33/2023 tentang Konservasi Energi mengatur kewajiban manajemen energi."
+  },
+  {
+   "s": "ESDM",
+   "p": "Energi dan Sumber Daya Mineral",
+   "a": "Kementerian yang mengurus energi; Permen ESDM 8/2025 mengatur manajemen energi dan laporan tahunannya."
+  },
+  {
+   "s": "SNI",
+   "p": "Standar Nasional Indonesia",
+   "a": "Standar yang ditetapkan di Indonesia; ISO 50015:2014 diadopsi sebagai SNI ISO 50015:2014."
+  }
+ ],
+ "kata": [
+  {
+   "t": "Penghematan energi",
+   "a": "Selisih antara konsumsi yang seharusnya terjadi tanpa perbaikan dan konsumsi aktual, pada kondisi yang sebanding.",
+   "contoh": "Baseline disesuaikan 39.600 MWh dan aktual 38.600 MWh memberi hemat 1.000 MWh."
+  },
+  {
+   "t": "Pendekatan berbasis organisasi",
+   "a": "Cara top-down: konsumsi seluruh batas organisasi dibandingkan dengan baseline yang dinormalisasi.",
+   "contoh": "Meter utama PLN dan meter gas pabrik dibandingkan dengan model baseline."
+  },
+  {
+   "t": "Pendekatan berbasis EPIA",
+   "a": "Cara bottom-up: penghematan tiap tindakan dihitung lalu dijumlahkan.",
+   "contoh": "VSD 500 MWh, LED 200 MWh, dan bocor udara tekan 250 MWh dijumlahkan menjadi 950 MWh."
+  },
+  {
+   "t": "Batas penentuan",
+   "a": "Garis yang memisahkan apa yang dihitung dari apa yang tidak dihitung.",
+   "contoh": "Seluruh pabrik kertas di Karawang, termasuk boiler dan gudang."
+  },
+  {
+   "t": "Akuntansi energi",
+   "a": "Pencatatan semua energi yang masuk, dihasilkan, dan keluar dari batas dalam satuan yang bisa dijumlahkan.",
+   "contoh": "Gas, listrik PLN, dan solar diubah ke GJ lalu dijumlahkan."
+  },
+  {
+   "t": "Variabel relevan",
+   "a": "Faktor terukur yang rutin berubah dan memengaruhi konsumsi energi.",
+   "contoh": "Produksi bulanan dalam ton atau derajat hari pendinginan."
+  },
+  {
+   "t": "Faktor statis",
+   "a": "Kondisi yang memengaruhi konsumsi tetapi biasanya tidak berubah.",
+   "contoh": "Jumlah lini produksi, luas gedung, atau jenis produk."
+  },
+  {
+   "t": "Baseline disesuaikan",
+   "a": "Konsumsi yang diperkirakan terjadi pada kondisi periode pelaporan bila tidak ada perbaikan.",
+   "contoh": "12.000 + 0,4 × 66.000 = 38.400 MWh."
+  },
+  {
+   "t": "Penyesuaian nonrutin",
+   "a": "Koreksi saat faktor statis berubah, dengan bukti ukur tersendiri.",
+   "contoh": "Lini pelapisan baru 1.200 MWh ditambahkan ke baseline disesuaikan."
+  },
+  {
+   "t": "Tumpang tindih",
+   "a": "Dua tindakan menghemat energi yang sama sehingga hemat gabungannya lebih kecil dari jumlah masing-masing.",
+   "contoh": "Penyetelan boiler dan economizer sama-sama menurunkan gas boiler."
+  },
+  {
+   "t": "Ketidakpastian",
+   "a": "Rentang di sekitar hasil hitung yang kemungkinan memuat nilai sebenarnya.",
+   "contoh": "Hemat gas 20.400 ± 15.328 GJ pada tingkat kepercayaan sekitar 95%."
+  },
+  {
+   "t": "Rekonsiliasi",
+   "a": "Pencocokan hasil top-down dengan jumlah bottom-up, disertai penjelasan selisihnya.",
+   "contoh": "Top-down 1.000 MWh, bottom-up 950 MWh, selisih 50 MWh dijelaskan."
+  }
+ ],
+ "teori": [
+  {
+   "nama": "Kedudukan ISO 50047 dalam Keluarga ISO 50000",
+   "inti": "ISO 50047 menjelaskan cara menentukan penghematan energi di tingkat organisasi.",
+   "butir": [
+    {
+     "k": "Edisi",
+     "t": "ISO 50047:2016 adalah edisi pertama, terbit November 2016, dan dikonfirmasi ulang pada 2021 sehingga masih berlaku."
+    },
+    {
+     "k": "Pengguna",
+     "t": "Standar ini bisa dipakai organisasi dengan maupun tanpa SMEn ISO 50001."
+    },
+    {
+     "k": "Di luar lingkup",
+     "t": "Metode rinci M&V proyek tidak diatur di sini."
+    },
+    {
+     "k": "ISO 50015:2014",
+     "t": "Prinsip umum M&V kinerja energi organisasi; dikonfirmasi ulang 2025 dan diadopsi sebagai SNI ISO 50015:2014."
+    },
+    {
+     "k": "ISO 50006:2023",
+     "t": "Panduan EnPI dan EnB edisi kedua, menggantikan ISO 50006:2014."
+    }
+   ],
+   "analogi": "Keluarga ISO 50000 seperti satu set alat dapur: ISO 50001 resep lengkapnya, ISO 50006 timbangan bahan, ISO 50015 termometer, dan ISO 50047 cara menilai hasil masakan seluruh dapur."
+  },
+  {
+   "nama": "Definisi Penghematan Energi sebagai Selisih Terhadap Baseline Disesuaikan",
+   "inti": "Penghematan tidak bisa diukur langsung, jadi selalu dihitung sebagai selisih.",
+   "butir": [
+    {
+     "k": "Definisi",
+     "t": "Penghematan adalah konsumsi yang seharusnya terjadi tanpa perbaikan dikurangi konsumsi aktual."
+    },
+    {
+     "k": "Baseline disesuaikan",
+     "t": "Konsumsi yang seharusnya terjadi diperoleh dari model baseline yang diisi variabel periode pelaporan."
+    },
+    {
+     "k": "Penyesuaian nonrutin",
+     "t": "Bila faktor statis berubah, baseline disesuaikan ditambah atau dikurangi sesuai bukti ukur."
+    },
+    {
+     "k": "Persentase",
+     "t": "Persentase hemat dihitung terhadap baseline disesuaikan, bukan terhadap baseline mentah."
+    }
+   ],
+   "analogi": "Seperti menilai hemat bensin mobil keluarga: yang dibandingkan bukan bensin bulan lalu, tetapi bensin yang seharusnya habis untuk jarak tempuh bulan ini.",
+   "rumus": "Penghematan = baseline disesuaikan − konsumsi aktual. Baseline disesuaikan = model baseline (variabel periode pelaporan) ± penyesuaian nonrutin."
+  },
+  {
+   "nama": "Definisi Pendekatan Top-down dan Bottom-up",
+   "inti": "ISO 50047 mengenal pendekatan berbasis organisasi dan pendekatan berbasis EPIA.",
+   "butir": [
+    {
+     "k": "Top-down",
+     "t": "Pendekatan berbasis organisasi membandingkan konsumsi seluruh batas dengan baseline yang dinormalisasi."
+    },
+    {
+     "k": "Bottom-up",
+     "t": "Pendekatan berbasis EPIA menjumlahkan penghematan tiap tindakan."
+    },
+    {
+     "k": "Konsistensi",
+     "t": "Standar meminta kedua pendekatan dibuat konsisten, dengan contoh rekonsiliasi di lampirannya."
+    },
+    {
+     "k": "Selisih wajar",
+     "t": "Selisih bisa berasal dari perilaku, kemunduran peralatan lain, tumpang tindih, atau galat ukur."
+    }
+   ],
+   "analogi": "Seperti menghitung uang kas toko: top-down menghitung isi laci di akhir hari, bottom-up menjumlahkan struk satu per satu, lalu selisihnya dicari sebabnya."
+  },
+  {
+   "nama": "Penyetaraan Energi dalam Satuan TOE dan Nilai Rupiah",
+   "inti": "Semua jenis energi diubah ke GJ, lalu ke TOE, dan diberi nilai rupiah dengan tarif tercatat.",
+   "butir": [
+    {
+     "k": "Listrik final",
+     "t": "1 MWh listrik sama dengan 3,6 GJ."
+    },
+    {
+     "k": "TOE",
+     "t": "1 TOE sama dengan 41,868 GJ atau 11,63 MWh."
+    },
+    {
+     "k": "Rupiah",
+     "t": "Nilai rupiah sama dengan energi yang dihemat dikali tarif periode pelaporan yang ditulis jelas."
+    },
+    {
+     "k": "Faktor resmi",
+     "t": "Untuk laporan resmi, pakai faktor konversi dan nilai kalor dalam format pelaporan pemerintah."
+    }
+   ],
+   "analogi": "TOE seperti kurs mata uang: rupiah, dolar, dan yen baru bisa dijumlahkan setelah diubah ke satu mata uang.",
+   "rumus": "TOE = GJ ÷ 41,868. GJ listrik = MWh × 3,6. Rupiah = energi hemat × tarif."
+  }
+ ],
+ "inti": [
+  {
+   "judul": "Penghematan Tingkat Organisasi dan Tingkat Proyek",
+   "poin": "Angka dan persentase penghematan selalu bergantung pada batasnya.",
+   "butir": [
+    {
+     "k": "Tingkat organisasi",
+     "t": "Dihitung dari konsumsi seluruh batas organisasi terhadap baseline yang dinormalisasi."
+    },
+    {
+     "k": "Tingkat proyek",
+     "t": "Dihitung per tindakan di batas sistem yang diperbaiki, misalnya satu sistem pompa."
+    },
+    {
+     "k": "Yang tertangkap",
+     "t": "Hasil organisasi memuat semua perubahan, termasuk perilaku dan kemunduran peralatan lain."
+    },
+    {
+     "k": "Pemakaian",
+     "t": "Angka organisasi untuk laporan tahunan dan target; angka proyek untuk evaluasi investasi."
+    },
+    {
+     "k": "Contoh",
+     "t": "VSD pompa vakum hemat 25% di sistem pompa, tetapi hanya 1,30% dari baseline listrik pabrik."
+    }
+   ],
+   "analogi": "Diskon 25% untuk sepatu tidak berarti belanja bulananmu turun 25%; itu hanya potongan pada satu barang.",
+   "ingat": "Selalu sebut batasnya setiap kali menyebut persentase penghematan.",
+   "studi": {
+    "judul": "Persentase Hemat Proyek VSD terhadap Organisasi",
+    "keluaran": {
+     "judul": "Lembar perbandingan batas",
+     "tabel": {
+      "head": [
+       "Besaran",
+       "Hitungan",
+       "Hasil"
+      ],
+      "rows": [
+       [
+        "Hemat proyek",
+        "2.000 − 1.500",
+        "500 MWh"
+       ],
+       [
+        "Persentase di batas pompa",
+        "500 ÷ 2.000 × 100",
+        "25%"
+       ],
+       [
+        "Porsi terhadap organisasi",
+        "500 ÷ 38.400 × 100",
+        "1,30%"
+       ],
+       [
+        "Hemat organisasi top-down",
+        "1.000 ÷ 38.400 × 100",
+        "2,60%"
+       ],
+       [
+        "Sisa yang perlu dijelaskan",
+        "1.000 − 500",
+        "500 MWh"
+       ]
+      ]
+     },
+     "catatan": "Angka fiktif PT Kertas Nusantara Jaya; sisa 500 MWh dijelaskan saat rekonsiliasi."
+    }
+   }
+  },
+  {
+   "judul": "Tujuan, Batas Penentuan, dan Akuntansi Energi",
+   "poin": "Energi dihitung saat melintasi batas, sekali saja, dalam satuan bersama.",
+   "butir": [
+    {
+     "k": "Tujuan dulu",
+     "t": "Tujuan menentukan batas, ketelitian, dan pembaca hasil."
+    },
+    {
+     "k": "Batas",
+     "t": "Batas bisa organisasi, situs, gedung, atau sistem, dan boleh berbeda dengan batas hukum perusahaan."
+    },
+    {
+     "k": "Semua jenis energi",
+     "t": "Listrik PLN, gas, batubara, solar, biomassa, uap dibeli, dan pembangkitan sendiri dicatat semua."
+    },
+    {
+     "k": "Pembangkitan sendiri",
+     "t": "Gas masuk CHP dihitung; listrik dari CHP tidak ditambahkan lagi."
+    },
+    {
+     "k": "PLTS atap",
+     "t": "Dicatat di baris terpisah dan tidak dicampur dengan penghematan efisiensi."
+    },
+    {
+     "k": "Satuan bersama",
+     "t": "Semua diubah ke GJ sebelum dijumlahkan."
+    }
+   ],
+   "analogi": "Seperti menghitung tamu pesta di pintu masuk: tamu dihitung saat masuk gerbang, bukan setiap kali pindah ruangan.",
+   "ingat": "Hitung energi saat melintasi batas, bukan saat berubah bentuk di dalam batas.",
+   "studi": {
+    "judul": "Akuntansi Energi Pabrik Tekstil dengan CHP dan PLTS",
+    "keluaran": {
+     "judul": "Lembar akuntansi energi tahunan",
+     "tabel": {
+      "head": [
+       "Aliran",
+       "Jumlah",
+       "GJ",
+       "Perlakuan"
+      ],
+      "rows": [
+       [
+        "Gas alam ke CHP",
+        "100.000 GJ",
+        "100.000",
+        "Dihitung"
+       ],
+       [
+        "Listrik PLN",
+        "20.000 MWh",
+        "72.000",
+        "Dihitung"
+       ],
+       [
+        "Solar forklift",
+        "2.000 GJ",
+        "2.000",
+        "Dihitung"
+       ],
+       [
+        "Listrik dari CHP",
+        "9.000 MWh",
+        "32.400",
+        "Tidak ditambahkan"
+       ],
+       [
+        "PLTS atap",
+        "1.500 MWh",
+        "5.400",
+        "Baris terpisah"
+       ],
+       [
+        "Total energi dibeli",
+        "4.155,9 TOE",
+        "174.000",
+        "Dasar baseline"
+       ]
+      ]
+     },
+     "catatan": "Pabrik fiktif di Bandung. Menambahkan listrik CHP membuat total keliru 206.400 GJ, lebih besar 18,6%."
+    }
+   }
+  },
+  {
+   "judul": "Periode Baseline dan Periode Pelaporan",
+   "poin": "Baseline dan periode pelaporan harus mewakili satu siklus penuh dan sama panjang.",
+   "butir": [
+    {
+     "k": "Periode baseline",
+     "t": "Masa acuan sebelum perbaikan, biasanya 12 bulan operasi normal."
+    },
+    {
+     "k": "Periode pelaporan",
+     "t": "Masa yang dinilai, biasanya satu tahun kalender untuk laporan tahunan."
+    },
+    {
+     "k": "Syarat data",
+     "t": "Data bulanan lengkap untuk semua jenis energi dan variabel relevan."
+    },
+    {
+     "k": "Kejadian luar biasa",
+     "t": "Overhaul besar atau kebakaran membuat satu tahun tidak mewakili operasi normal."
+    },
+    {
+     "k": "Peninjauan baseline",
+     "t": "Baseline ditinjau bila EnPI tidak lagi cocok atau faktor statis berubah besar."
+    }
+   ],
+   "analogi": "Seperti membandingkan nilai rapor: semester yang kamu sakit sebulan penuh bukan pembanding yang adil untuk semester berikutnya.",
+   "ingat": "Baseline dipilih karena mewakili operasi normal, bukan karena membuat hemat terlihat besar.",
+   "studi": {
+    "judul": "Pemilihan Tahun Baseline PT Kertas Nusantara Jaya",
+    "keluaran": {
+     "judul": "Lembar seleksi baseline",
+     "tabel": {
+      "head": [
+       "Kriteria",
+       "2023",
+       "2024"
+      ],
+      "rows": [
+       [
+        "Produksi",
+        "52.000 ton",
+        "60.000 ton"
+       ],
+       [
+        "Listrik",
+        "33.800 MWh",
+        "36.000 MWh"
+       ],
+       [
+        "EnPI",
+        "0,650 MWh/ton",
+        "0,600 MWh/ton"
+       ],
+       [
+        "Selisih terhadap model",
+        "+1.000 MWh",
+        "0 MWh"
+       ],
+       [
+        "Kejadian luar biasa",
+        "Overhaul 2 bulan",
+        "Tidak ada"
+       ],
+       [
+        "Keputusan",
+        "Tidak dipakai",
+        "Baseline"
+       ]
+      ]
+     },
+     "catatan": "Model listrik dari data bulanan 2024: 12.000 MWh + 0,4 MWh/ton × produksi."
+    }
+   }
+  },
+  {
+   "judul": "Metode Penentuan Penghematan dan Kapan Dipakai",
+   "poin": "Pilih metode sesuai kondisi: langsung bila setara, model bila ada beban tetap, per langkah untuk atribusi.",
+   "butir": [
+    {
+     "k": "Perbandingan langsung",
+     "t": "Hanya sah bila variabel relevan dan faktor statis praktis tidak berubah."
+    },
+    {
+     "k": "Rasio EnPI",
+     "t": "EnPI baseline dikali produksi pelaporan; cocok bila beban tetap kecil."
+    },
+    {
+     "k": "Model regresi",
+     "t": "Beban tetap ditambah koefisien dikali variabel; cocok bila ada beban tetap atau beberapa variabel."
+    },
+    {
+     "k": "Penjumlahan per langkah",
+     "t": "Hemat tiap EPIA dijumlahkan setelah koreksi tumpang tindih."
+    },
+    {
+     "k": "Bahaya rasio",
+     "t": "Saat produksi naik, beban tetap ikut dianggap naik sehingga hemat terlihat terlalu besar."
+    },
+    {
+     "k": "Normalisasi ke depan",
+     "t": "Baseline dibawa ke kondisi periode pelaporan dengan mengisi model memakai variabel pelaporan."
+    }
+   ],
+   "analogi": "Tagihan listrik rumah kos tidak bisa dibagi rata per penghuni saja, karena lampu lorong dan pompa air tetap menyala berapa pun penghuninya.",
+   "ingat": "Bila ada beban tetap besar, model dengan intersep lebih jujur daripada rasio.",
+   "studi": {
+    "judul": "Tiga Cara Hitung Penghematan Listrik PT Kertas Nusantara Jaya",
+    "keluaran": {
+     "judul": "Lembar perbandingan metode",
+     "tabel": {
+      "head": [
+       "Metode",
+       "Hitungan",
+       "Hasil"
+      ],
+      "rows": [
+       [
+        "Perbandingan langsung",
+        "36.000 − 37.400",
+        "−1.400 MWh"
+       ],
+       [
+        "Rasio EnPI",
+        "0,600 × 66.000 − 37.400",
+        "2.200 MWh"
+       ],
+       [
+        "Model regresi",
+        "12.000 + 0,4 × 66.000 − 37.400",
+        "1.000 MWh"
+       ],
+       [
+        "Penjumlahan per langkah",
+        "500 + 200 + 250",
+        "950 MWh"
+       ],
+       [
+        "Kesimpulan",
+        "Model dipakai untuk laporan",
+        "1.000 MWh (2,60%)"
+       ]
+      ]
+     },
+     "catatan": "Listrik di luar lini baru. Penjumlahan per langkah dipakai sebagai pembanding."
+    }
+   }
+  },
+  {
+   "judul": "Faktor Penyesuaian Rutin dan Nonrutin",
+   "poin": "Penyesuaian rutin lewat model, penyesuaian nonrutin lewat bukti ukur tersendiri.",
+   "butir": [
+    {
+     "k": "Penyesuaian rutin",
+     "t": "Menangani variabel relevan yang naik turun, seperti produksi, cuaca, dan okupansi."
+    },
+    {
+     "k": "Penyesuaian nonrutin",
+     "t": "Menangani perubahan faktor statis, seperti lini baru, perluasan gedung, atau unit ditutup."
+    },
+    {
+     "k": "Arah koreksi",
+     "t": "Beban baru ditambahkan ke baseline disesuaikan; beban yang hilang dikurangkan dari baseline."
+    },
+    {
+     "k": "Kelompok perusahaan",
+     "t": "Saat grup menjual atau membeli pabrik, batas dan baseline grup disesuaikan."
+    },
+    {
+     "k": "Bukti",
+     "t": "Setiap penyesuaian dicatat dengan tanggal, uraian, metode, angka, dan bukti ukur."
+    }
+   ],
+   "analogi": "Bila keluargamu kedatangan nenek yang tinggal setahun, belanja dapur yang naik bukan tanda boros; jatah nenek perlu dihitung terpisah.",
+   "ingat": "Tanpa penyesuaian nonrutin, beban baru terbaca sebagai pemborosan.",
+   "studi": {
+    "judul": "Penyesuaian Lini Pelapisan Baru PT Kertas Nusantara Jaya",
+    "keluaran": {
+     "judul": "Lembar penyesuaian 2025",
+     "tabel": {
+      "head": [
+       "Langkah",
+       "Listrik (MWh)",
+       "Gas (GJ)"
+      ],
+      "rows": [
+       [
+        "Baseline disesuaikan produksi 66.000 ton",
+        "38.400",
+        "522.000"
+       ],
+       [
+        "Penyesuaian nonrutin lini pelapisan",
+        "+1.200",
+        "0"
+       ],
+       [
+        "Baseline disesuaikan akhir",
+        "39.600",
+        "522.000"
+       ],
+       [
+        "Konsumsi aktual 2025",
+        "38.600",
+        "501.600"
+       ],
+       [
+        "Hemat",
+        "1.000",
+        "20.400"
+       ],
+       [
+        "Hemat bila nonrutin dilupakan",
+        "−200",
+        "20.400"
+       ]
+      ]
+     },
+     "catatan": "Konsumsi lini pelapisan 1.200 MWh berasal dari meter sub sejak Maret 2025."
+    }
+   }
+  },
+  {
+   "judul": "Penghitungan Ganda, Tumpang Tindih, dan Rekonsiliasi",
+   "poin": "Langkah pada beban yang sama dihitung berurutan, klaim ganda dihapus, lalu hasil dicocokkan dengan top-down.",
+   "butir": [
+    {
+     "k": "Tumpang tindih",
+     "t": "Dua tindakan bekerja pada energi yang sama, jadi hemat gabungan lebih kecil dari jumlahnya."
+    },
+    {
+     "k": "Hitung berurutan",
+     "t": "Tindakan kedua dihitung terhadap kondisi setelah tindakan pertama."
+    },
+    {
+     "k": "Rumus fraksi",
+     "t": "Hemat gabungan sama dengan 1 − (1 − f1) × (1 − f2); dua langkah 10% dan 20% memberi 28%."
+    },
+    {
+     "k": "Klaim ganda",
+     "t": "Satu penghematan yang dilaporkan dua tim hanya dihitung sekali dengan satu nomor EPIA."
+    },
+    {
+     "k": "Efek interaktif",
+     "t": "Lampu LED di ruang ber-AC ikut menurunkan beban pendingin."
+    },
+    {
+     "k": "Rekonsiliasi",
+     "t": "Jumlah bottom-up dibandingkan dengan hasil top-down, lalu selisihnya dijelaskan."
+    }
+   ],
+   "analogi": "Dua kupon diskon 10% dan 20% untuk barang yang sama tidak memberi potongan 30%, karena kupon kedua dipotong dari harga yang sudah turun.",
+   "ingat": "Jumlah bottom-up yang jauh di atas top-down adalah tanda klaim ganda atau perkiraan terlalu optimis.",
+   "studi": {
+    "judul": "Koreksi Tumpang Tindih Boiler Pabrik Makanan",
+    "keluaran": {
+     "judul": "Lembar hitung berurutan",
+     "tabel": {
+      "head": [
+       "Kondisi",
+       "Efisiensi",
+       "Gas (GJ)",
+       "Hemat (GJ)"
+      ],
+      "rows": [
+       [
+        "Awal",
+        "80%",
+        "500.000,0",
+        "-"
+       ],
+       [
+        "Setelah penyetelan",
+        "84%",
+        "476.190,5",
+        "23.809,5"
+       ],
+       [
+        "Setelah economizer",
+        "88%",
+        "454.545,5",
+        "21.645,0"
+       ],
+       [
+        "Total benar",
+        "-",
+        "-",
+        "45.454,5"
+       ],
+       [
+        "Klaim keliru dijumlah terpisah",
+        "-",
+        "-",
+        "47.619,0"
+       ],
+       [
+        "Kelebihan klaim",
+        "-",
+        "-",
+        "2.164,5"
+       ]
+      ]
+     },
+     "catatan": "Pabrik fiktif di Sidoarjo dengan panas berguna 400.000 GJ per tahun."
+    }
+   }
+  },
+  {
+   "judul": "Ketidakpastian dan Akurasi Hasil Penghematan",
+   "poin": "Penghematan dilaporkan bersama rentangnya, karena galat kecil pada dua angka besar bisa menjadi galat besar pada selisihnya.",
+   "butir": [
+    {
+     "k": "Galat model",
+     "t": "Bagian konsumsi yang tidak dijelaskan variabel relevan."
+    },
+    {
+     "k": "Galat meter",
+     "t": "Sesuai kelas akurasi meter dan status kalibrasinya."
+    },
+    {
+     "k": "Galat data",
+     "t": "Salah ketik, tanggal baca berbeda, atau satuan tertukar."
+    },
+    {
+     "k": "Penggabungan",
+     "t": "Galat yang saling bebas digabung dengan akar jumlah kuadrat."
+    },
+    {
+     "k": "Rentang 95%",
+     "t": "Ketidakpastian standar dikali 1,96."
+    },
+    {
+     "k": "Membaca hasil",
+     "t": "Bila batas bawah rentang di atas nol, hemat bisa diklaim; bila memotong nol, belum terbukti."
+    }
+   ],
+   "analogi": "Seperti menimbang berat badan dengan dua timbangan yang sama-sama kurang teliti: selisih setengah kilo belum tentu berarti kamu benar-benar turun berat.",
+   "ingat": "Penghematan yang lebih kecil dari ketidakpastiannya belum boleh diklaim.",
+   "studi": {
+    "judul": "Rentang Ketidakpastian Hemat Gas PT Kertas Nusantara Jaya",
+    "keluaran": {
+     "judul": "Lembar ketidakpastian hemat gas 2025",
+     "tabel": {
+      "head": [
+       "Komponen",
+       "Hitungan",
+       "Hasil (GJ)"
+      ],
+      "rows": [
+       [
+        "Galat model",
+        "Dari regresi baseline",
+        "6.000"
+       ],
+       [
+        "Galat meter",
+        "1% × 501.600",
+        "5.016"
+       ],
+       [
+        "Gabungan",
+        "√(6.000² + 5.016²)",
+        "7.820,5"
+       ],
+       [
+        "Rentang 95%",
+        "1,96 × 7.820,5",
+        "15.328,2"
+       ],
+       [
+        "Batas bawah hemat",
+        "20.400 − 15.328,2",
+        "5.071,8"
+       ],
+       [
+        "Status",
+        "Batas bawah di atas nol",
+        "Hemat dapat diklaim"
+       ]
+      ]
+     },
+     "catatan": "Ketidakpastian relatif 75,1%; hasil tetap dilaporkan bersama rentangnya."
+    }
+   }
+  },
+  {
+   "judul": "Pelaporan dalam TOE dan Rupiah untuk Laporan Tahunan Manajemen Energi",
+   "poin": "Hemat dijumlahkan dalam GJ, disetarakan ke TOE, diberi nilai rupiah, lalu masuk laporan tahunan.",
+   "butir": [
+    {
+     "k": "Konversi",
+     "t": "Listrik 1 MWh sama dengan 3,6 GJ; 1 TOE sama dengan 41,868 GJ."
+    },
+    {
+     "k": "Rupiah",
+     "t": "Energi hemat dikali tarif periode pelaporan yang dicatat, terpisah dari dampak kenaikan tarif."
+    },
+    {
+     "k": "Isi laporan",
+     "t": "Batas, periode, metode, penyesuaian, hasil per jenis energi, TOE, rupiah, ketidakpastian, dan rekonsiliasi."
+    },
+    {
+     "k": "Ambang PP 33/2023",
+     "t": "Manajemen energi wajib bagi industri di atas 4.000 TOE dan bangunan gedung di atas 500 TOE per tahun."
+    },
+    {
+     "k": "Permen ESDM 8/2025",
+     "t": "Laporan pelaksanaan manajemen energi disampaikan setiap tahun secara elektronik paling lambat 30 Juni tahun berikutnya."
+    }
+   ],
+   "analogi": "Laporan penghematan seperti laporan keuangan: angkanya harus dalam satu mata uang, ada rinciannya, dan bisa ditelusuri ke bukti.",
+   "ingat": "Data 2025 dilaporkan paling lambat 30 Juni 2026.",
+   "studi": {
+    "judul": "Ringkasan Penghematan 2025 PT Kertas Nusantara Jaya",
+    "keluaran": {
+     "judul": "Ringkasan untuk laporan tahunan",
+     "tabel": {
+      "head": [
+       "Baris",
+       "Listrik",
+       "Gas",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Hemat energi",
+        "1.000 MWh",
+        "20.400 GJ",
+        "-"
+       ],
+       [
+        "Hemat dalam GJ",
+        "3.600",
+        "20.400",
+        "24.000"
+       ],
+       [
+        "Hemat dalam TOE",
+        "86,0",
+        "487,2",
+        "573,2"
+       ],
+       [
+        "Persentase terhadap baseline disesuaikan",
+        "2,5%",
+        "3,9%",
+        "3,6%"
+       ],
+       [
+        "Nilai rupiah (ilustrasi)",
+        "Rp 1,450 miliar",
+        "Rp 2,244 miliar",
+        "Rp 3,694 miliar"
+       ]
+      ]
+     },
+     "catatan": "Tarif ilustrasi Rp 1.450 per kWh dan Rp 110.000 per GJ dari tagihan contoh, bukan tarif resmi."
+    }
+   }
+  }
+ ],
+ "peta": {
+  "baca": [
+   {
+    "k": "Pusat",
+    "t": "Mulailah dari kotak tengah: penghematan energi tingkat organisasi."
+   },
+   {
+    "k": "Urutan baca",
+    "t": "Baca dari dua tingkat penentuan, lalu batas dan periode, metode, penyesuaian dan mutu hasil, dan terakhir pelaporan."
+   },
+   {
+    "k": "Hubungan",
+    "t": "Batas dan periode menentukan data; metode dan penyesuaian mengolahnya; pelaporan menyajikannya."
+   }
+  ],
+  "cabang": [
+   "Dua tingkat penentuan: organisasi memakai pendekatan top-down untuk seluruh batas, proyek atau EPIA memakai pendekatan bottom-up per langkah, dan hasil keduanya tidak otomatis sama.",
+   "Batas dan periode: batas bisa organisasi, situs, atau sistem; semua jenis energi termasuk pembangkitan sendiri dicatat sekali; periode baseline dan pelaporan sama panjang.",
+   "Metode penentuan: perbandingan konsumsi terukur bila kondisi setara, normalisasi dengan rasio atau model regresi, dan penjumlahan penghematan per langkah.",
+   "Penyesuaian dan mutu hasil: penyesuaian rutin untuk produksi, cuaca, dan jam operasi; penyesuaian nonrutin saat faktor statis berubah; cegah hitung ganda dan nyatakan ketidakpastian.",
+   "Pelaporan: energi dalam GJ dan TOE, biaya dalam rupiah dengan tarif tercatat, lalu dipakai untuk laporan tahunan menurut Permen ESDM 8/2025."
+  ],
+  "urutan": {
+   "judul": "Urutan Tepat Menentukan Penghematan Energi Organisasi",
+   "alasan": "Setiap langkah memakai hasil langkah sebelumnya, jadi urutannya tidak boleh dibalik.",
+   "langkah": [
+    {
+     "k": "Tujuan",
+     "t": "Tulis untuk apa penghematan ditentukan dan siapa pembacanya.",
+     "hasil": "Pernyataan tujuan"
+    },
+    {
+     "k": "Batas dan akuntansi",
+     "t": "Tetapkan batas dan catat semua energi yang melintasinya.",
+     "hasil": "Lembar akuntansi energi"
+    },
+    {
+     "k": "Periode",
+     "t": "Pilih baseline 12 bulan normal dan periode pelaporan yang sama panjang.",
+     "hasil": "Lembar seleksi baseline"
+    },
+    {
+     "k": "Normalisasi",
+     "t": "Bangun model baseline dan isi dengan variabel periode pelaporan.",
+     "hasil": "Baseline disesuaikan"
+    },
+    {
+     "k": "Penyesuaian nonrutin",
+     "t": "Koreksi perubahan faktor statis dengan bukti ukur.",
+     "hasil": "Daftar penyesuaian nonrutin"
+    },
+    {
+     "k": "Rekonsiliasi",
+     "t": "Bandingkan hasil top-down dengan jumlah EPIA bebas klaim ganda.",
+     "hasil": "Tabel rekonsiliasi"
+    },
+    {
+     "k": "Ketidakpastian",
+     "t": "Gabungkan galat model dan meter, lalu nyatakan rentangnya.",
+     "hasil": "Rentang hemat 95%"
+    },
+    {
+     "k": "Pelaporan",
+     "t": "Sajikan hemat dalam GJ, TOE, dan rupiah, lalu masukkan ke laporan tahunan.",
+     "hasil": "Ringkasan laporan tahunan"
+    }
+   ]
+  }
+ },
+ "kasus": {
+  "judul": "Penentuan Penghematan Energi Tahun 2025 PT Kertas Nusantara Jaya",
+  "cerita": [
+   {
+    "k": "Tokoh",
+    "t": "Rina adalah manajer energi PT Kertas Nusantara Jaya, pabrik kertas fiktif di Karawang."
+   },
+   {
+    "k": "Masalah",
+    "t": "Bagian keuangan melihat listrik naik dari 36.000 MWh menjadi 38.600 MWh dan menyimpulkan pabrik makin boros."
+   },
+   {
+    "k": "Perubahan",
+    "t": "Produksi naik 10% dan sejak Maret 2025 ada lini pelapisan baru yang punya meter sub."
+   },
+   {
+    "k": "Permintaan",
+    "t": "Direktur meminta angka penghematan yang benar untuk tinjauan manajemen dan laporan tahunan."
+   }
+  ],
+  "data": [
+   [
+    "Baseline 2024",
+    "produksi 60.000 ton; listrik 36.000 MWh; gas 480.000 GJ"
+   ],
+   [
+    "Periode pelaporan 2025",
+    "produksi 66.000 ton; listrik meter utama 38.600 MWh; gas 501.600 GJ"
+   ],
+   [
+    "Model listrik baseline",
+    "12.000 MWh + 0,4 MWh/ton × produksi"
+   ],
+   [
+    "Model gas baseline",
+    "60.000 GJ + 7 GJ/ton × produksi"
+   ],
+   [
+    "Lini pelapisan baru",
+    "1.200 MWh pada 2025 dari meter sub"
+   ],
+   [
+    "Daftar EPIA 2025",
+    "VSD 500 MWh; LED 200 MWh; bocor udara tekan 250 MWh; kondensat 12.000 GJ; insulasi 6.000 GJ"
+   ],
+   [
+    "Ketidakpastian gas",
+    "model 6.000 GJ; meter 1% dari konsumsi"
+   ],
+   [
+    "Tarif ilustrasi",
+    "listrik Rp 1.450 per kWh; gas Rp 110.000 per GJ"
+   ]
+  ],
+  "tanya": "Berapa penghematan listrik dan gas 2025 setelah normalisasi dan penyesuaian, apakah cocok dengan daftar EPIA, seberapa pasti, dan berapa nilainya dalam TOE dan rupiah?",
+  "langkah": [
+   {
+    "t": "Hitung konsumsi baseline dalam TOE",
+    "isi": "Listrik 36.000 × 3,6 = 129.600 GJ. Total 129.600 + 480.000 = 609.600 GJ. Dalam TOE 609.600 ÷ 41,868 = 14.560,0 TOE, di atas ambang industri 4.000 TOE.",
+    "kenapa": "Status wajib manajemen energi dan satuan laporan harus jelas sejak awal."
+   },
+   {
+    "t": "Normalisasi listrik dan gas",
+    "isi": "Listrik: 12.000 + 0,4 × 66.000 = 38.400 MWh. Gas: 60.000 + 7 × 66.000 = 522.000 GJ.",
+    "kenapa": "Produksi naik 10%, jadi perbandingan langsung tidak adil."
+   },
+   {
+    "t": "Terapkan penyesuaian nonrutin",
+    "isi": "Listrik: 38.400 + 1.200 = 39.600 MWh. Hemat listrik 39.600 − 38.600 = 1.000 MWh. Hemat gas 522.000 − 501.600 = 20.400 GJ.",
+    "kenapa": "Lini pelapisan tidak ada di baseline; tanpa koreksi listrik tampak boros 200 MWh."
+   },
+   {
+    "t": "Rekonsiliasi dengan daftar EPIA",
+    "isi": "Bocor udara tekan dilaporkan dua tim, dihitung sekali. Bottom-up listrik 500 + 200 + 250 = 950 MWh dan gas 12.000 + 6.000 = 18.000 GJ. Selisih 50 MWh dan 2.400 GJ dikaitkan dengan perbaikan operasi dan galat ukur.",
+    "kenapa": "ISO 50047 meminta kedua pendekatan konsisten."
+   },
+   {
+    "t": "Nyatakan ketidakpastian hemat gas",
+    "isi": "Galat meter 1% × 501.600 = 5.016 GJ. Gabungan √(6.000² + 5.016²) = 7.820,5 GJ. Rentang 95% = 1,96 × 7.820,5 = 15.328,2 GJ, jadi hemat 5.071,8 sampai 35.728,2 GJ.",
+    "kenapa": "Hemat 3,9% dari gas mudah tertutup galat; batas bawah positif menunjukkan hemat nyata."
+   },
+   {
+    "t": "Hitung TOE dan rupiah",
+    "isi": "Total 1.000 × 3,6 + 20.400 = 24.000 GJ atau 24.000 ÷ 41,868 = 573,2 TOE. Rupiah: 1.000.000 × Rp 1.450 = Rp 1,450 miliar ditambah 20.400 × Rp 110.000 = Rp 2,244 miliar, total Rp 3,694 miliar.",
+    "kenapa": "Laporan tahunan dan manajemen butuh angka dalam satuan bersama dan rupiah."
+   }
+  ],
+  "jawaban": "Penghematan 2025 adalah listrik 1.000 MWh dan gas 20.400 GJ, atau 24.000 GJ (573,2 TOE), sekitar 3,6% dari baseline disesuaikan dan bernilai sekitar Rp 3,694 miliar dengan tarif ilustrasi. Daftar EPIA menjelaskan 950 MWh dan 18.000 GJ. Hemat gas nyata pada tingkat kepercayaan sekitar 95%. Laporan dikirim paling lambat 30 Juni 2026.",
+  "pelajaran": [
+   {
+    "k": "Normalisasi",
+    "t": "Kenaikan tagihan tidak berarti boros bila produksi naik; bandingkan dengan baseline disesuaikan."
+   },
+   {
+    "k": "Nonrutin",
+    "t": "Beban baru seperti lini pelapisan harus diukur dan dikoreksi, bukan dibiarkan terbaca sebagai pemborosan."
+   },
+   {
+    "k": "Rekonsiliasi",
+    "t": "Hasil top-down yang dicocokkan dengan daftar EPIA dan disertai rentang membuat angka bisa dipercaya."
+   }
+  ]
+ },
+ "langkah": [
+  {
+   "t": "Tetapkan tujuan dan batas penentuan",
+   "cara": "Tulis untuk apa penghematan ditentukan dan siapa pembacanya. Tetapkan batasnya, misalnya seluruh pabrik. Gambar diagram batas dan tandai energi yang melintasinya.",
+   "kenapa": "Tujuan dan batas menentukan data apa yang dihitung.",
+   "hasil": "Pernyataan tujuan dan diagram batas.",
+   "contoh": {
+    "judul": "Lembar tujuan dan batas PT Kertas Nusantara Jaya",
+    "tabel": {
+     "head": [
+      "Unsur",
+      "Isi"
+     ],
+     "rows": [
+      [
+       "Tujuan",
+       "Laporan tahunan manajemen energi dan tinjauan manajemen 2025"
+      ],
+      [
+       "Batas",
+       "Seluruh pabrik Karawang, termasuk boiler, gudang, dan lini baru"
+      ],
+      [
+       "Jenis energi",
+       "Listrik PLN dan gas alam"
+      ],
+      [
+       "Pembaca",
+       "Direksi dan Kementerian ESDM"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Susun akuntansi energi",
+   "cara": "Catat setiap energi yang melintasi batas dalam satuan asli. Ubah ke GJ dan jumlahkan. Pastikan pembangkitan sendiri tidak dihitung dua kali.",
+   "kenapa": "Akuntansi yang lengkap mencegah energi hilang atau terhitung ganda.",
+   "hasil": "Lembar akuntansi energi baseline.",
+   "contoh": {
+    "judul": "Akuntansi energi baseline 2024",
+    "tabel": {
+     "head": [
+      "Energi",
+      "Satuan asli",
+      "GJ",
+      "TOE"
+     ],
+     "rows": [
+      [
+       "Listrik PLN",
+       "36.000 MWh",
+       "129.600",
+       "3.095,4"
+      ],
+      [
+       "Gas alam",
+       "480.000 GJ",
+       "480.000",
+       "11.464,6"
+      ],
+      [
+       "Total",
+       "-",
+       "609.600",
+       "14.560,0"
+      ]
+     ]
+    },
+    "catatan": "Total di atas ambang industri PP 33/2023 sebesar 4.000 TOE."
+   }
+  },
+  {
+   "t": "Pilih periode baseline dan pelaporan",
+   "cara": "Bandingkan kandidat tahun baseline dari sisi kelengkapan data dan kejadian luar biasa. Pilih 12 bulan normal. Tetapkan periode pelaporan yang sama panjang.",
+   "kenapa": "Periode yang mewakili siklus penuh membuat perbandingan adil.",
+   "hasil": "Keputusan baseline 2024 dan periode pelaporan 2025.",
+   "contoh": {
+    "judul": "Seleksi baseline",
+    "tabel": {
+     "head": [
+      "Kandidat",
+      "EnPI",
+      "Kejadian",
+      "Keputusan"
+     ],
+     "rows": [
+      [
+       "2023",
+       "0,650 MWh/ton",
+       "Overhaul 2 bulan",
+       "Tidak dipakai"
+      ],
+      [
+       "2024",
+       "0,600 MWh/ton",
+       "Normal",
+       "Baseline"
+      ],
+      [
+       "2025",
+       "-",
+       "Periode pelaporan",
+       "Dinilai"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Bangun model dan normalisasi",
+   "cara": "Buat model dari data bulanan baseline, misalnya beban tetap ditambah koefisien dikali produksi. Isi model dengan produksi periode pelaporan untuk mendapat baseline disesuaikan.",
+   "kenapa": "Normalisasi menyingkirkan pengaruh perubahan produksi.",
+   "hasil": "Baseline disesuaikan listrik dan gas.",
+   "contoh": {
+    "judul": "Normalisasi produksi 66.000 ton",
+    "tabel": {
+     "head": [
+      "Energi",
+      "Model",
+      "Baseline disesuaikan"
+     ],
+     "rows": [
+      [
+       "Listrik",
+       "12.000 + 0,4 × 66.000",
+       "38.400 MWh"
+      ],
+      [
+       "Gas",
+       "60.000 + 7 × 66.000",
+       "522.000 GJ"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Terapkan penyesuaian nonrutin",
+   "cara": "Catat setiap perubahan faktor statis dalam daftar. Hitung besarnya dari meter sub atau pengukuran. Tambahkan atau kurangkan dari baseline disesuaikan, lalu hitung penghematan.",
+   "kenapa": "Beban baru atau hilang tidak tercakup model.",
+   "hasil": "Daftar penyesuaian nonrutin dan angka penghematan.",
+   "contoh": {
+    "judul": "Daftar penyesuaian nonrutin 2025",
+    "tabel": {
+     "head": [
+      "Tanggal",
+      "Perubahan",
+      "Besaran",
+      "Bukti"
+     ],
+     "rows": [
+      [
+       "Maret 2025",
+       "Lini pelapisan baru",
+       "+1.200 MWh",
+       "Meter sub lini"
+      ],
+      [
+       "Hasil",
+       "Baseline listrik akhir",
+       "39.600 MWh",
+       "Lembar hitung"
+      ],
+      [
+       "Hemat",
+       "39.600 − 38.600",
+       "1.000 MWh",
+       "Meter utama PLN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Cek hitung ganda dan rekonsiliasi",
+   "cara": "Susun daftar induk EPIA dengan nomor unik. Hapus klaim ganda dan hitung berurutan langkah yang tumpang tindih. Bandingkan jumlahnya dengan hasil top-down dan jelaskan selisihnya.",
+   "kenapa": "Angka bottom-up mudah membengkak bila tidak dikoreksi.",
+   "hasil": "Tabel rekonsiliasi.",
+   "contoh": {
+    "judul": "Rekonsiliasi 2025",
+    "tabel": {
+     "head": [
+      "Baris",
+      "Listrik (MWh)",
+      "Gas (GJ)"
+     ],
+     "rows": [
+      [
+       "Jumlah EPIA setelah klaim ganda dihapus",
+       "950",
+       "18.000"
+      ],
+      [
+       "Hasil top-down",
+       "1.000",
+       "20.400"
+      ],
+      [
+       "Selisih",
+       "50",
+       "2.400"
+      ],
+      [
+       "Penjelasan",
+       "Perbaikan operasi",
+       "Perbaikan operasi dan galat ukur"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Hitung ketidakpastian",
+   "cara": "Tentukan galat model dan galat meter. Gabungkan dengan akar jumlah kuadrat, kalikan 1,96, lalu tulis rentang penghematan.",
+   "kenapa": "Rentang menunjukkan apakah penghematan nyata.",
+   "hasil": "Rentang hemat sekitar 95%.",
+   "contoh": {
+    "judul": "Ketidakpastian hemat gas",
+    "tabel": {
+     "head": [
+      "Komponen",
+      "Nilai (GJ)"
+     ],
+     "rows": [
+      [
+       "Gabungan √(6.000² + 5.016²)",
+       "7.820,5"
+      ],
+      [
+       "Rentang 95%",
+       "±15.328,2"
+      ],
+      [
+       "Rentang hemat",
+       "5.071,8 sampai 35.728,2"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "t": "Laporkan dalam TOE dan rupiah",
+   "cara": "Ubah semua hemat ke GJ dan TOE. Kalikan hemat energi dengan tarif yang dicatat. Masukkan ringkasan, metode, dan lampiran ke laporan tahunan sebelum 30 Juni.",
+   "kenapa": "Laporan tahunan dan manajemen butuh satuan bersama dan nilai uang.",
+   "hasil": "Ringkasan penghematan untuk laporan tahunan.",
+   "contoh": {
+    "judul": "Ringkasan laporan 2025",
+    "tabel": {
+     "head": [
+      "Besaran",
+      "Nilai"
+     ],
+     "rows": [
+      [
+       "Hemat energi",
+       "24.000 GJ (573,2 TOE)"
+      ],
+      [
+       "Persentase",
+       "3,6% dari baseline disesuaikan"
+      ],
+      [
+       "Nilai rupiah (ilustrasi)",
+       "Rp 3,694 miliar"
+      ],
+      [
+       "Batas kirim",
+       "30 Juni 2026, elektronik"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "rangkuman": [
+  "ISO 50047:2016 menjelaskan cara menentukan penghematan energi organisasi dan bisa dipakai dengan atau tanpa SMEn ISO 50001.",
+  "Ada dua pendekatan: berbasis organisasi (top-down) dan berbasis EPIA (bottom-up); hasilnya harus direkonsiliasi.",
+  "Tujuan dan batas ditetapkan dulu; semua energi dicatat sekali saat melintasi batas.",
+  "Baseline dan periode pelaporan sama-sama 12 bulan normal; baseline dipilih karena representatif, bukan karena menguntungkan.",
+  "Perbandingan langsung hanya sah bila kondisi setara; bila ada beban tetap, model regresi lebih tepat daripada rasio EnPI.",
+  "Penyesuaian rutin lewat model, penyesuaian nonrutin untuk perubahan faktor statis dengan bukti ukur.",
+  "Tumpang tindih dikoreksi dengan hitung berurutan, klaim ganda dihapus, dan hasil disertai rentang ketidakpastian.",
+  "Hemat dilaporkan dalam GJ, TOE (1 TOE = 41,868 GJ), dan rupiah, lalu masuk laporan tahunan paling lambat 30 Juni tahun berikutnya."
+ ],
+ "cek": [
+  {
+   "q": "Apa dua pendekatan penentuan penghematan dalam ISO 50047?",
+   "a": "Pendekatan berbasis organisasi (top-down) dan pendekatan berbasis EPIA (bottom-up)."
+  },
+  {
+   "q": "Mengapa listrik dari CHP di dalam pabrik tidak ditambahkan ke total energi masuk?",
+   "a": "Karena listrik itu hasil ubahan gas yang sudah dihitung saat masuk batas; menambahkannya adalah hitung ganda."
+  },
+  {
+   "q": "Kapan perbandingan konsumsi terukur secara langsung boleh dipakai?",
+   "a": "Bila variabel relevan dan faktor statis praktis tidak berubah antara periode baseline dan periode pelaporan."
+  },
+  {
+   "q": "Model listrik 12.000 MWh + 0,4 MWh/ton × produksi, produksi 66.000 ton, aktual 38.600 MWh termasuk lini baru 1.200 MWh. Berapa hematnya?",
+   "a": "Baseline disesuaikan 12.000 + 26.400 = 38.400 MWh, ditambah 1.200 menjadi 39.600 MWh. Hemat 39.600 − 38.600 = 1.000 MWh."
+  },
+  {
+   "q": "Dua langkah 10% dan 20% pada sistem yang sama. Berapa hemat gabungannya?",
+   "a": "1 − 0,90 × 0,80 = 0,28, jadi 28%, bukan 30%."
+  },
+  {
+   "q": "Hemat 12.000 GJ dengan galat model 3.000 GJ dan galat meter 4.000 GJ. Apakah hemat bisa diklaim?",
+   "a": "Gabungan √(3.000² + 4.000²) = 5.000 GJ; rentang 95% ±9.800 GJ, jadi 2.200 sampai 21.800 GJ. Batas bawah positif, jadi hemat bisa diklaim."
+  },
+  {
+   "q": "Berapa TOE dari hemat listrik 1.000 MWh dan gas 20.400 GJ, dan kapan laporan tahunannya dikirim untuk data 2025?",
+   "a": "3.600 + 20.400 = 24.000 GJ, dibagi 41,868 menjadi 573,2 TOE. Laporan dikirim secara elektronik paling lambat 30 Juni 2026."
+  }
+ ]
+}

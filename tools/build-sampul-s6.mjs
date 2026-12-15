@@ -23,7 +23,12 @@ const SKEMA = {
   '3F': { label: 'MANAJER ENERGI', warna: '#f5c451' },
   '4F': { label: 'AUDITOR ENERGI', warna: '#3fd6c6' },
   'GIZ': { label: 'PRAKTIK AUDIT ENERGI', warna: '#ff9f4a' },
-  '5F': { label: 'PENGUKURAN & VERIFIKASI', warna: '#8fa8ff' }
+  '5F': { label: 'PENGUKURAN & VERIFIKASI', warna: '#8fa8ff' },
+  // Jalur S24 · ISO & Sistem Manajemen Terintegrasi: satu warna emas per paket.
+  '3Y': { label: 'PAKET 1 · ISO 50001', warna: '#e6c785' },
+  '4Y': { label: 'PAKET 2 · ISO TERINTEGRASI', warna: '#e6c785' },
+  '5Y': { label: 'PAKET 3 · OPTIMASI SISTEM', warna: '#e6c785' },
+  '6Y': { label: 'PAKET 4 · KARBON & AIR', warna: '#e6c785' }
 };
 
 // kode: [baris 1 (putih), baris 2 (kuning), ikon utama, [tiga ikon satelit]]
@@ -76,7 +81,38 @@ export const SAMPUL = {
   '5F.05': ['PENGUMPULAN', 'DATA M&V', 'data', ['gauge', 'jam', 'ukur']],
   '5F.06': ['VERIFIKASI', 'PENGHEMATAN', 'perisai', ['uang', 'grafik', 'kaca']],
   '5F.07': ['KAJI ULANG', 'KINERJA ENERGI', 'siklus', ['garis', 'gauge', 'kaca']],
-  '5F.08': ['LAPORAN', 'HASIL M&V', 'dokumen', ['sertifikat', 'grafik', 'uang']]
+  '5F.08': ['LAPORAN', 'HASIL M&V', 'dokumen', ['sertifikat', 'grafik', 'uang']],
+  // ===== S24 · ISO & Sistem Manajemen Terintegrasi =====
+  '3Y.01': ['PRINSIP &', 'PROGRAM AUDIT', 'kompas', ['kalender', 'tim', 'ceklis']],
+  '3Y.02': ['PERSIAPAN', 'AUDIT INTERNAL', 'ceklis', ['dokumen', 'kalender', 'tim']],
+  '3Y.03': ['PELAKSANAAN', 'AUDIT INTERNAL', 'kaca', ['rapat', 'dokumen', 'gauge']],
+  '3Y.04': ['TEMUAN &', 'TINDAK LANJUT', 'dokumen', ['risiko', 'kunciPas', 'siklus']],
+  '3Y.05': ['SMEN BERTAHAP', 'UNTUK UMKM', 'naik', ['gedung', 'target', 'petir']],
+  '3Y.06': ['PENGHEMATAN', 'ENERGI', 'uang', ['grafik', 'rumus', 'petir']],
+  '4Y.01': ['MANAJEMEN ASET', 'ISO 55000', 'gir', ['uang', 'grafik', 'jam']],
+  '4Y.02': ['SISTEM ASET', 'KLAUSUL 4–7', 'peta', ['tim', 'risiko', 'data']],
+  '4Y.03': ['SISTEM ASET', 'KLAUSUL 8–10', 'kunciPas', ['ceklis', 'gauge', 'siklus']],
+  '4Y.04': ['LINGKUNGAN', 'KLAUSUL 4–6', 'daun', ['risiko', 'hukum', 'target']],
+  '4Y.05': ['LINGKUNGAN', 'KLAUSUL 7–8', 'tetes', ['dokumen', 'api', 'tim']],
+  '4Y.06': ['LINGKUNGAN', 'KLAUSUL 9–10', 'grafik', ['kaca', 'ceklis', 'siklus']],
+  '4Y.07': ['K3 KONTEKS', '& KEPEMIMPINAN', 'helm', ['tim', 'hukum', 'bendera']],
+  '4Y.08': ['BAHAYA &', 'RISIKO K3', 'risiko', ['helm', 'api', 'perisai']],
+  '4Y.09': ['K3 OPERASI', '& EVALUASI', 'perisai', ['ceklis', 'helm', 'siklus']],
+  '4Y.10': ['STRUKTUR', 'HARMONIS', 'alur', ['dokumen', 'siklus', 'gir']],
+  '4Y.11': ['RANCANGAN', 'SISTEM TERPADU', 'gedung', ['perisai', 'daun', 'petir']],
+  '4Y.12': ['ENERGI &', 'ASET TERPADU', 'motor', ['petir', 'gir', 'grafik']],
+  '4Y.13': ['DOKUMEN &', 'OPERASI TERPADU', 'dokumen', ['ceklis', 'gir', 'tim']],
+  '4Y.14': ['AUDIT', 'TERINTEGRASI', 'sertifikat', ['kaca', 'rapat', 'peta']],
+  '5Y.01': ['BIAYA', 'SIKLUS HIDUP', 'jam', ['uang', 'grafik', 'motor']],
+  '5Y.02': ['PEMODELAN', 'FINANSIAL', 'kalkulator', ['uang', 'grafik', 'rumus']],
+  '5Y.03': ['ASESMEN', 'UDARA TEKAN', 'tabung', ['gauge', 'ukur', 'gelombang']],
+  '5Y.04': ['ASESMEN', 'SISTEM POMPA', 'pompa', ['tetes', 'gauge', 'motor']],
+  '5Y.05': ['EFISIENSI', 'MOTOR & FAN', 'kipas', ['motor', 'petir', 'ukur']],
+  '5Y.06': ['SISTEM UAP', '& BOILER', 'boiler', ['api', 'termo', 'gauge']],
+  '6Y.01': ['INVENTARIS', 'GAS RUMAH KACA', 'data', ['api', 'daun', 'kalkulator']],
+  '6Y.02': ['NETRAL', 'KARBON', 'daun', ['target', 'surya', 'siklus']],
+  '6Y.03': ['DEKARBONISASI', 'ISO 50100', 'naik', ['petir', 'surya', 'target']],
+  '6Y.04': ['EFISIENSI', 'AIR', 'tetes', ['pompa', 'gauge', 'daun']]
 };
 
 const skemaDari = kode => {
@@ -157,4 +193,4 @@ for f in sorted(os.listdir(src)):
         Image.open(os.path.join(src, f)).convert('RGB').resize((800, 450), Image.LANCZOS).save(os.path.join(dst, f[:-4] + '.webp'), 'WEBP', quality=80, method=6)
 `, tmp, keluar]);
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log(`Sampul S6: ${daftar.length} berkas di img/modul/`);
+console.log(`Sampul S6+S24: ${daftar.length} berkas di img/modul/`);

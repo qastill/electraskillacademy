@@ -22,7 +22,8 @@
     S20: ['#a8c8f0', '#1e2f45', 'Hitung dulu. Bangun kemudian.', 'ETAP, DIgSILENT, load flow, short circuit, arc flash, dan koordinasi proteksi untuk konsultan dan EPC.', 'Menyusun studi sistem tenaga yang lengkap dan menyiapkan laporan yang siap diaudit klien.', 'STUDY / ETAP · DIgSILENT'],
     S21: ['#eab38c', '#43291a', 'Energi dari perut bumi Indonesia.', 'Eksplorasi, pengeboran, reservoir, PLTP flash dan binary, regulasi panas bumi, dan keekonomian proyek.', 'Menilai potensi lapangan panas bumi dan menjelaskan rancangan pembangkit serta keekonomiannya.', 'GEOTHERMAL / PLTP'],
     S22: ['#b8d4a4', '#25361f', 'Tangkap karbon. Kunci di bawah tanah.', 'Penangkapan CO₂, kompresi, transportasi, penyimpanan geologi, MRV, dan regulasi CCS Indonesia.', 'Menjelaskan rantai nilai CCUS dan menilai kelayakan teknis serta ekonomi proyeknya.', 'CCUS / CO₂ STORAGE'],
-    S23: ['#b4b0ea', '#26234a', 'Listrik tak boleh berkedip.', 'Tier, redundansi N+1 dan 2N, UPS, genset, pendinginan, PUE, dan beban AI berdensitas tinggi.', 'Merancang arsitektur daya dan pendingin data center yang andal dan efisien.', 'DATA CENTER / POWER']
+    S23: ['#b4b0ea', '#26234a', 'Listrik tak boleh berkedip.', 'Tier, redundansi N+1 dan 2N, UPS, genset, pendinginan, PUE, dan beban AI berdensitas tinggi.', 'Merancang arsitektur daya dan pendingin data center yang andal dan efisien.', 'DATA CENTER / POWER'],
+    S24: ['#e6c785', '#1a1d2e', 'Satu sistem untuk energi, aset, lingkungan, dan K3.', 'ISO 50001, 55001, 14001, dan 45001, integrasi sistem manajemen, optimasi sistem utilitas, life cycle costing, dan karbon.', 'Menyusun, mengaudit, dan memadukan sistem manajemen ISO di pabrik dan gedung.', 'PLAN / DO / CHECK / ACT'],
   };
   window.ESA_ACADEMY_THEMES = themes;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,6 +70,8 @@
   };
 
   // opsi: { skema: true } untuk jalur sertifikasi (S6) yang tahapnya berupa
+  // skema BNSP, atau { skema: true, paket: true } untuk katalog pelatihan (S24)
+  // yang tahapnya berupa paket; keduanya dipilih bebas. Asal opsi skema:
   // skema yang dipilih bebas; { adaPraktik } menentukan apakah tombol Praktik
   // ditampilkan; { bagian } bagian yang sedang terbuka ('teori' | 'praktik').
   window.esaJourneyHero = (trackId, data, opsi = {}) => {
@@ -86,9 +89,9 @@
     const next = (opsi.skema && data.find(d => d.lvl.id === opsi.aktif)) || data.find(d => d.total && !d.complete) || data[0];
     const name = window.ACADEMY_NAMES[trackId];
     return `<section class="journey-hero" aria-label="Tentang ${esc(name)}">
-      <div class="journey-copy"><div class="journey-kicker">ELECTRA ORIGINAL LEARNING PATH <span>● ${opsi.skema ? `${data.length} SKEMA BNSP` : `${data.length} TAHAP`}</span></div>
+      <div class="journey-copy"><div class="journey-kicker">ELECTRA ORIGINAL LEARNING PATH <span>● ${opsi.paket ? `${data.length} PAKET PELATIHAN` : opsi.skema ? `${data.length} SKEMA BNSP` : `${data.length} TAHAP`}</span></div>
       <h1>${esc(name.replace(' Academy',''))}<em>${esc(t[2])}</em></h1>
-      <p class="journey-learn"><strong>Di sini kamu akan belajar</strong> ${esc(t[3])} ${opsi.skema ? 'Pilih skema sertifikasi BNSP yang sesuai pekerjaanmu.' : 'Mulai dari fondasi listrik, lalu masuk ke spesialisasimu.'}</p>
+      <p class="journey-learn"><strong>Di sini kamu akan belajar</strong> ${esc(t[3])} ${opsi.paket ? 'Pilih paket pelatihan yang sesuai pekerjaanmu; tiap paket berdiri sendiri.' : opsi.skema ? 'Pilih skema sertifikasi BNSP yang sesuai pekerjaanmu.' : 'Mulai dari fondasi listrik, lalu masuk ke spesialisasimu.'}</p>
       ${opsi.adaPraktik === false ? '' : `<div class="journey-switch" role="group" aria-label="Pilih bagian">
         <button type="button" class="jswitch-btn${bagian === 'teori' ? ' is-active' : ''}" data-bagian="teori" aria-pressed="${bagian === 'teori'}" onclick="esaJourneyGo('teori', this)"><b>Teori</b><small>Modul &amp; video</small></button>
         <button type="button" class="jswitch-btn${bagian === 'praktik' ? ' is-active' : ''}" data-bagian="praktik" aria-pressed="${bagian === 'praktik'}" onclick="esaJourneyGo('praktik', this)"><b>Praktik</b><small>Lab &amp; simulator</small></button>
