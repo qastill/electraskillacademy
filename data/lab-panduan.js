@@ -1360,6 +1360,31 @@ window.LAB_PANDUAN = {
   ]
 },
 
+/* ───────────── MANAJER ENERGI (manajer-energi.html) ───────────── */
+
+'manajer-energi': {
+  tujuan: 'Menjalankan sistem manajemen energi seperti manajer energi bersertifikat: dari cek kewajiban TOE sampai bukti peningkatan kinerja, mengikuti 9 unit SKKNI Manajer Energi dan ISO 50001.',
+  langkah: [
+    'Pilih "Alat bebas" untuk organisasi Anda, atau "Kasus latihan" (tekstil, makanan, hotel, rumah sakit, baja) yang dinilai otomatis.',
+    'Unit 1–2: hitung TOE dan status wajib (industri 4.000, gedung 500 TOE), lalu periksa kebijakan energi dan tim.',
+    'Unit 3: tetapkan SEU lewat Pareto, buat baseline regresi (R², CV(RMSE), uji t), lalu pilih aksi dalam anggaran.',
+    'Unit 4–5: tutup celah kompetensi dan dokumen wajib, lalu bandingkan LCC dua peralatan.',
+    'Unit 6: bandingkan energi aktual dengan harapan baseline, baca CUSUM, selidiki bulan boros.',
+    'Unit 7–9: cek kepatuhan per tanggal, klasifikasikan temuan audit, dan tunjukkan tren peningkatan.',
+    'Cetak draf di langkah "Dokumen". Di kasus latihan, kirim lembar jawaban untuk membuka hasil.'
+  ],
+  hasil: [
+    'Kewajiban manajemen energi dihitung dari total semua energi dalam TOE (MWh ÷ 11,63), bukan dari listrik saja.',
+    'EnPI rasio (energi ÷ produksi) menyesatkan bila ada beban tetap besar; baseline model regresi menormalisasi pengaruh produksi dan cuaca.',
+    'Penghematan = energi harapan dari baseline dengan variabel periode laporan − energi aktual, bukan selisih mentah dengan tahun lalu.',
+    'Kombinasi aksi dipilih dari NPV terbesar yang memenuhi target dan muat anggaran, sedangkan pembelian peralatan dinilai dari LCC, bukan harga beli.'
+  ],
+  uji: [
+    { q: 'Pabrik memakai 30.000 MWh listrik dan 25.000 MWh batubara per tahun. Status manajemen energinya…', o: ['Wajib, karena total ±4.729 TOE ≥ 4.000 TOE', 'Tidak wajib, karena listriknya hanya ±2.580 TOE', 'Wajib, karena ≥ 500 TOE'], j: 0 },
+    { q: 'Energi aktual tahun ini naik 2% dibanding tahun lalu, tetapi produksi naik 10%. Cara menilai kinerja energinya…', o: ['Kinerja memburuk karena energi naik', 'Bandingkan rasio energi per ton saja', 'Bandingkan aktual dengan energi harapan dari baseline yang dinormalisasi'], j: 2 }
+  ]
+},
+
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
 'capbank-s1': {

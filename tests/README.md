@@ -21,8 +21,10 @@ node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per K
 node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul sesuai DESIGN.md
 node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, katalog pelatihan, pemuat per berkas)
 node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji alur kasus di Chromium
+node tests/manajer-energi.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan lima kasus di Chromium
 node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
+node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -205,6 +207,28 @@ di judul, dan aplikasi terdaftar sebagai simulator S6 serta di S24 dengan pandua
 lab. Dengan `BASE`, kasus RS dikerjakan di Chromium 1280 dan 390 px: hasil
 terkunci sebelum jawaban dikirim, skor kunci 100, tanpa luapan horizontal.
 
+### `manajer-energi.test.mjs` — Praktikum Manajer Energi (9 unit SKKNI)
+Praktikum Manajer Energi berbahasa Indonesia yang langkahnya mengikuti 9 unit
+SKKNI Manajer Energi (Kepmenaker 33/2023) dengan isi ISO 50001/50006/50015,
+PP 33/2023, dan Permen ESDM 8/2025, ditambah lima kasus fiktif berpenilaian
+(pabrik tekstil, pabrik makanan, hotel, rumah sakit, pabrik baja). Tes ini
+memastikan 9 unit dan elemennya sama persis dengan
+`sertifikasi-energi/skkni/manajer.json`, lalu menghitung ulang dengan tangan:
+TOE dan ambang wajib (termasuk tepat di ambang), Pareto SEU 80%, regresi
+baseline terhadap rumus tertutup (kemiringan, intersep, CV(RMSE), t), NPV,
+LCC, penghematan ternormalisasi dan CUSUM (hanya bulan boros yang ditandai,
+ekstrapolasi ditandai), serta tanggal kepatuhan (audit 3 tahun, laporan
+30 Juni, sertifikat manajer). Daftar wajib ISO 50001 dijaga (7 unsur
+kebijakan, 14 informasi terdokumentasi, 8 masukan tinjauan manajemen).
+Kasus diuji adil (kunci = 100, kosong = 0, mencentang semua tidak penuh,
+bobot 100), mencakup kesembilan unit, dan kuncinya tidak ambigu (batas SEU,
+satu bulan boros, satu variabel lemah, kombinasi aksi unggul > Rp 100 juta).
+Halaman harus memuat mesin dan kasus, menautkan Handbook, tanpa merek
+ESDM/BNSP di judul dan tanpa janji sertifikasi, serta terdaftar di S6, S24,
+dan panduan lab. Dengan `BASE`, kelima kasus dikerjakan di Chromium 1280 dan
+390 px: langkah hasil terkunci sebelum dikirim, skor kunci 100, tanpa galat
+dan tanpa luapan.
+
 ### `mrv-gedung.test.mjs` — Praktikum MRV Karbon Gedung (alur seperti ALCBT MRV Tool)
 Praktikum MRV berbahasa Indonesia dengan dua kelompok: stok gedung nasional
 (BAU vs kebijakan vs jalur acuan Net Zero 2060, operasional + embodied) dan
@@ -237,3 +261,22 @@ dibuka di Chromium 1440 dan 390 px: tanpa galat, tanpa luapan horizontal,
 daftar isi terbuka di desktop dan terlipat di ponsel, bab aktif tersorot.
 Bangun ulang PDF (dan tangkapan layar dengan `--shots`) memakai
 `node tools/build-handbook.cjs`.
+
+### `handbook-me.test.mjs` — Handbook Manajer Energi (web + PDF)
+Handbook versi Electra untuk Praktikum Manajer Energi, di
+`handbook-manajer-energi.html` dengan gambar di `handbook/img/me-*.webp` dan PDF
+di `handbook/handbook-manajer-energi-electra.pdf`. Urutan bab mengikuti 9 unit
+SKKNI Manajer Energi (Kepmenaker 33/2023). Tes memastikan halaman berbahasa
+Indonesia, semua bab di daftar isi ada (Bab 0–12, glosarium, pustaka), setiap
+gambar lokal, berkasnya ada, dan punya teks alt, ada tautan ke
+`manajer-energi.html` dan PDF, kesembilan kode unit M.74KME00.001.03–009.03 dan
+semua elemennya tercantum, setiap rumus sama persis dengan `METODE.rumus` di
+`manajer-energi-engine.js`, sumber utama dikutip (Kepmenaker 33/2023, PP
+33/2023, Permen ESDM 8/2025, ISO 50001/50006/50015, IPMVP, ASHRAE G14, PP
+40/2025), angka contoh berlabel ilustratif, tanpa janji kelulusan atau
+sertifikasi, serta PDF ada (>50 KB, diawali `%PDF`). Dengan `BASE`, halaman
+dibuka di Chromium 1440 dan 390 px: tanpa galat, tanpa luapan horizontal,
+gambar termuat, daftar isi terbuka di desktop dan terlipat di ponsel, bab
+aktif tersorot. Bangun ulang PDF memakai `node tools/build-handbook-me.cjs`;
+tambah `--shots` untuk memotret ulang praktikum (kunci jawaban tiap kasus diisi
+dan dikirim dulu agar hasil yang terkunci terbuka).
