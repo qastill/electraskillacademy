@@ -71,7 +71,9 @@ unduhan.length = 0;
 await p.evaluate(() => { showView('courses'); openJalur('S1'); }); await t(2500);
 cek('jalur: tanpa overflow horizontal', (await overflow()) <= 0);
 cek('jalur: tidak mengunduh PNG potret', !unduhan.some(u => /img\/journey\/.*\.png/.test(u)), unduhan.filter(u => /journey/.test(u)).slice(0, 3).join(', '));
-cek('jalur: potret WebP terpasang', await p.evaluate(() => [...document.querySelectorAll('img.journey-stage-person')].every(i => /\.webp$/.test(i.getAttribute('src')))));
+// Potret ada di kartu tahap (langkah kedua), bukan di layar pilihan pertama.
+await p.evaluate(() => esaJalurKe('tahap')); await t(800);
+cek('jalur: potret WebP terpasang', await p.evaluate(() => { const ps = [...document.querySelectorAll('img.journey-stage-person')]; return ps.length > 0 && ps.every(i => /\.webp$/.test(i.getAttribute('src'))); }));
 
 await p.evaluate(() => { const m = CURRICULUM.S1[0]; openModul(m.code, 'S1', m.level); }); await t(1500);
 cek('modul: terbuka (bukan modal login)', await p.evaluate(() => document.getElementById('view-modul').classList.contains('active') && !document.querySelector('#auth-modal.active, .auth-modal.active')));

@@ -32,6 +32,7 @@ node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari G
 npx http-server . -p 8080 --cors -s &
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tests/alur-sertifikat.test.mjs
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tests/mobile-ringan.test.mjs
+ESA_URL=http://localhost:8080 node tests/jalur-alur.test.mjs
 ```
 
 ## Apa yang dijaga masing-masing
@@ -280,3 +281,15 @@ gambar termuat, daftar isi terbuka di desktop dan terlipat di ponsel, bab
 aktif tersorot. Bangun ulang PDF memakai `node tools/build-handbook-me.cjs`;
 tambah `--shots` untuk memotret ulang praktikum (kunci jawaban tiap kasus diisi
 dan dikirim dulu agar hasil yang terkunci terbuka).
+
+### `jalur-alur.test.mjs` — halaman Academy satu layar per langkah
+Halaman Academy kini satu keputusan per layar: Energy Audit memilih skema
+(Manajer Energi, Auditor Energi, Pengukuran & Verifikasi) lalu Teori/Praktik,
+Academy lain memilih Teori/Praktik lalu tahap, paket ISO memilih paket lalu
+Teori/Praktik. Tes ini membuka layar pertama dan kedua di ke-23 Academy pada
+1440×900, 1280×720, dan iPhone 12 (tinggi tampilan Safari 664 px) dan gagal
+kalau panggungnya melewati bawah layar, halaman melebar ke samping, atau kartu
+modul/lab sudah muncul sebelum pengguna memilih. Tes ini juga mengklik alur
+S6, S1, dan S24 sampai materi, memastikan Praktik tiap skema hanya berisi lab
+skema itu, tombol kembali dari modul mengembalikan ke langkah yang sama, dan
+tidak ada galat JavaScript.
