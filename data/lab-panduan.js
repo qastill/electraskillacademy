@@ -1635,6 +1635,8 @@ window.LAB_PANDUAN = {
       return;
     }
     s.selesai = new Date().toISOString(); simpanLab(id, s);
+    // Didengar kelulusan.js: lab wajib terakhir bisa melengkapi kelulusan.
+    try { document.dispatchEvent(new CustomEvent('esa:lab-selesai', { detail: { id: id } })); } catch (e) {}
     if (btn) { btn.textContent = '✓ Lab selesai · pemahaman terbukti'; btn.classList.add('lp-done-ok'); }
     if (msg) msg.textContent = 'Tersimpan di perangkat ini. Kartu lab di Academy kini bertanda selesai.';
     prog(id);

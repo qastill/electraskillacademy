@@ -26,6 +26,7 @@ node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhos
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
+node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
 # butuh server statis + Chromium
@@ -293,3 +294,18 @@ modul/lab sudah muncul sebelum pengguna memilih. Tes ini juga mengklik alur
 S6, S1, dan S24 sampai materi, memastikan Praktik tiap skema hanya berisi lab
 skema itu, tombol kembali dari modul mengembalikan ke langkah yang sama, dan
 tidak ada galat JavaScript.
+
+### `kelulusan.test.mjs` — selebrasi dan sertifikat Kelulusan Pelatihan
+Sertifikat level terbit begitu Teori satu tahap lulus. Kelulusan Pelatihan
+adalah tingkat di atasnya: terbit setelah seluruh Teori (semua modul lulus,
+rata-rata ≥70) DAN seluruh lab wajib di daftar Praktik selesai, per skema/paket
+untuk Energy Audit dan ISO, per Academy untuk yang lain. Lab wajib = lab yang
+punya panduan + soal bukti paham (bisa ditandai "Selesai"). Tes ini gagal kalau
+daftar lab berpanduan di `academy-labs.js` tidak sama dengan `LAB_PANDUAN`
+(kelulusan bisa mustahil atau ada lab terlewat), kalau sertifikat terbit
+sebelum syaratnya lengkap atau terbit dua kali, kalau satuan tanpa lab wajib
+dianggap lulus, atau kalau penafian "bukan sertifikat kompetensi BNSP" hilang
+dari selebrasi, sertifikat, atau halaman verifikasi. Dengan `ESA_URL`, tes ini
+mengerjakan alurnya di desktop dan iPhone: lab terakhir memicu selebrasi sekali,
+lencana "Lulus" membukanya lagi tanpa konfeti, dan profil mencantumkan
+sertifikatnya.

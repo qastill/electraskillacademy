@@ -144,6 +144,17 @@
   function kumpulkan(trackId, levelId) {
     const khusus = levelId ? kumpulkanSkema(trackId + '_' + levelId) : null;
     if (khusus) return khusus;
+    return unik(kumpulkanBidang(trackId));
+  }
+
+  // Satu lab bisa masuk dua kali (dari field jalur SIMULATORS dan dari PETA);
+  // kartunya cukup sekali.
+  function unik(daftar) {
+    const lihat = new Set();
+    return daftar.filter((l) => !lihat.has(l.id) && lihat.add(l.id));
+  }
+
+  function kumpulkanBidang(trackId) {
     const hasil = indeks('sim')
       .filter((s) => s.jalur === trackId && s.working !== false)
       .map((s) => bentuk('sim', s));
@@ -160,6 +171,32 @@
     }
     return hasil;
   }
+
+  /* Lab berpanduan: punya langkah kerja + 2 soal bukti paham di
+     /data/lab-panduan.js, sehingga bisa ditandai "Selesai". Hanya lab ini yang
+     dihitung untuk sertifikat Kelulusan Pelatihan (kelulusan.js); lab tanpa
+     panduan tetap tampil tetapi tidak wajib. Daftarnya ditulis di sini agar
+     tidak perlu memuat berkas panduan 108 KB setiap Academy dibuka;
+     tests/kelulusan.test.mjs memastikan daftar ini sama dengan isi
+     LAB_PANDUAN (termasuk keluarga wiring-, capbank-, world-electricity-). */
+  const BERPANDUAN = new Set([
+    'conduit-fill', 'panel-schedule', 'harmonics-thd', 'feeder-restore',
+    'regression-trend', 'anomaly-zscore', 'lighting-retrofit',
+    'loto-sequence', 'pid-tuning', 'gen-sinkron', 'pv-string', 'karbon-aksi',
+    'ev-sesi', 'wte-komposisi', 'h2-pabrik', 'manuver-sutet', 'boq-panel',
+    'bess-puncak', 'wlab-star-delta', 'wlab-fwd-rev', 'wlab-dol-control',
+    'wlab-plc-io', 'wlab-ocr-gfr', 'wlab-ats', 'wlab-gen-sync',
+    'wlab-spklu-dc', 'wlab-bess', 'wlab-earthing', 'wlab-pv-gridtie',
+    'wlab-diff-87t', 'wlab-h2-electrolyzer', 'wlab-wte-genset',
+    'wlab-power-monitor', 'wlab-smart-metering', 'wlab-hybrid-green',
+    'wlab-panel-mdp', 'wlab-mcc-plc', 'wlab-gardu-distribusi',
+    'wlab-inst-1f-pe', 'wlab-gardu-induk', 'wlab-bess-dccoupled',
+    'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
+    'mrv-gedung', 'manajer-energi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
+    'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'loadflow-s20'
+  ]);
+  const berpanduan = (id) => BERPANDUAN.has(id) || /^(wiring|capbank|world-electricity)-/.test(id);
+  window.esaLabBerpanduan = berpanduan;
 
   /* Lab yang sudah dikerjakan sampai tuntas (panduan dicentang + 2 soal
      bukti paham benar) ditandai di kartunya. Sumber: localStorage yang
@@ -179,7 +216,7 @@
         <span class="prak-name">${esc(lab.nama)}</span>
         <span class="prak-desc">${esc(lab.desc)}</span>
         <span class="prak-go">${labSelesai(lab.id) ? 'Buka lagi →' : 'Buka lab →'}</span>
-        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : ''}
+        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : (berpanduan(lab.id) ? '<span class="prak-wajib">Wajib kelulusan</span>' : '')}
       </button>`;
   }
 
@@ -209,6 +246,12 @@
 
   // Jumlah lab untuk kartu pilihan Praktik (tanpa merakit HTML-nya).
   window.esaAcademyPracticeCount = (trackId, levelId) => kumpulkan(trackId, levelId).length;
+
+  // Lab wajib kelulusan: lab berpanduan di antara kartu yang tampil di
+  // langkah Praktik (BATAS pertama), lengkap dengan status selesainya.
+  window.esaAcademyPracticeWajib = (trackId, levelId) => kumpulkan(trackId, levelId).slice(0, BATAS)
+    .filter((l) => berpanduan(l.id))
+    .map((l) => ({ id: l.id, nama: l.nama, selesai: labSelesai(l.id) }));
 
   window.ESA_ACADEMY_LABS = PETA;
   window.ESA_SKEMA_LABS = SKEMA;
