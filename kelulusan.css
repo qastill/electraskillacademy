@@ -38,6 +38,8 @@
 .kl-sub { margin: 0 auto 18px; max-width: 42ch; font-size: 14.5px; line-height: 1.6; color: rgba(245, 240, 230, .82); text-wrap: pretty; }
 .kl-sub strong { color: #f0d080; font-weight: 600; }
 .kl-angka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 20px; }
+/* Peran kerja dengan lab dan proyek akhir punya empat angka. */
+.kl-angka:has(> div:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kl-angka div { padding: 12px 8px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
 .kl-angka dt { font: 600 10px/1.4 var(--sans, system-ui); letter-spacing: .1em; text-transform: uppercase; color: rgba(245, 240, 230, .55); }
 .kl-angka dd { margin: 4px 0 2px; font: 600 24px/1.1 var(--sans, system-ui); font-variant-numeric: tabular-nums; color: #fff; }
@@ -89,6 +91,15 @@
   .kl-medali { width: 62px; height: 62px; }
   .kl-angka dd { font-size: 20px; }
   .kl-angka span { display: none; }
+  .kl-angka:has(> div:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kl-angka:has(> div:nth-child(4)) div { padding: 7px 8px; }
+  /* Keterangan "dinilai mandiri" tetap tampil: itu bagian dari kejujuran sertifikatnya. */
+  .kl-angka span.kl-mandiri { display: block; font-size: 10px; }
+  /* Empat angka menambah satu baris: medali dan jarak dirapatkan supaya kartu tetap satu layar. */
+  .kl-kartu:has(.kl-mandiri) { padding-top: 22px; }
+  .kl-kartu:has(.kl-mandiri) .kl-medali { width: 50px; height: 50px; margin-bottom: 8px; }
+  .kl-kartu:has(.kl-mandiri) .kl-sub { margin-bottom: 14px; }
+  .kl-kartu:has(.kl-mandiri) .kl-angka { margin-bottom: 14px; }
   .kl-unduh, .kl-verif { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {

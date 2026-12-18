@@ -141,7 +141,25 @@
     return hasil;
   }
 
+  // Lab per peran (kurikulum-peran.js): daftar id lab ada di data peran,
+  // tanpa menyebut jenisnya, jadi dicari berurutan di ketiga indeks. Tahap
+  // di luar peran (Fondasi, Pendalaman, Kit Profesi) tidak punya Praktik.
+  function kumpulkanPeran(trackId, levelId) {
+    const tahap = typeof window.esaTahapInfo === 'function' ? window.esaTahapInfo(trackId, levelId) : null;
+    if (!tahap) return null;
+    if (tahap.jenis !== 'peran') return [];
+    if (!Array.isArray(tahap.lab)) return null;
+    const hasil = [];
+    for (const id of tahap.lab) {
+      const lab = cari('sim', id) || cari('vlab', id) || cari('calc', id);
+      if (lab && !hasil.some((h) => h.id === lab.id)) hasil.push(lab);
+    }
+    return hasil;
+  }
+
   function kumpulkan(trackId, levelId) {
+    const peran = levelId ? kumpulkanPeran(trackId, levelId) : null;
+    if (peran) return peran;
     const khusus = levelId ? kumpulkanSkema(trackId + '_' + levelId) : null;
     if (khusus) return khusus;
     return unik(kumpulkanBidang(trackId));

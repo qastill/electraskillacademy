@@ -8,14 +8,22 @@
    Satuan kelulusan:
      - jalur skema/paket (Energy Audit S6, ISO S24): per skema/paket,
        mis. "S6_L3" = Manajer Energi;
-     - Academy lain: per Academy penuh, mis. "S1" = semua tahap Teori +
-       lab bidang.
+     - Academy lain (kurikulum per peran, kurikulum-peran.js): per PERAN
+       KERJA, mis. "S1_P1" = Teknisi Instalasi Bangunan. Tahap fondasi,
+       pendalaman, dan kit profesi tidak punya kelulusan sendiri;
+     - tanpa kurikulum-peran.js: per Academy penuh, mis. "S1".
    Syarat:
-     - Teori: semua modul satuan itu lulus kuis (≥70) dan rata-ratanya ≥70;
+     - Teori: semua modul satuan itu lulus kuis (≥70) dan rata-ratanya ≥70.
+       Untuk peran kerja, modul Gerbang Keselamatan ikut dihitung;
      - Praktik: semua lab BERPANDUAN di daftar Praktik berstatus "Selesai"
        (langkah dicentang + 2 soal bukti paham benar). Lab tanpa panduan
-       tetap tampil tetapi tidak dihitung. Satuan tanpa lab berpanduan belum
-       punya kelulusan (bukan otomatis lulus).
+       tetap tampil tetapi tidak dihitung;
+     - Proyek akhir (hanya peran kerja): rubriknya dicentang penuh lalu
+       ditandai selesai oleh peserta. Ini PENILAIAN MANDIRI dan tercetak
+       begitu di sertifikat.
+     Skema/paket atau Academy tanpa lab berpanduan belum punya kelulusan
+     (bukan otomatis lulus). Peran kerja tanpa lab berpanduan tetap bisa
+     lulus lewat Teori + Proyek akhir.
 
    Rekamannya disimpan terpisah di localStorage 'esa_kelulusan_v1' supaya
    tidak bercampur dengan state.levels yang dipakai banyak bagian lain.
@@ -56,9 +64,18 @@
     if (l === 'L1' || l === 'L2') return CURRICULUM[l] || [];
     return (CURRICULUM[t] || []).filter((m) => m.level === l);
   }
+  // Peran kerja dari kurikulum per peran. Skema/paket asli (S6, S24) juga
+  // bertipe 'peran' di sana tetapi tanpa unit kerja: itu tetap diperlakukan
+  // sebagai skema/paket dengan syarat lama.
+  const tahapInfo = (t, l) => (ekstra(t).peran && typeof window.esaTahapInfo === 'function' && window.esaTahapInfo(t, l)) || null;
+  const peranKerja = (t, l) => { const s = tahapInfo(t, l); return s && s.jenis === 'peran' && s.unit ? s : null; };
+  const JENIS = { academy: 'Academy', paket: 'paket pelatihan', skema: 'skema', peran: 'peran kerja' };
+
   function identitas(t, l) {
     const akademi = namaAkademi(t);
     if (!perSkema(t)) return { pelatihan: akademi, akademi, jenis: 'academy' };
+    const p = peranKerja(t, l);
+    if (p) return { pelatihan: p.name, akademi, jenis: 'peran' };
     const o = (typeof LEVEL_OVERRIDES !== 'undefined' && LEVEL_OVERRIDES[`${t}_${l}`]) || {};
     return { pelatihan: o.name || l, akademi, jenis: ekstra(t).stageLabel === 'paket' ? 'paket' : 'skema' };
   }
@@ -68,21 +85,27 @@
     if (!t) return null;
     if (!perSkema(t)) l = null;
     else if (!l) return null;
+    const peran = peranKerja(t, l);
+    // Di jalur per peran hanya peran yang punya kelulusan.
+    if (ekstra(t).peran) { const s = tahapInfo(t, l); if (!s || s.jenis !== 'peran') return null; }
     const modul = [];
-    tingkat(t, l).forEach((x) => modulTingkat(t, x).forEach((m) => { if (!modul.some((y) => y.code === m.code)) modul.push(Object.assign({ tingkat: x }, m)); }));
+    // Peran kerja: Gerbang Keselamatan dulu, lalu modul unit kerjanya.
+    (peran ? ['F0', l] : tingkat(t, l)).forEach((x) => modulTingkat(t, x).forEach((m) => { if (!modul.some((y) => y.code === m.code)) modul.push(Object.assign({ tingkat: x }, m)); }));
     const rek = dataESA().modules || {};
     const lulus = modul.filter((m) => rek[m.code] && rek[m.code].passed);
     const skor = lulus.length ? Math.round(lulus.reduce((a, m) => a + (rek[m.code].bestScore || 0), 0) / lulus.length) : 0;
     const lab = typeof window.esaAcademyPracticeWajib === 'function' ? window.esaAcademyPracticeWajib(t, l) : [];
     const labSelesai = lab.filter((x) => x.selesai).length;
-    const total = modul.length + lab.length;
-    const tersedia = modul.length > 0 && lab.length > 0;
+    const pr = peran && peran.proyek && typeof window.esaProyekStatus === 'function' ? window.esaProyekStatus(t, l) : null;
+    const proyek = pr && pr.ada ? { judul: peran.proyek, kriteria: pr.kriteria, terpenuhi: pr.terpenuhi, selesai: pr.selesai, tanggal: pr.tanggal } : null;
+    const total = modul.length + lab.length + (proyek ? 1 : 0);
+    const tersedia = modul.length > 0 && (lab.length > 0 || !!proyek);
     const kunci = kunciDari(t, l);
     return Object.assign({
-      kunci, trackId: t, levelId: l, modul, modulLulus: lulus.length, skor, lab, labSelesai,
-      persen: total ? Math.floor((lulus.length + labSelesai) / total * 100) : 0,
+      kunci, trackId: t, levelId: l, modul, modulLulus: lulus.length, skor, lab, labSelesai, proyek,
+      persen: total ? Math.floor((lulus.length + labSelesai + (proyek && proyek.selesai ? 1 : 0)) / total * 100) : 0,
       tersedia,
-      lengkap: tersedia && lulus.length === modul.length && labSelesai === lab.length && skor >= BATAS_SKOR,
+      lengkap: tersedia && lulus.length === modul.length && labSelesai === lab.length && skor >= BATAS_SKOR && (!proyek || proyek.selesai),
       sertifikat: baca()[kunci] || null
     }, identitas(t, l));
   }
@@ -116,6 +139,7 @@
       skor: st.skor,
       modul: st.modul.map((m) => ({ code: m.code, title: m.title, tingkat: m.tingkat, skor: (rek[m.code] && rek[m.code].bestScore) || 0 })),
       lab: st.lab.map((x) => ({ id: x.id, nama: x.nama })),
+      proyek: st.proyek ? { judul: st.proyek.judul, kriteria: st.proyek.kriteria.length, tanggal: st.proyek.tanggal } : null,
       nama: profil.name || null,
       dirayakan: false
     };
@@ -171,6 +195,13 @@
 
   const IKON_MEDALI = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-4 16H26z" fill="currentColor" opacity=".35"/><circle cx="32" cy="38" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="38" r="12" fill="currentColor" opacity=".18"/><path d="m26 38 4.5 4.5L39 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  // "seluruh Teori dan Praktik", "seluruh Teori, Praktik, dan Proyek akhir", …
+  function cakupan(r) {
+    const b = ['Teori'];
+    if (r.lab.length || !r.proyek) b.push('Praktik');
+    if (r.proyek) b.push('Proyek akhir');
+    return 'seluruh ' + (b.length > 2 ? `${b.slice(0, -1).join(', ')}, dan ${b[b.length - 1]}` : b.join(' dan '));
+  }
   function namaDepan(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
   function tglPanjang(iso) {
     try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
@@ -191,7 +222,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'kl-judul');
-    const jenis = r.jenis === 'academy' ? 'Academy' : (r.jenis === 'paket' ? 'paket pelatihan' : 'skema');
+    const jenis = JENIS[r.jenis] || 'skema';
     el.innerHTML = `
       ${opsi.konfeti ? '<canvas class="kl-konfeti" aria-hidden="true"></canvas>' : ''}
       <div class="kl-kartu">
@@ -199,11 +230,12 @@
         <div class="kl-medali">${IKON_MEDALI}</div>
         <p class="kl-kicker">Kelulusan pelatihan · ${esc(r.akademi)}</p>
         <h2 id="kl-judul">${nama ? `Selamat, ${esc(namaDepan(nama))}!` : 'Selamat, kamu lulus!'}</h2>
-        <p class="kl-sub">Kamu menuntaskan ${esc(jenis)} <strong>${esc(r.pelatihan)}</strong>: seluruh Teori dan Praktik selesai 100%.</p>
+        <p class="kl-sub">Kamu menuntaskan ${esc(jenis)} <strong>${esc(r.pelatihan)}</strong>: ${esc(cakupan(r))} selesai 100%.</p>
         <dl class="kl-angka">
           <div><dt>Teori</dt><dd>${r.modul.length}/${r.modul.length}</dd><span>modul lulus</span></div>
           <div><dt>Rata-rata kuis</dt><dd>${esc(r.skor)}%</dd><span>batas lulus ${BATAS_SKOR}%</span></div>
-          <div><dt>Praktik</dt><dd>${r.lab.length}/${r.lab.length}</dd><span>lab wajib selesai</span></div>
+          ${r.lab.length || !r.proyek ? `<div><dt>Praktik</dt><dd>${r.lab.length}/${r.lab.length}</dd><span>lab wajib selesai</span></div>` : ''}
+          ${r.proyek ? `<div><dt>Proyek akhir</dt><dd>${r.proyek.kriteria}/${r.proyek.kriteria}</dd><span class="kl-mandiri">dinilai mandiri</span></div>` : ''}
         </dl>
         <div class="kl-aksi">
           <button type="button" class="kl-unduh" data-kl-unduh>Unduh sertifikat (PDF)</button>
@@ -304,17 +336,32 @@
     });
   }
 
+  // Kalimat isi di halaman depan: apa saja yang dituntaskan.
+  function isiSertifikat(r) {
+    const b = [`<strong>Teori ${r.modul.length} modul</strong> (rata-rata kuis <strong>${esc(r.skor)}%</strong>)`];
+    if (r.lab.length || !r.proyek) b.push(`<strong>Praktik ${r.lab.length} lab terpandu</strong>`);
+    if (r.proyek) b.push('<strong>Proyek akhir</strong> yang dinilai mandiri dengan rubrik');
+    return b.length > 2 ? `${b.slice(0, -1).join(', ')}, dan ${b[b.length - 1]}` : b.join(' dan ');
+  }
+
   function htmlSertifikat(r, nama) {
     const tgl = tglPanjang(r.tanggal);
-    const jenis = r.jenis === 'academy' ? 'Academy' : (r.jenis === 'paket' ? 'paket pelatihan' : 'skema');
+    const jenis = JENIS[r.jenis] || 'skema';
     const program = r.jenis === 'academy' ? r.akademi : `${r.pelatihan} — ${r.akademi}`;
     // Baris teori, lalu subjudul Praktik dan baris lab, dibagi ke halaman
     // menurut tinggi: halaman transkrip pertama memuat ringkasan angka.
     const kepalaLab = '<tr><th>No</th><th colspan="2">Lab Praktik (terpandu + bukti paham)</th><th style="text-align:right;">Status</th></tr>';
+    const kepalaProyek = '<tr><th>No</th><th colspan="2">Proyek Akhir (penilaian mandiri dengan rubrik)</th><th style="text-align:right;">Rubrik</th></tr>';
     const butir = barisTranskrip(r).map((html) => ({ html, berat: 1, bagian: 'teori' }));
-    butir.push({ html: kepalaLab, berat: 1.5, bagian: 'subjudul' });
+    if (r.lab.length) butir.push({ html: kepalaLab, berat: 1.5, bagian: 'subjudul' });
     r.lab.forEach((x, i) => butir.push({ berat: 1, bagian: 'lab', html: `
       <tr><td style="width:40px;">${i + 1}</td><td colspan="2">${esc(x.nama)}</td><td class="score-cell" style="width:70px;text-align:right;">Selesai</td></tr>` }));
+    // Proyek akhir: dinilai peserta sendiri dengan rubrik, dan ditulis begitu.
+    if (r.proyek) {
+      butir.push({ html: kepalaProyek, berat: 1.5, bagian: 'subjudul' });
+      butir.push({ berat: 1.6, bagian: 'proyek', html: `
+      <tr><td style="width:40px;">1</td><td colspan="2">${esc(r.proyek.judul)}</td><td class="score-cell" style="width:120px;text-align:right;">${r.proyek.kriteria}/${r.proyek.kriteria} kriteria</td></tr>` });
+    }
     const halaman = [[]];
     let muat = 0;
     butir.forEach((b, i) => {
@@ -333,16 +380,17 @@
         <div class="esa-cert-bg"></div><div class="esa-cert-border-outer"></div><div class="esa-cert-border-inner"></div>
         <div class="esa-cert-content">
           <div class="esa-cert-p2-header">
-            <div class="esa-cert-p2-title">Transkrip Teori &amp; Praktik${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</div>
+            <div class="esa-cert-p2-title">${r.proyek ? (r.lab.length ? 'Transkrip Teori, Praktik &amp; Proyek' : 'Transkrip Teori &amp; Proyek') : 'Transkrip Teori &amp; Praktik'}${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</div>
             <div class="esa-cert-p2-subtitle">${esc(nama)} · ${esc(program)}</div>
           </div>
           ${hi === 0 ? `<div class="esa-cert-p2-summary">
             <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.modul.length}</div><div class="esa-cert-p2-summary-label">Modul Teori</div></div>
             <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${esc(r.skor)}%</div><div class="esa-cert-p2-summary-label">Rata-rata Kuis</div></div>
-            <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>
+            ${r.lab.length || !r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>` : ''}
+            ${r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">1</div><div class="esa-cert-p2-summary-label">Proyek Akhir (mandiri)</div></div>` : ''}
           </div>` : ''}
           <table class="esa-cert-p2-table">
-            ${isi[0].bagian === 'subjudul' ? '' : `<thead>${isi[0].bagian === 'lab' ? kepalaLab : kepala}</thead>`}
+            ${isi[0].bagian === 'subjudul' ? '' : `<thead>${isi[0].bagian === 'lab' ? kepalaLab : (isi[0].bagian === 'proyek' ? kepalaProyek : kepala)}</thead>`}
             <tbody>${isi.map((b) => b.html).join('')}</tbody>
           </table>
           <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--ink-mute);text-align:center;font-family:var(--sans);">
@@ -368,8 +416,7 @@
             <div class="esa-cert-recipient-name">${esc(nama)}</div>
             <p class="esa-cert-body">
               Atas penyelesaian ${esc(jenis)} <strong>${esc(program)}</strong>:
-              <strong>Teori ${r.modul.length} modul</strong> (rata-rata kuis <strong>${esc(r.skor)}%</strong>)
-              dan <strong>Praktik ${r.lab.length} lab terpandu</strong>. Diterbitkan di Indramayu, <strong>${esc(tgl)}</strong>.
+              ${isiSertifikat(r)}. Diterbitkan di Indramayu, <strong>${esc(tgl)}</strong>.
             </p>
             <p class="kl-cert-penafian">${esc(PENAFIAN)}</p>
           </div>
@@ -381,9 +428,9 @@
             </div>
             <div class="esa-cert-seal"><div class="esa-cert-seal-icon">✦</div><div class="esa-cert-seal-text">ESA<br>Verified</div></div>
             <div class="esa-cert-sign">
-              <div class="esa-cert-sign-image" style="font-size:20px;">Teori + Praktik</div><div class="esa-cert-sign-line"></div>
+              <div class="esa-cert-sign-image" style="font-size:20px;">${r.proyek ? (r.lab.length ? 'Teori + Praktik + Proyek' : 'Teori + Proyek') : 'Teori + Praktik'}</div><div class="esa-cert-sign-line"></div>
               <div class="esa-cert-sign-name">Training Completion</div>
-              <div class="esa-cert-sign-title">100% modul &amp; lab wajib</div>
+              <div class="esa-cert-sign-title">${r.proyek ? (r.lab.length ? '100% modul, lab wajib &amp; proyek akhir' : '100% modul &amp; proyek akhir') : '100% modul &amp; lab wajib'}</div>
             </div>
           </div>
         </div>
@@ -453,7 +500,7 @@
 
   /* Daftar untuk modal profil (lihat esaDaftarSertifikat di index.html). */
   window.esaDaftarKelulusan = () => Object.values(baca()).filter(Boolean).map((r) => ({
-    kunci: r.kunci, jenis: 'lulus', levelId: 'Kelulusan', levelLabel: 'Teori + Praktik',
+    kunci: r.kunci, jenis: 'lulus', levelId: 'Kelulusan', levelLabel: r.proyek ? (r.lab.length ? 'Teori + Praktik + Proyek' : 'Teori + Proyek') : 'Teori + Praktik',
     jalur: r.jenis === 'academy' ? r.akademi : `${r.pelatihan} · ${r.akademi}`,
     certId: r.certId, tanggal: r.tanggal, skor: r.skor, jumlahModul: r.modul.length
   }));
@@ -461,13 +508,20 @@
   /* Potongan untuk halaman Academy: tombol di baris atas panggung. */
   window.esaKelulusanLencana = (t, l) => {
     const st = status(t, l);
+    // Kelulusan per Academy dari susunan lama tetap bisa dibuka.
+    if (!st && !l && baca()[t]) return `<button type="button" class="kl-lencana is-lulus" onclick="esaBukaKelulusan('${esc(t)}')">🎓 Lulus · sertifikat</button>`;
     if (!st || !st.tersedia) return '';
     if (st.sertifikat) {
       return `<button type="button" class="kl-lencana is-lulus" onclick="esaBukaKelulusan('${esc(st.kunci)}')">🎓 Lulus · sertifikat</button>`;
     }
-    return `<span class="kl-lencana" title="Teori ${st.modulLulus}/${st.modul.length} modul · Praktik ${st.labSelesai}/${st.lab.length} lab wajib">Kelulusan ${st.persen}%</span>`;
+    const rinci = [`Teori ${st.modulLulus}/${st.modul.length} modul`];
+    if (st.lab.length || !st.proyek) rinci.push(`Praktik ${st.labSelesai}/${st.lab.length} lab wajib`);
+    if (st.proyek) rinci.push(`Proyek akhir ${st.proyek.selesai ? 'selesai' : 'belum selesai'}`);
+    return `<span class="kl-lencana" title="${esc(rinci.join(' · '))}">Kelulusan ${st.persen}%</span>`;
   };
 
   // Lab terakhir bisa diselesaikan di dalam jendela simulator: periksa saat itu juga.
   document.addEventListener('esa:lab-selesai', () => periksa(null, { jeda: 900 }));
+  // Proyek akhir bisa jadi syarat terakhir sebuah peran kerja.
+  document.addEventListener('esa:proyek-selesai', (e) => periksa((e.detail && e.detail.track) || null, { jeda: 600 }));
 })();

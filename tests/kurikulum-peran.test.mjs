@@ -1,0 +1,231 @@
+// Penjaga kurikulum per peran kerja (data/kurikulum-peran.js + kurikulum-peran.js).
+//   node tests/kurikulum-peran.test.mjs        # tanpa browser
+//
+// Halaman Academy tidak lagi enam tingkat L1–L6. Urutannya: Fondasi &
+// Keselamatan (Gerbang Keselamatan, Fondasi Bersama, Fondasi rumpun) → peran
+// kerja (unit kerja, lab, proyek akhir) → Lanjutan (Pendalaman, Pustaka
+// Fondasi, Kit Profesi). data/app-data.js tidak diubah; mesin menyusun ulang
+// CURRICULUM saat halaman dimuat. Yang dijaga:
+//   1. data: setiap kode modul ada di kurikulum, satu modul hanya dipakai
+//      sekali per Academy, setiap peran punya jenjang, unit kerja, dan proyek
+//      akhir, setiap lab yang disebut memang ada;
+//   2. mesin: tidak ada modul yang hilang atau dobel, setiap modul punya
+//      tahap, modul milik sebuah Academy tetap tercatat sekali (katalog),
+//      fondasi lama L1/L2 tidak disentuh, urutan tahap benar;
+//   3. kejujuran: unit tanpa modul disebut "Sedang ditulis" dan daftarnya
+//      disengaja; proyek akhir disebut penilaian mandiri; skema/paket asli
+//      (Energy Audit, ISO) tidak diberi proyek atau unit buatan;
+//   4. cadangan: tanpa berkas data, mesin tidak mengubah apa pun (situs
+//      kembali ke alur lama);
+//   5. pemasangan di index.html dan halaman verifikasi.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const sama = (a, b, pesan) => assert.equal(JSON.stringify(a), JSON.stringify(b), pesan);
+
+// app-data.js mendeklarasikan sebagian datanya dengan const; diangkat ke
+// konteks supaya bisa dibaca dari luar vm.
+const ANGKAT = '\n;for (const [k, v] of [["CURRICULUM", typeof CURRICULUM !== "undefined" ? CURRICULUM : undefined], ["LEVELS", typeof LEVELS !== "undefined" ? LEVELS : undefined], ["LEVEL_OVERRIDES", typeof LEVEL_OVERRIDES !== "undefined" ? LEVEL_OVERRIDES : undefined], ["TRACK_EXTRA", typeof TRACK_EXTRA !== "undefined" ? TRACK_EXTRA : undefined]]) if (v) this[k] = v;';
+function muat(berkas) {
+  const simpan = {};
+  const ctx = vm.createContext({ console });
+  ctx.window = ctx;
+  ctx.localStorage = { getItem: (k) => (k in simpan ? simpan[k] : null), setItem: (k, v) => { simpan[k] = String(v); } };
+  ctx.document = { addEventListener() {}, dispatchEvent() {} };
+  ctx.CustomEvent = function (n, o) { this.type = n; Object.assign(this, o); };
+  for (const f of berkas) vm.runInContext(baca(f) + ANGKAT, ctx, { filename: f });
+  return ctx;
+}
+
+const lama = muat(['data/app-data.js']);
+const c = muat(['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js']);
+const K = c.ESA_KURIKULUM;
+assert(K && K.academy, 'data/kurikulum-peran.js memuat ESA_KURIKULUM');
+
+// ---------- 1. Data ----------
+const semuaKode = new Set(Object.values(lama.CURRICULUM).flat().map((m) => m.code));
+const adaKode = (kode, di) => assert(semuaKode.has(kode), `${di}: kode modul ${kode} tidak ada di kurikulum`);
+const unik = (daftar, di) => { const d = daftar.filter((x, i) => daftar.indexOf(x) !== i); sama(d, [], `${di}: modul dipakai dua kali`); };
+
+sama(K.gerbang.modul, ['1.07', '1.08', '1.09', '1.10', '1.11'], 'Gerbang Keselamatan = lima modul K3 listrik');
+assert.equal(K.gerbang.skor, 70);
+const bersama = K.bersama.unit.flatMap((u) => u.modul);
+[...K.gerbang.modul, ...bersama].forEach((k) => adaKode(k, 'fondasi'));
+unik([...K.gerbang.modul, ...bersama], 'fondasi bersama');
+sama(Object.keys(K.rumpun).sort(), ['B', 'D', 'L', 'P']);
+for (const [r, isi] of Object.entries(K.rumpun)) {
+  assert(isi.nama && isi.modul.length >= 4, `rumpun ${r} punya nama dan modul`);
+  isi.modul.forEach((k) => adaKode(k, `rumpun ${r}`));
+  unik(isi.modul, `rumpun ${r}`);
+}
+const kit = K.profesi.unit.flatMap((u) => u.modul);
+kit.forEach((k) => adaKode(k, 'kit profesi')); unik(kit, 'kit profesi');
+
+const jalurBerkurikulum = Object.keys(lama.CURRICULUM).filter((k) => /^S\d+$/.test(k) && lama.CURRICULUM[k].length);
+sama(Object.keys(K.academy).sort(), jalurBerkurikulum.sort(), 'setiap Academy berkurikulum punya susunan peran');
+
+const teksLab = baca('index.html') + baca('academy-labs.js') + baca('data/lab-panduan.js');
+const kosong = [], tanpaLab = [];
+let jumlahPeran = 0;
+for (const [t, a] of Object.entries(K.academy)) {
+  assert(K.rumpun[a.rumpun], `${t}: rumpun ${a.rumpun} dikenal`);
+  assert(a.peran.length >= 2 && a.peran.length <= 4, `${t}: 2–4 peran`);
+  unik(a.peran.map((p) => p.id), `${t} id peran`);
+  jumlahPeran += a.peran.length;
+  for (const p of a.peran) {
+    assert(['P', 'E', 'A'].includes(p.jenjang), `${t} ${p.id}: jenjang Pelaksana/Engineer/Ahli`);
+    if (a.asli) {
+      // Skema BNSP dan paket ISO memakai tahap aslinya: tanpa unit atau proyek buatan.
+      assert.match(p.id, /^L[3-6]$/, `${t} ${p.id}: skema asli memakai tahap lama`);
+      assert(!p.unit && !p.proyek, `${t} ${p.id}: skema asli tidak diberi unit kerja atau proyek`);
+      continue;
+    }
+    assert.match(p.id, /^P[1-4]$/); assert(p.nama && p.nama.length >= 6, `${t} ${p.id}: punya nama`);
+    assert(p.proyek && p.proyek.length >= 15, `${t} ${p.id}: punya proyek akhir`);
+    assert(p.unit.length >= 2 && p.unit.length <= 8, `${t} ${p.id}: 2–8 unit kerja (ada ${p.unit.length})`);
+    p.unit.forEach((u, i) => {
+      assert(u.nama && Array.isArray(u.modul), `${t} ${p.id} unit ${i + 1}: nama dan daftar modul`);
+      u.modul.forEach((k) => adaKode(k, `${t} ${p.id}`));
+      if (!u.modul.length) kosong.push(`${t} ${p.id} u${i + 1}`);
+    });
+    assert(p.unit.some((u) => u.modul.length), `${t} ${p.id}: setidaknya satu unit berisi modul`);
+    for (const l of p.lab || []) assert(teksLab.includes(`'${l}'`) || teksLab.includes(`"${l}"`), `${t} ${p.id}: lab ${l} tidak dikenal`);
+    if (!(p.lab || []).length) tanpaLab.push(`${t} ${p.id}`);
+  }
+  if (!a.asli) unik(a.peran.flatMap((p) => p.unit.flatMap((u) => u.modul)), `${t} antar-peran`);
+}
+assert.equal(jumlahPeran, 69, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
+// Unit yang materinya belum ada tampil sebagai "Sedang ditulis". Daftarnya
+// dikunci supaya unit kosong baru tidak masuk tanpa disadari; kurangi daftar
+// ini begitu materinya ditulis.
+sama(kosong.sort(), ['S1 P2 u7', 'S1 P3 u1', 'S1 P3 u5', 'S11 P1 u4', 'S12 P3 u3', 'S2 P3 u3', 'S2 P3 u4', 'S21 P1 u4', 'S22 P1 u4',
+  'S3 P1 u6', 'S4 P1 u5', 'S4 P1 u6', 'S4 P2 u3', 'S4 P2 u4', 'S4 P2 u5', 'S4 P3 u3', 'S7 P2 u4', 'S7 P2 u6', 'S7 P3 u3'], 'daftar unit kerja tanpa modul');
+// Peran tanpa lab berpanduan lulus lewat Teori + Proyek akhir; daftarnya juga dikunci.
+sama(tanpaLab.sort(), ['S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
+console.log(`PASS data    : ${Object.keys(K.academy).length} Academy, ${jumlahPeran} peran, kode modul sah dan tidak dobel, ${kosong.length} unit sedang ditulis`);
+
+// ---------- 2. Mesin ----------
+sama(c.CURRICULUM.L1.map((m) => [m.code, m.level]), lama.CURRICULUM.L1.map((m) => [m.code, m.level]), 'fondasi lama L1 tidak disentuh');
+sama(c.CURRICULUM.L2.map((m) => [m.code, m.level]), lama.CURRICULUM.L2.map((m) => [m.code, m.level]), 'fondasi lama L2 tidak disentuh');
+for (const [t, a] of Object.entries(K.academy)) {
+  const tahap = c.esaTahapJalur(t);
+  const ids = tahap.map((s) => s.id);
+  const peran = tahap.filter((s) => s.jenis === 'peran').map((s) => s.id);
+  sama(peran, a.peran.map((p) => p.id), `${t}: peran sesuai data`);
+  sama(ids.slice(0, 3), ['F0', 'F1', `F2${a.rumpun}`], `${t}: dibuka Gerbang, Fondasi Bersama, Fondasi rumpun`);
+  assert.equal(ids[ids.length - 1], 'K1', `${t}: ditutup Kit Profesi`);
+  sama(tahap.filter((s) => s.grup === 'fondasi').map((s) => s.id), ['F0', 'F1', `F2${a.rumpun}`]);
+  assert(tahap.filter((s) => s.grup === 'lanjut').length >= 2, `${t}: grup Lanjutan`);
+  assert(tahap.every((s) => s.grup || s.jenis === 'peran'), `${t}: setiap tahap masuk grup atau peran`);
+  const X = c.TRACK_EXTRA[t];
+  assert(X.customStages && X.skipCommon && X.peran, `${t}: ditandai jalur per peran`);
+
+  const modul = c.CURRICULUM[t];
+  unik(modul.map((m) => m.code), `${t} sesudah disusun`);
+  sama(modul.filter((m) => !ids.includes(m.level)).map((m) => m.code), [], `${t}: setiap modul punya tahap`);
+  // Modul milik Academy ini tetap ada, sekali, dan mengingat tingkat lamanya.
+  const milik = modul.filter((m) => !m.bersama);
+  sama(milik.map((m) => m.code).sort(), lama.CURRICULUM[t].map((m) => m.code).sort(), `${t}: tidak ada modul yang hilang atau bertambah`);
+  const tingkatLama = Object.fromEntries(lama.CURRICULUM[t].map((m) => [m.code, m.level]));
+  for (const m of milik) assert.equal(m.levelAsli || m.level, tingkatLama[m.code], `${t} ${m.code}: tingkat lama tercatat`);
+  for (const m of modul.filter((x) => x.bersama)) assert(m.jalurAsal && m.jalurAsal !== t, `${t} ${m.code}: salinan mencatat jalur asalnya`);
+  sama(c.esaModulTahap(t, 'F0').map((m) => m.code), K.gerbang.modul, `${t}: Gerbang Keselamatan berisi lima modul K3`);
+  for (const p of a.peran) {
+    const s = c.esaTahapInfo(t, p.id);
+    const isi = c.esaModulTahap(t, p.id);
+    assert(isi.length > 0, `${t} ${p.id}: peran berisi modul`);
+    if (a.asli) { assert.equal(s.unit, null, `${t} ${p.id}: skema asli tanpa unit kerja`); assert.equal(c.esaProyekStatus(t, p.id).ada, false); continue; }
+    // Urutan modul mengikuti urutan unit kerja, bukan kode lama.
+    const urut = p.unit.flatMap((u) => u.modul).filter((k) => isi.some((m) => m.code === k));
+    sama(isi.map((m) => m.code), urut, `${t} ${p.id}: modul berurutan per unit kerja`);
+    assert.equal(c.LEVEL_OVERRIDES[`${t}_${p.id}`].name, p.nama);
+    const pr = c.esaProyekStatus(t, p.id);
+    assert.equal(pr.ada, true); assert.equal(pr.kriteria.length, p.unit.length + 2, `${t} ${p.id}: satu kriteria per unit kerja + dua umum`);
+    assert.equal(pr.selesai, false);
+  }
+}
+// Saringan katalog: fondasi lama dan baru satu kelompok, peran per jenjang.
+sama(c.ESA_KELOMPOK_TAHAP.map((k) => k.id), ['fondasi', 'P', 'E', 'A', 'dalam', 'kit']);
+assert.equal(c.esaKelompokTahap('L1', 'L1'), 'fondasi'); assert.equal(c.esaKelompokTahap('S1', 'F0'), 'fondasi');
+assert.equal(c.esaKelompokTahap('S1', 'P1'), K.academy.S1.peran[0].jenjang); assert.equal(c.esaKelompokTahap('S1', 'D1'), 'dalam');
+assert.equal(c.esaKelompokTahap('S1', 'K1'), 'kit'); assert.equal(c.esaKelompokTahap('S6', 'L3'), K.academy.S6.peran[0].jenjang);
+console.log('PASS mesin   : tidak ada modul hilang/dobel, tiap modul punya tahap, urutan per unit kerja, L1/L2 utuh');
+
+// ---------- 3. Kejujuran ----------
+// Proyek: centang penuh dulu, baru boleh dinyatakan selesai; mencabut centang membatalkan.
+{
+  const [t, p] = ['S1', K.academy.S1.peran[0]];
+  c.esaProyekSelesai(t, p.id);
+  assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'tidak bisa selesai sebelum rubrik penuh');
+  const n = c.esaProyekStatus(t, p.id).kriteria.length;
+  for (let i = 0; i < n; i++) c.esaProyekCentang(t, p.id, i, true);
+  assert.equal(c.esaProyekStatus(t, p.id).penuh, true); assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'centang penuh belum berarti selesai');
+  c.esaProyekSelesai(t, p.id);
+  assert.equal(c.esaProyekStatus(t, p.id).selesai, true);
+  c.esaProyekCentang(t, p.id, 0, false);
+  assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'mencabut satu centang membatalkan status selesai');
+  const html = c.esaProyekHtml(t, p.id);
+  assert.match(html, /Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa\./);
+  assert.match(html, /bukan sertifikat kompetensi BNSP/);
+  assert.equal(c.esaProyekHtml('S6', 'L3'), '', 'skema asli tanpa proyek akhir');
+}
+// Gerbang: semua modulnya lulus dengan skor minimal 70.
+{
+  assert.equal(c.esaGerbang().ok, false);
+  const mod = Object.fromEntries(K.gerbang.modul.map((k) => [k, { passed: true, bestScore: 80 }]));
+  mod[K.gerbang.modul[0]].bestScore = 65;
+  c.localStorage.setItem('esa_data_v1', JSON.stringify({ modules: mod }));
+  let g = c.esaGerbang();
+  assert.equal(g.total, 5); assert.equal(g.lulus, 4); assert.equal(g.ok, false, 'skor di bawah 70 belum membuka gerbang');
+  mod[K.gerbang.modul[0]].bestScore = 70;
+  c.localStorage.setItem('esa_data_v1', JSON.stringify({ modules: mod }));
+  g = c.esaGerbang(); assert.equal(g.ok, true);
+}
+const mesin = baca('kurikulum-peran.js');
+assert.match(mesin, /'Sedang ditulis'/); assert.match(mesin, /Materi unit ini sedang ditulis\. Unit lain di peran ini sudah bisa dipelajari\./);
+console.log('PASS jujur   : rubrik penuh dulu baru selesai, proyek disebut penilaian mandiri, gerbang skor ≥70, unit kosong disebut apa adanya');
+
+// ---------- 4. Cadangan: tanpa berkas data, tidak ada yang berubah ----------
+{
+  const tanpa = muat(['data/app-data.js', 'academy-names.js', 'kurikulum-peran.js']);
+  assert.equal(typeof tanpa.esaTahapJalur, 'undefined', 'mesin tidak aktif tanpa data');
+  for (const t of Object.keys(lama.CURRICULUM)) sama(tanpa.CURRICULUM[t].map((m) => [m.code, m.level]), lama.CURRICULUM[t].map((m) => [m.code, m.level]), `${t}: kurikulum lama utuh`);
+  assert(!tanpa.TRACK_EXTRA.S1 || !tanpa.TRACK_EXTRA.S1.peran, 'S1 tetap jalur lama');
+}
+console.log('PASS cadangan: tanpa data/kurikulum-peran.js kurikulum lama tidak berubah');
+
+// ---------- 5. Pemasangan ----------
+const html = baca('index.html');
+const posisi = (pola) => { const m = html.match(pola); assert(m, `index.html memuat ${pola}`); return m.index; };
+const pData = posisi(/<script src="\/data\/kurikulum-peran\.js\?v=\d+"><\/script>/);
+const pMesin = posisi(/<script src="\/kurikulum-peran\.js\?v=\d+"><\/script>/);
+const pApp = posisi(/<script src="\/data\/app-data\.js[^"]*"><\/script>/);
+assert(pApp < pData && pData < pMesin, 'urutan muat: app-data → data peran → mesin');
+assert(pMesin < posisi(/<script src="\/academy-journey\.js\?v=\d+"/), 'mesin dimuat sebelum halaman Academy');
+assert.match(html, /const tahapPeran = \(trackExtra\.peran && typeof window\.esaTahapJalur === 'function' && window\.esaTahapJalur\(trackId\)\) \|\| null;/, 'renderLevels memakai tahap per peran bila ada');
+assert.match(html, /if \(!m\.bersama\) push\(m, tid, meta\.name/, 'katalog tidak menghitung salinan modul bersama dua kali');
+assert.match(html, /s\.levels\.indexOf\(it\.kelompok\) === -1/, 'saringan katalog memakai kelompok tahap');
+const verif = baca('verify.html');
+assert.match(verif, /<script src="\/data\/kurikulum-peran\.js\?v=\d+"><\/script>/, 'verifikasi mengenal nama peran');
+// Halaman verifikasi menampilkan nama peran, bukan kode tahap.
+{
+  const v = vm.createContext({});
+  v.window = v; v.document = { getElementById: () => ({ value: '' }) }; v.URLSearchParams = URLSearchParams; v.setTimeout = () => 0;
+  v.location = { search: '' }; v.window.location = v.location;
+  vm.runInContext(baca('academy-names.js') + baca('data/kurikulum-peran.js'), v);
+  const skrip = [...verif.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((x) => x.includes('function labelLevel'));
+  vm.runInContext(skrip, v);
+  const p1 = K.academy.S1.peran[0];
+  const a = v.labelLevel('LULUS-P1', 'S1');
+  assert(a.includes(`peran kerja ${p1.nama}`) && a.includes('Electrical Installation Academy') && /Proyek akhir mandiri/.test(a) && /bukan sertifikat kompetensi BNSP/.test(a), a);
+  assert.match(v.labelLevel('LULUS-L3', 'S6'), /Kelulusan Pelatihan \(Teori \+ Praktik\) — Energy Audit Academy · skema L3[\s\S]*bukan sertifikat kompetensi BNSP/);
+  assert.match(v.labelLevel('LULUS', 'S3'), /Kelulusan Pelatihan \(Teori \+ Praktik\) — Distribution Academy<br>/);
+  assert.equal(v.labelLevel('F0', 'S1'), 'Gerbang Keselamatan — semua jalur');
+  assert.equal(v.labelLevel('P1', 'S1'), `${p1.nama} — Electrical Installation Academy`);
+  assert.equal(v.labelLevel('L3', 'S6'), 'L3 — Energy Audit Academy', 'sertifikat tingkat lama tetap terbaca');
+}
+console.log('PASS pasang  : urutan skrip, katalog tanpa dobel, verifikasi menyebut nama peran');

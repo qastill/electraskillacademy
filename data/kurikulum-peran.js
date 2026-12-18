@@ -1,0 +1,698 @@
+/* Kurikulum berbasis peran kerja: peta data.
+ *
+ * Dibaca kurikulum-peran.js untuk menyusun ulang CURRICULUM (data/app-data.js)
+ * dari enam tingkatan (L1–L6) menjadi alur:
+ *   Gerbang Keselamatan → Fondasi Bersama → Fondasi Rumpun → Peran
+ *     → Pendalaman → Kit Profesi
+ *
+ * Berkas ini hanya berisi KODE modul yang sudah ada; isi modul tidak diubah.
+ *   - gerbang, bersama, rumpun, profesi: modul yang sama untuk semua Academy.
+ *   - academy[ID].peran[].unit[]: unit kerja dan modul yang mengajarkannya.
+ *     Modul jalur itu yang tidak disebut di unit mana pun otomatis menjadi
+ *     Pendalaman. Unit dengan modul [] berarti materinya belum ditulis.
+ *   - academy[ID].asli: jalur skema/paket (S6, S24) yang sudah berbasis peran;
+ *     id perannya tetap L3–L6 dan modulnya tidak dipindah.
+ *   - lab: id lab di bagian Praktik peran itu (lihat academy-labs.js).
+ * Aturan yang dijaga tests/kurikulum-peran.test.mjs: semua kode ada, satu kode
+ * hanya dipakai sekali per Academy, dan setiap peran punya proyek akhir.
+ */
+window.ESA_KURIKULUM = {
+  gerbang: {
+    nama: 'Gerbang Keselamatan', skor: 70,
+    untuk: 'Lima modul K3 listrik yang wajib lulus sebelum sertifikat peran terbit: bahaya listrik, APD, LOTO, P3K, dan HIRARC.',
+    modul: ['1.07', '1.08', '1.09', '1.10', '1.11']
+  },
+  bersama: {
+    nama: 'Fondasi Bersama',
+    untuk: 'Dasar yang dipakai semua bidang: hitungan listrik, membaca gambar dan alat ukur, serta aturan profesi. Lewati bila sudah menguasainya.',
+    unit: [
+      { nama: 'Listrik dan energi esensial', modul: ['1.02', '1.03', '1.04'] },
+      { nama: 'Membaca gambar dan mengukur', modul: ['1.21', '1.12', '1.15'] },
+      { nama: 'Profesi dan regulasi', modul: ['1.23', '1.25', '2.23'] }
+    ]
+  },
+  rumpun: {
+    L: { nama: 'Teknik Lapangan', untuk: 'Bekal bidang instalasi, jaringan, dan peralatan listrik: instalasi dasar, pembumian, motor, trafo, dan rangkaian kontrol.',
+      modul: ['2.01', '2.07', '2.10', '2.14', '2.17'] },
+    P: { nama: 'Energi & Proses', untuk: 'Bekal bidang pembangkitan dan proses: siklus daya, neraca massa dan energi, motor penggerak, dan utilitas pabrik.',
+      modul: ['3G.02', '4N.02', '3B.12', '2.10', '2.13'] },
+    D: { nama: 'Data & Digital', untuk: 'Bekal bidang data dan otomasi: Python dan SQL, spreadsheet lanjut, statistik, dan dasar sistem kontrol.',
+      modul: ['3E.02', '3E.03', '3E.04', '3Q.01', '3Q.03'] },
+    B: { nama: 'Bisnis & Kebijakan', untuk: 'Bekal bidang bisnis, kebijakan, dan keberlanjutan: pasar kelistrikan, lanskap energi, ekonomi proyek, dan dasar iklim.',
+      modul: ['3I.01', '3T.03', '3T.02', '4E.10', '3K.01'] }
+  },
+  pustaka: {
+    nama: 'Pustaka Fondasi',
+    untuk: 'Modul dasar kelistrikan lain dari kurikulum lama: komponen, alat ukur, instalasi, dan kontrol. Buka sesuai kebutuhan.'
+  },
+  profesi: {
+    nama: 'Kit Profesi',
+    untuk: 'Keterampilan lintas bidang untuk naik kelas: menulis, mengelola proyek dan kontrak, menyiapkan uji kompetensi, dan membangun usaha.',
+    unit: [
+      { nama: 'Komunikasi teknis', modul: ['6A.14'] },
+      { nama: 'Proyek dan kontrak', modul: ['2.20', '2.21', '5A.06', '6A.10'] },
+      { nama: 'Karier dan usaha', modul: ['1.24', '6A.13', '6A.12', '6A.15'] },
+      { nama: 'Alat kerja modern', modul: ['6A.06'] }
+    ]
+  },
+  academy: {
+    // Electrical Installation Academy
+    S1: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Instalasi Bangunan", jenjang: 'P', proyek: "Instalasi rumah 2 lantai: rancang, pasang, uji + lembar uji",
+        lab: ["wlab-inst-1f-pe","wiring-s1","conduit-fill","measure"],
+        unit: [
+          { nama: "Membaca gambar instalasi dan SLD", modul: ["1.20","1.22"] },
+          { nama: "Menghitung beban dan memilih penghantar", modul: ["1.18","3A.09"] },
+          { nama: "Memasang instalasi 1 fasa dan 3 fasa", modul: ["3A.04","3A.08","3A.18"] },
+          { nama: "Merakit dan memasang PHB", modul: ["2.04","2.05"] },
+          { nama: "Memasang pembumian dan SPD", modul: ["3A.05","3A.06"] },
+          { nama: "Menguji instalasi (isolasi, kontinuitas, RCD, impedansi loop)", modul: ["1.13","1.14","3A.13"] },
+          { nama: "Menyusun as-built dan menyiapkan uji SLO", modul: ["2.22","3A.15"] }
+        ] },
+      { id: 'P2', nama: "Perancang Instalasi Listrik", jenjang: 'E', proyek: "Paket desain listrik gedung kantor 5 lantai",
+        lab: ["max-demand","cs-iec-60364","panel-schedule","loadflow-s1"],
+        unit: [
+          { nama: "Menyusun perhitungan beban dan faktor kebutuhan", modul: ["3A.01"] },
+          { nama: "Merancang SLD dan PHB (LVMDP, SDP)", modul: ["3A.02"] },
+          { nama: "Memilih pengaman dan menjamin selektivitas", modul: ["4A.02"] },
+          { nama: "Menghitung arus hubung singkat dan susut tegangan", modul: ["4A.01","4A.03"] },
+          { nama: "Merancang pencahayaan berdasarkan lux", modul: ["3A.03"] },
+          { nama: "Merancang daya cadangan (genset, ATS, UPS)", modul: ["3A.17","4A.04","4A.05"] },
+          { nama: "Menyusun spesifikasi, BoQ dan RAB", modul: [] },
+          { nama: "Memeriksa kesesuaian PUIL dan IEC 60364", modul: ["5A.04"] }
+        ] },
+      { id: 'P3', nama: "Pengawas dan Komisioning MEP", jenjang: 'A', proyek: "Dossier komisioning: ITP, checklist, punch list, berita acara",
+        lab: ["wlab-ats","measure"],
+        unit: [
+          { nama: "Menyusun rencana inspeksi dan uji (ITP)", modul: [] },
+          { nama: "Mengawasi pemasangan dan QA/QC", modul: ["5A.08"] },
+          { nama: "Memimpin komisioning panel dan sistem darurat", modul: ["3A.14","4A.06","4A.16"] },
+          { nama: "Mengelola RFI dan perubahan desain", modul: ["5A.01","5A.07"] },
+          { nama: "Menilai laporan uji dan menyetujui serah terima", modul: [] }
+        ] }
+    ] },
+    // Industrial Academy
+    S2: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Listrik Industri", jenjang: 'P', proyek: "Diagnosis dan dokumentasi 5 gangguan MCC",
+        lab: ["wiring-s2","wlab-dol-control","wlab-vfd-motor","machines"],
+        unit: [
+          { nama: "Membaca diagram kontrol dan wiring panel", modul: ["3B.13"] },
+          { nama: "Memasang dan menguji motor beserta starter", modul: ["2.11","3B.05","3B.08"] },
+          { nama: "Mengatur dan mengoperasikan VSD", modul: ["3B.07"] },
+          { nama: "Memelihara panel dan MCC secara preventif", modul: ["3B.16"] },
+          { nama: "Mencari gangguan rangkaian kontrol motor", modul: ["2.12","3B.20"] },
+          { nama: "Memeriksa panel dengan termografi", modul: ["3B.17"] }
+        ] },
+      { id: 'P2', nama: "Engineer Kelistrikan Pabrik", jenjang: 'E', proyek: "Kajian power quality dan proteksi satu lini produksi",
+        lab: ["capbank-s2","harmonics-thd","loadflow-s2","protection-coord"],
+        unit: [
+          { nama: "Menyusun neraca daya pabrik", modul: ["3B.02","5B.05"] },
+          { nama: "Memperbaiki faktor daya dan harmonisa", modul: ["3B.09","3B.10","3B.11"] },
+          { nama: "Mengoordinasikan proteksi motor dan feeder", modul: ["4B.01","4B.02"] },
+          { nama: "Menjalankan sistem pemeliharaan (RCM, CMMS)", modul: ["5B.01"] },
+          { nama: "Menganalisis keandalan dan akar masalah", modul: ["5B.02"] },
+          { nama: "Meningkatkan efisiensi motor dan penggerak", modul: ["4B.06"] },
+          { nama: "Merancang penambahan beban saat ekspansi", modul: ["3B.03","4B.09","4B.10"] }
+        ] },
+      { id: 'P3', nama: "Lead Keandalan Listrik", jenjang: 'A', proyek: "Rencana keandalan listrik tahunan",
+        lab: [],
+        unit: [
+          { nama: "Menyusun strategi pemeliharaan prediktif", modul: ["3B.19","5B.04","5B.11"] },
+          { nama: "Mengelola aset sesuai ISO 55001", modul: ["5B.03"] },
+          { nama: "Menyiapkan shutdown dan turnaround", modul: [] },
+          { nama: "Mengelola anggaran dan KPI keandalan", modul: [] }
+        ] }
+    ] },
+    // Distribution Academy
+    S3: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Jaringan Distribusi", jenjang: 'P', proyek: "Rencana pemeliharaan satu penyulang + laporan gangguan",
+        lab: ["wlab-gardu-distribusi","wiring-s3","feeder-restore","power-sys"],
+        unit: [
+          { nama: "Membaca peta dan SLD jaringan TM/TR", modul: ["3C.03","4C.10"] },
+          { nama: "Memasang dan memelihara JTM dan JTR", modul: ["3C.01","3C.02","3C.08"] },
+          { nama: "Memelihara gardu distribusi", modul: ["3C.05","3C.07"] },
+          { nama: "Memasang APP dan sambungan pelanggan", modul: ["3C.17","3C.18","3C.24"] },
+          { nama: "Menangani gangguan dan manuver jaringan", modul: ["3C.22","3C.23","3C.28"] },
+          { nama: "Menerapkan K3 jaringan distribusi", modul: [] }
+        ] },
+      { id: 'P2', nama: "Engineer Perencanaan Distribusi", jenjang: 'E', proyek: "Studi penurunan susut dan peningkatan keandalan penyulang 20 kV",
+        lab: ["loadflow-s3","protection-coord","wlab-ocr-gfr","power-sys"],
+        unit: [
+          { nama: "Memprakirakan beban dan merencanakan penyulang", modul: ["5C.01"] },
+          { nama: "Menganalisis aliran daya dan susut", modul: ["4C.13","4C.16","5C.04"] },
+          { nama: "Mengoordinasikan proteksi (recloser, sectionalizer, FCO)", modul: ["4C.01","4C.02","4C.03"] },
+          { nama: "Menghitung keandalan (SAIDI, SAIFI)", modul: ["4C.11"] },
+          { nama: "Mengintegrasikan PLTS atap dan DER", modul: ["5C.03","5C.07"] },
+          { nama: "Merencanakan gardu dan uprating trafo", modul: ["3C.06"] },
+          { nama: "Menekan susut non-teknis (P2TL)", modul: ["3C.12","4C.14","4C.15"] }
+        ] },
+      { id: 'P3', nama: "Ahli Operasi Distribusi", jenjang: 'A', proyek: "Rencana investasi jaringan 5 tahun",
+        lab: ["feeder-restore","loadflow-s3"],
+        unit: [
+          { nama: "Mengoperasikan SCADA/DMS dan FDIR", modul: ["4C.05","4C.07","4C.08"] },
+          { nama: "Merencanakan smart grid dan AMI", modul: ["4C.17","5C.05","5C.06"] },
+          { nama: "Menyusun rencana investasi jaringan", modul: ["5C.02","5C.14"] },
+          { nama: "Mengelola kinerja unit layanan", modul: ["3C.26","4C.12"] }
+        ] }
+    ] },
+    // Transmission Academy
+    S4: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Gardu Induk dan Transmisi", jenjang: 'P', proyek: "Laporan pemeliharaan satu bay GI",
+        lab: ["manuver-sutet","wlab-gardu-induk","power-sys","measure"],
+        unit: [
+          { nama: "Mengenali peralatan GI (PMT, PMS, CT, PT, LA)", modul: ["3D.06","3D.07","3D.08"] },
+          { nama: "Mengoperasikan dan memanuver GI", modul: ["3D.04","3D.13"] },
+          { nama: "Memelihara dan menguji peralatan GI", modul: ["3D.14","3D.15","3D.16"] },
+          { nama: "Menginspeksi SUTT dan SUTET", modul: ["3D.02"] },
+          { nama: "Memelihara sistem DC dan catu bantu", modul: [] },
+          { nama: "Menerapkan K3 tegangan tinggi", modul: [] }
+        ] },
+      { id: 'P2', nama: "Engineer Proteksi dan Transmisi", jenjang: 'E', proyek: "Analisis gangguan dari rekaman DFR + usulan setting",
+        lab: ["wlab-diff-87t","protection-coord","power-sys"],
+        unit: [
+          { nama: "Menerapkan skema proteksi (distance, differential, busbar)", modul: ["3D.09","3D.10","3D.12"] },
+          { nama: "Menghitung setting dan koordinasi relai", modul: ["3D.11","4D.01"] },
+          { nama: "Menganalisis gangguan dari rekaman DFR", modul: [] },
+          { nama: "Menghitung andongan, tarikan dan jarak aman", modul: [] },
+          { nama: "Merancang pembumian GI (tegangan sentuh dan langkah)", modul: [] },
+          { nama: "Memahami IEC 61850 di gardu digital", modul: ["4D.04","4D.05"] }
+        ] },
+      { id: 'P3', nama: "Ahli Aset Transmisi", jenjang: 'A', proyek: "Rencana penggantian aset GI",
+        lab: ["loadflow-s4"],
+        unit: [
+          { nama: "Menilai kondisi trafo (DGA) dan memperpanjang umur", modul: ["4D.08","5D.08","5D.05"] },
+          { nama: "Merencanakan GI dan saluran baru", modul: ["4D.13","5D.01","5D.04"] },
+          { nama: "Mengelola proyek EPC transmisi", modul: [] }
+        ] }
+    ] },
+    // Power System Studies Academy
+    S20: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Pemodelan Jaringan", jenjang: 'P', proyek: "Model jaringan pabrik yang tervalidasi",
+        lab: ["loadflow-s20","power-sys","measure"],
+        unit: [
+          { nama: "Mengumpulkan data nameplate dan SLD", modul: ["3U.01","3U.03"] },
+          { nama: "Membangun basis data jaringan", modul: ["3U.05","3U.06"] },
+          { nama: "Memvalidasi model dengan hasil ukur", modul: ["5U.11"] }
+        ] },
+      { id: 'P2', nama: "Analis Studi Sistem Tenaga", jenjang: 'E', proyek: "Laporan studi lengkap fasilitas industri",
+        lab: ["loadflow-s20","power-sys","protection-coord","arc-flash"],
+        unit: [
+          { nama: "Memodelkan jaringan di perangkat lunak studi", modul: ["3U.02","3U.04"] },
+          { nama: "Menghitung aliran daya dan profil tegangan", modul: ["3U.08","3U.09","4U.02"] },
+          { nama: "Menghitung hubung singkat (IEC 60909)", modul: ["3U.10","3U.11"] },
+          { nama: "Mengoordinasikan proteksi", modul: ["3U.13","4U.08"] },
+          { nama: "Menghitung arc flash (IEEE 1584)", modul: ["3U.12","4U.06"] },
+          { nama: "Menganalisis harmonisa (IEEE 519)", modul: ["3U.16","4U.11"] },
+          { nama: "Menganalisis start motor", modul: ["4U.10"] },
+          { nama: "Menganalisis stabilitas transien dasar", modul: ["5U.01"] }
+        ] },
+      { id: 'P3', nama: "Ahli Interkoneksi dan Grid Code", jenjang: 'A', proyek: "Studi interkoneksi PLTS 50 MW",
+        lab: ["loadflow-s20","power-sys"],
+        unit: [
+          { nama: "Menyusun studi interkoneksi pembangkit", modul: ["4U.14","5U.04"] },
+          { nama: "Menganalisis dinamika pembangkit berbasis inverter", modul: ["5U.05"] },
+          { nama: "Menilai kepatuhan grid code", modul: ["4U.15"] },
+          { nama: "Memakai simulasi EMT dasar", modul: ["5U.06"] }
+        ] }
+    ] },
+    // Electrical Safety Academy
+    S8: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Pekerja Kompeten K3 Listrik", jenjang: 'P', proyek: "Paket izin kerja + JSA untuk pemeliharaan panel",
+        lab: ["loto-sequence","measure","arc-flash"],
+        unit: [
+          { nama: "Mengenali bahaya sengatan dan arc flash", modul: ["3H.06","3H.07"] },
+          { nama: "Memilih dan memeriksa APD sesuai risiko", modul: ["3H.11","3H.12","3H.13"] },
+          { nama: "Menerapkan LOTO dan izin kerja", modul: ["3H.16","3H.18"] },
+          { nama: "Memastikan keadaan bebas tegangan", modul: ["3H.17","3H.15"] },
+          { nama: "Menjaga jarak aman dekat bagian bertegangan", modul: ["3H.19","3H.20"] },
+          { nama: "Menangani darurat dan P3K korban sengatan", modul: ["3H.21","3H.22","3H.24"] }
+        ] },
+      { id: 'P2', nama: "Ahli K3 Listrik", jenjang: 'E', proyek: "Laporan inspeksi K3 listrik pabrik + rekomendasi",
+        lab: ["arc-flash","wlab-earthing","wlab-tns-3f","measure"],
+        unit: [
+          { nama: "Menyusun HIRARC dan JSA pekerjaan listrik", modul: ["4H.01","4H.02"] },
+          { nama: "Menghitung energi insiden dan membuat label arc flash", modul: ["4H.03","4H.04"] },
+          { nama: "Memeriksa instalasi secara berkala", modul: ["4H.07","4H.08","4H.11"] },
+          { nama: "Menyusun program dan SOP K3 listrik", modul: ["4H.24","4H.23"] },
+          { nama: "Menyelidiki insiden (5-Why, fault tree)", modul: ["4H.06","5H.06","5H.07"] },
+          { nama: "Mengaudit kepatuhan K3 listrik di tempat kerja", modul: ["3H.02","5H.10"] }
+        ] },
+      { id: 'P3', nama: "Manajer Keselamatan Listrik", jenjang: 'A', proyek: "Rencana program keselamatan listrik setahun",
+        lab: ["arc-flash","loto-sequence"],
+        unit: [
+          { nama: "Memadukan K3 listrik ke SMK3 dan ISO 45001", modul: ["5H.01","5H.02","5H.03"] },
+          { nama: "Mengelola perubahan (MoC) instalasi", modul: ["5H.05"] },
+          { nama: "Menjalankan CSMS kontraktor", modul: ["5H.13","5H.24"] },
+          { nama: "Membangun budaya keselamatan dan leading indicator", modul: ["5H.18","5H.19","6H.14"] },
+          { nama: "Memimpin kajian arc flash fasilitas", modul: ["5H.14"] }
+        ] }
+    ] },
+    // EV Academy
+    S12: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Infrastruktur Pengisian", jenjang: 'P', proyek: "Pemasangan dan uji satu SPKLU (berkas komisioning)",
+        lab: ["wiring-s12","wlab-spklu-dc","ev-sesi","power-elec"],
+        unit: [
+          { nama: "Menerapkan K3 tegangan tinggi kendaraan listrik", modul: ["3L.14"] },
+          { nama: "Mengenali komponen charger AC dan DC", modul: ["3L.06"] },
+          { nama: "Memasang wallbox dan SPKLU", modul: ["3L.10","3L.11","4L.01"] },
+          { nama: "Menguji dan mengomisioning charger", modul: ["3L.18"] },
+          { nama: "Memelihara dan mencari gangguan charger", modul: ["4L.13"] },
+          { nama: "Menghubungkan charger ke backend (OCPP)", modul: ["3L.17","4L.05"] }
+        ] },
+      { id: 'P2', nama: "Engineer Elektrifikasi Kendaraan", jenjang: 'E', proyek: "Rencana 10 titik SPKLU: lokasi, daya, model bisnis",
+        lab: ["ev-sesi","max-demand","power-elec"],
+        unit: [
+          { nama: "Memahami arsitektur powertrain EV", modul: ["3L.01","3L.02"] },
+          { nama: "Memahami baterai dan BMS untuk EV", modul: ["3L.03"] },
+          { nama: "Merencanakan kapasitas daya SPKLU", modul: ["3L.09","3L.12","4L.06"] },
+          { nama: "Menganalisis dampak ke jaringan dan smart charging", modul: ["4L.02","4L.03"] },
+          { nama: "Menerapkan standar konektor dan komunikasi", modul: ["3L.07","3L.08","4L.15"] },
+          { nama: "Menghitung TCO elektrifikasi armada", modul: ["4L.08"] }
+        ] },
+      { id: 'P3', nama: "Ahli Ekosistem EV", jenjang: 'A', proyek: "Kajian kebijakan armada listrik perusahaan",
+        lab: ["ev-sesi"],
+        unit: [
+          { nama: "Memetakan regulasi dan insentif", modul: ["3L.04","3L.05","5L.10"] },
+          { nama: "Merancang V2G dan layanan grid", modul: ["4L.04","5L.13","6L.05"] },
+          { nama: "Menilai program konversi kendaraan", modul: [] }
+        ] }
+    ] },
+    // Data Center Power Academy
+    S23: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Fasilitas Data Center", jenjang: 'P', proyek: "Uji beban genset + laporan MOP",
+        lab: ["power-elec","power-sys"],
+        unit: [
+          { nama: "Menelusuri rantai daya (utilitas, UPS, PDU, rak)", modul: ["3X.01","3X.06"] },
+          { nama: "Mengoperasikan dan memelihara UPS dan baterai", modul: ["3X.09","3X.10"] },
+          { nama: "Menguji genset dan ATS dengan beban", modul: ["3X.11","3X.07","4X.07"] },
+          { nama: "Mengelola STS, PDU dan daya rak", modul: ["3X.14"] },
+          { nama: "Menjalankan prosedur MOP, SOP dan EOP", modul: ["3X.17","5X.12"] },
+          { nama: "Memantau DCIM dan alarm", modul: ["3X.15","4X.15"] }
+        ] },
+      { id: 'P2', nama: "Engineer Daya Data Center", jenjang: 'E', proyek: "Desain daya data center 1 MW",
+        lab: ["max-demand","cs-iec-60364","power-sys"],
+        unit: [
+          { nama: "Merancang redundansi (N, N+1, 2N)", modul: ["3X.08","4X.02","4X.03"] },
+          { nama: "Menghitung kapasitas UPS, baterai dan genset", modul: ["4X.01","4X.04","4X.06"] },
+          { nama: "Menjamin selektivitas dan menghitung hubung singkat", modul: ["4X.08","4X.09"] },
+          { nama: "Menerapkan klasifikasi tier dan rating", modul: ["3X.04","3X.05"] },
+          { nama: "Menghitung PUE dan efisiensi", modul: ["3X.13","5X.10"] },
+          { nama: "Memadukan beban listrik dengan pendinginan", modul: ["3X.12","4X.13"] }
+        ] },
+      { id: 'P3', nama: "Ahli Komisioning Data Center", jenjang: 'A', proyek: "Rencana IST lengkap",
+        lab: [],
+        unit: [
+          { nama: "Memimpin integrated systems test level 1–5", modul: ["4X.16","5X.11"] },
+          { nama: "Mengelola kapasitas", modul: ["6X.03"] },
+          { nama: "Menilai risiko dan keandalan", modul: ["5X.01","6X.08","6X.12"] }
+        ] }
+    ] },
+    // Solar Academy
+    S10: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi Pemasangan PLTS", jenjang: 'P', proyek: "Komisioning PLTS atap + laporan uji",
+        lab: ["wiring-s10","wlab-pv-gridtie","power-elec","cs-iec-60364"],
+        unit: [
+          { nama: "Menerapkan K3 kerja di atap dan sisi DC", modul: ["3J.16"] },
+          { nama: "Mengenali modul, inverter dan BOS", modul: ["3J.02","3J.05","3J.06"] },
+          { nama: "Memasang mounting dan modul", modul: ["3J.07","3J.14"] },
+          { nama: "Memasang wiring DC/AC dan proteksinya", modul: ["3J.10"] },
+          { nama: "Mengomisioning dan menguji (IEC 62446-1)", modul: ["3J.18","4J.09"] },
+          { nama: "Memelihara dan membersihkan", modul: ["4J.10"] },
+          { nama: "Mencari gangguan (kurva I-V, termal)", modul: ["3J.01","4J.11"] }
+        ] },
+      { id: 'P2', nama: "Perancang PLTS", jenjang: 'E', proyek: "Proposal PLTS atap 500 kWp pabrik",
+        lab: ["pv-string","cs-iec-60364","world-electricity-s10"],
+        unit: [
+          { nama: "Menyurvei lokasi dan bayangan", modul: ["3J.04"] },
+          { nama: "Merancang sistem on-grid, off-grid dan hibrid", modul: ["4J.01","4J.03","4J.04"] },
+          { nama: "Menghitung string dan inverter", modul: ["3J.08","3J.17"] },
+          { nama: "Menyimulasikan produksi energi", modul: ["3J.03","3J.09"] },
+          { nama: "Merancang proteksi dan pembumian", modul: ["3J.11"] },
+          { nama: "Menerapkan aturan PLTS atap", modul: ["3J.12"] },
+          { nama: "Menghitung LCOE dan payback", modul: ["3J.13"] }
+        ] },
+      { id: 'P3', nama: "Manajer Proyek dan Aset PLTS", jenjang: 'A', proyek: "Rencana O&M dan KPI portofolio PLTS",
+        lab: ["world-electricity-s10"],
+        unit: [
+          { nama: "Mengelola EPC dan pengadaan", modul: ["4J.07","4J.14","4J.15"] },
+          { nama: "Mengelola O&M dan KPI (PR, availability)", modul: ["3J.15","4J.13","4J.16"] },
+          { nama: "Menyiapkan studi jaringan skala utilitas", modul: ["4J.05","4J.06","5J.05"] },
+          { nama: "Menyusun pembiayaan dan PPA", modul: ["5J.06","5J.07","5J.12"] }
+        ] }
+    ] },
+    // Battery & BESS Academy
+    S15: { rumpun: 'L', peran: [
+      { id: 'P1', nama: "Teknisi BESS", jenjang: 'P', proyek: "Checklist komisioning BESS kontainer",
+        lab: ["wlab-bess","wiring-s15","power-elec"],
+        unit: [
+          { nama: "Mengenali kimia baterai dan bahaya thermal runaway", modul: ["3P.02","3P.04","3P.16"] },
+          { nama: "Mengenali rak, BMS, PCS dan EMS", modul: ["3P.07","3P.08","3P.09"] },
+          { nama: "Memasang dan mengomisioning BESS", modul: ["3P.17","4P.16"] },
+          { nama: "Memantau SoC dan SoH", modul: ["3P.03","3P.12","4P.02"] },
+          { nama: "Menangani darurat kebakaran baterai", modul: ["3P.10","3P.15"] }
+        ] },
+      { id: 'P2', nama: "Engineer Sistem Penyimpanan", jenjang: 'E', proyek: "Studi kelayakan BESS peak shaving pabrik",
+        lab: ["bess-puncak","wlab-bess-dccoupled","power-elec"],
+        unit: [
+          { nama: "Menghitung kapasitas energi, daya dan C-rate", modul: ["3P.06","4P.04","4P.07"] },
+          { nama: "Memilih use case (peak shaving, regulasi frekuensi, hibrid PLTS)", modul: ["3P.13","3P.14","4P.09"] },
+          { nama: "Menghitung degradasi dan umur", modul: ["5P.01","5P.02"] },
+          { nama: "Memadukan PCS dengan grid code", modul: ["4P.08","4P.10"] },
+          { nama: "Merancang keselamatan (UL 9540A, NFPA 855)", modul: ["3P.18","5P.04","5P.05"] },
+          { nama: "Menghitung ekonomi BESS", modul: ["4P.14"] }
+        ] },
+      { id: 'P3', nama: "Ahli BESS Skala Utilitas", jenjang: 'A', proyek: "Spesifikasi teknis tender BESS",
+        lab: ["bess-puncak"],
+        unit: [
+          { nama: "Merancang layanan ancillary", modul: ["4P.13","5P.09","6P.02"] },
+          { nama: "Menyusun kontrak dan garansi kinerja", modul: ["4P.15","5P.10","6P.05"] },
+          { nama: "Merencanakan penggantian dan daur ulang", modul: ["5P.12","6P.10","6P.11"] }
+        ] }
+    ] },
+    // Power & Renewable Academy
+    S7: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Operator Pembangkit", jenjang: 'P', proyek: "Prosedur start-up unit + analisis satu kejadian trip",
+        lab: ["gen-sinkron","wlab-gen-sync","machines","power-sys"],
+        unit: [
+          { nama: "Memahami konversi energi PLTU, PLTG, PLTA dan PLTD", modul: ["3G.03","3G.04","3G.05"] },
+          { nama: "Menjalankan start-up dan shutdown beserta sistem bantu", modul: ["3G.08"] },
+          { nama: "Mengoperasikan generator dan eksitasi", modul: ["3G.07","3G.11"] },
+          { nama: "Menyinkronkan unit ke jaringan", modul: ["4G.15"] },
+          { nama: "Memantau dan mengisi log sheet", modul: ["3G.09","3G.10"] },
+          { nama: "Menangani gangguan dan trip", modul: ["3G.20"] }
+        ] },
+      { id: 'P2', nama: "Engineer Kinerja Pembangkit", jenjang: 'E', proyek: "Analisis heat rate unit 100 MW + rekomendasi",
+        lab: ["ed-uc-s7","power-sys"],
+        unit: [
+          { nama: "Menghitung heat rate dan efisiensi", modul: ["3G.02","4G.02","4G.03"] },
+          { nama: "Menjalankan uji kinerja", modul: ["4G.01"] },
+          { nama: "Merencanakan pemeliharaan dan outage", modul: ["4G.04","4G.05","5G.03"] },
+          { nama: "Memahami proteksi generator", modul: [] },
+          { nama: "Menyiapkan fleksibilitas untuk integrasi EBT", modul: ["4G.17","5G.09"] },
+          { nama: "Memantau emisi dan kepatuhan lingkungan", modul: [] }
+        ] },
+      { id: 'P3', nama: "Ahli Pengembangan Pembangkit", jenjang: 'A', proyek: "Pra-studi kelayakan pembangkit",
+        lab: ["world-electricity-s7"],
+        unit: [
+          { nama: "Menyusun studi kelayakan dan LCOE", modul: ["5G.05","6G.02","6G.07"] },
+          { nama: "Memahami PPA dan skema IPP", modul: ["6G.01","6G.05","6G.06"] },
+          { nama: "Mengelola proyek EPC pembangkit", modul: [] }
+        ] }
+    ] },
+    // Geothermal Academy
+    S21: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Operator PLTP", jenjang: 'P', proyek: "Prosedur operasi harian unit PLTP",
+        lab: ["machines"],
+        unit: [
+          { nama: "Memahami sistem panas bumi dan sumur", modul: ["3V.02","3V.07","3V.08"] },
+          { nama: "Mengoperasikan separator dan scrubber", modul: ["3V.10","4V.08"] },
+          { nama: "Mengoperasikan turbin, generator dan kondensor", modul: ["3V.12","3V.13"] },
+          { nama: "Memantau operasi unit", modul: [] },
+          { nama: "Menerapkan K3 gas H2S", modul: ["3V.14","4V.14"] }
+        ] },
+      { id: 'P2', nama: "Engineer Pembangkit Panas Bumi", jenjang: 'E', proyek: "Analisis kinerja unit + rekomendasi",
+        lab: ["machines","power-sys"],
+        unit: [
+          { nama: "Membandingkan siklus flash dan binary", modul: ["3V.11","5V.07"] },
+          { nama: "Menyusun neraca massa dan energi PLTP", modul: ["4V.09"] },
+          { nama: "Menilai kinerja turbin dan kondensor", modul: ["4V.10","5V.08"] },
+          { nama: "Menangani scaling dan korosi", modul: ["4V.12","4V.13","5V.10"] },
+          { nama: "Memahami manajemen reservoir dasar", modul: ["3V.09","4V.07"] },
+          { nama: "Merancang proteksi dan evakuasi daya", modul: ["4V.11","5V.09"] }
+        ] },
+      { id: 'P3', nama: "Ahli Pengembangan Panas Bumi", jenjang: 'A', proyek: "Pra-studi kelayakan PLTP 20 MW",
+        lab: [],
+        unit: [
+          { nama: "Menilai risiko eksplorasi", modul: ["3V.04","5V.01","5V.02"] },
+          { nama: "Memahami WKP dan perizinan", modul: ["3V.16","4V.15","5V.11"] },
+          { nama: "Menyusun kelayakan dan tarif", modul: ["3V.17","4V.16","5V.12"] }
+        ] }
+    ] },
+    // Waste to Energy Academy
+    S13: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Operator Pembangkit WtE", jenjang: 'P', proyek: "Log operasi + laporan emisi satu bulan",
+        lab: ["wte-komposisi","wiring-s13","wlab-wte-genset"],
+        unit: [
+          { nama: "Mengenali karakteristik sampah dan biomassa", modul: ["3N.02","3N.05","3N.06"] },
+          { nama: "Mengolah dan mengumpankan bahan bakar", modul: ["3N.10","3N.12"] },
+          { nama: "Mengoperasikan insinerator, gasifier atau digester", modul: ["3N.11","4N.13","5N.12"] },
+          { nama: "Mengendalikan emisi", modul: ["3N.17","5N.04","5N.06"] },
+          { nama: "Menangani abu dan limbah dengan aman", modul: ["3N.15","3N.16","3N.18"] }
+        ] },
+      { id: 'P2', nama: "Engineer Proses WtE", jenjang: 'E', proyek: "Pra-studi biogas POME 1 MW",
+        lab: ["wte-komposisi","wlab-wte-genset"],
+        unit: [
+          { nama: "Menyusun neraca massa dan energi", modul: ["4N.02","4N.03"] },
+          { nama: "Menghitung nilai kalor", modul: ["3N.04"] },
+          { nama: "Memilih teknologi (insinerasi, gasifikasi, AD, RDF)", modul: ["3N.07","3N.08","6N.14"] },
+          { nama: "Merancang sistem biogas ke listrik", modul: ["4N.08","4N.11","4N.15"] },
+          { nama: "Memenuhi baku mutu emisi", modul: ["4N.04","5N.05"] },
+          { nama: "Menghitung kelayakan dan tipping fee", modul: ["6N.03","6N.07","6N.08"] }
+        ] },
+      { id: 'P3', nama: "Ahli Pengembang WtE", jenjang: 'A', proyek: "Rencana bisnis PLTSa",
+        lab: ["wte-komposisi"],
+        unit: [
+          { nama: "Menyusun skema kerja sama dengan pemda", modul: ["5N.15","6N.01","6N.05"] },
+          { nama: "Mengelola perizinan lingkungan", modul: ["6N.02"] },
+          { nama: "Mengelola risiko pasokan sampah", modul: ["6N.06","6N.09"] }
+        ] }
+    ] },
+    // Hydrogen Academy
+    S14: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Teknisi Sistem Hidrogen", jenjang: 'P', proyek: "Prosedur operasi aman stasiun hidrogen kecil",
+        lab: ["wlab-h2-electrolyzer","wiring-s14"],
+        unit: [
+          { nama: "Mengenali sifat dan bahaya hidrogen", modul: ["3O.02","3O.14"] },
+          { nama: "Menangani, menyimpan dan mengisi hidrogen", modul: ["3O.08","3O.10","3O.17"] },
+          { nama: "Mendeteksi kebocoran dan menetapkan zona bahaya", modul: ["3O.15","3O.16"] },
+          { nama: "Mengoperasikan elektroliser dan fuel cell dasar", modul: ["3O.11","4O.16","5O.11"] }
+        ] },
+      { id: 'P2', nama: "Engineer Hidrogen", jenjang: 'E', proyek: "Studi konsep hidrogen hijau dari PLTS 10 MW",
+        lab: ["h2-pabrik","wlab-h2-electrolyzer"],
+        unit: [
+          { nama: "Membandingkan elektrolisis PEM, alkaline dan SMR+CCS", modul: ["3O.04","3O.05","4O.01"] },
+          { nama: "Menghitung kapasitas elektroliser dari EBT", modul: ["4O.02","4O.04","4O.15"] },
+          { nama: "Merancang penyimpanan dan transportasi", modul: ["3O.09","4O.09","4O.10"] },
+          { nama: "Menerapkan fuel cell", modul: ["4O.05","4O.07"] },
+          { nama: "Menghitung LCOH", modul: ["6O.07"] },
+          { nama: "Memahami sertifikasi hidrogen rendah karbon", modul: ["6O.03","6O.14"] }
+        ] },
+      { id: 'P3', nama: "Ahli Ekonomi Hidrogen", jenjang: 'A', proyek: "Peta jalan hidrogen untuk kawasan industri",
+        lab: ["h2-pabrik"],
+        unit: [
+          { nama: "Memetakan offtaker dan pasar", modul: ["3O.13","6O.10","6O.11"] },
+          { nama: "Menyusun peta jalan hidrogen industri", modul: ["6O.01","6O.12","6O.13"] }
+        ] }
+    ] },
+    // Nuclear Academy
+    S18: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Teknisi Kelistrikan Fasilitas Nuklir", jenjang: 'P', proyek: "Rencana uji catu daya darurat",
+        lab: ["measure","power-sys"],
+        unit: [
+          { nama: "Memahami fisika reaktor dan radiasi dasar", modul: ["3S.02","3S.03"] },
+          { nama: "Menerapkan proteksi radiasi dan dosimetri", modul: ["3S.12","3S.13","3S.14"] },
+          { nama: "Mengenali sistem listrik kelas keselamatan", modul: ["3S.10"] },
+          { nama: "Memelihara catu daya darurat dan baterai", modul: ["4S.14"] },
+          { nama: "Menjalankan prosedur dan budaya keselamatan", modul: ["3S.15","4S.12"] }
+        ] },
+      { id: 'P2', nama: "Engineer Sistem Daya dan Keselamatan PLTN", jenjang: 'E', proyek: "Kajian catu daya keselamatan SMR",
+        lab: ["power-sys","protection-coord"],
+        unit: [
+          { nama: "Membandingkan teknologi reaktor (PWR, SMR)", modul: ["3S.06","3S.07","5S.05"] },
+          { nama: "Menerapkan pertahanan berlapis", modul: ["4S.07","4S.08","4S.09"] },
+          { nama: "Menganalisis kehilangan daya luar dan station blackout", modul: ["3S.18","5S.01"] },
+          { nama: "Memahami kualifikasi peralatan", modul: ["4S.10"] },
+          { nama: "Memahami perizinan BAPETEN", modul: ["3S.16","6S.09"] },
+          { nama: "Memadukan PLTN ke jaringan", modul: ["3S.09","5S.06"] }
+        ] },
+      { id: 'P3', nama: "Analis Kelayakan PLTN", jenjang: 'A', proyek: "Kajian kelayakan pendahuluan SMR",
+        lab: [],
+        unit: [
+          { nama: "Mengkaji tapak dan penerimaan publik", modul: ["5S.04","5S.13","6S.10"] },
+          { nama: "Menghitung keekonomian PLTN dan SMR", modul: ["6S.04","6S.05","6S.06"] },
+          { nama: "Menyusun kebijakan dan peta jalan nuklir", modul: ["6S.01","6S.02","6S.03"] }
+        ] }
+    ] },
+    // CCUS Academy
+    S22: { rumpun: 'P', peran: [
+      { id: 'P1', nama: "Teknisi Proses Penangkapan Karbon", jenjang: 'P', proyek: "Log operasi + neraca CO2 harian",
+        lab: ["measure"],
+        unit: [
+          { nama: "Mengenali sifat dan bahaya CO2", modul: ["3W.09","3W.18"] },
+          { nama: "Mengoperasikan unit penangkapan (amina)", modul: ["3W.07","4W.01","4W.02"] },
+          { nama: "Mengoperasikan kompresi dan pipa CO2", modul: ["3W.10","3W.11","3W.12"] },
+          { nama: "Memakai instrumentasi dan pengukuran aliran", modul: [] }
+        ] },
+      { id: 'P2', nama: "Engineer CCUS", jenjang: 'E', proyek: "Konsep CCS untuk satu sumber emisi industri",
+        lab: ["measure"],
+        unit: [
+          { nama: "Membandingkan teknologi penangkapan", modul: ["3W.06","5W.02"] },
+          { nama: "Merancang kompresi dan pipa", modul: ["4W.03","4W.04","4W.08"] },
+          { nama: "Memahami injeksi dan penyimpanan geologi", modul: ["3W.13","4W.10","4W.11"] },
+          { nama: "Menyusun MMV (monitoring, pengukuran, verifikasi)", modul: ["4W.12","5W.09"] },
+          { nama: "Menilai pemanfaatan CO2", modul: ["3W.15","4W.13"] },
+          { nama: "Menghitung biaya per ton CO2", modul: ["4W.15","5W.11"] }
+        ] },
+      { id: 'P3', nama: "Ahli Regulasi dan Bisnis CCUS", jenjang: 'A', proyek: "Kajian bisnis hub CCS",
+        lab: [],
+        unit: [
+          { nama: "Memahami regulasi CCS/CCUS nasional", modul: ["3W.17","4W.14"] },
+          { nama: "Menyusun model bisnis hub CCS", modul: ["5W.05","5W.13","6W.06"] },
+          { nama: "Mengaitkan CCS dengan pasar karbon", modul: ["5W.12"] }
+        ] }
+    ] },
+    // Energy Audit Academy
+    S6: { rumpun: 'P', asli: true, peran: [
+      { id: 'L3', jenjang: 'E' },
+      { id: 'L4', jenjang: 'E' },
+      { id: 'L5', jenjang: 'A' }
+    ] },
+    // Automation Academy
+    S16: { rumpun: 'D', peran: [
+      { id: 'P1', nama: "Teknisi Otomasi", jenjang: 'P', proyek: "Program PLC + HMI konveyor sederhana",
+        lab: ["wiring-s16","wlab-plc-io","wlab-mcc-plc","digital"],
+        unit: [
+          { nama: "Memasang sensor dan aktuator", modul: ["3Q.09","3Q.10","3Q.11"] },
+          { nama: "Mewiring panel PLC", modul: ["3Q.04","3Q.07","3Q.17"] },
+          { nama: "Memprogram PLC dasar (ladder)", modul: ["3Q.06","3Q.08"] },
+          { nama: "Membuat tampilan HMI dasar", modul: ["3Q.13"] },
+          { nama: "Mencari gangguan I/O", modul: ["4Q.04"] },
+          { nama: "Mengkalibrasi instrumen", modul: ["3Q.15"] }
+        ] },
+      { id: 'P2', nama: "Engineer Kontrol dan Otomasi", jenjang: 'E', proyek: "Sistem kontrol stasiun pompa: PLC, HMI, SAT",
+        lab: ["pid-tuning","control"],
+        unit: [
+          { nama: "Menyusun program PLC terstruktur (FBD, ST)", modul: ["3Q.05","4Q.01","4Q.03"] },
+          { nama: "Menala kontrol PID", modul: ["4Q.02","4Q.13"] },
+          { nama: "Membangun SCADA dan historian", modul: ["4Q.05","4Q.06"] },
+          { nama: "Memasang jaringan industri (Modbus, Profinet, OPC UA)", modul: ["4Q.08","4Q.09"] },
+          { nama: "Menyusun dokumen kontrol (P&ID, cause and effect)", modul: ["3Q.16"] },
+          { nama: "Mengamankan sistem OT (IEC 62443)", modul: ["5Q.10","5Q.11"] },
+          { nama: "Menjalankan FAT dan SAT", modul: ["4Q.14","5Q.13"] }
+        ] },
+      { id: 'P3', nama: "Ahli Sistem Kontrol", jenjang: 'A', proyek: "Kajian SIL satu fungsi keselamatan",
+        lab: ["control"],
+        unit: [
+          { nama: "Merancang arsitektur DCS", modul: ["5Q.01","5Q.02","5Q.03"] },
+          { nama: "Menerapkan SIS (IEC 61511)", modul: ["6Q.07","6Q.08","6Q.09"] },
+          { nama: "Membangun IIoT dan digital twin", modul: ["5Q.07","5Q.08","5Q.09"] }
+        ] }
+    ] },
+    // Energy Data Science Academy
+    S5: { rumpun: 'D', peran: [
+      { id: 'P1', nama: "Analis Data Energi", jenjang: 'E', proyek: "Model prakiraan beban harian + dashboard",
+        lab: ["regression-trend","anomaly-zscore","wlab-smart-metering","dsp"],
+        unit: [
+          { nama: "Mengolah data energi dengan Python dan pandas", modul: ["3E.02","4E.01"] },
+          { nama: "Membersihkan data meter dan SCADA", modul: ["3E.06","3E.07"] },
+          { nama: "Membuat visualisasi dan dashboard", modul: ["3E.05","3E.15"] },
+          { nama: "Membuat baseline dengan statistik dan regresi", modul: ["3E.04","4E.04"] },
+          { nama: "Memprakirakan beban (deret waktu)", modul: ["4E.02","4E.03"] },
+          { nama: "Mendeteksi anomali konsumsi", modul: ["5E.04"] }
+        ] },
+      { id: 'P2', nama: "Data Scientist Energi", jenjang: 'E', proyek: "Model prakiraan PLTS + evaluasi akurasi",
+        lab: ["ed-uc-s5","regression-trend"],
+        unit: [
+          { nama: "Memprakirakan beban dan produksi PLTS dengan ML", modul: ["4E.09","5E.02","5E.03"] },
+          { nama: "Mengoptimasi dispatch (LP, MILP)", modul: ["5E.09","5E.10"] },
+          { nama: "Memodelkan degradasi aset", modul: ["5E.06","5E.07","5E.08"] },
+          { nama: "Membangun pipeline data IoT", modul: ["4E.15","4E.16"] },
+          { nama: "Menjalankan MLOps sederhana", modul: ["5E.12","5E.13"] }
+        ] },
+      { id: 'P3', nama: "Lead Analitik Energi", jenjang: 'A', proyek: "Rencana program analitik",
+        lab: ["world-electricity-s5"],
+        unit: [
+          { nama: "Menyusun strategi data utilitas", modul: ["6E.05","6E.07"] },
+          { nama: "Menjaga tata kelola dan privasi data", modul: ["5E.16","6E.08"] },
+          { nama: "Mengelola produk analitik", modul: ["5E.15","6E.06"] }
+        ] }
+    ] },
+    // Sustainability & Carbon Academy
+    S11: { rumpun: 'B', peran: [
+      { id: 'P1', nama: "Analis Emisi GRK", jenjang: 'E', proyek: "Inventarisasi GRK satu pabrik",
+        lab: ["karbon-aksi","world-electricity-s11"],
+        unit: [
+          { nama: "Menerapkan prinsip GHG Protocol", modul: ["3K.02","3K.03"] },
+          { nama: "Menginventarisasi Scope 1 dan 2", modul: ["3K.04","3K.18"] },
+          { nama: "Menghitung Scope 3", modul: ["5K.06"] },
+          { nama: "Memilih faktor emisi (termasuk grid Indonesia)", modul: [] },
+          { nama: "Membangun kalkulator emisi", modul: ["3K.15"] },
+          { nama: "Menyusun laporan dan menyiapkan verifikasi (ISO 14064)", modul: ["4K.05"] }
+        ] },
+      { id: 'P2', nama: "Spesialis Karbon dan ESG", jenjang: 'E', proyek: "Rencana dekarbonisasi + estimasi kredit",
+        lab: ["karbon-aksi"],
+        unit: [
+          { nama: "Menetapkan target dan jalur dekarbonisasi", modul: ["3K.11","4K.06","4K.12"] },
+          { nama: "Menyusun proyek dan kredit karbon", modul: ["4K.03","4K.04","5K.13"] },
+          { nama: "Memahami Nilai Ekonomi Karbon nasional", modul: ["4K.02"] },
+          { nama: "Menyusun laporan keberlanjutan", modul: ["3K.10","3K.17","4K.11"] },
+          { nama: "Menjalankan LCA dasar (ISO 14040/44)", modul: ["3K.07","5K.01"] }
+        ] },
+      { id: 'P3', nama: "Manajer Keberlanjutan", jenjang: 'A', proyek: "Strategi net zero 2030–2050",
+        lab: ["karbon-aksi"],
+        unit: [
+          { nama: "Menyusun strategi net zero perusahaan", modul: ["4K.16","5K.04","6K.02"] },
+          { nama: "Mengelola risiko transisi dan CBAM", modul: ["4K.07","6K.04"] },
+          { nama: "Memimpin pelaporan sesuai IFRS S1/S2", modul: ["5K.11","6K.03"] }
+        ] }
+    ] },
+    // Energy Policy Academy
+    S19: { rumpun: 'B', peran: [
+      { id: 'P1', nama: "Analis Kebijakan Energi", jenjang: 'E', proyek: "Policy brief + model dampak tarif",
+        lab: ["power-sys"],
+        unit: [
+          { nama: "Memetakan kerangka hukum dan kelembagaan energi", modul: ["3T.05","3T.08"] },
+          { nama: "Menganalisis tarif dan subsidi listrik", modul: ["3T.11","3T.12"] },
+          { nama: "Membaca RUKN dan RUPTL", modul: ["3T.07","4T.02"] },
+          { nama: "Menjalankan analisis dampak regulasi", modul: ["3T.17","4T.13","5T.02"] },
+          { nama: "Menghitung ekonomi energi (LCOE, elastisitas)", modul: ["3T.09","3T.10"] },
+          { nama: "Memetakan transisi energi (JETP, NZE 2060)", modul: ["3T.13","3T.15","4T.12"] }
+        ] },
+      { id: 'P2', nama: "Ahli Kebijakan dan Regulasi", jenjang: 'A', proyek: "Evaluasi satu program energi daerah",
+        lab: [],
+        unit: [
+          { nama: "Merancang desain pasar dan skema pengadaan", modul: ["4T.05","4T.07","5T.05"] },
+          { nama: "Menyusun kebijakan harga EBT", modul: ["3T.14","4T.06","5T.01"] },
+          { nama: "Menulis policy brief dan advokasi", modul: ["3T.18","5T.13","6T.09"] },
+          { nama: "Mengevaluasi program", modul: ["5T.11","5T.12"] }
+        ] }
+    ] },
+    // Technical Sales Academy
+    S9: { rumpun: 'B', peran: [
+      { id: 'P1', nama: "Sales Engineer", jenjang: 'P', proyek: "Paket penawaran untuk satu proyek panel atau PLTS",
+        lab: ["boq-panel","wlab-panel-mdp","cs-iec-60364","cable-pulling"],
+        unit: [
+          { nama: "Memahami produk dan aplikasinya", modul: ["3I.02","3I.09"] },
+          { nama: "Menggali kebutuhan dan spesifikasi klien", modul: ["3I.03","3I.06","4I.01"] },
+          { nama: "Menghitung solusi dan kapasitas sederhana", modul: ["4I.02"] },
+          { nama: "Menyusun penawaran teknis dan komersial", modul: ["3I.05","3I.12"] },
+          { nama: "Melakukan presentasi dan demo", modul: ["3I.07"] },
+          { nama: "Bernegosiasi dan menutup penjualan", modul: ["3I.08","3I.18"] },
+          { nama: "Mengelola CRM dan pipeline", modul: ["3I.11"] }
+        ] },
+      { id: 'P2', nama: "Key Account dan Bid Manager", jenjang: 'E', proyek: "Dokumen tender lengkap (teknis, komersial, TKDN)",
+        lab: ["boq-panel"],
+        unit: [
+          { nama: "Mengikuti tender dan e-procurement", modul: ["3I.04","4I.04","4I.16"] },
+          { nama: "Memenuhi syarat TKDN", modul: ["3I.10"] },
+          { nama: "Menjual berbasis nilai dan TCO", modul: ["4I.03","5I.07"] },
+          { nama: "Mengelola kontrak dan termin", modul: ["4I.06","5I.08"] },
+          { nama: "Mengelola key account", modul: ["4I.05","5I.01"] }
+        ] },
+      { id: 'P3', nama: "Kepala Penjualan Teknis", jenjang: 'A', proyek: "Rencana penjualan tahunan",
+        lab: [],
+        unit: [
+          { nama: "Menyusun strategi channel", modul: ["3I.13","4I.08","5I.03"] },
+          { nama: "Memprakirakan penjualan", modul: ["4I.11"] },
+          { nama: "Membina tim sales", modul: ["4I.12","5I.14","6I.10"] }
+        ] }
+    ] },
+    // ISO Management Academy
+    S24: { rumpun: 'B', asli: true, peran: [
+      { id: 'L3', jenjang: 'E' },
+      { id: 'L4', jenjang: 'E' },
+      { id: 'L5', jenjang: 'A' },
+      { id: 'L6', jenjang: 'A' }
+    ] }
+  }
+};

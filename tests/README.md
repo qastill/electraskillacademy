@@ -27,6 +27,7 @@ node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localho
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
+node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
 # butuh server statis + Chromium
@@ -284,23 +285,47 @@ tambah `--shots` untuk memotret ulang praktikum (kunci jawaban tiap kasus diisi
 dan dikirim dulu agar hasil yang terkunci terbuka).
 
 ### `jalur-alur.test.mjs` — halaman Academy satu layar per langkah
-Halaman Academy kini satu keputusan per layar: Energy Audit memilih skema
-(Manajer Energi, Auditor Energi, Pengukuran & Verifikasi) lalu Teori/Praktik,
-Academy lain memilih Teori/Praktik lalu tahap, paket ISO memilih paket lalu
-Teori/Praktik. Tes ini membuka layar pertama dan kedua di ke-23 Academy pada
-1440×900, 1280×720, dan iPhone 12 (tinggi tampilan Safari 664 px) dan gagal
-kalau panggungnya melewati bawah layar, halaman melebar ke samping, atau kartu
-modul/lab sudah muncul sebelum pengguna memilih. Tes ini juga mengklik alur
-S6, S1, dan S24 sampai materi, memastikan Praktik tiap skema hanya berisi lab
-skema itu, tombol kembali dari modul mengembalikan ke langkah yang sama, dan
-tidak ada galat JavaScript.
+Halaman Academy satu keputusan per layar, dan sejak kurikulum per peran semua
+Academy memakai alur yang sama: layar pertama berisi Fondasi & Keselamatan,
+peran kerja (atau skema Energy Audit / paket ISO), dan Lanjutan; sebuah peran
+membuka Teori/Praktik/Proyek akhir; sebuah grup membuka tahap di dalamnya.
+Tes ini membuka SEMUA layar pilihan (layar pertama, kedua grup, dan layar
+Teori/Praktik tiap peran: 138 layar) di ke-23 Academy pada 1440×900, 1280×720,
+dan iPhone 12 (tinggi tampilan Safari 664 px) dan gagal kalau panggungnya
+melewati bawah layar, halaman melebar ke samping, atau kartu modul/lab sudah
+muncul sebelum pengguna memilih. Tes ini juga mengklik alur S6, S1, dan S24
+sampai materi: Praktik tiap skema hanya berisi lab skema itu, Teori sebuah
+peran dikelompokkan per unit kerja, Proyek akhir menampilkan rubriknya, grup
+Fondasi membuka Gerbang Keselamatan, tombol kembali mengembalikan ke langkah
+yang sama, dan tidak ada galat JavaScript.
+
+### `kurikulum-peran.test.mjs` — kurikulum per peran kerja
+Enam tingkat L1–L6 diganti susunan Fondasi & Keselamatan → peran kerja →
+Lanjutan. `data/app-data.js` tidak diubah; `kurikulum-peran.js` menyusun ulang
+`CURRICULUM` dari `data/kurikulum-peran.js` saat halaman dimuat. Tes ini gagal
+kalau data menyebut kode modul atau lab yang tidak ada, memakai satu modul dua
+kali dalam satu Academy, atau ada peran tanpa jenjang, unit kerja, atau proyek
+akhir; kalau sesudah disusun ada modul yang hilang, dobel, atau tanpa tahap
+(katalog harus tetap mencatat tiap modul sekali); kalau fondasi lama L1/L2
+ikut berubah; atau kalau tanpa berkas data mesin tetap mengubah kurikulum
+(cadangan ke alur lama). Daftar unit kerja yang materinya belum ada ("Sedang
+ditulis") dan daftar peran tanpa lab dikunci di tes, supaya penambahannya
+disengaja. Tes ini juga menjaga kejujuran proyek akhir (rubrik penuh dulu baru
+bisa dinyatakan selesai, dan ditulis sebagai penilaian mandiri), Gerbang
+Keselamatan (lima modul, skor minimal 70), skema Energy Audit dan paket ISO
+yang tidak diberi unit atau proyek buatan, serta halaman verifikasi yang
+menampilkan nama peran, bukan kode tahap.
 
 ### `kelulusan.test.mjs` — selebrasi dan sertifikat Kelulusan Pelatihan
 Sertifikat level terbit begitu Teori satu tahap lulus. Kelulusan Pelatihan
 adalah tingkat di atasnya: terbit setelah seluruh Teori (semua modul lulus,
 rata-rata ≥70) DAN seluruh lab wajib di daftar Praktik selesai, per skema/paket
-untuk Energy Audit dan ISO, per Academy untuk yang lain. Lab wajib = lab yang
-punya panduan + soal bukti paham (bisa ditandai "Selesai"). Tes ini gagal kalau
+untuk Energy Audit dan ISO, per peran kerja untuk Academy lain. Untuk peran
+kerja, modul Gerbang Keselamatan ikut dihitung dan proyek akhir (penilaian
+mandiri dengan rubrik) wajib dinyatakan selesai; peran tanpa lab berpanduan
+lulus lewat Teori + Proyek akhir, dan tahap fondasi/lanjutan tidak punya
+kelulusan sendiri. Lab wajib = lab yang punya panduan + soal bukti paham (bisa
+ditandai "Selesai"). Tes ini gagal kalau
 daftar lab berpanduan di `academy-labs.js` tidak sama dengan `LAB_PANDUAN`
 (kelulusan bisa mustahil atau ada lab terlewat), kalau sertifikat terbit
 sebelum syaratnya lengkap atau terbit dua kali, kalau satuan tanpa lab wajib
