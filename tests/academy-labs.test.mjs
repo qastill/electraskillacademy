@@ -154,6 +154,33 @@ const rinci = Object.keys(PETA)
   .map(t => `${t}:${(praktik(t).match(/class="prak-card"/g) || []).length}`).join(' ');
 console.log(`Kartu/Academy: ${rinci}`);
 
+// Praktik per skema/paket (S6, S24): tiap skema punya labnya sendiri, setiap
+// id yang dipetakan benar-benar ada dan lolos saringan, dan kartunya hanya
+// memuat lab skema itu (bukan seluruh lab jalur).
+const SKEMA = ctx.window.ESA_SKEMA_LABS;
+assert(SKEMA && Object.keys(SKEMA).length, 'peta lab per skema dimuat');
+const levelSah = new Set(Object.keys(ctx.window.ESA_SKEMA_LABS));
+for (const k of ['S6_L3', 'S6_L4', 'S6_L5', 'S24_L3', 'S24_L4', 'S24_L5', 'S24_L6']) {
+  assert(levelSah.has(k), `${k}: skema tanpa peta lab`);
+}
+for (const [kunci, peta] of Object.entries(SKEMA)) {
+  const [track, level] = kunci.split('_');
+  const harap = [];
+  for (const jenis of ['sim', 'vlab', 'calc']) {
+    for (const id of peta[jenis] || []) {
+      assert(punya[jenis].has(id), `${kunci}: ${NAMA[jenis]} "${id}" tidak ada atau tersaring`);
+      harap.push(id);
+    }
+  }
+  const out = praktik(track, level);
+  const ids = [...out.matchAll(/class="prak-card" data-lab="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, harap, `${kunci}: kartu lab harus persis sesuai peta skemanya`);
+  assert.equal(ctx.window.esaAcademyPracticeCount(track, level), harap.length);
+}
+// Skema S6 memang dibedakan: lab utama tiap skema tidak bocor ke skema lain.
+assert(!praktik('S6', 'L3').includes('data-lab="mrv-gedung"') && !praktik('S6', 'L5').includes('data-lab="manajer-energi"'));
+console.log(`PASS praktik per skema: ${Object.keys(SKEMA).length} skema/paket, kartu sesuai peta`);
+
 // Every visible practice card has artwork, and every book can render a fallback.
 for (const track of Object.keys(PETA)) {
   const markup = praktik(track);

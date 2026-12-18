@@ -56,6 +56,26 @@
     S23: { vlab: ['power-sys', 'power-elec'], calc: ['max-demand', 'cs-iec-60364'] }
   };
 
+  // Lab per skema/paket. Jalur sertifikasi (S6) dan katalog pelatihan (S24)
+  // dipilih per skema, jadi bagian Praktiknya ikut spesifik: Manajer Energi
+  // tidak perlu melihat lab audit lapangan, dan sebaliknya. Satu lab boleh
+  // muncul di lebih dari satu skema bila memang dipakai di keduanya. Kunci:
+  // jalur_tingkat (sama dengan LEVEL_OVERRIDES). Urutan = urutan tampil.
+  const SKEMA = {
+    // Manajer Energi (SKKNI 33/2023): menjalankan SME ISO 50001; Lighting
+    // Retrofit ROI untuk latihan rencana aksi (hemat, biaya, payback).
+    S6_L3: { sim: ['manajer-energi', 'lighting-retrofit'] },
+    // Auditor Energi (SKKNI 53/2018): audit lapangan, pengukuran, peluang hemat.
+    S6_L4: { sim: ['audit-gedung', 'wlab-power-monitor', 'lighting-retrofit', 'wiring-s6'], vlab: ['measure'], calc: ['max-demand'] },
+    // Pengukuran & Verifikasi (SKKNI 223/2020): ukur-lapor-verifikasi dan meter.
+    S6_L5: { sim: ['mrv-gedung', 'wlab-power-monitor'], vlab: ['measure'] },
+    // Paket ISO (S24).
+    S24_L3: { sim: ['manajer-energi', 'audit-gedung', 'mrv-gedung'] },
+    S24_L4: { sim: ['manajer-energi', 'audit-gedung'] },
+    S24_L5: { sim: ['audit-gedung', 'lighting-retrofit'], vlab: ['measure'] },
+    S24_L6: { sim: ['mrv-gedung'] }
+  };
+
   // Batas kartu yang ditampilkan. Tujuannya mengedukasi, bukan memamerkan
   // katalog: satu-dua baris kartu masih terbaca sekilas, sedangkan sepuluh
   // kartu membuat orang berhenti membaca. Sisanya tetap bisa dibuka lewat
@@ -108,7 +128,22 @@
     return bentuk(jenis, item);
   }
 
-  function kumpulkan(trackId) {
+  function kumpulkanSkema(kunci) {
+    const peta = SKEMA[kunci];
+    if (!peta) return null;
+    const hasil = [];
+    for (const jenis of ['sim', 'vlab', 'calc']) {
+      for (const id of peta[jenis] || []) {
+        const lab = cari(jenis, id);
+        if (lab && !hasil.some((h) => h.id === lab.id)) hasil.push(lab);
+      }
+    }
+    return hasil;
+  }
+
+  function kumpulkan(trackId, levelId) {
+    const khusus = levelId ? kumpulkanSkema(trackId + '_' + levelId) : null;
+    if (khusus) return khusus;
     const hasil = indeks('sim')
       .filter((s) => s.jalur === trackId && s.working !== false)
       .map((s) => bentuk('sim', s));
@@ -148,10 +183,11 @@
       </button>`;
   }
 
-  /* HTML bagian "Praktik" untuk satu Academy. Dirakit renderLevels() ke dalam
-     #journey-praktik yang tersembunyi sampai tombol Praktik di sambutan diklik. */
-  window.esaAcademyPracticeHtml = function (trackId) {
-    const semua = kumpulkan(trackId);
+  /* HTML bagian "Praktik" untuk satu Academy, atau untuk satu skema/paket bila
+     levelId diberikan dan skemanya punya peta sendiri. Dirakit renderLevels()
+     sebagai isi langkah Praktik. opsi.judul mengganti judul bawaan. */
+  window.esaAcademyPracticeHtml = function (trackId, levelId, opsi = {}) {
+    const semua = kumpulkan(trackId, levelId);
     if (!semua.length) return '';
     const labs = semua.slice(0, BATAS);
     const sisa = semua.length - labs.length;
@@ -161,8 +197,8 @@
         <header class="prak-head">
           <div>
             <span class="prak-eyebrow">Lab &amp; simulator</span>
-            <h3 id="prak-judul">Praktik bidang ini</h3>
-            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Modul dan videonya ada di tombol Teori.</p>
+            <h3 id="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
+            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Modul dan videonya ada di bagian Teori.</p>
           </div>
           <span class="prak-count">${semua.length} lab</span>
         </header>
@@ -171,5 +207,9 @@
       </section>`;
   };
 
+  // Jumlah lab untuk kartu pilihan Praktik (tanpa merakit HTML-nya).
+  window.esaAcademyPracticeCount = (trackId, levelId) => kumpulkan(trackId, levelId).length;
+
   window.ESA_ACADEMY_LABS = PETA;
+  window.ESA_SKEMA_LABS = SKEMA;
 })();

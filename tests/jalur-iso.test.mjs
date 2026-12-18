@@ -85,7 +85,10 @@ assert.match(baca('tools/materi-s6-renderer.js'), /if \(typeof window !== 'undef
 console.log('PASS muat   : materi dan bank soal per berkas, perender sekali');
 
 // 5. Bahasa paket, bukan skema BNSP
-assert.match(html, /\$\{paket \? 'Pilih paket pelatihanmu' : 'Pilih skema sertifikasimu'\}/);
-assert.match(baca('academy-journey.js'), /opsi\.paket \? `\$\{data\.length\} PAKET PELATIHAN`/);
+assert.match(html, /\$\{paket \? 'Pilih paket pelatihanmu\.?' : 'Pilih skema sertifikasimu\.?'\}/);
+assert.match(html, /lencana: paket \? `\$\{data\.length\} PAKET PELATIHAN` : `\$\{data\.length\} SKEMA BNSP`/);
+// Di ponsel pengantar layar pertama disembunyikan, jadi pernyataan jenis
+// sertifikat paket wajib tampil di layar Teori/Praktik paket.
+assert.match(html, /paket \? ' <span class="jl-catatan">Sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP/);
 assert.match(X.stageIntro, /bukan sertifikat kompetensi BNSP/);
 console.log('PASS bahasa : S24 disebut paket pelatihan, bukan skema BNSP');

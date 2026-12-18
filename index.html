@@ -1919,7 +1919,7 @@ html.esa-pop-buka{overflow:hidden}
           <span style="margin: 0 8px; color: rgba(26,29,46,0.3);">›</span>
           <span style="color: var(--ink-dim); font-weight: 500;">Jalur Karir</span>
           <span style="margin: 0 8px; color: rgba(26,29,46,0.3);">›</span>
-          <span id="jalur-bc-name" style="color: var(--ink); font-weight: 600;"></span>
+          <span id="jalur-bc-name" style="color: var(--ink); font-weight: 600;"></span><span id="jalur-bc-langkah"></span>
         </div>
         <h2><span id="jalur-track-name"></span></h2>
         <p>Enam tingkat berurutan, <strong><span id="jalur-total-modules">0</span> modul</strong> — dari nol sampai konsultan.</p>
@@ -4346,7 +4346,7 @@ function onPaymentSuccess() {
 function unlockAndShowContent() {
   // Re-render jalur detail if currently open
   if (currentTrackId) {
-    openJalur(currentTrackId);
+    openJalur(currentTrackId, { pertahankan: true });
   }
 
   // Show success toast
@@ -7300,7 +7300,7 @@ function openCourses() {
 }
 window.openCourses = openCourses;
 
-function openJalur(trackId) {
+function openJalur(trackId, opsi = {}) {
   const meta = TRACKS_META[trackId];
   // Modul fondasi (L1/L2) dipakai bersama semua jalur, jadi tidak punya entri
   // TRACKS_META. Alihkan ke katalog yang difilter Fondasi supaya tidak error.
@@ -7329,13 +7329,16 @@ function openJalur(trackId) {
       || typeof window.MODULE_HOOKS === 'undefined') {
     esaLoadModuleMedia(function () {
       esaLoadYoutubeMap(function () {
-        esaLoadModuleHooks(function () { openJalur(trackId); });
+        esaLoadModuleHooks(function () { openJalur(trackId, opsi); });
       });
     });
     return;
   }
 
   if (currentTrackId !== trackId) _esaActiveLevel = 'L1';
+  // Membuka Academy selalu mulai dari layar pertama; kembali dari modul
+  // (opsi.pertahankan) melanjutkan langkah terakhir, mis. daftar modul.
+  if (!opsi.pertahankan || currentTrackId !== trackId) { window._esaJl = { track: trackId, langkah: 'pilih' }; window._esaBagian = 'teori'; }
   currentTrackId = trackId;
   const trackModules = CURRICULUM[trackId] || [];
   const foundationL1 = CURRICULUM['L1'] || [];
@@ -7537,17 +7540,30 @@ function esaLevelCoverBg(levelId) {
     : 'linear-gradient(135deg,#1a1d2e,#2d3148)';
 }
 
+// Langkah halaman Academy, satu layar per keputusan (lihat academy-journey.js):
+//   'pilih'  layar pertama: kartu skema (jalur skema) atau Teori/Praktik (jalur tahap)
+//   'bagian' jalur skema: Teori atau Praktik untuk skema terpilih
+//   'tahap'  jalur tahap: pilih tahap untuk Teori
+//   'materi' isinya: daftar modul, lab, atau katalog pelatihan
+// Status disimpan per jalur supaya bertahan saat renderLevels() dipanggil
+// ulang (mis. sesudah kuis), dan di-reset openJalur() saat Academy dibuka.
+window._esaJl = { track: null, langkah: 'pilih' };
+window.esaJalurKe = function (langkah, opsi = {}) {
+  if (opsi.level) _esaActiveLevel = opsi.level;
+  if (opsi.bagian) window._esaBagian = opsi.bagian;
+  window._esaJl = { track: currentTrackId, langkah };
+  renderLevels(currentTrackId);
+  // Tiap langkah dimulai dari atas supaya pilihannya terlihat utuh.
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  const h = document.getElementById('jl-judul');
+  if (h) h.focus({ preventScroll: true });
+};
+
+// Pindah tingkat/skema langsung ke daftar modulnya (dipakai tombol tahap
+// sebelumnya/berikutnya di panel dan pemanggil lama toggleLevel()).
 window.esaSetLevel = function (levelId, trackId) {
-  _esaActiveLevel = levelId;
-  renderLevels(trackId || currentTrackId);
-  // Gulir ke awal panel, bukan ke puncak halaman — supaya peta alur tetap terlihat.
-  const el = document.getElementById('esa-level-panel');
-  if (el) {
-    const y = el.getBoundingClientRect().top + window.scrollY - 92;
-    window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    el.setAttribute('tabindex', '-1');
-    el.focus({preventScroll:true});
-  }
+  if (trackId && trackId !== currentTrackId) currentTrackId = trackId;
+  esaJalurKe('materi', { level: levelId, bagian: 'teori' });
 };
 
 function renderLevels(trackId) {
@@ -7577,9 +7593,6 @@ function renderLevels(trackId) {
   const skema = !!trackExtra.customStages;
   // Katalog pelatihan (S24): tahapnya paket pelatihan, bukan skema BNSP.
   const paket = trackExtra.stageLabel === 'paket';
-  // Bagian yang terbuka (Teori/Praktik) bertahan saat render ulang di jalur
-  // yang sama, dan kembali ke Teori setiap kali pindah Academy.
-  if (window._esaBagianJalur !== trackId) { window._esaBagian = 'teori'; window._esaBagianJalur = trackId; }
   const stageName = d => trackExtra.customStages ? d.lvl.name : LV[d.idx].name;
 
   // --- Rangkum tiap tingkat sekali, dipakai peta alur maupun panel ---
@@ -7624,72 +7637,6 @@ function renderLevels(trackId) {
   const prev = activeIdx > 0 ? data[activeIdx - 1] : null;
   const next = activeIdx < data.length - 1 ? data[activeIdx + 1] : null;
 
-  // --- Peta alur: newbie → konsultan, tiap simpul bisa diklik ---
-  const nodes = data.map((d, i) => {
-    const cls = ['lvlflow-node', 'is-' + d.status];
-    if (d.lvl.id === _esaActiveLevel) cls.push('active');
-    const tick = d.status === 'done' ? '✓' : d.num;
-    return `
-      ${i > 0 ? '<li class="lvlflow-arrow" aria-hidden="true">→</li>' : ''}
-      <li class="${cls.join(' ')}">
-        <button type="button" onclick="esaSetLevel('${d.lvl.id}','${trackId}')"
-                aria-current="${d.lvl.id === _esaActiveLevel ? 'step' : 'false'}">
-          <span class="lvlflow-thumb" style="background:${esaLevelCoverBg(d.lvl.id)}">${window.esaJourneyCover ? esaJourneyCover(trackId, d.lvl.id, d.num) : esaLevelCover(d.lvl.id)}<span class="n">${tick}</span></span>
-          <span class="lvlflow-name">${escapeHtml(stageName(d))}</span>
-          <span class="lvlflow-tag">${escapeHtml(trackExtra.customStages ? (d.lvl.subtitle || '') : (LEVEL_TAGLINES[d.lvl.id] || d.lvl.subtitle || ''))}</span>
-          <span class="lvlflow-meta">${d.total} modul${d.passed ? ` · ${d.passed} lulus` : ''}</span>
-        </button>
-      </li>`;
-  }).join('');
-
-  // --- Jalur sertifikasi: pilihan skema yang setara, bukan tahapan ---
-  // Skema BNSP berdiri sendiri-sendiri (sertifikat berbeda), jadi tidak ada
-  // nomor tahap, panah, atau tombol "berikutnya". Peserta memilih satu skema
-  // dan langsung melihat unit kompetensinya.
-  const skemaHtml = () => {
-    const kartu = data.map(d => {
-      const [kode, ...rinci] = String(d.lvl.subtitle || '').split(' · ');
-      const aktif = d.lvl.id === _esaActiveLevel;
-      return `
-        <button type="button" class="skema-kartu${aktif ? ' is-aktif' : ''}" aria-pressed="${aktif}"
-                onclick="esaSetLevel('${d.lvl.id}','${trackId}')">
-          <span class="skema-foto">${window.esaSkemaCover ? esaSkemaCover(trackId, d.lvl.id, d.lvl.name) : esaLevelCover(d.lvl.id)}</span>
-          <span class="skema-isi">
-            <span class="skema-kode">${escapeHtml(kode)}</span>
-            <span class="skema-nama">${escapeHtml(d.lvl.name)}</span>
-            ${d.lvl.untuk ? `<span class="skema-untuk">${escapeHtml(d.lvl.untuk)}</span>` : ''}
-            <span class="skema-meta">${escapeHtml(rinci.join(' · ') || `${d.total} modul`)}${d.passed ? ` · <b>${d.passed}/${d.total} lulus</b>` : ''}</span>
-          </span>
-          <span class="skema-tanda" aria-hidden="true">${aktif ? '✓' : ''}</span>
-        </button>`;
-    }).join('');
-    return `
-    <section class="skema" id="academy-roadmap" aria-labelledby="skema-judul">
-      <header class="skema-head">
-        <span class="skema-eyebrow">${paket ? 'Paket pelatihan' : 'Sertifikasi BNSP'}</span>
-        <h3 id="skema-judul">${paket ? 'Pilih paket pelatihanmu' : 'Pilih skema sertifikasimu'}</h3>
-        <p>${escapeHtml(trackExtra.stageIntro || '')}</p>
-        ${paket && window.ESA_PAKET_ISO ? `<a class="skema-katalog-link" href="#esa-katalog" onclick="event.preventDefault();document.getElementById('esa-katalog').scrollIntoView({behavior:'smooth',block:'start'})">Lihat katalog ${window.ESA_PAKET_ISO.katalog.length} pelatihan</a>` : ''}
-      </header>
-      <div class="skema-daftar">${kartu}</div>
-    </section>`;
-  };
-
-  const flow = skema ? skemaHtml() : `
-    <div class="lvlflow" id="academy-roadmap">
-      <div class="lvlflow-head">
-        <div class="lvlflow-title">
-          <b>${['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam'][data.length] || data.length} tahap. Satu perjalanan.</b>
-          <span>${escapeHtml(trackExtra.stageIntro || 'Fondasi → spesialisasi → pendalaman. Pilih tahap untuk melihat modul dan misinya.')}</span>
-        </div>
-        <div class="lvlflow-nav">
-          <button type="button" class="lvlflow-btn" ${prev ? `onclick="esaSetLevel('${prev.lvl.id}','${trackId}')"` : 'disabled'}>‹ Sebelumnya</button>
-          <button type="button" class="lvlflow-btn primary" ${next ? `onclick="esaSetLevel('${next.lvl.id}','${trackId}')"` : 'disabled'}>Tingkat berikutnya ›</button>
-        </div>
-      </div>
-      <ol class="lvlflow-track">${nodes}</ol>
-    </div>`;
-
   // --- Panel tingkat aktif ---
   const a = active;
   const kartuModul = list => list.map(m => {
@@ -7714,9 +7661,8 @@ function renderLevels(trackId) {
 
   const panel = `
     <div class="lvlpanel" id="esa-level-panel">
-      <div class="journey-episodes">${skema
-        ? `<div><span class="journey-eyebrow">${paket ? '' : 'SKEMA '}${escapeHtml(String(a.lvl.subtitle || '').split(' · ')[0])}</span><h3>${escapeHtml(a.lvl.name)} · Daftar modul</h3></div>`
-        : `<div><span class="journey-eyebrow">TAHAP ${a.num} DARI ${data.length}</span><h3>${escapeHtml(a.lvl.name)} · Episode belajar</h3></div>`}<span>${a.passed}/${a.total} modul lulus</span></div>
+      <div class="journey-episodes"><h3>${skema ? 'Daftar modul' : 'Episode belajar'}</h3>
+        <div class="jl-episodes-aksi"><span>${a.passed}/${a.total} modul lulus</span>${a.total ? `<button type="button" class="jl-lanjut" onclick="startLevel('${a.lvl.id}','${trackId}')">${a.complete ? 'Ulangi dari awal' : a.passed ? 'Lanjutkan' : 'Mulai modul 1'}</button>` : ''}</div></div>
       ${grid}
       ${skema ? '' : `<div class="lvlpanel-foot">
         ${prev ? `<button type="button" class="lvlflow-btn" onclick="esaSetLevel('${prev.lvl.id}','${trackId}')">‹ ${escapeHtml(stageName(prev))}</button>` : '<span></span>'}
@@ -7724,19 +7670,117 @@ function renderLevels(trackId) {
       </div>`}
     </div>`;
 
-  // Halaman Academy: sambutan, lalu dua bagian yang dipilih lewat tombol
-  // Teori/Praktik di sambutan. TEORI (peta tingkat atau pilihan skema + daftar
-  // modul) tampil lebih dulu; PRAKTIK (lab & simulator) tersembunyi sampai
-  // tombol Praktik diklik, supaya halaman utama tidak dipenuhi kartu lab.
-  const praktik = window.esaAcademyPracticeHtml ? esaAcademyPracticeHtml(trackId) : '';
-  const bagian = praktik && window._esaBagian === 'praktik' ? 'praktik' : 'teori';
-  const hero = window.esaJourneyHero
-    ? esaJourneyHero(trackId, data, { skema, paket, aktif: _esaActiveLevel, adaPraktik: !!praktik, bagian })
-    : '';
-  const katalog = paket ? esaKatalogIsoHtml() : '';
-  const teori = `<div class="journey-bagian" id="journey-teori" data-bagian="teori"${bagian === 'praktik' ? ' hidden' : ''}>${flow}${panel}${katalog}</div>`;
-  const lab = praktik ? `<div class="journey-bagian" id="journey-praktik" data-bagian="praktik"${bagian === 'praktik' ? '' : ' hidden'}>${praktik}</div>` : '';
-  list.innerHTML = hero + teori + lab;
+  // ---- Halaman Academy: satu layar per langkah (academy-journey.js) ----
+  // Jalur skema: skema → Teori/Praktik → materi. Jalur tahap: Teori/Praktik →
+  // (Teori) tahap → materi; labnya per bidang, bukan per tahap, jadi Praktik
+  // langsung berisi lab. Tiap layar hanya memuat satu keputusan.
+  if (!window._esaJl || window._esaJl.track !== trackId) { window._esaJl = { track: trackId, langkah: 'pilih' }; window._esaBagian = 'teori'; }
+  const tema = typeof window.esaJalurTema === 'function' && window.esaJalurTema(trackId);
+  const jumlahLab = lv => (typeof window.esaAcademyPracticeCount === 'function' ? window.esaAcademyPracticeCount(trackId, lv) : 0);
+  const labJalur = skema ? 0 : jumlahLab();
+  const totalSemua = data.reduce((n, d) => n + d.total, 0);
+  const lulusSemua = data.reduce((n, d) => n + d.passed, 0);
+  const progres = { passed: lulusSemua, total: totalSemua };
+  const namaAcademy = (window.ACADEMY_NAMES && window.ACADEMY_NAMES[trackId]) || (TRACKS_META[trackId] || {}).name || trackId;
+  const namaPendek = namaAcademy.replace(' Academy', '');
+  const T = (window.ESA_ACADEMY_THEMES && window.ESA_ACADEMY_THEMES[trackId]) || [];
+  const ke = (lk, o) => `esaJalurKe('${lk}'${o ? ',' + JSON.stringify(o).replace(/"/g, "'") : ''})`;
+  const rinci = d => String(d.lvl.subtitle || '').split(' · ');
+  const metaModul = d => `${d.total} modul${d.passed ? ` · <b>${d.passed} lulus</b>` : ''}`;
+  const pertama = skema || labJalur ? 'pilih' : 'tahap';
+  let langkah = window._esaJl.langkah;
+  if (skema && langkah === 'tahap') langkah = 'bagian';
+  if (!skema && langkah === 'bagian') langkah = 'pilih';
+  if (langkah === 'pilih' && !skema && !labJalur) langkah = 'tahap';
+  let bagian = window._esaBagian === 'praktik' || window._esaBagian === 'katalog' ? window._esaBagian : 'teori';
+  if (bagian === 'katalog' && !paket) bagian = 'teori';
+  if (bagian === 'praktik' && !(skema ? jumlahLab(a.lvl.id) : labJalur)) bagian = 'teori';
+  if (!tema) { langkah = 'materi'; bagian = 'teori'; }
+
+  let isi = '';
+  const jejak = []; // remah langkah untuk breadcrumb: { label, aksi? }
+  if (langkah === 'pilih' && skema) {
+    const kartu = data.map(d => {
+      const n = jumlahLab(d.lvl.id);
+      return esaJalurKartuSkema({ trackId, levelId: d.lvl.id, kode: rinci(d)[0], nama: d.lvl.name, untuk: d.lvl.untuk,
+        meta: metaModul(d) + (n ? ` · ${n} lab` : ''), aksi: ke('bagian', { level: d.lvl.id }) });
+    }).join('');
+    const katalog = paket && window.ESA_PAKET_ISO && window.ESA_PAKET_ISO.katalog
+      ? ` <button type="button" class="jl-tautan" onclick="${ke('materi', { bagian: 'katalog' })}">Lihat katalog ${window.ESA_PAKET_ISO.katalog.length} pelatihan</button>` : '';
+    isi = esaJalurPanggung({ trackId, langkah, lencana: paket ? `${data.length} PAKET PELATIHAN` : `${data.length} SKEMA BNSP`, sub: T[2],
+      teks: `<strong>${paket ? 'Pilih paket pelatihanmu.' : 'Pilih skema sertifikasimu.'}</strong> <span class="jl-intro">${escapeHtml(trackExtra.stageIntro || '')}</span>${katalog}`,
+      progres, pilihan: kartu, n: data.length });
+  } else if (langkah === 'bagian') {
+    const n = jumlahLab(a.lvl.id);
+    const kartu = esaJalurKartuBagian({ bagian: 'teori', judul: 'Teori', desc: paket ? 'Modul, video, dan kuis di setiap modul.' : 'Modul per unit kompetensi, lengkap dengan video dan kuis.',
+        meta: metaModul(a), aksi: ke('materi', { bagian: 'teori' }) })
+      + esaJalurKartuBagian({ bagian: 'praktik', judul: 'Praktik', desc: `Lab dan simulator untuk ${a.lvl.name}. Ubah angkanya, lihat akibatnya.`,
+        meta: n ? `${n} lab` : 'Lab untuk bagian ini sedang disiapkan', aksi: ke('materi', { bagian: 'praktik' }), nonaktif: !n });
+    isi = esaJalurPanggung({ trackId, langkah, kicker: namaPendek.toUpperCase(), lencana: rinci(a)[0], judul: a.lvl.name, sub: rinci(a).slice(1).join(' · '),
+      // Paket ISO: pernyataan jenis sertifikat ikut tampil di sini, karena di
+      // ponsel pengantar layar pertama disembunyikan agar tetap satu layar.
+      teks: `<span class="jl-untuk">${escapeHtml(a.lvl.untuk || '')}</span>` + (paket ? ' <span class="jl-catatan">Sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</span>' : ''),
+      kembali: { label: paket ? 'Semua paket' : 'Semua skema', aksi: ke('pilih') },
+      potret: window.esaSkemaCover ? esaSkemaCover(trackId, a.lvl.id) : '', pilihan: kartu, n: 2 });
+    jejak.push({ label: a.lvl.name });
+  } else if (langkah === 'pilih') {
+    const kartu = esaJalurKartuBagian({ bagian: 'teori', judul: 'Teori', desc: `${data.length} tahap dari fondasi sampai pendalaman. Modul, video, dan kuis.`,
+        meta: `${totalSemua} modul${lulusSemua ? ` · <b>${lulusSemua} lulus</b>` : ''}`, aksi: ke('tahap') })
+      + esaJalurKartuBagian({ bagian: 'praktik', judul: 'Praktik', desc: 'Lab, simulator, dan kalkulator bidang ini. Ubah angkanya, lihat akibatnya.',
+        meta: `${labJalur} lab`, aksi: ke('materi', { bagian: 'praktik' }) });
+    isi = esaJalurPanggung({ trackId, langkah, lencana: `${data.length} TAHAP`, sub: T[2],
+      teks: `<strong>Di sini kamu akan belajar</strong> ${escapeHtml(T[3] || '')}`, progres, pilihan: kartu, n: 2 });
+  } else if (langkah === 'tahap') {
+    const kartu = data.map(d => esaJalurKartuTahap({ trackId, levelId: d.lvl.id, num: d.num, nama: stageName(d),
+      tag: LEVEL_TAGLINES[d.lvl.id] || d.lvl.subtitle || '', meta: metaModul(d), status: d.status,
+      aksi: ke('materi', { bagian: 'teori', level: d.lvl.id }) })).join('');
+    isi = esaJalurPanggung({ trackId, langkah, kicker: labJalur ? `${namaPendek.toUpperCase()} · TEORI` : undefined, lencana: `${data.length} TAHAP`,
+      judul: labJalur ? 'Pilih tahap' : undefined, sub: labJalur ? `${['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam'][data.length] || data.length} tahap. Satu perjalanan.` : T[2],
+      teks: escapeHtml(trackExtra.stageIntro || 'Fondasi, spesialisasi, lalu pendalaman. Mulai dari tahap yang sesuai kemampuanmu.'),
+      kembali: labJalur ? { label: namaPendek, aksi: ke('pilih') } : null, progres, pilihan: kartu, n: data.length });
+    if (labJalur) jejak.push({ label: 'Teori' });
+  } else if (!tema) {
+    isi = panel;
+  } else {
+    // Langkah materi.
+    const nLab = skema ? jumlahLab(a.lvl.id) : labJalur;
+    const keTeori = skema ? ke('materi', { bagian: 'teori' }) : ke('tahap');
+    const kePraktik = nLab ? ke('materi', { bagian: 'praktik' }) : null;
+    if (bagian === 'katalog') {
+      isi = esaJalurKepalaMateri({ eyebrow: 'Katalog pelatihan', judul: `${namaPendek} · Katalog`, kembali: { label: namaPendek, aksi: ke('pilih') } }) + esaKatalogIsoHtml();
+      jejak.push({ label: 'Katalog' });
+    } else if (bagian === 'praktik') {
+      const judul = skema ? `${a.lvl.name} · Praktik` : `${namaPendek} · Praktik`;
+      isi = esaJalurKepalaMateri({ eyebrow: skema ? rinci(a)[0] : 'Lab & simulator', judul,
+          kembali: skema ? { label: a.lvl.name, aksi: ke('bagian') } : { label: namaPendek, aksi: ke('pilih') },
+          bagian, sakelar: { teori: keTeori, praktik: kePraktik } })
+        + esaAcademyPracticeHtml(trackId, skema ? a.lvl.id : undefined, { judul: skema ? `Lab untuk ${a.lvl.name}` : 'Praktik bidang ini' });
+      if (skema) jejak.push({ label: a.lvl.name, aksi: ke('bagian') });
+      jejak.push({ label: 'Praktik' });
+    } else {
+      isi = esaJalurKepalaMateri({ eyebrow: skema ? rinci(a)[0] : `TAHAP ${a.num} DARI ${data.length}`, judul: `${skema ? a.lvl.name : stageName(a)} · Teori`,
+          kembali: skema ? { label: a.lvl.name, aksi: ke('bagian') } : { label: 'Semua tahap', aksi: ke('tahap') },
+          bagian, sakelar: { teori: keTeori, praktik: kePraktik } }) + panel;
+      if (skema) jejak.push({ label: a.lvl.name, aksi: ke('bagian') });
+      else jejak.push({ label: 'Teori', aksi: ke('tahap') });
+      jejak.push({ label: skema ? 'Teori' : stageName(a) });
+    }
+  }
+  window._esaJl = { track: trackId, langkah };
+  window._esaBagian = bagian;
+  list.dataset.langkah = langkah;
+  list.innerHTML = isi;
+
+  // Breadcrumb di atas halaman ikut langkahnya; nama Academy kembali ke layar pertama.
+  const bcLangkah = document.getElementById('jalur-bc-langkah');
+  if (bcLangkah) bcLangkah.innerHTML = jejak.map((x, i) => '<span class="jl-bc-sep" aria-hidden="true">›</span>'
+    + (x.aksi && i < jejak.length - 1 ? `<a class="jl-bc-link" onclick="${x.aksi}">${escapeHtml(x.label)}</a>` : `<span class="jl-bc-kini">${escapeHtml(x.label)}</span>`)).join('');
+  const bcNama = document.getElementById('jalur-bc-name');
+  if (bcNama) {
+    const bisa = tema && langkah !== pertama;
+    bcNama.classList.toggle('jl-bc-link', !!bisa);
+    bcNama.onclick = bisa ? () => esaJalurKe(pertama) : null;
+  }
 }
 
 // Kelompok unit sesuai tugas praktik DIT (FR.IA.04A) ujikom. Skema Manajer Energi
@@ -8765,7 +8809,7 @@ function openModul(code, trackId, levelId) {
   if (_backBtn) {
     const _isFoundation = !TRACKS_META[trackId];
     _backBtn.lastChild.textContent = _isFoundation ? ' Kembali ke Katalog' : ' Kembali ke Jalur';
-    _backBtn.onclick = () => openJalur(trackId);
+    _backBtn.onclick = () => openJalur(trackId, { pertahankan: true });
   }
 
   // Video info — title + description + outcomes + instructor (per-track)
