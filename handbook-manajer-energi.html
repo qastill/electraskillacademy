@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handbook Manajer Energi: Sistem Manajemen Energi sesuai SKKNI | Electra Skill Academy</title>
+<meta name="description" content="Handbook Manajer Energi Electra Skill Academy: sembilan unit SKKNI Manajer Energi, kewajiban PP 33/2023 dan Permen ESDM 8/2025, hitung TOE, Pareto SEU, baseline regresi, NPV, LCC, CUSUM, audit internal, dan panduan praktikum dengan lima kasus. Tersedia versi PDF.">
+<meta property="og:title" content="Handbook Manajer Energi: Sistem Manajemen Energi sesuai SKKNI">
+<meta property="og:description" content="Panduan belajar sistem manajemen energi berbahasa Indonesia dari Electra Skill Academy, mengikuti sembilan unit SKKNI Manajer Energi, dengan contoh hitung dan panduan praktikum.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold:#c9a96e;--gold-on-navy:#d4af6a;--gold-ink:#7a6235;--gold-soft:#f3eee2;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-4:#6b6e7e;
+  --line:#e2dccd;--line-2:#d6cfbd;
+  --ok:#059669;--bad:#c0392b;--bad-soft:#fbf1ef;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.7 var(--sans);overflow-wrap:break-word}
+img,svg{max-width:100%;height:auto}
+a{color:var(--gold-ink);text-underline-offset:2px}
+a:hover{color:var(--navy-900)}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy-900);line-height:1.2;margin:0;font-variant-numeric:lining-nums}
+h2{font-size:34px;font-weight:700}
+h3{font-size:24px;font-weight:700;margin:34px 0 10px}
+h4{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+strong{font-weight:600}
+sub,sup{font-size:.72em;line-height:0}
+.lbl{font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+
+/* bilah progres & bilah atas */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:60;transition:width .08s linear}
+.top{position:sticky;top:0;z-index:50;background:var(--navy-900);color:#fff;border-bottom:1px solid rgba(201,169,110,.25)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.brand .mk{width:30px;height:30px;border:1px solid var(--gold-on-navy);border-radius:8px;display:grid;place-items:center;color:var(--gold-on-navy);flex:none}
+.brand b{font:700 18px/1.1 var(--serif);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .nm{min-width:0}
+.brand .nm span{font-size:11px;color:#b9bccb;display:block}
+.top .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 14px;font:600 13px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.gold{background:var(--gold-on-navy);color:var(--navy-950)}
+.btn.gold:hover{background:#e0c084;color:var(--navy-950)}
+.btn.ghost{border-color:rgba(255,255,255,.22);color:#fff}
+.btn.ghost:hover{border-color:var(--gold-on-navy);color:#fff}
+.btn.navy{background:var(--navy-900);color:#fff}
+.btn.navy:hover{background:var(--navy-700);color:#fff}
+.btn.line{border-color:var(--line-2);color:var(--navy-900);background:#fff}
+.btn.line:hover{border-color:var(--gold);color:var(--navy-900)}
+
+/* sampul */
+.cover{background:radial-gradient(1200px 500px at 85% -10%,rgba(201,169,110,.16),transparent 60%),var(--navy-900);color:#e9e6dd;position:relative;overflow:hidden}
+.cover .in{max-width:1240px;margin:0 auto;padding:72px 20px 64px;position:relative}
+.cover .lbl{color:var(--gold-on-navy)}
+.cover h1{color:#fff;font-size:clamp(40px,7vw,76px);font-weight:700;margin:14px 0 6px;letter-spacing:-.01em}
+.cover h1 em{font-style:normal;color:var(--gold-on-navy)}
+.cover .sub{font:500 clamp(20px,3vw,28px)/1.3 var(--serif);color:#d9d5ca;margin:0 0 26px}
+.cover .lead{max-width:60ch;color:#c9c8cf;margin-bottom:26px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;color:#b9bccb;border-top:1px solid rgba(201,169,110,.3);padding-top:18px;margin-top:30px}
+.cover .meta b{color:#fff;font-weight:600}
+.cover .cta{display:flex;gap:10px;flex-wrap:wrap}
+.cover .art{position:absolute;right:-40px;bottom:-30px;width:420px;opacity:.5;pointer-events:none}
+.cover .print-only{display:none}
+
+/* tata letak */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px}
+main{min-width:0;padding:40px 0 80px;max-width:820px}
+.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:36px 0 24px}
+.toc summary{display:none}
+.toc ol{list-style:none;padding:0;margin:8px 0 0}
+.toc li{margin:0}
+.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.35;border-left:2px solid transparent}
+.toc a .n{color:var(--ink-4);font-variant-numeric:tabular-nums;min-width:22px}
+.toc a:hover{background:#fff;color:var(--navy-900)}
+.toc a.on{background:#fff;color:var(--navy-900);border-left-color:var(--gold);font-weight:600}
+.toc a.on .n{color:var(--gold-ink)}
+.toc .dl{margin-top:16px;display:grid;gap:8px}
+
+section.bab{padding-top:28px;margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:64px}
+section.bab:first-child{border-top:0;margin-top:0;padding-top:0}
+.bab-head{margin-bottom:18px}
+.bab-head .lbl{display:block;margin-bottom:6px}
+.tujuan{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin:8px 0 22px}
+.tujuan>span:first-child{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* kartu & kotak */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.co{border-radius:12px;padding:16px 18px 6px;margin:18px 0 20px;border:1px solid var(--line);background:#fff;position:relative}
+.co .h{display:flex;align-items:center;gap:8px;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.co.contoh{border-left:4px solid var(--gold)}
+.co.contoh .h{color:var(--gold-ink)}
+.co.rumus{background:var(--navy-900);border-color:var(--navy-900);color:#e9e6dd}
+.co.rumus .h{color:var(--gold-on-navy)}
+.co.rumus .f{font:500 15px/1.6 var(--sans);color:#fff;margin:0 0 10px;padding:8px 12px;background:rgba(255,255,255,.05);border-radius:8px;border:1px solid rgba(212,175,106,.25)}
+.co.rumus p,.co.rumus li{color:#d6d4cc}
+.co.rumus a{color:var(--gold-on-navy)}
+.co.ingat{background:var(--gold-soft);border-color:#e6dbc2}
+.co.ingat .h{color:var(--gold-ink)}
+.co.jebakan{background:var(--bad-soft);border-color:#f0d2cc}
+.co.jebakan .h{color:var(--bad)}
+
+/* tabel */
+.tbl{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--navy-900);color:#fff;font-weight:600;font-size:12.5px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#fcfaf5}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:var(--gold-soft)!important}
+.cap{font-size:12.5px;color:var(--ink-3);margin:-12px 0 20px}
+
+/* gambar */
+figure{margin:18px 0 24px}
+figure.shot img{display:block;width:100%;border-radius:12px;border:1px solid var(--line-2);box-shadow:0 8px 24px rgba(17,19,31,.08);background:#fff}
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+figcaption b{color:var(--ink-2)}
+
+/* peta belajar */
+.peta{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;gap:0;margin:16px 0 22px}
+.peta .st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.peta .st .lbl{display:block;margin-bottom:4px}
+.peta .st h4{margin:0 0 6px;font-size:20px}
+.peta .st p{font-size:13px;color:var(--ink-3);margin:0 0 8px}
+.peta .st .bab-link{font-size:12.5px}
+.peta .ar{display:grid;place-items:center;color:var(--gold)}
+.peta .st.dk{background:var(--navy-900);border-color:var(--navy-900)}
+.peta .st.dk h4{color:#fff}.peta .st.dk p{color:#c9c8cf}.peta .st.dk .lbl{color:var(--gold-on-navy)}.peta .st.dk a{color:var(--gold-on-navy)}
+.jalur{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 18px}
+.jalur .card{margin:0;padding:16px}
+.jalur h4{margin:0 0 4px}
+.jalur p{font-size:13px;color:var(--ink-3);margin:0}
+
+/* diagram EN 15978 */
+.siklus{display:grid;grid-template-columns:1.1fr .9fr 1.6fr 1.1fr .8fr;gap:8px;margin:16px 0 8px}
+.siklus .g{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.siklus .g>b{display:block;padding:8px 10px;background:var(--navy-900);color:#fff;font:600 12px/1.3 var(--sans)}
+.siklus .g>b small{display:block;color:var(--gold-on-navy);font-weight:500;font-size:11px}
+.siklus .g.d>b{background:var(--navy-700)}
+.siklus ul{list-style:none;padding:6px;margin:0;display:grid;gap:4px}
+.siklus li{margin:0;font-size:12px;line-height:1.3;padding:6px 8px;border-radius:7px;background:#f7f4ec;color:var(--ink-2)}
+.siklus li code{font:700 11.5px var(--sans);color:var(--navy-900);margin-right:4px}
+.siklus li.au{background:#fff6e0;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.siklus li.mv{background:#e9ecf6;box-shadow:inset 0 0 0 1.5px #4a5280}
+.siklus li.both{background:#fff6e0;box-shadow:inset 0 0 0 1.5px var(--gold),inset 6px 0 0 #4a5280;padding-left:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-3);margin:6px 0 20px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+/* M-R-V */
+.mrv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 20px;counter-reset:m}
+.mrv .card{margin:0;padding:16px;border-top:3px solid var(--gold)}
+.mrv .big{font:700 40px/1 var(--serif);color:var(--gold-ink)}
+.mrv h4{margin:6px 0 4px}
+.mrv p{font-size:13px;color:var(--ink-3);margin:0}
+
+/* daftar periksa */
+.cek{list-style:none;padding:0;margin:0 0 6px;columns:2;column-gap:28px}
+.cek li{break-inside:avoid;padding-left:26px;position:relative;margin:0 0 6px;font-size:14px}
+.cek li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border:1.5px solid var(--ink-4);border-radius:3px;background:#fff}
+.cek li em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bad);margin-left:4px}
+.cek-grup{break-inside:avoid}
+.cek-grup h4{margin-top:16px}
+
+/* cek pemahaman */
+.uji{border:1px dashed var(--line-2);border-radius:12px;padding:14px 18px;margin:24px 0 8px;background:#fff}
+.uji>.lbl{display:block;margin-bottom:6px}
+.uji details{border-top:1px solid var(--line);padding:8px 0}
+.uji details:first-of-type{border-top:0}
+.uji summary{cursor:pointer;font-weight:600;color:var(--navy-900);font-size:14px}
+.uji details p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+
+/* grafik */
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 6px}
+.chart text{font-family:var(--sans)}
+
+/* glosarium */
+dl.glos{display:grid;grid-template-columns:200px 1fr;gap:0;margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+dl.glos dt,dl.glos dd{padding:10px 14px;border-bottom:1px solid var(--line);margin:0;font-size:14px}
+dl.glos dt{font-weight:600;color:var(--navy-900);background:#fcfaf5}
+dl.glos dt:last-of-type,dl.glos dd:last-of-type{border-bottom:0}
+ol.pustaka{padding-left:20px;font-size:14px}
+ol.pustaka li{margin:0 0 8px}
+
+.prak{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.ttd{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+
+@media (max-width:1023px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  main{max-width:none;padding-top:18px}
+  .toc{position:static;max-height:none;padding:16px 0 0}
+  .toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--navy-900)}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc[open] summary .ico{transform:rotate(180deg)}
+  .toc .isi{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:6px 8px 12px;margin-top:-8px}
+  .toc .isi>.lbl{display:none}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  h2{font-size:29px}
+  h3{font-size:22px}
+  .top .in{padding:8px 16px;gap:8px}
+  .brand .nm span{display:none}
+  .brand b{font-size:16px}
+  .top .acts .btn.ghost{display:none}
+  .top .acts .btn{padding:7px 10px}
+  .wrap{padding:0 16px}
+  .cover .in{padding:48px 16px 44px}
+  .cover .art{display:none}
+  .peta{grid-template-columns:1fr}
+  .peta .ar{height:26px;transform:rotate(90deg)}
+  .jalur,.mrv{grid-template-columns:1fr}
+  .siklus{grid-template-columns:1fr 1fr}
+  .siklus .g.b{grid-column:1/-1}
+  .chart{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart svg{min-width:560px}
+  .cek{columns:1}
+  dl.glos{grid-template-columns:1fr}
+  dl.glos dt{border-bottom:0;padding-bottom:2px}
+  .card{padding:16px}
+  .co{padding:14px 14px 4px}
+}
+
+/* cetak / PDF */
+@page{size:A4;margin:16mm 15mm 18mm}
+@page :first{margin:0}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.55}
+  .prog,.top,.toc,.no-print,.uji details summary::marker{display:none!important}
+  a{color:var(--ink);text-decoration:none}
+  .wrap{display:block;max-width:none;padding:0}
+  main{max-width:none;padding:0}
+  .cover{height:297mm;width:210mm;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column}
+  .cover .in{padding:34mm 22mm 20mm;flex:1;display:flex;flex-direction:column;max-width:none;width:100%}
+  .cover .cta{display:none}
+  .cover .print-only{display:block}
+  .cover .meta{margin-top:auto}
+  .cover .art{display:block;width:130mm;right:-10mm;bottom:48mm;opacity:.4}
+  section.bab{break-before:page;border-top:0;margin-top:0;padding-top:0}
+  section.bab#cara-pakai{break-before:auto}
+  h2{font-size:26pt}
+  h3{font-size:17pt;break-after:avoid}
+  h4{break-after:avoid}
+  .co,.card,figure,.tbl,.peta,.siklus,.mrv,.chart,.cek-grup,tr{break-inside:avoid}
+  .tbl{overflow:visible}
+  table{font-size:9pt}
+  thead th,.co.rumus,.peta .st.dk,.siklus .g>b,tbody tr:nth-child(even) td,tr.tot td,.siklus li{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  figure.shot img{box-shadow:none;max-height:120mm;width:auto;margin:0 auto}
+  .uji details{display:block}
+  .uji details>*:not(summary){display:block}
+  .prak{display:none}
+  .peta{grid-template-columns:1fr 20px 1fr 20px 1fr}
+  .siklus{grid-template-columns:1.1fr .9fr 1.6fr 1.1fr .8fr}
+  .jalur,.mrv{grid-template-columns:repeat(3,1fr)}
+  .cek{columns:2}
+}
+
+/* tambahan handbook manajer energi */
+.co.lat{border-left:4px solid var(--navy-700)}
+.co.lat .h{color:var(--navy-700)}
+.card.unit{border-top:3px solid var(--gold)}
+.card.unit h4{margin:4px 0 8px}
+.card.unit .el{font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.card.unit ol{margin:0;padding-left:20px;font-size:14px}
+.card.unit li{margin:0 0 4px}
+@media print{.card.unit{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Lompat ke isi</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="top no-print">
+  <div class="in">
+    <a class="brand" href="index.html" aria-label="Electra Skill Academy, beranda">
+      <span class="mk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h12M8 7h6M8 11h6"/></svg></span>
+      <span class="nm"><b>Handbook Manajer Energi</b><span>Electra Skill Academy</span></span>
+    </a>
+    <nav class="acts" aria-label="Tautan cepat">
+      <a class="btn ghost" href="manajer-energi.html">Praktikum Manajer Energi</a>
+      <a class="btn gold" href="handbook/handbook-manajer-energi-electra.pdf" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Unduh PDF</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cover" id="sampul" aria-label="Sampul">
+  <div class="in">
+    <span class="lbl">Electra Skill Academy · Seri Praktikum Energi</span>
+    <h1>Handbook <em>Manajer Energi</em></h1>
+    <p class="sub">Sistem manajemen energi sesuai SKKNI Manajer Energi</p>
+    <p class="lead">Panduan belajar sembilan unit kompetensi Manajer Energi: dari kewajiban PP 33/2023 dan hitungan TOE, tinjauan energi dan baseline, rencana aksi dan LCC, sampai evaluasi kinerja, audit internal, dan peningkatan berkelanjutan. Setiap bab dilengkapi contoh hitung dan arahan ke Praktikum Manajer Energi Electra.</p>
+    <div class="cta">
+      <a class="btn gold" href="#cara-pakai">Mulai membaca</a>
+      <a class="btn ghost" href="handbook/handbook-manajer-energi-electra.pdf" download>Unduh PDF</a>
+    </div>
+    <p class="print-only lead" style="margin-top:8mm">Versi web dan praktikum interaktif tersedia di situs Electra Skill Academy: <b style="color:#fff">handbook-manajer-energi.html</b> dan <b style="color:#fff">manajer-energi.html</b>.</p>
+    <div class="meta">
+      <span>Edisi <b>Desember 2026</b></span>
+      <span>Bahasa <b>Indonesia</b></span>
+      <span>Untuk <b>calon manajer energi, tim energi industri dan gedung</b></span>
+    </div>
+    <svg class="art" viewBox="0 0 420 300" aria-hidden="true" fill="none" stroke="#d4af6a" stroke-width="1.2">
+      <path d="M20 280h380"/>
+      <path d="M40 280V170l60-35v35l60-35v35l60-35v145M220 280V110h50v170M290 280V150h90v130"/>
+      <path d="M232 110V60h26v50M240 50c0-10 14-10 14-20s-12-10-12-20" stroke-opacity=".7"/>
+      <path d="M60 200h20M100 200h20M140 200h20M180 200h20M60 230h20M100 230h20M140 230h20M180 230h20M305 170h60M305 195h60M305 220h60M305 245h60" stroke-opacity=".6"/>
+      <circle cx="345" cy="70" r="40"/><path d="M345 70l22-20M310 70h8M372 70h8M345 35v8M320 45l6 6M370 45l-6 6" stroke-opacity=".8"/>
+    </svg>
+  </div>
+</section>
+
+<div class="wrap">
+  <details class="toc" id="toc">
+    <summary>Daftar isi <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="isi">
+      <span class="lbl">Daftar isi</span>
+      <ol>
+        <li><a href="#cara-pakai"><span class="n">0</span>Cara memakai handbook</a></li>
+        <li><a href="#bab-1"><span class="n">1</span>Kewajiban manajemen energi dan TOE</a></li>
+        <li><a href="#bab-2"><span class="n">2</span>Unit 1 · Konteks organisasi</a></li>
+        <li><a href="#bab-3"><span class="n">3</span>Unit 2 · Kepemimpinan dan komitmen</a></li>
+        <li><a href="#bab-4"><span class="n">4</span>Unit 3 · Risiko-peluang dan tinjauan energi</a></li>
+        <li><a href="#bab-5"><span class="n">5</span>Unit 3 · EnPI dan baseline</a></li>
+        <li><a href="#bab-6"><span class="n">6</span>Unit 3 · Target, aksi, dan data</a></li>
+        <li><a href="#bab-7"><span class="n">7</span>Unit 4 · Dukungan SME</a></li>
+        <li><a href="#bab-8"><span class="n">8</span>Unit 5 · Operasi, desain, pengadaan</a></li>
+        <li><a href="#bab-9"><span class="n">9</span>Unit 6 · Evaluasi kinerja energi</a></li>
+        <li><a href="#bab-10"><span class="n">10</span>Unit 7 · Kepatuhan, audit, tinjauan</a></li>
+        <li><a href="#bab-11"><span class="n">11</span>Unit 8–9 · Perbaikan dan peningkatan</a></li>
+        <li><a href="#bab-12"><span class="n">12</span>Panduan praktikum dan 5 kasus</a></li>
+        <li><a href="#glosarium"><span class="n">G</span>Glosarium</a></li>
+        <li><a href="#pustaka"><span class="n">P</span>Daftar pustaka dan atribusi</a></li>
+      </ol>
+      <div class="dl">
+        <a class="btn navy" href="handbook/handbook-manajer-energi-electra.pdf" download>Unduh PDF</a>
+        <a class="btn line" href="manajer-energi.html">Buka Praktikum</a>
+      </div>
+    </div>
+  </details>
+
+<main id="isi">
+
+<!-- ============================================================ 0 -->
+<section class="bab" id="cara-pakai">
+  <div class="bab-head"><span class="lbl">Pendahuluan</span><h2>Cara memakai handbook ini</h2></div>
+  <p>Handbook ini menemani <strong>Praktikum Manajer Energi</strong> Electra. Urutannya mengikuti sembilan unit kompetensi dalam SKKNI Manajer Energi (Keputusan Menteri Ketenagakerjaan Nomor 33 Tahun 2023). Isi teknisnya mengikuti ISO 50001:2018 tentang sistem manajemen energi (SME), ISO 50006:2023 tentang indikator dan baseline kinerja energi, ISO 50015:2014 tentang pengukuran dan verifikasi kinerja energi organisasi, serta aturan wajib di Indonesia: PP 33/2023 dan Permen ESDM 8/2025.</p>
+  <p>Bab 1 menjelaskan siapa yang wajib menjalankan manajemen energi dan cara menghitung TOE. Bab 2 sampai 11 membahas sembilan unit SKKNI satu per satu. Bab 12 menuntun pemakaian praktikum dan merangkum lima kasus latihan. Semua angka contoh berlabel <em>ilustratif</em> dan bisa dihitung ulang dengan kalkulator.</p>
+
+  <h3>Peta unit SKKNI, klausul ISO 50001, dan langkah praktikum</h3>
+  <p>SKKNI Manajer Energi disusun mengikuti struktur ISO 50001:2018. Karena itu setiap unit punya pasangan klausul yang jelas. Di praktikum, setiap unit menjadi satu langkah di sidebar (U1 sampai U9).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Unit SKKNI</th><th>Judul unit</th><th>Klausul ISO 50001</th><th>Langkah praktikum</th><th>Bab</th></tr></thead>
+    <tbody>
+      <tr><td>M.74KME00.001.03</td><td>Menyusun Konteks Organisasi</td><td>4</td><td>1. Konteks organisasi</td><td><a href="#bab-2">Bab 2</a></td></tr>
+      <tr><td>M.74KME00.002.03</td><td>Mendemonstrasikan Fungsi Kepemimpinan dan Komitmen</td><td>5</td><td>2. Kepemimpinan</td><td><a href="#bab-3">Bab 3</a></td></tr>
+      <tr><td>M.74KME00.003.03</td><td>Menyusun Rencana Energi</td><td>6</td><td>3. Rencana energi</td><td><a href="#bab-4">Bab 4–6</a></td></tr>
+      <tr><td>M.74KME00.004.03</td><td>Mendukung Sistem Manajemen Energi</td><td>7</td><td>4. Dukungan</td><td><a href="#bab-7">Bab 7</a></td></tr>
+      <tr><td>M.74KME00.005.03</td><td>Mendukung Pelaksanaan Operasi Sistem Manajemen Energi</td><td>8</td><td>5. Operasi dan pengadaan</td><td><a href="#bab-8">Bab 8</a></td></tr>
+      <tr><td>M.74KME00.006.03</td><td>Melakukan Evaluasi Kinerja Energi</td><td>9.1</td><td>6. Kinerja energi</td><td><a href="#bab-9">Bab 9</a></td></tr>
+      <tr><td>M.74KME00.007.03</td><td>Melakukan Evaluasi Kinerja Sistem Manajemen Energi</td><td>9.1.2, 9.2, 9.3</td><td>7. Evaluasi SME</td><td><a href="#bab-10">Bab 10</a></td></tr>
+      <tr><td>M.74KME00.008.03</td><td>Melakukan Tindakan Perbaikan Sistem Manajemen Energi</td><td>10.1</td><td>8. Tindakan perbaikan</td><td><a href="#bab-11">Bab 11</a></td></tr>
+      <tr><td>M.74KME00.009.03</td><td>Melaksanakan Peningkatan Sistem Manajemen Energi</td><td>10.2</td><td>9. Peningkatan</td><td><a href="#bab-11">Bab 11</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Sumber judul dan kode unit: lampiran Kepmenaker 33/2023. Pemetaan klausul adalah penyelarasan Electra untuk belajar.</p>
+
+  <h3>Pilih jalur bacaan</h3>
+  <div class="jalur">
+    <div class="card"><span class="lbl">Baru mulai</span><h4>Pemula</h4><p>Bab 1 → Bab 2 → Bab 4 → Bab 12. Kerjakan kasus pabrik tekstil sampai lulus.</p></div>
+    <div class="card"><span class="lbl">Menyusun SME</span><h4>Calon manajer energi</h4><p>Bab 1 sampai 11 berurutan. Cocokkan setiap unit dengan dokumen di tempat kerja Anda.</p></div>
+    <div class="card"><span class="lbl">Menilai kinerja</span><h4>Analis dan auditor</h4><p>Bab 5 → Bab 9 → Bab 10 → Bab 11. Fokus pada baseline, penghematan, dan audit internal.</p></div>
+  </div>
+
+  <h3>Tanda di dalam teks</h3>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div><p>Kotak gelap berisi rumus yang dipakai aplikasi, ditulis persis sama dengan halaman Metode di praktikum.</p></div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh</div><p>Contoh hitung langkah demi langkah. Angka berlabel <em>ilustratif</em> bukan data resmi, hanya untuk latihan.</p></div>
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Ingat</div><p>Poin kunci yang sering keluar di soal praktikum dan di pekerjaan nyata.</p></div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div><p>Kesalahan yang paling sering dibuat peserta. Baca ini sebelum mengirim jawaban.</p></div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div><p>Langkah praktikum yang melatih materi bab itu dan apa yang perlu Anda kerjakan di sana.</p></div>
+
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Catatan penting</div>
+    <p>Handbook dan praktikum ini adalah bahan belajar Electra Skill Academy. Isinya tidak menggantikan uji kompetensi, dan menyelesaikannya tidak sama dengan sertifikasi kompetensi resmi. Sertifikat kompetensi Manajer Energi hanya diterbitkan oleh lembaga sertifikasi profesi yang berwenang setelah uji kompetensi. Untuk pekerjaan nyata, cocokkan selalu kutipan pasal dengan naskah resmi peraturan terbaru.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="bab" id="bab-1">
+  <div class="bab-head"><span class="lbl">Bab 1</span><h2>Kewajiban manajemen energi dan TOE</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: memahami siapa yang wajib, apa saja kewajibannya, kapan tenggatnya, dan cara menghitung konsumsi energi dalam TOE.</span></div>
+
+  <h3>Dasar hukum</h3>
+  <p><strong>PP 33/2023 tentang Konservasi Energi</strong> ditetapkan dan diundangkan 16 Juni 2023 dan mencabut PP 70/2009. Kewajiban manajemen energi bagi pengguna energi sektor transportasi, industri, dan bangunan gedung mulai berlaku 12 bulan sejak diundangkan, yaitu sejak 16 Juni 2024 (Pasal 63). Aturan pelaksananya adalah <strong>Permen ESDM 8/2025 tentang Manajemen Energi</strong>, diundangkan 13 Maret 2025, yang mencabut Permen ESDM 14/2012 (Pasal 40).</p>
+
+  <h3>Siapa yang wajib</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pengguna atau penyedia energi</th><th class="r">Ambang</th><th>Dasar</th></tr></thead>
+    <tbody>
+      <tr><td>Penyedia energi</td><td class="r">≥ 6.000 TOE/tahun</td><td>PP 33/2023 Pasal 29</td></tr>
+      <tr><td>Pengguna energi sektor transportasi</td><td class="r">≥ 4.000 TOE/tahun</td><td>PP 33/2023 Pasal 31 ayat (1)</td></tr>
+      <tr><td>Pengguna energi sektor industri (dulu 6.000 TOE di PP 70/2009)</td><td class="r">≥ 4.000 TOE/tahun</td><td>PP 33/2023 Pasal 32 ayat (1); Permen ESDM 8/2025 Pasal 2</td></tr>
+      <tr><td>Pengguna energi sektor bangunan gedung</td><td class="r">≥ 500 TOE/tahun</td><td>PP 33/2023 Pasal 34 ayat (1)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Di bawah ambang, manajemen energi bersifat sukarela. Banyak organisasi tetap menjalankannya karena penghematannya nyata dan karena pembeli atau investor meminta data energi.</p>
+
+  <h3>Apa saja kewajibannya</h3>
+  <p>PP 33/2023 Pasal 7 menyebut empat unsur manajemen energi: menunjuk <strong>manajer energi</strong>, menyusun <strong>program efisiensi energi</strong>, melakukan <strong>audit energi berkala</strong>, dan <strong>melaksanakan rekomendasi</strong> audit. Permen ESDM 8/2025 merinci tenggatnya:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Kewajiban</th><th>Batas waktu</th><th>Dasar</th></tr></thead>
+    <tbody>
+      <tr><td>Menunjuk manajer energi bersertifikat kompetensi dan membentuk tim</td><td>Sejak wajib</td><td>PP 33/2023 Pasal 7; Permen ESDM 8/2025</td></tr>
+      <tr><td>Menyusun rencana manajemen energi (6 kegiatan: risiko-peluang, tinjauan energi, EnPI, baseline, target, rencana aksi)</td><td>Sejak wajib</td><td>Permen ESDM 8/2025 Pasal 7</td></tr>
+      <tr><td>Laporan pemantauan dan evaluasi internal kepada pimpinan tertinggi</td><td>Paling sedikit 1 kali per tahun</td><td>Permen ESDM 8/2025 Pasal 10</td></tr>
+      <tr><td>Audit energi berkala</td><td>Paling sedikit 1 kali dalam 3 tahun</td><td>Permen ESDM 8/2025 Pasal 13 ayat (3)</td></tr>
+      <tr><td>Melaksanakan rekomendasi audit energi</td><td>Paling lambat 3 tahun sejak audit selesai</td><td>Permen ESDM 8/2025 Pasal 16</td></tr>
+      <tr><td>Laporan tahunan pelaksanaan manajemen energi kepada Menteri (elektronik)</td><td>Paling lambat 30 Juni tahun berikutnya</td><td>Permen ESDM 8/2025 Pasal 17</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bila kewajiban tidak dipenuhi, Permen ESDM 8/2025 Pasal 29 mengatur peringatan tertulis paling banyak 3 kali dengan jangka masing-masing 1 bulan sebelum nama pengguna energi diumumkan di media massa.</p>
+
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Tenggat laporan yang perlu dipantau</div>
+    <p>PP 40/2025 tentang Kebijakan Energi Nasional Pasal 37 menyebut laporan manajemen energi disampaikan pada <strong>triwulan pertama tahun berikutnya</strong>. Angka ini berbeda dengan 30 Juni di Permen ESDM 8/2025 Pasal 17. Sumber yang kami baca belum menjelaskan bagaimana perbedaan ini diselesaikan. Praktikum memakai 30 Juni sesuai Permen ESDM 8/2025; di tempat kerja, pantau pengumuman Ditjen EBTKE dan kirim lebih awal bila ragu.</p>
+  </div>
+
+  <h3>Menghitung TOE</h3>
+  <p>Ambang wajib dinyatakan dalam <strong>TOE</strong> (<em>tonne of oil equivalent</em>, setara ton minyak). Semua pembawa energi, baik listrik maupun bahan bakar, diubah dulu ke energi final dalam MWh, lalu dibagi 11,63.</p>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">MWh = jumlah × faktor per satuan (listrik 0,001 MWh/kWh; bahan bakar memakai NCV IPCC 2006)</p>
+    <p class="f">TOE = MWh ÷ 11,63 (1 TOE = 41,868 GJ, konvensi IEA)</p>
+    <p class="f">industri dan transportasi ≥ 4.000 TOE/tahun; bangunan gedung ≥ 500 TOE/tahun</p>
+    <p>Angka 11,63 berasal dari konvensi IEA/OECD (41,868 GJ ÷ 3,6 GJ/MWh), bukan dari teks pasal PP yang terbaca. Faktor bahan bakar memakai nilai kalor bersih (NCV) IPCC 2006.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Pembawa energi</th><th>Satuan</th><th class="r">Faktor ke MWh</th><th>Asal faktor</th></tr></thead>
+    <tbody>
+      <tr><td>Listrik PLN</td><td>kWh</td><td class="r">0,001</td><td>definisi</td></tr>
+      <tr><td>Solar</td><td>liter</td><td class="r">0,01003</td><td>NCV 43,0 MJ/kg × 0,84 kg/L ÷ 3.600</td></tr>
+      <tr><td>LPG</td><td>kg</td><td class="r">0,01314</td><td>NCV 47,3 MJ/kg ÷ 3.600</td></tr>
+      <tr><td>Gas bumi</td><td>MMBTU</td><td class="r">0,29307</td><td>1,05506 GJ/MMBTU ÷ 3,6</td></tr>
+      <tr><td>Batubara (sub-bituminus)</td><td>ton</td><td class="r">5,25</td><td>NCV 18,9 GJ/t ÷ 3,6</td></tr>
+      <tr><td>MFO</td><td>liter</td><td class="r">0,01055</td><td>NCV 40,4 MJ/kg × 0,94 kg/L ÷ 3.600</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Faktor yang sama dipakai praktikum. Bila pemasok memberi nilai kalor hasil uji laboratorium, pakai nilai itu dan catat sumbernya.</p>
+
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh hitung TOE (ilustratif)</div>
+    <p>Sebuah pabrik pengolahan memakai listrik 30.000 MWh dan gas bumi 60.000 MMBTU setahun.</p>
+    <ol>
+      <li>Gas: 60.000 × 1,05506 GJ = 63.303,6 GJ; dibagi 3,6 = <strong>17.584,3 MWh</strong>.</li>
+      <li>Total energi final: 30.000 + 17.584,3 = <strong>47.584,3 MWh</strong>.</li>
+      <li>TOE: 47.584,3 ÷ 11,63 = <strong>4.091,5 TOE</strong>. Pabrik ini sektor industri, ambangnya 4.000 TOE, jadi <strong>wajib</strong>.</li>
+    </ol>
+    <p>Bila hanya listrik yang dihitung: 30.000 ÷ 11,63 = 2.579,5 TOE, sehingga pabrik keliru dianggap tidak wajib.</p>
+    <p>Contoh kedua, pusat belanja dengan listrik 5.200 MWh dan solar genset 40.000 L: 40.000 × 0,01003 = 401,3 MWh; total 5.601,3 MWh ÷ 11,63 = 481,6 TOE. Ambang gedung 500 TOE, jadi statusnya <strong>sukarela</strong>, tetapi sudah dekat ambang dan perlu dipantau tiap tahun.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Hanya menghitung listrik. Ambang berlaku untuk <strong>seluruh</strong> energi final, termasuk bahan bakar boiler, genset, dan dapur.</li>
+      <li>Memakai ambang industri untuk gedung, atau sebaliknya. Hotel, rumah sakit, dan mal memakai ambang 500 TOE.</li>
+      <li>Memakai nilai kalor kotor (GCV) padahal faktor praktikum memakai NCV. Selisihnya bisa 5 sampai 10% untuk bahan bakar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="bab" id="bab-2">
+  <div class="bab-head"><span class="lbl">Bab 2 · Unit 1</span><h2>Konteks organisasi</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: menentukan isu strategis, pihak berkepentingan, serta ruang lingkup dan batasan SME.</span></div>
+  <div class="card unit"><span class="lbl">Unit 1 · ISO 50001 klausul 4</span><h4>M.74KME00.001.03 Menyusun Konteks Organisasi</h4><p class="el">Elemen kompetensi</p><ol><li>Menentukan isu strategis yang berdampak pada kinerja energi</li><li>Menentukan pihak yang berkepentingan yang berdampak pada sistem manajemen energi</li><li>Menentukan ruang lingkup dan batasan sistem manajemen energi</li></ol></div>
+
+  <h3>Isu internal dan eksternal</h3>
+  <p>Konteks adalah keadaan di dalam dan di luar organisasi yang bisa mendorong atau menghambat kinerja energi. ISO 50001 klausul 4.1 meminta organisasi menentukan isu ini sebelum menyusun rencana apa pun. Isu yang baik selalu punya dampak ke energi yang bisa dijelaskan.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Jenis</th><th>Contoh isu</th><th>Dampaknya ke energi</th></tr></thead>
+    <tbody>
+      <tr><td>Eksternal</td><td>Kenaikan tarif listrik dan harga bahan bakar</td><td>Biaya energi naik; aksi hemat lebih cepat kembali modal</td></tr>
+      <tr><td>Eksternal</td><td>Kewajiban PP 33/2023 dan pelaporan tahunan</td><td>Menentukan tenggat, data yang harus tersedia, dan sanksi</td></tr>
+      <tr><td>Eksternal</td><td>Pembeli ekspor meminta data jejak karbon produk</td><td>Data energi per produk harus dapat diukur</td></tr>
+      <tr><td>Eksternal</td><td>Suhu udara luar makin panas</td><td>Beban pendingin naik; perlu variabel CDD di baseline</td></tr>
+      <tr><td>Internal</td><td>Rencana penambahan lini produksi atau sayap gedung</td><td>Batas SME dan baseline mungkin perlu disesuaikan</td></tr>
+      <tr><td>Internal</td><td>Peralatan utama berumur di atas 15 tahun</td><td>Efisiensi turun; peluang penggantian</td></tr>
+      <tr><td>Internal</td><td>Submeter per area belum tersedia</td><td>SEU sulit dipantau; perlu rencana pengumpulan data</td></tr>
+      <tr><td>Internal</td><td>Kepedulian operator terhadap pemborosan rendah</td><td>Perlu program kepedulian dan kriteria operasi</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Pihak berkepentingan</h3>
+  <p>Klausul 4.2 meminta organisasi menentukan pihak yang berkepentingan terhadap SME dan kinerja energi, beserta kebutuhan mereka, lalu memutuskan mana yang menjadi persyaratan legal atau persyaratan lain. Contohnya Kementerian ESDM (laporan tahunan), PLN dan pemasok bahan bakar (tarif, kontrak daya), pembeli (data karbon), pemilik atau pemegang saham (biaya), karyawan (kenyamanan), dan masyarakat sekitar (emisi).</p>
+
+  <h3>Ruang lingkup dan batasan</h3>
+  <p><strong>Ruang lingkup</strong> menyebut kegiatan, fasilitas, dan keputusan yang dicakup SME. <strong>Batasan</strong> menyebut batas fisik atau organisasi, misalnya "seluruh area di dalam pagar pabrik, kecuali mes karyawan yang punya meter PLN sendiri". Organisasi tidak boleh mengeluarkan satu jenis energi dari lingkup hanya agar angka terlihat lebih baik (ISO 50001 klausul 4.3). Lingkup dan batasan adalah informasi terdokumentasi wajib.</p>
+
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh rumusan lingkup (ilustratif)</div>
+    <p><em>Ruang lingkup:</em> produksi benang dan kain, utilitas (boiler, kompresor, pendingin), gudang, dan kantor di pabrik Jalan Raya Industri. Mencakup listrik PLN, batubara, dan solar.</p>
+    <p><em>Batasan:</em> seluruh area di dalam pagar pabrik seluas 12 ha. Di luar batasan: armada truk milik pihak ketiga dan mes karyawan berlangganan PLN sendiri.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Menulis isu tanpa dampak energi, misalnya "persaingan pasar ketat" tanpa menjelaskan hubungannya dengan konsumsi atau biaya energi.</li>
+      <li>Batasan terlalu sempit, misalnya hanya gedung kantor, padahal energi terbesar ada di area produksi.</li>
+      <li>Menghitung TOE untuk ambang wajib dari batasan SME. Ambang wajib dihitung dari seluruh energi yang dipakai pengguna energi, terlepas dari batasan SME yang dipilih.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>1. Konteks organisasi</strong>: isi konsumsi tiap pembawa energi, lalu aplikasi menghitung MWh, TOE, biaya, emisi, dan status wajib. Pilih isu internal dan eksternal yang relevan, catat pihak berkepentingan, lalu tulis lingkup dan batasan. Kasus pabrik tekstil dan hotel melatih hitungan TOE dan ambang.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-konteks.webp" width="1200" height="806" loading="lazy" alt="Langkah 1 Konteks di praktikum: tabel konsumsi energi per pembawa dengan hasil MWh, TOE, dan status kewajiban."><figcaption><b>Gambar 2.1</b> Langkah 1 Konteks. Status wajib dihitung dari total TOE semua pembawa energi.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="bab" id="bab-3">
+  <div class="bab-head"><span class="lbl">Bab 3 · Unit 2</span><h2>Kepemimpinan dan komitmen</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: memeriksa kelengkapan kebijakan energi dan menetapkan peran serta tanggung jawab tim manajemen energi.</span></div>
+  <div class="card unit"><span class="lbl">Unit 2 · ISO 50001 klausul 5</span><h4>M.74KME00.002.03 Mendemonstrasikan Fungsi Kepemimpinan dan Komitmen</h4><p class="el">Elemen kompetensi</p><ol><li>Menunjukkan kepemimpinan dan komitmen manajemen puncak</li><li>Menetapkan kebijakan energi organisasi</li><li>Menetapkan peran dan tanggung jawab tim manajemen energi</li></ol></div>
+
+  <h3>Peran manajemen puncak</h3>
+  <p>Manajemen puncak adalah orang atau kelompok yang mengarahkan organisasi di tingkat tertinggi, misalnya direktur utama atau direktur rumah sakit. Klausul 5.1 ISO 50001 meminta mereka menunjukkan komitmen dengan tindakan nyata: menetapkan kebijakan, membentuk tim energi, menyediakan sumber daya, memastikan EnPI mewakili kinerja energi, dan memimpin tinjauan manajemen. Manajer energi menyiapkan bahan, tetapi tanggung jawab akhir tetap di manajemen puncak.</p>
+
+  <h3>Tujuh unsur wajib kebijakan energi</h3>
+  <p>Klausul 5.2 menetapkan isi minimum kebijakan energi. Kebijakan yang kehilangan satu unsur saja belum memenuhi standar.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Kebijakan energi harus …</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sesuai dengan tujuan organisasi</td></tr>
+      <tr><td>2</td><td>Memberi kerangka untuk menetapkan dan meninjau tujuan dan target energi</td></tr>
+      <tr><td>3</td><td>Komitmen menyediakan informasi dan sumber daya yang diperlukan</td></tr>
+      <tr><td>4</td><td>Komitmen memenuhi persyaratan legal dan persyaratan lain terkait efisiensi, penggunaan, dan konsumsi energi</td></tr>
+      <tr><td>5</td><td>Komitmen perbaikan berkelanjutan kinerja energi dan sistem manajemen energi</td></tr>
+      <tr><td>6</td><td>Mendukung pengadaan produk dan jasa hemat energi</td></tr>
+      <tr><td>7</td><td>Mendukung kegiatan desain yang mempertimbangkan peningkatan kinerja energi</td></tr>
+    </tbody>
+  </table></div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Bukan unsur wajib</div>
+    <p>Tiga hal berikut sering ditambahkan tetapi <strong>tidak</strong> diwajibkan klausul 5.2, sehingga tidak menutup kekurangan unsur wajib: mencantumkan angka target penghematan tahun ini (target ada di klausul 6.2, bukan di kebijakan), berjanji memperoleh sertifikat ISO 50001, dan berjanji memasang PLTS atap. Dua unsur yang paling sering terlupa justru <strong>pengadaan</strong> dan <strong>desain</strong>.</p>
+  </div>
+  <p>Kebijakan juga harus didokumentasikan, dikomunikasikan di dalam organisasi, tersedia bagi pihak berkepentingan bila perlu, serta ditinjau dan diperbarui bila perlu.</p>
+
+  <h3>Tim manajemen energi</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Peran</th><th>Tanggung jawab utama</th></tr></thead>
+    <tbody>
+      <tr><td>Manajemen puncak</td><td>Menetapkan kebijakan, menyediakan sumber daya, memimpin tinjauan manajemen, menyetujui target</td></tr>
+      <tr><td>Manajer energi</td><td>Memastikan SME ditetapkan, diterapkan, dipelihara; melapor kinerja energi ke manajemen puncak. Untuk pengguna energi wajib, harus bersertifikat kompetensi dengan masa berlaku yang masih sah</td></tr>
+      <tr><td>Anggota tim energi</td><td>Mewakili fungsi produksi, pemeliharaan, pengadaan, keuangan; menjalankan rencana aksi</td></tr>
+      <tr><td>Penanggung jawab SEU</td><td>Mengoperasikan SEU sesuai kriteria operasi, mencatat variabel, melapor penyimpangan</td></tr>
+    </tbody>
+  </table></div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Manajer energi sudah ditunjuk, tetapi sertifikat kompetensinya habis masa berlaku. Pada tanggal evaluasi, kewajiban itu dihitung <strong>tidak patuh</strong>.</li>
+      <li>Tim energi hanya berisi orang teknik. Pengadaan dan keuangan perlu ikut karena unsur pengadaan dan anggaran aksi ada di tangan mereka.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>2. Kepemimpinan</strong>: centang unsur yang ada di draf kebijakan; aplikasi menandai unsur wajib yang belum ada dan unsur tambahan yang tidak wajib. Isi daftar tim dengan peran, status sertifikat, dan tanggal berlaku. Kasus rumah sakit melatih pemeriksaan kebijakan dan masa berlaku sertifikat.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="bab" id="bab-4">
+  <div class="bab-head"><span class="lbl">Bab 4 · Unit 3 (bagian 1)</span><h2>Risiko-peluang dan tinjauan energi</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 20 menit</span><span>Tujuan: menilai risiko dan peluang, membuat Pareto penggunaan energi, dan menetapkan penggunaan energi signifikan (SEU).</span></div>
+  <div class="card unit"><span class="lbl">Unit 3 · ISO 50001 klausul 6</span><h4>M.74KME00.003.03 Menyusun Rencana Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Menyusun rencana tindakan untuk mengatasi risiko dan peluang</li><li>Melakukan tinjauan energi</li><li>Menentukan indikator kinerja energi dan baseline energi</li><li>Menetapkan tujuan dan target energi</li><li>Menetapkan rencana aksi untuk mencapai tujuan dan target energi</li><li>Menetapkan rencana pengumpulan data energi</li></ol></div>
+  <p>Unit 3 adalah unit terbesar dan menjadi inti rencana manajemen energi menurut Permen ESDM 8/2025 Pasal 7. Handbook membaginya menjadi tiga bab: Bab 4 (risiko-peluang dan tinjauan energi), Bab 5 (EnPI dan baseline), dan Bab 6 (target, rencana aksi, dan pengumpulan data).</p>
+
+  <h3>Risiko dan peluang</h3>
+  <p>Klausul 6.1 meminta organisasi menimbang isu konteks (Bab 2) lalu menentukan risiko yang perlu dicegah dan peluang yang perlu diraih. Cara paling sederhana adalah skor kemungkinan × dampak pada skala 1 sampai 5.</p>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">skor = kemungkinan × dampak; tinggi ≥ 15, sedang 8–14, rendah ≤ 7</p>
+  </div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh penilaian (ilustratif)</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Risiko atau peluang</th><th class="r">Kemungkinan</th><th class="r">Dampak</th><th class="r">Skor</th><th>Tingkat</th></tr></thead>
+      <tbody>
+        <tr><td>Tarif listrik naik 10% tahun depan</td><td class="r">4</td><td class="r">4</td><td class="r">16</td><td>Tinggi</td></tr>
+        <tr><td>Data submeter hilang saat jaringan putus</td><td class="r">3</td><td class="r">3</td><td class="r">9</td><td>Sedang</td></tr>
+        <tr><td>Peluang insentif pembiayaan hijau</td><td class="r">2</td><td class="r">3</td><td class="r">6</td><td>Rendah</td></tr>
+      </tbody>
+    </table></div>
+    <p>Risiko tinggi masuk rencana tindakan lebih dulu, misalnya mempercepat aksi hemat listrik.</p>
+  </div>
+
+  <h3>Tinjauan energi</h3>
+  <p>Tinjauan energi (klausul 6.3) menjawab tiga pertanyaan: energi apa yang dipakai dan berapa banyak, di mana dipakai, dan apa yang memengaruhinya. Hasilnya adalah daftar <strong>penggunaan energi signifikan (SEU)</strong>, variabel relevan untuk tiap SEU, dan daftar peluang perbaikan. Metode, kriteria, dan hasilnya wajib didokumentasikan.</p>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">penggunaan terbesar yang bersama-sama mencakup sampai ambang (bawaan 80%) konsumsi</p>
+    <p>Urutkan penggunaan dari yang terbesar. Sebuah penggunaan menjadi SEU bila kumulatif <em>sebelum</em> penggunaan itu masih di bawah ambang. Artinya, penggunaan yang membuat kumulatif melewati 80% ikut menjadi SEU.</p>
+  </div>
+
+  <figure class="chart">
+    <svg viewBox="0 0 620 280" role="img" aria-labelledby="ch4t ch4d">
+      <title id="ch4t">Diagram Pareto penggunaan energi gedung contoh</title>
+      <desc id="ch4d">Lima batang: chiller 46%, pompa 18%, pencahayaan 14%, AHU 12%, lain-lain 10%. Garis kumulatif 46, 64, 78, 90, 100%. Garis ambang 80%. Empat batang pertama menjadi SEU.</desc>
+      <g font-size="12" fill="#5a5c6b">
+        <line x1="50" y1="230" x2="600" y2="230" stroke="#d6cfbd"/>
+        <line x1="50" y1="30" x2="50" y2="230" stroke="#d6cfbd"/>
+        <g stroke="#ece7dc"><line x1="50" y1="130" x2="600" y2="130"/><line x1="50" y1="30" x2="600" y2="30"/></g>
+        <text x="44" y="234" text-anchor="end">0%</text><text x="44" y="134" text-anchor="end">50%</text><text x="44" y="34" text-anchor="end">100%</text>
+      </g>
+      <line x1="50" y1="70" x2="600" y2="70" stroke="#b3261e" stroke-dasharray="6 4"/>
+      <text x="598" y="64" text-anchor="end" font-size="12" fill="#b3261e" font-weight="600">ambang 80%</text>
+      <g fill="#c9a96e"><rect x="75" y="138" width="70" height="92"/><rect x="180" y="194" width="70" height="36"/><rect x="285" y="202" width="70" height="28"/><rect x="390" y="206" width="70" height="24"/></g>
+      <rect x="495" y="210" width="70" height="20" fill="#cfd1da"/>
+      <polyline points="110,138 215,102 320,74 425,50 530,30" fill="none" stroke="#1a1d2e" stroke-width="2.5"/>
+      <g fill="#1a1d2e"><circle cx="110" cy="138" r="4"/><circle cx="215" cy="102" r="4"/><circle cx="320" cy="74" r="4"/><circle cx="425" cy="50" r="4"/><circle cx="530" cy="30" r="4"/></g>
+      <g font-size="12" fill="#2d3148" text-anchor="middle">
+        <text x="110" y="250">Chiller 46%</text><text x="215" y="250">Pompa 18%</text><text x="320" y="250">Lampu 14%</text><text x="425" y="250">AHU 12%</text><text x="530" y="250">Lain 10%</text>
+        <text x="110" y="268" font-size="11" fill="#7a6235">SEU</text><text x="215" y="268" font-size="11" fill="#7a6235">SEU</text><text x="320" y="268" font-size="11" fill="#7a6235">SEU</text><text x="425" y="268" font-size="11" fill="#7a6235">SEU</text><text x="530" y="268" font-size="11">bukan</text>
+      </g>
+    </svg>
+    <figcaption><b>Gambar 4.1</b> Pareto gedung contoh (ilustratif). Kumulatif sebelum AHU baru 78%, jadi AHU ikut SEU dan SEU mencakup 90% konsumsi.</figcaption>
+  </figure>
+
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Variabel relevan</div>
+    <p>Untuk setiap SEU, tentukan variabel relevan: faktor terukur yang rutin berubah dan memengaruhi konsumsi secara signifikan. Contohnya produksi (ton), derajat hari pendinginan (CDD), okupansi kamar, atau jam operasi. Faktor yang jarang berubah, seperti luas gedung, disebut <em>faktor statis</em>; bila berubah, baseline disesuaikan.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Menetapkan SEU hanya dari listrik, padahal boiler batubara atau dapur LPG bisa menjadi penggunaan terbesar.</li>
+      <li>Berhenti tepat sebelum 80%. Penggunaan yang membuat kumulatif melewati ambang tetap SEU.</li>
+      <li>Total Pareto tidak cocok dengan total di Konteks. Selisih besar berarti ada penggunaan yang belum dihitung atau estimasi pengukuran yang keliru.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>3. Rencana energi</strong>, bagian risiko dan tinjauan energi: isi tabel risiko, lalu isi daftar penggunaan energi dalam MWh. Aplikasi mengurutkan, menghitung kumulatif, menandai SEU, dan membandingkan totalnya dengan Konteks.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-pareto.webp" width="1200" height="806" loading="lazy" alt="Tabel Pareto penggunaan energi di praktikum dengan kolom porsi, kumulatif, dan tanda SEU."><figcaption><b>Gambar 4.2</b> Pareto di langkah 3. Baris bertanda SEU otomatis dibawa ke rencana pengumpulan data.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="bab" id="bab-5">
+  <div class="bab-head"><span class="lbl">Bab 5 · Unit 3 (bagian 2)</span><h2>Indikator kinerja energi dan baseline</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 25 menit</span><span>Tujuan: memilih EnPI yang tepat, membangun model baseline dengan regresi, dan menilai kelayakan model.</span></div>
+
+  <h3>EnPI dan EnB</h3>
+  <p><strong>Indikator kinerja energi (EnPI)</strong> adalah ukuran kinerja energi yang dipilih organisasi. <strong>Baseline energi (EnB)</strong> adalah acuan kuantitatif pada periode dasar untuk membandingkan kinerja. ISO 50006:2023 membahas empat bentuk EnPI: nilai terukur (misalnya MWh per bulan), rasio (MWh per ton), model statistik (regresi), dan model rekayasa (simulasi).</p>
+
+  <h3>Mengapa rasio bisa menyesatkan</h3>
+  <p>Hampir semua fasilitas punya <strong>beban tetap</strong>: lampu, pendingin kantor, kompresor yang tetap berjalan meski produksi turun. Akibatnya rasio energi per produk naik saat produksi rendah walaupun efisiensi tidak berubah.</p>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh beban tetap (ilustratif)</div>
+    <p>Model sebuah pabrik: E = 850 + 2,4 × produksi (MWh, produksi dalam ton). Efisiensinya sama setiap bulan.</p>
+    <ul>
+      <li>Produksi 380 t: E = 850 + 912 = 1.762 MWh; rasio 4,64 MWh/t.</li>
+      <li>Produksi 650 t: E = 850 + 1.560 = 2.410 MWh; rasio 3,71 MWh/t.</li>
+    </ul>
+    <p>Rasio berbeda 25% padahal tidak ada perubahan efisiensi. Bila beban tetap besar, pakai EnPI model statistik, bukan rasio.</p>
+  </div>
+
+  <h3>Model baseline dengan regresi</h3>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">E = b₀ + b₁·x₁ + b₂·x₂ (kuadrat terkecil); layak bila R² ≥ 0,75, CV(RMSE) ≤ 15%, |t| ≥ 2</p>
+    <p class="f">√(SSE ÷ (n − p − 1)) ÷ rata-rata energi × 100%</p>
+    <p>b₀ adalah beban tetap; b₁ dan b₂ adalah koefisien variabel relevan. SSE adalah jumlah kuadrat sisaan, n jumlah data (biasanya 12 bulan), p jumlah variabel. Nilai t setiap koefisien adalah koefisien dibagi galat bakunya.</p>
+  </div>
+  <p>Model dinilai dengan tiga ukuran:</p>
+  <ul>
+    <li><strong>R²</strong>: bagian variasi energi yang dijelaskan model. Makin dekat ke 1, makin baik.</li>
+    <li><strong>CV(RMSE)</strong>: galat model relatif terhadap rata-rata energi. Makin kecil, makin presisi.</li>
+    <li><strong>|t|</strong> setiap koefisien: menunjukkan apakah variabel itu benar-benar berpengaruh. Variabel dengan |t| &lt; 2 dikeluarkan, lalu model dihitung ulang.</li>
+  </ul>
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Dari mana angka 0,75, 15%, dan 2</div>
+    <p>ISO 50006 tidak menetapkan angka batas. Angka praktikum adalah praktik umum dari pedoman pengukuran dan verifikasi: EVO IPMVP dan ASHRAE Guideline 14-2014. ASHRAE G14 memakai CV(RMSE) ≤ 15% untuk data bulanan; |t| ≥ 2 kira-kira setara tingkat keyakinan 95%; R² ≥ 0,75 adalah ambang yang lazim dipakai praktisi. Di laporan, sebut kriteria yang dipakai dan sumbernya.</p>
+  </div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh membaca model (ilustratif)</div>
+    <p>Data 12 bulan sebuah pabrik menghasilkan E = 850 + 2,4 × produksi, dengan galat baku koefisien produksi 0,21. Jumlah kuadrat sisaan SSE = 9.000 MWh², rata-rata energi 2.150 MWh/bulan.</p>
+    <ol>
+      <li>t produksi = 2,4 ÷ 0,21 = <strong>11,4</strong>, jauh di atas 2: produksi berpengaruh nyata.</li>
+      <li>CV(RMSE) = √(9.000 ÷ (12 − 1 − 1)) ÷ 2.150 × 100% = 30 ÷ 2.150 × 100% = <strong>1,40%</strong>.</li>
+      <li>Bila R² = 0,86, ketiga kriteria terpenuhi: model <strong>layak</strong> dipakai sebagai baseline.</li>
+      <li>Energi harapan untuk bulan dengan produksi 600 t: 850 + 2,4 × 600 = <strong>2.290 MWh</strong>.</li>
+    </ol>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Memasukkan variabel karena "terasa penting" padahal |t| kecil. Variabel yang tidak signifikan membuat koefisien lain tidak stabil.</li>
+      <li>Menilai model hanya dari R². Model dengan R² tinggi tetapi CV(RMSE) 20% masih terlalu kasar untuk mengukur penghematan 3%.</li>
+      <li>Memakai periode dasar yang berisi bulan tidak normal (mesin rusak lama, renovasi) tanpa mencatat atau mengeluarkannya.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>3. Rencana energi</strong>, bagian baseline: isi energi dan sampai tiga variabel per bulan untuk tahun dasar. Aplikasi menghitung koefisien, R², CV(RMSE), dan t setiap variabel, lalu menandai model layak atau belum. Coba matikan variabel yang lemah dan lihat perubahan kualitas model. Kasus hotel melatih pemilihan variabel.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-baseline.webp" width="1200" height="806" loading="lazy" alt="Bagian model baseline di praktikum: koefisien regresi, nilai t setiap variabel, R² dan CV(RMSE) dengan tanda layak."><figcaption><b>Gambar 5.1</b> Model baseline di langkah 3. Ketiga kriteria ditampilkan berdampingan dengan ambangnya.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="bab" id="bab-6">
+  <div class="bab-head"><span class="lbl">Bab 6 · Unit 3 (bagian 3)</span><h2>Target, rencana aksi, dan pengumpulan data</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 20 menit</span><span>Tujuan: menetapkan target terukur, memilih kombinasi aksi dalam anggaran, dan menyusun rencana pengumpulan data.</span></div>
+
+  <h3>Tujuan dan target energi</h3>
+  <p>Tujuan adalah hasil yang ingin dicapai, misalnya "menurunkan konsumsi energi pabrik". Target adalah angka terukur dengan tenggat, misalnya "hemat 5% terhadap baseline 2024 pada akhir 2026". Target dihitung dari energi baseline, bukan dari energi aktual tahun lalu yang belum dinormalisasi.</p>
+
+  <h3>Menilai aksi: payback dan NPV</h3>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">hemat Rp/tahun × (1 − (1 + i)^−n) ÷ i − investasi</p>
+    <p>i adalah suku bunga (diskonto) per tahun, n umur aksi dalam tahun. Bagian (1 − (1 + i)^−n) ÷ i disebut faktor anuitas. Payback sederhana = investasi ÷ hemat Rp per tahun.</p>
+  </div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh NPV (ilustratif)</div>
+    <p>Penggantian pompa: investasi Rp 1.000 juta, hemat Rp 400 juta/tahun, umur 5 tahun, bunga 10%.</p>
+    <ol>
+      <li>Faktor anuitas = (1 − 1,1<sup>−5</sup>) ÷ 0,1 = <strong>3,791</strong>.</li>
+      <li>NPV = 400 × 3,791 − 1.000 = <strong>Rp 516,3 juta</strong>. Positif, jadi layak secara finansial.</li>
+      <li>Payback = 1.000 ÷ 400 = <strong>2,5 tahun</strong>.</li>
+    </ol>
+  </div>
+
+  <h3>Kombinasi terbaik dalam anggaran</h3>
+  <p>Aksi dengan payback tercepat belum tentu menjadi pilihan terbaik. Praktikum mencari kombinasi yang <strong>memenuhi target, tidak melampaui anggaran, dan NPV totalnya terbesar</strong>. Akibatnya:</p>
+  <ul>
+    <li>aksi dengan NPV negatif biasanya tidak dipilih kecuali dibutuhkan untuk mencapai target;</li>
+    <li>aksi dengan NPV positif bisa tetap tertinggal bila biayanya membuat anggaran terlampaui;</li>
+    <li>bila tidak ada kombinasi yang mencapai target dalam anggaran, target atau anggaran perlu dibahas ulang di tinjauan manajemen.</li>
+  </ul>
+  <figure class="shot"><img src="handbook/img/me-aksi.webp" width="1200" height="806" loading="lazy" alt="Tabel rencana aksi di praktikum dengan hemat MWh, investasi, payback, NPV, dan ringkasan target serta anggaran."><figcaption><b>Gambar 6.1</b> Rencana aksi di langkah 3. Ringkasan di atas tabel menunjukkan apakah target tercapai dan anggaran cukup.</figcaption></figure>
+
+  <h3>Rencana pengumpulan data energi</h3>
+  <p>Klausul 6.6 meminta rencana yang menyebut data apa yang diukur, cara dan frekuensinya, serta siapa yang menyimpan. Minimal mencakup: variabel relevan untuk SEU, konsumsi energi SEU dan organisasi, kriteria operasi SEU, faktor statis, dan data yang disebut dalam rencana aksi.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>SEU</th><th>Data</th><th>Alat ukur</th><th>Frekuensi</th><th>Penanggung jawab</th></tr></thead>
+    <tbody>
+      <tr><td>Chiller</td><td>kWh, suhu air keluar</td><td>Submeter kWh, sensor suhu BMS</td><td>Per jam (otomatis)</td><td>Teknisi HVAC</td></tr>
+      <tr><td>Boiler</td><td>Batubara (t), uap (t)</td><td>Timbangan, flowmeter uap</td><td>Harian</td><td>Operator boiler</td></tr>
+      <tr><td>Produksi</td><td>Ton produk</td><td>Laporan produksi</td><td>Harian</td><td>PPIC</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Contoh rencana pengumpulan data (ilustratif).</p>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Memilih aksi hanya karena payback tercepat lalu kehabisan anggaran sebelum target tercapai.</li>
+      <li>Membiarkan SEU tanpa meter. Penghematan SEU itu nanti tidak bisa dibuktikan dan menjadi temuan audit.</li>
+      <li>Target dinyatakan sebagai "hemat sebanyak mungkin". Target harus terukur dan bertenggat.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>3. Rencana energi</strong>, bagian target dan aksi: isi persentase target, anggaran, dan bunga; centang aksi yang dipilih; bandingkan dengan tombol kombinasi terbaik. Di bagian rencana pengumpulan data, tandai SEU yang sudah punya meter. Kasus pabrik baja melatih seluruh bagian ini.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="bab" id="bab-7">
+  <div class="bab-head"><span class="lbl">Bab 7 · Unit 4</span><h2>Dukungan sistem manajemen energi</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: menyiapkan sumber daya, kompetensi, kepedulian, komunikasi, dan informasi terdokumentasi.</span></div>
+  <div class="card unit"><span class="lbl">Unit 4 · ISO 50001 klausul 7</span><h4>M.74KME00.004.03 Mendukung Sistem Manajemen Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Menyusun kebutuhan sumber daya yang diperlukan untuk peningkatan kinerja energi dan sistem manajemen energi yang berkesinambungan</li><li>Mengembangkan kompetensi personel yang memengaruhi kinerja energi dan sistem manajemen energi</li><li>Meningkatkan kepedulian personel terhadap kebijakan energi, peran serta dan tanggung jawab terkait energi</li><li>Mengembangkan komunikasi internal dan eksternal yang relevan dengan sistem manajemen energi</li><li>Memelihara informasi terdokumentasi untuk memastikan kinerja sistem manajemen energi dan menunjukkan peningkatan kinerja energi</li></ol></div>
+
+  <h3>Sumber daya, kompetensi, dan kepedulian</h3>
+  <p><strong>Sumber daya</strong> mencakup orang, anggaran aksi, alat ukur, dan waktu. <strong>Kompetensi</strong> (klausul 7.2) berlaku untuk setiap orang yang pekerjaannya memengaruhi kinerja energi, terutama operator SEU dan staf pengadaan; buktinya wajib disimpan. <strong>Kepedulian</strong> (7.3) berarti setiap orang tahu kebijakan energi, kontribusinya, dan akibat bila tidak mengikuti persyaratan SME. <strong>Komunikasi</strong> (7.4) menetapkan apa, kapan, kepada siapa, dan oleh siapa informasi energi disampaikan, termasuk saran perbaikan dari karyawan.</p>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Cara cepat menemukan kebutuhan pelatihan</div>
+    <p>Buat daftar personel yang memengaruhi SEU, lalu periksa bukti kompetensinya (sertifikat pelatihan, catatan uji praktik, pengalaman). Personel yang memengaruhi SEU tetapi belum punya bukti adalah kebutuhan pelatihan. Contoh (ilustratif): operator tungku, operator kompresor, dan staf pengadaan yang membeli motor.</p>
+  </div>
+
+  <h3>Informasi terdokumentasi wajib</h3>
+  <p>ISO 50001:2018 menyebut 14 informasi terdokumentasi yang wajib ada. Sejak edisi 2018, <strong>manual SME</strong> dan <strong>prosedur tertulis pengendalian dokumen tidak lagi diwajibkan</strong>; organisasi boleh tetap membuatnya bila berguna.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Informasi terdokumentasi wajib</th><th>Klausul</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ruang lingkup dan batasan SME</td><td>4.3</td></tr>
+      <tr><td>2</td><td>Kebijakan energi</td><td>5.2</td></tr>
+      <tr><td>3</td><td>Tujuan, target energi, dan rencana aksi</td><td>6.2</td></tr>
+      <tr><td>4</td><td>Metode, kriteria, dan hasil tinjauan energi</td><td>6.3</td></tr>
+      <tr><td>5</td><td>Metode penentuan dan pembaruan EnPI</td><td>6.4</td></tr>
+      <tr><td>6</td><td>Data baseline energi dan perubahannya</td><td>6.5</td></tr>
+      <tr><td>7</td><td>Rencana pengumpulan data energi</td><td>6.6</td></tr>
+      <tr><td>8</td><td>Bukti kompetensi personel</td><td>7.2</td></tr>
+      <tr><td>9</td><td>Kriteria operasi dan pemeliharaan SEU</td><td>8.1</td></tr>
+      <tr><td>10</td><td>Hasil pemantauan, pengukuran, dan penyelidikan penyimpangan signifikan</td><td>9.1</td></tr>
+      <tr><td>11</td><td>Hasil evaluasi kepatuhan persyaratan legal</td><td>9.1.2</td></tr>
+      <tr><td>12</td><td>Program dan hasil audit internal</td><td>9.2</td></tr>
+      <tr><td>13</td><td>Hasil tinjauan manajemen</td><td>9.3</td></tr>
+      <tr><td>14</td><td>Ketidaksesuaian dan tindakan korektif</td><td>10.1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Sumber: ISO 50001:2018. Notulen rapat mingguan, manual SME, dan prosedur tertulis pengendalian dokumen bukan dokumen wajib.</p>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Menganggap manual SME wajib dan menghabiskan waktu menulisnya, sementara bukti kompetensi atau hasil evaluasi kepatuhan belum ada.</li>
+      <li>Pelatihan hanya diberikan ke tim energi, padahal operator SEU dan staf pengadaan paling memengaruhi kinerja energi.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>4. Dukungan</strong>: centang dokumen yang tersedia; aplikasi menandai dokumen wajib yang belum ada. Isi daftar personel, hubungannya dengan SEU, dan status pelatihan; aplikasi menyusun daftar kebutuhan pelatihan. Kasus rumah sakit dan pabrik baja melatih bagian ini.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-dokumen.webp" width="1200" height="806" loading="lazy" alt="Langkah Dokumen di praktikum yang merangkum isian peserta menjadi draf informasi terdokumentasi SME."><figcaption><b>Gambar 7.1</b> Langkah Dokumen merangkum isian Anda menjadi draf dokumen SME yang bisa dicetak.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="bab" id="bab-8">
+  <div class="bab-head"><span class="lbl">Bab 8 · Unit 5</span><h2>Operasi, desain, dan pengadaan</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: menetapkan kriteria operasi SEU dan memakai biaya siklus hidup (LCC) dalam desain dan pengadaan.</span></div>
+  <div class="card unit"><span class="lbl">Unit 5 · ISO 50001 klausul 8</span><h4>M.74KME00.005.03 Mendukung Pelaksanaan Operasi Sistem Manajemen Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Melakukan perencanaan dan pengendalian operasi</li><li>Mempertimbangkan peluang peningkatan kinerja energi dan pengendalian operasi dalam rancangan baru atau modifikasi terhadap peralatan, sistem maupun proses</li><li>Mempertimbangkan kinerja energi dalam proses pengadaan</li></ol></div>
+
+  <h3>Kriteria operasi dan pemeliharaan</h3>
+  <p>Klausul 8.1 meminta kriteria operasi yang efektif untuk SEU, misalnya "suhu air keluar chiller 7 ± 0,5 °C", "tekanan udara tekan 6,5 bar, bukan 8 bar", atau "boiler dimatikan saat tidak ada permintaan uap lebih dari 2 jam". Kriteria ini dikomunikasikan ke operator dan menjadi dasar penyelidikan bila konsumsi menyimpang.</p>
+
+  <h3>Desain dan pengadaan</h3>
+  <p>Klausul 8.2 meminta peluang kinerja energi dipertimbangkan saat merancang fasilitas, peralatan, atau proses baru maupun modifikasi yang berdampak besar. Klausul 8.3 meminta kinerja energi menjadi salah satu kriteria evaluasi saat membeli produk, peralatan, dan jasa yang memengaruhi SEU, dan pemasok diberi tahu bahwa kinerja energi ikut dinilai. Alat yang paling tepat adalah <strong>biaya siklus hidup (LCC)</strong>.</p>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">harga beli + (energi × tarif + pemeliharaan) × faktor anuitas</p>
+  </div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh LCC motor 75 kW (ilustratif)</div>
+    <p>Dua motor untuk pompa yang berjalan 8.000 jam/tahun, tarif Rp 1.115/kWh, pemeliharaan Rp 5 juta/tahun, umur 15 tahun, bunga 10% (faktor anuitas 7,606).</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th class="r">Motor IE3</th><th class="r">Motor IE4</th></tr></thead>
+      <tbody>
+        <tr><td>Harga beli</td><td class="r">Rp 120 juta</td><td class="r">Rp 160 juta</td></tr>
+        <tr><td>Daya masuk rata-rata</td><td class="r">66 kW</td><td class="r">64 kW</td></tr>
+        <tr><td>Energi per tahun</td><td class="r">528.000 kWh</td><td class="r">512.000 kWh</td></tr>
+        <tr><td>Biaya tahunan (energi + pemeliharaan)</td><td class="r">Rp 593,7 juta</td><td class="r">Rp 575,9 juta</td></tr>
+        <tr class="tot"><td>LCC 15 tahun</td><td class="r">Rp 4.635,9 juta</td><td class="r">Rp 4.540,2 juta</td></tr>
+      </tbody>
+    </table></div>
+    <p>Motor IE4 lebih mahal Rp 40 juta saat dibeli tetapi LCC-nya Rp 95,7 juta lebih rendah. Selisih harga kembali dalam 40 ÷ 17,8 = <strong>2,2 tahun</strong>. Energi mencakup sekitar 96% LCC, jadi harga beli hanya bagian kecil dari biaya sebenarnya.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Pengadaan memilih penawaran termurah tanpa melihat biaya energi selama umur peralatan.</li>
+      <li>Membandingkan LCC dengan umur atau bunga yang berbeda untuk tiap opsi.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>5. Operasi dan pengadaan</strong>: tulis kriteria operasi tiap SEU, lalu isi dua opsi peralatan di kalkulator LCC. Aplikasi menghitung LCC, porsi biaya energi, dan payback selisih harga. Kasus pabrik baja melatih pemilihan motor.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-lcc.webp" width="1200" height="806" loading="lazy" alt="Kalkulator LCC di praktikum membandingkan dua opsi motor dengan harga beli, biaya tahunan, LCC, dan payback selisih harga."><figcaption><b>Gambar 8.1</b> Kalkulator LCC di langkah 5. Opsi dengan LCC terendah ditandai sebagai pilihan.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="bab" id="bab-9">
+  <div class="bab-head"><span class="lbl">Bab 9 · Unit 6</span><h2>Evaluasi kinerja energi</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 25 menit</span><span>Tujuan: menormalisasi konsumsi dengan model baseline, menghitung penghematan, membaca CUSUM, dan menemukan bulan yang perlu diselidiki.</span></div>
+  <div class="card unit"><span class="lbl">Unit 6 · ISO 50001 klausul 9.1</span><h4>M.74KME00.006.03 Melakukan Evaluasi Kinerja Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Melakukan pemantauan dan/atau pengukuran yang memengaruhi kinerja energi</li><li>Melakukan analisis dan evaluasi kinerja energi</li></ol></div>
+
+  <h3>Normalisasi: membandingkan yang sebanding</h3>
+  <p>Energi aktual tahun ini tidak boleh langsung dibandingkan dengan energi tahun dasar, karena produksi, cuaca, atau okupansi berubah. Caranya: masukkan variabel relevan periode laporan ke model baseline untuk mendapat <strong>energi harapan</strong>, yaitu energi yang akan terpakai bila tidak ada perbaikan. Selisih harapan dan aktual adalah penghematan (ISO 50006 dan ISO 50015).</p>
+  <div class="co rumus"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4m0-4-4 4"/></svg>Rumus</div>
+    <p class="f">Σ (energi harapan dari model dengan variabel periode laporan − energi aktual)</p>
+    <p class="f">jumlah kumulatif (aktual − harapan); kemiringan turun berarti hemat</p>
+    <p>Persentase penghematan = penghematan ÷ total energi harapan × 100%.</p>
+  </div>
+
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh enam bulan (ilustratif)</div>
+    <p>Model baseline: E = 850 + 2,4 × produksi; RMSE model 30 MWh; rentang produksi tahun dasar 380 sampai 650 t.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Bulan</th><th class="r">Produksi (t)</th><th class="r">Harapan (MWh)</th><th class="r">Aktual (MWh)</th><th class="r">Aktual − harapan</th><th class="r">CUSUM</th></tr></thead>
+      <tbody>
+        <tr><td>Jan</td><td class="r">520</td><td class="r">2.098</td><td class="r">2.050</td><td class="r">−48</td><td class="r">−48</td></tr>
+        <tr><td>Feb</td><td class="r">560</td><td class="r">2.194</td><td class="r">2.120</td><td class="r">−74</td><td class="r">−122</td></tr>
+        <tr><td>Mar</td><td class="r">610</td><td class="r">2.314</td><td class="r">2.290</td><td class="r">−24</td><td class="r">−146</td></tr>
+        <tr><td>Apr</td><td class="r">590</td><td class="r">2.266</td><td class="r">2.340</td><td class="r">+74</td><td class="r">−72</td></tr>
+        <tr><td>Mei</td><td class="r">480</td><td class="r">2.002</td><td class="r">1.980</td><td class="r">−22</td><td class="r">−94</td></tr>
+        <tr><td>Jun</td><td class="r">700</td><td class="r">2.530</td><td class="r">2.520</td><td class="r">−10</td><td class="r">−104</td></tr>
+        <tr class="tot"><td>Total</td><td class="r"></td><td class="r">13.404</td><td class="r">13.300</td><td class="r">−104</td><td class="r"></td></tr>
+      </tbody>
+    </table></div>
+    <ol>
+      <li>Penghematan = 13.404 − 13.300 = <strong>104 MWh</strong>, atau 104 ÷ 13.404 = <strong>0,78%</strong>.</li>
+      <li><strong>April</strong> perlu diselidiki: aktual melebihi harapan 74 MWh, lebih dari 2 × RMSE = 60 MWh. Bulan hemat tidak ditandai, karena itu memang hasil yang diharapkan dari aksi.</li>
+      <li><strong>Juni</strong> berada di luar rentang data dasar (700 t &gt; 650 t). Energi harapannya hasil ekstrapolasi, sehingga penghematan bulan itu kurang dapat dipercaya. ISO 50015 meminta hal seperti ini dilaporkan dan, bila sering terjadi, model diperbarui.</li>
+    </ol>
+  </div>
+
+  <figure class="chart">
+    <svg viewBox="0 0 600 230" role="img" aria-labelledby="ch9t ch9d">
+      <title id="ch9t">Grafik CUSUM enam bulan contoh</title>
+      <desc id="ch9d">CUSUM turun dari 0 ke −48, −122, −146, lalu naik ke −72 di April, kemudian turun lagi ke −94 dan −104.</desc>
+      <g font-size="12" fill="#5a5c6b">
+        <line x1="60" y1="40" x2="580" y2="40" stroke="#d6cfbd"/>
+        <line x1="60" y1="20" x2="60" y2="200" stroke="#d6cfbd"/>
+        <g stroke="#ece7dc"><line x1="60" y1="90" x2="580" y2="90"/><line x1="60" y1="140" x2="580" y2="140"/><line x1="60" y1="190" x2="580" y2="190"/></g>
+        <text x="54" y="44" text-anchor="end">0</text><text x="54" y="94" text-anchor="end">−50</text><text x="54" y="144" text-anchor="end">−100</text><text x="54" y="194" text-anchor="end">−150</text>
+        <text x="60" y="218" text-anchor="middle">awal</text><text x="140" y="218" text-anchor="middle">Jan</text><text x="220" y="218" text-anchor="middle">Feb</text><text x="300" y="218" text-anchor="middle">Mar</text><text x="380" y="218" text-anchor="middle">Apr</text><text x="460" y="218" text-anchor="middle">Mei</text><text x="540" y="218" text-anchor="middle">Jun</text>
+        <text x="16" y="14">MWh kumulatif</text>
+      </g>
+      <polyline points="60,40 140,88 220,162 300,186 380,112 460,134 540,144" fill="none" stroke="#1a1d2e" stroke-width="2.5"/>
+      <g fill="#1a1d2e"><circle cx="140" cy="88" r="4"/><circle cx="220" cy="162" r="4"/><circle cx="300" cy="186" r="4"/><circle cx="460" cy="134" r="4"/><circle cx="540" cy="144" r="4"/></g>
+      <circle cx="380" cy="112" r="6" fill="#b3261e"/>
+      <text x="392" y="106" font-size="12" font-weight="600" fill="#b3261e">April naik: selidiki</text>
+    </svg>
+    <figcaption><b>Gambar 9.1</b> CUSUM contoh (ilustratif). Garis yang turun berarti hemat; garis yang tiba-tiba naik menandai pemborosan atau perubahan kondisi.</figcaption>
+  </figure>
+
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Membaca CUSUM</div>
+    <p>Kemiringan menurun yang konsisten berarti aksi hemat bekerja. Titik tempat kemiringan berubah menunjukkan kapan aksi mulai efektif atau kapan masalah muncul. Garis datar berarti kinerja sama dengan baseline.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Membandingkan energi mentah tahun ini dengan tahun dasar. Bila produksi naik, energi mentah bisa naik walaupun efisiensi membaik.</li>
+      <li>Menandai bulan hemat sebagai penyimpangan. Yang wajib diselidiki (klausul 9.1) adalah konsumsi yang lebih tinggi dari harapan secara signifikan.</li>
+      <li>Melaporkan penghematan dari bulan di luar rentang data dasar tanpa catatan.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>6. Kinerja energi</strong>: isi energi dan variabel periode laporan. Aplikasi menghitung harapan, selisih, CUSUM, persentase hemat, bulan boros (&gt; 2 × RMSE), dan bulan di luar rentang. Kasus pabrik makanan melatih seluruh bagian ini.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-evaluasi.webp" width="1200" height="806" loading="lazy" alt="Langkah evaluasi kinerja energi di praktikum: tabel harapan dan aktual per bulan, grafik CUSUM, serta tanda bulan boros dan di luar rentang."><figcaption><b>Gambar 9.2</b> Evaluasi kinerja energi di langkah 6. Bulan boros dan bulan di luar rentang ditandai di tabel.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="bab" id="bab-10">
+  <div class="bab-head"><span class="lbl">Bab 10 · Unit 7</span><h2>Evaluasi kepatuhan, audit internal, dan tinjauan manajemen</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 20 menit</span><span>Tujuan: mengevaluasi kepatuhan regulasi pada tanggal tertentu, menjalankan audit internal, dan menyiapkan masukan tinjauan manajemen.</span></div>
+  <div class="card unit"><span class="lbl">Unit 7 · ISO 50001 klausul 9.1.2, 9.2, 9.3</span><h4>M.74KME00.007.03 Melakukan Evaluasi Kinerja Sistem Manajemen Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Melakukan evaluasi persyaratan legal dan persyaratan lainnya</li><li>Melakukan evaluasi sistem manajemen energi pada interval tertentu</li><li>Menyiapkan input tinjauan manajemen</li><li>Memastikan pelaksanaan tinjauan manajemen oleh manajemen puncak</li></ol></div>
+
+  <h3>Evaluasi kepatuhan per tanggal</h3>
+  <p>Klausul 9.1.2 meminta organisasi mengevaluasi pemenuhan persyaratan legal pada interval yang direncanakan dan menyimpan hasilnya. Evaluasi selalu dinyatakan <strong>per tanggal tertentu</strong>, karena status bisa berubah: kewajiban yang hari ini masih "dalam batas waktu" bisa menjadi "terlambat" bulan depan.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Status</th><th>Artinya</th></tr></thead>
+    <tbody>
+      <tr><td>Patuh</td><td>Kewajiban sudah dipenuhi pada tanggal evaluasi</td></tr>
+      <tr><td>Dalam batas waktu</td><td>Belum dipenuhi, tetapi tenggatnya belum lewat</td></tr>
+      <tr><td>Terlambat / tidak patuh</td><td>Tenggat sudah lewat, atau syarat tidak terpenuhi (misalnya sertifikat habis)</td></tr>
+      <tr><td>Sukarela</td><td>Konsumsi di bawah ambang, kewajiban tidak berlaku</td></tr>
+    </tbody>
+  </table></div>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh evaluasi per 1 Agustus 2026 (ilustratif)</div>
+    <ul>
+      <li><strong>Audit energi</strong>: audit terakhir 10 Mei 2023, jadi audit berikutnya paling lambat 10 Mei 2026. Pada 1 Agustus 2026 statusnya <strong>terlambat</strong>.</li>
+      <li><strong>Laporan tahunan</strong>: pada 1 Agustus 2026 yang wajib sudah dikirim adalah laporan data 2025 (batas 30 Juni 2026). Laporan dikirim 25 Juni 2026, jadi <strong>patuh</strong>. Laporan data 2026 paling lambat 30 Juni 2027.</li>
+      <li><strong>Laporan internal</strong>: tinjauan manajemen terakhir 2 September 2025, belum lewat setahun, jadi <strong>patuh</strong>.</li>
+      <li><strong>Rekomendasi audit</strong>: rekomendasi dari audit 10 Mei 2023 harus selesai paling lambat 10 Mei 2026. Rekomendasi yang belum selesai berstatus <strong>terlambat</strong>.</li>
+    </ul>
+  </div>
+
+  <h3>Audit internal</h3>
+  <p>Klausul 9.2 meminta audit internal pada interval terencana untuk memeriksa apakah SME sesuai dengan persyaratan organisasi dan ISO 50001, serta apakah kinerja energi meningkat. Auditor harus objektif dan tidak mengaudit pekerjaannya sendiri. Program dan hasil audit wajib didokumentasikan. Audit internal SME berbeda dengan audit energi: audit energi menghitung peluang hemat di peralatan, audit internal memeriksa sistemnya.</p>
+
+  <h3>Masukan tinjauan manajemen</h3>
+  <p>Tinjauan manajemen (klausul 9.3) dipimpin manajemen puncak. Permen ESDM 8/2025 Pasal 10 meminta laporan pemantauan dan evaluasi kepada pimpinan tertinggi paling sedikit setahun sekali, sehingga tinjauan tahunan sekaligus memenuhi kewajiban ini. Masukan wajibnya:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Masukan wajib tinjauan manajemen</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Status tindakan dari tinjauan manajemen sebelumnya</td></tr>
+      <tr><td>2</td><td>Perubahan isu internal-eksternal serta risiko dan peluang</td></tr>
+      <tr><td>3</td><td>Ketidaksesuaian, hasil pemantauan, hasil audit, dan hasil evaluasi kepatuhan</td></tr>
+      <tr><td>4</td><td>Peluang perbaikan berkelanjutan, termasuk kompetensi</td></tr>
+      <tr><td>5</td><td>Kebijakan energi</td></tr>
+      <tr><td>6</td><td>Kinerja energi dan peningkatannya berdasarkan EnPI</td></tr>
+      <tr><td>7</td><td>Status pelaksanaan rencana aksi</td></tr>
+      <tr><td>8</td><td>Sejauh mana tujuan dan target energi tercapai</td></tr>
+    </tbody>
+  </table></div>
+  <p>Keluarannya berupa keputusan: peluang perbaikan, perubahan kebijakan, EnPI, baseline, tujuan, target, rencana aksi, serta alokasi sumber daya. Hasilnya wajib didokumentasikan.</p>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Menyatakan status kepatuhan tanpa tanggal evaluasi.</li>
+      <li>Menghitung tenggat laporan dari tahun berjalan. Data tahun Y dilaporkan paling lambat 30 Juni tahun Y+1.</li>
+      <li>Memasukkan hal di luar SME (gaji tim, merek peralatan) sebagai masukan wajib, sementara status rencana aksi atau EnPI terlewat.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>7. Evaluasi SME</strong>: isi tanggal evaluasi, tanggal audit terakhir, status rekomendasi, riwayat laporan, dan tanggal tinjauan manajemen terakhir. Aplikasi memberi status setiap kewajiban beserta tenggat berikutnya. Centang masukan tinjauan manajemen yang sudah disiapkan. Kasus rumah sakit melatih bagian ini.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-legal.webp" width="1200" height="806" loading="lazy" alt="Tabel evaluasi kepatuhan regulasi di praktikum dengan status setiap kewajiban dan tenggat berikutnya pada tanggal evaluasi."><figcaption><b>Gambar 10.1</b> Evaluasi kepatuhan di langkah 7. Setiap baris menyebut dasar pasal dan rinciannya.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="bab" id="bab-11">
+  <div class="bab-head"><span class="lbl">Bab 11 · Unit 8 dan 9</span><h2>Tindakan perbaikan dan peningkatan berkelanjutan</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 20 menit</span><span>Tujuan: mengklasifikasikan temuan audit, membedakan koreksi dan tindakan korektif, serta membuktikan peningkatan kinerja energi berkelanjutan.</span></div>
+  <div class="card unit"><span class="lbl">Unit 8 · ISO 50001 klausul 10.1</span><h4>M.74KME00.008.03 Melakukan Tindakan Perbaikan Sistem Manajemen Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Melakukan identifikasi ketidaksesuaian dalam sistem manajemen energi</li><li>Melakukan tindakan korektif yang tepat untuk mengeliminasi ketidaksesuaian</li></ol></div>
+  <div class="card unit"><span class="lbl">Unit 9 · ISO 50001 klausul 10.2</span><h4>M.74KME00.009.03 Melaksanakan Peningkatan Sistem Manajemen Energi</h4><p class="el">Elemen kompetensi</p><ol><li>Melakukan peningkatan kesesuaian, kecukupan dan efektivitas sistem manajemen energi</li><li>Membuktikan peningkatan kinerja energi yang berkesinambungan</li></ol></div>
+
+  <h3>Kelas temuan audit internal</h3>
+  <p>ISO 50001 tidak menetapkan nama kelas temuan. Praktik audit yang umum memakai tiga kelas berikut, dan praktikum memakai kelas yang sama.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Kelas</th><th>Ciri</th><th>Contoh (ilustratif)</th></tr></thead>
+    <tbody>
+      <tr><td>Ketidaksesuaian mayor</td><td>Persyaratan tidak dipenuhi sama sekali, atau kegagalan sistemik yang meragukan kemampuan SME mencapai hasilnya</td><td>Tidak ada baseline energi sama sekali; tinjauan manajemen tidak pernah dilakukan</td></tr>
+      <tr><td>Ketidaksesuaian minor</td><td>Persyaratan dipenuhi sebagian; penyimpangan tunggal yang tidak meruntuhkan sistem</td><td>Satu catatan kalibrasi meter SEU terlambat dua bulan</td></tr>
+      <tr><td>Observasi / peluang perbaikan</td><td>Persyaratan terpenuhi, tetapi ada cara yang lebih baik atau ada risiko di masa depan</td><td>Papan informasi kebijakan energi hanya ada di kantor, belum di area produksi</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Koreksi dan tindakan korektif</h3>
+  <p><strong>Koreksi</strong> menghilangkan ketidaksesuaian yang ditemukan: misalnya segera mengkalibrasi meter yang terlambat. <strong>Tindakan korektif</strong> menghilangkan penyebabnya agar tidak terulang: misalnya memasukkan jadwal kalibrasi ke sistem pemeliharaan dengan pengingat otomatis. Klausul 10.1 meminta keduanya, ditambah analisis penyebab, pemeriksaan apakah ketidaksesuaian serupa ada di tempat lain, dan peninjauan efektivitas tindakan. Ketidaksesuaian dan tindakan korektif wajib didokumentasikan.</p>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh catatan tindakan korektif (ilustratif)</div>
+    <p><em>Temuan:</em> meter boiler tidak dikalibrasi sejak 2024 (minor, klausul 9.1). <em>Koreksi:</em> kalibrasi oleh lab terakreditasi, 12 Agustus. <em>Penyebab:</em> jadwal kalibrasi hanya ada di buku catatan teknisi yang pindah tugas. <em>Tindakan korektif:</em> semua alat ukur SEU masuk ke daftar kalibrasi di sistem pemeliharaan dengan pengingat 30 hari. <em>Verifikasi efektivitas:</em> audit internal berikutnya memeriksa seluruh catatan kalibrasi.</p>
+  </div>
+
+  <h3>Bukti peningkatan berkelanjutan</h3>
+  <p>Klausul 10.2 meminta organisasi menunjukkan peningkatan kinerja energi yang berkelanjutan. Cara yang dipakai praktikum: hitung persentase perbaikan setiap tahun terhadap energi harapan dari baseline yang sama, lalu periksa apakah angkanya tidak pernah turun dari tahun ke tahun.</p>
+  <div class="co contoh"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6M9 11h6M9 15h4M6 3h12v18H6z"/></svg>Contoh tren (ilustratif)</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Tahun</th><th class="r">Perbaikan terhadap harapan</th></tr></thead>
+      <tbody>
+        <tr><td>2023</td><td class="r">1,8%</td></tr>
+        <tr><td>2024</td><td class="r">2,6%</td></tr>
+        <tr><td>2025</td><td class="r">2,4%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tahun 2025 lebih rendah dari 2024, jadi peningkatan <strong>belum berkelanjutan</strong>. Tinjauan manajemen perlu mencari penyebabnya, misalnya aksi yang efeknya memudar karena kriteria operasi tidak dijaga.</p>
+  </div>
+  <div class="co jebakan"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3h.01"/></svg>Jebakan umum</div>
+    <ul>
+      <li>Hanya melakukan koreksi tanpa mencari penyebab, sehingga temuan yang sama muncul lagi di audit berikutnya.</li>
+      <li>Menilai temuan observasi sebagai ketidaksesuaian. Observasi tidak melanggar persyaratan.</li>
+      <li>Membuktikan peningkatan dengan energi mentah tanpa normalisasi.</li>
+    </ul>
+  </div>
+  <div class="co lat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Di praktikum</div>
+    <p>Langkah <strong>8. Tindakan perbaikan</strong>: baca setiap temuan audit internal, pilih kelasnya, lalu tulis koreksi, penyebab, dan tindakan korektif. Langkah <strong>9. Peningkatan</strong>: isi energi harapan dan aktual tiap tahun; aplikasi menghitung persentase perbaikan dan menilai apakah berkelanjutan. Kasus rumah sakit melatih unit 8; kasus pabrik makanan dan pabrik baja melatih U9.</p>
+  </div>
+  <figure class="shot"><img src="handbook/img/me-perbaikan.webp" width="1200" height="806" loading="lazy" alt="Daftar temuan audit internal di praktikum dengan pilihan kelas mayor, minor, atau observasi serta kolom koreksi dan tindakan korektif."><figcaption><b>Gambar 11.1</b> Langkah 8 Tindakan Perbaikan. Setiap temuan diberi kelas, akar penyebab, koreksi, dan tindakan korektif.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="bab" id="bab-12">
+  <div class="bab-head"><span class="lbl">Bab 12</span><h2>Panduan praktikum dan lima kasus latihan</h2></div>
+  <div class="tujuan"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>± 15 menit</span><span>Tujuan: memakai Praktikum Manajer Energi dalam mode alat dan mode kasus berpenilaian.</span></div>
+  <div class="prak no-print">
+    <a class="btn navy" href="manajer-energi.html">Buka Praktikum Manajer Energi</a>
+  </div>
+
+  <h3>Dua mode</h3>
+  <ul>
+    <li><strong>Mode alat</strong>: isi data organisasi Anda sendiri, langkah demi langkah dari langkah 1 sampai 9. Data tersimpan di peramban, dan langkah Dokumen merangkumnya menjadi draf dokumen SME.</li>
+    <li><strong>Mode kasus</strong>: lima kasus fiktif dengan soal berpenilaian. Hasil hitung di langkah yang diuji dikunci sampai jawaban dikirim, supaya Anda benar-benar menghitung.</li>
+  </ul>
+  <figure class="shot"><img src="handbook/img/me-kasus.webp" width="1200" height="806" loading="lazy" alt="Layar pemilihan kasus latihan berpenilaian dengan lima kartu: pabrik tekstil, pabrik makanan, hotel, rumah sakit, dan pabrik baja."><figcaption><b>Gambar 12.1</b> Pilih kasus. Label tingkat kesulitan dan unit yang diuji tercantum di setiap kartu.</figcaption></figure>
+
+  <h3>Ringkasan lima kasus</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Kasus</th><th>Sektor</th><th>Tingkat</th><th>Unit yang diuji</th><th>Yang dilatih</th></tr></thead>
+    <tbody>
+      <tr><td>Pabrik tekstil: kewajiban dan tinjauan energi</td><td>Industri</td><td>Dasar</td><td>U1, U3</td><td>Menghitung TOE dari tiga pembawa energi, menentukan status wajib, Pareto dan SEU, model baseline terhadap produksi, serta membedakan EnPI rasio dan model.</td></tr>
+      <tr><td>Pabrik makanan: evaluasi kinerja energi</td><td>Industri</td><td>Menengah</td><td>U6, U9</td><td>Menormalisasi energi dengan model dua variabel, menghitung penghematan dan persentasenya, membaca CUSUM, menemukan bulan boros dan bulan di luar rentang, serta menilai capaian target.</td></tr>
+      <tr><td>Hotel: kewajiban gedung dan model dua variabel</td><td>Bangunan gedung</td><td>Menengah</td><td>U1, U3</td><td>Menghitung TOE gedung dengan ambang 500 TOE, menguji signifikansi tiga variabel, mengeluarkan variabel lemah, membaca koefisien dan kelayakan model, serta menghitung target.</td></tr>
+      <tr><td>Rumah sakit: kebijakan, kepatuhan, dan audit internal</td><td>Bangunan gedung</td><td>Menengah</td><td>U2, U4, U7, U8</td><td>Memeriksa unsur kebijakan energi, mengevaluasi kepatuhan regulasi per tanggal, menghitung tenggat audit, mengklasifikasikan lima temuan audit internal, serta memeriksa dokumen wajib dan masukan tinjauan manajemen.</td></tr>
+      <tr><td>Pabrik baja: rencana aksi, pengadaan, dan peningkatan</td><td>Industri</td><td>Lanjut</td><td>U3, U4, U5, U9</td><td>Menghitung target, memilih kombinasi aksi terbaik dalam anggaran, mencari celah meter SEU dan kebutuhan pelatihan, membandingkan LCC dua motor, serta menilai tren peningkatan.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Semua organisasi dan angka dalam kasus bersifat fiktif dan ilustratif.</p>
+
+  <h3>Alur mengerjakan kasus</h3>
+  <ol>
+    <li>Pilih kasus, lalu baca <strong>Lembar kasus</strong>: latar, data, dan tugas.</li>
+    <li>Kerjakan langkah yang disebut di tugas. Isian sudah dimuat dari lembar kasus; Anda bisa memeriksa dan mengubahnya.</li>
+    <li>Buka langkah <strong>Jawaban</strong>, isi angka dengan koma desimal, pilih opsi, atau centang beberapa jawaban.</li>
+    <li>Tekan <strong>Kirim jawaban</strong>. Skor muncul, setiap soal diberi pembahasan, dan hasil yang terkunci terbuka.</li>
+    <li>Ulangi sampai lulus. Ganti kasus lewat tombol di Lembar kasus.</li>
+  </ol>
+  <figure class="shot"><img src="handbook/img/me-jawaban.webp" width="1200" height="806" loading="lazy" alt="Halaman jawaban setelah dikirim, menampilkan skor dalam lingkaran dan pembahasan setiap soal."><figcaption><b>Gambar 12.2</b> Skor dan pembahasan setelah jawaban dikirim.</figcaption></figure>
+  <div class="co ingat"><div class="h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Tips</div>
+    <ul>
+      <li>Angka dinilai dengan toleransi kecil. Pakai hasil aplikasi tanpa pembulatan berlebihan.</li>
+      <li>Soal centang dinilai benar bila semua pilihan yang benar dicentang dan tidak ada pilihan salah.</li>
+      <li>Baca langkah <strong>Metode</strong> di praktikum: rumus di sana sama dengan kotak rumus di handbook ini.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ G -->
+<section class="bab" id="glosarium">
+  <div class="bab-head"><span class="lbl">Lampiran</span><h2>Glosarium</h2></div>
+  <dl class="glos">
+    <dt>SME</dt><dd>Sistem manajemen energi: kebijakan, tujuan, proses, dan prosedur untuk meningkatkan kinerja energi secara sistematis (ISO 50001).</dd>
+    <dt>Manajer energi</dt><dd>Orang yang ditunjuk untuk memastikan SME berjalan. Bagi pengguna energi wajib, harus memiliki sertifikat kompetensi yang masih berlaku.</dd>
+    <dt>TOE</dt><dd>Tonne of oil equivalent, setara ton minyak. 1 TOE = 41,868 GJ ≈ 11,63 MWh.</dd>
+    <dt>Energi final</dt><dd>Energi yang diterima pengguna: listrik di meter, bahan bakar yang dibakar di lokasi.</dd>
+    <dt>NCV</dt><dd>Net calorific value, nilai kalor bersih bahan bakar tanpa panas pengembunan uap air.</dd>
+    <dt>SEU</dt><dd>Significant energy use, penggunaan energi signifikan: penggunaan yang mengonsumsi energi besar atau berpeluang besar untuk diperbaiki.</dd>
+    <dt>Variabel relevan</dt><dd>Faktor terukur yang rutin berubah dan memengaruhi kinerja energi secara signifikan, misalnya produksi, CDD, okupansi.</dd>
+    <dt>Faktor statis</dt><dd>Faktor yang memengaruhi energi tetapi biasanya tidak berubah, misalnya luas gedung atau jenis produk. Bila berubah, baseline disesuaikan.</dd>
+    <dt>EnPI</dt><dd>Energy performance indicator, indikator kinerja energi.</dd>
+    <dt>EnB</dt><dd>Energy baseline, baseline energi: acuan kuantitatif pada periode dasar.</dd>
+    <dt>CDD</dt><dd>Cooling degree days, derajat hari pendinginan: jumlah selisih suhu harian di atas suhu acuan dalam satu periode.</dd>
+    <dt>R²</dt><dd>Koefisien determinasi: bagian variasi energi yang dijelaskan model.</dd>
+    <dt>CV(RMSE)</dt><dd>Koefisien variasi galat akar kuadrat rata-rata: galat model dibagi rata-rata energi.</dd>
+    <dt>Nilai t</dt><dd>Koefisien dibagi galat bakunya; menunjukkan apakah variabel berpengaruh nyata.</dd>
+    <dt>Energi harapan</dt><dd>Energi yang dihitung model baseline dengan variabel periode laporan; energi yang akan terpakai tanpa perbaikan.</dd>
+    <dt>CUSUM</dt><dd>Cumulative sum, jumlah kumulatif selisih aktual dan harapan.</dd>
+    <dt>NPV</dt><dd>Net present value, nilai kini bersih aliran kas aksi dikurangi investasi.</dd>
+    <dt>LCC</dt><dd>Life cycle cost, biaya siklus hidup: harga beli ditambah nilai kini biaya energi dan pemeliharaan selama umur pakai.</dd>
+    <dt>Koreksi</dt><dd>Tindakan untuk menghilangkan ketidaksesuaian yang ditemukan.</dd>
+    <dt>Tindakan korektif</dt><dd>Tindakan untuk menghilangkan penyebab ketidaksesuaian agar tidak terulang.</dd>
+    <dt>Tinjauan manajemen</dt><dd>Pertemuan manajemen puncak untuk menilai kesesuaian, kecukupan, dan efektivitas SME serta memutuskan perubahan.</dd>
+  </dl>
+</section>
+
+<!-- ============================================================ P -->
+<section class="bab" id="pustaka">
+  <div class="bab-head"><span class="lbl">Lampiran</span><h2>Daftar pustaka dan atribusi</h2></div>
+  <h3>Atribusi</h3>
+  <p>Handbook ini ditulis oleh Electra Skill Academy sebagai bahan belajar orisinal, bukan terjemahan standar mana pun. Urutan bab mengikuti sembilan unit SKKNI Manajer Energi (Keputusan Menteri Ketenagakerjaan Nomor 33 Tahun 2023). Isi teknis mengikuti ISO 50001:2018, ISO 50006:2023, ISO 50015:2014, PP 33/2023, dan Permen ESDM 8/2025. Kriteria kelayakan model (R², CV(RMSE), nilai t) diambil dari praktik EVO IPMVP dan ASHRAE Guideline 14, bukan dari persyaratan ISO 50006.</p>
+  <p>Electra Skill Academy tidak berafiliasi dengan Kementerian ESDM, Kementerian Ketenagakerjaan, BNSP, lembaga sertifikasi profesi mana pun, maupun ISO. Praktikum dan handbook ini adalah alat latihan, bukan alat resmi, dan tidak menggantikan uji kompetensi. Kutipan pasal disusun dari salinan teks pasal yang tersedia; cocokkan dengan naskah resmi di JDIH sebelum mengutip kata demi kata.</p>
+  <h3>Pustaka</h3>
+  <ol class="pustaka">
+    <li>Keputusan Menteri Ketenagakerjaan Nomor 33 Tahun 2023 tentang Penetapan Standar Kompetensi Kerja Nasional Indonesia Kategori Aktivitas Profesional, Ilmiah dan Teknis Golongan Pokok Aktivitas Profesional, Ilmiah dan Teknis Lainnya Bidang Manajemen Energi (Manajer Energi). JDIH Kemnaker.</li>
+    <li>Peraturan Pemerintah Nomor 33 Tahun 2023 tentang Konservasi Energi. Lembaran Negara RI Tahun 2023 Nomor 83. JDIH BPK dan JDIH Kementerian ESDM.</li>
+    <li>Peraturan Menteri Energi dan Sumber Daya Mineral Nomor 8 Tahun 2025 tentang Manajemen Energi. Berita Negara RI Tahun 2025 Nomor 194. JDIH BPK dan JDIH Kementerian ESDM.</li>
+    <li>Peraturan Pemerintah Nomor 40 Tahun 2025 tentang Kebijakan Energi Nasional, Pasal 37.</li>
+    <li>ISO 50001:2018 Energy management systems: Requirements with guidance for use. International Organization for Standardization.</li>
+    <li>ISO 50006:2023 Energy management systems: Evaluating energy performance using energy performance indicators and energy baselines.</li>
+    <li>ISO 50015:2014 Energy management systems: Measurement and verification of energy performance of organizations: General principles and guidance.</li>
+    <li>Efficiency Valuation Organization (EVO), 2022. International Performance Measurement and Verification Protocol (IPMVP) Core Concepts.</li>
+    <li>ASHRAE Guideline 14-2014. Measurement of Energy, Demand, and Water Savings.</li>
+    <li>IPCC, 2006. 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Bab 2 Stationary Combustion (nilai kalor bersih dan faktor emisi bahan bakar).</li>
+    <li>IEA/OECD. Konvensi konversi energi: 1 toe = 41,868 GJ.</li>
+    <li>Direktorat Jenderal EBTKE, Kementerian ESDM. Pengumuman terbitnya Peraturan Menteri ESDM tentang Manajemen Energi (2025).</li>
+  </ol>
+  <p class="ttd">Handbook Manajer Energi · Electra Skill Academy · Edisi Desember 2026. Bahan belajar; bukan dokumen sertifikasi.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  var lebar = window.matchMedia('(min-width: 1024px)');
+  function aturToc() { if (lebar.matches) toc.open = true; }
+  aturToc();
+  if (lebar.addEventListener) lebar.addEventListener('change', aturToc);
+  var tautan = Array.prototype.slice.call(toc.querySelectorAll('ol a'));
+  tautan.forEach(function (a) {
+    a.addEventListener('click', function () { if (!lebar.matches) toc.open = false; });
+  });
+  var bab = tautan.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var prog = document.getElementById('prog');
+  var jadwal = false;
+  function perbarui() {
+    jadwal = false;
+    var h = document.documentElement;
+    var maks = h.scrollHeight - window.innerHeight;
+    prog.style.width = (maks > 0 ? Math.min(100, h.scrollTop / maks * 100) : 0) + '%';
+    var aktif = null;
+    for (var i = 0; i < bab.length; i++) { if (bab[i].getBoundingClientRect().top <= 120) aktif = bab[i]; }
+    tautan.forEach(function (a) {
+      var on = aktif && a.getAttribute('href') === '#' + aktif.id;
+      a.classList.toggle('on', !!on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () { if (!jadwal) { jadwal = true; requestAnimationFrame(perbarui); } }, { passive: true });
+  window.addEventListener('resize', perbarui);
+  perbarui();
+  window.addEventListener('beforeprint', function () { toc.open = true; });
+})();
+</script>
+</body>
+</html>

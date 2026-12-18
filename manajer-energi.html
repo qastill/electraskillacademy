@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktikum Manajer Energi</title>
+<meta name="description" content="Praktikum Manajer Energi Electra Skill Academy: menjalankan sistem manajemen energi mengikuti 9 unit SKKNI Manajer Energi dan ISO 50001, dari kewajiban TOE, SEU, baseline, rencana aksi, sampai evaluasi kepatuhan, dengan lima kasus berpenilaian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.num,td.n,.stat b{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- pita atas ---------- */
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1320px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.mode{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.mode button{border:0;background:transparent;color:rgba(255,255,255,.78);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.mode button[aria-pressed="true"]{background:var(--gold-500);color:var(--navy-900)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.86);padding:7px 11px;border-radius:9px;font-size:12.5px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.tbtn:hover{background:rgba(255,255,255,.07);border-color:rgba(201,169,110,.5)}
+.tbtn svg.i{width:15px;height:15px}
+.tbtn.warn{border-color:var(--gold-400);color:var(--gold-400)}
+
+/* ---------- kerangka ---------- */
+.shell{max-width:1320px;margin:0 auto;padding:22px 20px 40px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+.steps{position:sticky;top:14px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:10px}
+.steps h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding:8px 10px 6px}
+.steps ol{list-style:none}
+.st{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-size:13.5px;transition:background .15s}
+.st:hover{background:var(--cream)}
+.st[aria-current="step"]{background:var(--navy-900);color:#fff}
+.st[aria-current="step"] .dot{border-color:var(--gold-400);color:var(--gold-400)}
+.st .dot{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line-2);display:grid;place-items:center;flex:none;color:var(--ink-3)}
+.st .dot svg.i{width:15px;height:15px}
+.st .lbl{flex:1;min-width:0}
+.st .tag{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--cream);color:var(--ink-mute)}
+.st .tag.ok{background:var(--ok-bg);color:var(--ok)}
+.st .tag.na{background:var(--cream);color:var(--ink-mute)}
+.st .tag.kunci{background:var(--warn-bg);color:var(--warn)}
+.st[aria-current="step"] .tag{background:rgba(255,255,255,.12);color:#fff}
+.steps .sesi{margin:10px 6px 4px;padding:10px;border-radius:10px;background:var(--cream);font-size:12.5px;color:var(--ink-3)}
+.steps .sesi b{display:block;color:var(--ink);font-size:13px}
+.steps .sesi button{margin-top:8px}
+
+.panel{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}
+.card.flat{box-shadow:none;border:1px solid var(--line)}
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ph .no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:2px 10px;white-space:nowrap;margin-top:6px}
+.ph h2{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.2px}
+.ph p{color:var(--ink-3);margin-top:4px;max-width:70ch}
+h3.sub{font-family:var(--serif);font-size:21px;font-weight:700;margin:4px 0 10px}
+h4.mini{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+p.lead{color:var(--ink-2);max-width:72ch}
+.muted{color:var(--ink-mute)}
+.small{font-size:12.5px}
+
+/* ---------- formulir ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label,.f .lab{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f .u{font-weight:500;color:var(--ink-mute)}
+.f .req{color:var(--bad);margin-left:2px}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:8px 10px;font-size:14px;transition:border-color .15s,box-shadow .15s;min-height:38px}
+.f input:hover,.f select:hover{border-color:rgba(26,29,46,.3)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.f input::placeholder{color:#9a9ca8}
+.f.kosong input,.f.kosong select{border-color:rgba(176,53,42,.55);background:#fffafa}
+.f .hint{font-size:11.5px;color:var(--ink-mute);line-height:1.45}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;min-height:38px}
+.seg button{border:0;background:#fff;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-3);cursor:pointer;flex:1}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--navy-900);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 92px;gap:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-3)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn svg.i{width:16px;height:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.navbar{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+
+.na{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px dashed var(--line-2);border-radius:12px;background:var(--cream);margin-bottom:14px;font-size:13.5px;cursor:pointer}
+.na input{width:18px;height:18px;accent-color:var(--navy-900)}
+
+.item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.item-h{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.item-h .idx{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--gold-700);min-width:22px}
+.item-h .ttl{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-h .ttl small{font-weight:500;color:var(--ink-mute);margin-left:6px}
+.item-b{padding:14px}
+.out{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2)}
+.out b{color:var(--ink);font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.badge svg.i{width:13px;height:13px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.info{background:var(--gold-100);color:var(--gold-700)}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border:1px dashed var(--line-2);border-radius:14px}
+.add select{border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;background:#fff;min-height:38px;max-width:100%}
+.empty{padding:22px;text-align:center;color:var(--ink-mute);border:1px dashed var(--line-2);border-radius:14px;margin-bottom:12px;background:var(--cream)}
+.total{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--navy-900);color:#fff}
+.total b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--gold-400)}
+
+/* ---------- tabel ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--cream);text-align:left;font-weight:600;color:var(--ink-2);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;background:var(--cream)}
+
+/* ---------- hasil ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat.hero{background:linear-gradient(140deg,var(--navy-900),var(--navy-700));color:#fff}
+.stat .k{font-size:12px;color:var(--ink-mute);font-weight:600}
+.stat.hero .k{color:rgba(255,255,255,.7)}
+.stat b{display:block;font-family:var(--serif);font-size:34px;line-height:1.05;margin-top:4px;letter-spacing:-.3px}
+.stat.hero b{color:var(--gold-400)}
+.stat .s{font-size:12px;color:var(--ink-mute);margin-top:2px}
+.stat.hero .s{color:rgba(255,255,255,.72)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:13px;cursor:default}
+.bar .bl{color:var(--ink-2)}
+.bar .tr{height:16px;background:var(--cream);border-radius:0 4px 4px 0;position:relative}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;background:var(--navy-700);border-radius:0 4px 4px 0;min-width:2px;transition:width .4s ease}
+.bar.besar .fl{background:var(--gold-500)}
+.bar.bbm .fl{background:repeating-linear-gradient(135deg,var(--navy-700) 0 5px,#5a5f7d 5px 9px)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar .bv small{color:var(--ink-mute);margin-left:4px}
+.bar:hover .tr{outline:2px solid rgba(201,169,110,.5);outline-offset:2px}
+.scale{position:relative;margin:56px 8px 64px;height:12px;border-radius:999px;background:linear-gradient(90deg,#dfe8e3,#f1ead9 55%,#f3ddd8)}
+.mk{position:absolute;top:-6px;width:2px;height:24px;background:var(--ink-2);transform:translateX(-1px)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--ink-2);text-align:center;line-height:1.3}
+.mk.ref span{bottom:28px}
+.mk.ref.alt span{bottom:auto;top:30px}
+.mk.me{width:16px;height:16px;top:-2px;border-radius:50%;background:var(--gold-500);border:2px solid #fff;box-shadow:0 0 0 2px var(--navy-900);transform:translateX(-8px)}
+.mk.me span{top:24px;font-weight:700;color:var(--ink)}
+.tier{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-weight:600}
+.tier.ok{background:var(--ok-bg);color:var(--ok)}
+.tier.mid{background:var(--warn-bg);color:var(--warn)}
+.tier.bad{background:var(--bad-bg);color:var(--bad)}
+.tier.none{background:var(--cream);color:var(--ink-3)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.note{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-2);border-left:3px solid var(--gold-500)}
+.note+.note{margin-top:10px}
+.note.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.tt{position:fixed;z-index:40;pointer-events:none;background:var(--navy-900);color:#fff;font-size:12.5px;padding:7px 10px;border-radius:8px;box-shadow:0 8px 20px rgba(17,19,31,.25);opacity:0;transition:opacity .12s;max-width:260px}
+.tt.on{opacity:1}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13.5px}
+details.more[open] summary{margin-bottom:10px}
+
+/* ---------- kasus ---------- */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.case{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.case:hover{border-color:var(--gold-500);box-shadow:var(--shadow);transform:translateY(-2px)}
+.case h3{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15}
+.case p{font-size:13px;color:var(--ink-3);flex:1}
+.case .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.choice button{text-align:left;border:1px solid var(--line-2);background:#fff;border-radius:14px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.choice button:hover{border-color:var(--gold-500);background:var(--cream)}
+.choice b{display:block;font-size:15px;margin-bottom:4px}
+.choice span{font-size:13px;color:var(--ink-3)}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .qh{display:flex;gap:10px;align-items:flex-start}
+.q .qn{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--gold-700);min-width:24px}
+.q .qt{flex:1;font-weight:500}
+.q .qb{font-size:11.5px;color:var(--ink-mute);white-space:nowrap}
+.q .ans{margin:12px 0 0 34px}
+.q .ans input[type=text]{border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;width:200px;max-width:100%;min-height:38px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:9px;cursor:pointer;font-size:13.5px}
+.opt:hover{background:var(--cream)}
+.opt input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy-900);flex:none}
+.q.benar{border-color:rgba(5,112,79,.45);background:#fbfefc}
+.q.salah{border-color:rgba(176,53,42,.4);background:#fffbfa}
+.fb{margin:10px 0 0 34px;font-size:13px;color:var(--ink-2)}
+.fb .badge{margin-right:6px}
+.skor{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.skor .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:32px;font-weight:700;background:conic-gradient(var(--gold-500) calc(var(--v)*1%),var(--cream) 0);position:relative}
+.skor .ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff}
+.skor .ring span{position:relative}
+.sheet h4{font-family:var(--serif);font-size:19px;margin:18px 0 8px}
+.sheet ul{padding-left:18px}
+.sheet li{margin:4px 0}
+.lock{display:flex;gap:14px;align-items:center;padding:20px;border-radius:14px;background:var(--warn-bg);color:var(--warn)}
+.lock svg.i{width:28px;height:28px}
+.foot{max-width:1320px;margin:0 auto;padding:0 20px 34px;font-size:12px;color:var(--ink-mute)}
+.foot p{max-width:100ch}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy-900);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;z-index:50;box-shadow:0 10px 24px rgba(17,19,31,.3)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.print-only{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- tambahan bersama ---------- */
+.steps .grp{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-700);font-weight:700;padding:12px 10px 4px;list-style:none}
+.tbtn.link{text-decoration:none}
+.tw input,.tw select{width:100%;min-width:84px;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;font-size:13.5px;background:#fff;min-height:34px;font-variant-numeric:tabular-nums}
+.tw input:focus,.tw select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.tuas{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;background:#fff;overflow:hidden}
+.tuas.mati{background:var(--cream)}
+.tuas.mati .tuas-b{opacity:.55}
+.tuas-h{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tuas-h .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--gold-100);color:var(--gold-700);flex:none}
+.tuas-h h3{font-size:15.5px;font-weight:700;flex:1;min-width:0}
+.tuas-h p{font-size:12.5px;color:var(--ink-mute);font-weight:400}
+.tuas-b{padding:14px}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr2{width:40px;height:22px;border-radius:999px;background:#cfd0d8;position:relative;transition:background .2s;flex:none}
+.sw .tr2::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.sw input:checked+.tr2{background:var(--navy-900)}
+.sw input:checked+.tr2::after{transform:translateX(18px)}
+.sw input:focus-visible+.tr2{outline:2px solid var(--gold-500);outline-offset:2px}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chart{position:relative;width:100%;min-height:240px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font-size:11px;fill:var(--ink-mute);font-family:var(--sans)}
+.chart .lbl{font-size:11.5px;font-weight:600;font-family:var(--sans)}
+.chart .gl{stroke:rgba(26,29,46,.08);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.legend i.kotak{width:11px;height:11px;border-radius:3px}
+.legend i.putus{background:repeating-linear-gradient(90deg,var(--gold-700) 0 5px,transparent 5px 8px)!important}
+.filt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.filt select{border:1px solid var(--line-2);border-radius:9px;padding:7px 10px;background:#fff;min-height:36px}
+.temuan{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.temuan.kritis{border-left-color:var(--bad)}
+.temuan .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
+.temuan p{font-size:13px;color:var(--ink-2);margin-top:6px;max-width:86ch}
+.temuan .dm{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.opini{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;margin-top:6px}
+.opini svg.i{width:28px;height:28px;margin-top:2px}
+.opini b{display:block;font-family:var(--serif);font-size:23px;line-height:1.15}
+.opini.ok{background:var(--ok-bg);color:var(--ok)}
+.opini.catatan{background:var(--warn-bg);color:var(--warn)}
+.opini.tidak{background:var(--bad-bg);color:var(--bad)}
+.opini p{color:var(--ink-2);font-size:13px;margin-top:4px}
+.mrv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.mrv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--cream)}
+.mrv b{display:block;font-family:var(--serif);font-size:19px}
+.mrv span{font-size:12.5px;color:var(--ink-3)}
+.gbaris td{white-space:nowrap}
+.stat b,.mrv b,.ring span,.opini b{font-feature-settings:"lnum" 1}
+@media (max-width:700px){.mrv{grid-template-columns:1fr}}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:14px 16px 30px;gap:14px}
+  .steps{position:static;padding:8px;min-width:0}
+  .steps h2{display:none}
+  .steps ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .st{flex:none;padding:7px 10px;white-space:nowrap}
+  .st .tag{display:none}
+  .steps .sesi{display:none}
+  .card{padding:18px 16px}
+  .ph h2{font-size:25px}
+}
+@media (max-width:560px){
+  .top-in{padding:12px 16px}
+  .brand h1{font-size:21px}
+  .tools .tbtn span{display:none}
+  .bar{grid-template-columns:1fr 104px;row-gap:4px}
+  .bar .bl{grid-column:1/-1}
+  .q .ans,.fb{margin-left:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .stat b{font-size:28px}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .top,.steps,.navbar,.no-print,.foot .no-print,.tt,.toast{display:none!important}
+  .shell{display:block;padding:0;max-width:none}
+  .card,.stat{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .print-only{display:block}
+  .stat.hero{background:#fff;color:var(--ink)}
+  .stat.hero b{color:var(--ink)}
+  .stat.hero .k,.stat.hero .s{color:var(--ink-mute)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- tambahan Manajer Energi ---------- */
+.ph-t{min-width:0;flex:1}
+.tw{position:relative}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-700);font-weight:700;margin-bottom:4px}
+details.elemen{margin-top:10px;font-size:13px;color:var(--ink-2)}
+details.elemen summary{cursor:pointer;font-weight:600;color:var(--ink-3)}
+details.elemen ol{padding-left:20px;margin-top:6px;max-width:80ch}
+details.elemen li{margin:3px 0}
+.cekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 12px}
+.cekgrid .opt small{display:block;color:var(--ink-mute);font-size:11.5px}
+table.ed td{padding:6px 8px;vertical-align:middle}
+table.ed td.c{text-align:center}
+table.ed input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--navy-900)}
+table.ed th.aksi,table.ed td.aksi{width:44px;text-align:center}
+.btn.ic{padding:6px;min-width:32px}
+.sec{scroll-margin-top:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.jump a{font-size:12.5px;font-weight:600;color:var(--ink-2);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;background:#fff}
+.jump a:hover{border-color:var(--gold-500);background:var(--cream)}
+.eq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--cream);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.num-neg{color:var(--bad)}
+.lock.kecil{padding:14px 16px}
+.lock b{color:var(--warn)}
+.lock div{color:var(--ink-2)}
+#panel .chart{min-height:0}
+table.ed td:first-child,.tw td:first-child{white-space:nowrap}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{stroke:#fff;stroke-width:1.5}
+.chart .hitpt{fill:transparent;stroke:none;cursor:default}
+.stack{display:flex;height:16px;border-radius:0 4px 4px 0;overflow:hidden;background:var(--cream)}
+.stack i{display:block;height:100%}
+.stack i+i{box-shadow:inset 2px 0 0 #fff}
+.doc{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.doc h3{font-family:var(--serif);font-size:22px;margin-bottom:2px}
+.doc .dm{font-size:12px;color:var(--ink-mute);margin-bottom:10px}
+.doc h4{font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+.doc ol,.doc ul{padding-left:20px}
+.doc li{margin:3px 0}
+.doc p{max-width:90ch}
+.unitlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.unitlist div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--cream);font-size:13px}
+.unitlist b{display:block;font-size:12px;color:var(--gold-700);letter-spacing:.03em}
+@media (max-width:980px){.steps .grp{display:none}}
+@media (max-width:560px){.q .qh{flex-wrap:wrap}.q .qt{min-width:0;flex-basis:calc(100% - 34px)}.q .qb{white-space:normal;flex-basis:100%;padding-left:34px}}
+@media print{.doc{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#panel">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/></svg></div>
+    <div class="brand">
+      <h1>Praktikum Manajer Energi</h1>
+      <p>Sistem manajemen energi, 9 unit SKKNI · Electra Skill Academy</p>
+    </div>
+    <div class="top-sp"></div>
+    <div class="mode" role="group" aria-label="Mode praktikum">
+      <button type="button" data-mode="alat" aria-pressed="true">Alat bebas</button>
+      <button type="button" data-mode="kasus" aria-pressed="false">Kasus latihan</button>
+    </div>
+    <div class="tools">
+      <a class="tbtn link" href="handbook-manajer-energi.html" target="_blank" rel="noopener" title="Buka Handbook Manajer Energi di tab baru"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Handbook</span></a>
+      <button type="button" class="tbtn" data-act="ekspor" title="Simpan data ke berkas JSON"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Simpan berkas</span></button>
+      <button type="button" class="tbtn" data-act="impor" title="Buka berkas JSON"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg><span>Buka berkas</span></button>
+      <button type="button" class="tbtn" data-act="baru" title="Kosongkan semua isian"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>Mulai baru</span></button>
+      <input type="file" id="fileIn" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="steps" aria-label="Langkah praktikum">
+    <h2>Siklus PDCA</h2>
+    <ol id="stepList"></ol>
+    <div id="sesi"></div>
+  </nav>
+  <main class="panel" id="panel" tabindex="-1"></main>
+</div>
+<footer class="foot">
+  <p id="atribusi"></p>
+</footer>
+<div class="tt" id="tt" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="manajer-energi-engine.js"></script>
+<script src="manajer-energi-kasus.js"></script>
+<script>
+(function () {
+'use strict';
+const M = window.ManajerEnergi;
+const KUNCI = 'esa-manajer-energi-v1';
+const KUNCI_SKOR = 'esa-manajer-energi-skor';
+
+// ------------------------------------------------------------ ikon
+const IK = {
+  clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+  peta: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  bendera: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  orang: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 4.5"/>',
+  gir: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M2.5 12h3M18.5 12h3M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  grafik: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+  perisai: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/>',
+  palu: '<path d="M4 20 14 10"/><path d="m12.5 4.5 7 7-2.5 2.5-7-7z"/>',
+  naik: '<path d="m4 17 6-6 4 4 6-7"/><path d="M15 8h5v5"/>',
+  laporan: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 17h4M9 9h2"/>',
+  centang: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  buku: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  salin: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  hapus: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  kiri: '<path d="m15 18-6-6 6-6"/>',
+  kanan: '<path d="m9 18 6-6-6-6"/>',
+  ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  awas: '<path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
+  gembok: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cetak: '<path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  ulang: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+};
+const ikon = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IK[n] || ''}</svg>`;
+
+// ------------------------------------------------------------ util
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n, d = 0) => (Number.isFinite(n) ? n : 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fS = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), d);
+const juta = n => fmt(n / 1e6, Math.abs(n) >= 1e9 ? 0 : 1);
+const salin = o => JSON.parse(JSON.stringify(o));
+const num = M.num;
+const bln = s => { const m = /^(\d{4})-(\d{2})/.exec(String(s || '')); return m ? `${M.BULAN[+m[2] - 1]} ${m[1]}` : String(s || ''); };
+function parseAngka(s) {
+  if (s == null) return NaN;
+  let t = String(s).trim().replace(/\s/g, '').replace(/%$/, '').replace(/^−/, '-');
+  if (!t) return NaN;
+  if (t.includes('.') && t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (t.includes(',')) t = t.replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t);
+  return Number.isFinite(n) ? n : NaN;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2800);
+}
+
+// ------------------------------------------------------------ status
+function gabung(d, s) {
+  if (Array.isArray(d)) return Array.isArray(s) ? s : d;
+  if (d && typeof d === 'object') {
+    const o = Object.assign({}, d);
+    if (s && typeof s === 'object' && !Array.isArray(s)) Object.keys(s).forEach(k => { o[k] = k in d ? gabung(d[k], s[k]) : s[k]; });
+    return o;
+  }
+  return s === undefined ? d : s;
+}
+function lengkapiProyek(p) {
+  const d = M.proyekKosong();
+  if (!p || typeof p !== 'object') return d;
+  const o = gabung(d, p);
+  if (!Array.isArray(o.u3.baseline.bulan) || o.u3.baseline.bulan.length !== 12) o.u3.baseline.bulan = M.dataBulanKosong(num(o.org.tahunDasar, 2024)).bulan;
+  if (!Array.isArray(o.u6.lapor.bulan) || o.u6.lapor.bulan.length !== 12) o.u6.lapor.bulan = M.dataBulanKosong(num(o.org.tahunLapor, 2025)).bulan;
+  return o;
+}
+function muat() {
+  try { const s = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (s && s.v === 1 && s.alat) { s.alat = lengkapiProyek(s.alat); return s; } } catch (e) {}
+  return null;
+}
+let simpanT = null;
+function simpan() {
+  clearTimeout(simpanT);
+  simpanT = setTimeout(() => { try { localStorage.setItem(KUNCI, JSON.stringify(ST)); } catch (e) {} }, 250);
+}
+function skorTersimpan() { try { return JSON.parse(localStorage.getItem(KUNCI_SKOR) || '{}') || {}; } catch (e) { return {}; } }
+function catatSkor(id, nilai) {
+  const s = skorTersimpan();
+  const lama = s[id] || {};
+  s[id] = { terakhir: nilai.skor, terbaik: Math.max(nilai.skor, lama.terbaik || 0), lulus: !!(lama.lulus || nilai.lulus), tgl: new Date().toISOString().slice(0, 10) };
+  try { localStorage.setItem(KUNCI_SKOR, JSON.stringify(s)); } catch (e) {}
+  try { window.parent && window.parent !== window && window.parent.postMessage({ type: 'esa-praktikum', id: 'manajer-energi', kasus: id, skor: nilai.skor, lulus: nilai.lulus }, '*'); } catch (e) {}
+}
+
+let ST = muat() || { v: 1, mode: 'alat', alat: M.proyekKosong(), kasus: {}, aktif: null, langkah: { alat: 'u1', kasus: 'lembar' } };
+ST.langkah = ST.langkah || { alat: 'u1', kasus: 'lembar' };
+ST.kasus = ST.kasus || {};
+
+const kasusById = id => M.KASUS.find(k => k.id === id);
+function sesi() { return ST.mode === 'kasus' && ST.aktif ? ST.kasus[ST.aktif] : null; }
+function P() { const s = sesi(); return ST.mode === 'alat' ? ST.alat : (s ? s.proyek : null); }
+
+const LANGKAH = [
+  { id: 'lembar', label: 'Lembar kasus', ikon: 'clip', kasus: true },
+  { id: 'u1', label: 'Konteks organisasi', ikon: 'peta', grp: 'plan', unit: 1 },
+  { id: 'u2', label: 'Kepemimpinan', ikon: 'bendera', grp: 'plan', unit: 2 },
+  { id: 'u3', label: 'Rencana energi', ikon: 'target', grp: 'plan', unit: 3 },
+  { id: 'u4', label: 'Dukungan', ikon: 'orang', grp: 'do', unit: 4 },
+  { id: 'u5', label: 'Operasi dan pengadaan', ikon: 'gir', grp: 'do', unit: 5 },
+  { id: 'u6', label: 'Kinerja energi', ikon: 'grafik', grp: 'check', unit: 6 },
+  { id: 'u7', label: 'Evaluasi SME', ikon: 'perisai', grp: 'check', unit: 7 },
+  { id: 'u8', label: 'Tindakan perbaikan', ikon: 'palu', grp: 'act', unit: 8 },
+  { id: 'u9', label: 'Peningkatan', ikon: 'naik', grp: 'act', unit: 9 },
+  { id: 'dokumen', label: 'Dokumen', ikon: 'laporan', grp: 'keluaran' },
+  { id: 'jawaban', label: 'Lembar jawaban', ikon: 'centang', grp: 'keluaran', kasus: true },
+  { id: 'metode', label: 'Metode dan sumber', ikon: 'buku', grp: 'keluaran' },
+];
+const GRUP = { plan: 'Plan · rencanakan', do: 'Do · jalankan', check: 'Check · periksa', act: 'Act · perbaiki', keluaran: 'Keluaran' };
+const labelLangkah = id => (LANGKAH.find(l => l.id === id) || {}).label || id;
+function daftarLangkah() { return ST.mode === 'kasus' ? LANGKAH : LANGKAH.filter(l => !l.kasus); }
+function langkahAktif() {
+  const ls = daftarLangkah().map(l => l.id);
+  const cur = ST.langkah[ST.mode];
+  return ls.includes(cur) ? cur : ls[0];
+}
+// Langkah yang hasilnya dikunci di mode kasus sampai jawaban dikirim.
+function terkunci(id) {
+  const s = sesi();
+  if (!s || s.nilai) return false;
+  const k = kasusById(ST.aktif);
+  const kunci = k.kunci || [];
+  return kunci.includes(id) || (id === 'dokumen' && kunci.length > 0);
+}
+// Hasil sebuah langkah juga ditutup bila memakai hasil langkah lain yang terkunci.
+const DEP = { u1: ['u1'], u2: ['u2'], u3: ['u1', 'u3'], u4: ['u4'], u5: ['u5'], u6: ['u3', 'u6'], u7: ['u1', 'u2', 'u7'], u8: [], u9: ['u3', 'u6', 'u9'], dokumen: ['dokumen'] };
+
+// ------------------------------------------------------------ isian
+let uid = 0;
+function inp(path, v, o = {}) {
+  const id = o.id || 'f' + (++uid);
+  const t = o.date ? 'date' : o.text ? 'text' : 'number';
+  return `<input id="${id}" type="${t}"${t === 'number' ? ' inputmode="decimal" step="any"' : ''} data-p="${path}" data-t="${t === 'number' ? 'num' : 'text'}" value="${esc(v)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.max != null ? ` max="${o.max}"` : ''}${o.label ? ` aria-label="${esc(o.label)}"` : ''}${o.re ? ' data-re="1"' : ''}>`;
+}
+function sel(path, v, opts, o = {}) {
+  const id = o.id || 'f' + (++uid);
+  return `<select id="${id}" data-p="${path}" data-t="sel"${o.label ? ` aria-label="${esc(o.label)}"` : ''}>${opts.map(([k, l]) => `<option value="${esc(k)}"${String(v) === String(k) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+}
+function fld(label, unit, ctl, hint, wide) {
+  const m = ctl.match(/id="(f\d+)"/);
+  return `<div class="f${wide ? ' wide' : ''}"><label${m ? ` for="${m[1]}"` : ''}>${esc(label)}${unit ? ` <span class="u">(${esc(unit)})</span>` : ''}</label>${ctl}${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+}
+function cekSatu(path, v, label) {
+  return `<label class="opt"><input type="checkbox" data-p="${path}" data-t="cek"${v ? ' checked' : ''}>${label}</label>`;
+}
+// Daftar centang yang menyimpan larik id.
+function setList(path, arr, items) {
+  const s = new Set(arr || []);
+  return `<div class="cekgrid">${items.map(it => `<label class="opt"><input type="checkbox" data-p="${path}" data-t="set" value="${esc(it.id)}"${s.has(it.id) ? ' checked' : ''}><span>${esc(it.teks)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></label>`).join('')}</div>`;
+}
+// Tabel baris yang bisa ditambah dan dihapus.
+function tabelBaris(path, rows, cols, o = {}) {
+  const head = cols.map(c => `<th${c.t === 'cek' ? ' style="text-align:center"' : ''}>${c.label}</th>`).join('') + '<th class="aksi"><span class="sr">Hapus</span></th>';
+  const sel1 = (c, r, i) => {
+    const pth = `${path}.${i}.${c.k}`, lab = `${c.aria || c.label.replace(/<[^>]+>/g, '')} baris ${i + 1}`, v = r[c.k];
+    if (c.t === 'cek') return `<td class="c"><input type="checkbox" data-p="${pth}" data-t="cek" aria-label="${esc(lab)}"${v ? ' checked' : ''}></td>`;
+    if (c.t === 'sel') return `<td>${sel(pth, v, c.opts, { label: lab })}</td>`;
+    return `<td${c.w ? ` style="min-width:${c.w}px"` : ''}>${inp(pth, v == null ? '' : v, { text: c.t === 'text', date: c.t === 'date', label: lab, min: c.min, max: c.max, ph: c.ph })}</td>`;
+  };
+  const body = rows && rows.length
+    ? rows.map((r, i) => `<tr>${cols.map(c => sel1(c, r, i)).join('')}<td class="aksi"><button type="button" class="btn ghost sm ic" data-act="hapus" data-arr="${path}" data-i="${i}" aria-label="Hapus baris ${i + 1}">${ikon('hapus')}</button></td></tr>`).join('')
+    : `<tr><td colspan="${cols.length + 1}" class="muted">${o.kosong || 'Belum ada baris.'}</td></tr>`;
+  return `<div class="tw"><table class="ed"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+    <div class="row no-print" style="margin-top:8px"><button type="button" class="btn sm" data-act="tambah" data-arr="${path}">${ikon('plus')} ${o.tambah || 'Tambah baris'}</button></div>`;
+}
+const BARU = {
+  'u1.pihak': () => ({ pihak: '', persyaratan: '' }),
+  'u2.tim': () => ({ nama: '', peran: 'anggota', bersertifikat: false, berlaku: '' }),
+  'u3.risiko': () => ({ teks: '', jenis: 'risiko', kemungkinan: 3, dampak: 3, tindakan: '' }),
+  'u3.penggunaan': () => ({ nama: '', mwh: '', variabel: '' }),
+  'u3.rencana.aksi': () => ({ pilih: true, nama: '', seu: '', energi: 'listrik', hematMwh: '', investasi: '', umur: 10 }),
+  'u3.meter': () => ({ seu: '', ada: false, frekuensi: '' }),
+  'u4.kompetensi': () => ({ personel: '', seu: true, terlatih: false }),
+  'u5.kriteria': () => ({ seu: '', parameter: '', batas: '', tindakan: '' }),
+  'u7.legal.rekomendasi': () => ({ nama: '', selesai: false }),
+  'u7.legal.laporan': () => ({ tahunData: '', tanggalKirim: '' }),
+  'u8.temuan': () => ({ teks: '', kelas: '', akar: '', koreksi: '', korektif: '' }),
+  'u9.riwayat': () => ({ tahun: '', harap: '', aktual: '' }),
+};
+function getPath(o, path) { return path.split('.').reduce((c, k) => (c == null ? c : c[/^\d+$/.test(k) ? +k : k]), o); }
+function setPath(o, path, v) {
+  const ks = path.split('.');
+  let c = o;
+  for (let i = 0; i < ks.length - 1; i++) {
+    const k = /^\d+$/.test(ks[i]) ? +ks[i] : ks[i];
+    if (c[k] == null || typeof c[k] !== 'object') c[k] = {};
+    c = c[k];
+  }
+  c[ks[ks.length - 1]] = v;
+}
+
+// ------------------------------------------------------------ langkah
+function statusLangkah(id, p, H) {
+  if (!p) return '';
+  if (terkunci(id)) return 'kunci';
+  const ada = {
+    u1: H.konteks.mwh > 0,
+    u2: p.u2.kebijakan.length > 0 || p.u2.tim.length > 0,
+    u3: !!H.model || p.u3.penggunaan.length > 0,
+    u4: p.u4.kompetensi.length > 0 || p.u4.dokumen.length > 0,
+    u5: num(p.u5.lcc.a.harga) > 0 || p.u5.kriteria.length > 0,
+    u6: !!(H.evaluasi && H.evaluasi.rows.length),
+    u7: !!p.u7.legal.auditTerakhir || p.u7.legal.laporan.length > 0,
+    u8: p.u8.temuan.length > 0,
+    u9: p.u9.riwayat.length > 0,
+  };
+  if (id === 'jawaban') { const s = sesi(); return s && s.nilai ? 'ok' : ''; }
+  return ada[id] ? 'ok' : '';
+}
+function renderSteps(H) {
+  const p = P();
+  const cur = langkahAktif();
+  let grp = null, html = '';
+  if (!(ST.mode === 'kasus' && !ST.aktif)) {
+    if (p && !H) H = M.hitung(p);
+    daftarLangkah().forEach(l => {
+      if (l.grp && l.grp !== grp) { grp = l.grp; html += `<li class="grp" aria-hidden="true">${esc(GRUP[grp])}</li>`; }
+      const s = statusLangkah(l.id, p, H);
+      const tag = s === 'ok' ? '<span class="tag ok">isi</span>' : s === 'kunci' ? '<span class="tag kunci">terkunci</span>' : '';
+      const nomor = l.unit ? `${l.unit}. ` : '';
+      html += `<li><button type="button" class="st" data-step="${l.id}"${l.id === cur ? ' aria-current="step"' : ''}><span class="dot">${ikon(l.ikon)}</span><span class="lbl">${nomor}${esc(l.label)}</span>${tag}</button></li>`;
+    });
+  }
+  document.getElementById('stepList').innerHTML = html;
+  const s = sesi();
+  const el = document.getElementById('sesi');
+  if (s) {
+    const k = kasusById(ST.aktif);
+    el.innerHTML = `<div class="sesi"><b>${esc(k.judul)}</b>Data kasus sudah dimuat ke langkah 1–9${s.nilai ? `<br>Nilai: ${fmt(s.nilai.skor, 0)}/100` : ''}<br><button type="button" class="btn sm" data-act="gantiKasus">Pilih kasus lain</button></div>`;
+  } else el.innerHTML = '';
+  const cs = document.querySelector('.st[aria-current="step"]');
+  if (cs && window.matchMedia('(max-width:980px)').matches) cs.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function judul(id, teks) {
+  const ls = daftarLangkah();
+  const i = ls.findIndex(l => l.id === id);
+  const l = ls[i];
+  if (l.unit) {
+    const U = M.UNIT[l.unit - 1];
+    return `<div class="ph"><div class="ph-t"><p class="eyebrow">Langkah ${i + 1}/${ls.length} · Unit ${l.unit} SKKNI · ${U.kode} · ISO 50001 klausul ${esc(U.iso)}</p><h2>${esc(U.judul)}</h2>${teks ? `<p>${teks}</p>` : ''}
+      <details class="elemen"><summary>Elemen kompetensi unit ini (${U.elemen.length})</summary><ol>${U.elemen.map(e => `<li>${esc(e)}</li>`).join('')}</ol></details></div></div>`;
+  }
+  return `<div class="ph"><div class="ph-t"><p class="eyebrow">Langkah ${i + 1}/${ls.length}</p><h2>${esc(l.label)}</h2>${teks ? `<p>${teks}</p>` : ''}</div></div>`;
+}
+function navHtml(id) {
+  const ls = daftarLangkah();
+  const i = ls.findIndex(l => l.id === id);
+  const prev = ls[i - 1], next = ls[i + 1];
+  return `<div class="navbar no-print">${prev ? `<button type="button" class="btn" data-step="${prev.id}">${ikon('kiri')} ${esc(prev.label)}</button>` : '<span></span>'}${next ? `<button type="button" class="btn dark" data-step="${next.id}">${esc(next.label)} ${ikon('kanan')}</button>` : ''}</div>`;
+}
+function lockHtml(ids, langkah) {
+  const sendiri = ids.includes(langkah);
+  const lain = ids.filter(i => i !== langkah).map(labelLangkah);
+  return `<div class="lock kecil">${ikon('gembok')}<div><b>Hasil dikunci sampai lembar jawaban dikirim.</b><br>${sendiri
+    ? 'Hitung sendiri dari data di atas, lalu jawab di Lembar jawaban. Setelah jawaban dikirim, hasil dan pembahasan terbuka.'
+    : `Bagian ini memakai hasil langkah ${esc(lain.join(', '))} yang masih terkunci.`}</div></div>`;
+}
+// Blok hasil: dikunci bila langkahnya (atau langkah yang dipakainya) terkunci.
+function out(nama, langkah, p, H) {
+  const ks = (DEP[langkah] || []).filter(terkunci);
+  return `<div data-out="${nama}" data-st="${langkah}">${ks.length ? lockHtml(ks, langkah) : OUT[nama](p, H)}</div>`;
+}
+
+function render(fokus) {
+  uid = 0;
+  document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === ST.mode)));
+  const panel = document.getElementById('panel');
+  if (ST.mode === 'kasus' && !ST.aktif) { panel.innerHTML = pilihKasusHtml(); renderSteps(); return; }
+  const id = langkahAktif();
+  const p = P();
+  const H = M.hitung(p);
+  const fn = { lembar: lembarHtml, u1: u1Html, u2: u2Html, u3: u3Html, u4: u4Html, u5: u5Html, u6: u6Html, u7: u7Html, u8: u8Html, u9: u9Html, dokumen: dokumenHtml, jawaban: jawabanHtml, metode: metodeHtml }[id];
+  panel.innerHTML = fn(p, id, H) + navHtml(id);
+  renderSteps(H);
+  if (fokus) { panel.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+
+// ------------------------------------------------------------ grafik
+function skala(min, max, n = 4) {
+  if (min === max) { min -= 1; max += 1; }
+  const raw = (max - min) / n;
+  const p10 = Math.pow(10, Math.floor(Math.log10(raw)));
+  const s = [1, 2, 2.5, 5, 10].map(x => x * p10).find(x => x >= raw);
+  const lo = Math.floor(min / s) * s, hi = Math.ceil(max / s) * s;
+  const ticks = [];
+  for (let v = lo; v <= hi + s * 1e-6; v += s) ticks.push(Math.abs(v) < s * 1e-9 ? 0 : v);
+  return { lo, hi, ticks, s };
+}
+function svgGaris(labels, series, o = {}) {
+  const pw = (document.getElementById('panel') || {}).clientWidth || 700;
+  const W = Math.round(Math.max(300, Math.min(760, pw - 60))), Ht = o.h || 230, L = 54, R = 12, T = 14, B = 28;
+  const tiap = W < 460 ? 2 : 1;
+  const all = series.flatMap(s => s.data.filter(Number.isFinite));
+  if (o.nol) all.push(0);
+  if (!all.length) return '';
+  const sc = skala(Math.min(...all), Math.max(...all));
+  const x = i => L + (labels.length > 1 ? i * (W - L - R) / (labels.length - 1) : (W - L - R) / 2);
+  const y = v => T + (sc.hi - v) / (sc.hi - sc.lo) * (Ht - T - B);
+  const d = Math.abs(sc.s) < 1 ? 1 : 0;
+  let g = sc.ticks.map(v => `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v, d)}</text>`).join('');
+  if (o.nol && sc.lo < 0 && sc.hi > 0) g += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-2)" stroke-width="1"/>`;
+  g += labels.map((l, i) => i % tiap ? '' : `<text class="ax" x="${x(i)}" y="${Ht - 8}" text-anchor="middle">${esc(l)}</text>`).join('');
+  series.forEach(s => {
+    const pts = s.data.map((v, i) => Number.isFinite(v) ? [x(i), y(v), v, i] : null).filter(Boolean);
+    if (!pts.length) return;
+    g += `<path class="ln" d="${pts.map((q, j) => (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ')}" stroke="${s.warna}"${s.putus ? ' stroke-dasharray="6 5"' : ''}/>`;
+    pts.forEach(q => {
+      const tip = `${labels[q[3]]} · ${s.nama}: ${fmt(q[2], 1)}${o.satuan ? ' ' + o.satuan : ''}`;
+      const tanda = s.tanda && s.tanda[q[3]];
+      g += `<circle class="pt" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${tanda ? 6 : 4}" fill="${tanda ? 'var(--bad)' : s.warna}"/><circle class="hitpt" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="11" data-tt="${esc(tip)}"/>`;
+    });
+  });
+  const leg = `<div class="legend">${series.map(s => `<span><i${s.putus ? ' class="putus"' : ''} style="background:${s.warna}"></i>${esc(s.nama)}</span>`).join('')}${o.legendaTambahan || ''}</div>`;
+  return `${leg}<div class="chart"><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(o.aria || 'Grafik')}">${g}</svg></div>`;
+}
+function bars(rows, o = {}) {
+  const max = Math.max(...rows.map(r => Math.abs(r.v)), 1e-9);
+  return `<div class="bars">${rows.map(r => `<div class="bar${r.besar ? ' besar' : ''}" data-tt="${esc(r.tt || '')}"><span class="bl">${esc(r.label)}</span><span class="tr"><span class="fl" style="width:${Math.max(0, Math.abs(r.v) / max * 100).toFixed(1)}%"></span></span><span class="bv">${r.teks}</span></div>`).join('')}</div>`;
+}
+const kal = s => (String(s || '').trim().replace(/[.\s]+$/, '') || '-');
+const badge = (cls, ik, t) => `<span class="badge ${cls}">${ik ? ikon(ik) : ''}${t}</span>`;
+
+// ================================================================== OUT (hasil per langkah)
+const OUT = {};
+const hargaSatuan = (p, k) => num(p.u1.harga[k], M.ENERGI[k].harga);
+
+// ---------------- Unit 1
+OUT.u1konteks = (p, H) => {
+  const K = H.konteks;
+  if (!(K.mwh > 0)) return '<div class="empty">Isi jumlah energi tahunan untuk melihat MWh, TOE, emisi, dan status kewajiban.</div>';
+  const biaya = K.baris.reduce((s, b) => s + b.jumlah * hargaSatuan(p, b.id), 0);
+  const rows = K.baris.filter(b => b.jumlah > 0).map(b => `<tr><td>${esc(b.label)}</td><td class="n">${fmt(b.jumlah)} ${esc(b.satuan)}</td><td class="n">${fmt(b.mwh, 0)}</td><td class="n">${fmt(b.toe, 1)}</td><td class="n">${fmt(b.porsi, 1)}%</td><td class="n">${fmt(b.emisi, 0)}</td><td class="n">${juta(b.jumlah * hargaSatuan(p, b.id))}</td></tr>`).join('');
+  const sek = M.SEKTOR[K.sektor];
+  const opini = K.wajib
+    ? `<div class="opini catatan">${ikon('awas')}<div><b>Wajib manajemen energi</b><p>Konsumsi ${fmt(K.toe, 1)} TOE ≥ ambang ${fmt(K.ambang)} TOE/tahun untuk ${esc(sek.label.toLowerCase())} (PP 33/2023). Kewajiban di bawah berlaku.</p></div></div>`
+    : `<div class="opini ok">${ikon('ok')}<div><b>Belum wajib (sukarela)</b><p>Konsumsi ${fmt(K.toe, 1)} TOE, ${fmt(-K.selisihAmbang, 1)} TOE di bawah ambang ${fmt(K.ambang)} TOE/tahun untuk ${esc(sek.label.toLowerCase())}. SME tetap dianjurkan dan menjadi wajib bila konsumsi melewati ambang.</p></div></div>`;
+  return `<div class="stats">
+      <div class="stat hero"><span class="k">Total energi</span><b>${fmt(K.toe, 1)}</b><span class="s">TOE per tahun</span></div>
+      <div class="stat"><span class="k">Energi final</span><b>${fmt(K.mwh, 0)}</b><span class="s">MWh per tahun</span></div>
+      <div class="stat"><span class="k">Emisi CO₂</span><b>${fmt(K.emisi, 0)}</b><span class="s">tCO₂ per tahun</span></div>
+      <div class="stat"><span class="k">Biaya energi</span><b>${juta(biaya)}</b><span class="s">Rp juta per tahun</span></div>
+    </div>
+    ${opini}
+    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Pembawa energi</th><th class="n">Jumlah</th><th class="n">MWh</th><th class="n">TOE</th><th class="n">Porsi</th><th class="n">tCO₂</th><th class="n">Rp juta</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>Total</td><td></td><td class="n">${fmt(K.mwh, 0)}</td><td class="n">${fmt(K.toe, 1)}</td><td class="n">100%</td><td class="n">${fmt(K.emisi, 0)}</td><td class="n">${juta(biaya)}</td></tr></tfoot></table></div>
+    <h4 class="mini">Porsi energi per pembawa</h4>
+    ${bars(K.baris.filter(b => b.mwh > 0).sort((a, b) => b.mwh - a.mwh).map(b => ({ label: b.label, v: b.mwh, teks: `${fmt(b.porsi, 1)}%<small>${fmt(b.toe, 0)} TOE</small>`, tt: `${b.label}: ${fmt(b.mwh, 0)} MWh = ${fmt(b.toe, 1)} TOE` })))}
+    ${K.wajib ? `<h4 class="mini">Kewajiban yang berlaku</h4><ul class="small" style="padding-left:18px">${M.KEWAJIBAN.map(k => `<li>${esc(k.teks)} <span class="muted">(${esc(k.dasar)})</span></li>`).join('')}</ul>` : ''}`;
+};
+
+// ---------------- Unit 2
+OUT.u2kebijakan = (p, H) => {
+  const C = H.kebijakan;
+  if (!p.u2.kebijakan.length) return '<div class="empty">Centang isi draf kebijakan untuk memeriksanya terhadap ISO 50001 klausul 5.2.</div>';
+  let h = C.lengkap ? `<div class="note ok"><b>Ketujuh unsur wajib ISO 50001 klausul 5.2 sudah ada.</b> Pastikan kebijakan juga terdokumentasi, dikomunikasikan, tersedia bagi pihak berkepentingan, dan ditinjau berkala.</div>`
+    : `<div class="note bad"><b>${C.kurang.length} unsur wajib belum ada:</b><ul style="padding-left:18px;margin-top:4px">${C.kurang.map(k => `<li>${esc(k.teks)}</li>`).join('')}</ul></div>`;
+  if (C.lebih.length) h += `<div class="note"><b>Isi yang tidak diwajibkan di kebijakan:</b><ul style="padding-left:18px;margin-top:4px">${C.lebih.map(k => `<li>${esc(k.teks)}</li>`).join('')}</ul>Angka target dan janji proyek lebih tepat dituangkan sebagai tujuan, target, dan rencana aksi (klausul 6.2) supaya kebijakan tidak perlu diubah setiap tahun.</div>`;
+  return h;
+};
+OUT.u2tim = (p, H) => {
+  const T = H.tim;
+  const tgl = p.u7.legal.tanggal;
+  const baris = [
+    [T.adaPuncak, 'Manajemen puncak tercatat dalam struktur SME', 'Tambahkan manajemen puncak; kepemimpinan dan komitmen (klausul 5.1) tidak dapat didelegasikan.'],
+    [T.adaManajer, 'Manajer energi ditunjuk', 'Tunjuk manajer energi.'],
+    [T.manajerSah, `Manajer energi bersertifikat dengan sertifikat berlaku per ${M.tglId(tgl)}`, T.sertifikatHabis ? 'Sertifikat kompetensi sudah habis masa berlakunya; perpanjang sebelum kewajiban dinilai.' : 'Belum ada manajer energi bersertifikat yang sertifikatnya berlaku.'],
+  ];
+  return `<div class="tw"><table><tbody>${baris.map(([ok, t, saran]) => `<tr><td style="width:120px">${ok ? badge('ok', 'ok', 'terpenuhi') : badge('bad', 'x', 'belum')}</td><td>${esc(t)}${ok ? '' : `<div class="small muted">${esc(saran)}</div>`}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted" style="margin-top:6px">Tanggal pemeriksaan mengikuti tanggal evaluasi di langkah 7.</p>`;
+};
+
+// ---------------- Unit 3
+OUT.u3risiko = (p, H) => {
+  if (!H.risiko.length) return '<div class="empty">Belum ada risiko atau peluang.</div>';
+  const cls = { tinggi: 'bad', sedang: 'warn', rendah: 'ok' };
+  return `<div class="tw"><table><thead><tr><th>Risiko / peluang</th><th>Jenis</th><th class="n">Skor</th><th>Tingkat</th><th>Tindakan</th></tr></thead><tbody>${H.risiko.slice().sort((a, b) => b.skor - a.skor).map(r => `<tr><td>${esc(r.teks)}</td><td>${esc(r.jenis)}</td><td class="n">${r.skor}</td><td>${badge(cls[r.tingkat], '', r.tingkat)}</td><td class="small">${esc(r.tindakan || '-')}</td></tr>`).join('')}</tbody></table></div>`;
+};
+OUT.u3pareto = (p, H) => {
+  const Pa = H.pareto;
+  if (!Pa.rows.length) return '<div class="empty">Isi penggunaan energi (MWh per tahun) untuk membuat Pareto dan menetapkan SEU.</div>';
+  const sk = Pa.selisihKonteks;
+  return `<p class="lead small" style="margin-bottom:10px"><b>${Pa.seu.length} SEU</b> mencakup ${fmt(Pa.porsiSeu, 1)}% dari ${fmt(Pa.total, 0)} MWh. Kriteria: penggunaan terbesar sampai kumulatif ${fmt(Pa.ambang, 0)}%; penggunaan yang membuat kumulatif melewati ambang ikut menjadi SEU.</p>
+    ${bars(Pa.rows.map(r => ({ label: r.nama, v: r.mwh, besar: r.seu, teks: `${fmt(r.porsi, 1)}%<small>Σ ${fmt(r.kumulatif, 0)}%</small>`, tt: `${r.nama}: ${fmt(r.mwh, 0)} MWh, kumulatif ${fmt(r.kumulatif, 1)}%${r.seu ? ' (SEU)' : ''}` })))}
+    <div class="legend" style="margin-top:8px"><span><i class="kotak" style="background:var(--gold-500)"></i>SEU</span><span><i class="kotak" style="background:var(--navy-700)"></i>bukan SEU</span></div>
+    <div class="tw" style="margin-top:6px"><table><thead><tr><th>Penggunaan</th><th class="n">MWh</th><th class="n">Porsi</th><th class="n">Kumulatif</th><th>Status</th><th>Variabel relevan</th></tr></thead><tbody>${Pa.rows.map(r => `<tr><td>${esc(r.nama)}</td><td class="n">${fmt(r.mwh, 0)}</td><td class="n">${fmt(r.porsi, 1)}%</td><td class="n">${fmt(r.kumulatif, 1)}%</td><td>${r.seu ? badge('info', '', 'SEU') : '<span class="muted small">bukan SEU</span>'}</td><td class="small">${esc(r.variabel || '-')}</td></tr>`).join('')}</tbody></table></div>
+    ${sk != null ? `<div class="note${Math.abs(sk) > 5 ? ' bad' : ''}" style="margin-top:12px">Jumlah penggunaan ${fmt(Pa.total, 0)} MWh, selisih ${fS(sk, 1)}% dari konsumsi total di langkah 1.${Math.abs(sk) > 5 ? ' Tinjauan energi harus mencakup seluruh konsumsi; cari penggunaan yang belum tercatat atau data meter yang keliru.' : ' Rincian penggunaan sudah menjelaskan konsumsi total.'}</div>` : ''}`;
+};
+const namaVar = (p, v) => (p.u3.baseline.nama && p.u3.baseline.nama[v]) || v.toUpperCase();
+const satVar = (p, v) => (p.u3.baseline.satuan && p.u3.baseline.satuan[v]) || '';
+OUT.u3model = (p, H) => {
+  const Md = H.model;
+  if (!Md) return '<div class="empty">Isi energi bulanan dan nilai variabel yang dipakai. Jumlah bulan harus lebih banyak dari jumlah variabel + 1.</div>';
+  const KR = M.KRITERIA;
+  const eq = `E = ${fmt(Md.b[0], 2)}` + Md.vars.map((v, j) => ` ${Md.b[j + 1] < 0 ? '−' : '+'} ${fmt(Math.abs(Md.b[j + 1]), 3)} × ${namaVar(p, v)}`).join('');
+  const koef = [['Intersep (beban tetap)', 0]].concat(Md.vars.map((v, j) => [namaVar(p, v) + (satVar(p, v) ? ` (MWh per ${satVar(p, v)})` : ''), j + 1]));
+  const alasan = [
+    [Md.r2 >= KR.r2, `R² ${fmt(Md.r2, 3)} ${Md.r2 >= KR.r2 ? '≥' : '<'} ${fmt(KR.r2, 2)}`],
+    [Md.cvrmse <= KR.cvrmse, `CV(RMSE) ${fmt(Md.cvrmse, 2)}% ${Md.cvrmse <= KR.cvrmse ? '≤' : '>'} ${KR.cvrmse}%`],
+    [!Md.tLemah.length, Md.tLemah.length ? `|t| < ${KR.t} untuk ${Md.tLemah.map(v => namaVar(p, v)).join(', ')}` : `semua variabel |t| ≥ ${KR.t}`],
+  ];
+  const lab = Md.rows.map(r => bln(r.bulan).split(' ')[0]);
+  const rs = H.rasio.filter(r => r.rasio != null);
+  return `<div class="eq">${esc(eq)}</div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><span class="k">R²</span><b>${fmt(Md.r2, 3)}</b><span class="s">R² terkoreksi ${fmt(Md.r2adj, 3)}</span></div>
+      <div class="stat"><span class="k">CV(RMSE)</span><b>${fmt(Md.cvrmse, 2)}%</b><span class="s">RMSE ${fmt(Md.rmse, 1)} MWh</span></div>
+      <div class="stat"><span class="k">NMBE</span><b>${fmt(Md.nmbe, 2)}%</b><span class="s">${Md.n} bulan data</span></div>
+      <div class="stat"><span class="k">Energi baseline</span><b>${fmt(Md.total, 0)}</b><span class="s">MWh (total periode)</span></div>
+    </div>
+    <div class="tier ${Md.layak ? 'ok' : 'bad'}">${ikon(Md.layak ? 'ok' : 'x')}Model ${Md.layak ? 'layak' : 'tidak layak'} dipakai sebagai baseline</div>
+    <ul class="small" style="padding-left:18px;margin:8px 0 14px">${alasan.map(([ok, t]) => `<li>${ok ? 'Memenuhi' : 'Tidak memenuhi'}: ${esc(t)}</li>`).join('')}</ul>
+    <div class="tw"><table><thead><tr><th>Koefisien</th><th class="n">Nilai</th><th class="n">Galat baku</th><th class="n">t</th><th>Signifikan</th></tr></thead><tbody>${koef.map(([n, j]) => `<tr><td>${esc(n)}</td><td class="n">${fmt(Md.b[j], 3)}</td><td class="n">${fmt(Md.se[j], 3)}</td><td class="n">${fmt(Md.t[j], 2)}</td><td>${j === 0 ? '<span class="muted small">-</span>' : Math.abs(Md.t[j]) >= KR.t ? badge('ok', '', 'ya') : badge('bad', '', 'tidak')}</td></tr>`).join('')}</tbody></table></div>
+    <h4 class="mini">Aktual terhadap model</h4>
+    ${svgGaris(lab, [{ nama: 'Energi aktual', data: Md.rows.map(r => r.y), warna: 'var(--navy-700)' }, { nama: 'Model baseline', data: Md.yhat, warna: 'var(--gold-700)', putus: true }], { satuan: 'MWh', aria: 'Energi aktual dan model baseline per bulan' })}
+    <p class="small muted">Rentang berlaku model: ${Md.rentang.map(r => `${esc(namaVar(p, r.v))} ${fmt(r.min, 1)}–${fmt(r.max, 1)}`).join('; ') || '-'}. Prediksi di luar rentang ini adalah ekstrapolasi.</p>
+    ${rs.length ? `<details class="more"><summary>EnPI rasio sederhana (energi ÷ ${esc(namaVar(p, 'v1'))})</summary><div class="tw"><table><thead><tr>${rs.map(r => `<th class="n">${esc(bln(r.bulan).split(' ')[0])}</th>`).join('')}</tr></thead><tbody><tr>${rs.map(r => `<td class="n">${fmt(r.rasio, 2)}</td>`).join('')}</tr></tbody></table></div><p class="small muted" style="margin-top:6px">Rasio naik ketika variabel turun bila ada beban tetap. Gunakan model regresi sebagai EnPI bila intersep besar (ISO 50006).</p></details>` : ''}`;
+};
+OUT.u3rencana = (p, H) => {
+  const R = H.rencana, best = H.terbaik;
+  if (!R.aksi.length) return `<div class="empty">Tambahkan usulan aksi. Target ${fmt(num(p.u3.rencana.targetPersen), 1)}% × energi dasar ${fmt(H.energiDasar, 0)} MWh = ${fmt(R.targetMwh, 0)} MWh.</div>`;
+  const dasar = H.model ? 'total energi baseline' : 'konsumsi total langkah 1';
+  const nama = i => esc(R.aksi[i].nama);
+  return `<div class="stats">
+      <div class="stat hero"><span class="k">Target hemat</span><b>${fmt(R.targetMwh, 0)}</b><span class="s">MWh = ${fmt(num(p.u3.rencana.targetPersen), 1)}% × ${fmt(H.energiDasar, 0)} (${dasar})</span></div>
+      <div class="stat"><span class="k">Hemat aksi terpilih</span><b>${fmt(R.hemat, 0)}</b><span class="s">MWh · ${fmt(R.persen, 2)}% ${R.capai ? '· target tercapai' : '· target belum tercapai'}</span></div>
+      <div class="stat"><span class="k">Investasi terpilih</span><b>${juta(R.biaya)}</b><span class="s">Rp juta${Number.isFinite(R.anggaran) ? ` · anggaran ${juta(R.anggaran)}` : ''}${R.dalamAnggaran ? '' : ' · melebihi anggaran'}</span></div>
+      <div class="stat"><span class="k">NPV terpilih</span><b>${juta(R.npv)}</b><span class="s">Rp juta, bunga ${fmt(num(p.u3.rencana.bunga, 10), 1)}%</span></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Aksi</th><th>SEU</th><th class="n">MWh/th</th><th class="n">Hemat Rp juta/th</th><th class="n">Investasi Rp juta</th><th class="n">Payback (th)</th><th class="n">NPV Rp juta</th><th>Dipilih</th></tr></thead><tbody>${R.aksi.map(a => `<tr><td>${esc(a.nama)}</td><td class="small">${esc(a.seu || '-')}</td><td class="n">${fmt(a.mwh, 0)}</td><td class="n">${juta(a.rp)}</td><td class="n">${juta(a.investasi)}</td><td class="n">${Number.isFinite(a.payback) ? fmt(a.payback, 2) : '-'}</td><td class="n${a.npv < 0 ? ' num-neg' : ''}">${juta(a.npv)}</td><td>${a.pilih ? badge('info', 'ok', 'ya') : '<span class="muted small">tidak</span>'}</td></tr>`).join('')}</tbody></table></div>
+    ${best ? `<div class="note ok" style="margin-top:12px"><b>Kombinasi terbaik</b> (target tercapai, dalam anggaran, NPV terbesar): ${best.idx.map(nama).join('; ')}. Hemat ${fmt(best.hemat, 0)} MWh, investasi Rp ${juta(best.biaya)} juta, NPV Rp ${juta(best.npv)} juta.
+      <div class="row no-print" style="margin-top:8px"><button type="button" class="btn sm" data-act="terapkanTerbaik">${ikon('ok')} Pilih kombinasi ini</button></div></div>`
+    : `<div class="note bad" style="margin-top:12px">Tidak ada kombinasi aksi yang mencapai target di dalam anggaran. Tambah usulan aksi, naikkan anggaran, atau tinjau ulang target.</div>`}`;
+};
+OUT.u3meter = (p, H) => {
+  if (!H.pareto.seu.length) return '<div class="empty">SEU belum ditetapkan. Isi tinjauan energi di atas terlebih dahulu.</div>';
+  const celah = H.meter.filter(m => m.celah);
+  return `<div class="tw"><table><thead><tr><th>SEU</th><th>Meter</th><th>Frekuensi</th></tr></thead><tbody>${H.meter.map(m => `<tr><td>${esc(m.seu)}</td><td>${m.ada ? badge('ok', 'ok', 'ada') : badge('bad', 'x', 'celah')}</td><td class="small">${esc(m.frekuensi || '-')}</td></tr>`).join('')}</tbody></table></div>
+    <div class="note${celah.length ? ' bad' : ' ok'}" style="margin-top:10px">${celah.length ? `${celah.length} SEU belum diukur: ${celah.map(m => esc(m.seu)).join('; ')}. ISO 50001 klausul 6.6 meminta variabel relevan, konsumsi energi, dan kriteria operasi SEU diukur pada frekuensi yang ditetapkan.` : 'Semua SEU sudah memiliki meter. Nama SEU di tabel meter harus sama dengan nama penggunaan di tinjauan energi.'}</div>`;
+};
+
+// ---------------- Unit 4
+OUT.u4latih = (p, H) => {
+  if (!p.u4.kompetensi.length) return '<div class="empty">Isi personel yang pekerjaannya memengaruhi kinerja energi.</div>';
+  return H.latih.length
+    ? `<div class="note bad"><b>Kebutuhan pelatihan (${H.latih.length}):</b><ul style="padding-left:18px;margin-top:4px">${H.latih.map(n => `<li>${esc(n)}</li>`).join('')}</ul>Personel ini memengaruhi SEU tetapi belum memiliki bukti kompetensi (klausul 7.2).</div>`
+    : '<div class="note ok">Semua personel yang memengaruhi SEU sudah memiliki bukti kompetensi.</div>';
+};
+OUT.u4dokumen = (p) => {
+  const s = new Set(p.u4.dokumen);
+  const kurang = M.DOKUMEN.filter(d => d.wajib && !s.has(d.id));
+  const lebih = M.DOKUMEN.filter(d => !d.wajib && s.has(d.id));
+  return `${kurang.length ? `<div class="note bad"><b>${kurang.length} informasi terdokumentasi wajib belum ada:</b><ul style="padding-left:18px;margin-top:4px">${kurang.map(d => `<li>${esc(d.teks)} <span class="muted">(klausul ${d.klausul})</span></li>`).join('')}</ul></div>` : '<div class="note ok">Semua informasi terdokumentasi wajib ISO 50001:2018 sudah tersedia.</div>'}
+    ${lebih.length ? `<div class="note">Dokumen berikut boleh dipelihara tetapi tidak diwajibkan ISO 50001:2018: ${lebih.map(d => esc(d.teks)).join('; ')}.</div>` : ''}`;
+};
+
+// ---------------- Unit 5
+OUT.u5lcc = (p, H) => {
+  const L = H.lcc;
+  if (!L.opsi.some(o => o.harga > 0 || o.kwh > 0)) return '<div class="empty">Isi harga beli, daya, dan jam operasi kedua opsi.</div>';
+  const [a, b] = L.opsi;
+  const terbaik = L.opsi.find(o => o.id === L.terbaik);
+  const maks = Math.max(a.lcc, b.lcc, 1);
+  const komp = o => {
+    const en = o.energiRp * L.anuitas, pm = (o.tahunan - o.energiRp) * L.anuitas;
+    return `<div class="bar" data-tt="${esc(`${o.nama}: harga Rp ${juta(o.harga)} juta, energi Rp ${juta(en)} juta, pemeliharaan Rp ${juta(pm)} juta`)}"><span class="bl">${esc(o.nama)}</span><span class="tr" style="background:none"><span class="stack" style="width:${(o.lcc / maks * 100).toFixed(1)}%"><i style="width:${(o.harga / o.lcc * 100).toFixed(1)}%;background:var(--gold-500)"></i><i style="width:${(en / o.lcc * 100).toFixed(1)}%;background:var(--navy-700)"></i><i style="width:${(pm / o.lcc * 100).toFixed(1)}%;background:#8a8ca0"></i></span></span><span class="bv">${juta(o.lcc)}<small>Rp juta</small></span></div>`;
+  };
+  return `<div class="tw"><table><thead><tr><th></th><th class="n">${esc(a.nama)}</th><th class="n">${esc(b.nama)}</th></tr></thead><tbody>
+      <tr><td>Harga beli (Rp juta)</td><td class="n">${juta(a.harga)}</td><td class="n">${juta(b.harga)}</td></tr>
+      <tr><td>Energi per tahun (kWh)</td><td class="n">${fmt(a.kwh)}</td><td class="n">${fmt(b.kwh)}</td></tr>
+      <tr><td>Biaya energi + pemeliharaan per tahun (Rp juta)</td><td class="n">${juta(a.tahunan)}</td><td class="n">${juta(b.tahunan)}</td></tr>
+      <tr><td>Porsi energi dalam LCC</td><td class="n">${fmt(a.porsiEnergi, 1)}%</td><td class="n">${fmt(b.porsiEnergi, 1)}%</td></tr>
+    </tbody><tfoot><tr><td>LCC ${L.umur} tahun (Rp juta)</td><td class="n">${juta(a.lcc)}</td><td class="n">${juta(b.lcc)}</td></tr></tfoot></table></div>
+    <h4 class="mini">Komposisi LCC</h4>
+    <div class="bars">${komp(a)}${komp(b)}</div>
+    <div class="legend" style="margin-top:8px"><span><i class="kotak" style="background:var(--gold-500)"></i>harga beli</span><span><i class="kotak" style="background:var(--navy-700)"></i>energi</span><span><i class="kotak" style="background:#8a8ca0"></i>pemeliharaan</span></div>
+    <div class="note ok" style="margin-top:12px"><b>${esc(terbaik.nama)}</b> memiliki LCC terendah, lebih murah Rp ${juta(L.selisih)} juta selama ${L.umur} tahun (faktor anuitas ${fmt(L.anuitas, 3)}).${Number.isFinite(L.paybackSelisih) ? ` Selisih harga beli kembali dalam ${fmt(L.paybackSelisih, 2)} tahun dari penghematan biaya operasi.` : ''}</div>`;
+};
+
+// ---------------- Unit 6
+OUT.u6eval = (p, H) => {
+  const E = H.evaluasi, Md = H.model;
+  if (!Md) return '<div class="empty">Buat model baseline di langkah 3 terlebih dahulu.</div>';
+  if (!E || !E.rows.length) return '<div class="empty">Isi energi aktual dan variabel periode laporan.</div>';
+  const mentah = Md.total > 0 ? (E.aktual - Md.total) / Md.total * 100 : 0;
+  const lab = E.rows.map(r => bln(r.bulan).split(' ')[0]);
+  const tanda = E.rows.map(r => r.menyimpang);
+  return `<div class="stats">
+      <div class="stat hero"><span class="k">Penghematan ternormalisasi</span><b>${fmt(E.hemat, 0)}</b><span class="s">MWh · ${fmt(E.persen, 2)}% dari energi harapan</span></div>
+      <div class="stat"><span class="k">Energi harapan (model)</span><b>${fmt(E.harap, 0)}</b><span class="s">MWh dengan variabel periode laporan</span></div>
+      <div class="stat"><span class="k">Energi aktual</span><b>${fmt(E.aktual, 0)}</b><span class="s">MWh</span></div>
+      <div class="stat"><span class="k">Perubahan mentah</span><b>${fS(mentah, 2)}%</b><span class="s">aktual terhadap total baseline ${fmt(Md.total, 0)} MWh</span></div>
+    </div>
+    ${E.rows.length !== Md.rows.length ? `<div class="note">Periode laporan ${E.rows.length} bulan, baseline ${Md.rows.length} bulan. Perubahan mentah hanya sebanding bila jumlah bulannya sama.</div>` : ''}
+    <h4 class="mini">CUSUM (aktual − harapan, kumulatif)</h4>
+    ${svgGaris(lab, [{ nama: 'CUSUM', data: E.rows.map(r => r.cusum), warna: 'var(--navy-700)' }], { satuan: 'MWh', nol: true, aria: 'CUSUM selisih energi', h: 210 })}
+    <p class="small muted">Garis turun berarti hemat terhadap baseline; titik belok menandai perubahan kinerja.</p>
+    <h4 class="mini">Selisih per bulan</h4>
+    ${svgGaris(lab, [{ nama: 'Selisih aktual − harapan', data: E.rows.map(r => r.selisih), warna: 'var(--gold-700)', tanda }], { satuan: 'MWh', nol: true, aria: 'Selisih energi per bulan', h: 200, legendaTambahan: `<span><i class="kotak" style="background:var(--bad);border-radius:50%"></i>boros &gt; 2 × RMSE (${fmt(2 * Md.rmse, 1)} MWh)</span>` })}
+    <div class="tw" style="margin-top:6px"><table><thead><tr><th>Bulan</th>${Md.vars.map(v => `<th class="n">${esc(namaVar(p, v))}</th>`).join('')}<th class="n">Harapan</th><th class="n">Aktual</th><th class="n">Selisih</th><th class="n">CUSUM</th><th>Catatan</th></tr></thead><tbody>${E.rows.map(r => `<tr><td>${esc(bln(r.bulan))}</td>${r.x.map(x => `<td class="n">${fmt(x, 1)}</td>`).join('')}<td class="n">${fmt(r.harap, 1)}</td><td class="n">${fmt(r.aktual, 1)}</td><td class="n">${fS(r.selisih, 1)}</td><td class="n">${fS(r.cusum, 1)}</td><td>${r.menyimpang ? badge('bad', 'awas', 'boros, selidiki') : ''}${r.luar.length ? ' ' + badge('warn', '', 'di luar rentang: ' + r.luar.map(v => namaVar(p, v)).join(', ')) : ''}</td></tr>`).join('')}</tbody></table></div>
+    <div class="note" style="margin-top:12px">Bulan boros wajib diselidiki dan dicatat (klausul 9.1). Bulan dengan variabel di luar rentang baseline adalah ekstrapolasi; tandai hasilnya kurang pasti atau perluas data baseline.</div>`;
+};
+
+// ---------------- Unit 7
+OUT.u7legal = (p, H) => {
+  const Lg = H.legal;
+  const cls = { patuh: 'ok', proses: 'info', terlambat: 'bad', sukarela: 'info' };
+  const tidak = Lg.tidakPatuh.length;
+  return `${Lg.wajib ? `<div class="tier ${tidak ? 'bad' : 'ok'}">${ikon(tidak ? 'x' : 'ok')}${tidak ? `${tidak} kewajiban tidak dipenuhi per ${M.tglId(p.u7.legal.tanggal)}` : `Semua kewajiban terpenuhi per ${M.tglId(p.u7.legal.tanggal)}`}</div>` : `<div class="tier none">${ikon('ok')}Di bawah ambang wajib: kewajiban berlaku sukarela</div>`}
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th>Kewajiban</th><th>Status</th><th>Rincian</th></tr></thead><tbody>${Lg.hasil.map(h => `<tr><td>${esc(h.teks)}<div class="small muted">${esc(h.dasar)}</div></td><td>${badge(cls[h.status], h.status === 'terlambat' ? 'x' : h.status === 'patuh' ? 'ok' : '', esc(M.STATUS_LEGAL[h.status]))}</td><td class="small">${esc(h.rinci)}</td></tr>`).join('')}</tbody></table></div>
+    ${Lg.rekomendasi.length ? `<h4 class="mini">Rekomendasi audit</h4><div class="tw"><table><thead><tr><th>Rekomendasi</th><th>Status</th><th>Batas</th></tr></thead><tbody>${Lg.rekomendasi.map(r => `<tr><td>${esc(r.nama)}</td><td>${badge(cls[r.status], '', esc(M.STATUS_LEGAL[r.status]))}</td><td>${esc(M.tglId(r.batas))}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+};
+OUT.u7masukan = (p) => {
+  const s = new Set(p.u7.masukan);
+  if (!s.size) return '<div class="empty">Centang masukan yang sudah disiapkan untuk tinjauan manajemen.</div>';
+  const kurang = M.MASUKAN.filter(m => m.wajib && !s.has(m.id));
+  const lebih = M.MASUKAN.filter(m => !m.wajib && s.has(m.id));
+  return `${kurang.length ? `<div class="note bad"><b>${kurang.length} masukan wajib klausul 9.3 belum disiapkan:</b><ul style="padding-left:18px;margin-top:4px">${kurang.map(m => `<li>${esc(m.teks)}</li>`).join('')}</ul></div>` : '<div class="note ok">Semua masukan wajib tinjauan manajemen sudah disiapkan.</div>'}
+    ${lebih.length ? `<div class="note">Bukan masukan tinjauan manajemen SME: ${lebih.map(m => esc(m.teks)).join('; ')}.</div>` : ''}`;
+};
+
+// ---------------- Unit 8
+OUT.u8 = (p) => {
+  const T = p.u8.temuan;
+  if (!T.length) return '<div class="empty">Belum ada temuan.</div>';
+  const n = k => T.filter(t => t.kelas === k).length;
+  const belum = T.map((t, i) => ({ t, i })).filter(({ t }) => !t.kelas);
+  const kurang = T.map((t, i) => ({ t, i })).filter(({ t }) => (t.kelas === 'mayor' || t.kelas === 'minor') && (!t.akar || !t.koreksi || !t.korektif));
+  return `<div class="stats">
+      <div class="stat"><span class="k">${M.KELAS.mayor}</span><b>${n('mayor')}</b></div>
+      <div class="stat"><span class="k">${M.KELAS.minor}</span><b>${n('minor')}</b></div>
+      <div class="stat"><span class="k">${M.KELAS.observasi}</span><b>${n('observasi')}</b></div>
+    </div>
+    ${belum.length ? `<div class="note">${belum.length} temuan belum diklasifikasikan: nomor ${belum.map(x => x.i + 1).join(', ')}.</div>` : ''}
+    ${kurang.length ? `<div class="note bad">Ketidaksesuaian nomor ${kurang.map(x => x.i + 1).join(', ')} belum lengkap. Klausul 10.1 meminta koreksi, analisis akar penyebab, tindakan korektif, dan peninjauan efektivitasnya.</div>` : ''}
+    ${!belum.length && !kurang.length ? '<div class="note ok">Semua temuan sudah diklasifikasikan dan ketidaksesuaian sudah memiliki akar penyebab, koreksi, serta tindakan korektif.</div>' : ''}`;
+};
+
+// ---------------- Unit 9
+OUT.u9 = (p, H) => {
+  const Pn = H.peningkatan;
+  if (!Pn.rows.length) return '<div class="empty">Isi energi harapan dan aktual per tahun (dinormalisasi terhadap baseline yang sama).</div>';
+  return `<div class="tier ${Pn.berkelanjutan ? 'ok' : Pn.rows.length > 1 ? 'bad' : 'none'}">${ikon(Pn.berkelanjutan ? 'ok' : 'awas')}${Pn.berkelanjutan ? 'Peningkatan kinerja energi berkelanjutan terbukti' : Pn.rows.length > 1 ? 'Perbaikan turun pada salah satu tahun' : 'Butuh minimal dua tahun data'}</div>
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th>Tahun</th><th class="n">Energi harapan (MWh)</th><th class="n">Energi aktual (MWh)</th><th class="n">Perbaikan</th><th class="n">Indeks EnPI</th></tr></thead><tbody>${Pn.rows.map(r => `<tr><td>${r.tahun}</td><td class="n">${fmt(r.harap, 0)}</td><td class="n">${fmt(r.aktual, 0)}</td><td class="n">${fmt(r.persen, 2)}%</td><td class="n">${fmt(r.indeks, 3)}</td></tr>`).join('')}</tbody></table></div>
+    <h4 class="mini">Perbaikan kinerja energi per tahun</h4>
+    ${bars(Pn.rows.map(r => ({ label: String(r.tahun), v: Math.max(0, r.persen), besar: r === Pn.terakhir, teks: `${fmt(r.persen, 2)}%`, tt: `${r.tahun}: perbaikan ${fmt(r.persen, 2)}%` })))}
+    <p class="small muted" style="margin-top:8px">Perbaikan = (harapan − aktual) ÷ harapan. Indeks EnPI = aktual ÷ harapan; di bawah 1 berarti lebih baik dari baseline.</p>`;
+};
+
+// ================================================================== LANGKAH 1–9
+function u1Html(p, id) {
+  const o = p.org, e = p.u1;
+  const rowsE = M.URUT_ENERGI.map(k => {
+    const E = M.ENERGI[k];
+    const h = e.harga[k];
+    return `<tr><td><b>${esc(E.label)}</b></td><td>${inp('u1.energi.' + k, e.energi[k], { label: 'Jumlah ' + E.label, min: 0 })}</td><td class="muted">${esc(E.satuan)}</td><td>${inp('u1.harga.' + k, h == null ? '' : h, { label: 'Harga ' + E.label, min: 0, ph: fmt(E.harga) })}</td></tr>`;
+  }).join('');
+  const isuEks = M.ISU.filter(i => i.jenis === 'eksternal'), isuInt = M.ISU.filter(i => i.jenis === 'internal');
+  return `<section class="card">${judul(id, 'Tentukan siapa organisasinya, berapa energinya, apakah wajib manajemen energi, apa isu yang memengaruhi kinerja energi, dan batas sistem manajemen energi (SME).')}
+    <div class="grid">
+      ${fld('Nama organisasi', '', inp('org.nama', o.nama, { text: true }), '', true)}
+      ${fld('Sektor', '', sel('org.sektor', o.sektor, Object.entries(M.SEKTOR).map(([k, v]) => [k, v.label])), 'Menentukan ambang wajib PP 33/2023.')}
+      ${fld('Jenis kegiatan', '', inp('org.jenis', o.jenis, { text: true }))}
+      ${fld('Lokasi', '', inp('org.lokasi', o.lokasi, { text: true }))}
+      ${fld('Tahun dasar', '', inp('org.tahunDasar', o.tahunDasar, { min: 2000, max: 2100 }))}
+      ${fld('Tahun laporan', '', inp('org.tahunLapor', o.tahunLapor, { min: 2000, max: 2100 }))}
+    </div>
+  </section>
+  <section class="card">
+    <h3 class="sub">Konsumsi energi tahun dasar</h3>
+    <p class="lead small">Masukkan semua pembawa energi dari tagihan dan catatan pembelian. Harga kosong memakai harga acuan (abu-abu) untuk perhitungan biaya dan nilai aksi.</p>
+    <div class="tw" style="margin-top:10px"><table class="ed"><thead><tr><th>Pembawa energi</th><th>Jumlah per tahun</th><th>Satuan</th><th>Harga (Rp/satuan)</th></tr></thead><tbody>${rowsE}</tbody></table></div>
+    <h4 class="mini">Hasil: konversi energi dan status kewajiban</h4>
+    ${out('u1konteks', 'u1', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub">Isu strategis</h3>
+    <p class="lead small">Centang isu yang berdampak pada kinerja energi organisasi ini.</p>
+    <div class="two" style="margin-top:8px"><div><h4 class="mini">Eksternal</h4>${setList('u1.isu', e.isu, isuEks)}</div><div><h4 class="mini">Internal</h4>${setList('u1.isu', e.isu, isuInt)}</div></div>
+    <h3 class="sub" style="margin-top:18px">Pihak berkepentingan</h3>
+    ${tabelBaris('u1.pihak', e.pihak, [{ k: 'pihak', label: 'Pihak', t: 'text', w: 170 }, { k: 'persyaratan', label: 'Kebutuhan dan persyaratan terkait energi', t: 'text', w: 280 }], { tambah: 'Tambah pihak' })}
+    <h3 class="sub" style="margin-top:18px">Ruang lingkup dan batas SME</h3>
+    <div class="grid">
+      ${fld('Ruang lingkup', '', inp('u1.lingkup', e.lingkup, { text: true, ph: 'Kegiatan, fasilitas, dan keputusan yang dicakup' }), 'Lingkup tidak boleh mengecualikan pembawa energi yang ada di dalam batas.', true)}
+      ${fld('Batas', '', inp('u1.batas', e.batas, { text: true, ph: 'Batas fisik atau lokasi' }), '', true)}
+    </div>
+  </section>`;
+}
+// H() dipakai di dalam fungsi langkah; dihitung sekali per render.
+let H_CACHE = null;
+function H_() { return H_CACHE; }
+
+const KEB_URUT = ['sesuai', 'angka', 'kerangka', 'sumberdaya', 'sertifikasi', 'legal', 'perbaikan', 'plts', 'pengadaan', 'desain'];
+function u2Html(p, id) {
+  const items = KEB_URUT.map(k => M.KEBIJAKAN.find(x => x.id === k)).filter(Boolean);
+  return `<section class="card">${judul(id, 'Manajemen puncak menetapkan kebijakan energi dan menunjuk tim manajemen energi. Periksa draf kebijakan dan susunan tim.')}
+    <h3 class="sub">Isi draf kebijakan energi</h3>
+    <p class="lead small">Centang pernyataan yang tercantum di draf kebijakan.</p>
+    <div style="margin-top:8px">${setList('u2.kebijakan', p.u2.kebijakan, items)}</div>
+    <h4 class="mini">Hasil pemeriksaan kebijakan</h4>
+    ${out('u2kebijakan', 'u2', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub">Tim manajemen energi</h3>
+    ${tabelBaris('u2.tim', p.u2.tim, [{ k: 'nama', label: 'Nama', t: 'text', w: 170 }, { k: 'peran', label: 'Peran', t: 'sel', opts: Object.entries(M.PERAN) }, { k: 'bersertifikat', label: 'Sertifikat kompetensi', t: 'cek' }, { k: 'berlaku', label: 'Berlaku sampai', t: 'date' }], { tambah: 'Tambah anggota' })}
+    <h4 class="mini">Hasil pemeriksaan tim</h4>
+    ${out('u2tim', 'u2', p, H_())}
+  </section>`;
+}
+
+function u3Html(p, id) {
+  const u = p.u3, bl = u.baseline, rc = u.rencana;
+  const nm = v => bl.nama[v] || v.toUpperCase();
+  const blRows = bl.bulan.map((b, i) => `<tr><td>${esc(bln(b.bulan))}</td><td>${inp(`u3.baseline.bulan.${i}.energi`, b.energi, { label: 'Energi ' + bln(b.bulan) })}</td>${M.VAR.map(v => `<td>${inp(`u3.baseline.bulan.${i}.${v}`, b[v], { label: nm(v) + ' ' + bln(b.bulan) })}</td>`).join('')}</tr>`).join('');
+  return `<section class="card">${judul(id, 'Unit terbesar: risiko dan peluang, tinjauan energi (SEU), EnPI dan baseline, target, rencana aksi, serta rencana pengumpulan data.')}
+    <nav class="jump no-print" aria-label="Bagian langkah ini"><a href="#s-risiko">Risiko dan peluang</a><a href="#s-tinjauan">Tinjauan energi</a><a href="#s-baseline">EnPI dan baseline</a><a href="#s-aksi">Target dan rencana aksi</a><a href="#s-data">Pengumpulan data</a></nav>
+    <h3 class="sub sec" id="s-risiko">Risiko dan peluang</h3>
+    ${tabelBaris('u3.risiko', u.risiko, [{ k: 'teks', label: 'Uraian', t: 'text', w: 220 }, { k: 'jenis', label: 'Jenis', t: 'sel', opts: [['risiko', 'Risiko'], ['peluang', 'Peluang']] }, { k: 'kemungkinan', label: 'Kemungkinan (1–5)', t: 'num', min: 1, max: 5 }, { k: 'dampak', label: 'Dampak (1–5)', t: 'num', min: 1, max: 5 }, { k: 'tindakan', label: 'Tindakan', t: 'text', w: 180 }], { tambah: 'Tambah risiko atau peluang' })}
+    <div style="margin-top:12px">${out('u3risiko', 'u3', p, H_())}</div>
+  </section>
+  <section class="card">
+    <h3 class="sub sec" id="s-tinjauan">Tinjauan energi dan SEU</h3>
+    <p class="lead small">Rinci konsumsi tahun dasar per penggunaan energi (MWh energi final). Jumlahnya sebaiknya sama dengan konsumsi total di langkah 1.</p>
+    <div style="margin-top:10px">${tabelBaris('u3.penggunaan', u.penggunaan, [{ k: 'nama', label: 'Penggunaan energi', t: 'text', w: 220 }, { k: 'mwh', label: 'MWh per tahun', t: 'num', min: 0 }, { k: 'variabel', label: 'Variabel relevan', t: 'text', w: 140 }], { tambah: 'Tambah penggunaan' })}</div>
+    <div class="grid" style="margin-top:12px">${fld('Ambang kumulatif SEU', '%', inp('u3.ambangSeu', u.ambangSeu, { min: 50, max: 100 }), 'Kriteria SEU ditetapkan organisasi; 80% lazim dipakai.')}</div>
+    <h4 class="mini">Hasil: Pareto dan SEU</h4>
+    ${out('u3pareto', 'u3', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub sec" id="s-baseline">EnPI dan baseline energi</h3>
+    <p class="lead small">Data bulanan periode baseline. Isi nama variabel relevan, lalu pilih variabel yang masuk model. Variabel yang tidak signifikan sebaiknya dikeluarkan.</p>
+    <div class="grid" style="margin-top:10px">
+      ${M.VAR.map(v => fld('Nama ' + v.toUpperCase(), '', inp(`u3.baseline.nama.${v}`, bl.nama[v], { text: true, ph: v === 'v1' ? 'mis. Produksi' : 'opsional', re: true })) + fld('Satuan ' + v.toUpperCase(), '', inp(`u3.baseline.satuan.${v}`, bl.satuan[v], { text: true, ph: 'mis. ton', re: true }))).join('')}
+    </div>
+    <h4 class="mini">Variabel yang dipakai model</h4>
+    ${setList('u3.pakai', u.pakai, M.VAR.map(v => ({ id: v, teks: nm(v) })))}
+    <div class="tw" style="margin-top:12px"><table class="ed"><thead><tr><th>Bulan</th><th>Energi (MWh)</th>${M.VAR.map(v => `<th>${esc(nm(v))}${bl.satuan[v] ? ` <span class="muted small">(${esc(bl.satuan[v])})</span>` : ''}</th>`).join('')}</tr></thead><tbody>${blRows}</tbody></table></div>
+    <div class="row no-print" style="margin-top:8px"><button type="button" class="btn sm" data-act="salinData" data-src="u3.baseline.bulan">${ikon('salin')} Salin data untuk spreadsheet</button><span class="small muted">Tempel di spreadsheet untuk menghitung sendiri (mis. fungsi LINEST).</span></div>
+    <h4 class="mini">Hasil: model baseline</h4>
+    ${out('u3model', 'u3', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub sec" id="s-aksi">Tujuan, target, dan rencana aksi</h3>
+    <div class="grid">
+      ${fld('Target perbaikan', '% energi dasar', inp('u3.rencana.targetPersen', rc.targetPersen, { min: 0 }))}
+      ${fld('Tahun target', '', inp('u3.rencana.tahunTarget', rc.tahunTarget, { min: 2000, max: 2100 }))}
+      ${fld('Anggaran investasi', 'Rp', inp('u3.rencana.anggaran', rc.anggaran, { min: 0, ph: 'kosong = tanpa batas' }))}
+      ${fld('Suku bunga diskonto', '%', inp('u3.rencana.bunga', rc.bunga, { min: 0 }))}
+    </div>
+    <div style="margin-top:12px">${tabelBaris('u3.rencana.aksi', rc.aksi, [{ k: 'pilih', label: 'Pilih', t: 'cek' }, { k: 'nama', label: 'Aksi', t: 'text', w: 210 }, { k: 'seu', label: 'SEU', t: 'text', w: 140 }, { k: 'energi', label: 'Energi', t: 'sel', opts: M.URUT_ENERGI.filter(k => k !== 'pv').map(k => [k, M.ENERGI[k].label]) }, { k: 'hematMwh', label: 'Hemat MWh/th', t: 'num', min: 0 }, { k: 'investasi', label: 'Investasi (Rp)', t: 'num', min: 0 }, { k: 'umur', label: 'Umur (th)', t: 'num', min: 1 }], { tambah: 'Tambah aksi' })}</div>
+    <h4 class="mini">Hasil: nilai aksi dan pemenuhan target</h4>
+    ${out('u3rencana', 'u3', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub sec" id="s-data">Rencana pengumpulan data energi</h3>
+    <p class="lead small">Catat meter untuk tiap SEU. Tulis nama SEU sama persis dengan nama penggunaan di tinjauan energi.</p>
+    <div style="margin-top:10px">${tabelBaris('u3.meter', u.meter, [{ k: 'seu', label: 'SEU', t: 'text', w: 200 }, { k: 'ada', label: 'Meter ada', t: 'cek' }, { k: 'frekuensi', label: 'Frekuensi dan jenis', t: 'text', w: 180 }], { tambah: 'Tambah meter' })}</div>
+    <h4 class="mini">Hasil: celah pengukuran SEU</h4>
+    ${out('u3meter', 'u3', p, H_())}
+  </section>`;
+}
+
+const DOK_URUT = ['lingkup', 'manual', 'kebijakan', 'tujuan', 'prosedurDok', 'tinjauan', 'enpi', 'enb', 'notulen', 'pengumpulan', 'kompetensi', 'operasi', 'pemantauan', 'kepatuhan', 'auditInternal', 'tinjauanMgmt', 'ketidaksesuaian'];
+function u4Html(p, id) {
+  const items = DOK_URUT.map(k => M.DOKUMEN.find(d => d.id === k)).filter(Boolean);
+  return `<section class="card">${judul(id, 'Sumber daya, kompetensi, kepedulian, komunikasi, dan informasi terdokumentasi yang membuat SME berjalan.')}
+    <h3 class="sub">Kompetensi personel</h3>
+    ${tabelBaris('u4.kompetensi', p.u4.kompetensi, [{ k: 'personel', label: 'Personel / jabatan', t: 'text', w: 230 }, { k: 'seu', label: 'Memengaruhi SEU', t: 'cek' }, { k: 'terlatih', label: 'Bukti kompetensi ada', t: 'cek' }], { tambah: 'Tambah personel' })}
+    <h4 class="mini">Hasil: kebutuhan pelatihan</h4>
+    ${out('u4latih', 'u4', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub">Informasi terdokumentasi yang tersedia</h3>
+    <p class="lead small">Centang dokumen dan rekaman yang sudah ada di organisasi.</p>
+    <div style="margin-top:8px">${setList('u4.dokumen', p.u4.dokumen, items)}</div>
+    <h4 class="mini">Hasil: kelengkapan terhadap ISO 50001:2018</h4>
+    ${out('u4dokumen', 'u4', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub">Sumber daya, kepedulian, dan komunikasi</h3>
+    <ul class="small" style="padding-left:18px;max-width:86ch">
+      <li><b>Sumber daya.</b> Anggaran aksi di langkah 3, waktu tim, meter, dan perangkat lunak pemantauan disetujui manajemen puncak.</li>
+      <li><b>Kepedulian.</b> Setiap orang yang bekerja di bawah kendali organisasi tahu kebijakan energi, perannya, dampak pekerjaannya pada kinerja energi, dan akibat bila menyimpang dari kriteria operasi.</li>
+      <li><b>Komunikasi.</b> Tetapkan apa, kapan, kepada siapa, dan bagaimana dikomunikasikan, termasuk saluran bagi pekerja untuk memberi usulan perbaikan.</li>
+    </ul>
+  </section>`;
+}
+
+function u5Html(p, id) {
+  const l = p.u5.lcc;
+  const opsi = k => `<div class="item"><div class="item-h"><span class="idx">${k.toUpperCase()}</span><span class="ttl">${esc(l[k].nama || 'Opsi ' + k.toUpperCase())}</span></div><div class="item-b"><div class="grid">
+      ${fld('Nama', '', inp(`u5.lcc.${k}.nama`, l[k].nama, { text: true }), '', true)}
+      ${fld('Harga beli', 'Rp', inp(`u5.lcc.${k}.harga`, l[k].harga, { min: 0 }))}
+      ${fld('Daya input', 'kW', inp(`u5.lcc.${k}.kw`, l[k].kw, { min: 0 }))}
+      ${fld('Jam operasi', 'jam/tahun', inp(`u5.lcc.${k}.jam`, l[k].jam, { min: 0, max: 8760 }))}
+      ${fld('Pemeliharaan', 'Rp/tahun', inp(`u5.lcc.${k}.pemeliharaan`, l[k].pemeliharaan, { min: 0 }))}
+    </div></div></div>`;
+  return `<section class="card">${judul(id, 'Kendalikan operasi SEU, pertimbangkan kinerja energi saat desain atau modifikasi, dan pakai biaya siklus hidup saat membeli peralatan.')}
+    <h3 class="sub">Kriteria operasi dan pemeliharaan SEU</h3>
+    ${tabelBaris('u5.kriteria', p.u5.kriteria, [{ k: 'seu', label: 'SEU', t: 'text', w: 160 }, { k: 'parameter', label: 'Parameter dikendalikan', t: 'text', w: 160 }, { k: 'batas', label: 'Batas / setpoint', t: 'text', w: 120 }, { k: 'tindakan', label: 'Tindakan bila menyimpang', t: 'text', w: 180 }], { tambah: 'Tambah kriteria' })}
+    <p class="small muted" style="margin-top:8px">Contoh: tekanan kompresor 6,5 bar ± 0,2; setpoint air dingin chiller 9 °C; kadar O₂ gas buang tungku 2–3%.</p>
+  </section>
+  <section class="card">
+    <h3 class="sub">Pengadaan: biaya siklus hidup (LCC)</h3>
+    <p class="lead small">Bandingkan dua pilihan peralatan. Biaya energi selama umur pakai sering jauh lebih besar daripada harga beli.</p>
+    <div class="grid" style="margin-top:10px">
+      ${fld('Umur pakai', 'tahun', inp('u5.lcc.umur', l.umur, { min: 1 }))}
+      ${fld('Suku bunga diskonto', '%', inp('u5.lcc.bunga', l.bunga, { min: 0 }))}
+      ${fld('Tarif listrik', 'Rp/kWh', inp('u5.lcc.tarif', l.tarif, { min: 0 }))}
+    </div>
+    <div class="two" style="margin-top:14px">${opsi('a')}${opsi('b')}</div>
+    <h4 class="mini">Hasil: perbandingan LCC</h4>
+    ${out('u5lcc', 'u5', p, H_())}
+    <div class="note" style="margin-top:12px">ISO 50001 klausul 8.3: beri tahu pemasok bahwa kinerja energi menjadi salah satu kriteria evaluasi pengadaan, dan tetapkan spesifikasi energi untuk pembelian energi dan peralatan yang berdampak signifikan.</div>
+  </section>`;
+}
+
+function u6Html(p, id) {
+  const bl = p.u3.baseline, lp = p.u6.lapor;
+  const nm = v => bl.nama[v] || v.toUpperCase();
+  const vars = M.VAR.filter(v => p.u3.pakai.includes(v) || bl.nama[v]);
+  const rows = lp.bulan.map((b, i) => `<tr><td>${esc(bln(b.bulan))}</td><td>${inp(`u6.lapor.bulan.${i}.energi`, b.energi, { label: 'Energi aktual ' + bln(b.bulan) })}</td>${vars.map(v => `<td>${inp(`u6.lapor.bulan.${i}.${v}`, b[v], { label: nm(v) + ' ' + bln(b.bulan) })}</td>`).join('')}</tr>`).join('');
+  return `<section class="card">${judul(id, 'Bandingkan energi aktual periode laporan dengan energi yang diharapkan baseline pada kondisi yang sama (produksi, cuaca), lalu selidiki penyimpangan.')}
+    <h3 class="sub">Data periode laporan ${esc(p.org.tahunLapor)}</h3>
+    <div class="tw" style="margin-top:8px"><table class="ed"><thead><tr><th>Bulan</th><th>Energi aktual (MWh)</th>${vars.map(v => `<th>${esc(nm(v))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="row no-print" style="margin-top:8px"><button type="button" class="btn sm" data-act="salinData" data-src="u6.lapor.bulan">${ikon('salin')} Salin data untuk spreadsheet</button></div>
+  </section>
+  <section class="card">
+    <h3 class="sub">Hasil: kinerja energi ternormalisasi</h3>
+    ${out('u6eval', 'u6', p, H_())}
+  </section>`;
+}
+
+const MAS_URUT = ['tindakLanjut', 'gaji', 'isu', 'kinerjaSme', 'peluang', 'merek', 'kebijakan', 'enpi', 'rencanaAksi', 'target'];
+function u7Html(p, id) {
+  const L = p.u7.legal;
+  return `<section class="card">${judul(id, 'Evaluasi kepatuhan terhadap PP 33/2023 dan Permen ESDM 8/2025 per tanggal tertentu, audit internal, dan masukan tinjauan manajemen.')}
+    <h3 class="sub">Data kepatuhan</h3>
+    <div class="grid">
+      ${fld('Tanggal evaluasi', '', inp('u7.legal.tanggal', L.tanggal, { date: true }))}
+      ${fld('Audit energi terakhir selesai', '', inp('u7.legal.auditTerakhir', L.auditTerakhir, { date: true }))}
+      ${fld('Tinjauan manajemen terakhir', '', inp('u7.legal.tinjauanTerakhir', L.tinjauanTerakhir, { date: true }))}
+      <div class="f"><span class="lab">Rencana manajemen energi</span>${cekSatu('u7.legal.rencanaAda', L.rencanaAda, 'Sudah disusun')}</div>
+    </div>
+    <h4 class="mini">Rekomendasi audit energi terakhir</h4>
+    ${tabelBaris('u7.legal.rekomendasi', L.rekomendasi, [{ k: 'nama', label: 'Rekomendasi', t: 'text', w: 260 }, { k: 'selesai', label: 'Selesai', t: 'cek' }], { tambah: 'Tambah rekomendasi' })}
+    <h4 class="mini">Laporan tahunan yang sudah dikirim</h4>
+    ${tabelBaris('u7.legal.laporan', L.laporan, [{ k: 'tahunData', label: 'Tahun data', t: 'num', min: 2000 }, { k: 'tanggalKirim', label: 'Tanggal kirim', t: 'date' }], { tambah: 'Tambah laporan' })}
+    <h4 class="mini">Hasil: evaluasi kepatuhan</h4>
+    ${out('u7legal', 'u7', p, H_())}
+  </section>
+  <section class="card">
+    <h3 class="sub">Masukan tinjauan manajemen</h3>
+    <p class="lead small">Centang bahan yang sudah disiapkan untuk rapat tinjauan manajemen.</p>
+    <div style="margin-top:8px">${setList('u7.masukan', p.u7.masukan, MAS_URUT.map(k => M.MASUKAN.find(m => m.id === k)).filter(Boolean))}</div>
+    <h4 class="mini">Hasil: kelengkapan masukan</h4>
+    ${out('u7masukan', 'u7', p, H_())}
+  </section>`;
+}
+
+function u8Html(p, id) {
+  const T = p.u8.temuan;
+  const kelas = [['', 'Belum diklasifikasikan']].concat(Object.entries(M.KELAS));
+  const items = T.length ? T.map((t, i) => `<div class="item"><div class="item-h"><span class="idx">${i + 1}</span><span class="ttl">Temuan ${i + 1}${t.kelas ? `<small>${esc(M.KELAS[t.kelas])}</small>` : ''}</span><button type="button" class="btn ghost sm ic" data-act="hapus" data-arr="u8.temuan" data-i="${i}" aria-label="Hapus temuan ${i + 1}">${ikon('hapus')}</button></div><div class="item-b"><div class="grid">
+      ${fld('Uraian temuan', '', inp(`u8.temuan.${i}.teks`, t.teks, { text: true }), '', true)}
+      ${fld('Kelas', '', sel(`u8.temuan.${i}.kelas`, t.kelas, kelas))}
+      ${fld('Akar penyebab', '', inp(`u8.temuan.${i}.akar`, t.akar, { text: true }))}
+      ${fld('Koreksi (segera)', '', inp(`u8.temuan.${i}.koreksi`, t.koreksi, { text: true }))}
+      ${fld('Tindakan korektif (cegah berulang)', '', inp(`u8.temuan.${i}.korektif`, t.korektif, { text: true }))}
+    </div></div></div>`).join('') : '<div class="empty">Belum ada temuan audit internal.</div>';
+  return `<section class="card">${judul(id, 'Klasifikasikan temuan audit internal, lakukan koreksi, cari akar penyebab, dan tetapkan tindakan korektif agar tidak berulang.')}
+    <div class="note" style="margin-bottom:14px"><b>Panduan kelas.</b> Mayor: persyaratan tidak dijalankan sama sekali atau kegagalan sistemik yang meragukan kemampuan SME mencapai hasilnya. Minor: penyimpangan sebagian atau sesaat yang tidak meruntuhkan sistem. Observasi: belum melanggar persyaratan, tetapi ada peluang perbaikan.</div>
+    ${items}
+    <div class="row no-print"><button type="button" class="btn sm" data-act="tambah" data-arr="u8.temuan">${ikon('plus')} Tambah temuan</button></div>
+    <h4 class="mini">Hasil: rekap temuan</h4>
+    ${out('u8', 'u8', p, H_())}
+  </section>`;
+}
+
+function u9Html(p, id) {
+  return `<section class="card">${judul(id, 'Tunjukkan bahwa kinerja energi membaik terus dari tahun ke tahun, diukur terhadap baseline yang sama dan dinormalisasi.')}
+    <h3 class="sub">Riwayat kinerja energi</h3>
+    ${tabelBaris('u9.riwayat', p.u9.riwayat, [{ k: 'tahun', label: 'Tahun', t: 'num', min: 2000 }, { k: 'harap', label: 'Energi harapan (MWh)', t: 'num', min: 0 }, { k: 'aktual', label: 'Energi aktual (MWh)', t: 'num', min: 0 }], { tambah: 'Tambah tahun' })}
+    <p class="small muted" style="margin-top:6px">Hasil langkah 6 (tahun ${esc(p.org.tahunLapor)}) ditambahkan otomatis bila tahun itu belum ada di tabel.</p>
+    <h4 class="mini">Hasil: tren peningkatan</h4>
+    ${out('u9', 'u9', p, H_())}
+  </section>`;
+}
+
+// ================================================================== DOKUMEN
+OUT.dokumen = (p, H) => {
+  const o = p.org, K = H.konteks;
+  const namaOrg = esc(o.nama || 'Organisasi');
+  const keb = M.KEBIJAKAN.filter(k => p.u2.kebijakan.includes(k.id) && k.wajib);
+  const Md = H.model, R = H.rencana, E = H.evaluasi, Lg = H.legal;
+  const tim = p.u2.tim.map(t => `<li>${esc(t.nama || '-')}: ${esc(M.PERAN[t.peran] || t.peran)}${t.bersertifikat ? ` (bersertifikat, berlaku sampai ${esc(M.tglId(t.berlaku))})` : ''}</li>`).join('');
+  return `<div class="row no-print" style="margin-bottom:12px"><button type="button" class="btn dark" data-act="cetak">${ikon('cetak')} Cetak atau simpan PDF</button><span class="small muted">Draf otomatis dari isian langkah 1–9. Periksa dan sesuaikan sebelum disahkan.</span></div>
+  <div class="doc"><h3>Kebijakan energi</h3><p class="dm">${namaOrg} · draf</p>
+    <p>Manajemen puncak ${namaOrg} menetapkan kebijakan energi berikut. Kebijakan ini:</p>
+    <ol>${keb.length ? keb.map(k => `<li>${esc(k.teks)}.</li>`).join('') : '<li class="muted">Belum ada unsur kebijakan yang dicentang di langkah 2.</li>'}</ol>
+    ${H.kebijakan.kurang.length ? `<p class="small" style="color:var(--bad)">Belum lengkap: ${H.kebijakan.kurang.map(k => esc(k.teks)).join('; ')}.</p>` : ''}
+    <p class="small muted">Lingkup: ${esc(kal(p.u1.lingkup))}. Batas: ${esc(kal(p.u1.batas))}.</p></div>
+  <div class="doc"><h3>Rencana manajemen energi</h3><p class="dm">${namaOrg} · tahun dasar ${esc(o.tahunDasar)} · target ${esc(p.u3.rencana.tahunTarget)}</p>
+    <h4>Profil dan kewajiban</h4><p>Konsumsi ${fmt(K.mwh, 0)} MWh = ${fmt(K.toe, 1)} TOE per tahun; ${K.wajib ? `wajib manajemen energi (ambang ${fmt(K.ambang)} TOE)` : `belum wajib (ambang ${fmt(K.ambang)} TOE)`}.</p>
+    <h4>Tim manajemen energi</h4><ul>${tim || '<li class="muted">Belum diisi.</li>'}</ul>
+    <h4>Penggunaan energi signifikan</h4><ul>${H.pareto.seu.map(r => `<li>${esc(r.nama)}: ${fmt(r.mwh, 0)} MWh (${fmt(r.porsi, 1)}%)</li>`).join('') || '<li class="muted">Belum ditetapkan.</li>'}</ul>
+    <h4>EnPI dan baseline</h4><p>${Md ? `${esc(`E = ${fmt(Md.b[0], 2)}` + Md.vars.map((v, j) => ` + ${fmt(Md.b[j + 1], 3)} × ${namaVar(p, v)}`).join(''))}; R² ${fmt(Md.r2, 3)}, CV(RMSE) ${fmt(Md.cvrmse, 2)}%, ${Md.layak ? 'layak' : 'tidak layak'}.` : 'Belum ada model baseline.'}</p>
+    <h4>Target dan rencana aksi</h4><p>Target ${fmt(num(p.u3.rencana.targetPersen), 1)}% = ${fmt(R.targetMwh, 0)} MWh pada ${esc(p.u3.rencana.tahunTarget)}.</p>
+    <ul>${R.dipilih.map(a => `<li>${esc(a.nama)} (${esc(a.seu || '-')}): hemat ${fmt(a.mwh, 0)} MWh/th, investasi Rp ${juta(a.investasi)} juta, payback ${Number.isFinite(a.payback) ? fmt(a.payback, 1) : '-'} th</li>`).join('') || '<li class="muted">Belum ada aksi dipilih.</li>'}</ul>
+    <h4>Pengumpulan data</h4><ul>${H.meter.map(m => `<li>${esc(m.seu)}: ${m.ada ? esc(m.frekuensi || 'meter ada') : 'meter belum ada (rencanakan pemasangan)'}</li>`).join('') || '<li class="muted">-</li>'}</ul>
+    ${H.latih.length ? `<h4>Pelatihan</h4><ul>${H.latih.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
+  <div class="doc"><h3>Laporan tahunan pelaksanaan manajemen energi</h3><p class="dm">${namaOrg} · data tahun ${esc(o.tahunLapor)} · batas kirim 30 Juni ${num(o.tahunLapor) + 1}</p>
+    <h4>Kinerja energi</h4><p>${E && E.rows.length ? `Energi aktual ${fmt(E.aktual, 0)} MWh terhadap harapan baseline ${fmt(E.harap, 0)} MWh: penghematan ${fmt(E.hemat, 0)} MWh (${fmt(E.persen, 2)}%).${E.menyimpang.length ? ` Bulan boros yang diselidiki: ${E.menyimpang.map(bln).join(', ')}.` : ''}` : 'Belum ada data periode laporan.'}</p>
+    <h4>Pelaksanaan rencana aksi</h4><p>${R.dipilih.length} aksi dipilih dengan hemat rencana ${fmt(R.hemat, 0)} MWh/th.</p>
+    <h4>Kepatuhan per ${esc(M.tglId(p.u7.legal.tanggal))}</h4><ul>${Lg.hasil.map(h => `<li>${esc(h.teks)}: <b>${esc(M.STATUS_LEGAL[h.status])}</b></li>`).join('')}</ul>
+    <h4>Tindakan perbaikan</h4><p>${p.u8.temuan.length ? `${p.u8.temuan.length} temuan audit internal: ${Object.keys(M.KELAS).map(k => `${p.u8.temuan.filter(t => t.kelas === k).length} ${M.KELAS[k].toLowerCase()}`).join(', ')}.` : 'Tidak ada temuan tercatat.'}</p>
+    <h4>Peningkatan</h4><p>${H.peningkatan.rows.length ? H.peningkatan.rows.map(r => `${r.tahun}: ${fmt(r.persen, 2)}%`).join('; ') + (H.peningkatan.berkelanjutan ? '. Perbaikan berkelanjutan.' : '.') : 'Belum ada riwayat.'}</p></div>`;
+};
+function dokumenHtml(p, id) {
+  return `<section class="card">${judul(id, 'Tiga draf yang biasa disusun manajer energi: kebijakan energi, rencana manajemen energi, dan laporan tahunan. Semua diisi otomatis dari langkah 1–9.')}
+    ${out('dokumen', 'dokumen', p, H_())}</section>`;
+}
+
+// ================================================================== KASUS, LEMBAR, JAWABAN, METODE
+function pilihKasusHtml() {
+  const sk = skorTersimpan();
+  return `<section class="card"><div class="ph"><div class="ph-t"><h2>Kasus latihan berpenilaian</h2><p>Lima kasus industri dan gedung yang bersama-sama mencakup kesembilan unit SKKNI Manajer Energi. Data dimuat ke alat; Anda menelusuri, menghitung, lalu menjawab soal. Hasil di langkah tertentu dikunci sampai jawaban dikirim. Nilai lulus 70. Perusahaan, orang, dan angka fiktif.</p></div></div>
+    <div class="cases">${M.KASUS.map(k => {
+      const s = sk[k.id];
+      return `<button type="button" class="case" data-kasus="${k.id}"><span class="meta"><span class="badge info">${esc(k.tingkat)}</span><span class="badge info">${esc((M.SEKTOR[k.sektor] || {}).label || k.sektor)}</span>${s ? `<span class="badge ${s.lulus ? 'ok' : 'warn'}">${s.lulus ? ikon('ok') + 'lulus' : 'belum lulus'} · terbaik ${fmt(s.terbaik, 0)}</span>` : ''}</span><h3>${esc(k.judul)}</h3><p>${esc(k.ringkas)}</p><span class="small muted">Unit ${k.unit.join(', ')} · ${M.soalKasus(k).length} soal</span></button>`;
+    }).join('')}</div></section>`;
+}
+function lembarHtml(p, id) {
+  const k = kasusById(ST.aktif);
+  const o = k.data.org;
+  return `<section class="card sheet">${judul(id, 'Baca konteks dan tugas. Data kasus sudah dimuat ke langkah 1–9.')}
+    ${k.konteks.map(t => `<p class="lead" style="margin-bottom:8px">${esc(t)}</p>`).join('')}
+    <h4>Tugas</h4><ol style="padding-left:18px">${k.tugas.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+    <h4>Organisasi</h4><p class="small">${esc(o.nama)} · ${esc((M.SEKTOR[o.sektor] || {}).label || '')} · ${esc(o.jenis)} · ${esc(o.lokasi)} · tahun dasar ${o.tahunDasar}, tahun laporan ${o.tahunLapor}</p>
+    <h4>Unit SKKNI yang dilatih</h4>
+    <div class="unitlist">${k.unit.map(n => { const U = M.UNIT[n - 1]; return `<div><b>Unit ${n} · ${U.kode}</b>${esc(U.judul)}</div>`; }).join('')}</div>
+    <div class="row no-print" style="margin-top:16px"><button type="button" class="btn sm" data-act="gantiKasus">${ikon('kiri')} Pilih kasus lain</button><button type="button" class="btn sm" data-act="muatUlang">${ikon('ulang')} Muat ulang data kasus</button><span class="small muted">Mengembalikan isian ke data kasus bila Anda sudah mengubahnya. Jawaban tidak dihapus.</span></div>
+  </section>`;
+}
+function jawabanHtml(p, id) {
+  const k = kasusById(ST.aktif), s = sesi();
+  const soal = M.soalKasus(k);
+  const nilai = s.nilai;
+  const jw = s.jawaban || {};
+  const fmtKunci = q => q.jenis === 'angka' ? fmt(q.kunci, Math.abs(q.kunci) < 10 ? 2 : 1) + (q.satuan ? ' ' + q.satuan : '') : q.jenis === 'pilih' ? esc((q.pilihan.find(o => o.id === q.kunci) || {}).label) : q.kunci.map(idK => esc((q.pilihan.find(o => o.id === idK) || {}).label)).join('; ') || 'tidak ada';
+  const qs = soal.map((q, n) => {
+    const r = nilai ? nilai.rinci.find(x => x.id === q.id) : null;
+    const dis = nilai ? ' disabled' : '';
+    let ans = '';
+    if (q.jenis === 'angka') ans = `<input type="text" inputmode="decimal" aria-label="Jawaban soal ${n + 1}" data-jw="${q.id}" value="${esc(jw[q.id] == null ? '' : jw[q.id])}"${dis}> <span class="muted">${esc(q.satuan || '')}</span>`;
+    else if (q.jenis === 'pilih') ans = q.pilihan.map(o => `<label class="opt"><input type="radio" name="q-${q.id}" data-jw="${q.id}" value="${esc(o.id)}"${jw[q.id] === o.id ? ' checked' : ''}${dis}>${esc(o.label)}</label>`).join('');
+    else ans = q.pilihan.map(o => `<label class="opt"><input type="checkbox" data-jwc="${q.id}" value="${esc(o.id)}"${(jw[q.id] || []).includes(o.id) ? ' checked' : ''}${dis}>${esc(o.label)}</label>`).join('');
+    const fb = r ? `<div class="fb"><span class="badge ${r.benar ? 'ok' : r.poin > 0 ? 'warn' : 'bad'}">${ikon(r.benar ? 'ok' : 'x')}${fmt(r.poin, 1)}/${q.bobot}</span>Kunci: <b>${fmtKunci(q)}</b>. ${esc(q.cara)}</div>` : '';
+    const tol = q.jenis === 'angka' ? ` · toleransi ${q.toleransi || 2}%${q.tolAbs ? ' atau ' + fmt(q.tolAbs, 2) : ''}` : q.jenis === 'centang' ? ' · centang salah mengurangi poin' : '';
+    return `<div class="q${r ? (r.benar ? ' benar' : ' salah') : ''}"><div class="qh"><span class="qn">${n + 1}</span><span class="qt">${esc(q.tanya)}</span><span class="qb">${q.bobot} poin${tol}</span></div><div class="ans">${ans}</div>${fb}</div>`;
+  }).join('');
+  let atas = '';
+  if (nilai) {
+    const buka = (k.kunci || [])[0];
+    atas = `<div class="card flat" style="margin-bottom:16px"><div class="skor"><div class="ring" style="--v:${Math.min(100, nilai.skor)}"><span>${fmt(nilai.skor, 0)}</span></div><div><h3 class="sub" style="margin:0">${nilai.lulus ? 'Lulus' : 'Belum lulus'}</h3><p class="muted">Nilai lulus 70. Pembahasan ada di bawah tiap soal; hasil semua langkah sekarang terbuka.</p><div class="row" style="margin-top:10px">${buka ? `<button type="button" class="btn dark" data-step="${buka}">Buka hasil ${esc(labelLangkah(buka))} ${ikon('kanan')}</button>` : ''}<button type="button" class="btn" data-act="ulangJawab">${ikon('ulang')} Ulangi soal</button></div></div></div></div>`;
+  }
+  return `<section class="card">${judul(id, 'Jawab dari data di langkah 1–9. Angka boleh ditulis dengan koma desimal.')}${atas}${qs}
+    ${nilai ? '' : `<div class="row" style="margin-top:16px"><button type="button" class="btn pri" data-act="kirim">${ikon('centang')} Kirim jawaban</button><span class="small muted" id="kirimInfo"></span></div>`}</section>`;
+}
+function metodeHtml(p, id) {
+  const ME = M.METODE;
+  return `<section class="card">${judul(id, 'Unit SKKNI, rumus, kriteria, dan sumber yang dipakai praktikum ini.')}
+    <h3 class="sub">Peta 9 unit SKKNI Manajer Energi</h3>
+    <div class="tw"><table><thead><tr><th>Unit</th><th>Judul</th><th>ISO 50001</th><th>Langkah</th></tr></thead><tbody>${M.UNIT.map((U, i) => `<tr><td class="small">${U.kode}</td><td>${esc(U.judul)}</td><td class="small">${esc(U.iso)}</td><td><button type="button" class="btn sm ghost" data-step="u${i + 1}">${esc(labelLangkah('u' + (i + 1)))}</button></td></tr>`).join('')}</tbody></table></div>
+    <h3 class="sub" style="margin-top:20px">Rumus dan kriteria</h3>
+    <div class="tw"><table><tbody>${ME.rumus.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
+    <h3 class="sub" style="margin-top:20px">Faktor konversi energi</h3>
+    <div class="tw"><table><thead><tr><th>Pembawa energi</th><th class="n">MWh per satuan</th><th class="n">tCO₂ per MWh</th><th class="n">Harga acuan (Rp)</th></tr></thead><tbody>${M.URUT_ENERGI.map(k => { const E = M.ENERGI[k]; return `<tr><td>${esc(E.label)} <span class="muted small">per ${esc(E.satuan)}</span></td><td class="n">${fmt(E.mwh, 6)}</td><td class="n">${fmt(E.ef, 3)}</td><td class="n">${fmt(E.harga)}</td></tr>`; }).join('')}</tbody></table></div>
+    <p class="small muted" style="margin-top:6px">Faktor emisi listrik dan harga acuan bersifat ilustratif; ganti dengan nilai resmi terbaru untuk laporan.</p>
+    <h3 class="sub" style="margin-top:20px">Sumber</h3>
+    <ul class="small" style="padding-left:18px;max-width:90ch">${ME.sumber.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+    <div class="note" style="margin-top:18px">${esc(ME.atribusi)} Penjelasan lengkap tiap langkah ada di <a href="handbook-manajer-energi.html" target="_blank" rel="noopener">Handbook Manajer Energi Electra</a>.</div>
+  </section>`;
+}
+
+// ------------------------------------------------------------ perbarui keluaran
+function segarkan() {
+  const p = P(); if (!p) return;
+  H_CACHE = M.hitung(p);
+  document.querySelectorAll('#panel [data-out]').forEach(el => {
+    const nama = el.dataset.out, st = el.dataset.st;
+    const ks = (DEP[st] || []).filter(terkunci);
+    el.innerHTML = ks.length ? lockHtml(ks, st) : OUT[nama](p, H_CACHE);
+  });
+  renderSteps(H_CACHE);
+  simpan();
+}
+const renderAsli = render;
+render = function (fokus) { const p = P(); H_CACHE = p ? M.hitung(p) : null; renderAsli(fokus); };
+
+// ------------------------------------------------------------ peristiwa
+const panel = document.getElementById('panel');
+function relabel(p, path) {
+  if (path === 'org.tahunDasar' && num(p.org.tahunDasar) > 1900) p.u3.baseline.bulan.forEach((b, i) => { b.bulan = `${num(p.org.tahunDasar)}-${String(i + 1).padStart(2, '0')}`; });
+  if (path === 'org.tahunLapor' && num(p.org.tahunLapor) > 1900) p.u6.lapor.bulan.forEach((b, i) => { b.bulan = `${num(p.org.tahunLapor)}-${String(i + 1).padStart(2, '0')}`; });
+}
+function terapkanNilai(el) {
+  const p = P(); if (!p) return;
+  const path = el.dataset.p;
+  let v = el.value;
+  if (el.dataset.t === 'num') v = v === '' ? '' : (Number.isFinite(parseFloat(v)) ? parseFloat(v) : '');
+  if (el.dataset.t === 'cek') v = el.checked;
+  if (el.dataset.t === 'set') {
+    const arr = (getPath(p, path) || []).filter(x => x !== el.value);
+    if (el.checked) arr.push(el.value);
+    v = arr;
+  }
+  setPath(p, path, v);
+  relabel(p, path);
+}
+let segarT = null;
+panel.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.p && el.tagName === 'INPUT' && el.type !== 'checkbox') {
+    terapkanNilai(el);
+    if (!el.dataset.re) { clearTimeout(segarT); segarT = setTimeout(segarkan, 120); } else simpan();
+  }
+  if (el.dataset.jw && el.type === 'text') { const s = sesi(); s.jawaban[el.dataset.jw] = el.value; simpan(); }
+});
+function renderTetap() { const y = window.scrollY; render(); window.scrollTo(0, y); simpan(); }
+panel.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.p) {
+    if (el.tagName === 'SELECT' || el.type === 'checkbox') { terapkanNilai(el); renderTetap(); }
+    else if (el.dataset.re || el.dataset.p.startsWith('org.tahun')) renderTetap();
+    return;
+  }
+  const s = sesi();
+  if (!s) return;
+  if (el.dataset.jw && el.type === 'radio') { s.jawaban[el.dataset.jw] = el.value; simpan(); }
+  if (el.dataset.jwc) {
+    const idq = el.dataset.jwc;
+    const set = new Set(s.jawaban[idq] || []);
+    el.checked ? set.add(el.value) : set.delete(el.value);
+    s.jawaban[idq] = [...set]; simpan();
+  }
+});
+function salinData(src) {
+  const p = P(); const rows = getPath(p, src) || [];
+  const bl = p.u3.baseline;
+  const head = ['Bulan', 'Energi (MWh)'].concat(M.VAR.map(v => bl.nama[v] || v.toUpperCase()));
+  const tsv = [head.join('\t')].concat(rows.map(r => [r.bulan, r.energi].concat(M.VAR.map(v => r[v])).map(x => x == null ? '' : String(x).replace('.', ',')).join('\t'))).join('\n');
+  const ok = () => toast('Data disalin. Tempel di spreadsheet.');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(ok, () => cadangan());
+  else cadangan();
+  function cadangan() {
+    const t = document.createElement('textarea'); t.value = tsv; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { toast('Gagal menyalin. Pilih tabel secara manual.'); }
+    t.remove();
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.mode) { if (ST.mode !== b.dataset.mode) { ST.mode = b.dataset.mode; render(true); simpan(); } return; }
+  if (b.dataset.step) { ST.langkah[ST.mode] = b.dataset.step; render(true); simpan(); return; }
+  if (b.dataset.kasus) {
+    ST.aktif = b.dataset.kasus;
+    if (!ST.kasus[ST.aktif] || !ST.kasus[ST.aktif].proyek) ST.kasus[ST.aktif] = { proyek: lengkapiProyek(salin(kasusById(ST.aktif).data)), jawaban: {}, nilai: null };
+    ST.langkah.kasus = 'lembar'; render(true); simpan(); return;
+  }
+  const act = b.dataset.act;
+  if (!act) return;
+  const p = P();
+  if (act === 'tambah') { const arr = getPath(p, b.dataset.arr); if (Array.isArray(arr) && BARU[b.dataset.arr]) { arr.push(BARU[b.dataset.arr]()); renderTetap(); } }
+  else if (act === 'hapus') { const arr = getPath(p, b.dataset.arr); if (Array.isArray(arr)) { arr.splice(+b.dataset.i, 1); renderTetap(); } }
+  else if (act === 'salinData') salinData(b.dataset.src);
+  else if (act === 'terapkanTerbaik') { const best = H_CACHE && H_CACHE.terbaik; if (best) { p.u3.rencana.aksi.forEach((a, i) => { a.pilih = best.idx.includes(i); }); renderTetap(); toast('Kombinasi terbaik dipilih.'); } }
+  else if (act === 'gantiKasus') { ST.aktif = null; render(true); simpan(); }
+  else if (act === 'muatUlang') { const s = sesi(); s.proyek = lengkapiProyek(salin(kasusById(ST.aktif).data)); render(); simpan(); toast('Data kasus dimuat ulang.'); }
+  else if (act === 'kirim') kirimJawaban(b);
+  else if (act === 'ulangJawab') { const s = sesi(); s.nilai = null; s.jawaban = {}; render(true); simpan(); }
+  else if (act === 'cetak') window.print();
+  else if (act === 'ekspor') ekspor();
+  else if (act === 'impor') document.getElementById('fileIn').click();
+  else if (act === 'baru') mulaiBaru(b);
+});
+function kirimJawaban(btn) {
+  const s = sesi(); const k = kasusById(ST.aktif);
+  const soal = M.soalKasus(k);
+  const kosong = soal.filter(q => q.jenis !== 'centang' && (s.jawaban[q.id] == null || s.jawaban[q.id] === '')).length;
+  if (kosong && btn.dataset.yakin !== '1') {
+    btn.dataset.yakin = '1';
+    document.getElementById('kirimInfo').textContent = `${kosong} soal belum dijawab. Klik sekali lagi untuk tetap mengirim.`;
+    return;
+  }
+  const jw = {};
+  soal.forEach(q => { const v = s.jawaban[q.id]; jw[q.id] = q.jenis === 'angka' ? parseAngka(v) : v; });
+  s.nilai = M.nilaiJawaban(soal, jw);
+  catatSkor(k.id, s.nilai);
+  render(true); simpan();
+  toast(`Nilai ${fmt(s.nilai.skor, 0)}. ${s.nilai.lulus ? 'Lulus.' : 'Belum lulus, pelajari pembahasannya.'}`);
+}
+function mulaiBaru(btn) {
+  if (btn.dataset.yakin !== '1') {
+    btn.dataset.yakin = '1'; btn.classList.add('warn');
+    const sp = btn.querySelector('span'); const lama = sp.textContent; sp.textContent = 'Klik lagi untuk mengosongkan';
+    setTimeout(() => { btn.dataset.yakin = ''; btn.classList.remove('warn'); sp.textContent = lama; }, 3500);
+    return;
+  }
+  btn.dataset.yakin = ''; btn.classList.remove('warn'); btn.querySelector('span').textContent = 'Mulai baru';
+  if (ST.mode === 'kasus' && sesi()) { ST.kasus[ST.aktif] = { proyek: lengkapiProyek(salin(kasusById(ST.aktif).data)), jawaban: {}, nilai: null }; }
+  else { ST.alat = M.proyekKosong(); ST.langkah.alat = 'u1'; }
+  render(true); simpan(); toast('Isian dikembalikan ke awal.');
+}
+function ekspor() {
+  const p = P();
+  if (!p) { toast('Pilih kasus terlebih dahulu.'); return; }
+  const nama = (p.org.nama || 'sme').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sme';
+  const blob = new Blob([JSON.stringify({ format: 'electra-manajer-energi', v: 1, proyek: p }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `manajer-energi-${nama}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.getElementById('fileIn').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      const p = d && d.format === 'electra-manajer-energi' ? d.proyek : d;
+      if (!p || !p.org || !p.u1 || !p.u3) throw new Error('bentuk');
+      ST.mode = 'alat'; ST.alat = lengkapiProyek(p); ST.langkah.alat = 'u1';
+      render(true); simpan(); toast('Berkas dibuka di mode Alat bebas.');
+    } catch (err) { toast('Berkas tidak dapat dibaca. Pastikan berkas JSON dari aplikasi ini.'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+});
+
+// tooltip
+const tt = document.getElementById('tt');
+function tampilTt(el, x, y) { tt.textContent = el.dataset.tt; tt.classList.add('on'); const w = tt.offsetWidth; tt.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x + 12)) + 'px'; tt.style.top = (y + 14) + 'px'; }
+panel.addEventListener('mousemove', e => { const el = e.target.closest('[data-tt]'); if (el && el.dataset.tt) tampilTt(el, e.clientX, e.clientY); else tt.classList.remove('on'); });
+panel.addEventListener('mouseleave', () => tt.classList.remove('on'));
+
+let lebar = window.innerWidth, rsT = null;
+window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lebar) < 40) return; lebar = window.innerWidth; clearTimeout(rsT); rsT = setTimeout(() => { if (document.querySelector('#panel .chart')) renderTetap(); }, 200); });
+
+document.getElementById('atribusi').textContent = M.METODE.atribusi + ' Data kasus latihan fiktif. Isian tersimpan di peramban ini saja.';
+try { const q = new URLSearchParams(location.search); if (q.get('mode') === 'kasus' || q.get('mode') === 'alat') ST.mode = q.get('mode'); } catch (e) {}
+render();
+})();
+</script>
+</body>
+</html>
