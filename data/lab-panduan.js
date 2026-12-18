@@ -1335,6 +1335,31 @@ window.LAB_PANDUAN = {
   ]
 },
 
+/* ───────────── MRV KARBON GEDUNG (mrv-gedung.html) ───────────── */
+
+'mrv-gedung': {
+  tujuan: 'Menjalankan siklus MRV karbon gedung: memproyeksikan emisi stok gedung nasional terhadap target Net Zero, lalu mengukur, melaporkan, dan memverifikasi emisi portofolio gedung seperti verifikator pihak ketiga.',
+  langkah: [
+    'Pilih mode: "Alat bebas" untuk data Anda sendiri, atau "Kasus latihan" (stok nasional, portofolio pemda, verifikasi klaim perusahaan) yang dinilai otomatis.',
+    'Di kelompok Nasional, isi data dasar 2025 per tipe gedung, lalu nyalakan tuas kebijakan: dekarbonisasi listrik, standar gedung baru, retrofit, dan material rendah karbon.',
+    'Baca "Jalur emisi" dan "Target": bandingkan BAU, kebijakan, dan jalur acuan Net Zero; lihat tuas mana yang paling besar sumbangannya.',
+    'Di kelompok Portofolio, isi gedung tahun dasar dan tahun laporan (luas, kWh, bahan bakar, status gedung). Data hasil Audit Gedung dapat diimpor.',
+    'Buka "Laporan emisi": emisi cakupan 1 dan 2, IKE like-for-like, dan posisi terhadap lintasan target.',
+    'Buka "Verifikasi": periksa temuan (salah satuan, bulan kurang, faktor emisi berbeda, gedung dijual), hitung salah saji terhadap ambang materialitas 5%, lalu baca opininya.',
+    'Di kasus latihan, kerjakan "Lembar jawaban" lalu kirim. Laporan dan verifikasi terbuka setelah jawaban dikirim.'
+  ],
+  hasil: [
+    'Emisi operasional = energi × faktor emisi listrik; emisi embodied muncul dari gedung baru dan retrofit, dan porsinya naik saat listrik makin bersih.',
+    'Kemajuan target memakai IKE like-for-like (gedung yang ada di kedua tahun), bukan total emisi yang ikut naik karena gedung baru.',
+    'Tahun dasar disesuaikan bila ada perubahan struktur: gedung yang dijual dikeluarkan dari kedua tahun, gedung akuisisi ditambahkan ke tahun dasar.',
+    'Salah saji = (dilaporkan − hitung ulang) ÷ dilaporkan; di atas 5% laporan tidak dapat diverifikasi sampai dikoreksi.'
+  ],
+  uji: [
+    { q: 'Tahun dasar 10.000 tCO2e, laporan 8.000 tCO2e, tetapi faktor emisi listrik tahun dasar 0,87 dan tahun laporan 0,78. Kesimpulan yang tepat…', o: ['Hitung ulang tahun dasar dengan faktor yang sama sebelum menilai penurunan', 'Penurunan 20% sah karena sesuai data', 'Pakai faktor tahun dasar untuk kedua tahun tanpa catatan'], j: 0 },
+    { q: 'Emisi dilaporkan 2.400 t, hasil hitung ulang verifikator 2.550 t. Salah saji dan opininya…', o: ['5,9%, wajar dengan catatan', '−6,25%, wajar tanpa catatan', '−6,25%, tidak terverifikasi karena melebihi 5%'], j: 2 }
+  ]
+},
+
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
 'capbank-s1': {
