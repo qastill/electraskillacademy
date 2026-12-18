@@ -20,6 +20,7 @@ node tests/ai-tutor-konteks.test.mjs # tanpa browser/jaringan: Tanya AI memakai 
 node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per KP DIT, halaman modul tanpa Selanjutnya
 node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul sesuai DESIGN.md
 node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, katalog pelatihan, pemuat per berkas)
+node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji alur kasus di Chromium
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -187,3 +188,17 @@ punya lapisan ajar, pendalaman, acuan tertaut, dan 30 soal (6 latihan + 24 di
 ke-16 pelatihan yang diminta pemilik tercakup, materi dan bank soal S6 dan S24
 dimuat per berkas tanpa saling menimpa, perender materi terpasang sekali, dan
 halaman memakai bahasa "paket pelatihan", bukan "skema sertifikasi".
+
+### `audit-gedung.test.mjs` — Praktikum Audit Energi Gedung (alur seperti BEAT)
+Praktikum Energy Auditor meniru alur BEAT (data gedung → detail operasional per
+sistem → ringkasan) dalam bahasa Indonesia, ditambah empat kasus fiktif
+berpenilaian (kantor, hotel, rumah sakit, mal). Tes ini menghitung ulang rumus
+inti dengan tangan (AC dari EER, chiller kW/TR + pompa, SFP ventilasi, lampu dan
+batas LPD SNI 6197:2020, lift 7,5%, PLTS dan tagihan, boiler LPG ke pompa kalor),
+memastikan setiap kasus wajar dan kuncinya tidak ambigu (model ≤5% dari tagihan,
+tindakan terbesar unggul ≥15%, ada pengecoh yang tidak berlaku, posisi pembanding
+tidak seragam), penilaiannya adil (kunci = 100, kosong = 0, mencentang semua
+tidak dapat nilai penuh), halaman memuat atribusi Apache-2.0 tanpa merek BEAT/GGGI
+di judul, dan aplikasi terdaftar sebagai simulator S6 serta di S24 dengan panduan
+lab. Dengan `BASE`, kasus RS dikerjakan di Chromium 1280 dan 390 px: hasil
+terkunci sebelum jawaban dikirim, skor kunci 100, tanpa luapan horizontal.

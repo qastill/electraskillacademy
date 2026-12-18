@@ -31,7 +31,7 @@
     S5:  { vlab: ['dsp'], calc: [] },
     S6:  { vlab: ['measure'], calc: ['max-demand'] },
     // S24 (ISO) memakai simulator ekonomi dan M&V milik S6: payback, LCC, baseline.
-    S24: { sim: ['energy-payback', 'energy-mv', 'lighting-retrofit', 'chiller-eff', 'pf-correction'], vlab: ['measure'], calc: [] },
+    S24: { sim: ['audit-gedung', 'energy-payback', 'energy-mv', 'lighting-retrofit', 'chiller-eff', 'pf-correction'], vlab: ['measure'], calc: [] },
     S7:  { vlab: ['machines', 'power-sys'], calc: [] },
     S8:  { vlab: ['measure'], calc: ['arc-flash'] },
     S9:  { vlab: [], calc: ['cs-iec-60364', 'cable-pulling'] },

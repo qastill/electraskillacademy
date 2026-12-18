@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit energi gedung</title>
+<meta name="description" content="Praktikum Energy Auditor Electra Skill Academy: hitung IKE, emisi, dan peluang hemat energi gedung dari data operasional, lalu uji diri dengan kasus berpenilaian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.num,td.n,.stat b{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- pita atas ---------- */
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1320px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.mode{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.mode button{border:0;background:transparent;color:rgba(255,255,255,.78);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.mode button[aria-pressed="true"]{background:var(--gold-500);color:var(--navy-900)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.16);background:transparent;color:rgba(255,255,255,.86);padding:7px 11px;border-radius:9px;font-size:12.5px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.tbtn:hover{background:rgba(255,255,255,.07);border-color:rgba(201,169,110,.5)}
+.tbtn svg.i{width:15px;height:15px}
+.tbtn.warn{border-color:var(--gold-400);color:var(--gold-400)}
+
+/* ---------- kerangka ---------- */
+.shell{max-width:1320px;margin:0 auto;padding:22px 20px 40px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+.steps{position:sticky;top:14px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:10px}
+.steps h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding:8px 10px 6px}
+.steps ol{list-style:none}
+.st{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-size:13.5px;transition:background .15s}
+.st:hover{background:var(--cream)}
+.st[aria-current="step"]{background:var(--navy-900);color:#fff}
+.st[aria-current="step"] .dot{border-color:var(--gold-400);color:var(--gold-400)}
+.st .dot{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line-2);display:grid;place-items:center;flex:none;color:var(--ink-3)}
+.st .dot svg.i{width:15px;height:15px}
+.st .lbl{flex:1;min-width:0}
+.st .tag{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--cream);color:var(--ink-mute)}
+.st .tag.ok{background:var(--ok-bg);color:var(--ok)}
+.st .tag.na{background:var(--cream);color:var(--ink-mute)}
+.st .tag.kunci{background:var(--warn-bg);color:var(--warn)}
+.st[aria-current="step"] .tag{background:rgba(255,255,255,.12);color:#fff}
+.steps .sesi{margin:10px 6px 4px;padding:10px;border-radius:10px;background:var(--cream);font-size:12.5px;color:var(--ink-3)}
+.steps .sesi b{display:block;color:var(--ink);font-size:13px}
+.steps .sesi button{margin-top:8px}
+
+.panel{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}
+.card.flat{box-shadow:none;border:1px solid var(--line)}
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ph .no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:2px 10px;white-space:nowrap;margin-top:6px}
+.ph h2{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.2px}
+.ph p{color:var(--ink-3);margin-top:4px;max-width:70ch}
+h3.sub{font-family:var(--serif);font-size:21px;font-weight:700;margin:4px 0 10px}
+h4.mini{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+p.lead{color:var(--ink-2);max-width:72ch}
+.muted{color:var(--ink-mute)}
+.small{font-size:12.5px}
+
+/* ---------- formulir ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label,.f .lab{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f .u{font-weight:500;color:var(--ink-mute)}
+.f .req{color:var(--bad);margin-left:2px}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:8px 10px;font-size:14px;transition:border-color .15s,box-shadow .15s;min-height:38px}
+.f input:hover,.f select:hover{border-color:rgba(26,29,46,.3)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.f input::placeholder{color:#9a9ca8}
+.f.kosong input,.f.kosong select{border-color:rgba(176,53,42,.55);background:#fffafa}
+.f .hint{font-size:11.5px;color:var(--ink-mute);line-height:1.45}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;min-height:38px}
+.seg button{border:0;background:#fff;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink-3);cursor:pointer;flex:1}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:var(--navy-900);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 92px;gap:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-3)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn svg.i{width:16px;height:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.navbar{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+
+.na{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px dashed var(--line-2);border-radius:12px;background:var(--cream);margin-bottom:14px;font-size:13.5px;cursor:pointer}
+.na input{width:18px;height:18px;accent-color:var(--navy-900)}
+
+.item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.item-h{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.item-h .idx{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--gold-700);min-width:22px}
+.item-h .ttl{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-h .ttl small{font-weight:500;color:var(--ink-mute);margin-left:6px}
+.item-b{padding:14px}
+.out{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2)}
+.out b{color:var(--ink);font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.badge svg.i{width:13px;height:13px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.info{background:var(--gold-100);color:var(--gold-700)}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border:1px dashed var(--line-2);border-radius:14px}
+.add select{border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;background:#fff;min-height:38px;max-width:100%}
+.empty{padding:22px;text-align:center;color:var(--ink-mute);border:1px dashed var(--line-2);border-radius:14px;margin-bottom:12px;background:var(--cream)}
+.total{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--navy-900);color:#fff}
+.total b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--gold-400)}
+
+/* ---------- tabel ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--cream);text-align:left;font-weight:600;color:var(--ink-2);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;background:var(--cream)}
+
+/* ---------- hasil ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat.hero{background:linear-gradient(140deg,var(--navy-900),var(--navy-700));color:#fff}
+.stat .k{font-size:12px;color:var(--ink-mute);font-weight:600}
+.stat.hero .k{color:rgba(255,255,255,.7)}
+.stat b{display:block;font-family:var(--serif);font-size:34px;line-height:1.05;margin-top:4px;letter-spacing:-.3px}
+.stat.hero b{color:var(--gold-400)}
+.stat .s{font-size:12px;color:var(--ink-mute);margin-top:2px}
+.stat.hero .s{color:rgba(255,255,255,.72)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:13px;cursor:default}
+.bar .bl{color:var(--ink-2)}
+.bar .tr{height:16px;background:var(--cream);border-radius:0 4px 4px 0;position:relative}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;background:var(--navy-700);border-radius:0 4px 4px 0;min-width:2px;transition:width .4s ease}
+.bar.besar .fl{background:var(--gold-500)}
+.bar.bbm .fl{background:repeating-linear-gradient(135deg,var(--navy-700) 0 5px,#5a5f7d 5px 9px)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar .bv small{color:var(--ink-mute);margin-left:4px}
+.bar:hover .tr{outline:2px solid rgba(201,169,110,.5);outline-offset:2px}
+.scale{position:relative;margin:56px 8px 64px;height:12px;border-radius:999px;background:linear-gradient(90deg,#dfe8e3,#f1ead9 55%,#f3ddd8)}
+.mk{position:absolute;top:-6px;width:2px;height:24px;background:var(--ink-2);transform:translateX(-1px)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--ink-2);text-align:center;line-height:1.3}
+.mk.ref span{bottom:28px}
+.mk.ref.alt span{bottom:auto;top:30px}
+.mk.me{width:16px;height:16px;top:-2px;border-radius:50%;background:var(--gold-500);border:2px solid #fff;box-shadow:0 0 0 2px var(--navy-900);transform:translateX(-8px)}
+.mk.me span{top:24px;font-weight:700;color:var(--ink)}
+.tier{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-weight:600}
+.tier.ok{background:var(--ok-bg);color:var(--ok)}
+.tier.mid{background:var(--warn-bg);color:var(--warn)}
+.tier.bad{background:var(--bad-bg);color:var(--bad)}
+.tier.none{background:var(--cream);color:var(--ink-3)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.note{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-2);border-left:3px solid var(--gold-500)}
+.note+.note{margin-top:10px}
+.note.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.tt{position:fixed;z-index:40;pointer-events:none;background:var(--navy-900);color:#fff;font-size:12.5px;padding:7px 10px;border-radius:8px;box-shadow:0 8px 20px rgba(17,19,31,.25);opacity:0;transition:opacity .12s;max-width:260px}
+.tt.on{opacity:1}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13.5px}
+details.more[open] summary{margin-bottom:10px}
+
+/* ---------- kasus ---------- */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.case{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.case:hover{border-color:var(--gold-500);box-shadow:var(--shadow);transform:translateY(-2px)}
+.case h3{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15}
+.case p{font-size:13px;color:var(--ink-3);flex:1}
+.case .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.choice button{text-align:left;border:1px solid var(--line-2);background:#fff;border-radius:14px;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.choice button:hover{border-color:var(--gold-500);background:var(--cream)}
+.choice b{display:block;font-size:15px;margin-bottom:4px}
+.choice span{font-size:13px;color:var(--ink-3)}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .qh{display:flex;gap:10px;align-items:flex-start}
+.q .qn{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--gold-700);min-width:24px}
+.q .qt{flex:1;font-weight:500}
+.q .qb{font-size:11.5px;color:var(--ink-mute);white-space:nowrap}
+.q .ans{margin:12px 0 0 34px}
+.q .ans input[type=text]{border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;width:200px;max-width:100%;min-height:38px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:9px;cursor:pointer;font-size:13.5px}
+.opt:hover{background:var(--cream)}
+.opt input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy-900);flex:none}
+.q.benar{border-color:rgba(5,112,79,.45);background:#fbfefc}
+.q.salah{border-color:rgba(176,53,42,.4);background:#fffbfa}
+.fb{margin:10px 0 0 34px;font-size:13px;color:var(--ink-2)}
+.fb .badge{margin-right:6px}
+.skor{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.skor .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:32px;font-weight:700;background:conic-gradient(var(--gold-500) calc(var(--v)*1%),var(--cream) 0);position:relative}
+.skor .ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff}
+.skor .ring span{position:relative}
+.sheet h4{font-family:var(--serif);font-size:19px;margin:18px 0 8px}
+.sheet ul{padding-left:18px}
+.sheet li{margin:4px 0}
+.lock{display:flex;gap:14px;align-items:center;padding:20px;border-radius:14px;background:var(--warn-bg);color:var(--warn)}
+.lock svg.i{width:28px;height:28px}
+.foot{max-width:1320px;margin:0 auto;padding:0 20px 34px;font-size:12px;color:var(--ink-mute)}
+.foot p{max-width:100ch}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy-900);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;z-index:50;box-shadow:0 10px 24px rgba(17,19,31,.3)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.print-only{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:14px 16px 30px;gap:14px}
+  .steps{position:static;padding:8px;min-width:0}
+  .steps h2{display:none}
+  .steps ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .st{flex:none;padding:7px 10px;white-space:nowrap}
+  .st .tag{display:none}
+  .steps .sesi{display:none}
+  .card{padding:18px 16px}
+  .ph h2{font-size:25px}
+}
+@media (max-width:560px){
+  .top-in{padding:12px 16px}
+  .brand h1{font-size:21px}
+  .tools .tbtn span{display:none}
+  .bar{grid-template-columns:1fr 104px;row-gap:4px}
+  .bar .bl{grid-column:1/-1}
+  .q .ans,.fb{margin-left:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .stat b{font-size:28px}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .top,.steps,.navbar,.no-print,.foot .no-print,.tt,.toast{display:none!important}
+  .shell{display:block;padding:0;max-width:none}
+  .card,.stat{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .print-only{display:block}
+  .stat.hero{background:#fff;color:var(--ink)}
+  .stat.hero b{color:var(--ink)}
+  .stat.hero .k,.stat.hero .s{color:var(--ink-mute)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#panel">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M12.5 7.5 10.5 11h3l-2 3.5"/></svg></div>
+    <div class="brand">
+      <h1>Audit Energi Gedung</h1>
+      <p>Praktikum Energy Auditor · Electra Skill Academy</p>
+    </div>
+    <div class="top-sp"></div>
+    <div class="mode" role="group" aria-label="Mode praktikum">
+      <button type="button" data-mode="alat" aria-pressed="true">Alat bebas</button>
+      <button type="button" data-mode="kasus" aria-pressed="false">Kasus latihan</button>
+    </div>
+    <div class="tools">
+      <button type="button" class="tbtn" data-act="ekspor" title="Simpan data ke berkas JSON"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Simpan berkas</span></button>
+      <button type="button" class="tbtn" data-act="impor" title="Buka berkas JSON"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg><span>Buka berkas</span></button>
+      <button type="button" class="tbtn" data-act="baru" title="Kosongkan semua isian"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>Mulai baru</span></button>
+      <input type="file" id="fileIn" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="steps" aria-label="Langkah audit">
+    <h2>Langkah</h2>
+    <ol id="stepList"></ol>
+    <div id="sesi"></div>
+  </nav>
+  <main class="panel" id="panel" tabindex="-1"></main>
+</div>
+<footer class="foot">
+  <p id="atribusi"></p>
+</footer>
+<div class="tt" id="tt" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="audit-gedung-engine.js"></script>
+<script src="audit-gedung-kasus.js"></script>
+<script>
+(function () {
+'use strict';
+const A = window.AuditGedung;
+const KUNCI = 'esa-audit-gedung-v1';
+const KUNCI_SKOR = 'esa-audit-gedung-skor';
+
+// ------------------------------------------------------------ ikon
+const IK = {
+  clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+  gedung: '<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+  jam: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  salju: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+  kipas: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 13 3.5 15.5 4.5c2 .8 1 4-3.5 5.7M13.6 12.9c3.1 2.9 2.4 6-.2 6.4-2.1.3-3-2.9.3-6.3M10.3 12.6c-4.1 1.3-6.4-.9-5.5-3.4.7-2 3.9-1.3 5.5 3"/>',
+  lampu: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
+  lift: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18"/><path d="m7.5 9 1.5-2 1.5 2M13.5 15l1.5 2 1.5-2"/>',
+  tetes: '<path d="M12 3.5c3 3.8 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.7 6-10.5Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  colokan: '<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/>',
+  sigma: '<path d="M18 5H6l6 7-6 7h12"/>',
+  centang: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  grafik: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>',
+  buku: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  salin: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  hapus: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  kiri: '<path d="m15 18-6-6 6-6"/>',
+  kanan: '<path d="m9 18 6-6-6-6"/>',
+  ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  awas: '<path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
+  gembok: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cetak: '<path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  ulang: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+};
+const ikon = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IK[n] || ''}</svg>`;
+
+// ------------------------------------------------------------ util
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n, d = 0) => (Number.isFinite(n) ? n : 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+const kwh = n => fmt(n, 0);
+const rp = n => 'Rp' + fmt(Math.round(n), 0);
+function rpSingkat(n) {
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 1e12) return s + 'Rp' + fmt(a / 1e12, 2) + ' triliun';
+  if (a >= 1e9) return s + 'Rp' + fmt(a / 1e9, 2) + ' miliar';
+  if (a >= 1e6) return s + 'Rp' + fmt(a / 1e6, 1) + ' juta';
+  return s + 'Rp' + fmt(a, 0);
+}
+const salin = o => JSON.parse(JSON.stringify(o));
+function parseAngka(s) {
+  if (s == null) return NaN;
+  let t = String(s).trim().replace(/\s/g, '').replace(/^rp/i, '');
+  if (!t) return NaN;
+  if (t.includes('.') && t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (t.includes(',')) t = t.replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const n = parseFloat(t);
+  return Number.isFinite(n) ? n : NaN;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+// ------------------------------------------------------------ status
+function muat() {
+  try { const s = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (s && s.alat && s.v === 1) return s; } catch (e) {}
+  return null;
+}
+let simpanT = null;
+function simpan() {
+  clearTimeout(simpanT);
+  simpanT = setTimeout(() => { try { localStorage.setItem(KUNCI, JSON.stringify(ST)); } catch (e) {} }, 250);
+}
+function skorTersimpan() { try { return JSON.parse(localStorage.getItem(KUNCI_SKOR) || '{}') || {}; } catch (e) { return {}; } }
+function catatSkor(id, nilai) {
+  const s = skorTersimpan();
+  const lama = s[id] || {};
+  s[id] = { terakhir: nilai.skor, terbaik: Math.max(nilai.skor, lama.terbaik || 0), lulus: !!(lama.lulus || nilai.lulus), tgl: new Date().toISOString().slice(0, 10) };
+  try { localStorage.setItem(KUNCI_SKOR, JSON.stringify(s)); } catch (e) {}
+  try { window.parent && window.parent !== window && window.parent.postMessage({ type: 'esa-praktikum', id: 'audit-gedung', kasus: id, skor: nilai.skor, lulus: nilai.lulus }, '*'); } catch (e) {}
+}
+
+let ST = muat() || { v: 1, mode: 'alat', alat: A.proyekKosong(), kasus: {}, aktif: null, langkah: { alat: 'gedung', kasus: 'lembar' } };
+ST.langkah = ST.langkah || { alat: 'gedung', kasus: 'lembar' };
+
+const kasusById = id => A.KASUS.find(k => k.id === id);
+function sesi() { return ST.mode === 'kasus' && ST.aktif ? ST.kasus[ST.aktif] : null; }
+function P() { const s = sesi(); return ST.mode === 'alat' ? ST.alat : (s ? s.proyek : null); }
+
+const LANGKAH = [
+  { id: 'lembar', label: 'Lembar data', ikon: 'clip', kasus: true },
+  { id: 'gedung', label: 'Data gedung', ikon: 'gedung' },
+  { id: 'jadwal', label: 'Jadwal dan suhu', ikon: 'jam' },
+  { id: 'pendingin', label: 'Pendinginan', ikon: 'salju', na: true },
+  { id: 'ventilasi', label: 'Ventilasi', ikon: 'kipas', na: true },
+  { id: 'cahaya', label: 'Pencahayaan', ikon: 'lampu', na: true },
+  { id: 'lift', label: 'Lift dan eskalator', ikon: 'lift', na: true },
+  { id: 'airPanas', label: 'Air panas', ikon: 'tetes', na: true },
+  { id: 'alat', label: 'Peralatan', ikon: 'colokan', na: true },
+  { id: 'ringkasan', label: 'Ringkasan energi', ikon: 'sigma' },
+  { id: 'jawaban', label: 'Lembar jawaban', ikon: 'centang', kasus: true },
+  { id: 'hasil', label: 'Hasil dan rekomendasi', ikon: 'grafik' },
+  { id: 'metode', label: 'Metode dan sumber', ikon: 'buku' },
+];
+function daftarLangkah() { return LANGKAH.filter(l => !l.kasus || ST.mode === 'kasus'); }
+function langkahAktif() {
+  const ls = daftarLangkah().map(l => l.id);
+  const cur = ST.langkah[ST.mode];
+  return ls.includes(cur) ? cur : ls[0];
+}
+function hasilTerkunci() { const s = sesi(); return !!(s && !s.nilai); }
+
+// ------------------------------------------------------------ definisi isian
+const ynOpt = [['ya', 'Ya'], ['tidak', 'Tidak']];
+const jadwalPh = k => (it, p) => (p.jadwal && p.jadwal[k] !== '' && p.jadwal[k] != null) ? 'ikut gedung: ' + p.jadwal[k] : '';
+const JAM = [
+  { k: 'jam', l: 'Jam per hari', t: 'num', min: 0, max: 24, ph: jadwalPh('jam') },
+  { k: 'hari', l: 'Hari per minggu', t: 'num', min: 0, max: 7, ph: jadwalPh('hari') },
+  { k: 'minggu', l: 'Minggu per tahun', t: 'num', min: 0, max: 52, ph: jadwalPh('minggu') },
+];
+const refOpt = () => Object.keys(A.GWP).map(r => [r, `${r} (GWP ${fmt(A.GWP[r])})`]).concat([['lain', 'Lainnya (isi GWP)']]);
+const isChiller = it => (A.TIPE_PENDINGIN[it.tipe] || {}).kel === 'chiller';
+const isBesar = it => (A.TIPE_VENTILASI[it.tipe] || {}).kel === 'besar';
+
+const F = {
+  gedung: [
+    { k: 'nama', l: 'Nama gedung', t: 'text', req: true, wide: false },
+    { k: 'alamat', l: 'Alamat', t: 'text' },
+    { k: 'kota', l: 'Kota / kabupaten', t: 'text', list: 'kotaList' },
+    { k: 'tipe', l: 'Tipe gedung', t: 'sel', req: true, opt: () => Object.entries(A.TIPE_GEDUNG).map(([k, v]) => [k, v.label]), re: true,
+      set: (o, v) => { o.subtipe = A.TIPE_GEDUNG[v].sub[0]; } },
+    { k: 'subtipe', l: 'Sub-tipe', t: 'sel', req: true, opt: (o) => (A.TIPE_GEDUNG[o.tipe] || A.TIPE_GEDUNG.campuran).sub.map(s => [s, s]) },
+    { k: 'tahun', l: 'Tahun dibangun', t: 'num', min: 1900, max: A.TAHUN_INI },
+    { k: 'gfa', l: 'Luas lantai kotor (GFA)', u: 'm²', t: 'num', req: true, min: 1, hint: 'Pembagi IKE. Semua lantai di dalam batas audit.' },
+    { k: 'luasAC', l: 'Luas ber-AC', u: 'm²', t: 'num', min: 0, hint: 'Untuk kantor, menentukan pembanding lebih atau kurang dari 50% ber-AC.' },
+    { k: 'lantaiAtas', l: 'Lantai di atas tanah', t: 'num', min: 0 },
+    { k: 'lantaiBawah', l: 'Lantai basement', t: 'num', min: 0 },
+    { k: 'tagihan', l: 'Listrik dari tagihan PLN 12 bulan', u: 'kWh/tahun', t: 'num', min: 0, wide: true, hint: 'Jumlahkan 12 rekening terakhir. Bila ada PLTS, isi impor dari PLN saja; produksi PLTS diisi di langkah berikutnya.' },
+  ],
+  jadwal: [
+    { k: 'penghuni', l: 'Jumlah penghuni / pegawai', u: 'orang', t: 'num', min: 0 },
+    { k: 'jam', l: 'Jam operasi per hari', t: 'num', req: true, min: 1, max: 24 },
+    { k: 'hari', l: 'Hari operasi per minggu', t: 'num', req: true, min: 1, max: 7 },
+    { k: 'minggu', l: 'Minggu operasi per tahun', t: 'num', req: true, min: 1, max: 52 },
+    { k: 'setpoint', l: 'Setpoint pendinginan ruang', u: '°C', t: 'num', min: 16, max: 30, hint: 'Suhu yang disetel di termostat atau BMS.' },
+    { k: 'bms', l: 'Ada BMS (kontrol terpusat)?', t: 'yn' },
+    { k: 'pvMode', l: 'PLTS atap', t: 'sel', re: true, opt: () => [['tidak', 'Tidak ada'], ['kwh', 'Ada, produksi dalam kWh/tahun'], ['persen', 'Ada, sebagai persen konsumsi']] },
+    { k: 'pvKwh', l: 'Produksi PLTS', u: 'kWh/tahun', t: 'num', min: 0, show: o => o.pvMode === 'kwh', hint: 'Dari catatan inverter atau meter produksi.' },
+    { k: 'pvPersen', l: 'Porsi PLTS dari konsumsi', u: '%', t: 'num', min: 0, max: 95, show: o => o.pvMode === 'persen' },
+  ],
+  pendingin: [
+    { k: 'tipe', l: 'Tipe sistem', t: 'sel', opt: () => Object.entries(A.TIPE_PENDINGIN).map(([k, v]) => [k, v.label]), re: true,
+      set: (o) => { if (isChiller(o) && !['kwtr', 'cop'].includes(o.efMetrik)) o.efMetrik = 'kwtr'; if (o.refAuto !== false) o.refrigeran = A.refrigeranBawaan(o.tipe, o.tahun); } },
+    { k: 'nama', l: 'Nama / lokasi', t: 'text' },
+    { k: 'tahun', l: 'Tahun pasang', t: 'num', min: 1950, max: A.TAHUN_INI, req: true, re: true, set: (o) => { if (o.refAuto !== false) o.refrigeran = A.refrigeranBawaan(o.tipe, o.tahun); } },
+    { k: 'kap', l: 'Kapasitas per unit', t: 'num', req: true, min: 0, show: o => !isChiller(o), pairWith: 'kapSat' },
+    { k: 'kapSat', hidden: true, t: 'sel', opt: () => [['ton', 'TR'], ['btu', 'BTU/jam'], ['kw', 'kW']] },
+    { k: 'kapTr', l: 'Kapasitas per chiller', u: 'TR', t: 'num', req: true, min: 0, show: isChiller },
+    { k: 'unit', l: 'Jumlah unit', t: 'num', req: true, min: 1, lf: o => isChiller(o) ? 'Jumlah chiller beroperasi bersamaan' : (o.tipe === 'vrf' ? 'Jumlah unit outdoor' : 'Jumlah unit') },
+    { k: 'efMetrik', l: 'Metrik efisiensi', t: 'sel', opt: o => isChiller(o) ? [['kwtr', 'kW/TR'], ['cop', 'COP (W/W)']] : Object.entries(A.METRIK_AC).map(([k, v]) => [k, v.label]) },
+    { k: 'efNilai', l: 'Nilai efisiensi', t: 'num', req: true, min: 0, hint: 'Dari pelat nama atau pengukuran. Chiller: kW/TR kompresor.' },
+    { k: 'dayaInput', l: 'Daya input per unit', u: 'kW', t: 'num', min: 0, show: o => !isChiller(o), hint: 'Opsional. Bila diisi, menggantikan hitungan dari efisiensi.' },
+    { k: 'beban', l: 'Faktor beban rata-rata', u: '%', t: 'num', min: 0, max: 100, ph: () => '100', hint: '100% = beban penuh sepanjang jam operasi (asumsi BEAT). Isi dari data logger bila ada.' },
+    { k: 'auxKw', l: 'Pompa dan menara pendingin', u: 'kW total', t: 'num', min: 0, show: isChiller, hint: 'Daya input pompa air dingin, pompa kondensor, dan kipas menara.' },
+    { k: 'vsd', l: 'Kompresor ber-VSD?', t: 'yn', show: isChiller },
+    { k: 'refrigeran', l: 'Refrigeran', t: 'sel', opt: refOpt, re: true, set: (o) => { o.refAuto = false; } },
+    { k: 'gwpLain', l: 'GWP refrigeran', t: 'num', min: 0, show: o => o.refrigeran === 'lain' },
+    { k: 'kg', l: 'Muatan refrigeran per unit', u: 'kg', t: 'num', min: 0, ph: o => 'bawaan ' + fmt(A.muatanBawaan(o.tipe, isChiller(o) ? A.num(o.kapTr) : kapTrUnit(o)), 1) },
+    { k: 'bocor', l: 'Laju bocor', u: '%/tahun', t: 'num', min: 0, max: 100, ph: o => 'bawaan ' + A.bocorBawaan(o.tahun), hint: 'Bawaan: 10% bila umur 7 tahun atau lebih, selain itu 2%.' },
+    ...JAM,
+  ],
+  ventilasi: [
+    { k: 'tipe', l: 'Tipe', t: 'sel', opt: () => Object.entries(A.TIPE_VENTILASI).map(([k, v]) => [k, v.label]), re: true },
+    { k: 'nama', l: 'Nama / lokasi', t: 'text' },
+    { k: 'unit', l: 'Jumlah unit', t: 'num', req: true, min: 1 },
+    { k: 'metode', l: 'Cara menghitung daya', t: 'sel', show: isBesar, re: true, opt: () => [['daya', 'Daya motor kipas (kW)'], ['sfp', 'Aliran udara × SFP']] },
+    { k: 'dayaKw', l: 'Daya input kipas per unit', u: 'kW', t: 'num', req: true, min: 0, show: o => isBesar(o) && o.metode !== 'sfp' },
+    { k: 'aliran', l: 'Aliran udara per unit', t: 'num', req: true, min: 0, show: o => isBesar(o) && o.metode === 'sfp', pairWith: 'aliranSat' },
+    { k: 'aliranSat', hidden: true, t: 'sel', opt: () => [['cmh', 'm³/jam'], ['cfm', 'CFM']] },
+    { k: 'sfp', l: 'Daya kipas spesifik (SFP)', u: 'W per m³/jam', t: 'num', req: true, min: 0, show: o => isBesar(o) && o.metode === 'sfp', hint: 'Tipikal 0,30–1,20.' },
+    { k: 'dayaW', l: 'Daya per unit', u: 'W', t: 'num', req: true, min: 0, show: o => !isBesar(o) },
+    { k: 'vsd', l: 'Kipas ber-VSD?', t: 'yn', show: isBesar },
+    { k: 'dcv', l: 'Memakai DCV (sensor CO₂)?', t: 'yn', show: isBesar },
+    { k: 'kritis', l: 'Melayani ruang kritis?', t: 'yn', show: isBesar, hint: 'Kamar operasi, isolasi, atau ruang bersih. Udara luarnya tidak boleh diturunkan.' },
+    ...JAM,
+  ],
+  cahaya: [
+    { k: 'ruang', l: 'Jenis ruang (SNI 6197:2020)', t: 'sel', optHtml: ruangOptHtml, wide: true },
+    { k: 'nama', l: 'Nama ruang', t: 'text' },
+    { k: 'luas', l: 'Luas ruang', u: 'm²', t: 'num', req: true, min: 0 },
+    { k: 'lampu', l: 'Jenis lampu', t: 'sel', opt: () => Object.entries(A.LAMPU).map(([k, v]) => [k, v.label]), re: true },
+    { k: 'fixture', l: 'Jumlah armatur', t: 'num', req: true, min: 0 },
+    { k: 'tabung', l: 'Lampu per armatur', t: 'num', min: 1, show: o => (A.LAMPU[o.lampu] || {}).tabung },
+    { k: 'watt', l: 'Daya per lampu, termasuk ballast', u: 'W', t: 'num', req: true, min: 0, hint: 'TL 36 W dengan ballast magnetik sekitar 46 W.' },
+    { k: 'sensor', l: 'Ada sensor okupansi / cahaya?', t: 'yn', show: o => !(A.LAMPU[o.lampu] || {}).hid },
+    ...JAM,
+  ],
+  lift: [
+    { k: 'lift', l: 'Jumlah lift', t: 'num', min: 0 },
+    { k: 'vvvf', l: 'Lift memakai VVVF / mode tidur?', t: 'yn' },
+    { k: 'regen', l: 'Lift memakai penggerak regeneratif?', t: 'yn' },
+    { k: 'kwhLift', l: 'Energi lift terukur', u: 'kWh/tahun', t: 'num', min: 0, ph: () => 'kosong = perkiraan 7,5%', hint: 'Kosongkan bila tidak diukur: diperkirakan 7,5% dari energi pendinginan, ventilasi, pencahayaan, dan air panas (aturan BEAT).' },
+    { k: 'eskalator', l: 'Jumlah eskalator / travelator', t: 'num', min: 0 },
+    { k: 'dayaEskalator', l: 'Daya rata-rata per eskalator', u: 'kW', t: 'num', min: 0, hint: 'Rata-rata saat beroperasi, bukan daya motor di pelat nama. Jam mengikuti jadwal gedung.' },
+  ],
+  airPanas: [
+    { k: 'tipe', l: 'Tipe pemanas', t: 'sel', re: true, opt: () => [['pemanas', 'Pemanas listrik'], ['pompaKalor', 'Pompa kalor (heat pump)'], ['surya', 'Pemanas surya dengan cadangan listrik'], ['boiler', 'Boiler bahan bakar']] },
+    { k: 'nama', l: 'Nama / lokasi', t: 'text' },
+    { k: 'unit', l: 'Jumlah unit', t: 'num', min: 1, show: o => o.tipe !== 'boiler' },
+    { k: 'dayaKw', l: 'Daya input listrik per unit', u: 'kW', t: 'num', req: true, min: 0, show: o => o.tipe !== 'boiler' },
+    { k: 'fraksiSurya', l: 'Porsi panas dari surya', u: '%', t: 'num', min: 0, max: 100, show: o => o.tipe === 'surya' },
+    { k: 'bbm', l: 'Bahan bakar', t: 'sel', show: o => o.tipe === 'boiler', re: true, opt: () => Object.entries(A.BBM).map(([k, v]) => [k, v.label]) },
+    { k: 'konsumsi', l: 'Konsumsi bahan bakar setahun', t: 'num', req: true, min: 0, show: o => o.tipe === 'boiler', uf: o => (A.BBM[o.bbm] || A.BBM.lpg).satuan + '/tahun' },
+    { k: 'kapasitasKw', l: 'Kapasitas boiler', u: 'kW panas', t: 'num', min: 0, show: o => o.tipe === 'boiler', hint: 'Untuk menaksir biaya pompa kalor pengganti.' },
+    { k: 'efisiensi', l: 'Efisiensi', u: '%', t: 'num', min: 1, max: 100, show: o => o.tipe === 'boiler' || o.tipe === 'pemanas', ph: o => o.tipe === 'boiler' ? 'mis. 80' : 'mis. 98' },
+    ...JAM.map(j => Object.assign({}, j, { show: o => o.tipe !== 'boiler' })),
+  ],
+  alatItem: [
+    { k: 'nama', l: 'Nama peralatan', t: 'text' },
+    { k: 'unit', l: 'Jumlah', t: 'num', min: 0 },
+    { k: 'dayaW', l: 'Daya per unit', u: 'W', t: 'num', req: true, min: 0 },
+    { k: 'faktor', l: 'Faktor pemakaian', u: '%', t: 'num', min: 0, max: 100, hint: 'Rata-rata daya terpakai dibanding daya pelat nama.' },
+    ...JAM,
+  ],
+};
+function kapTrUnit(o) {
+  const c = A.num(o.kap);
+  return o.kapSat === 'btu' ? c / 12000 : o.kapSat === 'kw' ? c / A.TR_KW : c;
+}
+function ruangOptHtml(o, p) {
+  const tipe = (p.gedung || {}).tipe;
+  const dulu = A.RUANG_UNTUK[tipe] || [];
+  const urut = [...dulu, 'umum', ...Object.keys(A.KEL_RUANG).filter(k => k !== 'umum' && !dulu.includes(k))];
+  return urut.map(kel => `<optgroup label="${esc(A.KEL_RUANG[kel])}">` + A.RUANG.filter(r => r.kel === kel).map(r =>
+    `<option value="${r.kode}"${o.ruang === r.kode ? ' selected' : ''}>${esc(r.nama)}${r.lpd != null ? ' · maks ' + fmt(r.lpd, 2) + ' W/m²' : ''}</option>`).join('') + '</optgroup>').join('');
+}
+const BARU = {
+  pendingin: () => ({ tipe: 'split', nama: '', tahun: 2020, refrigeran: 'R-410A', refAuto: true, gwpLain: '', kg: '', kap: '', kapSat: 'ton', kapTr: '', unit: 1, efMetrik: 'cop', efNilai: '', dayaInput: '', beban: '', auxKw: '', vsd: 'tidak', bocor: '', jam: '', hari: '', minggu: '' }),
+  ventilasi: () => ({ tipe: 'ahu', nama: '', unit: 1, metode: 'daya', dayaKw: '', aliran: '', aliranSat: 'cmh', sfp: '', dayaW: '', vsd: 'tidak', dcv: 'tidak', kritis: 'tidak', jam: '', hari: '', minggu: '' }),
+  cahaya: (p) => ({ ruang: ((A.RUANG.find(r => (A.RUANG_UNTUK[(p.gedung || {}).tipe] || []).includes(r.kel))) || A.RUANG[0]).kode, nama: '', luas: '', lampu: 'led_panel', fixture: '', tabung: 2, watt: '', sensor: 'tidak', jam: '', hari: '', minggu: '' }),
+  airPanas: () => ({ tipe: 'pemanas', nama: '', unit: 1, dayaKw: '', efisiensi: '', fraksiSurya: 60, bbm: 'lpg', konsumsi: '', kapasitasKw: '', jam: '', hari: '', minggu: '' }),
+  alat: () => ({ nama: '', unit: 1, dayaW: '', faktor: 100, jam: '', hari: '', minggu: '' }),
+};
+
+// ------------------------------------------------------------ pembuat isian
+let uid = 0;
+function fieldHtml(path, f, obj, p) {
+  if (f.hidden) return '';
+  if (f.show && !f.show(obj, p)) return '';
+  const id = 'f' + (++uid);
+  const v = obj[f.k];
+  const kosong = f.req && (v === '' || v == null);
+  const label = f.lf ? f.lf(obj) : f.l;
+  const unit = f.uf ? f.uf(obj) : f.u;
+  const ph = f.ph ? f.ph(obj, p) : '';
+  let ctl = '';
+  if (f.t === 'num' || f.t === 'text') {
+    ctl = `<input id="${id}" type="${f.t === 'num' ? 'number' : 'text'}"${f.t === 'num' ? ' inputmode="decimal" step="any"' : ''} data-p="${path}.${f.k}" data-t="${f.t}" value="${esc(v)}"${ph ? ` placeholder="${esc(ph)}"` : ''}${f.min != null ? ` min="${f.min}"` : ''}${f.max != null ? ` max="${f.max}"` : ''}${f.list ? ` list="${f.list}"` : ''}${f.re ? ' data-re="1"' : ''}>`;
+  } else if (f.t === 'sel') {
+    const opts = f.optHtml ? f.optHtml(obj, p) : f.opt(obj, p).map(([k, l]) => `<option value="${esc(k)}"${String(v) === String(k) ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    ctl = `<select id="${id}" data-p="${path}.${f.k}" data-t="sel"${f.re ? ' data-re="1"' : ''}>${opts}</select>`;
+  } else if (f.t === 'yn') {
+    const cur = v === 'ya' ? 'ya' : 'tidak';
+    ctl = `<div class="seg" role="group" aria-labelledby="${id}">` + ynOpt.map(([k, l]) => `<button type="button" data-seg="${path}.${f.k}" data-v="${k}" aria-pressed="${cur === k}">${l}</button>`).join('') + '</div>';
+    return `<div class="f${f.wide ? ' wide' : ''}"><span class="lab" id="${id}">${esc(label)}</span>${ctl}${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ''}</div>`;
+  }
+  if (f.pairWith) {
+    const g = (F[path.split('.')[0]] || []).find(x => x.k === f.pairWith);
+    const id2 = 'f' + (++uid);
+    const v2 = obj[f.pairWith];
+    const sel = `<select id="${id2}" aria-label="Satuan" data-p="${path}.${f.pairWith}" data-t="sel" data-re="1">` + g.opt(obj, p).map(([k, l]) => `<option value="${k}"${String(v2) === k ? ' selected' : ''}>${l}</option>`).join('') + '</select>';
+    ctl = `<div class="pair">${ctl}${sel}</div>`;
+  }
+  return `<div class="f${f.wide ? ' wide' : ''}${kosong ? ' kosong' : ''}"><label for="${id}">${esc(label)}${unit ? ` <span class="u">(${esc(unit)})</span>` : ''}${f.req ? '<span class="req" aria-hidden="true">*</span>' : ''}</label>${ctl}${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ''}</div>`;
+}
+function gridHtml(path, defs, obj, p) {
+  return `<div class="grid">${defs.map(f => fieldHtml(path, f, obj, p)).join('')}</div>`;
+}
+
+function setPath(o, path, v) {
+  const ks = path.split('.');
+  let c = o;
+  for (let i = 0; i < ks.length - 1; i++) c = c[/^\d+$/.test(ks[i]) ? +ks[i] : ks[i]];
+  c[ks[ks.length - 1]] = v;
+  return c;
+}
+function defFor(path) {
+  const ks = path.split('.');
+  const sec = ks[0], k = ks[ks.length - 1];
+  const map = { gedung: F.gedung, jadwal: F.jadwal, lift: F.lift, pendingin: F.pendingin, ventilasi: F.ventilasi, cahaya: F.cahaya, airPanas: F.airPanas };
+  if (sec === 'alat') return ks[1] === 'items' ? F.alatItem.find(f => f.k === k) : null;
+  return (map[sec] || []).find(f => f.k === k);
+}
+
+// ------------------------------------------------------------ status langkah
+function statusLangkah(id, p, H) {
+  if (!p) return '';
+  const na = p.na || {};
+  if (id === 'gedung') return p.gedung.nama && A.num(p.gedung.gfa) > 0 ? 'ok' : '';
+  if (id === 'jadwal') return A.num(p.jadwal.jam) > 0 ? 'ok' : '';
+  if (['pendingin', 'ventilasi', 'cahaya', 'airPanas'].includes(id)) return na[id] ? 'na' : (p[id] || []).length ? 'ok' : '';
+  if (id === 'lift') return na.lift ? 'na' : (A.num(p.lift.lift) + A.num(p.lift.eskalator) > 0 ? 'ok' : '');
+  if (id === 'alat') return na.alat ? 'na' : (p.alat.mode === 'daftar' ? (p.alat.items.length ? 'ok' : '') : 'ok');
+  if (id === 'ringkasan') return H && H.model > 0 ? 'ok' : '';
+  if (id === 'jawaban') { const s = sesi(); return s && s.nilai ? 'ok' : ''; }
+  if (id === 'hasil') return hasilTerkunci() ? 'kunci' : '';
+  return '';
+}
+function renderSteps() {
+  const p = P();
+  const H = p ? A.hitung(p) : null;
+  const cur = langkahAktif();
+  const ls = daftarLangkah();
+  document.getElementById('stepList').innerHTML = (ST.mode === 'kasus' && !ST.aktif) ? '' : ls.map((l, i) => {
+    const s = statusLangkah(l.id, p, H);
+    const tag = s === 'ok' ? '<span class="tag ok">isi</span>' : s === 'na' ? '<span class="tag na">tidak ada</span>' : s === 'kunci' ? '<span class="tag kunci">terkunci</span>' : '';
+    return `<li><button type="button" class="st" data-step="${l.id}"${l.id === cur ? ' aria-current="step"' : ''}><span class="dot">${ikon(l.ikon)}</span><span class="lbl">${esc(l.label)}</span>${tag}</button></li>`;
+  }).join('');
+  const s = sesi();
+  const el = document.getElementById('sesi');
+  if (s) {
+    const k = kasusById(ST.aktif);
+    el.innerHTML = `<div class="sesi"><b>${esc(k.judul)}</b>${s.isi === 'sendiri' ? 'Mengisi sendiri dari lembar data' : 'Data dimuat ke formulir'}${s.nilai ? `<br>Nilai: ${fmt(s.nilai.skor, 0)}/100` : ''}<br><button type="button" class="btn sm" data-act="gantiKasus">Pilih kasus lain</button></div>`;
+  } else el.innerHTML = '';
+  const cs = document.querySelector('.st[aria-current="step"]');
+  if (cs && window.matchMedia('(max-width:980px)').matches) cs.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+// ------------------------------------------------------------ render panel
+function render(fokus) {
+  uid = 0;
+  document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === ST.mode)));
+  const panel = document.getElementById('panel');
+  if (ST.mode === 'kasus' && !ST.aktif) { panel.innerHTML = pilihKasusHtml(); renderSteps(); return; }
+  const s = sesi();
+  if (ST.mode === 'kasus' && s && !s.isi) { panel.innerHTML = pilihIsiHtml(); renderSteps(); return; }
+  const id = langkahAktif();
+  const p = P();
+  const H = A.hitung(p);
+  const fn = { lembar: lembarHtml, gedung: gedungHtml, jadwal: jadwalHtml, pendingin: listHtml, ventilasi: listHtml, cahaya: listHtml, lift: liftHtml, airPanas: listHtml, alat: alatHtml, ringkasan: ringkasanHtml, jawaban: jawabanHtml, hasil: hasilHtml, metode: metodeHtml }[id];
+  panel.innerHTML = fn(p, H, id) + navHtml(id);
+  renderSteps();
+  if (fokus) { panel.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+function navHtml(id) {
+  const ls = daftarLangkah();
+  const i = ls.findIndex(l => l.id === id);
+  const prev = ls[i - 1], next = ls[i + 1];
+  return `<div class="navbar no-print">${prev ? `<button type="button" class="btn" data-step="${prev.id}">${ikon('kiri')} ${esc(prev.label)}</button>` : '<span></span>'}${next ? `<button type="button" class="btn dark" data-step="${next.id}">${esc(next.label)} ${ikon('kanan')}</button>` : ''}</div>`;
+}
+function judul(id, teks) {
+  const ls = daftarLangkah();
+  const i = ls.findIndex(l => l.id === id);
+  const l = ls[i];
+  return `<div class="ph"><span class="no">${i + 1}/${ls.length}</span><div><h2>${esc(l.label)}</h2>${teks ? `<p>${teks}</p>` : ''}</div></div>`;
+}
+
+// ---- data gedung
+const KOTA = ['Jakarta Pusat', 'Jakarta Selatan', 'Jakarta Barat', 'Jakarta Timur', 'Jakarta Utara', 'Bekasi', 'Tangerang', 'Bogor', 'Depok', 'Bandung', 'Semarang', 'Yogyakarta', 'Surabaya', 'Malang', 'Denpasar', 'Medan', 'Palembang', 'Pekanbaru', 'Batam', 'Padang', 'Bandar Lampung', 'Pontianak', 'Banjarmasin', 'Balikpapan', 'Samarinda', 'Makassar', 'Manado', 'Kupang', 'Mataram', 'Jayapura'];
+function gedungHtml(p, H, id) {
+  return `<section class="card">${judul(id, 'Identitas gedung, luas, dan pemakaian listrik dari tagihan. Isian bertanda * wajib.')}
+    ${gridHtml('gedung', F.gedung, p.gedung, p)}
+    <datalist id="kotaList">${KOTA.map(k => `<option value="${k}">`).join('')}</datalist>
+    <div class="note" style="margin-top:16px">Zona iklim: <b>tropis basah</b>. Hampir seluruh dataran rendah Indonesia masuk iklim Köppen Af/Am/Aw, yang di BEAT dipetakan ke zona tropis basah.</div>
+  </section>`;
+}
+// ---- jadwal
+function jadwalHtml(p, H, id) {
+  const j = p.jadwal;
+  const jam = A.jamTahun({}, j);
+  return `<section class="card">${judul(id, 'Jadwal operasi gedung menjadi jam bawaan semua alat yang jamnya dikosongkan.')}
+    ${gridHtml('jadwal', F.jadwal, j, p)}
+    <div class="out" data-out="jadwal"><span>Jam operasi gedung: <b>${fmt(jam)} jam/tahun</b></span></div>
+  </section>`;
+}
+// ---- daftar berulang
+const INFO_LIST = {
+  pendingin: { teks: 'Catat setiap kelompok AC atau chiller dengan tipe, tahun, dan efisiensi yang sama sebagai satu baris.', tambah: 'Tambah sistem pendingin', judulNa: 'Gedung ini tidak punya sistem pendinginan' },
+  ventilasi: { teks: 'AHU dan DOAS dihitung dari daya kipas atau aliran udara × SFP. FCU dan kipas dari daya per unit.', tambah: 'Tambah sistem ventilasi', judulNa: 'Gedung ini tidak punya sistem ventilasi mekanis' },
+  cahaya: { teks: 'Satu baris untuk tiap jenis ruang dan jenis lampu. LPD dibandingkan langsung dengan batas SNI 6197:2020.', tambah: 'Tambah ruang', judulNa: 'Gedung ini tidak punya data pencahayaan' },
+  airPanas: { teks: 'Pemanas listrik dan pompa kalor dihitung dari daya input × jam. Boiler dari konsumsi bahan bakar setahun.', tambah: 'Tambah pemanas air', judulNa: 'Gedung ini tidak punya sistem air panas' },
+};
+function judulItem(sec, it, i, p) {
+  if (sec === 'pendingin') return (it.nama || '') + `<small>${esc(A.TIPE_PENDINGIN[it.tipe].label)}</small>`;
+  if (sec === 'ventilasi') return (it.nama || '') + `<small>${esc(A.TIPE_VENTILASI[it.tipe].label)}</small>`;
+  if (sec === 'cahaya') return (it.nama || '') + `<small>${esc((A.RUANG_BY[it.ruang] || {}).nama || '')}</small>`;
+  if (sec === 'airPanas') return (it.nama || '') + `<small>${esc({ pemanas: 'Pemanas listrik', pompaKalor: 'Pompa kalor', surya: 'Pemanas surya', boiler: 'Boiler' }[it.tipe])}</small>`;
+  if (sec === 'alat') return esc(it.nama || 'Peralatan');
+  return '';
+}
+function outItem(sec, i, p, H) {
+  const r = (H.R[sec] || [])[i];
+  if (!r) return '<span class="muted">Belum dihitung.</span>';
+  if (sec === 'pendingin') {
+    const it = p.pendingin[i];
+    const t = A.TIPE_PENDINGIN[it.tipe].target;
+    const st = r.kwtr > 0 ? (r.kwtr > t ? `<span class="badge bad">${ikon('awas')}Lebih boros dari acuan ${fmt(t, 2)}</span>` : `<span class="badge ok">${ikon('ok')}Memenuhi acuan ${fmt(t, 2)}</span>`) : '';
+    return `<span>Kapasitas <b>${fmt(r.trTotal, 1)} TR</b></span><span>Efisiensi <b>${fmt(r.kwtr, 2)} kW/TR</b> ${st}</span><span>Energi <b>${kwh(r.kwh)} kWh/tahun</b>${r.eAux > 0 ? ` <small class="muted">(termasuk pompa dan menara ${kwh(r.eAux)})</small>` : ''}</span><span>Bocor refrigeran <b>${fmt(r.bocorT, 2)} tCO₂e/tahun</b> <small class="muted">(${fmt(r.kgPerUnit, 1)} kg/unit, ${fmt(r.bocorPersen, 0)}%, GWP ${fmt(r.gwp)})</small></span>`;
+  }
+  if (sec === 'ventilasi') return `<span>Daya <b>${fmt(r.kW, 2)} kW</b></span><span>Jam <b>${fmt(r.jam)} /tahun</b></span><span>Energi <b>${kwh(r.kwh)} kWh/tahun</b></span>`;
+  if (sec === 'cahaya') {
+    const ruang = A.RUANG_BY[p.cahaya[i].ruang] || {};
+    const st = r.batas == null ? '<span class="badge info">Tidak ada batas SNI untuk ruang ini</span>' : r.lebih ? `<span class="badge bad">${ikon('awas')}Di atas batas ${fmt(r.batas, 2)} W/m²</span>` : `<span class="badge ok">${ikon('ok')}Dalam batas ${fmt(r.batas, 2)} W/m²</span>`;
+    return `<span>Daya <b>${fmt(r.kW, 2)} kW</b></span><span>LPD <b>${fmt(r.lpd, 2)} W/m²</b> ${st}</span>${ruang.lux ? `<span>Tingkat pencahayaan SNI <b>${ruang.lux} lux</b></span>` : ''}<span>Energi <b>${kwh(r.kwh)} kWh/tahun</b>${r.sensor ? ' <small class="muted">(dikurangi 20% karena sensor)</small>' : ''}</span>`;
+  }
+  if (sec === 'airPanas') {
+    if (r.fuelKwh > 0) return `<span>Energi bahan bakar <b>${kwh(r.fuelKwh)} kWh/tahun</b></span><span>Emisi pembakaran <b>${fmt(r.efKg / 1000, 1)} tCO₂/tahun</b></span>`;
+    return `<span>Energi listrik <b>${kwh(r.kwh)} kWh/tahun</b></span>`;
+  }
+  if (sec === 'alat') return `<span>Daya <b>${fmt(r.kW, 2)} kW</b></span><span>Energi <b>${kwh(r.kwh)} kWh/tahun</b></span>`;
+  return '';
+}
+function itemCard(sec, it, i, p, H, defs, path) {
+  return `<article class="item"><div class="item-h"><span class="idx">${i + 1}</span><span class="ttl">${judulItem(sec, it, i, p)}</span>
+    <button type="button" class="btn ghost sm" data-dup="${path}" data-i="${i}" title="Gandakan baris">${ikon('salin')}<span class="sr">Gandakan</span></button>
+    <button type="button" class="btn ghost sm" data-del="${path}" data-i="${i}" title="Hapus baris">${ikon('hapus')}<span class="sr">Hapus</span></button></div>
+    <div class="item-b">${gridHtml(path + '.' + i, defs, it, p)}<div class="out" data-out="${sec}.${i}">${outItem(sec, i, p, H)}</div></div></article>`;
+}
+function naHtml(sec, p, judulNa) {
+  return `<label class="na"><input type="checkbox" data-na="${sec}"${p.na[sec] ? ' checked' : ''}> ${esc(judulNa)}</label>`;
+}
+function totalSec(sec, H) {
+  const v = { pendingin: H.eCool, ventilasi: H.eVent, cahaya: H.eLight, airPanas: H.eHW }[sec];
+  const extra = sec === 'airPanas' && H.fuelKwh > 0 ? ` + bahan bakar ${kwh(H.fuelKwh)}` : '';
+  return `<div class="total" data-out="total.${sec}"><span>Total ${esc(LANGKAH.find(l => l.id === sec).label.toLowerCase())}</span><b>${kwh(v)} kWh/tahun${extra}</b></div>`;
+}
+function listHtml(p, H, sec) {
+  const info = INFO_LIST[sec];
+  const items = p[sec] || [];
+  let body = naHtml(sec, p, info.judulNa);
+  if (!p.na[sec]) {
+    body += items.length ? items.map((it, i) => itemCard(sec, it, i, p, H, F[sec], sec)).join('') : `<div class="empty">Belum ada baris. ${esc(info.tambah)} di bawah.</div>`;
+    body += `<div class="add no-print"><button type="button" class="btn pri" data-add="${sec}">${ikon('plus')} ${esc(info.tambah)}</button></div>`;
+    body += totalSec(sec, H);
+  }
+  return `<section class="card">${judul(sec, esc(info.teks))}${body}</section>`;
+}
+// ---- lift
+function liftHtml(p, H, id) {
+  let body = naHtml('lift', p, 'Gedung ini tidak punya lift atau eskalator');
+  if (!p.na.lift) {
+    body += gridHtml('lift', F.lift, p.lift, p);
+    body += `<div class="out" data-out="lift">${outLift(H)}</div>`;
+  }
+  return `<section class="card">${judul(id, 'Lift dihitung dari energi terukur atau aturan perkiraan BEAT. Eskalator dari daya rata-rata × jam operasi gedung.')}${body}</section>`;
+}
+function outLift(H) {
+  return `<span>Lift <b>${kwh(H.eLift)} kWh/tahun</b>${H.liftEstimasi ? ' <span class="badge info">perkiraan 7,5%</span>' : ''}</span><span>Eskalator <b>${kwh(H.eEsk)} kWh/tahun</b></span><span>Total <b>${kwh(H.eLiftTot)} kWh/tahun</b></span>`;
+}
+// ---- peralatan
+function alatHtml(p, H, id) {
+  let body = naHtml('alat', p, 'Abaikan beban peralatan dan stop kontak');
+  if (!p.na.alat) {
+    const a = p.alat;
+    const tp = A.TIPE_GEDUNG[p.gedung.tipe] || A.TIPE_GEDUNG.campuran;
+    body += `<div class="grid" style="margin-bottom:14px"><div class="f"><label for="alatMode">Cara mengisi</label><select id="alatMode" data-p="alat.mode" data-t="sel" data-re="1">
+      <option value="persen"${a.mode === 'persen' ? ' selected' : ''}>Perkiraan persen dari sistem</option>
+      <option value="daftar"${a.mode === 'daftar' ? ' selected' : ''}>Daftar peralatan</option></select></div>
+      ${a.mode === 'persen' ? `<div class="f"><label for="alatPersen">Persen dari sistem <span class="u">(%)</span></label><input id="alatPersen" type="number" inputmode="decimal" step="any" min="0" data-p="alat.persen" data-t="num" value="${esc(a.persen)}" placeholder="bawaan ${tp.plug}"><p class="hint">Bawaan BEAT untuk ${esc(tp.label.toLowerCase())}: ${tp.plug}% dari pendinginan, ventilasi, pencahayaan, air panas, dan lift.</p></div>` : ''}</div>`;
+    if (a.mode === 'daftar') {
+      body += a.items.length ? a.items.map((it, i) => itemCard('alat', it, i, p, H, F.alatItem, 'alat.items')).join('') : '<div class="empty">Belum ada peralatan. Tambahkan komputer, server, dapur, pompa air, dan beban lain.</div>';
+      body += `<div class="add no-print"><button type="button" class="btn pri" data-add="alat">${ikon('plus')} Tambah peralatan</button></div>`;
+    }
+    body += `<div class="total" data-out="total.alat"><span>Total peralatan${H.plugEstimasi ? ' (perkiraan)' : ''}</span><b>${kwh(H.ePlug)} kWh/tahun</b></div>`;
+  }
+  return `<section class="card">${judul(id, 'Beban stop kontak: komputer, server, dapur, pompa air, peralatan medis, dan beban penyewa.')}${body}</section>`;
+}
+// ---- ringkasan
+function barsHtml(H) {
+  const rows = H.pemakai.filter(x => x.kwh > 0);
+  const max = Math.max(1, ...rows.map(x => x.kwh));
+  const tot = H.model + H.fuelKwh;
+  if (!rows.length) return '<div class="empty">Belum ada energi yang terhitung. Isi langkah sistem terlebih dahulu.</div>';
+  return `<div class="bars" role="list">${rows.map(x => {
+    const pct = tot > 0 ? x.kwh / tot * 100 : 0;
+    const tt = `${x.label}: ${kwh(x.kwh)} kWh/tahun (${fmt(pct, 1)}% dari seluruh energi)${x.estimasi ? ', perkiraan' : ''}`;
+    return `<div class="bar${x.kode === H.terbesar ? ' besar' : ''}${x.bbm ? ' bbm' : ''}" role="listitem" data-tt="${esc(tt)}" tabindex="0" aria-label="${esc(tt)}"><span class="bl">${esc(x.label)}${x.estimasi ? ' <span class="muted small">(perkiraan)</span>' : ''}</span><span class="tr"><span class="fl" style="width:${(x.kwh / max * 100).toFixed(2)}%"></span></span><span class="bv">${kwh(x.kwh)}<small>${fmt(pct, 1)}%</small></span></div>`;
+  }).join('')}</div>`;
+}
+function ringkasanHtml(p, H, id) {
+  const dev = H.deviasi;
+  let devNote = '';
+  if (dev != null) {
+    const a = Math.abs(dev);
+    const cls = a <= 5 ? 'ok' : a <= 10 ? '' : 'bad';
+    const kata = a <= 5 ? 'Model cocok dengan tagihan.' : a <= 10 ? 'Selisih masih dapat diterima, tetapi periksa jam operasi dan faktor beban.' : 'Selisih besar. Periksa alat yang terlewat, jam operasi, faktor beban, dan satuan sebelum memakai hasil model.';
+    devNote = `<div class="note ${cls}" style="margin-top:14px">Model ${dev >= 0 ? 'lebih tinggi' : 'lebih rendah'} <b>${fmt(a, 1)}%</b> dari konsumsi menurut tagihan${H.pv > 0 ? ' (impor PLN ditambah PLTS)' : ''}. ${kata}</div>`;
+  }
+  const rows = H.pemakai.map(x => `<tr><td>${esc(x.label)}${x.estimasi ? ' <span class="muted small">(perkiraan)</span>' : ''}</td><td class="n">${kwh(x.kwh)}</td><td class="n">${fmt(H.model + H.fuelKwh > 0 ? x.kwh / (H.model + H.fuelKwh) * 100 : 0, 1)}%</td></tr>`).join('');
+  const basisPilih = H.tagihan > 0 ? `<div class="f" style="max-width:420px;margin-top:14px"><label for="basis">Data listrik untuk IKE dan emisi</label><select id="basis" data-p="ekon.pakaiTagihan" data-t="sel" data-re="1"><option value="ya"${(p.ekon.pakaiTagihan || 'ya') !== 'tidak' ? ' selected' : ''}>Tagihan PLN (disarankan)</option><option value="tidak"${p.ekon.pakaiTagihan === 'tidak' ? ' selected' : ''}>Hasil model</option></select><p class="hint">Tagihan adalah data terukur. Model dipakai untuk membagi energi ke tiap sistem.</p></div>` : `<div class="note" style="margin-top:14px">Tagihan PLN belum diisi, jadi IKE dihitung dari model. Isi tagihan di langkah Data gedung untuk rekonsiliasi.</div>`;
+  return `<section class="card">${judul(id, 'Energi tahunan tiap sistem dari isian sebelumnya, lalu dicocokkan dengan tagihan.')}
+    ${barsHtml(H)}
+    <h4 class="mini">Tabel</h4>
+    <div class="tw"><table><thead><tr><th>Sistem</th><th class="n">kWh/tahun</th><th class="n">Porsi</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>Total model (listrik${H.fuelKwh > 0 ? ' + bahan bakar' : ''})</td><td class="n">${kwh(H.model + H.fuelKwh)}</td><td class="n">100%</td></tr></tfoot></table></div>
+    <div class="row" style="margin-top:14px;gap:22px">
+      <span>Listrik model: <b class="num">${kwh(H.model)} kWh</b></span>
+      <span>Tagihan PLN: <b class="num">${H.tagihan > 0 ? kwh(H.tagihan) + ' kWh' : 'belum diisi'}</b></span>
+      ${H.pv > 0 ? `<span>PLTS: <b class="num">${kwh(H.pv)} kWh</b></span>` : ''}
+    </div>
+    ${devNote}${basisPilih}
+  </section>`;
+}
+
+// ---- hasil
+function tierCls(k) { return k === 'terbaik' ? 'ok' : k === 'antara' || k === 'bawah' ? 'mid' : k === 'atas' ? 'bad' : 'none'; }
+function skalaHtml(H) {
+  const b = H.pembanding;
+  if (!b) return `<p class="muted">Belum ada pembanding nasional untuk tipe gedung ini di dataset acuan. Pakai IKE sebagai baseline internal (EnPI) dan bandingkan dari tahun ke tahun.</p>`;
+  const max = Math.max(b.nas * 1.35, H.ike * 1.12, 50);
+  const pos = v => Math.max(0, Math.min(100, v / max * 100));
+  const refs = [];
+  if (b.best != null) refs.push({ v: b.best, t: `Praktik terbaik<br><b>${fmt(b.best)}</b>` });
+  refs.push({ v: b.nas, t: `Rata-rata nasional<br><b>${fmt(b.nas)}</b>` });
+  let html = refs.map((r, i) => {
+    const alt = i > 0 && Math.abs(pos(r.v) - pos(refs[i - 1].v)) < 16;
+    return `<span class="mk ref${alt ? ' alt' : ''}" style="left:${pos(r.v)}%"><span>${r.t}</span></span>`;
+  }).join('');
+  html += `<span class="mk me" style="left:${pos(H.ike)}%" role="img" aria-label="Gedung ini ${fmt(H.ike, 1)} kWh/m²/tahun"><span>Gedung ini<br>${fmt(H.ike, 1)}</span></span>`;
+  return `<div class="scale">${html}</div>
+    <p class="small muted">Satuan kWh/m²/tahun. Pembanding: ${esc(b.label)}, rata-rata nasional dari ${esc(b.sumber)}${b.best != null ? `; praktik terbaik dari ${esc(b.sumberBest)}` : `; angka praktik terbaik (${fmt(b.bestAbaikan)}) tidak dipakai karena tidak lebih kecil dari rata-rata nasional`}.${b.perkiraan ? ' Pemetaan tipe gedung ke pembanding bersifat perkiraan.' : ''}</p>`;
+}
+function hasilHtml(p, H, id) {
+  if (hasilTerkunci()) {
+    return `<section class="card">${judul(id, '')}<div class="lock">${ikon('gembok')}<div><b>Hasil dikunci sampai lembar jawaban dikirim.</b><br>Hitung IKE, emisi, dan payback sendiri dari langkah Ringkasan energi, lalu kirim jawaban. Setelah itu hasil lengkap dan pembahasannya terbuka.</div></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn dark" data-step="jawaban">Buka lembar jawaban ${ikon('kanan')}</button></div></section>`;
+  }
+  const g = p.gedung, E = H.ecm, tk = H.tingkat;
+  const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  const lpdRows = H.R.cahaya.map((r, i) => {
+    const it = p.cahaya[i];
+    return `<tr><td>${esc(it.nama || (A.RUANG_BY[it.ruang] || {}).nama)}</td><td class="n">${fmt(A.num(it.luas))}</td><td class="n">${fmt(r.lpd, 2)}</td><td class="n">${r.batas == null ? '–' : fmt(r.batas, 2)}</td><td>${r.batas == null ? '<span class="badge info">tanpa batas</span>' : r.lebih ? `<span class="badge bad">${ikon('awas')}di atas batas</span>` : `<span class="badge ok">${ikon('ok')}memenuhi</span>`}</td></tr>`;
+  }).join('');
+  const efRows = H.R.pendingin.map((r, i) => {
+    const it = p.pendingin[i], t = A.TIPE_PENDINGIN[it.tipe].target;
+    return `<tr><td>${esc(it.nama || A.TIPE_PENDINGIN[it.tipe].label)}</td><td class="n">${fmt(r.kwtr, 2)}</td><td class="n">${fmt(t, 2)}</td><td>${r.kwtr > t ? `<span class="badge bad">${ikon('awas')}lebih boros</span>` : `<span class="badge ok">${ikon('ok')}memenuhi</span>`}</td></tr>`;
+  }).join('');
+  const berlaku = E.daftar.filter(x => x.berlaku);
+  const tdk = E.daftar.filter(x => !x.berlaku);
+  const ecmRows = berlaku.map(x => `<tr><td><b>${esc(x.nama)}</b><br><span class="small muted">${esc(x.sistem)} · ${esc(x.asumsi)}</span></td><td class="n">${kwh(x.dEnergi)}</td><td class="n">${rpSingkat(x.dRp)}</td><td class="n">${x.investasi > 0 ? rpSingkat(x.investasi) : 'tanpa biaya'}</td><td class="n">${x.payback == null ? '–' : x.payback === 0 ? 'langsung' : fmt(x.payback, 1) + ' th'}</td><td class="n">${fmt(x.dCo2, 1)}</td></tr>`).join('');
+  const urut = E.urutMandiri.slice(0, 3).map(idE => esc(A.ECM[idE].nama));
+  const ek = p.ekon;
+  const baca = !!sesi();
+  const ekonGrid = `<div class="grid no-print">
+    ${numCtl('ekon.tarif', 'Tarif listrik', 'Rp/kWh', ek.tarif, baca, 'Contoh: B-3/TM Rp1.114,74. Cek tarif terbaru PLN.')}
+    ${numCtl('ekon.ef', 'Faktor emisi listrik', 'kgCO₂e/kWh', ek.ef, baca, 'Bawaan 0,78 (dataset BEAT). Ganti dengan faktor emisi sistem grid setempat dari Kementerian ESDM.')}
+    ${numCtl('ekon.hargaLpg', 'Harga LPG', 'Rp/kg', ek.hargaLpg, baca)}
+    ${numCtl('ekon.hargaSolar', 'Harga solar', 'Rp/liter', ek.hargaSolar, baca)}
+    ${numCtl('ekon.hargaGas', 'Harga gas bumi', 'Rp/MMBTU', ek.hargaGas, baca)}
+  </div>`;
+  return `<section class="card" id="laporan">
+    <div class="print-only"><p class="small muted">Laporan praktikum audit energi gedung · ${esc(tgl)}</p></div>
+    ${judul(id, `${esc(g.nama || 'Gedung tanpa nama')}${g.kota ? ', ' + esc(g.kota) : ''} · ${esc((A.TIPE_GEDUNG[g.tipe] || {}).label || '')} ${esc(g.subtipe || '')} · GFA ${fmt(H.gfa)} m²`)}
+    <div class="stats">
+      <div class="stat hero"><span class="k">IKE (seluruh energi)</span><b>${fmt(H.ike, 1)}</b><span class="s">kWh/m²/tahun · ${fmt(H.ikeBulan, 2)} per bulan</span></div>
+      <div class="stat"><span class="k">Konsumsi listrik</span><b>${fmt(H.konsumsi / 1000, 0)}</b><span class="s">MWh/tahun · basis ${H.basis === 'tagihan' ? 'tagihan PLN' : 'model'}${H.fuelKwh > 0 ? ` · bahan bakar ${fmt(H.fuelKwh / 1000, 0)} MWh` : ''}</span></div>
+      <div class="stat"><span class="k">Emisi GRK</span><b>${fmt(H.emTotal, 0)}</b><span class="s">tCO₂e/tahun · ${fmt(H.emIntensitas, 1)} kg/m²</span></div>
+      <div class="stat"><span class="k">Potensi hemat gabungan</span><b>${fmt(E.total.persen, 1)}%</b><span class="s">${rpSingkat(E.total.dRp)}/tahun · IKE menjadi ${fmt(E.total.ikeBaru, 1)}</span></div>
+    </div>
+    <h3 class="sub">Posisi terhadap pembanding</h3>
+    <span class="tier ${tierCls(tk.kode)}">${ikon(tk.kode === 'terbaik' ? 'ok' : tk.kode === 'atas' ? 'awas' : 'grafik')}${esc(tk.label)}</span>
+    ${skalaHtml(H)}
+  </section>
+  <section class="card">
+    <div class="two">
+      <div><h3 class="sub">Pemakaian energi per sistem</h3>${barsHtml(H)}<p class="small muted" style="margin-top:8px">Sistem terbesar diberi warna emas. Arsiran = bahan bakar.</p></div>
+      <div><h3 class="sub">Emisi gas rumah kaca</h3>
+        <div class="tw"><table><thead><tr><th>Sumber</th><th>Cakupan</th><th class="n">tCO₂e/tahun</th></tr></thead><tbody>
+          <tr><td>Listrik PLN (${kwh(H.impor)} kWh × ${fmt(H.ef, 2)})</td><td>2</td><td class="n">${fmt(H.emListrik, 1)}</td></tr>
+          <tr><td>Pembakaran bahan bakar</td><td>1</td><td class="n">${fmt(H.emBbm, 1)}</td></tr>
+          <tr><td>Kebocoran refrigeran</td><td>1</td><td class="n">${fmt(H.emRef, 1)}</td></tr>
+        </tbody><tfoot><tr><td colspan="2">Total</td><td class="n">${fmt(H.emTotal, 1)}</td></tr></tfoot></table></div>
+        ${H.pv > 0 ? `<p class="small muted" style="margin-top:8px">PLTS ${kwh(H.pv)} kWh/tahun menghindari ${fmt(H.pv * H.ef / 1000, 1)} tCO₂e.</p>` : ''}
+        ${E.refrigeran.t > 0 ? `<div class="note" style="margin-top:10px">Saat unit diganti, beralih ke refrigeran GWP rendah (${E.refrigeran.rinci.map(r => esc(r.dari) + ' → ' + esc(r.ke)).filter((v, i, a) => a.indexOf(v) === i).join(', ')}) mengurangi ${fmt(E.refrigeran.t, 1)} tCO₂e/tahun.</div>` : ''}
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h3 class="sub">Peluang penghematan</h3>
+    <p class="lead small">Penghematan ditumpuk berurutan agar tidak dihitung dua kali, jadi angka tiap baris adalah tambahan setelah tindakan di atasnya. ${urut.length ? `Jika diterapkan sendiri-sendiri, tiga terbesar: ${urut.join('; ')}.` : ''}</p>
+    ${berlaku.length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>Tindakan</th><th class="n">Hemat energi (kWh/th)</th><th class="n">Hemat biaya/th</th><th class="n">Investasi</th><th class="n">Payback</th><th class="n">tCO₂e/th</th></tr></thead><tbody>${ecmRows}</tbody>
+      <tfoot><tr><td>Gabungan</td><td class="n">${kwh(E.total.dEnergi)}</td><td class="n">${rpSingkat(E.total.dRp)}</td><td class="n">${rpSingkat(E.total.investasi)}</td><td class="n">${E.total.payback == null ? '–' : fmt(E.total.payback, 1) + ' th'}</td><td class="n">${fmt(E.total.dCo2, 1)}</td></tr></tfoot></table></div>` : '<div class="empty">Belum ada tindakan yang berlaku.</div>'}
+    ${tdk.length ? `<details class="more"><summary>Tindakan yang tidak berlaku (${tdk.length})</summary><ul class="small" style="padding-left:18px">${tdk.map(x => `<li><b>${esc(x.nama)}</b>: ${esc(x.alasan)}</li>`).join('')}</ul></details>` : ''}
+    <p class="small muted" style="margin-top:10px">Investasi adalah perkiraan kasar untuk latihan. Untuk keputusan, pakai penawaran vendor dan hitung juga NPV atau LCC.</p>
+    <h4 class="mini">Asumsi ekonomi dan emisi${baca ? ' (ditetapkan oleh kasus)' : ''}</h4>
+    ${ekonGrid}
+  </section>
+  <section class="card">
+    <div class="two">
+      <div><h3 class="sub">Kepadatan daya pencahayaan</h3>${lpdRows ? `<div class="tw"><table><thead><tr><th>Ruang</th><th class="n">m²</th><th class="n">LPD</th><th class="n">Batas</th><th>Status</th></tr></thead><tbody>${lpdRows}</tbody></table></div><p class="small muted" style="margin-top:6px">Batas dari SNI 6197:2020 (W/m²).</p>` : '<p class="muted">Tidak ada data pencahayaan.</p>'}</div>
+      <div><h3 class="sub">Efisiensi pendingin</h3>${efRows ? `<div class="tw"><table><thead><tr><th>Sistem</th><th class="n">kW/TR</th><th class="n">Acuan</th><th>Status</th></tr></thead><tbody>${efRows}</tbody></table></div><p class="small muted" style="margin-top:6px">Acuan nasional di dataset BEAT: chiller berpendingin air 0,61, udara 1,18 kW/TR (setara COP minimum SNI 6390:2020); AC split 0,84; VRF 0,92.</p>` : '<p class="muted">Tidak ada data pendingin.</p>'}</div>
+    </div>
+    <div class="row no-print" style="margin-top:16px"><button type="button" class="btn dark" data-act="cetak">${ikon('cetak')} Cetak atau simpan PDF</button></div>
+  </section>`;
+}
+function numCtl(path, label, unit, v, ro, hint) {
+  const id = 'f' + (++uid);
+  return `<div class="f"><label for="${id}">${esc(label)} <span class="u">(${esc(unit)})</span></label><input id="${id}" type="number" inputmode="decimal" step="any" min="0" data-p="${path}" data-t="num" data-re="1" value="${esc(v)}"${ro ? ' readonly' : ''}>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}</div>`;
+}
+
+// ---- metode
+function metodeHtml(p, H, id) {
+  const M = A.METODE;
+  return `<section class="card">${judul(id, 'Rumus, data acuan, dan perbedaannya dari BEAT. Baca ini sebelum memakai hasil untuk laporan.')}
+    <h3 class="sub">Rumus inti</h3>
+    <div class="tw"><table><tbody>
+      <tr><td>Jam operasi</td><td>jam/hari × hari/minggu × minggu/tahun</td></tr>
+      <tr><td>AC unit</td><td>kapasitas (kW) × unit ÷ COP × faktor beban × jam. COP dari EER (BTU/jam per W) = EER ÷ 3,412; dari kW/TR = 3,516 ÷ kW/TR</td></tr>
+      <tr><td>Chiller</td><td>TR per chiller × jumlah × faktor beban × kW/TR × jam + daya pompa dan menara × jam</td></tr>
+      <tr><td>AHU / DOAS</td><td>daya kipas × unit × jam, atau aliran (m³/jam) × SFP ÷ 1.000 × unit × jam (1 CFM = 1,699 m³/jam)</td></tr>
+      <tr><td>Pencahayaan</td><td>armatur × lampu × W ÷ 1.000 × jam × 0,8 bila ada sensor; LPD = W ÷ m²</td></tr>
+      <tr><td>Lift</td><td>terukur, atau 7,5% × (pendinginan + ventilasi + pencahayaan + air panas)</td></tr>
+      <tr><td>Peralatan</td><td>daftar (W × unit × faktor × jam), atau persen bawaan per tipe gedung: kantor 25%, ritel 15%, lainnya 20%</td></tr>
+      <tr><td>IKE</td><td>(konsumsi listrik + energi bahan bakar) ÷ GFA. Konsumsi listrik = impor PLN + PLTS</td></tr>
+      <tr><td>Emisi</td><td>impor PLN × faktor emisi + bahan bakar × faktor IPCC + Σ muatan × unit × laju bocor × GWP</td></tr>
+      <tr><td>Payback</td><td>investasi ÷ penghematan rupiah per tahun</td></tr>
+    </tbody></table></div>
+    <h3 class="sub" style="margin-top:20px">Data acuan</h3>
+    <ul class="small" style="padding-left:18px;max-width:90ch">
+      <li>Batas daya pencahayaan dan tingkat pencahayaan per ruang: SNI 6197:2020, seperti dimuat dataset BEAT.</li>
+      <li>Pembanding IKE: BPPT 2020 (kantor, hotel, rumah sakit) dan C40 Cities 2023 (mal, hunian di Jakarta); praktik terbaik LEED. Semua dari dataset BEAT.</li>
+      <li>Faktor emisi listrik bawaan 0,78 kgCO₂e/kWh (dataset BEAT). Faktor bahan bakar dan nilai kalor: IPCC 2006, hanya CO₂.</li>
+      <li>GWP refrigeran: IPCC AR4, 100 tahun.</li>
+      <li>Persentase penghematan tindakan mengikuti BEAT, kecuali yang ditandai Electra pada tabel peluang penghematan.</li>
+    </ul>
+    <h3 class="sub" style="margin-top:20px">Perbedaan dari BEAT</h3>
+    <ul class="small" style="padding-left:18px;max-width:90ch">${M.beda.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+    <h3 class="sub" style="margin-top:20px">Kaitan dengan standar</h3>
+    <ul class="small" style="padding-left:18px;max-width:90ch">
+      <li>ISO 50002 (audit energi): langkah 1–9 adalah pengumpulan data dan analisis; hasil dan rekomendasi adalah peluang perbaikan dan pelaporan.</li>
+      <li>ISO 50001 / ISO 50006: IKE dapat dipakai sebagai EnPI, dan total energi tahunan sebagai baseline energi.</li>
+      <li>ISO 14064-1: listrik PLN = emisi tidak langsung energi impor (cakupan 2); bahan bakar dan kebocoran refrigeran = emisi langsung (cakupan 1).</li>
+    </ul>
+    <div class="note" style="margin-top:18px">${esc(M.atribusi)} Praktikum ini adalah latihan dan tidak menggantikan audit energi oleh auditor bersertifikat.</div>
+  </section>`;
+}
+
+// ---- kasus
+function pilihKasusHtml() {
+  const sk = skorTersimpan();
+  return `<section class="card"><div class="ph"><div><h2>Kasus latihan berpenilaian</h2><p>Pilih gedung. Anda mengisi data operasionalnya, lalu menjawab delapan soal: IKE, sistem terbesar, posisi terhadap pembanding, tindakan hemat, emisi, dan payback. Nilai lulus 70. Semua gedung fiktif.</p></div></div>
+    <div class="cases">${A.KASUS.map(k => {
+      const s = sk[k.id];
+      return `<button type="button" class="case" data-kasus="${k.id}"><span class="meta"><span class="badge info">${esc(k.tingkatSulit)}</span>${s ? `<span class="badge ${s.lulus ? 'ok' : 'warn'}">${s.lulus ? ikon('ok') + 'lulus' : 'belum lulus'} · terbaik ${fmt(s.terbaik, 0)}</span>` : ''}</span><h3>${esc(k.judul)}</h3><p>${esc(k.ringkas)}</p><span class="small muted">${esc(k.data.gedung.kota)} · GFA ${fmt(k.data.gedung.gfa)} m²</span></button>`;
+    }).join('')}</div></section>`;
+}
+function pilihIsiHtml() {
+  const k = kasusById(ST.aktif);
+  return `<section class="card"><div class="ph"><div><h2>${esc(k.judul)}</h2><p>${esc(k.ringkas)}</p></div></div>
+    <p class="lead">Bagaimana Anda ingin memulai?</p>
+    <div class="choice">
+      <button type="button" data-isi="sendiri"><b>Isi sendiri dari lembar data</b><span>Formulir kosong. Salin data dari lembar lapangan seperti auditor di lokasi. Ketepatan isian ikut diperiksa setelah jawaban dikirim.</span></button>
+      <button type="button" data-isi="muat"><b>Muat data ke formulir</b><span>Data sudah terisi. Fokus pada analisis: membaca ringkasan, menghitung IKE, emisi, dan payback.</span></button>
+    </div>
+    <div class="row" style="margin-top:16px"><button type="button" class="btn ghost" data-act="gantiKasus">${ikon('kiri')} Kembali ke daftar kasus</button></div></section>`;
+}
+function tabelData(judulT, kolom, baris) {
+  if (!baris.length) return '';
+  return `<h4>${esc(judulT)}</h4><div class="tw"><table><thead><tr>${kolom.map(c => `<th${c[2] ? ' class="n"' : ''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${baris.map(r => `<tr>${kolom.map(c => `<td${c[2] ? ' class="n"' : ''}>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const jadwalTeks = (it, jd) => `${it.jam === '' || it.jam == null ? jd.jam : it.jam} j × ${it.hari === '' || it.hari == null ? jd.hari : it.hari} h × ${it.minggu === '' || it.minggu == null ? jd.minggu : it.minggu} mg`;
+const yaTidak = v => v === 'ya' ? 'ya' : 'tidak';
+function lembarHtml(p, H, id) {
+  const k = kasusById(ST.aktif);
+  const d = k.data, g = d.gedung, jd = d.jadwal;
+  const N = (v, dd) => fmt(A.num(v), dd || 0);
+  const ac = d.pendingin.filter(x => !isChiller(x)), ch = d.pendingin.filter(isChiller);
+  const satKap = { ton: 'TR', btu: 'BTU/jam', kw: 'kW' };
+  const metr = m => (A.METRIK_AC[m] || { label: m }).label;
+  let h = `<section class="card sheet">${judul(id, 'Data hasil survei lapangan. Gedung dan angka fiktif. ' + (sesi().isi === 'sendiri' ? 'Salin ke formulir langkah berikutnya.' : 'Data ini sudah dimuat ke formulir.'))}`;
+  h += `<h4>Data gedung</h4><div class="tw"><table><tbody>
+    <tr><td>Nama</td><td>${esc(g.nama)}, ${esc(g.alamat)}, ${esc(g.kota)}</td></tr>
+    <tr><td>Tipe</td><td>${esc(A.TIPE_GEDUNG[g.tipe].label)}, ${esc(g.subtipe)}; dibangun ${g.tahun}; ${g.lantaiAtas} lantai + ${g.lantaiBawah} basement</td></tr>
+    <tr><td>Luas</td><td>GFA ${N(g.gfa)} m²; luas ber-AC ${N(g.luasAC)} m²</td></tr>
+    <tr><td>Tagihan PLN 12 bulan</td><td>${N(g.tagihan)} kWh</td></tr>
+    <tr><td>Jadwal</td><td>${jd.jam} jam/hari, ${jd.hari} hari/minggu, ${jd.minggu} minggu/tahun; ${N(jd.penghuni)} penghuni; setpoint ${jd.setpoint} °C; BMS ${yaTidak(jd.bms)}${jd.pvMode === 'kwh' ? `; PLTS ${N(jd.pvKwh)} kWh/tahun` : ''}</td></tr>
+  </tbody></table></div>`;
+  h += tabelData('Chiller', [['Nama', r => esc(r.nama)], ['Tipe', r => esc(A.TIPE_PENDINGIN[r.tipe].label)], ['Tahun', r => r.tahun], ['TR/unit × unit', r => `${N(r.kapTr)} × ${r.unit}`, 1], ['Efisiensi', r => `${fmt(r.efNilai, 2)} ${r.efMetrik === 'cop' ? 'COP' : 'kW/TR'}`, 1], ['Beban', r => r.beban + '%', 1], ['Pompa + menara', r => N(r.auxKw) + ' kW', 1], ['VSD', r => yaTidak(r.vsd)], ['Refrigeran', r => `${esc(r.refrigeran)}, ${N(r.kg)} kg/unit, bocor ${r.bocor}%`], ['Jadwal', r => jadwalTeks(r, jd)]], ch);
+  h += tabelData('AC unit', [['Nama', r => esc(r.nama)], ['Tipe', r => esc(A.TIPE_PENDINGIN[r.tipe].label)], ['Tahun', r => r.tahun], ['Kapasitas × unit', r => `${fmt(r.kap, 1)} ${satKap[r.kapSat]} × ${r.unit}`, 1], ['Efisiensi', r => `${fmt(r.efNilai, 2)} ${esc(metr(r.efMetrik))}`, 1], ['Beban', r => r.beban + '%', 1], ['Refrigeran', r => `${esc(r.refrigeran)}, ${fmt(r.kg, 1)} kg/unit, bocor ${r.bocor}%`], ['Jadwal', r => jadwalTeks(r, jd)]], ac);
+  h += tabelData('Ventilasi', [['Nama', r => esc(r.nama)], ['Tipe', r => esc(A.TIPE_VENTILASI[r.tipe].label)], ['Unit', r => r.unit, 1], ['Daya', r => isBesar(r) ? (r.metode === 'sfp' ? `${N(r.aliran)} ${r.aliranSat === 'cfm' ? 'CFM' : 'm³/jam'} × SFP ${fmt(r.sfp, 2)}` : `${fmt(r.dayaKw, 1)} kW/unit`) : `${N(r.dayaW)} W/unit`, 1], ['VSD / DCV / kritis', r => isBesar(r) ? `${yaTidak(r.vsd)} / ${yaTidak(r.dcv)} / ${yaTidak(r.kritis)}` : '–'], ['Jadwal', r => jadwalTeks(r, jd)]], d.ventilasi);
+  h += tabelData('Pencahayaan', [['Ruang', r => `${esc(r.nama)}<br><span class="small muted">${esc(A.RUANG_BY[r.ruang].nama)}</span>`], ['Luas', r => N(r.luas) + ' m²', 1], ['Lampu', r => esc(A.LAMPU[r.lampu].label)], ['Armatur × lampu × W', r => `${N(r.fixture)} × ${A.LAMPU[r.lampu].tabung ? r.tabung : 1} × ${r.watt} W`, 1], ['Sensor', r => yaTidak(r.sensor)], ['Jadwal', r => jadwalTeks(r, jd)]], d.cahaya);
+  if (!d.na.lift) h += `<h4>Lift dan eskalator</h4><p>${d.lift.lift} lift (VVVF ${yaTidak(d.lift.vvvf)}, regeneratif ${yaTidak(d.lift.regen)}), energi lift ${d.lift.kwhLift ? N(d.lift.kwhLift) + ' kWh/tahun' : 'tidak diukur'}${A.num(d.lift.eskalator) > 0 ? `; ${d.lift.eskalator} eskalator, rata-rata ${d.lift.dayaEskalator} kW saat beroperasi` : ''}.</p>`;
+  h += tabelData('Air panas', [['Nama', r => esc(r.nama)], ['Tipe', r => r.tipe === 'boiler' ? 'Boiler ' + esc(A.BBM[r.bbm].label) : esc(r.tipe)], ['Konsumsi', r => r.tipe === 'boiler' ? `${N(r.konsumsi)} ${A.BBM[r.bbm].satuan}/tahun` : `${fmt(r.dayaKw, 1)} kW × ${r.unit}`, 1], ['Efisiensi', r => (r.efisiensi || '–') + '%', 1], ['Kapasitas', r => r.kapasitasKw ? N(r.kapasitasKw) + ' kW' : '–', 1]], d.na.airPanas ? [] : d.airPanas);
+  if (d.alat.mode === 'daftar') h += tabelData('Peralatan', [['Nama', r => esc(r.nama)], ['Jumlah × W', r => `${N(r.unit)} × ${N(r.dayaW)} W`, 1], ['Faktor pakai', r => r.faktor + '%', 1], ['Jadwal', r => jadwalTeks(r, jd)]], d.alat.items);
+  else h += `<h4>Peralatan</h4><p>Tidak didata satu per satu. Pakai perkiraan ${d.alat.persen}% dari sistem.</p>`;
+  h += `<h4>Catatan lapangan</h4><ul>${k.catatanLapangan.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  h += `<h4>Asumsi ekonomi</h4><p>Tarif listrik Rp${fmt(d.ekon.tarif, 2)}/kWh; faktor emisi ${fmt(d.ekon.ef, 2)} kgCO₂e/kWh; LPG Rp${fmt(d.ekon.hargaLpg)}/kg; solar Rp${fmt(d.ekon.hargaSolar)}/liter.</p>`;
+  return h + '</section>';
+}
+function jawabanHtml(p, H, id) {
+  const k = kasusById(ST.aktif), s = sesi();
+  const soal = A.soalKasus(k);
+  const nilai = s.nilai;
+  const jw = s.jawaban || {};
+  const fmtKunci = q => q.jenis === 'angka' ? fmt(q.kunci, q.kunci < 10 ? 2 : 1) + ' ' + q.satuan : q.jenis === 'pilih' ? esc((q.pilihan.find(o => o.id === q.kunci) || {}).label) : q.kunci.map(idK => esc((q.pilihan.find(o => o.id === idK) || {}).label)).join('; ') || 'tidak ada';
+  const qs = soal.map((q, n) => {
+    const r = nilai ? nilai.rinci.find(x => x.id === q.id) : null;
+    const dis = nilai ? ' disabled' : '';
+    let ans = '';
+    if (q.jenis === 'angka') ans = `<input type="text" inputmode="decimal" aria-label="Jawaban soal ${n + 1}" data-jw="${q.id}" value="${esc(jw[q.id] == null ? '' : jw[q.id])}"${dis}> <span class="muted">${esc(q.satuan)}</span>`;
+    else if (q.jenis === 'pilih') ans = q.pilihan.map(o => `<label class="opt"><input type="radio" name="q-${q.id}" data-jw="${q.id}" value="${o.id}"${jw[q.id] === o.id ? ' checked' : ''}${dis}>${esc(o.label)}</label>`).join('');
+    else ans = q.pilihan.map(o => `<label class="opt"><input type="checkbox" data-jwc="${q.id}" value="${o.id}"${(jw[q.id] || []).includes(o.id) ? ' checked' : ''}${dis}>${esc(o.label)}</label>`).join('');
+    const fb = r ? `<div class="fb"><span class="badge ${r.benar ? 'ok' : r.poin > 0 ? 'warn' : 'bad'}">${ikon(r.benar ? 'ok' : 'x')}${fmt(r.poin, 1)}/${q.bobot}</span>Kunci: <b>${fmtKunci(q)}</b>. ${esc(q.cara)}</div>` : '';
+    return `<div class="q${r ? (r.benar ? ' benar' : ' salah') : ''}"><div class="qh"><span class="qn">${n + 1}</span><span class="qt">${esc(q.tanya)}</span><span class="qb">${q.bobot} poin${q.toleransi ? ` · toleransi ${q.toleransi}%` : ''}</span></div><div class="ans">${ans}</div>${fb}</div>`;
+  }).join('');
+  const asumsi = `<details class="more"${nilai ? '' : ' open'}><summary>Tabel asumsi penghematan dan acuan efisiensi</summary><div class="tw"><table><thead><tr><th>Tindakan</th><th>Asumsi</th></tr></thead><tbody>${k.pilihanEcm.map(e => `<tr><td>${esc(A.ECM[e].nama)}</td><td class="small">${esc(A.ECM[e].asumsi)}</td></tr>`).join('')}</tbody></table></div></details>`;
+  let atas = '';
+  if (nilai) {
+    let cek = '';
+    if (s.isi === 'sendiri') {
+      const Hk = A.hitung(k.data);
+      const baris = Hk.pemakai.map((x, i) => {
+        const u = H.pemakai.find(y => y.kode === x.kode);
+        const uv = u ? u.kwh : 0;
+        const dv = x.kwh > 0 ? (uv - x.kwh) / x.kwh * 100 : (uv > 0 ? 100 : 0);
+        const ok = Math.abs(dv) <= 5;
+        return `<tr><td>${esc(x.label)}</td><td class="n">${kwh(uv)}</td><td class="n">${kwh(x.kwh)}</td><td>${ok ? `<span class="badge ok">${ikon('ok')}tepat</span>` : `<span class="badge bad">${ikon('awas')}selisih ${fmt(dv, 1)}%</span>`}</td></tr>`;
+      }).join('');
+      cek = `<h4 class="mini">Ketepatan isian formulir</h4><div class="tw"><table><thead><tr><th>Sistem</th><th class="n">Isian Anda</th><th class="n">Data kasus</th><th>Status</th></tr></thead><tbody>${baris}</tbody></table></div><p class="small muted" style="margin-top:6px">Tidak dinilai, tetapi selisih di sini biasanya menjelaskan jawaban yang meleset. Toleransi 5%.</p>`;
+    }
+    atas = `<div class="card flat" style="margin-bottom:16px"><div class="skor"><div class="ring" style="--v:${Math.min(100, nilai.skor)}"><span>${fmt(nilai.skor, 0)}</span></div><div><h3 class="sub" style="margin:0">${nilai.lulus ? 'Lulus' : 'Belum lulus'}</h3><p class="muted">Nilai lulus 70. Pembahasan ada di bawah tiap soal.</p><div class="row" style="margin-top:10px"><button type="button" class="btn dark" data-step="hasil">Buka hasil lengkap ${ikon('kanan')}</button><button type="button" class="btn" data-act="ulangJawab">${ikon('ulang')} Ulangi soal</button></div></div></div>${cek}</div>`;
+  }
+  return `<section class="card">${judul(id, 'Jawab dari langkah Ringkasan energi dan data tiap sistem. Hasil lengkap terbuka setelah jawaban dikirim.')}${atas}${qs}${asumsi}
+    ${nilai ? '' : `<div class="row" style="margin-top:16px"><button type="button" class="btn pri" data-act="kirim">${ikon('centang')} Kirim jawaban</button><span class="small muted" id="kirimInfo"></span></div>`}</section>`;
+}
+
+// ------------------------------------------------------------ perbarui keluaran tanpa render ulang
+function segarkan() {
+  const p = P(); if (!p) return;
+  const H = A.hitung(p);
+  document.querySelectorAll('[data-out]').forEach(el => {
+    const o = el.dataset.out;
+    const [sec, i] = o.split('.');
+    if (sec === 'total') {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = i === 'alat' ? `<div class="total"><span>Total peralatan${H.plugEstimasi ? ' (perkiraan)' : ''}</span><b>${kwh(H.ePlug)} kWh/tahun</b></div>` : totalSec(i, H);
+      el.innerHTML = tmp.firstElementChild.innerHTML;
+    } else if (sec === 'jadwal') el.innerHTML = `<span>Jam operasi gedung: <b>${fmt(A.jamTahun({}, p.jadwal))} jam/tahun</b></span>`;
+    else if (sec === 'lift') el.innerHTML = outLift(H);
+    else el.innerHTML = outItem(sec, +i, p, H);
+  });
+  document.querySelectorAll('.f').forEach(f => {
+    const inp = f.querySelector('[data-p]');
+    if (!inp || !f.querySelector('.req')) return;
+    f.classList.toggle('kosong', inp.value === '');
+  });
+  renderSteps();
+  simpan();
+}
+
+// ------------------------------------------------------------ peristiwa
+const panel = document.getElementById('panel');
+function terapkanNilai(el) {
+  const p = P(); if (!p) return;
+  const path = el.dataset.p;
+  let v = el.value;
+  if (el.dataset.t === 'num') v = v === '' ? '' : (Number.isFinite(parseFloat(v)) ? parseFloat(v) : '');
+  const obj = setPath(p, path, v);
+  const def = defFor(path);
+  if (def && def.set) def.set(obj, v);
+}
+panel.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.p && el.tagName === 'INPUT') { if (el.readOnly) return; terapkanNilai(el); if (!el.dataset.re) segarkan(); }
+  if (el.dataset.jw && el.type === 'text') { const s = sesi(); s.jawaban[el.dataset.jw] = el.value; simpan(); }
+});
+panel.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.p) {
+    if (el.readOnly) return;
+    if (el.tagName === 'SELECT') terapkanNilai(el);
+    if (el.dataset.re) { render(); simpan(); } else segarkan();
+    return;
+  }
+  if (el.dataset.na) { P().na[el.dataset.na] = el.checked; render(); simpan(); return; }
+  const s = sesi();
+  if (el.dataset.jw && el.type === 'radio') { s.jawaban[el.dataset.jw] = el.value; simpan(); }
+  if (el.dataset.jwc) {
+    const id = el.dataset.jwc;
+    const set = new Set(s.jawaban[id] || []);
+    el.checked ? set.add(el.value) : set.delete(el.value);
+    s.jawaban[id] = [...set]; simpan();
+  }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.mode) { if (ST.mode !== b.dataset.mode) { ST.mode = b.dataset.mode; render(true); simpan(); } return; }
+  if (b.dataset.step) { ST.langkah[ST.mode] = b.dataset.step; render(true); simpan(); return; }
+  if (b.dataset.seg) {
+    const p = P(); const obj = setPath(p, b.dataset.seg, b.dataset.v);
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    void obj; segarkan(); return;
+  }
+  if (b.dataset.add) {
+    const p = P(); const sec = b.dataset.add;
+    const arr = sec === 'alat' ? p.alat.items : p[sec];
+    arr.push(BARU[sec](p)); render(); simpan();
+    const items = panel.querySelectorAll('.item'); const last = items[items.length - 1];
+    if (last) { last.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = last.querySelector('input,select'); f && f.focus({ preventScroll: true }); }
+    return;
+  }
+  if (b.dataset.del || b.dataset.dup) {
+    const p = P(); const path = b.dataset.del || b.dataset.dup; const i = +b.dataset.i;
+    const arr = path === 'alat.items' ? p.alat.items : p[path];
+    if (b.dataset.del) arr.splice(i, 1); else arr.splice(i + 1, 0, salin(arr[i]));
+    render(); simpan(); return;
+  }
+  if (b.dataset.kasus) { ST.aktif = b.dataset.kasus; if (!ST.kasus[ST.aktif]) ST.kasus[ST.aktif] = { isi: null, proyek: null, jawaban: {}, nilai: null }; ST.langkah.kasus = 'lembar'; render(true); simpan(); return; }
+  if (b.dataset.isi) {
+    const k = kasusById(ST.aktif), s = sesi();
+    s.isi = b.dataset.isi;
+    if (s.isi === 'muat') s.proyek = salin(k.data);
+    else { s.proyek = A.proyekKosong(); s.proyek.ekon = salin(k.data.ekon); s.proyek.gedung.tipe = k.data.gedung.tipe; s.proyek.gedung.subtipe = A.TIPE_GEDUNG[k.data.gedung.tipe].sub[0]; }
+    s.jawaban = {}; s.nilai = null; ST.langkah.kasus = 'lembar'; render(true); simpan(); return;
+  }
+  const act = b.dataset.act;
+  if (!act) return;
+  if (act === 'gantiKasus') { ST.aktif = null; render(true); simpan(); }
+  else if (act === 'kirim') kirimJawaban(b);
+  else if (act === 'ulangJawab') { const s = sesi(); s.nilai = null; s.jawaban = {}; render(true); simpan(); }
+  else if (act === 'cetak') window.print();
+  else if (act === 'ekspor') ekspor();
+  else if (act === 'impor') document.getElementById('fileIn').click();
+  else if (act === 'baru') mulaiBaru(b);
+});
+function kirimJawaban(btn) {
+  const s = sesi(); const k = kasusById(ST.aktif);
+  const soal = A.soalKasus(k);
+  const kosong = soal.filter(q => q.jenis !== 'centang' && (s.jawaban[q.id] == null || s.jawaban[q.id] === '')).length;
+  if (kosong && btn.dataset.yakin !== '1') {
+    btn.dataset.yakin = '1';
+    document.getElementById('kirimInfo').textContent = `${kosong} soal belum dijawab. Klik sekali lagi untuk tetap mengirim.`;
+    return;
+  }
+  const jw = {};
+  soal.forEach(q => { const v = s.jawaban[q.id]; jw[q.id] = q.jenis === 'angka' ? parseAngka(v) : v; });
+  s.nilai = A.nilaiJawaban(soal, jw);
+  catatSkor(k.id, s.nilai);
+  render(true); simpan();
+  toast(`Nilai ${fmt(s.nilai.skor, 0)}. ${s.nilai.lulus ? 'Lulus.' : 'Belum lulus, pelajari pembahasannya.'}`);
+}
+function mulaiBaru(btn) {
+  if (btn.dataset.yakin !== '1') {
+    btn.dataset.yakin = '1'; btn.classList.add('warn');
+    const sp = btn.querySelector('span'); const lama = sp.textContent; sp.textContent = 'Klik lagi untuk mengosongkan';
+    setTimeout(() => { btn.dataset.yakin = ''; btn.classList.remove('warn'); sp.textContent = lama; }, 3500);
+    return;
+  }
+  btn.dataset.yakin = ''; btn.classList.remove('warn'); btn.querySelector('span').textContent = 'Mulai baru';
+  if (ST.mode === 'kasus' && sesi()) { ST.kasus[ST.aktif] = { isi: null, proyek: null, jawaban: {}, nilai: null }; }
+  else { ST.alat = A.proyekKosong(); ST.langkah.alat = 'gedung'; }
+  render(true); simpan(); toast('Isian dikosongkan.');
+}
+function ekspor() {
+  const p = P();
+  if (!p) { toast('Pilih kasus terlebih dahulu.'); return; }
+  const nama = (p.gedung.nama || 'gedung').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gedung';
+  const blob = new Blob([JSON.stringify({ format: 'electra-audit-gedung', v: 1, proyek: p }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `audit-${nama}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.getElementById('fileIn').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      const p = d && d.format === 'electra-audit-gedung' ? d.proyek : d;
+      if (!p || !p.gedung || !p.jadwal || !Array.isArray(p.pendingin)) throw new Error('bentuk');
+      const dasar = A.proyekKosong();
+      ['gedung', 'jadwal', 'lift', 'alat', 'na', 'ekon'].forEach(k => { p[k] = Object.assign({}, dasar[k], p[k] || {}); });
+      ['pendingin', 'ventilasi', 'cahaya', 'airPanas'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
+      if (!Array.isArray(p.alat.items)) p.alat.items = [];
+      ST.mode = 'alat'; ST.alat = p; ST.langkah.alat = 'gedung';
+      render(true); simpan(); toast('Berkas dibuka di mode Alat bebas.');
+    } catch (err) { toast('Berkas tidak dapat dibaca. Pastikan berkas JSON dari aplikasi ini.'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+});
+
+// tooltip batang
+const tt = document.getElementById('tt');
+function tampilTt(el, x, y) { tt.textContent = el.dataset.tt; tt.classList.add('on'); const w = tt.offsetWidth; tt.style.left = Math.min(window.innerWidth - w - 8, x + 12) + 'px'; tt.style.top = (y + 14) + 'px'; }
+panel.addEventListener('mousemove', e => { const el = e.target.closest('[data-tt]'); if (el) tampilTt(el, e.clientX, e.clientY); else tt.classList.remove('on'); });
+panel.addEventListener('mouseleave', () => tt.classList.remove('on'));
+panel.addEventListener('focusin', e => { const el = e.target.closest('[data-tt]'); if (el) { const r = el.getBoundingClientRect(); tampilTt(el, r.left + r.width / 2, r.bottom - 6); } });
+panel.addEventListener('focusout', () => tt.classList.remove('on'));
+
+document.getElementById('atribusi').textContent = A.METODE.atribusi + ' Data kasus latihan fiktif. Isian tersimpan di peramban ini saja.';
+// Mode awal dari URL (?mode=kasus) bila disematkan dari halaman lain.
+try { const q = new URLSearchParams(location.search); if (q.get('mode') === 'kasus' || q.get('mode') === 'alat') ST.mode = q.get('mode'); } catch (e) {}
+render();
+})();
+</script>
+</body>
+</html>
