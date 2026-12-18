@@ -100,13 +100,16 @@ for (const k of Object.keys(M)) {
 }
 
 test('kartu, halaman modul, dan tab Video S6 tampil ringkas', () => {
-  assert.match(html, /var ringkas = it\.trackId === 'S6';/);
+  // Jalur bermateri lengkap (S6, dan S24 ISO) ditentukan TRACK_EXTRA[track].materi.
+  assert.match(html, /function esaJalurMateri\(trackId\) \{\n  return !!\(typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA\[trackId\] && TRACK_EXTRA\[trackId\]\.materi\);/);
+  assert.match(baca('data/app-data.js'), /'S6': \{[^\n]*materi: '\/data\/materi-s6\.js'/, 'S6 tetap jalur bermateri');
+  assert.match(html, /var ringkas = esaJalurMateri\(it\.trackId\);/);
   assert.match(html, /\(ringkas \? '' : '<div class="crs-card-cat">'/, 'baris kategori kartu S6 harus hilang');
   assert.match(html, /getElementById\('modul-meta'\)\.innerHTML = _ringkas \? ''/, 'meta 📚/🎓 S6 harus hilang');
   assert.match(html, /class="esa-vid-sampul"/, 'video S6 harus ditutup sampul');
   assert.ok(!/insertAdjacentHTML\([^)]*esa-materi-pintu/.test(html) && !html.includes('class="esa-materi-pintu"'), 'kartu "Bahan belajar" tidak boleh dipasang lagi');
-  assert.match(html, /if \(trackId === 'S6'\) \{ const _sk0 = document\.getElementById\('video-info-skttk'\)/, 'kotak SKTTK disembunyikan untuk S6');
-  assert.match(html, /if \(trackId === 'S6'\) insBlock\.style\.setProperty\('display', 'none', 'important'\)/, 'kartu instruktur disembunyikan untuk S6');
+  assert.match(html, /if \(esaJalurMateri\(trackId\)\) \{ const _sk0 = document\.getElementById\('video-info-skttk'\)/, 'kotak SKTTK disembunyikan untuk S6');
+  assert.match(html, /if \(esaJalurMateri\(trackId\)\) insBlock\.style\.setProperty\('display', 'none', 'important'\)/, 'kartu instruktur disembunyikan untuk S6');
 });
 
 test('kuis S6 bertahap: teori → hitungan → studi kasus, ringkas → kompleks', () => {
@@ -117,7 +120,7 @@ test('kuis S6 bertahap: teori → hitungan → studi kasus, ringkas → kompleks
   const q = vm.createContext({});
   const balik = x => x.slice().reverse();
   vm.runInContext(html.slice(a, b) + ';this.esaKuisBertahap = esaKuisBertahap; this.esaTahapSoal = esaTahapSoal; this.esaBobotSoal = esaBobotSoal;', q);
-  vm.runInContext(baca('data/quiz-bank-s6.js').replace('window.QUIZ_BANK_S6', 'this.BANK'), q);
+  vm.runInContext(baca('data/quiz-bank-s6.js').replaceAll('window.QUIZ_BANK_S6', 'this.BANK'), q);
   for (const [kode, bank] of Object.entries(q.BANK)) {
     for (const ukuran of [50, 25]) {
       const kuis = q.esaKuisBertahap(bank, ukuran, balik);

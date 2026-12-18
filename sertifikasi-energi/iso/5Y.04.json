@@ -1,0 +1,887 @@
+{
+  "kode": "5Y.04",
+  "judul": "Asesmen Energi Sistem Pompa",
+  "standar": "ISO/ASME 14414:2019",
+  "klausul": "Seluruh dokumen: klausul 1–6 serta Lampiran A (normatif) dan Lampiran B–H (informatif)",
+  "elemen": [
+    "Mengorganisasi asesmen sistem pompa: tim, tujuan, batas sistem, rencana aksi, jadwal, dan data awal termasuk biaya energi",
+    "Memilih level asesmen 1, 2, atau 3, melakukan pra-penyaringan dan walk-through, lalu mengumpulkan data sistem dan baseline energi tahunan",
+    "Mengukur tekanan, laju alir, dan daya masukan, lalu menilai titik operasi terhadap BEP, efisiensi pompa, efisiensi sistem, dan daya parasitik",
+    "Menghitung penghematan dari kontrol aliran, hukum afinitas, dan pengaturan pompa paralel, lalu menyusun laporan sesuai Lampiran A"
+  ],
+  "bukti": "Satu paket asesmen untuk satu sistem pompa: rencana aksi dan daftar tim, lembar pra-penyaringan, matriks data per level, lembar ukur tekanan, laju alir, dan daya dengan validasi silang, perhitungan titik operasi dan efisiensi, perhitungan penghematan per bin beban, serta kerangka laporan akhir dengan lampiran data mentah.",
+  "tujuan": [
+    "Menjelaskan lingkup, istilah, dan struktur ISO/ASME 14414:2019 serta perbedaan Level 1, Level 2, dan Level 3",
+    "Menghitung head total, daya hidrolik, efisiensi pompa, efisiensi wire-to-water, dan energi spesifik dari data ukur lapangan",
+    "Menentukan titik operasi dari kurva pompa dan kurva sistem, lalu menilai dampak throttling, bypass, VSD, trimming impeller, dan pompa paralel",
+    "Menyusun perhitungan penghematan tahunan dan laporan asesmen yang dapat ditinjau ulang oleh pihak ketiga"
+  ],
+  "konsep": [
+    "ISO/ASME 14414 adalah standar internasional untuk asesmen energi sistem pompa. Edisi yang berlaku adalah edisi kedua, terbit Januari 2019, disusun ISO/TC 115 Pompa bersama komite standar asesmen energi ASME. Edisi ini menggantikan edisi 2015 beserta Amandemen 1:2016, dan ISO menegaskannya kembali pada 2024. Standar ini sukarela. Tujuannya mengetahui konsumsi energi sistem pompa yang sudah ada, lalu menemukan cara menaikkan efisiensinya. Yang dinilai adalah seluruh sistem, dari listrik yang masuk sampai kerja yang benar-benar diterima proses.",
+    "Standar ini dipakai untuk sistem terbuka dan tertutup di industri, gedung, fasilitas komersial, dan utilitas kota seperti PDAM. Fokusnya pompa berpenggerak motor listrik, tetapi juga berlaku untuk penggerak turbin uap atau mesin. Ada hal yang sengaja tidak diatur: cara mendesain sistem pompa, pelatihan dan sertifikasi orang, cara mengukur dan mengkalibrasi alat, analisis biaya investasi, serta pengukuran dan verifikasi penghematan. Standar tetap meminta rencana aksi asesmen. Keselamatan operasi selama pengambilan data menjadi tanggung jawab personel fasilitas.",
+    "Inti metode ada di klausul 4 sampai 6. Klausul 4 mengatur tim, dukungan manajemen, komunikasi, akses, tujuan dan batas, rencana aksi, jadwal rapat, dan data awal termasuk biaya energi. Klausul 5 mengatur tiga level asesmen, walk-through, kebutuhan fungsional, batas sistem, data yang diperlukan, pengukuran tekanan, laju alir, dan daya, validasi silang, serta rapat penutupan. Klausul 6 mengatur laporan akhir, data untuk tinjauan pihak ketiga, dan tinjauan laporan oleh tim. Lampiran A wajib, berisi isi laporan. Lampiran B sampai H informatif.",
+    "Secara teknis, asesmen pompa selalu kembali ke satu gambaran: kurva pompa bertemu kurva sistem di titik operasi. Energi terbuang bila titik itu jauh dari BEP, bila katup dicekik, bila aliran dikembalikan lewat bypass, atau bila jumlah pompa yang jalan tidak mengikuti kebutuhan. Hukum afinitas, VSD, trimming impeller, dan pengaturan pompa paralel adalah alat untuk menggeser titik operasi. Hasil asesmen menjadi masukan audit energi menurut ISO 50002, rencana aksi ISO 50001, dan kewajiban konservasi energi dalam PP 33/2023."
+  ],
+  "map": {
+    "c": "Asesmen energi sistem pompa ISO/ASME 14414:2019",
+    "b": [
+      { "t": "Organisasi asesmen (klausul 4)", "l": ["Tim, asesor kompeten, wakil pemilik", "Rencana aksi dan jadwal rapat", "Data awal dan biaya energi 12 bulan"] },
+      { "t": "Level 1–3 dan walk-through", "l": ["Pra-penyaringan wajib di semua level", "Level 2 ukur sesaat, Level 3 logging", "Indikator boros saat walk-through"] },
+      { "t": "Kurva, titik operasi, dan BEP", "l": ["Kurva pompa H-Q dan efisiensi", "Kurva sistem: head statis + gesekan", "Posisi titik operasi terhadap BEP"] },
+      { "t": "Ukur, efisiensi, dan kontrol", "l": ["Tekanan, laju alir, daya masukan", "Efisiensi pompa dan wire-to-water", "Throttling, bypass, VSD, trimming"] },
+      { "t": "Penghematan dan laporan", "l": ["Afinitas, paralel, energi spesifik", "Penghematan per bin beban", "Lampiran A dan data mentah"] }
+    ]
+  },
+  "kunci": [
+    "Head total (m) = (p buang − p isap) ÷ (ρ × g) + beda tinggi alat ukur + (v buang² − v isap²) ÷ (2 × g)",
+    "Daya hidrolik (kW) = ρ × g × Q × H ÷ 1.000 dengan Q dalam m³/s; untuk air kira-kira Q (m³/h) × H (m) ÷ 367",
+    "Efisiensi pompa = daya hidrolik ÷ daya poros; efisiensi wire-to-water = daya hidrolik ÷ daya listrik masukan",
+    "Hukum afinitas: Q2/Q1 = n2/n1, H2/H1 = (n2/n1)², P2/P1 = (n2/n1)³; hanya tepat di sepanjang parabola tanpa head statis",
+    "Energi spesifik (kWh/m³) = daya listrik (kW) ÷ laju alir (m³/h); batas bawah teoretis = 0,002725 × head yang benar-benar dibutuhkan (m)",
+    "Penghematan tahunan (kWh) = jumlah (daya sebelum − daya sesudah) × jam operasi per bin; nilainya = kWh × biaya energi rata-rata 12 bulan"
+  ],
+  "praktik": [
+    "Isi lembar pra-penyaringan untuk semua pompa: daya motor, jam operasi, perkiraan biaya energi, cara kontrol, dan gejala boros, lalu pilih sistem untuk Level 2 atau Level 3",
+    "Hitung biaya energi rata-rata dari tagihan 12 bulan terakhir dengan semua komponen biaya, lalu sepakati periode berlakunya bersama tim",
+    "Ukur tekanan isap dan buang, laju alir, dan daya listrik masukan pada waktu yang sama, catat beda tinggi alat ukur, lalu hitung head total dan efisiensi",
+    "Bandingkan titik ukur dengan kurva pompa pabrikan dan data lain sebagai validasi silang sebelum menghitung peluang",
+    "Hitung titik operasi baru untuk setiap opsi kontrol memakai kurva sistem, bukan hanya hukum kubik, lalu jumlahkan penghematan per bin beban",
+    "Susun laporan akhir sesuai Lampiran A, lampirkan data mentah yang cukup untuk ditinjau pihak ketiga, dan minta seluruh anggota tim meninjaunya"
+  ],
+  "salah": [
+    "Menghitung penghematan VSD dengan hukum kubik langsung pada sistem yang head statisnya besar, sehingga penghematan dilebih-lebihkan",
+    "Memakai Level 2 dengan satu kali ukur untuk sistem yang alirannya berubah besar antara siang dan malam",
+    "Menghitung head hanya dari selisih tekanan tanpa koreksi beda tinggi alat ukur dan beda kecepatan di pipa isap dan buang",
+    "Menjalankan dua pompa paralel sepanjang waktu lalu mencekik katup, padahal satu pompa cukup memenuhi kebutuhan"
+  ],
+  "video": [
+    { "id": "pynEBHygwPM", "t": "Apa itu titik operasi pompa dan bagaimana mengaturnya", "ch": "Hydraulic Institute" },
+    { "id": "w_7pb9RN0LI", "t": "Kurva pompa dan kurva sistem", "ch": "Postcard Professor" },
+    { "id": "siXbmrNsoCQ", "t": "Hukum afinitas dan VFD: pelajaran tentang penghematan", "ch": "ABB Drives US" }
+  ],
+  "visual": {
+    "analogi": "Asesmen pompa seperti dokter yang memeriksa jantung bersama pembuluh darahnya. Pompa (jantung) bisa sehat, tetapi bila katup dicekik dan pipa menyempit, tenaganya terbuang. Ada pemeriksaan cepat (Level 1), cek laboratorium sekali (Level 2), dan rekam jantung 24 jam (Level 3).",
+    "angka": [
+      ["3", "level", "asesmen: penyaringan, ukur sesaat, logging"],
+      ["8", "lampiran", "A normatif, B sampai H informatif"],
+      ["2019", "edisi kedua", "ditegaskan kembali ISO pada 2024"],
+      ["n³", "daya", "hukum afinitas tanpa head statis"]
+    ],
+    "masuk": [
+      "Inventaris pompa, tagihan listrik 12 bulan, dan riwayat proyek energi",
+      "Kurva pompa, data papan nama motor, dan P&ID atau layar DCS",
+      "Data ukur tekanan, laju alir, daya, dan logging beban"
+    ],
+    "keluar": [
+      "Baseline energi tahunan dan energi spesifik tiap sistem",
+      "Daftar peluang dengan perhitungan penghematan",
+      "Laporan akhir sesuai Lampiran A beserta data mentah"
+    ],
+    "alur": [
+      ["mulai", "Bentuk tim dan sepakati tujuan serta batas sistem"],
+      ["proses", "Susun rencana aksi dan kumpulkan data awal", "Biaya energi, riwayat proyek, wawancara"],
+      ["proses", "Pra-penyaringan Level 1", "Urutkan menurut daya, jam operasi, dan biaya"],
+      ["putus", "Kebutuhan sistem berubah besar sepanjang waktu?", "Cukup Level 2: ukur satu titik operasi yang mewakili"],
+      ["proses", "Walk-through, ukur, dan validasi silang", "Level 3: logging di berbagai titik operasi"],
+      ["proses", "Analisis kurva, kontrol aliran, dan penghematan"],
+      ["dok", "Rapat penutupan dan laporan akhir Lampiran A"],
+      ["selesai", "Rencana perbaikan sistem pompa siap diputuskan"]
+    ],
+    "grafik": {
+      "judul": "Energi tahunan stasiun pompa contoh per bin aliran",
+      "satuan": "MWh per tahun",
+      "data": [
+        ["900 m³/h sebelum", 321.2],
+        ["900 m³/h dengan VSD", 329.3],
+        ["700 m³/h sebelum", 482.4],
+        ["700 m³/h dengan VSD", 361.8],
+        ["500 m³/h sebelum", 349.3],
+        ["500 m³/h dengan VSD", 199.8]
+      ],
+      "catatan": "Angka ilustrasi dari contoh hitung bab penghematan. Pada aliran penuh VSD sedikit lebih boros karena rugi penggerak, tetapi pada aliran rendah penghematannya besar."
+    },
+    "istilah": [
+      ["Daya hidrolik", "Daya yang benar-benar diberikan pompa kepada cairan, dihitung dari laju alir dan head."],
+      ["Daya parasitik", "Bagian daya pada poros pompa yang tidak dipakai untuk memindahkan cairan melalui sistem, misalnya hilang di katup yang dicekik."],
+      ["Energi spesifik", "Energi yang dipakai untuk memindahkan satu satuan volume cairan melalui sistem, misalnya kWh/m³."],
+      ["BEP", "Titik efisiensi terbaik pada kurva pompa; pompa paling hemat dan paling awet bila bekerja dekat titik ini."],
+      ["Kurva sistem", "Hubungan head yang dibutuhkan sistem pipa dengan laju alir: head statis ditambah rugi gesek yang naik kira-kira sebanding Q²."]
+    ],
+    "detail": [
+      "Klausul 4 meminta tim lintas fungsi dengan asesor kompeten dan wakil pemilik, dukungan tertulis manajemen, rencana aksi, jadwal rapat, dan data awal termasuk biaya energi.",
+      "Pra-penyaringan wajib di semua level. Level 2 memakai pengukuran sesaat untuk beban stabil, sedangkan Level 3 merekam data untuk kebutuhan yang berubah-ubah.",
+      "Titik operasi adalah perpotongan kurva pompa dan kurva sistem, lalu posisinya dibandingkan dengan BEP untuk menilai pemborosan dan keandalan.",
+      "Tekanan, laju alir, dan daya diukur bersamaan untuk menghitung head, efisiensi pompa, dan wire-to-water, lalu opsi kontrol aliran dinilai.",
+      "Penghematan dihitung per bin beban dengan kurva sistem, termasuk efek head statis dan pompa paralel, lalu dilaporkan sesuai Lampiran A beserta data mentah."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "Klausul 1–4: lingkup, istilah, tim, rencana aksi, dan data awal",
+      "intinya": "ISO/ASME 14414:2019 mengatur cara mengorganisasi, melaksanakan, dan melaporkan asesmen energi sistem pompa yang sudah ada. Sebelum mengukur, tim, tujuan, batas sistem, rencana aksi, jadwal, dan data awal termasuk biaya energi harus disepakati.",
+      "istilah": [
+        { "t": "Kebutuhan energi sistem (3.1)", "d": "Energi paling sedikit yang dibutuhkan sistem pompa untuk menjalankan fungsinya di suatu proses. Angka ini menjadi pembanding energi yang sekarang dipakai." },
+        { "t": "Daya hidrolik (3.3)", "d": "Daya keluaran pompa, yaitu daya yang diberikan pompa kepada cairan." },
+        { "t": "Daya listrik masukan (3.4)", "d": "Daya listrik yang diperlukan untuk menjalankan sistem pompa, diukur di sisi masuk motor atau penggerak." },
+        { "t": "Konsumsi energi spesifik (3.5)", "d": "Energi yang dipakai untuk memindahkan volume cairan tertentu melalui sistem, misalnya kWh per m³." },
+        { "t": "Daya parasitik (3.6)", "d": "Daya yang sampai ke poros pompa tetapi tidak dipakai untuk memindahkan cairan melalui sistem." },
+        { "t": "Rencana aksi asesmen (4.7)", "d": "Rencana kerja yang disepakati tim dan pemilik sistem: tujuan, informasi yang dicari, cara ukur, metode analisis, dan isi laporan." }
+      ],
+      "p": [
+        { "k": "Apa standar ini", "t": "ISO/ASME 14414:2019 adalah edisi kedua, terbit Januari 2019. Penyusunnya ISO/TC 115 Pompa bersama komite standar asesmen energi industri ASME. Edisi ini menggantikan edisi 2015 dan Amandemen 1:2016. ISO menegaskannya kembali pada 2024, jadi edisi 2019 masih yang terkini. Standar ini dipakai untuk sistem terbuka dan tertutup di industri, institusi, gedung komersial, dan utilitas kota. Fokusnya pompa bermotor listrik, tetapi bisa dipakai untuk penggerak turbin uap atau mesin." },
+        { "k": "Yang tidak diatur", "t": "Standar ini tidak mengatur desain sistem pompa. Standar ini juga tidak mengatur pelatihan atau sertifikasi orang. Cara mengukur dan cara mengkalibrasi alat tidak ditetapkan. Analisis biaya investasi dan pengukuran serta verifikasi penghematan juga di luar lingkup. Rencana aksi asesmen tetap diwajibkan. Keselamatan operasi peralatan selama pengambilan data menjadi tanggung jawab personel fasilitas yang biasa mengoperasikannya." },
+        { "k": "Istilah dan acuan", "t": "Acuan normatifnya dua: ISO 17769-1 tentang istilah pompa cairan dan ISO 17769-2 tentang istilah sistem pemompaan. Klausul 3 menambah enam istilah. Istilah itu adalah kebutuhan energi sistem, komponen, daya hidrolik, daya listrik masukan, konsumsi energi spesifik, dan daya parasitik. Edisi 2019 mengganti istilah energi spesifik menjadi konsumsi energi spesifik. Rumus daya parasitik di lampiran juga dikoreksi agar selaras dengan ISO 17769-1." },
+        { "k": "Tim dan perannya", "t": "Klausul 4.1 meminta fungsi tim dibagi jelas. Ada fungsi alokasi sumber daya, misalnya dana, keputusan akhir, dan kontrak pihak luar. Ada pula fungsi koordinasi, logistik, dan komunikasi. Klausul 4.2 mewajibkan dua orang kunci. Pertama, asesor yang menguasai analisis sistem pompa seperti diuraikan Lampiran C. Kedua, wakil organisasi tuan rumah yang memegang tanggung jawab keseluruhan. Ahli proses, ahli perawatan, dan pemegang data biaya dianjurkan ikut. Organisasi tuan rumah menunjuk ketua tim." },
+        { "k": "Dukungan, akses, rencana", "t": "Manajemen fasilitas memberi dukungan tertulis berupa dana, orang, dan sumber daya sebelum asesmen dimulai. Jalur komunikasi ditetapkan agar data operasi dan perawatan mengalir tepat waktu. Tim berhak mengakses area pompa, personel, gambar teknik, manual, catatan perawatan, data DCS, dan tagihan listrik. Tujuan, lingkup, dan batas sistem disepakati sejak awal. Rencana aksi memuat tujuan, informasi yang dicari, kebutuhan ukur, metode analisis, dan isi laporan. Jadwal memuat rapat pembukaan, jadwal harian, laporan berkala, dan rapat penutupan." },
+        { "k": "Data awal dan biaya energi", "t": "Sebelum asesmen, tim mewawancarai operator dan spesialis tentang cara operasi. Tim mengumpulkan riwayat proyek hemat energi, audit, dan baseline sebelumnya. Biaya energi dihitung dengan semua komponen, termasuk biaya beban puncak dan tarif waktu. Biasanya dipakai biaya rata-rata per kWh selama 12 bulan terakhir. Biaya marginal boleh dipakai bila fasilitas sudah menetapkannya. Tim juga mencatat kebutuhan fungsional, peralatan boros, cara kontrol, jenis head statis, dan pompa yang sering rusak. Terakhir, klausul 4.9 meminta rencana aksi dicek terhadap tujuan." }
+      ],
+      "tabel": {
+        "head": ["Peran dalam tim", "Status menurut 4.2", "Tugas utama", "Contoh di pabrik"],
+        "rows": [
+          ["Asesor sistem pompa", "Wajib", "Merancang ukur, menganalisis, menulis temuan", "Konsultan atau engineer energi berpengalaman"],
+          ["Wakil organisasi tuan rumah", "Wajib", "Tanggung jawab keseluruhan dan keputusan", "Manajer utilitas pabrik"],
+          ["Ahli proses", "Dianjurkan", "Menjelaskan kebutuhan aliran dan tekanan proses", "Supervisor produksi"],
+          ["Ahli perawatan", "Dianjurkan", "Riwayat kerusakan, kondisi impeller dan katup", "Kepala bengkel mekanik"],
+          ["Pemegang data biaya", "Dianjurkan", "Tagihan listrik, tarif, biaya perawatan", "Staf keuangan atau energi"],
+          ["Ketua tim", "Ditunjuk tuan rumah", "Mengelola jadwal dan rapat", "Karyawan sendiri atau asesor luar"]
+        ]
+      },
+      "contoh": {
+        "soal": "PT Kertas Nusantara (fiktif) membayar listrik Rp 21.060.000.000 selama 12 bulan untuk 13.500.000 kWh, sudah termasuk semua komponen biaya. Pompa air pendingin utama menarik sekitar 62 kW selama 8.000 jam per tahun. Hitung biaya energi rata-rata, energi pompa, biaya energi pompa, dan porsinya terhadap pemakaian pabrik.",
+        "langkah": [
+          "Biaya rata-rata = Rp 21.060.000.000 ÷ 13.500.000 kWh = Rp 1.560 per kWh.",
+          "Energi pompa = 62 kW × 8.000 jam = 496.000 kWh per tahun.",
+          "Biaya energi pompa = 496.000 × Rp 1.560 = Rp 773.760.000 per tahun.",
+          "Porsi terhadap pabrik = 496.000 ÷ 13.500.000 × 100% = 3,67%."
+        ],
+        "hasil": "Biaya energi yang disepakati Rp 1.560 per kWh. Pompa air pendingin memakai 496.000 kWh atau sekitar Rp 773,8 juta per tahun, sekitar 3,7% listrik pabrik. Angka ini masuk data awal dan menjadi dasar menilai nilai penghematan nanti."
+      },
+      "tips": [
+        "Minta surat dukungan manajemen dan daftar tim sebelum datang ke lapangan. Tanpa itu, operator sering ragu membuka katup sampling atau menyalakan pompa cadangan untuk diukur.",
+        "Untuk pelanggan industri PLN dengan tarif waktu beban puncak dan luar beban puncak, hitung biaya rata-rata dari total tagihan dibagi total kWh, lalu tulis periode 12 bulan yang dipakai di rencana aksi."
+      ],
+      "cek": [
+        { "q": "Siapa dua anggota tim yang wajib ada menurut klausul 4.2?", "a": "Asesor yang menguasai analisis sistem pompa sesuai Lampiran C, dan wakil organisasi tuan rumah yang memegang tanggung jawab keseluruhan atas asesmen." },
+        { "q": "Tagihan 12 bulan Rp 9.360.000.000 untuk 6.000.000 kWh. Berapa biaya energi rata-rata per kWh?", "a": "Rp 9.360.000.000 ÷ 6.000.000 = Rp 1.560 per kWh. Angka ini dipakai untuk menilai penghematan, kecuali fasilitas sudah menetapkan biaya marginal." },
+        { "q": "Apakah ISO/ASME 14414 mengatur cara mengkalibrasi alat ukur?", "a": "Tidak. Standar ini tidak menetapkan cara mengukur dan mengkalibrasi alat. Namun tim tetap harus memakai alat yang andal dan mencatat rencana pengukuran yang aman dan dapat diulang." }
+      ]
+    },
+    {
+      "h": "Klausul 5.1–5.2: tiga level asesmen, pra-penyaringan, dan walk-through",
+      "intinya": "Level 1 menyaring secara kualitatif, Level 2 mengukur satu titik operasi yang stabil, dan Level 3 merekam data untuk kebutuhan yang berubah-ubah. Pra-penyaringan wajib di semua level, sedangkan walk-through wajib untuk Level 2 dan 3.",
+      "istilah": [
+        { "t": "Pra-penyaringan", "d": "Langkah awal Level 1 untuk mengurutkan sistem pompa menurut daya, jam operasi, biaya, dan gejala boros, lalu memilih yang layak dinilai lebih dalam." },
+        { "t": "Walk-through", "d": "Penelusuran langsung di lapangan untuk memastikan data sesuai kondisi nyata: posisi katup, titik tap tekanan, meter alir, dan gejala boros." },
+        { "t": "Lembar pra-penyaringan", "d": "Formulir isian untuk menyaring sistem pompa. Lampiran E memberi contohnya." },
+        { "t": "Logging data", "d": "Perekaman besaran seperti tekanan, laju alir, dan daya secara terus-menerus selama periode tertentu." }
+      ],
+      "p": [
+        { "k": "Apa itu level asesmen", "t": "Klausul 5.1 menyediakan tiga level asesmen. Organisasi memilih satu level atau lebih sesuai kebutuhannya. Level 1 adalah tinjauan kualitatif yang boleh memuat sedikit angka. Tujuannya menilai apakah ada potensi hemat besar dan sistem mana yang layak diperiksa lebih dalam. Level 2 dan Level 3 adalah tinjauan kuantitatif. Bedanya ada pada cara memperlakukan kondisi operasi yang berubah." },
+        { "k": "Langkah pra-penyaringan", "t": "Level 1 dimulai dengan pra-penyaringan memakai lembar isian. Sistem diurutkan menurut daya motor, jam operasi tahunan, dan perkiraan biaya energi. Perhatian diarahkan ke pompa sentrifugal berkecepatan tetap. Sistem yang mengatur aliran dengan mencekik katup atau resirkulasi diberi prioritas. Gejala boros dicari, misalnya selisih besar antara pasokan dan kebutuhan. Wawancara operator dan catatan perawatan juga dipakai. Dampak perubahan pompa ke sistem lain dicatat sebagai batasan." },
+        { "k": "Level 2: ukur sesaat", "t": "Level 2 dipakai bila kondisi yang teramati mewakili operasi normal dan perubahannya kecil. Data diambil dari sistem informasi fasilitas atau alat ukur portabel. Pengukuran berlangsung singkat, seperti memotret satu keadaan. Contohnya pompa air umpan boiler yang berjalan pada beban hampir tetap sepanjang tahun. Satu set data tekanan, laju alir, dan daya sudah cukup untuk menghitung efisiensi dan peluang." },
+        { "k": "Level 3: rekam beban", "t": "Level 3 dipakai bila kondisi berubah besar dari waktu ke waktu. Tim merekam kinerja sistem selama periode yang cukup panjang. Cara lain adalah menangkap data di titik ekstrem, misalnya aliran desain, normal, maksimum, dan minimum. Transduser dihubungkan ke logger, atau data historis diunduh dari sistem kontrol. Hasilnya berupa diagram durasi dan histogram aliran. Contohnya pompa distribusi PDAM yang alirannya tinggi pagi dan sore, tetapi rendah tengah malam." },
+        { "k": "Walk-through", "t": "Walk-through wajib untuk Level 2 dan 3, dan kadang perlu di Level 1. Tim memastikan konfigurasi nyata sama dengan data yang diberikan. Posisi katup, tap tekanan, meter alir, dan cara kontrol dicatat. Tim juga mencari indikator boros. Contohnya katup dicekik berat, resirkulasi sebagai cara kontrol, atau jumlah pompa yang tidak disesuaikan dengan kebutuhan. Contoh lain adalah satu pemakai kecil yang menentukan tekanan seluruh sistem, kavitasi, getaran, dan pompa yang sering rusak." },
+        { "k": "Contoh lapangan", "t": "Di pabrik kertas di Jawa Timur ada puluhan pompa. Level 1 menyaring pompa yang besar, jalan hampir sepanjang tahun, dan katupnya dicekik. Pompa air umpan boiler yang bebannya stabil cukup dinilai Level 2. Pompa air pendingin yang bebannya ikut musim dan jumlah mesin kertas dinilai Level 3 dengan logging dua minggu. Pompa hidran yang hanya diuji mingguan dikeluarkan dari daftar karena jam operasinya kecil." }
+      ],
+      "tabel": {
+        "head": ["Kegiatan", "Level 1", "Level 2", "Level 3"],
+        "rows": [
+          ["Pra-penyaringan peluang", "Wajib", "Wajib", "Wajib"],
+          ["Walk-through", "Opsional", "Wajib", "Wajib"],
+          ["Identifikasi sistem berpotensi hemat", "Wajib", "Wajib", "Wajib"],
+          ["Evaluasi sistem berpotensi hemat", "Opsional", "Wajib", "Wajib"],
+          ["Ukur data operasi satu titik khas", "Opsional", "Wajib", "Wajib"],
+          ["Ukur atau logging kondisi yang berubah", "Tidak berlaku", "Tidak berlaku", "Wajib"]
+        ]
+      },
+      "contoh": {
+        "soal": "Lembar pra-penyaringan sebuah pabrik memuat lima pompa. P1 air pendingin 160 kW, faktor beban 0,85, 8.400 jam, katup dicekik. P2 air umpan boiler 90 kW, 0,80, 8.400 jam, resirkulasi terbuka. P3 transfer 37 kW, 0,70, 3.000 jam. P4 hidran 110 kW, 0,90, 50 jam. P5 IPAL 30 kW ber-VSD, 0,60, 8.000 jam. Biaya energi Rp 1.560 per kWh. Urutkan dan pilih sistem untuk asesmen lanjutan.",
+        "langkah": [
+          "P1: 160 × 0,85 × 8.400 = 1.142.400 kWh, biaya Rp 1.782.144.000.",
+          "P2: 90 × 0,80 × 8.400 = 604.800 kWh, biaya Rp 943.488.000.",
+          "P5: 30 × 0,60 × 8.000 = 144.000 kWh, biaya Rp 224.640.000.",
+          "P3: 37 × 0,70 × 3.000 = 77.700 kWh, biaya Rp 121.212.000.",
+          "P4: 110 × 0,90 × 50 = 4.950 kWh, biaya Rp 7.722.000.",
+          "Urutan biaya: P1, P2, P5, P3, P4. P1 dan P2 juga punya gejala boros (cekik dan resirkulasi) serta berkecepatan tetap."
+        ],
+        "hasil": "P1 dan P2 dipilih untuk asesmen lanjutan, mewakili sekitar 89% biaya pompa di daftar. P1 dinilai Level 3 karena bebannya berubah, P2 Level 2 karena bebannya stabil. P5 sudah ber-VSD dan P4 jarang jalan, jadi cukup dicatat di Level 1."
+      },
+      "tips": [
+        "Faktor beban di lembar pra-penyaringan masih perkiraan. Tandai angka itu sebagai perkiraan dan ganti dengan hasil ukur di Level 2 atau 3, karena selisihnya bisa lebih dari 20%.",
+        "Saat walk-through, foto posisi setiap katup, tap tekanan, dan papan nama motor. Foto itu menjadi bukti konfigurasi dan memudahkan tinjauan pihak ketiga."
+      ],
+      "cek": [
+        { "q": "Kegiatan apa yang wajib di ketiga level asesmen?", "a": "Pra-penyaringan peluang dan identifikasi sistem yang berpotensi hemat. Walk-through dan pengukuran satu titik operasi baru wajib mulai Level 2." },
+        { "q": "Pompa 75 kW dengan faktor beban 0,8 berjalan 6.000 jam. Berapa perkiraan energinya?", "a": "75 × 0,8 × 6.000 = 360.000 kWh per tahun. Angka ini perkiraan pra-penyaringan dan perlu dikonfirmasi dengan pengukuran." },
+        { "q": "Kapan Level 3 diperlukan, bukan Level 2?", "a": "Bila kondisi operasi berubah besar dari waktu ke waktu, misalnya aliran siang dan malam sangat berbeda. Level 3 merekam data atau menangkap titik ekstrem, sedangkan Level 2 hanya memotret satu keadaan." }
+      ]
+    },
+    {
+      "h": "Klausul 5.3–5.5: kebutuhan fungsional, batas sistem, data sistem, dan baseline",
+      "intinya": "Tim menentukan apa yang sebenarnya dibutuhkan proses, menetapkan batas sistem, lalu mengumpulkan data motor, pompa, cairan, sistem, dan hasil ukur. Rencana pengukuran harus menghasilkan baseline energi tahunan sistem pompa.",
+      "istilah": [
+        { "t": "Kebutuhan fungsional", "d": "Aliran dan tekanan yang benar-benar diperlukan proses pada kondisi normal, ekstrem, dan abnormal, beserta sebarannya sepanjang waktu." },
+        { "t": "Batas sistem", "d": "Garis yang menentukan komponen mana yang dinilai: dari panel listrik, penggerak, motor, pompa, pipa, katup, sampai pemakai akhir." },
+        { "t": "Diagram durasi", "d": "Tampilan berapa lama suatu besaran melampaui nilai tertentu, misalnya aliran di atas 600 m³/h selama 2.000 jam per tahun." },
+        { "t": "Histogram aliran", "d": "Sebaran frekuensi aliran, head, daya, atau posisi katup dalam rentang-rentang nilai (bin)." },
+        { "t": "Baseline energi tahunan", "d": "Konsumsi energi sistem pompa selama satu tahun pada kondisi sekarang, menjadi titik banding penghematan." }
+      ],
+      "p": [
+        { "k": "Kebutuhan fungsional", "t": "Klausul 5.3 meminta tim memahami kondisi operasi normal, ekstrem, dan abnormal. Tim juga perlu tahu batas desain sistem dan sebaran kondisi operasi sepanjang waktu. Bila catatan tidak ada dan personel tidak bisa menjelaskan, tim memantau sistem selama periode tertentu. Pertanyaan kuncinya sederhana. Berapa aliran dan tekanan yang sungguh dibutuhkan proses, bukan yang sekarang diberikan pompa?" },
+        { "k": "Batas dan kebutuhan energi", "t": "Klausul 5.4 meminta batas sistem dan kebutuhan energi sistem ditetapkan untuk setiap sistem Level 2 dan 3. Bila sistem pompa bagian dari sistem fasilitas yang lebih besar, batasnya ditetapkan sebelum pengukuran. Contohnya sistem air pendingin yang melayani kondensor, penukar panas, dan menara pendingin. Batas yang jelas mencegah penghematan dihitung ganda dengan proyek lain, misalnya proyek chiller." },
+        { "k": "Data motor, pompa, cairan", "t": "Klausul 5.5 merinci data yang dikumpulkan. Data motor dan penggerak meliputi daya papan nama, tegangan, arus beban penuh, frekuensi, dan ada tidaknya VSD. Data pompa meliputi jenis, papan nama, kurva pabrikan, diameter impeller, dan titik desain. Data cairan meliputi jenis cairan, suhu, densitas, dan viskositas. Data cairan penting karena densitas memengaruhi perhitungan head dan daya hidrolik." },
+        { "k": "Data sistem dan matriks level", "t": "Data sistem rinci meliputi tata letak pipa, katup, penukar panas, dan pemakai akhir. Gambar P&ID atau tangkapan layar DCS diminta untuk Level 2 dan 3. Kurva pompa, titik desain, dan parameter operasi wajib mulai Level 2. Kavitasi dan tingkat perawatan dicatat di semua level. Diagram durasi dan histogram baru wajib di Level 3. Data biaya perawatan dan modal bersifat opsional di semua level." },
+        { "k": "Rencana ukur dan baseline", "t": "Rencana pengukuran harus konsisten, dapat diulang, dan dapat direproduksi. Rencana itu juga harus aman, transparan, dan andal. Isinya mencakup pengukuran untuk menyusun baseline energi tahunan. Caranya adalah mengukur aliran, tekanan, dan daya sesaat pada beberapa kondisi. Hasilnya dikalikan dengan jam operasi tiap kondisi. Data perlu dicek silang supaya benar." },
+        { "k": "Contoh lapangan", "t": "Pabrik tekstil di Jawa Barat memasang pompa air proses 110 kW dua puluh tahun lalu untuk tiga lini celup. Kini tinggal dua lini yang beroperasi, tetapi pompa tidak pernah diganti. Kebutuhan fungsional turun sekitar sepertiga, sedangkan pompa tetap mendorong aliran lama dan katup buang dicekik. Kasus seperti ini disebut sistem yang kebutuhan fungsionalnya berubah, tetapi pompanya tidak." }
+      ],
+      "tabel": {
+        "head": ["Data sistem", "Level 1", "Level 2", "Level 3"],
+        "rows": [
+          ["Inventaris pompa, cara kontrol, jam operasi", "Wajib", "Wajib", "Wajib"],
+          ["Parameter operasi: aliran, tekanan, daya", "Opsional", "Wajib", "Wajib"],
+          ["Kurva pompa dan titik desain", "Opsional", "Wajib", "Wajib"],
+          ["Kavitasi dan tingkat perawatan", "Wajib", "Wajib", "Wajib"],
+          ["Aliran khas dan variasinya", "Opsional", "Wajib", "Wajib"],
+          ["Diagram durasi dan histogram", "Opsional", "Opsional", "Wajib"],
+          ["P&ID atau layar DCS", "Opsional", "Wajib", "Wajib"],
+          ["Biaya perawatan, operasi, modal", "Opsional", "Opsional", "Opsional"]
+        ]
+      },
+      "contoh": {
+        "soal": "Logging dua minggu pada pompa air pendingin P1 (motor 160 kW) diolah menjadi tiga bin setahun. Bin 1: 600 m³/h selama 2.000 jam dengan daya 118 kW. Bin 2: 480 m³/h selama 3.500 jam dengan 108 kW. Bin 3: 360 m³/h selama 2.900 jam dengan 96 kW. Biaya energi Rp 1.560 per kWh. Hitung baseline energi, volume, energi spesifik rata-rata, dan bandingkan dengan perkiraan pra-penyaringan 1.142.400 kWh.",
+        "langkah": [
+          "Energi bin 1 = 118 × 2.000 = 236.000 kWh; bin 2 = 108 × 3.500 = 378.000 kWh; bin 3 = 96 × 2.900 = 278.400 kWh.",
+          "Baseline = 236.000 + 378.000 + 278.400 = 892.400 kWh per tahun.",
+          "Volume = 600 × 2.000 + 480 × 3.500 + 360 × 2.900 = 1.200.000 + 1.680.000 + 1.044.000 = 3.924.000 m³.",
+          "Energi spesifik rata-rata = 892.400 ÷ 3.924.000 = 0,227 kWh/m³.",
+          "Biaya baseline = 892.400 × Rp 1.560 = Rp 1.392.144.000 per tahun.",
+          "Selisih dengan perkiraan = (1.142.400 − 892.400) ÷ 1.142.400 × 100% = 21,9%."
+        ],
+        "hasil": "Baseline P1 adalah 892.400 kWh atau sekitar Rp 1,39 miliar per tahun, dengan energi spesifik 0,227 kWh/m³. Perkiraan pra-penyaringan terlalu tinggi 21,9%, sehingga semua perhitungan penghematan harus memakai baseline hasil ukur."
+      },
+      "tips": [
+        "Pilih lebar bin aliran yang membuat tiap bin punya jam operasi cukup banyak. Tiga sampai enam bin biasanya cukup untuk pompa utilitas, asalkan jumlah jamnya sama dengan jam operasi setahun.",
+        "Bila data DCS dipakai, cocokkan dulu dengan meter portabel selama beberapa jam. Pemancar aliran lama sering bergeser kalibrasinya tanpa disadari."
+      ],
+      "cek": [
+        { "q": "Mengapa batas sistem harus ditetapkan sebelum pengukuran?", "a": "Supaya jelas komponen mana yang dinilai dan energi mana yang dihitung. Batas yang kabur membuat penghematan bisa dihitung ganda dengan proyek lain atau komponen penting terlewat." },
+        { "q": "Pompa memakai 90 kW selama 4.000 jam dan 70 kW selama 4.000 jam. Berapa baseline energinya?", "a": "90 × 4.000 + 70 × 4.000 = 360.000 + 280.000 = 640.000 kWh per tahun." },
+        { "q": "Data apa yang baru wajib di Level 3?", "a": "Diagram durasi dan histogram, yaitu data yang menunjukkan sebaran aliran, head, atau daya sepanjang waktu. Data ini diperlukan karena Level 3 menilai kebutuhan yang berubah-ubah." }
+      ]
+    },
+    {
+      "h": "Kurva pompa, kurva sistem, titik operasi, dan BEP",
+      "intinya": "Pompa sentrifugal selalu bekerja di perpotongan kurva pompa dan kurva sistem. Posisi titik itu terhadap BEP menentukan efisiensi, keandalan, dan besarnya energi yang terbuang.",
+      "istilah": [
+        { "t": "Head", "d": "Energi per satuan berat cairan yang diberikan pompa, dinyatakan dalam meter kolom cairan." },
+        { "t": "Head statis", "d": "Bagian head yang tidak bergantung pada aliran: beda ketinggian dan beda tekanan antara titik isap dan titik buang." },
+        { "t": "Rugi gesek", "d": "Bagian head yang hilang di pipa, katup, dan fitting; naik kira-kira sebanding dengan kuadrat laju alir." },
+        { "t": "BEP", "d": "Best efficiency point, titik laju alir dan head tempat efisiensi pompa paling tinggi pada diameter impeller dan kecepatan tertentu." },
+        { "t": "NPSH", "d": "Net positive suction head, tinggi tekanan isap bersih. Bila yang tersedia di sistem lebih kecil dari yang dibutuhkan pompa, terjadi kavitasi." }
+      ],
+      "p": [
+        { "k": "Kurva pompa", "t": "Kurva pompa dari pabrikan menunjukkan head terhadap laju alir pada kecepatan dan diameter impeller tertentu. Pada pompa sentrifugal, head paling tinggi saat aliran nol dan turun saat aliran naik. Di lembar yang sama biasanya ada kurva efisiensi, daya poros, dan NPSH yang dibutuhkan. Kurva efisiensi naik lalu turun, dan puncaknya adalah BEP. Kurva daya poros pada pompa radial umumnya naik saat aliran naik." },
+        { "k": "Kurva sistem", "t": "Kurva sistem menunjukkan head yang dibutuhkan sistem pipa pada tiap laju alir. Bentuknya H = Hs + k × Q². Hs adalah head statis, yaitu beda tinggi dan beda tekanan. Suku k × Q² adalah rugi gesek di pipa, katup, dan peralatan. Sistem tertutup seperti air pendingin gedung hampir tidak punya head statis. Sistem transfer ke tangki atas punya head statis besar. Ada juga sistem dengan head statis negatif, misalnya aliran turun dari bak tinggi." },
+        { "k": "Titik operasi", "t": "Pompa tidak memilih alirannya sendiri. Aliran ditentukan oleh perpotongan kurva pompa dan kurva sistem. Bila katup dicekik, nilai k naik dan kurva sistem menjadi lebih curam. Titik operasi lalu bergeser ke kiri, yaitu aliran turun dan head naik. Bila pipa berkerak, efeknya sama. Bila impeller aus, kurva pompa turun dan aliran ikut turun. Asesor selalu menjelaskan temuan dengan pergeseran salah satu dari dua kurva ini." },
+        { "k": "Mengapa BEP penting", "t": "Di dekat BEP, aliran di dalam pompa paling mulus dan beban radial pada poros paling kecil. Jauh di kiri BEP muncul resirkulasi internal, getaran, panas, dan kerusakan seal. Jauh di kanan BEP risiko kavitasi naik karena NPSH yang dibutuhkan bertambah. Karena itu ISO/ASME 14414 meminta tim mencatat pompa dengan MTBF rendah. Kerusakan berulang sering menjadi tanda pompa bekerja jauh dari BEP." },
+        { "k": "Cara menilai posisi", "t": "Hitung rasio laju alir operasi terhadap laju alir BEP. Pedoman Hydraulic Institute umumnya memakai wilayah operasi yang disukai sekitar 70% sampai 120% laju alir BEP. Rentang tepatnya bergantung pada jenis pompa dan data pabrikan. Di bawah sekitar 50%, pompa hampir pasti terlalu besar atau terlalu dicekik. Hasil penilaian ini menentukan pilihan: trimming, VSD, pompa lebih kecil, atau perbaikan sistem pipa." },
+        { "k": "Contoh lapangan", "t": "Banyak pompa di Indonesia dipilih dengan margin keamanan berlapis. Perencana menambah 10% pada aliran, kontraktor menambah lagi pada head, dan pemasok memilih ukuran di atasnya. Hasilnya pompa terlalu besar, lalu katup buang dicekik agar aliran sesuai. Gejalanya katup buang hanya terbuka sedikit, suara bising di katup, dan seal mekanis diganti berkali-kali dalam setahun." }
+      ],
+      "tabel": {
+        "head": ["Posisi terhadap aliran BEP", "Gejala umum", "Risiko", "Tindakan yang dinilai"],
+        "rows": [
+          ["Di bawah sekitar 50%", "Bising, panas, getaran, seal cepat rusak", "Resirkulasi internal, efisiensi rendah", "Pompa lebih kecil, trimming, VSD"],
+          ["Sekitar 50–70%", "Katup buang dicekik sebagian", "Efisiensi turun, MTBF turun", "Trimming atau VSD, cek kebutuhan proses"],
+          ["Sekitar 70–120%", "Operasi tenang", "Rendah", "Pertahankan, pantau energi spesifik"],
+          ["Di atas sekitar 120%", "Suara kavitasi, motor mendekati arus penuh", "Kavitasi, beban lebih", "Cek NPSH, kurangi rugi pipa, ganti pompa"]
+        ]
+      },
+      "contoh": {
+        "soal": "Kurva pompa pada 1.480 rpm didekati dengan H = 60 − 0,0025 × Q² (H dalam m, Q dalam m³/h). Kurva sistem dengan katup terbuka penuh adalah H = 20 + 0,0015 × Q². BEP pompa berada di 120 m³/h. Tentukan titik operasi dan posisinya terhadap BEP. Lalu katup dicekik sehingga k sistem menjadi 0,0035. Tentukan titik operasi baru.",
+        "langkah": [
+          "Samakan kedua kurva: 60 − 0,0025 × Q² = 20 + 0,0015 × Q², jadi 40 = 0,004 × Q².",
+          "Q² = 40 ÷ 0,004 = 10.000, jadi Q = 100 m³/h.",
+          "H = 20 + 0,0015 × 10.000 = 35 m; cek kurva pompa 60 − 25 = 35 m.",
+          "Posisi terhadap BEP = 100 ÷ 120 × 100% = 83%, di dalam rentang sekitar 70–120%.",
+          "Setelah dicekik: 60 − 0,0025 × Q² = 20 + 0,0035 × Q², jadi 40 = 0,006 × Q² dan Q² = 6.667.",
+          "Q = 81,6 m³/h dan H = 60 − 0,0025 × 6.667 = 43,3 m. Posisi = 81,6 ÷ 120 × 100% = 68%."
+        ],
+        "hasil": "Dengan katup terbuka, pompa bekerja di 100 m³/h dan 35 m, yaitu 83% aliran BEP. Setelah dicekik, titik bergeser ke 81,6 m³/h dan 43,3 m, sekitar 68% aliran BEP, sedikit di luar rentang yang disukai. Head tambahan sekitar 8 m kini habis di katup."
+      },
+      "tips": [
+        "Minta kurva pompa sesuai nomor seri dan diameter impeller terpasang, bukan kurva katalog umum. Catat juga apakah impeller pernah dipangkas saat perbaikan.",
+        "Ukur tekanan buang saat katup ditutup sebentar (shut-off) hanya bila operator mengizinkan dan aman. Head shut-off membantu mengecek apakah kurva pompa masih sesuai atau impeller sudah aus."
+      ],
+      "cek": [
+        { "q": "Apa yang terjadi pada titik operasi bila katup buang dicekik?", "a": "Kurva sistem menjadi lebih curam, sehingga titik operasi bergeser ke kiri: aliran turun dan head pompa naik. Selisih head itu habis di katup sebagai daya parasitik." },
+        { "q": "Pompa beroperasi di 54 m³/h, sedangkan BEP-nya 120 m³/h. Berapa persen posisinya dan apa artinya?", "a": "54 ÷ 120 × 100% = 45%. Pompa bekerja jauh di kiri BEP, kemungkinan terlalu besar atau terlalu dicekik, sehingga efisiensi rendah dan risiko kerusakan tinggi." },
+        { "q": "Mengapa sistem air pendingin gedung tertutup hampir tidak punya head statis?", "a": "Karena air bersirkulasi dalam loop tertutup dan kembali ke titik awal. Beda tinggi naik dan turun saling meniadakan, sehingga head yang dibutuhkan hampir seluruhnya rugi gesek." }
+      ]
+    },
+    {
+      "h": "Klausul 5.6–5.7: mengukur tekanan, laju alir, dan daya, lalu validasi silang",
+      "intinya": "Tekanan isap dan buang, laju alir, dan daya listrik masukan diukur pada saat yang sama. Dari situ dihitung head total, daya hidrolik, efisiensi pompa, dan efisiensi wire-to-water, lalu hasilnya dicek silang dengan kurva pompa dan data lain.",
+      "istilah": [
+        { "t": "Tap tekanan", "d": "Lubang pengukuran di pipa isap dan pipa buang tempat manometer atau transduser tekanan dipasang." },
+        { "t": "Head kecepatan", "d": "Energi kinetik cairan per satuan berat, sama dengan v² ÷ (2g). Bedanya antara pipa isap dan buang ikut masuk ke head total." },
+        { "t": "Meter ultrasonik clamp-on", "d": "Alat ukur laju alir yang dijepit di luar pipa dan mengukur beda waktu tempuh gelombang suara, tanpa memotong pipa." },
+        { "t": "Efisiensi wire-to-water", "d": "Perbandingan daya hidrolik dengan daya listrik masukan. Nilai ini mencakup rugi penggerak, motor, kopling, dan pompa." },
+        { "t": "Validasi silang", "d": "Pemeriksaan hasil ukur dan hitung dengan sumber lain, misalnya kurva pompa, arus motor, meter proses, atau neraca massa." }
+      ],
+      "p": [
+        { "k": "Prinsip pengukuran", "t": "Klausul 5.6 membagi data menjadi informasi sistem dan data operasi pompa serta motor. Besaran utama adalah tekanan, laju alir, dan daya masukan. Ketiganya diukur pada waktu yang sama dan pada kondisi yang stabil. Standar tidak menetapkan cara mengkalibrasi alat. Namun alat yang terkalibrasi dan tercatat identitasnya tetap menjadi praktik baik. Operasi aman selama pengukuran menjadi tanggung jawab personel fasilitas." },
+        { "k": "Mengukur tekanan", "t": "Tekanan diukur di tap isap dan tap buang sedekat mungkin dengan pompa. Head tekanan sama dengan selisih tekanan dibagi ρ × g. Bila manometer buang lebih tinggi dari manometer isap, beda tingginya ditambahkan. Bila diameter pipa isap dan buang berbeda, beda head kecepatan juga ditambahkan. Pakai satu manometer yang dipindah, atau dua manometer yang sudah dibandingkan. Cara ini mengurangi selisih antaralat." },
+        { "k": "Mengukur laju alir", "t": "Laju alir bisa diambil dari meter terpasang, meter ultrasonik clamp-on, atau metode perubahan level tangki. Meter clamp-on butuh pipa lurus. Pembuat alat umumnya menyarankan sekitar 10 kali diameter di hulu dan 5 kali di hilir. Diameter dalam, tebal, dan bahan pipa harus dimasukkan dengan benar. Pipa berkerak membuat diameter dalam lebih kecil, sehingga hasilnya bisa terlalu tinggi. Klausul 5.6.4 tentang laju alir ditulis ulang pada edisi 2019." },
+        { "k": "Mengukur daya", "t": "Daya listrik masukan diukur dengan power analyzer tiga fasa di panel motor. Bila ada VSD, ukur di sisi masuk VSD agar rugi penggerak ikut terhitung. Pada beban seimbang, P = √3 × V × I × cos φ. Mengukur arus saja lalu memakai faktor daya papan nama kurang akurat, terutama pada beban rendah. Efisiensi pompa dihitung dari daya hidrolik dibagi daya poros. Daya poros diperkirakan dari daya listrik dikali efisiensi motor pada beban itu." },
+        { "k": "Validasi silang", "t": "Klausul 5.7 meminta hasil dicek silang. Plot titik ukur pada kurva pompa pabrikan. Bila head ukur jauh di bawah kurva pada aliran yang sama, curigai impeller aus, meter alir salah, atau manometer salah. Bandingkan juga daya ukur dengan daya poros dari kurva. Cek pula total aliran dengan neraca massa, misalnya aliran ke menara pendingin atau ke tangki. Selisih yang tidak bisa dijelaskan harus diselesaikan sebelum menghitung peluang." },
+        { "k": "Contoh lapangan", "t": "Di stasiun pompa PDAM, tap tekanan sering tertutup cat atau tersumbat endapan. Tim sebaiknya membawa adaptor ulir dan katup jarum cadangan. Meter elektromagnetik yang terpasang sering belum dikalibrasi ulang bertahun-tahun. Karena itu meter clamp-on dipakai sebagai pembanding. Pengukuran juga sebaiknya tidak dilakukan saat pergantian pompa atau saat reservoir hampir penuh." }
+      ],
+      "tabel": {
+        "head": ["Besaran", "Alat yang lazim", "Titik ukur", "Sumber kesalahan"],
+        "rows": [
+          ["Tekanan isap dan buang", "Manometer digital atau transduser", "Tap dekat flens pompa", "Beda tinggi alat, tap tersumbat, denyut"],
+          ["Laju alir", "Meter terpasang atau ultrasonik clamp-on", "Pipa lurus jauh dari belokan dan katup", "Diameter dalam salah, kerak, pipa tidak penuh"],
+          ["Daya listrik masukan", "Power analyzer tiga fasa", "Panel motor atau sisi masuk VSD", "Hanya ukur arus, beban tidak seimbang"],
+          ["Kecepatan putar", "Tachometer optik atau data VSD", "Poros atau kopling", "Slip motor diabaikan"],
+          ["Suhu cairan", "Termometer", "Pipa isap", "Densitas tidak dikoreksi"]
+        ]
+      },
+      "contoh": {
+        "soal": "Pompa air (ρ = 1.000 kg/m³, g = 9,81 m/s²) diukur: tekanan buang 4,2 bar, tekanan isap 0,5 bar, manometer buang 0,6 m lebih tinggi, pipa isap 200 mm, pipa buang 150 mm, laju alir 300 m³/h, daya listrik 45,0 kW, tegangan 400 V, faktor daya 0,86, dan efisiensi motor 94%. Kurva pabrikan memberi head 41 m pada 300 m³/h. Hitung head total, daya hidrolik, efisiensi, arus, dan selisih terhadap kurva.",
+        "langkah": [
+          "Head tekanan = (4,2 − 0,5) × 100.000 ÷ (1.000 × 9,81) = 37,72 m.",
+          "Q = 300 ÷ 3.600 = 0,0833 m³/s. Kecepatan buang = 0,0833 ÷ 0,01767 = 4,72 m/s; kecepatan isap = 0,0833 ÷ 0,03142 = 2,65 m/s.",
+          "Beda head kecepatan = (4,72² − 2,65²) ÷ (2 × 9,81) = 0,77 m.",
+          "Head total = 37,72 + 0,6 + 0,77 = 39,09 m.",
+          "Daya hidrolik = 1.000 × 9,81 × 0,0833 × 39,09 ÷ 1.000 = 31,96 kW.",
+          "Efisiensi wire-to-water = 31,96 ÷ 45,0 = 71,0%. Daya poros = 45,0 × 0,94 = 42,3 kW, jadi efisiensi pompa = 31,96 ÷ 42,3 = 75,6%.",
+          "Arus = 45.000 ÷ (1,732 × 400 × 0,86) = 75,5 A, dibandingkan dengan arus yang terbaca di panel.",
+          "Selisih terhadap kurva = (41 − 39,09) ÷ 41 × 100% = 4,7%."
+        ],
+        "hasil": "Head total 39,1 m, daya hidrolik 32,0 kW, efisiensi pompa 75,6%, dan wire-to-water 71,0%. Head ukur 4,7% di bawah kurva, masih wajar untuk pompa yang sudah beroperasi lama, tetapi kondisi impeller dan ring aus perlu dicatat untuk dicek saat perawatan."
+      },
+      "tips": [
+        "Jangan lupa koreksi beda tinggi manometer. Selisih 0,6 m tampak kecil, tetapi pada pompa ber-head rendah koreksi itu bisa mengubah efisiensi beberapa persen.",
+        "Catat waktu mulai dan selesai setiap pengukuran tekanan, alir, dan daya. Data yang diambil pada menit berbeda saat beban berubah tidak boleh digabung menjadi satu titik operasi."
+      ],
+      "cek": [
+        { "q": "Mengapa daya listrik sebaiknya diukur di sisi masuk VSD?", "a": "Supaya rugi VSD ikut terhitung dalam daya masukan sistem. Bila diukur di sisi keluar, efisiensi sistem tampak lebih baik daripada yang sebenarnya dibayar ke PLN." },
+        { "q": "Laju alir 180 m³/h dan head 40 m. Berapa daya hidrolik untuk air?", "a": "Q = 180 ÷ 3.600 = 0,05 m³/s. Daya hidrolik = 1.000 × 9,81 × 0,05 × 40 ÷ 1.000 = 19,62 kW." },
+        { "q": "Head ukur jauh di bawah kurva pabrikan pada aliran yang sama. Apa saja dugaan penyebabnya?", "a": "Impeller atau ring aus, kecepatan putar lebih rendah, meter alir membaca terlalu tinggi, manometer salah atau tap tersumbat, atau koreksi beda tinggi terlewat. Semua dugaan diperiksa sebelum menghitung peluang." }
+      ]
+    },
+    {
+      "h": "Kontrol aliran dan hukum afinitas: throttling, bypass, VSD, dan trimming impeller",
+      "intinya": "Aliran pompa bisa diatur dengan mencekik katup, membuang sebagian lewat bypass, menurunkan kecepatan dengan VSD, atau memangkas impeller. Hukum afinitas memperkirakan efek kecepatan dan diameter, tetapi pada sistem ber-head statis titik operasi baru harus dicari dari kurva sistem.",
+      "istilah": [
+        { "t": "Throttling", "d": "Mengurangi aliran dengan mencekik katup, sehingga sebagian head pompa habis di katup." },
+        { "t": "Bypass atau resirkulasi", "d": "Mengembalikan sebagian aliran pompa ke sisi isap atau tangki, sehingga pompa tetap bekerja tetapi sebagian cairannya tidak sampai ke proses." },
+        { "t": "VSD", "d": "Variable speed drive, penggerak yang mengubah frekuensi dan tegangan motor sehingga kecepatan pompa dapat diatur." },
+        { "t": "Trimming impeller", "d": "Memangkas diameter luar impeller secara permanen agar kurva pompa turun sesuai kebutuhan yang tetap lebih kecil." },
+        { "t": "Hukum afinitas", "d": "Hubungan pendekatan: aliran sebanding kecepatan, head sebanding kuadrat kecepatan, dan daya sebanding pangkat tiga kecepatan." }
+      ],
+      "p": [
+        { "k": "Mengapa kontrol aliran", "t": "Kebutuhan proses jarang tetap, sedangkan pompa berkecepatan tetap hanya punya satu kurva. Akibatnya selalu ada selisih antara yang diberikan pompa dan yang dibutuhkan proses. Cara menghilangkan selisih itu menentukan energi yang terbuang. Pra-penyaringan ISO/ASME 14414 sengaja menyorot sistem yang memakai cekikan dan resirkulasi. Kedua cara itu paling sering menyimpan peluang hemat besar." },
+        { "k": "Throttling dan bypass", "t": "Throttling menaikkan tahanan sistem, jadi titik operasi bergeser ke kiri di kurva pompa. Daya poros turun sedikit, tetapi head berlebih habis di katup. Bypass membiarkan pompa tetap mengalirkan banyak cairan, lalu sebagian dikembalikan. Energi untuk aliran yang dikembalikan terbuang seluruhnya. Bypass kadang memang perlu untuk aliran minimum pompa. Namun katup resirkulasi yang selalu terbuka atau bocor adalah tanda daya parasitik." },
+        { "k": "VSD", "t": "VSD menurunkan kecepatan putar sehingga kurva pompa turun. Pompa tidak lagi membuat head berlebih, sehingga katup bisa dibuka penuh. Penghematannya paling besar pada sistem gesekan dominan dengan aliran yang sering rendah. VSD punya rugi sendiri, kira-kira beberapa persen. Karena itu pada aliran penuh daya masukan bisa sedikit lebih besar daripada tanpa VSD. Kecepatan minimum juga dibatasi oleh head statis." },
+        { "k": "Hukum afinitas", "t": "Untuk pompa yang sama dengan kecepatan berubah, Q2/Q1 = n2/n1, H2/H1 = (n2/n1)², dan P2/P1 = (n2/n1)³. Hubungan ini memindahkan satu titik ke titik serupa di sepanjang parabola yang melewati titik nol. Kurva sistem tanpa head statis kebetulan juga parabola dari nol. Pada sistem itu hukum kubik cukup tepat. Bila ada head statis, kurva sistem tidak lagi sejajar parabola afinitas. Titik baru harus dicari dari perpotongan kurva pompa yang diskalakan dengan kurva sistem." },
+        { "k": "Trimming impeller", "t": "Trimming cocok bila pompa selalu terlalu besar dengan kebutuhan yang tetap. Untuk pemangkasan kecil, aliran kira-kira sebanding diameter, head sebanding kuadrat diameter, dan daya sebanding pangkat tiga diameter. Makin besar pemangkasan, makin besar penyimpangan dari pendekatan ini, dan efisiensi bisa turun. Diameter akhir sebaiknya dikonfirmasi ke pabrikan pompa. Trimming tidak bisa dibalik, jadi kebutuhan maksimum harus dipastikan lebih dulu." },
+        { "k": "Contoh lapangan", "t": "Di kawasan industri Cikarang, pompa air pendingin pabrik plastik sering memakai katup buang terbuka 30–40%. Pemasangan VSD dengan kontrol tekanan diferensial biasanya memberi penghematan besar pada sistem tertutup. Di pompa sumur dalam PDAM yang head statisnya besar, hasil VSD jauh lebih kecil dari hukum kubik. Pada kasus itu, mengatur jumlah pompa atau memangkas impeller sering lebih tepat." }
+      ],
+      "tabel": {
+        "head": ["Metode", "Cara kerja", "Efek pada energi", "Cocok untuk"],
+        "rows": [
+          ["Throttling", "Katup buang dicekik", "Head berlebih terbuang di katup", "Penyesuaian kecil atau sementara"],
+          ["Bypass atau resirkulasi", "Sebagian aliran dikembalikan", "Energi aliran kembali terbuang seluruhnya", "Perlindungan aliran minimum saja"],
+          ["VSD", "Kecepatan diturunkan", "Daya turun besar pada sistem gesekan dominan", "Kebutuhan berubah, head statis kecil"],
+          ["Trimming impeller", "Diameter dipangkas permanen", "Daya turun pada semua jam operasi", "Pompa terlalu besar, kebutuhan tetap"],
+          ["Start-stop dan staging", "Jumlah pompa atau jam jalan diatur", "Pompa jalan dekat BEP", "Ada tangki atau beberapa pompa"]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem bab sebelumnya: pompa H = 60 − 0,0025 × Q² pada 1.480 rpm, sistem H = 20 + 0,0015 × Q². Proses kini butuh 80 m³/h. Opsi throttling: efisiensi pompa 68%, motor 93%. Opsi VSD: efisiensi pompa 74%, motor 92%, VSD 97%. Bandingkan daya listrik kedua opsi dan uji perkiraan hukum kubik dari daya 13,7 kW pada 100 m³/h.",
+        "langkah": [
+          "Throttling: pompa memberi H = 60 − 0,0025 × 6.400 = 44 m, sistem butuh 20 + 0,0015 × 6.400 = 29,6 m, jadi 14,4 m habis di katup.",
+          "Daya hidrolik throttling = 9,81 × (80 ÷ 3.600) × 44 = 9,59 kW; daya listrik = 9,59 ÷ (0,68 × 0,93) = 15,2 kW.",
+          "VSD: cari rasio kecepatan r dengan 60 × r² − 0,0025 × 6.400 = 29,6, jadi r² = 45,6 ÷ 60 = 0,76 dan r = 0,872.",
+          "Kecepatan baru = 0,872 × 1.480 = 1.290 rpm.",
+          "Daya hidrolik VSD = 9,81 × (80 ÷ 3.600) × 29,6 = 6,45 kW; daya listrik = 6,45 ÷ (0,74 × 0,92 × 0,97) = 9,8 kW.",
+          "Penghematan nyata = 15,2 − 9,8 = 5,4 kW.",
+          "Hukum kubik naif = 13,7 × (80 ÷ 100)³ = 13,7 × 0,512 = 7,0 kW, sehingga penghematan tampak 15,2 − 7,0 = 8,2 kW.",
+          "Kelebihan perkiraan = (8,2 − 5,4) ÷ 5,4 × 100% = 52%."
+        ],
+        "hasil": "VSD menurunkan daya dari 15,2 kW menjadi 9,8 kW pada 1.290 rpm, hemat 5,4 kW. Hukum kubik naif menjanjikan 8,2 kW, sekitar 52% terlalu tinggi, karena sistem punya head statis 20 m yang tidak ikut turun."
+      },
+      "tips": [
+        "Sebelum mengusulkan VSD, hitung kecepatan minimum yang masih mampu melawan head statis. Di bawah kecepatan itu aliran berhenti, jadi rentang pengaturan sebenarnya lebih sempit dari yang dibayangkan.",
+        "Bila katup buang selalu terbuka kurang dari separuh sepanjang tahun, trimming impeller sering memberi penghematan murah. Pastikan kebutuhan puncak masih terpenuhi sebelum memangkas."
+      ],
+      "cek": [
+        { "q": "Kecepatan pompa turun dari 1.480 menjadi 1.184 rpm pada sistem tanpa head statis. Daya awal 40 kW. Berapa daya baru menurut hukum afinitas?", "a": "Rasio kecepatan 1.184 ÷ 1.480 = 0,8. Daya baru = 40 × 0,8³ = 40 × 0,512 = 20,5 kW." },
+        { "q": "Mengapa hukum kubik melebih-lebihkan penghematan VSD pada sistem ber-head statis besar?", "a": "Karena head statis tidak turun saat aliran turun. Pompa tetap harus memberi head itu, sehingga kecepatan tidak bisa turun sebanyak rasio aliran dan efisiensinya bergeser. Titik baru harus dicari dari kurva sistem." },
+        { "q": "Kapan bypass masih dibenarkan?", "a": "Saat diperlukan untuk menjaga aliran minimum pompa agar tidak rusak, misalnya pada pompa air umpan boiler. Bypass sebaiknya otomatis dan hanya terbuka saat aliran proses rendah, bukan terbuka terus." }
+      ]
+    },
+    {
+      "h": "Pompa paralel, energi spesifik, dan daya parasitik (Lampiran F–H)",
+      "intinya": "Pompa paralel menjumlahkan aliran pada head yang sama, tetapi tambahan aliran nyata bergantung pada kurva sistem. Energi spesifik dan daya parasitik membantu menilai apakah jumlah pompa, cara kontrol, dan tekanan sistem sudah sesuai kebutuhan.",
+      "istilah": [
+        { "t": "Pompa paralel", "d": "Dua pompa atau lebih yang mengisap dan membuang ke header bersama, sehingga alirannya dijumlahkan pada head yang sama." },
+        { "t": "Staging pompa", "d": "Pengaturan jumlah pompa yang berjalan sesuai kebutuhan aliran, misalnya satu pompa saat beban rendah dan dua saat beban puncak." },
+        { "t": "Energi spesifik minimum", "d": "Energi teoretis untuk menaikkan 1 m³ air setinggi head yang dibutuhkan tanpa rugi, yaitu 0,002725 kWh per m³ per meter head." },
+        { "t": "Indikator efisiensi sistem", "d": "Angka pembanding antara energi yang benar-benar dibutuhkan proses dan energi yang dipakai. Lampiran H memberi contoh indikator seperti ini." }
+      ],
+      "p": [
+        { "k": "Kurva pompa paralel", "t": "Kurva gabungan dua pompa identik dibuat dengan menggandakan aliran pada setiap head. Bila satu pompa H = 60 − 0,0025 × Q², dua pompa paralel menjadi H = 60 − 0,000625 × Q². Titik operasi gabungan tetap di perpotongan dengan kurva sistem. Karena kurva sistem naik, head gabungan lebih tinggi daripada head satu pompa. Akibatnya tambahan aliran dari pompa kedua selalu kurang dari dua kali lipat." },
+        { "k": "Jebakan pompa paralel", "t": "Makin curam kurva sistem, makin kecil tambahan aliran dari pompa kedua. Setiap pompa juga bergeser ke kiri, sering jauh dari BEP. Indikator walk-through ISO/ASME 14414 menyebut sistem multi-pompa yang jumlah pompanya tidak disesuaikan dengan kebutuhan. Kasus khasnya, dua pompa dijalankan terus demi rasa aman, lalu katup dicekik agar aliran sesuai. Solusinya staging otomatis berdasarkan tekanan atau aliran, ditambah VSD pada satu pompa bila kebutuhan berubah halus." },
+        { "k": "Energi spesifik", "t": "Lampiran F membahas konsumsi energi spesifik, misalnya kWh per m³. Rumus praktisnya adalah daya listrik dalam kW dibagi laju alir dalam m³/h. Angka ini berguna untuk membandingkan cara kontrol, jumlah pompa, dan kinerja dari bulan ke bulan. Energi spesifik minimum teoretis sama dengan 0,002725 × head yang dibutuhkan. Angka 0,002725 berasal dari 1.000 × 9,81 ÷ 3.600.000. Perbandingan keduanya menunjukkan seberapa jauh sistem dari kondisi ideal." },
+        { "k": "Daya parasitik", "t": "Lampiran G menjelaskan daya parasitik, yaitu daya pada poros yang tidak dipakai memindahkan cairan melalui sistem. Sumbernya antara lain head berlebih yang habis di katup dan aliran yang dikembalikan lewat bypass. Sumber lain adalah tekanan sistem yang diatur oleh satu pemakai kecil, kavitasi, serta impeller atau ring yang aus. Rumus pada lampiran ini dikoreksi di edisi 2019 agar selaras dengan ISO 17769-1. Daya parasitik di katup dihitung dari ρ × g × Q × head yang hilang." },
+        { "k": "Indikator efisiensi", "t": "Lampiran H memberi contoh indikator efisiensi sistem pompa. Bentuk sederhana yang dipakai di modul ini adalah daya hidrolik yang benar-benar dibutuhkan proses dibagi daya listrik masukan. Bentuk ini sama dengan energi spesifik minimum dibagi energi spesifik aktual. Indikator rendah tidak langsung berarti pompa jelek. Penyebabnya bisa kontrol aliran, jumlah pompa, atau head berlebih. Indikator ini cocok dipantau rutin sebagai indikator kinerja energi sistem." },
+        { "k": "Contoh lapangan", "t": "Di stasiun booster gedung perkantoran Jakarta, dua pompa sering berjalan bersama sepanjang hari kerja. Padahal kebutuhan puncak hanya muncul pagi dan saat makan siang. Setelah staging diatur berdasarkan tekanan header, satu pompa cukup untuk sebagian besar jam. Energi spesifik turun tajam tanpa mengganti pompa, cukup dengan mengubah logika kontrol dan menyetel tekanan sesuai lantai tertinggi." }
+      ],
+      "tabel": {
+        "head": ["Konfigurasi", "Aliran (m³/h)", "Head (m)", "Daya listrik (kW)", "Energi spesifik (kWh/m³)"],
+        "rows": [
+          ["Satu pompa, katup terbuka", "100", "35", "13,7", "0,137"],
+          ["Dua pompa, katup terbuka (pompa 62%, motor 92%)", "137,2", "48,2", "31,6", "0,230"],
+          ["Dua pompa, dicekik ke 100", "100", "53,75", "32,2", "0,322"],
+          ["Batas bawah teoretis pada 35 m", "100", "35", "9,5", "0,095"]
+        ]
+      },
+      "contoh": {
+        "soal": "Dua pompa identik (masing-masing H = 60 − 0,0025 × Q², BEP 120 m³/h) melayani sistem H = 20 + 0,0015 × Q². Operator selalu menjalankan dua pompa lalu mencekik katup agar aliran 100 m³/h. Pada kondisi itu efisiensi tiap pompa 50% dan motor 91%. Satu pompa dengan katup terbuka mencapai 100 m³/h pada efisiensi pompa 75% dan motor 93%. Hitung titik operasi paralel tanpa cekikan, daya kedua cara, energi spesifik, dan penghematan 7.000 jam dengan Rp 1.560 per kWh.",
+        "langkah": [
+          "Kurva paralel: H = 60 − 0,0025 × (Q ÷ 2)² = 60 − 0,000625 × Q².",
+          "Tanpa cekikan: 60 − 0,000625 × Q² = 20 + 0,0015 × Q², jadi Q² = 40 ÷ 0,002125 = 18.824, Q = 137,2 m³/h dan H = 48,2 m. Tiap pompa 68,6 m³/h, yaitu 57% aliran BEP.",
+          "Dua pompa dicekik ke 100 m³/h: H = 60 − 0,000625 × 10.000 = 53,75 m, tiap pompa hanya 50 m³/h.",
+          "Daya dua pompa = 9,81 × (100 ÷ 3.600) × 53,75 ÷ (0,50 × 0,91) = 14,65 ÷ 0,455 = 32,2 kW.",
+          "Daya satu pompa = 9,81 × (100 ÷ 3.600) × 35 ÷ (0,75 × 0,93) = 9,54 ÷ 0,6975 = 13,7 kW.",
+          "Energi spesifik: 32,2 ÷ 100 = 0,322 kWh/m³ dibanding 13,7 ÷ 100 = 0,137 kWh/m³.",
+          "Penghematan = (32,2 − 13,7) × 7.000 = 18,5 × 7.000 = 129.500 kWh, senilai 129.500 × Rp 1.560 = Rp 202.020.000 per tahun."
+        ],
+        "hasil": "Pompa kedua hanya menambah aliran dari 100 menjadi 137,2 m³/h bila katup terbuka. Menjalankan dua pompa lalu mencekik ke 100 m³/h memakai 32,2 kW, lebih dari dua kali satu pompa (13,7 kW). Staging ke satu pompa menghemat 129.500 kWh atau sekitar Rp 202 juta per tahun."
+      },
+      "tips": [
+        "Saat walk-through, catat pompa mana yang jalan dan posisi katupnya pada jam berbeda. Pola dua pompa jalan bersama sambil katup dicekik sering hanya terlihat dari kunjungan malam atau akhir pekan.",
+        "Tampilkan energi spesifik bulanan di papan informasi ruang pompa. Operator lebih mudah menjaga kebiasaan staging bila melihat angkanya naik saat pompa kedua dibiarkan jalan."
+      ],
+      "cek": [
+        { "q": "Mengapa dua pompa paralel tidak menghasilkan dua kali aliran satu pompa?", "a": "Karena kurva sistem naik terhadap aliran. Saat aliran bertambah, head yang dibutuhkan juga naik, sehingga setiap pompa bergeser ke kiri pada kurvanya dan memberi aliran lebih kecil daripada saat bekerja sendiri." },
+        { "q": "Sistem membutuhkan head 30 m. Berapa energi spesifik minimum teoretisnya?", "a": "0,002725 × 30 = 0,082 kWh/m³. Energi spesifik aktual di atas angka ini menunjukkan rugi pompa, motor, kontrol, dan head berlebih." },
+        { "q": "Pompa memakai 45 kW untuk 300 m³/h. Berapa energi spesifiknya?", "a": "Energi spesifik = 45 kW ÷ 300 m³/h = 0,15 kWh/m³. Angka ini lalu dibandingkan dengan batas bawah teoretis pada head yang dibutuhkan." }
+      ]
+    },
+    {
+      "h": "Klausul 5.8 dan 6: perhitungan penghematan, rapat penutupan, dan laporan asesmen",
+      "intinya": "Penghematan dihitung per bin beban dari selisih daya sebelum dan sesudah, lalu dinilai dengan biaya energi yang disepakati. Temuan awal disampaikan di rapat penutupan, dan laporan akhir disusun sesuai Lampiran A dengan data mentah yang cukup untuk ditinjau pihak ketiga.",
+      "istilah": [
+        { "t": "Bin beban", "d": "Kelompok kondisi operasi dengan aliran serupa beserta jumlah jamnya dalam setahun, dipakai untuk menghitung energi dan penghematan." },
+        { "t": "Rapat penutupan", "d": "Rapat di akhir kegiatan lapangan untuk menyampaikan hasil penelusuran dan rekomendasi awal kepada pihak fasilitas." },
+        { "t": "Lampiran A", "d": "Satu-satunya lampiran normatif ISO/ASME 14414:2019, berisi isi yang harus ada dalam laporan asesmen." },
+        { "t": "Data untuk tinjauan pihak ketiga", "d": "Data mentah dan dokumentasi yang cukup agar orang di luar tim dapat memeriksa ulang analisis (klausul 6.2)." },
+        { "t": "Payback sederhana", "d": "Investasi dibagi nilai penghematan tahunan. Standar tidak mengatur analisis finansial, tetapi angka ini lazim dipakai untuk prioritas awal." }
+      ],
+      "p": [
+        { "k": "Menghitung per bin", "t": "Pada Level 3, penghematan dihitung per bin beban. Untuk setiap bin, cari titik operasi baru dari kurva sistem dan kurva pompa sesudah perubahan. Hitung daya hidrolik dan bagi dengan efisiensi pompa, motor, dan penggerak pada titik itu. Selisih daya dikali jam bin memberi penghematan energi bin itu. Jumlah semua bin adalah penghematan tahunan. Bin yang hasilnya negatif tetap ditulis, karena itu bagian dari kenyataan." },
+        { "k": "Nilai dan prioritas", "t": "Penghematan energi dikali biaya energi yang disepakati di klausul 4.8.4. ISO/ASME 14414 tidak mengatur estimasi biaya investasi dan analisis finansial. Namun laporan yang baik tetap memberi perkiraan investasi kasar dan payback sederhana untuk prioritas awal. Analisis kelayakan rinci dibahas di modul pembiayaan proyek efisiensi energi. Verifikasi penghematan sesudah pelaksanaan dibahas di modul 5F tentang M&V." },
+        { "k": "Rapat penutupan", "t": "Klausul 5.8 meminta rapat penutupan di akhir kegiatan lapangan. Tim menyampaikan apa yang sudah diperiksa, temuan awal, dan rekomendasi sementara. Fasilitas mendapat kesempatan mengoreksi asumsi sebelum laporan ditulis. Contoh asumsi itu adalah jam operasi, rencana produksi, atau kebutuhan tekanan minimum. Koreksi pada tahap ini jauh lebih murah daripada revisi laporan akhir." },
+        { "k": "Laporan dan Lampiran A", "t": "Klausul 6.1 meminta laporan akhir yang isinya mengikuti Lampiran A. Garis besarnya meliputi ringkasan, tujuan, lingkup, dan batas. Laporan juga memuat deskripsi sistem, data dan metode ukur, analisis, baseline, peluang beserta penghematannya, dan rekomendasi. Susunan rinci butir wajibnya perlu dicek langsung ke Lampiran A standar. Lampiran B memberi contoh langkah efisiensi yang bisa dirujuk. Lampiran D memberi pedoman memilih perangkat lunak analisis." },
+        { "k": "Data mentah dan tinjauan", "t": "Klausul 6.2 meminta laporan atau dokumen pendampingnya memuat data mentah yang cukup untuk ditinjau pihak ketiga. Laporan juga harus bisa dipahami orang yang tidak ikut asesmen. Contohnya file logging, lembar ukur, foto papan nama, kurva pompa, dan asumsi perhitungan. Klausul 6.3 meminta anggota tim meninjau laporan akhir sebelum diserahkan. Dengan begitu angka dari fasilitas dan analisis asesor sudah disepakati." },
+        { "k": "Hubungan dengan regulasi", "t": "Hasil asesmen pompa menjadi masukan audit energi menurut ISO 50002 dan rencana aksi ISO 50001. Di Indonesia, pengguna energi yang wajib melaksanakan manajemen energi menurut PP 33/2023 dapat memakai standar ini untuk sistem pompa yang termasuk penggunaan energi signifikan. Modul ini adalah pelatihan metode. Modul ini tidak memberi sertifikat auditor atau sertifikasi apa pun." }
+      ],
+      "tabel": {
+        "head": ["Bin aliran", "Jam per tahun", "Daya sebelum (kW)", "Daya dengan VSD (kW)", "Penghematan (kWh)"],
+        "rows": [
+          ["900 m³/h", "2.200", "146,0", "149,7", "−8.140"],
+          ["700 m³/h", "3.600", "134,0", "100,5", "120.600"],
+          ["500 m³/h", "2.960", "118,0", "67,5", "149.480"],
+          ["Total", "8.760", "1.152.880 kWh", "890.940 kWh", "261.940"]
+        ]
+      },
+      "contoh": {
+        "soal": "Stasiun pompa distribusi PDAM fiktif dinilai Level 3. Kurva sistem H = 25 + 20 × (Q ÷ 900)². Logging memberi tiga bin dengan katup pengatur: 900 m³/h selama 2.200 jam pada 146 kW, 700 m³/h selama 3.600 jam pada 134 kW, dan 500 m³/h selama 2.960 jam pada 118 kW. Dengan VSD, efisiensi gabungan pompa, motor, dan VSD per bin adalah 0,8 × 0,95 × 0,97, lalu 0,78 × 0,94 × 0,96, lalu 0,72 × 0,92 × 0,95. Biaya energi Rp 1.560 per kWh dan investasi VSD Rp 450 juta (ilustrasi). Hitung penghematan dan payback.",
+        "langkah": [
+          "Head sistem: bin 900 = 25 + 20 × 1 = 45 m; bin 700 = 25 + 20 × 0,605 = 37,10 m; bin 500 = 25 + 20 × 0,309 = 31,17 m.",
+          "Daya hidrolik: 9,81 × 0,250 × 45 = 110,36 kW; 9,81 × 0,1944 × 37,10 = 70,77 kW; 9,81 × 0,1389 × 31,17 = 42,47 kW.",
+          "Daya dengan VSD: 110,36 ÷ 0,7372 = 149,7 kW; 70,77 ÷ 0,7039 = 100,5 kW; 42,47 ÷ 0,6293 = 67,5 kW.",
+          "Penghematan per bin: (146 − 149,7) × 2.200 = −8.140 kWh; (134 − 100,5) × 3.600 = 120.600 kWh; (118 − 67,5) × 2.960 = 149.480 kWh.",
+          "Total penghematan = −8.140 + 120.600 + 149.480 = 261.940 kWh dari baseline 1.152.880 kWh, yaitu 22,7%.",
+          "Energi spesifik turun dari 1.152.880 ÷ 5.980.000 = 0,193 menjadi 890.940 ÷ 5.980.000 = 0,149 kWh/m³.",
+          "Nilai = 261.940 × Rp 1.560 = Rp 408.626.400 per tahun; payback = 450.000.000 ÷ 408.626.400 = 1,1 tahun."
+        ],
+        "hasil": "VSD menghemat 261.940 kWh per tahun (22,7%), senilai sekitar Rp 408,6 juta, dengan payback sederhana sekitar 1,1 tahun. Bin aliran penuh justru sedikit lebih boros karena rugi VSD, dan hal itu tetap ditulis di laporan."
+      },
+      "tips": [
+        "Tulis semua asumsi efisiensi per bin dan sumbernya, misalnya kurva pompa pabrikan dan data efisiensi motor pada beban parsial. Tanpa itu, pihak ketiga tidak bisa memeriksa ulang angka penghematan.",
+        "Kirim draf temuan sehari setelah rapat penutupan selagi ingatan tim masih segar. Koreksi jam operasi dan kebutuhan tekanan dari operator biasanya datang pada tahap ini."
+      ],
+      "cek": [
+        { "q": "Mengapa bin dengan penghematan negatif tetap ditulis di laporan?", "a": "Karena laporan harus jujur dan dapat diperiksa ulang. Pada aliran penuh VSD menambah rugi, sehingga daya sedikit naik. Menghapus bin itu membuat penghematan tampak lebih besar dari kenyataan." },
+        { "q": "Penghematan 80.000 kWh per tahun dengan biaya energi Rp 1.500 per kWh, investasi Rp 300 juta. Berapa payback sederhananya?", "a": "Nilai penghematan = 80.000 × 1.500 = Rp 120 juta per tahun. Payback = 300 ÷ 120 = 2,5 tahun." },
+        { "q": "Apa yang diminta klausul 6.2 dari laporan asesmen?", "a": "Laporan atau dokumen pendampingnya memuat data mentah yang cukup agar pihak ketiga dapat meninjau ulang analisis, dan disusun agar mudah dipahami orang yang tidak ikut asesmen." }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa tujuan utama asesmen energi sistem pompa menurut ISO/ASME 14414:2019?",
+      "o": [
+        "Merancang sistem pompa baru dengan efisiensi tertinggi",
+        "Mengetahui konsumsi energi sistem pompa yang ada dan menemukan cara menaikkan efisiensinya",
+        "Mensertifikasi asesor pompa yang kompeten",
+        "Memverifikasi penghematan setelah proyek selesai dipasang"
+      ],
+      "a": 1,
+      "x": "Standar ini bertujuan menentukan konsumsi energi sistem pompa yang sudah ada dan mengidentifikasi cara memperbaiki efisiensinya, dengan melihat sistem dari energi masuk sampai kerja yang diterima proses. Desain sistem baru, sertifikasi orang, dan pengukuran serta verifikasi penghematan secara tegas berada di luar lingkup standar."
+    },
+    {
+      "t": "konsep",
+      "q": "Level asesmen mana yang memperhitungkan kebutuhan sistem yang berubah-ubah dengan merekam data dalam periode yang cukup panjang?",
+      "o": [
+        "Level 1",
+        "Level 2",
+        "Level 3",
+        "Pra-penyaringan"
+      ],
+      "a": 2,
+      "x": "Level 3 adalah kajian kuantitatif untuk sistem yang kondisinya berubah besar, dengan logging atau penangkapan data di titik ekstrem. Level 1 adalah penyaringan kualitatif. Level 2 kuantitatif tetapi hanya memotret satu kondisi stabil. Pra-penyaringan adalah langkah awal yang wajib di semua level, bukan level tersendiri."
+    },
+    {
+      "t": "konsep",
+      "q": "Kegiatan apa yang wajib dilakukan pada Level 1, Level 2, dan Level 3 sekaligus?",
+      "o": [
+        "Pra-penyaringan peluang hemat",
+        "Logging data kondisi yang berubah",
+        "Pengukuran satu titik operasi khas",
+        "Walk-through ke seluruh sistem"
+      ],
+      "a": 0,
+      "x": "Pra-penyaringan peluang dan identifikasi sistem berpotensi hemat wajib di ketiga level. Walk-through dan pengukuran satu titik operasi bersifat opsional di Level 1 dan baru wajib mulai Level 2. Logging kondisi yang berubah hanya wajib di Level 3 dan tidak berlaku untuk Level 1 dan 2."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana ISO/ASME 14414 mendefinisikan daya parasitik dalam sistem pompa?",
+      "o": [
+        "Daya listrik yang hilang di kabel antara panel dan motor",
+        "Daya yang dipakai motor saat pompa berhenti",
+        "Daya cadangan yang disediakan untuk pompa siaga",
+        "Daya pada poros pompa yang tidak dipakai untuk memindahkan cairan melalui sistem"
+      ],
+      "a": 3,
+      "x": "Daya parasitik adalah daya yang sampai ke poros pompa tetapi tidak dipakai memindahkan cairan melalui sistem, misalnya head berlebih yang habis di katup dicekik atau aliran yang dikembalikan lewat bypass. Rugi kabel adalah rugi listrik, bukan daya parasitik. Pompa yang berhenti tidak menarik daya poros, dan pompa siaga bukan definisi ini."
+    },
+    {
+      "t": "konsep",
+      "q": "Manakah yang berada di luar lingkup ISO/ASME 14414:2019?",
+      "o": [
+        "Pengorganisasian tim dan rencana aksi asesmen",
+        "Cara mengukur dan memverifikasi penghematan setelah rekomendasi dijalankan",
+        "Pemilihan level asesmen sesuai kebutuhan organisasi",
+        "Isi minimum laporan asesmen akhir"
+      ],
+      "a": 1,
+      "x": "Standar ini tegas tidak mengatur pengukuran dan verifikasi penghematan setelah rekomendasi dijalankan; itu bidang metode M&V tersendiri. Pengorganisasian tim dan rencana aksi ada di klausul 4, pemilihan level di klausul 5.1, dan isi laporan di klausul 6 serta Lampiran A, jadi ketiganya termasuk lingkup."
+    },
+    {
+      "t": "konsep",
+      "q": "Di mana pompa sentrifugal berkecepatan tetap akan bekerja dalam suatu sistem pipa?",
+      "o": [
+        "Selalu tepat di titik efisiensi terbaik",
+        "Di titik desain yang tertulis pada papan nama",
+        "Di perpotongan kurva pompa dengan kurva sistem",
+        "Di head maksimum saat aliran nol"
+      ],
+      "a": 2,
+      "x": "Titik operasi ditentukan oleh perpotongan kurva pompa dan kurva sistem. Pompa tidak otomatis bekerja di BEP atau di titik desain papan nama; bila sistem berbeda dari asumsi desain, titiknya bergeser. Head maksimum pada aliran nol hanya terjadi bila katup buang tertutup penuh, bukan kondisi operasi normal."
+    },
+    {
+      "t": "hitung",
+      "q": "Tekanan buang pompa air 5,0 bar dan tekanan isap 0,4 bar. Jika beda tinggi alat ukur dan beda kecepatan diabaikan, ρ = 1.000 kg/m³ dan g = 9,81 m/s², berapa head pompa?",
+      "o": [
+        "46,9 m",
+        "54,0 m",
+        "4,6 m",
+        "51,0 m"
+      ],
+      "a": 0,
+      "x": "Selisih tekanan 5,0 − 0,4 = 4,6 bar = 460.000 Pa. Head = 460.000 ÷ (1.000 × 9,81) = 46,9 m. Angka 4,6 m lupa mengubah bar ke Pa. Angka 51,0 m hanya memakai tekanan buang dan mengabaikan tekanan isap. Angka 54,0 m menjumlahkan kedua tekanan lalu memakai 1 bar sekitar 10 m."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah pompa air mengalirkan 180 m³/h dengan head total 40 m. Berapa daya hidrolik yang diberikan pompa kepada air?",
+      "o": [
+        "7.200 kW",
+        "72,0 kW",
+        "2,0 kW",
+        "19,6 kW"
+      ],
+      "a": 3,
+      "x": "Q = 180 ÷ 3.600 = 0,05 m³/s. Daya hidrolik = 1.000 × 9,81 × 0,05 × 40 ÷ 1.000 = 19,62 kW, atau dengan rumus cepat 180 × 40 ÷ 367 = 19,6 kW. Angka 7.200 dan 72,0 lupa mengubah m³/h ke m³/s. Angka 2,0 kW lupa mengalikan dengan g."
+    },
+    {
+      "t": "hitung",
+      "q": "Daya hidrolik sebuah pompa 19,62 kW, sedangkan daya listrik masukan yang terukur 30 kW. Berapa efisiensi wire-to-water sistem pompa itu?",
+      "o": [
+        "152,9%",
+        "65,4%",
+        "34,6%",
+        "10,4%"
+      ],
+      "a": 1,
+      "x": "Efisiensi wire-to-water = daya hidrolik ÷ daya listrik masukan = 19,62 ÷ 30 = 65,4%. Angka 152,9% membalik pembagian. Angka 34,6% adalah porsi rugi, bukan efisiensi. Angka 10,4% adalah selisih daya dalam kW yang keliru ditulis sebagai persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Pada sistem tertutup tanpa head statis, kecepatan pompa diturunkan dari 1.480 rpm menjadi 1.184 rpm. Jika daya awal 40 kW, berapa daya baru menurut hukum afinitas?",
+      "o": [
+        "32,0 kW",
+        "25,6 kW",
+        "20,5 kW",
+        "8,0 kW"
+      ],
+      "a": 2,
+      "x": "Rasio kecepatan 1.184 ÷ 1.480 = 0,8. Daya sebanding pangkat tiga kecepatan: 40 × 0,8³ = 40 × 0,512 = 20,5 kW. Angka 32,0 memakai hubungan linear seperti aliran. Angka 25,6 memakai kuadrat seperti head. Angka 8,0 hanya selisih 40 − 32. Hukum kubik ini cukup tepat karena sistemnya tanpa head statis."
+    },
+    {
+      "t": "hitung",
+      "q": "Pompa air pendingin menarik daya listrik 45 kW untuk mengalirkan 300 m³/h. Berapa konsumsi energi spesifiknya?",
+      "o": [
+        "0,15 kWh/m³",
+        "6,67 kWh/m³",
+        "1,5 kWh/m³",
+        "0,015 kWh/m³"
+      ],
+      "a": 0,
+      "x": "Energi spesifik = daya listrik ÷ laju alir = 45 kW ÷ 300 m³/h = 0,15 kWh/m³. Angka 6,67 membalik pembagian menjadi m³ per kWh. Angka 1,5 dan 0,015 salah meletakkan koma desimal sepuluh kali lipat."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya energi rata-rata 12 bulan sebuah pabrik Rp 1.560 per kWh. Berapa biaya energi tahunan pompa yang menarik 62 kW selama 8.000 jam per tahun?",
+      "o": [
+        "Rp 96.720.000",
+        "Rp 496.000.000",
+        "Rp 12.400.000",
+        "Rp 773.760.000"
+      ],
+      "a": 3,
+      "x": "Energi = 62 × 8.000 = 496.000 kWh. Biaya = 496.000 × Rp 1.560 = Rp 773.760.000. Angka Rp 496.000.000 menyamakan kWh dengan rupiah. Angka Rp 96.720.000 hanya memakai 1.000 jam, bukan 8.000 jam. Angka Rp 12.400.000 tidak sesuai hitungan yang benar."
+    },
+    {
+      "t": "hitung",
+      "q": "Kurva pompa didekati H = 50 − 0,002 × Q² dan kurva sistem H = 18 + 0,0012 × Q², dengan H dalam m dan Q dalam m³/h. Berapa titik operasinya?",
+      "o": [
+        "Q = 125 m³/h, H = 18,8 m",
+        "Q = 100 m³/h, H = 30 m",
+        "Q = 158 m³/h, H = 50 m",
+        "Q = 80 m³/h, H = 37,2 m"
+      ],
+      "a": 1,
+      "x": "Samakan kedua kurva: 50 − 0,002 × Q² = 18 + 0,0012 × Q², jadi 32 = 0,0032 × Q², Q² = 10.000, dan Q = 100 m³/h. Head = 18 + 0,0012 × 10.000 = 30 m, cocok dengan 50 − 20 = 30 m. Pasangan lain tidak memenuhi kedua persamaan sekaligus; misalnya pada 80 m³/h pompa memberi 37,2 m sedangkan sistem hanya butuh 25,7 m."
+    },
+    {
+      "t": "hitung",
+      "q": "Impeller pompa dipangkas dari 260 mm menjadi 247 mm. Jika head awal pada titik serupa 40 m, berapa perkiraan head baru menurut pendekatan afinitas diameter?",
+      "o": [
+        "38,0 m",
+        "34,3 m",
+        "36,1 m",
+        "40,0 m"
+      ],
+      "a": 2,
+      "x": "Rasio diameter 247 ÷ 260 = 0,95. Head sebanding kuadrat diameter: 40 × 0,95² = 40 × 0,9025 = 36,1 m. Angka 38,0 memakai hubungan linear. Angka 34,3 memakai pangkat tiga seperti daya. Angka 40,0 mengabaikan efek pemangkasan. Untuk pemangkasan kecil seperti 5% pendekatan ini wajar, tetapi tetap dikonfirmasi ke pabrikan."
+    },
+    {
+      "t": "hitung",
+      "q": "Satu pompa memiliki kurva H = 48 − 0,003 × Q². Jika dua pompa identik dijalankan paralel dan header bekerja pada head 36 m, berapa aliran gabungannya?",
+      "o": [
+        "126,5 m³/h",
+        "63,2 m³/h",
+        "253,0 m³/h",
+        "89,4 m³/h"
+      ],
+      "a": 0,
+      "x": "Pada head 36 m, satu pompa memberi 48 − 0,003 × Q² = 36, jadi Q² = 4.000 dan Q = 63,2 m³/h. Pompa paralel menjumlahkan aliran pada head yang sama: 2 × 63,2 = 126,5 m³/h. Angka 63,2 hanya satu pompa. Angka 253,0 menggandakan dua kali. Angka 89,4 memakai akar dua yang tidak berlaku di sini."
+    },
+    {
+      "t": "hitung",
+      "q": "Staging pompa menurunkan daya dari 32,2 kW menjadi 13,7 kW selama 7.000 jam per tahun. Jika biaya energi Rp 1.560 per kWh, berapa nilai penghematan tahunan?",
+      "o": [
+        "Rp 21.372.000",
+        "Rp 129.500.000",
+        "Rp 351.624.000",
+        "Rp 202.020.000"
+      ],
+      "a": 3,
+      "x": "Selisih daya 32,2 − 13,7 = 18,5 kW. Energi hemat = 18,5 × 7.000 = 129.500 kWh. Nilai = 129.500 × Rp 1.560 = Rp 202.020.000. Angka Rp 129.500.000 menyamakan kWh dengan rupiah. Angka Rp 351.624.000 memakai daya awal 32,2 kW seluruhnya. Angka Rp 21.372.000 hanya memakai 13,7 kW tanpa jam yang benar."
+    },
+    {
+      "t": "hitung",
+      "q": "Proyek VSD pada stasiun pompa menghemat Rp 408.626.400 per tahun dengan investasi Rp 450.000.000. Berapa payback sederhananya?",
+      "o": [
+        "0,9 tahun",
+        "1,1 tahun",
+        "4,1 tahun",
+        "11,0 tahun"
+      ],
+      "a": 1,
+      "x": "Payback sederhana = investasi ÷ penghematan tahunan = 450.000.000 ÷ 408.626.400 = 1,1 tahun. Angka 0,9 membalik pembagian. Angka 4,1 dan 11,0 salah meletakkan koma. Standar tidak mengatur analisis finansial, tetapi payback sederhana lazim dipakai untuk prioritas awal."
+    },
+    {
+      "t": "kasus",
+      "q": "Pompa proses beroperasi pada 55% laju alir BEP, bising, dan seal mekanisnya diganti empat kali setahun. Katup buang hanya terbuka sekitar 25%. Apa kesimpulan dan arah rekomendasi yang paling tepat?",
+      "o": [
+        "Pompa bekerja normal, cukup ganti merek seal",
+        "Tambah pompa paralel agar beban tiap pompa turun",
+        "Pompa terlalu besar atau terlalu dicekik; nilai trimming, VSD, atau pompa lebih kecil",
+        "Cekik katup lebih dalam agar getaran berkurang"
+      ],
+      "a": 2,
+      "x": "Operasi di 55% aliran BEP dengan katup terbuka 25% adalah tanda pompa terlalu besar dan dicekik. Resirkulasi internal di kiri BEP menyebabkan getaran dan kerusakan seal, sehingga MTBF rendah. Mengganti merek seal tidak menghapus penyebab. Pompa paralel menggeser tiap pompa makin ke kiri. Mencekik lebih dalam memperparah kondisi."
+    },
+    {
+      "t": "kasus",
+      "q": "Aliran pompa distribusi PDAM 900 m³/h pada pagi hari dan hanya 400 m³/h tengah malam. Manajer ingin cukup satu kali pengukuran siang hari. Apa saran asesor yang sesuai ISO/ASME 14414?",
+      "o": [
+        "Cukup Level 1 karena data papan nama sudah ada",
+        "Level 2 cukup karena pengukuran siang mewakili rata-rata",
+        "Tunda asesmen sampai aliran stabil",
+        "Gunakan Level 3 dengan logging atau ukur di titik ekstrem karena kondisi berubah besar"
+      ],
+      "a": 3,
+      "x": "Level 2 hanya tepat bila kondisi yang teramati mewakili operasi dan perubahannya kecil. Aliran yang berubah dari 900 ke 400 m³/h menuntut Level 3: logging selama periode cukup atau pengukuran di titik ekstrem. Level 1 tidak menghitung penghematan secara kuantitatif. Menunda asesmen tidak menyelesaikan apa pun karena variasi itu memang sifat sistem."
+    },
+    {
+      "t": "kasus",
+      "q": "Saat walk-through malam hari, tim menemukan dua pompa air pendingin jalan bersama dan katup buang dicekik, padahal satu pompa cukup untuk kebutuhan saat itu. Apa tindak lanjut yang paling tepat?",
+      "o": [
+        "Catat sebagai indikator jumlah pompa tidak disesuaikan dan hitung peluang staging",
+        "Abaikan karena dua pompa memberi cadangan yang aman",
+        "Buka katup penuh dan biarkan dua pompa tetap jalan",
+        "Ganti kedua pompa dengan ukuran lebih besar"
+      ],
+      "a": 0,
+      "x": "Sistem multi-pompa yang jumlah pompanya tidak disesuaikan dengan kebutuhan adalah salah satu indikator boros saat walk-through. Peluangnya staging otomatis. Cadangan tetap bisa dijaga dengan pompa siaga yang siap start. Membuka katup penuh dengan dua pompa menaikkan aliran yang tidak dibutuhkan. Mengganti dengan pompa lebih besar justru memperbesar pemborosan."
+    },
+    {
+      "t": "kasus",
+      "q": "Pompa transfer mengisi tangki atap dengan head statis 40 m dari head total 48 m. Vendor menjanjikan penghematan VSD 49% karena aliran turun 20%. Bagaimana sikap asesor terhadap angka itu?",
+      "o": [
+        "Menerima karena hukum kubik selalu berlaku untuk pompa",
+        "Menghitung ulang dari perpotongan kurva sistem dan kurva pompa yang diskalakan karena head statis dominan",
+        "Menaikkan perkiraan karena head statis menambah penghematan",
+        "Menolak VSD tanpa perhitungan karena sistem ber-head statis tidak bisa diatur"
+      ],
+      "a": 1,
+      "x": "Angka 49% berasal dari 1 − 0,8³, yaitu hukum kubik yang hanya tepat bila kurva sistem berupa parabola tanpa head statis. Dengan head statis 40 m dari 48 m, kecepatan hampir tidak bisa turun, sehingga penghematan jauh lebih kecil. Head statis tidak menambah penghematan. Menolak tanpa hitungan juga keliru; jawabannya harus dihitung dari kurva sistem."
+    },
+    {
+      "t": "kasus",
+      "q": "Pompa air umpan boiler memiliki katup resirkulasi ke deaerator yang terbuka terus, walaupun boiler hampir selalu beban penuh. Apa rekomendasi yang paling tepat?",
+      "o": [
+        "Tutup katup resirkulasi permanen dan cabut jalurnya",
+        "Pasang pompa kedua agar resirkulasi tidak mengurangi aliran",
+        "Kaji aliran minimum pabrikan, lalu buat resirkulasi otomatis yang hanya terbuka saat aliran rendah",
+        "Biarkan saja karena resirkulasi selalu wajib untuk pompa boiler"
+      ],
+      "a": 2,
+      "x": "Resirkulasi memang dibutuhkan untuk melindungi aliran minimum pompa, tetapi bila terbuka terus energinya terbuang sebagai daya parasitik. Solusinya mengkaji aliran minimum dan memakai katup resirkulasi otomatis. Mencabut jalurnya membahayakan pompa saat beban rendah. Pompa kedua menambah biaya tanpa menghapus pemborosan. Membiarkannya mengabaikan peluang hemat."
+    },
+    {
+      "t": "kasus",
+      "q": "Pabrik pelanggan industri membayar tarif beban puncak dan luar beban puncak serta biaya beban. Biaya energi apa yang sebaiknya dipakai untuk menilai penghematan pompa yang beroperasi 24 jam?",
+      "o": [
+        "Tarif luar beban puncak saja karena paling murah",
+        "Tarif beban puncak saja karena paling mahal",
+        "Hanya biaya beban karena pompa jalan terus",
+        "Biaya rata-rata per kWh dari total tagihan 12 bulan terakhir, kecuali fasilitas sudah menetapkan biaya marginal"
+      ],
+      "a": 3,
+      "x": "Klausul 4.8.4 meminta biaya energi memperhitungkan semua komponen, termasuk biaya beban dan tarif waktu. Biasanya dipakai biaya rata-rata per kWh selama 12 bulan terakhir, atau biaya marginal bila fasilitas sudah menetapkannya. Memakai tarif termurah meremehkan penghematan, tarif termahal melebihkannya. Biaya beban saja tidak mencerminkan energi yang dihemat."
+    },
+    {
+      "t": "prosedur",
+      "q": "Urutan kegiatan mana yang sesuai alur ISO/ASME 14414 dari awal sampai akhir asesmen?",
+      "o": [
+        "Bentuk tim dan rencana aksi, data awal, cek tujuan, pra-penyaringan, walk-through dan ukur, validasi silang, rapat penutupan, laporan",
+        "Ukur semua pompa, bentuk tim, pra-penyaringan, laporan, rapat penutupan",
+        "Pra-penyaringan, laporan, ukur, bentuk tim, validasi silang",
+        "Walk-through, laporan, data awal, rencana aksi, rapat pembukaan"
+      ],
+      "a": 0,
+      "x": "Alur standar dimulai dari klausul 4: tim, dukungan, tujuan dan batas, rencana aksi, data awal, dan cek tujuan. Klausul 5 berlanjut ke level asesmen dengan pra-penyaringan, walk-through, pengumpulan data dan pengukuran, validasi silang, lalu rapat penutupan. Klausul 6 berisi laporan. Urutan lain menaruh laporan sebelum pengukuran atau mengukur sebelum tim dibentuk."
+    },
+    {
+      "t": "prosedur",
+      "q": "Sebelum asesmen lapangan dimulai, apa yang diminta klausul 4.9 tentang pengecekan tujuan?",
+      "o": [
+        "Asesor menandatangani kontrak harga tetap",
+        "Tim memastikan rencana aksi memenuhi tujuan yang ditetapkan dan menilai relevansi, efektivitas biaya, serta kemampuannya memberi hasil",
+        "Manajemen menetapkan target penghematan minimal 30%",
+        "Semua alat ukur dikirim ke laboratorium kalibrasi"
+      ],
+      "a": 1,
+      "x": "Klausul 4.9 meminta tim memastikan rencana aksi sesuai tujuan asesmen, lalu meninjau relevansi, efektivitas biaya, dan kemampuannya memberi hasil yang diharapkan. Kontrak harga bukan isi klausul ini. Standar tidak menetapkan target penghematan tertentu. Standar juga tidak mengatur cara kalibrasi alat."
+    },
+    {
+      "t": "prosedur",
+      "q": "Tim ingin mengukur laju alir dengan meter ultrasonik clamp-on pada pipa air pendingin. Langkah persiapan apa yang paling tepat?",
+      "o": [
+        "Pasang tepat setelah belokan agar aliran sudah bercampur rata",
+        "Pakai diameter nominal pipa tanpa memeriksa tebal dinding",
+        "Pilih ruas pipa lurus jauh dari belokan dan katup, masukkan diameter dalam dan tebal dengan benar, lalu bandingkan dengan data lain",
+        "Ukur saat pompa sedang diganti agar aliran kecil dan stabil"
+      ],
+      "a": 2,
+      "x": "Meter clamp-on butuh profil aliran yang teratur, sehingga dipasang di ruas lurus; pembuat alat umumnya menyarankan sekitar 10 diameter di hulu dan 5 di hilir. Diameter dalam dan tebal dinding menentukan luas penampang. Hasilnya lalu divalidasi silang. Setelah belokan profil aliran terganggu. Diameter nominal bisa jauh berbeda dari diameter dalam, dan saat pergantian pompa kondisinya tidak mewakili."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara yang paling tepat mengukur daya listrik masukan pompa yang memakai VSD?",
+      "o": [
+        "Ukur arus satu fasa lalu kalikan dengan daya papan nama",
+        "Pakai daya papan nama motor sebagai daya masukan",
+        "Ukur di sisi keluar VSD agar rugi penggerak tidak ikut",
+        "Ukur dengan power analyzer tiga fasa di sisi masuk VSD"
+      ],
+      "a": 3,
+      "x": "Power analyzer tiga fasa di sisi masuk VSD mengukur daya nyata yang dibayar, termasuk rugi penggerak. Arus satu fasa dengan faktor daya papan nama tidak akurat, apalagi di sisi VSD yang memiliki harmonik. Daya papan nama adalah kapasitas, bukan daya operasi. Mengukur di sisi keluar VSD membuat efisiensi sistem tampak lebih baik dari kenyataan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Titik ukur menunjukkan head 30 m pada 300 m³/h, padahal kurva pabrikan memberi 41 m pada aliran yang sama. Apa langkah yang tepat sebelum menghitung peluang?",
+      "o": [
+        "Lakukan validasi silang: cek manometer, koreksi beda tinggi, meter alir, kecepatan putar, dan kondisi impeller",
+        "Langsung pakai kurva pabrikan karena lebih resmi",
+        "Langsung pakai angka ukur karena alat sudah terkalibrasi",
+        "Hapus titik itu dari laporan agar tidak membingungkan"
+      ],
+      "a": 0,
+      "x": "Klausul 5.7 meminta validasi silang. Selisih sekitar 27% terlalu besar untuk diterima begitu saja. Penyebabnya bisa alat ukur, koreksi yang terlewat, kecepatan lebih rendah, atau impeller aus, dan masing-masing berdampak berbeda pada rekomendasi. Memilih salah satu sumber tanpa memeriksa, atau menghapus data, membuat analisis tidak dapat dipercaya."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa yang harus disertakan agar laporan asesmen memenuhi klausul 6.2 tentang tinjauan pihak ketiga?",
+      "o": [
+        "Hanya ringkasan eksekutif dan grafik penghematan",
+        "Data mentah yang cukup, seperti file logging dan lembar ukur, agar analisis dapat diperiksa ulang oleh orang di luar tim",
+        "Surat rekomendasi dari pemasok VSD",
+        "Sertifikat asesor dari lembaga sertifikasi"
+      ],
+      "a": 1,
+      "x": "Klausul 6.2 meminta laporan atau dokumen pendampingnya memuat data mentah yang cukup agar pihak ketiga dapat meninjau analisis, dan disusun agar mudah dipahami orang yang tidak ikut asesmen. Ringkasan saja tidak memungkinkan pemeriksaan ulang. Surat pemasok bukan data. Standar tidak mengatur sertifikasi asesor."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa yang dilakukan tim pada rapat penutupan dan sebelum laporan akhir diserahkan menurut klausul 5.8 dan 6.3?",
+      "o": [
+        "Rapat penutupan hanya membahas tagihan jasa, laporan langsung dikirim asesor",
+        "Rapat penutupan ditiadakan bila asesmen Level 1",
+        "Temuan dan rekomendasi awal disampaikan di rapat penutupan, lalu laporan akhir ditinjau anggota tim sebelum diserahkan",
+        "Laporan akhir ditinjau pemasok peralatan sebelum dibaca tim"
+      ],
+      "a": 2,
+      "x": "Klausul 5.8 meminta rapat penutupan di akhir kegiatan lapangan untuk menyampaikan hasil penelusuran dan rekomendasi awal. Klausul 6.3 meminta anggota tim meninjau laporan akhir sebelum diserahkan. Rapat penutupan bukan rapat tagihan. Standar tidak menyebut pengecualian untuk Level 1. Pemasok peralatan bukan peninjau laporan."
+    }
+  ]
+}

@@ -1,0 +1,1540 @@
+{
+  "kode": "5Y.01",
+  "judul": "Life Cycle Costing pada Aset dan Sistem Energi",
+  "standar": "IEC 60300-3-3:2017 dan ISO 15686-5:2017",
+  "klausul": "Seluruh dokumen; ISO 50001:2018 klausul 8.2–8.3; ISO 55001:2024 klausul 4.5, 6.2, dan 8.1",
+  "elemen": [
+    "Menyusun struktur rincian biaya siklus hidup yang lengkap: akuisisi, energi, operasi, pemeliharaan, downtime, dan pembuangan",
+    "Mengubah biaya masa depan menjadi nilai sekarang dengan faktor diskonto, faktor deret tahunan, dan eskalasi harga energi secara konsisten",
+    "Membandingkan alternatif peralatan energi (motor IE2 dan IE4, pompa dengan VSD, chiller) lalu menguji sensitivitas dan ketidakpastiannya",
+    "Memakai hasil LCC sebagai kriteria pengadaan ISO 50001 klausul 8.3 dan sebagai alat keputusan dalam kerangka ISO 55001:2024"
+  ],
+  "bukti": "Lembar kerja LCC untuk dua sampai tiga alternatif peralatan energi: lingkup dan asumsi tertulis, struktur rincian biaya, tabel arus biaya terdiskonto, perbandingan nilai sekarang, analisis sensitivitas dan nilai impas, serta rekomendasi yang siap dilampirkan pada dokumen pengadaan atau rencana manajemen aset.",
+  "tujuan": [
+    "Menjelaskan konsep biaya siklus hidup, perbedaan LCC dan WLC, serta isi utama IEC 60300-3-3:2017 dan ISO 15686-5:2017",
+    "Menghitung nilai sekarang biaya tunggal dan biaya tahunan, termasuk laju diskonto riil dan eskalasi harga energi",
+    "Membandingkan LCC motor IE2 dan IE4, pompa dengan VSD, dan chiller, lalu menguji hasilnya dengan sensitivitas dan nilai impas",
+    "Menerapkan LCC dalam kriteria pengadaan ISO 50001 klausul 8.3 dan kerangka keputusan manajemen aset ISO 55001:2024"
+  ],
+  "konsep": [
+    "Biaya siklus hidup atau life cycle cost (LCC) adalah jumlah semua biaya sebuah aset sejak direncanakan sampai dibongkar. Isinya biaya akuisisi, energi, operasi, pemeliharaan, kerugian akibat downtime, dan pembuangan. Dua acuan utama modul ini adalah IEC 60300-3-3:2017, panduan umum LCC dari seri manajemen keandalan IEC, dan ISO 15686-5:2017 untuk bangunan dan aset terbangun. Keduanya sukarela dan tidak disertifikasi. Keduanya mengajarkan hal yang sama: keputusan membeli tidak boleh dilihat dari harga beli saja.",
+    "Untuk peralatan energi, harga beli sering hanya sebagian kecil dari LCC. Pompa 30 kW yang berjalan 6.000 jam per tahun bisa menghabiskan listrik puluhan kali harga belinya selama 15 tahun. Karena itu perbedaan efisiensi beberapa persen bernilai sangat besar. LCC membuat perbedaan itu terlihat dalam rupiah, sehingga bagian pengadaan, keuangan, dan teknik memakai bahasa yang sama.",
+    "Biaya yang terjadi di tahun yang berbeda tidak boleh dijumlahkan begitu saja. Uang hari ini lebih berharga daripada uang tahun depan, jadi setiap biaya masa depan diubah ke nilai sekarang dengan faktor diskonto. Biaya tahunan yang berulang dihitung dengan faktor deret, dan kenaikan harga energi dimasukkan sebagai eskalasi. Biaya riil harus didiskonto dengan laju riil, dan biaya nominal dengan laju nominal.",
+    "Hasil LCC selalu bergantung pada asumsi: jam operasi, tarif listrik, laju diskonto, dan umur pakai. Karena itu analisis ditutup dengan uji sensitivitas, nilai impas, atau simulasi Monte Carlo. Hasil yang sudah diuji lalu dipakai di dua sistem manajemen. Di ISO 50001:2018 klausul 8.3, kinerja energi sepanjang umur operasi menjadi kriteria pengadaan. Di ISO 55001:2024 klausul 4.5, LCC menjadi salah satu alat dalam kerangka pengambilan keputusan manajemen aset."
+  ],
+  "map": {
+    "c": "LCC aset dan sistem energi",
+    "b": [
+      {
+        "t": "Konsep dan elemen biaya",
+        "l": [
+          "Akuisisi, energi, operasi",
+          "Pemeliharaan, downtime, pembuangan",
+          "LCC berbeda dengan WLC"
+        ]
+      },
+      {
+        "t": "Proses dan struktur biaya",
+        "l": [
+          "Konteks, rencana, pendekatan, analisis",
+          "Struktur biaya per tahap siklus hidup",
+          "Estimasi parametrik, analogi, rekayasa"
+        ]
+      },
+      {
+        "t": "Nilai waktu uang",
+        "l": [
+          "Faktor diskonto 1 ÷ (1 + i)^n",
+          "Riil dan nominal tidak dicampur",
+          "Deret tahunan dan eskalasi energi"
+        ]
+      },
+      {
+        "t": "Perbandingan alternatif",
+        "l": [
+          "Motor IE2 dan IE4",
+          "Pompa throttling dan VSD",
+          "Chiller standar dan efisien"
+        ]
+      },
+      {
+        "t": "Ketidakpastian dan keputusan",
+        "l": [
+          "Sensitivitas, impas, Monte Carlo",
+          "Pengadaan ISO 50001 klausul 8.3",
+          "Kriteria keputusan ISO 55001 4.5"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "LCC = biaya akuisisi + nilai sekarang (energi + operasi + pemeliharaan + downtime) + nilai sekarang biaya pembuangan − nilai sekarang nilai sisa",
+    "Nilai sekarang biaya tunggal: PV = C ÷ (1 + i)^n; faktor deret tahunan: [1 − (1 + i)^−n] ÷ i",
+    "Biaya tahun pertama C1 yang naik e per tahun: PV = C1 × [1 − ((1 + e) ÷ (1 + i))^n] ÷ (i − e)",
+    "Laju diskonto riil = (1 + laju nominal) ÷ (1 + inflasi) − 1; biaya riil memakai laju riil, biaya nominal memakai laju nominal",
+    "Daya listrik motor = daya poros ÷ efisiensi; biaya energi = kW × jam operasi × tarif per kWh",
+    "Biaya tahunan setara (EAC) = LCC × i ÷ [1 − (1 + i)^−n], dipakai bila umur alternatif berbeda"
+  ],
+  "praktik": [
+    "Tulis lingkup analisis lebih dulu: keputusan yang didukung, alternatif, periode analisis, laju diskonto, tarif energi, dan biaya yang dimasukkan atau dikecualikan",
+    "Susun struktur rincian biaya per tahap siklus hidup dan pakai elemen yang sama untuk semua alternatif supaya perbandingannya adil",
+    "Ukur atau perkirakan profil beban dan jam operasi dari data meter, bukan dari daya pelat nama, karena biaya energi biasanya elemen terbesar",
+    "Hitung nilai sekarang setiap elemen di lembar kerja yang memisahkan asumsi dan rumus, lalu periksa satu baris dengan hitungan tangan",
+    "Uji sensitivitas jam operasi, tarif, laju diskonto, dan umur, lalu cari nilai impas sebelum menulis rekomendasi",
+    "Lampirkan asumsi LCC yang sama ke dokumen tender dan minta pemasok mengisi efisiensi terjamin yang nanti diuji saat serah terima"
+  ],
+  "salah": [
+    "Memilih peralatan dari harga beli terendah dan mengabaikan biaya energi yang menjadi elemen terbesar sepanjang umur pakai",
+    "Menjumlahkan biaya dari tahun-tahun berbeda tanpa diskonto, atau mencampur arus kas nominal dengan laju diskonto riil",
+    "Memakai daya pelat nama dan jam kalender 8.760 jam sebagai beban, sehingga penghematan terlihat jauh lebih besar dari kenyataan",
+    "Menyajikan satu angka LCC tanpa sensitivitas, padahal urutan alternatif bisa berbalik bila tarif atau jam operasi berubah"
+  ],
+  "video": [
+    {
+      "id": "H4qZsExVV38",
+      "t": "Life Cycle Costing: konsep dasar",
+      "ch": "UQ Architecture, Design and Planning"
+    },
+    {
+      "id": "M3POZBWp3yU",
+      "t": "Life Cycle Costing (LCC)",
+      "ch": "Life Cycle Thinking & Environmental Management"
+    },
+    {
+      "id": "iRtPVA27fOE",
+      "t": "LCE-Tool menghitung biaya siklus hidup penggerak listrik",
+      "ch": "Die Elektro- und Digitalindustrie"
+    }
+  ],
+  "visual": {
+    "analogi": "LCC seperti memilih sepeda motor untuk ojek. Motor murah yang boros bensin dan sering mogok bisa lebih mahal dalam lima tahun daripada motor yang sedikit lebih mahal tetapi irit dan awet. Kamu menjumlahkan harga beli, bensin, servis, hari tidak narik, dan harga jual bekasnya, lalu menyetarakan semuanya ke nilai uang hari ini.",
+    "angka": [
+      [
+        "2017",
+        "edisi",
+        "IEC 60300-3-3 edisi 3.0 dan ISO 15686-5 edisi 2"
+      ],
+      [
+        "7",
+        "lampiran",
+        "informatif A–G di IEC 60300-3-3:2017"
+      ],
+      [
+        "78",
+        "persen",
+        "porsi energi dalam LCC pompa contoh"
+      ],
+      [
+        "8.3",
+        "klausul",
+        "pengadaan dengan kriteria energi ISO 50001"
+      ]
+    ],
+    "masuk": [
+      "Data teknis alternatif: daya, efisiensi, umur, keandalan",
+      "Profil operasi: jam, beban, tarif energi, biaya downtime",
+      "Parameter keuangan: laju diskonto, inflasi, eskalasi"
+    ],
+    "keluar": [
+      "Struktur rincian biaya dan tabel arus biaya terdiskonto",
+      "Perbandingan LCC, nilai impas, dan uji sensitivitas",
+      "Rekomendasi untuk pengadaan atau rencana aset"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Tetapkan keputusan yang didukung dan alternatifnya"
+      ],
+      [
+        "proses",
+        "Rencanakan lingkup, periode, dan parameter keuangan",
+        "IEC 60300-3-3 klausul 5.2–5.3"
+      ],
+      [
+        "proses",
+        "Susun struktur rincian biaya dan model LCC",
+        "Elemen sama untuk semua alternatif"
+      ],
+      [
+        "proses",
+        "Kumpulkan data dan hitung nilai sekarang",
+        "Diskonto, deret tahunan, eskalasi"
+      ],
+      [
+        "putus",
+        "Urutan alternatif tetap sama saat asumsi diuji?",
+        "Laporkan nilai impas dan kumpulkan data lebih baik sebelum memutuskan"
+      ],
+      [
+        "dok",
+        "Laporan LCC dengan asumsi, hasil, dan sensitivitas"
+      ],
+      [
+        "proses",
+        "Pakai hasil di pengadaan dan rencana aset",
+        "ISO 50001 klausul 8.3, ISO 55001 klausul 4.5"
+      ],
+      [
+        "selesai",
+        "Keputusan tercatat dan ditinjau saat kondisi berubah"
+      ]
+    ],
+    "grafik": {
+      "judul": "Komposisi biaya 15 tahun pompa 30 kW (tanpa diskonto)",
+      "satuan": "juta rupiah",
+      "data": [
+        [
+          "Akuisisi",
+          180
+        ],
+        [
+          "Energi",
+          2475
+        ],
+        [
+          "Operasi",
+          75
+        ],
+        [
+          "Pemeliharaan",
+          180
+        ],
+        [
+          "Downtime",
+          240
+        ],
+        [
+          "Pembuangan",
+          5
+        ]
+      ],
+      "catatan": "Angka ilustrasi dari contoh bab pertama: total Rp 3.155 juta, energi sekitar 78% dan akuisisi sekitar 5,7%."
+    },
+    "istilah": [
+      [
+        "LCC",
+        "Biaya siklus hidup: jumlah semua biaya aset sejak akuisisi sampai pembuangan, biasanya dinyatakan dalam nilai sekarang."
+      ],
+      [
+        "Struktur rincian biaya",
+        "Pemecahan LCC menjadi elemen biaya per tahap siklus hidup supaya tidak ada biaya yang terlewat atau terhitung dua kali."
+      ],
+      [
+        "Laju diskonto",
+        "Persentase untuk mengubah biaya masa depan menjadi nilai sekarang karena nilai waktu uang."
+      ],
+      [
+        "Eskalasi",
+        "Kenaikan harga suatu elemen biaya, misalnya energi, yang berbeda dari inflasi umum."
+      ],
+      [
+        "Nilai impas",
+        "Nilai asumsi yang membuat dua alternatif sama mahal, misalnya jam operasi atau tarif impas."
+      ]
+    ],
+    "detail": [
+      "LCC menjumlahkan akuisisi, energi, operasi, pemeliharaan, downtime, dan pembuangan; WLC menambah pendapatan dan eksternalitas.",
+      "Analisis mengikuti proses IEC 60300-3-3: konteks, rencana, pendekatan, pelaksanaan, lalu finalisasi dengan struktur biaya per tahap.",
+      "Biaya masa depan didiskonto ke nilai sekarang dengan laju yang konsisten, dan harga energi diberi eskalasi.",
+      "Motor IE4, pompa dengan VSD, dan chiller efisien biasanya lebih mahal di awal tetapi lebih murah dalam LCC.",
+      "Hasil diuji dengan sensitivitas dan nilai impas, lalu dipakai di pengadaan ISO 50001 dan keputusan aset ISO 55001."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "Konsep biaya siklus hidup dan enam elemen biayanya",
+      "intinya": "Biaya siklus hidup (LCC) adalah jumlah semua biaya aset sejak direncanakan sampai dibongkar. Untuk pompa, motor, kompresor, dan chiller, biaya energi selama umur pakai biasanya jauh lebih besar daripada harga belinya.",
+      "istilah": [
+        {
+          "t": "LCC (life cycle cost)",
+          "d": "Jumlah biaya sebuah aset atau sistem selama siklus hidupnya: akuisisi, operasi, energi, pemeliharaan, gangguan, sampai pembuangan."
+        },
+        {
+          "t": "WLC (whole-life cost)",
+          "d": "Cakupan yang lebih luas dari LCC menurut ISO 15686-5: ditambah pendapatan, eksternalitas, dan biaya non-konstruksi."
+        },
+        {
+          "t": "Biaya akuisisi",
+          "d": "Biaya untuk memperoleh aset sampai siap pakai: studi, desain, harga beli, pengiriman, pemasangan, dan uji serah terima."
+        },
+        {
+          "t": "Biaya kepemilikan",
+          "d": "Biaya setelah aset dipakai: energi, operasi, pemeliharaan, suku cadang, downtime, perbaikan besar, dan pembongkaran."
+        },
+        {
+          "t": "Downtime",
+          "d": "Waktu aset tidak dapat bekerja karena rusak atau dirawat. Biayanya berupa produksi hilang, lembur, dan denda keterlambatan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu LCC",
+          "t": "LCC menjawab satu pertanyaan sederhana. Berapa uang yang benar-benar keluar untuk memiliki aset ini sampai akhir umurnya? Harga beli hanya bagian pertama. Sesudah itu ada listrik, operator, servis, suku cadang, gangguan, dan biaya bongkar. LCC menjumlahkan semua itu untuk tiap alternatif. Alternatif dengan LCC terendah adalah yang paling hemat, selama fungsi dan keselamatannya setara."
+        },
+        {
+          "k": "Dua standar acuan",
+          "t": "IEC 60300-3-3:2017 adalah edisi 3.0 yang terbit 27 Januari 2017 dan menggantikan edisi 2004. Dokumen ini disusun komite teknis IEC TC 56 tentang keandalan. Isinya panduan umum LCC untuk semua jenis produk dan sistem, dengan tekanan pada biaya yang terkait keandalan. ISO 15686-5:2017 adalah edisi kedua untuk bangunan dan aset terbangun, disusun ISO/TC 59/SC 14. ISO meninjau dan mengonfirmasi edisi ini pada 2024, jadi masih berlaku. Keduanya sukarela dan bukan standar sertifikasi."
+        },
+        {
+          "k": "Enam elemen biaya",
+          "t": "Modul ini memakai enam elemen. Akuisisi mencakup harga beli, pengiriman, pemasangan, dan uji serah terima. Energi adalah listrik, gas, atau bahan bakar yang dipakai aset. Operasi mencakup operator, inspeksi rutin, dan bahan habis pakai. Pemeliharaan mencakup perawatan terjadwal, perbaikan, dan suku cadang. Downtime adalah kerugian saat aset berhenti. Pembuangan mencakup pembongkaran, pengangkutan, dan pengelolaan limbah, dikurangi nilai jual sisa."
+        },
+        {
+          "k": "Biaya terkunci sejak awal",
+          "t": "IEC 60300-3-3 membagi LCC menjadi biaya akuisisi dan biaya kepemilikan. Sebagian besar biaya kepemilikan sebenarnya sudah ditentukan saat akuisisi. Pilihan efisiensi motor, ukuran pompa, dan jenis kontrol menentukan tagihan listrik belasan tahun. Karena itu standar ini menekankan bahwa pengaruh terbesar pada LCC ada di tahap konsep dan pengembangan. Mengubah desain sesudah peralatan terpasang hampir selalu lebih mahal."
+        },
+        {
+          "k": "LCC dan WLC",
+          "t": "ISO 15686-5 membedakan LCC dan WLC. LCC mencakup biaya pengadaan atau konstruksi, operasi, pemeliharaan, dan akhir umur. WLC lebih luas karena menambah pendapatan, eksternalitas, dan biaya non-konstruksi. Contoh pendapatan adalah penjualan listrik dari PLTS atap. Contoh eksternalitas adalah dampak emisi bagi masyarakat. Laporan harus menyebut dengan jelas mana yang dihitung, supaya pembaca tidak membandingkan angka yang cakupannya berbeda."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Banyak pabrik di Indonesia masih membeli pompa dan motor lewat tender harga terendah. Bagian pengadaan menilai harga, sedangkan tagihan PLN dibayar bagian lain. Akibatnya peralatan murah yang boros terus terpilih. LCC menyatukan kedua angka itu dalam satu tabel. Contoh di bawah menunjukkan pompa 30 kW yang energinya sekitar 78% dari total biaya 15 tahun, sedangkan harga belinya kurang dari 6%."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Elemen biaya",
+          "Isi utama",
+          "Contoh pompa 30 kW",
+          "Sumber data"
+        ],
+        "rows": [
+          [
+            "Akuisisi",
+            "Harga beli, kirim, pasang, uji serah terima",
+            "Rp 180 juta",
+            "Penawaran pemasok, kontrak"
+          ],
+          [
+            "Energi",
+            "Listrik selama umur pakai",
+            "Rp 165 juta per tahun",
+            "Meter kWh, jam operasi, tarif"
+          ],
+          [
+            "Operasi",
+            "Operator, inspeksi, bahan habis pakai",
+            "Rp 5 juta per tahun",
+            "Jadwal kerja, biaya tenaga kerja"
+          ],
+          [
+            "Pemeliharaan",
+            "Servis terjadwal, perbaikan, suku cadang",
+            "Rp 12 juta per tahun",
+            "Catatan CMMS, rekomendasi pabrikan"
+          ],
+          [
+            "Downtime",
+            "Produksi hilang dan biaya darurat",
+            "Rp 16 juta per tahun",
+            "Riwayat gangguan, margin per jam"
+          ],
+          [
+            "Pembuangan",
+            "Bongkar, angkut, limbah, dikurangi nilai sisa",
+            "Rp 5 juta di akhir umur",
+            "Penawaran kontraktor, harga besi tua"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pompa 30 kW di PT Air Bersih Nusantara (fiktif) dibeli dan dipasang seharga Rp 180 juta. Daya listrik rata-ratanya 25 kW, jalan 6.000 jam per tahun, tarif Rp 1.100 per kWh. Operasi Rp 5 juta, pemeliharaan Rp 12 juta per tahun. Gangguan 2 kali per tahun, tiap kali 4 jam, kerugian Rp 2 juta per jam. Pembuangan Rp 5 juta. Hitung total biaya 15 tahun tanpa diskonto dan porsi energinya.",
+        "langkah": [
+          "Energi per tahun = 25 kW × 6.000 jam = 150.000 kWh; biaya = 150.000 × Rp 1.100 = Rp 165 juta.",
+          "Energi 15 tahun = 165 × 15 = Rp 2.475 juta.",
+          "Operasi 5 × 15 = Rp 75 juta; pemeliharaan 12 × 15 = Rp 180 juta.",
+          "Downtime per tahun = 2 × 4 jam × Rp 2 juta = Rp 16 juta; 15 tahun = Rp 240 juta.",
+          "Total = 180 + 2.475 + 75 + 180 + 240 + 5 = Rp 3.155 juta.",
+          "Porsi energi = 2.475 ÷ 3.155 × 100% = 78,4%; porsi akuisisi = 180 ÷ 3.155 × 100% = 5,7%."
+        ],
+        "hasil": "Total biaya 15 tahun Rp 3.155 juta. Energi 78,4% dan akuisisi hanya 5,7%. Hitungan tanpa diskonto ini hanya untuk melihat porsi; perbandingan alternatif tetap memakai nilai sekarang."
+      },
+      "tips": [
+        "Ambil jam operasi dari data SCADA atau meter jam, bukan dari jadwal di atas kertas. Pompa yang dikira jalan 24 jam sering hanya 16 jam, dan selisih itu langsung mengubah biaya energi.",
+        "Tanyakan ke bagian produksi berapa kerugian per jam bila lini berhenti. Angka downtime sering lebih besar dari biaya perbaikan dan bisa membalik urutan alternatif."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda biaya akuisisi dan biaya kepemilikan dalam LCC?",
+          "a": "Biaya akuisisi adalah biaya sampai aset siap pakai, seperti harga beli dan pemasangan. Biaya kepemilikan muncul sesudah aset dipakai, seperti energi, operasi, pemeliharaan, downtime, dan pembongkaran."
+        },
+        {
+          "q": "Mengapa pendapatan dari PLTS atap tidak dimasukkan ke LCC murni menurut ISO 15686-5?",
+          "a": "Karena pendapatan termasuk cakupan WLC yang lebih luas. LCC hanya memuat biaya pengadaan, operasi, pemeliharaan, dan akhir umur. Bila pendapatan dimasukkan, laporan harus menyebut bahwa analisisnya WLC."
+        },
+        {
+          "q": "Sebuah motor 15 kW memakai listrik rata-rata 12 kW selama 5.000 jam per tahun dengan tarif Rp 1.000 per kWh. Berapa biaya energinya per tahun?",
+          "a": "Energi = 12 × 5.000 = 60.000 kWh per tahun. Biaya = 60.000 × Rp 1.000 = Rp 60 juta per tahun."
+        }
+      ]
+    },
+    {
+      "h": "Proses analisis LCC dan struktur rincian biaya",
+      "intinya": "IEC 60300-3-3 menyusun analisis LCC dalam lima tahap: konteks, rencana, pendekatan, pelaksanaan, dan finalisasi. Inti pendekatannya adalah struktur rincian biaya per tahap siklus hidup yang sama untuk semua alternatif.",
+      "istilah": [
+        {
+          "t": "Struktur rincian biaya (CBS)",
+          "d": "Pemecahan biaya total menjadi elemen biaya yang tersusun per tahap dan per bagian aset, supaya lengkap dan tidak dobel."
+        },
+        {
+          "t": "Periode analisis",
+          "d": "Rentang waktu yang disepakati untuk menghitung LCC, misalnya 15 tahun, masa kontrak, atau umur aset."
+        },
+        {
+          "t": "Metode parametrik",
+          "d": "Perkiraan biaya dari hubungan statistik dengan satu ukuran, misalnya rupiah per TR untuk chiller."
+        },
+        {
+          "t": "Metode rekayasa",
+          "d": "Perkiraan biaya dari rincian pekerjaan, material, dan jam kerja; paling teliti tetapi butuh desain yang matang."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tahap konteks dan rencana",
+          "t": "Klausul 5.2 IEC 60300-3-3 meminta konteks organisasi ditetapkan lebih dulu. Siapa pengambil keputusannya, apa kebijakan keuangannya, dan alternatif apa yang ada. Klausul 5.3 lalu merencanakan analisis. Isinya lingkup dan tujuan, tugas dan orang yang terlibat, kendala, serta parameter keuangan yang relevan. Contoh parameter adalah laju diskonto, inflasi, nilai tukar, dan periode analisis. Tanpa rencana ini, dua analis bisa menghasilkan angka yang sangat berbeda."
+        },
+        {
+          "k": "Tahap pendekatan",
+          "t": "Klausul 5.4 menetapkan cara menghitung. Aturan dan metodologi ditulis, model LCC dipilih atau dibuat, dan struktur rincian biaya disusun. Area ketidakpastian juga dikenali sejak tahap ini. Model bisa sesederhana lembar kerja dengan satu baris per elemen biaya. Untuk sistem besar, model bisa memuat keandalan, jadwal perawatan, dan suku cadang. Yang penting, model cukup rinci untuk keputusan yang diambil, tidak lebih."
+        },
+        {
+          "k": "Tahap pelaksanaan dan finalisasi",
+          "t": "Klausul 5.5 berisi pelaksanaan. Metode estimasi tiap elemen ditetapkan, data dikumpulkan, lalu biaya diagregasi per tahap atau per periode. Sesudah itu LCC dan sensitivitas dihitung, hasil ditinjau, dan capaian tujuan analisis dinilai. Klausul 6 menutup analisis dengan dua hal. Tindak lanjut ditentukan, dan analisis didokumentasikan supaya bisa diperiksa ulang. ISO 15686-5 juga meminta asumsi disetujui dan ada jejak audit perhitungan."
+        },
+        {
+          "k": "Struktur biaya per tahap",
+          "t": "Lampiran D IEC 60300-3-3:2017 memakai enam tahap siklus hidup. Tahapnya konsep, pengembangan, realisasi, pemanfaatan, peningkatan, dan pensiun. Setiap tahap dipecah menjadi elemen biaya. Contohnya, realisasi berisi pengadaan dan pemasangan, sedangkan pemanfaatan berisi energi, operasi, dan pemeliharaan. Peningkatan berisi perbaikan besar atau modifikasi. Pensiun berisi pembongkaran dan nilai sisa. Struktur yang sama harus dipakai untuk semua alternatif."
+        },
+        {
+          "k": "Analisis lengkap atau pembanding",
+          "t": "IEC 60300-3-3 membedakan dua tujuan. Untuk perencanaan anggaran, semua biaya perlu dihitung dan datanya harus lengkap. Untuk membandingkan alternatif, cukup elemen yang berbeda antaralternatif. Misalnya biaya operator sama untuk motor IE2 dan IE4, jadi boleh dikeluarkan dari perbandingan. Hasil analisis pembanding hanya menunjukkan urutan alternatif. Angkanya tidak boleh dipakai sebagai anggaran total."
+        },
+        {
+          "k": "Metode estimasi biaya",
+          "t": "Lampiran F IEC 60300-3-3 menyebut tiga metode. Metode parametrik memakai rasio, misalnya harga chiller per TR. Metode analogi memakai biaya aset serupa yang pernah dibeli, disesuaikan ukuran dan tahun. Metode rekayasa menghitung rinci dari pekerjaan dan material. Di tahap konsep, parametrik dan analogi sudah cukup. Di tahap desain rinci dan tender, pakai metode rekayasa dan penawaran pemasok."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahap siklus hidup",
+          "Contoh elemen biaya sistem chiller",
+          "Metode estimasi yang cocok"
+        ],
+        "rows": [
+          [
+            "Konsep",
+            "Studi kebutuhan beban pendinginan, studi kelayakan",
+            "Analogi proyek serupa"
+          ],
+          [
+            "Pengembangan",
+            "Desain teknik, spesifikasi, dokumen tender",
+            "Parametrik persen nilai proyek"
+          ],
+          [
+            "Realisasi",
+            "Chiller, pompa, menara pendingin, pemasangan, uji",
+            "Parametrik per TR, lalu penawaran"
+          ],
+          [
+            "Pemanfaatan",
+            "Listrik, operator, perawatan, air menara, downtime",
+            "Rekayasa dari profil beban"
+          ],
+          [
+            "Peningkatan",
+            "Overhaul kompresor, penggantian kontrol",
+            "Rekomendasi pabrikan, analogi"
+          ],
+          [
+            "Pensiun",
+            "Bongkar, pemulihan refrigeran, nilai besi tua",
+            "Penawaran kontraktor"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Gedung kantor di Jakarta (fiktif) merencanakan chiller 500 TR untuk 20 tahun. Studi dan desain Rp 150 juta. Harga parametrik Rp 9 juta per TR, pemasangan 20% dari harga peralatan. Beban rata-rata 300 TR, efisiensi 0,60 kW per TR, 3.600 jam per tahun, tarif Rp 1.400 per kWh. Perawatan Rp 120 juta per tahun, overhaul tahun ke-10 Rp 600 juta, bongkar Rp 200 juta dan nilai besi tua Rp 100 juta. Susun total per tahap tanpa diskonto.",
+        "langkah": [
+          "Konsep dan pengembangan = Rp 150 juta.",
+          "Peralatan = 500 TR × Rp 9 juta = Rp 4.500 juta; pemasangan = 20% × 4.500 = Rp 900 juta; realisasi = Rp 5.400 juta.",
+          "Listrik per tahun = 300 TR × 0,60 kW per TR × 3.600 jam = 648.000 kWh; biaya = 648.000 × Rp 1.400 = Rp 907,2 juta.",
+          "Pemanfaatan 20 tahun = 907,2 × 20 + 120 × 20 = 18.144 + 2.400 = Rp 20.544 juta.",
+          "Peningkatan = Rp 600 juta; pensiun = 200 − 100 = Rp 100 juta.",
+          "Total = 150 + 5.400 + 20.544 + 600 + 100 = Rp 26.794 juta.",
+          "Porsi realisasi = 5.400 ÷ 26.794 × 100% = 20,2%; porsi listrik = 18.144 ÷ 26.794 × 100% = 67,7%."
+        ],
+        "hasil": "Total biaya 20 tahun sekitar Rp 26.794 juta. Listrik 67,7% dan realisasi 20,2%, jadi efisiensi kW per TR lebih menentukan daripada harga beli. Struktur ini menjadi kerangka yang sama untuk menilai chiller alternatif."
+      },
+      "tips": [
+        "Buat satu lembar asumsi yang terpisah dari lembar hitung. Auditor dan bagian keuangan biasanya pertama kali bertanya dari mana angka tarif, jam, dan laju diskonto berasal.",
+        "Periksa dobel hitung: biaya suku cadang yang sudah masuk kontrak servis jangan ditulis lagi sebagai pemeliharaan terpisah."
+      ],
+      "cek": [
+        {
+          "q": "Apa enam tahap siklus hidup yang dipakai struktur biaya di Lampiran D IEC 60300-3-3:2017?",
+          "a": "Konsep, pengembangan, realisasi, pemanfaatan, peningkatan, dan pensiun. Setiap tahap dipecah menjadi elemen biaya yang sama untuk semua alternatif."
+        },
+        {
+          "q": "Kapan biaya operator boleh dikeluarkan dari analisis LCC?",
+          "a": "Bila tujuan analisis hanya membandingkan alternatif dan biaya operator sama untuk semua alternatif. Hasilnya hanya menunjukkan urutan, bukan anggaran total."
+        },
+        {
+          "q": "Harga parametrik chiller Rp 9 juta per TR. Berapa perkiraan harga chiller 350 TR?",
+          "a": "Harga = 350 × Rp 9 juta = Rp 3.150 juta. Angka ini cukup untuk tahap konsep, lalu diganti penawaran pemasok di tahap tender."
+        }
+      ]
+    },
+    {
+      "h": "Nilai waktu uang, faktor diskonto, dan biaya riil atau nominal",
+      "intinya": "Biaya di tahun yang berbeda harus diubah ke nilai sekarang sebelum dijumlahkan. Faktor diskonto 1 ÷ (1 + i)^n melakukan itu, dengan syarat biaya riil memakai laju riil dan biaya nominal memakai laju nominal.",
+      "istilah": [
+        {
+          "t": "Nilai waktu uang",
+          "d": "Prinsip bahwa uang hari ini lebih berharga daripada jumlah yang sama di masa depan karena bisa diinvestasikan atau menghasilkan bunga."
+        },
+        {
+          "t": "Faktor diskonto",
+          "d": "Pengali 1 ÷ (1 + i)^n untuk mengubah biaya di tahun ke-n menjadi nilai sekarang dengan laju diskonto i."
+        },
+        {
+          "t": "Biaya riil",
+          "d": "Biaya yang dinyatakan dalam harga tahun dasar, tanpa inflasi umum."
+        },
+        {
+          "t": "Biaya nominal",
+          "d": "Biaya yang benar-benar dibayar pada tahunnya, sudah termasuk inflasi."
+        },
+        {
+          "t": "Sunk cost",
+          "d": "Biaya yang sudah keluar atau sudah terikat dan tidak bisa ditarik kembali, sehingga tidak relevan untuk keputusan baru."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu diskonto",
+          "t": "Uang Rp 100 juta hari ini bisa disimpan atau diputar dan menjadi lebih besar tahun depan. Sebaliknya, kewajiban membayar Rp 100 juta lima tahun lagi terasa lebih ringan hari ini. Inilah nilai waktu uang. Lampiran B dan C IEC 60300-3-3 membahasnya sebagai konsep keuangan dan arus kas terdiskonto. ISO 15686-5 juga meminta biaya masa depan didiskonto supaya bisa dijumlahkan di satu titik waktu."
+        },
+        {
+          "k": "Rumus faktor diskonto",
+          "t": "Nilai sekarang biaya tunggal adalah PV = C ÷ (1 + i)^n. Simbol C adalah biaya di tahun ke-n dan i adalah laju diskonto per tahun. Dengan i = 8%, biaya di tahun ke-10 dikali 0,4632. Artinya Rp 100 juta di tahun ke-10 setara Rp 46,3 juta hari ini. Konvensi yang lazim menaruh biaya tahunan di akhir tahun. Biaya akuisisi di tahun ke-0 tidak didiskonto."
+        },
+        {
+          "k": "Memilih laju diskonto",
+          "t": "Laju diskonto biasanya ditetapkan bagian keuangan, bukan oleh insinyur. Perusahaan swasta sering memakai biaya modal rata-rata tertimbang atau tingkat pengembalian minimum yang disyaratkan. Instansi publik dapat memakai laju diskonto sosial yang ditetapkan kebijakannya. Laju yang tinggi membuat biaya masa depan tampak kecil. Akibatnya peralatan murah yang boros menjadi lebih menarik. Karena itu laju diskonto selalu ikut diuji dalam sensitivitas."
+        },
+        {
+          "k": "Riil atau nominal",
+          "t": "ISO 15686-5 membedakan biaya riil dan biaya nominal. Biaya riil dinyatakan dalam harga tahun dasar. Biaya nominal sudah memuat inflasi. Hubungan lajunya adalah laju riil = (1 + laju nominal) ÷ (1 + inflasi) − 1. Laju nominal 12% dan inflasi 3% menghasilkan laju riil 8,74%. Hasil akhirnya sama bila konsisten. Kesalahan terjadi bila biaya riil didiskonto dengan laju nominal, atau sebaliknya."
+        },
+        {
+          "k": "Pajak, subsidi, dan sunk cost",
+          "t": "ISO 15686-5 menyebut pajak dan subsidi sebagai variabel biaya. IEC 60300-3-3 Lampiran B membahas biaya peluang, diskonto, inflasi, pajak, dan nilai tukar. Dalam LCC perusahaan, pajak pertambahan nilai yang dapat dikreditkan biasanya tidak dihitung sebagai biaya. Insentif atau hibah peralatan efisien mengurangi biaya akuisisi. Sunk cost, misalnya biaya studi yang sudah dibayar, tidak dimasukkan karena tidak berubah oleh keputusan apa pun."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Pabrik pakan ternak di Jawa Timur ingin membandingkan overhaul kompresor di tahun ke-8 dengan penggantian penuh. Bagian keuangan memberi laju nominal 12% dan perkiraan inflasi 3%. Insinyur menulis biaya overhaul dalam harga hari ini. Maka laju yang benar adalah laju riil 8,74%. Bila insinyur keliru memakai 12%, nilai sekarang overhaul tampak sekitar 21% lebih kecil dari seharusnya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun ke-n",
+          "Faktor diskonto 8%",
+          "Faktor diskonto 12%",
+          "Nilai sekarang Rp 100 juta pada 8%"
+        ],
+        "rows": [
+          [
+            "1",
+            "0,9259",
+            "0,8929",
+            "Rp 92,6 juta"
+          ],
+          [
+            "5",
+            "0,6806",
+            "0,5674",
+            "Rp 68,1 juta"
+          ],
+          [
+            "10",
+            "0,4632",
+            "0,3220",
+            "Rp 46,3 juta"
+          ],
+          [
+            "15",
+            "0,3152",
+            "0,1827",
+            "Rp 31,5 juta"
+          ],
+          [
+            "20",
+            "0,2145",
+            "0,1037",
+            "Rp 21,5 juta"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Overhaul kompresor di tahun ke-8 diperkirakan Rp 200 juta dalam harga hari ini. Laju diskonto nominal perusahaan 12% dan inflasi 3% per tahun. Hitung nilai sekarang overhaul dengan cara riil dan cara nominal, lalu tunjukkan hasil bila laju dicampur.",
+        "langkah": [
+          "Laju riil = 1,12 ÷ 1,03 − 1 = 0,0874 atau 8,74%.",
+          "Cara riil: PV = 200 ÷ 1,0874^8 = 200 ÷ 1,955 = Rp 102,3 juta.",
+          "Cara nominal: biaya nominal = 200 × 1,03^8 = Rp 253,4 juta.",
+          "PV nominal = 253,4 ÷ 1,12^8 = 253,4 ÷ 2,476 = Rp 102,3 juta, sama dengan cara riil.",
+          "Salah campur: 200 ÷ 1,12^8 = Rp 80,8 juta, terlalu kecil sekitar 21%."
+        ],
+        "hasil": "Nilai sekarang overhaul Rp 102,3 juta, sama dengan cara riil maupun nominal. Mendiskonto biaya riil dengan laju nominal menghasilkan Rp 80,8 juta dan membuat biaya masa depan tampak lebih murah."
+      },
+      "tips": [
+        "Tulis di baris pertama lembar kerja: semua biaya dalam harga tahun dasar, laju diskonto riil sekian persen. Satu kalimat ini mencegah kesalahan paling umum dalam LCC.",
+        "Minta laju diskonto tertulis dari bagian keuangan dan simpan emailnya sebagai bukti asumsi. Analisis yang laju diskontonya dipilih sendiri oleh tim teknik mudah ditolak direksi."
+      ],
+      "cek": [
+        {
+          "q": "Berapa nilai sekarang Rp 50 juta yang dibayar di tahun ke-5 dengan laju diskonto 8%?",
+          "a": "PV = 50 × 0,6806 = Rp 34,0 juta. Faktor 0,6806 adalah 1 ÷ 1,08^5."
+        },
+        {
+          "q": "Mengapa biaya studi yang sudah dibayar tidak dimasukkan ke perbandingan LCC?",
+          "a": "Karena biaya itu sunk cost. Biaya tersebut sudah keluar dan tidak berubah oleh pilihan alternatif mana pun, jadi tidak memengaruhi keputusan."
+        },
+        {
+          "q": "Laju nominal 10% dan inflasi 4%. Berapa laju riilnya?",
+          "a": "Laju riil = 1,10 ÷ 1,04 − 1 = 0,0577 atau sekitar 5,77%, bukan 6% hasil pengurangan sederhana."
+        }
+      ]
+    },
+    {
+      "h": "Nilai sekarang biaya tahunan dan eskalasi harga energi",
+      "intinya": "Biaya tahunan yang berulang diubah ke nilai sekarang dengan faktor deret. Bila harga energi naik lebih cepat dari inflasi, faktor deret dengan eskalasi dipakai sehingga nilai sekarang biaya energi bertambah.",
+      "istilah": [
+        {
+          "t": "Faktor deret seragam",
+          "d": "Pengali [1 − (1 + i)^−n] ÷ i untuk mengubah biaya yang sama setiap tahun selama n tahun menjadi nilai sekarang."
+        },
+        {
+          "t": "Eskalasi riil",
+          "d": "Kenaikan harga suatu elemen biaya di atas inflasi umum, misalnya tarif energi yang naik 2% per tahun lebih cepat dari inflasi."
+        },
+        {
+          "t": "Biaya tahunan setara (EAC)",
+          "d": "LCC yang disebar menjadi biaya tahunan yang sama selama umur aset; dipakai untuk membandingkan alternatif dengan umur berbeda."
+        }
+      ],
+      "p": [
+        {
+          "k": "Faktor deret seragam",
+          "t": "Biaya energi, operasi, dan pemeliharaan muncul setiap tahun. Mendiskonto satu per satu memang benar, tetapi lama. Bila biayanya sama setiap tahun, cukup kalikan dengan faktor deret seragam. Rumusnya [1 − (1 + i)^−n] ÷ i. Dengan i = 8%, faktornya 6,7101 untuk 10 tahun, 8,5595 untuk 15 tahun, dan 9,8181 untuk 20 tahun. Jadi biaya Rp 100 juta per tahun selama 15 tahun bernilai sekarang Rp 855,9 juta."
+        },
+        {
+          "k": "Eskalasi harga energi",
+          "t": "ISO 15686-5 memasukkan biaya energi dan perubahan biaya dari waktu ke waktu sebagai variabel tersendiri. Harga energi tidak selalu bergerak sama dengan inflasi. Tarif listrik dapat disesuaikan pemerintah, dan harga gas atau solar mengikuti pasar. Dalam analisis riil, yang dimasukkan hanya eskalasi di atas inflasi. Eskalasi riil 0% berarti tarif dianggap naik persis sebesar inflasi."
+        },
+        {
+          "k": "Rumus deret dengan eskalasi",
+          "t": "Misalkan biaya energi tahun pertama C1 dan naik e per tahun. Nilai sekarangnya PV = C1 × [1 − ((1 + e) ÷ (1 + i))^n] ÷ (i − e). Rumus ini berlaku bila e tidak sama dengan i. Dengan i = 8%, e = 2%, dan n = 15, faktornya 9,5954. Tanpa eskalasi faktornya 8,5595. Jadi eskalasi 2% menaikkan nilai sekarang biaya energi sekitar 12%."
+        },
+        {
+          "k": "Umur berbeda dan EAC",
+          "t": "Alternatif sering punya umur berbeda, misalnya chiller 20 tahun dan unit split 10 tahun. Ada dua cara yang adil. Cara pertama memakai periode analisis yang sama dan menambah biaya penggantian serta nilai sisa. Cara kedua mengubah LCC tiap alternatif menjadi biaya tahunan setara. Rumusnya EAC = LCC × i ÷ [1 − (1 + i)^−n]. Alternatif dengan EAC terendah lebih hemat per tahun."
+        },
+        {
+          "k": "Nilai sisa",
+          "t": "Bila periode analisis lebih pendek dari umur aset, aset masih bernilai di akhir periode. ISO 15686-5 menyebutnya nilai sisa. Nilai sisa didiskonto seperti biaya tunggal, lalu dikurangkan dari LCC. Contohnya nilai sisa Rp 50 juta di tahun ke-15 pada 8% bernilai sekarang Rp 15,8 juta. Nilai sisa yang terlalu optimistis membuat alternatif mahal tampak murah, jadi dasar angkanya harus ditulis."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Hotel di Bali membayar listrik pendingin sekitar Rp 400 juta di tahun pertama. Manajemen memperkirakan tarif naik 2% per tahun di atas inflasi. Dengan laju riil 8% dan periode 15 tahun, nilai sekarang energi menjadi Rp 3.838 juta. Bila eskalasi diabaikan, angkanya hanya Rp 3.424 juta. Selisih Rp 414 juta ini cukup untuk membiayai banyak langkah hemat energi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Periode n",
+          "Deret 8% tanpa eskalasi",
+          "Deret 12% tanpa eskalasi",
+          "Deret 8% eskalasi 2%",
+          "Deret 8% eskalasi 4%"
+        ],
+        "rows": [
+          [
+            "5 tahun",
+            "3,9927",
+            "3,6048",
+            "4,1430",
+            "4,2992"
+          ],
+          [
+            "10 tahun",
+            "6,7101",
+            "5,6502",
+            "7,2562",
+            "7,8590"
+          ],
+          [
+            "15 tahun",
+            "8,5595",
+            "6,8109",
+            "9,5954",
+            "10,8067"
+          ],
+          [
+            "20 tahun",
+            "9,8181",
+            "7,4694",
+            "11,3532",
+            "13,2475"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Biaya listrik sistem pendingin sebuah hotel di Bali (fiktif) Rp 400 juta di tahun pertama. Laju diskonto riil 8%, periode 15 tahun, dan tarif diperkirakan naik 2% per tahun di atas inflasi. Hitung nilai sekarang biaya energi dengan dan tanpa eskalasi.",
+        "langkah": [
+          "Faktor tanpa eskalasi = [1 − 1,08^−15] ÷ 0,08 = 8,5595.",
+          "PV tanpa eskalasi = 400 × 8,5595 = Rp 3.423,8 juta.",
+          "Rasio pertumbuhan = 1,02 ÷ 1,08 = 0,9444; pangkat 15 = 0,4243.",
+          "Faktor dengan eskalasi = (1 − 0,4243) ÷ (0,08 − 0,02) = 0,5757 ÷ 0,06 = 9,595.",
+          "PV dengan eskalasi = 400 × 9,5954 = Rp 3.838,2 juta.",
+          "Selisih = 3.838,2 − 3.423,8 = Rp 414,4 juta, atau naik 12,1%."
+        ],
+        "hasil": "Nilai sekarang biaya energi Rp 3.838,2 juta dengan eskalasi 2%, dan Rp 3.423,8 juta tanpa eskalasi. Mengabaikan eskalasi membuat biaya energi tampak Rp 414,4 juta lebih kecil."
+      },
+      "tips": [
+        "Untuk eskalasi tarif listrik, pakai skenario rendah, sedang, dan tinggi daripada satu angka. Riwayat penyesuaian tarif beberapa tahun terakhir dapat menjadi titik awal diskusi dengan bagian keuangan.",
+        "Bila alternatif umurnya berbeda, tampilkan EAC di samping LCC. Direksi lebih mudah membaca biaya per tahun daripada nilai sekarang 20 tahun."
+      ],
+      "cek": [
+        {
+          "q": "Berapa nilai sekarang biaya pemeliharaan Rp 30 juta per tahun selama 10 tahun pada laju 8%?",
+          "a": "PV = 30 × 6,7101 = Rp 201,3 juta. Faktor 6,7101 adalah faktor deret seragam 8% untuk 10 tahun."
+        },
+        {
+          "q": "Mengapa nilai eskalasi dalam analisis riil hanya bagian di atas inflasi?",
+          "a": "Karena analisis riil sudah menghapus inflasi umum dari semua biaya. Bila kenaikan tarif penuh termasuk inflasi dimasukkan lagi, inflasi terhitung dua kali dan biaya energi terlalu besar."
+        },
+        {
+          "q": "LCC alternatif A Rp 2.000 juta untuk 10 tahun dan alternatif B Rp 2.700 juta untuk 15 tahun, laju 8%. Mana yang lebih hemat per tahun?",
+          "a": "EAC A = 2.000 × 0,14903 = Rp 298,1 juta per tahun. EAC B = 2.700 × 0,11683 = Rp 315,4 juta per tahun. Alternatif A lebih hemat per tahun walaupun umurnya lebih pendek."
+        }
+      ]
+    },
+    {
+      "h": "Perbandingan alternatif motor IE2 dan IE4",
+      "intinya": "Motor yang jalan lama hampir selalu didominasi biaya listrik. Selisih efisiensi dua poin persen antara IE2 dan IE4 pada motor 75 kW bisa menutup selisih harga beli dalam beberapa tahun dan menurunkan LCC.",
+      "istilah": [
+        {
+          "t": "Kelas IE",
+          "d": "Kelas efisiensi motor induksi menurut IEC 60034-30-1:2025, dari IE1 sampai IE5; makin tinggi angkanya makin kecil rugi-ruginya."
+        },
+        {
+          "t": "Daya poros",
+          "d": "Daya mekanis yang diberikan motor ke beban, misalnya pompa atau fan, dalam kW."
+        },
+        {
+          "t": "Payback sederhana",
+          "d": "Selisih biaya investasi dibagi penghematan per tahun, tanpa diskonto; ukuran cepat, tetapi bukan pengganti LCC."
+        }
+      ],
+      "p": [
+        {
+          "k": "Kelas efisiensi motor",
+          "t": "IEC 60034-30-1:2025 mengelompokkan efisiensi motor induksi ke dalam kelas IE1 sampai IE5. Lingkupnya motor 0,12 sampai 1.000 kW dengan 2, 4, 6, atau 8 kutub. Untuk motor 4 kutub 50 Hz ukuran 75 kW, batas efisiensinya IE2 94,0%, IE3 95,0%, dan IE4 96,0%. Untuk 11 kW, batasnya IE2 89,8%, IE3 91,4%, dan IE4 93,3%. Rincian kelas dan metode uji dibahas di modul 5Y.05."
+        },
+        {
+          "k": "Cara menghitung energi",
+          "t": "Daya listrik motor sama dengan daya poros dibagi efisiensi. Motor IE2 75 kW yang memberi 60 kW ke pompa menarik 60 ÷ 0,94 = 63,83 kW. Motor IE4 pada beban yang sama menarik 60 ÷ 0,96 = 62,50 kW. Selisihnya 1,33 kW. Bila motor jalan 7.000 jam per tahun, selisih energinya 9.309 kWh per tahun. Dengan tarif Rp 1.100 per kWh, nilainya sekitar Rp 10,2 juta per tahun."
+        },
+        {
+          "k": "Batas penyederhanaan",
+          "t": "Hitungan di atas memakai efisiensi pengenal pada beban penuh. Efisiensi nyata pada beban 50% sampai 100% sedikit berbeda dan dapat diambil dari lembar data pabrikan. Motor efisien juga sering berputar sedikit lebih cepat karena slipnya lebih kecil. Pada pompa dan fan sentrifugal, putaran yang lebih cepat menaikkan daya beban. Karena itu periksa kurva beban dan, bila perlu, sesuaikan impeller atau setelan kontrol."
+        },
+        {
+          "k": "Mengapa payback tidak cukup",
+          "t": "Payback sederhana hanya membagi selisih harga dengan penghematan per tahun. Ukuran ini mudah dipahami, tetapi mengabaikan nilai waktu uang dan penghematan sesudah titik balik modal. LCC menghitung seluruh umur pakai. Motor yang payback-nya 3,4 tahun masih memberi penghematan lebih dari sebelas tahun lagi. Kriteria payback maksimal 2 tahun sering menolak investasi yang sebenarnya sangat menguntungkan."
+        },
+        {
+          "k": "Gulung ulang atau ganti",
+          "t": "Saat motor lama terbakar, pilihannya menggulung ulang atau membeli motor baru. Gulung ulang lebih murah di awal. Mutu gulung ulang yang buruk dapat menurunkan efisiensi motor. LCC membandingkan dua jalur itu dengan elemen yang sama: biaya awal, energi, risiko gangguan, dan sisa umur. Untuk motor yang jalan lama dan dayanya besar, mengganti dengan IE3 atau IE4 sering lebih murah dalam LCC."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Pabrik semen dan pabrik tekstil di Indonesia mengoperasikan ratusan motor yang jalan hampir sepanjang tahun. Motor pompa air pendingin, fan, dan konveyor biasanya jalan 6.000 sampai 8.000 jam per tahun. Dengan jam setinggi itu, energi bisa lebih dari 95% LCC motor. Kebijakan mengganti motor yang rusak dengan kelas efisiensi lebih tinggi adalah langkah murah yang mudah dimasukkan ke prosedur pengadaan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Daya motor 4 kutub 50 Hz",
+          "IE2",
+          "IE3",
+          "IE4",
+          "Selisih IE2 ke IE4"
+        ],
+        "rows": [
+          [
+            "11 kW",
+            "89,8%",
+            "91,4%",
+            "93,3%",
+            "3,5 poin"
+          ],
+          [
+            "75 kW",
+            "94,0%",
+            "95,0%",
+            "96,0%",
+            "2,0 poin"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pompa air pendingin di sebuah pabrik tekstil (fiktif) memakai motor 75 kW, 4 kutub, dengan daya poros 60 kW dan 7.000 jam per tahun. Motor IE2 (94,0%) seharga Rp 95 juta, motor IE4 (96,0%) Rp 130 juta. Tarif Rp 1.100 per kWh tanpa eskalasi riil, laju riil 8%, periode 15 tahun. Biaya lain dianggap sama. Bandingkan LCC dan payback-nya.",
+        "langkah": [
+          "Daya listrik IE2 = 60 ÷ 0,94 = 63,83 kW; IE4 = 60 ÷ 0,96 = 62,50 kW.",
+          "Energi per tahun IE2 = 63,83 × 7.000 × 1.100 = Rp 491,49 juta; IE4 = 62,50 × 7.000 × 1.100 = Rp 481,25 juta.",
+          "Penghematan = 491,49 − 481,25 = Rp 10,24 juta per tahun; payback = 35 ÷ 10,24 = 3,4 tahun.",
+          "Faktor deret 8% 15 tahun = 8,5595.",
+          "LCC IE2 = 95 + 491,49 × 8,5595 = 95 + 4.206,9 = Rp 4.301,9 juta.",
+          "LCC IE4 = 130 + 481,25 × 8,5595 = 130 + 4.119,2 = Rp 4.249,2 juta.",
+          "Selisih = 4.301,9 − 4.249,2 = Rp 52,6 juta untuk IE4; porsi energi di LCC IE2 = 4.206,9 ÷ 4.301,9 = 97,8%."
+        ],
+        "hasil": "Motor IE4 lebih murah Rp 52,6 juta dalam nilai sekarang 15 tahun, dengan payback 3,4 tahun. Energi mencakup sekitar 97,8% LCC, sehingga harga beli hampir tidak menentukan."
+      },
+      "tips": [
+        "Untuk motor kecil yang jalan kurang dari 2.000 jam per tahun, penghematan IE4 sering kecil. Hitung dulu sebelum membuat aturan IE4 untuk semua ukuran.",
+        "Catat jam operasi dan beban motor di daftar aset. Data ini membuat perhitungan LCC saat motor rusak bisa selesai dalam beberapa menit."
+      ],
+      "cek": [
+        {
+          "q": "Motor memberi daya poros 30 kW dengan efisiensi 95%. Berapa daya listrik yang ditariknya?",
+          "a": "Daya listrik = 30 ÷ 0,95 = 31,58 kW. Selisih 1,58 kW adalah rugi-rugi motor yang berubah menjadi panas."
+        },
+        {
+          "q": "Mengapa motor IE4 pada pompa sentrifugal kadang menghemat lebih sedikit dari hitungan efisiensi?",
+          "a": "Karena slip motor efisien lebih kecil sehingga putarannya sedikit lebih cepat. Pada pompa sentrifugal, putaran lebih cepat menaikkan aliran dan daya, sehingga sebagian penghematan efisiensi hilang."
+        },
+        {
+          "q": "Apa kelemahan utama memakai payback sederhana sebagai satu-satunya kriteria?",
+          "a": "Payback mengabaikan nilai waktu uang dan penghematan sesudah modal kembali. Investasi yang penghematannya panjang bisa ditolak walaupun LCC-nya jauh lebih rendah."
+        }
+      ]
+    },
+    {
+      "h": "Perbandingan alternatif pompa dengan VSD dan chiller",
+      "intinya": "Pompa dengan aliran berubah-ubah dan chiller gedung adalah dua contoh klasik LCC. VSD dan chiller efisien lebih mahal di awal, tetapi profil beban yang tepat menunjukkan penghematan energi yang menutup selisih itu berkali-kali.",
+      "istilah": [
+        {
+          "t": "VSD (variable speed drive)",
+          "d": "Pengatur kecepatan motor dengan mengubah frekuensi listrik, sehingga aliran pompa diatur lewat putaran, bukan dengan menutup katup."
+        },
+        {
+          "t": "Throttling",
+          "d": "Mengatur aliran dengan menutup sebagian katup; pompa tetap berputar penuh dan energinya terbuang sebagai rugi tekanan."
+        },
+        {
+          "t": "kW per TR",
+          "d": "Daya listrik chiller untuk setiap ton refrigerasi pendinginan; makin kecil angkanya makin efisien. Satu TR setara 3,517 kW pendinginan."
+        },
+        {
+          "t": "Hukum afinitas",
+          "d": "Hubungan ideal pompa sentrifugal: aliran sebanding putaran, head sebanding kuadrat putaran, dan daya sebanding pangkat tiga putaran."
+        }
+      ],
+      "p": [
+        {
+          "k": "Pompa dengan aliran berubah",
+          "t": "Banyak pompa di PDAM, pabrik, dan gedung tidak selalu butuh aliran penuh. Cara lama adalah menutup katup sebagian. Pompa tetap berputar penuh, dan sebagian energinya hilang di katup. VSD menurunkan putaran pompa sehingga aliran turun tanpa rugi katup. Menurut hukum afinitas, daya ideal sebanding pangkat tiga putaran. Aliran 70% butuh daya ideal 0,7 × 0,7 × 0,7 = 34,3% daya penuh."
+        },
+        {
+          "k": "Pengaruh head statis",
+          "t": "Hukum afinitas berlaku penuh hanya untuk sistem tanpa head statis, misalnya sirkulasi tertutup. Pompa yang mengangkat air ke menara atau reservoir tinggi punya head statis besar. Pada sistem seperti itu putaran tidak bisa diturunkan sebanyak hitungan ideal. VSD juga punya rugi sendiri, biasanya beberapa persen. Karena itu LCC pompa VSD harus memakai daya terukur atau kurva pompa dan kurva sistem, bukan rumus pangkat tiga saja. Asesmen pompa dibahas di modul 5Y.04."
+        },
+        {
+          "k": "Profil operasi",
+          "t": "Kunci LCC pompa adalah profil operasi, yaitu berapa jam pompa bekerja di tiap tingkat aliran. Profil diambil dari data meter aliran atau SCADA minimal beberapa minggu. Setiap tingkat aliran dikalikan daya dan jam, lalu dijumlahkan. Tabel di bab ini menunjukkan pompa 50 kW yang 40% waktunya di aliran penuh dan 60% di aliran 70%. VSD menghemat 91.200 kWh per tahun walaupun di aliran penuh ia sedikit lebih boros."
+        },
+        {
+          "k": "Chiller dan efisiensinya",
+          "t": "Chiller biasanya pemakai listrik terbesar di gedung komersial Indonesia. Efisiensinya sering ditulis dalam kW per TR. Chiller 0,55 kW per TR memakai listrik sekitar 15% lebih sedikit dari chiller 0,65 kW per TR untuk beban yang sama. Chiller bekerja sebagian besar waktunya pada beban sebagian. Jadi bandingkan efisiensi pada profil beban gedung, bukan hanya pada beban penuh. Umur chiller umumnya panjang, sehingga periode analisis 20 tahun lazim dipakai."
+        },
+        {
+          "k": "Elemen lain selain energi",
+          "t": "LCC chiller juga memuat perawatan, overhaul kompresor, pengolahan air menara pendingin, dan pemulihan refrigeran saat dibongkar. Untuk pompa, VSD dapat mengurangi keausan katup, seal, dan pipa karena tekanan lebih rendah. Downtime juga penting. Gedung rumah sakit atau pusat data sering memasang satu unit cadangan, sehingga biaya akuisisi naik tetapi biaya downtime turun. Semua elemen itu harus dihitung dengan cara yang sama untuk tiap alternatif."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Gedung perkantoran di Jakarta yang beban dinginnya rata-rata 300 TR biasanya beroperasi sekitar 12 jam sehari dan 300 hari setahun. Itu sekitar 3.600 jam per tahun. Dengan tarif sekitar Rp 1.400 per kWh, selisih 0,10 kW per TR bernilai lebih dari Rp 150 juta per tahun. Contoh di bawah membandingkan chiller standar dan chiller efisien selama 20 tahun."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kondisi operasi pompa 50 kW",
+          "Jam per tahun",
+          "Daya throttling",
+          "Daya dengan VSD",
+          "Energi hemat"
+        ],
+        "rows": [
+          [
+            "Aliran 100%",
+            "3.200",
+            "50,0 kW",
+            "51,5 kW (rugi VSD 3%)",
+            "−4.800 kWh"
+          ],
+          [
+            "Aliran 70%",
+            "4.800",
+            "42,5 kW",
+            "22,5 kW (ada head statis)",
+            "96.000 kWh"
+          ],
+          [
+            "Total energi",
+            "8.000",
+            "364.000 kWh",
+            "272.800 kWh",
+            "91.200 kWh"
+          ],
+          [
+            "Nilai pada Rp 1.100 per kWh",
+            "-",
+            "Rp 400,4 juta",
+            "Rp 300,1 juta",
+            "Rp 100,3 juta"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Gedung kantor di Jakarta (fiktif) memilih chiller 500 TR. Chiller standar 0,65 kW per TR seharga Rp 4.000 juta. Chiller efisien 0,55 kW per TR seharga Rp 4.800 juta. Beban rata-rata 300 TR, 3.600 jam per tahun, tarif Rp 1.400 per kWh, laju riil 8%, periode 20 tahun. Biaya lain dianggap sama. Hitung LCC keduanya.",
+        "langkah": [
+          "Energi standar = 300 × 0,65 × 3.600 = 702.000 kWh; biaya = 702.000 × 1.400 = Rp 982,8 juta per tahun.",
+          "Energi efisien = 300 × 0,55 × 3.600 = 594.000 kWh; biaya = Rp 831,6 juta per tahun.",
+          "Faktor deret 8% untuk 20 tahun = 9,8181.",
+          "LCC standar = 4.000 + 982,8 × 9,8181 = 4.000 + 9.649,3 = Rp 13.649,3 juta.",
+          "LCC efisien = 4.800 + 831,6 × 9,8181 = 4.800 + 8.164,8 = Rp 12.964,8 juta.",
+          "Selisih LCC = 13.649,3 − 12.964,8 = Rp 684,5 juta; payback = 800 ÷ 151,2 = 5,3 tahun."
+        ],
+        "hasil": "Chiller efisien lebih murah Rp 684,5 juta dalam LCC 20 tahun walaupun harganya Rp 800 juta lebih mahal. Payback 5,3 tahun mungkin ditolak kriteria payback pendek, tetapi LCC menunjukkan pilihan ini lebih hemat."
+      },
+      "tips": [
+        "Pasang meter energi sementara di pompa selama dua sampai empat minggu sebelum membeli VSD. Profil nyata sering berbeda jauh dari perkiraan operator.",
+        "Minta pemasok chiller menyertakan efisiensi pada beberapa tingkat beban sebagian dan kondisi air pendingin setempat. Data beban penuh saja tidak cukup untuk LCC gedung."
+      ],
+      "cek": [
+        {
+          "q": "Bila putaran pompa sirkulasi tertutup diturunkan ke 80%, berapa persen daya idealnya menurut hukum afinitas?",
+          "a": "Daya ideal = 0,8 × 0,8 × 0,8 = 0,512 atau 51,2% daya penuh. Pada sistem nyata angkanya sedikit lebih tinggi karena rugi VSD dan motor."
+        },
+        {
+          "q": "Mengapa VSD pada pompa dengan head statis besar menghemat lebih sedikit dari hitungan hukum afinitas?",
+          "a": "Karena putaran tidak bisa diturunkan banyak. Pompa tetap harus membangkitkan head untuk mengangkat air setinggi head statis, sehingga daya tidak turun sebesar pangkat tiga putaran."
+        },
+        {
+          "q": "Beban rata-rata chiller 400 TR selama 3.000 jam per tahun. Berapa nilai selisih 0,08 kW per TR dengan tarif Rp 1.400 per kWh?",
+          "a": "Energi = 400 × 0,08 × 3.000 = 96.000 kWh per tahun. Nilainya 96.000 × Rp 1.400 = Rp 134,4 juta per tahun."
+        }
+      ]
+    },
+    {
+      "h": "Analisis sensitivitas dan ketidakpastian",
+      "intinya": "Setiap angka LCC dibangun dari asumsi yang tidak pasti. Analisis sensitivitas, nilai impas, skenario, dan simulasi Monte Carlo menunjukkan apakah urutan alternatif tetap sama saat asumsi berubah.",
+      "istilah": [
+        {
+          "t": "Analisis sensitivitas",
+          "d": "Mengubah satu atau beberapa asumsi, misalnya tarif atau jam operasi, lalu melihat perubahan LCC dan urutan alternatif."
+        },
+        {
+          "t": "Nilai impas",
+          "d": "Nilai suatu asumsi yang membuat dua alternatif sama mahal; di bawah atau di atas nilai itu urutan alternatif berbalik."
+        },
+        {
+          "t": "Simulasi Monte Carlo",
+          "d": "Hitungan LCC yang diulang ribuan kali dengan asumsi yang diambil acak dari sebarannya, untuk melihat peluang suatu hasil."
+        },
+        {
+          "t": "Diagram tornado",
+          "d": "Diagram batang yang mengurutkan asumsi dari yang paling besar pengaruhnya terhadap hasil sampai yang paling kecil."
+        }
+      ],
+      "p": [
+        {
+          "k": "Sumber ketidakpastian",
+          "t": "Klausul 8 ISO 15686-5 membahas ketidakpastian dan risiko. Sumber yang lazim adalah umur komponen, harga energi, laju diskonto, dan pola penggunaan. Untuk peralatan energi, jam operasi dan beban rata-rata sering paling tidak pasti. IEC 60300-3-3 meminta area ketidakpastian dikenali saat menetapkan pendekatan di klausul 5.4.4. Sesudah itu sensitivitas dihitung bersama LCC di klausul 5.5.4."
+        },
+        {
+          "k": "Sensitivitas satu variabel",
+          "t": "Cara paling sederhana adalah mengubah satu asumsi dan menahan asumsi lain. Contohnya jam operasi diubah ±30%, tarif ±20%, dan laju diskonto 6% sampai 12%. Hasilnya dicatat sebagai selisih LCC antaralternatif. Asumsi yang mengubah hasil paling besar diurutkan di atas dalam diagram tornado. Asumsi teratas itulah yang paling layak diukur lebih teliti."
+        },
+        {
+          "k": "Nilai impas",
+          "t": "Nilai impas menjawab pertanyaan yang sering diajukan direksi. Seberapa buruk asumsi boleh meleset sebelum keputusannya salah? Untuk motor IE4 di bab sebelumnya, jam impasnya sekitar 2.800 jam per tahun. Tarif impasnya sekitar Rp 439 per kWh. Jam nyata 7.000 jam dan tarif Rp 1.100 jauh di atas nilai impas. Jadi keputusan memilih IE4 tahan terhadap kesalahan asumsi yang wajar."
+        },
+        {
+          "k": "Skenario dan Monte Carlo",
+          "t": "Skenario mengubah beberapa asumsi sekaligus dengan cerita yang masuk akal. Contohnya skenario pesimis dengan produksi turun dan tarif tetap. Simulasi Monte Carlo lebih jauh lagi dan disebut di klausul 8.3 ISO 15686-5. Setiap asumsi diberi sebaran, misalnya jam operasi 5.500 sampai 7.500 jam. LCC dihitung ribuan kali. Hasilnya berupa peluang, misalnya peluang alternatif efisien lebih murah adalah 92%."
+        },
+        {
+          "k": "Melaporkan ketidakpastian",
+          "t": "Klausul 9 ISO 15686-5 meminta laporan memuat hasil, asumsi, data, periode analisis, laju diskonto, dan hasil uji sensitivitas. Laporan yang baik menulis rentang, bukan hanya satu angka. Tulis juga asumsi mana yang paling berpengaruh dan berapa nilai impasnya. Bila urutan alternatif berbalik di dalam rentang yang wajar, rekomendasinya adalah mengumpulkan data lebih baik dulu."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Pabrik makanan di Cikarang menganalisis penggantian motor IE2 dengan IE4. Rencana produksi tahun depan belum pasti, sehingga jam operasi bisa turun 30%. Tim energi menghitung ulang dan selisih LCC masih positif Rp 26 juta. Tim juga menunjukkan jam impas hanya sekitar 2.800 jam. Dengan bukti itu, direksi menyetujui pembelian walaupun rencana produksi belum final."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Asumsi yang diuji (motor 75 kW)",
+          "Nilai rendah",
+          "Nilai dasar",
+          "Nilai tinggi",
+          "Selisih LCC untuk IE4"
+        ],
+        "rows": [
+          [
+            "Jam operasi per tahun",
+            "4.900 jam",
+            "7.000 jam",
+            "9.100 jam",
+            "Rp 26,4 / 52,6 / 78,9 juta"
+          ],
+          [
+            "Tarif listrik per kWh",
+            "Rp 880",
+            "Rp 1.100",
+            "Rp 1.320",
+            "Rp 35,1 / 52,6 / 70,2 juta"
+          ],
+          [
+            "Laju diskonto riil",
+            "6%",
+            "8%",
+            "12%",
+            "Rp 64,4 / 52,6 / 34,7 juta"
+          ],
+          [
+            "Jam impas",
+            "-",
+            "sekitar 2.800 jam",
+            "-",
+            "Selisih LCC nol"
+          ],
+          [
+            "Tarif impas",
+            "-",
+            "sekitar Rp 439 per kWh",
+            "-",
+            "Selisih LCC nol"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Dari bab motor: selisih harga IE4 dan IE2 Rp 35 juta, selisih daya 1,3298 kW, jam dasar 7.000 jam, tarif Rp 1.100 per kWh, faktor deret 8% 15 tahun 8,5595. Hitung jam impas, tarif impas, dan selisih LCC bila jam operasi turun 30%.",
+        "langkah": [
+          "Penghematan PV = selisih kW × jam × tarif × faktor deret.",
+          "Jam impas = 35.000.000 ÷ (1,3298 × 1.100 × 8,5595) = 35.000.000 ÷ 12.520 = sekitar 2.795 jam per tahun.",
+          "Tarif impas = 35.000.000 ÷ (1,3298 × 7.000 × 8,5595) = 35.000.000 ÷ 79.676 = sekitar Rp 439 per kWh.",
+          "Jam turun 30% = 4.900 jam; penghematan PV = 1,3298 × 4.900 × 1.100 × 8,5595 = Rp 61,35 juta.",
+          "Selisih LCC = 61,35 − 35 = Rp 26,4 juta, tetap positif untuk IE4."
+        ],
+        "hasil": "Jam impas sekitar 2.795 jam dan tarif impas sekitar Rp 439 per kWh, jauh di bawah nilai dasar. Bila jam turun 30%, IE4 tetap lebih murah Rp 26,4 juta, jadi keputusannya kuat."
+      },
+      "tips": [
+        "Mulailah dengan diagram tornado sebelum membangun simulasi Monte Carlo. Sering kali dua asumsi teratas sudah cukup untuk mengambil keputusan.",
+        "Tulis nilai impas dalam satuan yang dipahami operator, misalnya jam jalan per hari. Jam impas 2.800 jam per tahun kira-kira setara 8 jam per hari, jadi mudah diperiksa di lapangan."
+      ],
+      "cek": [
+        {
+          "q": "Apa arti nilai impas jam operasi dalam perbandingan dua motor?",
+          "a": "Nilai impas adalah jam operasi yang membuat LCC kedua motor sama. Bila jam nyata di atas nilai itu, motor efisien lebih murah; bila di bawahnya, motor murah lebih hemat."
+        },
+        {
+          "q": "Mengapa laju diskonto yang lebih tinggi mengecilkan keunggulan alternatif efisien?",
+          "a": "Karena penghematan alternatif efisien terjadi di masa depan, sedangkan tambahan biayanya di awal. Laju diskonto tinggi mengecilkan nilai sekarang penghematan, sementara tambahan harga tidak berubah."
+        },
+        {
+          "q": "Hasil Monte Carlo menunjukkan peluang alternatif efisien lebih murah 55%. Apa saran yang tepat?",
+          "a": "Hasilnya hampir seimbang, jadi keputusan belum kuat. Cari asumsi yang paling berpengaruh dari diagram tornado, ukur lebih teliti, lalu hitung ulang sebelum memutuskan."
+        }
+      ]
+    },
+    {
+      "h": "LCC dalam pengadaan ISO 50001 klausul 8.3 dan keputusan ISO 55001",
+      "intinya": "ISO 50001:2018 klausul 8.3 meminta kinerja energi sepanjang umur operasi menjadi kriteria saat membeli peralatan yang berdampak signifikan. ISO 55001:2024 meminta kerangka keputusan manajemen aset dengan kriteria yang jelas, dan LCC adalah alat yang cocok untuk keduanya.",
+      "istilah": [
+        {
+          "t": "Pengadaan (ISO 50001 klausul 8.3)",
+          "d": "Persyaratan agar pembelian produk, peralatan, dan jasa berdampak energi signifikan dinilai juga dari kinerja energinya sepanjang umur operasi."
+        },
+        {
+          "t": "Kerangka keputusan (ISO 55001 klausul 4.5)",
+          "d": "Subklausul baru edisi 2024 tentang cara organisasi mengambil keputusan manajemen aset, termasuk kriteria keputusannya."
+        },
+        {
+          "t": "Efisiensi terjamin",
+          "d": "Nilai efisiensi yang dijanjikan pemasok dalam penawaran dan diuji saat serah terima, dengan konsekuensi bila tidak tercapai."
+        }
+      ],
+      "p": [
+        {
+          "k": "Isi klausul 8.3 ISO 50001",
+          "t": "ISO 50001:2018, yang kini dibaca bersama amandemen 2024, memuat klausul 8.3 tentang pengadaan. Saat membeli produk, peralatan, dan jasa yang berdampak signifikan pada kinerja energi, organisasi menetapkan kriteria untuk menilai kinerja energinya. Penilaian itu mencakup umur operasi yang direncanakan atau diharapkan. Pemasok harus diberi tahu bahwa kinerja energi menjadi salah satu kriteria evaluasi. Bila sesuai, organisasi juga menetapkan dan mengomunikasikan spesifikasi kinerja energi."
+        },
+        {
+          "k": "Kaitan dengan desain 8.2",
+          "t": "Klausul 8.2 ISO 50001 meminta peluang perbaikan kinerja energi dipertimbangkan saat mendesain fasilitas, peralatan, sistem, dan proses baru atau yang dimodifikasi. Desain dan pengadaan adalah dua titik saat sebagian besar LCC terkunci. Hal ini sejalan dengan IEC 60300-3-3 yang menyebut pengaruh terbesar pada LCC ada di tahap awal. Rincian penerapan klausul 8 ada di modul jalur Manajer Energi ISO 50001, jadi di sini fokusnya pada cara memakai LCC."
+        },
+        {
+          "k": "Cara menerapkan di tender",
+          "t": "Pertama, tetapkan dalam dokumen tender asumsi LCC yang sama untuk semua peserta. Isinya jam operasi, titik kerja, tarif energi, laju diskonto, dan periode analisis. Kedua, minta peserta mengisi efisiensi terjamin dan biaya perawatan. Ketiga, nilai penawaran dengan LCC, bukan harga saja. Keempat, uji kinerja saat serah terima. Bila efisiensi meleset, kontrak dapat memuat pengurangan nilai sebesar selisih LCC."
+        },
+        {
+          "k": "Keputusan ISO 55001:2024",
+          "t": "ISO 55001:2024 terbit Juli 2024 dan menambah subklausul 4.5 tentang pengambilan keputusan manajemen aset. Organisasi membangun kerangka keputusan beserta kriterianya, yang skalanya sesuai ukuran dan kerumitan organisasi. Kriteria itu dipakai untuk menetapkan sasaran dan rencana manajemen aset di klausul 6.2. Rencana itu dijalankan sepanjang siklus hidup aset di klausul 8.1. LCC, risiko, dan kinerja energi dapat menjadi kriteria yang terukur."
+        },
+        {
+          "k": "Ganti, perbaiki, atau tunda",
+          "t": "Keputusan aset yang paling sering adalah mengganti, memperbaiki, atau menunda. LCC dengan biaya tahunan setara membantu menjawabnya. Hitung EAC aset lama bila dipertahankan satu tahun lagi, termasuk energi, perbaikan, dan risiko downtime. Bandingkan dengan EAC aset baru. Bila EAC aset lama sudah lebih tinggi, penggantian layak dipertimbangkan. Data kondisi dan tren dari klausul 10.3 tentang tindakan prediktif membantu memperkirakan waktunya."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Perusahaan air minum daerah yang menerapkan ISO 50001 dan ISO 55001 dapat memakai satu prosedur LCC untuk keduanya. Bagian pengadaan menilai pompa dari LCC 10 tahun. Bagian aset memakai LCC yang sama untuk menyusun rencana penggantian pompa tua. Satu data jam operasi dan tarif dipakai bersama. Hasilnya lebih konsisten, dan auditor kedua sistem melihat bukti yang sama."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bagian dokumen tender",
+          "Isi yang dicantumkan",
+          "Kaitan standar"
+        ],
+        "rows": [
+          [
+            "Kriteria evaluasi",
+            "Penawaran dinilai dengan LCC 10 tahun, bukan harga saja",
+            "ISO 50001 klausul 8.3"
+          ],
+          [
+            "Asumsi tetap",
+            "Titik kerja, 6.000 jam per tahun, tarif, laju 8%",
+            "IEC 60300-3-3 klausul 5.3.4"
+          ],
+          [
+            "Isian pemasok",
+            "Efisiensi terjamin, biaya perawatan, umur",
+            "ISO 50001 klausul 8.3"
+          ],
+          [
+            "Uji serah terima",
+            "Uji kinerja di titik kerja dengan alat ukur terkalibrasi",
+            "Verifikasi kinerja energi"
+          ],
+          [
+            "Sanksi kinerja",
+            "Pengurangan nilai sebesar selisih LCC bila efisiensi meleset",
+            "Kesepakatan kontrak"
+          ],
+          [
+            "Arsip keputusan",
+            "Lembar LCC dan alasan pemenang disimpan",
+            "ISO 55001 klausul 4.5 dan 7.5"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Tender pompa di perusahaan air minum daerah (fiktif) menerima dua penawaran. Penawaran X Rp 180 juta dengan efisiensi kawat-ke-air 68%. Penawaran Y Rp 215 juta dengan efisiensi 74%. Daya hidrolis di titik kerja 37 kW, 6.000 jam per tahun, tarif Rp 1.100 per kWh, laju riil 8%, periode 10 tahun. Biaya lain dianggap sama. Pilih pemenangnya.",
+        "langkah": [
+          "Daya listrik X = 37 ÷ 0,68 = 54,41 kW; Y = 37 ÷ 0,74 = 50,00 kW.",
+          "Energi X = 54,41 × 6.000 × 1.100 = Rp 359,1 juta per tahun; Y = 50,00 × 6.000 × 1.100 = Rp 330,0 juta per tahun.",
+          "Faktor deret 8% untuk 10 tahun = 6,7101.",
+          "LCC X = 180 + 359,1 × 6,7101 = 180 + 2.409,7 = Rp 2.589,7 juta.",
+          "LCC Y = 215 + 330,0 × 6,7101 = 215 + 2.214,3 = Rp 2.429,3 juta.",
+          "Selisih = 2.589,7 − 2.429,3 = Rp 160,4 juta untuk penawaran Y."
+        ],
+        "hasil": "Penawaran Y menang karena LCC-nya Rp 160,4 juta lebih rendah, walaupun harganya Rp 35 juta lebih mahal. Efisiensi 74% dimasukkan ke kontrak sebagai nilai terjamin yang diuji saat serah terima."
+      },
+      "tips": [
+        "Tulis rumus LCC dan semua asumsinya di dokumen tender. Pemasok jadi tahu bahwa efisiensi bernilai uang, dan keberatan peserta yang kalah lebih mudah dijawab.",
+        "Simpan lembar LCC pemenang tender di daftar aset. Saat aset ditinjau beberapa tahun kemudian, data itu menjadi garis dasar untuk keputusan perbaikan atau penggantian."
+      ],
+      "cek": [
+        {
+          "q": "Apa saja yang diminta ISO 50001 klausul 8.3 saat membeli peralatan yang berdampak signifikan pada kinerja energi?",
+          "a": "Kriteria penilaian kinerja energi sepanjang umur operasi yang direncanakan, pemberitahuan kepada pemasok bahwa kinerja energi termasuk kriteria evaluasi, dan bila sesuai spesifikasi kinerja energi yang dikomunikasikan."
+        },
+        {
+          "q": "Apa subklausul baru di ISO 55001:2024 yang paling terkait dengan pemakaian LCC?",
+          "a": "Subklausul 4.5 tentang pengambilan keputusan manajemen aset. Organisasi menetapkan kerangka dan kriteria keputusan, dan LCC dapat menjadi kriteria yang terukur di dalamnya."
+        },
+        {
+          "q": "Mengapa asumsi jam operasi dan tarif harus ditetapkan sama untuk semua peserta tender?",
+          "a": "Supaya LCC penawaran bisa dibandingkan dengan adil. Bila tiap pemasok memakai asumsi sendiri, pemasok bisa memilih asumsi yang menguntungkan dan hasil evaluasi tidak sah."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Menurut IEC 60300-3-3:2017, apa tujuan utama analisis biaya siklus hidup?",
+      "o": [
+        "menetapkan harga jual produk agar menutup semua biaya produksi",
+        "membantu pengambil keputusan memilih alternatif yang paling tepat di sepanjang siklus hidup aset",
+        "menghitung penyusutan aset untuk laporan pajak tahunan",
+        "membuktikan kepada lembaga sertifikasi bahwa aset sudah aman"
+      ],
+      "a": 1,
+      "x": "IEC 60300-3-3 menyebut LCC berguna bila memberi masukan bagi keputusan, yaitu memilih alternatif yang paling tepat kapan pun di siklus hidup aset. Penetapan harga jual adalah pemakaian akuntansi biaya yang berbeda. Penyusutan untuk pajak adalah urusan akuntansi, bukan tujuan LCC. Standar ini juga bukan alat pembuktian keselamatan kepada lembaga sertifikasi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa perbedaan cakupan LCC dan WLC menurut ISO 15686-5:2017?",
+      "o": [
+        "LCC hanya menghitung biaya energi, sedangkan WLC menghitung semua biaya",
+        "LCC dipakai untuk bangunan, sedangkan WLC hanya untuk mesin",
+        "LCC memakai diskonto, sedangkan WLC tidak pernah memakai diskonto",
+        "LCC memuat biaya pengadaan, operasi, pemeliharaan, dan akhir umur, sedangkan WLC menambah pendapatan, eksternalitas, dan biaya non-konstruksi"
+      ],
+      "a": 3,
+      "x": "ISO 15686-5 mendefinisikan LCC sebagai biaya pengadaan, operasi, pemeliharaan, dan akhir umur. WLC lebih luas karena menambah pendapatan, eksternalitas, dan biaya non-konstruksi. LCC tidak terbatas pada energi. Pembedaan bangunan dan mesin keliru karena keduanya istilah untuk cakupan biaya. Kedua jenis analisis sama-sama mendiskonto biaya masa depan."
+    },
+    {
+      "t": "konsep",
+      "q": "Pada tahap mana pengaruh terbesar terhadap LCC sebuah aset dapat dicapai menurut IEC 60300-3-3?",
+      "o": [
+        "tahap konsep dan pengembangan, sebelum desain dan spesifikasi terkunci",
+        "tahap pemanfaatan, saat data energi sudah tersedia",
+        "tahap peningkatan, saat aset menjalani overhaul",
+        "tahap pensiun, saat aset dibongkar dan dijual"
+      ],
+      "a": 0,
+      "x": "IEC 60300-3-3 menegaskan bahwa pengaruh terbesar pada LCC ada di tahap awal, terutama konsep dan pengembangan. Di tahap itu efisiensi, ukuran, dan sistem kontrol ditentukan. Pada tahap pemanfaatan sebagian besar biaya sudah terkunci. Overhaul dan pembongkaran hanya mengubah sebagian kecil biaya, dan mengubah desain sesudah terpasang jauh lebih mahal."
+    },
+    {
+      "t": "konsep",
+      "q": "Biaya pemeliharaan dalam sebuah analisis ditulis dalam harga tahun dasar tanpa inflasi. Laju diskonto apa yang harus dipakai untuk biaya tersebut?",
+      "o": [
+        "laju diskonto nominal, karena perusahaan meminjam dengan bunga nominal",
+        "laju inflasi, karena biaya akan naik setiap tahun",
+        "laju diskonto riil, karena biaya riil harus didiskonto dengan laju riil",
+        "tanpa diskonto, karena biaya riil sudah memperhitungkan nilai waktu uang"
+      ],
+      "a": 2,
+      "x": "Biaya dalam harga tahun dasar adalah biaya riil, dan ISO 15686-5 meminta biaya riil didiskonto dengan laju riil. Laju nominal hanya cocok untuk biaya nominal yang sudah memuat inflasi. Laju inflasi bukan laju diskonto. Biaya riil belum memperhitungkan nilai waktu uang, jadi tetap harus didiskonto."
+    },
+    {
+      "t": "konsep",
+      "q": "Sebuah pabrik sudah membayar Rp 40 juta untuk studi kelayakan dua alternatif kompresor. Bagaimana biaya studi itu diperlakukan dalam perbandingan LCC?",
+      "o": [
+        "dibagi rata ke kedua alternatif sebagai biaya akuisisi",
+        "tidak dimasukkan karena merupakan sunk cost yang tidak berubah oleh keputusan",
+        "dimasukkan seluruhnya ke alternatif yang lebih mahal",
+        "didiskonto ke tahun terakhir periode analisis"
+      ],
+      "a": 1,
+      "x": "Biaya yang sudah keluar dan tidak bisa ditarik kembali disebut sunk cost. Biaya itu sama untuk semua alternatif dan tidak berubah oleh pilihan mana pun, jadi tidak relevan untuk keputusan. Membaginya rata tidak mengubah urutan, tetapi menambah angka tanpa makna. Membebankannya ke satu alternatif membuat perbandingan bias. Mendiskontonya ke tahun terakhir tidak masuk akal karena biaya itu sudah dibayar."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang diminta ISO 50001:2018 klausul 8.3 saat organisasi membeli peralatan yang berdampak signifikan pada kinerja energi?",
+      "o": [
+        "kriteria penilaian kinerja energi sepanjang umur operasi yang direncanakan, dan pemasok diberi tahu bahwa kinerja energi menjadi kriteria evaluasi",
+        "pembelian wajib dari pemasok yang memiliki sertifikat ISO 50001",
+        "harga terendah selalu menjadi satu-satunya kriteria agar pengadaan transparan",
+        "semua peralatan wajib memiliki kelas efisiensi tertinggi yang tersedia di pasar"
+      ],
+      "a": 0,
+      "x": "Klausul 8.3 meminta kriteria penilaian kinerja energi sepanjang umur operasi untuk pembelian yang berdampak signifikan. Pemasok juga harus diberi tahu bahwa kinerja energi menjadi salah satu kriteria evaluasi. Standar tidak mewajibkan pemasok bersertifikat ISO 50001. Harga terendah sebagai satu-satunya kriteria justru bertentangan dengan klausul ini. Standar juga tidak mewajibkan kelas tertinggi, karena keputusan tetap memakai pertimbangan biaya."
+    },
+    {
+      "t": "hitung",
+      "q": "Berapa nilai sekarang biaya Rp 100 juta yang akan dibayar di tahun ke-5 jika laju diskonto 10% per tahun?",
+      "o": [
+        "Rp 50,0 juta",
+        "Rp 90,9 juta",
+        "Rp 62,1 juta",
+        "Rp 161,1 juta"
+      ],
+      "a": 2,
+      "x": "Nilai sekarang = 100 ÷ 1,10^5 = 100 ÷ 1,6105 = Rp 62,1 juta. Angka 50,0 juta muncul bila diskonto dihitung 10% sederhana per tahun tanpa bunga majemuk. Angka 90,9 juta adalah diskonto satu tahun saja. Angka 161,1 juta adalah nilai majemuk ke depan, bukan nilai sekarang."
+    },
+    {
+      "t": "hitung",
+      "q": "Jika laju diskonto nominal perusahaan 11% dan inflasi 3% per tahun, berapa laju diskonto riilnya?",
+      "o": [
+        "8,00%",
+        "14,33%",
+        "3,67%",
+        "7,77%"
+      ],
+      "a": 3,
+      "x": "Laju riil = 1,11 ÷ 1,03 − 1 = 0,0777 atau 7,77%. Angka 8,00% adalah pengurangan sederhana yang hanya mendekati. Angka 14,33% muncul dari perkalian 1,11 × 1,03 yang arahnya terbalik. Angka 3,67% tidak sesuai rumus apa pun yang benar untuk laju riil."
+    },
+    {
+      "t": "hitung",
+      "q": "Penghematan energi Rp 50 juta per tahun diperoleh selama 10 tahun dengan laju diskonto 8%. Berapa nilai sekarang penghematan tersebut?",
+      "o": [
+        "Rp 500,0 juta",
+        "Rp 335,5 juta",
+        "Rp 231,6 juta",
+        "Rp 463,2 juta"
+      ],
+      "a": 1,
+      "x": "Faktor deret seragam 8% untuk 10 tahun adalah 6,7101, jadi nilai sekarang = 50 × 6,7101 = Rp 335,5 juta. Angka 500 juta adalah jumlah tanpa diskonto. Angka 231,6 juta memakai faktor diskonto tahun ke-10 untuk seluruh penghematan, yaitu 500 × 0,4632. Angka 463,2 juta tidak sesuai perhitungan diskonto yang benar."
+    },
+    {
+      "t": "hitung",
+      "q": "Motor 11 kW 4 kutub memberi daya poros 9 kW selama 6.000 jam per tahun. Jika motor IE2 89,8% diganti IE4 93,3%, berapa penghematan energi per tahun dan nilainya pada tarif Rp 1.100 per kWh?",
+      "o": [
+        "sekitar 2.256 kWh atau Rp 2,48 juta",
+        "sekitar 1.890 kWh atau Rp 2,08 juta",
+        "sekitar 3.150 kWh atau Rp 3,47 juta",
+        "sekitar 22.560 kWh atau Rp 24,8 juta"
+      ],
+      "a": 0,
+      "x": "Daya listrik IE2 = 9 ÷ 0,898 = 10,022 kW dan IE4 = 9 ÷ 0,933 = 9,646 kW. Selisihnya 0,376 kW × 6.000 jam = 2.256 kWh, bernilai sekitar Rp 2,48 juta. Angka 1.890 kWh muncul dari 3,5% × 9 kW × 6.000 jam, padahal selisih daya listrik harus dihitung dari daya poros dibagi efisiensi. Angka 3.150 kWh memakai cara keliru yang sama dengan daya 15 kW. Angka 22.560 kWh salah letak koma sepuluh kali."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah pompa proses rata-rata mengalami 3 gangguan per tahun, masing-masing 6 jam, dengan kerugian produksi Rp 4 juta per jam. Berapa biaya downtime per tahun yang masuk LCC?",
+      "o": [
+        "Rp 13 juta",
+        "Rp 24 juta",
+        "Rp 72 juta",
+        "Rp 18 juta"
+      ],
+      "a": 2,
+      "x": "Biaya downtime = frekuensi × durasi × kerugian per jam = 3 × 6 × 4 = Rp 72 juta per tahun. Angka 13 juta adalah penjumlahan ketiga angka. Angka 24 juta hanya menghitung satu gangguan. Angka 18 juta adalah total jam berhenti, bukan rupiah."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya energi tahun pertama Rp 100 juta dan naik 2% per tahun di atas inflasi. Dengan laju diskonto riil 8% dan periode 15 tahun, berapa nilai sekarang biaya energi itu?",
+      "o": [
+        "Rp 855,9 juta",
+        "Rp 1.500,0 juta",
+        "Rp 1.729,4 juta",
+        "Rp 959,5 juta"
+      ],
+      "a": 3,
+      "x": "Faktor deret dengan eskalasi = [1 − (1,02 ÷ 1,08)^15] ÷ (0,08 − 0,02) = 9,5954, jadi nilai sekarang Rp 959,5 juta. Angka 855,9 juta mengabaikan eskalasi. Angka 1.500 juta adalah jumlah tanpa diskonto dan tanpa eskalasi. Angka 1.729,4 juta adalah jumlah biaya yang naik 2% tanpa diskonto."
+    },
+    {
+      "t": "hitung",
+      "q": "LCC sebuah alternatif Rp 2.000 juta untuk umur 10 tahun dengan laju diskonto 8%. Berapa biaya tahunan setara (EAC)-nya?",
+      "o": [
+        "Rp 200,0 juta per tahun",
+        "Rp 298,1 juta per tahun",
+        "Rp 160,0 juta per tahun",
+        "Rp 431,8 juta per tahun"
+      ],
+      "a": 1,
+      "x": "EAC = LCC × i ÷ [1 − (1 + i)^−n] = 2.000 × 0,14903 = Rp 298,1 juta per tahun. Angka 200 juta adalah pembagian sederhana tanpa nilai waktu uang. Angka 160 juta hanya mengalikan LCC dengan 8%. Angka 431,8 juta tidak sesuai faktor pemulihan modal 8% untuk 10 tahun."
+    },
+    {
+      "t": "hitung",
+      "q": "Motor efisien lebih mahal Rp 20 juta dan menghemat 2 kW. Tarif Rp 1.000 per kWh dan faktor deret 8% 10 tahun 6,7101. Berapa jam operasi per tahun yang membuat kedua motor impas?",
+      "o": [
+        "sekitar 1.490 jam",
+        "sekitar 10.000 jam",
+        "sekitar 2.980 jam",
+        "sekitar 745 jam"
+      ],
+      "a": 0,
+      "x": "Jam impas = 20.000.000 ÷ (2 × 1.000 × 6,7101) = 20.000.000 ÷ 13.420 = sekitar 1.490 jam per tahun. Angka 10.000 jam mengabaikan faktor deret. Angka 2.980 jam memakai selisih daya 1 kW. Angka 745 jam memakai selisih daya 4 kW."
+    },
+    {
+      "t": "hitung",
+      "q": "Pompa sirkulasi tertutup tanpa head statis diturunkan putarannya menjadi 80%. Berapa persen daya ideal yang dibutuhkan menurut hukum afinitas?",
+      "o": [
+        "80,0%",
+        "64,0%",
+        "51,2%",
+        "40,0%"
+      ],
+      "a": 2,
+      "x": "Pada hukum afinitas, daya sebanding pangkat tiga putaran: 0,8 × 0,8 × 0,8 = 0,512 atau 51,2%. Angka 80% adalah perbandingan aliran. Angka 64% adalah perbandingan head, yaitu kuadrat putaran. Angka 40% tidak sesuai hukum afinitas."
+    },
+    {
+      "t": "hitung",
+      "q": "Chiller dengan beban rata-rata 400 TR beroperasi 3.000 jam per tahun. Jika alternatif lain lebih efisien 0,08 kW per TR, berapa nilai penghematan per tahun pada tarif Rp 1.400 per kWh?",
+      "o": [
+        "Rp 13,4 juta",
+        "Rp 44,8 juta",
+        "Rp 168,0 juta",
+        "Rp 134,4 juta"
+      ],
+      "a": 3,
+      "x": "Energi hemat = 400 TR × 0,08 kW per TR × 3.000 jam = 96.000 kWh, bernilai 96.000 × 1.400 = Rp 134,4 juta per tahun. Angka 13,4 juta salah letak koma. Angka 44,8 juta memakai 1.000 jam, bukan 3.000 jam. Angka 168 juta memakai selisih 0,10 kW per TR."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah aset diperkirakan bernilai sisa Rp 50 juta di akhir tahun ke-15. Dengan laju diskonto 8%, berapa nilai sekarang nilai sisa yang dikurangkan dari LCC?",
+      "o": [
+        "Rp 50,0 juta",
+        "Rp 15,8 juta",
+        "Rp 34,0 juta",
+        "Rp 5,8 juta"
+      ],
+      "a": 1,
+      "x": "Nilai sekarang = 50 ÷ 1,08^15 = 50 × 0,3152 = Rp 15,8 juta. Angka 50 juta lupa mendiskonto. Angka 34,0 juta memakai faktor tahun ke-5. Angka 5,8 juta membagi dengan faktor deret 8,5595, padahal nilai sisa adalah biaya tunggal."
+    },
+    {
+      "t": "hitung",
+      "q": "Dua penawaran kompresor dinilai dengan faktor deret 6,1446 (laju 10%, 10 tahun). Penawaran pertama Rp 300 juta dengan energi Rp 200 juta per tahun, penawaran kedua Rp 380 juta dengan energi Rp 185 juta per tahun. Mana yang LCC-nya lebih rendah dan berapa selisihnya?",
+      "o": [
+        "penawaran kedua, lebih rendah sekitar Rp 12,2 juta",
+        "penawaran pertama, lebih rendah sekitar Rp 80 juta",
+        "penawaran kedua, lebih rendah sekitar Rp 70 juta",
+        "keduanya sama persis"
+      ],
+      "a": 0,
+      "x": "LCC pertama = 300 + 200 × 6,1446 = Rp 1.528,9 juta. LCC kedua = 380 + 185 × 6,1446 = Rp 1.516,7 juta. Penawaran kedua lebih rendah sekitar Rp 12,2 juta. Selisih 80 juta hanya melihat harga beli. Selisih 70 juta muncul dari penghematan 15 juta × 10 tahun dikurangi 80 juta tanpa diskonto. Keduanya tidak sama karena selisihnya jelas positif."
+    },
+    {
+      "t": "kasus",
+      "q": "Manajer pengadaan ingin membeli motor IE2 karena Rp 35 juta lebih murah. Analisis LCC 15 tahun menunjukkan motor IE4 lebih murah Rp 52,6 juta dan payback 3,4 tahun. Apa langkah yang paling tepat?",
+      "o": [
+        "membeli IE2 karena payback di atas 2 tahun tidak layak",
+        "menunda pembelian sampai harga IE4 sama dengan IE2",
+        "merekomendasikan IE4 dengan melampirkan LCC, asumsi, dan uji sensitivitasnya",
+        "membeli IE2 lalu memasang VSD untuk menutup selisih efisiensi"
+      ],
+      "a": 2,
+      "x": "LCC menunjukkan IE4 lebih murah dalam nilai sekarang, jadi rekomendasi yang benar adalah IE4 dengan bukti asumsi dan sensitivitas. Kriteria payback 2 tahun mengabaikan penghematan sesudah modal kembali. Menunda pembelian membuat pabrik kehilangan penghematan. VSD mengatur kecepatan dan tidak menaikkan efisiensi pengenal motor, jadi bukan pengganti IE4."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis menulis biaya energi dalam rupiah nominal yang sudah dinaikkan inflasi 3% per tahun, lalu mendiskontonya dengan laju riil 8%. Apa akibat kesalahan tersebut?",
+      "o": [
+        "tidak ada akibat karena inflasi dan diskonto saling meniadakan",
+        "nilai sekarang biaya energi menjadi terlalu kecil",
+        "hanya biaya akuisisi yang ikut berubah",
+        "nilai sekarang biaya energi menjadi terlalu besar karena inflasi terhitung tanpa diimbangi"
+      ],
+      "a": 3,
+      "x": "Biaya nominal memuat inflasi, sedangkan laju riil tidak memuat inflasi. Bila dicampur, inflasi masuk ke biaya tetapi tidak diimbangi di laju diskonto, sehingga nilai sekarang terlalu besar. Keduanya tidak saling meniadakan kecuali biaya nominal didiskonto dengan laju nominal. Hasilnya tidak terlalu kecil. Biaya akuisisi di tahun ke-0 tidak didiskonto, jadi tidak terpengaruh."
+    },
+    {
+      "t": "kasus",
+      "q": "Tim gedung membandingkan chiller berumur 20 tahun dengan sistem lain yang berumur 12 tahun. Cara apa yang adil untuk membandingkan keduanya?",
+      "o": [
+        "membandingkan LCC masing-masing apa adanya walaupun umurnya berbeda",
+        "memakai periode analisis yang sama dengan biaya penggantian dan nilai sisa, atau membandingkan biaya tahunan setara",
+        "memilih alternatif dengan harga beli terendah karena umur tidak dapat dibandingkan",
+        "menghitung LCC hanya untuk 12 tahun dan mengabaikan nilai sisa chiller"
+      ],
+      "a": 1,
+      "x": "Alternatif dengan umur berbeda dibandingkan dengan periode analisis yang sama, termasuk biaya penggantian dan nilai sisa, atau dengan biaya tahunan setara. LCC apa adanya merugikan alternatif yang umurnya lebih panjang. Harga beli terendah mengabaikan biaya operasi. Memotong ke 12 tahun tanpa nilai sisa membuang nilai chiller yang masih bisa dipakai 8 tahun."
+    },
+    {
+      "t": "kasus",
+      "q": "Uji sensitivitas motor IE4 menunjukkan selisih LCC tetap positif saat jam operasi turun 30% dan tarif turun 20%, sedangkan jam impasnya sekitar 2.800 jam. Jam nyata 7.000 jam. Bagaimana kesimpulan yang tepat?",
+      "o": [
+        "keputusan memilih IE4 kuat karena asumsi nyata jauh dari nilai impas",
+        "hasil tidak dapat dipakai karena belum memakai simulasi Monte Carlo",
+        "IE2 harus dipilih karena sensitivitas menunjukkan risiko",
+        "jam operasi harus dinaikkan supaya IE4 menguntungkan"
+      ],
+      "a": 0,
+      "x": "Bila urutan alternatif tidak berubah dalam rentang asumsi yang wajar dan nilai nyata jauh di atas nilai impas, keputusan dianggap kuat. Monte Carlo tidak wajib bila sensitivitas sederhana sudah jelas. Sensitivitas justru mendukung IE4, bukan IE2. Menaikkan jam operasi bukan tujuan, karena jam mengikuti kebutuhan produksi."
+    },
+    {
+      "t": "kasus",
+      "q": "Pompa transfer air mengangkat air ke reservoir setinggi 40 m dengan head total 50 m. Pemasok VSD menjanjikan hemat 65% saat aliran 70% berdasarkan hukum afinitas. Bagaimana sikap yang tepat?",
+      "o": [
+        "menerima angka itu karena hukum afinitas berlaku untuk semua pompa",
+        "menolak VSD karena pompa dengan head statis tidak bisa diberi VSD",
+        "meminta perhitungan dari kurva pompa dan kurva sistem atau pengukuran, karena head statis besar mengurangi penghematan",
+        "menggandakan jam operasi dalam LCC agar penghematannya realistis"
+      ],
+      "a": 2,
+      "x": "Hukum afinitas penuh hanya berlaku tanpa head statis. Dengan head statis 40 dari 50 m, putaran tidak bisa turun banyak, sehingga penghematan jauh lebih kecil dari 65%. Perhitungan harus memakai kurva pompa dan kurva sistem atau data ukur. VSD tetap bisa dipakai, tetapi manfaatnya harus dihitung ulang. Menggandakan jam operasi justru memalsukan asumsi."
+    },
+    {
+      "t": "kasus",
+      "q": "Auditor ISO 50001 menemukan bahwa motor 90 kW untuk pemakai energi signifikan dibeli hanya berdasarkan harga terendah, tanpa kriteria energi dan tanpa memberi tahu pemasok. Temuan ini paling tepat dikaitkan dengan klausul apa?",
+      "o": [
+        "klausul 6.3 tinjauan energi",
+        "klausul 9.2 audit internal",
+        "klausul 7.2 kompetensi",
+        "klausul 8.3 pengadaan"
+      ],
+      "a": 3,
+      "x": "Klausul 8.3 meminta kriteria kinerja energi sepanjang umur operasi untuk pembelian yang berdampak signifikan, dan pemberitahuan kepada pemasok. Pembelian berdasarkan harga saja melanggar kedua hal itu. Tinjauan energi mengenali pemakai energi signifikan, tetapi bukan proses pembelian. Audit internal dan kompetensi tidak mengatur cara menilai penawaran."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah perusahaan listrik menerapkan ISO 55001:2024. Auditor bertanya bagaimana keputusan mengganti trafo dibuat, tetapi perusahaan tidak punya kriteria tertulis selain persetujuan atasan. Subklausul apa yang paling relevan dengan kekurangan ini?",
+      "o": [
+        "klausul 7.4 komunikasi",
+        "klausul 4.5 pengambilan keputusan manajemen aset",
+        "klausul 9.3 tinjauan manajemen",
+        "klausul 10.2 ketidaksesuaian dan tindakan korektif"
+      ],
+      "a": 1,
+      "x": "ISO 55001:2024 menambah subklausul 4.5 yang meminta kerangka pengambilan keputusan manajemen aset beserta kriterianya. Tanpa kriteria tertulis seperti LCC, risiko, dan kinerja, keputusan penggantian tidak dapat ditelusuri. Komunikasi dan tinjauan manajemen tidak mengatur kriteria keputusan aset. Tindakan korektif dipakai sesudah ketidaksesuaian ditemukan, bukan sebagai kerangka keputusan."
+    },
+    {
+      "t": "kasus",
+      "q": "Simulasi Monte Carlo 5.000 kali untuk dua alternatif pompa menunjukkan peluang alternatif efisien lebih murah sebesar 93%. Bagaimana hasil ini sebaiknya dibaca?",
+      "o": [
+        "alternatif efisien sangat mungkin lebih murah, dan sisa risiko 7% dilaporkan bersama asumsi sebarannya",
+        "alternatif efisien pasti lebih murah karena peluangnya di atas 90%",
+        "hasil tidak berarti karena simulasi tidak memakai laju diskonto",
+        "alternatif murah dipilih karena masih ada peluang 7% lebih hemat"
+      ],
+      "a": 0,
+      "x": "Peluang 93% berarti alternatif efisien sangat mungkin lebih murah, tetapi tidak pasti. Laporan perlu menyebut sisa risiko dan sebaran asumsi yang dipakai. Kata pasti keliru karena Monte Carlo memberi peluang. Simulasi tetap mendiskonto setiap hasil hitungan. Memilih alternatif dengan peluang menang 7% bertentangan dengan hasil analisis."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan tahap analisis LCC menurut IEC 60300-3-3:2017?",
+      "o": [
+        "melakukan analisis, menetapkan konteks, merencanakan, lalu menetapkan pendekatan",
+        "menetapkan pendekatan, merencanakan, menetapkan konteks, lalu finalisasi",
+        "menetapkan konteks, merencanakan analisis, menetapkan pendekatan, melakukan analisis, lalu finalisasi",
+        "merencanakan analisis, melakukan analisis, menetapkan konteks, lalu dokumentasi"
+      ],
+      "a": 2,
+      "x": "Klausul 5.2 sampai 5.5 dan klausul 6 menyusun proses secara berurutan: konteks organisasi, rencana analisis, pendekatan analisis, pelaksanaan analisis, lalu finalisasi. Urutan lain membalik logikanya. Analisis tidak bisa dilakukan sebelum konteks dan rencana jelas. Pendekatan seperti struktur biaya juga baru dapat dipilih sesudah lingkup ditetapkan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Sebuah perusahaan ingin menilai penawaran pompa dengan LCC dalam tender. Langkah apa yang harus dilakukan sebelum penawaran masuk?",
+      "o": [
+        "menunggu penawaran masuk, lalu memilih asumsi jam operasi yang paling cocok",
+        "meminta setiap pemasok menghitung LCC dengan asumsinya sendiri",
+        "menilai harga dulu, lalu LCC hanya untuk pemasok termurah",
+        "mencantumkan di dokumen tender rumus LCC, titik kerja, jam operasi, tarif, laju diskonto, dan periode analisis yang sama"
+      ],
+      "a": 3,
+      "x": "Asumsi LCC harus ditetapkan dan diumumkan sebelum penawaran masuk agar semua peserta dinilai dengan dasar yang sama. Memilih asumsi sesudah penawaran masuk membuka ruang kecurangan. Asumsi dari pemasok sendiri membuat hasil tidak sebanding. Menilai LCC hanya untuk penawar termurah bisa membuang penawaran efisien yang sebenarnya paling hemat."
+    },
+    {
+      "t": "prosedur",
+      "q": "Saat menyusun struktur rincian biaya untuk membandingkan tiga alternatif kompresor, aturan apa yang paling penting dipegang?",
+      "o": [
+        "setiap alternatif boleh memakai struktur biaya yang paling cocok untuknya",
+        "elemen biaya yang sama dipakai untuk semua alternatif, lengkap, dan tidak ada biaya yang terhitung dua kali",
+        "hanya biaya energi yang perlu dimasukkan karena paling besar",
+        "biaya pembuangan selalu diabaikan karena terjadinya jauh di masa depan"
+      ],
+      "a": 1,
+      "x": "Perbandingan adil membutuhkan struktur biaya yang sama, lengkap, dan tanpa dobel hitung untuk semua alternatif. Struktur yang berbeda membuat alternatif tampak lebih murah hanya karena ada biaya yang tidak dihitung. Energi memang besar, tetapi pemeliharaan dan downtime bisa membalik urutan. Biaya pembuangan tetap dihitung dan didiskonto, walaupun nilainya mengecil."
+    },
+    {
+      "t": "prosedur",
+      "q": "Menurut ISO 15686-5 klausul 9, apa yang sebaiknya dimuat dalam laporan analisis LCC?",
+      "o": [
+        "angka LCC akhir saja agar ringkas bagi direksi",
+        "daftar pemasok yang tidak menang tender",
+        "hasil beserta asumsi, data, periode analisis, laju diskonto, hasil sensitivitas, serta catatan persetujuan dan jejak perhitungan",
+        "foto peralatan dan sertifikat kalibrasi alat ukur"
+      ],
+      "a": 2,
+      "x": "Klausul 9 ISO 15686-5 meminta penyajian hasil dengan informasi pendukung seperti asumsi, data, periode, laju diskonto, dan sensitivitas. Persetujuan dan jejak audit juga disimpan agar analisis dapat ditelusuri. Angka akhir saja tidak bisa diperiksa. Daftar pemasok yang kalah, foto, dan sertifikat kalibrasi bisa menjadi lampiran lain, tetapi bukan isi inti laporan LCC."
+    }
+  ]
+}

@@ -1,0 +1,1594 @@
+{
+  "kode": "4Y.12",
+  "judul": "Integrasi ISO 50001 dan ISO 55001: Energi dalam Keputusan Siklus Hidup Aset",
+  "standar": "ISO 50001:2018 dan ISO 55001:2024",
+  "klausul": "ISO 50001 6.3, 6.4, 8.2, 8.3 dan ISO 55001 6.2, 8",
+  "elemen": [
+    "Menjelaskan mengapa biaya energi mendominasi biaya siklus hidup motor, pompa, kompresor, chiller, dan boiler, lalu menghitung porsinya",
+    "Memasukkan SEU dan EnPI ke register aset, kriteria kekritisan, sasaran aset, dan SAMP sehingga energi ikut menentukan prioritas aset",
+    "Menerapkan kriteria kinerja energi dalam desain, pengadaan, dan keputusan ganti atau perbaiki dengan biaya siklus hidup",
+    "Mengelola pemeliharaan yang berdampak pada energi dan menggabungkan data CMMS dengan sistem pemantauan energi"
+  ],
+  "bukti": "Register aset yang memuat status SEU, EnPI, dan skor kekritisan; lembar evaluasi penawaran berbasis biaya siklus hidup; daftar tugas pemeliharaan berdampak energi dengan cara verifikasinya; aturan pemicu perintah kerja dari penyimpangan EnPI; dan lembar keputusan ganti atau perbaiki motor dengan perhitungan LCC.",
+  "tujuan": [
+    "Menjelaskan hubungan klausul ISO 50001 6.3, 6.4, 8.2, 8.3 dengan klausul ISO 55001 4.5, 6.2, 7.6, dan 8",
+    "Menghitung porsi energi dalam LCC, porsi konsumsi SEU, penyimpangan EnPI, kebocoran udara tekan, dan LCC alternatif penggantian motor",
+    "Menyusun kriteria evaluasi penawaran dan kriteria keputusan ganti atau perbaiki yang memasukkan biaya energi selama umur aset",
+    "Merancang alur data dari meter energi ke CMMS sehingga penyimpangan kinerja energi menjadi perintah kerja yang terverifikasi"
+  ],
+  "konsep": [
+    "ISO 50001:2018 mengatur sistem manajemen energi, sedangkan ISO 55001:2024 mengatur sistem manajemen aset. ISO 55001 edisi kedua terbit Juli 2024 dan menggantikan edisi 2014. Keduanya memakai struktur harmonis, sehingga klausul konteks, perencanaan, operasi, dan evaluasi kinerja bisa dipadukan. Titik temunya jelas: hampir semua energi di pabrik dan gedung dipakai oleh aset fisik seperti motor, pompa, kompresor, chiller, dan boiler. Bila aset dikelola tanpa melihat energi, keputusan pembelian dan pemeliharaan sering tampak murah di awal tetapi mahal selama umur pakai.",
+    "Untuk aset yang beroperasi lama, biaya energi selama umur pakai biasanya jauh melampaui harga beli. Pompa bermotor 55 kW dengan daya input rata-rata 45 kW, yang berjalan 7.000 jam per tahun selama 15 tahun, bisa menghabiskan listrik lebih dari 25 kali harga pompa dan pemasangannya. Karena itu ISO 50001 klausul 8.2 dan 8.3 meminta kinerja energi dinilai selama umur operasi yang direncanakan saat mendesain dan membeli. ISO 55001 klausul 8.1 edisi 2024 menegaskan bahwa perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup aset.",
+    "Integrasi praktisnya ada di data dan kriteria. Tinjauan energi (ISO 50001 klausul 6.3) menghasilkan daftar SEU, variabel relevan, dan kinerja energinya. Daftar itu dimasukkan ke register aset sebagai atribut, lalu dipakai dalam kriteria keputusan aset (ISO 55001 klausul 4.5) dan sasaran aset di klausul 6.2. EnPI dari klausul 6.4 menjadi indikator kinerja aset. Penyimpangan EnPI dipakai sebagai pemicu pemeliharaan, dan biaya energi masuk ke perhitungan biaya siklus hidup saat memilih ganti atau perbaiki.",
+    "Modul ini tidak mengulang dasar ISO 50001 yang dibahas modul Manajer Energi (3F), teknik audit sistem di modul Auditor Energi (4F), atau M&V di modul 5F. Fokusnya adalah cara menyambungkan keduanya: SEU ke register aset, EnPI ke indikator aset, kriteria energi ke pengadaan dan desain, pemeliharaan yang menjaga efisiensi, data CMMS dengan data meter, dan studi kasus penggantian motor dengan LCC. Angka tarif dan harga di modul ini adalah ilustrasi; hitungan LCC terdiskonto yang lebih lengkap ada di modul 5Y.01."
+  ],
+  "map": {
+    "c": "Energi dalam keputusan siklus hidup aset",
+    "b": [
+      {
+        "t": "Energi sebagai biaya siklus hidup",
+        "l": [
+          "Energi sering lebih dari 90% LCC",
+          "Motor, pompa, kompresor, chiller",
+          "Satu persen efisiensi bernilai besar"
+        ]
+      },
+      {
+        "t": "SEU, register, dan kekritisan",
+        "l": [
+          "Tinjauan energi ISO 50001 6.3",
+          "Atribut SEU di register aset",
+          "Kekritisan risiko plus kelas energi"
+        ]
+      },
+      {
+        "t": "EnPI sebagai kinerja aset",
+        "l": [
+          "kWh/m³, kW/TR, kW per m³/menit",
+          "Ambang penyimpangan dan normalisasi",
+          "Sasaran aset ISO 55001 6.2"
+        ]
+      },
+      {
+        "t": "Desain, pengadaan, ganti",
+        "l": [
+          "ISO 50001 8.2 dan 8.3",
+          "Evaluasi penawaran berbasis LCC",
+          "Kriteria keputusan ISO 55001 4.5"
+        ]
+      },
+      {
+        "t": "Pemeliharaan dan data",
+        "l": [
+          "Bocor udara tekan dan steam trap",
+          "Pelumasan dan keselarasan poros",
+          "CMMS tersambung meter energi"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Biaya energi tahunan (Rp) = daya input rata-rata (kW) × jam operasi per tahun × tarif (Rp/kWh); daya input motor = daya poros ÷ efisiensi motor",
+    "Porsi energi dalam LCC = biaya energi selama umur ÷ (akuisisi + energi + pemeliharaan + downtime + pembuangan) × 100%",
+    "Penyimpangan EnPI (%) = (EnPI aktual − EnPI acuan) ÷ EnPI acuan × 100%; energi berlebih = selisih EnPI × keluaran",
+    "Kebocoran udara tekan (%) = T ÷ (T + t) × 100%, dengan T waktu berbeban dan t waktu tanpa beban saat produksi berhenti",
+    "LCC terdiskonto = biaya modal + biaya tahunan × faktor anuitas; faktor anuitas = (1 − (1 + i) pangkat −n) ÷ i, sehingga 10 tahun pada 10% sama dengan 6,1446",
+    "Pengadaan aset SEU: penawaran dibandingkan dengan total biaya selama umur (harga + energi + pemeliharaan), bukan harga beli saja, dan pemasok diberi tahu sejak awal"
+  ],
+  "praktik": [
+    "Tambahkan kolom status SEU, variabel relevan, EnPI, nilai acuan, dan meter sumber data ke register aset untuk setiap aset yang termasuk SEU",
+    "Hitung porsi energi dalam LCC untuk lima aset terbesar dan pakai hasilnya untuk meyakinkan manajemen agar kriteria pengadaan memuat biaya energi",
+    "Tulis spesifikasi tender yang meminta data kinerja energi terjamin, metode uji penerimaan, dan sanksi bila kinerja di bawah jaminan",
+    "Tetapkan ambang penyimpangan EnPI per SEU yang otomatis membuka perintah kerja investigasi di CMMS",
+    "Masukkan survei kebocoran udara tekan, survei steam trap, pelumasan terukur, dan keselarasan poros laser ke rencana pemeliharaan terjadwal beserta cara verifikasi energinya",
+    "Isi lembar keputusan ganti atau perbaiki yang membandingkan LCC tiap alternatif dan uji sensitivitas jam operasi serta tarif"
+  ],
+  "salah": [
+    "Memilih motor, pompa, atau kompresor dengan harga beli termurah padahal biaya energinya selama umur pakai puluhan kali lebih besar",
+    "Menyusun kriteria kekritisan aset hanya dari dampak kegagalan terhadap produksi dan keselamatan, sehingga aset boros energi berkekritisan rendah tidak pernah diprioritaskan",
+    "Menganggap pemeliharaan selesai saat perintah kerja ditutup, tanpa mengukur apakah EnPI aset kembali ke nilai acuan",
+    "Menyimpan data CMMS dan data meter energi di dua sistem tanpa kode aset yang sama, sehingga penyimpangan energi tidak bisa ditelusuri ke aset dan tindakannya"
+  ],
+  "video": [
+    {
+      "id": "pAiMjpdN-vQ",
+      "t": "ISO 55001:2024: mengapa, apa, dan bagaimana (Martin Kerr)",
+      "ch": "The Institute of Asset Management (IAM)"
+    },
+    {
+      "id": "1xfCvHLFAfE",
+      "t": "Standar manajemen energi ISO 50001",
+      "ch": "ISO"
+    },
+    {
+      "id": "OfPWE486MQs",
+      "t": "Memilih pompa melampaui harga beli: biaya energi dan siklus hidup",
+      "ch": "3D DECODE"
+    }
+  ],
+  "visual": {
+    "analogi": "Membeli aset pengguna energi seperti membeli mobil untuk taksi. Harga mobil hanya dibayar sekali, tetapi bensin dibayar setiap hari selama bertahun-tahun. Pemilik taksi yang cerdas memilih mobil dari total biaya per kilometer, merawat ban dan mesin supaya tetap irit, dan mencatat konsumsi bensin tiap mobil untuk tahu kapan mobil harus diservis atau diganti.",
+    "angka": [
+      [
+        "91,5",
+        "%",
+        "porsi energi dalam LCC pompa contoh 15 tahun"
+      ],
+      [
+        "2024",
+        "Juli",
+        "ISO 55001 edisi kedua terbit"
+      ],
+      [
+        "30",
+        "%",
+        "kebocoran udara tekan pada uji contoh"
+      ],
+      [
+        "6,1446",
+        "faktor",
+        "anuitas 10 tahun pada diskonto 10%"
+      ]
+    ],
+    "masuk": [
+      "Hasil tinjauan energi: SEU, variabel relevan, dan kinerja energi",
+      "Register aset, riwayat kegagalan, dan biaya pemeliharaan dari CMMS",
+      "Data meter energi, tarif, dan data penawaran pemasok"
+    ],
+    "keluar": [
+      "Register aset dengan atribut SEU, EnPI, dan kekritisan gabungan",
+      "Kriteria pengadaan dan keputusan ganti atau perbaiki berbasis LCC",
+      "Rencana pemeliharaan berdampak energi dan aturan pemicu perintah kerja"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Lakukan tinjauan energi dan tetapkan SEU"
+      ],
+      [
+        "proses",
+        "Masukkan SEU ke register aset",
+        "Variabel relevan, EnPI, meter, kekritisan"
+      ],
+      [
+        "proses",
+        "Pantau EnPI aset dari sistem pemantauan energi",
+        "Bandingkan dengan nilai acuan"
+      ],
+      [
+        "putus",
+        "EnPI menyimpang melewati ambang?",
+        "Lanjutkan pemantauan rutin dan pemeliharaan terjadwal"
+      ],
+      [
+        "dok",
+        "Perintah kerja investigasi di CMMS"
+      ],
+      [
+        "proses",
+        "Perbaiki dan verifikasi EnPI kembali ke acuan",
+        "Pemeliharaan berdampak energi"
+      ],
+      [
+        "proses",
+        "Bila perbaikan tidak cukup, hitung LCC ganti atau perbaiki",
+        "Kriteria ISO 55001 4.5, pengadaan ISO 50001 8.3"
+      ],
+      [
+        "selesai",
+        "Keputusan aset tercatat dan register diperbarui"
+      ]
+    ],
+    "grafik": {
+      "judul": "Komposisi biaya siklus hidup pompa 55 kW contoh selama 15 tahun",
+      "satuan": "juta rupiah",
+      "data": [
+        [
+          "Energi listrik",
+          5670
+        ],
+        [
+          "Pemeliharaan",
+          225
+        ],
+        [
+          "Akuisisi dan pemasangan",
+          220
+        ],
+        [
+          "Downtime",
+          75
+        ],
+        [
+          "Pembuangan",
+          5
+        ]
+      ],
+      "catatan": "Angka ilustrasi dari contoh hitung pendalaman, tanpa diskonto. Energi 91,5% dari total Rp 6.195 juta, sedangkan akuisisi hanya 3,6%."
+    },
+    "istilah": [
+      [
+        "SEU",
+        "Penggunaan energi signifikan: penggunaan yang menyerap porsi besar konsumsi energi atau punya potensi peningkatan kinerja energi yang besar."
+      ],
+      [
+        "EnPI",
+        "Indikator kinerja energi: ukuran atau nilai kinerja energi yang ditetapkan organisasi, misalnya kW/TR chiller."
+      ],
+      [
+        "LCC",
+        "Biaya siklus hidup: total biaya aset dari pembelian, energi, pemeliharaan, downtime, sampai pembuangan."
+      ],
+      [
+        "SAMP",
+        "Rencana manajemen aset strategis: dokumen yang menerjemahkan sasaran organisasi menjadi sasaran dan pendekatan pengelolaan aset."
+      ],
+      [
+        "CMMS",
+        "Sistem informasi pemeliharaan terkomputerisasi yang menyimpan register aset, perintah kerja, riwayat kegagalan, dan biaya."
+      ]
+    ],
+    "detail": [
+      "Untuk aset yang beroperasi lama, biaya energi selama umur pakai sering melampaui 90% LCC, sehingga keputusan aset tanpa energi adalah keputusan yang tidak lengkap.",
+      "SEU dari tinjauan energi menjadi atribut register aset, dan kriteria kekritisan diperluas dengan kelas energi agar aset boros energi ikut diprioritaskan.",
+      "EnPI aset dipantau terhadap nilai acuan, dinormalisasi bila variabel relevan berubah, dan dipakai sebagai sasaran aset di SAMP.",
+      "Desain dan pengadaan menilai kinerja energi selama umur operasi, dan keputusan ganti atau perbaiki membandingkan LCC tiap alternatif.",
+      "Pemeliharaan berdampak energi diverifikasi dengan EnPI, dan data CMMS serta meter energi disambungkan dengan kode aset yang sama."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "Energi sebagai biaya terbesar siklus hidup motor, pompa, kompresor, chiller, dan boiler",
+      "intinya": "Biaya siklus hidup (LCC) menjumlahkan semua biaya aset dari beli sampai dibuang. Untuk aset pengguna energi yang beroperasi ribuan jam per tahun, biaya energi biasanya menjadi komponen terbesar, jauh di atas harga beli.",
+      "istilah": [
+        {
+          "t": "LCC (biaya siklus hidup)",
+          "d": "Total biaya aset selama umurnya: akuisisi dan pemasangan, energi, operasi, pemeliharaan, downtime, dan pembuangan."
+        },
+        {
+          "t": "Siklus hidup aset",
+          "d": "Tahap yang dilalui aset: identifikasi kebutuhan, desain, pengadaan, pemasangan, operasi dan pemeliharaan, modifikasi, sampai penghapusan."
+        },
+        {
+          "t": "Daya input",
+          "d": "Daya listrik yang diserap aset dari jaringan, diukur dengan alat ukur daya. Nilainya lebih besar dari daya poros karena ada rugi-rugi."
+        },
+        {
+          "t": "Jam operasi ekuivalen",
+          "d": "Jam operasi per tahun pada beban rata-rata. Dipakai agar hitungan energi tahunan sederhana dan bisa diperiksa."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu biaya siklus hidup",
+          "t": "Biaya siklus hidup atau LCC adalah jumlah semua biaya aset selama umurnya. Komponennya biasanya akuisisi dan pemasangan, energi, operasi, pemeliharaan, downtime, dan pembuangan. Harga beli hanya satu bagian kecil. Bagi manajer aset, LCC adalah dasar membandingkan alternatif secara adil. Bagi manajer energi, LCC adalah cara menunjukkan nilai uang dari efisiensi."
+        },
+        {
+          "k": "Mengapa energi mendominasi",
+          "t": "Motor, pompa, kompresor udara, chiller, dan boiler bekerja ribuan jam per tahun. Setiap jam mereka menyerap energi. Pompa yang menyerap 45 kW selama 7.000 jam memakai 315.000 kWh per tahun. Dengan tarif ilustrasi Rp 1.200 per kWh, biaya listriknya Rp 378 juta per tahun. Harga pompa dan motornya mungkin hanya Rp 180 juta. Dalam satu tahun saja biaya energi sudah melewati harga beli."
+        },
+        {
+          "k": "Aset mana yang paling terpengaruh",
+          "t": "Energi paling dominan pada aset dengan jam operasi panjang dan beban tinggi. Contohnya kompresor udara yang menyala tiga shift, pompa air pendingin, chiller gedung, fan menara pendingin, dan boiler. Sebaliknya, aset cadangan atau aset yang jarang menyala, seperti pompa pemadam kebakaran, didominasi biaya akuisisi dan pemeliharaan. Karena itu porsi energi harus dihitung per aset, bukan diasumsikan."
+        },
+        {
+          "k": "Cara menghitung porsi energi",
+          "t": "Langkahnya sederhana. Ukur atau perkirakan daya input rata-rata dalam kW. Kalikan dengan jam operasi per tahun untuk mendapat kWh. Kalikan dengan tarif untuk mendapat rupiah per tahun. Kalikan dengan umur aset bila memakai cara tanpa diskonto. Jumlahkan dengan komponen biaya lain, lalu bagi biaya energi dengan total. Cara terdiskonto memakai faktor anuitas dan dibahas di bab studi kasus."
+        },
+        {
+          "k": "Makna bagi keputusan",
+          "t": "Karena energi mendominasi, kenaikan efisiensi kecil bernilai besar. Pada pompa contoh, biaya energi 15 tahun sekitar Rp 5.670 juta. Penghematan 1% saja bernilai Rp 56,7 juta, atau sekitar seperempat harga akuisisi dan pemasangan. Inilah alasan ISO 50001 klausul 8.3 meminta kinerja energi dinilai selama umur operasi. ISO 55001 klausul 8.1 juga menuntut pengelolaan siklus hidup, bukan hanya pembelian."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Banyak pabrik di kawasan industri Cikarang dan Karawang membeli pompa dan kompresor lewat bagian pengadaan yang dinilai dari harga termurah. Tim pemeliharaan lalu menanggung tagihan listrik yang tinggi dan suku cadang yang sering rusak. Masalahnya bukan pada teknik, tetapi pada kriteria keputusan. Modul ini menunjukkan cara memasukkan energi ke kriteria itu secara tertulis."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Aset",
+          "Pemicu biaya energi",
+          "EnPI aset yang lazim",
+          "Pemeliharaan yang memengaruhi energi"
+        ],
+        "rows": [
+          [
+            "Motor listrik",
+            "Efisiensi motor, pembebanan, jam operasi",
+            "Daya input per daya poros, persen beban",
+            "Pelumasan bantalan, keselarasan poros, kualitas rewinding"
+          ],
+          [
+            "Pompa sentrifugal",
+            "Titik operasi terhadap titik efisiensi terbaik, katup throttling",
+            "kWh per m³ air terpompa",
+            "Keausan impeler dan cincin aus, saringan isap kotor"
+          ],
+          [
+            "Kompresor udara",
+            "Tekanan kerja, kebocoran, kontrol kompresor",
+            "kW per m³/menit atau kWh per m³ udara",
+            "Kebocoran, filter dan pengering, pembuangan kondensat"
+          ],
+          [
+            "Chiller",
+            "Suhu air dingin dan kondensor, beban parsial",
+            "kW/TR atau COP",
+            "Pembersihan tabung kondensor, refrigeran, menara pendingin"
+          ],
+          [
+            "Boiler dan sistem uap",
+            "Udara lebih, kerak, steam trap, isolasi",
+            "Efisiensi boiler, kg uap per kg bahan bakar",
+            "Survei steam trap, penyetelan pembakaran, perbaikan isolasi"
+          ],
+          [
+            "Fan",
+            "Titik operasi, damper, kebocoran saluran",
+            "kWh per m³ udara atau daya spesifik fan",
+            "Ketegangan sabuk, kebersihan sudu, kebocoran saluran"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pompa air pendingin bermotor 55 kW di pabrik makanan (fiktif) menyerap daya rata-rata 45 kW selama 7.000 jam per tahun. Tarif ilustrasi Rp 1.200 per kWh dan umur 15 tahun. Harga pompa dan motor Rp 180 juta, pemasangan Rp 40 juta, pemeliharaan Rp 15 juta per tahun, downtime Rp 5 juta per tahun, dan pembuangan Rp 5 juta. Hitung porsi energi dalam LCC tanpa diskonto.",
+        "langkah": [
+          "Energi per tahun = 45 kW × 7.000 jam = 315.000 kWh.",
+          "Biaya energi per tahun = 315.000 × Rp 1.200 = Rp 378 juta; selama 15 tahun = Rp 5.670 juta.",
+          "Akuisisi dan pemasangan = 180 + 40 = Rp 220 juta.",
+          "Pemeliharaan = 15 × 15 = Rp 225 juta; downtime = 5 × 15 = Rp 75 juta; pembuangan Rp 5 juta.",
+          "Total LCC = 5.670 + 220 + 225 + 75 + 5 = Rp 6.195 juta.",
+          "Porsi energi = 5.670 ÷ 6.195 × 100% = 91,5%; porsi akuisisi = 220 ÷ 6.195 × 100% = 3,6%.",
+          "Nilai 1% penghematan energi selama umur = 1% × 5.670 = Rp 56,7 juta."
+        ],
+        "hasil": "Energi menyerap 91,5% LCC pompa, sedangkan akuisisi dan pemasangan hanya 3,6%. Penghematan energi 1% bernilai Rp 56,7 juta, sekitar seperempat biaya akuisisi, sehingga kriteria pembelian dan pemeliharaan harus memuat biaya energi."
+      },
+      "tips": [
+        "Ukur daya input dengan alat ukur daya portabel minimal satu siklus produksi penuh. Jangan memakai daya pelat nama motor sebagai daya rata-rata, karena kebanyakan motor bekerja di bawah daya pengenalnya.",
+        "Tampilkan hasil LCC dalam satu grafik batang sederhana di rapat manajemen. Grafik yang menunjukkan energi lebih dari 90% biasanya lebih meyakinkan daripada penjelasan panjang."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa porsi energi dalam LCC harus dihitung per aset dan tidak boleh diasumsikan sama untuk semua aset?",
+          "a": "Karena porsi energi bergantung pada jam operasi dan beban. Kompresor tiga shift bisa didominasi energi, sedangkan pompa pemadam yang jarang menyala didominasi biaya akuisisi dan pemeliharaan."
+        },
+        {
+          "q": "Motor menyerap 30 kW selama 6.000 jam per tahun dengan tarif Rp 1.200 per kWh. Berapa biaya energinya per tahun?",
+          "a": "Energi = 30 × 6.000 = 180.000 kWh. Biaya = 180.000 × Rp 1.200 = Rp 216 juta per tahun."
+        },
+        {
+          "q": "Klausul ISO 50001 mana yang meminta kinerja energi dinilai selama umur operasi saat membeli peralatan?",
+          "a": "Klausul 8.3 tentang pengadaan. Klausul 8.2 meminta hal serupa untuk desain fasilitas, peralatan, sistem, dan proses baru atau yang dimodifikasi."
+        }
+      ]
+    },
+    {
+      "h": "SEU di register aset dan kriteria kekritisan (ISO 50001 6.3, ISO 55001 4.5 dan 6.2)",
+      "intinya": "Tinjauan energi menghasilkan daftar SEU beserta variabel relevan dan kinerja energinya. Daftar itu disimpan sebagai atribut di register aset, dan kriteria kekritisan aset diperluas dengan kelas energi supaya prioritas aset juga mencerminkan konsumsi energi.",
+      "istilah": [
+        {
+          "t": "Tinjauan energi",
+          "d": "Analisis penggunaan dan konsumsi energi berbasis data untuk menemukan SEU, variabel relevan, kinerja saat ini, dan peluang peningkatan (ISO 50001 klausul 6.3)."
+        },
+        {
+          "t": "SEU (penggunaan energi signifikan)",
+          "d": "Penggunaan energi yang menyerap porsi besar konsumsi atau punya potensi besar untuk peningkatan kinerja energi. Kriterianya ditetapkan organisasi."
+        },
+        {
+          "t": "Register aset",
+          "d": "Daftar terstruktur semua aset dengan kode, lokasi, data teknis, kondisi, kekritisan, dan riwayatnya. Biasanya disimpan di CMMS."
+        },
+        {
+          "t": "Kekritisan aset",
+          "d": "Ukuran seberapa penting aset bagi sasaran organisasi, biasanya dari besar konsekuensi kegagalan dan kemungkinan kegagalannya."
+        },
+        {
+          "t": "Kriteria keputusan aset",
+          "d": "Ukuran tertulis yang dipakai untuk memilih dan memprioritaskan keputusan aset. ISO 55001:2024 mengaturnya di subklausul baru 4.5."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa yang dihasilkan tinjauan energi",
+          "t": "Klausul 6.3 ISO 50001 meminta organisasi menganalisis penggunaan dan konsumsi energi dari data ukur. Dari analisis itu organisasi menetapkan SEU. Untuk tiap SEU ditentukan variabel relevan, kinerja energi saat ini, dan orang yang pekerjaannya memengaruhi SEU. Organisasi juga memprioritaskan peluang peningkatan dan memperkirakan konsumsi energi ke depan. Tinjauan diperbarui pada selang waktu tertentu dan saat ada perubahan besar pada fasilitas atau peralatan."
+        },
+        {
+          "k": "Mengapa SEU harus masuk register aset",
+          "t": "SEU hampir selalu berupa aset fisik atau sekelompok aset. Kompresor, chiller, dan pompa utama adalah contohnya. Bila daftar SEU hanya ada di dokumen tim energi, tim pemeliharaan tidak tahu aset mana yang perlu dirawat dengan perhatian energi. Dengan menjadikan status SEU sebagai atribut di register aset, setiap perintah kerja, rencana penggantian, dan pengadaan otomatis melihat status itu."
+        },
+        {
+          "k": "Atribut yang ditambahkan",
+          "t": "Atribut minimal untuk aset SEU ada enam. Pertama, status SEU dan alasannya. Kedua, variabel relevan, misalnya produksi atau suhu udara luar. Ketiga, EnPI dan nilai acuannya. Keempat, kode meter yang mengukur energinya. Kelima, persen porsi konsumsi. Keenam, kelas energi untuk kriteria kekritisan. Atribut ini menjadi jembatan data antara tinjauan energi dan sistem manajemen aset."
+        },
+        {
+          "k": "Cara kerja kekritisan gabungan",
+          "t": "Kekritisan aset lazim dihitung dari konsekuensi kegagalan dikali kemungkinan kegagalan, masing-masing skala 1 sampai 5. Skor ini hanya melihat risiko gagal. Aset yang tidak pernah rusak tetapi boros energi akan tampak tidak penting. Karena itu tambahkan dimensi kelas energi, misalnya kelas A untuk porsi konsumsi 15% ke atas, kelas B untuk 5 sampai 15%, dan kelas C di bawah 5%. Ambang ini aturan contoh organisasi, bukan angka standar."
+        },
+        {
+          "k": "Hubungan dengan ISO 55001",
+          "t": "ISO 55001:2024 menambah subklausul 4.5 tentang pengambilan keputusan manajemen aset. Organisasi menetapkan kerangka, kriteria, serta metode dan alat untuk keputusan aset. Kelas energi dan EnPI bisa dimasukkan sebagai kriteria resmi di sana. Klausul 6.2 meminta SAMP serta sasaran aset dan rencana untuk mencapainya. Sasaran aset untuk SEU dapat berupa target EnPI, sehingga energi tidak lagi menjadi urusan terpisah."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Pabrik pakan ternak di Jawa Timur biasanya punya register aset di CMMS dengan ribuan baris. Kolom kekritisan biasanya diisi tim produksi dan K3. Saat tim energi menambahkan kolom kelas energi, kompresor udara yang selama ini dinilai kekritisan sedang ternyata menyerap seperempat listrik pabrik. Prioritas pemeliharaan dan rencana penggantiannya lalu berubah."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kelas energi",
+          "Kekritisan risiko tinggi (skor 12 ke atas)",
+          "Kekritisan risiko rendah (skor di bawah 12)"
+        ],
+        "rows": [
+          [
+            "Kelas A (porsi 15% ke atas)",
+            "Pemantauan kondisi dan EnPI harian, rencana penggantian berbasis LCC, suku cadang strategis",
+            "EnPI mingguan, pemeliharaan berdampak energi terjadwal, evaluasi ganti berbasis LCC"
+          ],
+          [
+            "Kelas B (5% sampai 15%)",
+            "Pemeliharaan prediktif, EnPI bulanan",
+            "Pemeliharaan preventif dengan pengecekan energi berkala"
+          ],
+          [
+            "Kelas C (di bawah 5%)",
+            "Strategi berbasis risiko seperti biasa",
+            "Pemeliharaan sederhana atau dijalankan sampai rusak bila diterima"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pabrik pakan ternak (fiktif) memakai listrik 9.600.000 kWh per tahun. Kompresor udara 2.400.000 kWh, motor pelletizer 2.016.000 kWh, chiller 1.680.000 kWh, pompa air pendingin 1.150.000 kWh, penerangan 480.000 kWh, dan lain-lain 1.874.000 kWh. Kriteria SEU organisasi: porsi 10% ke atas. Tentukan porsi, SEU, dan kelas energi tiap aset.",
+        "langkah": [
+          "Kompresor = 2.400.000 ÷ 9.600.000 × 100% = 25,0%, kelas A.",
+          "Pelletizer = 2.016.000 ÷ 9.600.000 × 100% = 21,0%, kelas A.",
+          "Chiller = 1.680.000 ÷ 9.600.000 × 100% = 17,5%, kelas A.",
+          "Pompa air pendingin = 1.150.000 ÷ 9.600.000 × 100% = 12,0%, kelas B.",
+          "Penerangan = 480.000 ÷ 9.600.000 × 100% = 5,0%, kelas B; lain-lain 19,5% terdiri dari banyak beban kecil.",
+          "SEU dengan porsi 10% ke atas: kompresor, pelletizer, chiller, dan pompa, total 25,0 + 21,0 + 17,5 + 12,0 = 75,5%."
+        ],
+        "hasil": "Empat SEU menyerap 75,5% listrik pabrik. Ketiganya kelas A dan pompa kelas B. Status SEU, kelas energi, EnPI, dan kode meter keempat aset ini dimasukkan ke register aset di CMMS."
+      },
+      "tips": [
+        "Jangan membuat register aset kedua di lembar kerja tim energi. Minta administrator CMMS menambah kolom atribut energi di register yang sudah ada, supaya hanya ada satu sumber kebenaran.",
+        "Kelompok lain-lain yang besar, misalnya 19,5%, adalah tanda meter kurang. Rencanakan submeter sampai porsi yang tidak terukur cukup kecil untuk dijelaskan."
+      ],
+      "cek": [
+        {
+          "q": "Apa saja yang ditentukan untuk setiap SEU menurut klausul 6.3 ISO 50001?",
+          "a": "Variabel relevan, kinerja energi saat ini, dan orang yang bekerja di bawah kendali organisasi yang memengaruhi SEU. Organisasi juga memprioritaskan peluang peningkatan dan memperkirakan konsumsi ke depan."
+        },
+        {
+          "q": "Mengapa skor kekritisan risiko saja tidak cukup untuk aset pengguna energi besar?",
+          "a": "Skor risiko hanya melihat konsekuensi dan kemungkinan gagal. Aset yang jarang rusak tetapi boros energi akan berskor rendah, padahal biaya energinya bisa paling besar. Kelas energi menutup celah itu."
+        },
+        {
+          "q": "Pompa menyerap 600.000 kWh dari total 8.000.000 kWh. Berapa porsinya dan kelas energinya menurut aturan contoh?",
+          "a": "Porsi = 600.000 ÷ 8.000.000 × 100% = 7,5%, jadi kelas B (5% sampai 15%)."
+        }
+      ]
+    },
+    {
+      "h": "EnPI sebagai indikator kinerja aset (ISO 50001 6.4 dan ISO 55001 6.2)",
+      "intinya": "EnPI aset mengukur energi per keluaran yang berguna, misalnya kWh per m³ udara tekan atau kW/TR chiller. Bila dibandingkan dengan nilai acuan dan ambang penyimpangan, EnPI menjadi indikator kondisi aset dan sasaran aset yang terukur.",
+      "istilah": [
+        {
+          "t": "EnPI (indikator kinerja energi)",
+          "d": "Ukuran kinerja energi yang ditetapkan organisasi, berupa rasio sederhana atau model, misalnya kWh per ton produk atau kW/TR."
+        },
+        {
+          "t": "EnB (baseline energi)",
+          "d": "Acuan kuantitatif kinerja energi pada periode tertentu, dipakai untuk membandingkan kinerja sesudahnya (ISO 50001 klausul 6.5)."
+        },
+        {
+          "t": "Normalisasi",
+          "d": "Penyesuaian data energi supaya perbandingan adil saat variabel relevan, seperti produksi atau suhu luar, berubah."
+        },
+        {
+          "t": "Konsumsi energi spesifik",
+          "d": "Energi per satuan keluaran, misalnya kWh per m³ udara tekan. Ini bentuk EnPI yang paling sering dipakai pada aset."
+        },
+        {
+          "t": "TR (ton refrigerasi)",
+          "d": "Satuan kapasitas pendinginan, setara sekitar 3,517 kW panas yang diserap. Dipakai dalam EnPI chiller kW/TR."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa EnPI aset",
+          "t": "Klausul 6.4 ISO 50001 meminta EnPI yang cocok untuk mengukur dan memantau kinerja energi dan menunjukkan peningkatannya. Untuk aset, EnPI paling berguna bila berbentuk energi per keluaran. Kompresor memakai kWh per m³ udara atau kW per m³/menit. Pompa memakai kWh per m³ air. Chiller memakai kW/TR. Boiler memakai efisiensi atau kg uap per kg bahan bakar. EnPI seperti ini langsung mencerminkan kondisi teknis aset."
+        },
+        {
+          "k": "Mengapa EnPI juga indikator kondisi",
+          "t": "Banyak kerusakan muncul lebih dulu sebagai kenaikan energi sebelum aset mati. Tabung kondensor chiller yang mulai berkerak menaikkan kW/TR. Impeler pompa yang aus menaikkan kWh per m³. Kebocoran udara menaikkan kWh per m³ udara terpakai. Jadi EnPI yang dipantau rutin berfungsi seperti termometer kesehatan aset. Ia melengkapi getaran dan suhu bantalan yang biasa dipantau tim pemeliharaan."
+        },
+        {
+          "k": "Cara menetapkan acuan dan ambang",
+          "t": "Nilai acuan diambil dari periode baseline yang representatif atau dari uji penerimaan saat aset baru. Ambang penyimpangan ditetapkan organisasi, misalnya 5% untuk kompresor dan 8% untuk chiller. Penyimpangan dihitung sebagai selisih EnPI aktual dan acuan dibagi acuan. Bila melewati ambang, CMMS membuka perintah kerja investigasi. Ambang terlalu kecil memicu alarm palsu, ambang terlalu besar membuat kerugian lama tidak terdeteksi."
+        },
+        {
+          "k": "Normalisasi variabel relevan",
+          "t": "Klausul 6.4 juga meminta normalisasi bila data menunjukkan variabel relevan berpengaruh besar. Contohnya kW/TR chiller naik saat suhu bola basah udara luar tinggi, walau chiller sehat. Kompresor punya EnPI lebih buruk saat beban rendah karena kontrol bongkar muat. Karena itu bandingkan EnPI pada kondisi yang sebanding, atau pakai model regresi sederhana. Rincian pembuatan baseline dan regresi ada di modul 5F."
+        },
+        {
+          "k": "EnPI dalam sasaran aset",
+          "t": "ISO 55001 klausul 6.2 meminta sasaran manajemen aset yang terukur dan selaras dengan SAMP. Target EnPI SEU cocok menjadi sasaran aset. Contohnya kompresor dijaga di bawah 0,115 kWh per m³ atau chiller di bawah 0,65 kW/TR pada kondisi acuan. Dengan begitu satu indikator dipakai dua sistem. Tim energi dan tim aset membaca angka yang sama di rapat yang sama."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Pabrik tekstil di Jawa Barat sering memakai tiga sampai lima kompresor ulir untuk mesin tenun air jet. Meter listrik panel kompresor dan flowmeter udara di header utama sudah cukup untuk menghitung kWh per m³ setiap hari. Kenaikan EnPI biasanya menandakan kebocoran baru, filter tersumbat, atau urutan kompresor yang salah. Penyebabnya lalu dicari lewat perintah kerja."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Aset",
+          "EnPI",
+          "Data yang diperlukan",
+          "Contoh ambang penyimpangan"
+        ],
+        "rows": [
+          [
+            "Kompresor udara",
+            "kWh per m³ udara atau kW per m³/menit",
+            "kWh panel kompresor, flowmeter header",
+            "5% di atas acuan selama 3 hari"
+          ],
+          [
+            "Chiller",
+            "kW/TR",
+            "kW chiller, laju alir dan suhu air dingin masuk dan keluar",
+            "8% di atas acuan pada suhu luar sebanding"
+          ],
+          [
+            "Pompa",
+            "kWh per m³",
+            "kWh motor, flowmeter",
+            "7% di atas acuan pada head sebanding"
+          ],
+          [
+            "Boiler",
+            "Efisiensi atau kg uap per kg bahan bakar",
+            "Flowmeter uap dan bahan bakar, O2 gas buang",
+            "Efisiensi turun 2 poin persen"
+          ],
+          [
+            "Motor besar",
+            "Daya input pada beban yang sama",
+            "Alat ukur daya, data proses",
+            "3% di atas acuan pada beban sama"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kompresor udara pabrik tekstil (fiktif) punya EnPI acuan 0,110 kWh per m³. Bulan ini kompresor memakai 215.600 kWh untuk menghasilkan 1.760.000 m³ udara. Ambang penyimpangan 5% dan tarif ilustrasi Rp 1.200 per kWh. Hitung EnPI aktual, penyimpangan, energi berlebih, dan biayanya.",
+        "langkah": [
+          "EnPI aktual = 215.600 ÷ 1.760.000 = 0,1225 kWh per m³.",
+          "Penyimpangan = (0,1225 − 0,110) ÷ 0,110 × 100% = 11,4%, di atas ambang 5%.",
+          "Energi berlebih = (0,1225 − 0,110) × 1.760.000 = 22.000 kWh per bulan.",
+          "Biaya energi berlebih = 22.000 × Rp 1.200 = Rp 26,4 juta per bulan.",
+          "Dalam satuan daya spesifik, acuan 0,110 × 60 = 6,6 kW per m³/menit dan aktual 0,1225 × 60 = 7,35 kW per m³/menit."
+        ],
+        "hasil": "EnPI menyimpang 11,4% dan memboroskan 22.000 kWh atau Rp 26,4 juta per bulan. CMMS membuka perintah kerja investigasi untuk memeriksa kebocoran, filter, tekanan kerja, dan urutan kompresor."
+      },
+      "tips": [
+        "Pakai EnPI yang dihitung dari data ukur, bukan dari estimasi jam kerja. Satu flowmeter udara di header utama sering lebih bernilai daripada sepuluh perkiraan.",
+        "Tulis kondisi acuan di samping nilai EnPI, misalnya tekanan header 7 bar atau suhu air dingin 7 °C. Tanpa kondisi acuan, perbandingan EnPI mudah diperdebatkan."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa kenaikan kW/TR chiller bisa menjadi tanda awal masalah pemeliharaan?",
+          "a": "Kerak di tabung kondensor, refrigeran kurang, atau menara pendingin kotor membuat chiller bekerja lebih berat untuk pendinginan yang sama. Energi per TR naik sebelum chiller rusak atau berhenti."
+        },
+        {
+          "q": "Pompa memakai 54.000 kWh untuk memompa 450.000 m³ air, sedangkan acuannya 0,11 kWh per m³. Berapa penyimpangannya?",
+          "a": "EnPI aktual = 54.000 ÷ 450.000 = 0,12 kWh per m³. Penyimpangan = (0,12 − 0,11) ÷ 0,11 × 100% = 9,1%."
+        },
+        {
+          "q": "Kapan EnPI aset perlu dinormalisasi?",
+          "a": "Saat data menunjukkan variabel relevan, seperti suhu udara luar, beban, atau produksi, berpengaruh besar pada energi. Tanpa normalisasi, perubahan cuaca atau beban bisa disangka perubahan kondisi aset."
+        }
+      ]
+    },
+    {
+      "h": "Kriteria kinerja energi dalam desain dan pengadaan (ISO 50001 8.2, 8.3 dan ISO 55001 8.1, 8.3)",
+      "intinya": "Saat mendesain atau membeli peralatan yang berdampak besar pada kinerja energi, organisasi menilai kinerja energinya selama umur operasi. Penawaran dibandingkan dengan total biaya selama umur, dan pemasok diberi tahu sejak awal bahwa kinerja energi termasuk kriteria evaluasi.",
+      "istilah": [
+        {
+          "t": "Biaya kepemilikan total",
+          "d": "Harga beli ditambah biaya energi dan pemeliharaan selama periode evaluasi. Ini bentuk sederhana LCC yang dipakai di evaluasi tender."
+        },
+        {
+          "t": "Kinerja energi terjamin",
+          "d": "Nilai kinerja energi yang dijamin pemasok, misalnya daya spesifik kompresor pada tekanan dan laju alir tertentu, lengkap dengan metode ujinya."
+        },
+        {
+          "t": "Uji penerimaan",
+          "d": "Pengujian peralatan baru sebelum diterima, di pabrik pembuat atau di lokasi, untuk membuktikan kinerja sesuai jaminan."
+        },
+        {
+          "t": "Proses, produk, dan jasa dari pihak luar",
+          "d": "Judul klausul 8.3 ISO 55001:2024 tentang pengendalian pemasok, kontraktor, teknologi, dan jasa yang memengaruhi aset."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa yang diminta ISO 50001 8.2",
+          "t": "Klausul 8.2 berlaku saat organisasi mendesain fasilitas, peralatan, sistem, atau proses baru, yang dimodifikasi, atau yang direnovasi. Bila desain itu bisa berdampak besar pada kinerja energi, organisasi menimbang peluang peningkatan kinerja energi dan pengendalian operasionalnya selama umur operasi. Hasil pertimbangan dimasukkan ke spesifikasi, desain, dan pengadaan. Kegiatan desain yang terkait kinerja energi dicatat sebagai informasi terdokumentasi."
+        },
+        {
+          "k": "Apa yang diminta ISO 50001 8.3",
+          "t": "Klausul 8.3 berlaku saat membeli produk, peralatan, atau jasa pengguna energi yang diperkirakan berdampak besar pada kinerja energi. Organisasi menetapkan kriteria untuk menilai kinerja energi selama umur operasi yang direncanakan. Organisasi juga memberi tahu pemasok bahwa kinerja energi menjadi salah satu kriteria evaluasi. Artinya, spesifikasi dan dokumen tender harus menyebut kriteria itu sejak awal, bukan ditambahkan setelah penawaran masuk."
+        },
+        {
+          "k": "Kaitan dengan ISO 55001",
+          "t": "ISO 55001:2024 klausul 8.1 menegaskan bahwa perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup aset. Tahap pengadaan adalah titik di mana sebagian besar biaya siklus hidup ditentukan. Klausul 8.3 ISO 55001 meminta pengendalian atas proses, produk, teknologi, dan jasa yang disediakan pihak luar. Jadi satu prosedur pengadaan terpadu bisa memenuhi keduanya bila memuat kriteria energi dan LCC."
+        },
+        {
+          "k": "Cara menyusun kriteria",
+          "t": "Mulailah dari profil operasi yang realistis. Tulis jam operasi, beban rata-rata, dan kondisi kerja, misalnya laju alir 18 m³/menit pada 7 bar selama 6.000 jam. Minta pemasok menjamin kinerja energi pada kondisi itu dengan metode uji yang jelas. Hitung biaya energi tiap penawaran selama periode evaluasi. Bandingkan dengan total biaya, lalu tambahkan sanksi bila uji penerimaan menunjukkan kinerja di bawah jaminan."
+        },
+        {
+          "k": "Cara menilai penawaran",
+          "t": "Ada dua cara umum. Cara pertama membandingkan biaya kepemilikan total dan memilih yang terendah di antara penawaran yang lolos teknis. Cara kedua memakai pembobotan, misalnya biaya total 60%, keandalan dan layanan 25%, dan syarat komersial 15%. Bobot ini aturan contoh. Yang penting, energi dihitung dalam rupiah, bukan hanya dinilai sebagai kelebihan teknis."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Di banyak perusahaan, bagian pengadaan diukur dari penghematan harga beli, sedangkan tagihan listrik masuk anggaran bagian lain. Akibatnya penawaran murah dengan daya spesifik buruk sering menang. Perusahaan yang menerapkan sistem terintegrasi biasanya mengubah prosedur pengadaan. Penawaran untuk aset SEU wajib dilampiri lembar biaya kepemilikan total yang diperiksa tim energi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Komponen",
+          "Penawaran 1",
+          "Penawaran 2",
+          "Catatan"
+        ],
+        "rows": [
+          [
+            "Harga terpasang",
+            "Rp 850 juta",
+            "Rp 1.050 juta",
+            "Dari dokumen penawaran"
+          ],
+          [
+            "Daya spesifik terjamin",
+            "6,8 kW per m³/menit",
+            "6,2 kW per m³/menit",
+            "Pada 7 bar, uji penerimaan di lokasi"
+          ],
+          [
+            "Daya pada 18 m³/menit",
+            "122,4 kW",
+            "111,6 kW",
+            "Daya spesifik × laju alir"
+          ],
+          [
+            "Energi per tahun (6.000 jam)",
+            "734.400 kWh",
+            "669.600 kWh",
+            "Daya × jam"
+          ],
+          [
+            "Biaya energi 10 tahun",
+            "Rp 8.812,8 juta",
+            "Rp 8.035,2 juta",
+            "Tarif ilustrasi Rp 1.200 per kWh"
+          ],
+          [
+            "Pemeliharaan 10 tahun",
+            "Rp 400 juta",
+            "Rp 400 juta",
+            "Rp 40 juta per tahun"
+          ],
+          [
+            "Total biaya 10 tahun",
+            "Rp 10.062,8 juta",
+            "Rp 9.485,2 juta",
+            "Tanpa diskonto"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pabrik membeli kompresor untuk kebutuhan rata-rata 18 m³/menit pada 7 bar selama 6.000 jam per tahun. Penawaran 1 seharga Rp 850 juta dengan daya spesifik terjamin 6,8 kW per m³/menit. Penawaran 2 seharga Rp 1.050 juta dengan 6,2 kW per m³/menit. Pemeliharaan sama Rp 40 juta per tahun, tarif Rp 1.200 per kWh, periode evaluasi 10 tahun tanpa diskonto. Pilih penawaran dengan biaya total terendah.",
+        "langkah": [
+          "Daya penawaran 1 = 6,8 × 18 = 122,4 kW; daya penawaran 2 = 6,2 × 18 = 111,6 kW.",
+          "Energi per tahun: 122,4 × 6.000 = 734.400 kWh dan 111,6 × 6.000 = 669.600 kWh.",
+          "Selisih energi = 64.800 kWh per tahun, bernilai 64.800 × Rp 1.200 = Rp 77,76 juta per tahun.",
+          "Biaya energi 10 tahun: 734.400 × 1.200 × 10 = Rp 8.812,8 juta dan 669.600 × 1.200 × 10 = Rp 8.035,2 juta.",
+          "Total 10 tahun: 850 + 8.812,8 + 400 = Rp 10.062,8 juta dan 1.050 + 8.035,2 + 400 = Rp 9.485,2 juta.",
+          "Selisih total = 10.062,8 − 9.485,2 = Rp 577,6 juta; payback sederhana selisih harga = 200 ÷ 77,76 = 2,6 tahun."
+        ],
+        "hasil": "Penawaran 2 lebih mahal Rp 200 juta saat dibeli, tetapi lebih murah Rp 577,6 juta selama 10 tahun dan selisih harganya kembali dalam sekitar 2,6 tahun. Penawaran 2 dipilih dengan syarat uji penerimaan membuktikan 6,2 kW per m³/menit."
+      },
+      "tips": [
+        "Minta lembar data kinerja kompresor pada beberapa titik laju alir, bukan hanya titik pengenal. Kompresor jarang bekerja di titik pengenal, sehingga daya spesifik pada beban rata-rata lebih menentukan.",
+        "Cantumkan di kontrak cara menghitung sanksi bila daya spesifik hasil uji penerimaan lebih buruk dari jaminan, misalnya nilai sekarang dari biaya energi tambahan selama periode evaluasi."
+      ],
+      "cek": [
+        {
+          "q": "Apa dua hal pokok yang diminta klausul 8.3 ISO 50001 saat membeli peralatan yang berdampak besar pada kinerja energi?",
+          "a": "Menetapkan kriteria untuk menilai kinerja energi selama umur operasi yang direncanakan, dan memberi tahu pemasok bahwa kinerja energi menjadi salah satu kriteria evaluasi."
+        },
+        {
+          "q": "Penawaran pompa A lebih murah Rp 30 juta tetapi memakai 20.000 kWh lebih banyak per tahun. Dengan tarif Rp 1.200 per kWh, berapa lama selisih harga itu habis termakan biaya energi?",
+          "a": "Biaya energi tambahan = 20.000 × Rp 1.200 = Rp 24 juta per tahun. Selisih Rp 30 juta habis dalam 30 ÷ 24 = 1,25 tahun."
+        },
+        {
+          "q": "Mengapa kriteria energi harus ditulis di dokumen tender sebelum penawaran masuk?",
+          "a": "Supaya pemasok bisa menawarkan peralatan dan data kinerja yang sesuai, evaluasi adil, dan organisasi memenuhi kewajiban memberi tahu pemasok. Kriteria yang muncul belakangan mudah dipersoalkan."
+        }
+      ]
+    },
+    {
+      "h": "Keputusan ganti atau perbaiki dengan kriteria energi (ISO 55001 4.5, 6.2 dan 8.2)",
+      "intinya": "Keputusan ganti atau perbaiki membandingkan semua alternatif dengan kriteria tertulis yang sama: kondisi dan sisa umur, risiko, biaya siklus hidup termasuk energi, keusangan, dan kebutuhan masa depan. Alternatif termurah saat ini belum tentu termurah selama umur.",
+      "istilah": [
+        {
+          "t": "Overhaul",
+          "d": "Perbaikan besar yang memulihkan aset mendekati kondisi semula dan memperpanjang umurnya, misalnya bongkar total kompresor chiller."
+        },
+        {
+          "t": "Keusangan",
+          "d": "Keadaan saat aset masih berfungsi tetapi suku cadang, dukungan pabrikan, atau bahannya, misalnya refrigeran, makin sulit didapat."
+        },
+        {
+          "t": "Biaya tahunan rata-rata",
+          "d": "Biaya modal dibagi umur ditambah biaya energi dan pemeliharaan per tahun. Penyederhanaan tanpa diskonto untuk membandingkan alternatif berumur berbeda."
+        },
+        {
+          "t": "Penyesuaian ukuran",
+          "d": "Memilih kapasitas aset pengganti sesuai beban nyata, bukan sekadar menyamakan dengan aset lama yang mungkin terlalu besar."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa keputusan ganti atau perbaiki",
+          "t": "Setiap aset tua atau rusak memunculkan pertanyaan yang sama. Apakah aset diperbaiki, dioverhaul, dimodifikasi, atau diganti? ISO 55001:2024 subklausul 4.5 meminta organisasi menetapkan kerangka, kriteria, dan metode untuk keputusan seperti ini. Klausul 6.2 meminta rencana untuk mencapai sasaran aset, termasuk tindakan, sumber daya, dan cara menilai hasilnya. Keputusan ganti atau perbaiki adalah penerapan paling nyata dari kedua klausul itu."
+        },
+        {
+          "k": "Mengapa energi harus masuk kriteria",
+          "t": "Tanpa kriteria energi, perbaikan hampir selalu menang karena biayanya lebih kecil dari harga aset baru. Padahal aset lama sering jauh lebih boros. Chiller berumur dua puluh tahun bisa memakai energi per TR jauh lebih besar dari chiller baru. Bila selisih biaya energi tahunan dihitung, penggantian sering lebih murah selama umur. Kriteria energi membuat perbandingan menjadi adil."
+        },
+        {
+          "k": "Lima kriteria yang lazim",
+          "t": "Kriteria yang lazim ada lima. Pertama, kondisi teknis dan sisa umur dari data CMMS. Kedua, risiko keselamatan, lingkungan, dan produksi. Ketiga, biaya siklus hidup yang memuat energi. Keempat, keusangan, misalnya refrigeran HCFC seperti R-22 yang sedang dihapus bertahap di bawah Protokol Montreal. Kelima, kebutuhan masa depan, termasuk kesempatan menyesuaikan ukuran aset dengan beban nyata."
+        },
+        {
+          "k": "Cara menghitung perbandingan",
+          "t": "Untuk perbandingan cepat, hitung biaya tahunan rata-rata tiap alternatif. Rumusnya biaya modal dibagi umur tambahan yang diberikan, ditambah biaya energi tahunan, ditambah biaya pemeliharaan tahunan. Cara ini cocok untuk menyaring alternatif yang umurnya berbeda. Untuk keputusan akhir bernilai besar, pakai LCC terdiskonto seperti di bab studi kasus dan modul 5Y.01."
+        },
+        {
+          "k": "Pengendalian perubahan",
+          "t": "Penggantian aset adalah perubahan. ISO 55001 klausul 8.2 meminta perubahan dikendalikan dan akibatnya ditinjau. ISO 50001 meminta tinjauan energi diperbarui bila ada perubahan besar pada fasilitas atau peralatan. Jadi setelah penggantian, register aset, nilai acuan EnPI, dan baseline energi untuk SEU itu diperbarui. Bila tidak, penghematan semu atau pemborosan baru tidak terlihat."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Gedung perkantoran di Jakarta yang dibangun tahun 2000-an banyak memakai chiller sentrifugal dengan refrigeran lama. Pengelola gedung sering memilih overhaul karena anggarannya lebih kecil. Setelah biaya listrik dan perawatan tahunan dihitung, penggantian dengan chiller baru berefisiensi tinggi sering memberi biaya tahunan lebih rendah. Proyek itu biasanya juga memperbaiki keandalan pendinginan gedung."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Komponen biaya tahunan",
+          "Overhaul chiller lama",
+          "Chiller baru",
+          "Dasar hitung"
+        ],
+        "rows": [
+          [
+            "Biaya modal per tahun",
+            "Rp 128,57 juta",
+            "Rp 175,0 juta",
+            "900 ÷ 7 tahun dan 3.500 ÷ 20 tahun"
+          ],
+          [
+            "kW/TR pada beban rata-rata",
+            "0,80",
+            "0,58",
+            "Data uji setelah overhaul dan data pemasok (ilustrasi)"
+          ],
+          [
+            "Energi per tahun",
+            "1.120.000 kWh",
+            "812.000 kWh",
+            "kW/TR × 350 TR × 4.000 jam"
+          ],
+          [
+            "Biaya energi per tahun",
+            "Rp 1.344,0 juta",
+            "Rp 974,4 juta",
+            "Tarif ilustrasi Rp 1.200 per kWh"
+          ],
+          [
+            "Pemeliharaan per tahun",
+            "Rp 120,0 juta",
+            "Rp 50,0 juta",
+            "Riwayat CMMS dan kontrak layanan"
+          ],
+          [
+            "Total biaya tahunan rata-rata",
+            "Rp 1.592,57 juta",
+            "Rp 1.199,4 juta",
+            "Tanpa diskonto"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Chiller 500 TR berumur 22 tahun di gedung kantor (fiktif) melayani beban rata-rata 350 TR selama 4.000 jam per tahun. Overhaul Rp 900 juta memulihkan kinerja ke 0,80 kW/TR dan menambah umur 7 tahun, dengan pemeliharaan Rp 120 juta per tahun. Chiller baru Rp 3.500 juta berumur 20 tahun dengan 0,58 kW/TR dan pemeliharaan Rp 50 juta per tahun. Tarif Rp 1.200 per kWh. Bandingkan biaya tahunan rata-rata.",
+        "langkah": [
+          "Modal per tahun: overhaul 900 ÷ 7 = Rp 128,57 juta; chiller baru 3.500 ÷ 20 = Rp 175,0 juta.",
+          "Energi overhaul = 0,80 × 350 × 4.000 = 1.120.000 kWh, biayanya 1.120.000 × 1.200 = Rp 1.344,0 juta.",
+          "Energi chiller baru = 0,58 × 350 × 4.000 = 812.000 kWh, biayanya 812.000 × 1.200 = Rp 974,4 juta.",
+          "Total overhaul = 128,57 + 1.344,0 + 120,0 = Rp 1.592,57 juta per tahun.",
+          "Total chiller baru = 175,0 + 974,4 + 50,0 = Rp 1.199,4 juta per tahun.",
+          "Selisih = 1.592,57 − 1.199,4 = Rp 393,17 juta per tahun untuk chiller baru."
+        ],
+        "hasil": "Walau modal awalnya hampir empat kali lebih besar, chiller baru lebih murah sekitar Rp 393 juta per tahun karena hemat 308.000 kWh dan biaya pemeliharaan lebih kecil. Keputusan akhir dikonfirmasi dengan LCC terdiskonto dan risiko pasokan refrigeran lama."
+      },
+      "tips": [
+        "Ukur kinerja aset lama sebelum memutuskan. Angka kW/TR dari pelat nama chiller tua hampir pasti terlalu optimistis dibanding kondisi nyata.",
+        "Saat mengganti, cek apakah beban sudah berubah sejak aset lama dipasang. Banyak aset lama terlalu besar, dan penggantian adalah kesempatan terbaik untuk menyesuaikan ukuran."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa perbaikan hampir selalu tampak lebih menarik bila kriteria energi tidak dipakai?",
+          "a": "Karena yang dibandingkan hanya biaya perbaikan dengan harga aset baru. Selisih biaya energi tahunan, yang bisa ratusan juta rupiah, tidak masuk perhitungan."
+        },
+        {
+          "q": "Alternatif A bermodal Rp 600 juta untuk 10 tahun, energi Rp 300 juta dan pemeliharaan Rp 40 juta per tahun. Berapa biaya tahunan rata-ratanya?",
+          "a": "Modal per tahun = 600 ÷ 10 = Rp 60 juta. Total = 60 + 300 + 40 = Rp 400 juta per tahun."
+        },
+        {
+          "q": "Apa yang harus diperbarui setelah aset SEU diganti?",
+          "a": "Register aset, nilai acuan EnPI, baseline energi SEU itu, dan tinjauan energi. Perubahan juga dikendalikan sesuai klausul 8.2 ISO 55001."
+        }
+      ]
+    },
+    {
+      "h": "Pemeliharaan berdampak energi: kebocoran udara tekan, steam trap, pelumasan, dan keselarasan poros",
+      "intinya": "Sebagian tugas pemeliharaan langsung menentukan konsumsi energi. Kebocoran udara tekan, steam trap yang gagal terbuka, pelumasan yang salah, dan poros yang tidak segaris membuat aset memakai energi lebih besar untuk keluaran yang sama. Dampaknya harus dihitung dan diverifikasi dengan pengukuran.",
+      "istilah": [
+        {
+          "t": "Uji bongkar muat kompresor",
+          "d": "Uji kebocoran saat produksi berhenti: waktu kompresor berbeban dan tanpa beban dicatat, lalu porsi waktu berbeban menunjukkan persen kebocoran."
+        },
+        {
+          "t": "Steam trap",
+          "d": "Katup otomatis yang membuang kondensat dan udara dari jalur uap tetapi menahan uap. Trap gagal terbuka membuang uap hidup."
+        },
+        {
+          "t": "Keselarasan poros",
+          "d": "Kondisi saat sumbu poros motor dan poros mesin yang digerakkan berada pada satu garis. Ketidaksegarisan menambah gesekan, getaran, dan beban bantalan."
+        },
+        {
+          "t": "Pelumasan terukur",
+          "d": "Pemberian gemuk dengan jumlah dan selang waktu yang dihitung sesuai ukuran bantalan dan putaran, bukan berdasarkan kebiasaan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa pemeliharaan berdampak energi",
+          "t": "ISO 50001 klausul 8.1 meminta kriteria operasi dan pemeliharaan yang efektif untuk SEU. Pemeliharaan yang buruk bisa membuat kinerja energi menyimpang jauh. Tugas pemeliharaan berdampak energi adalah tugas yang hasilnya langsung terlihat di EnPI. Contoh utamanya empat: perbaikan kebocoran udara tekan, survei steam trap, pelumasan, dan keselarasan poros. Tugas ini perlu ditandai khusus di CMMS."
+        },
+        {
+          "k": "Kebocoran udara tekan",
+          "t": "Udara tekan adalah salah satu bentuk energi termahal di pabrik. Kebocoran tidak berbunyi keras dan tidak menghentikan produksi, sehingga sering dibiarkan. Cara ukur sederhana adalah uji bongkar muat saat produksi berhenti. Catat waktu berbeban dan tanpa beban selama beberapa siklus. Persen kebocoran sama dengan waktu berbeban dibagi jumlah keduanya. Perbaikan lalu diprioritaskan dengan detektor ultrasonik dan label kebocoran."
+        },
+        {
+          "k": "Steam trap",
+          "t": "Trap yang gagal terbuka membuang uap hidup ke saluran kondensat atau udara. Trap yang gagal tertutup membuat kondensat menggenang dan pemanasan lambat. Survei trap dilakukan dengan alat ultrasonik dan pengukur suhu. Contoh hitung: 12 trap gagal terbuka dengan perkiraan rugi 8 kg uap per jam masing-masing. Rugi total 96 kg per jam selama 8.000 jam sama dengan 768 ton uap per tahun. Dengan entalpi bersih sekitar 2.433 kJ per kg, energinya sekitar 1.868,5 GJ."
+        },
+        {
+          "k": "Biaya rugi steam trap",
+          "t": "Angka 2.433 kJ per kg berasal dari entalpi uap jenuh sekitar 7 bar g, kira-kira 2.768 kJ per kg, dikurangi entalpi air umpan 80 °C, kira-kira 335 kJ per kg. Dengan efisiensi boiler 85%, bahan bakar yang terbuang 1.868,5 ÷ 0,85 = 2.198,3 GJ. Pada harga bahan bakar ilustrasi Rp 150.000 per GJ, kerugiannya sekitar Rp 329,7 juta per tahun. Perbaikan 12 trap seharga Rp 48 juta kembali dalam kurang dari dua bulan."
+        },
+        {
+          "k": "Pelumasan dan keselarasan poros",
+          "t": "Gemuk yang terlalu sedikit menaikkan gesekan dan suhu bantalan. Gemuk yang berlebihan juga menaikkan gesekan karena bantalan mengaduk gemuk. Poros yang tidak segaris menambah beban bantalan dan kopling. Besarnya dampak energi berbeda-beda, jadi jangan memakai angka umum. Buktikan dengan mengukur daya input sebelum dan sesudah pada beban yang sama. Contohnya fan 75 kW turun dari 58,4 kW ke 57,6 kW setelah penyelarasan laser, atau 0,8 kW."
+        },
+        {
+          "k": "Cara verifikasi",
+          "t": "Setiap tugas pemeliharaan berdampak energi diberi kolom verifikasi di perintah kerja. Kolom itu memuat EnPI atau daya sebelum, sesudah, dan kondisi pengukurannya. Penghematan fan tadi sama dengan 0,8 kW × 8.000 jam = 6.400 kWh per tahun. Nilainya kecil dibanding manfaat keandalan, tetapi tetap tercatat. Data ini juga menjadi bukti peningkatan kinerja energi untuk audit ISO 50001."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tugas pemeliharaan",
+          "Mekanisme pemborosan",
+          "Cara ukur dampak energi",
+          "EnPI yang terpengaruh"
+        ],
+        "rows": [
+          [
+            "Survei dan perbaikan kebocoran udara tekan",
+            "Kompresor memproduksi udara yang terbuang",
+            "Uji bongkar muat, flowmeter saat tidak produksi",
+            "kWh per m³ udara terpakai"
+          ],
+          [
+            "Survei steam trap",
+            "Uap hidup terbuang atau kondensat menggenang",
+            "Ultrasonik dan suhu, estimasi rugi per trap",
+            "kg bahan bakar per ton uap terpakai"
+          ],
+          [
+            "Pelumasan bantalan terukur",
+            "Gesekan dan suhu bantalan naik",
+            "Daya input dan suhu bantalan pada beban sama",
+            "Daya input per keluaran"
+          ],
+          [
+            "Penyelarasan poros dengan laser",
+            "Beban bantalan dan kopling bertambah",
+            "Daya input dan getaran sebelum dan sesudah",
+            "Daya input per keluaran"
+          ],
+          [
+            "Pembersihan tabung kondensor chiller",
+            "Perpindahan panas buruk, tekanan kondensasi naik",
+            "kW/TR dan beda suhu pendekatan kondensor",
+            "kW/TR"
+          ],
+          [
+            "Penggantian filter dan saringan",
+            "Rugi tekanan naik",
+            "Beda tekanan filter dan daya",
+            "kWh per m³"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Saat produksi berhenti di akhir pekan, kompresor 120 kW berkapasitas 20 m³/menit rata-rata berbeban 18 detik lalu tanpa beban 42 detik dalam setiap siklus. Jaringan udara bertekanan 8.000 jam per tahun dan tarif Rp 1.200 per kWh. Hitung persen kebocoran, laju bocor, daya yang terbuang, dan biayanya, lalu nilai penghematan bila kebocoran ditekan ke 10%.",
+        "langkah": [
+          "Kebocoran = 18 ÷ (18 + 42) × 100% = 30%.",
+          "Laju bocor ≈ 30% × 20 = 6 m³/menit.",
+          "Daya terbuang ≈ 30% × 120 = 36 kW, dengan mengabaikan daya saat tanpa beban.",
+          "Energi terbuang = 36 × 8.000 = 288.000 kWh, biayanya 288.000 × Rp 1.200 = Rp 345,6 juta per tahun.",
+          "Pada kebocoran 10%, laju bocor 2 m³/menit dan daya terbuang 12 kW, jadi hemat 24 kW.",
+          "Penghematan = 24 × 8.000 = 192.000 kWh, bernilai Rp 230,4 juta per tahun."
+        ],
+        "hasil": "Kebocoran 30% memboroskan sekitar 288.000 kWh atau Rp 345,6 juta per tahun. Menekannya ke 10% menghemat sekitar 192.000 kWh atau Rp 230,4 juta per tahun, sehingga survei kebocoran layak dijadwalkan rutin di CMMS."
+      },
+      "tips": [
+        "Jadwalkan uji bongkar muat setiap bulan pada hari libur produksi, lalu catat hasilnya sebagai EnPI kebocoran. Tren kebocoran yang naik adalah pemicu survei ultrasonik berikutnya.",
+        "Gabungkan survei steam trap dengan jadwal pemeliharaan tahunan boiler. Tandai setiap trap dengan nomor aset di CMMS, supaya trap yang sering gagal bisa diganti tipenya."
+      ],
+      "cek": [
+        {
+          "q": "Kompresor berbeban 15 detik dan tanpa beban 45 detik saat produksi berhenti. Berapa persen kebocorannya?",
+          "a": "Kebocoran = 15 ÷ (15 + 45) × 100% = 25%."
+        },
+        {
+          "q": "Mengapa dampak energi dari pelumasan dan keselarasan poros sebaiknya dibuktikan dengan pengukuran?",
+          "a": "Karena besarnya berbeda-beda menurut mesin, beban, dan kondisi awal. Angka umum dari brosur bisa menyesatkan, jadi daya input diukur sebelum dan sesudah pada beban yang sama."
+        },
+        {
+          "q": "Steam trap gagal terbuka dan gagal tertutup sama-sama merugikan. Apa bedanya?",
+          "a": "Trap gagal terbuka membuang uap hidup sehingga bahan bakar terbuang. Trap gagal tertutup membuat kondensat menggenang sehingga pemanasan lambat dan berisiko water hammer."
+        }
+      ]
+    },
+    {
+      "h": "Menggabungkan data CMMS dan sistem pemantauan energi (ISO 55001 7.6 dan ISO 50001 6.6)",
+      "intinya": "CMMS menyimpan siapa, apa, dan kapan pemeliharaan dilakukan, sedangkan sistem pemantauan energi menyimpan berapa energi yang dipakai. Bila keduanya disambungkan dengan kode aset yang sama, penyimpangan EnPI bisa membuka perintah kerja otomatis dan hasil perbaikan bisa diverifikasi.",
+      "istilah": [
+        {
+          "t": "CMMS",
+          "d": "Sistem informasi pemeliharaan terkomputerisasi untuk register aset, perintah kerja, rencana pemeliharaan, riwayat kegagalan, suku cadang, dan biaya."
+        },
+        {
+          "t": "Sistem pemantauan energi",
+          "d": "Perangkat meter, pengumpul data, dan perangkat lunak yang merekam konsumsi energi dan menghitung EnPI per area atau per aset."
+        },
+        {
+          "t": "Kode aset",
+          "d": "Nomor unik aset yang sama di semua sistem. Kode ini menjadi kunci penghubung data CMMS, meter, dan dokumen."
+        },
+        {
+          "t": "Rencana pengumpulan data energi",
+          "d": "Rencana yang menetapkan data apa yang diukur, dengan alat apa, seberapa sering, dan siapa yang menganalisis (ISO 50001 klausul 6.6)."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa yang diminta kedua standar",
+          "t": "ISO 55001:2024 klausul 7.6 meminta organisasi menentukan data dan informasi yang diperlukan untuk manajemen aset, termasuk mutunya dan cara mengelolanya. ISO 50001 klausul 6.6 meminta rencana pengumpulan data energi. Rencana itu mencakup karakteristik kunci seperti SEU, variabel relevan, konsumsi energi, dan kriteria operasi SEU. Organisasi juga memastikan alat ukur akurat dan berulang. Kedua permintaan ini bisa dipenuhi dengan satu arsitektur data."
+        },
+        {
+          "k": "Mengapa data perlu digabung",
+          "t": "Data yang terpisah menimbulkan dua masalah. Tim energi melihat EnPI naik tetapi tidak tahu pemeliharaan apa yang baru dilakukan. Tim pemeliharaan menutup perintah kerja tetapi tidak tahu apakah energi kembali normal. Dengan data gabungan, kenaikan EnPI bisa dikaitkan dengan peristiwa di CMMS. Contohnya penggantian filter yang terlambat atau rewinding motor yang hasilnya buruk."
+        },
+        {
+          "k": "Cara kerja integrasi",
+          "t": "Integrasi tidak harus mahal. Langkah pertama menyamakan kode aset di register CMMS dan di daftar meter. Langkah kedua memetakan meter ke aset atau kelompok aset dalam hierarki meter. Langkah ketiga menyamakan waktu dan selang data, misalnya data 15 menit dirangkum harian. Langkah keempat menulis aturan pemicu. Langkah kelima menambah kolom verifikasi energi di perintah kerja."
+        },
+        {
+          "k": "Aturan pemicu perintah kerja",
+          "t": "Aturan pemicu menghubungkan EnPI dengan tindakan. Contohnya bila kW/TR chiller rata-rata mingguan lebih dari 8% di atas acuan pada suhu luar sebanding, buka perintah kerja pemeriksaan kondensor. Aturan bisa dijalankan otomatis bila sistem saling terhubung. Aturan juga bisa dijalankan manual oleh analis energi setiap minggu. Yang penting, aturan tertulis dan pelaksanaannya terekam."
+        },
+        {
+          "k": "Mutu data",
+          "t": "Data buruk menghasilkan keputusan buruk. Periksa celah data, meter yang macet, faktor pengali trafo arus yang salah, dan jam yang tidak sinkron. Tetapkan indikator mutu data, misalnya persen data lengkap per bulan dan persen konsumsi SEU yang terukur langsung. Jadwalkan kalibrasi atau verifikasi meter sebagai tugas di CMMS, supaya alat ukur juga dikelola sebagai aset."
+        },
+        {
+          "k": "Contoh lapangan Indonesia",
+          "t": "Banyak pabrik di Indonesia sudah punya meter digital di panel utama dan CMMS untuk pemeliharaan, tetapi keduanya dikelola tim berbeda. Proyek integrasi yang sederhana sering dimulai dengan lembar kerja bersama. Lembar itu memuat kode aset, kode meter, EnPI mingguan, dan nomor perintah kerja terakhir. Setelah polanya terbukti berguna, barulah sambungan otomatis antarsistem dibangun."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Data",
+          "Sumber",
+          "Dipakai untuk",
+          "Kunci penghubung"
+        ],
+        "rows": [
+          [
+            "Kode aset, lokasi, data teknis, status SEU",
+            "Register aset CMMS",
+            "Identitas aset di semua laporan",
+            "Kode aset"
+          ],
+          [
+            "Konsumsi energi per 15 menit",
+            "Sistem pemantauan energi",
+            "EnPI, profil beban, deteksi penyimpangan",
+            "Kode meter yang dipetakan ke kode aset"
+          ],
+          [
+            "Variabel relevan: produksi, suhu luar, jam jalan",
+            "Sistem produksi dan stasiun cuaca",
+            "Normalisasi EnPI",
+            "Tanggal dan area"
+          ],
+          [
+            "Perintah kerja dan tanggal selesai",
+            "CMMS",
+            "Mengaitkan tindakan dengan perubahan EnPI",
+            "Kode aset dan tanggal"
+          ],
+          [
+            "Riwayat kegagalan dan biaya pemeliharaan",
+            "CMMS",
+            "Keputusan ganti atau perbaiki, LCC",
+            "Kode aset"
+          ],
+          [
+            "Jadwal kalibrasi meter",
+            "CMMS",
+            "Menjaga akurasi data energi",
+            "Kode meter sebagai aset"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Chiller kantor (fiktif) punya acuan 0,62 kW/TR dan ambang pemicu 8%. Rata-rata minggu ini 0,68 kW/TR pada beban rata-rata 400 TR. Setelah tabung kondensor dibersihkan, kinerja turun ke 0,63 kW/TR. Chiller beroperasi 3.000 jam per tahun dan tarif Rp 1.200 per kWh. Tentukan apakah perintah kerja terpicu dan hitung nilai perbaikannya.",
+        "langkah": [
+          "Batas pemicu = 0,62 × 1,08 = 0,6696 kW/TR.",
+          "Penyimpangan = (0,68 − 0,62) ÷ 0,62 × 100% = 9,7%, di atas 8%, jadi perintah kerja terpicu.",
+          "Penurunan daya setelah pembersihan = (0,68 − 0,63) × 400 = 20 kW.",
+          "Energi yang dicegah bila kondisi buruk berlangsung setahun = 20 × 3.000 = 60.000 kWh.",
+          "Nilai perbaikan = 60.000 × Rp 1.200 = Rp 72 juta per tahun.",
+          "Sisa selisih terhadap acuan = (0,63 − 0,62) ÷ 0,62 × 100% = 1,6%, di bawah ambang."
+        ],
+        "hasil": "Penyimpangan 9,7% memicu perintah kerja. Pembersihan kondensor menurunkan daya 20 kW, setara 60.000 kWh atau Rp 72 juta per tahun bila dibiarkan. EnPI sesudahnya hanya 1,6% di atas acuan, jadi perintah kerja boleh ditutup dengan bukti verifikasi."
+      },
+      "tips": [
+        "Mulailah dari empat atau lima SEU terbesar. Integrasi yang mencoba menyambungkan semua aset sekaligus biasanya macet di urusan pemetaan meter.",
+        "Jangan menutup perintah kerja yang dipicu EnPI sebelum EnPI sesudah perbaikan tercatat. Jadikan kolom verifikasi energi wajib diisi di CMMS."
+      ],
+      "cek": [
+        {
+          "q": "Apa kunci penghubung paling penting antara CMMS dan sistem pemantauan energi?",
+          "a": "Kode aset yang sama di kedua sistem, ditambah peta meter ke aset. Tanpa kode yang sama, data energi tidak bisa dikaitkan dengan perintah kerja dan riwayat aset."
+        },
+        {
+          "q": "Acuan pompa 0,10 kWh per m³ dengan ambang 7%. Minggu ini EnPI 0,106 kWh per m³. Apakah perintah kerja terpicu?",
+          "a": "Batas = 0,10 × 1,07 = 0,107 kWh per m³. Nilai 0,106 masih di bawah batas, jadi belum terpicu, tetapi trennya perlu diawasi."
+        },
+        {
+          "q": "Mengapa jadwal kalibrasi meter energi sebaiknya dimasukkan ke CMMS?",
+          "a": "Karena meter adalah aset yang menentukan mutu data EnPI. Dengan jadwal di CMMS, kalibrasi tidak terlewat dan riwayatnya bisa ditunjukkan saat audit."
+        }
+      ]
+    },
+    {
+      "h": "Studi kasus: keputusan penggantian motor dengan biaya siklus hidup",
+      "intinya": "Motor 90 kW penggerak pompa terbakar. Tiga alternatif dibandingkan dengan LCC terdiskonto 10 tahun: rewinding, motor baru IE3, dan motor baru IE4. Pada 8.000 jam per tahun motor IE4 memberi LCC terendah, tetapi pada 4.000 jam per tahun ketiganya hampir sama.",
+      "istilah": [
+        {
+          "t": "Rewinding",
+          "d": "Perbaikan motor dengan mengganti lilitan stator. Bila prosesnya buruk, misalnya pemanasan berlebih saat melepas lilitan lama, efisiensi motor bisa turun."
+        },
+        {
+          "t": "Kelas IE",
+          "d": "Kelas efisiensi motor menurut IEC 60034-30-1, dari IE1 sampai IE5. Edisi 2025 standar itu menambahkan IE5."
+        },
+        {
+          "t": "Faktor anuitas",
+          "d": "Pengali untuk mengubah biaya tahunan yang sama selama n tahun menjadi nilai sekarang pada tingkat diskonto i."
+        },
+        {
+          "t": "Slip motor",
+          "d": "Selisih putaran sinkron dan putaran nyata motor induksi. Motor efisiensi tinggi biasanya punya slip lebih kecil sehingga berputar sedikit lebih cepat."
+        }
+      ],
+      "p": [
+        {
+          "k": "Latar kasus",
+          "t": "Motor induksi 90 kW 4 kutub penggerak pompa air proses di pabrik kertas (fiktif) terbakar. Pompa bekerja 8.000 jam per tahun dengan daya poros rata-rata 75 kW. Pompa punya cadangan, sehingga biaya downtime tidak dihitung. Tim aset harus memutuskan dalam seminggu. Kriteria keputusan diambil dari prosedur keputusan aset sesuai ISO 55001 subklausul 4.5, yaitu LCC 10 tahun dengan diskonto 10% dan tarif ilustrasi Rp 1.200 per kWh."
+        },
+        {
+          "k": "Tiga alternatif",
+          "t": "Alternatif 1 adalah rewinding seharga Rp 45 juta. Efisiensi motor lama 92,5%, dan tim mengasumsikan turun ke 92,0% setelah rewinding. Alternatif 2 adalah motor baru IE3 seharga Rp 110 juta dengan efisiensi lembar data 94,6% pada beban kerja. Alternatif 3 adalah motor baru IE4 seharga Rp 140 juta dengan efisiensi lembar data 95,8%. Angka harga dan efisiensi adalah ilustrasi; pakailah data pemasok dan hasil uji yang nyata."
+        },
+        {
+          "k": "Cara menghitung LCC",
+          "t": "Daya input sama dengan daya poros dibagi efisiensi. Energi tahunan sama dengan daya input dikali 8.000 jam. Biaya energi tahunan sama dengan energi dikali tarif. Nilai sekarang biaya energi sama dengan biaya tahunan dikali faktor anuitas. Faktor anuitas 10 tahun pada 10% adalah (1 − 1,1 pangkat −10) ÷ 0,1 = 6,1446. LCC sama dengan biaya modal ditambah nilai sekarang energi. Pemeliharaan dianggap sama untuk ketiganya."
+        },
+        {
+          "k": "Hasil dan sensitivitas",
+          "t": "LCC rewinding Rp 4.853,8 juta, motor IE3 Rp 4.786,7 juta, dan motor IE4 Rp 4.758,1 juta. Motor IE4 lebih murah Rp 95,7 juta dibanding rewinding selama 10 tahun. Selisih harganya Rp 95 juta kembali dalam sekitar 3,1 tahun. Bila jam operasi hanya 4.000 jam per tahun, LCC ketiganya sekitar Rp 2.448 juta sampai Rp 2.449 juta. Pada kondisi itu energi tidak lagi menentukan, sehingga keandalan, waktu tunggu, dan stok suku cadang yang menentukan."
+        },
+        {
+          "k": "Pengendalian perubahan",
+          "t": "Motor efisiensi tinggi biasanya berputar sedikit lebih cepat karena slipnya lebih kecil. Pada pompa sentrifugal yang dominan gesekan, daya naik kira-kira dengan pangkat tiga putaran. Bila putaran naik dari 1.470 ke 1.485 rpm, daya bisa naik sekitar (1.485 ÷ 1.470) pangkat 3 = 1,031, atau 3,1%. Kenaikan ini bisa menghapus sebagian penghematan. Karena itu, sesuai klausul 8.2 ISO 55001, titik operasi pompa dicek setelah penggantian dan katup atau impeler disetel bila perlu."
+        },
+        {
+          "k": "Pelajaran untuk sistem terintegrasi",
+          "t": "Keputusan ini memakai data dari kedua sistem. Jam operasi dan daya poros berasal dari sistem pemantauan energi. Harga, riwayat kegagalan, dan cadangan berasal dari CMMS. Hasilnya dicatat di lembar keputusan aset, register aset diperbarui, dan EnPI pompa diberi nilai acuan baru. Sebaiknya perusahaan juga menetapkan kebijakan tertulis tentang kapan motor rusak langsung diganti dengan motor efisiensi tinggi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Komponen",
+          "Alternatif 1: rewinding",
+          "Alternatif 2: motor IE3",
+          "Alternatif 3: motor IE4"
+        ],
+        "rows": [
+          [
+            "Biaya modal",
+            "Rp 45 juta",
+            "Rp 110 juta",
+            "Rp 140 juta"
+          ],
+          [
+            "Efisiensi pada beban kerja",
+            "92,0%",
+            "94,6%",
+            "95,8%"
+          ],
+          [
+            "Daya input (75 kW poros)",
+            "81,52 kW",
+            "79,28 kW",
+            "78,29 kW"
+          ],
+          [
+            "Energi per tahun (8.000 jam)",
+            "652.174 kWh",
+            "634.249 kWh",
+            "626.305 kWh"
+          ],
+          [
+            "Biaya energi per tahun",
+            "Rp 782,61 juta",
+            "Rp 761,10 juta",
+            "Rp 751,57 juta"
+          ],
+          [
+            "Nilai sekarang energi 10 tahun",
+            "Rp 4.808,8 juta",
+            "Rp 4.676,7 juta",
+            "Rp 4.618,1 juta"
+          ],
+          [
+            "LCC 10 tahun",
+            "Rp 4.853,8 juta",
+            "Rp 4.786,7 juta",
+            "Rp 4.758,1 juta"
+          ],
+          [
+            "LCC bila 4.000 jam per tahun",
+            "Rp 2.449,4 juta",
+            "Rp 2.448,3 juta",
+            "Rp 2.449,0 juta"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Gunakan data kasus: daya poros 75 kW, 8.000 jam per tahun, tarif Rp 1.200 per kWh, faktor anuitas 6,1446. Rewinding Rp 45 juta dengan efisiensi 92,0%, motor IE3 Rp 110 juta dengan 94,6%, dan motor IE4 Rp 140 juta dengan 95,8%. Hitung LCC tiap alternatif dan payback motor IE4 terhadap rewinding.",
+        "langkah": [
+          "Daya input: 75 ÷ 0,920 = 81,52 kW; 75 ÷ 0,946 = 79,28 kW; 75 ÷ 0,958 = 78,29 kW.",
+          "Energi per tahun: 81,52 × 8.000 ≈ 652.174 kWh; 79,28 × 8.000 ≈ 634.249 kWh; 78,29 × 8.000 ≈ 626.305 kWh.",
+          "Biaya energi per tahun: Rp 782,61 juta; Rp 761,10 juta; Rp 751,57 juta.",
+          "Nilai sekarang energi: 782,61 × 6,1446 = Rp 4.808,8 juta; 761,10 × 6,1446 = Rp 4.676,7 juta; 751,57 × 6,1446 = Rp 4.618,1 juta.",
+          "LCC: 45 + 4.808,8 = Rp 4.853,8 juta; 110 + 4.676,7 = Rp 4.786,7 juta; 140 + 4.618,1 = Rp 4.758,1 juta.",
+          "Penghematan IE4 terhadap rewinding = 782,61 − 751,57 = Rp 31,04 juta per tahun.",
+          "Payback selisih modal = (140 − 45) ÷ 31,04 = 3,1 tahun; selisih LCC = 4.853,8 − 4.758,1 = Rp 95,7 juta."
+        ],
+        "hasil": "Motor IE4 memberi LCC terendah, Rp 4.758,1 juta, lebih murah Rp 95,7 juta dari rewinding dengan payback sekitar 3,1 tahun. Keputusan: pasang motor IE4, cek titik operasi pompa setelah pemasangan, perbarui register aset dan acuan EnPI."
+      },
+      "tips": [
+        "Bila tetap memilih rewinding, pilih bengkel yang menerapkan praktik perbaikan yang menjaga efisiensi dan minta laporan uji sebelum dan sesudah. Asosiasi bengkel motor seperti EASA menerbitkan panduan praktik baik untuk ini.",
+        "Siapkan daftar motor kritis dan boros energi beserta motor pengganti efisiensi tinggi yang disetujui. Saat motor terbakar, keputusan bisa cepat tanpa kembali ke rewinding karena terdesak waktu."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa pada 4.000 jam per tahun ketiga alternatif hampir sama LCC-nya?",
+          "a": "Karena biaya energi turun separuh, sehingga selisih biaya energi antaralternatif tidak lagi cukup menutup selisih harga beli. Keputusan lalu ditentukan faktor lain seperti keandalan dan waktu tunggu."
+        },
+        {
+          "q": "Motor 55 kW poros bekerja 6.000 jam per tahun. Efisiensi 93% atau 95%. Berapa selisih energi tahunannya?",
+          "a": "Daya input 55 ÷ 0,93 = 59,14 kW dan 55 ÷ 0,95 = 57,89 kW. Selisihnya sekitar 1,245 kW, dikali 6.000 jam menjadi sekitar 7.470 kWh per tahun."
+        },
+        {
+          "q": "Apa risiko teknis saat mengganti motor lama dengan motor efisiensi tinggi pada pompa sentrifugal, dan bagaimana mengendalikannya?",
+          "a": "Motor baru bisa berputar sedikit lebih cepat karena slip lebih kecil, sehingga daya pompa naik kira-kira dengan pangkat tiga putaran. Kendalikan dengan mengecek titik operasi setelah pemasangan dan menyetel katup atau impeler bila perlu."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan SEU dalam ISO 50001 yang menjadi bahan utama register aset terintegrasi?",
+      "o": [
+        "setiap aset yang tercatat di register aset dan punya nomor inventaris",
+        "aset yang paling sering rusak menurut riwayat CMMS",
+        "penggunaan energi yang menyerap porsi besar konsumsi atau punya potensi besar untuk peningkatan kinerja energi",
+        "peralatan yang wajib diaudit oleh lembaga sertifikasi setiap tahun"
+      ],
+      "a": 2,
+      "x": "SEU adalah penggunaan energi signifikan: penggunaan yang menyerap porsi besar konsumsi energi atau menawarkan potensi peningkatan kinerja energi yang besar, dengan kriteria yang ditetapkan organisasi. Tidak semua aset di register adalah SEU. Aset yang sering rusak belum tentu boros energi. Lembaga sertifikasi tidak menetapkan daftar peralatan yang wajib diaudit."
+    },
+    {
+      "t": "konsep",
+      "q": "Klausul ISO 50001:2018 mana yang meminta kriteria penilaian kinerja energi selama umur operasi saat membeli peralatan pengguna energi yang berdampak besar?",
+      "o": [
+        "klausul 8.3 tentang pengadaan",
+        "klausul 6.5 tentang baseline energi",
+        "klausul 9.2 tentang audit internal",
+        "klausul 7.2 tentang kompetensi"
+      ],
+      "a": 0,
+      "x": "Klausul 8.3 mengatur pengadaan: organisasi menetapkan kriteria untuk menilai kinerja energi selama umur operasi yang direncanakan dan memberi tahu pemasok bahwa kinerja energi termasuk kriteria evaluasi. Klausul 6.5 mengatur baseline energi, 9.2 mengatur audit internal, dan 7.2 mengatur kompetensi. Ketiganya penting, tetapi bukan tempat persyaratan pengadaan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa subklausul baru di ISO 55001:2024 yang menjadi tempat paling tepat untuk menuliskan biaya energi dan EnPI sebagai kriteria resmi keputusan aset?",
+      "o": [
+        "subklausul 7.4 tentang komunikasi",
+        "subklausul 4.5 tentang pengambilan keputusan manajemen aset",
+        "subklausul 9.3 tentang tinjauan manajemen",
+        "subklausul 5.2 tentang kebijakan manajemen aset"
+      ],
+      "a": 1,
+      "x": "ISO 55001:2024 menambah subklausul 4.5 tentang pengambilan keputusan manajemen aset, yang meminta kerangka, kriteria, serta metode dan alat keputusan. Kriteria energi paling tepat ditulis di sana. Komunikasi, tinjauan manajemen, dan kebijakan memang terkait, tetapi tidak mengatur kriteria keputusan secara langsung."
+    },
+    {
+      "t": "konsep",
+      "q": "Menurut klausul 6.3 ISO 50001, apa saja yang harus ditentukan untuk setiap SEU yang telah diidentifikasi?",
+      "o": [
+        "harga beli, umur ekonomis, dan nilai buku aset",
+        "nama pemasok, nomor kontrak, dan masa garansi",
+        "jadwal audit eksternal, nama auditor, dan biaya sertifikasi",
+        "variabel relevan, kinerja energi saat ini, dan orang yang pekerjaannya memengaruhi SEU"
+      ],
+      "a": 3,
+      "x": "Klausul 6.3 meminta organisasi menentukan variabel relevan, kinerja energi saat ini, dan orang yang bekerja di bawah kendalinya yang memengaruhi SEU. Harga beli dan nilai buku adalah data keuangan aset. Pemasok dan garansi adalah data pengadaan. Jadwal audit dan biaya sertifikasi tidak berkaitan dengan tinjauan energi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa penegasan ISO 55001:2024 di klausul 8.1 yang mendukung masuknya biaya energi ke keputusan aset?",
+      "o": [
+        "perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup aset",
+        "semua aset wajib diganti setelah mencapai umur ekonomis",
+        "pemeliharaan harus dialihdayakan kepada pihak ketiga yang bersertifikat",
+        "biaya energi harus dilaporkan terpisah dari anggaran aset"
+      ],
+      "a": 0,
+      "x": "Salah satu perubahan utama edisi 2024 adalah penegasan bahwa perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup. Karena energi adalah biaya terbesar banyak aset, pengelolaan siklus hidup harus memuat energi. Standar tidak mewajibkan penggantian otomatis pada umur tertentu, tidak mewajibkan alih daya, dan tidak meminta biaya energi dipisahkan dari keputusan aset."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa EnPI kW/TR chiller perlu dinormalisasi atau dibandingkan pada kondisi sebanding sebelum dipakai sebagai indikator kondisi aset?",
+      "o": [
+        "karena satuan kW/TR tidak diakui oleh ISO 50001",
+        "karena suhu udara luar dan beban memengaruhi kW/TR walau chiller dalam kondisi sehat",
+        "karena chiller baru selalu punya kW/TR lebih tinggi dari chiller lama",
+        "karena normalisasi membuat semua chiller tampak memenuhi target"
+      ],
+      "a": 1,
+      "x": "Klausul 6.4 meminta normalisasi bila variabel relevan berpengaruh besar. Suhu bola basah udara luar dan beban parsial mengubah kW/TR walau kondisi chiller tidak berubah. Tanpa normalisasi, cuaca panas bisa disangka kerusakan. ISO 50001 tidak melarang satuan tertentu, chiller baru umumnya lebih efisien, dan normalisasi bertujuan perbandingan adil, bukan membuat semua tampak baik."
+    },
+    {
+      "t": "hitung",
+      "q": "Pompa menyerap rata-rata 45 kW selama 7.000 jam per tahun dengan tarif Rp 1.200 per kWh dan umur 15 tahun. Akuisisi dan pemasangan Rp 220 juta, pemeliharaan Rp 225 juta, downtime Rp 75 juta, dan pembuangan Rp 5 juta selama umur. Berapa porsi energi dalam LCC tanpa diskonto?",
+      "o": [
+        "sekitar 3,6%",
+        "sekitar 75,0%",
+        "sekitar 91,5%",
+        "sekitar 96,4%"
+      ],
+      "a": 2,
+      "x": "Biaya energi = 45 × 7.000 × 1.200 × 15 = Rp 5.670 juta. Total LCC = 5.670 + 220 + 225 + 75 + 5 = Rp 6.195 juta. Porsi energi = 5.670 ÷ 6.195 × 100% = 91,5%. Angka 3,6% adalah porsi akuisisi. Angka 96,4% didapat bila akuisisi saja yang dikeluarkan dari total, dan 75% tidak berasal dari data soal."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah pabrik memakai listrik 9.600.000 kWh per tahun. Kompresor memakai 2.400.000 kWh, pelletizer 2.016.000 kWh, chiller 1.680.000 kWh, dan pompa 1.150.000 kWh. Jika kriteria SEU adalah porsi 10% ke atas, berapa porsi gabungan semua SEU?",
+      "o": [
+        "46,0%",
+        "63,5%",
+        "25,0%",
+        "75,5%"
+      ],
+      "a": 3,
+      "x": "Porsi masing-masing 25,0%, 21,0%, 17,5%, dan 12,0%. Keempatnya di atas 10%, jadi semuanya SEU dengan total 75,5%. Angka 25,0% hanya porsi kompresor. Angka 46,0% adalah kompresor ditambah pelletizer. Angka 63,5% lupa memasukkan pompa yang porsinya 12,0%."
+    },
+    {
+      "t": "hitung",
+      "q": "EnPI acuan kompresor 0,110 kWh per m³. Bulan ini kompresor memakai 215.600 kWh untuk 1.760.000 m³ udara. Berapa energi berlebih terhadap acuan?",
+      "o": [
+        "22.000 kWh",
+        "19.360 kWh",
+        "11.400 kWh",
+        "193.600 kWh"
+      ],
+      "a": 0,
+      "x": "EnPI aktual = 215.600 ÷ 1.760.000 = 0,1225 kWh per m³. Energi berlebih = (0,1225 − 0,110) × 1.760.000 = 22.000 kWh. Angka 193.600 kWh adalah energi yang seharusnya dipakai pada acuan, bukan kelebihannya. Angka 11.400 kWh salah mengubah persen penyimpangan 11,4% menjadi kWh, dan 19.360 kWh memakai selisih EnPI yang keliru."
+    },
+    {
+      "t": "hitung",
+      "q": "Penawaran kompresor 1 seharga Rp 850 juta memakai 734.400 kWh per tahun, sedangkan penawaran 2 seharga Rp 1.050 juta memakai 669.600 kWh per tahun. Dengan tarif Rp 1.200 per kWh dan pemeliharaan sama, berapa selisih biaya total 10 tahun tanpa diskonto yang menguntungkan penawaran 2?",
+      "o": [
+        "Rp 200 juta",
+        "Rp 577,6 juta",
+        "Rp 777,6 juta",
+        "Rp 77,76 juta"
+      ],
+      "a": 1,
+      "x": "Selisih energi 64.800 kWh per tahun bernilai Rp 77,76 juta per tahun, atau Rp 777,6 juta selama 10 tahun. Dikurangi selisih harga Rp 200 juta, penawaran 2 lebih murah Rp 577,6 juta. Rp 777,6 juta lupa mengurangi selisih harga. Rp 200 juta hanya selisih harga, dan Rp 77,76 juta hanya penghematan satu tahun."
+    },
+    {
+      "t": "hitung",
+      "q": "Saat produksi berhenti, kompresor 120 kW berkapasitas 20 m³/menit berbeban rata-rata 18 detik dan tanpa beban 42 detik per siklus. Berapa persen kebocoran dan perkiraan daya yang terbuang?",
+      "o": [
+        "43% dan 51,6 kW",
+        "18% dan 21,6 kW",
+        "30% dan 36 kW",
+        "70% dan 84 kW"
+      ],
+      "a": 2,
+      "x": "Kebocoran = waktu berbeban ÷ (berbeban + tanpa beban) × 100% = 18 ÷ 60 × 100% = 30%. Daya terbuang kira-kira 30% × 120 = 36 kW. Angka 70% memakai waktu tanpa beban sebagai pembilang. Angka 43% membagi 18 dengan 42, bukan dengan total siklus. Angka 18% salah membaca detik sebagai persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Survei menemukan 12 steam trap gagal terbuka dengan rugi masing-masing 8 kg uap per jam selama 8.000 jam per tahun. Entalpi bersih 2.433 kJ per kg, efisiensi boiler 85%, dan harga bahan bakar Rp 150.000 per GJ. Berapa perkiraan biaya bahan bakar yang terbuang per tahun?",
+      "o": [
+        "sekitar Rp 115,2 juta",
+        "sekitar Rp 280,3 juta",
+        "sekitar Rp 2.198 juta",
+        "sekitar Rp 329,7 juta"
+      ],
+      "a": 3,
+      "x": "Rugi uap = 12 × 8 × 8.000 = 768.000 kg. Energi = 768.000 × 2.433 kJ = 1.868,5 GJ. Bahan bakar = 1.868,5 ÷ 0,85 = 2.198,3 GJ, dikali Rp 150.000 sama dengan Rp 329,7 juta. Rp 280,3 juta lupa membagi dengan efisiensi boiler. Rp 2.198 juta keliru menganggap GJ sebagai juta rupiah. Rp 115,2 juta tidak memakai entalpi."
+    },
+    {
+      "t": "hitung",
+      "q": "Pompa membutuhkan daya poros 75 kW selama 8.000 jam per tahun. Berapa energi tahunan motor hasil rewinding dengan efisiensi 92,0% dibanding motor IE4 dengan efisiensi 95,8%?",
+      "o": [
+        "sekitar 652.174 kWh dan 626.305 kWh",
+        "sekitar 600.000 kWh untuk keduanya",
+        "sekitar 552.000 kWh dan 574.800 kWh",
+        "sekitar 81.522 kWh dan 78.288 kWh"
+      ],
+      "a": 0,
+      "x": "Daya input = daya poros ÷ efisiensi: 75 ÷ 0,920 = 81,52 kW dan 75 ÷ 0,958 = 78,29 kW. Dikali 8.000 jam menjadi sekitar 652.174 kWh dan 626.305 kWh. Angka 600.000 kWh mengabaikan efisiensi. Angka 552.000 dan 574.800 kWh salah mengalikan dengan efisiensi. Angka 81.522 dan 78.288 kWh memakai 1.000 jam, bukan 8.000 jam."
+    },
+    {
+      "t": "hitung",
+      "q": "Motor IE4 seharga Rp 140 juta menghemat biaya energi Rp 31,04 juta per tahun dibanding rewinding seharga Rp 45 juta. Berapa payback sederhana selisih biaya modalnya?",
+      "o": [
+        "sekitar 1,4 tahun",
+        "sekitar 3,1 tahun",
+        "sekitar 4,5 tahun",
+        "sekitar 6,1 tahun"
+      ],
+      "a": 1,
+      "x": "Selisih modal = 140 − 45 = Rp 95 juta. Payback = 95 ÷ 31,04 = 3,1 tahun. Angka 4,5 tahun membagi harga penuh motor IE4 dengan penghematan. Angka 1,4 tahun membagi harga rewinding dengan penghematan. Angka 6,1 adalah faktor anuitas, bukan payback."
+    },
+    {
+      "t": "kasus",
+      "q": "Pada kasus motor 90 kW, jam operasi ternyata hanya 4.000 jam per tahun dan LCC rewinding, IE3, serta IE4 menjadi sekitar Rp 2.449 juta, Rp 2.448 juta, dan Rp 2.449 juta. Apa sikap yang paling tepat dari tim aset?",
+      "o": [
+        "tetap memilih IE4 karena efisiensinya paling tinggi tanpa melihat faktor lain",
+        "memilih rewinding karena biaya modalnya paling kecil tanpa melihat faktor lain",
+        "memutuskan berdasarkan kriteria lain seperti keandalan, waktu tunggu, dan suku cadang karena LCC praktis sama",
+        "membatalkan keputusan sampai tarif listrik naik"
+      ],
+      "a": 2,
+      "x": "Bila LCC alternatif hanya berbeda sekitar satu juta rupiah dari total sekitar Rp 2.449 juta, energi tidak lagi membedakan. Kriteria keputusan lain di subklausul 4.5 ISO 55001, seperti keandalan, waktu tunggu, dan standardisasi suku cadang, yang menentukan. Memilih hanya dari efisiensi atau hanya dari modal mengabaikan kriteria lain. Menunda keputusan tidak mungkin karena motor sudah terbakar."
+    },
+    {
+      "t": "kasus",
+      "q": "Rata-rata mingguan chiller 0,68 kW/TR, sedangkan acuannya 0,62 kW/TR dan ambang pemicu 8% pada suhu luar sebanding. Apa tindakan yang paling tepat?",
+      "o": [
+        "menunggu audit energi tahunan untuk memastikan masalahnya",
+        "langsung mengganti chiller karena kinerjanya sudah buruk",
+        "menaikkan nilai acuan menjadi 0,68 kW/TR agar alarm berhenti",
+        "membuka perintah kerja investigasi, misalnya pemeriksaan kondensor, lalu memverifikasi EnPI sesudah perbaikan"
+      ],
+      "a": 3,
+      "x": "Penyimpangan = (0,68 − 0,62) ÷ 0,62 × 100% = 9,7%, di atas ambang 8%, sehingga aturan pemicu membuka perintah kerja dan hasilnya diverifikasi dengan EnPI. Menunggu audit tahunan membiarkan pemborosan berbulan-bulan. Mengganti chiller terlalu cepat tanpa diagnosis. Menaikkan acuan menyembunyikan masalah."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan yang tepat untuk memasukkan energi ke register aset dan kriteria kekritisan?",
+      "o": [
+        "tinjauan energi untuk menetapkan SEU, tambahkan atribut SEU dan EnPI di register aset, tetapkan kelas energi, lalu gabungkan dengan skor kekritisan risiko",
+        "beli meter baru untuk semua aset, tetapkan kekritisan, lalu lakukan tinjauan energi",
+        "tetapkan target EnPI, lalu cari aset yang cocok dengan target itu",
+        "ganti semua aset tua, lalu lakukan tinjauan energi pada aset baru"
+      ],
+      "a": 0,
+      "x": "SEU ditetapkan dulu lewat tinjauan energi berbasis data, lalu dicatat sebagai atribut di register aset bersama EnPI dan meter, diberi kelas energi, dan digabung dengan skor kekritisan risiko. Membeli meter untuk semua aset sebelum tahu SEU memboroskan anggaran. Target tanpa data dasar tidak bermakna. Mengganti aset sebelum menilai melanggar prinsip keputusan berbasis kriteria."
+    },
+    {
+      "t": "kasus",
+      "q": "Bagian pengadaan mengirim permintaan penawaran pompa SEU yang hanya menyebut kapasitas dan harga. Setelah penawaran masuk, tim energi meminta data efisiensi. Apa kelemahan utama proses ini terhadap ISO 50001 klausul 8.3?",
+      "o": [
+        "pompa seharusnya dibeli tanpa tender",
+        "pemasok tidak diberi tahu sejak awal bahwa kinerja energi menjadi kriteria evaluasi",
+        "data efisiensi pompa tidak relevan untuk keputusan pembelian",
+        "tim energi tidak boleh terlibat dalam pengadaan"
+      ],
+      "a": 1,
+      "x": "Klausul 8.3 meminta organisasi menetapkan kriteria kinerja energi dan memberi tahu pemasok bahwa kinerja energi termasuk kriteria evaluasi. Bila diminta belakangan, evaluasi tidak adil dan persyaratan tidak terpenuhi. Tender tetap boleh dipakai. Efisiensi justru sangat relevan, dan keterlibatan tim energi adalah praktik baik."
+    },
+    {
+      "t": "kasus",
+      "q": "Overhaul chiller tua memberi biaya tahunan rata-rata Rp 1.592,57 juta, sedangkan chiller baru Rp 1.199,4 juta, walau modal chiller baru hampir empat kali lebih besar. Apa kesimpulan yang paling tepat?",
+      "o": [
+        "overhaul tetap dipilih karena modalnya lebih kecil",
+        "kedua alternatif sama baiknya karena selisihnya kecil",
+        "chiller baru lebih unggul secara biaya tahunan, lalu dikonfirmasi dengan LCC terdiskonto dan risiko keusangan",
+        "keputusan tidak perlu memperhitungkan energi karena chiller adalah aset gedung"
+      ],
+      "a": 2,
+      "x": "Selisih Rp 393 juta per tahun berasal dari penghematan energi 308.000 kWh dan pemeliharaan yang lebih murah. Hasil penyaringan ini perlu dikonfirmasi dengan LCC terdiskonto serta risiko refrigeran lama. Memilih dari modal saja mengabaikan biaya selama umur. Selisih Rp 393 juta per tahun tidak kecil. Chiller gedung justru salah satu SEU terbesar."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara yang tepat memverifikasi dampak energi dari penyelarasan poros laser pada fan?",
+      "o": [
+        "memakai angka penghematan dari brosur alat laser",
+        "menganggap penghematan pasti ada karena getaran turun",
+        "membandingkan tagihan listrik pabrik bulan sebelum dan sesudahnya",
+        "mengukur daya input sebelum dan sesudah pada beban dan kondisi yang sama, lalu mencatatnya di perintah kerja"
+      ],
+      "a": 3,
+      "x": "Dampak energi dari keselarasan poros bervariasi, jadi harus diukur pada aset itu dengan beban dan kondisi yang sama, lalu dicatat sebagai bukti. Angka brosur belum tentu berlaku. Getaran turun menandakan perbaikan mekanis, tetapi belum membuktikan energi. Tagihan pabrik dipengaruhi banyak beban lain sehingga perubahan kecil satu fan tidak terlihat."
+    },
+    {
+      "t": "kasus",
+      "q": "Kompresor udara jarang rusak sehingga skor kekritisan risikonya 6, tetapi porsinya 25% konsumsi listrik pabrik. Strategi apa yang paling sesuai dengan matriks kekritisan gabungan?",
+      "o": [
+        "EnPI dipantau mingguan, pemeliharaan berdampak energi dijadwalkan, dan penggantian dievaluasi berbasis LCC",
+        "dijalankan sampai rusak karena risikonya rendah",
+        "dikeluarkan dari register aset karena jarang rusak",
+        "hanya dipantau saat audit eksternal"
+      ],
+      "a": 0,
+      "x": "Aset kelas energi A dengan risiko rendah tetap perlu pemantauan EnPI, pemeliharaan berdampak energi, dan evaluasi penggantian berbasis LCC, karena biaya energinya besar. Strategi dijalankan sampai rusak hanya cocok untuk aset kelas C berisiko rendah. Mengeluarkan aset dari register merusak keutuhan data. Pemantauan saat audit saja terlalu jarang."
+    },
+    {
+      "t": "hitung",
+      "q": "Chiller punya acuan 0,62 kW/TR. Setelah tabung kondensor dibersihkan, kinerjanya turun dari 0,68 ke 0,63 kW/TR pada beban rata-rata 400 TR selama 3.000 jam per tahun. Berapa energi yang dicegah per tahun?",
+      "o": [
+        "72.000 kWh",
+        "60.000 kWh",
+        "24.000 kWh",
+        "20.000 kWh"
+      ],
+      "a": 1,
+      "x": "Penurunan daya = (0,68 − 0,63) × 400 = 20 kW. Energi = 20 × 3.000 = 60.000 kWh per tahun. Angka 72.000 kWh memakai selisih terhadap acuan 0,62 dikali 3.000 jam. Angka 20.000 kWh mengira kW sama dengan kWh per tahun. Angka 24.000 kWh adalah daya selisih terhadap acuan dikali 1.000 jam."
+    },
+    {
+      "t": "kasus",
+      "q": "Pabrik merancang lini produksi baru dengan sistem pompa dan udara tekan. Apa yang diminta ISO 50001 klausul 8.2 dalam tahap desain itu?",
+      "o": [
+        "menunggu lini beroperasi setahun sebelum menilai energinya",
+        "menyerahkan semua keputusan energi kepada kontraktor",
+        "menimbang peluang peningkatan kinerja energi dan pengendalian operasi selama umur operasi, lalu memasukkannya ke spesifikasi dan pengadaan",
+        "memakai desain lini lama tanpa perubahan agar cepat"
+      ],
+      "a": 2,
+      "x": "Klausul 8.2 meminta organisasi menimbang peluang peningkatan kinerja energi dan pengendalian operasional dalam desain fasilitas atau sistem baru yang berdampak besar, lalu memasukkan hasilnya ke spesifikasi, desain, dan pengadaan. Menunggu setahun membuat peluang termurah hilang. Kontraktor boleh membantu, tetapi tanggung jawab tetap di organisasi. Menyalin desain lama mewarisi pemborosannya."
+    },
+    {
+      "t": "prosedur",
+      "q": "Langkah awal apa yang paling menentukan saat menggabungkan data CMMS dengan sistem pemantauan energi?",
+      "o": [
+        "membeli perangkat lunak analitik paling lengkap",
+        "memindahkan semua data ke lembar kerja pribadi analis",
+        "menghapus data lama agar sistem bersih",
+        "menyamakan kode aset di kedua sistem dan memetakan meter ke aset"
+      ],
+      "a": 3,
+      "x": "Kode aset yang sama dan peta meter ke aset adalah kunci penghubung. Tanpa itu, data energi tidak bisa dikaitkan dengan perintah kerja. Perangkat lunak mahal tidak menyelesaikan kode yang berbeda. Lembar kerja pribadi menciptakan sumber data kedua. Menghapus data lama menghilangkan riwayat yang dibutuhkan untuk acuan dan LCC."
+    },
+    {
+      "t": "kasus",
+      "q": "Teknisi melaporkan bahwa menambah gemuk dua kali lipat dari jadwal pasti menghemat energi motor. Apa tanggapan yang paling tepat?",
+      "o": [
+        "gemuk berlebihan juga menaikkan gesekan; pelumasan harus terukur dan dampak energinya dibuktikan dengan pengukuran",
+        "setuju, karena makin banyak gemuk makin kecil gesekan",
+        "pelumasan tidak berpengaruh sama sekali pada energi",
+        "gemuk hanya perlu diganti saat motor rusak"
+      ],
+      "a": 0,
+      "x": "Bantalan yang diberi gemuk berlebihan mengaduk gemuk sehingga gesekan dan suhu naik. Pelumasan yang benar memakai jumlah dan selang waktu terukur, lalu dampaknya dibuktikan dengan daya input dan suhu bantalan. Anggapan makin banyak makin baik keliru. Pelumasan memang memengaruhi gesekan, dan menunggu motor rusak bertentangan dengan pemeliharaan terencana."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya energi pompa selama 15 tahun diperkirakan Rp 5.670 juta, sedangkan akuisisi dan pemasangan Rp 220 juta. Berapa nilai penghematan energi 1% selama umur, dan berapa perbandingannya terhadap biaya akuisisi?",
+      "o": [
+        "Rp 2,2 juta, sekitar 1% biaya akuisisi",
+        "Rp 56,7 juta, sekitar 26% biaya akuisisi",
+        "Rp 5,67 juta, sekitar 3% biaya akuisisi",
+        "Rp 567 juta, sekitar 258% biaya akuisisi"
+      ],
+      "a": 1,
+      "x": "Penghematan 1% = 1% × 5.670 = Rp 56,7 juta. Dibanding akuisisi: 56,7 ÷ 220 × 100% = 25,8%, atau sekitar 26%. Rp 2,2 juta adalah 1% biaya akuisisi. Rp 5,67 juta salah menggeser koma. Rp 567 juta adalah penghematan 10%, bukan 1%."
+    },
+    {
+      "t": "kasus",
+      "q": "Tim memilih rewinding untuk motor SEU karena terdesak waktu. Apa syarat yang paling tepat agar keputusan itu tetap menjaga kinerja energi?",
+      "o": [
+        "tidak perlu syarat apa pun karena rewinding selalu mengembalikan efisiensi semula",
+        "meminta bengkel menaikkan daya pengenal motor",
+        "memilih bengkel yang menerapkan praktik perbaikan yang menjaga efisiensi, meminta laporan uji, dan mengukur daya input setelah dipasang",
+        "mengganti motor dengan ukuran lebih besar agar lebih awet"
+      ],
+      "a": 2,
+      "x": "Rewinding dengan proses buruk, misalnya pemanasan berlebih saat melepas lilitan, dapat menurunkan efisiensi. Karena itu pilih bengkel dengan praktik yang baik, minta laporan uji, dan verifikasi daya input di lapangan. Anggapan efisiensi selalu kembali tidak berdasar. Menaikkan daya pengenal atau memasang motor lebih besar tidak memperbaiki efisiensi dan bisa membuat motor bekerja di beban rendah."
+    },
+    {
+      "t": "prosedur",
+      "q": "Motor lama pompa sentrifugal berputar 1.470 rpm dan motor IE4 pengganti berputar 1.485 rpm. Apa langkah pengendalian perubahan yang paling tepat setelah pemasangan?",
+      "o": [
+        "tidak ada langkah tambahan karena motor baru pasti lebih hemat",
+        "memasang motor yang lebih besar agar putarannya lebih stabil",
+        "mematikan pompa cadangan secara permanen",
+        "mengecek titik operasi dan daya pompa, karena putaran yang naik sekitar 1% bisa menaikkan daya sekitar 3,1%, lalu menyetel katup atau impeler bila perlu"
+      ],
+      "a": 3,
+      "x": "Pada pompa sentrifugal yang dominan gesekan, daya naik kira-kira dengan pangkat tiga putaran: (1.485 ÷ 1.470) pangkat 3 = 1,031, atau sekitar 3,1%. Kenaikan ini bisa memakan penghematan efisiensi motor, sehingga titik operasi dicek sesuai pengendalian perubahan ISO 55001 klausul 8.2. Menganggap pasti hemat mengabaikan efek putaran. Motor lebih besar dan mematikan cadangan tidak menjawab masalahnya."
+    },
+    {
+      "t": "kasus",
+      "q": "Direksi ingin satu indikator yang dibaca bersama tim energi dan tim aset untuk kompresor. Bagaimana cara paling tepat menjadikannya sasaran aset sesuai ISO 55001 klausul 6.2?",
+      "o": [
+        "menetapkan target EnPI kompresor, misalnya di bawah 0,115 kWh per m³ pada kondisi acuan, sebagai sasaran aset di SAMP dan memantaunya rutin",
+        "memakai jumlah perintah kerja yang ditutup per bulan sebagai satu-satunya sasaran",
+        "memakai harga beli kompresor sebagai indikator kinerja",
+        "menetapkan sasaran tanpa angka agar fleksibel"
+      ],
+      "a": 0,
+      "x": "Klausul 6.2 meminta sasaran aset yang terukur dan selaras dengan SAMP. Target EnPI pada kondisi acuan memenuhi kebutuhan kedua sistem dengan satu angka. Jumlah perintah kerja mengukur kesibukan, bukan kinerja aset. Harga beli bukan indikator kinerja operasi. Sasaran tanpa angka tidak bisa dievaluasi."
+    },
+    {
+      "t": "kasus",
+      "q": "Auditor internal menemukan pompa air pendingin SEU dibeli dari penawaran termurah tanpa evaluasi kinerja energi, padahal prosedur pengadaan mensyaratkannya. Bagaimana temuan ini sebaiknya diklasifikasikan dan ditindaklanjuti?",
+      "o": [
+        "bukan temuan karena harga termurah menghemat anggaran",
+        "ketidaksesuaian terhadap klausul 8.3 ISO 50001 dan prosedur pengadaan, diikuti analisis akar penyebab dan tindakan korektif",
+        "cukup dicatat sebagai peluang perbaikan tanpa tindak lanjut",
+        "kesalahan pemasok sehingga pemasok yang harus diaudit ulang"
+      ],
+      "a": 1,
+      "x": "Persyaratan klausul 8.3 dan prosedur internal tidak dijalankan, sehingga ini ketidaksesuaian yang memerlukan analisis akar penyebab, misalnya ukuran kinerja pengadaan hanya harga, lalu tindakan korektif. Harga termurah tidak membebaskan dari persyaratan. Peluang perbaikan tanpa tindak lanjut terlalu ringan. Pemasok tidak bertanggung jawab atas kriteria evaluasi organisasi."
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "kode": "4Y.13",
+  "tujuan": {
+    "kenapa": [
+      { "k": "Perumpamaan", "t": "Sistem terintegrasi seperti dapur yang melayani empat menu: satu buku resep, satu jadwal pelatihan, satu papan pengumuman, dan satu lembar cek tiap kompor." },
+      { "k": "Masalah lama", "t": "Empat sistem terpisah membuat satu boiler punya empat dokumen, empat penilaian, dan empat pelatihan yang bisa saling bertentangan." },
+      { "k": "Manfaat", "t": "Integrasi klausul 7 dan 8 memangkas dokumen ganda, menyatukan pesan ke pekerja, dan membuat setiap perubahan dinilai dari energi, lingkungan, K3, dan aset sekaligus." }
+    ],
+    "bisa": [
+      "Menyusun piramida dokumen terpadu dan menghitung penurunan jumlah dokumen.",
+      "Mengendalikan dokumen dan rekaman tunggal lewat satu daftar induk.",
+      "Menyusun matriks kompetensi dan komunikasi terpadu lalu menghitung cakupan kompetensi.",
+      "Mengisi tabel penilaian terpadu per kegiatan dan menentukan tingkat pengendaliannya dari jumlah lensa aktif.",
+      "Menghitung dampak penyimpangan operasi, perubahan, pilihan pengadaan, dan kebutuhan sarana darurat."
+    ],
+    "hasil": "Satu paket dukungan dan operasi terpadu untuk satu pabrik: manual terpadu, daftar induk, matriks kompetensi dan komunikasi, tabel penilaian terpadu, prosedur operasi terpadu, formulir perubahan, kartu prakualifikasi kontraktor, dan rencana darurat terpadu.",
+    "bekal": "Sebaiknya kamu sudah memahami struktur harmonis dan peta silang klausul (modul 4Y.10) serta register risiko terpadu (modul 4Y.11)."
+  },
+  "singkatan": [
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Organisasi internasional yang menerbitkan standar seperti ISO 50001, ISO 55001, ISO 14001, dan ISO 45001." },
+    { "s": "K3", "p": "Keselamatan dan Kesehatan Kerja", "a": "Upaya melindungi pekerja dari cedera dan penyakit akibat kerja; dikelola dengan ISO 45001 dan SMK3." },
+    { "s": "SMK3", "p": "Sistem Manajemen Keselamatan dan Kesehatan Kerja", "a": "Sistem manajemen K3 yang diwajibkan PP 50/2012 di Indonesia." },
+    { "s": "P2K3", "p": "Panitia Pembina Keselamatan dan Kesehatan Kerja", "a": "Forum kerja sama pengusaha dan pekerja di bidang K3 di tempat kerja, sekaligus wadah konsultasi pekerja." },
+    { "s": "SEU", "p": "Significant Energy Use (pemakaian energi signifikan)", "a": "Pemakai energi yang porsinya besar atau peluang perbaikannya besar menurut kriteria organisasi." },
+    { "s": "EnPI", "p": "Energy Performance Indicator (indikator kinerja energi)", "a": "Angka untuk mengukur kinerja energi, misalnya kWh per ton produk." },
+    { "s": "EnB", "p": "Energy Baseline (baseline energi)", "a": "Acuan pemakaian energi pada periode dasar untuk membandingkan kinerja energi." },
+    { "s": "VSD", "p": "Variable Speed Drive (penggerak kecepatan variabel)", "a": "Alat yang mengatur kecepatan motor sesuai kebutuhan sehingga daya pompa atau fan turun." },
+    { "s": "LOTO", "p": "Lock Out Tag Out (penguncian dan penandaan)", "a": "Prosedur mengunci dan menandai sumber energi agar mesin tidak menyala saat diperbaiki." },
+    { "s": "APD", "p": "Alat Pelindung Diri", "a": "Perlengkapan seperti helm, sarung tangan, dan pelindung telinga; lapis terakhir dalam hierarki pengendalian." },
+    { "s": "IPAL", "p": "Instalasi Pengolahan Air Limbah", "a": "Fasilitas yang mengolah air limbah agar memenuhi baku mutu sebelum dibuang." },
+    { "s": "B3", "p": "Bahan Berbahaya dan Beracun", "a": "Bahan atau limbah yang karena sifatnya dapat mencemari atau membahayakan kesehatan; diatur PP 22/2021." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Peraturan yang menjalankan undang-undang, misalnya PP 22/2021, PP 50/2012, dan PP 33/2023." },
+    { "s": "UU", "p": "Undang-Undang", "a": "Peraturan tertinggi di bawah undang-undang dasar, misalnya UU 1/1970 tentang keselamatan kerja." },
+    { "s": "TR", "p": "Ton Refrigerasi", "a": "Satuan kapasitas pendinginan; efisiensi chiller dinyatakan dalam kW per TR, makin kecil makin hemat." },
+    { "s": "CSMS", "p": "Contractor Safety Management System", "a": "Sistem prakualifikasi dan pengendalian K3 kontraktor yang lazim di industri migas dan pertambangan Indonesia." },
+    { "s": "QR", "p": "Quick Response (kode)", "a": "Kode gambar kotak yang bila dipindai ponsel membuka dokumen versi berlaku." },
+    { "s": "BPBD", "p": "Badan Penanggulangan Bencana Daerah", "a": "Lembaga daerah yang menerbitkan informasi dan peta rawan bencana, misalnya banjir." },
+    { "s": "H2S", "p": "Hidrogen sulfida", "a": "Gas beracun berbau telur busuk yang bisa terkumpul di bak dan ruang terbatas IPAL." },
+    { "s": "IE3", "p": "International Efficiency kelas 3", "a": "Kelas efisiensi motor listrik premium; dibahas lengkap di modul 5Y.05." }
+  ],
+  "kata": [
+    { "t": "Informasi terdokumentasi", "a": "Informasi yang harus dikendalikan dan dipelihara, berupa dokumen seperti prosedur atau rekaman sebagai bukti.", "contoh": "Instruksi kerja boiler adalah dokumen, sedangkan log harian boiler adalah rekaman." },
+    { "t": "Prosedur bersama", "a": "Prosedur untuk proses yang sama di keempat standar sehingga cukup ditulis sekali.", "contoh": "Prosedur pengendalian dokumen dipakai sistem energi, aset, lingkungan, dan K3." },
+    { "t": "Daftar induk", "a": "Daftar semua dokumen terkendali beserta kode, revisi, pemilik, dan jadwal tinjau.", "contoh": "Daftar induk 80 dokumen dengan kolom standar terkait untuk tiap dokumen." },
+    { "t": "Rekaman tunggal", "a": "Satu rekaman yang menjadi bukti bagi beberapa sistem sekaligus.", "contoh": "Log boiler mencatat gas, oksigen gas buang, tekanan, dan jam jalan." },
+    { "t": "Matriks kompetensi", "a": "Tabel jabatan terhadap kompetensi wajib dengan status tiap orang.", "contoh": "Operator chiller wajib paham kW per TR, kebocoran amonia, dan alat bantu napas." },
+    { "t": "Lensa", "a": "Sudut pandang penilaian: aspek lingkungan, risiko K3, SEU, dan kekritisan aset.", "contoh": "Boiler dinilai dengan empat lensa dalam satu baris tabel." },
+    { "t": "Lensa aktif", "a": "Lensa yang memenuhi kriteria pemicu pengendalian.", "contoh": "Aspek dengan skor 80 adalah lensa aktif karena di atas ambang 36." },
+    { "t": "Kriteria operasi", "a": "Batas atau nilai acuan yang harus dipenuhi saat proses berjalan, sebaiknya berupa angka.", "contoh": "Efisiensi chiller paling buruk 0,70 kW per TR." },
+    { "t": "Hierarki pengendalian", "a": "Urutan pengendalian bahaya: eliminasi, substitusi, rekayasa, administratif, lalu APD.", "contoh": "Selubung peredam kompresor lebih tinggi daripada sumbat telinga." },
+    { "t": "Perubahan sementara", "a": "Perubahan yang berlaku untuk waktu terbatas tetapi tetap harus dinilai dan diberi tanggal berakhir.", "contoh": "Jalur pintas pompa umpan boiler selama dua minggu perbaikan." },
+    { "t": "Biaya sepanjang umur", "a": "Jumlah biaya beli, energi, dan pemeliharaan selama umur pakai.", "contoh": "Kompresor yang lebih mahal Rp150 juta bisa lebih murah Rp808 juta dalam 10 tahun." },
+    { "t": "Prakualifikasi", "a": "Penilaian awal calon kontraktor dengan kriteria dan bobot tertulis sebelum boleh menawar.", "contoh": "Kontraktor dengan nilai berbobot 3,4 gugur karena batas lulus 3,5." },
+    { "t": "Beban kritis", "a": "Beban listrik yang harus tetap menyala saat pasokan utama padam.", "contoh": "Ventilasi darurat ruang amonia dan aerator IPAL." }
+  ],
+  "teori": [
+    {
+      "nama": "Struktur Harmonis Klausul 7 dan 8 pada Empat Standar",
+      "inti": "Klausul 7 hampir sama di keempat standar, sedangkan klausul 8 punya bagian bersama dan bagian khas.",
+      "butir": [
+        { "k": "Klausul 7 bersama", "t": "Sumber daya, kompetensi, kesadaran, komunikasi, dan informasi terdokumentasi ada di 7.1 sampai 7.5 keempat standar." },
+        { "k": "Khas ISO 55001", "t": "ISO 55001:2024 menambah data dan informasi aset di 7.6 serta pengetahuan di 7.7." },
+        { "k": "Klausul 8.1 bersama", "t": "Keempat standar meminta perencanaan dan pengendalian operasional dengan kriteria yang jelas." },
+        { "k": "Khas ISO 50001", "t": "Kriteria operasi SEU di 8.1, desain di 8.2, dan pengadaan di 8.3." },
+        { "k": "Khas ISO 45001", "t": "Hierarki pengendalian di 8.1.2, manajemen perubahan di 8.1.3, pengadaan dan kontraktor di 8.1.4, serta darurat di 8.2." },
+        { "k": "Khas ISO 14001 dan 55001", "t": "ISO 14001:2026 punya darurat di 8.2 dan perencanaan perubahan di 6.3; ISO 55001:2024 punya pengendalian perubahan di 8.2 dan pihak luar di 8.3." }
+      ],
+      "analogi": "Seperti empat rumah dengan denah yang sama: kamar tidur dan dapur di tempat yang sama, tetapi tiap rumah punya satu ruang khusus yang berbeda."
+    },
+    {
+      "nama": "Prinsip Satu Proses dengan Empat Lensa",
+      "inti": "Setiap proses atau kegiatan dikerjakan dan dinilai sekali, tetapi dilihat dari empat sudut pandang.",
+      "butir": [
+        { "k": "Lensa energi", "t": "Apakah kegiatan termasuk SEU dan apa kriteria operasinya." },
+        { "k": "Lensa lingkungan", "t": "Apakah kegiatan punya aspek penting atau diatur peraturan lingkungan." },
+        { "k": "Lensa K3", "t": "Seberapa tinggi risiko bahaya dan apakah keparahannya bisa fatal." },
+        { "k": "Lensa aset", "t": "Seberapa kritis aset bagi produksi dan layanan bila gagal." },
+        { "k": "Aturan contoh", "t": "Ambang 36, 15, 8%, dan kelas A adalah pilihan organisasi, bukan angka dari standar." }
+      ],
+      "analogi": "Seperti pemeriksaan kesehatan sekali datang: dokter mengecek tekanan darah, gula, mata, dan gigi dalam satu kunjungan, bukan empat kali antre.",
+      "rumus": "Porsi energi = energi pemakai ÷ total energi × 100%, dengan listrik MWh × 3,6 = GJ. Lensa aktif dihitung dari pemicu: aspek penting, risiko K3 ≥ 15 atau keparahan 5, SEU, dan aset kelas A."
+    },
+    {
+      "nama": "Hierarki Pengendalian dalam Sistem Terintegrasi",
+      "inti": "Pengendalian terbaik menghilangkan bahaya atau pemborosan di sumbernya, bukan sekadar mencatat atau melindungi orang.",
+      "butir": [
+        { "k": "Eliminasi", "t": "Menghilangkan bahaya atau pemborosan, misalnya memperbaiki kebocoran uap sampai tuntas." },
+        { "k": "Substitusi", "t": "Mengganti dengan yang lebih aman atau hemat, misalnya bahan kimia yang tidak termasuk B3." },
+        { "k": "Rekayasa", "t": "Mengubah peralatan, misalnya selubung peredam kompresor atau tanggul tangki solar." },
+        { "k": "Administratif", "t": "Prosedur, izin kerja, rotasi, rambu, dan pelatihan." },
+        { "k": "APD", "t": "Lapis terakhir, misalnya sumbat telinga dan alat bantu napas." }
+      ],
+      "analogi": "Seperti menghadapi lubang di jalan: menambal lubang lebih baik daripada memasang rambu atau menyuruh pengendara berhati-hati."
+    },
+    {
+      "nama": "Integrasi tanpa Menghapus Kewajiban Khas",
+      "inti": "Integrasi menyatukan cara kerja dan dokumen, tetapi kewajiban hukum tiap bidang tetap dijalankan utuh.",
+      "butir": [
+        { "k": "P2K3", "t": "Rapat terpadu boleh memakai bahan yang sama, tetapi P2K3 tetap berjalan sesuai ketentuannya." },
+        { "k": "Lisensi", "t": "Lisensi K3 operator pesawat uap dan teknisi listrik tetap wajib dan dipantau kedaluwarsanya." },
+        { "k": "Laporan instansi", "t": "Laporan berkala lingkungan dan laporan manajemen energi PP 33/2023 tetap dikirim sesuai jadwal." },
+        { "k": "Prosedur khas", "t": "Tinjauan energi, evaluasi penaatan, identifikasi bahaya, dan kekritisan aset tetap punya langkah khas." }
+      ],
+      "analogi": "Seperti empat anak yang tinggal serumah: mereka berbagi dapur dan jadwal piket, tetapi tiap anak tetap mengerjakan tugas sekolahnya sendiri."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Struktur Informasi Terdokumentasi Terpadu",
+      "poin": "Dokumen keempat sistem disusun bertingkat dari manual terpadu sampai rekaman, dengan prosedur bersama untuk topik yang sama.",
+      "butir": [
+        { "k": "Tidak wajib manual", "t": "Standar berstruktur harmonis tidak mewajibkan manual, tetapi manual tipis berguna sebagai peta sistem." },
+        { "k": "Tingkat 1", "t": "Manual terpadu berisi lingkup, kebijakan, peta proses, peran, dan matriks silang klausul." },
+        { "k": "Tingkat 2", "t": "Prosedur bersama untuk delapan topik yang sama dan prosedur khas untuk topik satu standar." },
+        { "k": "Tingkat 3", "t": "Satu instruksi kerja operasi per area yang memuat empat lensa." },
+        { "k": "Tingkat 4", "t": "Formulir dan rekaman sebagai bukti pelaksanaan." },
+        { "k": "Rumus", "t": "Penurunan dokumen = (sebelum − sesudah) ÷ sebelum × 100%." }
+      ],
+      "analogi": "Piramida dokumen seperti buku resep restoran: halaman depan berisi daftar menu, bab berisi resep dasar bersama, dan kartu kecil di tiap kompor berisi langkah praktis.",
+      "ingat": "Gabungkan topik yang sama, tetapi jangan memaksa prosedur khas digabung.",
+      "studi": {
+        "judul": "Penyederhanaan Dokumen PT Pangan Sentosa",
+        "keluaran": {
+          "judul": "Hitungan jumlah dokumen sebelum dan sesudah integrasi",
+          "tabel": {
+            "head": ["Jenis dokumen", "Sebelum", "Sesudah", "Keterangan"],
+            "rows": [
+              ["Manual", "4", "1", "Satu manual terpadu"],
+              ["Prosedur", "44", "20", "8 bersama + 12 khas"],
+              ["Instruksi kerja", "24", "12", "6 area × 2"],
+              ["Total", "72", "33", "Turun 54,2%"]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh hitung pendalaman; perusahaan fiktif."
+        }
+      }
+    },
+    {
+      "judul": "Pengendalian Dokumen dan Rekaman Tunggal",
+      "poin": "Satu daftar induk, satu penomoran, dan satu alur persetujuan melayani keempat standar, dan rekaman bersama disimpan dengan masa simpan terpanjang.",
+      "butir": [
+        { "k": "Identitas", "t": "Judul, kode, tanggal, revisi, dan penyusun; ditinjau dan disetujui sebelum terbit." },
+        { "k": "Daftar induk", "t": "Satu daftar dengan kolom pemilik, jadwal tinjau, dan standar terkait." },
+        { "k": "Distribusi", "t": "Elektronik dengan kode QR di panel; salinan cetak dicatat dan ditarik saat revisi." },
+        { "k": "Dokumen eksternal", "t": "Peraturan, persetujuan lingkungan, lembar data keselamatan bahan, dan manual pabrikan dicatat dengan tanggal cek." },
+        { "k": "Rekaman tunggal", "t": "Satu log melayani beberapa sistem dan tidak boleh diubah tanpa jejak." },
+        { "k": "Indikator", "t": "Persen dokumen lewat jadwal tinjau, misalnya dibatasi paling banyak 5% (aturan contoh)." }
+      ],
+      "analogi": "Daftar induk seperti buku induk siswa di sekolah: satu buku mencatat semua murid, kelasnya, dan wali kelasnya, sehingga tidak ada murid ganda.",
+      "ingat": "Rekaman bersama disimpan sekali dengan masa simpan terpanjang di antara kebutuhan.",
+      "studi": {
+        "judul": "Beban Tinjauan Dokumen dan Arsip Log Boiler",
+        "keluaran": {
+          "judul": "Lembar status pengendalian dokumen PT Pangan Sentosa",
+          "tabel": {
+            "head": ["Butir", "Hitungan", "Hasil", "Status"],
+            "rows": [
+              ["Beban tinjauan", "80 ÷ 2 tahun", "40 per tahun, 4 per bulan", "Dijadwalkan"],
+              ["Dokumen lewat jadwal", "6 ÷ 80 × 100%", "7,5%", "Di atas batas 5%"],
+              ["Batas maksimum", "5% × 80", "4 dokumen", "Tuntaskan minimal 2"],
+              ["Arsip log boiler", "3 × 365 × 5", "5.475 lembar", "Satu arsip untuk empat sistem"]
+            ]
+          },
+          "catatan": "Siklus 2 tahun, batas 5%, dan masa simpan 5 tahun adalah aturan contoh organisasi."
+        }
+      }
+    },
+    {
+      "judul": "Kompetensi, Kesadaran, dan Komunikasi Terpadu",
+      "poin": "Satu matriks kompetensi dan satu matriks komunikasi melayani keempat standar, sedangkan konsultasi pekerja dan laporan wajib tetap utuh.",
+      "butir": [
+        { "k": "Kompetensi", "t": "Tentukan kompetensi, pastikan lewat pendidikan, pelatihan, atau pengalaman, lalu nilai keefektifannya." },
+        { "k": "Lensa khas", "t": "ISO 50001 menekankan orang terkait SEU; ISO 45001 menekankan kemampuan mengenali bahaya." },
+        { "k": "Pengetahuan", "t": "ISO 55001:2024 klausul 7.7 meminta pengetahuan organisasi dipelihara, misalnya dari teknisi senior." },
+        { "k": "Kesadaran", "t": "Pekerja tahu kebijakan, kontribusinya, dan haknya menjauh dari bahaya serius." },
+        { "k": "Komunikasi", "t": "Matriks apa, kapan, kepada siapa, bagaimana, dan siapa; perhatikan bahasa, budaya, dan tingkat baca." },
+        { "k": "Saran perbaikan", "t": "ISO 50001 meminta jalur bagi siapa pun untuk memberi saran perbaikan kinerja energi." },
+        { "k": "Rumus", "t": "Cakupan kompetensi = terpenuhi ÷ (jumlah orang × kompetensi wajib) × 100%." }
+      ],
+      "analogi": "Induksi terpadu seperti upacara pembukaan sekolah: aturan umum disampaikan sekali untuk semua, lalu tiap kelas mendapat penjelasan khusus dari wali kelasnya.",
+      "ingat": "Daftar hadir pelatihan bukan bukti kompetensi; buktinya observasi dan uji praktik.",
+      "studi": {
+        "judul": "Cakupan Kompetensi dan Induksi Terpadu",
+        "keluaran": {
+          "judul": "Ringkasan matriks kompetensi dan induksi PT Pangan Sentosa",
+          "tabel": {
+            "head": ["Butir", "Hitungan", "Hasil"],
+            "rows": [
+              ["Isian kompetensi wajib", "24 operator × 5", "120"],
+              ["Cakupan saat ini", "102 ÷ 120 × 100%", "85%"],
+              ["Kekurangan terhadap target 95%", "114 − 102", "12 kompetensi"],
+              ["Induksi terpisah per orang", "2 + 3 + 1 + 1", "7 jam"],
+              ["Jam-orang dihemat", "(7 − 4,5) × 150", "375 jam-orang per tahun"]
+            ]
+          },
+          "catatan": "Angka ilustrasi; target 95% adalah aturan contoh organisasi."
+        }
+      }
+    },
+    {
+      "judul": "Tabel Penilaian Terpadu per Kegiatan",
+      "poin": "Setiap kegiatan dinilai sekali dengan empat lensa, lalu jumlah lensa aktif menentukan tingkat pengendaliannya.",
+      "butir": [
+        { "k": "Aspek", "t": "Keparahan × frekuensi × skala; penting bila skor ≥ 36, keparahan 5, atau diatur peraturan." },
+        { "k": "Risiko K3", "t": "Kemungkinan × keparahan, rentang 1 sampai 25; tinggi bila ≥ 15." },
+        { "k": "SEU", "t": "Porsi energi ≥ 8% dari total menurut kriteria contoh organisasi." },
+        { "k": "Kekritisan aset", "t": "Konsekuensi × kemungkinan gagal; kelas A bila ≥ 15, B bila 8 sampai 14, C bila di bawah 8." },
+        { "k": "Empat lensa aktif", "t": "Prosedur operasi terpadu penuh dengan pemantauan tiap giliran." },
+        { "k": "Dua atau tiga", "t": "Prosedur terpadu dengan pemantauan harian." },
+        { "k": "Satu atau nol", "t": "Satu lensa cukup aturan lensa itu; tanpa lensa aktif cukup pemantauan umum." }
+      ],
+      "analogi": "Tabel penilaian terpadu seperti rapor siswa: satu lembar memuat nilai beberapa pelajaran, lalu wali kelas memutuskan siapa yang perlu bimbingan tambahan.",
+      "ingat": "Skor rendah tidak boleh menutupi bahaya fatal; saringan keparahan 5 dan peraturan tetap berlaku.",
+      "studi": {
+        "judul": "Penentuan SEU dan Lensa Aktif PT Pangan Sentosa",
+        "keluaran": {
+          "judul": "Ringkasan tabel penilaian terpadu",
+          "tabel": {
+            "head": ["Kegiatan", "Porsi energi", "Kelas aset", "Lensa aktif", "Pengendalian"],
+            "rows": [
+              ["Boiler gas", "46,5%", "A", "4", "Prosedur terpadu penuh"],
+              ["Fryer", "11,6%", "A", "4", "Prosedur terpadu penuh"],
+              ["Chiller amonia", "12,6%", "B", "3", "Prosedur terpadu"],
+              ["IPAL", "2,1%", "B", "2", "Prosedur terpadu"],
+              ["Kompresor udara", "8,4%", "B", "1", "Kriteria SEU di instruksi kerja"],
+              ["Gudang limbah B3", "di bawah 0,1%", "C", "1", "Aturan lingkungan"]
+            ]
+          },
+          "catatan": "Total energi 51.600 GJ per tahun; empat SEU mencakup 79,1%."
+        }
+      }
+    },
+    {
+      "judul": "Prosedur Operasi Terpadu dan Kriteria Operasi",
+      "poin": "Satu prosedur per kegiatan memuat kriteria operasi energi, lingkungan, K3, dan aset, lalu penyimpangannya dihitung dan ditindaklanjuti.",
+      "butir": [
+        { "k": "Isi 8.1", "t": "Proses direncanakan dengan kriteria, dijalankan sesuai kriteria, dan buktinya disimpan secukupnya." },
+        { "k": "Kriteria SEU", "t": "ISO 50001 meminta kriteria operasi dan pemeliharaan SEU yang dikomunikasikan ke orang terkait." },
+        { "k": "Bagian prosedur", "t": "Kriteria, start-up, operasi normal, shut-down, abnormal, pemantauan, penyimpangan, dan rekaman." },
+        { "k": "Desain", "t": "ISO 50001 klausul 8.2 meminta peluang kinerja energi ditimbang sejak desain fasilitas yang berdampak besar." },
+        { "k": "Kriteria terukur", "t": "Tulis angka, misalnya paling buruk 0,70 kW per TR, bukan kata operasikan secara efisien." },
+        { "k": "Rumus", "t": "Energi terbuang = (aktual − kriteria) × beban × jam operasi; biaya = energi × tarif." }
+      ],
+      "analogi": "Prosedur operasi terpadu seperti lembar periksa pilot sebelum terbang: satu lembar memuat bahan bakar, cuaca, keselamatan penumpang, dan kondisi mesin.",
+      "ingat": "Kriteria yang tidak berupa angka tidak bisa diaudit.",
+      "studi": {
+        "judul": "Penyimpangan Efisiensi Chiller Amonia",
+        "keluaran": {
+          "judul": "Lembar penyimpangan kriteria operasi chiller",
+          "tabel": {
+            "head": ["Lensa", "Temuan", "Tindakan", "Rekaman"],
+            "rows": [
+              ["Energi", "0,82 kW per TR, kriteria 0,70; terbuang 25.200 kWh per bulan", "Lapor koordinator energi, prioritas tinggi", "Log energi chiller"],
+              ["Aset", "Kondensor kotor", "Perintah kerja pembersihan", "Riwayat sistem pemeliharaan"],
+              ["K3", "Kondensor dibuka saat pembersihan", "Izin kerja, LOTO, dan APD", "Lembar izin kerja"],
+              ["Lingkungan", "Air bekas cucian kondensor", "Salurkan ke IPAL", "Log IPAL"]
+            ]
+          },
+          "catatan": "Biaya terbuang Rp35.280.000 per bulan dengan tarif contoh Rp1.400 per kWh."
+        }
+      }
+    },
+    {
+      "judul": "Manajemen Perubahan Terpadu",
+      "poin": "Satu formulir menilai perubahan permanen dan sementara dengan empat lensa sebelum dijalankan, dan formulir ditutup setelah dokumen diperbarui.",
+      "butir": [
+        { "k": "Dasar standar", "t": "ISO 45001 8.1.3, ISO 14001:2026 6.3, ISO 55001:2024 6.3 dan 8.2, serta pembaruan tinjauan energi ISO 50001." },
+        { "k": "Cakupan", "t": "Peralatan, bahan, proses, organisasi, peraturan, pemasok, perangkat lunak, dan perubahan sementara." },
+        { "k": "Persetujuan", "t": "Tingkat persetujuan mengikuti jumlah lensa terpengaruh, misalnya tiga lensa perlu kepala pabrik." },
+        { "k": "Tinjauan sebelum operasi", "t": "Pemeriksaan akhir bahwa pengendalian, pelatihan, dan dokumen siap sebelum dijalankan." },
+        { "k": "Baseline energi", "t": "EnB disesuaikan hanya bila faktor statis berubah besar, bukan karena tindakan hemat seperti VSD." },
+        { "k": "Rumus", "t": "Payback sederhana = biaya proyek ÷ penghematan per tahun." }
+      ],
+      "analogi": "Formulir perubahan seperti izin renovasi rumah: sebelum tembok dibongkar, kamu cek kabel listrik, pipa air, kekuatan struktur, dan izin dari pengurus lingkungan.",
+      "ingat": "Perubahan sementara tetap dinilai dan diberi tanggal berakhir.",
+      "studi": {
+        "judul": "Usulan VSD Pompa Air Pendingin",
+        "keluaran": {
+          "judul": "Ringkasan formulir perubahan terpadu",
+          "tabel": {
+            "head": ["Lensa", "Dampak", "Angka", "Pengendalian"],
+            "rows": [
+              ["Energi", "Daya turun 62 menjadi 41 kW", "147.000 kWh, Rp205,8 juta per tahun", "Ukur sebelum dan sesudah, EnB tidak diubah"],
+              ["K3", "Bahaya panel VSD", "Risiko 12 menjadi 8", "LOTO, pembatas, APD busur listrik"],
+              ["Aset", "Aset baru masuk register", "Payback 1,7 tahun", "Jadwal pemeliharaan VSD"],
+              ["Lingkungan", "Panel starter lama", "Tidak ada aspek baru", "Ditangani sebagai limbah elektronik"]
+            ]
+          },
+          "catatan": "Tiga lensa terpengaruh sehingga disetujui kepala pabrik; tarif contoh Rp1.400 per kWh."
+        }
+      }
+    },
+    {
+      "judul": "Pengadaan dan Pengendalian Kontraktor Terpadu",
+      "poin": "Spesifikasi, evaluasi penawaran, prakualifikasi, dan penilaian kinerja memuat syarat empat lensa, dan peralatan boros energi dinilai dengan biaya sepanjang umur.",
+      "butir": [
+        { "k": "ISO 50001 8.3", "t": "Kinerja energi sepanjang umur menjadi kriteria, dan pemasok diberi tahu hal itu." },
+        { "k": "ISO 45001 8.1.4", "t": "Mengatur pengadaan, kontraktor, dan alih daya, termasuk koordinasi bahaya dua arah." },
+        { "k": "ISO 14001 dan 55001", "t": "Proses, produk, teknologi, dan jasa dari pihak luar tetap dikendalikan atau dipengaruhi organisasi." },
+        { "k": "Spesifikasi", "t": "Motor IE3 atau lebih tinggi, refrigeran, pelindung mesin, titik LOTO, suku cadang, dan data teknis." },
+        { "k": "Syarat gugur", "t": "Izin limbah B3 dan lisensi personel yang berlaku, bukan sekadar nilai." },
+        { "k": "Rumus", "t": "Biaya 10 tahun tanpa diskonto = harga + 10 × (energi + pemeliharaan per tahun)." }
+      ],
+      "analogi": "Memilih kompresor dengan biaya sepanjang umur seperti memilih motor bebek: yang irit bensin bisa lebih murah dalam lima tahun walau harganya lebih mahal di dealer.",
+      "ingat": "Alih daya tidak memindahkan tanggung jawab; data hasil kerja harus kembali ke organisasi.",
+      "studi": {
+        "judul": "Biaya Sepanjang Umur Kompresor Udara",
+        "keluaran": {
+          "judul": "Lembar perbandingan penawaran kompresor 10 tahun",
+          "tabel": {
+            "head": ["Butir", "Penawaran A", "Penawaran B"],
+            "rows": [
+              ["Harga beli", "Rp900 juta", "Rp1.050 juta"],
+              ["Energi per tahun", "110 kW, Rp924 juta", "98 kW, Rp823,2 juta"],
+              ["Pemeliharaan per tahun", "Rp40 juta", "Rp45 juta"],
+              ["Total 10 tahun", "Rp10.540 juta", "Rp9.732 juta"],
+              ["Kesimpulan", "Lebih mahal Rp808 juta", "Dipilih"]
+            ]
+          },
+          "catatan": "6.000 jam per tahun, tarif contoh Rp1.400 per kWh, tanpa diskonto; hitungan terdiskonto ada di modul 5Y.01."
+        }
+      }
+    },
+    {
+      "judul": "Kesiapsiagaan dan Tanggap Darurat Terpadu",
+      "poin": "Satu daftar skenario menimbang korban, pencemaran, pasokan energi, dan pemulihan aset, lalu diuji lewat latihan berkala.",
+      "butir": [
+        { "k": "Dasar standar", "t": "ISO 14001 dan ISO 45001 punya klausul 8.2; ISO 50001 dan ISO 55001 tidak punya klausul darurat khusus." },
+        { "k": "Isi rencana", "t": "Tanggapan terencana, pertolongan pertama, pelatihan, uji dan latihan berkala, evaluasi, dan perbaikan." },
+        { "k": "Pihak luar", "t": "Kontraktor, tamu, pemadam kebakaran, instansi, dan masyarakat sekitar bila relevan." },
+        { "k": "Lensa energi dan aset", "t": "Daftar beban kritis, genset, suku cadang kritis, dan urutan start ulang motor besar." },
+        { "k": "Rumus tanggul", "t": "Volume = 110% × tangki terbesar (aturan internal lazim); tinggi = volume ÷ luas." },
+        { "k": "Rumus genset", "t": "kVA = beban kritis kW ÷ faktor daya, lalu dikali 1,25 untuk cadangan 25% (aturan contoh)." },
+        { "k": "Konteks Indonesia", "t": "UU 1/1970, PP 50/2012, PP 22/2021 untuk tanggap darurat limbah B3, dan peta rawan banjir BPBD." }
+      ],
+      "analogi": "Rencana darurat terpadu seperti rencana mudik keluarga: satu rencana memuat obat, bensin cadangan, ban serep, dan nomor bengkel, lalu dicoba dulu sebelum hari keberangkatan.",
+      "ingat": "Latihan tanpa angka waktu dan hitung kepala sulit dievaluasi.",
+      "studi": {
+        "judul": "Tanggul Solar dan Genset Beban Kritis",
+        "keluaran": {
+          "judul": "Lembar hitung sarana darurat PT Pangan Sentosa",
+          "tabel": {
+            "head": ["Sarana", "Hitungan", "Hasil"],
+            "rows": [
+              ["Volume tanggul", "110% × 20.000 L", "22 m³"],
+              ["Tinggi tanggul", "22 ÷ (5 × 4)", "1,1 m"],
+              ["Beban kritis", "30 + 45 + 10 + 15", "100 kW"],
+              ["Kapasitas genset", "100 ÷ 0,8 × 1,25", "156,25 kVA, pilih ukuran pasaran di atasnya"]
+            ]
+          },
+          "catatan": "Faktor 110% dan cadangan 25% adalah aturan contoh organisasi."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      { "k": "Pusat", "t": "Dukungan dan operasi terpadu klausul 7 dan 8 untuk energi, aset, lingkungan, dan K3." },
+      { "k": "Dua cabang dukungan", "t": "Dokumen dan rekaman serta kompetensi dan komunikasi menjadi fondasi semua kendali operasi." },
+      { "k": "Cabang penghubung", "t": "Tabel penilaian terpadu menentukan seberapa ketat tiap kegiatan dikendalikan." },
+      { "k": "Dua cabang operasi", "t": "Operasi dan perubahan serta pihak luar dan darurat menjalankan kendali harian." }
+    ],
+    "cabang": [
+      "Dokumen disusun bertingkat dari manual terpadu sampai rekaman, dikendalikan lewat satu daftar induk, dan satu rekaman dipakai sebagai bukti beberapa sistem.",
+      "Satu matriks kompetensi per jabatan dan satu matriks komunikasi melayani keempat standar, sedangkan konsultasi pekerja dan laporan wajib tetap dijalankan utuh.",
+      "Setiap kegiatan dinilai sekali dengan empat lensa, lalu jumlah lensa aktif menentukan tingkat pengendalian operasionalnya.",
+      "Prosedur operasi terpadu memuat kriteria tiap lensa, dan setiap perubahan dinilai dengan satu formulir sebelum dijalankan.",
+      "Pemasok dan kontraktor dinilai dengan syarat empat lensa dan biaya sepanjang umur, dan rencana darurat terpadu diuji dengan latihan berkala."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Dukungan dan Operasi Terpadu",
+      "alasan": "Kendali operasi butuh dokumen, orang kompeten, dan hasil penilaian lebih dulu.",
+      "langkah": [
+        { "k": "Piramida dokumen", "klausul": "7.5", "t": "Petakan dokumen lama, pisahkan prosedur bersama dan khas.", "hasil": "Manual terpadu dan matriks silang klausul" },
+        { "k": "Daftar induk", "klausul": "7.5", "t": "Satukan penomoran, persetujuan, distribusi, dan aturan rekaman.", "hasil": "Daftar induk dan daftar dokumen eksternal" },
+        { "k": "Kompetensi dan komunikasi", "klausul": "7.2–7.4", "t": "Susun matriks per jabatan dan matriks komunikasi.", "hasil": "Matriks kompetensi dan komunikasi" },
+        { "k": "Tabel penilaian terpadu", "klausul": "6.1 dan 6.3", "t": "Nilai kegiatan dengan empat lensa dan hitung lensa aktif.", "hasil": "Tabel penilaian terpadu" },
+        { "k": "Prosedur operasi", "klausul": "8.1", "t": "Tulis kriteria operasi empat lensa untuk kegiatan prioritas.", "hasil": "Prosedur operasi terpadu" },
+        { "k": "Perubahan dan pihak luar", "klausul": "8.1.3, 8.2, 8.3", "t": "Jalankan satu formulir perubahan dan satu prakualifikasi.", "hasil": "Formulir perubahan dan kartu kontraktor" },
+        { "k": "Darurat terpadu", "klausul": "8.2", "t": "Susun skenario, hitung sarana, dan latih.", "hasil": "Rencana darurat dan laporan latihan" }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Penerapan Dukungan dan Operasi Terpadu di Pabrik Mi Instan PT Sari Gandum Bekasi",
+    "cerita": [
+      { "k": "Tokoh", "t": "Dimas, wakil manajemen sistem terintegrasi di PT Sari Gandum Bekasi, pabrik mi instan (perusahaan fiktif)." },
+      { "k": "Kondisi awal", "t": "Pabrik menjalankan empat sistem terpisah dengan dokumen ganda dan aturan operasi boiler serta fryer yang saling bertentangan." },
+      { "k": "Rencana", "t": "Tim teknik mengusulkan VSD pada fan isap fryer, dan direksi ingin rencana padam listrik diperbaiki." },
+      { "k": "Permintaan", "t": "Direktur meminta Dimas menyederhanakan dokumen, menentukan kegiatan prioritas, menilai usulan VSD, dan menghitung genset." }
+    ],
+    "data": [
+      ["Dokumen lama", "4 manual, 40 prosedur, 22 instruksi kerja"],
+      ["Rancangan dokumen baru", "1 manual, 18 prosedur, 11 instruksi kerja"],
+      ["Energi per tahun", "listrik 4.000 MWh, gas 20.000 GJ"],
+      ["Pemakai energi", "boiler 16.000 GJ, fryer 4.000 GJ, lini penggiling dan pengemas 1.500 MWh, kompresor 600 MWh, IPAL 200 MWh"],
+      ["Penilaian fryer", "aspek 3 × 5 × 3, risiko K3 3 × 5, kekritisan 5 × 3"],
+      ["Usulan VSD fan isap fryer", "37 kW menjadi 25 kW, 6.500 jam per tahun, biaya Rp180 juta, tarif contoh Rp1.450 per kWh"],
+      ["Beban kritis saat padam", "ventilasi dan detektor 40 kW, aerator IPAL 30 kW, penerangan darurat 10 kW"],
+      ["Aturan contoh", "SEU ≥ 8% energi; genset faktor daya 0,8 dan cadangan 25%"]
+    ],
+    "tanya": "Berapa penurunan dokumen, kegiatan mana yang menjadi SEU dan berapa lensa aktif fryer, apakah usulan VSD layak, dan berapa kapasitas genset minimum?",
+    "langkah": [
+      { "t": "Hitung penurunan dokumen", "isi": "Sebelum = 4 + 40 + 22 = 66 dokumen. Sesudah = 1 + 18 + 11 = 30 dokumen. Penurunan = (66 − 30) ÷ 66 × 100% = 54,5%.", "kenapa": "Angka ini meyakinkan manajemen bahwa integrasi mengurangi beban administrasi." },
+      { "t": "Hitung porsi energi dan tentukan SEU", "isi": "Listrik = 4.000 × 3,6 = 14.400 GJ; total = 34.400 GJ. Boiler 16.000 ÷ 34.400 = 46,5%. Lini penggiling dan pengemas 5.400 GJ = 15,7%. Fryer 4.000 GJ = 11,6%. Kompresor 2.160 GJ = 6,3%. IPAL 720 GJ = 2,1%.", "kenapa": "Dengan kriteria 8%, SEU adalah boiler, lini penggiling dan pengemas, serta fryer." },
+      { "t": "Hitung lensa aktif fryer", "isi": "Aspek 3 × 5 × 3 = 45, di atas 36, aktif. Risiko K3 3 × 5 = 15, aktif. SEU 11,6%, aktif. Kekritisan 5 × 3 = 15, kelas A, aktif. Lensa aktif = 4.", "kenapa": "Empat lensa aktif berarti fryer wajib punya prosedur operasi terpadu penuh dengan pemantauan tiap giliran." },
+      { "t": "Nilai usulan VSD dengan formulir perubahan", "isi": "Selisih daya = 37 − 25 = 12 kW. Penghematan = 12 × 6.500 = 78.000 kWh, atau 78.000 × Rp1.450 = Rp113.100.000 per tahun. Payback = 180 ÷ 113,1 = 1,6 tahun.", "kenapa": "Perubahan pada kegiatan empat lensa dinilai dari energi, K3, aset, dan lingkungan sebelum dijalankan." },
+      { "t": "Hitung kapasitas genset", "isi": "Beban kritis = 40 + 30 + 10 = 80 kW. Daya semu = 80 ÷ 0,8 = 100 kVA. Dengan cadangan 25% = 100 × 1,25 = 125 kVA.", "kenapa": "Genset harus mampu memasok beban yang menjaga keselamatan dan mencegah pencemaran saat padam." },
+      { "t": "Perbarui dokumen dan rencana", "isi": "Dimas memasukkan fryer ke prosedur operasi terpadu, mencatat VSD di register aset dan daftar SEU tanpa mengubah baseline energi, dan menambah skenario padam listrik dengan genset minimal 125 kVA.", "kenapa": "Hasil semua langkah harus saling terhubung di dokumen yang berlaku." }
+    ],
+    "jawaban": "Dokumen turun dari 66 menjadi 30, atau 54,5%. SEU adalah boiler (46,5%), lini penggiling dan pengemas (15,7%), dan fryer (11,6%). Fryer aktif di empat lensa sehingga mendapat prosedur operasi terpadu penuh. VSD fan isap fryer layak dengan penghematan 78.000 kWh atau Rp113,1 juta per tahun dan payback 1,6 tahun, dengan syarat LOTO, pelatihan, dan register aset diperbarui. Genset minimal 125 kVA.",
+    "pelajaran": [
+      { "k": "Satu angka bersama", "t": "Porsi energi dan lensa aktif dipakai ulang di prosedur, formulir perubahan, dan rencana darurat, jadi satu salah hitung merembet ke banyak dokumen." },
+      { "k": "Integrasi bukan penghapusan", "t": "Prosedur khas, lisensi, dan laporan wajib tetap ada; yang hilang hanya dokumen dan rapat ganda." },
+      { "k": "Baseline tetap", "t": "Tindakan hemat seperti VSD tidak membuat baseline energi disesuaikan agar penghematan terlihat di EnPI." }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Petakan dokumen lama dan susun piramida terpadu",
+      "cara": "Kumpulkan semua manual, prosedur, dan instruksi kerja keempat sistem. Kelompokkan topik yang sama menjadi prosedur bersama dan pertahankan prosedur khas. Tulis matriks silang klausul di lampiran manual terpadu.",
+      "kenapa": "Tanpa peta, dokumen ganda tetap tersembunyi dan aturan bisa saling bertentangan.",
+      "hasil": "Manual terpadu, daftar prosedur bersama dan khas, serta matriks silang klausul.",
+      "contoh": {
+        "judul": "Peta dokumen PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Jenis", "Sebelum", "Sesudah", "Catatan"],
+          "rows": [
+            ["Manual", "4", "1", "Manual terpadu tipis"],
+            ["Prosedur", "40", "18", "Bersama dan khas"],
+            ["Instruksi kerja", "22", "11", "Satu per area untuk operasi"],
+            ["Total", "66", "30", "Turun 54,5%"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Bangun daftar induk dan aturan rekaman tunggal",
+      "cara": "Tetapkan aturan penomoran, identitas, dan alur persetujuan yang sama. Masukkan semua dokumen ke satu daftar induk dengan pemilik dan jadwal tinjau. Tetapkan masa simpan rekaman bersama dengan memakai kebutuhan terpanjang.",
+      "kenapa": "Satu daftar induk mencegah versi ganda dan memudahkan auditor menelusuri bukti.",
+      "hasil": "Daftar induk, daftar dokumen eksternal, dan matriks masa simpan rekaman.",
+      "contoh": {
+        "judul": "Cuplikan daftar induk PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Dokumen", "Pemilik", "Tinjau berikut", "Standar terkait"],
+          "rows": [
+            ["Manual sistem terintegrasi", "Wakil manajemen", "Maret 2027", "Keempatnya"],
+            ["Prosedur manajemen perubahan terpadu", "Kepala teknik", "Juni 2027", "Keempatnya"],
+            ["Instruksi kerja operasi fryer", "Kepala produksi", "Januari 2027", "Keempatnya"],
+            ["Log harian fryer (rekaman)", "Operator fryer", "Simpan 5 tahun", "Keempatnya"]
+          ]
+        },
+        "catatan": "Masa simpan 5 tahun adalah aturan contoh organisasi."
+      }
+    },
+    {
+      "t": "Susun matriks kompetensi dan komunikasi terpadu",
+      "cara": "Daftar jabatan yang memengaruhi kinerja keempat sistem dan tulis kompetensi wajibnya per lensa. Tandai lisensi yang diwajibkan peraturan beserta tanggal kedaluwarsanya. Buat matriks komunikasi dengan kolom apa, kapan, kepada siapa, bagaimana, dan siapa.",
+      "kenapa": "Pesan yang sama dari satu sumber lebih mudah dipahami pekerja daripada empat pesan terpisah.",
+      "hasil": "Matriks kompetensi, rencana induksi terpadu, dan matriks komunikasi.",
+      "contoh": {
+        "judul": "Cuplikan matriks komunikasi PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Apa", "Kapan", "Kepada siapa", "Bagaimana"],
+          "rows": [
+            ["Kinerja energi, lingkungan, K3, dan aset", "Bulanan", "Manajemen dan kepala bagian", "Rapat sistem terpadu"],
+            ["Bahaya dan pengendalian K3", "Sesuai jadwal P2K3", "Wakil pekerja", "Rapat P2K3"],
+            ["Saran perbaikan dari pekerja", "Setiap saat", "Koordinator sistem", "Kotak saran dan aplikasi"],
+            ["Laporan wajib lingkungan dan energi", "Sesuai peraturan", "Instansi terkait", "Laporan resmi"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Isi tabel penilaian terpadu per kegiatan",
+      "cara": "Tulis kriteria empat lensa lebih dulu. Daftar kegiatan bersama tim lintas fungsi, lalu nilai aspek, risiko K3, porsi energi, dan kekritisan aset. Hitung lensa aktif dan tetapkan tingkat pengendaliannya.",
+      "kenapa": "Jumlah lensa aktif menunjukkan kegiatan mana yang butuh prosedur terpadu paling ketat.",
+      "hasil": "Tabel penilaian terpadu dengan tingkat pengendalian tiap kegiatan.",
+      "contoh": {
+        "judul": "Cuplikan tabel penilaian terpadu PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Kegiatan", "Energi per tahun", "Porsi energi", "SEU"],
+          "rows": [
+            ["Boiler", "16.000 GJ", "46,5%", "Ya"],
+            ["Lini penggiling dan pengemas", "1.500 MWh = 5.400 GJ", "15,7%", "Ya"],
+            ["Fryer (lensa aktif 4)", "4.000 GJ", "11,6%", "Ya"],
+            ["Kompresor", "600 MWh = 2.160 GJ", "6,3%", "Tidak"],
+            ["IPAL", "200 MWh = 720 GJ", "2,1%", "Tidak"]
+          ]
+        },
+        "catatan": "Total energi 34.400 GJ per tahun; kriteria SEU contoh 8%."
+      }
+    },
+    {
+      "t": "Tulis prosedur operasi terpadu untuk kegiatan empat lensa",
+      "cara": "Mulai dari fryer yang aktif di empat lensa. Tulis kriteria operasi energi, lingkungan, K3, dan aset dalam angka. Tambahkan langkah start-up, operasi, shut-down, kondisi abnormal, pemantauan, penyimpangan, dan rekaman.",
+      "kenapa": "Operator cukup membaca satu dokumen yang memuat semua batas penting.",
+      "hasil": "Prosedur operasi terpadu fryer dan log harian empat lensa.",
+      "contoh": {
+        "judul": "Kriteria operasi fryer PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Lensa", "Kriteria", "Pemantauan", "Bila menyimpang"],
+          "rows": [
+            ["Energi", "Pemakaian gas per ton mi dalam batas EnPI", "Tiap giliran", "Lapor koordinator energi"],
+            ["Lingkungan", "Minyak bekas disimpan di wadah tertutup", "Harian", "Bersihkan dan catat"],
+            ["K3", "Sistem pemadam fryer siap, gas terputus otomatis", "Tiap giliran", "Hentikan fryer"],
+            ["Aset", "Suhu minyak dan getaran fan dalam batas pabrikan", "Tiap giliran", "Perintah kerja prioritas"]
+          ]
+        },
+        "catatan": "Angka batas EnPI dan suhu diisi dari data pabrik dan manual pabrikan."
+      }
+    },
+    {
+      "t": "Kendalikan perubahan dengan satu formulir",
+      "cara": "Minta setiap usulan perubahan, permanen maupun sementara, diisi di formulir terpadu. Nilai dampaknya dengan empat lensa dan tetapkan tingkat persetujuan. Lakukan tinjauan sebelum operasi dan tutup formulir setelah dokumen diperbarui.",
+      "kenapa": "Perubahan yang tidak dinilai adalah sumber insiden, pelanggaran, dan kerusakan aset.",
+      "hasil": "Formulir perubahan yang disetujui dan dokumen yang sudah diperbarui.",
+      "contoh": {
+        "judul": "Formulir perubahan VSD fan isap fryer",
+        "tabel": {
+          "head": ["Lensa", "Dampak", "Angka", "Pengendalian"],
+          "rows": [
+            ["Energi", "Daya 37 menjadi 25 kW", "78.000 kWh, Rp113,1 juta per tahun", "Ukur sebelum dan sesudah"],
+            ["K3", "Bahaya panel VSD", "Risiko 3 × 4 menjadi 2 × 4", "LOTO dan APD busur listrik"],
+            ["Aset", "Aset baru", "Payback 1,6 tahun", "Register dan jadwal pemeliharaan"],
+            ["Lingkungan", "Starter lama dilepas", "Tidak ada aspek baru", "Limbah elektronik dikelola"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Terapkan spesifikasi dan prakualifikasi terpadu",
+      "cara": "Tulis syarat empat lensa di spesifikasi pembelian dan kontrak. Nilai peralatan boros energi dengan biaya sepanjang umur. Nilai kontraktor dengan kartu berbobot dan jadikan izin serta lisensi yang berlaku sebagai syarat gugur.",
+      "kenapa": "Pihak luar memengaruhi kinerja keempat sistem walau tanggung jawab tetap di organisasi.",
+      "hasil": "Spesifikasi terpadu, kartu prakualifikasi, dan daftar kontraktor lulus.",
+      "contoh": {
+        "judul": "Kartu prakualifikasi kontraktor pemasang VSD",
+        "tabel": {
+          "head": ["Kriteria", "Bobot", "Kontraktor P", "Kontraktor Q"],
+          "rows": [
+            ["K3 dan lisensi listrik", "30%", "4", "3"],
+            ["Lingkungan dan limbah elektronik", "20%", "3", "4"],
+            ["Mutu teknis", "30%", "5", "4"],
+            ["Data aset dan energi", "20%", "4", "2"],
+            ["Total berbobot (lulus 3,5)", "100%", "4,1, lulus", "3,3, tidak lulus"]
+          ]
+        },
+        "catatan": "P = 1,2 + 0,6 + 1,5 + 0,8 = 4,1; Q = 0,9 + 0,8 + 1,2 + 0,4 = 3,3. Bobot dan batas lulus adalah aturan contoh."
+      }
+    },
+    {
+      "t": "Susun dan uji rencana darurat terpadu",
+      "cara": "Ambil kondisi darurat dari tabel penilaian terpadu dan tulis dampaknya pada korban, lingkungan, energi, dan aset. Hitung sarana seperti genset dan tanggul. Uji dengan latihan yang melibatkan kontraktor dan pemadam kebakaran, lalu catat waktunya.",
+      "kenapa": "Rencana yang belum dilatih sering gagal saat kejadian nyata.",
+      "hasil": "Rencana darurat terpadu, hitungan sarana, dan laporan latihan.",
+      "contoh": {
+        "judul": "Hitungan genset dan latihan padam listrik PT Sari Gandum Bekasi",
+        "tabel": {
+          "head": ["Butir", "Hitungan", "Hasil"],
+          "rows": [
+            ["Beban kritis", "40 + 30 + 10", "80 kW"],
+            ["Daya semu", "80 ÷ 0,8", "100 kVA"],
+            ["Kapasitas dengan cadangan", "100 × 1,25", "125 kVA"],
+            ["Status latihan", "Genset mengambil beban dalam target", "Diulang tiap semester"]
+          ]
+        },
+        "catatan": "Faktor daya 0,8 dan cadangan 25% adalah aturan contoh; frekuensi latihan ditetapkan organisasi."
+      }
+    }
+  ],
+  "rangkuman": [
+    "Klausul 7 keempat standar hampir sama, sedangkan klausul 8 punya bagian bersama dan bagian khas tiap standar.",
+    "Dokumen terpadu disusun bertingkat dan dikendalikan lewat satu daftar induk, dan rekaman bersama disimpan dengan masa simpan terpanjang.",
+    "Satu matriks kompetensi dan komunikasi melayani keempat sistem, tetapi P2K3, lisensi, dan laporan wajib tetap utuh.",
+    "Tabel penilaian terpadu menilai tiap kegiatan dengan empat lensa, dan jumlah lensa aktif menentukan tingkat pengendaliannya.",
+    "Prosedur operasi terpadu menulis kriteria terukur untuk tiap lensa, dan penyimpangannya dihitung dalam energi dan rupiah.",
+    "Setiap perubahan, termasuk perubahan sementara, dinilai dengan satu formulir sebelum dijalankan, dan baseline energi tidak diubah karena tindakan hemat.",
+    "Pengadaan memakai biaya sepanjang umur dan prakualifikasi empat lensa, sedangkan rencana darurat terpadu diuji dengan latihan berkala."
+  ],
+  "cek": [
+    { "q": "Apakah keempat standar mewajibkan manual sistem?", "a": "Tidak. Manual tidak wajib, tetapi manual terpadu yang tipis berguna sebagai peta sistem dan tempat matriks silang klausul." },
+    { "q": "Standar mana yang punya klausul khusus tanggap darurat?", "a": "ISO 14001 dan ISO 45001, keduanya di klausul 8.2. ISO 50001 dan ISO 55001 menangani gangguan energi dan kegagalan aset lewat perencanaan risiko." },
+    { "q": "Sebuah pabrik punya 50 dokumen sebelum integrasi dan 22 sesudahnya. Berapa penurunannya?", "a": "(50 − 22) ÷ 50 × 100% = 56%." },
+    { "q": "Sebuah kegiatan punya aspek skor 30, risiko K3 4 × 5, porsi energi 3%, dan kekritisan 5 × 4. Berapa lensa aktifnya?", "a": "Aspek 30 di bawah 36, tidak aktif. Risiko 20 di atas 15, aktif. Porsi 3% di bawah 8%, bukan SEU. Kekritisan 20, kelas A, aktif. Jadi 2 lensa aktif dan kegiatan ini mendapat prosedur terpadu dengan pemantauan harian." },
+    { "q": "Kriteria chiller 0,70 kW per TR, aktual 0,80 kW per TR pada 300 TR selama 500 jam sebulan. Berapa energi terbuang?", "a": "Kelebihan daya = 0,10 × 300 = 30 kW. Energi terbuang = 30 × 500 = 15.000 kWh per bulan." },
+    { "q": "Mengapa baseline energi tidak disesuaikan setelah VSD dipasang?", "a": "Karena VSD adalah tindakan perbaikan, bukan perubahan faktor statis. Bila baseline disesuaikan, penghematan VSD hilang dari EnPI." },
+    { "q": "Beban kritis 90 kW, faktor daya 0,8, dan cadangan 25%. Berapa kapasitas genset minimum?", "a": "90 ÷ 0,8 = 112,5 kVA, lalu 112,5 × 1,25 = 140,6 kVA. Genset dipilih dari ukuran pasaran di atasnya." }
+  ]
+}

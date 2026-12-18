@@ -1,0 +1,1549 @@
+{
+  "kode": "5Y.06",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Sistem uap seperti peredaran darah: boiler jantungnya, pipa uap pembuluh nadinya, alat proses organnya, dan pipa kondensat pembuluh baliknya."
+      },
+      {
+        "k": "Pos energi terbesar",
+        "t": "Di pabrik tekstil, kertas, makanan, gula, dan sawit, bahan bakar boiler sering menjadi biaya energi terbesar. Penghematan beberapa persen saja bernilai ratusan juta sampai miliaran rupiah per tahun."
+      },
+      {
+        "k": "Aman dan sah",
+        "t": "Boiler adalah pesawat uap bertekanan. Optimasi hanya sah bila pesawat punya izin pemakaian dan dilayani operator kelas I atau II yang berlisensi."
+      }
+    ],
+    "bisa": [
+      "Menyusun neraca uap dan menghitung biaya uap per ton sesuai alur asesmen ASME EA-3.",
+      "Menghitung efisiensi boiler dengan metode langsung dan tidak langsung, serta udara lebih dari O2 gas buang.",
+      "Menghitung laju blowdown, manfaat economizer, rugi isolasi, rugi steam trap, flash steam, dan manfaat kondensat kembali.",
+      "Menggabungkan beberapa peluang menjadi penghematan bahan bakar total tanpa hitung ganda.",
+      "Memeriksa kesesuaian izin pesawat uap, kelas operator, jumlah operator per sif, dan masa berlaku Lisensi K3."
+    ],
+    "hasil": "Satu lembar asesmen sistem uap untuk satu pabrik: neraca dan biaya uap, hasil uji efisiensi boiler, lembar setel udara bakar, register survei steam trap, hitungan kondensat dan flash steam, tabel penghematan berurutan, serta daftar periksa operator dan izin pesawat uap.",
+    "bekal": "Sebaiknya kamu sudah mengenal satuan energi (kJ, kWh, GJ), cara membaca meter, dan proses produksi yang memakai uap di tempat kerjamu."
+  },
+  "singkatan": [
+    {
+      "s": "ASME",
+      "p": "American Society of Mechanical Engineers",
+      "a": "Himpunan insinyur mesin Amerika Serikat yang menerbitkan standar boiler dan standar asesmen energi, termasuk EA-3."
+    },
+    {
+      "s": "EA",
+      "p": "Energy Assessment",
+      "a": "Kode keluarga standar asesmen energi ASME; EA-3 khusus untuk sistem uap."
+    },
+    {
+      "s": "PTC",
+      "p": "Performance Test Code",
+      "a": "Kode uji kinerja ASME; PTC 4 dipakai untuk menguji generator uap berbahan bakar."
+    },
+    {
+      "s": "TDS",
+      "p": "Total Dissolved Solids",
+      "a": "Total padatan terlarut dalam air, dinyatakan dalam ppm; dasar pengaturan blowdown."
+    },
+    {
+      "s": "GCV",
+      "p": "Gross Calorific Value",
+      "a": "Nilai kalor atas bahan bakar, termasuk panas pengembunan uap air hasil pembakaran."
+    },
+    {
+      "s": "NCV",
+      "p": "Net Calorific Value",
+      "a": "Nilai kalor bawah bahan bakar, yaitu nilai kalor atas dikurangi panas pengembunan uap air."
+    },
+    {
+      "s": "CO",
+      "p": "Karbon monoksida",
+      "a": "Gas beracun tanda pembakaran tidak sempurna; dipantau bersama O2 saat menyetel burner."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Penggerak kecepatan variabel untuk motor fan atau pompa agar putarannya mengikuti beban."
+    },
+    {
+      "s": "DN",
+      "p": "Diameter Nominal",
+      "a": "Ukuran nominal pipa, misalnya DN 100 berdiameter luar 114,3 mm."
+    },
+    {
+      "s": "UU",
+      "p": "Undang-Undang",
+      "a": "Peraturan setingkat undang-undang, misalnya Undang-Undang Uap 1930 dan UU 1/1970 tentang Keselamatan Kerja."
+    },
+    {
+      "s": "PP",
+      "p": "Peraturan Pemerintah",
+      "a": "Peraturan pelaksana undang-undang; untuk konservasi energi berlaku PP 33/2023."
+    },
+    {
+      "s": "TOE",
+      "p": "Tonnes of Oil Equivalent",
+      "a": "Satuan setara ton minyak untuk menjumlahkan berbagai jenis energi; dipakai untuk ambang wajib manajemen energi."
+    },
+    {
+      "s": "K3",
+      "p": "Keselamatan dan Kesehatan Kerja",
+      "a": "Segala kegiatan untuk melindungi tenaga kerja dari kecelakaan dan penyakit akibat kerja."
+    },
+    {
+      "s": "SKKNI",
+      "p": "Standar Kompetensi Kerja Nasional Indonesia",
+      "a": "Rumusan kemampuan kerja yang menjadi dasar sertifikat kompetensi operator pesawat uap."
+    },
+    {
+      "s": "SLTA",
+      "p": "Sekolah Lanjutan Tingkat Atas",
+      "a": "Pendidikan setingkat SMA atau SMK; syarat pendidikan minimal operator kelas I bila tanpa pengalaman 2 tahun."
+    },
+    {
+      "s": "SMA",
+      "p": "Sekolah Menengah Atas",
+      "a": "Pendidikan menengah atas umum."
+    },
+    {
+      "s": "SMK",
+      "p": "Sekolah Menengah Kejuruan",
+      "a": "Pendidikan menengah atas kejuruan."
+    },
+    {
+      "s": "SLTP",
+      "p": "Sekolah Lanjutan Tingkat Pertama",
+      "a": "Pendidikan setingkat SMP; syarat pendidikan minimal operator kelas II bila tanpa pengalaman 1 tahun."
+    },
+    {
+      "s": "SMP",
+      "p": "Sekolah Menengah Pertama",
+      "a": "Pendidikan menengah pertama."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Organisasi internasional penyusun standar, termasuk ISO 50001 tentang sistem manajemen energi."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Uap jenuh",
+      "a": "Uap yang suhunya sama dengan suhu didih pada tekanannya.",
+      "contoh": "Uap jenuh 10 barg bersuhu sekitar 184 °C."
+    },
+    {
+      "t": "Entalpi",
+      "a": "Kandungan energi per kilogram air atau uap, dibaca dari tabel uap.",
+      "contoh": "Entalpi uap jenuh 10 barg sekitar 2.781 kJ/kg, dan air 90 °C sekitar 377 kJ/kg."
+    },
+    {
+      "t": "Panas laten",
+      "a": "Panas yang dilepas uap saat berubah menjadi air pada tekanan tetap.",
+      "contoh": "Pada 4 barg panas latennya sekitar 2.108 kJ/kg, lebih besar dari 1.999 kJ/kg pada 10 barg."
+    },
+    {
+      "t": "Kondensat",
+      "a": "Air panas hasil pengembunan uap setelah panasnya dipakai.",
+      "contoh": "Kondensat dari mesin celup dikumpulkan lalu dipompa kembali ke tangki air umpan."
+    },
+    {
+      "t": "Udara lebih",
+      "a": "Udara pembakaran di atas kebutuhan teoretis, dibaca dari kadar O2 gas buang.",
+      "contoh": "O2 3% berarti udara lebih sekitar 16,7%."
+    },
+    {
+      "t": "Blowdown",
+      "a": "Pembuangan sebagian air boiler agar padatan terlarut tetap di bawah batas.",
+      "contoh": "Uap 8.000 kg/jam dengan TDS air umpan 250 ppm dan batas 3.500 ppm butuh blowdown 615,4 kg/jam."
+    },
+    {
+      "t": "Economizer",
+      "a": "Penukar panas yang memanaskan air umpan dengan panas gas buang.",
+      "contoh": "Economizer menaikkan suhu air umpan 30 °C dan menghemat sekitar 300 kW panas."
+    },
+    {
+      "t": "Steam trap",
+      "a": "Katup otomatis yang membuang kondensat dan udara tetapi menahan uap.",
+      "contoh": "Trap pelampung dipasang di keluaran penukar panas berbeban berubah."
+    },
+    {
+      "t": "Flash steam",
+      "a": "Uap yang terbentuk saat kondensat panas turun ke tekanan lebih rendah.",
+      "contoh": "Kondensat 7 barg yang turun ke 0,5 barg menghasilkan sekitar 11,4% flash steam."
+    },
+    {
+      "t": "Neraca uap",
+      "a": "Perbandingan uap yang diproduksi dengan jumlah uap yang dipakai semua pemakai.",
+      "contoh": "Produksi 12,0 t/jam dan pemakaian 10,2 t/jam berarti selisih 15%."
+    },
+    {
+      "t": "Pesawat uap",
+      "a": "Ketel uap dan pesawat lain yang terhubung dengannya dan bekerja di atas tekanan udara biasa.",
+      "contoh": "Ketel uap, sterilizer, dan pemanas minyak dilayani operator pesawat uap."
+    },
+    {
+      "t": "Lisensi K3",
+      "a": "Kartu tanda kewenangan untuk bertugas sebagai operator pesawat uap, berlaku 5 tahun.",
+      "contoh": "Lisensi terbit 1 Agustus 2025 berlaku sampai 1 Agustus 2030."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Sifat Uap Jenuh dan Tabel Uap",
+      "inti": "Setiap tekanan uap jenuh punya satu suhu, satu entalpi air, dan satu panas laten.",
+      "butir": [
+        {
+          "k": "Panas sensibel",
+          "t": "Panas yang menaikkan suhu air sampai titik didih, ditulis hf."
+        },
+        {
+          "k": "Panas laten",
+          "t": "Panas yang mengubah air mendidih menjadi uap pada suhu tetap, ditulis hfg."
+        },
+        {
+          "k": "Entalpi uap",
+          "t": "Entalpi uap jenuh hg sama dengan hf ditambah hfg."
+        },
+        {
+          "k": "Tekanan terukur",
+          "t": "Tekanan barg dihitung di atas atmosfer; tekanan absolut kira-kira barg ditambah 1,01 bar."
+        },
+        {
+          "k": "Arah perubahan",
+          "t": "Makin rendah tekanan, makin rendah suhu jenuh dan makin besar panas laten per kilogram."
+        }
+      ],
+      "analogi": "Tabel uap seperti daftar harga tetap di kantin: begitu kamu tahu tekanannya, suhu dan panasnya sudah tertulis dan tidak bisa ditawar.",
+      "rumus": "hg = hf + hfg; contoh 10 barg: 781 + 1.999 ≈ 2.781 kJ/kg (selisih 1 karena pembulatan)"
+    },
+    {
+      "nama": "Neraca Energi Boiler",
+      "inti": "Energi bahan bakar yang masuk sama dengan panas ke uap ditambah semua rugi.",
+      "butir": [
+        {
+          "k": "Masukan",
+          "t": "Energi bahan bakar sama dengan laju bahan bakar dikali nilai kalornya, GCV atau NCV."
+        },
+        {
+          "k": "Keluaran berguna",
+          "t": "Panas ke uap sama dengan laju uap dikali selisih entalpi uap dan entalpi air umpan."
+        },
+        {
+          "k": "Rugi utama",
+          "t": "Gas buang kering, uap air dari hidrogen, kadar air bahan bakar, tidak terbakar, radiasi, dan blowdown."
+        },
+        {
+          "k": "Basis nilai kalor",
+          "t": "Efisiensi berbasis GCV lebih rendah daripada berbasis NCV untuk boiler yang sama."
+        }
+      ],
+      "analogi": "Neraca boiler seperti dompet gajian: uang masuk sama dengan uang yang ditabung ditambah semua pengeluaran, sekecil apa pun.",
+      "rumus": "Efisiensi = ṁ uap × (h uap − h air umpan) ÷ (ṁ bahan bakar × GCV) × 100% = 100% − jumlah rugi"
+    },
+    {
+      "nama": "Kimia Pembakaran dan Udara Lebih",
+      "inti": "Bahan bakar butuh udara teoretis, ditambah sedikit udara lebih agar terbakar habis.",
+      "butir": [
+        {
+          "k": "Udara teoretis",
+          "t": "Sekitar 11,6 kg udara per kg karbon, 34,8 kg per kg hidrogen, dan 4,35 kg per kg sulfur."
+        },
+        {
+          "k": "Udara kurang",
+          "t": "Muncul CO, jelaga, dan risiko ledakan di ruang bakar."
+        },
+        {
+          "k": "Udara berlebihan",
+          "t": "Udara ekstra ikut dipanaskan lalu terbuang ke cerobong sebagai rugi gas buang kering."
+        },
+        {
+          "k": "Pembacaan O2",
+          "t": "Udara lebih kira-kira O2 dibagi (21 − O2), dengan O2 gas buang basis kering."
+        }
+      ],
+      "analogi": "Membakar bahan bakar seperti meniup arang sate: tiupan terlalu lemah membuat asap, tiupan terlalu kencang malah membawa panas pergi.",
+      "rumus": "Udara lebih ≈ O2 ÷ (21 − O2) × 100%; rugi gas buang kering = m gas × Cp × (T gas − T udara) ÷ GCV × 100%"
+    },
+    {
+      "nama": "Dasar Hukum Pesawat Uap di Indonesia",
+      "inti": "Pesawat uap wajib berizin pemakaian dan dilayani operator yang kompeten dan berwenang.",
+      "butir": [
+        {
+          "k": "Undang-Undang Uap 1930",
+          "t": "Melarang menjalankan pesawat uap tanpa surat izin yang terbit setelah pemeriksaan dan percobaan."
+        },
+        {
+          "k": "Peraturan Uap 1930",
+          "t": "Memuat syarat teknis pesawat uap dan perlengkapannya."
+        },
+        {
+          "k": "UU 1/1970",
+          "t": "Undang-undang pokok keselamatan kerja di semua tempat kerja yang punya sumber bahaya."
+        },
+        {
+          "k": "Permenaker 4/2025",
+          "t": "Mengatur operator pesawat uap kelas I dan II, sertifikat kompetensi kerja, dan Lisensi K3."
+        },
+        {
+          "k": "PP 33/2023",
+          "t": "Mewajibkan manajemen energi bagi industri dengan konsumsi energi mulai 4.000 TOE per tahun."
+        }
+      ],
+      "analogi": "Izin pesawat uap seperti surat laik jalan kendaraan, sedangkan Lisensi K3 seperti surat izin mengemudi: keduanya wajib, dan yang satu tidak menggantikan yang lain."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Bagian Sistem Uap dan Alur Asesmen ASME EA-3",
+      "poin": "Sistem uap dinilai utuh dari pembangkitan sampai kondensat, lalu diringkas menjadi neraca uap dan biaya uap per ton.",
+      "butir": [
+        {
+          "k": "Pembangkitan",
+          "t": "Boiler, burner, fan, pompa air umpan, deaerator, dan pengolahan air."
+        },
+        {
+          "k": "Distribusi",
+          "t": "Pipa induk, katup, katup penurun tekanan, isolasi, dan steam trap jalur."
+        },
+        {
+          "k": "Pemakaian akhir",
+          "t": "Alat yang memakai panas uap, misalnya penukar panas, mesin celup, pengering, dan sterilizer."
+        },
+        {
+          "k": "Pemulihan",
+          "t": "Jaringan kondensat, tangki flash, dan pemanfaatan panas buang."
+        },
+        {
+          "k": "Alur ASME EA-3",
+          "t": "Pengorganisasian, pelaksanaan di lokasi, analisis data, serta laporan dan dokumentasi."
+        },
+        {
+          "k": "Status standar",
+          "t": "ASME EA-3-2009 ditegaskan ulang 2019 dan berstatus stabilized maintenance."
+        },
+        {
+          "k": "Rumus biaya uap",
+          "t": "Biaya per ton sama dengan (h uap − h air umpan) dibagi efisiensi, dikali harga energi bahan bakar."
+        }
+      ],
+      "analogi": "Neraca uap seperti meteran air rumah dan jumlah air yang dipakai tiap keran: bila meteran jauh lebih besar, pasti ada pipa bocor atau keran lupa ditutup.",
+      "ingat": "Hitung biaya uap per ton lebih dulu, karena semua peluang distribusi dinilai dengan angka itu.",
+      "studi": {
+        "judul": "Neraca dan Biaya Uap Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Lembar biaya dan neraca uap (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Panas per ton uap",
+                "2.781 − 377",
+                "2,404 GJ"
+              ],
+              [
+                "Energi bahan bakar per ton",
+                "2,404 ÷ 0,82",
+                "2,932 GJ"
+              ],
+              [
+                "Biaya bahan bakar per ton",
+                "2,932 × Rp 120.000",
+                "Rp 351.800"
+              ],
+              [
+                "Selisih neraca",
+                "12,0 − 10,2 t/jam",
+                "1,8 t/jam (15%)"
+              ],
+              [
+                "Nilai selisih per tahun",
+                "1,8 × Rp 351.800 × 7.000",
+                "Rp 4,43 miliar"
+              ]
+            ]
+          },
+          "catatan": "Harga gas Rp 120.000 per GJ adalah angka ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Efisiensi Boiler Metode Langsung dan Tidak Langsung",
+      "poin": "Metode langsung memberi satu angka efisiensi dengan cepat, sedangkan metode tidak langsung menunjukkan rugi mana yang harus ditekan.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "Efisiensi boiler adalah porsi energi bahan bakar yang masuk ke uap."
+        },
+        {
+          "k": "Metode langsung",
+          "t": "Panas ke uap dibagi energi bahan bakar, dikali 100%."
+        },
+        {
+          "k": "Metode tidak langsung",
+          "t": "Seratus persen dikurangi jumlah semua rugi, misalnya gas buang kering, uap air, tidak terbakar, dan radiasi."
+        },
+        {
+          "k": "Basis nilai kalor",
+          "t": "Selalu tulis GCV atau NCV; untuk gas alam selisih efisiensinya bisa sekitar 9 poin persen."
+        },
+        {
+          "k": "Kode uji",
+          "t": "ASME PTC 4 memuat pendekatan masukan-keluaran dan neraca energi untuk generator uap."
+        },
+        {
+          "k": "Rumus penghematan",
+          "t": "Bahan bakar dihemat sama dengan F lama × (1 − η lama ÷ η baru)."
+        }
+      ],
+      "analogi": "Metode langsung seperti menimbang badan: kamu tahu beratnya. Metode tidak langsung seperti cek darah lengkap: kamu tahu penyebabnya.",
+      "ingat": "Kenaikan efisiensi dari 76% ke 80% menghemat 5% bahan bakar, bukan 4%.",
+      "studi": {
+        "judul": "Uji Efisiensi Boiler Batu Bara",
+        "keluaran": {
+          "judul": "Lembar uji efisiensi metode langsung (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Nilai",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Panas ke uap",
+                "24.040 MJ/jam",
+                "10.000 × (2.781 − 377)"
+              ],
+              [
+                "GCV batu bara",
+                "20,934 MJ/kg",
+                "5.000 kkal/kg × 4,1868"
+              ],
+              [
+                "Masukan bahan bakar",
+                "32.448 MJ/jam",
+                "1.550 × 20,934"
+              ],
+              [
+                "Efisiensi",
+                "74,1%",
+                "Basis GCV"
+              ],
+              [
+                "Batu bara per tahun",
+                "11.160 ton",
+                "1.550 kg/jam × 7.200 jam"
+              ],
+              [
+                "Penghematan bila 78%",
+                "558 ton",
+                "11.160 × (1 − 74,1 ÷ 78)"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Rasio Udara Bakar dan O2 Gas Buang",
+      "poin": "Udara lebih dibaca dari O2 gas buang dan diturunkan sampai batas aman yang ditandai naiknya CO.",
+      "butir": [
+        {
+          "k": "Udara teoretis",
+          "t": "Udara teoretis = (11,6 C + 34,8 (H − O/8) + 4,35 S) ÷ 100 kg per kg bahan bakar."
+        },
+        {
+          "k": "Rumus udara lebih",
+          "t": "Udara lebih ≈ O2 ÷ (21 − O2) × 100%, dengan O2 basis kering."
+        },
+        {
+          "k": "Rugi gas buang",
+          "t": "Rugi = m gas × Cp × (T gas − T udara) ÷ GCV × 100%; naik bila udara lebih atau suhu gas tinggi."
+        },
+        {
+          "k": "Titik ukur",
+          "t": "Ukur setelah alat pemulih panas terakhir dan pastikan tidak ada udara bocor sebelum titik ukur."
+        },
+        {
+          "k": "Pengaman CO",
+          "t": "Bila CO naik tajam, udara sudah terlalu sedikit dan harus ditambah lagi."
+        },
+        {
+          "k": "Kendali otomatis",
+          "t": "O2 trim dan fan berpenggerak VSD menjaga setelan di semua beban."
+        }
+      ],
+      "analogi": "Udara lebih seperti nasi tambahan untuk tamu hajatan: sedikit cadangan perlu agar semua kebagian, tetapi terlalu banyak berarti makanan terbuang.",
+      "ingat": "Turunkan O2 sampai CO mulai naik, lalu mundur sedikit sebagai batas aman.",
+      "studi": {
+        "judul": "Penyetelan Burner Boiler Minyak",
+        "keluaran": {
+          "judul": "Lembar setel udara bakar (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Sebelum",
+              "Sesudah"
+            ],
+            "rows": [
+              [
+                "O2 gas buang",
+                "7%",
+                "3%"
+              ],
+              [
+                "Udara lebih",
+                "50%",
+                "16,7%"
+              ],
+              [
+                "Udara aktual",
+                "21,30 kg/kg",
+                "16,57 kg/kg"
+              ],
+              [
+                "Gas buang kering",
+                "21,22 kg/kg",
+                "16,49 kg/kg"
+              ],
+              [
+                "Rugi gas buang kering",
+                "9,57%",
+                "7,44%"
+              ],
+              [
+                "Efisiensi boiler",
+                "80,00%",
+                "82,13%"
+              ],
+              [
+                "Minyak dihemat per tahun",
+                "-",
+                "38.900 liter"
+              ]
+            ]
+          },
+          "catatan": "Dengan syarat CO tetap rendah setelah penyetelan."
+        }
+      }
+    },
+    {
+      "judul": "Blowdown, Air Umpan, dan Economizer",
+      "poin": "Blowdown dijaga sesuai batas TDS, panasnya dipulihkan, dan economizer memanaskan air umpan dengan panas gas buang.",
+      "butir": [
+        {
+          "k": "Fungsi blowdown",
+          "t": "Membuang padatan terlarut agar tidak timbul busa, air terbawa, dan kerak."
+        },
+        {
+          "k": "Rumus blowdown",
+          "t": "Blowdown = ṁ uap × TDS air umpan ÷ (TDS batas − TDS air umpan)."
+        },
+        {
+          "k": "Blowdown berlebihan",
+          "t": "TDS dijaga jauh di bawah batas sehingga air jenuh panas terbuang sia-sia."
+        },
+        {
+          "k": "Pemulihan panas",
+          "t": "Tangki flash dan penukar panas memanfaatkan panas blowdown untuk air make-up."
+        },
+        {
+          "k": "Rumus economizer",
+          "t": "Panas dipulihkan = ṁ air umpan × cp × kenaikan suhu; bahan bakar dihemat ≈ panas ÷ efisiensi."
+        },
+        {
+          "k": "Batas economizer",
+          "t": "Untuk bahan bakar bersulfur, suhu gas keluar dijaga di atas titik embun asam."
+        }
+      ],
+      "analogi": "Blowdown seperti menguras sebagian air kolam ikan supaya kotorannya tidak menumpuk; terlalu sering menguras berarti membuang air bersih yang sudah dihangatkan.",
+      "ingat": "Atur blowdown dari TDS yang terukur, bukan dari perasaan.",
+      "studi": {
+        "judul": "Koreksi Blowdown dan Pemasangan Economizer",
+        "keluaran": {
+          "judul": "Lembar hitung blowdown dan economizer (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Blowdown pada 3.500 ppm",
+                "8.000 × 250 ÷ 3.250",
+                "615,4 kg/jam"
+              ],
+              [
+                "Blowdown pada 2.000 ppm",
+                "8.000 × 250 ÷ 1.750",
+                "1.142,9 kg/jam"
+              ],
+              [
+                "Kelebihan blowdown",
+                "1.142,9 − 615,4",
+                "527,5 kg/jam"
+              ],
+              [
+                "Energi bahan bakar terbuang",
+                "527,5 × 655 ÷ 3.600 ÷ 0,82",
+                "117,1 kW"
+              ],
+              [
+                "Panas economizer",
+                "8.615,4 × 4,19 × 30 ÷ 3.600",
+                "300,8 kW"
+              ],
+              [
+                "Gas dihemat economizer",
+                "300,8 ÷ 0,82 × 7.000 jam",
+                "9.243 GJ per tahun"
+              ]
+            ]
+          },
+          "catatan": "Nilai economizer sekitar Rp 1,11 miliar per tahun pada harga gas ilustrasi Rp 120.000 per GJ."
+        }
+      }
+    },
+    {
+      "judul": "Isolasi, Kebocoran, dan Tekanan Uap Optimal pada Distribusi",
+      "poin": "Pipa dan katup diisolasi, dan tekanan distribusi dipilih dari kebutuhan suhu pemakai serta batas kecepatan uap di pipa.",
+      "butir": [
+        {
+          "k": "Rumus rugi pipa",
+          "t": "Q = h × A × ΔT, dengan h koefisien gabungan konveksi dan radiasi."
+        },
+        {
+          "k": "Katup dan flensa",
+          "t": "Jaket isolasi lepas-pasang mencegah katup dan flensa dibiarkan telanjang."
+        },
+        {
+          "k": "Tekanan rendah",
+          "t": "Panas laten lebih besar, suhu jenuh lebih rendah, dan rugi flash serta radiasi lebih kecil."
+        },
+        {
+          "k": "Batas tekanan rendah",
+          "t": "Suhu jenuh harus cukup untuk pemakai, misalnya 4 barg hanya sekitar 152 °C."
+        },
+        {
+          "k": "Batas kecepatan",
+          "t": "Pedoman praktik yang banyak dipakai pemasok membatasi uap jenuh sekitar 25 sampai 40 m/s."
+        },
+        {
+          "k": "Strategi",
+          "t": "Distribusikan pada tekanan cukup tinggi, lalu turunkan dengan katup penurun tekanan di dekat pemakai."
+        },
+        {
+          "k": "Iklim tropis",
+          "t": "Isolasi basah karena hujan kehilangan daya isolasi dan memicu korosi di bawah isolasi."
+        }
+      ],
+      "analogi": "Pipa uap tanpa isolasi seperti termos tanpa tutup: isinya tetap panas sebentar, tetapi panasnya terus lari ke udara.",
+      "ingat": "Tekanan lebih rendah hemat hanya bila suhu pemakai terpenuhi dan pipa masih sanggup.",
+      "studi": {
+        "judul": "Isolasi Pipa Uap DN 100 Sepanjang 60 m",
+        "keluaran": {
+          "judul": "Lembar hitung isolasi pipa (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Luas per meter",
+                "π × 0,1143",
+                "0,359 m²/m"
+              ],
+              [
+                "Rugi per meter",
+                "14 × 0,359 × 145",
+                "729 W/m"
+              ],
+              [
+                "Rugi 60 m",
+                "729 × 60",
+                "43,7 kW"
+              ],
+              [
+                "Rugi dihemat 90%",
+                "0,9 × 43,7",
+                "39,4 kW"
+              ],
+              [
+                "Gas dihemat per tahun",
+                "39,4 × 8.000 ÷ 0,82",
+                "1.383,8 GJ"
+              ],
+              [
+                "Nilai per tahun",
+                "1.383,8 × Rp 120.000",
+                "Rp 166,1 juta"
+              ]
+            ]
+          },
+          "catatan": "Koefisien 14 W/m²·K dan harga gas adalah angka ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Steam Trap dan Survei Trap",
+      "poin": "Trap yang sehat membuang kondensat dan menahan uap; survei berkala dengan uji suhu dan ultrasonik menemukan trap yang gagal.",
+      "butir": [
+        {
+          "k": "Fungsi",
+          "t": "Membuang kondensat, udara, dan gas tak terkondensasi, sambil menahan uap."
+        },
+        {
+          "k": "Jenis",
+          "t": "Mekanis (pelampung, ember terbalik), termostatik (tekanan seimbang, bimetal), dan termodinamik (cakram)."
+        },
+        {
+          "k": "Gagal terbuka",
+          "t": "Uap hidup lolos, bahan bakar boros, dan tekanan jaringan kondensat naik."
+        },
+        {
+          "k": "Gagal tertutup",
+          "t": "Kondensat tertahan, alat lambat panas, dan bisa terjadi pukulan air."
+        },
+        {
+          "k": "Uji suhu",
+          "t": "Menemukan trap dingin, tetapi tidak bisa membedakan kondensat panas dari uap bocor."
+        },
+        {
+          "k": "Uji ultrasonik",
+          "t": "Trap sehat berbunyi putus-putus sesuai siklus; trap bocor berdesis terus-menerus."
+        },
+        {
+          "k": "Rumus Napier",
+          "t": "Rugi uap ≈ 0,52 × Cd × A × P, dengan A dalam mm² dan P tekanan absolut dalam bar."
+        }
+      ],
+      "analogi": "Steam trap seperti penjaga pintu kamar mandi: air boleh keluar, tetapi orang yang belum selesai mandi tidak boleh ikut keluar.",
+      "ingat": "Tanpa register bernomor, program trap tidak bisa diukur dan tidak bisa dipertahankan.",
+      "studi": {
+        "judul": "Survei 120 Steam Trap Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Ringkasan register survei trap (fiktif)",
+          "tabel": {
+            "head": [
+              "Kelompok",
+              "Jumlah",
+              "Rugi uap",
+              "Tindakan"
+            ],
+            "rows": [
+              [
+                "Sehat",
+                "105",
+                "-",
+                "Uji lagi sesuai jadwal"
+              ],
+              [
+                "Gagal terbuka",
+                "9",
+                "185,4 kg/jam",
+                "Ganti atau perbaiki segera"
+              ],
+              [
+                "Tersumbat",
+                "6",
+                "-",
+                "Bersihkan saringan, periksa trap"
+              ],
+              [
+                "Total",
+                "120",
+                "1.483,2 ton per tahun",
+                "Nilai sekitar Rp 521,8 juta"
+              ]
+            ]
+          },
+          "catatan": "Trap gagal 15 dari 120 atau 12,5%. Rugi per trap 20,6 kg/jam dari rumus Napier dengan lubang 3 mm pada 7 barg."
+        }
+      }
+    },
+    {
+      "judul": "Pengembalian Kondensat dan Flash Steam",
+      "poin": "Kondensat dikembalikan untuk menghemat panas, air, dan bahan kimia, sedangkan flash steam dipakai untuk pemanas bertekanan rendah.",
+      "butir": [
+        {
+          "k": "Nilai kondensat",
+          "t": "Membawa panas sensibel, sudah diolah, dan hampir bebas padatan terlarut."
+        },
+        {
+          "k": "Rumus flash",
+          "t": "Fraksi flash = (hf tekanan tinggi − hf tekanan rendah) ÷ hfg tekanan rendah."
+        },
+        {
+          "k": "Pemakai flash",
+          "t": "Pemanas air, pemanas tangki, atau deaerator yang butuh panas pada saat yang sama."
+        },
+        {
+          "k": "Desain jaringan",
+          "t": "Pipa kondensat dirancang untuk aliran dua fasa dan dijaga dari tekanan balik berlebih."
+        },
+        {
+          "k": "Kontaminasi",
+          "t": "Kondensat berisiko tercemar dipantau dengan sensor konduktivitas atau pH dan dialihkan bila tercemar."
+        },
+        {
+          "k": "Rumus manfaat",
+          "t": "Panas dihemat = ṁ kondensat × (h kondensat − h air make-up); bahan bakar = panas ÷ efisiensi."
+        }
+      ],
+      "analogi": "Membuang kondensat seperti membuang air rebusan yang masih panas lalu merebus air dingin lagi dari awal.",
+      "ingat": "Kepulan putih di ujung pipa kondensat terbuka biasanya flash steam, belum tentu uap bocor.",
+      "studi": {
+        "judul": "Tangki Flash dan Kondensat Kembali",
+        "keluaran": {
+          "judul": "Lembar hitung kondensat dan flash steam (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Fraksi flash",
+                "(721 − 468) ÷ 2.225",
+                "11,4%"
+              ],
+              [
+                "Flash steam",
+                "0,1137 × 5.000",
+                "568,5 kg/jam"
+              ],
+              [
+                "Kondensat kembali",
+                "5.000 − 568,5",
+                "4.431,5 kg/jam"
+              ],
+              [
+                "Panas dihemat",
+                "4.431,5 × 251 ÷ 3.600",
+                "309,0 kW"
+              ],
+              [
+                "Gas dihemat per tahun",
+                "309,0 ÷ 0,82 × 7.000 jam",
+                "9.495 GJ"
+              ],
+              [
+                "Air make-up dihemat",
+                "4.431,5 × 7.000",
+                "31.020 m³"
+              ]
+            ]
+          },
+          "catatan": "Nilai gas sekitar Rp 1,14 miliar per tahun pada harga ilustrasi Rp 120.000 per GJ."
+        }
+      }
+    },
+    {
+      "judul": "Keselamatan Operasi Boiler dan Pesawat Uap",
+      "poin": "Pesawat uap wajib berizin pemakaian dan dilayani operator kelas I atau II yang punya sertifikat kompetensi kerja dan Lisensi K3.",
+      "butir": [
+        {
+          "k": "Izin pemakaian",
+          "t": "Undang-Undang Uap 1930 melarang menjalankan pesawat uap tanpa surat izin."
+        },
+        {
+          "k": "Permenaker 4/2025",
+          "t": "Ditetapkan 19 Mei 2025, mencabut aturan operator tahun 1988, dan membagi operator menjadi kelas I dan II."
+        },
+        {
+          "k": "Kelas I",
+          "t": "Usia minimal 20 tahun; berwenang untuk ketel uap lebih dari 10 ton/jam dan mengawasi kelas II."
+        },
+        {
+          "k": "Kelas II",
+          "t": "Usia minimal 19 tahun; berwenang untuk ketel uap paling tinggi 10 ton/jam."
+        },
+        {
+          "k": "Lisensi K3",
+          "t": "Berlaku 5 tahun, diperpanjang paling lambat 30 hari sebelum habis, dan hanya berlaku di perusahaan pemohon."
+        },
+        {
+          "k": "Buku laporan harian",
+          "t": "Tekanan kerja, produksi uap, debit air pengisi, pH air, jumlah bahan bakar, dan tindakan operator."
+        },
+        {
+          "k": "Perubahan",
+          "t": "Economizer, burner baru, atau tekanan kerja baru dibahas dulu dengan pengawas ketenagakerjaan."
+        }
+      ],
+      "analogi": "Izin pesawat uap seperti surat laik jalan kendaraan, sedangkan Lisensi K3 seperti surat izin mengemudi; mobil laik jalan tetap tidak boleh dikemudikan orang tanpa izin mengemudi.",
+      "ingat": "Penghematan energi tidak pernah boleh dibayar dengan melumpuhkan perlengkapan keselamatan.",
+      "studi": {
+        "judul": "Kebutuhan Operator Pabrik Kertas Dua Ketel",
+        "keluaran": {
+          "judul": "Daftar periksa operator pesawat uap (fiktif)",
+          "tabel": {
+            "head": [
+              "Ketel",
+              "Kapasitas",
+              "Kelas II per sif",
+              "Kelas I per sif"
+            ],
+            "rows": [
+              [
+                "Ketel A",
+                "8 t/jam",
+                "1",
+                "0"
+              ],
+              [
+                "Ketel B",
+                "45 t/jam",
+                "2",
+                "1"
+              ],
+              [
+                "Total per sif",
+                "-",
+                "3",
+                "1"
+              ],
+              [
+                "Total tiga sif",
+                "-",
+                "9",
+                "3"
+              ]
+            ]
+          },
+          "catatan": "Ketel di ruang terpisah, mengikuti Lampiran I Permenaker 4/2025. Lisensi terbit 1 Agustus 2025, perpanjangan paling lambat 2 Juli 2030."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah: optimasi sistem uap dan boiler."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang mengikuti aliran uap: sistem dan asesmen, boiler dan pembakaran, blowdown dan economizer, distribusi sampai kondensat, lalu keselamatan dan penghematan."
+      },
+      {
+        "k": "Alur",
+        "t": "Hasil cabang awal, yaitu biaya uap dan efisiensi, dipakai untuk menilai peluang di cabang berikutnya."
+      }
+    ],
+    "cabang": [
+      "Sistem uap dan asesmen ASME EA-3: pembangkitan, distribusi, pemakaian akhir, dan kondensat dinilai utuh, lalu diringkas menjadi neraca uap dan biaya uap per ton.",
+      "Efisiensi dan pembakaran boiler: efisiensi diukur dengan metode langsung dan tidak langsung, dan udara bakar disetel dari O2 dan CO gas buang.",
+      "Blowdown, economizer, dan air umpan: laju blowdown dihitung dari TDS, panasnya dipulihkan, dan economizer memanaskan air umpan dengan panas gas buang.",
+      "Distribusi, trap, dan kondensat: isolasi dan tekanan uap yang tepat, survei steam trap berkala, serta kondensat dan flash steam yang dimanfaatkan.",
+      "Keselamatan dan penghematan: pesawat uap berizin dan dilayani operator kelas I atau II berlisensi, dan penghematan dihitung berurutan tanpa hitung ganda."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Asesmen dan Optimasi Sistem Uap",
+      "alasan": "Biaya uap dan efisiensi boiler harus diketahui dulu, karena keduanya dipakai untuk menilai semua peluang berikutnya.",
+      "langkah": [
+        {
+          "k": "Organisasi asesmen",
+          "klausul": "EA-3 bagian 4",
+          "t": "Sepakati tujuan dan lingkup, bentuk tim, kumpulkan data 12 bulan, dan susun rencana kerja.",
+          "hasil": "Kerangka acuan dan daftar data"
+        },
+        {
+          "k": "Neraca dan biaya uap",
+          "klausul": "EA-3 bagian 5–6",
+          "t": "Bandingkan produksi dengan pemakaian dan hitung biaya uap per ton.",
+          "hasil": "Lembar neraca dan biaya uap"
+        },
+        {
+          "k": "Efisiensi boiler",
+          "klausul": "EA-3 bagian 5–6",
+          "t": "Uji metode langsung dan tidak langsung pada beban stabil.",
+          "hasil": "Lembar uji efisiensi"
+        },
+        {
+          "k": "Pembakaran dan blowdown",
+          "klausul": "EA-3 bagian 5",
+          "t": "Setel udara bakar dari O2 dan CO, lalu cek TDS dan blowdown.",
+          "hasil": "Lembar setel dan catatan TDS"
+        },
+        {
+          "k": "Distribusi dan trap",
+          "klausul": "EA-3 bagian 5",
+          "t": "Survei isolasi, kebocoran, tekanan, dan seluruh steam trap.",
+          "hasil": "Register trap dan daftar isolasi"
+        },
+        {
+          "k": "Kondensat dan flash",
+          "klausul": "EA-3 bagian 5–6",
+          "t": "Petakan kondensat yang kembali dan yang terbuang, lalu hitung flash steam.",
+          "hasil": "Peta kondensat dan hitungan manfaat"
+        },
+        {
+          "k": "Keselamatan",
+          "klausul": "Permenaker 4/2025",
+          "t": "Periksa izin pesawat uap, kelas dan jumlah operator, serta masa berlaku Lisensi K3.",
+          "hasil": "Daftar periksa keselamatan"
+        },
+        {
+          "k": "Laporan",
+          "klausul": "EA-3 bagian 7",
+          "t": "Hitung penghematan berurutan, urutkan peluang, dan susun rekomendasi.",
+          "hasil": "Laporan asesmen sistem uap"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Asesmen Sistem Uap PT Kain Sentosa Majalaya",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Dewi, manajer energi PT Kain Sentosa Majalaya, pabrik tekstil di Jawa Barat (perusahaan fiktif)."
+      },
+      {
+        "k": "Pemicu",
+        "t": "Tagihan gas naik dan direksi ingin menekan biaya energi tanpa mengganti boiler."
+      },
+      {
+        "k": "Temuan awal",
+        "t": "O2 gas buang tinggi, banyak trap berdesis, dan sebagian besar kondensat dibuang ke selokan."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Direktur meminta angka penghematan yang jujur, tidak dihitung dua kali, dan tetap aman bagi boiler."
+      }
+    ],
+    "data": [
+      [
+        "Boiler",
+        "Pipa api gas alam, kapasitas 12 t/jam, uap jenuh 10 barg (2.781 kJ/kg)"
+      ],
+      [
+        "Produksi uap",
+        "Rata-rata 8 t/jam selama 7.000 jam per tahun"
+      ],
+      [
+        "Air umpan",
+        "60 °C (251 kJ/kg), kondensat kembali 25%"
+      ],
+      [
+        "Efisiensi dan harga",
+        "80% basis GCV; gas Rp 120.000 per GJ (ilustrasi)"
+      ],
+      [
+        "Pembakaran",
+        "O2 gas buang 6,5%; uji penyetelan menaikkan efisiensi menjadi 81,5%"
+      ],
+      [
+        "Survei trap",
+        "150 trap; 12 gagal terbuka, perkiraan 15 kg/jam per trap"
+      ],
+      [
+        "Kondensat tambahan",
+        "2.800 kg/jam (35% uap) bisa kembali pada 85 °C (356 kJ/kg) menggantikan air make-up 30 °C (126 kJ/kg)"
+      ]
+    ],
+    "tanya": "Berapa bahan bakar dan biaya dasar, berapa penghematan tiap peluang dan totalnya tanpa hitung ganda, dan apa syarat keselamatan yang harus dipenuhi?",
+    "langkah": [
+      {
+        "t": "Hitung bahan bakar dasar",
+        "isi": "Uap per tahun = 8 × 7.000 = 56.000 t. Panas per ton = 2,781 − 0,251 = 2,53 GJ. Panas = 56.000 × 2,53 = 141.680 GJ. Gas = 141.680 ÷ 0,80 = 177.100 GJ, senilai 177.100 × Rp 120.000 = Rp 21,25 miliar.",
+        "kenapa": "Angka dasar menjadi pembanding semua penghematan."
+      },
+      {
+        "t": "Hitung perbaikan trap",
+        "isi": "Rugi uap = 12 × 15 × 7.000 = 1.260.000 kg = 1.260 t. Panas = 1.260 × 2,53 = 3.187,8 GJ. Gas = 3.187,8 ÷ 0,80 = 3.984,8 GJ, senilai sekitar Rp 478,2 juta.",
+        "kenapa": "Peluang sisi uap dihitung lebih dulu pada efisiensi lama."
+      },
+      {
+        "t": "Hitung kondensat tambahan",
+        "isi": "Panas = 2.800 × (356 − 126) × 7.000 = 4.508.000.000 kJ = 4.508 GJ. Gas = 4.508 ÷ 0,80 = 5.635 GJ, senilai Rp 676,2 juta. Air make-up dihemat 2.800 × 7.000 = 19.600 m³.",
+        "kenapa": "Kondensat panas menggantikan air dingin yang harus dipanaskan dengan gas."
+      },
+      {
+        "t": "Hitung penyetelan udara bakar",
+        "isi": "Sisa gas = 177.100 − 3.984,8 − 5.635 = 167.480,2 GJ. Penghematan = 167.480,2 × (1 − 80 ÷ 81,5) = 3.082,5 GJ, senilai Rp 369,9 juta.",
+        "kenapa": "Efisiensi baru hanya bekerja pada bahan bakar yang tersisa, jadi dihitung terakhir."
+      },
+      {
+        "t": "Jumlahkan tanpa hitung ganda",
+        "isi": "Total = 3.984,8 + 5.635 + 3.082,5 = 12.702,3 GJ, atau 12.702,3 ÷ 177.100 = 7,2% bahan bakar, senilai sekitar Rp 1,52 miliar. Bila efisiensi dihitung pada 177.100 GJ, hasilnya 12.879 GJ dan terlalu besar.",
+        "kenapa": "Penjumlahan langsung melebihkan penghematan sekitar 177 GJ."
+      },
+      {
+        "t": "Periksa syarat keselamatan",
+        "isi": "Ketel 12 t/jam di ruang terpisah butuh 1 operator kelas I per sif, jadi 3 orang untuk tiga sif. Penyetelan burner dan pemasangan O2 trim dicatat di buku laporan harian dan dibahas dengan pengawas ketenagakerjaan.",
+        "kenapa": "Optimasi harus tetap memenuhi Permenaker 4/2025 dan syarat izin pesawat uap."
+      }
+    ],
+    "jawaban": "Bahan bakar dasar 177.100 GJ per tahun (Rp 21,25 miliar). Perbaikan trap menghemat 3.984,8 GJ, kondensat tambahan 5.635 GJ, dan penyetelan udara bakar 3.082,5 GJ, sehingga totalnya 12.702,3 GJ atau 7,2% (sekitar Rp 1,52 miliar per tahun). Pabrik wajib menyediakan 1 operator kelas I berlisensi per sif dan membahas perubahan burner dengan pengawas.",
+    "pelajaran": [
+      {
+        "k": "Urutan hitung",
+        "t": "Hitung peluang sisi uap lebih dulu, lalu terapkan kenaikan efisiensi pada bahan bakar yang tersisa."
+      },
+      {
+        "k": "Peluang murah dulu",
+        "t": "Perbaikan trap dan penyetelan burner berbiaya kecil sering memberi hasil cepat sebelum investasi besar."
+      },
+      {
+        "k": "Keselamatan",
+        "t": "Setiap perubahan pada boiler dicatat, dibahas dengan pengawas, dan dijalankan operator berlisensi."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Organisasikan asesmen dan kumpulkan data awal",
+      "cara": "Sepakati tujuan dan lingkup dengan manajemen. Bentuk tim berisi manajer energi, operator boiler, dan teknisi perawatan. Kumpulkan data bahan bakar, produksi uap, dan log operator 12 bulan.",
+      "kenapa": "Asesmen tanpa data awal membuat kunjungan lapangan tidak terarah.",
+      "hasil": "Kerangka acuan dan daftar data.",
+      "contoh": {
+        "judul": "Daftar data awal PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Data",
+            "Sumber",
+            "Nilai"
+          ],
+          "rows": [
+            [
+              "Produksi uap",
+              "Meter uap dan log operator",
+              "8 t/jam rata-rata"
+            ],
+            [
+              "Jam operasi",
+              "Jadwal produksi",
+              "7.000 jam per tahun"
+            ],
+            [
+              "Tekanan uap",
+              "Manometer boiler",
+              "10 barg"
+            ],
+            [
+              "Suhu air umpan",
+              "Termometer tangki air umpan",
+              "60 °C"
+            ],
+            [
+              "Kondensat kembali",
+              "Meter air make-up dan meter uap",
+              "25%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Susun neraca dan biaya uap",
+      "cara": "Hitung panas per ton dari tabel uap. Bagi dengan efisiensi untuk mendapat energi gas, lalu kalikan harga gas. Bandingkan produksi dengan pemakaian tiap area.",
+      "kenapa": "Biaya uap per ton dipakai untuk menilai semua peluang sisi uap.",
+      "hasil": "Lembar neraca dan biaya uap.",
+      "contoh": {
+        "judul": "Lembar biaya uap PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "Panas per ton uap",
+              "2,781 − 0,251",
+              "2,53 GJ"
+            ],
+            [
+              "Gas per ton uap",
+              "2,53 ÷ 0,80",
+              "3,1625 GJ"
+            ],
+            [
+              "Biaya gas per ton uap",
+              "3,1625 × Rp 120.000",
+              "Rp 379.500"
+            ],
+            [
+              "Gas per tahun",
+              "56.000 × 3,1625",
+              "177.100 GJ"
+            ],
+            [
+              "Total biaya gas",
+              "177.100 × Rp 120.000",
+              "Rp 21,25 miliar"
+            ]
+          ]
+        },
+        "catatan": "Harga gas adalah angka ilustrasi."
+      }
+    },
+    {
+      "t": "Ukur efisiensi boiler",
+      "cara": "Uji pada beban stabil. Ukur O2, CO, suhu gas buang, dan suhu udara di saluran setelah alat pemulih panas terakhir. Hitung rugi satu per satu, lalu bandingkan dengan metode langsung.",
+      "kenapa": "Rincian rugi menunjukkan bagian boiler yang paling perlu diperbaiki.",
+      "hasil": "Lembar uji efisiensi.",
+      "contoh": {
+        "judul": "Lembar rugi metode tidak langsung (fiktif)",
+        "tabel": {
+          "head": [
+            "Rugi",
+            "Nilai"
+          ],
+          "rows": [
+            [
+              "Gas buang kering",
+              "8,1%"
+            ],
+            [
+              "Uap air dari hidrogen",
+              "10,4%"
+            ],
+            [
+              "Kelembapan udara",
+              "0,3%"
+            ],
+            [
+              "Radiasi dan konveksi",
+              "1,0%"
+            ],
+            [
+              "Tidak terbakar",
+              "0,2%"
+            ],
+            [
+              "Jumlah rugi",
+              "20,0%"
+            ],
+            [
+              "Kesimpulan efisiensi",
+              "100 − 20,0 = 80,0%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Setel udara bakar",
+      "cara": "Pada beban rendah, sedang, dan tinggi, kurangi udara bertahap sambil memantau O2 dan CO. Berhenti ketika CO mulai naik, tambah sedikit udara, lalu kunci dan catat setelan.",
+      "kenapa": "Udara berlebihan membawa panas keluar cerobong, sedangkan udara kurang berbahaya.",
+      "hasil": "Lembar setel udara bakar.",
+      "contoh": {
+        "judul": "Lembar setel burner PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Sebelum",
+            "Sesudah"
+          ],
+          "rows": [
+            [
+              "O2 gas buang",
+              "6,5%",
+              "3,0%"
+            ],
+            [
+              "Udara lebih",
+              "44,8%",
+              "16,7%"
+            ],
+            [
+              "CO",
+              "Rendah",
+              "Tetap rendah"
+            ],
+            [
+              "Efisiensi boiler",
+              "80,0%",
+              "81,5%"
+            ]
+          ]
+        },
+        "catatan": "Udara lebih dihitung dengan O2 ÷ (21 − O2): 6,5 ÷ 14,5 dan 3 ÷ 18."
+      }
+    },
+    {
+      "t": "Periksa TDS dan blowdown",
+      "cara": "Ukur TDS air umpan dan air boiler dengan konduktivitimeter terkalibrasi. Bandingkan TDS air boiler dengan batas pemasok. Hitung laju blowdown yang diperlukan.",
+      "kenapa": "Blowdown berlebihan membuang air panas, sedangkan blowdown kurang membahayakan boiler.",
+      "hasil": "Catatan TDS dan setelan blowdown.",
+      "contoh": {
+        "judul": "Catatan TDS PT Kain Sentosa Majalaya (fiktif)",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Nilai",
+            "Keterangan"
+          ],
+          "rows": [
+            [
+              "TDS air umpan",
+              "300 ppm",
+              "Hasil uji harian"
+            ],
+            [
+              "Batas TDS air boiler",
+              "3.000 ppm",
+              "Dari pemasok bahan kimia"
+            ],
+            [
+              "Blowdown diperlukan",
+              "888,9 kg/jam",
+              "8.000 × 300 ÷ 2.700"
+            ],
+            [
+              "Status",
+              "Sesuai",
+              "TDS terukur 2.900 ppm, dekat batas aman"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Survei steam trap",
+      "cara": "Pasang tag bernomor pada setiap trap dan isi register. Uji setiap trap saat jalur beroperasi dengan uji suhu dan ultrasonik. Catat diagnosis dan perkirakan rugi uap trap yang bocor.",
+      "kenapa": "Trap bocor dan tersumbat tidak terlihat tanpa uji yang sistematis.",
+      "hasil": "Register trap dan daftar perbaikan.",
+      "contoh": {
+        "judul": "Ringkasan survei trap PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Kelompok",
+            "Jumlah",
+            "Rugi uap"
+          ],
+          "rows": [
+            [
+              "Sehat",
+              "128",
+              "-"
+            ],
+            [
+              "Gagal terbuka",
+              "12",
+              "180 kg/jam"
+            ],
+            [
+              "Tersumbat",
+              "6",
+              "-"
+            ],
+            [
+              "Tidak dipakai",
+              "4",
+              "-"
+            ],
+            [
+              "Total",
+              "150",
+              "1.260 t per tahun"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Petakan kondensat",
+      "cara": "Telusuri setiap jalur kondensat dari pemakai sampai tangki air umpan. Tandai yang kembali, yang dibuang, dan yang berisiko tercemar. Hitung tambahan kondensat yang aman dikembalikan.",
+      "kenapa": "Kondensat yang dibuang adalah panas, air, dan bahan kimia yang hilang.",
+      "hasil": "Peta kondensat dan hitungan manfaat.",
+      "contoh": {
+        "judul": "Peta kondensat PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Sekarang",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Rasio kembali",
+              "25%",
+              "60%"
+            ],
+            [
+              "Kondensat kembali",
+              "2.000 kg/jam",
+              "4.800 kg/jam"
+            ],
+            [
+              "Tambahan kondensat",
+              "-",
+              "2.800 kg/jam"
+            ],
+            [
+              "Gas dihemat",
+              "-",
+              "5.635 GJ per tahun"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung penghematan berurutan",
+      "cara": "Hitung peluang sisi uap lebih dulu pada efisiensi lama. Kurangkan hasilnya dari bahan bakar dasar. Terapkan kenaikan efisiensi pada sisa bahan bakar itu.",
+      "kenapa": "Urutan ini mencegah penghematan yang sama dihitung dua kali.",
+      "hasil": "Tabel penghematan bahan bakar berurutan.",
+      "contoh": {
+        "judul": "Penghematan berurutan PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Gas dihemat (GJ)",
+            "Nilai"
+          ],
+          "rows": [
+            [
+              "Perbaikan 12 trap",
+              "3.984,8",
+              "Rp 478,2 juta"
+            ],
+            [
+              "Kondensat tambahan",
+              "5.635,0",
+              "Rp 676,2 juta"
+            ],
+            [
+              "Penyetelan udara bakar",
+              "3.082,5",
+              "Rp 369,9 juta"
+            ],
+            [
+              "Total",
+              "12.702,3 (7,2%)",
+              "Rp 1,52 miliar"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Periksa keselamatan pesawat uap",
+      "cara": "Cek surat izin pemakaian pesawat uap. Cocokkan kelas dan jumlah operator per sif dengan kapasitas ketel. Catat tanggal habis setiap Lisensi K3 dan rencanakan pembahasan perubahan dengan pengawas.",
+      "kenapa": "Optimasi yang melanggar syarat keselamatan bisa menghentikan operasi atau menimbulkan kecelakaan.",
+      "hasil": "Daftar periksa keselamatan.",
+      "contoh": {
+        "judul": "Daftar periksa keselamatan PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Syarat",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Surat izin pemakaian ketel",
+              "Ada dan sesuai kondisi ketel",
+              "Ada"
+            ],
+            [
+              "Operator per sif",
+              "1 kelas I untuk ketel 12 t/jam",
+              "Sesuai, 3 orang untuk tiga sif"
+            ],
+            [
+              "Lisensi K3 operator",
+              "Masih berlaku, diperpanjang 30 hari sebelum habis",
+              "Satu habis tahun depan, diingatkan"
+            ],
+            [
+              "Perubahan burner dan O2 trim",
+              "Dibahas dengan pengawas",
+              "Dijadwalkan"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Susun laporan dan rencana tindak lanjut",
+      "cara": "Tulis lingkup, metode, data, temuan, dan penghematan setiap peluang. Urutkan peluang dari pengembalian modal tercepat. Lampirkan data ukur dan register trap.",
+      "kenapa": "Laporan yang rapi membuat manajemen bisa memutuskan dan hasilnya bisa diverifikasi.",
+      "hasil": "Laporan asesmen sistem uap.",
+      "contoh": {
+        "judul": "Prioritas peluang PT Kain Sentosa Majalaya",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Biaya (ilustrasi)",
+            "Penghematan per tahun",
+            "Pengembalian modal"
+          ],
+          "rows": [
+            [
+              "Perbaikan 12 trap",
+              "Rp 150 juta",
+              "Rp 478,2 juta",
+              "0,3 tahun"
+            ],
+            [
+              "Penyetelan burner dan O2 trim",
+              "Rp 400 juta",
+              "Rp 369,9 juta",
+              "1,1 tahun"
+            ],
+            [
+              "Jaringan kondensat tambahan",
+              "Rp 900 juta",
+              "Rp 676,2 juta",
+              "1,3 tahun"
+            ]
+          ]
+        },
+        "catatan": "Biaya investasi adalah angka ilustrasi; pengembalian modal = biaya ÷ penghematan per tahun."
+      }
+    }
+  ],
+  "rangkuman": [
+    "Sistem uap terdiri atas pembangkitan, distribusi, pemakaian akhir, dan pemulihan kondensat, dan ASME EA-3-2009 (ditegaskan ulang 2019) meminta keempatnya dinilai utuh.",
+    "Biaya uap per ton dihitung dari selisih entalpi uap dan air umpan, dibagi efisiensi, lalu dikali harga energi bahan bakar.",
+    "Efisiensi boiler diukur dengan metode langsung dan tidak langsung, dengan basis nilai kalor yang selalu ditulis.",
+    "Udara bakar disetel dari O2 dan CO gas buang, blowdown dikendalikan dari TDS, dan economizer memulihkan panas gas buang.",
+    "Isolasi, tekanan uap yang tepat, survei steam trap berkala, serta kondensat dan flash steam yang dimanfaatkan menekan rugi distribusi.",
+    "Penghematan dihitung berurutan: peluang sisi uap dulu, lalu kenaikan efisiensi pada bahan bakar yang tersisa.",
+    "Pesawat uap wajib berizin pemakaian, dan Permenaker 4/2025 mewajibkan operator kelas I atau II dengan sertifikat kompetensi kerja dan Lisensi K3 yang berlaku 5 tahun."
+  ],
+  "cek": [
+    {
+      "q": "Apa empat bagian sistem uap yang dinilai dalam asesmen?",
+      "a": "Pembangkitan, distribusi, pemakaian akhir, dan pemulihan kondensat."
+    },
+    {
+      "q": "Berapa udara lebih bila O2 gas buang 6%?",
+      "a": "Udara lebih ≈ 6 ÷ (21 − 6) × 100% = 6 ÷ 15 × 100% = 40%."
+    },
+    {
+      "q": "Uap 10.000 kg/jam, TDS air umpan 300 ppm, dan batas TDS 3.000 ppm. Berapa blowdown minimum?",
+      "a": "Blowdown = 10.000 × 300 ÷ (3.000 − 300) = 3.000.000 ÷ 2.700 = 1.111,1 kg/jam."
+    },
+    {
+      "q": "Berapa fraksi flash steam bila kondensat 10 barg (hf 781 kJ/kg) turun ke 0,5 barg (hf 468 kJ/kg, hfg 2.225 kJ/kg)?",
+      "a": "Fraksi flash = (781 − 468) ÷ 2.225 = 313 ÷ 2.225 = 0,141, atau sekitar 14,1%."
+    },
+    {
+      "q": "Mengapa uji suhu saja tidak cukup untuk menyatakan steam trap bocor?",
+      "a": "Kondensat panas dan uap bocor sama-sama membuat sisi keluar trap panas. Uji ultrasonik membedakan bunyi siklus trap sehat dari desis terus-menerus trap bocor."
+    },
+    {
+      "q": "Ketel uap 25 t/jam di ruang terpisah. Berapa operator per sif yang dibutuhkan menurut Permenaker 4/2025?",
+      "a": "Kapasitas 25 t/jam masuk kelompok ≥ 20 sampai < 40 t/jam, jadi dibutuhkan 1 operator kelas II dan 1 operator kelas I per sif."
+    },
+    {
+      "q": "Bahan bakar dasar 100.000 GJ. Perbaikan trap menghemat 3.000 GJ, lalu efisiensi naik dari 80% ke 82%. Berapa penghematan total tanpa hitung ganda?",
+      "a": "Sisa = 100.000 − 3.000 = 97.000 GJ. Efisiensi menghemat 97.000 × (1 − 80 ÷ 82) = 2.365,9 GJ. Total = 3.000 + 2.365,9 = 5.365,9 GJ."
+    }
+  ]
+}

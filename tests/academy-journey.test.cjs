@@ -36,7 +36,7 @@ test('practice section stays hidden until the Praktik button is clicked',()=>{
  assert(baris,'perakitan halaman Academy tidak ditemukan');
  // Teori (peta tingkat/skema + daftar modul) dirakit dalam #journey-teori,
  // lab dalam #journey-praktik yang tersembunyi kecuali bagian praktik dipilih.
- assert(/const teori = `<div class="journey-bagian" id="journey-teori"[^`]*\$\{flow\}\$\{panel\}<\/div>`/.test(html),'teori harus memuat peta tingkat lalu daftar modul');
+ assert(/const teori = `<div class="journey-bagian" id="journey-teori"[^`]*\$\{flow\}\$\{panel\}(\$\{katalog\})?<\/div>`/.test(html),'teori harus memuat peta tingkat lalu daftar modul (lalu katalog pelatihan bila jalurnya paket)');
  assert(/id="journey-praktik" data-bagian="praktik"\$\{bagian === 'praktik' \? '' : ' hidden'\}/.test(html),'lab harus tersembunyi secara bawaan');
  assert(/window\._esaBagianJalur !== trackId\) \{ window\._esaBagian = 'teori'/.test(html),'pindah Academy harus kembali ke Teori');
  // Bagian praktik tidak boleh ikut dirakit dua kali di dalam panel tingkat.

@@ -22,9 +22,10 @@ window.ACADEMY_NAMES = {
   "S20": "Power System Studies Academy",
   "S21": "Geothermal Academy",
   "S22": "CCUS Academy",
-  "S23": "Data Center Power Academy"
+  "S23": "Data Center Power Academy",
+  "S24": "ISO Management Academy"
 };
-/* Klasifikasi Academy: enam kelompok supaya 23 jalur mudah dipahami dan dipilih.
+/* Klasifikasi Academy: enam kelompok supaya 24 jalur mudah dipahami dan dipilih.
    Urutan di sini juga menjadi urutan panah ← → dan tab kategori di lobi;
    `short` dipakai di tab supaya enam kategori muat satu baris. `learn`, `expert`,
    `fit` dan `start` mengisi panel arahan di bawah tab untuk calon member. */
@@ -38,9 +39,9 @@ window.ACADEMY_CATEGORIES = [
   { id: 'jaringan', name: 'Jaringan (Grid)', short: 'Jaringan (Grid)', desc: 'Transmisi, distribusi, dan studi sistem tenaga', ids: ['S3', 'S4', 'S20'],
     learn: 'cara listrik dikirim dari pembangkit sampai ke rumah pelanggan', expert: 'transmisi, distribusi dan studi sistem tenaga',
     fit: ['Menargetkan karir di PLN atau utilitas', 'Engineer konsultan dan EPC', 'Suka analisis sistem dengan ETAP atau DIgSILENT'], start: 'S3' },
-  { id: 'pemanfaatan', name: 'Pemanfaatan, Elektrifikasi & Efisiensi', short: 'Pemanfaatan & Efisiensi', desc: 'Listrik dipakai di industri, kendaraan, dan data center', ids: ['S2', 'S12', 'S6', 'S23'],
+  { id: 'pemanfaatan', name: 'Pemanfaatan, Elektrifikasi & Efisiensi', short: 'Pemanfaatan & Efisiensi', desc: 'Listrik dipakai di industri, kendaraan, dan data center', ids: ['S2', 'S12', 'S6', 'S24', 'S23'],
     learn: 'pemakaian listrik di pabrik, kendaraan listrik dan data center', expert: 'elektrifikasi dan efisiensi energi',
-    fit: ['Engineer pabrik, gedung atau fasilitas', 'Tertarik EV, SPKLU atau data center', 'Ingin jadi Manajer atau Auditor Energi'], start: 'S2' },
+    fit: ['Engineer pabrik, gedung atau fasilitas', 'Tertarik EV, SPKLU atau data center', 'Ingin jadi Manajer atau Auditor Energi, atau mengelola sistem ISO terintegrasi'], start: 'S2' },
   { id: 'digital', name: 'Digital & Analitik', short: 'Digital & Analitik', desc: 'Otomasi, data, dan pemodelan energi', ids: ['S16', 'S5', 'S17'],
     learn: 'data, otomasi dan pemodelan sistem energi', expert: 'digital dan analitik energi',
     fit: ['Suka coding, Python atau data', 'Engineer kontrol dan otomasi (PLC, SCADA)', 'Perencana dan analis energi'], start: 'S5' },

@@ -1,0 +1,604 @@
+{
+  "kode": "6Y.03",
+  "tujuan": {
+    "kenapa": [
+      { "k": "Perumpamaan", "t": "Dekarbonisasi seperti melunasi utang: hitung utang awal, tetapkan cicilan per tahap, pilih cara hemat paling untung, cek saldo tiap bulan, lalu tunjukkan bukti ke bank." },
+      { "k": "Standar baru", "t": "ISO 50100:2026 terbit 30 Maret 2026 sebagai standar pertama yang khusus mengatur penurunan emisi GRK dari energi (ERGE) secara absolut." },
+      { "k": "Tuntutan pasar", "t": "Pembeli ekspor, investor, dan bank makin sering meminta angka penurunan tCO2e yang jelas, bukan hanya cerita hemat energi." },
+      { "k": "Jembatan audit energi", "t": "Modul ini mengubah rekomendasi audit energi seperti VSD, PLTS atap, dan ganti bahan bakar menjadi angka tCO2e dan peta jalan." }
+    ],
+    "bisa": [
+      "Menjelaskan apa yang termasuk dan tidak termasuk ERGE serta hubungan ISO 50100 dengan ISO 50001 dan ISO 14064-1.",
+      "Menghitung ERGE tahun dasar per cakupan dari data energi dan faktor emisi.",
+      "Menghitung target antara, ERGE tanpa aksi, dan penurunan yang dibutuhkan bila produksi tumbuh.",
+      "Menghitung biaya per tCO2e tiap opsi dan menyusun tabel MACC.",
+      "Menyusun peta jalan bertahap dan menghitung celah ERGE terpantau terhadap lintasan target."
+    ],
+    "hasil": "Satu rencana dekarbonisasi untuk satu pabrik atau gedung: dokumen batas, lembar hitung ERGE tahun dasar, lembar target, tabel MACC, peta jalan bertahap, dan rekap pemantauan terhadap lintasan target.",
+    "bekal": "Sebaiknya kamu sudah memahami data konsumsi energi pabrik atau gedung dan dasar inventarisasi GRK dari modul 6Y.01."
+  },
+  "singkatan": [
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Organisasi internasional penyusun standar, termasuk ISO 50100, ISO 50001, dan ISO 14064-1." },
+    { "s": "IEC", "p": "International Electrotechnical Commission", "a": "Organisasi standar kelistrikan; bersama ISO menyusun ISO/IEC 17029 tentang validasi dan verifikasi." },
+    { "s": "ERGE", "p": "Energy-related greenhouse gas emissions", "a": "Emisi GRK terkait energi: Cakupan 1 dari pemakaian energi ditambah Cakupan 2, dalam tCO2e per tahun." },
+    { "s": "GRK", "p": "Gas Rumah Kaca", "a": "Gas di atmosfer yang menahan panas bumi, misalnya CO2, metana, dan dinitrogen oksida." },
+    { "s": "CO2e", "p": "Karbon dioksida ekuivalen", "a": "Satuan yang menyetarakan semua GRK dengan dampak pemanasan CO2." },
+    { "s": "GHG", "p": "Greenhouse gas", "a": "Istilah Inggris untuk GRK, dipakai dalam nama GHG Protocol." },
+    { "s": "SME", "p": "Sistem Manajemen Energi", "a": "Sistem untuk mengelola dan memperbaiki kinerja energi, misalnya menurut ISO 50001:2018." },
+    { "s": "EnPI", "p": "Energy performance indicator", "a": "Indikator kinerja energi, misalnya MWh per ton produk." },
+    { "s": "MACC", "p": "Marginal abatement cost curve", "a": "Kurva biaya pengurangan emisi yang mengurutkan opsi dari biaya per tCO2e termurah." },
+    { "s": "CRF", "p": "Capital recovery factor", "a": "Faktor pengubah investasi menjadi biaya modal tahunan setara pada bunga dan umur tertentu." },
+    { "s": "PLTS", "p": "Pembangkit Listrik Tenaga Surya", "a": "Pembangkit listrik dari panel surya; PLTS atap dipasang di atap milik pelanggan." },
+    { "s": "REC", "p": "Renewable Energy Certificate", "a": "Sertifikat atribut energi terbarukan; satu REC mewakili 1 MWh." },
+    { "s": "PLN", "p": "Perusahaan Listrik Negara", "a": "Perusahaan listrik milik negara yang memasok listrik jaringan dan menjual REC." },
+    { "s": "ESDM", "p": "Energi dan Sumber Daya Mineral", "a": "Kementerian yang mengatur energi, termasuk faktor emisi jaringan dan aturan PLTS atap." },
+    { "s": "PP", "p": "Peraturan Pemerintah", "a": "Peraturan pelaksana undang-undang; PP 33/2023 mengatur konservasi energi." },
+    { "s": "TOE", "p": "Tonne of oil equivalent", "a": "Satuan energi setara satu ton minyak, sekitar 41,868 GJ, dipakai untuk ambang wajib manajemen energi." },
+    { "s": "NDC", "p": "Nationally Determined Contribution", "a": "Komitmen pengurangan emisi suatu negara di bawah Persetujuan Paris." },
+    { "s": "IPCC", "p": "Intergovernmental Panel on Climate Change", "a": "Panel ilmuwan iklim PBB yang menerbitkan pedoman dan faktor emisi bawaan." },
+    { "s": "CEMS", "p": "Continuous emissions monitoring system", "a": "Sistem pemantauan emisi kontinu di cerobong untuk pengukuran langsung." },
+    { "s": "VSD", "p": "Variable speed drive", "a": "Pengatur kecepatan motor yang menghemat listrik pada pompa, kipas, dan kompresor." },
+    { "s": "LED", "p": "Light emitting diode", "a": "Lampu hemat energi pengganti lampu konvensional." },
+    { "s": "COP", "p": "Coefficient of performance", "a": "Perbandingan panas yang dihasilkan pompa kalor dengan listrik yang dipakainya." },
+    { "s": "PBB", "p": "Perserikatan Bangsa-Bangsa", "a": "Organisasi antarnegara yang menaungi panel iklim IPCC dan perjanjian iklim dunia." },
+    { "s": "BBM", "p": "Bahan Bakar Minyak", "a": "Bahan bakar cair seperti solar dan bensin; catatan BBM dipakai untuk menghitung emisi kendaraan." },
+    { "s": "LPG", "p": "Liquefied petroleum gas", "a": "Gas minyak cair, misalnya untuk dapur atau kantin." },
+    { "s": "MMBTU", "p": "Million British thermal units", "a": "Satuan energi gas alam; 1 MMBTU sekitar 1,055 GJ." }
+  ],
+  "kata": [
+    { "t": "Dekarbonisasi", "a": "Penurunan emisi CO2 dan GRK lain ke atmosfer.", "contoh": "Pabrik mengganti boiler batu bara dengan boiler biomassa." },
+    { "t": "Cakupan 1", "a": "Emisi langsung dari sumber milik atau kendali organisasi.", "contoh": "Pembakaran batu bara di boiler dan solar di genset." },
+    { "t": "Cakupan 2", "a": "Emisi dari pembangkitan listrik, uap, panas, atau pendingin yang dibeli.", "contoh": "Listrik PLN 24.000 MWh per tahun." },
+    { "t": "Batas dekarbonisasi", "a": "Lokasi, aset, dan kegiatan yang ERGE-nya dihitung dan diturunkan.", "contoh": "Satu pabrik di Karawang termasuk gudang sewaan yang dioperasikan sendiri." },
+    { "t": "Faktor emisi", "a": "Angka pengali yang mengubah konsumsi energi menjadi emisi.", "contoh": "Solar sekitar 2,68 kgCO2 per liter." },
+    { "t": "Tahun dasar", "a": "Periode historis 12 bulan berurutan sebagai pembanding penurunan ERGE.", "contoh": "Januari sampai Desember 2024." },
+    { "t": "Target antara", "a": "Target ERGE pada tahun tengah menuju target jangka panjang.", "contoh": "Turun 30% dari 2024 pada 2030." },
+    { "t": "ERGE tanpa aksi", "a": "Perkiraan ERGE masa depan bila tidak ada aksi pengurangan.", "contoh": "47.004,2 tCO2e pada 2030 karena produksi tumbuh 4% per tahun." },
+    { "t": "Penurunan yang dibutuhkan", "a": "Selisih ERGE tanpa aksi dan target pada tahun target.", "contoh": "47.004,2 − 26.003,7 = 21.000,5 tCO2e." },
+    { "t": "Elektrifikasi", "a": "Mengganti peralatan berbahan bakar fosil dengan peralatan listrik.", "contoh": "Pompa kalor untuk air panas proses." },
+    { "t": "De minimis", "a": "Emisi sangat kecil yang boleh dikecualikan dengan alasan tertulis.", "contoh": "LPG kantin 0,63% dari ERGE." },
+    { "t": "Lintasan target", "a": "Tonggak ERGE tahunan dari tahun dasar ke tahun target.", "contoh": "Turun 1.857,4 tCO2e per tahun secara linear." },
+    { "t": "Validasi", "a": "Penilaian kewajaran klaim tentang rencana masa depan.", "contoh": "Lembaga penilai menguji asumsi rencana dekarbonisasi 2030." },
+    { "t": "Verifikasi", "a": "Penilaian kebenaran klaim tentang hasil yang sudah terjadi.", "contoh": "Lembaga penilai memeriksa klaim ERGE turun 25% dari 2024." }
+  ],
+  "teori": [
+    {
+      "nama": "Definisi ERGE dan Pembagian Cakupan Emisi",
+      "inti": "ERGE hanya memuat emisi yang berasal dari energi, dan diukur absolut.",
+      "butir": [
+        { "k": "Cakupan 1 energi", "t": "Pembakaran bahan bakar di boiler, tungku, genset, dan kendaraan milik atau kendali organisasi." },
+        { "k": "Cakupan 2", "t": "Listrik, uap, panas, atau pendingin yang dibeli; udara tekan beli juga dapat dimasukkan." },
+        { "k": "Cakupan 3 opsional", "t": "Cakupan 3 terkait energi, seperti susut transmisi listrik dan emisi hulu bahan bakar, boleh ditambahkan." },
+        { "k": "Di luar ERGE", "t": "Emisi proses seperti kalsinasi dan kebocoran refrigeran tetap dicatat di inventaris GRK, tetapi bukan ERGE." },
+        { "k": "Satuan", "t": "tCO2e per tahun, absolut. Intensitas hanya indikator pendukung." }
+      ],
+      "analogi": "ERGE seperti tagihan bensin dan listrik dalam pengeluaran rumah: bagian penting dari seluruh belanja, tetapi bukan seluruh belanja rumah tangga."
+    },
+    {
+      "nama": "Kuantifikasi ERGE dengan Faktor Emisi",
+      "inti": "ERGE dihitung dari konsumsi tiap jenis energi dikali faktor emisinya, lalu dijumlahkan.",
+      "butir": [
+        { "k": "Data listrik", "t": "Ambil dari tagihan atau meter utama PLN selama 12 bulan tahun dasar." },
+        { "k": "Data bahan bakar", "t": "Hitung dari stok awal ditambah pembelian dikurangi stok akhir, lalu ubah ke GJ dengan nilai kalor." },
+        { "k": "Faktor bahan bakar", "t": "Nilai bawaan IPCC 2006: solar 74,1, gas alam 56,1, batu bara subbituminus 96,1 kgCO2/GJ." },
+        { "k": "Faktor listrik", "t": "Faktor jaringan dari Kementerian ESDM; angka 0,85 tCO2/MWh di modul ini hanya contoh." },
+        { "k": "Pengukuran langsung", "t": "Alternatifnya mengukur emisi di cerobong dengan CEMS." }
+      ],
+      "analogi": "Seperti menghitung belanja bulanan: jumlah tiap barang dikali harganya, lalu semua baris dijumlahkan.",
+      "rumus": "ERGE = Σ (konsumsi energi jenis i × faktor emisi jenis i). Emisi bahan bakar (tCO2) = energi (GJ) × faktor (kgCO2/GJ) ÷ 1.000."
+    },
+    {
+      "nama": "Target Absolut dan Penurunan yang Dibutuhkan",
+      "inti": "Pertumbuhan produksi membuat penurunan yang dibutuhkan lebih besar dari persen target.",
+      "butir": [
+        { "k": "Target antara", "t": "Ditetapkan per cakupan dan total, disetujui manajemen puncak selaras strategi bisnis." },
+        { "k": "Dasar target", "t": "Persetujuan Paris, NDC negara, atau komitmen sektor dan pembeli, ditulis dengan jelas." },
+        { "k": "NDC Indonesia", "t": "Enhanced NDC 2022: 31,89% upaya sendiri dan 43,20% dengan dukungan internasional pada 2030, terhadap skenario tanpa kebijakan." },
+        { "k": "Tanpa aksi", "t": "ERGE dasar dikali (1 + laju pertumbuhan) pangkat jumlah tahun." },
+        { "k": "Lintasan", "t": "Penurunan dibagi rata per tahun agar tiap tahun punya tonggak pembanding." }
+      ],
+      "analogi": "Seperti diet saat sedang hamil: berat badan alami naik, jadi target turun berat harus dihitung dari berat yang akan terjadi, bukan dari berat hari ini.",
+      "rumus": "Penurunan dibutuhkan = ERGE dasar × (1 + g)^n − ERGE dasar × (1 − persen target)."
+    },
+    {
+      "nama": "Kurva Biaya Pengurangan Emisi",
+      "inti": "MACC mengurutkan opsi dari biaya per tCO2e termurah agar anggaran memberi penurunan terbesar.",
+      "butir": [
+        { "k": "Biaya modal tahunan", "t": "Investasi dikali CRF; bunga 10% dan umur 10 tahun memberi CRF sekitar 0,1627." },
+        { "k": "Biaya bersih", "t": "Biaya modal tahunan ditambah perubahan biaya operasi; penghematan bertanda negatif." },
+        { "k": "Biaya per ton", "t": "Biaya bersih tahunan dibagi penurunan tCO2e per tahun." },
+        { "k": "Membaca kurva", "t": "Batang di bawah nol menghemat uang; lebar batang menunjukkan besar penurunan." },
+        { "k": "Keterbatasan", "t": "Opsi saling memengaruhi, harga berubah, dan hambatan nonbiaya tidak tampak." }
+      ],
+      "analogi": "Seperti memilih barang diskon di pasar: ambil dulu yang paling hemat per rupiah, baru yang mahal bila daftar belanja belum terpenuhi.",
+      "rumus": "Biaya (Rp/tCO2e) = (investasi × CRF + Δ biaya operasi) ÷ penurunan tCO2e; CRF = i ÷ (1 − (1 + i)^−n)."
+    },
+    {
+      "nama": "Validasi dan Verifikasi Klaim Dekarbonisasi",
+      "inti": "Klaim tentang rencana divalidasi, klaim tentang hasil diverifikasi.",
+      "butir": [
+        { "k": "Validasi", "t": "Menguji kewajaran asumsi, batasan, dan metode rencana masa depan." },
+        { "k": "Verifikasi", "t": "Menguji kebenaran data historis tentang hasil yang sudah terjadi." },
+        { "k": "Asal istilah", "t": "Kedua istilah diambil dari ISO/IEC 17029:2019." },
+        { "k": "Netral karbon", "t": "Klaim netral karbon diatur ISO 14068-1, bukan ISO 50100." },
+        { "k": "Keputusan klaim", "t": "Manajemen puncak memastikan ada proses keputusan sebelum klaim diumumkan." }
+      ],
+      "analogi": "Validasi seperti dosen menilai proposal skripsi; verifikasi seperti penguji memeriksa hasil penelitian yang sudah selesai."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Ruang Lingkup ISO 50100 dan Istilah ERGE",
+      "poin": "ISO 50100:2026 mengatur penurunan absolut emisi GRK dari energi, yaitu Cakupan 1 dari pemakaian energi dan Cakupan 2.",
+      "butir": [
+        { "k": "Identitas", "t": "Edisi pertama, terbit 30 Maret 2026, 40 halaman, 12 klausul dan Lampiran A–C." },
+        { "k": "Alasan fokus energi", "t": "Hampir 75% emisi GRK buatan manusia di dunia berasal dari produksi dan pemakaian energi." },
+        { "k": "Dua jalan", "t": "Kurangi konsumsi energi dan beralih ke energi dengan faktor emisi rendah atau nol." },
+        { "k": "Klausul 1", "t": "Berlaku untuk organisasi apa pun dan menuntut bukti penurunan ERGE absolut sesuai target." },
+        { "k": "Di luar ERGE", "t": "Emisi proses dan kebocoran refrigeran bukan dari konsumsi energi, jadi tidak dihitung." },
+        { "k": "Klaim", "t": "Rencana divalidasi, hasil diverifikasi; klaim netral karbon diatur standar lain." }
+      ],
+      "analogi": "ERGE seperti pos bensin dan listrik dalam catatan keuangan keluarga: kamu memotong pos itu secara nyata, bukan sekadar membandingkannya dengan penghasilan.",
+      "ingat": "Satuan ERGE adalah tCO2e per tahun absolut, bukan intensitas.",
+      "studi": {
+        "judul": "Pemilahan Sumber Emisi Pabrik Keramik",
+        "keluaran": {
+          "judul": "Lembar pemilahan ERGE pabrik keramik (fiktif)",
+          "tabel": {
+            "head": ["Sumber", "Cakupan", "Masuk ERGE", "tCO2e"],
+            "rows": [
+              ["Gas alam pengering 50.000 GJ", "1", "Ya", "2.805"],
+              ["Listrik PLN 8.000 MWh", "2", "Ya", "6.800"],
+              ["CO2 proses bahan karbonat", "1", "Tidak", "3.000"],
+              ["Kebocoran refrigeran", "1", "Tidak", "40"],
+              ["Total ERGE", "1 dan 2", "Ya", "9.605"]
+            ]
+          },
+          "catatan": "Faktor gas 56,1 kgCO2/GJ (IPCC 2006) dan listrik 0,85 tCO2/MWh (angka contoh). ERGE 76,0% dari 12.645 tCO2e emisi Cakupan 1 dan 2."
+        }
+      }
+    },
+    {
+      "judul": "Hubungan ISO 50100 dengan ISO 50001 dan ISO 14064-1",
+      "poin": "ISO 50001 memberi data dan proses kinerja energi, ISO 14064-1 memberi inventaris GRK, dan ISO 50100 menurunkan bagian yang terkait energi secara absolut.",
+      "butir": [
+        { "k": "ISO 50001", "t": "Standar SME yang bisa disertifikasi; Lampiran A ISO 50100 memetakan hubungan keduanya." },
+        { "k": "ISO 14064-1", "t": "Inventaris semua GRK dalam enam kategori; ISO 50100 memakai bagian energinya saja." },
+        { "k": "Beda ukuran", "t": "ISO 50001 memakai EnPI ternormalisasi, ISO 50100 memakai penurunan ERGE absolut." },
+        { "k": "Integrasi", "t": "Tambah kolom faktor emisi di lembar data energi dan agenda ERGE di tinjauan manajemen." },
+        { "k": "PP 33/2023", "t": "Wajib manajemen energi bagi industri mulai 4.000 TOE dan gedung mulai 500 TOE per tahun; datanya dipakai ulang." },
+        { "k": "Modul terkait", "t": "Sisi energi dibahas di modul 3F, 4F, dan 5F; inventaris GRK di 6Y.01." }
+      ],
+      "analogi": "ISO 50001 seperti timbangan dapur, ISO 14064-1 seperti buku resep lengkap, dan ISO 50100 seperti program diet yang memakai keduanya untuk mencapai berat target.",
+      "ingat": "EnPI yang membaik belum tentu berarti ERGE turun.",
+      "studi": {
+        "judul": "Perbandingan EnPI dan ERGE Pabrik Pakan Ternak",
+        "keluaran": {
+          "judul": "Lembar banding kinerja energi dan ERGE (fiktif)",
+          "tabel": {
+            "head": ["Indikator", "Tahun dasar", "Tahun laporan", "Perubahan"],
+            "rows": [
+              ["Produksi (ton)", "50.000", "55.000", "Naik 10%"],
+              ["Listrik (MWh)", "60.000", "59.400", "Turun 1%"],
+              ["EnPI (MWh/ton)", "1,20", "1,08", "Membaik 10%"],
+              ["ERGE (tCO2e)", "51.000", "50.490", "Turun 510 atau 1,0%"]
+            ]
+          },
+          "catatan": "Faktor emisi contoh 0,85 tCO2/MWh. Penghematan ternormalisasi ISO 50001 sebesar 6.600 MWh."
+        }
+      }
+    },
+    {
+      "judul": "Batas Dekarbonisasi, Komitmen Pimpinan, dan Rencana Dekarbonisasi",
+      "poin": "Klausul 4 menetapkan batas, komitmen, komunikasi, risiko, serta keputusan masuk dan dikecualikan; klausul 5 meminta rencana dekarbonisasi tertulis.",
+      "butir": [
+        { "k": "4.1 Batas", "t": "Memuat seluruh ERGE; perubahan batas dicatat dengan alasan dan ditinjau berkala." },
+        { "k": "4.2 Pimpinan", "t": "Menyetujui target antara, menyediakan sumber daya, meninjau kemajuan, dan bertindak bila target meleset." },
+        { "k": "4.3 Komunikasi", "t": "Laporan dan klaim dekarbonisasi harus konsisten dengan laporan keuangan." },
+        { "k": "4.4 Risiko", "t": "Wajib menimbang target, faktor emisi, regulasi, pasokan energi, mutu data, teknologi, dan opsi." },
+        { "k": "4.5 Pengecualian", "t": "Ambang de minimis lazim sekitar 1%; aset sewaan yang dikendalikan wajib dimasukkan." },
+        { "k": "5 Rencana", "t": "Memuat ERGE dasar per cakupan, target, rencana aksi Cakupan 1 dan 2, serta pemantauan." }
+      ],
+      "analogi": "Batas dekarbonisasi seperti pagar kebun: semua tanaman di dalam pagar harus dirawat, termasuk petak sewaan yang kamu garap sendiri.",
+      "ingat": "Kendali atas sumber emisi menentukan masuk batas, bukan kepemilikan gedung.",
+      "studi": {
+        "judul": "Keputusan De Minimis Grup Rumah Sakit",
+        "keluaran": {
+          "judul": "Lembar keputusan masuk dan dikecualikan (fiktif)",
+          "tabel": {
+            "head": ["Sumber", "tCO2e", "Porsi ERGE", "Keputusan"],
+            "rows": [
+              ["Genset klinik sewaan dioperasikan sendiri", "60", "0,75%", "Masuk, aset sewaan dikendalikan"],
+              ["Ambulans milik sendiri", "40", "0,50%", "Masuk, data BBM tersedia"],
+              ["LPG dapur", "50", "0,63%", "Dikecualikan dengan alasan tertulis"],
+              ["Total pengecualian", "50", "0,63%", "Di bawah ambang 80 tCO2e"]
+            ]
+          },
+          "catatan": "ERGE 8.000 tCO2e; ambang 1% total pengecualian adalah aturan contoh organisasi."
+        }
+      }
+    },
+    {
+      "judul": "Kuantifikasi ERGE dan Penetapan Tahun Dasar",
+      "poin": "ERGE dihitung dari konsumsi energi dikali faktor emisi atau diukur langsung, dengan tahun dasar 12 bulan berurutan.",
+      "butir": [
+        { "k": "Pendekatan", "t": "Perhitungan dari konsumsi dan faktor emisi (6.2) atau pengukuran langsung dengan CEMS (6.3)." },
+        { "k": "Data bahan bakar", "t": "Stok awal ditambah pembelian dikurangi stok akhir, lalu dikali nilai kalor." },
+        { "k": "Faktor bawaan", "t": "IPCC 2006: solar 74,1, gas alam 56,1, batu bara subbituminus 96,1 kgCO2/GJ." },
+        { "k": "Listrik", "t": "Faktor jaringan dari Kementerian ESDM; perlakuan REC berbasis pasar dicek di naskah resmi." },
+        { "k": "Tahun dasar", "t": "12 bulan berurutan, boleh bukan tahun kalender, boleh rata-rata beberapa periode." },
+        { "k": "Pemutakhiran", "t": "Hitung ulang bila batas berubah, misalnya akuisisi atau penjualan unit usaha." }
+      ],
+      "analogi": "Tahun dasar seperti foto timbangan pada hari pertama diet: semua kemajuan dibandingkan dengan foto itu, dan fotonya diulang bila timbangannya diganti.",
+      "ingat": "Tulis sumber dan tahun setiap faktor emisi di lembar hitung.",
+      "studi": {
+        "judul": "Lembar Hitung ERGE Tahun Dasar Pabrik Tekstil",
+        "keluaran": {
+          "judul": "ERGE tahun dasar 2024 pabrik tekstil Karawang (fiktif)",
+          "tabel": {
+            "head": ["Jenis energi", "Energi", "Faktor emisi", "tCO2e", "Cakupan"],
+            "rows": [
+              ["Batu bara 9.000 t", "170.100 GJ", "96,1 kgCO2/GJ", "16.346,6", "1"],
+              ["Solar 150.000 L", "5.418 GJ", "74,1 kgCO2/GJ", "401,5", "1"],
+              ["Listrik PLN", "24.000 MWh", "0,85 tCO2/MWh", "20.400", "2"],
+              ["Total ERGE", "-", "-", "37.148,1", "1 dan 2"]
+            ]
+          },
+          "catatan": "Nilai kalor batu bara 18,9 GJ/t dan solar 0,84 kg/L × 43 GJ/t; faktor listrik adalah angka contoh. Hanya CO2 yang dihitung."
+        }
+      }
+    },
+    {
+      "judul": "Target ERGE dan Penurunan yang Dibutuhkan",
+      "poin": "Target antara dan jangka panjang ditetapkan per cakupan dan total, lalu penurunan yang dibutuhkan dihitung dari ERGE tanpa aksi.",
+      "butir": [
+        { "k": "8.1 Target", "t": "Target antara dan jangka panjang untuk Cakupan 1, Cakupan 2, dan total, dengan dasar yang jelas." },
+        { "k": "Dasar Indonesia", "t": "Enhanced NDC 2022 dan target nol bersih 2060 atau lebih cepat menjadi arah, bukan angka salinan." },
+        { "k": "8.2 Tanpa aksi", "t": "Proyeksikan ERGE dengan rencana produksi, misalnya tumbuh 4% per tahun." },
+        { "k": "Penurunan", "t": "Penurunan yang dibutuhkan sama dengan ERGE tanpa aksi dikurangi target." },
+        { "k": "Lintasan", "t": "Tonggak tahunan linear dari tahun dasar ke tahun target untuk pemantauan." }
+      ],
+      "analogi": "Seperti menabung untuk naik haji saat biaya terus naik: target tabungan dihitung dari biaya tahun keberangkatan, bukan biaya hari ini.",
+      "ingat": "Tampilkan persen terhadap tahun dasar dan persen terhadap kondisi tanpa aksi.",
+      "studi": {
+        "judul": "Lintasan Target Pabrik Tekstil 2024–2030",
+        "keluaran": {
+          "judul": "Lembar target ERGE pabrik tekstil Karawang (fiktif)",
+          "tabel": {
+            "head": ["Tahun", "Tanpa aksi (tCO2e)", "Lintasan (tCO2e)", "Dibutuhkan (tCO2e)"],
+            "rows": [
+              ["2024", "37.148,1", "37.148,1", "0"],
+              ["2026", "40.179,4", "33.433,3", "6.746,1"],
+              ["2028", "43.458,0", "29.718,5", "13.739,5"],
+              ["2030", "47.004,2", "26.003,7", "21.000,5"]
+            ]
+          },
+          "catatan": "Target antara 2030 turun 30% dari 2024; tanpa aksi ERGE naik 4% per tahun; lintasan turun 1.857,4 tCO2e per tahun."
+        }
+      }
+    },
+    {
+      "judul": "Opsi Dekarbonisasi dari Efisiensi sampai Bahan Bakar Rendah Karbon",
+      "poin": "Hemat energi lebih dulu, lalu elektrifikasi, energi terbarukan di lokasi, pembelian energi terbarukan, dan bahan bakar rendah karbon, semuanya dengan hitungan tCO2e.",
+      "butir": [
+        { "k": "Hierarki", "t": "Klausul 9.2.2 memuat hierarki rencana aksi; urutan rinci dicek di naskah resmi." },
+        { "k": "Efisiensi", "t": "Udara tekan, VSD, isolasi uap, kondensat, LED, dan chiller sering berbiaya negatif." },
+        { "k": "Elektrifikasi", "t": "Untung bila emisi listrik lebih rendah dari bahan bakar yang digantikan, misalnya pompa kalor COP 3." },
+        { "k": "PLTS atap", "t": "Permen ESDM 2/2024: kelebihan ekspor tidak diperhitungkan dalam tagihan, ada kuota per sistem." },
+        { "k": "REC", "t": "Satu REC mewakili 1 MWh, harga dilaporkan sekitar Rp35.000 per MWh; berpengaruh lewat faktor berbasis pasar." },
+        { "k": "Bahan bakar", "t": "Gas alam sekitar 42% lebih rendah per GJ dari batu bara; CO2 biomassa dilaporkan terpisah." },
+        { "k": "Bukan pengurangan", "t": "Kredit karbon tidak mengurangi ERGE; penyeimbangan dibahas di modul 6Y.02." }
+      ],
+      "analogi": "Seperti menurunkan tagihan air rumah: perbaiki keran bocor dulu, baru pasang penampung air hujan, lalu pikirkan ganti sumber air.",
+      "ingat": "Elektrifikasi harus dihitung dengan faktor jaringan dan efisiensi alat.",
+      "studi": {
+        "judul": "Perbandingan Sumber Panas Air Pabrik Makanan",
+        "keluaran": {
+          "judul": "Lembar banding opsi panas 10.000 GJ per tahun (fiktif)",
+          "tabel": {
+            "head": ["Opsi", "Energi masuk", "Emisi (tCO2)", "Perubahan"],
+            "rows": [
+              ["Boiler batu bara 80%", "12.500 GJ", "1.201,3", "Pembanding"],
+              ["Pompa kalor COP 3", "925,9 MWh", "787,0", "Turun 414,3"],
+              ["Boiler listrik tahanan 99%", "2.805,8 MWh", "2.384,9", "Naik 1.183,6"]
+            ]
+          },
+          "catatan": "Faktor batu bara 96,1 kgCO2/GJ dan listrik 0,85 tCO2/MWh (angka contoh)."
+        }
+      }
+    },
+    {
+      "judul": "Kurva Biaya Pengurangan Emisi untuk Prioritas Aksi",
+      "poin": "MACC mengurutkan opsi menurut biaya per tCO2e sehingga terlihat penurunan kumulatif yang bisa dicapai pada tiap tingkat biaya.",
+      "butir": [
+        { "k": "Bentuk kurva", "t": "Batang termurah di kiri; lebar sama dengan penurunan, tinggi sama dengan biaya per tCO2e." },
+        { "k": "CRF", "t": "Bunga 10%: sekitar 0,1627 untuk umur 10 tahun dan 0,1175 untuk umur 20 tahun." },
+        { "k": "Biaya per ton", "t": "Biaya modal tahunan ditambah perubahan biaya operasi, dibagi penurunan tCO2e per tahun." },
+        { "k": "Kumulatif", "t": "Jumlah penurunan dibandingkan dengan penurunan yang dibutuhkan." },
+        { "k": "Interaksi", "t": "Hitung ulang opsi yang memakai peralatan sama, misalnya co-firing setelah efisiensi uap." },
+        { "k": "REC terpisah", "t": "REC murah per ton tetapi tidak mengurangi listrik fisik, jadi ditandai terpisah." }
+      ],
+      "analogi": "Seperti antrean belanja dengan dompet terbatas: barang paling hemat per rupiah diambil dulu, dan kamu melihat apakah daftar belanja sudah terpenuhi.",
+      "ingat": "Total kumulatif MACC harus dibandingkan dengan penurunan yang dibutuhkan.",
+      "studi": {
+        "judul": "Kurva Biaya Pengurangan Emisi Pabrik Tekstil",
+        "keluaran": {
+          "judul": "Tabel MACC pabrik tekstil Karawang (fiktif)",
+          "tabel": {
+            "head": ["Opsi", "tCO2e per tahun", "Rp per tCO2e", "Kumulatif"],
+            "rows": [
+              ["Udara tekan dan VSD", "850", "−1.179.300", "850"],
+              ["LED dan sensor", "510", "−911.400", "1.360"],
+              ["Co-firing cangkang 20%", "3.269,3", "79.000", "4.629,3"],
+              ["PLTS atap 2.000 kWp", "2.210", "205.900", "6.839,3"],
+              ["Pompa kalor", "414,2", "2.420.600", "7.253,5"]
+            ]
+          },
+          "catatan": "Harga, tarif, dan investasi adalah angka ilustrasi; bunga 10%. Total 7.253,5 tCO2e baru sekitar sepertiga dari 21.000,5 tCO2e yang dibutuhkan."
+        }
+      }
+    },
+    {
+      "judul": "Peta Jalan Bertahap, Pemantauan, Laporan, dan Klaim",
+      "poin": "Aksi ditempatkan ke tahapan waktu, ERGE dipantau terhadap lintasan, lalu dilaporkan dan bila diklaim dinilai lewat validasi atau verifikasi.",
+      "butir": [
+        { "k": "Tahapan", "t": "Aksi cepat, investasi sedang, peralihan besar, lalu jangka panjang menuju nol bersih." },
+        { "k": "9.3 Pemutakhiran", "t": "Rencana aksi diperbarui bila hasil pemantauan, target, atau kondisi berubah." },
+        { "k": "9.4 Pengadaan", "t": "Dampak ERGE ditimbang saat merancang fasilitas baru atau membeli peralatan." },
+        { "k": "10 Pemantauan", "t": "ERGE dibandingkan target dan lintasan; celah dibawa ke tinjauan manajemen puncak." },
+        { "k": "Faktor berubah", "t": "Pisahkan dampak perubahan faktor emisi dari dampak aksi." },
+        { "k": "11 dan 12", "t": "Laporan dekarbonisasi dengan isi tetap; klaim rencana divalidasi, klaim hasil diverifikasi." }
+      ],
+      "analogi": "Peta jalan seperti jadwal mudik: ada titik singgah per kota, dan kamu cek jam di tiap titik apakah masih sesuai rencana tiba.",
+      "ingat": "Celah positif terhadap lintasan berarti tertinggal dan perlu tindakan pimpinan.",
+      "studi": {
+        "judul": "Pemantauan ERGE Gedung Perkantoran Jakarta",
+        "keluaran": {
+          "judul": "Rekap pemantauan 2026 gedung kantor Jakarta (fiktif)",
+          "tabel": {
+            "head": ["Butir", "Nilai (tCO2e)", "Keterangan"],
+            "rows": [
+              ["ERGE dasar 2024", "5.153,5", "Listrik 6.000 MWh, solar 20.000 L"],
+              ["Target 2030", "3.349,8", "Turun 35%"],
+              ["Lintasan 2026", "4.552,3", "Turun 300,6 per tahun"],
+              ["ERGE terpantau 2026", "4.800,1", "Listrik 5.600 MWh, solar 15.000 L"],
+              ["Status celah", "247,8", "Di atas lintasan, bawa ke tinjauan"]
+            ]
+          },
+          "catatan": "Faktor listrik 0,85 tCO2/MWh (angka contoh) dan solar 2,6765 kgCO2/L."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      { "k": "Pusat", "t": "Mulailah dari kotak tengah: dekarbonisasi menurut ISO 50100:2026." },
+      { "k": "Cabang", "t": "Lima cabang mengikuti alur kerja: lingkup ERGE, hubungan dan komitmen, tahun dasar dan target, opsi dan MACC, lalu peta jalan dan pemantauan." },
+      { "k": "Alur", "t": "Angka dari cabang ketiga menjadi pembanding cabang keempat dan kelima, jadi urutan baca dari kiri ke kanan." }
+    ],
+    "cabang": [
+      "Lingkup dan istilah ERGE: Cakupan 1 dari energi ditambah Cakupan 2, penurunan absolut tCO2e per tahun, dan status bukan standar sistem manajemen.",
+      "Hubungan dan komitmen: Lampiran A yang selaras ISO 50001, data GRK yang selaras ISO 14064-1, serta batas, tinjauan pimpinan, risiko, dan de minimis.",
+      "Tahun dasar dan target: konsumsi energi dikali faktor emisi, tahun dasar 12 bulan berurutan, serta target antara dan jangka panjang.",
+      "Opsi dan kurva MACC: hemat energi lebih dulu, lalu elektrifikasi, PLTS atap, REC, dan biomassa, diurutkan menurut biaya per tCO2e.",
+      "Peta jalan dan pemantauan: tahapan aksi mengikuti siklus investasi, ERGE terpantau dibandingkan lintasan, lalu laporan, validasi, dan verifikasi."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Rencana Dekarbonisasi",
+      "alasan": "Setiap langkah memakai angka dari langkah sebelumnya, jadi urutan ini tidak boleh dibalik.",
+      "langkah": [
+        { "k": "Batas dan komitmen", "klausul": "4.1–4.5", "t": "Tetapkan batas, penanggung jawab, risiko, dan keputusan pengecualian.", "hasil": "Dokumen batas dan register risiko" },
+        { "k": "Rencana", "klausul": "Klausul 5", "t": "Buka dokumen rencana dekarbonisasi dengan empat isi minimum.", "hasil": "Kerangka rencana dekarbonisasi" },
+        { "k": "Kuantifikasi", "klausul": "Klausul 6", "t": "Pilih metode, kumpulkan data energi, dan pilih faktor emisi.", "hasil": "Metode kuantifikasi tertulis" },
+        { "k": "Tahun dasar", "klausul": "Klausul 7", "t": "Hitung ERGE 12 bulan tahun dasar per cakupan.", "hasil": "Lembar hitung ERGE tahun dasar" },
+        { "k": "Target", "klausul": "Klausul 8", "t": "Tetapkan target, proyeksikan tanpa aksi, hitung penurunan yang dibutuhkan.", "hasil": "Lembar target dan lintasan" },
+        { "k": "Rencana aksi", "klausul": "Klausul 9", "t": "Daftar opsi, susun MACC, dan bagi ke tahapan peta jalan.", "hasil": "Tabel MACC dan peta jalan" },
+        { "k": "Pemantauan", "klausul": "Klausul 10", "t": "Bandingkan ERGE terpantau dengan lintasan dan bawa celahnya ke pimpinan.", "hasil": "Rekap pemantauan" },
+        { "k": "Laporan dan klaim", "klausul": "11–12", "t": "Susun laporan dan putuskan klaim yang divalidasi atau diverifikasi.", "hasil": "Laporan dekarbonisasi" }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Rencana Dekarbonisasi PT Tekstil Karawang Menuju Target 2030",
+    "cerita": [
+      { "k": "Tokoh", "t": "Dewi, manajer energi PT Tekstil Karawang, pabrik pemintalan dan pencelupan di Jawa Barat (perusahaan fiktif)." },
+      { "k": "Pemicu", "t": "Pembeli ekspor dari Eropa meminta rencana penurunan emisi energi yang terukur dan bisa diverifikasi." },
+      { "k": "Kondisi pabrik", "t": "Pabrik memakai boiler batu bara, genset dan forklift solar, serta listrik PLN; produksi direncanakan tumbuh 4% per tahun." },
+      { "k": "Permintaan", "t": "Direksi meminta Dewi menghitung ERGE 2024, target 2030 turun 30%, paket aksi yang cukup, dan status kemajuan 2027." }
+    ],
+    "data": [
+      ["Batu bara subbituminus 2024", "9.000 ton, 18,9 GJ/t, 96,1 kgCO2/GJ"],
+      ["Solar 2024", "150.000 liter, sekitar 2,68 kgCO2/L"],
+      ["Listrik PLN 2024", "24.000 MWh, faktor contoh 0,85 tCO2/MWh"],
+      ["Pertumbuhan produksi", "4% per tahun sampai 2030"],
+      ["Perkiraan penurunan opsi pada 2030", "Efisiensi 2.800; PLTS atap 3.000 kWp 3.315; biomassa 50% boiler 10.341,7; REC 5.000 MWh 4.250 tCO2e"],
+      ["Opsi cadangan", "Pompa kalor air panas 520 tCO2e pada 2030"],
+      ["ERGE terpantau 2027", "33.100 tCO2e"]
+    ],
+    "tanya": "Berapa ERGE tahun dasar, target 2030, dan penurunan yang dibutuhkan; apakah paket aksi cukup; berapa porsi REC; dan apakah pabrik berada di jalur pada 2027?",
+    "langkah": [
+      { "t": "Hitung ERGE tahun dasar", "isi": "Batu bara 9.000 × 18,9 × 96,1 ÷ 1.000 = 16.346,6 tCO2. Solar 150.000 × 0,84 × 43 × 74,1 ÷ 1.000.000 = 401,5 tCO2. Listrik 24.000 × 0,85 = 20.400 tCO2. Total 37.148,1 tCO2e.", "kenapa": "Tahun dasar adalah pembanding semua target dan pemantauan." },
+      { "t": "Hitung target dan kebutuhan", "isi": "Target 2030 = 37.148,1 × 0,7 = 26.003,7. Tanpa aksi = 37.148,1 × 1,26532 = 47.004,2. Penurunan dibutuhkan = 47.004,2 − 26.003,7 = 21.000,5 tCO2e.", "kenapa": "Pertumbuhan produksi membuat kebutuhan jauh lebih besar dari 30%." },
+      { "t": "Uji kecukupan paket aksi", "isi": "Efisiensi 2.800 + PLTS 3.315 + biomassa 10.341,7 + REC 4.250 = 20.706,7 tCO2e, kurang 293,8. Ditambah pompa kalor 520 menjadi 21.226,7, lebih 226,2 tCO2e.", "kenapa": "Total penurunan opsi harus menutup kebutuhan sebelum target disetujui." },
+      { "t": "Periksa porsi REC", "isi": "Porsi REC = 4.250 ÷ 21.226,7 × 100% = 20,0% dari total penurunan.", "kenapa": "Penurunan berbasis REC perlu disebut terbuka dan perlakuannya dicek di naskah resmi." },
+      { "t": "Bandingkan dengan lintasan 2027", "isi": "Lintasan turun (37.148,1 − 26.003,7) ÷ 6 = 1.857,4 per tahun. Lintasan 2027 = 37.148,1 − 3 × 1.857,4 = 31.575,9. Celah = 33.100 − 31.575,9 = 1.524,1 tCO2e.", "kenapa": "Klausul 10 meminta ERGE terpantau dibandingkan target agar tindakan diambil lebih awal." },
+      { "t": "Ajukan tindakan ke pimpinan", "isi": "Dewi membawa celah 1.524,1 tCO2e ke tinjauan manajemen dan mengusulkan percepatan PLTS atap serta co-firing biomassa satu tahun lebih awal.", "kenapa": "Manajemen puncak wajib bertindak bila pemantauan menunjukkan target terancam meleset." }
+    ],
+    "jawaban": "ERGE tahun dasar 2024 adalah 37.148,1 tCO2e. Target 2030 adalah 26.003,7 tCO2e, dan karena produksi tumbuh, penurunan yang dibutuhkan 21.000,5 tCO2e. Paket empat aksi hanya 20.706,7 tCO2e; dengan pompa kalor total menjadi 21.226,7 tCO2e dan cukup. REC menyumbang 20,0% penurunan dan harus disebut terbuka. Pada 2027 pabrik tertinggal 1.524,1 tCO2e dari lintasan, sehingga aksi perlu dipercepat.",
+    "pelajaran": [
+      { "k": "Absolut", "t": "Target dinilai dari ERGE absolut, jadi pertumbuhan produksi harus masuk hitungan sejak awal." },
+      { "k": "Kecukupan", "t": "Jumlahkan penurunan semua opsi dan bandingkan dengan kebutuhan sebelum target disetujui." },
+      { "k": "Pemantauan dini", "t": "Celah yang terlihat pada 2027 masih bisa dikejar; celah yang baru terlihat pada 2030 sudah terlambat." }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Tetapkan batas dekarbonisasi dan penanggung jawab",
+      "cara": "Daftar semua lokasi, aset, kendaraan, dan aset sewaan yang kamu kendalikan. Tentukan pendekatan kendali atau bagian ekuitas. Tulis keputusan Cakupan 3 dan pengecualian de minimis beserta alasannya, lalu minta direksi menunjuk penanggung jawab.",
+      "kenapa": "Batas yang jelas mencegah sumber terlupa atau dikecualikan tanpa alasan.",
+      "hasil": "Dokumen batas dekarbonisasi dan surat penugasan.",
+      "contoh": {
+        "judul": "Batas dekarbonisasi PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Unsur", "Isi"],
+          "rows": [
+            ["Pendekatan", "Kendali operasional"],
+            ["Lokasi", "Pabrik Karawang dan gudang sewaan yang dioperasikan sendiri"],
+            ["Sumber energi", "Boiler batu bara, genset, forklift solar, listrik PLN"],
+            ["Cakupan 3", "Tidak dimasukkan pada tahap awal, alasan dicatat"],
+            ["Penanggung jawab", "Dewi, manajer energi, melapor ke direktur operasi"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Kumpulkan data energi tahun dasar",
+      "cara": "Ambil tagihan listrik 12 bulan, catatan timbang dan stok batu bara, serta kuitansi dan log tangki solar. Hitung pemakaian dari stok awal ditambah pembelian dikurangi stok akhir. Minta hasil uji nilai kalor dari pemasok batu bara.",
+      "kenapa": "Mutu data tahun dasar menentukan kebenaran semua angka sesudahnya.",
+      "hasil": "Lembar data energi tahun dasar yang bisa ditelusuri.",
+      "contoh": {
+        "judul": "Data energi 2024 PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Jenis", "Jumlah", "Sumber data"],
+          "rows": [
+            ["Batu bara", "9.000 ton", "Berita acara timbang dan stok bulanan"],
+            ["Solar", "150.000 liter", "Kuitansi dan log tangki harian"],
+            ["Listrik PLN", "24.000 MWh", "Tagihan Januari sampai Desember 2024"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung ERGE tahun dasar per cakupan",
+      "cara": "Ubah bahan bakar ke GJ dengan nilai kalor, kalikan faktor emisi, lalu ubah ke ton. Kalikan listrik dengan faktor jaringan. Jumlahkan per cakupan dan total, lalu tulis sumber setiap faktor.",
+      "kenapa": "ERGE tahun dasar adalah isi wajib pertama rencana dekarbonisasi.",
+      "hasil": "Lembar hitung ERGE tahun dasar.",
+      "contoh": {
+        "judul": "ERGE 2024 PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Sumber", "Hitungan", "tCO2e"],
+          "rows": [
+            ["Batu bara", "170.100 GJ × 96,1 ÷ 1.000", "16.346,6"],
+            ["Solar", "5.418 GJ × 74,1 ÷ 1.000", "401,5"],
+            ["Listrik PLN", "24.000 MWh × 0,85", "20.400"],
+            ["Total ERGE", "Cakupan 1 16.748,1 + Cakupan 2 20.400", "37.148,1"]
+          ]
+        },
+        "catatan": "Faktor listrik 0,85 tCO2/MWh adalah angka contoh; pakai faktor resmi terbaru untuk laporan."
+      }
+    },
+    {
+      "t": "Tetapkan target dan hitung penurunan yang dibutuhkan",
+      "cara": "Usulkan target antara dan jangka panjang dengan dasar yang jelas. Proyeksikan ERGE tanpa aksi dengan rencana produksi. Hitung penurunan yang dibutuhkan dan lintasan tahunan, lalu minta persetujuan direksi.",
+      "kenapa": "Tanpa proyeksi tanpa aksi, besarnya usaha akan diremehkan.",
+      "hasil": "Lembar target dan lintasan yang disetujui.",
+      "contoh": {
+        "judul": "Target PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Butir", "Nilai"],
+          "rows": [
+            ["Target antara 2030", "26.003,7 tCO2e (turun 30%)"],
+            ["ERGE tanpa aksi 2030", "47.004,2 tCO2e"],
+            ["Penurunan dibutuhkan", "21.000,5 tCO2e"],
+            ["Lintasan linear", "Turun 1.857,4 tCO2e per tahun"],
+            ["Target jangka panjang", "Nol bersih Cakupan 1 dan 2 pada 2060"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Daftar opsi dan susun tabel MACC",
+      "cara": "Kumpulkan opsi dari audit energi, studi PLTS, dan studi bahan bakar. Hitung penurunan tCO2e pada tahun target dan biaya per tCO2e. Urutkan dari termurah dan jumlahkan penurunannya.",
+      "kenapa": "Urutan biaya membantu direksi memilih aksi dengan penurunan terbesar per rupiah.",
+      "hasil": "Tabel MACC dan daftar opsi terpilih.",
+      "contoh": {
+        "judul": "Opsi PT Tekstil Karawang pada 2030",
+        "tabel": {
+          "head": ["Opsi", "Penurunan 2030 (tCO2e)", "Kelas biaya"],
+          "rows": [
+            ["Efisiensi uap, udara tekan, LED", "2.800", "Negatif"],
+            ["Biomassa 50% energi boiler", "10.341,7", "Rendah"],
+            ["PLTS atap 3.000 kWp", "3.315", "Rendah sampai sedang"],
+            ["REC 5.000 MWh", "4.250", "Rendah, ditandai terpisah"],
+            ["Pompa kalor", "520", "Tinggi"],
+            ["Total", "21.226,7", "Cukup untuk 21.000,5"]
+          ]
+        },
+        "catatan": "Kelas biaya mengikuti contoh MACC di pendalaman; angka penurunan 2030 adalah perkiraan ilustrasi."
+      }
+    },
+    {
+      "t": "Susun peta jalan bertahap",
+      "cara": "Tempatkan opsi berbiaya negatif di tahap awal. Cocokkan investasi besar dengan jadwal penggantian peralatan dan anggaran. Beri setiap tahap tonggak ERGE dari lintasan target.",
+      "kenapa": "Peta jalan mengubah daftar opsi menjadi jadwal kerja yang bisa dipantau.",
+      "hasil": "Peta jalan bertahap dengan tonggak ERGE.",
+      "contoh": {
+        "judul": "Peta jalan PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Tahap", "Periode", "Aksi", "Penurunan kumulatif 2030 (tCO2e)"],
+          "rows": [
+            ["1", "2025–2026", "Efisiensi uap, udara tekan, LED", "2.800"],
+            ["2", "2027–2028", "PLTS atap 3.000 kWp", "6.115"],
+            ["3", "2029–2030", "Biomassa 50% dan pompa kalor", "16.976,7"],
+            ["3", "2030", "REC 5.000 MWh", "21.226,7"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Pantau ERGE terhadap lintasan target",
+      "cara": "Hitung ERGE bulanan dan tahunan per cakupan dengan metode yang sama. Bandingkan dengan lintasan dan hitung celahnya. Pisahkan dampak perubahan faktor emisi dari dampak aksi.",
+      "kenapa": "Celah yang terlihat lebih awal masih bisa dikejar.",
+      "hasil": "Rekap pemantauan untuk tinjauan manajemen.",
+      "contoh": {
+        "judul": "Pemantauan PT Tekstil Karawang",
+        "tabel": {
+          "head": ["Tahun", "Lintasan (tCO2e)", "Terpantau (tCO2e)", "Celah (tCO2e)"],
+          "rows": [
+            ["2025", "35.290,7", "35.900", "609,3"],
+            ["2026", "33.433,3", "34.300", "866,7"],
+            ["2027", "31.575,9", "33.100", "1.524,1"]
+          ]
+        },
+        "catatan": "Angka terpantau adalah ilustrasi; celah yang terus membesar menjadi alasan percepatan aksi."
+      }
+    },
+    {
+      "t": "Susun laporan dekarbonisasi dan putuskan klaim",
+      "cara": "Rangkum batas, tahun dasar, target, aksi, ERGE terpantau, dan perubahan faktor emisi. Sebutkan porsi penurunan dari REC dengan terbuka. Minta direksi memutuskan apakah klaim perlu divalidasi atau diverifikasi pihak ketiga.",
+      "kenapa": "Klaim yang terbuka dan diperiksa melindungi perusahaan dari tuduhan greenwashing.",
+      "hasil": "Laporan dekarbonisasi dan keputusan klaim.",
+      "contoh": {
+        "judul": "Ringkasan laporan PT Tekstil Karawang 2027",
+        "tabel": {
+          "head": ["Butir", "Isi"],
+          "rows": [
+            ["Tahun dasar", "2024, ERGE 37.148,1 tCO2e"],
+            ["Target", "26.003,7 tCO2e pada 2030"],
+            ["ERGE 2027", "33.100 tCO2e, turun 4.048,1 dari tahun dasar"],
+            ["Status", "Tertinggal 1.524,1 tCO2e dari lintasan"],
+            ["Klaim", "Rencana divalidasi; klaim hasil ditunda sampai di jalur"]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 50100:2026 terbit 30 Maret 2026 dan mengatur penurunan absolut emisi GRK dari energi (ERGE) dalam tCO2e per tahun.",
+    "ERGE adalah Cakupan 1 dari pemakaian energi ditambah Cakupan 2; emisi proses dan refrigeran tidak termasuk, sedangkan Cakupan 3 terkait energi opsional.",
+    "ISO 50100 bukan standar sistem manajemen; prosesnya ditempelkan ke ISO 50001, dan datanya selaras dengan inventaris GRK ISO 14064-1.",
+    "ERGE dihitung dari konsumsi energi dikali faktor emisi, dengan tahun dasar 12 bulan berurutan yang dimutakhirkan bila batas berubah.",
+    "Penurunan yang dibutuhkan sama dengan ERGE tanpa aksi dikurangi target, sehingga pertumbuhan produksi memperbesar usaha yang diperlukan.",
+    "Opsi dimulai dari efisiensi energi, lalu elektrifikasi, PLTS atap, REC, dan bahan bakar rendah karbon, diurutkan dengan MACC menurut biaya per tCO2e.",
+    "Peta jalan bertahap dipantau terhadap lintasan target, celahnya dibawa ke manajemen puncak, lalu klaim rencana divalidasi dan klaim hasil diverifikasi."
+  ],
+  "cek": [
+    { "q": "Apa yang dimaksud ERGE?", "a": "Emisi Cakupan 1 dari pemakaian energi ditambah emisi Cakupan 2 dari energi yang dibeli, dalam tCO2e per tahun. Cakupan 3 terkait energi boleh ditambahkan." },
+    { "q": "Mengapa kalsinasi batu kapur tidak dihitung dalam ERGE?", "a": "Kalsinasi adalah emisi proses, bukan emisi dari konsumsi energi. Emisinya tetap dicatat di inventaris GRK ISO 14064-1." },
+    { "q": "Listrik 5.000 MWh dengan faktor 0,85 tCO2/MWh menghasilkan berapa ERGE Cakupan 2?", "a": "5.000 × 0,85 = 4.250 tCO2e." },
+    { "q": "ERGE dasar 10.000 tCO2e, target turun 30%, dan ERGE tanpa aksi pada tahun target 12.000 tCO2e. Berapa penurunan yang dibutuhkan?", "a": "Target = 7.000 tCO2e. Penurunan dibutuhkan = 12.000 − 7.000 = 5.000 tCO2e." },
+    { "q": "Mengapa boiler listrik pemanas tahanan bisa menaikkan emisi dibanding boiler batu bara?", "a": "Dengan faktor jaringan 0,85 tCO2/MWh, setiap GJ panas dari pemanas tahanan menghasilkan sekitar 0,24 tCO2, dua kali lipat boiler batu bara berefisiensi 80% yang sekitar 0,12 tCO2 per GJ panas." },
+    { "q": "Opsi berinvestasi Rp600 juta (CRF 0,1627), menghemat Rp1.100 juta per tahun, dan menurunkan 850 tCO2e. Berapa biaya per tCO2e?", "a": "Biaya bersih = 97,6 − 1.100 = −1.002,4 juta. Biaya per tCO2e = −1.002,4 juta ÷ 850 = −Rp1.179.300, artinya menghemat uang." },
+    { "q": "ERGE dasar 2024 sebesar 12.000 tCO2e dan target 2030 sebesar 7.200 tCO2e dengan lintasan linear. ERGE terpantau 2027 sebesar 9.800 tCO2e. Apa statusnya?", "a": "Lintasan turun 800 per tahun, jadi lintasan 2027 = 9.600 tCO2e. ERGE terpantau 200 tCO2e di atas lintasan, jadi tertinggal dan perlu dibawa ke tinjauan manajemen puncak." }
+  ]
+}

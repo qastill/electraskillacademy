@@ -1,0 +1,1486 @@
+{
+  "kode": "5Y.05",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Kelas IE seperti label bintang hemat energi pada kulkas, tetapi untuk motor: makin tinggi angkanya, makin sedikit listrik yang terbuang menjadi panas."
+      },
+      {
+        "k": "Porsi listrik besar",
+        "t": "Motor dan fan memakan porsi terbesar listrik pabrik dan gedung. Menurut pengantar ISO 12759-1, fan saja memakai sekitar 10 sampai 15% listrik dunia."
+      },
+      {
+        "k": "Edisi baru",
+        "t": "IEC 60034-30-1 edisi 2025 menambah kelas IE5. Kriteria pengadaan dan laporan audit perlu memakai edisi yang benar."
+      },
+      {
+        "k": "Keputusan uang",
+        "t": "Saat motor rusak, kamu harus cepat memilih rewinding, IE3, IE4, atau VSD. Pilihan itu menentukan biaya listrik 10 tahun ke depan."
+      }
+    ],
+    "bisa": [
+      "Menentukan kelas IE motor dari pelat nama dan batas IEC 60034-30-1:2025, serta menghitung rugi dan efisiensi minimum hasil uji.",
+      "Menjelaskan metode uji IEC 60034-2-1:2024 dan memperkirakan beban motor dengan cara daya masuk dan cara slip.",
+      "Membedakan kelas IE motor, kelas IE pada CDM, dan kelas IES pada PDS menurut IEC 61800-9-2.",
+      "Menghitung efisiensi keseluruhan fan menurut seri ISO 12759 dan menyebut kategori instalasi serta jenis efisiensinya.",
+      "Menghitung penghematan, payback, dan LCC opsi damper, VSD, rewinding, IE3, dan IE4."
+    ],
+    "hasil": "Satu lembar penilaian sistem motor dan fan: daftar pelat nama dan kelas IE, estimasi beban, efisiensi keseluruhan fan dengan kategori instalasinya, perbandingan opsi kontrol aliran, serta tabel LCC dan rekomendasi pengadaan.",
+    "bekal": "Sebaiknya kamu sudah paham daya listrik tiga fase, efisiensi, dan dasar audit energi sistem motor serta fan di jalur Auditor Energi."
+  },
+  "singkatan": [
+    {
+      "s": "IEC",
+      "p": "International Electrotechnical Commission",
+      "a": "Organisasi internasional penyusun standar kelistrikan, termasuk seri IEC 60034 tentang mesin listrik berputar."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Organisasi internasional penyusun standar, termasuk seri ISO 12759 tentang efisiensi fan."
+    },
+    {
+      "s": "IE",
+      "p": "International Efficiency",
+      "a": "Awalan kode kelas efisiensi, diikuti angka; makin besar angkanya, makin efisien."
+    },
+    {
+      "s": "IE0",
+      "p": "Kelas efisiensi 0 untuk modul penggerak",
+      "a": "Kelas modul penggerak yang ruginya jauh lebih besar dari modul penggerak acuan menurut IEC 61800-9-2."
+    },
+    {
+      "s": "IE1",
+      "p": "International Efficiency kelas 1",
+      "a": "Kelas efisiensi standar, yang terendah untuk motor."
+    },
+    {
+      "s": "IE2",
+      "p": "International Efficiency kelas 2",
+      "a": "Kelas efisiensi tinggi untuk motor; untuk modul penggerak artinya rugi jauh di bawah acuan."
+    },
+    {
+      "s": "IE3",
+      "p": "International Efficiency kelas 3",
+      "a": "Kelas efisiensi premium untuk motor."
+    },
+    {
+      "s": "IE4",
+      "p": "International Efficiency kelas 4",
+      "a": "Kelas efisiensi super premium untuk motor."
+    },
+    {
+      "s": "IE5",
+      "p": "International Efficiency kelas 5",
+      "a": "Kelas efisiensi ultra premium yang diberi tabel batas sejak IEC 60034-30-1 edisi 2025."
+    },
+    {
+      "s": "IES",
+      "p": "International Efficiency of Systems",
+      "a": "Kelas efisiensi untuk sistem penggerak lengkap, yaitu modul penggerak dan motor bersama."
+    },
+    {
+      "s": "IES0",
+      "p": "Kelas sistem penggerak 0",
+      "a": "Kelas terendah sistem penggerak menurut IEC 61800-9-2."
+    },
+    {
+      "s": "IES5",
+      "p": "Kelas sistem penggerak 5",
+      "a": "Kelas tertinggi sistem penggerak yang ditambahkan pada IEC 61800-9-2 edisi 2023."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Alat elektronik yang mengubah frekuensi dan tegangan ke motor sehingga putarannya bisa diatur; sering disebut inverter."
+    },
+    {
+      "s": "VFD",
+      "p": "Variable Frequency Drive",
+      "a": "Nama lain VSD yang menekankan bahwa yang diubah adalah frekuensi."
+    },
+    {
+      "s": "CDM",
+      "p": "Complete Drive Module",
+      "a": "Modul penggerak lengkap, yaitu inverter beserta penyearah dan kontrolnya, tanpa motor."
+    },
+    {
+      "s": "PDS",
+      "p": "Power Drive System",
+      "a": "Sistem penggerak, yaitu modul penggerak ditambah motor."
+    },
+    {
+      "s": "LCC",
+      "p": "Life Cycle Cost (biaya siklus hidup)",
+      "a": "Jumlah biaya investasi, energi, perawatan, dan pembuangan selama umur pakai, dalam nilai kini."
+    },
+    {
+      "s": "FEG",
+      "p": "Fan Efficiency Grade",
+      "a": "Kelas efisiensi fan tanpa penggerak menurut ISO 12759-3."
+    },
+    {
+      "s": "FMEG",
+      "p": "Fan Motor Efficiency Grade",
+      "a": "Kelas efisiensi fan berpenggerak menurut ISO 12759-4."
+    },
+    {
+      "s": "FEI",
+      "p": "Fan Energy Index",
+      "a": "Daya fan acuan dibagi daya fan yang dinilai pada titik kerja yang sama; di atas 1 berarti lebih hemat."
+    },
+    {
+      "s": "BEP",
+      "p": "Best Efficiency Point",
+      "a": "Titik pada kurva fan atau pompa dengan efisiensi tertinggi."
+    },
+    {
+      "s": "IGV",
+      "p": "Inlet Guide Vane",
+      "a": "Sudu pengarah di lubang masuk fan untuk mengurangi aliran dengan memutar udara sebelum impeler."
+    },
+    {
+      "s": "AHU",
+      "p": "Air Handling Unit",
+      "a": "Unit penanganan udara pada sistem tata udara gedung atau pabrik, berisi fan, filter, dan koil."
+    },
+    {
+      "s": "SMEn",
+      "p": "Sistem Manajemen Energi",
+      "a": "Sistem manajemen menurut ISO 50001 untuk meningkatkan kinerja energi secara berkelanjutan."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik di Indonesia; jaringannya berfrekuensi 50 Hz."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Kode IE",
+      "a": "Tanda kelas efisiensi motor berupa huruf IE dan angka 1 sampai 5.",
+      "contoh": "Pelat nama menulis IE3 dan 91,4% untuk motor 11 kW, 4 kutub, 50 Hz."
+    },
+    {
+      "t": "Efisiensi nominal",
+      "a": "Efisiensi pada beban pengenal yang dinyatakan pabrikan di pelat nama.",
+      "contoh": "Motor 37 kW bertuliskan efisiensi nominal 93,9%."
+    },
+    {
+      "t": "Toleransi efisiensi",
+      "a": "Batas seberapa rendah hasil uji satu unit motor boleh di bawah efisiensi nominal.",
+      "contoh": "Motor IE3 11 kW 91,4% masih diterima bila hasil ujinya minimal 90,1%."
+    },
+    {
+      "t": "Rugi beban tambahan",
+      "a": "Rugi kecil di luar rugi tembaga dan rugi besi yang muncul saat motor dibebani.",
+      "contoh": "Pada uji motor 37 kW, rugi beban tambahannya 0,25 kW."
+    },
+    {
+      "t": "Faktor beban",
+      "a": "Daya poros nyata dibagi daya pengenal motor.",
+      "contoh": "Motor 45 kW yang menghasilkan 23,4 kW di poros berbeban 52%."
+    },
+    {
+      "t": "Slip",
+      "a": "Selisih kecepatan sinkron dan putaran rotor; naik hampir sebanding beban.",
+      "contoh": "Motor 4 kutub 50 Hz berputar 1.480 rpm punya slip 20 rpm."
+    },
+    {
+      "t": "Sistem penggerak",
+      "a": "Gabungan modul penggerak dan motor yang dinilai bersama dengan kelas IES.",
+      "contoh": "Inverter 22 kW dan motor 22 kW pada fan AHU."
+    },
+    {
+      "t": "Daya udara fan",
+      "a": "Daya yang diberikan fan ke udara, kira-kira aliran dikali tekanan fan.",
+      "contoh": "8 m³/s × 1.200 Pa = 9,6 kW."
+    },
+    {
+      "t": "Kategori instalasi",
+      "a": "Susunan uji fan menurut saluran masuk dan keluar, dari A sampai E.",
+      "contoh": "Fan AHU yang menghisap dan meniup lewat saluran termasuk kategori D."
+    },
+    {
+      "t": "Efisiensi statik",
+      "a": "Efisiensi yang memakai tekanan statik fan, tanpa energi kecepatan di keluaran.",
+      "contoh": "Fan buang ke atmosfer dinilai dengan efisiensi statik."
+    },
+    {
+      "t": "Kurva sistem",
+      "a": "Hubungan tekanan yang dibutuhkan saluran dengan aliran; biasanya naik sebanding kuadrat aliran.",
+      "contoh": "Saluran yang butuh 1.200 Pa pada 20 m³/s hanya butuh 588 Pa pada 14 m³/s."
+    },
+    {
+      "t": "Hukum fan",
+      "a": "Aliran sebanding putaran, tekanan sebanding kuadrat putaran, daya sebanding pangkat tiga putaran.",
+      "contoh": "Putaran 70% membuat daya turun menjadi 34,3%."
+    },
+    {
+      "t": "Rewinding",
+      "a": "Penggulungan ulang kumparan motor yang rusak; efisiensi bisa turun bila mutunya buruk.",
+      "contoh": "Motor 55 kW yang sudah dua kali digulung ulang diperkirakan 91,5% efisien."
+    },
+    {
+      "t": "Faktor nilai kini",
+      "a": "Pengali untuk mengubah biaya tahunan yang sama menjadi nilai kini.",
+      "contoh": "Pada 10% selama 10 tahun faktornya 6,145."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Aliran Daya dan Rugi-Rugi Motor Listrik",
+      "inti": "Daya listrik masuk sama dengan daya poros ditambah rugi, dan efisiensi adalah perbandingan keduanya.",
+      "butir": [
+        {
+          "k": "Efisiensi",
+          "t": "Daya mekanik keluar dibagi daya listrik masuk, dinyatakan dalam persen."
+        },
+        {
+          "k": "Rugi tembaga",
+          "t": "Rugi di kumparan stator dan rotor; naik sebanding kuadrat beban."
+        },
+        {
+          "k": "Rugi konstan",
+          "t": "Rugi inti besi serta rugi gesek dan angin; relatif tetap walau beban berubah."
+        },
+        {
+          "k": "Rugi beban tambahan",
+          "t": "Rugi kecil lain yang muncul saat motor dibebani, ditentukan dari uji."
+        },
+        {
+          "k": "Panas",
+          "t": "Semua rugi berubah menjadi panas; rugi kecil membuat isolasi dan bantalan lebih awet."
+        }
+      ],
+      "analogi": "Seperti gaji bulanan: daya masuk adalah gaji kotor, rugi adalah potongan, dan daya poros adalah gaji bersih yang benar-benar bisa dipakai.",
+      "rumus": "Rugi (kW) = P keluaran × (1 ÷ η − 1). Daya masuk = P keluaran ÷ η."
+    },
+    {
+      "nama": "Kelas Efisiensi Motor dan Sistem Penggerak",
+      "inti": "Motor dinilai dengan kelas IE, modul penggerak dengan kelas IE tersendiri, dan sistem penggerak dengan kelas IES.",
+      "butir": [
+        {
+          "k": "Kelas motor",
+          "t": "IE1 standar, IE2 tinggi, IE3 premium, IE4 super premium, IE5 ultra premium menurut IEC 60034-30-1:2025."
+        },
+        {
+          "k": "Pola 20%",
+          "t": "Naik satu kelas IE menurunkan rugi motor kira-kira 20%."
+        },
+        {
+          "k": "Kelas CDM",
+          "t": "IE0, IE1, IE2 menurut IEC 61800-9-2, dibanding modul penggerak acuan."
+        },
+        {
+          "k": "Kelas PDS",
+          "t": "IES0 sampai IES5 untuk modul penggerak dan motor bersama, sejak edisi 2023."
+        },
+        {
+          "k": "Jangan disamakan",
+          "t": "IE2 pada inverter tidak sama artinya dengan IE2 pada motor."
+        }
+      ],
+      "analogi": "Seperti nilai rapor yang berbeda untuk tiap mata pelajaran: nilai 2 di olahraga tidak bisa dibandingkan dengan nilai 2 di matematika karena patokannya berbeda."
+    },
+    {
+      "nama": "Efisiensi Fan dan Kategori Instalasi",
+      "inti": "Efisiensi fan adalah daya udara dibagi daya masuk, dan selalu dirujuk ke kategori instalasi serta jenis efisiensinya.",
+      "butir": [
+        {
+          "k": "Daya udara",
+          "t": "Aliran (m³/s) dikali tekanan fan (Pa) memberi daya udara dalam watt."
+        },
+        {
+          "k": "Efisiensi berantai",
+          "t": "Efisiensi keseluruhan = efisiensi poros fan × transmisi × motor × modul penggerak bila ada."
+        },
+        {
+          "k": "Kategori A sampai E",
+          "t": "A bebas-bebas berpartisi, B bebas-bersaluran, C bersaluran-bebas, D bersaluran-bersaluran, E tanpa partisi."
+        },
+        {
+          "k": "Total atau statik",
+          "t": "Efisiensi statik tidak menghitung energi kecepatan keluaran; dipakai bila keluaran bebas."
+        },
+        {
+          "k": "Kelas fan",
+          "t": "FEG untuk fan tanpa penggerak, FMEG untuk fan berpenggerak, FEI di titik kerja."
+        }
+      ],
+      "analogi": "Seperti membandingkan konsumsi bensin mobil: angkanya hanya adil bila rutenya sama, misalnya sama-sama dalam kota atau sama-sama jalan tol.",
+      "rumus": "Daya udara (kW) = aliran (m³/s) × tekanan fan (Pa) ÷ 1.000. Efisiensi keseluruhan = daya udara ÷ daya listrik masuk."
+    },
+    {
+      "nama": "Titik Operasi dan Hukum Fan",
+      "inti": "Fan bekerja di perpotongan kurva fan dan kurva sistem, dan putaran menentukan aliran, tekanan, serta daya.",
+      "butir": [
+        {
+          "k": "Kurva fan",
+          "t": "Tekanan yang mampu diberikan fan pada tiap aliran di satu putaran."
+        },
+        {
+          "k": "Kurva sistem",
+          "t": "Tekanan yang dibutuhkan saluran; naik sebanding kuadrat aliran bila tanpa tekanan tetap."
+        },
+        {
+          "k": "Hukum fan",
+          "t": "Aliran sebanding putaran, tekanan sebanding kuadrat putaran, daya sebanding pangkat tiga putaran."
+        },
+        {
+          "k": "Damper",
+          "t": "Menambah hambatan pada putaran tetap; daya hanya turun sedikit."
+        },
+        {
+          "k": "VSD",
+          "t": "Menurunkan putaran; pada 70% aliran daya poros tinggal sekitar 34%."
+        }
+      ],
+      "analogi": "Seperti menyiram taman dengan selang: menekuk selang (damper) tetap membuat pompa bekerja keras, sedangkan mengecilkan keran pompa (VSD) benar-benar mengurangi tenaga.",
+      "rumus": "P2 = P1 × (n2 ÷ n1)³; Q2 = Q1 × (n2 ÷ n1); p2 = p1 × (n2 ÷ n1)²."
+    },
+    {
+      "nama": "Biaya Siklus Hidup dan Payback",
+      "inti": "Pilihan penggantian diambil dari LCC, karena biaya energi biasanya lebih dari 90% biaya seumur pakai.",
+      "butir": [
+        {
+          "k": "Penghematan energi",
+          "t": "Daya poros × jam × (1 ÷ η lama − 1 ÷ η baru)."
+        },
+        {
+          "k": "Payback sederhana",
+          "t": "Tambahan investasi dibagi penghematan biaya per tahun."
+        },
+        {
+          "k": "Faktor nilai kini",
+          "t": "(1 − (1 + i) pangkat −n) ÷ i; untuk 10% dan 10 tahun hasilnya 6,145."
+        },
+        {
+          "k": "LCC",
+          "t": "Investasi ditambah biaya tahunan dikali faktor nilai kini."
+        },
+        {
+          "k": "Hitung berurutan",
+          "t": "Penghematan dua langkah dihitung berurutan agar tidak terhitung dua kali."
+        }
+      ],
+      "analogi": "Seperti memilih motor bebek: yang murah di dealer bisa lebih mahal setelah lima tahun bila bensinnya boros.",
+      "rumus": "LCC = investasi + (biaya energi + perawatan per tahun) × faktor nilai kini."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Lingkup dan Kelas IE1 sampai IE5 menurut IEC 60034-30-1:2025",
+      "poin": "IEC 60034-30-1:2025 membagi motor AC kecepatan tunggal operasi jaringan ke kelas IE1 sampai IE5, dengan IE5 sebagai tambahan edisi ini.",
+      "butir": [
+        {
+          "k": "Edisi",
+          "t": "Edisi 2.0 terbit akhir 2025 dan menggantikan edisi 1.0 tahun 2014."
+        },
+        {
+          "k": "Lingkup",
+          "t": "Motor 0,12 sampai 1.000 kW, 50 sampai 1.000 V, 2, 4, 6, atau 8 kutub, jaringan 50 atau 60 Hz."
+        },
+        {
+          "k": "Kondisi acuan",
+          "t": "Efisiensi dan kelas dinyatakan pada ambien 25 °C dan ketinggian sampai 1.000 m."
+        },
+        {
+          "k": "Dikecualikan",
+          "t": "Motor 10 kutub ke atas, motor banyak kecepatan, motor DC, dan motor yang tidak bisa diuji terpisah dari mesinnya."
+        },
+        {
+          "k": "Lima kelas",
+          "t": "IE1 standar, IE2 tinggi, IE3 premium, IE4 super premium, IE5 ultra premium."
+        },
+        {
+          "k": "Tetap",
+          "t": "Batas IE1 sampai IE4 motor 50 Hz 0,75 sampai 375 kW tidak berubah dari edisi 2014."
+        },
+        {
+          "k": "Pola rugi",
+          "t": "Naik satu kelas menurunkan rugi kira-kira 20%; dari IE1 ke IE4 rugi motor 11 kW turun hampir separuh."
+        }
+      ],
+      "analogi": "Kelas IE seperti tingkat sabuk bela diri: warnanya menunjukkan tingkat, tetapi syarat lulus tiap tingkat ditulis jelas di buku aturan.",
+      "ingat": "Motor di bawah batas IE1 tidak boleh memakai kode IE apa pun.",
+      "studi": {
+        "judul": "Rugi Motor 11 kW per Kelas",
+        "keluaran": {
+          "judul": "Lembar rugi motor 11 kW, 4 kutub, 50 Hz",
+          "tabel": {
+            "head": [
+              "Kelas",
+              "Efisiensi batas",
+              "Daya masuk",
+              "Rugi",
+              "Turun dari kelas sebelumnya"
+            ],
+            "rows": [
+              [
+                "IE1",
+                "87,6%",
+                "12,557 kW",
+                "1,557 kW",
+                "—"
+              ],
+              [
+                "IE2",
+                "89,8%",
+                "12,249 kW",
+                "1,249 kW",
+                "19,8%"
+              ],
+              [
+                "IE3",
+                "91,4%",
+                "12,035 kW",
+                "1,035 kW",
+                "17,1%"
+              ],
+              [
+                "IE4",
+                "93,3%",
+                "11,790 kW",
+                "0,790 kW",
+                "23,7%"
+              ]
+            ]
+          },
+          "catatan": "Batas dari IEC 60034-30-1 untuk 11 kW, 4 kutub, 50 Hz. Nilai IE5 dibaca dari tabel IE5 edisi 2025."
+        }
+      }
+    },
+    {
+      "judul": "Batas Efisiensi Nominal, Interpolasi, dan Toleransi",
+      "poin": "Batas tiap kelas bergantung pada daya, kutub, dan frekuensi, dan hasil uji satu unit boleh sedikit di bawah nilai nominal sesuai toleransi.",
+      "butir": [
+        {
+          "k": "Tabel batas",
+          "t": "Ada tabel IE1 sampai IE5 untuk 50 Hz dan 60 Hz, dengan kolom 2, 4, 6, dan 8 kutub."
+        },
+        {
+          "k": "Batas datar",
+          "t": "Mulai sekitar 200 kW batas tidak naik lagi, misalnya 4 kutub 50 Hz: IE3 96,0% dan IE4 96,7%."
+        },
+        {
+          "k": "Frekuensi",
+          "t": "Motor 60 Hz biasanya 0,5 sampai 2,5 poin lebih efisien; jaringan PLN 50 Hz, jadi pakai batas 50 Hz."
+        },
+        {
+          "k": "Interpolasi",
+          "t": "Daya antara dihitung dengan koefisien standar; antara 0,55 dan 0,75 kW memakai interpolasi linear."
+        },
+        {
+          "k": "Toleransi kecil",
+          "t": "Motor sampai 150 kW: hasil uji minimal η nominal − 0,15 × (1 − η nominal)."
+        },
+        {
+          "k": "Toleransi besar",
+          "t": "Motor di atas 150 kW memakai 10% dari (1 − η nominal)."
+        }
+      ],
+      "analogi": "Seperti berat bersih di kemasan beras: isi satu karung boleh sedikit kurang dari angka di label, tetapi ada batas kurang yang diizinkan.",
+      "ingat": "Bandingkan hasil uji dengan efisiensi minimum, bukan dengan efisiensi nominal.",
+      "studi": {
+        "judul": "Penerimaan Dua Unit Motor IE3 11 kW",
+        "keluaran": {
+          "judul": "Lembar penerimaan motor",
+          "tabel": {
+            "head": [
+              "Unit",
+              "Efisiensi nominal",
+              "Efisiensi minimum",
+              "Hasil uji",
+              "Status"
+            ],
+            "rows": [
+              [
+                "Unit 1",
+                "91,4%",
+                "90,1%",
+                "90,5%",
+                "Diterima"
+              ],
+              [
+                "Unit 2",
+                "91,4%",
+                "90,1%",
+                "89,8%",
+                "Ditolak, diklaimkan"
+              ]
+            ]
+          },
+          "catatan": "Efisiensi minimum = 0,914 − 0,15 × 0,086 = 0,9011."
+        }
+      }
+    },
+    {
+      "judul": "Metode Uji Rugi dan Efisiensi menurut IEC 60034-2-1:2024",
+      "poin": "IEC 60034-2-1 Edisi 3.0 menetapkan cara uji; untuk motor induksi tiga fase metode yang umum adalah penjumlahan rugi 2-1-1B.",
+      "butir": [
+        {
+          "k": "Edisi",
+          "t": "Edisi 3.0 terbit Maret 2024 dan menggantikan edisi 2014."
+        },
+        {
+          "k": "Lima rugi",
+          "t": "Tembaga stator, tembaga rotor, inti besi, gesek dan angin, serta rugi beban tambahan."
+        },
+        {
+          "k": "Metode 2-1-1A",
+          "t": "Ukur langsung daya masuk serta torsi dan putaran."
+        },
+        {
+          "k": "Metode 2-1-1B",
+          "t": "Jumlah rugi dengan rugi beban tambahan dari rugi sisa uji berbeban."
+        },
+        {
+          "k": "Metode 2-1-1C",
+          "t": "Jumlah rugi dengan rugi beban tambahan dari nilai tetapan."
+        },
+        {
+          "k": "Suhu acuan",
+          "t": "Rugi tembaga dikoreksi ke suhu pendingin 25 °C."
+        },
+        {
+          "k": "Alasan cara tidak langsung",
+          "t": "Kesalahan 0,5% daya masuk motor 37 kW setara sekitar 7,6% dari total ruginya."
+        }
+      ],
+      "analogi": "Mengukur rugi motor seperti menimbang kucing: lebih teliti menimbang kucingnya langsung daripada menimbang kamu sambil menggendong kucing lalu dikurangi beratmu.",
+      "ingat": "Efisiensi tanpa keterangan metode uji tidak bisa dibandingkan.",
+      "studi": {
+        "judul": "Penentuan Kelas Motor 37 kW dari Uji Penjumlahan Rugi",
+        "keluaran": {
+          "judul": "Ringkasan laporan uji motor 37 kW",
+          "tabel": {
+            "head": [
+              "Komponen rugi",
+              "Nilai (kW)"
+            ],
+            "rows": [
+              [
+                "Tembaga stator",
+                "0,95"
+              ],
+              [
+                "Tembaga rotor",
+                "0,62"
+              ],
+              [
+                "Inti besi",
+                "0,58"
+              ],
+              [
+                "Gesek dan angin",
+                "0,22"
+              ],
+              [
+                "Rugi beban tambahan",
+                "0,25"
+              ],
+              [
+                "Total rugi",
+                "2,62"
+              ],
+              [
+                "Efisiensi",
+                "93,4%"
+              ],
+              [
+                "Kesimpulan",
+                "IE2 (di bawah batas IE3 93,9%)"
+              ]
+            ]
+          },
+          "catatan": "Nilai sudah dikoreksi ke 25 °C. Rugi maksimum agar lolos IE3 adalah 2,40 kW."
+        }
+      }
+    },
+    {
+      "judul": "Efisiensi Beban Parsial dan Penilaian Beban Motor",
+      "poin": "Efisiensi motor induksi datar dari sekitar 50 sampai 100% beban dan turun tajam di bawah sekitar 40%, jadi beban nyata harus diukur.",
+      "butir": [
+        {
+          "k": "Puncak efisiensi",
+          "t": "Biasanya di sekitar 70 sampai 90% beban, saat rugi beban kira-kira sama dengan rugi konstan."
+        },
+        {
+          "k": "Beban rendah",
+          "t": "Di bawah sekitar 40% beban, efisiensi dan faktor daya turun tajam."
+        },
+        {
+          "k": "Lembar data",
+          "t": "Minta efisiensi pada 100%, 75%, dan 50% beban, bukan hanya nilai pelat nama."
+        },
+        {
+          "k": "Cara daya masuk",
+          "t": "Daya poros = daya listrik terukur × efisiensi pada beban itu; lalu dibagi daya pengenal."
+        },
+        {
+          "k": "Cara slip",
+          "t": "Faktor beban ≈ slip terukur ÷ slip pengenal; cocok untuk saringan cepat."
+        },
+        {
+          "k": "Perhatian arus",
+          "t": "Persen arus tidak sama dengan persen beban karena arus magnetisasi hampir tetap."
+        }
+      ],
+      "analogi": "Motor kebesaran seperti bus besar yang hanya mengangkut tiga penumpang: tetap jalan, tetapi bahan bakar per penumpang sangat boros.",
+      "ingat": "Cek beban puncak sebelum mengusulkan motor yang lebih kecil.",
+      "studi": {
+        "judul": "Estimasi Beban Motor Fan 45 kW",
+        "keluaran": {
+          "judul": "Lembar estimasi beban motor",
+          "tabel": {
+            "head": [
+              "Cara",
+              "Data",
+              "Hitungan",
+              "Faktor beban"
+            ],
+            "rows": [
+              [
+                "Daya masuk",
+                "25,0 kW, η 93,5%",
+                "25,0 × 0,935 ÷ 45",
+                "52%"
+              ],
+              [
+                "Slip",
+                "1.480 dan 1.490 rpm",
+                "10 ÷ 20",
+                "50%"
+              ],
+              [
+                "Kesimpulan",
+                "Kedua cara sejalan",
+                "Motor di daerah wajar",
+                "Tidak diganti karena ukuran"
+              ]
+            ]
+          },
+          "catatan": "Efisiensi 93,5% dari lembar data pada 50% beban."
+        }
+      }
+    },
+    {
+      "judul": "Sistem Penggerak, VSD, dan Kelas IES menurut IEC 61800-9-2",
+      "poin": "IEC 61800-9-2 menilai modul penggerak dengan kelas IE0 sampai IE2 dan sistem penggerak dengan kelas IES0 sampai IES5.",
+      "butir": [
+        {
+          "k": "Edisi",
+          "t": "Edisi 2.0 terbit Oktober 2023, dengan amandemen 2025; menggantikan edisi 2017."
+        },
+        {
+          "k": "Lingkup data acuan",
+          "t": "Sistem penggerak AC satu sumbu bertegangan 100 sampai 1.000 V dengan motor tiga fase."
+        },
+        {
+          "k": "Kelas CDM",
+          "t": "IE1 setara modul acuan; sejak edisi 2017 IE2 berarti rugi paling sedikit 25% di bawah acuan."
+        },
+        {
+          "k": "Kelas PDS",
+          "t": "IES dibanding sistem penggerak acuan; edisi 2023 memperluas kelas sampai IES5."
+        },
+        {
+          "k": "Titik klasifikasi",
+          "t": "CDM dinilai di 90% frekuensi dan 100% arus torsi; PDS di 100% kecepatan dan 100% torsi."
+        },
+        {
+          "k": "Kapan menghemat",
+          "t": "VSD menghemat bila putaran sering diturunkan; bila selalu penuh, rugi konverter 2 sampai 3% menambah konsumsi."
+        }
+      ],
+      "analogi": "VSD seperti pedal gas: sangat berguna di jalan yang macet dan lancar bergantian, tetapi tidak menghemat apa pun bila pedal selalu diinjak penuh.",
+      "ingat": "IE2 pada inverter bukan IE2 pada motor.",
+      "studi": {
+        "judul": "VSD pada Fan yang Selalu Jalan Penuh",
+        "keluaran": {
+          "judul": "Perbandingan daya fan 50 kW poros",
+          "tabel": {
+            "head": [
+              "Susunan",
+              "Efisiensi",
+              "Daya masuk",
+              "Energi per tahun"
+            ],
+            "rows": [
+              [
+                "Motor langsung jaringan",
+                "94,6%",
+                "52,85 kW",
+                "422.833 kWh"
+              ],
+              [
+                "VSD dan motor",
+                "97,5% × 94,0% = 91,65%",
+                "54,56 kW",
+                "436.443 kWh"
+              ],
+              [
+                "Selisih",
+                "—",
+                "1,70 kW",
+                "13.610 kWh"
+              ]
+            ]
+          },
+          "catatan": "Operasi 8.000 jam per tahun pada kecepatan penuh. Selisih dihitung tanpa pembulatan."
+        }
+      }
+    },
+    {
+      "judul": "Seri ISO 12759 serta Efisiensi dan Kategori Instalasi Fan",
+      "poin": "Seri ISO 12759 menilai fan dalam enam bagian, dan efisiensi fan selalu dirujuk ke kategori instalasi A sampai E serta jenis efisiensinya.",
+      "butir": [
+        {
+          "k": "Enam bagian",
+          "t": "Bagian 1 umum (2023), 2 rugi penggerak (2019), 3 fan tanpa penggerak (2019), 4 fan berpenggerak (2019), 5 jet fan (2021), 6 FEI (2024)."
+        },
+        {
+          "k": "Pengganti",
+          "t": "Seri ini menggantikan ISO 12759:2010 yang sudah ditarik."
+        },
+        {
+          "k": "Batas fan",
+          "t": "Fan adalah mesin dengan kerja per satuan massa umumnya ≤ 25 kJ/kg, setara sekitar 30 kPa."
+        },
+        {
+          "k": "Kategori",
+          "t": "A bebas-bebas berpartisi, B bebas-bersaluran, C bersaluran-bebas, D bersaluran-bersaluran, E tanpa partisi."
+        },
+        {
+          "k": "Jenis efisiensi",
+          "t": "Efisiensi total memakai tekanan fan; efisiensi statik memakai tekanan statik fan."
+        },
+        {
+          "k": "Model penggerak",
+          "t": "Bagian 2: sabuk V sekitar 95% pada 12 kW, sabuk sinkron ≥ 5 kW 98%, kopling 98 sampai 99%, kopel langsung 100%."
+        }
+      ],
+      "analogi": "Kategori instalasi seperti kondisi lapangan lari: catatan waktu di lintasan basah tidak bisa dibandingkan langsung dengan lintasan kering.",
+      "ingat": "Tulis kategori instalasi dan jenis efisiensi di samping setiap angka efisiensi fan.",
+      "studi": {
+        "judul": "Efisiensi Keseluruhan Fan AHU Kategori D",
+        "keluaran": {
+          "judul": "Lembar efisiensi fan AHU",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Nilai",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Daya udara",
+                "9,6 kW",
+                "8 m³/s × 1.200 Pa"
+              ],
+              [
+                "Efisiensi poros fan",
+                "80,0%",
+                "9,6 ÷ 12"
+              ],
+              [
+                "Efisiensi sabuk V",
+                "95,4%",
+                "Model Bagian 2"
+              ],
+              [
+                "Efisiensi motor",
+                "92,0%",
+                "Pada beban 84%"
+              ],
+              [
+                "Daya listrik masuk",
+                "13,67 kW",
+                "12,58 ÷ 0,920"
+              ],
+              [
+                "Efisiensi keseluruhan",
+                "70,2%",
+                "Kategori D, efisiensi total"
+              ]
+            ]
+          },
+          "catatan": "Kompresibilitas udara diabaikan karena tekanan fan kecil."
+        }
+      }
+    },
+    {
+      "judul": "Titik Operasi Fan dan Pilihan Kontrol Aliran",
+      "poin": "Fan bekerja di perpotongan kurva fan dan kurva sistem; VSD paling hemat untuk aliran yang berubah karena daya turun mendekati pangkat tiga putaran.",
+      "butir": [
+        {
+          "k": "Titik operasi",
+          "t": "Perpotongan kurva fan dan kurva sistem; berubah bila filter kotor atau damper digeser."
+        },
+        {
+          "k": "Damper",
+          "t": "Menambah hambatan pada putaran tetap; daya poros pada 70% aliran masih sekitar 85% desain."
+        },
+        {
+          "k": "IGV",
+          "t": "Memutar udara sebelum impeler; lebih hemat dari damper pada pengurangan sedang."
+        },
+        {
+          "k": "Ganti puli",
+          "t": "Menurunkan putaran secara tetap; cocok bila kelebihan aliran selalu sama."
+        },
+        {
+          "k": "VSD",
+          "t": "Daya poros pada 70% putaran sekitar 34,3% bila sistem tanpa tekanan statik tetap."
+        },
+        {
+          "k": "Tekanan tetap",
+          "t": "Bila ada tekanan statik tetap, penghematan lebih kecil dari pangkat tiga dan harus dihitung dengan kurva sistem nyata."
+        }
+      ],
+      "analogi": "Mengatur aliran dengan damper seperti mengatur laju mobil dengan menginjak rem sambil gas tetap penuh.",
+      "ingat": "Setelah VSD terpasang, buka damper penuh.",
+      "studi": {
+        "judul": "Damper atau VSD pada Fan AHU 10 m³/s",
+        "keluaran": {
+          "judul": "Perbandingan opsi kontrol pada 70% aliran",
+          "tabel": {
+            "head": [
+              "Opsi",
+              "Daya poros",
+              "Efisiensi penggerak",
+              "Daya listrik",
+              "Energi per tahun"
+            ],
+            "rows": [
+              [
+                "Damper",
+                "10,60 kW",
+                "92%",
+                "11,52 kW",
+                "69.130 kWh"
+              ],
+              [
+                "VSD",
+                "4,29 kW",
+                "91% × 97%",
+                "4,86 kW",
+                "29.144 kWh"
+              ],
+              [
+                "Selisih",
+                "6,31 kW",
+                "—",
+                "6,66 kW",
+                "39.987 kWh"
+              ]
+            ]
+          },
+          "catatan": "6.000 jam per tahun, tarif ilustrasi Rp 1.450 per kWh: penghematan sekitar Rp 57,9 juta per tahun."
+        }
+      }
+    },
+    {
+      "judul": "Penghematan dan LCC Penggantian Motor dan Fan",
+      "poin": "Pilihan rewinding, IE3, IE4, atau VSD diambil dengan LCC, karena biaya energi motor yang jalan lama lebih dari 90% biaya seumur pakai.",
+      "butir": [
+        {
+          "k": "Rumus hemat",
+          "t": "Daya poros × jam × (1 ÷ η lama − 1 ÷ η baru); pakai daya poros terukur."
+        },
+        {
+          "k": "Faktor nilai kini",
+          "t": "Pada 10% selama 10 tahun faktornya 6,145."
+        },
+        {
+          "k": "Rewinding",
+          "t": "Murah di awal, tetapi efisiensi tetap di kelas lama dan bisa turun 0,5 sampai 2 poin."
+        },
+        {
+          "k": "Jam operasi",
+          "t": "Motor yang jalan lebih dari sekitar 4.000 jam per tahun biasanya lebih murah diganti kelas tinggi."
+        },
+        {
+          "k": "Hitung berurutan",
+          "t": "Bila VSD dan fan baru digabung, hitung penghematan fan dari daya setelah VSD."
+        },
+        {
+          "k": "Rujukan",
+          "t": "Teknik LCC rinci ada di modul 5Y.01 Life Cycle Costing pada Aset dan Sistem Energi."
+        }
+      ],
+      "analogi": "Memilih motor hanya dari harga beli seperti memilih rumah kontrakan hanya dari uang muka tanpa melihat sewa bulanannya.",
+      "ingat": "Biaya listrik seumur pakai jauh lebih besar dari harga motor.",
+      "studi": {
+        "judul": "Rewinding atau Ganti Motor 55 kW",
+        "keluaran": {
+          "judul": "Tabel LCC motor 55 kW (10 tahun, 10%)",
+          "tabel": {
+            "head": [
+              "Opsi",
+              "Investasi",
+              "Biaya energi per tahun",
+              "LCC",
+              "Payback"
+            ],
+            "rows": [
+              [
+                "Rewinding 91,5%",
+                "Rp 18 juta",
+                "Rp 427,9 juta",
+                "Rp 2.647,1 juta",
+                "—"
+              ],
+              [
+                "IE3 94,6%",
+                "Rp 55 juta",
+                "Rp 413,8 juta",
+                "Rp 2.597,9 juta",
+                "2,6 tahun terhadap rewinding"
+              ],
+              [
+                "IE4 95,7%",
+                "Rp 80 juta",
+                "Rp 409,1 juta",
+                "Rp 2.593,7 juta",
+                "5,3 tahun terhadap IE3"
+              ],
+              [
+                "Kesimpulan",
+                "IE4 terendah",
+                "Selisih IE3 tipis",
+                "Pertimbangkan dimensi dan waktu kirim",
+                "—"
+              ]
+            ]
+          },
+          "catatan": "Beban poros 45 kW, 6.000 jam per tahun, tarif ilustrasi Rp 1.450 per kWh, perawatan dianggap sama."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah: efisiensi motor, fan, dan sistem penggerak."
+      },
+      {
+        "k": "Komponen dulu",
+        "t": "Dua cabang pertama membahas motor: kelas IE dan cara uji efisiensinya."
+      },
+      {
+        "k": "Lalu sistem",
+        "t": "Cabang berikutnya naik ke beban parsial, sistem penggerak, dan fan."
+      },
+      {
+        "k": "Akhirnya keputusan",
+        "t": "Cabang terakhir mengubah semua data menjadi pilihan kontrol aliran dan LCC."
+      }
+    ],
+    "cabang": [
+      "Kelas IE motor IEC 60034-30-1: IE1 standar sampai IE5 ultra premium, lingkup 0,12 sampai 1.000 kW, 2 sampai 8 kutub, 50 atau 60 Hz, serta kode dan efisiensi nominal di pelat nama.",
+      "Uji efisiensi IEC 60034-2-1: lima komponen rugi motor, metode 2-1-1B dengan rugi sisa, suhu acuan 25 °C, dan toleransi hasil uji.",
+      "Beban parsial dan penggerak: efisiensi datar di 50 sampai 100% beban, kelas IE untuk CDM dan IES untuk PDS, serta rugi tambahan VSD di kecepatan penuh.",
+      "Efisiensi fan seri ISO 12759: kategori instalasi A sampai E, efisiensi total dan statik, serta kelas FEG, FMEG, dan FEI.",
+      "Titik operasi, kontrol, dan LCC: perpotongan kurva fan dan kurva sistem, pilihan damper, IGV, puli, atau VSD, lalu penghematan, payback, dan LCC."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menilai Sistem Motor dan Fan",
+      "alasan": "Data komponen dan beban nyata harus ada sebelum opsi dibandingkan, dan LCC dihitung paling akhir.",
+      "langkah": [
+        {
+          "k": "Inventarisasi",
+          "t": "Catat pelat nama, kelas IE, kutub, frekuensi, dan riwayat rewinding.",
+          "hasil": "Daftar motor dan fan"
+        },
+        {
+          "k": "Ukur beban",
+          "klausul": "IEC 60034-2-1",
+          "t": "Ukur daya aktif dan putaran, lalu hitung faktor beban.",
+          "hasil": "Lembar estimasi beban"
+        },
+        {
+          "k": "Ukur fan",
+          "klausul": "ISO 12759-1 dan -4",
+          "t": "Ukur aliran dan tekanan, hitung efisiensi, tulis kategori dan jenis efisiensi.",
+          "hasil": "Lembar efisiensi fan"
+        },
+        {
+          "k": "Nilai kontrol aliran",
+          "t": "Bandingkan damper, IGV, puli, dan VSD pada profil jam.",
+          "hasil": "Tabel daya per opsi"
+        },
+        {
+          "k": "Pilih komponen",
+          "klausul": "IEC 60034-30-1 dan IEC 61800-9-2",
+          "t": "Tentukan ukuran dan kelas motor serta kelas CDM atau PDS.",
+          "hasil": "Spesifikasi teknis"
+        },
+        {
+          "k": "Hitung LCC",
+          "t": "Hitung penghematan, payback, dan LCC tiap opsi.",
+          "hasil": "Tabel LCC dan rekomendasi"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Penilaian Fan Pengering dan Motor 55 kW di Pabrik Pakan Sidoarjo",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Dimas, staf energi PT Pakan Sentosa (perusahaan fiktif) di Sidoarjo, Jawa Timur."
+      },
+      {
+        "k": "Masalah",
+        "t": "Fan pengering kategori D digerakkan motor lama 55 kW yang sudah dua kali digulung ulang, dan alirannya diatur dengan damper."
+      },
+      {
+        "k": "Pemicu",
+        "t": "Motor mulai panas dan bengkel menawarkan rewinding ketiga."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Manajer pabrik meminta Dimas membandingkan tiga opsi: tetap seperti sekarang, pasang VSD saja, atau VSD dengan motor baru IE3 22 kW."
+      }
+    ],
+    "data": [
+      [
+        "Desain fan",
+        "20 m³/s pada 1.200 Pa, daya poros 30 kW, efisiensi poros 80%"
+      ],
+      [
+        "Kebutuhan nyata",
+        "14 m³/s (70%) selama 6.000 jam per tahun; puncak 16 m³/s (80%)"
+      ],
+      [
+        "Hasil ukur sekarang",
+        "daya listrik 30,0 kW, tekanan fan 1.500 Pa, putaran 1.487 rpm"
+      ],
+      [
+        "Motor lama",
+        "55 kW, 4 kutub, pelat 1.475 rpm, efisiensi 90,5% pada beban nyata, kopling elastomer 98%"
+      ],
+      [
+        "Opsi VSD saja",
+        "VSD 55 kW Rp 120 juta; motor lama pada beban rendah 88,0%, CDM 97%"
+      ],
+      [
+        "Opsi VSD dan motor IE3 22 kW",
+        "Rp 85 juta; motor 92,0% pada beban nyata, CDM 97%, putaran maksimum dibatasi 80%"
+      ],
+      [
+        "Keuangan",
+        "tarif ilustrasi Rp 1.450 per kWh, 10 tahun, diskonto 10%"
+      ]
+    ],
+    "tanya": "Berapa beban motor dan efisiensi fan sekarang, berapa daya listrik tiap opsi, dan opsi mana yang memberi LCC terendah?",
+    "langkah": [
+      {
+        "t": "Hitung beban motor sekarang",
+        "isi": "Daya keluar motor = 30,0 × 0,905 = 27,15 kW. Faktor beban = 27,15 ÷ 55 = 49%. Cek slip: (1.500 − 1.487) ÷ (1.500 − 1.475) = 13 ÷ 25 = 52%.",
+        "kenapa": "Beban nyata menentukan apakah ukuran motor masih tepat bila putaran diturunkan."
+      },
+      {
+        "t": "Hitung efisiensi fan sekarang",
+        "isi": "Daya udara = 14 × 1.500 = 21,0 kW. Daya poros fan = 27,15 × 0,98 = 26,61 kW. Efisiensi poros = 21,0 ÷ 26,61 = 78,9%. Efisiensi keseluruhan = 21,0 ÷ 30,0 = 70,0%, kategori D, efisiensi total.",
+        "kenapa": "Fan sendiri masih cukup efisien, jadi masalah utamanya ada di cara kontrol aliran."
+      },
+      {
+        "t": "Hitung kebutuhan dengan VSD",
+        "isi": "Tekanan sistem pada 14 m³/s = 1.200 × 0,7² = 588 Pa. Daya poros fan = 30 × 0,7³ = 10,29 kW. Daya keluar motor = 10,29 ÷ 0,98 = 10,50 kW.",
+        "kenapa": "Tanpa damper, fan cukup menghasilkan tekanan yang benar-benar dibutuhkan saluran."
+      },
+      {
+        "t": "Cek ukuran motor baru",
+        "isi": "Motor lama 55 kW hanya berbeban 10,50 ÷ 55 = 19%. Motor 22 kW berbeban 10,50 ÷ 22 = 48%. Saat puncak 80%: 30 × 0,512 ÷ 0,98 = 15,67 kW, atau 71% dari 22 kW.",
+        "kenapa": "Motor 55 kW akan jalan di daerah efisiensi buruk, sedangkan 22 kW masih mampu menahan puncak."
+      },
+      {
+        "t": "Hitung daya listrik tiap opsi",
+        "isi": "Sekarang 30,00 kW. VSD saja = 10,50 ÷ (0,88 × 0,97) = 12,30 kW. VSD dan motor 22 kW = 10,50 ÷ (0,92 × 0,97) = 11,77 kW.",
+        "kenapa": "Daya listrik tiap opsi adalah dasar penghematan dan LCC."
+      },
+      {
+        "t": "Hitung penghematan dan payback",
+        "isi": "VSD saja hemat (30,00 − 12,301) × 6.000 = 106.195 kWh atau Rp 154,0 juta per tahun, payback 120 ÷ 154,0 = 0,78 tahun. VSD dan motor 22 kW hemat 109.404 kWh atau Rp 158,6 juta, payback 85 ÷ 158,6 = 0,54 tahun.",
+        "kenapa": "Payback memberi gambaran cepat, tetapi keputusan akhir memakai LCC."
+      },
+      {
+        "t": "Hitung LCC 10 tahun",
+        "isi": "Sekarang: 261,0 × 6,145 = Rp 1.603,7 juta. VSD saja: 120 + 107,02 × 6,145 = Rp 777,6 juta. VSD dan motor 22 kW: 85 + 102,36 × 6,145 = Rp 714,0 juta.",
+        "kenapa": "LCC menggabungkan investasi dan biaya energi seumur pakai dalam nilai kini."
+      }
+    ],
+    "jawaban": "Motor lama berbeban sekitar 50% dan fan berefisiensi keseluruhan 70,0%, tetapi aliran dicekik damper. VSD dengan motor baru IE3 22 kW memberi daya 11,77 kW, penghematan 109.404 kWh atau Rp 158,6 juta per tahun, payback 0,54 tahun, dan LCC terendah Rp 714,0 juta. Rewinding ketiga tidak disarankan.",
+    "pelajaran": [
+      {
+        "k": "Kontrol dulu",
+        "t": "Penghematan terbesar datang dari menghapus damper, bukan dari kelas motor saja."
+      },
+      {
+        "k": "Ukuran ikut berubah",
+        "t": "Setelah putaran turun, motor lama menjadi terlalu besar; motor dan VSD yang lebih kecil justru lebih murah dan lebih efisien."
+      },
+      {
+        "k": "Batas puncak",
+        "t": "Motor baru tetap dicek pada aliran puncak sebelum dipilih."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Inventarisasi motor dan fan besar",
+      "cara": "Datangi setiap motor di atas 7,5 kW. Foto pelat nama dan catat daya, kutub, frekuensi, kelas IE, efisiensi nominal, dan tahun buat. Tanyakan riwayat rewinding ke bagian perawatan.",
+      "kenapa": "Daftar ini menunjukkan motor mana yang paling layak dinilai lebih lanjut.",
+      "hasil": "Daftar motor dan fan.",
+      "contoh": {
+        "judul": "Daftar motor PT Pakan Sentosa (sebagian)",
+        "tabel": {
+          "head": [
+            "Peralatan",
+            "Daya dan kutub",
+            "Kelas IE",
+            "Rewinding",
+            "Jam per tahun"
+          ],
+          "rows": [
+            [
+              "Fan pengering",
+              "55 kW, 4 kutub",
+              "Tanpa kode",
+              "2 kali",
+              "6.000"
+            ],
+            [
+              "Blower pellet",
+              "37 kW, 4 kutub",
+              "IE2",
+              "1 kali",
+              "5.500"
+            ],
+            [
+              "Conveyor bahan",
+              "7,5 kW, 4 kutub",
+              "IE3",
+              "Belum",
+              "4.000"
+            ]
+          ]
+        },
+        "catatan": "Motor tanpa kode IE yang sudah digulung ulang diperlakukan setara IE1 atau lebih rendah."
+      }
+    },
+    {
+      "t": "Ukur daya dan putaran lalu hitung beban",
+      "cara": "Pasang alat ukur daya tiga fase selama satu siklus produksi. Ukur putaran dengan tachometer. Hitung faktor beban dengan cara daya masuk dan cek dengan cara slip.",
+      "kenapa": "Beban nyata menentukan efisiensi motor dan ukuran pengganti yang tepat.",
+      "hasil": "Lembar estimasi beban.",
+      "contoh": {
+        "judul": "Estimasi beban motor fan pengering",
+        "tabel": {
+          "head": [
+            "Cara",
+            "Data",
+            "Hitungan",
+            "Faktor beban"
+          ],
+          "rows": [
+            [
+              "Daya masuk",
+              "30,0 kW, η 90,5%",
+              "27,15 ÷ 55",
+              "49%"
+            ],
+            [
+              "Slip",
+              "1.475 dan 1.487 rpm",
+              "13 ÷ 25",
+              "52%"
+            ],
+            [
+              "Kesimpulan",
+              "Dua cara sejalan",
+              "—",
+              "Sekitar 50%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Ukur aliran dan tekanan lalu hitung efisiensi fan",
+      "cara": "Ukur aliran dengan tabung pitot di saluran lurus dan tekanan di sisi masuk dan keluar fan. Hitung daya udara, efisiensi poros, dan efisiensi keseluruhan. Tulis kategori instalasi dan jenis efisiensinya.",
+      "kenapa": "Angka efisiensi fan hanya bermakna bila kategori dan jenis efisiensinya jelas.",
+      "hasil": "Lembar efisiensi fan.",
+      "contoh": {
+        "judul": "Efisiensi fan pengering",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Nilai",
+            "Keterangan"
+          ],
+          "rows": [
+            [
+              "Daya udara",
+              "21,0 kW",
+              "14 m³/s × 1.500 Pa"
+            ],
+            [
+              "Daya poros fan",
+              "26,61 kW",
+              "27,15 × 0,98"
+            ],
+            [
+              "Efisiensi poros",
+              "78,9%",
+              "21,0 ÷ 26,61"
+            ],
+            [
+              "Efisiensi keseluruhan",
+              "70,0%",
+              "Kategori D, efisiensi total"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tentukan kebutuhan aliran dan profil jam",
+      "cara": "Catat aliran yang benar-benar dibutuhkan proses dan berapa jam tiap tingkat aliran. Tanyakan juga aliran puncak dan kapan terjadi. Hitung tekanan sistem pada aliran itu dengan kurva sistem.",
+      "kenapa": "Penghematan kontrol aliran bergantung pada aliran nyata dan lamanya.",
+      "hasil": "Profil kebutuhan aliran.",
+      "contoh": {
+        "judul": "Profil kebutuhan fan pengering",
+        "tabel": {
+          "head": [
+            "Kondisi",
+            "Aliran",
+            "Tekanan sistem",
+            "Jam per tahun"
+          ],
+          "rows": [
+            [
+              "Desain",
+              "20 m³/s",
+              "1.200 Pa",
+              "—"
+            ],
+            [
+              "Normal",
+              "14 m³/s (70%)",
+              "588 Pa",
+              "6.000"
+            ],
+            [
+              "Puncak",
+              "16 m³/s (80%)",
+              "768 Pa",
+              "sesekali"
+            ]
+          ]
+        },
+        "catatan": "Tekanan sistem = 1.200 × (aliran relatif)², karena sistem tanpa tekanan statik tetap."
+      }
+    },
+    {
+      "t": "Bandingkan opsi kontrol aliran",
+      "cara": "Hitung daya poros tiap opsi pada aliran normal. Bagi dengan efisiensi motor, transmisi, dan CDM. Bandingkan dengan daya terukur sekarang.",
+      "kenapa": "Opsi kontrol aliran biasanya memberi penghematan terbesar.",
+      "hasil": "Tabel daya listrik per opsi.",
+      "contoh": {
+        "judul": "Daya listrik pada 14 m³/s",
+        "tabel": {
+          "head": [
+            "Opsi",
+            "Daya keluar motor",
+            "Efisiensi motor × CDM",
+            "Daya listrik"
+          ],
+          "rows": [
+            [
+              "Damper (sekarang)",
+              "27,15 kW",
+              "90,5%",
+              "30,00 kW"
+            ],
+            [
+              "VSD saja",
+              "10,50 kW",
+              "88,0% × 97%",
+              "12,30 kW"
+            ],
+            [
+              "VSD dan motor 22 kW",
+              "10,50 kW",
+              "92,0% × 97%",
+              "11,77 kW"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tentukan ukuran dan kelas motor serta penggerak",
+      "cara": "Hitung beban motor pada aliran normal dan puncak. Pilih daya motor agar beban normal sekitar 50% atau lebih dan puncak tidak melewati daya pengenal. Tetapkan kelas IE motor, kelas CDM, dan bila ada data, kelas IES.",
+      "kenapa": "Motor yang terlalu besar setelah VSD dipasang akan jalan di efisiensi buruk.",
+      "hasil": "Spesifikasi teknis pengganti.",
+      "contoh": {
+        "judul": "Cek ukuran motor",
+        "tabel": {
+          "head": [
+            "Motor",
+            "Beban normal",
+            "Beban puncak",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "55 kW lama",
+              "19%",
+              "28%",
+              "Terlalu besar"
+            ],
+            [
+              "22 kW IE3 baru",
+              "48%",
+              "71%",
+              "Dipilih"
+            ]
+          ]
+        },
+        "catatan": "Daya keluar motor normal 10,50 kW dan puncak 15,67 kW."
+      }
+    },
+    {
+      "t": "Hitung penghematan, payback, dan LCC",
+      "cara": "Kalikan selisih daya dengan jam operasi dan tarif. Hitung payback sederhana. Hitung LCC 10 tahun dengan faktor nilai kini 6,145.",
+      "kenapa": "LCC menunjukkan opsi yang paling murah seumur pakai, bukan hanya yang termurah di awal.",
+      "hasil": "Tabel LCC dan rekomendasi.",
+      "contoh": {
+        "judul": "LCC opsi fan pengering",
+        "tabel": {
+          "head": [
+            "Opsi",
+            "Investasi",
+            "Hemat per tahun",
+            "Payback",
+            "LCC 10 tahun"
+          ],
+          "rows": [
+            [
+              "Tetap damper",
+              "Rp 0",
+              "—",
+              "—",
+              "Rp 1.603,7 juta"
+            ],
+            [
+              "VSD saja",
+              "Rp 120 juta",
+              "Rp 154,0 juta",
+              "0,78 tahun",
+              "Rp 777,6 juta"
+            ],
+            [
+              "VSD dan motor 22 kW",
+              "Rp 85 juta",
+              "Rp 158,6 juta",
+              "0,54 tahun",
+              "Rp 714,0 juta"
+            ],
+            [
+              "Kesimpulan",
+              "Pilih VSD dan motor 22 kW",
+              "—",
+              "—",
+              "LCC terendah"
+            ]
+          ]
+        },
+        "catatan": "Tarif ilustrasi Rp 1.450 per kWh, 6.000 jam per tahun, diskonto 10%."
+      }
+    },
+    {
+      "t": "Masukkan kriteria ke pengadaan dan rencanakan verifikasi",
+      "cara": "Tulis kriteria kelas IE minimum, data efisiensi beban parsial, kelas CDM, dan data fan dengan kategori instalasi ke prosedur pengadaan SMEn. Rencanakan pengukuran daya sebelum dan sesudah pemasangan.",
+      "kenapa": "Kriteria tertulis membuat setiap penggantian berikutnya otomatis memilih opsi LCC terendah.",
+      "hasil": "Kriteria pengadaan dan rencana verifikasi.",
+      "contoh": {
+        "judul": "Kriteria pengadaan motor dan fan",
+        "tabel": {
+          "head": [
+            "Item",
+            "Kriteria",
+            "Bukti dari pemasok"
+          ],
+          "rows": [
+            [
+              "Motor baru ≥ 4.000 jam per tahun",
+              "Minimal IE3, banding IE4 dengan LCC",
+              "Lembar data 100, 75, 50% dengan metode IEC 60034-2-1"
+            ],
+            [
+              "VSD",
+              "Kelas CDM dinyatakan",
+              "Data rugi pada beberapa titik operasi"
+            ],
+            [
+              "Fan baru",
+              "Efisiensi dengan kategori instalasi dan jenis efisiensi",
+              "Kurva fan dan kelas menurut ISO 12759"
+            ],
+            [
+              "Verifikasi",
+              "Ukur daya sebelum dan sesudah",
+              "Rekaman satu siklus produksi"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "IEC 60034-30-1:2025 (Edisi 2.0) membagi motor AC kecepatan tunggal 0,12 sampai 1.000 kW, 2 sampai 8 kutub, 50 atau 60 Hz ke kelas IE1 sampai IE5; IE5 adalah tambahan edisi ini.",
+    "Naik satu kelas IE menurunkan rugi kira-kira 20%, dan hasil uji motor sampai 150 kW boleh lebih rendah 15% dari (1 − η nominal).",
+    "IEC 60034-2-1:2024 menetapkan cara uji; untuk motor induksi tiga fase umum dipakai metode 2-1-1B dengan lima komponen rugi dan suhu acuan 25 °C.",
+    "Efisiensi motor datar dari sekitar 50 sampai 100% beban dan turun tajam di bawah sekitar 40%; beban diukur dengan cara daya masuk dan dicek dengan cara slip.",
+    "IEC 61800-9-2 menilai CDM dengan kelas IE0 sampai IE2 dan PDS dengan kelas IES0 sampai IES5; VSD menambah rugi bila putaran tidak pernah diturunkan.",
+    "Seri ISO 12759 menilai fan dalam enam bagian, dan efisiensi fan selalu dirujuk ke kategori instalasi A sampai E serta jenis efisiensi total atau statik.",
+    "Penghematan terbesar biasanya dari kontrol aliran, dan pilihan akhir rewinding, IE3, IE4, atau VSD diambil dengan LCC."
+  ],
+  "cek": [
+    {
+      "q": "Apa lima kelas efisiensi motor pada IEC 60034-30-1:2025?",
+      "a": "IE1 standar, IE2 tinggi, IE3 premium, IE4 super premium, dan IE5 ultra premium."
+    },
+    {
+      "q": "Apa beda kategori instalasi C dan D pada fan?",
+      "a": "Kategori C bersaluran di masuk dan bebas di keluar; kategori D bersaluran di masuk dan di keluar."
+    },
+    {
+      "q": "Motor 15 kW berefisiensi 92,1% di beban penuh. Berapa ruginya?",
+      "a": "Rugi = 15 × (1 ÷ 0,921 − 1) = 15 × 0,0858 = 1,29 kW."
+    },
+    {
+      "q": "Motor 4 kutub 50 Hz berputar 1.470 rpm di pelat nama dan 1.485 rpm saat diukur. Berapa perkiraan bebannya?",
+      "a": "Slip pengenal 30 rpm dan slip terukur 15 rpm, jadi beban ≈ 15 ÷ 30 = 50%."
+    },
+    {
+      "q": "Fan mengalirkan 10 m³/s pada 900 Pa dengan daya listrik 12,5 kW. Berapa efisiensi keseluruhannya?",
+      "a": "Daya udara = 10 × 900 = 9,0 kW. Efisiensi = 9,0 ÷ 12,5 = 72%."
+    },
+    {
+      "q": "Mengapa VSD pada pompa yang selalu jalan 100% bisa menaikkan konsumsi listrik?",
+      "a": "Tidak ada penurunan putaran yang menghemat, sedangkan konverter menambah rugi sekitar 2 sampai 3% dan rugi harmonisa di motor."
+    },
+    {
+      "q": "Motor 30 kW berbeban 24 kW jalan 5.000 jam per tahun. Efisiensi naik dari 90,0% ke 93,6%. Berapa penghematannya dan apa opsi yang dipilih bila LCC IE3 lebih rendah dari rewinding?",
+      "a": "Penghematan = 24 × 5.000 × (1 ÷ 0,900 − 1 ÷ 0,936) ≈ 5.128 kWh per tahun. Bila LCC IE3 lebih rendah, motor diganti IE3, bukan digulung ulang."
+    }
+  ]
+}

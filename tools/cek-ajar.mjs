@@ -15,7 +15,19 @@ const DIR = path.join(ROOT, 'sertifikasi-energi/ajar');
 
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/materi-s6.js'), 'utf8'), ctx);
+// Jalur S24 (ISO): materinya di data/materi-iso.js, tetapi pemeriksa membaca
+// sumbernya (sertifikasi-energi/iso/<kode>.json) bila ada, supaya berkas ajar
+// bisa diperiksa sebelum tools/build-materi-s6.mjs dijalankan dan tidak
+// dibandingkan dengan hasil rakitan yang sudah usang.
+const fIso = path.join(ROOT, 'data/materi-iso.js');
+if (fs.existsSync(fIso)) vm.runInContext(fs.readFileSync(fIso, 'utf8'), ctx);
 const M = ctx.MATERI_S6 || {};
+const ISO_DIR = path.join(ROOT, 'sertifikasi-energi/iso');
+const ISO_KODE = fs.existsSync(path.join(ISO_DIR, 'paket.json')) ? JSON.parse(fs.readFileSync(path.join(ISO_DIR, 'paket.json'), 'utf8')).modul.map(m => m.kode) : [];
+for (const k of ISO_KODE) {
+  const f = path.join(ISO_DIR, k + '.json');
+  if (fs.existsSync(f)) { try { M[k] = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* dilaporkan tools/cek-iso.mjs */ } }
+}
 
 // Satuan dan simbol yang lazim, boleh dipakai tanpa entri singkatan.
 const BEBAS = new Set(['GJ', 'MJ', 'TJ', 'MWh', 'GWh', 'MW', 'GW', 'MVA', 'CO2', 'tCO2', 'kgCO2', 'tCO2e', 'NO', 'OK', 'PV', 'DC', 'AC', 'PT', 'CV', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII']);
@@ -151,7 +163,7 @@ function periksa(kode) {
   return salah;
 }
 
-const kode = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(M).filter(k => /^[345]F\.\d\d$/.test(k)).sort();
+const kode = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(M).filter(k => /^[345]F\.\d\d$/.test(k)).sort().concat(ISO_KODE);
 let gagal = 0;
 for (const k of kode) {
   const s = periksa(k);

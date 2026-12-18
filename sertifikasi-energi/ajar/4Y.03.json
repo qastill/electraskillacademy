@@ -1,0 +1,623 @@
+{
+  "kode": "4Y.03",
+  "tujuan": {
+    "kenapa": [
+      { "k": "Perumpamaan", "t": "Mengelola aset seperti merawat kesehatan keluarga: kebiasaan harian, cek berkala, lalu obat dan pencegahan sebelum sakit datang." },
+      { "k": "Masalah nyata", "t": "Banyak pabrik punya prosedur rapi, tetapi tidak tahu aset mana yang paling kritis, kapan harus ganti, dan apakah kinerjanya membaik." },
+      { "k": "Isi unit", "t": "Unit ini mengajarkan klausul 8 sampai 10 ISO 55001:2024: operasi, keputusan siklus hidup, evaluasi kinerja, dan perbaikan." }
+    ],
+    "bisa": [
+      "Menjelaskan isi klausul 8.1–8.3, 9.1–9.3, dan 10.1–10.3 ISO 55001:2024 serta perubahan pentingnya dari edisi 2014.",
+      "Menyusun matriks kekritisan dan menghitung risiko tahunan aset dalam rupiah.",
+      "Memilih strategi pemeliharaan (korektif, preventif, berbasis kondisi, RCM, RBI) dan menentukan selang inspeksi dari interval P-F.",
+      "Menghitung biaya tahunan ekuivalen untuk keputusan ganti atau perbaiki, serta MTBF, MTTR, ketersediaan, OEE, dan biaya per aset.",
+      "Menyusun program audit internal, bahan tinjauan manajemen, serta register tindakan korektif dan tindakan prediktif."
+    ],
+    "hasil": "Paket kerja operasi aset: matriks kekritisan, tabel strategi pemeliharaan, lembar hitung ganti atau perbaiki, dasbor kinerja, program audit, bahan tinjauan manajemen, serta register tindakan korektif dan prediktif.",
+    "bekal": "Sebaiknya kamu sudah memahami konsep manajemen aset dan persyaratan klausul 4 sampai 7 ISO 55001 dari modul 4Y.01 dan 4Y.02."
+  },
+  "singkatan": [
+    { "s": "ISO", "p": "International Organization for Standardization", "a": "Organisasi internasional penyusun standar, termasuk ISO 55001 tentang sistem manajemen aset." },
+    { "s": "CMMS", "p": "Computerized Maintenance Management System", "a": "Sistem manajemen pemeliharaan terkomputerisasi untuk mencatat aset, perintah kerja, suku cadang, waktu henti, dan biaya." },
+    { "s": "RCM", "p": "Reliability Centred Maintenance", "a": "Metode memilih tugas pemeliharaan berdasarkan fungsi aset, cara gagal, dan akibatnya." },
+    { "s": "RBI", "p": "Risk Based Inspection", "a": "Metode menentukan jenis dan selang inspeksi peralatan statis bertekanan berdasarkan risiko." },
+    { "s": "MTBF", "p": "Mean Time Between Failures", "a": "Rata-rata waktu beroperasi di antara dua kegagalan; makin besar, makin andal aset." },
+    { "s": "MTTR", "p": "Mean Time To Repair", "a": "Rata-rata waktu memulihkan aset setelah gagal; makin kecil, makin cepat aset pulih." },
+    { "s": "OEE", "p": "Overall Equipment Effectiveness", "a": "Ukuran efektivitas mesin atau lini: ketersediaan dikali kinerja dikali mutu." },
+    { "s": "LCC", "p": "Life Cycle Cost (biaya siklus hidup)", "a": "Seluruh biaya aset dari pengadaan, operasi, energi, pemeliharaan, sampai pelepasan." },
+    { "s": "EAC", "p": "Equivalent Annual Cost (biaya tahunan ekuivalen)", "a": "Biaya awal yang disebar menjadi cicilan tahunan setara, ditambah biaya operasi dan pemeliharaan tahunan." },
+    { "s": "CRF", "p": "Capital Recovery Factor (faktor pemulihan modal)", "a": "Pengali untuk mengubah biaya awal menjadi cicilan tahunan setara pada tingkat diskonto dan umur tertentu." },
+    { "s": "RAV", "p": "Replacement Asset Value (nilai penggantian aset)", "a": "Perkiraan biaya membeli atau membangun ulang aset dengan kemampuan sama pada harga saat ini." },
+    { "s": "SAE", "p": "SAE International", "a": "Asosiasi teknik yang menerbitkan kriteria proses RCM berupa tujuh pertanyaan." },
+    { "s": "API", "p": "American Petroleum Institute", "a": "Lembaga perminyakan Amerika yang menerbitkan acuan RBI, yaitu API RP 580 dan API RP 581." },
+    { "s": "RP", "p": "Recommended Practice", "a": "Jenis dokumen praktik yang direkomendasikan, misalnya API RP 580 untuk prinsip RBI." },
+    { "s": "ESDM", "p": "Energi dan Sumber Daya Mineral", "a": "Kementerian yang menerbitkan Permen ESDM 32/2021 tentang inspeksi teknis dan pemeriksaan keselamatan instalasi migas." },
+    { "s": "K3", "p": "Keselamatan dan Kesehatan Kerja", "a": "Upaya melindungi pekerja dari kecelakaan dan penyakit akibat kerja; sering menjadi kriteria penilaian kontraktor." }
+  ],
+  "kata": [
+    { "t": "Kekritisan", "a": "Ukuran seberapa penting aset bagi tujuan organisasi bila aset itu gagal.", "contoh": "Pompa utama tanpa cadangan berskor 16 dari 25, jadi kategorinya sangat tinggi." },
+    { "t": "Kemungkinan", "a": "Seberapa sering aset diperkirakan gagal, biasanya dengan skala 1 sampai 5.", "contoh": "Skor 4 berarti aset gagal beberapa kali setahun." },
+    { "t": "Konsekuensi", "a": "Seberapa parah akibat kegagalan, diambil dari dimensi terburuk.", "contoh": "Katup gas berskor keselamatan 5 dan biaya 1 diberi konsekuensi 5." },
+    { "t": "Interval P-F", "a": "Jarak waktu dari saat tanda awal kerusakan terdeteksi sampai aset gagal berfungsi.", "contoh": "Interval P-F bantalan 8 minggu, jadi getaran diukur tiap 4 minggu." },
+    { "t": "Ketersediaan inheren", "a": "Bagian waktu aset siap dipakai bila hanya perbaikan kerusakan yang dihitung.", "contoh": "MTBF 1.440 jam dan MTTR 8 jam memberi 99,45%." },
+    { "t": "Ketersediaan operasional", "a": "Waktu beroperasi dibagi waktu kalender, sehingga henti terencana ikut dihitung.", "contoh": "8.640 jam beroperasi dari 8.760 jam setahun sama dengan 98,63%." },
+    { "t": "Backlog", "a": "Tumpukan pekerjaan pemeliharaan yang sudah disetujui tetapi belum dikerjakan, dinyatakan dalam minggu kapasitas regu.", "contoh": "Backlog 360 jam orang dengan kapasitas 180 jam per minggu sama dengan 2 minggu." },
+    { "t": "Pengendalian perubahan", "a": "Langkah memastikan perubahan terencana dijalankan terkendali dan akibat perubahan tak disengaja ditangani.", "contoh": "Penggantian merek segel pompa melalui usulan, penilaian risiko, persetujuan, dan pemutakhiran dokumen." },
+    { "t": "Pihak luar", "a": "Penyedia proses, produk, teknologi, atau jasa dari luar organisasi.", "contoh": "Kontraktor pemeliharaan trafo dan layanan analisis getaran." },
+    { "t": "Biaya tahunan ekuivalen", "a": "Biaya awal yang disebar menjadi cicilan tahunan setara, ditambah biaya tahunan operasi dan pemeliharaan.", "contoh": "Motor baru Rp 300 juta berumur 15 tahun setara Rp 79,44 juta per tahun pada tingkat diskonto 10%." },
+    { "t": "Ketidaksesuaian", "a": "Tidak terpenuhinya suatu persyaratan.", "contoh": "Inspeksi wajib bulan Mei tidak dikerjakan dan tidak dijadwalkan ulang." },
+    { "t": "Tindakan korektif", "a": "Tindakan untuk menghilangkan akar masalah ketidaksesuaian agar tidak terulang.", "contoh": "Prosedur pelurusan poros dengan laser setelah segel pompa bocor berulang." },
+    { "t": "Tindakan prediktif", "a": "Proses mengantisipasi kebutuhan tindakan dan keputusan di masa depan berdasarkan data, tren, risiko, dan peluang.", "contoh": "Memesan bantalan sebelum tren getaran mencapai ambang tindakan." }
+  ],
+  "teori": [
+    {
+      "nama": "Susunan Klausul 8 sampai 10 ISO 55001:2024",
+      "inti": "Klausul 8 mengatur operasi, klausul 9 evaluasi kinerja, dan klausul 10 perbaikan.",
+      "butir": [
+        { "k": "Edisi", "t": "ISO 55001:2024 adalah edisi kedua yang terbit Juli 2024 dan menggantikan edisi 2014." },
+        { "k": "Klausul 8", "t": "8.1 perencanaan dan pengendalian operasional, 8.2 pengendalian perubahan, dan 8.3 proses, produk, teknologi, dan jasa dari pihak luar." },
+        { "k": "Klausul 9", "t": "9.1 pemantauan, pengukuran, analisis, dan evaluasi; 9.2 audit internal; 9.3 tinjauan manajemen." },
+        { "k": "Klausul 10", "t": "10.1 peningkatan berkelanjutan, 10.2 ketidaksesuaian dan tindakan korektif, serta 10.3 tindakan prediktif." },
+        { "k": "Perubahan penting", "t": "Perencanaan perubahan pindah ke klausul baru 6.3, alih daya diperluas, dan tindakan pencegahan diganti tindakan prediktif." }
+      ],
+      "analogi": "Seperti siklus belajar di sekolah: mengikuti pelajaran (operasi), ujian (evaluasi), lalu remedial dan persiapan ujian berikutnya (perbaikan)."
+    },
+    {
+      "nama": "Risiko Aset sebagai Hasil Kali Kemungkinan dan Konsekuensi",
+      "inti": "Kekritisan aset dihitung dari kemungkinan gagal dikali konsekuensinya.",
+      "butir": [
+        { "k": "Skala", "t": "Kemungkinan dan konsekuensi dinilai 1 sampai 5, sehingga skor pada matriks 5 × 5 berkisar 1 sampai 25." },
+        { "k": "Dimensi terburuk", "t": "Konsekuensi diambil dari dimensi terburuk: keselamatan, lingkungan, produksi, biaya, atau reputasi." },
+        { "k": "Kategori", "t": "Batas kategori ditetapkan organisasi, misalnya 1–4 rendah, 5–9 sedang, 10–14 tinggi, dan 15–25 sangat tinggi." },
+        { "k": "Cara kuantitatif", "t": "Risiko tahunan dalam rupiah adalah frekuensi kegagalan per tahun dikali biaya akibat per kejadian." },
+        { "k": "Metode bebas", "t": "ISO 55001 tidak menetapkan metode; organisasi memilih dan mendokumentasikannya sendiri." }
+      ],
+      "analogi": "Seperti menilai bahaya di rumah: kompor gas jarang bocor, tetapi akibatnya besar, jadi tetap diperiksa lebih sering daripada lampu meja.",
+      "rumus": "Tingkat risiko = skor kemungkinan × skor konsekuensi. Risiko tahunan (Rp) = frekuensi kegagalan per tahun × biaya akibat per kejadian."
+    },
+    {
+      "nama": "Indikator Keandalan, Ketersediaan, dan Efektivitas Peralatan",
+      "inti": "MTBF, MTTR, ketersediaan, dan OEE mengukur seberapa andal, cepat pulih, dan efektif aset.",
+      "butir": [
+        { "k": "MTBF", "t": "Total waktu beroperasi dibagi jumlah kegagalan." },
+        { "k": "MTTR", "t": "Total waktu perbaikan dibagi jumlah perbaikan." },
+        { "k": "Ketersediaan", "t": "Ketersediaan inheren memakai MTBF dan MTTR; ketersediaan operasional memakai waktu beroperasi dibagi waktu kalender." },
+        { "k": "Keandalan", "t": "Bila laju kegagalan konstan, peluang bertahan selama satu MTBF penuh hanya sekitar 36,8%." },
+        { "k": "OEE", "t": "Hasil kali faktor ketersediaan, kinerja, dan mutu; angka 85% sering dikutip sebagai patokan praktik, bukan syarat ISO." },
+        { "k": "Bukan kewajiban", "t": "ISO 55001 tidak mewajibkan indikator tertentu; indikator dipilih sesuai tujuan manajemen aset." }
+      ],
+      "analogi": "Seperti menilai ojek langganan: seberapa jarang mogok (MTBF), seberapa cepat bisa jalan lagi (MTTR), dan berapa kali benar-benar mengantar tepat waktu (OEE).",
+      "rumus": "Ketersediaan inheren = MTBF ÷ (MTBF + MTTR). R(t) = e^(−t ÷ MTBF). OEE = ketersediaan × kinerja × mutu = (produk baik × waktu siklus ideal) ÷ waktu produksi terencana."
+    },
+    {
+      "nama": "Nilai Waktu Uang dalam Keputusan Ganti atau Perbaiki",
+      "inti": "Pilihan dengan umur berbeda dibandingkan dengan biaya tahunan ekuivalen, bukan total biaya mentah.",
+      "butir": [
+        { "k": "Biaya siklus hidup", "t": "LCC memuat harga beli, energi, operasi, pemeliharaan, kerugian henti, dan pelepasan dikurangi nilai sisa." },
+        { "k": "Masalah umur", "t": "Rekondisi mungkin menambah umur 5 tahun, sedangkan aset baru bertahan 15 tahun, jadi total biaya tidak bisa langsung dibandingkan." },
+        { "k": "Faktor pemulihan modal", "t": "CRF mengubah biaya awal menjadi cicilan tahunan setara dengan memperhitungkan tingkat diskonto." },
+        { "k": "Asumsi", "t": "Cara EAC mengandaikan pilihan bisa diulang dengan biaya serupa di akhir umurnya." },
+        { "k": "Rujukan", "t": "Pembahasan lengkap LCC ada di modul 5Y.01, dan kaitan energi dengan keputusan aset ada di modul 4Y.12." }
+      ],
+      "analogi": "Seperti memilih sepatu: sepatu murah yang rusak tiap tahun bisa lebih mahal per tahun daripada sepatu mahal yang awet lima tahun.",
+      "rumus": "CRF = i(1+i)^n ÷ ((1+i)^n − 1), dengan i tingkat diskonto per tahun dan n umur dalam tahun. EAC = biaya awal × CRF + biaya operasi dan pemeliharaan tahunan."
+    },
+    {
+      "nama": "Perbedaan Tindakan Korektif dan Tindakan Prediktif",
+      "inti": "Tindakan korektif menghilangkan akar masalah yang sudah terjadi, sedangkan tindakan prediktif mengantisipasi kebutuhan di masa depan.",
+      "butir": [
+        { "k": "Tindakan korektif", "t": "Dipicu ketidaksesuaian atau insiden yang sudah terjadi, lalu akar masalahnya dihilangkan agar tidak terulang." },
+        { "k": "Tindakan prediktif", "t": "Dipicu tren data, risiko, dan peluang, untuk memperkirakan kapan tindakan atau keputusan dibutuhkan." },
+        { "k": "Hal baru", "t": "Tindakan prediktif di klausul 10.3 baru di edisi 2024 dan menggantikan tindakan pencegahan edisi 2014." },
+        { "k": "Bukan pemeliharaan prediktif", "t": "Pemeliharaan prediktif hanya alat di tingkat aset; tindakan prediktif juga berlaku untuk portofolio dan sistem manajemen." }
+      ],
+      "analogi": "Tindakan korektif seperti menambal atap setelah bocor dan mencari penyebabnya; tindakan prediktif seperti melihat prakiraan hujan dan memperbaiki genteng retak sebelum musim hujan."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Perencanaan dan Pengendalian Operasional Sepanjang Siklus Hidup",
+      "poin": "Klausul 8.1 meminta proses operasi aset direncanakan, diberi kriteria, dijalankan, dan dibuktikan sepanjang siklus hidup.",
+      "butir": [
+        { "k": "Kriteria proses", "t": "Setiap proses diberi kriteria, misalnya standar kerja, batas operasi, dan target waktu." },
+        { "k": "Siklus hidup", "t": "Edisi 2024 menyebut tegas pengadaan, pemanfaatan, pemeliharaan, peningkatan, pembaruan, dan pelepasan aset." },
+        { "k": "Perintah kerja", "t": "Rencana diterjemahkan menjadi perintah kerja di CMMS dengan prioritas, jam orang, suku cadang, dan izin kerja." },
+        { "k": "Kepatuhan terencana", "t": "Perintah kerja terencana yang selesai tepat waktu dibagi jumlah yang dijadwalkan." },
+        { "k": "Backlog", "t": "Jam kerja yang menumpuk dibagi kapasitas regu per minggu." },
+        { "k": "Sasaran", "t": "Batas sasaran ditetapkan organisasi, misalnya kepatuhan minimal 90% dan backlog 2 sampai 4 minggu; ISO tidak menetapkan angka ini." }
+      ],
+      "analogi": "Seperti dapur restoran: resep adalah kriteria, pesanan adalah perintah kerja, dan catatan pesanan yang keluar tepat waktu adalah buktinya.",
+      "ingat": "Auditor mencari jejak dari rencana ke perintah kerja dan catatan hasilnya, bukan tebalnya prosedur.",
+      "studi": {
+        "judul": "Ukuran Kendali Operasi Stasiun Pompa",
+        "keluaran": {
+          "judul": "Lembar ukuran kendali operasi bulan Maret",
+          "tabel": {
+            "head": ["Ukuran", "Hitungan", "Hasil", "Sasaran", "Status"],
+            "rows": [
+              ["Kepatuhan terencana", "102 ÷ 120 × 100%", "85%", "Minimal 90%", "Belum memenuhi"],
+              ["Kapasitas regu", "6 × 40 jam × 0,75", "180 jam orang per minggu", "Tidak ada", "Data"],
+              ["Backlog", "360 ÷ 180", "2 minggu", "2–4 minggu", "Memenuhi"],
+              ["Kesimpulan", "Orang cukup, jadwal atau suku cadang bermasalah", "Masuk evaluasi 9.1", "Tidak ada", "Tindak lanjut"]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh kerja pendalaman. Sasaran ditetapkan organisasi, bukan oleh ISO 55001."
+        }
+      }
+    },
+    {
+      "judul": "Pengendalian Perubahan dan Proses dari Pihak Luar",
+      "poin": "Perubahan dikendalikan di klausul 8.2 setelah direncanakan di 6.3, sedangkan pihak luar dikendalikan di 8.3 tanpa memindahkan tanggung jawab.",
+      "butir": [
+        { "k": "Klausul 6.3", "t": "Perencanaan perubahan sistem manajemen aset kini berada di klausul baru 6.3." },
+        { "k": "Klausul 8.2", "t": "Pengendalian perubahan memastikan perubahan terencana berjalan terkendali dan akibat perubahan tak disengaja ditangani." },
+        { "k": "Contoh perubahan", "t": "Ganti merek suku cadang, ubah setelan proteksi, jalur pintas sementara, ganti CMMS, atau pensiunnya teknisi senior." },
+        { "k": "Langkah perubahan", "t": "Usulan, penilaian risiko sebelum dan sesudah, persetujuan, pelaksanaan terkendali, lalu pemutakhiran dokumen." },
+        { "k": "Klausul 8.3", "t": "Mencakup proses, produk, teknologi, dan jasa dari pihak luar, bukan hanya alih daya tenaga kerja." },
+        { "k": "Tanggung jawab", "t": "Hasil tetap tanggung jawab organisasi; kontrak harus memuat kriteria kinerja dan kewajiban data." },
+        { "k": "Kartu skor", "t": "Nilai tiap kriteria dikali bobotnya lalu dijumlahkan, dengan batas lulus yang ditetapkan organisasi." }
+      ],
+      "analogi": "Seperti menitipkan anak ke penitipan: kamu tetap orang tuanya, jadi kamu menetapkan aturan, meminta laporan, dan memeriksa hasilnya.",
+      "ingat": "Data aset yang dikerjakan kontraktor harus masuk ke sistem milik organisasi.",
+      "studi": {
+        "judul": "Kartu Skor Kontraktor Pemeliharaan Trafo",
+        "keluaran": {
+          "judul": "Kartu skor triwulan kontraktor trafo",
+          "tabel": {
+            "head": ["Kriteria", "Bobot", "Nilai", "Nilai berbobot"],
+            "rows": [
+              ["Mutu pekerjaan", "40%", "90", "36,0"],
+              ["Ketepatan waktu", "30%", "85", "25,5"],
+              ["K3", "20%", "100", "20,0"],
+              ["Kelengkapan laporan", "10%", "70", "7,0"],
+              ["Total", "100%", "Batas lulus 85", "88,5"],
+              ["Status", "Lulus", "Perbaikan laporan", "Tindak lanjut tertulis"]
+            ]
+          },
+          "catatan": "Bobot dan batas lulus adalah contoh yang ditetapkan pabrik."
+        }
+      }
+    },
+    {
+      "judul": "Penilaian Risiko Aset dan Matriks Kekritisan",
+      "poin": "Kekritisan menggabungkan kemungkinan gagal dan konsekuensinya untuk memprioritaskan perhatian dan anggaran.",
+      "butir": [
+        { "k": "Definisi kekritisan", "t": "Seberapa penting aset bagi tujuan organisasi bila aset itu gagal; aset kritis belum tentu mahal." },
+        { "k": "Kemungkinan", "t": "Skala 1–5 dari riwayat kerusakan, umur, kondisi, data pabrikan, atau pengalaman teknisi." },
+        { "k": "Konsekuensi", "t": "Skala 1–5 dari dimensi terburuk: keselamatan, lingkungan, produksi, biaya, atau reputasi." },
+        { "k": "Unit cadangan", "t": "Adanya unit cadangan menurunkan konsekuensi produksi." },
+        { "k": "Perlakuan", "t": "Sangat tinggi mendapat strategi paling ketat dan suku cadang kritis; rendah boleh korektif bila murah dan aman." },
+        { "k": "Pengulangan", "t": "Penilaian diulang bila ada perubahan besar atau minimal sekali setahun." }
+      ],
+      "analogi": "Seperti triase di unit gawat darurat: pasien yang paling terancam dan paling parah ditangani lebih dulu, bukan yang datang lebih dulu.",
+      "ingat": "Ambil konsekuensi dari dimensi terburuk, jangan dirata-rata.",
+      "studi": {
+        "judul": "Kelayakan Pemantauan Getaran Pompa Air Umpan",
+        "keluaran": {
+          "judul": "Lembar risiko tahunan pompa air umpan A",
+          "tabel": {
+            "head": ["Butir", "Sebelum", "Sesudah pemantauan", "Keterangan"],
+            "rows": [
+              ["Frekuensi kegagalan", "0,5 per tahun", "0,2 per tahun", "Perkiraan tim"],
+              ["Biaya akibat per kejadian", "Rp 400 juta", "Rp 400 juta", "Perbaikan 150 + produksi 250"],
+              ["Risiko tahunan", "Rp 200 juta", "Rp 80 juta", "Frekuensi × biaya akibat"],
+              ["Biaya pemantauan", "Tidak ada", "Rp 90 juta per tahun", "Langganan pemantauan daring"],
+              ["Kesimpulan", "Manfaat bersih", "Rp 30 juta per tahun", "Layak dijalankan"]
+            ]
+          },
+          "catatan": "Angka ilustrasi; manfaat keselamatan belum dihitung."
+        }
+      }
+    },
+    {
+      "judul": "Pemilihan Strategi Pemeliharaan",
+      "poin": "Strategi dipilih menurut kekritisan, pola kegagalan, dan biaya total per tahun, dengan RCM dan RBI sebagai metode pemilihan yang sistematis.",
+      "butir": [
+        { "k": "Korektif", "t": "Aset dibiarkan bekerja sampai rusak; cocok untuk aset murah, tidak kritis, dan aman saat gagal." },
+        { "k": "Preventif", "t": "Pekerjaan menurut jadwal waktu atau pemakaian; cocok untuk keausan yang terkait umur." },
+        { "k": "Berbasis kondisi", "t": "Pekerjaan dipicu hasil pemantauan seperti getaran, termografi, analisis oli, atau ultrasonik." },
+        { "k": "Interval P-F", "t": "Selang inspeksi dibuat lebih pendek dari interval P-F; aturan praktis yang umum adalah separuhnya." },
+        { "k": "RCM", "t": "Tujuh pertanyaan kriteria SAE dimulai dari fungsi aset dan standar kinerjanya, lalu cara gagal, penyebab, dan akibatnya." },
+        { "k": "RBI", "t": "Untuk peralatan statis bertekanan dengan acuan API RP 580 dan API RP 581; di migas Indonesia berlaku Permen ESDM 32/2021." },
+        { "k": "Pilih dengan biaya", "t": "Biaya total memuat pekerjaan terencana, pemantauan, dan biaya kegagalan yang tersisa." }
+      ],
+      "analogi": "Seperti merawat kendaraan: bohlam lampu diganti saat mati, oli diganti tiap jarak tertentu, dan bunyi aneh pada roda segera diperiksa sebelum rusak parah.",
+      "ingat": "Strategi termurah dipilih selama risiko keselamatan dan lingkungan tetap dapat diterima.",
+      "studi": {
+        "judul": "Perbandingan Biaya Tiga Strategi untuk Pompa Kritis",
+        "keluaran": {
+          "judul": "Lembar perbandingan strategi pemeliharaan",
+          "tabel": {
+            "head": ["Strategi", "Biaya terencana", "Biaya kegagalan sisa", "Total per tahun"],
+            "rows": [
+              ["Korektif", "Rp 0", "3 × Rp 85 juta", "Rp 255 juta"],
+              ["Preventif", "2 × Rp 30 juta", "0,5 × Rp 85 juta", "Rp 102,5 juta"],
+              ["Berbasis kondisi", "Rp 24 juta + Rp 30 juta", "0,2 × Rp 85 juta", "Rp 71 juta"],
+              ["Kesimpulan", "Berbasis kondisi", "Ukur getaran tiap 4 minggu", "Paling murah"]
+            ]
+          },
+          "catatan": "Biaya per kegagalan Rp 85 juta berasal dari perbaikan Rp 25 juta dan 10 jam henti × Rp 6 juta."
+        }
+      }
+    },
+    {
+      "judul": "Keputusan Ganti atau Perbaiki Berbasis Biaya Siklus Hidup",
+      "poin": "Bandingkan biaya tahunan ekuivalen tiap pilihan, lalu pertimbangkan risiko dan hal di luar angka.",
+      "butir": [
+        { "k": "Komponen LCC", "t": "Harga beli dan pemasangan, energi, operasi, pemeliharaan, kerugian henti, dan pelepasan dikurangi nilai sisa." },
+        { "k": "Rumus CRF", "t": "CRF = i(1+i)^n ÷ ((1+i)^n − 1)." },
+        { "k": "Rumus EAC", "t": "EAC = biaya awal × CRF + biaya operasi dan pemeliharaan tahunan." },
+        { "k": "Tanda evaluasi", "t": "Kegagalan makin sering, biaya rawat mendekati harga baru, suku cadang langka, atau efisiensi turun jauh." },
+        { "k": "Sensitivitas", "t": "Ubah tingkat diskonto, harga energi, atau umur; keputusan yang tidak berubah berarti kokoh." },
+        { "k": "Bukti keputusan", "t": "Simpan lembar hitung dan asumsinya sebagai bukti bahwa kriteria keputusan dijalankan." }
+      ],
+      "analogi": "Seperti memilih antara menambal ban yang sudah tiga kali ditambal atau membeli ban baru: hitung biaya per tahun, bukan hanya harga hari ini.",
+      "ingat": "Umur berbeda berarti bandingkan per tahun dengan EAC.",
+      "studi": {
+        "judul": "Lembar Hitung Ganti atau Perbaiki Motor Pompa Utama",
+        "keluaran": {
+          "judul": "Perbandingan biaya tahunan ekuivalen pada tingkat diskonto 10%",
+          "tabel": {
+            "head": ["Unsur", "Perbaiki", "Ganti"],
+            "rows": [
+              ["Biaya awal", "Rp 80 juta", "Rp 300 juta"],
+              ["Umur", "5 tahun", "15 tahun"],
+              ["CRF", "0,26380", "0,13147"],
+              ["Cicilan modal", "Rp 21,10 juta", "Rp 39,44 juta"],
+              ["Operasi dan pemeliharaan", "Rp 70 juta", "Rp 40 juta"],
+              ["Total biaya tahunan ekuivalen", "Rp 91,10 juta", "Rp 79,44 juta"],
+              ["Kesimpulan", "Lebih mahal Rp 11,66 juta per tahun", "Dipilih"]
+            ]
+          },
+          "catatan": "Nilai sisa diabaikan. Angka ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Pemantauan dan Pengukuran Kinerja Aset",
+      "poin": "Klausul 9.1 meminta organisasi menetapkan apa, bagaimana, dan kapan kinerja diukur serta dievaluasi, dengan indikator yang dipilih sendiri.",
+      "butir": [
+        { "k": "Tiga lapis evaluasi", "t": "Kinerja aset, kinerja manajemen aset, dan efektivitas sistem manajemen aset." },
+        { "k": "MTBF dan MTTR", "t": "MTBF mengukur keandalan; MTTR mengukur kecepatan pemulihan." },
+        { "k": "Dua ketersediaan", "t": "Inheren hanya menghitung perbaikan kerusakan; operasional ikut menghitung henti terencana." },
+        { "k": "Faktor OEE", "t": "Ketersediaan adalah waktu jalan dibagi waktu terencana, kinerja memakai waktu siklus ideal, dan mutu adalah produk baik dibagi total." },
+        { "k": "Biaya per aset", "t": "Biaya pemeliharaan tahunan dibagi RAV, dinyatakan dalam persen, dibaca bersama ketersediaan dan keandalan." },
+        { "k": "Kamus indikator", "t": "Tulis nama, rumus, sumber data, frekuensi, dan pemilik tiap indikator." }
+      ],
+      "analogi": "Seperti rapor kesehatan tahunan: tensi, gula darah, dan berat badan baru berarti bila cara ukurnya sama dari tahun ke tahun.",
+      "ingat": "Indikator tanpa definisi tertulis tidak bisa dibandingkan antarbulan atau antarpabrik.",
+      "studi": {
+        "judul": "Dasbor Kinerja Pompa Transfer dan Lini Pengisian",
+        "keluaran": {
+          "judul": "Dasbor kinerja tahunan",
+          "tabel": {
+            "head": ["Indikator", "Hitungan", "Hasil"],
+            "rows": [
+              ["MTBF pompa", "8.640 ÷ 6", "1.440 jam"],
+              ["MTTR pompa", "48 ÷ 6", "8 jam"],
+              ["Ketersediaan inheren", "1.440 ÷ 1.448", "99,45%"],
+              ["Ketersediaan operasional", "8.640 ÷ 8.760", "98,63%"],
+              ["Keandalan 720 jam", "e^(−0,5)", "60,7%"],
+              ["OEE lini pengisian", "722 × 0,5 ÷ 480", "75,2%"],
+              ["Biaya terhadap RAV", "1,8 ÷ 60", "3,0%"]
+            ]
+          },
+          "catatan": "Kerugian OEE terbesar ada di faktor ketersediaan (87,5%)."
+        }
+      }
+    },
+    {
+      "judul": "Audit Internal dan Tinjauan Manajemen",
+      "poin": "Audit internal memeriksa kesesuaian dan efektivitas sistem, sedangkan tinjauan manajemen menghasilkan keputusan pimpinan puncak.",
+      "butir": [
+        { "k": "Klausul 9.2", "t": "Audit internal pada selang terencana untuk memeriksa kesesuaian dengan persyaratan organisasi dan ISO 55001 serta efektivitasnya." },
+        { "k": "Program audit", "t": "Memuat frekuensi, metode, tanggung jawab, dan pelaporan, dengan mempertimbangkan pentingnya proses dan hasil audit lalu." },
+        { "k": "Objektivitas", "t": "Auditor tidak mengaudit pekerjaannya sendiri; di pabrik kecil auditor bisa diambil dari unit lain." },
+        { "k": "Garis pandang", "t": "Auditor menelusuri tujuan, matriks kekritisan, strategi, perintah kerja, dan catatan hasil." },
+        { "k": "Klausul 9.3", "t": "Masukan antara lain status tindakan lalu, isu internal dan eksternal, kinerja, hasil audit, risiko, dan peluang peningkatan." },
+        { "k": "Keluaran tinjauan", "t": "Keputusan tentang peluang peningkatan, perubahan sistem, dan sumber daya, lengkap dengan penanggung jawab dan tenggat." },
+        { "k": "Rujukan", "t": "Teknik audit dibahas di modul 3Y.01 sampai 3Y.04 dengan acuan ISO 19011:2026." }
+      ],
+      "analogi": "Audit seperti pemeriksaan buku oleh wali kelas, sedangkan tinjauan manajemen seperti rapat orang tua dan guru yang memutuskan langkah semester depan.",
+      "ingat": "Tinjauan manajemen tanpa keputusan hanyalah rapat laporan.",
+      "studi": {
+        "judul": "Program Audit Berbasis Risiko",
+        "keluaran": {
+          "judul": "Pembagian hari audit dan penutupan temuan",
+          "tabel": {
+            "head": ["Proses", "Bobot risiko", "Hari audit"],
+            "rows": [
+              ["Pemeliharaan aset kritis", "5", "5"],
+              ["Pengadaan dan pihak luar", "3", "3"],
+              ["Informasi aset", "2", "2"],
+              ["Pengendalian perubahan", "2", "2"],
+              ["Total", "12", "12"],
+              ["Status penutupan temuan tahun lalu", "18 dari 24", "75%"]
+            ]
+          },
+          "catatan": "Hari audit per bobot = 12 hari ÷ 12 = 1 hari."
+        }
+      }
+    },
+    {
+      "judul": "Ketidaksesuaian, Tindakan Korektif, Tindakan Prediktif, dan Peningkatan Berkelanjutan",
+      "poin": "Klausul 10 menutup siklus dengan tindakan korektif (10.2), tindakan prediktif (10.3), dan peningkatan berkelanjutan (10.1).",
+      "butir": [
+        { "k": "Susunan baru", "t": "10.1 peningkatan berkelanjutan, 10.2 ketidaksesuaian dan tindakan korektif, 10.3 tindakan prediktif." },
+        { "k": "Langkah korektif", "t": "Kendalikan akibat, cari akar masalah, periksa kejadian serupa, jalankan tindakan, lalu tinjau efektivitasnya." },
+        { "k": "Tindakan prediktif", "t": "Proses mengantisipasi kebutuhan tindakan dan keputusan di masa depan berdasarkan data, tren, risiko, dan peluang." },
+        { "k": "Cara kerja", "t": "Tentukan ambang, hitung kapan tercapai, lalu kurangi waktu tunggu suku cadang untuk mendapat batas memesan." },
+        { "k": "Tingkat portofolio", "t": "Profil umur aset dipakai memperkirakan lonjakan kebutuhan penggantian, sehingga anggaran disiapkan lebih awal." },
+        { "k": "Bukti peningkatan", "t": "Tren MTBF naik, biaya per aset turun, atau temuan berulang berkurang." }
+      ],
+      "analogi": "Seperti pengemudi yang memperbaiki rem setelah hampir menabrak (korektif) dan memeriksa ban sebelum mudik karena tahu jalannya jauh (prediktif).",
+      "ingat": "Tindakan prediktif bukan nama baru pemeliharaan prediktif; cakupannya sampai portofolio dan sistem manajemen.",
+      "studi": {
+        "judul": "Register Tindakan Prediktif dan Korektif",
+        "keluaran": {
+          "judul": "Cuplikan register tindakan",
+          "tabel": {
+            "head": ["Jenis", "Pemicu", "Hitungan", "Keputusan"],
+            "rows": [
+              ["Prediktif", "Getaran 2,8 mm/s naik 0,15 per minggu", "(4,5 − 2,8) ÷ 0,15 = 11,3 minggu", "Pesan bantalan paling lambat minggu ke-5"],
+              ["Korektif", "Segel pompa bocor berulang", "(9 − 3) ÷ 9 = 66,7%", "Efektif, lanjutkan pemantauan"],
+              ["Status", "Dua tindakan aktif", "Cek efektivitas 3–6 bulan", "Dilaporkan ke tinjauan manajemen"]
+            ]
+          },
+          "catatan": "Ambang 4,5 mm/s dan waktu tunggu 6 minggu adalah contoh yang ditetapkan pabrik."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      { "k": "Pusat", "t": "Mulailah dari kotak tengah, yaitu operasi dan evaluasi kinerja aset." },
+      { "k": "Cabang", "t": "Lima cabang mengikuti alur kerja: operasi, risiko, strategi dan keputusan, kinerja, lalu audit dan perbaikan." },
+      { "k": "Siklus", "t": "Cabang terakhir kembali ke cabang pertama, karena hasil perbaikan mengubah cara operasi berikutnya." }
+    ],
+    "cabang": [
+      "Operasi klausul 8: kendali operasi sepanjang siklus hidup (8.1), pengendalian perubahan (8.2), serta proses dan jasa dari pihak luar (8.3).",
+      "Risiko dan kekritisan: kemungkinan dikali konsekuensi pada matriks 5 × 5 untuk memprioritaskan sumber daya pemeliharaan.",
+      "Strategi dan keputusan: korektif, preventif, atau berbasis kondisi; RCM untuk fungsi, RBI untuk integritas; dan ganti atau perbaiki dengan biaya tahunan.",
+      "Kinerja klausul 9.1: ketersediaan, MTBF, MTTR, OEE sebagai hasil kali ketersediaan, kinerja, dan mutu, serta biaya pemeliharaan per aset.",
+      "Audit, tinjauan, perbaikan: audit internal dan tinjauan manajemen, ketidaksesuaian dan tindakan korektif, serta tindakan prediktif dan peningkatan."
+    ],
+    "urutan": {
+      "judul": "Urutan Kerja Operasi dan Evaluasi Kinerja Aset",
+      "alasan": "Kekritisan harus diketahui sebelum strategi dipilih, dan kinerja harus diukur sebelum audit serta tinjauan bisa menilai apa pun.",
+      "langkah": [
+        { "k": "Nilai kekritisan", "klausul": "6.1 dan 8.1", "t": "Beri skor kemungkinan dan konsekuensi tiap aset.", "hasil": "Matriks kekritisan" },
+        { "k": "Pilih strategi", "klausul": "8.1", "t": "Tentukan korektif, preventif, berbasis kondisi, RCM, atau RBI per aset.", "hasil": "Tabel strategi pemeliharaan" },
+        { "k": "Kendalikan operasi", "klausul": "8.1–8.3", "t": "Jalankan perintah kerja, kendalikan perubahan dan pihak luar.", "hasil": "Catatan kerja, formulir perubahan, kartu skor" },
+        { "k": "Putuskan ganti atau perbaiki", "klausul": "8.1", "t": "Hitung biaya tahunan ekuivalen saat aset rusak berat.", "hasil": "Lembar hitung keputusan" },
+        { "k": "Ukur kinerja", "klausul": "9.1", "t": "Hitung ketersediaan, MTBF, MTTR, OEE, dan biaya per aset.", "hasil": "Dasbor kinerja" },
+        { "k": "Audit dan tinjau", "klausul": "9.2 dan 9.3", "t": "Audit berbasis risiko, lalu bawa hasilnya ke pimpinan puncak.", "hasil": "Laporan audit dan notulen keputusan" },
+        { "k": "Perbaiki dan antisipasi", "klausul": "10.1–10.3", "t": "Jalankan tindakan korektif dan prediktif, lalu cek efektivitasnya.", "hasil": "Register tindakan" }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Keputusan Aset Stasiun Pompa Air Baku PT Banyu Sentosa",
+    "cerita": [
+      { "k": "Tokoh", "t": "Rani, insinyur keandalan di PT Banyu Sentosa, pengelola stasiun pompa air baku untuk kawasan industri di Jawa Timur (perusahaan fiktif)." },
+      { "k": "Masalah", "t": "Pompa utama P-01 sering rusak saat kemarau, ketika pompa cadangan juga dipakai untuk menambah debit." },
+      { "k": "Permintaan", "t": "Direksi meminta rekomendasi: tetap merekondisi P-01 atau menggantinya, beserta dasar angkanya." },
+      { "k": "Tenggat", "t": "Rekomendasi harus siap untuk tinjauan manajemen bulan depan." }
+    ],
+    "data": [
+      ["Catatan P-01 setahun", "8.760 jam kalender; 5 kegagalan; perbaikan 40 jam; henti terencana 80 jam"],
+      ["Skor kekritisan P-01", "Kemungkinan 4; konsekuensi layanan 4, keselamatan 2, biaya 3"],
+      ["Biaya per kegagalan", "Perbaikan Rp 20 juta + kehilangan penjualan air Rp 30 juta"],
+      ["Pilihan rekondisi", "Rp 60 juta; umur tambahan 5 tahun; operasi dan pemeliharaan Rp 55 juta per tahun"],
+      ["Pilihan ganti", "Rp 250 juta; umur 15 tahun; operasi dan pemeliharaan Rp 25 juta per tahun"],
+      ["Tingkat diskonto", "10% per tahun (ditetapkan bagian keuangan); nilai sisa diabaikan"],
+      ["Getaran bantalan P-01", "3,1 mm/s, naik 0,2 mm/s per minggu; ambang 4,5 mm/s; waktu tunggu bantalan 5 minggu"]
+    ],
+    "tanya": "Bagaimana kinerja dan kekritisan P-01, berapa risiko tahunannya, pilihan mana yang lebih hemat, dan tindakan apa yang harus segera diambil?",
+    "langkah": [
+      { "t": "Hitung kinerja P-01", "isi": "Waktu beroperasi = 8.760 − 40 − 80 = 8.640 jam. MTBF = 8.640 ÷ 5 = 1.728 jam. MTTR = 40 ÷ 5 = 8 jam. Ketersediaan inheren = 1.728 ÷ (1.728 + 8) = 99,54%. Ketersediaan operasional = 8.640 ÷ 8.760 = 98,63%.", "kenapa": "Klausul 9.1 meminta kinerja diukur dengan definisi yang jelas sebelum keputusan diambil." },
+      { "t": "Tentukan kekritisan", "isi": "Konsekuensi diambil dari dimensi terburuk, yaitu layanan 4. Tingkat risiko = 4 × 4 = 16, masuk kategori sangat tinggi (15–25).", "kenapa": "Kekritisan menentukan seberapa ketat strategi dan seberapa besar perhatian anggaran." },
+      { "t": "Hitung risiko tahunan dalam rupiah", "isi": "Biaya per kegagalan = Rp 20 juta + Rp 30 juta = Rp 50 juta. Risiko tahunan = 5 × Rp 50 juta = Rp 250 juta per tahun.", "kenapa": "Angka rupiah membuat risiko bisa dibandingkan dengan biaya pilihan perbaikan." },
+      { "t": "Bandingkan biaya tahunan ekuivalen", "isi": "EAC rekondisi = Rp 60 juta × 0,26380 + Rp 55 juta = Rp 15,83 juta + Rp 55 juta = Rp 70,83 juta. EAC ganti = Rp 250 juta × 0,13147 + Rp 25 juta = Rp 32,87 juta + Rp 25 juta = Rp 57,87 juta. Selisih Rp 12,96 juta per tahun.", "kenapa": "Umur kedua pilihan berbeda, jadi perbandingan harus per tahun dengan nilai waktu uang." },
+      { "t": "Susun tindakan prediktif", "isi": "Waktu mencapai ambang = (4,5 − 3,1) ÷ 0,2 = 7 minggu. Batas memesan bantalan = 7 − 5 = 2 minggu dari sekarang.", "kenapa": "Pompa baru belum tiba, jadi P-01 harus tetap aman sampai penggantian; ini wujud klausul 10.3." },
+      { "t": "Siapkan bahan tinjauan manajemen", "isi": "Rani menyusun satu halaman: kinerja, skor 16, risiko Rp 250 juta per tahun, EAC kedua pilihan, dan tindakan bantalan dengan tenggat 2 minggu.", "kenapa": "Klausul 9.3 menghasilkan keputusan, jadi bahan harus meminta keputusan yang jelas." }
+    ],
+    "jawaban": "P-01 punya MTBF 1.728 jam, MTTR 8 jam, ketersediaan inheren 99,54%, dan skor kekritisan 16 (sangat tinggi) dengan risiko Rp 250 juta per tahun. Mengganti pompa lebih hemat: EAC Rp 57,87 juta dibanding Rp 70,83 juta per tahun untuk rekondisi. Sambil menunggu pompa baru, bantalan harus dipesan paling lambat 2 minggu lagi karena ambang getaran diperkirakan tercapai dalam 7 minggu.",
+    "pelajaran": [
+      { "k": "Urutan analisis", "t": "Ukur kinerja dan kekritisan dulu, baru hitung keputusan siklus hidup." },
+      { "k": "Keputusan dan antisipasi", "t": "Keputusan jangka panjang (ganti) tetap perlu tindakan prediktif jangka pendek agar aset aman selama masa tunggu." }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Tetapkan kriteria operasi dan ukur kepatuhan pekerjaan",
+      "cara": "Tetapkan batas operasi dan sasaran pemeliharaan untuk tiap proses. Catat semua pekerjaan sebagai perintah kerja di CMMS. Hitung kepatuhan pemeliharaan terencana setiap bulan.",
+      "kenapa": "Klausul 8.1 meminta proses dijalankan sesuai kriteria dan ada bukti yang cukup.",
+      "hasil": "Daftar kriteria operasi dan ukuran kepatuhan bulanan.",
+      "contoh": {
+        "judul": "Kepatuhan pemeliharaan terencana PT Banyu Sentosa",
+        "tabel": {
+          "head": ["Ukuran", "Data", "Hitungan", "Hasil"],
+          "rows": [
+            ["Perintah kerja terencana", "48 dijadwalkan, 42 tepat waktu", "42 ÷ 48 × 100%", "87,5%"],
+            ["Sasaran", "Minimal 90%", "Dibandingkan", "Belum memenuhi"],
+            ["Tekanan keluar P-01", "Rentang 3–4 bar", "Dicatat tiap giliran", "Sesuai"],
+            ["Status", "Perlu perbaikan jadwal", "Dibahas di rapat mingguan", "Tindak lanjut"]
+          ]
+        },
+        "catatan": "Angka ilustrasi."
+      }
+    },
+    {
+      "t": "Nilai kekritisan seluruh aset",
+      "cara": "Beri skor kemungkinan dan konsekuensi 1–5 untuk tiap aset bersama operator dan teknisi. Ambil konsekuensi dari dimensi terburuk. Kalikan dan kelompokkan menurut batas kategori.",
+      "kenapa": "Kekritisan menentukan prioritas perhatian dan anggaran.",
+      "hasil": "Matriks kekritisan aset stasiun pompa.",
+      "contoh": {
+        "judul": "Matriks kekritisan stasiun pompa",
+        "tabel": {
+          "head": ["Aset", "Kemungkinan", "Konsekuensi", "Skor", "Kategori"],
+          "rows": [
+            ["Pompa utama P-01", "4", "4 (layanan)", "16", "Sangat tinggi"],
+            ["Pompa cadangan P-02", "3", "2 (layanan)", "6", "Sedang"],
+            ["Panel tegangan menengah", "2", "5 (keselamatan)", "10", "Tinggi"],
+            ["Kompresor udara kecil", "3", "1 (biaya)", "3", "Rendah"]
+          ]
+        },
+        "catatan": "Batas kategori: 1–4 rendah, 5–9 sedang, 10–14 tinggi, 15–25 sangat tinggi (ditetapkan perusahaan)."
+      }
+    },
+    {
+      "t": "Pilih strategi pemeliharaan per aset",
+      "cara": "Cocokkan kategori kekritisan dengan pola kegagalan. Pakai RCM untuk aset sangat tinggi. Bandingkan biaya total per tahun tiap pilihan strategi.",
+      "kenapa": "Strategi yang tepat menekan biaya total tanpa menaikkan risiko.",
+      "hasil": "Tabel strategi pemeliharaan.",
+      "contoh": {
+        "judul": "Strategi pemeliharaan stasiun pompa",
+        "tabel": {
+          "head": ["Aset", "Kategori", "Strategi", "Tugas utama"],
+          "rows": [
+            ["Pompa utama P-01", "Sangat tinggi", "Berbasis kondisi hasil RCM", "Ukur getaran tiap 4 minggu"],
+            ["Panel tegangan menengah", "Tinggi", "Preventif dan berbasis kondisi", "Termografi tiap 6 bulan"],
+            ["Pompa cadangan P-02", "Sedang", "Preventif terjadwal", "Uji jalan bulanan"],
+            ["Kompresor udara kecil", "Rendah", "Korektif", "Diperbaiki saat rusak"]
+          ]
+        },
+        "catatan": "Selang getaran 4 minggu berasal dari separuh interval P-F 8 minggu."
+      }
+    },
+    {
+      "t": "Kendalikan perubahan dan pihak luar",
+      "cara": "Wajibkan formulir perubahan untuk setiap perubahan aset atau proses. Tulis kriteria kinerja dan kewajiban data dalam kontrak. Nilai kontraktor dengan kartu skor tiap triwulan.",
+      "kenapa": "Klausul 8.2 dan 8.3 meminta perubahan dan pihak luar dikendalikan.",
+      "hasil": "Formulir perubahan dan kartu skor kontraktor.",
+      "contoh": {
+        "judul": "Formulir perubahan bahan impeler P-01",
+        "tabel": {
+          "head": ["Tahap", "Isi", "Status"],
+          "rows": [
+            ["Usulan", "Ganti impeler besi tuang dengan baja tahan karat", "Diajukan"],
+            ["Penilaian risiko", "Keandalan naik, perlu cek keseimbangan putar", "Dinilai"],
+            ["Persetujuan", "Manajer teknik", "Disetujui"],
+            ["Pemutakhiran", "Register aset, daftar suku cadang, rencana pemeliharaan", "Wajib sebelum ditutup"]
+          ]
+        },
+        "catatan": "Contoh fiktif."
+      }
+    },
+    {
+      "t": "Hitung keputusan ganti atau perbaiki",
+      "cara": "Kumpulkan biaya awal, umur, dan biaya tahunan tiap pilihan. Hitung CRF dengan tingkat diskonto resmi. Bandingkan EAC dan catat asumsinya.",
+      "kenapa": "Umur pilihan berbeda, jadi perbandingan harus per tahun.",
+      "hasil": "Lembar hitung keputusan.",
+      "contoh": {
+        "judul": "EAC pompa P-01 pada tingkat diskonto 10%",
+        "tabel": {
+          "head": ["Unsur", "Rekondisi", "Ganti"],
+          "rows": [
+            ["Biaya awal", "Rp 60 juta", "Rp 250 juta"],
+            ["Umur", "5 tahun", "15 tahun"],
+            ["CRF", "0,26380", "0,13147"],
+            ["Cicilan modal", "Rp 15,83 juta", "Rp 32,87 juta"],
+            ["Operasi dan pemeliharaan", "Rp 55 juta", "Rp 25 juta"],
+            ["Total biaya tahunan ekuivalen", "Rp 70,83 juta", "Rp 57,87 juta"]
+          ]
+        },
+        "catatan": "Ganti lebih hemat Rp 12,96 juta per tahun."
+      }
+    },
+    {
+      "t": "Ukur kinerja dan susun dasbor",
+      "cara": "Tulis kamus indikator. Ambil data dari CMMS dan pencatat waktu henti. Hitung MTBF, MTTR, ketersediaan, dan biaya per aset setiap bulan, lalu evaluasi trennya.",
+      "kenapa": "Klausul 9.1 meminta hasil pemantauan dianalisis dan dievaluasi.",
+      "hasil": "Dasbor kinerja aset.",
+      "contoh": {
+        "judul": "Dasbor kinerja P-01",
+        "tabel": {
+          "head": ["Indikator", "Hitungan", "Hasil"],
+          "rows": [
+            ["Waktu beroperasi", "8.760 − 40 − 80", "8.640 jam"],
+            ["MTBF", "8.640 ÷ 5", "1.728 jam"],
+            ["MTTR", "40 ÷ 5", "8 jam"],
+            ["Ketersediaan inheren", "1.728 ÷ 1.736", "99,54%"],
+            ["Ketersediaan operasional", "8.640 ÷ 8.760", "98,63%"],
+            ["Risiko tahunan", "5 × Rp 50 juta", "Rp 250 juta"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Jalankan audit internal berbasis risiko",
+      "cara": "Bagi hari audit sebanding bobot risiko proses. Pilih auditor yang tidak mengaudit pekerjaannya sendiri. Telusuri garis pandang dari tujuan sampai catatan lapangan.",
+      "kenapa": "Klausul 9.2 meminta audit terencana yang objektif.",
+      "hasil": "Program audit dan laporan temuan.",
+      "contoh": {
+        "judul": "Program audit PT Banyu Sentosa",
+        "tabel": {
+          "head": ["Proses", "Bobot", "Hari audit", "Auditor"],
+          "rows": [
+            ["Pemeliharaan aset kritis", "5", "5", "Bagian mutu"],
+            ["Pengadaan dan pihak luar", "3", "3", "Bagian K3"],
+            ["Informasi aset", "2", "2", "Bagian mutu"],
+            ["Pengendalian perubahan", "2", "2", "Bagian K3"],
+            ["Total", "12", "12", "Dua auditor terlatih"]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Siapkan tinjauan manajemen",
+      "cara": "Susun bahan satu halaman per masukan. Tampilkan tren dan keputusan yang diminta. Catat keputusan dengan penanggung jawab dan tenggat.",
+      "kenapa": "Klausul 9.3 menghasilkan keputusan pimpinan puncak.",
+      "hasil": "Notulen dan daftar keputusan.",
+      "contoh": {
+        "judul": "Daftar keputusan tinjauan manajemen",
+        "tabel": {
+          "head": ["Masukan", "Data", "Keputusan", "Tenggat"],
+          "rows": [
+            ["Kinerja dan risiko P-01", "Skor 16, risiko Rp 250 juta per tahun", "Ganti P-01", "Pengadaan 4 bulan"],
+            ["Keputusan siklus hidup", "EAC ganti Rp 57,87 juta, rekondisi Rp 70,83 juta", "Anggaran Rp 250 juta disetujui", "Tahun anggaran ini"],
+            ["Kepatuhan pemeliharaan", "87,5% dari sasaran 90%", "Perbaiki penjadwalan", "1 bulan"],
+            ["Hasil audit", "Penutupan temuan 75%", "Tetapkan pemilik tiap temuan", "2 minggu"]
+          ]
+        },
+        "catatan": "Contoh fiktif."
+      }
+    },
+    {
+      "t": "Kelola tindakan korektif dan prediktif",
+      "cara": "Catat tiap ketidaksesuaian dan tren yang mendekati ambang di register. Tetapkan tindakan, penanggung jawab, dan tenggat. Jadwalkan cek efektivitas 3 sampai 6 bulan kemudian.",
+      "kenapa": "Klausul 10.2 dan 10.3 meminta masalah dihilangkan dan kebutuhan masa depan diantisipasi.",
+      "hasil": "Register tindakan korektif dan prediktif.",
+      "contoh": {
+        "judul": "Register tindakan PT Banyu Sentosa",
+        "tabel": {
+          "head": ["Jenis", "Pemicu", "Hitungan", "Tindakan"],
+          "rows": [
+            ["Prediktif", "Getaran P-01 3,1 mm/s naik 0,2 per minggu", "(4,5 − 3,1) ÷ 0,2 = 7 minggu", "Pesan bantalan dalam 2 minggu"],
+            ["Korektif", "Kepatuhan terencana 87,5%", "Akar masalah: suku cadang terlambat", "Stok minimum suku cadang kritis"],
+            ["Status", "Dua tindakan aktif", "Cek efektivitas 3 bulan", "Dilaporkan ke tinjauan berikutnya"]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 55001:2024 menyusun klausul 8 menjadi 8.1 pengendalian operasional sepanjang siklus hidup, 8.2 pengendalian perubahan, dan 8.3 proses serta jasa dari pihak luar.",
+    "Kekritisan aset adalah kemungkinan dikali konsekuensi dari dimensi terburuk, dan menentukan prioritas strategi serta anggaran.",
+    "Strategi pemeliharaan dipilih dari kekritisan, pola kegagalan, dan biaya total per tahun; RCM untuk fungsi aset, RBI untuk peralatan statis bertekanan.",
+    "Keputusan ganti atau perbaiki dibandingkan dengan biaya tahunan ekuivalen karena umur pilihan biasanya berbeda.",
+    "Klausul 9.1 memantau indikator yang dipilih organisasi, misalnya ketersediaan, MTBF, MTTR, OEE, dan biaya per aset, dengan definisi tertulis.",
+    "Audit internal harus objektif dan berbasis risiko, sedangkan tinjauan manajemen harus menghasilkan keputusan.",
+    "Klausul 10 kini berisi 10.1 peningkatan berkelanjutan, 10.2 ketidaksesuaian dan tindakan korektif, dan 10.3 tindakan prediktif yang baru di edisi 2024."
+  ],
+  "cek": [
+    { "q": "Apa tiga subklausul klausul 8 ISO 55001:2024?", "a": "8.1 perencanaan dan pengendalian operasional, 8.2 pengendalian perubahan, dan 8.3 proses, produk, teknologi, dan jasa yang disediakan pihak luar." },
+    { "q": "Aset berskor kemungkinan 2 dan konsekuensi 5. Berapa tingkat risikonya bila batas tinggi 10–14?", "a": "2 × 5 = 10, jadi kategorinya tinggi." },
+    { "q": "Interval P-F sebuah kerusakan 12 minggu. Berapa selang inspeksi yang disarankan?", "a": "Sekitar 6 minggu, yaitu separuh interval P-F, agar masih ada waktu merencanakan perbaikan." },
+    { "q": "Mesin beroperasi 3.000 jam dengan 5 kegagalan dan total perbaikan 25 jam. Berapa MTBF, MTTR, dan ketersediaan inherennya?", "a": "MTBF = 3.000 ÷ 5 = 600 jam, MTTR = 25 ÷ 5 = 5 jam, dan ketersediaan inheren = 600 ÷ 605 = 99,2%." },
+    { "q": "Pilihan A berbiaya awal Rp 100 juta dengan CRF 0,2 dan biaya tahunan Rp 40 juta. Pilihan B berbiaya awal Rp 300 juta dengan CRF 0,12 dan biaya tahunan Rp 20 juta. Mana yang lebih hemat?", "a": "EAC A = 20 + 40 = Rp 60 juta per tahun. EAC B = 36 + 20 = Rp 56 juta per tahun. Pilihan B lebih hemat Rp 4 juta per tahun." },
+    { "q": "Mengapa tindakan prediktif di klausul 10.3 tidak sama dengan pemeliharaan prediktif?", "a": "Pemeliharaan prediktif hanya strategi perawatan di tingkat aset. Tindakan prediktif adalah proses mengantisipasi kebutuhan tindakan dan keputusan di masa depan pada aset, portofolio, dan sistem manajemen." },
+    { "q": "Biaya pemeliharaan turun 30%, tetapi backlog naik dari 2 ke 7 minggu. Apa yang harus kamu laporkan ke tinjauan manajemen?", "a": "Bahwa pemeliharaan kemungkinan ditunda dan risiko menumpuk, sehingga perlu keputusan tentang sumber daya, misalnya tambahan teknisi atau perbaikan penjadwalan." }
+  ]
+}

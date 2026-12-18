@@ -1310,6 +1310,31 @@ window.LAB_PANDUAN = {
   ]
 },
 
+/* ───────────── AUDIT ENERGI GEDUNG (audit-gedung.html) ───────────── */
+
+'audit-gedung': {
+  tujuan: 'Mengaudit energi operasional gedung seperti auditor di lapangan: dari data gedung dan tiap sistem sampai IKE, posisi terhadap pembanding nasional, emisi, dan daftar tindakan hemat lengkap dengan payback.',
+  langkah: [
+    'Pilih mode: "Alat bebas" untuk gedung Anda sendiri, atau "Kasus latihan" untuk kantor, hotel, rumah sakit, atau mal yang dinilai otomatis.',
+    'Di kasus latihan, baca "Lembar data" lalu pilih mengisi sendiri dari lembar itu atau memuat data ke formulir.',
+    'Isi "Data gedung" dan "Jadwal dan suhu": GFA, tagihan PLN 12 bulan, jam operasi, setpoint, PLTS, dan BMS.',
+    'Isi tiap sistem: pendinginan, ventilasi, pencahayaan per ruang (LPD langsung dibandingkan dengan SNI 6197:2020), lift, air panas, dan peralatan.',
+    'Buka "Ringkasan energi": bandingkan total model dengan tagihan. Selisih lebih dari 10% berarti ada data yang perlu diperiksa.',
+    'Di kasus latihan, kerjakan "Lembar jawaban" lalu kirim. Hasil lengkap dan pembahasan terbuka setelah jawaban dikirim.',
+    'Baca "Hasil dan rekomendasi": IKE, posisi terhadap pembanding, emisi cakupan 1 dan 2, serta tindakan hemat dengan investasi dan payback. Cetak sebagai laporan bila perlu.'
+  ],
+  hasil: [
+    'IKE = (konsumsi listrik + energi bahan bakar) ÷ luas lantai kotor; konsumsi listrik = impor PLN ditambah produksi PLTS.',
+    'Model per sistem harus direkonsiliasi dengan tagihan sebelum dipakai untuk menentukan sistem terbesar dan peluang hemat.',
+    'Penghematan beberapa tindakan pada sistem yang sama ditumpuk berurutan, tidak dijumlahkan, agar tidak dihitung dua kali.',
+    'Emisi listrik PLN termasuk cakupan 2; pembakaran bahan bakar dan kebocoran refrigeran termasuk cakupan 1.'
+  ],
+  uji: [
+    { q: 'Tagihan PLN 2.000.000 kWh, PLTS atap 100.000 kWh, GFA 10.000 m², tanpa bahan bakar. Berapa IKE?', o: ['200 kWh/m²/tahun', '210 kWh/m²/tahun', '190 kWh/m²/tahun'], j: 1 },
+    { q: 'LED menghemat 30% energi lampu dan sensor 20%. Bila dipasang bersama, hemat gabungan pada energi lampu adalah…', o: ['50%', '44%', '20%'], j: 1 }
+  ]
+},
+
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
 'capbank-s1': {

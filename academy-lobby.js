@@ -33,7 +33,8 @@
     S20: ['POWER SYSTEM STUDY ENGINEER', 'Load flow · Short circuit · Arc flash · ETAP · DIgSILENT', '#a8c8f0', 'sld', 'transformer', 'hair'],
     S21: ['GEOTHERMAL ENGINEER', 'Eksplorasi · Reservoir · PLTP · Panas bumi', '#eab38c', 'geo', 'plant', 'helmet'],
     S22: ['CCUS ENGINEER', 'Carbon capture · Transportasi CO₂ · Penyimpanan · MRV', '#b8d4a4', 'capture', 'underground', 'helmet'],
-    S23: ['DATA CENTER POWER ENGINEER', 'UPS · Genset · Redundansi 2N · Pendinginan · PUE', '#b4b0ea', 'rack', 'battery', 'hair']
+    S23: ['DATA CENTER POWER ENGINEER', 'UPS · Genset · Redundansi 2N · Pendinginan · PUE', '#b4b0ea', 'rack', 'battery', 'hair'],
+    S24: ['ISO MANAGEMENT SYSTEMS PRACTITIONER', 'ISO 50001 · 55001 · 14001 · 45001 · Audit internal · Integrasi', '#e6c785', 'shield', 'building', 'hair']
   };
   // Small line icons and larger dimensional props share one drawing vocabulary.
   const art = {
