@@ -77,7 +77,8 @@
     return true;
   };
 
-  // Panggung satu layar. o = { trackId, langkah, kicker, lencana, judul, sub,
+  // Panggung satu layar. o = { trackId, langkah, kicker, lencana, lulus (HTML
+  // lencana kelulusan dari kelulusan.js), judul, sub,
   // teks (HTML aman), kembali: {label, aksi}, progres: {passed,total},
   // potret (HTML gambar pengganti seni jalur), pilihan (HTML kartu), n }.
   window.esaJalurPanggung = o => {
@@ -92,7 +93,7 @@
       ${latar}
       <div class="jl-salin">
         ${o.kembali ? `<button type="button" class="jl-kembali" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>` : ''}
-        <div class="journey-kicker"><span class="jl-kicker-utama">${esc(o.kicker || 'ELECTRA ORIGINAL LEARNING PATH')}</span>${o.lencana ? ` <span>● ${esc(o.lencana)}</span>` : ''}</div>
+        <div class="journey-kicker"><span class="jl-kicker-utama">${esc(o.kicker || 'ELECTRA ORIGINAL LEARNING PATH')}</span>${o.lencana ? ` <span>● ${esc(o.lencana)}</span>` : ''}${o.lulus || ''}</div>
         <h1 id="jl-judul" tabindex="-1">${esc(o.judul || name.replace(' Academy', ''))}${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</h1>
         ${o.teks ? `<p class="journey-learn">${o.teks}</p>` : ''}
         ${p ? `<div class="journey-progress"><span>${p.passed} dari ${p.total} modul lulus</span><span>${Math.round(p.passed / Math.max(p.total, 1) * 100)}%</span><progress aria-label="Progres modul" value="${p.passed}" max="${p.total || 1}"></progress></div>` : ''}

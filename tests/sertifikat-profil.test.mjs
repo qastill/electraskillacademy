@@ -63,7 +63,9 @@ assert.equal(l1.levelLabel, 'Esensial');
 // Profil harus benar-benar memasang daftarnya, bukan cuma punya fungsinya.
 assert(/sertifikatHTML\+/.test(html), 'modal profil menyisipkan sertifikatHTML');
 assert(/Sertifikat saya/.test(html), 'ada judul bagian "Sertifikat saya"');
-assert(/esaDownloadCertificate\(\\'/.test(html), 'tiap kartu punya tombol unduh');
+// Sertifikat level diunduh lewat esaDownloadCertificate, sertifikat Kelulusan
+// Pelatihan (Teori + Praktik) lewat esaUnduhKelulusan — tombolnya satu.
+assert(/onclick="'\+\(c\.jenis==='lulus'\?'esaUnduhKelulusan':'esaDownloadCertificate'\)\+'\(\\''\+c\.kunci\+'\\'\)"/.test(html), 'tiap kartu punya tombol unduh');
 assert(/verify\.html\?id=/.test(html), 'tiap kartu punya tautan verifikasi');
 
 console.log(`PASS daftar : ${daftar.length} sertifikat terbit ditampilkan, yang belum terbit disembunyikan`);

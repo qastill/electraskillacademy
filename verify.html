@@ -164,6 +164,18 @@
     }
   })();
 
+  // Sertifikat Kelulusan Pelatihan (Teori + Praktik) dicatat dengan level_id
+  // "LULUS" (satu Academy) atau "LULUS-L3" (satu skema/paket).
+  function labelLevel(level, track) {
+    level = level || '-'; track = track || '-';
+    if (/^LULUS/.test(level)) {
+      var skema = level.split('-')[1];
+      return 'Kelulusan Pelatihan (Teori + Praktik) — ' + esc(track) + (skema ? ' · skema ' + esc(skema) : '') +
+        '<br><small style="opacity:.7">Sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</small>';
+    }
+    return esc(level) + ' — ' + esc(track);
+  }
+
   async function verifyCert() {
     const input = document.getElementById('cert-id');
     const btn = document.getElementById('btn-verify');
@@ -187,7 +199,7 @@
           '<div class="badge-status valid">✓ Sertifikat Asli &amp; Berlaku</div>' +
           '<div class="row"><div class="key">ID Sertifikat</div><div class="val mono">' + esc(data.cert_id) + '</div></div>' +
           '<div class="row"><div class="key">Nama Pemegang</div><div class="val">' + esc(data.name || '-') + '</div></div>' +
-          '<div class="row"><div class="key">Level</div><div class="val">' + esc(data.level_id || '-') + ' — ' + esc(data.track_id || '-') + '</div></div>' +
+          '<div class="row"><div class="key">Level</div><div class="val">' + labelLevel(data.level_id, data.track_id) + '</div></div>' +
           '<div class="row"><div class="key">Skor Rata-rata</div><div class="val">' + esc(data.avg_score || '-') + '%</div></div>' +
           '<div class="row"><div class="key">Modul Selesai</div><div class="val">' + esc(data.module_count || '-') + ' modul</div></div>' +
           '<div class="row"><div class="key">Tanggal Terbit</div><div class="val">' + (data.completed_at ? new Date(data.completed_at).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) : '-') + '</div></div>' +
