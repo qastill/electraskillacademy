@@ -21,6 +21,8 @@ node tests/daftar-kp-dit.test.mjs   # tanpa browser: daftar Manajer Energi per K
 node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul sesuai DESIGN.md
 node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, katalog pelatihan, pemuat per berkas)
 node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji alur kasus di Chromium
+node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
+node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -202,3 +204,36 @@ tidak dapat nilai penuh), halaman memuat atribusi Apache-2.0 tanpa merek BEAT/GG
 di judul, dan aplikasi terdaftar sebagai simulator S6 serta di S24 dengan panduan
 lab. Dengan `BASE`, kasus RS dikerjakan di Chromium 1280 dan 390 px: hasil
 terkunci sebelum jawaban dikirim, skor kunci 100, tanpa luapan horizontal.
+
+### `mrv-gedung.test.mjs` — Praktikum MRV Karbon Gedung (alur seperti ALCBT MRV Tool)
+Praktikum MRV berbahasa Indonesia dengan dua kelompok: stok gedung nasional
+(BAU vs kebijakan vs jalur acuan Net Zero 2060, operasional + embodied) dan
+siklus ukur-lapor-verifikasi portofolio gedung, ditambah tiga kasus fiktif
+berpenilaian (stok nasional, portofolio pemda, verifikasi klaim perusahaan).
+Tes ini mencocokkan pembanding intensitas 2025 dengan tabel ALCBT (Hunian 34,8;
+Komersial 66,5; Institusional 62,9; nasional 41,8 kgCO₂e/m²) dan emisi
+operasional 2025 dengan hitungan tangan, memeriksa jalur acuan dan lintasan
+faktor emisi, aturan struktural GHG Protocol (dijual keluar dari kedua tahun,
+akuisisi masuk tahun dasar, gedung baru tidak menghitung ulang), IKE
+like-for-like dibobot luas dan target linear, aturan verifikasi (MWh tertulis
+kWh, data 11 bulan, gedung hilang, faktor emisi berbeda, data estimasi kecil
+tidak ditandai), salah saji terhadap emisi yang dilaporkan dan opini pada ambang
+5%, penilaian yang adil (kunci = 100, kosong = 0, mencentang semua tidak penuh),
+kunci yang tidak ambigu, atribusi ALCBT tanpa merek di judul, tautan Handbook,
+serta pendaftaran S6/S24 dengan panduan lab. Dengan `BASE`, semua langkah dibuka
+dan ketiga kasus dikerjakan di Chromium 1280 dan 390 px: langkah hasil terkunci
+sebelum jawaban dikirim, skor kunci 100, tanpa galat dan tanpa luapan.
+
+### `handbook-karbon.test.mjs` — Handbook Karbon Gedung (web + PDF)
+Handbook versi Electra untuk Praktikum Audit Energi Gedung dan Praktikum MRV,
+di `handbook-karbon-gedung.html` dengan gambar di `handbook/img/` dan PDF di
+`handbook/handbook-karbon-gedung-electra.pdf`. Tes memastikan halaman
+berbahasa Indonesia, semua bab di daftar isi ada (Bab 1–8, glosarium, pustaka),
+setiap gambar menunjuk berkas lokal yang ada dan punya teks alt, ada tautan ke
+`audit-gedung.html`, `mrv-gedung.html`, dan PDF, atribusi BEAT Handbook Part 1
+dan ALCBT MRV Tool tercantum tanpa merek BEAT/GGGI di judul, tanpa janji
+sertifikasi, serta PDF ada (>50 KB, diawali `%PDF`). Dengan `BASE`, halaman
+dibuka di Chromium 1440 dan 390 px: tanpa galat, tanpa luapan horizontal,
+daftar isi terbuka di desktop dan terlipat di ponsel, bab aktif tersorot.
+Bangun ulang PDF (dan tangkapan layar dengan `--shots`) memakai
+`node tools/build-handbook.cjs`.
