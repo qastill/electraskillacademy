@@ -1,0 +1,1539 @@
+{
+  "kode": "5Y.02",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Model finansial seperti menghitung untung membeli motor listrik untuk ojek: bayar mahal di depan, hemat bensin setiap hari, lalu hitung kapan modal kembali."
+      },
+      {
+        "k": "Bahasa pimpinan",
+        "t": "Direksi dan bank menilai proyek dari uang, waktu, dan risiko, bukan dari kWh. Model finansial menerjemahkan hasil audit energi ke bahasa itu."
+      },
+      {
+        "k": "Dasar kontrak",
+        "t": "Dalam kontrak ESCO, model dan rencana M&V menentukan berapa yang dibayar dan siapa menanggung kekurangan penghematan."
+      }
+    ],
+    "bisa": [
+      "Menyusun arus kas inkremental proyek efisiensi energi dari data ukur dan asumsi yang bersumber.",
+      "Menghitung payback sederhana dan terdiskonto, NPV, IRR, rasio manfaat-biaya, LCOE, dan CCE.",
+      "Menghitung arus kas setelah pajak dengan tarif PPh badan dan depresiasi garis lurus.",
+      "Menguji sensitivitas, skenario, dan titik impas, lalu membandingkan modal sendiri, pinjaman, ESCO, dan sewa.",
+      "Memperbarui model dengan penghematan terverifikasi dari rencana M&V."
+    ],
+    "hasil": "Satu lembar model finansial untuk retrofit pompa dan LED: asumsi bersumber, arus kas sebelum dan setelah pajak, indikator kelayakan, uji risiko, perbandingan skema pembiayaan, dan pembaruan dari hasil M&V tahun pertama.",
+    "bekal": "Sebaiknya kamu sudah bisa menghitung penghematan kWh dari data ukur, seperti di modul audit energi, dan memakai rumus dasar di lembar hitung."
+  },
+  "singkatan": [
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Organisasi internasional penyusun standar, termasuk keluarga ISO 50000 tentang manajemen dan penghematan energi."
+    },
+    {
+      "s": "IPMVP",
+      "p": "International Performance Measurement and Verification Protocol",
+      "a": "Protokol M&V terbitan EVO yang memberi empat opsi pengukuran penghematan: A, B, C, dan D."
+    },
+    {
+      "s": "EVO",
+      "p": "Efficiency Valuation Organization",
+      "a": "Organisasi nirlaba internasional yang menerbitkan dan memelihara IPMVP."
+    },
+    {
+      "s": "M&V",
+      "p": "Measurement and Verification (pengukuran dan verifikasi)",
+      "a": "Proses mengukur dan membuktikan penghematan energi nyata dibanding baseline yang disesuaikan."
+    },
+    {
+      "s": "EPIA",
+      "p": "Energy Performance Improvement Action",
+      "a": "Tindakan peningkatan kinerja energi, misalnya memasang VSD atau mengganti lampu."
+    },
+    {
+      "s": "NPV",
+      "p": "Net Present Value (nilai kini bersih)",
+      "a": "Jumlah semua arus kas proyek setelah didiskonto ke hari ini; layak bila positif."
+    },
+    {
+      "s": "IRR",
+      "p": "Internal Rate of Return (tingkat pengembalian internal)",
+      "a": "Tingkat diskonto yang membuat NPV sama dengan nol."
+    },
+    {
+      "s": "LCOE",
+      "p": "Levelized Cost of Energy",
+      "a": "Biaya rata-rata per kWh energi yang dihasilkan pembangkit sepanjang umurnya."
+    },
+    {
+      "s": "CCE",
+      "p": "Cost of Conserved Energy (biaya energi yang dihemat)",
+      "a": "Biaya tahunan setara investasi dan operasi dibagi kWh yang dihemat per tahun."
+    },
+    {
+      "s": "CRF",
+      "p": "Capital Recovery Factor (faktor pemulihan modal)",
+      "a": "Pengali yang mengubah investasi awal menjadi biaya tahunan setara."
+    },
+    {
+      "s": "WACC",
+      "p": "Weighted Average Cost of Capital",
+      "a": "Biaya modal rata-rata tertimbang dari utang dan modal sendiri; sering dipakai sebagai tingkat diskonto."
+    },
+    {
+      "s": "DSCR",
+      "p": "Debt Service Coverage Ratio",
+      "a": "Arus kas yang tersedia dibagi angsuran pokok dan bunga; dipakai bank menilai kemampuan bayar."
+    },
+    {
+      "s": "ESCO",
+      "p": "Energy Service Company (perusahaan jasa energi)",
+      "a": "Perusahaan yang merancang, memasang, dan sering mendanai atau menjamin penghematan proyek energi."
+    },
+    {
+      "s": "LED",
+      "p": "Light Emitting Diode",
+      "a": "Lampu semikonduktor hemat energi yang umum dipakai untuk mengganti lampu metal halide atau neon."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Pengatur kecepatan motor yang menurunkan putaran pompa atau fan sesuai kebutuhan sehingga daya turun."
+    },
+    {
+      "s": "PPh",
+      "p": "Pajak Penghasilan",
+      "a": "Pajak atas laba; tarif umum untuk wajib pajak badan adalah 22%."
+    },
+    {
+      "s": "UU",
+      "p": "Undang-Undang",
+      "a": "Peraturan setingkat undang-undang, misalnya UU PPh dan UU HPP."
+    },
+    {
+      "s": "HPP",
+      "p": "Harmonisasi Peraturan Perpajakan",
+      "a": "Nama undang-undang perpajakan yang menetapkan tarif umum PPh badan 22%."
+    },
+    {
+      "s": "PMK",
+      "p": "Peraturan Menteri Keuangan",
+      "a": "Aturan pelaksana pajak; PMK 72/2023 mengatur penyusutan dan kelompok harta."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Pemasok listrik jaringan; tarifnya menjadi dasar nilai penghematan kWh."
+    },
+    {
+      "s": "PLTS",
+      "p": "Pembangkit Listrik Tenaga Surya",
+      "a": "Pembangkit dari panel surya, misalnya di atap pabrik atau hotel."
+    },
+    {
+      "s": "IFRS",
+      "p": "International Financial Reporting Standards",
+      "a": "Standar akuntansi internasional; IFRS 16 mengatur pencatatan sewa."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Arus kas inkremental",
+      "a": "Selisih arus kas bila proyek dijalankan dibanding bila tidak dijalankan.",
+      "contoh": "Tagihan listrik turun Rp 183,96 juta per tahun setelah lampu diganti LED."
+    },
+    {
+      "t": "Biaya hangus",
+      "a": "Biaya yang sudah terjadi dan tidak berubah oleh keputusan proyek, jadi tidak masuk model.",
+      "contoh": "Biaya audit energi yang sudah dibayar tahun lalu."
+    },
+    {
+      "t": "Faktor diskonto",
+      "a": "Pengali untuk mengubah uang tahun t menjadi nilai hari ini.",
+      "contoh": "Pada 10%, uang tahun ke-2 dikali 0,8264."
+    },
+    {
+      "t": "Faktor anuitas",
+      "a": "Jumlah faktor diskonto untuk arus kas yang sama besar selama n tahun.",
+      "contoh": "6,1446 untuk 10% selama 10 tahun."
+    },
+    {
+      "t": "Tingkat diskonto",
+      "a": "Biaya modal plus risiko yang dipakai untuk mendiskonto arus kas.",
+      "contoh": "Bagian keuangan menetapkan 10% per tahun untuk semua usulan."
+    },
+    {
+      "t": "Payback terdiskonto",
+      "a": "Tahun ketika arus kas terdiskonto kumulatif menutup investasi.",
+      "contoh": "Proyek LED gudang: 2,95 tahun pada diskonto 10%."
+    },
+    {
+      "t": "Titik impas",
+      "a": "Nilai suatu masukan yang membuat NPV tepat nol.",
+      "contoh": "Proyek pompa tetap layak selama penghematan minimal 43,4% dari rencana."
+    },
+    {
+      "t": "Perisai pajak",
+      "a": "Pajak yang tidak jadi dibayar karena depresiasi mengurangi laba kena pajak.",
+      "contoh": "Depresiasi Rp 81,25 juta × 22% = Rp 17,875 juta per tahun."
+    },
+    {
+      "t": "Kelompok harta",
+      "a": "Golongan aset untuk pajak yang menentukan masa manfaat dan tarif penyusutan.",
+      "contoh": "Kelompok 2: masa manfaat 8 tahun, garis lurus 12,5% per tahun."
+    },
+    {
+      "t": "Shared savings",
+      "a": "Kontrak yang didanai ESCO; penghematan terverifikasi dibagi selama masa kontrak.",
+      "contoh": "ESCO menerima 80% penghematan selama 5 tahun."
+    },
+    {
+      "t": "Guaranteed savings",
+      "a": "Kontrak yang didanai pelanggan; ESCO menjamin penghematan dan membayar kekurangannya.",
+      "contoh": "Kekurangan 15.000 kWh × Rp 1.300 = Rp 19,5 juta dibayar ESCO."
+    },
+    {
+      "t": "Bunga implisit sewa",
+      "a": "Tingkat bunga yang tersirat dari pembayaran sewa dibanding harga beli tunai.",
+      "contoh": "Sewa Rp 185 juta per tahun selama 5 tahun untuk aset Rp 650 juta setara bunga sekitar 13%."
+    },
+    {
+      "t": "Faktor realisasi",
+      "a": "Penghematan terverifikasi dibagi penghematan prediksi.",
+      "contoh": "295.458 ÷ 315.400 = 93,7% pada tahun pertama."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Nilai Waktu Uang dan Diskonto",
+      "inti": "Uang hari ini lebih berharga daripada jumlah yang sama di masa depan, jadi arus kas masa depan didiskonto.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "Nilai waktu uang berarti Rp 100 juta hari ini bisa diinvestasikan dan berbunga, sehingga lebih berharga dari Rp 100 juta tahun depan."
+        },
+        {
+          "k": "Faktor diskonto",
+          "t": "Arus kas tahun t dikali 1 ÷ (1 + r)^t untuk mendapat nilai kininya."
+        },
+        {
+          "k": "Faktor anuitas",
+          "t": "Untuk arus kas sama besar, pakai [1 − (1 + r)^−n] ÷ r; pada 10% dan 10 tahun nilainya 6,1446."
+        },
+        {
+          "k": "Nominal dan riil",
+          "t": "Harga nominal memuat inflasi dan didiskonto dengan tingkat nominal; harga riil didiskonto dengan tingkat riil."
+        },
+        {
+          "k": "Rumus penghubung",
+          "t": "(1 + nominal) = (1 + riil) × (1 + inflasi); nominal 10% dan inflasi 3% setara riil 6,8%."
+        }
+      ],
+      "analogi": "Seperti memilih hadiah Rp 1 juta hari ini atau tahun depan: hari ini lebih berharga karena uangnya bisa langsung ditabung dan berbunga.",
+      "rumus": "Faktor diskonto = 1 ÷ (1 + r)^t; faktor anuitas = [1 − (1 + r)^−n] ÷ r; CRF = 1 ÷ faktor anuitas. r = tingkat diskonto per tahun, t = tahun ke-, n = umur proyek."
+    },
+    {
+      "nama": "Indikator Kelayakan Investasi Proyek Energi",
+      "inti": "Setiap indikator menjawab pertanyaan berbeda, jadi keputusan memakai beberapa indikator sekaligus.",
+      "butir": [
+        {
+          "k": "Payback",
+          "t": "Menjawab seberapa cepat modal kembali; mudah dipahami tetapi mengabaikan arus kas setelah balik modal."
+        },
+        {
+          "k": "NPV",
+          "t": "Menjawab berapa nilai tambah dalam rupiah; indikator utama untuk memilih di antara proyek yang saling meniadakan."
+        },
+        {
+          "k": "IRR",
+          "t": "Menjawab berapa tingkat hasil proyek; dibandingkan dengan tingkat diskonto acuan."
+        },
+        {
+          "k": "Rasio manfaat-biaya",
+          "t": "Nilai kini manfaat dibagi biaya; membantu memeringkat proyek saat dana terbatas."
+        },
+        {
+          "k": "CCE dan LCOE",
+          "t": "Rupiah per kWh hemat atau dihasilkan; langsung dibandingkan dengan tarif yang dihindari."
+        }
+      ],
+      "analogi": "Seperti menilai calon motor: kecepatan, konsumsi bensin, dan harga dilihat bersama. Satu angka saja bisa menipu pembeli."
+    },
+    {
+      "nama": "Kedudukan Standar dalam Model Finansial",
+      "inti": "Standar memberi aturan menentukan penghematan, sedangkan rumus keuangan adalah praktik umum.",
+      "butir": [
+        {
+          "k": "ISO 50046:2019",
+          "t": "Metode umum memprediksi penghematan energi sebelum tindakan dijalankan; menjadi sumber angka masukan model."
+        },
+        {
+          "k": "ISO 50047:2016",
+          "t": "Cara menentukan penghematan di organisasi: pendekatan berbasis organisasi dan berbasis EPIA, tanpa penghitungan ganda."
+        },
+        {
+          "k": "ISO 50015:2014",
+          "t": "Prinsip dan panduan umum M&V kinerja energi organisasi."
+        },
+        {
+          "k": "IPMVP",
+          "t": "Protokol EVO dengan opsi A, B, C, dan D yang lazim dirujuk dalam kontrak kinerja ESCO."
+        },
+        {
+          "k": "Rumus keuangan",
+          "t": "NPV, IRR, dan payback adalah praktik keuangan umum, bukan isi standar ISO."
+        }
+      ],
+      "analogi": "Seperti resep dan timbangan dapur: standar menentukan cara menimbang bahan dengan benar, rumus keuangan menghitung harga jual kuenya."
+    },
+    {
+      "nama": "Pembagian Risiko dalam Skema Pembiayaan",
+      "inti": "Skema pembiayaan menentukan siapa mendanai, siapa menanggung risiko kinerja, dan siapa menikmati penghematan.",
+      "butir": [
+        {
+          "k": "Modal sendiri",
+          "t": "Pemilik mendanai, menanggung semua risiko, dan menerima seluruh penghematan."
+        },
+        {
+          "k": "Pinjaman",
+          "t": "Bank mendanai sebagian; pemilik membayar angsuran dan bank memeriksa DSCR."
+        },
+        {
+          "k": "Guaranteed savings",
+          "t": "Pelanggan mendanai; ESCO menjamin penghematan dan membayar kekurangannya."
+        },
+        {
+          "k": "Shared savings",
+          "t": "ESCO mendanai dan menanggung risiko kinerja serta kredit; penghematan dibagi selama kontrak."
+        },
+        {
+          "k": "Sewa",
+          "t": "Perusahaan sewa mendanai; pelanggan membayar sewa yang bunga implisitnya perlu dibandingkan dengan biaya modal."
+        }
+      ],
+      "analogi": "Seperti memiliki kendaraan: beli tunai, kredit bank, ikut bagi hasil dengan pemodal, atau sewa bulanan. Makin sedikit modalmu, makin besar bagian yang diminta pihak lain."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Struktur Model Arus Kas Proyek Efisiensi Energi",
+      "poin": "Model menghitung selisih arus kas dengan dan tanpa proyek, dengan blok masukan, perhitungan, dan keluaran yang terpisah.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "Model finansial adalah lembar hitung yang mengubah penghematan energi menjadi arus kas per tahun dan indikator kelayakan."
+        },
+        {
+          "k": "Prinsip inkremental",
+          "t": "Hanya selisih akibat proyek yang dihitung; biaya hangus seperti biaya audit lama tidak masuk."
+        },
+        {
+          "k": "Biaya terhindar",
+          "t": "Biaya yang tidak lagi terjadi, misalnya penggantian lampu lama, dihitung sebagai manfaat."
+        },
+        {
+          "k": "Tiga blok",
+          "t": "Masukan berisi data dan asumsi bersumber, perhitungan berisi rumus, keluaran berisi indikator."
+        },
+        {
+          "k": "Sumber prediksi",
+          "t": "ISO 50046:2019 memberi metode umum memprediksi penghematan sebelum tindakan dijalankan."
+        },
+        {
+          "k": "Konsistensi harga",
+          "t": "Harga nominal dipasangkan dengan diskonto nominal, harga riil dengan diskonto riil."
+        }
+      ],
+      "analogi": "Model arus kas seperti buku kas warung yang hanya mencatat uang tambahan dari menjual menu baru, bukan seluruh isi laci.",
+      "ingat": "Tanyakan untuk setiap pos: apakah pos ini berubah karena proyek? Bila tidak, keluarkan dari model.",
+      "studi": {
+        "judul": "Arus Kas Retrofit LED Gudang Cikarang",
+        "keluaran": {
+          "judul": "Lembar arus kas nominal PT Logistik Cikarang (fiktif)",
+          "tabel": {
+            "head": [
+              "Tahun",
+              "Hemat energi (juta Rp)",
+              "Biaya terhindar (juta Rp)",
+              "Arus kas (juta Rp)"
+            ],
+            "rows": [
+              [
+                "0",
+                "−",
+                "−",
+                "−500,00"
+              ],
+              [
+                "1",
+                "183,96",
+                "20,00",
+                "203,96"
+              ],
+              [
+                "2",
+                "189,48",
+                "20,00",
+                "209,48"
+              ],
+              [
+                "3",
+                "195,16",
+                "20,00",
+                "215,16"
+              ]
+            ]
+          },
+          "catatan": "Hemat energi 131.400 kWh per tahun dengan tarif Rp 1.400 per kWh yang naik 3% per tahun; biaya lampu lama terhindar dianggap tetap."
+        }
+      }
+    },
+    {
+      "judul": "Payback Sederhana dan Payback Terdiskonto",
+      "poin": "Payback mengukur kecepatan balik modal; versi terdiskonto memperhitungkan nilai waktu uang sehingga selalu lebih panjang.",
+      "butir": [
+        {
+          "k": "Payback sederhana",
+          "t": "Investasi dibagi arus kas bersih tahunan, atau tahun saat kumulatif tanpa diskonto menjadi nol."
+        },
+        {
+          "k": "Payback terdiskonto",
+          "t": "Arus kas dikali 1 ÷ (1 + r)^t, lalu dijumlah kumulatif sampai menutup investasi."
+        },
+        {
+          "k": "Interpolasi",
+          "t": "Pecahan tahun = sisa kumulatif negatif ÷ arus kas terdiskonto tahun berikutnya."
+        },
+        {
+          "k": "Kelemahan",
+          "t": "Payback mengabaikan arus kas setelah balik modal dan tidak menunjukkan besar keuntungan."
+        },
+        {
+          "k": "Pemakaian tepat",
+          "t": "Dipakai sebagai saringan awal, lalu keputusan akhir didampingi NPV dan IRR."
+        }
+      ],
+      "analogi": "Payback seperti menghitung berapa bulan menabung untuk membeli ponsel; tidak menjawab berapa lama ponsel itu akan terpakai.",
+      "ingat": "Payback pendek berarti cepat balik modal, belum tentu paling menguntungkan.",
+      "studi": {
+        "judul": "Payback Proyek LED Gudang pada Diskonto 10%",
+        "keluaran": {
+          "judul": "Lembar payback terdiskonto (juta Rp)",
+          "tabel": {
+            "head": [
+              "Tahun",
+              "Arus kas",
+              "Faktor diskonto",
+              "Terdiskonto",
+              "Kumulatif"
+            ],
+            "rows": [
+              [
+                "0",
+                "−500,00",
+                "1,0000",
+                "−500,00",
+                "−500,00"
+              ],
+              [
+                "1",
+                "203,96",
+                "0,9091",
+                "185,42",
+                "−314,58"
+              ],
+              [
+                "2",
+                "203,96",
+                "0,8264",
+                "168,56",
+                "−146,02"
+              ],
+              [
+                "3",
+                "203,96",
+                "0,7513",
+                "153,24",
+                "7,22"
+              ],
+              [
+                "Kesimpulan",
+                "Payback 2,45 tahun",
+                "−",
+                "Payback terdiskonto 2,95 tahun",
+                "−"
+              ]
+            ]
+          },
+          "catatan": "Arus kas dalam harga riil, sehingga didiskonto dengan tingkat diskonto riil 10%."
+        }
+      }
+    },
+    {
+      "judul": "NPV, IRR, dan Rasio Manfaat-Biaya",
+      "poin": "NPV mengukur nilai tambah dalam rupiah, IRR mengukur tingkat hasil, dan rasio manfaat-biaya membantu memeringkat proyek saat dana terbatas.",
+      "butir": [
+        {
+          "k": "Rumus NPV",
+          "t": "NPV = Σ arus kas tahun t ÷ (1 + r)^t; layak bila positif."
+        },
+        {
+          "k": "Faktor anuitas",
+          "t": "Untuk arus kas tetap: NPV = arus kas tahunan × faktor anuitas − investasi."
+        },
+        {
+          "k": "Tingkat diskonto",
+          "t": "Ditetapkan bagian keuangan, sering berdasar WACC ditambah premi risiko."
+        },
+        {
+          "k": "IRR",
+          "t": "Nilai r yang membuat NPV nol; layak bila di atas tingkat diskonto acuan."
+        },
+        {
+          "k": "Rasio manfaat-biaya",
+          "t": "Nilai kini manfaat ÷ nilai kini biaya; layak bila di atas 1, definisinya wajib ditulis."
+        },
+        {
+          "k": "Konflik peringkat",
+          "t": "LED punya IRR lebih tinggi, tetapi pompa punya NPV lebih besar; untuk pilihan tunggal, ambil NPV terbesar."
+        }
+      ],
+      "analogi": "NPV seperti total untung bersih setelah dikurangi bunga modal, sedangkan IRR seperti persen bunga yang diberikan proyek kepadamu.",
+      "ingat": "Untuk proyek yang saling meniadakan, NPV terbesar yang dipilih.",
+      "studi": {
+        "judul": "Kelayakan Retrofit Pompa Air Pendingin dengan VSD",
+        "keluaran": {
+          "judul": "Lembar indikator proyek pompa PT Tirta Sejahtera (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "kWh hemat",
+                "(75 − 52) × 8.000",
+                "184.000 kWh per tahun"
+              ],
+              [
+                "Arus kas bersih",
+                "184.000 × Rp 1.400 − Rp 6 juta",
+                "Rp 251,6 juta per tahun"
+              ],
+              [
+                "Faktor anuitas",
+                "[1 − 1,1^−10] ÷ 0,1",
+                "6,1446"
+              ],
+              [
+                "Nilai kini manfaat",
+                "251,6 × 6,1446",
+                "Rp 1.545,97 juta"
+              ],
+              [
+                "NPV",
+                "1.545,97 − 650",
+                "Rp 895,97 juta"
+              ],
+              [
+                "IRR",
+                "Fungsi IRR",
+                "37,1%"
+              ],
+              [
+                "Rasio manfaat-biaya",
+                "1.545,97 ÷ 650",
+                "2,38"
+              ],
+              [
+                "Status",
+                "NPV > 0, IRR > 10%, rasio > 1",
+                "Layak"
+              ]
+            ]
+          },
+          "catatan": "Diskonto 10% dan umur 10 tahun; angka perusahaan fiktif untuk latihan."
+        }
+      }
+    },
+    {
+      "judul": "LCOE dan Biaya Energi yang Dihemat",
+      "poin": "CCE dan LCOE mengubah investasi dan biaya operasi menjadi rupiah per kWh sehingga bisa dibandingkan langsung dengan tarif.",
+      "butir": [
+        {
+          "k": "CRF",
+          "t": "CRF = r ÷ [1 − (1 + r)^−n]; untuk 10% dan 10 tahun nilainya 0,16275."
+        },
+        {
+          "k": "LCOE",
+          "t": "(Investasi × CRF + biaya operasi) ÷ kWh yang dihasilkan per tahun, untuk pembangkit seperti PLTS."
+        },
+        {
+          "k": "CCE",
+          "t": "(Investasi × CRF ± perubahan biaya operasi) ÷ kWh yang dihemat per tahun."
+        },
+        {
+          "k": "Aturan layak",
+          "t": "Proyek layak bila CCE lebih kecil dari tarif yang benar-benar dihindari."
+        },
+        {
+          "k": "Tarif impas",
+          "t": "CCE sama dengan tarif saat NPV nol, jadi menunjukkan seberapa jauh tarif boleh turun."
+        },
+        {
+          "k": "Batasan",
+          "t": "CCE tidak menunjukkan besar keuntungan; selalu tulis r dan n di sampingnya."
+        }
+      ],
+      "analogi": "CCE seperti menghitung harga per liter air dari membeli filter sendiri, lalu dibandingkan dengan harga air galon di warung.",
+      "ingat": "Bila CCE di bawah tarif, menghemat satu kWh lebih murah daripada membelinya.",
+      "studi": {
+        "judul": "Perbandingan Biaya per kWh LED, Pompa, dan PLTS Atap",
+        "keluaran": {
+          "judul": "Lembar CCE dan LCOE pada r = 10%",
+          "tabel": {
+            "head": [
+              "Opsi",
+              "Biaya tahunan setara",
+              "kWh per tahun",
+              "Rp per kWh"
+            ],
+            "rows": [
+              [
+                "LED gudang (CCE)",
+                "500 × 0,16275 − 20 = Rp 61,37 juta",
+                "131.400 hemat",
+                "467"
+              ],
+              [
+                "Retrofit pompa (CCE)",
+                "650 × 0,16275 + 6 = Rp 111,79 juta",
+                "184.000 hemat",
+                "608"
+              ],
+              [
+                "PLTS atap 100 kWp (LCOE, 20 tahun)",
+                "1.200 × 0,11746 + 12 = Rp 152,95 juta",
+                "130.000 dihasilkan",
+                "1.177"
+              ],
+              [
+                "Kesimpulan",
+                "Dibandingkan tarif Rp 1.400 per kWh",
+                "−",
+                "Efisiensi paling murah"
+              ]
+            ]
+          },
+          "catatan": "Angka ilustrasi; LCOE PLTS dihitung dengan CRF 20 tahun 0,11746 dan perawatan Rp 12 juta per tahun."
+        }
+      }
+    },
+    {
+      "judul": "Pajak dan Depresiasi Sederhana",
+      "poin": "Penghematan menaikkan laba kena pajak, sedangkan depresiasi fiskal memberi perisai pajak; keduanya masuk model setelah pajak.",
+      "butir": [
+        {
+          "k": "Tarif PPh badan",
+          "t": "Tarif umum 22% sejak berlakunya UU HPP; fasilitas khusus mengikuti arahan bagian pajak."
+        },
+        {
+          "k": "Dasar penyusutan",
+          "t": "Pasal 11 UU PPh dan PMK 72/2023 mengatur kelompok harta dan masa manfaat."
+        },
+        {
+          "k": "Empat kelompok",
+          "t": "Bukan bangunan: kelompok 1 4 tahun, kelompok 2 8 tahun, kelompok 3 16 tahun, kelompok 4 20 tahun."
+        },
+        {
+          "k": "Tarif garis lurus",
+          "t": "25%, 12,5%, 6,25%, dan 5% per tahun; saldo menurun memakai dua kali lipatnya."
+        },
+        {
+          "k": "Rumus",
+          "t": "Arus kas setelah pajak = penghematan bersih × (1 − T) + depresiasi × T."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Penggolongan setiap aset dicek ke lampiran aturan bersama bagian pajak."
+        }
+      ],
+      "analogi": "Depresiasi seperti potongan harga dari kasir pajak: kamu tidak menerima uang tunai, tetapi tagihan pajakmu berkurang.",
+      "ingat": "Depresiasi bukan kas keluar, tetapi mengurangi pajak yang dibayar.",
+      "studi": {
+        "judul": "Arus Kas Setelah Pajak Proyek Pompa",
+        "keluaran": {
+          "judul": "Lembar arus kas setelah pajak (juta Rp)",
+          "tabel": {
+            "head": [
+              "Tahun",
+              "Depresiasi",
+              "Pajak 22%",
+              "Arus kas setelah pajak"
+            ],
+            "rows": [
+              [
+                "0",
+                "−",
+                "−",
+                "−650,00"
+              ],
+              [
+                "1–8 (per tahun)",
+                "81,25",
+                "37,48",
+                "214,12"
+              ],
+              [
+                "9–10 (per tahun)",
+                "0",
+                "55,35",
+                "196,25"
+              ],
+              [
+                "Total NPV pada 10%",
+                "−",
+                "−",
+                "651,22 (IRR 30,5%)"
+              ]
+            ]
+          },
+          "catatan": "Aset dimisalkan kelompok 2 dengan garis lurus 12,5%; penghematan bersih Rp 251,6 juta per tahun."
+        }
+      }
+    },
+    {
+      "judul": "Analisis Sensitivitas, Skenario, dan Risiko Kinerja",
+      "poin": "Uji sensitivitas, skenario, dan titik impas menunjukkan seberapa kuat proyek bila asumsi meleset atau penghematan nyata lebih kecil.",
+      "butir": [
+        {
+          "k": "Sensitivitas",
+          "t": "Ubah satu masukan ±20% dan catat NPV; variabel dengan pengaruh terbesar diukur paling teliti."
+        },
+        {
+          "k": "Skenario",
+          "t": "Ubah beberapa masukan bersama, misalnya pesimis, dasar, dan optimis, lalu hitung NPV harapan."
+        },
+        {
+          "k": "Titik impas",
+          "t": "Proyek pompa tetap layak selama penghematan minimal 43,4% dari rencana."
+        },
+        {
+          "k": "Risiko kinerja",
+          "t": "Penghematan nyata turun karena prediksi optimis, setelan salah, operasi kembali ke cara lama, atau kurang perawatan."
+        },
+        {
+          "k": "Penurunan tahunan",
+          "t": "Penurunan 2% per tahun menurunkan NPV pompa dari Rp 895,97 juta menjadi Rp 783,56 juta."
+        }
+      ],
+      "analogi": "Seperti menguji jembatan dengan beban lebih berat dari biasanya: kalau tetap kuat, kamu tahu ruang amannya.",
+      "ingat": "Laporkan berapa persen penghematan boleh hilang sebelum proyek rugi.",
+      "studi": {
+        "judul": "Uji Risiko Proyek Pompa",
+        "keluaran": {
+          "judul": "Lembar sensitivitas dan skenario proyek pompa",
+          "tabel": {
+            "head": [
+              "Uji",
+              "Perubahan",
+              "NPV (juta Rp)"
+            ],
+            "rows": [
+              [
+                "Dasar",
+                "−",
+                "895,97"
+              ],
+              [
+                "Tarif atau jam operasi",
+                "−20%",
+                "579,40"
+              ],
+              [
+                "Investasi",
+                "+20%",
+                "765,97"
+              ],
+              [
+                "Umur proyek",
+                "7 tahun",
+                "574,89"
+              ],
+              [
+                "Skenario pesimis",
+                "80%; tarif −10%; investasi +15%",
+                "355,28"
+              ],
+              [
+                "Skenario optimis",
+                "105%; tarif +10%; investasi −5%",
+                "1.173,81"
+              ],
+              [
+                "Status",
+                "NPV harapan bobot 25/50/25",
+                "830,26"
+              ]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari pendalaman; titik impas penghematan 43,4% dari rencana."
+        }
+      }
+    },
+    {
+      "judul": "Skema Pembiayaan: Modal Sendiri, Pinjaman, ESCO, dan Sewa",
+      "poin": "Skema pembiayaan mengatur siapa mendanai, siapa menanggung risiko kinerja, dan bagaimana penghematan terverifikasi dibagi.",
+      "butir": [
+        {
+          "k": "Angsuran pinjaman",
+          "t": "Angsuran tetap = pokok × CRF pada bunga dan tenor pinjaman."
+        },
+        {
+          "k": "DSCR",
+          "t": "Arus kas tersedia ÷ angsuran; batas minimal ditetapkan bank, misalnya 1,25."
+        },
+        {
+          "k": "Guaranteed savings",
+          "t": "Pelanggan mendanai; ESCO menjamin penghematan dan membayar kekurangannya."
+        },
+        {
+          "k": "Shared savings",
+          "t": "ESCO mendanai; penghematan terverifikasi dibagi dengan porsi tetap selama kontrak."
+        },
+        {
+          "k": "Sewa",
+          "t": "Bandingkan bunga implisit sewa dengan biaya modal; standar sewa setara IFRS 16 tetap mencatat liabilitas."
+        },
+        {
+          "k": "Pertanyaan kunci",
+          "t": "Ada dana atau tidak, siapa mampu mengendalikan risiko kinerja, dan seberapa mudah penghematan diukur."
+        }
+      ],
+      "analogi": "Seperti membeli kendaraan tunai, kredit bank, bagi hasil dengan pemodal, atau sewa bulanan: makin sedikit modalmu, makin besar bagian pihak lain.",
+      "ingat": "Bandingkan skema dengan NPV pelanggan pada tingkat diskonto perusahaan, bukan hanya porsi bagi hasil.",
+      "studi": {
+        "judul": "Pilihan Pembiayaan Proyek Pompa",
+        "keluaran": {
+          "judul": "Perbandingan skema pembiayaan proyek pompa",
+          "tabel": {
+            "head": [
+              "Skema",
+              "Yang mendanai",
+              "Risiko kinerja",
+              "NPV pelanggan (juta Rp)"
+            ],
+            "rows": [
+              [
+                "Modal sendiri",
+                "Pelanggan",
+                "Pelanggan",
+                "895,97"
+              ],
+              [
+                "Pinjaman 70%, 11%, 5 tahun",
+                "Bank dan pelanggan",
+                "Pelanggan",
+                "884,29"
+              ],
+              [
+                "Shared savings 80%, 5 tahun",
+                "ESCO",
+                "ESCO",
+                "787,51"
+              ],
+              [
+                "Sewa Rp 185 juta, 5 tahun",
+                "Perusahaan sewa",
+                "Pelanggan",
+                "844,68"
+              ],
+              [
+                "Kesimpulan",
+                "Bila dana ada",
+                "−",
+                "Modal sendiri tertinggi"
+              ]
+            ]
+          },
+          "catatan": "Angsuran pinjaman Rp 123,11 juta dan DSCR 2,04; IRR ESCO pada shared savings sekitar 16,3%."
+        }
+      }
+    },
+    {
+      "judul": "Model Terhubung M&V: Contoh Lengkap Pompa dan LED",
+      "poin": "Model dan rencana M&V memakai batas, baseline, dan tarif yang sama; hasil terverifikasi memperbarui model dan menjadi dasar pembayaran.",
+      "butir": [
+        {
+          "k": "Opsi A",
+          "t": "LED gudang: daya diukur, jam nyala 4.380 jam per tahun disepakati."
+        },
+        {
+          "k": "Opsi B",
+          "t": "Pompa VSD: kWh panel pompa diukur terus-menerus karena bebannya berubah-ubah."
+        },
+        {
+          "k": "Biaya M&V",
+          "t": "Peralatan Rp 30 juta di tahun 0 dan Rp 12 juta per tahun, sekitar 2,6% dari penghematan bersih."
+        },
+        {
+          "k": "ISO 50047",
+          "t": "Klausul 4.2 membagi pendekatan berbasis organisasi dan berbasis EPIA; klausul 7.2.3 mencegah penghitungan ganda."
+        },
+        {
+          "k": "Faktor realisasi",
+          "t": "Penghematan terverifikasi ÷ prediksi; contoh gabungan 93,7% pada tahun pertama."
+        },
+        {
+          "k": "Penyesuaian non-rutin",
+          "t": "Perubahan seperti tambahan lini produksi dicatat terpisah, tidak dianggap kegagalan proyek."
+        }
+      ],
+      "analogi": "Model tanpa M&V seperti rencana diet tanpa timbangan: kamu tidak tahu apakah targetnya benar-benar tercapai.",
+      "ingat": "Tulis rencana M&V bersamaan dengan model, sebelum peralatan dipasang.",
+      "studi": {
+        "judul": "Pembaruan Model Pompa dan LED setelah M&V Tahun Pertama",
+        "keluaran": {
+          "judul": "Lembar pembaruan model PT Tirta Sejahtera (fiktif)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Prediksi",
+              "Terverifikasi tahun 1"
+            ],
+            "rows": [
+              [
+                "kWh hemat pompa (Opsi B)",
+                "184.000",
+                "168.000"
+              ],
+              [
+                "kWh hemat LED (Opsi A)",
+                "131.400",
+                "29,1 kW × 4.380 = 127.458"
+              ],
+              [
+                "Faktor realisasi gabungan",
+                "100%",
+                "93,7%"
+              ],
+              [
+                "Arus kas bersih setelah M&V (juta Rp)",
+                "443,56",
+                "415,64"
+              ],
+              [
+                "NPV setelah pajak (juta Rp)",
+                "1.119,00",
+                "985,19"
+              ],
+              [
+                "IRR setelah pajak",
+                "29,5%",
+                "27,4%"
+              ],
+              [
+                "Status",
+                "Layak",
+                "Tetap layak; periksa setelan VSD"
+              ]
+            ]
+          },
+          "catatan": "Investasi Rp 1.180 juta termasuk peralatan M&V; depresiasi garis lurus 8 tahun dan PPh 22%."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah: model finansial proyek efisiensi energi."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang: struktur arus kas, indikator kelayakan, pajak dan risiko, skema pembiayaan, dan hubungan dengan M&V."
+      },
+      {
+        "k": "Alur",
+        "t": "Bacalah searah jarum jam; hasil cabang awal menjadi masukan cabang berikutnya."
+      }
+    ],
+    "cabang": [
+      "Struktur arus kas: blok masukan, perhitungan, dan keluaran; hanya arus kas inkremental; harga dan diskonto yang sejenis.",
+      "Indikator kelayakan: payback sederhana dan terdiskonto, NPV, IRR, rasio manfaat-biaya, serta LCOE dan CCE yang dibandingkan dengan tarif.",
+      "Pajak dan risiko: PPh badan 22% dengan perisai depresiasi, lalu uji sensitivitas, skenario, titik impas, dan penurunan penghematan.",
+      "Skema pembiayaan: modal sendiri, pinjaman dengan DSCR, ESCO shared savings dan guaranteed savings, serta sewa dengan bunga implisitnya.",
+      "Hubungan dengan M&V: opsi IPMVP sesuai proyek, prinsip ISO 50015 dan ISO 50047, serta faktor realisasi yang memperbarui model."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Model Finansial Proyek Efisiensi Energi",
+      "alasan": "Setiap langkah memakai hasil langkah sebelumnya, jadi indikator tidak boleh dihitung sebelum data dan penghematan prediksi siap.",
+      "langkah": [
+        {
+          "k": "Data dan asumsi",
+          "t": "Ukur daya dan jam operasi, kumpulkan tarif, penawaran harga, umur, dan tingkat diskonto.",
+          "hasil": "Blok masukan bersumber"
+        },
+        {
+          "k": "Penghematan prediksi",
+          "klausul": "ISO 50046",
+          "t": "Hitung kWh hemat dan rupiah hemat, termasuk biaya terhindar.",
+          "hasil": "Lembar penghematan"
+        },
+        {
+          "k": "Arus kas dan indikator",
+          "t": "Susun arus kas tahun 0 sampai n, lalu hitung payback, NPV, IRR, rasio, dan CCE.",
+          "hasil": "Lembar indikator"
+        },
+        {
+          "k": "Pajak",
+          "t": "Tambahkan depresiasi fiskal dan PPh badan.",
+          "hasil": "Arus kas setelah pajak"
+        },
+        {
+          "k": "Uji risiko",
+          "t": "Jalankan sensitivitas, skenario, dan titik impas.",
+          "hasil": "Lembar uji risiko"
+        },
+        {
+          "k": "Pembiayaan",
+          "t": "Bandingkan modal sendiri, pinjaman, ESCO, dan sewa dari sisi NPV pelanggan dan risiko.",
+          "hasil": "Rekomendasi skema"
+        },
+        {
+          "k": "Rencana M&V",
+          "klausul": "IPMVP; ISO 50015",
+          "t": "Selaraskan batas, baseline, opsi, dan tarif penilaian dengan model.",
+          "hasil": "Rencana M&V dan kontrak"
+        },
+        {
+          "k": "Pembaruan",
+          "klausul": "ISO 50047 6.3 dan 7.2.3",
+          "t": "Ganti prediksi dengan hasil terverifikasi dan pisahkan penyesuaian non-rutin.",
+          "hasil": "Model hidup yang diperbarui"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Kelayakan dan Pembiayaan Retrofit LED dan VSD Hotel Segara Bali",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Made, chief engineer Hotel Segara Bali (fiktif), hotel 200 kamar di Badung."
+      },
+      {
+        "k": "Proyek",
+        "t": "Mengganti lampu kamar dan koridor dengan LED serta memasang VSD pada pompa air bersih dan air panas."
+      },
+      {
+        "k": "Tawaran ESCO",
+        "t": "Sebuah ESCO menawarkan shared savings: ESCO mendanai penuh dan menerima 75% hemat energi selama 5 tahun."
+      },
+      {
+        "k": "Permintaan",
+        "t": "General manager meminta Made menilai kelayakan, ruang aman, skema terbaik, dan cara memantau hasilnya."
+      }
+    ],
+    "data": [
+      [
+        "Investasi",
+        "Rp 800 juta (LED Rp 300 juta, VSD pompa Rp 500 juta)"
+      ],
+      [
+        "Penghematan prediksi",
+        "250.000 kWh per tahun (LED 100.000, VSD 150.000), tarif rata-rata Rp 1.450 per kWh"
+      ],
+      [
+        "Biaya lampu lama terhindar",
+        "Rp 15 juta per tahun"
+      ],
+      [
+        "Biaya tambahan",
+        "Perawatan VSD Rp 10 juta dan M&V Rp 10 juta per tahun"
+      ],
+      [
+        "Asumsi keuangan",
+        "Umur 10 tahun, diskonto 10%, PPh badan 22%, depresiasi garis lurus 8 tahun"
+      ],
+      [
+        "Tawaran ESCO",
+        "ESCO menerima 75% hemat energi selama 5 tahun dan menanggung perawatan serta M&V"
+      ],
+      [
+        "Hasil M&V tahun 1",
+        "230.000 kWh terverifikasi"
+      ]
+    ],
+    "tanya": "Apakah proyek layak, berapa indikatornya sebelum dan setelah pajak, seberapa besar ruang amannya, skema mana yang lebih menguntungkan hotel, dan bagaimana model berubah setelah M&V tahun pertama?",
+    "langkah": [
+      {
+        "t": "Hitung arus kas bersih tahunan",
+        "isi": "Hemat energi = 250.000 × 1.450 = Rp 362,5 juta. Arus kas bersih = 362,5 + 15 − 10 − 10 = Rp 357,5 juta per tahun.",
+        "kenapa": "Semua indikator dihitung dari arus kas bersih, jadi biaya terhindar dan biaya tambahan harus masuk lebih dulu."
+      },
+      {
+        "t": "Hitung indikator sebelum pajak",
+        "isi": "Payback = 800 ÷ 357,5 = 2,24 tahun. Nilai kini manfaat = 357,5 × 6,1446 = Rp 2.196,7 juta. NPV = 2.196,7 − 800 = Rp 1.396,7 juta. IRR ≈ 43,5%. Rasio manfaat-biaya = 2.196,7 ÷ 800 = 2,75.",
+        "kenapa": "Payback memberi gambaran cepat, sedangkan NPV, IRR, dan rasio menunjukkan nilai dan hasil proyek."
+      },
+      {
+        "t": "Hitung CCE dan titik impas",
+        "isi": "Biaya tahunan setara = 800 × 0,16275 + 10 + 10 − 15 = Rp 135,2 juta. CCE = 135.200.000 ÷ 250.000 = Rp 540,8 per kWh. Hemat energi impas = 135,2 ÷ 362,5 = 37,3% dari rencana.",
+        "kenapa": "CCE dibandingkan dengan tarif Rp 1.450, dan titik impas menunjukkan ruang aman bila penghematan meleset."
+      },
+      {
+        "t": "Hitung indikator setelah pajak",
+        "isi": "Depresiasi = 800 ÷ 8 = Rp 100 juta. Tahun 1–8 = 357,5 − (357,5 − 100) × 22% = Rp 300,85 juta. Tahun 9–10 = 357,5 × 0,78 = Rp 278,85 juta. NPV setelah pajak ≈ Rp 1.030,8 juta, IRR ≈ 35,7%.",
+        "kenapa": "Bagian keuangan menilai proyek dari arus kas setelah pajak."
+      },
+      {
+        "t": "Bandingkan dengan tawaran ESCO",
+        "isi": "Bagian hotel tahun 1–5 = 25% × 362,5 + 15 = Rp 105,63 juta tanpa investasi; tahun 6–10 Rp 357,5 juta. NPV hotel ≈ Rp 1.241,9 juta, di bawah NPV modal sendiri Rp 1.396,7 juta. IRR ESCO ≈ 17,3%.",
+        "kenapa": "Skema dinilai dari NPV pelanggan pada tingkat diskonto yang sama, bukan dari porsi bagi hasil saja."
+      },
+      {
+        "t": "Perbarui model dengan hasil M&V",
+        "isi": "Faktor realisasi = 230.000 ÷ 250.000 = 92%. Arus kas bersih terverifikasi = 230.000 × 1.450 ÷ 1.000.000 + 15 − 20 = Rp 328,5 juta. NPV sebelum pajak diperbarui = 328,5 × 6,1446 − 800 ≈ Rp 1.218,5 juta.",
+        "kenapa": "Model hidup memakai angka terverifikasi agar laporan ke pimpinan dan pembayaran kontrak jujur."
+      }
+    ],
+    "jawaban": "Proyek layak: payback 2,24 tahun, NPV sebelum pajak Rp 1.396,7 juta, IRR 43,5%, CCE Rp 540,8 per kWh, dan NPV setelah pajak Rp 1.030,8 juta. Proyek baru rugi bila penghematan di bawah 37,3% dari rencana. Bila hotel punya dana, modal sendiri lebih menguntungkan (NPV Rp 1.396,7 juta dibanding Rp 1.241,9 juta); shared savings tepat bila dana tidak tersedia. Setelah M&V tahun pertama (realisasi 92%), NPV sebelum pajak diperbarui menjadi Rp 1.218,5 juta.",
+    "pelajaran": [
+      {
+        "k": "Satu set angka",
+        "t": "Asumsi yang sama dipakai dari penghematan sampai pembiayaan, jadi satu salah ketik merembet ke semua indikator."
+      },
+      {
+        "k": "Ruang aman",
+        "t": "Titik impas 37,3% lebih mudah dipahami pimpinan daripada tabel sensitivitas yang panjang."
+      },
+      {
+        "k": "Skema bukan gratis",
+        "t": "Shared savings memudahkan kas, tetapi ESCO meminta imbalan atas dana dan risiko yang ditanggungnya."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Kumpulkan data ukur dan asumsi bersumber",
+      "cara": "Ukur daya peralatan sebelum retrofit dengan power analyzer dan catat jam operasi dengan logger. Ambil tarif dari rekening listrik, harga dari penawaran vendor, dan tingkat diskonto dari bagian keuangan. Tulis sumber setiap angka di kolom tersendiri.",
+      "kenapa": "Model hanya sebaik data masukannya.",
+      "hasil": "Blok masukan model.",
+      "contoh": {
+        "judul": "Blok masukan Hotel Segara Bali (fiktif)",
+        "tabel": {
+          "head": [
+            "Asumsi",
+            "Nilai",
+            "Sumber"
+          ],
+          "rows": [
+            [
+              "Penghematan prediksi",
+              "250.000 kWh per tahun",
+              "Pengukuran dan perhitungan tim teknik"
+            ],
+            [
+              "Tarif rata-rata",
+              "Rp 1.450 per kWh",
+              "Rekening listrik 12 bulan"
+            ],
+            [
+              "Investasi",
+              "Rp 800 juta",
+              "Penawaran vendor"
+            ],
+            [
+              "Tingkat diskonto",
+              "10% per tahun",
+              "Bagian keuangan"
+            ],
+            [
+              "Tarif PPh badan",
+              "22%",
+              "Bagian pajak"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung penghematan prediksi",
+      "cara": "Kalikan selisih daya dengan jam operasi untuk setiap tindakan. Periksa efek interaktif antartindakan agar tidak terhitung ganda. Nilai kWh hemat dengan tarif yang benar-benar dihindari.",
+      "kenapa": "Penghematan adalah sumber semua manfaat di model.",
+      "hasil": "Lembar penghematan per tindakan.",
+      "contoh": {
+        "judul": "Lembar penghematan prediksi",
+        "tabel": {
+          "head": [
+            "Tindakan",
+            "kWh hemat per tahun",
+            "Rupiah hemat (juta Rp)"
+          ],
+          "rows": [
+            [
+              "LED kamar dan koridor",
+              "100.000",
+              "145,0"
+            ],
+            [
+              "VSD pompa air bersih dan panas",
+              "150.000",
+              "217,5"
+            ],
+            [
+              "Total",
+              "250.000",
+              "362,5"
+            ]
+          ]
+        },
+        "catatan": "Rupiah hemat = kWh × Rp 1.450."
+      }
+    },
+    {
+      "t": "Susun arus kas tahunan",
+      "cara": "Letakkan investasi di tahun 0. Isi tahun 1 sampai 10 dengan penghematan, biaya terhindar, perawatan tambahan, dan biaya M&V. Jumlahkan menjadi arus kas bersih per tahun.",
+      "kenapa": "Indikator kelayakan dihitung dari baris arus kas bersih.",
+      "hasil": "Tabel arus kas sebelum pajak.",
+      "contoh": {
+        "judul": "Arus kas sebelum pajak (juta Rp)",
+        "tabel": {
+          "head": [
+            "Pos",
+            "Tahun 0",
+            "Tahun 1–10 (per tahun)"
+          ],
+          "rows": [
+            [
+              "Investasi",
+              "−800,0",
+              "−"
+            ],
+            [
+              "Hemat energi",
+              "−",
+              "362,5"
+            ],
+            [
+              "Biaya lampu lama terhindar",
+              "−",
+              "15,0"
+            ],
+            [
+              "Perawatan VSD",
+              "−",
+              "−10,0"
+            ],
+            [
+              "Biaya M&V",
+              "−",
+              "−10,0"
+            ],
+            [
+              "Total arus kas bersih",
+              "−800,0",
+              "357,5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung indikator kelayakan",
+      "cara": "Hitung payback sederhana, NPV dengan faktor anuitas 6,1446, IRR dengan fungsi lembar hitung, rasio manfaat-biaya, dan CCE. Bandingkan setiap indikator dengan batas layaknya.",
+      "kenapa": "Beberapa indikator bersama mencegah keputusan yang berat sebelah.",
+      "hasil": "Lembar indikator.",
+      "contoh": {
+        "judul": "Lembar indikator sebelum pajak",
+        "tabel": {
+          "head": [
+            "Indikator",
+            "Hasil",
+            "Batas layak"
+          ],
+          "rows": [
+            [
+              "Payback sederhana",
+              "2,24 tahun",
+              "Kebijakan hotel, misalnya 3 tahun"
+            ],
+            [
+              "NPV",
+              "Rp 1.396,7 juta",
+              "Di atas 0"
+            ],
+            [
+              "IRR",
+              "43,5%",
+              "Di atas 10%"
+            ],
+            [
+              "Rasio manfaat-biaya",
+              "2,75",
+              "Di atas 1"
+            ],
+            [
+              "CCE",
+              "Rp 540,8 per kWh",
+              "Di bawah tarif Rp 1.450"
+            ],
+            [
+              "Status",
+              "Layak",
+              "Semua batas terpenuhi"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tambahkan pajak dan depresiasi",
+      "cara": "Minta bagian pajak menetapkan kelompok harta dan metode penyusutan. Hitung pajak tambahan dari penghematan bersih dikurangi depresiasi. Hitung ulang NPV dan IRR dari arus kas setelah pajak.",
+      "kenapa": "Bagian keuangan memutuskan berdasarkan angka setelah pajak.",
+      "hasil": "Arus kas dan indikator setelah pajak.",
+      "contoh": {
+        "judul": "Arus kas setelah pajak (juta Rp)",
+        "tabel": {
+          "head": [
+            "Tahun",
+            "Depresiasi",
+            "Pajak 22%",
+            "Arus kas setelah pajak"
+          ],
+          "rows": [
+            [
+              "0",
+              "−",
+              "−",
+              "−800,00"
+            ],
+            [
+              "1–8 (per tahun)",
+              "100,00",
+              "56,65",
+              "300,85"
+            ],
+            [
+              "9–10 (per tahun)",
+              "0",
+              "78,65",
+              "278,85"
+            ],
+            [
+              "Total NPV pada 10%",
+              "−",
+              "−",
+              "1.030,8 (IRR 35,7%)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Uji sensitivitas, skenario, dan titik impas",
+      "cara": "Ubah hemat energi dan investasi ±20% satu per satu dan catat NPV. Hitung titik impas penghematan dan tarif. Tulis variabel yang paling menentukan di ringkasan.",
+      "kenapa": "Pimpinan perlu tahu seberapa jauh asumsi boleh meleset.",
+      "hasil": "Lembar uji risiko.",
+      "contoh": {
+        "judul": "Lembar uji risiko sebelum pajak",
+        "tabel": {
+          "head": [
+            "Uji",
+            "Perubahan",
+            "NPV (juta Rp)"
+          ],
+          "rows": [
+            [
+              "Dasar",
+              "−",
+              "1.396,7"
+            ],
+            [
+              "Hemat energi",
+              "−20%",
+              "951,2"
+            ],
+            [
+              "Hemat energi",
+              "+20%",
+              "1.842,2"
+            ],
+            [
+              "Investasi",
+              "+20%",
+              "1.236,7"
+            ],
+            [
+              "Titik impas",
+              "Hemat 37,3% dari rencana atau tarif Rp 540,8 per kWh",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Bandingkan skema pembiayaan",
+      "cara": "Susun arus kas hotel untuk setiap skema. Diskonto dengan tingkat diskonto hotel yang sama. Bandingkan NPV, kebutuhan kas awal, dan siapa yang menanggung risiko kinerja.",
+      "kenapa": "Skema yang paling mudah belum tentu yang paling menguntungkan.",
+      "hasil": "Rekomendasi skema pembiayaan.",
+      "contoh": {
+        "judul": "Perbandingan skema bagi hotel",
+        "tabel": {
+          "head": [
+            "Skema",
+            "Investasi hotel",
+            "Arus kas hotel tahun 1–5",
+            "NPV hotel (juta Rp)"
+          ],
+          "rows": [
+            [
+              "Modal sendiri",
+              "Rp 800 juta",
+              "Rp 357,5 juta",
+              "1.396,7"
+            ],
+            [
+              "Shared savings 75%, 5 tahun",
+              "Rp 0",
+              "Rp 105,63 juta",
+              "1.241,9"
+            ],
+            [
+              "Kesimpulan",
+              "Dana tersedia",
+              "−",
+              "Modal sendiri lebih tinggi"
+            ]
+          ]
+        },
+        "catatan": "Setelah tahun ke-5, kedua skema memberi hotel Rp 357,5 juta per tahun; IRR ESCO sekitar 17,3%."
+      }
+    },
+    {
+      "t": "Susun rencana M&V yang selaras dengan model",
+      "cara": "Pilih opsi IPMVP untuk setiap tindakan. Tulis batas pengukuran, baseline, parameter yang diukur dan yang disepakati, serta tarif penilaian. Masukkan biaya M&V ke model.",
+      "kenapa": "Tanpa rencana M&V, penghematan tidak bisa dibuktikan dan pembayaran kontrak mudah disengketakan.",
+      "hasil": "Rencana M&V yang disepakati.",
+      "contoh": {
+        "judul": "Ringkasan rencana M&V hotel",
+        "tabel": {
+          "head": [
+            "Tindakan",
+            "Opsi IPMVP",
+            "Parameter diukur",
+            "Parameter disepakati"
+          ],
+          "rows": [
+            [
+              "LED kamar dan koridor",
+              "A",
+              "Daya per titik sebelum dan sesudah",
+              "Jam nyala per area"
+            ],
+            [
+              "VSD pompa",
+              "B",
+              "kWh panel pompa terus-menerus",
+              "Tidak ada"
+            ],
+            [
+              "Penilaian rupiah",
+              "Semua",
+              "−",
+              "Tarif Rp 1.450 per kWh"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Perbarui model setelah verifikasi",
+      "cara": "Ganti penghematan prediksi dengan penghematan terverifikasi. Hitung faktor realisasi dan NPV baru. Pisahkan penyesuaian non-rutin dan selidiki penyebab selisih terbesar.",
+      "kenapa": "Model yang diperbarui menjadi dasar laporan dan perbaikan prediksi berikutnya.",
+      "hasil": "Model hidup dan laporan realisasi.",
+      "contoh": {
+        "judul": "Pembaruan model tahun pertama",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Prediksi",
+            "Terverifikasi"
+          ],
+          "rows": [
+            [
+              "kWh hemat",
+              "250.000",
+              "230.000"
+            ],
+            [
+              "Faktor realisasi",
+              "100%",
+              "92%"
+            ],
+            [
+              "Arus kas bersih (juta Rp)",
+              "357,5",
+              "328,5"
+            ],
+            [
+              "NPV sebelum pajak (juta Rp)",
+              "1.396,7",
+              "1.218,5"
+            ],
+            [
+              "Status",
+              "Layak",
+              "Tetap layak"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "Model finansial hanya memuat arus kas inkremental dan memisahkan masukan, perhitungan, serta keluaran.",
+    "Harga nominal dipasangkan dengan diskonto nominal dan harga riil dengan diskonto riil.",
+    "Payback mengukur kecepatan balik modal; NPV, IRR, dan rasio manfaat-biaya mengukur nilai dan hasil, dan NPV terbesar dipilih untuk proyek yang saling meniadakan.",
+    "CCE dan LCOE mengubah biaya menjadi rupiah per kWh; proyek layak bila CCE di bawah tarif yang dihindari.",
+    "Arus kas setelah pajak memakai tarif umum PPh badan 22% dan depresiasi sesuai kelompok harta, misalnya kelompok 2 dengan garis lurus 12,5%.",
+    "Sensitivitas, skenario, dan titik impas menunjukkan ruang aman proyek terhadap risiko kinerja.",
+    "Modal sendiri, pinjaman, ESCO shared savings, guaranteed savings, dan sewa berbeda dalam pendanaan dan pembagian risiko.",
+    "Rencana M&V dengan opsi IPMVP, ISO 50015, dan ISO 50047 memverifikasi penghematan, lalu faktor realisasi memperbarui model."
+  ],
+  "cek": [
+    {
+      "q": "Mengapa biaya audit energi yang sudah dibayar tidak masuk model?",
+      "a": "Karena biaya itu biaya hangus yang tidak berubah oleh keputusan proyek."
+    },
+    {
+      "q": "Investasi Rp 300 juta dan arus kas bersih Rp 100 juta per tahun. Berapa payback sederhananya?",
+      "a": "Payback = 300 ÷ 100 = 3 tahun."
+    },
+    {
+      "q": "Arus kas bersih Rp 100 juta per tahun selama 10 tahun, investasi Rp 500 juta, diskonto 10%. Berapa NPV-nya?",
+      "a": "NPV = 100 × 6,1446 − 500 = Rp 114,46 juta, jadi proyek layak."
+    },
+    {
+      "q": "Investasi Rp 400 juta, CRF 0,16275, tidak ada perubahan biaya operasi, hemat 200.000 kWh per tahun. Berapa CCE-nya?",
+      "a": "Biaya tahunan setara = 400 × 0,16275 = Rp 65,1 juta. CCE = 65.100.000 ÷ 200.000 = Rp 325,5 per kWh."
+    },
+    {
+      "q": "Penghematan bersih Rp 200 juta per tahun, depresiasi Rp 50 juta, PPh 22%. Berapa arus kas setelah pajak?",
+      "a": "200 × 0,78 + 50 × 0,22 = 156 + 11 = Rp 167 juta per tahun."
+    },
+    {
+      "q": "Siapa yang mendanai proyek pada skema shared savings, dan siapa pada guaranteed savings?",
+      "a": "Pada shared savings, ESCO yang mendanai. Pada guaranteed savings, pelanggan yang mendanai, sedangkan ESCO menjamin penghematannya."
+    },
+    {
+      "q": "Penghematan prediksi 315.400 kWh dan terverifikasi 295.458 kWh. Berapa faktor realisasi dan apa tindak lanjutnya?",
+      "a": "Faktor realisasi = 295.458 ÷ 315.400 = 93,7%. Model diperbarui dengan angka terverifikasi dan selisih terbesar diselidiki, misalnya setelan VSD pompa."
+    }
+  ]
+}

@@ -1,0 +1,1420 @@
+{
+  "kode": "5Y.03",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Asesmen udara tekan seperti memeriksa instalasi air rumah: bukan hanya pompanya, tetapi juga pipa bocor, keran terbuka, dan pipa yang terlalu kecil."
+      },
+      {
+        "k": "Biaya besar",
+        "t": "Sebagian besar listrik kompresor berubah menjadi panas, dan sistem yang kurang terawat bisa kehilangan 20 sampai 30% udaranya lewat kebocoran."
+      },
+      {
+        "k": "Pendekatan sistem",
+        "t": "ISO 11011 menilai sisi pasokan, transmisi, dan pemakaian sekaligus, sehingga langkah hemat yang murah tidak terlewat."
+      }
+    ],
+    "bisa": [
+      "Menyusun rencana asesmen udara tekan yang memuat tim, tujuan, lingkup, data awal, titik ukur, dan lama logging.",
+      "Menghitung daya nyata kompresor, mengonversi laju alir Nm³ ke udara bebas, dan menghitung volume sistem.",
+      "Menyusun profil baseline dan menghitung daya spesifik sistem dalam kW per m³/menit.",
+      "Menaksir kebocoran dengan uji waktu pengosongan, mencari titiknya dengan detektor ultrasonik, serta menghitung hemat dari penurunan tekanan.",
+      "Menilai kontrol kompresor dan pemulihan panas, lalu menyusun laporan dengan prioritas langkah hemat."
+    ],
+    "hasil": "Satu paket asesmen udara tekan untuk satu pabrik: rencana asesmen, inventaris dan volume sistem, data logging, profil baseline dan daya spesifik, lembar uji pengosongan dan daftar bocor, survei profil tekanan, analisis kontrol dan pemulihan panas, serta laporan dengan tabel prioritas.",
+    "bekal": "Sebaiknya kamu sudah mengenal komponen sistem udara tekan dan dasar hitungan kompresor seperti di modul 4F.29 jalur Auditor Energi."
+  },
+  "singkatan": [
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Organisasi internasional penyusun standar, termasuk ISO 11011 tentang asesmen udara tekan dan ISO 1217 tentang uji kompresor."
+    },
+    {
+      "s": "VSD",
+      "p": "Variable Speed Drive",
+      "a": "Penggerak kecepatan variabel yang mengubah putaran motor kompresor supaya aliran mengikuti kebutuhan."
+    },
+    {
+      "s": "FAD",
+      "p": "Free Air Delivery",
+      "a": "Laju alir udara bebas, yaitu udara yang dikeluarkan kompresor dinyatakan pada kondisi isap acuan."
+    },
+    {
+      "s": "CAGI",
+      "p": "Compressed Air and Gas Institute",
+      "a": "Asosiasi industri kompresor yang membuat format lembar data kinerja kompresor berdasarkan ISO 1217."
+    },
+    {
+      "s": "SMEn",
+      "p": "Sistem Manajemen Energi",
+      "a": "Sistem manajemen menurut ISO 50001 yang memakai hasil asesmen sebagai masukan rencana aksi energi."
+    },
+    {
+      "s": "SI",
+      "p": "Système International d'Unités",
+      "a": "Sistem satuan internasional seperti meter, kilogram, detik, dan watt, yang diutamakan ISO 11011 untuk data asesmen."
+    },
+    {
+      "s": "M&V",
+      "p": "Measurement and Verification (pengukuran dan verifikasi)",
+      "a": "Cara membuktikan penghematan energi dengan membandingkan pengukuran sesudah perbaikan terhadap baseline."
+    },
+    {
+      "s": "Nm³",
+      "p": "Normal meter kubik",
+      "a": "Volume udara pada kondisi normal 0 °C dan 1,01325 bar(a); banyak flowmeter termal memakai satuan ini."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Asesmen udara tekan",
+      "a": "Penilaian menyeluruh atas sistem udara tekan untuk mengetahui pemakaian energi, pemborosan, dan peluang hemat.",
+      "contoh": "Asesmen tujuh hari di pabrik kemasan plastik yang mengukur empat kompresor dan enam lini cetak."
+    },
+    {
+      "t": "Sisi pasokan",
+      "a": "Bagian yang membuat dan mengolah udara: kompresor, pendingin, pengering, filter, tangki, dan kontrol.",
+      "contoh": "Ruang kompresor berisi tiga kompresor sekrup, satu pengering refrigeran, dan dua tangki."
+    },
+    {
+      "t": "Sisi transmisi",
+      "a": "Jaringan pipa, katup, sambungan, selang, dan regulator yang mengalirkan udara ke pemakai.",
+      "contoh": "Pipa utama berdiameter dalam 0,10 m sepanjang 300 m dari ruang kompresor ke gedung produksi."
+    },
+    {
+      "t": "Sisi pemakaian",
+      "a": "Semua yang memakai udara, termasuk mesin, alat tangan, kebocoran, dan pemakaian tidak tepat.",
+      "contoh": "Silinder mesin cetak, peniup sisa plastik, dan sambungan cepat yang bocor."
+    },
+    {
+      "t": "Profil kebutuhan",
+      "a": "Pola kebutuhan udara terhadap waktu yang menunjukkan beban dasar, puncak, dan lonjakan.",
+      "contoh": "Aliran 38 m³/menit di shift pagi dan 9 m³/menit di akhir pekan."
+    },
+    {
+      "t": "Daya spesifik",
+      "a": "Daya listrik dibagi laju alir udara bebas, dalam kW per m³/menit. Makin kecil makin efisien.",
+      "contoh": "290 kW untuk 38 m³/menit memberi 7,63 kW per m³/menit."
+    },
+    {
+      "t": "Udara bebas",
+      "a": "Laju alir yang dinyatakan pada kondisi isap acuan 20 °C, 1 bar(a), dan udara kering.",
+      "contoh": "Bacaan 30 Nm³/menit setara 32,6 m³/menit udara bebas."
+    },
+    {
+      "t": "Uji waktu pengosongan",
+      "a": "Uji kebocoran dengan mencatat waktu tekanan turun dari P1 ke P2 saat kompresor dihentikan dan produksi berhenti.",
+      "contoh": "Tekanan turun dari 7,0 ke 3,5 bar(e) dalam 5,5 menit pada sistem 9,5 m³."
+    },
+    {
+      "t": "Detektor ultrasonik",
+      "a": "Alat penangkap bunyi frekuensi tinggi dari semburan udara bocor yang tidak terdengar telinga.",
+      "contoh": "Survei Senin pagi menemukan 64 titik bocor yang semuanya diberi label."
+    },
+    {
+      "t": "Pemakaian tidak tepat",
+      "a": "Pemakaian udara tekan untuk tugas yang bisa dikerjakan cara lain yang lebih murah.",
+      "contoh": "Selang udara dipakai mendinginkan badan pekerja di bagian pengemasan."
+    },
+    {
+      "t": "Kebutuhan kritis",
+      "a": "Pemakai yang menentukan tekanan minimum sistem atau sangat rawan gangguan bila tekanan kurang.",
+      "contoh": "Mesin cetak di ujung pabrik yang alarm bila tekanan di bawah batasnya."
+    },
+    {
+      "t": "Penurunan tekanan",
+      "a": "Selisih tekanan antara dua titik akibat hambatan di pengering, filter, pipa, dan selang.",
+      "contoh": "Tekanan 7,6 bar(e) di kompresor tinggal 6,2 bar(e) di mesin cetak."
+    },
+    {
+      "t": "Kompresor pengatur sisa beban",
+      "a": "Satu kompresor yang mengikuti naik turun kebutuhan, sementara unit lain berbeban penuh atau mati.",
+      "contoh": "Kompresor 90 kW menutup sisa kebutuhan 7 m³/menit di atas dua unit dasar."
+    },
+    {
+      "t": "Pemulihan panas",
+      "a": "Pemanfaatan panas pendingin oli atau udara kompresor untuk memanaskan air atau udara proses.",
+      "contoh": "Penukar panas pada kompresor 90 kW memanaskan air pencuci cetakan."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Struktur dan Tujuan ISO 11011:2013",
+      "inti": "ISO 11011 mengatur cara melakukan, menganalisis, dan melaporkan asesmen efisiensi energi sistem udara tekan secara utuh.",
+      "butir": [
+        {
+          "k": "Status edisi",
+          "t": "Edisi pertama terbit 2013, ditegaskan kembali oleh ISO pada 2020, dan revisi edisi kedua sedang disusun."
+        },
+        {
+          "k": "Isi",
+          "t": "Sembilan klausul dan Lampiran A sampai F yang semuanya informatif."
+        },
+        {
+          "k": "Klausul 4–5",
+          "t": "Peran dan tanggung jawab tim serta metodologi asesmen dengan metode rekayasa sistem."
+        },
+        {
+          "k": "Klausul 6–7",
+          "t": "Parameter ukur serta pengumpulan dan evaluasi data awal."
+        },
+        {
+          "k": "Klausul 8–9",
+          "t": "Analisis data asesmen serta pelaporan dan dokumentasi temuan."
+        },
+        {
+          "k": "Beda ISO 1217",
+          "t": "ISO 1217 menguji satu kompresor dalam kondisi baku; ISO 11011 menilai seluruh sistem."
+        }
+      ],
+      "analogi": "Seperti pemeriksaan kesehatan menyeluruh: bukan hanya jantung yang diperiksa, tetapi juga pembuluh darah dan kebiasaan makan."
+    },
+    {
+      "nama": "Tiga Parameter Kunci Asesmen",
+      "inti": "Tekanan, laju alir, dan daya dibutuhkan bersama untuk menyusun neraca energi sistem udara tekan.",
+      "butir": [
+        {
+          "k": "Tekanan",
+          "t": "Diukur berurutan dari keluaran kompresor sampai mesin kritis untuk melihat penurunan tekanan."
+        },
+        {
+          "k": "Laju alir",
+          "t": "Diukur dengan flowmeter dan dinyatakan sebagai udara bebas agar bisa dibandingkan dengan lembar data."
+        },
+        {
+          "k": "Daya",
+          "t": "Diukur sebagai daya nyata tiap kompresor dan peralatan bantu dengan penganalisis daya."
+        },
+        {
+          "k": "Syarat alat",
+          "t": "Alat terkalibrasi atau terverifikasi, satuan SI, dan interval data cukup rapat untuk menangkap lonjakan."
+        }
+      ],
+      "analogi": "Seperti mengukur mobil: kecepatan, jarak, dan bensin harus dicatat bersama untuk tahu berapa kilometer per liter.",
+      "rumus": "P = √3 × V × I × faktor daya, dengan P daya nyata (W), V tegangan antarfase (V), I arus (A). Konversi Nm³ ke udara bebas: dikali 293,15 ÷ 273,15 × 1,01325 = 1,087."
+    },
+    {
+      "nama": "Daya Spesifik sebagai Ukuran Efisiensi Pasokan",
+      "inti": "Daya spesifik menunjukkan berapa kW yang dibutuhkan untuk menghasilkan 1 m³/menit udara bebas.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "Daya listrik dibagi laju alir udara bebas, dalam kW per m³/menit."
+        },
+        {
+          "k": "Energi spesifik",
+          "t": "Daya spesifik dibagi 60 memberi energi per volume dalam kWh per m³."
+        },
+        {
+          "k": "Tingkat paket",
+          "t": "Memakai daya dan aliran satu kompresor, dibandingkan dengan lembar data pada tekanan yang sama."
+        },
+        {
+          "k": "Tingkat sistem",
+          "t": "Memakai energi semua kompresor dan peralatan bantu dibagi volume udara total."
+        },
+        {
+          "k": "Contoh lembar data",
+          "t": "13,2 m³/menit pada 7 bar(e) dengan daya paket 80 kW memberi 6,06 kW per m³/menit."
+        }
+      ],
+      "analogi": "Seperti konsumsi bensin per kilometer: makin kecil angkanya makin hemat kendaraanmu.",
+      "rumus": "Daya spesifik sistem = energi total (kWh) ÷ volume udara total (m³) × 60."
+    },
+    {
+      "nama": "Pemborosan di Sisi Pemakaian dan Sisi Pasokan",
+      "inti": "Pemborosan udara tekan terjadi di pemakaian (bocor, pemakaian tidak tepat, tekanan berlebih) dan di pasokan (kontrol buruk, panas terbuang).",
+      "butir": [
+        {
+          "k": "Kebocoran",
+          "t": "Sistem yang dirawat baik bocor di bawah 10%, sistem kurang terawat bisa 20 sampai 30% kapasitas."
+        },
+        {
+          "k": "Tekanan berlebih",
+          "t": "Aturan praktis: turun 0,14 bar menghemat sekitar 1% energi kompresor pada aliran penuh."
+        },
+        {
+          "k": "Kontrol beban parsial",
+          "t": "Kompresor sekrup tanpa beban masih memakai sekitar 15 sampai 35% daya penuh."
+        },
+        {
+          "k": "Panas kompresor",
+          "t": "Sekitar 80 sampai 93% listrik menjadi panas, dan 50 sampai 90% panas itu bisa ditangkap."
+        }
+      ],
+      "analogi": "Seperti dompet yang bolong di beberapa tempat: menambal satu lubang besar lebih dulu memberi hasil paling cepat."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Klausul 1–5: Tujuan, Tim, dan Tahapan Asesmen",
+      "poin": "Asesmen dimulai dengan tim, tujuan, lingkup, dan akses data, lalu berjalan dalam lima tahap kerja.",
+      "butir": [
+        {
+          "k": "Ruang lingkup",
+          "t": "Melakukan, menganalisis, dan melaporkan asesmen efisiensi energi seluruh sistem udara tekan."
+        },
+        {
+          "k": "Pendekatan sistem",
+          "t": "Sisi pasokan, transmisi, dan pemakaian dinilai sekaligus, bukan satu kompresor saja."
+        },
+        {
+          "k": "Klausul 4",
+          "t": "Tim, dukungan manajemen, komunikasi, akses peralatan dan data, tujuan, dan lingkup."
+        },
+        {
+          "k": "Klausul 5",
+          "t": "Metode rekayasa sistem: tetapkan kebutuhan, asesmen, evaluasi, lalu ulangi."
+        },
+        {
+          "k": "Lima tahap",
+          "t": "Persiapan, data awal, pengukuran, analisis, dan laporan."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Nomor klausul berbeda dengan urutan kerja: data awal klausul 7 dikumpulkan sebelum pengukuran klausul 6."
+        },
+        {
+          "k": "Rumus porsi",
+          "t": "Porsi udara tekan sama dengan listrik ruang kompresor dibagi listrik pabrik dikali 100%."
+        }
+      ],
+      "analogi": "Seperti merencanakan perjalanan jauh: tentukan siapa ikut, tujuan, dan rute sebelum mengisi bensin.",
+      "ingat": "Tetapkan tim, tujuan, dan lingkup tertulis sebelum alat ukur dipasang.",
+      "studi": {
+        "judul": "Penapisan Biaya Udara Tekan Pabrik Kemasan Plastik",
+        "keluaran": {
+          "judul": "Lembar penapisan awal asesmen (angka ilustrasi)",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Nilai",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Listrik pabrik",
+                "9.600 MWh per tahun",
+                "Data tagihan"
+              ],
+              [
+                "Listrik ruang kompresor",
+                "2.160 MWh per tahun",
+                "Meter terpisah"
+              ],
+              [
+                "Porsi udara tekan",
+                "22,5%",
+                "2.160 ÷ 9.600"
+              ],
+              [
+                "Biaya listrik kompresor",
+                "Rp2.484 juta per tahun",
+                "Tarif ilustrasi Rp1.150 per kWh"
+              ],
+              [
+                "Hemat asumsi 20%",
+                "Rp496,8 juta per tahun",
+                "Perlu dibuktikan dengan pengukuran"
+              ],
+              [
+                "Balik modal asesmen",
+                "0,30 tahun",
+                "Biaya asesmen Rp150 juta"
+              ]
+            ]
+          },
+          "catatan": "Angka 20% adalah asumsi penapisan, bukan hasil asesmen."
+        }
+      }
+    },
+    {
+      "judul": "Klausul 7: Data Awal, Definisi Sistem, Pasokan, dan Pemakaian",
+      "poin": "Data awal menentukan batas sistem, titik ukur, kebutuhan kritis, volume sistem, dan lama logging.",
+      "butir": [
+        {
+          "k": "Daftar klausul 7",
+          "t": "Latar belakang pabrik, definisi sistem, pemakai kunci, pemulihan panas, periode baseline, energi, volume, tekanan, aliran, dan lainnya."
+        },
+        {
+          "k": "Sisi pasokan",
+          "t": "Catat jenis, kW, kapasitas, tekanan, kontrol, dan jam jalan kompresor, serta pengering, filter, dan tangki."
+        },
+        {
+          "k": "Sisi transmisi",
+          "t": "Sketsa pipa utama dan cabang dengan diameter, panjang, dan bentuk jaringan."
+        },
+        {
+          "k": "Sisi pemakaian",
+          "t": "Catat kebutuhan aliran dan tekanan minimum mesin, serta kebocoran dan pemakaian tidak tepat."
+        },
+        {
+          "k": "Kebutuhan kritis",
+          "t": "Pemakai yang menentukan tekanan sistem dikenali sejak awal agar langkah hemat tidak mengganggu produksi."
+        },
+        {
+          "k": "Lama logging",
+          "t": "Cukup untuk menangkap hari kerja dan hari libur, misalnya satu minggu penuh."
+        },
+        {
+          "k": "Rumus volume pipa",
+          "t": "V = π ÷ 4 × d² × L, dengan d diameter dalam dan L panjang dalam meter."
+        }
+      ],
+      "analogi": "Seperti mencatat isi gudang sebelum stok opname: tanpa daftar barang, kamu tidak tahu apa yang harus dihitung.",
+      "ingat": "Volume pipa sering lebih dari sepertiga volume sistem, jangan diabaikan.",
+      "studi": {
+        "judul": "Volume Sistem Pabrik dengan Dua Tangki",
+        "keluaran": {
+          "judul": "Lembar hitung volume sistem",
+          "tabel": {
+            "head": [
+              "Komponen",
+              "Ukuran",
+              "Hitungan",
+              "Volume (m³)"
+            ],
+            "rows": [
+              [
+                "Tangki",
+                "2 × 3 m³",
+                "2 × 3",
+                "6,00"
+              ],
+              [
+                "Pipa utama",
+                "d 0,10 m, 300 m",
+                "π ÷ 4 × 0,10² × 300",
+                "2,36"
+              ],
+              [
+                "Pipa cabang",
+                "d 0,05 m, 600 m",
+                "π ÷ 4 × 0,05² × 600",
+                "1,18"
+              ],
+              [
+                "Total volume sistem",
+                "-",
+                "6,00 + 2,36 + 1,18",
+                "9,54, dibulatkan 9,5"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Klausul 6: Parameter Tekanan, Laju Alir, dan Daya",
+      "poin": "Tekanan, laju alir, dan daya diukur dengan alat terkalibrasi, satuan SI, dan interval yang cukup rapat.",
+      "butir": [
+        {
+          "k": "Tekanan",
+          "t": "Jenisnya antara lain tekanan minimum, operasi, target, gradien, rugi tekanan, dan tekanan isap."
+        },
+        {
+          "k": "Laju alir",
+          "t": "Dibedakan aliran pasokan, penyimpanan, kebutuhan, puncak, dinamis, statis, dan yang dibangkitkan kompresor."
+        },
+        {
+          "k": "Daya",
+          "t": "Daya total atau tiap kompresor beserta peralatan bantu seperti pengering dan kipas."
+        },
+        {
+          "k": "Rumus daya",
+          "t": "P = √3 × V × I × faktor daya; faktor daya turun tajam saat kompresor tanpa beban."
+        },
+        {
+          "k": "Konversi aliran",
+          "t": "Nm³ pada 0 °C dan 1,01325 bar(a) dikali 1,087 menjadi udara bebas pada 20 °C dan 1 bar(a)."
+        },
+        {
+          "k": "Interval data",
+          "t": "Cukup rapat untuk menangkap lonjakan, misalnya 10 detik pada contoh pabrik tekstil."
+        }
+      ],
+      "analogi": "Seperti dokter yang mengukur tensi, nadi, dan suhu bersamaan: satu angka saja belum cukup untuk menilai kondisi.",
+      "ingat": "Ukur daya nyata, bukan hanya arus, dan periksa satuan flowmeter sebelum membandingkan.",
+      "studi": {
+        "judul": "Pengukuran Daya dan Aliran Kompresor 90 kW",
+        "keluaran": {
+          "judul": "Lembar hasil ukur kompresor",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Data ukur",
+              "Hitungan",
+              "Hasil"
+            ],
+            "rows": [
+              [
+                "Daya berbeban",
+                "400 V; 158 A; faktor daya 0,85",
+                "√3 × 400 × 158 × 0,85",
+                "93,0 kW"
+              ],
+              [
+                "Daya tanpa beban",
+                "400 V; 62 A; faktor daya 0,45",
+                "√3 × 400 × 62 × 0,45",
+                "19,3 kW"
+              ],
+              [
+                "Porsi tanpa beban",
+                "-",
+                "19,3 ÷ 93,0 × 100%",
+                "20,8%"
+              ],
+              [
+                "Laju alir",
+                "30 Nm³/menit",
+                "30 × 1,087",
+                "32,6 m³/menit udara bebas"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Klausul 8.2 dan 8.6: Profil Baseline, Profil Kebutuhan, dan Daya Spesifik",
+      "poin": "Profil baseline per shift dan hari libur menghasilkan daya spesifik sistem yang menjadi ukuran efisiensi pasokan.",
+      "butir": [
+        {
+          "k": "Profil baseline",
+          "t": "Kurva tekanan, aliran, dan daya selama periode baseline sebagai foto kondisi awal."
+        },
+        {
+          "k": "Profil kebutuhan",
+          "t": "Menunjukkan beban dasar, puncak, dan lonjakan; aliran tinggi saat libur menandakan kebocoran."
+        },
+        {
+          "k": "Rumus",
+          "t": "Daya spesifik sistem = energi total ÷ volume udara total × 60, dalam kW per m³/menit."
+        },
+        {
+          "k": "Jangan dirata-rata",
+          "t": "Daya spesifik tiap periode tidak dirata-rata langsung karena bobot jamnya berbeda."
+        },
+        {
+          "k": "Pembanding",
+          "t": "Lembar data ISO 1217 format CAGI, pada tekanan yang sama dan dengan memperhatikan toleransi."
+        },
+        {
+          "k": "Pembuktian hasil",
+          "t": "Pembuktian penghematan secara formal dibahas di jalur M&V, modul 5F."
+        }
+      ],
+      "analogi": "Seperti buku kas harian: dari catatan per hari kamu tahu kapan uang paling banyak bocor.",
+      "ingat": "Angka daya spesifik selalu ditulis bersama tekanan kerjanya.",
+      "studi": {
+        "judul": "Profil Mingguan Pabrik Kemasan Plastik",
+        "keluaran": {
+          "judul": "Lembar profil baseline dan daya spesifik",
+          "tabel": {
+            "head": [
+              "Periode",
+              "Energi (kWh)",
+              "Volume udara (m³)",
+              "Daya spesifik (kW per m³/menit)"
+            ],
+            "rows": [
+              [
+                "Shift 1, 40 jam",
+                "11.600",
+                "91.200",
+                "7,63"
+              ],
+              [
+                "Shift 2, 40 jam",
+                "10.600",
+                "81.600",
+                "7,79"
+              ],
+              [
+                "Shift 3, 40 jam",
+                "7.600",
+                "52.800",
+                "8,64"
+              ],
+              [
+                "Akhir pekan, 48 jam",
+                "5.040",
+                "25.920",
+                "11,67"
+              ],
+              [
+                "Total seminggu",
+                "34.840",
+                "251.520",
+                "8,31"
+              ]
+            ]
+          },
+          "catatan": "Baseline tahunan 34.840 × 52 = 1.811.680 kWh."
+        }
+      }
+    },
+    {
+      "judul": "Klausul 7.14 dan 8.8: Kebocoran dan Pemakaian Tidak Tepat",
+      "poin": "Kebocoran ditaksir dengan uji waktu pengosongan dan dicari dengan detektor ultrasonik, sedangkan pemakaian tidak tepat diganti cara yang lebih murah.",
+      "butir": [
+        {
+          "k": "Ukuran kebocoran",
+          "t": "Sistem terawat bocor di bawah 10%; sistem kurang terawat bisa 20 sampai 30% kapasitas."
+        },
+        {
+          "k": "Rumus pengosongan",
+          "t": "Q = V × (P1 − P2) ÷ (t × 1,013) × 1,25, dengan P2 kira-kira separuh tekanan kerja."
+        },
+        {
+          "k": "Faktor 1,25",
+          "t": "Mengoreksi hasil ke tekanan kerja karena bocoran mengecil saat tekanan turun."
+        },
+        {
+          "k": "Ultrasonik",
+          "t": "Semburan bocor menghasilkan bunyi di atas sekitar 20 kHz yang diubah detektor menjadi bunyi terdengar."
+        },
+        {
+          "k": "Daftar bocor",
+          "t": "Setiap bocoran diberi label, difoto, dicatat, diperbaiki, lalu diperiksa ulang."
+        },
+        {
+          "k": "Metode lain",
+          "t": "Ukur aliran saat produksi berhenti, atau bandingkan waktu berbeban dan tanpa beban seperti di modul 4F.29."
+        },
+        {
+          "k": "Pemakaian tidak tepat",
+          "t": "Meniup lantai, mendinginkan badan, pipa terbuka, dan venturi vakum diganti kipas, nosel, atau pompa vakum."
+        }
+      ],
+      "analogi": "Seperti ban sepeda yang kempis: kamu tahu bocornya dari tekanan yang turun, lalu mencari lubangnya dengan mendengar desisnya.",
+      "ingat": "Bocoran berjalan selama sistem bertekanan, termasuk saat istirahat dan hari libur.",
+      "studi": {
+        "judul": "Uji Pengosongan dan Daftar Bocor Pabrik Kemasan Plastik",
+        "keluaran": {
+          "judul": "Lembar uji waktu pengosongan",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Nilai",
+              "Hitungan"
+            ],
+            "rows": [
+              [
+                "Volume sistem",
+                "9,5 m³",
+                "Dari lembar volume"
+              ],
+              [
+                "Tekanan P1 dan P2",
+                "7,0 dan 3,5 bar(e)",
+                "Selisih 3,5 bar"
+              ],
+              [
+                "Waktu turun",
+                "5,5 menit",
+                "Diukur Minggu pagi"
+              ],
+              [
+                "Kebocoran",
+                "7,46 m³/menit",
+                "9,5 × 3,5 ÷ (5,5 × 1,013) × 1,25"
+              ],
+              [
+                "Persen kebocoran",
+                "29,9%",
+                "7,46 ÷ 24,95 × 100%"
+              ],
+              [
+                "Energi terbuang",
+                "543.120 kWh per tahun",
+                "7,46 × 8,31 = 62,0 kW; × 8.760 jam"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Klausul 8.4 sampai 8.10: Penurunan Tekanan dan Kebutuhan Kritis",
+      "poin": "Profil tekanan menunjukkan ruas yang membuang tekanan; setelah diperbaiki dan kebutuhan kritis ditangani lokal, setelan kompresor bisa diturunkan.",
+      "butir": [
+        {
+          "k": "Profil tekanan",
+          "t": "Sensor berurutan dari kompresor sampai mesin, dibaca saat aliran puncak."
+        },
+        {
+          "k": "Penyebab umum",
+          "t": "Pendingin kotor, pengering terlalu kecil, filter tersumbat, pipa kecil atau buntu, selang dan sambungan cepat."
+        },
+        {
+          "k": "Tekanan tinggi dirasakan",
+          "t": "Pemakai merasa butuh tekanan tinggi padahal masalahnya penurunan tekanan di jalur."
+        },
+        {
+          "k": "Kebutuhan kritis",
+          "t": "Ditangani lokal: perbaiki jalur, tangki kecil, atau kompresor penguat."
+        },
+        {
+          "k": "Aturan praktis",
+          "t": "Turun 0,14 bar menghemat sekitar 1% energi kompresor pada aliran penuh."
+        },
+        {
+          "k": "Langkah aman",
+          "t": "Turunkan setelan bertahap 0,1 sampai 0,2 bar sambil memantau tekanan di mesin kritis."
+        }
+      ],
+      "analogi": "Seperti selang taman yang tertekuk: membuka tekukannya lebih baik daripada memutar keran lebih besar.",
+      "ingat": "Jangan menaikkan tekanan seluruh pabrik untuk satu mesin.",
+      "studi": {
+        "judul": "Survei Profil Tekanan Mesin Cetak Kritis",
+        "keluaran": {
+          "judul": "Lembar survei tekanan dan hemat",
+          "tabel": {
+            "head": [
+              "Titik atau besaran",
+              "Sebelum",
+              "Sesudah",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Keluaran kompresor",
+                "7,6 bar(e)",
+                "6,9 bar(e)",
+                "Setelan turun 0,7 bar"
+              ],
+              [
+                "Mesin cetak kritis",
+                "6,2 bar(e)",
+                "6,2 bar(e)",
+                "Tekanan di mesin terjaga"
+              ],
+              [
+                "Total penurunan tekanan",
+                "1,4 bar",
+                "0,7 bar",
+                "Filter diganti, pipa melingkar"
+              ],
+              [
+                "Persen hemat",
+                "-",
+                "5%",
+                "0,7 ÷ 0,14 × 1%"
+              ],
+              [
+                "Energi hemat",
+                "-",
+                "90.584 kWh per tahun",
+                "5% × 1.811.680"
+              ],
+              [
+                "Balik modal",
+                "-",
+                "0,82 tahun",
+                "Rp85 juta ÷ Rp104,2 juta"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Klausul 7.16 sampai 8.11: Kontrol Kompresor, Penyimpanan, dan Keseimbangan Pasokan",
+      "poin": "Kontrol dan urutan unit yang tepat membuat hanya satu kompresor mengikuti sisa beban, didukung tangki yang cukup.",
+      "butir": [
+        {
+          "k": "Jenis kontrol",
+          "t": "Hidup-mati, berbeban dan tanpa beban, modulasi isap, VSD, dan pengendali pusat."
+        },
+        {
+          "k": "Daya tanpa beban",
+          "t": "Kompresor sekrup tanpa beban masih memakai sekitar 15 sampai 35% daya penuh."
+        },
+        {
+          "k": "Modulasi",
+          "t": "Pada aliran nol, kompresor sekrup modulasi penuh masih memakai sekitar 70% daya penuh."
+        },
+        {
+          "k": "Rumus rata-rata",
+          "t": "Daya rata-rata = fraksi berbeban × daya berbeban + fraksi tanpa beban × daya tanpa beban."
+        },
+        {
+          "k": "Penyimpanan",
+          "t": "Udara bebas dari tangki = V × (P awal − P akhir) ÷ 1,013."
+        },
+        {
+          "k": "Keseimbangan",
+          "t": "Unit dasar berbeban penuh, satu unit pengatur sisa beban, sisanya cadangan."
+        },
+        {
+          "k": "Urutan investasi",
+          "t": "Ukuran kompresor dipilih ulang setelah kebocoran dan pemakaian tidak tepat dikurangi."
+        }
+      ],
+      "analogi": "Seperti beberapa kasir di toko sepi: lebih hemat satu kasir melayani dan yang lain istirahat daripada semua setengah menganggur.",
+      "ingat": "Atur urutan dan pita tekanan dulu sebelum membeli kompresor baru.",
+      "studi": {
+        "judul": "Penilaian Pengganti VSD untuk Unit Pengatur Sisa Beban",
+        "keluaran": {
+          "judul": "Lembar perbandingan kontrol",
+          "tabel": {
+            "head": [
+              "Besaran",
+              "Berbeban dan tanpa beban",
+              "VSD",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Aliran yang ditutup",
+                "7 m³/menit",
+                "7 m³/menit",
+                "Kapasitas unit 15 m³/menit"
+              ],
+              [
+                "Daya rata-rata",
+                "54,0 kW",
+                "44,1 kW",
+                "0,467 × 90 + 0,533 × 22,5; 7 × 6,3"
+              ],
+              [
+                "Energi hemat",
+                "-",
+                "59.400 kWh per tahun",
+                "9,9 kW × 6.000 jam"
+              ],
+              [
+                "Nilai dan balik modal",
+                "-",
+                "Rp68,3 juta; 9,5 tahun",
+                "Investasi Rp650 juta"
+              ],
+              [
+                "Kesimpulan",
+                "Dipakai sementara",
+                "Ditunda",
+                "Ukur ulang setelah perbaikan bocor"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Klausul 8.13 dan 9: Pemulihan Panas, Laporan, dan Prioritas Langkah Hemat",
+      "poin": "Panas kompresor dipakai untuk air panas proses, dan laporan menyusun peluang hemat dengan data, asumsi, dan prioritas.",
+      "butir": [
+        {
+          "k": "Sumber panas",
+          "t": "Sekitar 80 sampai 93% listrik kompresor menjadi panas; 50 sampai 90% bisa ditangkap."
+        },
+        {
+          "k": "Rumus panas",
+          "t": "Panas dipulihkan = daya listrik × porsi menjadi panas × porsi tertangkap."
+        },
+        {
+          "k": "Syarat utama",
+          "t": "Ada pemakai panas yang waktunya bersamaan dengan jam jalan kompresor."
+        },
+        {
+          "k": "Isi laporan",
+          "t": "Temuan, kerahasiaan, peluang hemat dengan perkiraan, dan data untuk tinjauan pihak ketiga."
+        },
+        {
+          "k": "Urutan prioritas",
+          "t": "Sisi pemakaian dulu, lalu tekanan, kontrol, panas, dan terakhir penggantian kompresor."
+        },
+        {
+          "k": "Perhatian",
+          "t": "Angka hemat tiap langkah saling memengaruhi dan tidak boleh dijumlahkan begitu saja."
+        },
+        {
+          "k": "Tindak lanjut",
+          "t": "Peluang hemat menjadi masukan rencana aksi SMEn ISO 50001."
+        }
+      ],
+      "analogi": "Seperti air bekas cucian beras yang dipakai menyiram tanaman: energi yang sudah dibayar dipakai sekali lagi.",
+      "ingat": "Peluang murah dengan balik modal pendek dijalankan lebih dulu.",
+      "studi": {
+        "judul": "Tabel Prioritas Langkah Hemat Pabrik Kemasan Plastik",
+        "keluaran": {
+          "judul": "Tabel prioritas laporan asesmen",
+          "tabel": {
+            "head": [
+              "Urutan",
+              "Peluang hemat",
+              "Nilai (Rp juta per tahun)",
+              "Balik modal (tahun)"
+            ],
+            "rows": [
+              [
+                "1",
+                "Nosel hemat udara pengganti tiga peniup",
+                "91,5",
+                "0,13"
+              ],
+              [
+                "2",
+                "Perbaikan 60% kebocoran",
+                "374,8",
+                "0,16"
+              ],
+              [
+                "3",
+                "Pemulihan panas untuk air pencuci",
+                "289,8",
+                "0,62"
+              ],
+              [
+                "4",
+                "Penurunan tekanan 0,7 bar",
+                "104,2",
+                "0,82"
+              ],
+              [
+                "5",
+                "Unit pengatur sisa beban VSD",
+                "68,3",
+                "9,5"
+              ]
+            ]
+          },
+          "catatan": "Tarif ilustrasi Rp1.150 per kWh; angka tiap peluang dihitung terpisah dan tidak boleh dijumlahkan langsung."
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah: asesmen udara tekan menurut ISO 11011."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang mengikuti urutan kerja: persiapan, pengukuran, profil, pemborosan pemakaian, lalu pasokan dan laporan."
+      },
+      {
+        "k": "Alur",
+        "t": "Hasil tiap cabang menjadi masukan cabang berikutnya, jadi baca dari kiri ke kanan."
+      }
+    ],
+    "cabang": [
+      "Persiapan dan data awal: tim, tujuan, lingkup, dan akses data, inventaris pasokan dan pemakai, serta volume sistem dan lama logging.",
+      "Pengukuran tiga parameter: tekanan di titik berurutan, laju alir sebagai udara bebas, dan daya nyata tiap kompresor dengan alat terkalibrasi.",
+      "Profil dan daya spesifik: profil baseline per shift dan hari libur, daya spesifik sama dengan daya dibagi aliran, dan pembanding lembar data pada tekanan yang sama.",
+      "Pemborosan sisi pemakaian: uji pengosongan dan survei ultrasonik untuk kebocoran, penggantian pemakaian tidak tepat, serta perbaikan penurunan tekanan dan kebutuhan kritis.",
+      "Pasokan, panas, dan laporan: kontrol, urutan unit, dan penyimpanan, pemulihan panas kompresor, serta laporan dengan prioritas langkah hemat."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Melaksanakan Asesmen Udara Tekan",
+      "alasan": "Setiap langkah memakai hasil langkah sebelumnya, dan langkah hemat murah di sisi pemakaian harus dinilai sebelum investasi di sisi pasokan.",
+      "langkah": [
+        {
+          "k": "Persiapan",
+          "klausul": "4–5",
+          "t": "Bentuk tim, tetapkan tujuan, lingkup, dan akses data.",
+          "hasil": "Rencana asesmen"
+        },
+        {
+          "k": "Data awal",
+          "klausul": "7.1–7.19",
+          "t": "Inventaris pasokan dan pemakai, volume sistem, kebutuhan kritis, lama logging.",
+          "hasil": "Daftar peralatan dan volume sistem"
+        },
+        {
+          "k": "Pengukuran",
+          "klausul": "6.1–6.5",
+          "t": "Logging tekanan, laju alir, dan daya dengan alat terkalibrasi.",
+          "hasil": "Data mentah"
+        },
+        {
+          "k": "Profil baseline",
+          "klausul": "8.2, 8.6",
+          "t": "Susun profil per shift dan hari libur, hitung daya spesifik.",
+          "hasil": "Lembar baseline"
+        },
+        {
+          "k": "Pemborosan",
+          "klausul": "8.8",
+          "t": "Uji pengosongan, survei ultrasonik, dan daftar pemakaian tidak tepat.",
+          "hasil": "Daftar bocor dan taksiran"
+        },
+        {
+          "k": "Tekanan",
+          "klausul": "8.4–8.10",
+          "t": "Profil tekanan, kebutuhan kritis, dan rencana penurunan setelan.",
+          "hasil": "Lembar survei tekanan"
+        },
+        {
+          "k": "Pasokan dan panas",
+          "klausul": "8.11, 8.13",
+          "t": "Nilai kontrol, urutan unit, penyimpanan, dan pemulihan panas.",
+          "hasil": "Lembar analisis pasokan"
+        },
+        {
+          "k": "Laporan",
+          "klausul": "9.1–9.4",
+          "t": "Tulis temuan, asumsi, data, dan tabel prioritas.",
+          "hasil": "Laporan asesmen"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Asesmen Udara Tekan PT Kemas Plastik Karawang",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Dimas, auditor energi yang diminta menilai sistem udara tekan PT Kemas Plastik Karawang (perusahaan fiktif)."
+      },
+      {
+        "k": "Pabrik",
+        "t": "Pabrik kemasan plastik tiga shift Senin sampai Jumat dengan empat kompresor sekrup dan enam lini cetak."
+      },
+      {
+        "k": "Keluhan",
+        "t": "Mesin cetak di ujung pabrik sering alarm tekanan rendah, sehingga setelan kompresor dinaikkan ke 7,6 bar(e)."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Direksi berencana membeli kompresor VSD dan meminta Dimas menilai sistem lebih dulu dengan ISO 11011."
+      }
+    ],
+    "data": [
+      [
+        "Logging tujuh hari",
+        "Shift 1, 2, 3: 38, 34, 22 m³/menit dan 290, 265, 190 kW; akhir pekan 9 m³/menit dan 105 kW"
+      ],
+      [
+        "Volume sistem",
+        "9,5 m³ (tangki dan pipa)"
+      ],
+      [
+        "Uji pengosongan",
+        "7,0 ke 3,5 bar(e) dalam 5,5 menit"
+      ],
+      [
+        "Profil tekanan",
+        "7,6 bar(e) di kompresor, 6,2 bar(e) di mesin kritis; penurunan bisa dikurangi 0,7 bar"
+      ],
+      [
+        "Peniup terbuka",
+        "3 unit × 1,2 m³/menit, 4.000 jam per tahun; nosel pengganti 0,4 m³/menit per unit"
+      ],
+      [
+        "Unit pengatur sisa beban",
+        "90 kW, 15 m³/menit, tanpa beban 22,5 kW, menutup 7 m³/menit selama 6.000 jam"
+      ],
+      [
+        "Air pencuci cetakan",
+        "Pemanas listrik; kompresor 90 kW rata-rata 75 kW selama 6.000 jam"
+      ],
+      [
+        "Tarif ilustrasi",
+        "Rp1.150 per kWh"
+      ]
+    ],
+    "tanya": "Berapa daya spesifik dan baseline sistem, berapa kebocorannya, langkah hemat apa saja yang layak beserta nilainya, dan perlukah VSD dibeli sekarang?",
+    "langkah": [
+      {
+        "t": "Hitung baseline dan daya spesifik",
+        "isi": "Energi seminggu = 11.600 + 10.600 + 7.600 + 5.040 = 34.840 kWh. Volume = 91.200 + 81.600 + 52.800 + 25.920 = 251.520 m³. Daya spesifik = 34.840 ÷ 251.520 × 60 = 8,31 kW per m³/menit. Baseline tahunan = 34.840 × 52 = 1.811.680 kWh.",
+        "kenapa": "Baseline menjadi dasar semua perkiraan hemat dan pembanding setelah perbaikan."
+      },
+      {
+        "t": "Taksir kebocoran dan nilai perbaikannya",
+        "isi": "Q = 9,5 × 3,5 ÷ (5,5 × 1,013) × 1,25 = 7,46 m³/menit, atau 29,9% dari aliran rata-rata 24,95 m³/menit. Perbaikan 60% = 4,48 m³/menit × 8,31 = 37,2 kW × 8.760 jam = 325.872 kWh, senilai Rp374,8 juta per tahun dengan biaya Rp60 juta.",
+        "kenapa": "Kebocoran hampir 30% adalah pemborosan terbesar dan termurah untuk diperbaiki."
+      },
+      {
+        "t": "Ganti pemakaian tidak tepat",
+        "isi": "Hemat aliran = 3 × (1,2 − 0,4) = 2,4 m³/menit. Daya = 2,4 × 8,31 = 19,9 kW. Energi = 19,9 × 4.000 = 79.600 kWh, senilai Rp91,5 juta per tahun dengan biaya Rp12 juta.",
+        "kenapa": "Peniup terbuka memakai udara jauh lebih banyak dari yang dibutuhkan tugasnya."
+      },
+      {
+        "t": "Turunkan penurunan tekanan dan setelan",
+        "isi": "Setelah filter diganti dan pipa dibuat melingkar, setelan turun 0,7 bar. Hemat = 0,7 ÷ 0,14 × 1% = 5% × 1.811.680 = 90.584 kWh, senilai Rp104,2 juta dengan biaya Rp85 juta.",
+        "kenapa": "Mesin kritis kekurangan tekanan karena penurunan tekanan, bukan karena setelan kompresor terlalu rendah."
+      },
+      {
+        "t": "Nilai VSD dan pemulihan panas",
+        "isi": "Unit pengatur sekarang 0,467 × 90 + 0,533 × 22,5 = 54,0 kW, dengan VSD 7 × 6,3 = 44,1 kW, hemat 59.400 kWh atau Rp68,3 juta, balik modal Rp650 juta ÷ Rp68,3 juta = 9,5 tahun. Panas = 75 × 0,80 × 0,70 = 42,0 kW × 6.000 = 252.000 kWh, senilai Rp289,8 juta dengan biaya Rp180 juta.",
+        "kenapa": "Pilihan investasi di sisi pasokan dibandingkan dengan peluang lain memakai balik modal."
+      },
+      {
+        "t": "Susun prioritas",
+        "isi": "Urutan menurut balik modal: nosel 0,13 tahun, kebocoran 0,16 tahun, pemulihan panas 0,62 tahun, penurunan tekanan 0,82 tahun, VSD 9,5 tahun.",
+        "kenapa": "Langkah murah dijalankan dulu, lalu kebutuhan diukur ulang sebelum investasi besar."
+      }
+    ],
+    "jawaban": "Daya spesifik sistem 8,31 kW per m³/menit dengan baseline 1.811.680 kWh per tahun. Kebocoran 7,46 m³/menit atau 29,9%. Empat langkah layak: nosel hemat udara (Rp91,5 juta per tahun), perbaikan 60% kebocoran (Rp374,8 juta), pemulihan panas (Rp289,8 juta), dan penurunan tekanan 0,7 bar (Rp104,2 juta). VSD belum perlu dibeli karena balik modalnya 9,5 tahun; kebutuhan diukur ulang setelah perbaikan karena angka hemat saling memengaruhi.",
+    "pelajaran": [
+      {
+        "k": "Pendekatan sistem",
+        "t": "Pemborosan terbesar ada di sisi pemakaian, jauh dari kompresor yang ingin diganti."
+      },
+      {
+        "k": "Data per periode",
+        "t": "Akhir pekan dengan daya spesifik 11,67 menunjukkan kebocoran dan kontrol buruk dengan jelas."
+      },
+      {
+        "k": "Urutan investasi",
+        "t": "Perbaiki kebocoran dan tekanan dulu, ukur ulang, baru pilih ukuran kompresor baru."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Tetapkan tim, tujuan, dan lingkup asesmen",
+      "cara": "Tunjuk penanggung jawab pabrik, auditor, dan teknisi kompresor. Tulis tujuan dengan angka dan batas sistem. Pastikan akses ke panel kompresor, data meter, dan jadwal produksi.",
+      "kenapa": "Klausul 4 meminta peran, dukungan manajemen, akses, tujuan, dan lingkup jelas sebelum asesmen.",
+      "hasil": "Rencana asesmen tertulis.",
+      "contoh": {
+        "judul": "Rencana asesmen PT Kemas Plastik Karawang",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Tim",
+              "Dimas (auditor), teknisi kompresor, kepala produksi"
+            ],
+            [
+              "Tujuan",
+              "Menurunkan biaya listrik udara tekan tanpa mengganggu produksi"
+            ],
+            [
+              "Lingkup",
+              "Empat kompresor, pipa utama, enam lini cetak"
+            ],
+            [
+              "Periode logging",
+              "Tujuh hari termasuk akhir pekan"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Kumpulkan data awal dan hitung volume sistem",
+      "cara": "Berjalan dari ruang kompresor ke ujung pipa bersama teknisi. Catat papan nama kompresor, pengering, dan tangki. Ukur diameter dan panjang pipa, lalu hitung volume sistem.",
+      "kenapa": "Data awal klausul 7 menentukan titik ukur dan dipakai pada uji pengosongan.",
+      "hasil": "Inventaris peralatan dan lembar volume sistem.",
+      "contoh": {
+        "judul": "Lembar volume sistem",
+        "tabel": {
+          "head": [
+            "Komponen",
+            "Hitungan",
+            "Volume (m³)"
+          ],
+          "rows": [
+            [
+              "Dua tangki",
+              "2 × 3",
+              "6,00"
+            ],
+            [
+              "Pipa utama",
+              "π ÷ 4 × 0,10² × 300",
+              "2,36"
+            ],
+            [
+              "Pipa cabang",
+              "π ÷ 4 × 0,05² × 600",
+              "1,18"
+            ],
+            [
+              "Total",
+              "6,00 + 2,36 + 1,18",
+              "9,54, dipakai 9,5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Pasang alat ukur dan jalankan logging",
+      "cara": "Pasang penganalisis daya di tiap kompresor, flowmeter di keluaran ruang kompresor, dan sensor tekanan berurutan. Periksa sertifikat kalibrasi dan samakan jam semua pencatat. Atur interval data yang rapat.",
+      "kenapa": "Klausul 6 meminta alat terkalibrasi dan interval yang menangkap kejadian dinamis.",
+      "hasil": "Data mentah tekanan, aliran, dan daya selama tujuh hari.",
+      "contoh": {
+        "judul": "Daftar titik ukur",
+        "tabel": {
+          "head": [
+            "Titik",
+            "Parameter",
+            "Alat"
+          ],
+          "rows": [
+            [
+              "Panel tiap kompresor",
+              "Daya nyata",
+              "Penganalisis daya tiga fase"
+            ],
+            [
+              "Keluaran ruang kompresor",
+              "Laju alir",
+              "Flowmeter termal sisip"
+            ],
+            [
+              "Keluaran kompresor",
+              "Tekanan",
+              "Sensor tekanan"
+            ],
+            [
+              "Mesin cetak kritis",
+              "Tekanan",
+              "Sensor tekanan"
+            ]
+          ]
+        },
+        "catatan": "Bacaan flowmeter dalam Nm³ dikali 1,087 menjadi udara bebas."
+      }
+    },
+    {
+      "t": "Susun profil baseline dan hitung daya spesifik",
+      "cara": "Kelompokkan data per shift dan akhir pekan. Hitung energi dan volume udara tiap periode. Bagi energi total dengan volume total lalu kali 60.",
+      "kenapa": "Daya spesifik sistem menjadi ukuran efisiensi dan dasar semua perkiraan hemat.",
+      "hasil": "Lembar baseline dan daya spesifik.",
+      "contoh": {
+        "judul": "Lembar baseline PT Kemas Plastik Karawang",
+        "tabel": {
+          "head": [
+            "Periode",
+            "Energi (kWh)",
+            "Volume (m³)",
+            "kW per m³/menit"
+          ],
+          "rows": [
+            [
+              "Shift 1",
+              "11.600",
+              "91.200",
+              "7,63"
+            ],
+            [
+              "Shift 2",
+              "10.600",
+              "81.600",
+              "7,79"
+            ],
+            [
+              "Shift 3",
+              "7.600",
+              "52.800",
+              "8,64"
+            ],
+            [
+              "Akhir pekan",
+              "5.040",
+              "25.920",
+              "11,67"
+            ],
+            [
+              "Total seminggu",
+              "34.840",
+              "251.520",
+              "8,31"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Taksir kebocoran dan petakan titik bocor",
+      "cara": "Lakukan uji pengosongan saat produksi berhenti. Hitung kebocoran dengan volume sistem. Pindai sistem dengan detektor ultrasonik dan beri label tiap bocoran.",
+      "kenapa": "Kebocoran biasanya pemborosan terbesar dan termurah untuk diperbaiki.",
+      "hasil": "Lembar uji pengosongan dan daftar bocor.",
+      "contoh": {
+        "judul": "Lembar kebocoran",
+        "tabel": {
+          "head": [
+            "Besaran",
+            "Nilai"
+          ],
+          "rows": [
+            [
+              "Kebocoran",
+              "7,46 m³/menit (29,9%)"
+            ],
+            [
+              "Daya terbuang",
+              "62,0 kW"
+            ],
+            [
+              "Energi terbuang",
+              "543.120 kWh per tahun"
+            ],
+            [
+              "Target perbaikan 60%",
+              "325.872 kWh; Rp374,8 juta per tahun"
+            ],
+            [
+              "Titik bocor berlabel",
+              "64 titik"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Survei profil tekanan dan pemakaian tidak tepat",
+      "cara": "Baca tekanan berurutan saat aliran puncak dan cari ruas dengan penurunan terbesar. Catat peniup terbuka dan pemakaian lain yang bisa diganti. Hitung hemat dari penurunan setelan dan dari nosel.",
+      "kenapa": "Tekanan berlebih dan pemakaian tidak tepat memboroskan energi di seluruh pabrik.",
+      "hasil": "Lembar survei tekanan dan daftar pemakaian tidak tepat.",
+      "contoh": {
+        "judul": "Lembar tekanan dan pemakaian",
+        "tabel": {
+          "head": [
+            "Temuan",
+            "Tindakan",
+            "Hemat per tahun"
+          ],
+          "rows": [
+            [
+              "Penurunan tekanan 1,4 bar",
+              "Ganti filter, buat pipa melingkar, turunkan setelan 0,7 bar",
+              "90.584 kWh"
+            ],
+            [
+              "Tiga peniup terbuka",
+              "Ganti nosel hemat udara dengan katup solenoid",
+              "79.600 kWh"
+            ],
+            [
+              "Mesin cetak kritis",
+              "Pantau tekanan saat setelan diturunkan",
+              "Tekanan tetap 6,2 bar(e)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Nilai kontrol kompresor dan pemulihan panas",
+      "cara": "Hitung daya rata-rata unit pengatur sisa beban dan bandingkan dengan VSD. Periksa urutan unit dan pita tekanan. Hitung panas yang bisa dipulihkan untuk air pencuci.",
+      "kenapa": "Klausul 8.11 dan 8.13 menilai keseimbangan pasokan dan pemakaian panas buang.",
+      "hasil": "Lembar analisis pasokan.",
+      "contoh": {
+        "judul": "Lembar analisis pasokan",
+        "tabel": {
+          "head": [
+            "Peluang",
+            "Hitungan",
+            "Hasil"
+          ],
+          "rows": [
+            [
+              "VSD unit pengatur",
+              "54,0 − 44,1 = 9,9 kW × 6.000 jam",
+              "59.400 kWh; balik modal 9,5 tahun"
+            ],
+            [
+              "Pemulihan panas",
+              "75 × 0,80 × 0,70 = 42,0 kW × 6.000 jam",
+              "252.000 kWh; balik modal 0,62 tahun"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tulis laporan dan susun prioritas",
+      "cara": "Susun laporan berisi tujuan, metode, data, temuan, dan asumsi. Urutkan peluang hemat menurut balik modal dan risiko produksi. Lampirkan data mentah dan sertifikat kalibrasi.",
+      "kenapa": "Klausul 9 meminta peluang hemat dengan perkiraan dan data yang bisa ditinjau pihak ketiga.",
+      "hasil": "Laporan asesmen dengan tabel prioritas.",
+      "contoh": {
+        "judul": "Tabel prioritas laporan",
+        "tabel": {
+          "head": [
+            "Urutan",
+            "Peluang",
+            "Rp juta per tahun",
+            "Balik modal (tahun)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Nosel hemat udara",
+              "91,5",
+              "0,13"
+            ],
+            [
+              "2",
+              "Perbaikan kebocoran 60%",
+              "374,8",
+              "0,16"
+            ],
+            [
+              "3",
+              "Pemulihan panas",
+              "289,8",
+              "0,62"
+            ],
+            [
+              "4",
+              "Penurunan tekanan 0,7 bar",
+              "104,2",
+              "0,82"
+            ],
+            [
+              "5",
+              "VSD unit pengatur",
+              "68,3",
+              "9,5"
+            ]
+          ]
+        },
+        "catatan": "Angka tiap peluang dihitung terpisah; hitung ulang setelah langkah sebelumnya dijalankan."
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 11011:2013 mengatur asesmen efisiensi energi seluruh sistem udara tekan, dari pasokan, transmisi, sampai pemakaian, dalam sembilan klausul dan enam lampiran informatif.",
+    "Asesmen berjalan dalam lima tahap: persiapan, data awal, pengukuran, analisis, dan laporan, walaupun nomor klausulnya tidak berurutan seperti itu.",
+    "Tekanan, laju alir, dan daya diukur dengan alat terkalibrasi; daya diukur sebagai daya nyata dan aliran dinyatakan sebagai udara bebas.",
+    "Daya spesifik sistem sama dengan energi total dibagi volume udara total dikali 60, dan selalu dibandingkan pada tekanan yang sama.",
+    "Kebocoran ditaksir dengan uji waktu pengosongan memakai faktor 1,25 dan dicari titiknya dengan detektor ultrasonik; pemakaian tidak tepat diganti cara yang lebih murah.",
+    "Penurunan tekanan diperbaiki dan kebutuhan kritis ditangani lokal sebelum setelan diturunkan; tiap 0,14 bar menghemat sekitar 1%.",
+    "Kompresor tanpa beban masih memakai 15 sampai 35% daya penuh, dan 80 sampai 93% listrik kompresor menjadi panas yang bisa dipulihkan.",
+    "Laporan menurut klausul 9 memuat perkiraan hemat dan data untuk tinjauan pihak ketiga, dengan prioritas dari sisi pemakaian yang murah."
+  ],
+  "cek": [
+    {
+      "q": "Apa beda fokus ISO 11011 dan ISO 1217?",
+      "a": "ISO 11011 menilai seluruh sistem udara tekan, sedangkan ISO 1217 menguji satu kompresor dalam kondisi baku."
+    },
+    {
+      "q": "Apa tiga parameter kunci menurut klausul 6?",
+      "a": "Tekanan, laju alir, dan daya."
+    },
+    {
+      "q": "Kompresor memakai 84 kW untuk 12 m³/menit. Berapa daya spesifiknya?",
+      "a": "84 ÷ 12 = 7,0 kW per m³/menit, atau 7,0 ÷ 60 = 0,117 kWh per m³."
+    },
+    {
+      "q": "Volume sistem 8 m³, tekanan turun dari 7,0 ke 3,5 bar(e) dalam 4 menit. Berapa kebocorannya?",
+      "a": "Q = 8 × 3,5 ÷ (4 × 1,013) × 1,25 = 8,64 m³/menit udara bebas."
+    },
+    {
+      "q": "Mengapa logging harus mencakup hari libur?",
+      "a": "Karena aliran saat libur menunjukkan kebocoran dan kinerja kontrol pada beban rendah yang tidak terlihat di hari kerja."
+    },
+    {
+      "q": "Setelan diturunkan 0,42 bar pada sistem 1.000.000 kWh per tahun. Berapa taksiran hematnya?",
+      "a": "0,42 ÷ 0,14 × 1% = 3%, jadi sekitar 30.000 kWh per tahun, lalu dibuktikan dengan pengukuran ulang."
+    },
+    {
+      "q": "Mengapa pembelian kompresor VSD sebaiknya ditunda sampai kebocoran diperbaiki?",
+      "a": "Karena kebutuhan udara turun setelah perbaikan, sehingga ukuran dan hemat VSD berubah; membeli lebih dulu berisiko mendapat unit terlalu besar dengan balik modal panjang."
+    }
+  ]
+}

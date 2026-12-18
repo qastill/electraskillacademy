@@ -21476,5 +21476,1605 @@ window.QUIZ_BANK = {
    "explain": "Klausul 5.2 meminta tiga komitmen inti: perlindungan lingkungan termasuk pencegahan pencemaran, pemenuhan kewajiban penaatan, dan peningkatan berkelanjutan SML untuk memperbaiki kinerja lingkungan. Target nol dan angka 10% adalah tujuan yang boleh dipilih, bukan isi wajib kebijakan. Sertifikat dan PROPER emas adalah pengakuan, bukan komitmen kebijakan.",
    "bab": "inti-3"
   }
+ ],
+ "4Y.05": [
+  {
+   "type": "theory",
+   "q": "Menurut klausul 7.1, sumber daya apa saja yang perlu ditentukan dan disediakan untuk membangun, menjalankan, dan meningkatkan SML?",
+   "opts": [
+    "hanya anggaran tahunan bagian lingkungan",
+    "orang dengan keahlian khusus, infrastruktur, teknologi, dan dana",
+    "hanya konsultan dan lembaga sertifikasi",
+    "hanya peralatan laboratorium dan alat ukur"
+   ],
+   "a": 1,
+   "explain": "Sumber daya SML mencakup orang dengan keahlian khusus, infrastruktur seperti IPAL dan tanggul, teknologi seperti sistem pemantauan, serta dana. Anggaran saja tidak cukup bila orang dan sarananya tidak ada. Konsultan dan lembaga sertifikasi bukan sumber daya inti untuk menjalankan SML. Alat laboratorium hanya sebagian kecil dari infrastruktur.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan utama antara kompetensi di klausul 7.2 dan kesadaran di klausul 7.3?",
+   "opts": [
+    "kompetensi berlaku untuk kontraktor, kesadaran hanya untuk karyawan tetap",
+    "keduanya sama dan cukup dibuktikan dengan daftar hadir pelatihan",
+    "kesadaran wajib disertifikasi, kompetensi tidak perlu dibuktikan",
+    "kompetensi adalah kemampuan menjalankan tugas yang memengaruhi kinerja lingkungan, sedangkan kesadaran adalah pemahaman semua pekerja tentang kebijakan, aspek, peran, dan akibat ketidaksesuaian"
+   ],
+   "a": 3,
+   "explain": "Kompetensi menyangkut kemampuan orang tertentu yang pekerjaannya memengaruhi kinerja lingkungan dan kewajiban penaatan. Kesadaran berlaku untuk semua orang yang bekerja di bawah kendali organisasi. Keduanya berlaku juga untuk kontraktor, jadi pembagian berdasarkan status kerja keliru. Daftar hadir tidak membuktikan kemampuan. Standar tidak mewajibkan sertifikasi kesadaran.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang termasuk empat hal yang harus dipahami pekerja menurut klausul 7.3 Kesadaran?",
+   "opts": [
+    "kebijakan lingkungan, aspek penting yang terkait pekerjaannya, kontribusinya pada efektivitas SML, dan akibat bila tidak sesuai persyaratan",
+    "struktur organisasi, gaji, jam kerja, dan cuti",
+    "rumus koreksi oksigen, baku mutu, dan cara kalibrasi alat",
+    "nomor sertifikat ISO, nama auditor, dan jadwal audit eksternal"
+   ],
+   "a": 0,
+   "explain": "Klausul 7.3 menyebut kebijakan lingkungan, aspek penting dan dampaknya yang terkait pekerjaan, kontribusi pada efektivitas SML termasuk manfaat kinerja lingkungan, serta akibat ketidaksesuaian termasuk gagal memenuhi kewajiban penaatan. Urusan gaji dan cuti tidak terkait SML. Rumus koreksi oksigen adalah kompetensi teknis bagi peran tertentu, bukan kesadaran semua pekerja. Data sertifikat dan auditor tidak diminta.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Pada klausul 8.1 ISO 14001:2026, istilah apa yang menggantikan proses alih daya dari edisi 2015?",
+   "opts": [
+    "proses inti organisasi",
+    "rantai pasok strategis",
+    "proses, produk, dan jasa yang disediakan pihak eksternal",
+    "kegiatan di luar lingkup SML"
+   ],
+   "a": 2,
+   "explain": "Edisi 2026 memakai istilah proses, produk, dan jasa yang disediakan pihak eksternal, dan definisi alih daya dihapus dari klausul istilah. Perubahan ini memperluas kendali ke pemasok, pengangkut, dan penyedia jasa. Proses inti dan rantai pasok strategis bukan istilah standar. Menyebutnya kegiatan di luar lingkup keliru karena prosesnya justru tetap harus dikendalikan atau dipengaruhi.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti perspektif daur hidup dalam pengendalian operasional klausul 8.1?",
+   "opts": [
+    "organisasi wajib membuat kajian daur hidup lengkap untuk setiap produk",
+    "organisasi menimbang tahap bahan baku sampai pembuangan akhir yang dapat ia kendalikan atau pengaruhi saat mendesain, membeli, dan memberi informasi",
+    "organisasi hanya mengendalikan kegiatan di dalam pagar pabrik",
+    "organisasi memindahkan dampak ke pemasok agar kinerja sendiri tampak baik"
+   ],
+   "a": 1,
+   "explain": "Perspektif daur hidup berarti menimbang tahap dari bahan baku sampai pembuangan akhir yang dapat dikendalikan atau dipengaruhi, tanpa kewajiban kajian daur hidup rinci. Membatasi diri di dalam pagar justru bertentangan dengan perspektif ini. Memindahkan dampak ke tahap lain atau ke pemasok adalah hal yang ingin dicegah oleh perspektif daur hidup.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang diminta klausul 8.2 terkait pengujian rencana tanggap darurat?",
+   "opts": [
+    "rencana cukup disahkan pimpinan tanpa perlu diuji",
+    "rencana diuji hanya setelah terjadi kecelakaan besar",
+    "rencana diuji oleh lembaga sertifikasi saat audit",
+    "tindakan yang direncanakan diuji secara berkala bila praktis, lalu ditinjau dan direvisi terutama setelah kejadian atau uji"
+   ],
+   "a": 3,
+   "explain": "Klausul 8.2 meminta tindakan tanggap yang direncanakan diuji berkala bila praktis, lalu ditinjau dan direvisi, terutama setelah keadaan darurat atau uji. Pengesahan tanpa uji tidak membuktikan rencana dapat dijalankan. Menunggu kecelakaan besar terlambat. Lembaga sertifikasi menilai kesesuaian, bukan menjalankan uji rencana organisasi.",
+   "bab": "inti-8"
+  }
+ ],
+ "4Y.06": [
+  {
+   "type": "theory",
+   "q": "Apa yang diatur sub-klausul 9.1.2 dalam ISO 14001:2026?",
+   "opts": [
+    "program audit internal SML",
+    "evaluasi pemenuhan kewajiban penaatan",
+    "masukan tinjauan manajemen",
+    "tindakan korektif atas ketidaksesuaian"
+   ],
+   "a": 1,
+   "explain": "Sub-klausul 9.1.2 mengatur evaluasi pemenuhan kewajiban penaatan: frekuensi, pelaksanaan, tindakan, dan pemahaman status penaatan. Program audit ada di 9.2.2. Masukan tinjauan manajemen ada di 9.3.2. Tindakan korektif ada di 10.2, bukan di klausul 9.",
+   "bab": "langkah"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang ditegaskan ISO 14001:2026 untuk setiap audit dalam program audit internal?",
+   "opts": [
+    "setiap audit wajib dilakukan lembaga sertifikasi",
+    "setiap area wajib diaudit setiap bulan",
+    "tujuan audit ditetapkan selain kriteria dan lingkup audit",
+    "auditor internal wajib memiliki sertifikat auditor terdaftar"
+   ],
+   "a": 2,
+   "explain": "Edisi 2026 meminta tujuan audit ditetapkan untuk setiap audit, di samping kriteria dan lingkup. Audit internal dijalankan organisasi sendiri, bukan lembaga sertifikasi. Frekuensi ditentukan berdasarkan kepentingan lingkungan dan hasil audit lalu, bukan wajib bulanan. Standar meminta auditor objektif dan tidak memihak, tanpa mewajibkan sertifikat tertentu.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana susunan klausul 10 dalam ISO 14001:2026?",
+   "opts": [
+    "10.1 umum, 10.2 ketidaksesuaian dan tindakan korektif, 10.3 peningkatan berkelanjutan",
+    "10.1 tindakan pencegahan dan 10.2 tindakan korektif",
+    "10.1 audit internal dan 10.2 tinjauan manajemen",
+    "10.1 peningkatan berkelanjutan dan 10.2 ketidaksesuaian dan tindakan korektif"
+   ],
+   "a": 3,
+   "explain": "Edisi 2026 hanya punya dua sub-klausul di klausul 10: 10.1 peningkatan berkelanjutan dan 10.2 ketidaksesuaian dan tindakan korektif. Susunan tiga sub-klausul dengan 10.1 umum adalah susunan edisi 2015. Tindakan pencegahan tidak menjadi klausul tersendiri karena dicakup perencanaan risiko. Audit dan tinjauan ada di klausul 9.",
+   "bab": "teori"
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa alat pemantauan lingkungan harus dikalibrasi atau diverifikasi?",
+   "opts": [
+    "agar hasil ukur dapat dipercaya dan tertelusur ke acuan yang diketahui",
+    "agar alat tidak perlu dirawat sampai rusak",
+    "agar data boleh dilaporkan tanpa uji laboratorium",
+    "agar frekuensi pemantauan bisa dikurangi separuh"
+   ],
+   "a": 0,
+   "explain": "Kalibrasi dan verifikasi memastikan bacaan alat dibandingkan dengan acuan tertelusur sehingga galatnya diketahui dan data dapat dipercaya. Kalibrasi tidak menggantikan perawatan. Kalibrasi juga tidak menghapus kewajiban uji laboratorium yang diminta persetujuan teknis. Frekuensi pemantauan ditentukan oleh kewajiban dan risiko, bukan oleh status kalibrasi.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan indikator absolut dan indikator intensitas dalam pemantauan kinerja lingkungan?",
+   "opts": [
+    "absolut hanya untuk emisi, intensitas hanya untuk air limbah",
+    "absolut adalah total dampak per periode, intensitas adalah dampak dibagi besaran kegiatan seperti produksi",
+    "absolut diukur alat, intensitas diperkirakan tanpa data",
+    "absolut wajib dilaporkan ke instansi, intensitas dilarang dipakai"
+   ],
+   "a": 1,
+   "explain": "Indikator absolut menyatakan total dampak, misalnya m³ air limbah per tahun. Indikator intensitas membagi dampak dengan besaran kegiatan, misalnya m³ per ton produk, sehingga efisiensi bisa dibandingkan saat produksi berubah. Kedua jenis berlaku untuk semua aspek. Keduanya dihitung dari data ukur, dan intensitas tidak dilarang.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti peringkat biru dalam PROPER?",
+   "opts": [
+    "perusahaan melampaui ketaatan secara konsisten",
+    "perusahaan sedang dikenai sanksi administratif",
+    "perusahaan telah taat sesuai persyaratan yang diwajibkan",
+    "perusahaan belum pernah dinilai pemerintah"
+   ],
+   "a": 2,
+   "explain": "Peringkat biru berarti perusahaan taat sesuai persyaratan lingkungan yang diwajibkan. Melampaui ketaatan dinilai dengan peringkat hijau dan emas. Peserta yang sedang dikenai sanksi administratif otomatis mendapat peringkat merah. Perusahaan yang belum dinilai tidak mendapat peringkat apa pun.",
+   "bab": "inti-8"
+  }
+ ],
+ "4Y.07": [
+  {
+   "type": "theory",
+   "q": "Perubahan apa yang ditambahkan Amd 1:2024 pada klausul 4.1 ISO 45001:2018?",
+   "opts": [
+    "organisasi wajib menghitung emisi gas rumah kaca di semua lokasi",
+    "organisasi harus menentukan apakah perubahan iklim merupakan isu yang relevan",
+    "organisasi wajib menetapkan target nol emisi pada tahun 2050",
+    "organisasi wajib memasang alat ukur suhu di setiap area kerja"
+   ],
+   "a": 1,
+   "explain": "Amd 1:2024 menambah keputusan relevansi: organisasi menentukan apakah perubahan iklim relevan bagi sistem K3-nya, dan pihak berkepentingan bisa punya persyaratan iklim. Amandemen ini tidak mewajibkan perhitungan emisi atau target nol emisi, yang lebih dekat ke ISO 14064-1 dan dekarbonisasi. Alat ukur suhu di setiap area juga tidak diminta; pengukuran baru ditentukan setelah penilaian risiko.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda konsultasi dan partisipasi menurut istilah ISO 45001?",
+   "opts": [
+    "keduanya sama, hanya beda sebutan",
+    "konsultasi khusus untuk manajer, partisipasi khusus untuk pekerja",
+    "partisipasi berarti mengisi survei kepuasan setiap tahun",
+    "konsultasi berarti meminta pendapat sebelum keputusan, partisipasi berarti ikut dalam pengambilan keputusan"
+   ],
+   "a": 3,
+   "explain": "ISO 45001 membedakan dua istilah ini dengan tegas. Konsultasi adalah meminta pendapat sebelum keputusan diambil, sedangkan partisipasi adalah ikut mengambil keputusan. Keduanya tidak sama. Keduanya berlaku untuk pekerja di semua tingkat, dengan penekanan pada pekerja non-manajerial. Mengisi survei tahunan belum tentu partisipasi karena pekerja tidak ikut memutuskan.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Berapa butir kepemimpinan dan komitmen yang harus ditunjukkan pimpinan puncak dalam klausul 5.1 ISO 45001?",
+   "opts": [
+    "13 butir",
+    "6 butir",
+    "9 butir",
+    "12 butir"
+   ],
+   "a": 0,
+   "explain": "Klausul 5.1 ISO 45001 memuat 13 butir, lebih panjang daripada standar lain, termasuk budaya K3, perlindungan pelapor, konsultasi dan partisipasi, serta dukungan bagi komite K3. Angka 6 adalah jumlah unsur kebijakan K3 di 5.2. Angka 9 adalah jumlah topik konsultasi pekerja non-manajerial. Angka 12 adalah jumlah elemen audit SMK3, bukan butir kepemimpinan.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Komitmen mana yang khas kebijakan K3 ISO 45001 dan tidak ada pada kebijakan lingkungan ISO 14001?",
+   "opts": [
+    "komitmen memenuhi persyaratan hukum dan persyaratan lain",
+    "komitmen peningkatan berkelanjutan sistem manajemen",
+    "komitmen menghilangkan bahaya dan mengurangi risiko K3 serta komitmen konsultasi dan partisipasi pekerja",
+    "kerangka untuk menetapkan sasaran"
+   ],
+   "a": 2,
+   "explain": "Dua komitmen yang khas ISO 45001 adalah menghilangkan bahaya serta mengurangi risiko K3, dan konsultasi serta partisipasi pekerja. Komitmen memenuhi persyaratan hukum, peningkatan berkelanjutan, dan kerangka sasaran juga ada di kebijakan lingkungan dan kebijakan energi, jadi ketiganya bukan ciri khas kebijakan K3.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Siapa saja yang termasuk pekerja dalam pengertian ISO 45001?",
+   "opts": [
+    "hanya karyawan tetap dengan perjanjian kerja waktu tidak tertentu",
+    "setiap orang yang melakukan pekerjaan atau kegiatan terkait pekerjaan di bawah kendali organisasi, termasuk pekerja kontrak dan alih daya",
+    "hanya pekerja non-manajerial di lantai produksi",
+    "seluruh warga yang tinggal di sekitar pabrik"
+   ],
+   "a": 1,
+   "explain": "Definisi pekerja di ISO 45001 luas: siapa pun yang bekerja di bawah kendali organisasi, termasuk pekerja kontrak, alih daya, magang, dan pekerja kontraktor. Membatasi pada karyawan tetap membuat banyak pekerja berisiko tidak terlindungi. Pekerja juga mencakup manajer, bukan hanya non-manajerial. Warga sekitar adalah pihak berkepentingan, bukan pekerja.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa lima prinsip SMK3 yang disebut dalam Pasal 6 PP 50/2012?",
+   "opts": [
+    "komitmen, dokumen, audit, sertifikasi, dan pelatihan",
+    "identifikasi bahaya, penilaian risiko, pengendalian, APD, dan inspeksi",
+    "konteks, kepemimpinan, perencanaan, dukungan, dan operasi",
+    "penetapan kebijakan K3, perencanaan K3, pelaksanaan rencana K3, pemantauan dan evaluasi kinerja K3, serta peninjauan dan peningkatan kinerja SMK3"
+   ],
+   "a": 3,
+   "explain": "Pasal 6 PP 50/2012 menyebut lima prinsip: kebijakan, perencanaan, pelaksanaan, pemantauan dan evaluasi, serta peninjauan dan peningkatan, sejalan dengan siklus PDCA. Daftar konteks sampai operasi adalah judul klausul ISO 45001. Daftar identifikasi bahaya sampai inspeksi adalah langkah pengendalian risiko, dan daftar komitmen sampai pelatihan bukan rumusan PP.",
+   "bab": "inti-7"
+  }
+ ],
+ "4Y.08": [
+  {
+   "type": "theory",
+   "q": "Dalam ISO 45001, apa perbedaan yang tepat antara bahaya dan risiko K3?",
+   "opts": [
+    "bahaya adalah akibat cedera, risiko adalah sumber cederanya",
+    "bahaya adalah sumber yang berpotensi mencederai, risiko adalah gabungan kemungkinan kejadian dan keparahan akibatnya",
+    "bahaya dan risiko adalah istilah yang sama dan boleh dipertukarkan",
+    "risiko hanya dipakai untuk kerugian keuangan, bahaya untuk cedera orang"
+   ],
+   "a": 1,
+   "explain": "Bahaya adalah sumbernya, misalnya konduktor bertegangan. Risiko K3 menggabungkan kemungkinan kejadian atau paparan berbahaya dengan keparahan cedera atau gangguan kesehatan. Pilihan pertama membalik keduanya. Keduanya bukan istilah yang sama, dan risiko K3 jelas menyangkut cedera serta kesehatan orang, bukan hanya uang.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana urutan hierarki pengendalian yang benar menurut ISO 45001 klausul 8.1.2 dan Permenaker 5/2018, dari yang paling efektif?",
+   "opts": [
+    "APD, administratif, rekayasa, substitusi, eliminasi",
+    "administratif, eliminasi, APD, rekayasa, substitusi",
+    "eliminasi, substitusi, rekayasa, administratif, APD",
+    "substitusi, eliminasi, administratif, rekayasa, APD"
+   ],
+   "a": 2,
+   "explain": "Urutan resminya eliminasi, substitusi, rekayasa, administratif termasuk pelatihan, lalu APD. Makin tinggi tingkatnya, makin sedikit bergantung pada perilaku manusia. Urutan pertama terbalik total. Dua urutan lain menempatkan administratif atau substitusi di atas eliminasi, padahal menghilangkan bahaya selalu lebih kuat daripada mengganti atau mengatur.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah dari kegiatan berikut yang paling tepat digolongkan sebagai kegiatan nonrutin dalam identifikasi bahaya?",
+   "opts": [
+    "operator mengisi bahan baku ke mesin setiap giliran",
+    "pembersihan tangki timbun saat shutdown tahunan",
+    "petugas keamanan berpatroli setiap malam",
+    "staf administrasi mengetik laporan harian"
+   ],
+   "a": 1,
+   "explain": "Pembersihan tangki saat shutdown jarang dilakukan dan tidak terjadwal harian, jadi termasuk nonrutin. Kegiatan seperti ini sering berbahaya karena pekerja kurang terbiasa. Mengisi bahan baku, patroli malam, dan mengetik laporan dilakukan setiap hari atau setiap giliran, sehingga termasuk kegiatan rutin.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Klausul ISO 45001 mana yang meminta organisasi menentukan dan mengakses persyaratan hukum dan persyaratan lain yang terkini?",
+   "opts": [
+    "klausul 6.2.1",
+    "klausul 8.1.2",
+    "klausul 6.1.2.3",
+    "klausul 6.1.3"
+   ],
+   "a": 3,
+   "explain": "Klausul 6.1.3 mengatur penetapan persyaratan hukum dan persyaratan lain, termasuk cara penerapan dan pemutakhirannya. Klausul 6.2.1 membahas tujuan K3. Klausul 8.1.2 membahas hierarki pengendalian. Klausul 6.1.2.3 membahas penilaian peluang K3 dan peluang lain bagi sistem.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut klausul 6.1.2.2, apa yang harus diperhitungkan saat menilai risiko K3 dari bahaya yang sudah diidentifikasi?",
+   "opts": [
+    "efektivitas pengendalian yang sudah ada",
+    "jumlah sertifikat ISO yang dimiliki perusahaan",
+    "pendapat pelanggan tentang produk",
+    "harga APD di pasaran"
+   ],
+   "a": 0,
+   "explain": "Risiko dinilai dengan memperhitungkan efektivitas pengendalian yang benar-benar berjalan, sehingga hasilnya menggambarkan risiko nyata saat ini. Jumlah sertifikat dan pendapat pelanggan tidak mengubah kemungkinan atau keparahan cedera. Harga APD relevan untuk memilih tindakan, bukan untuk menilai risiko.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang merupakan contoh risiko lain terhadap sistem K3, bukan risiko K3 terhadap orang?",
+   "opts": [
+    "tangan terjepit rol konveyor",
+    "Ahli K3 satu-satunya pensiun tahun depan tanpa pengganti",
+    "terhirup uap pelarut saat mengecat",
+    "tersengat listrik saat mengganti MCB"
+   ],
+   "a": 1,
+   "explain": "Pensiunnya Ahli K3 tanpa pengganti mengancam berjalannya sistem K3, jadi termasuk risiko lain terhadap sistem dan dicatat di register tingkat sistem. Terjepit rol, terhirup uap pelarut, dan tersengat listrik adalah risiko cedera atau gangguan kesehatan pada orang yang dicatat di HIRADC per kegiatan.",
+   "bab": "inti-4"
+  }
+ ],
+ "4Y.09": [
+  {
+   "type": "theory",
+   "q": "Dalam ISO 45001:2018, subklausul mana yang mengatur proses pengendalian perubahan terencana yang berdampak pada kinerja K3?",
+   "opts": [
+    "8.1.3 Manajemen perubahan",
+    "6.1.4 Perencanaan tindakan",
+    "9.1.2 Evaluasi penaatan",
+    "10.3 Peningkatan berkelanjutan"
+   ],
+   "a": 0,
+   "explain": "Manajemen perubahan ada di klausul 8.1.3, bagian dari perencanaan dan pengendalian operasional. Klausul 6.1.4 merencanakan tindakan atas risiko dan peluang secara umum. Klausul 9.1.2 menilai pemenuhan persyaratan hukum. Klausul 10.3 tentang peningkatan berkelanjutan, bukan proses mengendalikan perubahan sebelum dijalankan.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Apa urutan hierarki pengendalian yang diminta klausul 8.1.2 ISO 45001:2018, dari yang paling diutamakan?",
+   "opts": [
+    "APD, administratif, rekayasa, substitusi, eliminasi",
+    "pelatihan, APD, rambu, rekayasa, eliminasi",
+    "eliminasi, substitusi, rekayasa dan penataan ulang kerja, administratif termasuk pelatihan, APD",
+    "substitusi, eliminasi, administratif, rekayasa, APD"
+   ],
+   "a": 2,
+   "explain": "Klausul 8.1.2 dimulai dari menghilangkan bahaya, lalu substitusi, rekayasa dan penataan ulang kerja, administratif termasuk pelatihan, dan APD sebagai pilihan terakhir. Urutan yang dimulai dari APD terbalik. Urutan yang menaruh pelatihan di depan mengandalkan perilaku. Urutan yang menukar eliminasi dan substitusi tidak sesuai karena menghilangkan bahaya selalu didahulukan.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Butir kesadaran apa yang menjadi ciri khas klausul 7.3 ISO 45001 dibanding standar sistem manajemen lain?",
+   "opts": [
+    "pekerja hafal nomor klausul kebijakan K3",
+    "pekerja mampu menjauh dari situasi kerja yang dianggap berbahaya serius dan mendesak serta dilindungi dari akibat yang tidak semestinya",
+    "pekerja mengetahui target laba perusahaan",
+    "pekerja wajib lulus ujian tertulis setiap bulan"
+   ],
+   "a": 1,
+   "explain": "Klausul 7.3 meminta pekerja sadar bahwa mereka boleh menjauh dari bahaya serius dan mendesak, dan organisasi melindungi mereka dari hukuman karena tindakan itu. Hafal nomor klausul tidak diminta; yang diminta paham isi kebijakan dan perannya. Target laba bukan butir kesadaran K3. Ujian bulanan tidak disyaratkan standar.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah pasangan yang benar antara indikator leading dan lagging dalam pemantauan kinerja K3?",
+   "opts": [
+    "leading: jumlah LTI; lagging: inspeksi selesai",
+    "leading: hari kerja hilang; lagging: laporan nyaris celaka",
+    "leading: tingkat keparahan; lagging: pelatihan selesai",
+    "leading: persentase inspeksi selesai; lagging: LTIFR"
+   ],
+   "a": 3,
+   "explain": "Indikator leading mengukur kegiatan pencegahan, seperti inspeksi selesai, sedangkan lagging mengukur akibat, seperti LTIFR. Pasangan pertama dan kedua terbalik karena LTI dan hari hilang adalah akibat, sementara inspeksi dan laporan nyaris celaka adalah pencegahan. Pasangan ketiga juga terbalik: tingkat keparahan adalah lagging dan pelatihan selesai adalah leading.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Di bawah subklausul apa ISO 45001:2018 menempatkan pengendalian kontraktor dan alih daya?",
+   "opts": [
+    "8.1.4 Pengadaan, dengan 8.1.4.2 kontraktor dan 8.1.4.3 alih daya",
+    "7.4 Komunikasi",
+    "8.2 Kesiapsiagaan dan tanggap darurat",
+    "5.4 Konsultasi dan partisipasi pekerja"
+   ],
+   "a": 0,
+   "explain": "Kontraktor dan alih daya diatur sebagai bagian pengadaan di klausul 8.1.4, yaitu 8.1.4.2 dan 8.1.4.3. Klausul 7.4 mengatur komunikasi, yang memang mencakup kontraktor tetapi bukan pengendalian pengadaannya. Klausul 8.2 mengatur keadaan darurat. Klausul 5.4 mengatur partisipasi pekerja, bukan seleksi dan kendali kontraktor.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Seorang pekerja tersandung kabel tetapi tidak cedera. Bagaimana kejadian itu digolongkan menurut pengertian insiden di ISO 45001?",
+   "opts": [
+    "bukan insiden karena tidak ada cedera",
+    "ketidaksesuaian administratif saja",
+    "insiden jenis nyaris celaka yang tetap dilaporkan dan dipelajari",
+    "kecelakaan kerja yang wajib dilaporkan sebagai LTI"
+   ],
+   "a": 2,
+   "explain": "Insiden adalah kejadian dari pekerjaan yang dapat atau benar-benar menimbulkan cedera dan sakit. Kejadian tanpa cedera tetap insiden, disebut nyaris celaka, dan perlu diselidiki karena berpotensi menjadi kecelakaan. Menyebutnya bukan insiden keliru. Ketidaksesuaian adalah tidak terpenuhinya persyaratan, bukan golongan kejadian ini. LTI hanya untuk cedera yang menyebabkan hilang waktu kerja.",
+   "bab": "inti-8"
+  }
+ ],
+ "4Y.10": [
+  {
+   "type": "theory",
+   "q": "Apa tiga unsur kerangka yang diwajibkan Annex SL bagi standar persyaratan sistem manajemen ISO?",
+   "opts": [
+    "sepuluh klausul bernomor dan berjudul sama, teks inti bersama, serta istilah dan definisi inti",
+    "daftar periksa audit, formulir temuan, dan format sertifikat yang seragam",
+    "batas waktu sertifikasi, biaya audit, dan jumlah hari audit",
+    "prosedur wajib, manual mutu, dan instruksi kerja untuk setiap klausul"
+   ],
+   "a": 0,
+   "explain": "Annex SL mewajibkan kerangka bersama berisi sepuluh klausul dengan nomor dan judul sama, teks inti yang sama, serta istilah dan definisi inti. Daftar periksa dan format sertifikat diatur lembaga sertifikasi, bukan Annex SL. Biaya dan hari audit diatur aturan akreditasi. Annex SL juga tidak mewajibkan manual atau prosedur tertentu bagi organisasi.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Kerangka bersama standar sistem manajemen pertama terbit pada tahun berapa, dengan nama apa, dan menjadi apa pada revisi 2021?",
+   "opts": [
+    "2015 sebagai struktur harmonis, lalu berganti nama menjadi HLS",
+    "2012 sebagai struktur tingkat tinggi (HLS), lalu berganti nama menjadi struktur harmonis",
+    "2018 sebagai lampiran baru, lalu menjadi standar sertifikasi tersendiri",
+    "2008 sebagai klausul 4–8 ISO 9001, lalu menjadi struktur harmonis"
+   ],
+   "a": 1,
+   "explain": "Annex SL terbit pada 2012 dengan kerangka bernama struktur tingkat tinggi (HLS), lalu direvisi terbatas dan berganti nama menjadi struktur harmonis pada 2021. Urutan nama pada pilihan 2015 terbalik. Kerangka ini tidak pernah menjadi standar sertifikasi. Klausul 4–8 ISO 9001:2008 adalah susunan lama sebelum kerangka bersama ada.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Seorang manajer bertanya apakah pabriknya bisa memperoleh sertifikat Annex SL. Jawaban apa yang paling tepat?",
+   "opts": [
+    "bisa, asalkan semua dokumen disusun mengikuti urutan sepuluh klausul",
+    "bisa, bila pabrik sudah memegang minimal dua sertifikat ISO",
+    "tidak bisa, karena Annex SL adalah aturan penyusunan standar bagi komite ISO; yang disertifikasi adalah standar yang dibangun di atasnya",
+    "tidak bisa, karena Annex SL hanya berlaku untuk ISO 9001"
+   ],
+   "a": 2,
+   "explain": "Annex SL adalah bagian aturan kerja ISO untuk komite teknis penyusun standar sistem manajemen. Organisasi diaudit terhadap ISO 50001, ISO 14001, ISO 45001, atau ISO 55001, bukan terhadap Annex SL. Annex SL juga tidak mewajibkan dokumen mengikuti urutan klausul. Kerangka ini berlaku untuk semua standar sistem manajemen, bukan hanya ISO 9001.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang ditambahkan amandemen iklim Februari 2024 ke teks inti klausul 4.1 dan 4.2?",
+   "opts": [
+    "kewajiban menetapkan target net zero dengan tahun capaian yang jelas",
+    "kewajiban menghitung emisi gas rumah kaca seluruh rantai pasok",
+    "klausul baru 4.5 tentang strategi adaptasi iklim",
+    "kalimat bahwa organisasi menentukan apakah perubahan iklim isu yang relevan, dan catatan bahwa pihak berkepentingan bisa punya persyaratan terkait iklim"
+   ],
+   "a": 3,
+   "explain": "Tambahan 2024 hanya berupa satu kalimat di 4.1 tentang keputusan relevansi perubahan iklim dan satu catatan di 4.2 tentang persyaratan iklim pihak berkepentingan. Standar tidak mewajibkan target net zero maupun inventarisasi emisi rantai pasok. Tidak ada klausul baru 4.5 karena iklim; 4.5 di ISO 55001 adalah pengambilan keputusan manajemen aset.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Klausul 6.3 di ISO 50001:2018 berisi apa, dan mengapa berbeda dengan 6.3 di ISO 14001:2026?",
+   "opts": [
+    "tinjauan energi; ISO 50001:2018 disusun dengan HLS 2012 yang belum punya 6.3 Perencanaan perubahan",
+    "perencanaan perubahan; keduanya sama karena memakai struktur harmonis",
+    "baseline energi; ISO 14001:2026 memindahkan baseline ke 6.3",
+    "aspek energi; ISO 50001 meniru susunan ISO 14001:2015"
+   ],
+   "a": 0,
+   "explain": "Di ISO 50001:2018, 6.3 adalah Tinjauan energi karena HLS 2012 hanya punya 6.1 dan 6.2 di teks inti, sehingga 6.3 dipakai untuk unsur khas energi. Struktur harmonis 2021 kemudian memakai 6.3 untuk Perencanaan perubahan, seperti di ISO 14001:2026. Baseline energi ada di 6.5. ISO 50001 tidak memakai istilah aspek energi.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Unsur mana yang merupakan bagian khas ISO 55001:2024 dan tidak punya padanan langsung di tiga standar lain?",
+   "opts": [
+    "tinjauan manajemen di klausul 9.3",
+    "rencana manajemen aset strategis (SAMP) di 6.2.1",
+    "kompetensi di klausul 7.2",
+    "audit internal di klausul 9.2"
+   ],
+   "a": 1,
+   "explain": "SAMP di 6.2.1 adalah sub-klausul baru ISO 55001:2024 yang menjembatani sasaran organisasi dengan rencana aset, dan tidak ada di ISO 50001, ISO 14001, atau ISO 45001. Tinjauan manajemen, kompetensi, dan audit internal adalah teks inti yang ada di keempat standar, sehingga justru bisa digabung.",
+   "bab": "inti-6"
+  }
+ ],
+ "4Y.11": [
+  {
+   "type": "theory",
+   "q": "Apa alasan utama ISO 50001, ISO 55001, ISO 14001, dan ISO 45001 dapat dirancang sebagai satu sistem manajemen terintegrasi?",
+   "opts": [
+    "keempatnya memakai kerangka sepuluh klausul struktur harmonis dengan teks inti yang sama",
+    "ISO mewajibkan keempat standar disertifikasi dalam satu sertifikat gabungan",
+    "persyaratan khas keempat standar identik sehingga cukup ditulis sekali",
+    "keempat standar disusun oleh satu komite teknis yang sama"
+   ],
+   "a": 0,
+   "explain": "Keempat standar dibangun di atas struktur harmonis Annex SL dengan sepuluh klausul dan teks inti yang sama, sehingga konteks, kebijakan, risiko, dan sasaran bisa dirancang sekali. ISO tidak mewajibkan sertifikat gabungan. Persyaratan khas justru berbeda, misalnya tinjauan energi dan konsultasi pekerja. Komite teknisnya pun berbeda untuk energi, aset, lingkungan, dan K3.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Edisi standar mana yang sudah memakai struktur harmonis 2021 dengan klausul 6.3 berisi perencanaan perubahan?",
+   "opts": [
+    "ISO 50001:2018 dan ISO 45001:2018",
+    "ISO 50001:2018 dan ISO 14001:2026",
+    "ISO 14001:2026 dan ISO 55001:2024",
+    "ISO 45001:2018 dan ISO 55001:2024"
+   ],
+   "a": 2,
+   "explain": "ISO 14001:2026 dan ISO 55001:2024 disusun setelah struktur harmonis 2021, sehingga memuat 6.3 Perencanaan perubahan. ISO 50001:2018 dan ISO 45001:2018 masih bersusunan lama; di ISO 50001:2018 klausul 6.3 justru berisi tinjauan energi. Pasangan lain mencampur satu edisi baru dengan satu edisi lama, jadi tidak tepat.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa ciri tingkat integrasi yang disebut terintegrasi sebagian dalam modul ini?",
+   "opts": [
+    "setiap sistem punya manual, koordinator, dan audit sendiri tanpa ada yang dibagi",
+    "proses pendukung seperti audit internal, tindakan korektif, dan tinjauan manajemen dijalankan bersama, sedangkan persyaratan khas tetap dikelola sendiri",
+    "seluruh persyaratan khas dihapus dan diganti satu prosedur umum",
+    "hanya sampul dan penomoran dokumen yang disamakan"
+   ],
+   "a": 1,
+   "explain": "Pada tingkat terintegrasi sebagian, proses pendukung yang berasal dari teks inti dijalankan bersama, tetapi persyaratan khas seperti tinjauan energi tetap punya prosedur sendiri. Sistem dengan manual dan audit terpisah adalah tingkat berdampingan. Menyamakan sampul dan penomoran saja adalah tingkat selaras. Menghapus persyaratan khas bukan integrasi, melainkan pelanggaran standar.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang sebenarnya diminta klausul 5.3 tentang peran yang dahulu disebut wakil manajemen?",
+   "opts": [
+    "organisasi wajib mengangkat empat wakil manajemen, satu untuk setiap standar",
+    "jabatan wakil manajemen wajib dipegang direktur utama",
+    "peran itu dihapus sehingga tidak ada yang perlu melapor kinerja sistem",
+    "tanggung jawab memastikan sistem sesuai standar dan melaporkan kinerjanya kepada pimpinan puncak harus ditetapkan, tanpa kewajiban nama jabatan tertentu"
+   ],
+   "a": 3,
+   "explain": "Standar terbaru tidak lagi mewajibkan jabatan bernama wakil manajemen, tetapi klausul 5.3 tetap meminta tanggung jawab memastikan kesesuaian dan melaporkan kinerja ditetapkan. Dalam sistem terintegrasi, peran ini sebaiknya dipegang satu orang. Empat wakil manajemen bukan kewajiban dan malah memecah laporan. Standar tidak menentukan jabatannya harus direktur utama. Tanggung jawab pelaporan tidak hilang.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Komitmen kebijakan mana yang khas ISO 45001 dan sering hilang saat kebijakan terpadu dirangkum?",
+   "opts": [
+    "konsultasi dan partisipasi pekerja",
+    "memenuhi persyaratan hukum dan persyaratan lain",
+    "peningkatan berkelanjutan",
+    "menjadi kerangka penetapan sasaran"
+   ],
+   "a": 0,
+   "explain": "Konsultasi dan partisipasi pekerja adalah komitmen khas ISO 45001 yang tidak ada di teks inti, sehingga mudah terhapus saat kalimat kebijakan dirangkum. Komitmen memenuhi persyaratan dan peningkatan berkelanjutan berasal dari teks inti dan ada di keempat standar. Menjadi kerangka sasaran juga sifat kebijakan dari teks inti, bukan komitmen khas K3.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Indikator apa yang paling tepat dipakai sebagai EnPI dalam rencana sasaran terpadu pabrik kertas?",
+   "opts": [
+    "ketersediaan mesin kertas dalam persen waktu terjadwal",
+    "jumlah cedera hilang waktu kerja per sejuta jam kerja",
+    "konsumsi energi dalam GJ per ton kertas",
+    "volume air limbah dalam m³ per ton kertas"
+   ],
+   "a": 2,
+   "explain": "EnPI adalah indikator kinerja energi, dan rasio GJ per ton kertas mengukur energi yang dipakai untuk setiap ton produk. Ketersediaan mesin adalah indikator kinerja aset. Cedera per sejuta jam kerja adalah LTIFR untuk K3. Air limbah per ton adalah indikator lingkungan. Ketiganya penting di rencana terpadu, tetapi bukan EnPI.",
+   "bab": "inti-7"
+  }
+ ],
+ "4Y.12": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan SEU dalam ISO 50001 yang menjadi bahan utama register aset terintegrasi?",
+   "opts": [
+    "setiap aset yang tercatat di register aset dan punya nomor inventaris",
+    "aset yang paling sering rusak menurut riwayat CMMS",
+    "penggunaan energi yang menyerap porsi besar konsumsi atau punya potensi besar untuk peningkatan kinerja energi",
+    "peralatan yang wajib diaudit oleh lembaga sertifikasi setiap tahun"
+   ],
+   "a": 2,
+   "explain": "SEU adalah penggunaan energi signifikan: penggunaan yang menyerap porsi besar konsumsi energi atau menawarkan potensi peningkatan kinerja energi yang besar, dengan kriteria yang ditetapkan organisasi. Tidak semua aset di register adalah SEU. Aset yang sering rusak belum tentu boros energi. Lembaga sertifikasi tidak menetapkan daftar peralatan yang wajib diaudit.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Klausul ISO 50001:2018 mana yang meminta kriteria penilaian kinerja energi selama umur operasi saat membeli peralatan pengguna energi yang berdampak besar?",
+   "opts": [
+    "klausul 8.3 tentang pengadaan",
+    "klausul 6.5 tentang baseline energi",
+    "klausul 9.2 tentang audit internal",
+    "klausul 7.2 tentang kompetensi"
+   ],
+   "a": 0,
+   "explain": "Klausul 8.3 mengatur pengadaan: organisasi menetapkan kriteria untuk menilai kinerja energi selama umur operasi yang direncanakan dan memberi tahu pemasok bahwa kinerja energi termasuk kriteria evaluasi. Klausul 6.5 mengatur baseline energi, 9.2 mengatur audit internal, dan 7.2 mengatur kompetensi. Ketiganya penting, tetapi bukan tempat persyaratan pengadaan.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Apa subklausul baru di ISO 55001:2024 yang menjadi tempat paling tepat untuk menuliskan biaya energi dan EnPI sebagai kriteria resmi keputusan aset?",
+   "opts": [
+    "subklausul 7.4 tentang komunikasi",
+    "subklausul 4.5 tentang pengambilan keputusan manajemen aset",
+    "subklausul 9.3 tentang tinjauan manajemen",
+    "subklausul 5.2 tentang kebijakan manajemen aset"
+   ],
+   "a": 1,
+   "explain": "ISO 55001:2024 menambah subklausul 4.5 tentang pengambilan keputusan manajemen aset, yang meminta kerangka, kriteria, serta metode dan alat keputusan. Kriteria energi paling tepat ditulis di sana. Komunikasi, tinjauan manajemen, dan kebijakan memang terkait, tetapi tidak mengatur kriteria keputusan secara langsung.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut klausul 6.3 ISO 50001, apa saja yang harus ditentukan untuk setiap SEU yang telah diidentifikasi?",
+   "opts": [
+    "harga beli, umur ekonomis, dan nilai buku aset",
+    "nama pemasok, nomor kontrak, dan masa garansi",
+    "jadwal audit eksternal, nama auditor, dan biaya sertifikasi",
+    "variabel relevan, kinerja energi saat ini, dan orang yang pekerjaannya memengaruhi SEU"
+   ],
+   "a": 3,
+   "explain": "Klausul 6.3 meminta organisasi menentukan variabel relevan, kinerja energi saat ini, dan orang yang bekerja di bawah kendalinya yang memengaruhi SEU. Harga beli dan nilai buku adalah data keuangan aset. Pemasok dan garansi adalah data pengadaan. Jadwal audit dan biaya sertifikasi tidak berkaitan dengan tinjauan energi.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa penegasan ISO 55001:2024 di klausul 8.1 yang mendukung masuknya biaya energi ke keputusan aset?",
+   "opts": [
+    "perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup aset",
+    "semua aset wajib diganti setelah mencapai umur ekonomis",
+    "pemeliharaan harus dialihdayakan kepada pihak ketiga yang bersertifikat",
+    "biaya energi harus dilaporkan terpisah dari anggaran aset"
+   ],
+   "a": 0,
+   "explain": "Salah satu perubahan utama edisi 2024 adalah penegasan bahwa perencanaan dan pengendalian operasi mencakup pengelolaan siklus hidup. Karena energi adalah biaya terbesar banyak aset, pengelolaan siklus hidup harus memuat energi. Standar tidak mewajibkan penggantian otomatis pada umur tertentu, tidak mewajibkan alih daya, dan tidak meminta biaya energi dipisahkan dari keputusan aset.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa EnPI kW/TR chiller perlu dinormalisasi atau dibandingkan pada kondisi sebanding sebelum dipakai sebagai indikator kondisi aset?",
+   "opts": [
+    "karena satuan kW/TR tidak diakui oleh ISO 50001",
+    "karena suhu udara luar dan beban memengaruhi kW/TR walau chiller dalam kondisi sehat",
+    "karena chiller baru selalu punya kW/TR lebih tinggi dari chiller lama",
+    "karena normalisasi membuat semua chiller tampak memenuhi target"
+   ],
+   "a": 1,
+   "explain": "Klausul 6.4 meminta normalisasi bila variabel relevan berpengaruh besar. Suhu bola basah udara luar dan beban parsial mengubah kW/TR walau kondisi chiller tidak berubah. Tanpa normalisasi, cuaca panas bisa disangka kerusakan. ISO 50001 tidak melarang satuan tertentu, chiller baru umumnya lebih efisien, dan normalisasi bertujuan perbandingan adil, bukan membuat semua tampak baik.",
+   "bab": "inti-3"
+  }
+ ],
+ "4Y.13": [
+  {
+   "type": "theory",
+   "q": "Apa yang benar tentang manual sistem dalam ISO 50001, ISO 55001, ISO 14001, dan ISO 45001 yang berstruktur harmonis?",
+   "opts": [
+    "Setiap standar mewajibkan satu manual tersendiri",
+    "Manual terpadu wajib bila keempat sistem digabung",
+    "Manual tidak diwajibkan, tetapi boleh dibuat sebagai peta sistem",
+    "Manual dilarang karena diganti informasi terdokumentasi"
+   ],
+   "a": 2,
+   "explain": "Struktur harmonis hanya meminta informasi terdokumentasi yang disebut standar dan yang dianggap perlu oleh organisasi. Manual tidak wajib, tetapi berguna sebagai peta sistem dan tempat matriks silang klausul. Tidak ada kewajiban manual per standar atau manual terpadu. Manual juga tidak dilarang; ia termasuk informasi terdokumentasi pilihan organisasi.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Dari keempat standar, mana yang memiliki klausul khusus kesiapsiagaan dan tanggap darurat di klausul 8.2?",
+   "opts": [
+    "ISO 50001 dan ISO 55001",
+    "ISO 14001 dan ISO 45001",
+    "Hanya ISO 45001",
+    "Keempat standar"
+   ],
+   "a": 1,
+   "explain": "ISO 14001 dan ISO 45001 sama-sama punya klausul 8.2 tentang kesiapsiagaan dan tanggap darurat. Klausul 8.2 di ISO 50001 berisi desain, sedangkan di ISO 55001:2024 berisi pengendalian perubahan. ISO 14001 juga punya klausul darurat, jadi pilihan hanya ISO 45001 keliru. Karena dua standar tidak punya klausul darurat, pilihan keempat standar juga salah.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang ditambahkan ISO 50001 klausul 8.1 dibanding pengendalian operasional umum di struktur harmonis?",
+   "opts": [
+    "Kewajiban memasang meter energi di setiap motor",
+    "Larangan mengganti peralatan sebelum audit energi",
+    "Kewajiban kontrak dengan perusahaan jasa energi",
+    "Kriteria operasi dan pemeliharaan SEU yang bila tidak ada dapat menyebabkan penyimpangan besar kinerja energi"
+   ],
+   "a": 3,
+   "explain": "ISO 50001 klausul 8.1 meminta kriteria operasi dan pemeliharaan yang efektif untuk SEU, terutama bila ketiadaannya dapat menyebabkan penyimpangan besar kinerja energi. Kriteria itu juga dikomunikasikan kepada orang yang terkait. Standar tidak mewajibkan meter di setiap motor. Standar juga tidak melarang penggantian peralatan sebelum audit dan tidak mewajibkan kontrak dengan perusahaan jasa energi.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Klausul ISO 45001 mana yang mengatur pengadaan, kontraktor, dan alih daya?",
+   "opts": [
+    "8.1.2",
+    "8.1.3",
+    "8.1.4",
+    "8.2"
+   ],
+   "a": 2,
+   "explain": "Klausul 8.1.4 ISO 45001 mengatur pengadaan secara umum, kontraktor, dan alih daya dalam subklausulnya. Klausul 8.1.2 berisi penghilangan bahaya dan pengurangan risiko dengan hierarki pengendalian. Klausul 8.1.3 berisi manajemen perubahan. Klausul 8.2 berisi kesiapsiagaan dan tanggap darurat.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana ISO 55001:2024 merumuskan cakupan klausul 8.3 dibanding konsep alih daya di edisi sebelumnya?",
+   "opts": [
+    "Diperluas menjadi proses, produk, teknologi, dan jasa yang disediakan pihak luar",
+    "Dihapus dan dipindah ke klausul peningkatan",
+    "Dibatasi hanya untuk kontraktor konstruksi",
+    "Diubah menjadi kewajiban sertifikasi bagi semua pemasok"
+   ],
+   "a": 0,
+   "explain": "ISO 55001:2024 klausul 8.3 mencakup proses, produk, teknologi, dan jasa yang disediakan pihak luar, lebih luas daripada sekadar alih daya. Klausul ini tidak dihapus atau dipindah ke klausul peningkatan. Cakupannya tidak dibatasi pada kontraktor konstruksi. Standar juga tidak mewajibkan semua pemasok bersertifikat; organisasi menetapkan cara pengendaliannya sendiri.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Jika satu rekaman seperti log boiler dipakai sebagai bukti untuk empat sistem, berapa lama rekaman itu sebaiknya disimpan?",
+   "opts": [
+    "Masa simpan terpendek di antara kebutuhan yang berlaku",
+    "Masa simpan terpanjang di antara kebutuhan standar, peraturan, dan kontrak",
+    "Rata-rata masa simpan keempat sistem",
+    "Sampai audit sertifikasi berikutnya selesai"
+   ],
+   "a": 1,
+   "explain": "Rekaman tunggal disimpan sekali dengan masa simpan terpanjang agar semua kebutuhan terpenuhi. Masa simpan terpendek membuat satu sistem kehilangan bukti sebelum waktunya. Rata-rata juga bisa lebih pendek dari kebutuhan tertentu. Menyimpan hanya sampai audit berikutnya mengabaikan kebutuhan peraturan dan analisis tren jangka panjang.",
+   "bab": "inti-2"
+  }
+ ],
+ "4Y.14": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 19011:2026, apa yang dimaksud dengan audit gabungan (combined audit)?",
+   "opts": [
+    "audit pada satu auditi oleh dua organisasi pengaudit atau lebih",
+    "audit atas dua sistem manajemen atau lebih pada satu auditi yang dilakukan bersama",
+    "audit internal yang hasilnya dipakai juga oleh lembaga sertifikasi",
+    "audit yang sebagian dilakukan di lokasi dan sebagian dari jarak jauh"
+   ],
+   "a": 1,
+   "explain": "Istilah 3.2 ISO 19011:2026 mendefinisikan audit gabungan sebagai audit atas dua sistem manajemen atau lebih pada satu auditi yang dilakukan bersama. Audit oleh dua organisasi pengaudit atau lebih adalah audit bersama (istilah 3.3). Pemakaian hasil audit internal oleh lembaga sertifikasi bukan definisi audit gabungan. Kombinasi di lokasi dan jarak jauh adalah soal metode audit, bukan jenis audit gabungan.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Sebuah pabrik diaudit pada minggu yang sama oleh tim pembeli ekspor dan tim induk perusahaan yang bekerja sama dalam satu rencana audit. Disebut apa audit seperti ini menurut ISO 19011?",
+   "opts": [
+    "audit gabungan",
+    "audit pihak ketiga",
+    "audit bersama",
+    "audit tindak lanjut"
+   ],
+   "a": 2,
+   "explain": "Dua organisasi pengaudit atau lebih yang mengaudit satu auditi disebut audit bersama (joint audit), istilah 3.3 ISO 19011:2026. Audit gabungan menyangkut beberapa sistem manajemen, bukan beberapa organisasi pengaudit. Pembeli dan induk perusahaan adalah pihak kedua, bukan pihak ketiga yang independen. Audit tindak lanjut adalah kegiatan sesudah audit untuk memeriksa tindakan atas temuan.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Berapa batas pengurangan waktu audit sistem manajemen terintegrasi menurut IAF MD 11:2023?",
+   "opts": [
+    "paling banyak 10% dari waktu audit standar terbesar",
+    "paling banyak 30% dari angka tabel IAF MD 5",
+    "tidak ada batas selama sistem terintegrasi penuh",
+    "paling banyak 20% dari titik awal T"
+   ],
+   "a": 3,
+   "explain": "IAF MD 11 menyatakan audit terintegrasi bisa butuh waktu lebih lama, tetapi bila ada pengurangan, besarnya tidak boleh melebihi 20% dari titik awal T, yaitu jumlah waktu audit tiap standar. Batas 30% adalah aturan IAF MD 5 untuk pengurangan dari angka tabel waktu audit satu standar. Angka 10% dari standar terbesar tidak ada di MD 11. Integrasi penuh pun tetap dibatasi 20%.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa langkah pertama lembaga sertifikasi saat menentukan waktu audit sistem terintegrasi menurut IAF MD 11?",
+   "opts": [
+    "menghitung waktu audit tiap standar secara terpisah dengan aturannya masing-masing",
+    "memakai waktu audit standar dengan personel efektif terbanyak lalu menambah 20%",
+    "menanyakan kepada klien berapa hari audit yang sanggup dibayar",
+    "membagi rata waktu audit standar tunggal ke semua standar"
+   ],
+   "a": 0,
+   "explain": "MD 11 meminta waktu audit tiap standar dihitung terpisah dengan semua faktor dari aturan masing-masing, misalnya IAF MD 5 untuk ISO 14001 dan ISO 45001 serta ISO 50003 untuk ISO 50001. Hasilnya dijumlahkan menjadi titik awal T, baru disesuaikan. Mengambil satu standar lalu menambah 20% tidak ada dasarnya. Kemampuan bayar klien bukan dasar waktu audit. Membagi rata mengabaikan perbedaan kompleksitas tiap standar.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Persyaratan khas manakah yang hanya ada di klausul audit internal ISO 45001 dan harus tetap masuk program audit terintegrasi?",
+   "opts": [
+    "auditor harus bersertifikat auditor utama dari lembaga internasional",
+    "audit internal wajib dilakukan setiap tiga bulan",
+    "hasil audit dilaporkan juga kepada pekerja dan wakil pekerja yang relevan",
+    "audit internal hanya boleh dilakukan oleh pihak luar organisasi"
+   ],
+   "a": 2,
+   "explain": "ISO 45001 meminta hasil audit internal dilaporkan juga kepada pekerja dan wakil pekerja yang relevan; di Indonesia biasanya lewat P2K3. Standar tidak mewajibkan sertifikat auditor utama internasional bagi auditor internal. Frekuensi ditentukan organisasi sendiri, bukan tiap tiga bulan. Audit internal boleh dilakukan staf sendiri asal objektif dan tidak memihak.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam audit internal terintegrasi, apa yang secara khas diminta ISO 50001 untuk dinilai di samping kesesuaian dan efektivitas sistem?",
+   "opts": [
+    "apakah sistem memperbaiki kinerja energi",
+    "apakah tagihan listrik turun setiap bulan",
+    "apakah semua mesin sudah berlabel efisiensi tertinggi",
+    "apakah organisasi sudah memasang panel surya"
+   ],
+   "a": 0,
+   "explain": "Klausul 9.2.1 ISO 50001:2018 meminta audit internal juga memberi informasi apakah sistem manajemen energi memperbaiki kinerja energi. Tagihan bisa turun karena tarif atau produksi berubah, jadi bukan ukuran kinerja energi. Label efisiensi semua mesin dan panel surya bukan persyaratan audit internal; keduanya hanya mungkin menjadi rencana aksi organisasi.",
+   "bab": "inti-1"
+  }
+ ],
+ "5Y.01": [
+  {
+   "type": "theory",
+   "q": "Menurut IEC 60300-3-3:2017, apa tujuan utama analisis biaya siklus hidup?",
+   "opts": [
+    "menetapkan harga jual produk agar menutup semua biaya produksi",
+    "membantu pengambil keputusan memilih alternatif yang paling tepat di sepanjang siklus hidup aset",
+    "menghitung penyusutan aset untuk laporan pajak tahunan",
+    "membuktikan kepada lembaga sertifikasi bahwa aset sudah aman"
+   ],
+   "a": 1,
+   "explain": "IEC 60300-3-3 menyebut LCC berguna bila memberi masukan bagi keputusan, yaitu memilih alternatif yang paling tepat kapan pun di siklus hidup aset. Penetapan harga jual adalah pemakaian akuntansi biaya yang berbeda. Penyusutan untuk pajak adalah urusan akuntansi, bukan tujuan LCC. Standar ini juga bukan alat pembuktian keselamatan kepada lembaga sertifikasi.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan cakupan LCC dan WLC menurut ISO 15686-5:2017?",
+   "opts": [
+    "LCC hanya menghitung biaya energi, sedangkan WLC menghitung semua biaya",
+    "LCC dipakai untuk bangunan, sedangkan WLC hanya untuk mesin",
+    "LCC memakai diskonto, sedangkan WLC tidak pernah memakai diskonto",
+    "LCC memuat biaya pengadaan, operasi, pemeliharaan, dan akhir umur, sedangkan WLC menambah pendapatan, eksternalitas, dan biaya non-konstruksi"
+   ],
+   "a": 3,
+   "explain": "ISO 15686-5 mendefinisikan LCC sebagai biaya pengadaan, operasi, pemeliharaan, dan akhir umur. WLC lebih luas karena menambah pendapatan, eksternalitas, dan biaya non-konstruksi. LCC tidak terbatas pada energi. Pembedaan bangunan dan mesin keliru karena keduanya istilah untuk cakupan biaya. Kedua jenis analisis sama-sama mendiskonto biaya masa depan.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Pada tahap mana pengaruh terbesar terhadap LCC sebuah aset dapat dicapai menurut IEC 60300-3-3?",
+   "opts": [
+    "tahap konsep dan pengembangan, sebelum desain dan spesifikasi terkunci",
+    "tahap pemanfaatan, saat data energi sudah tersedia",
+    "tahap peningkatan, saat aset menjalani overhaul",
+    "tahap pensiun, saat aset dibongkar dan dijual"
+   ],
+   "a": 0,
+   "explain": "IEC 60300-3-3 menegaskan bahwa pengaruh terbesar pada LCC ada di tahap awal, terutama konsep dan pengembangan. Di tahap itu efisiensi, ukuran, dan sistem kontrol ditentukan. Pada tahap pemanfaatan sebagian besar biaya sudah terkunci. Overhaul dan pembongkaran hanya mengubah sebagian kecil biaya, dan mengubah desain sesudah terpasang jauh lebih mahal.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Biaya pemeliharaan dalam sebuah analisis ditulis dalam harga tahun dasar tanpa inflasi. Laju diskonto apa yang harus dipakai untuk biaya tersebut?",
+   "opts": [
+    "laju diskonto nominal, karena perusahaan meminjam dengan bunga nominal",
+    "laju inflasi, karena biaya akan naik setiap tahun",
+    "laju diskonto riil, karena biaya riil harus didiskonto dengan laju riil",
+    "tanpa diskonto, karena biaya riil sudah memperhitungkan nilai waktu uang"
+   ],
+   "a": 2,
+   "explain": "Biaya dalam harga tahun dasar adalah biaya riil, dan ISO 15686-5 meminta biaya riil didiskonto dengan laju riil. Laju nominal hanya cocok untuk biaya nominal yang sudah memuat inflasi. Laju inflasi bukan laju diskonto. Biaya riil belum memperhitungkan nilai waktu uang, jadi tetap harus didiskonto.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Sebuah pabrik sudah membayar Rp 40 juta untuk studi kelayakan dua alternatif kompresor. Bagaimana biaya studi itu diperlakukan dalam perbandingan LCC?",
+   "opts": [
+    "dibagi rata ke kedua alternatif sebagai biaya akuisisi",
+    "tidak dimasukkan karena merupakan sunk cost yang tidak berubah oleh keputusan",
+    "dimasukkan seluruhnya ke alternatif yang lebih mahal",
+    "didiskonto ke tahun terakhir periode analisis"
+   ],
+   "a": 1,
+   "explain": "Biaya yang sudah keluar dan tidak bisa ditarik kembali disebut sunk cost. Biaya itu sama untuk semua alternatif dan tidak berubah oleh pilihan mana pun, jadi tidak relevan untuk keputusan. Membaginya rata tidak mengubah urutan, tetapi menambah angka tanpa makna. Membebankannya ke satu alternatif membuat perbandingan bias. Mendiskontonya ke tahun terakhir tidak masuk akal karena biaya itu sudah dibayar.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang diminta ISO 50001:2018 klausul 8.3 saat organisasi membeli peralatan yang berdampak signifikan pada kinerja energi?",
+   "opts": [
+    "kriteria penilaian kinerja energi sepanjang umur operasi yang direncanakan, dan pemasok diberi tahu bahwa kinerja energi menjadi kriteria evaluasi",
+    "pembelian wajib dari pemasok yang memiliki sertifikat ISO 50001",
+    "harga terendah selalu menjadi satu-satunya kriteria agar pengadaan transparan",
+    "semua peralatan wajib memiliki kelas efisiensi tertinggi yang tersedia di pasar"
+   ],
+   "a": 0,
+   "explain": "Klausul 8.3 meminta kriteria penilaian kinerja energi sepanjang umur operasi untuk pembelian yang berdampak signifikan. Pemasok juga harus diberi tahu bahwa kinerja energi menjadi salah satu kriteria evaluasi. Standar tidak mewajibkan pemasok bersertifikat ISO 50001. Harga terendah sebagai satu-satunya kriteria justru bertentangan dengan klausul ini. Standar juga tidak mewajibkan kelas tertinggi, karena keputusan tetap memakai pertimbangan biaya.",
+   "bab": "inti-8"
+  }
+ ],
+ "5Y.02": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 50047:2016, apa dua pendekatan untuk menentukan penghematan energi di organisasi?",
+   "opts": [
+    "pendekatan berbasis organisasi dan pendekatan berbasis EPIA",
+    "pendekatan nominal dan pendekatan riil",
+    "pendekatan payback dan pendekatan NPV",
+    "pendekatan audit awal dan pendekatan audit rinci"
+   ],
+   "a": 0,
+   "explain": "ISO 50047:2016 membedakan pendekatan berbasis organisasi, yang melihat perubahan konsumsi total (semacam atas-bawah), dan pendekatan berbasis EPIA, yang menjumlahkan penghematan setiap tindakan (semacam bawah-atas). Nominal dan riil adalah cara memperlakukan inflasi di model keuangan. Payback dan NPV adalah indikator kelayakan. Audit awal dan rinci adalah tingkat audit energi, bukan pendekatan penentuan penghematan.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam model arus kas inkremental retrofit LED, pos mana yang tidak boleh dimasukkan?",
+   "opts": [
+    "biaya penggantian lampu lama yang terhindar",
+    "biaya studi kelayakan yang sudah dibayar tahun lalu",
+    "selisih tagihan listrik karena daya lampu turun",
+    "biaya pemasangan lampu LED baru"
+   ],
+   "a": 1,
+   "explain": "Biaya studi yang sudah dibayar adalah biaya hangus. Biaya itu tetap terjadi baik proyek dijalankan atau tidak, jadi tidak mengubah selisih arus kas. Biaya penggantian lampu lama yang terhindar adalah manfaat inkremental. Selisih tagihan listrik adalah manfaat utama proyek. Biaya pemasangan LED adalah bagian investasi tahun 0.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Model arus kas memakai tarif listrik yang naik 4% per tahun mengikuti inflasi. Tingkat diskonto apa yang konsisten untuk model itu?",
+   "opts": [
+    "tingkat diskonto riil",
+    "tingkat diskonto nol karena inflasi sudah dihitung",
+    "tingkat diskonto nominal",
+    "suku bunga deposito tanpa penyesuaian apa pun"
+   ],
+   "a": 2,
+   "explain": "Arus kas yang sudah memuat kenaikan harga adalah arus kas nominal, sehingga pasangannya tingkat diskonto nominal. Diskonto riil dipakai untuk arus kas dalam harga tetap; mencampurnya membuat NPV terlalu tinggi. Diskonto nol mengabaikan nilai waktu uang. Suku bunga deposito belum tentu mencerminkan biaya modal dan risiko proyek.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Pabrik hanya boleh memilih satu dari dua proyek yang saling meniadakan. Proyek P punya NPV Rp 900 juta dan IRR 30%, proyek Q punya NPV Rp 750 juta dan IRR 40%. Mana yang dipilih bila tujuan perusahaan memaksimalkan nilai?",
+   "opts": [
+    "proyek Q karena IRR-nya lebih tinggi",
+    "keduanya ditolak karena indikatornya bertentangan",
+    "proyek dengan payback terpendek tanpa melihat NPV",
+    "proyek P karena NPV-nya lebih besar"
+   ],
+   "a": 3,
+   "explain": "Untuk proyek yang saling meniadakan, NPV terbesar menambah nilai perusahaan paling banyak, jadi P dipilih. IRR tinggi pada Q bisa berasal dari skala investasi yang lebih kecil. Konflik peringkat tidak membuat kedua proyek ditolak karena keduanya layak. Payback mengabaikan manfaat setelah titik balik modal, jadi tidak cocok sebagai penentu akhir.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan utama kontrak guaranteed savings dan shared savings dengan ESCO?",
+   "opts": [
+    "guaranteed savings didanai pelanggan dan ESCO menjamin penghematan; shared savings didanai ESCO dan penghematan dibagi",
+    "guaranteed savings tidak memerlukan M&V, sedangkan shared savings memerlukan M&V",
+    "keduanya sama, hanya beda nama di negara yang berbeda",
+    "shared savings selalu lebih murah bagi pelanggan dibanding guaranteed savings"
+   ],
+   "a": 0,
+   "explain": "Pada guaranteed savings, pelanggan membiayai proyek, sering lewat bank, dan ESCO menjamin jumlah penghematan serta membayar kekurangannya. Pada shared savings, ESCO membiayai investasi dan menerima porsi penghematan terverifikasi selama kontrak. Keduanya membutuhkan M&V karena pembayaran bergantung pada penghematan terverifikasi. Shared savings tidak selalu lebih murah karena ESCO meminta imbalan atas pendanaan dan risiko.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti biaya energi yang dihemat (CCE) Rp 600 per kWh bila tarif listrik yang dihindari Rp 1.400 per kWh?",
+   "opts": [
+    "proyek rugi Rp 800 per kWh",
+    "setiap kWh yang dihemat lebih murah daripada membeli kWh dari jaringan, jadi proyek layak",
+    "tarif listrik harus naik ke Rp 2.000 agar proyek layak",
+    "CCE tidak bisa dibandingkan dengan tarif listrik"
+   ],
+   "a": 1,
+   "explain": "CCE adalah biaya tahunan setara investasi dan operasi dibagi kWh yang dihemat. Bila CCE di bawah tarif yang dihindari, setiap kWh hemat lebih murah dari membeli listrik, sehingga NPV positif. Proyek tidak rugi; selisih Rp 800 adalah keuntungan per kWh. Tarif tidak perlu naik karena proyek sudah layak selama tarif di atas Rp 600. CCE justru dirancang agar bisa dibandingkan dengan tarif.",
+   "bab": "inti-4"
+  }
+ ],
+ "5Y.03": [
+  {
+   "type": "theory",
+   "q": "Apa fokus utama ISO 11011:2013 dibandingkan ISO 1217?",
+   "opts": [
+    "Uji penerimaan satu kompresor perpindahan positif dalam kondisi baku",
+    "Kelas efisiensi motor listrik penggerak kompresor",
+    "Asesmen efisiensi energi seluruh sistem udara tekan dari pasokan sampai pemakaian",
+    "Persyaratan keselamatan bejana tekan dan tangki udara"
+   ],
+   "a": 2,
+   "explain": "ISO 11011 menilai sistem udara tekan secara utuh, yaitu sisi pasokan, transmisi, dan pemakaian, beserta laporannya. Uji penerimaan satu kompresor dalam kondisi baku adalah wilayah ISO 1217. Kelas efisiensi motor diatur IEC 60034-30-1, dan keselamatan bejana tekan diatur standar serta peraturan lain, bukan ISO 11011.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut klausul 6 ISO 11011, tiga parameter kunci apa yang dibutuhkan untuk menyusun neraca energi sistem udara tekan?",
+   "opts": [
+    "Tekanan, laju alir, dan daya",
+    "Suhu, kelembapan, dan titik embun",
+    "Kebisingan, getaran, dan suhu oli",
+    "Jam jalan, jam berbeban, dan umur kompresor"
+   ],
+   "a": 0,
+   "explain": "Klausul 6 menyebut tekanan, laju alir, dan daya sebagai parameter kunci, dan ketiganya dipengaruhi sistem kontrol. Suhu dan titik embun berguna untuk menilai pengolahan udara tetapi bukan tiga parameter inti. Kebisingan dan getaran adalah data perawatan. Jam jalan dan jam berbeban membantu analisis kontrol, tetapi tidak cukup untuk neraca energi.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana sifat Lampiran A sampai F dalam ISO 11011:2013?",
+   "opts": [
+    "Semuanya normatif dan wajib diikuti kata demi kata",
+    "Lampiran A normatif, sisanya informatif",
+    "Hanya berisi tabel faktor emisi dan tarif energi",
+    "Semuanya informatif, berisi panduan kegiatan asesmen dan kompetensi"
+   ],
+   "a": 3,
+   "explain": "Keenam lampiran ISO 11011 bersifat informatif. Lampiran A memberi pengantar asesmen energi, Lampiran B sampai E merinci kegiatan untuk aspek umum, pasokan, transmisi, dan pemakaian, dan Lampiran F membahas kompetensi. Tidak ada lampiran yang normatif, dan standar ini tidak memuat faktor emisi atau tarif energi.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam ISO 11011, apa saja yang termasuk sisi pemakaian sistem udara tekan?",
+   "opts": [
+    "Kompresor, pengering, dan tangki penampung",
+    "Mesin dan alat pneumatik, kebocoran, serta pemakaian tidak tepat",
+    "Hanya mesin produksi yang tercantum di daftar aset",
+    "Panel listrik dan transformator yang memasok kompresor"
+   ],
+   "a": 1,
+   "explain": "Sisi pemakaian mencakup semua yang memakai udara: silinder, alat tangan, peniup, termasuk kebocoran dan pemakaian tidak tepat. Kompresor, pengering, dan tangki adalah sisi pasokan. Membatasi pada daftar aset produksi akan melewatkan kebocoran. Panel dan transformator adalah bagian sistem listrik, bukan sistem udara tekan.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa saja yang diatur klausul 9 ISO 11011 tentang laporan asesmen?",
+   "opts": [
+    "Hanya ringkasan satu halaman untuk direksi",
+    "Sertifikat kelulusan auditor dan cap lembaga sertifikasi",
+    "Laporan asesmen, kerahasiaan, peluang hemat energi beserta perkiraannya, dan data untuk tinjauan pihak ketiga",
+    "Daftar harga kompresor baru dari tiga pemasok"
+   ],
+   "a": 2,
+   "explain": "Klausul 9 memuat laporan asesmen, kerahasiaan, peluang hemat energi dengan perkiraan besarnya, dan data yang cukup untuk ditinjau pihak ketiga. Ringkasan direksi boleh ada tetapi tidak cukup. ISO 11011 tidak mengatur sertifikat auditor. Penawaran harga pemasok bukan isi wajib laporan asesmen.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Apa tujuan menyusun profil baseline dalam klausul 8.2 ISO 11011?",
+   "opts": [
+    "Merekam kondisi awal tekanan, aliran, dan daya terhadap waktu sebagai pembanding perkiraan dan hasil penghematan",
+    "Menentukan merek kompresor yang harus dibeli",
+    "Menggantikan kebutuhan kalibrasi alat ukur",
+    "Menghitung pajak karbon pabrik"
+   ],
+   "a": 0,
+   "explain": "Profil baseline adalah foto kondisi awal sistem selama periode baseline. Semua perkiraan hemat dihitung terhadapnya, dan pengukuran sesudah perbaikan dibandingkan dengannya. Profil ini tidak memilih merek kompresor, tidak menggantikan kalibrasi, dan tidak menghitung pajak karbon.",
+   "bab": "inti-4"
+  }
+ ],
+ "5Y.04": [
+  {
+   "type": "theory",
+   "q": "Apa tujuan utama asesmen energi sistem pompa menurut ISO/ASME 14414:2019?",
+   "opts": [
+    "Merancang sistem pompa baru dengan efisiensi tertinggi",
+    "Mengetahui konsumsi energi sistem pompa yang ada dan menemukan cara menaikkan efisiensinya",
+    "Mensertifikasi asesor pompa yang kompeten",
+    "Memverifikasi penghematan setelah proyek selesai dipasang"
+   ],
+   "a": 1,
+   "explain": "Standar ini bertujuan menentukan konsumsi energi sistem pompa yang sudah ada dan mengidentifikasi cara memperbaiki efisiensinya, dengan melihat sistem dari energi masuk sampai kerja yang diterima proses. Desain sistem baru, sertifikasi orang, dan pengukuran serta verifikasi penghematan secara tegas berada di luar lingkup standar.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Level asesmen mana yang memperhitungkan kebutuhan sistem yang berubah-ubah dengan merekam data dalam periode yang cukup panjang?",
+   "opts": [
+    "Level 1",
+    "Level 2",
+    "Level 3",
+    "Pra-penyaringan"
+   ],
+   "a": 2,
+   "explain": "Level 3 adalah kajian kuantitatif untuk sistem yang kondisinya berubah besar, dengan logging atau penangkapan data di titik ekstrem. Level 1 adalah penyaringan kualitatif. Level 2 kuantitatif tetapi hanya memotret satu kondisi stabil. Pra-penyaringan adalah langkah awal yang wajib di semua level, bukan level tersendiri.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Kegiatan apa yang wajib dilakukan pada Level 1, Level 2, dan Level 3 sekaligus?",
+   "opts": [
+    "Pra-penyaringan peluang hemat",
+    "Logging data kondisi yang berubah",
+    "Pengukuran satu titik operasi khas",
+    "Walk-through ke seluruh sistem"
+   ],
+   "a": 0,
+   "explain": "Pra-penyaringan peluang dan identifikasi sistem berpotensi hemat wajib di ketiga level. Walk-through dan pengukuran satu titik operasi bersifat opsional di Level 1 dan baru wajib mulai Level 2. Logging kondisi yang berubah hanya wajib di Level 3 dan tidak berlaku untuk Level 1 dan 2.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana ISO/ASME 14414 mendefinisikan daya parasitik dalam sistem pompa?",
+   "opts": [
+    "Daya listrik yang hilang di kabel antara panel dan motor",
+    "Daya yang dipakai motor saat pompa berhenti",
+    "Daya cadangan yang disediakan untuk pompa siaga",
+    "Daya pada poros pompa yang tidak dipakai untuk memindahkan cairan melalui sistem"
+   ],
+   "a": 3,
+   "explain": "Daya parasitik adalah daya yang sampai ke poros pompa tetapi tidak dipakai memindahkan cairan melalui sistem, misalnya head berlebih yang habis di katup dicekik atau aliran yang dikembalikan lewat bypass. Rugi kabel adalah rugi listrik, bukan daya parasitik. Pompa yang berhenti tidak menarik daya poros, dan pompa siaga bukan definisi ini.",
+   "bab": "inti-7"
+  },
+  {
+   "type": "theory",
+   "q": "Manakah yang berada di luar lingkup ISO/ASME 14414:2019?",
+   "opts": [
+    "Pengorganisasian tim dan rencana aksi asesmen",
+    "Cara mengukur dan memverifikasi penghematan setelah rekomendasi dijalankan",
+    "Pemilihan level asesmen sesuai kebutuhan organisasi",
+    "Isi minimum laporan asesmen akhir"
+   ],
+   "a": 1,
+   "explain": "Standar ini tegas tidak mengatur pengukuran dan verifikasi penghematan setelah rekomendasi dijalankan; itu bidang metode M&V tersendiri. Pengorganisasian tim dan rencana aksi ada di klausul 4, pemilihan level di klausul 5.1, dan isi laporan di klausul 6 serta Lampiran A, jadi ketiganya termasuk lingkup.",
+   "bab": "inti-8"
+  },
+  {
+   "type": "theory",
+   "q": "Di mana pompa sentrifugal berkecepatan tetap akan bekerja dalam suatu sistem pipa?",
+   "opts": [
+    "Selalu tepat di titik efisiensi terbaik",
+    "Di titik desain yang tertulis pada papan nama",
+    "Di perpotongan kurva pompa dengan kurva sistem",
+    "Di head maksimum saat aliran nol"
+   ],
+   "a": 2,
+   "explain": "Titik operasi ditentukan oleh perpotongan kurva pompa dan kurva sistem. Pompa tidak otomatis bekerja di BEP atau di titik desain papan nama; bila sistem berbeda dari asumsi desain, titiknya bergeser. Head maksimum pada aliran nol hanya terjadi bila katup buang tertutup penuh, bukan kondisi operasi normal.",
+   "bab": "inti-4"
+  }
+ ],
+ "5Y.05": [
+  {
+   "type": "theory",
+   "q": "Menurut IEC 60034-30-1:2025, motor seperti apa yang termasuk lingkup klasifikasi kelas IE?",
+   "opts": [
+    "motor DC 0,5 sampai 500 kW dengan komutator mekanis",
+    "motor kecepatan tunggal 0,12 sampai 1.000 kW, 50 sampai 1.000 V, 2 sampai 8 kutub, untuk jaringan 50 atau 60 Hz",
+    "semua motor yang dipasok VSD, berapa pun jumlah kutubnya",
+    "motor banyak kecepatan 1 sampai 375 kW untuk jaringan 50 Hz saja"
+   ],
+   "a": 1,
+   "explain": "Edisi 2025 mencakup motor kecepatan tunggal 0,12 sampai 1.000 kW, tegangan 50 sampai 1.000 V, 2, 4, 6, atau 8 kutub, untuk jaringan sinusoidal 50 Hz atau 60 Hz. Motor DC dengan komutator mekanis dan motor banyak kecepatan justru dikecualikan. Motor yang hanya bisa jalan dengan konverter dinilai dengan standar lain, bukan standar ini.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perubahan paling penting pada IEC 60034-30-1 edisi 2025 dibanding edisi 2014?",
+   "opts": [
+    "semua batas IE1 sampai IE4 dinaikkan satu poin persen",
+    "kelas IE1 dihapus dan diganti kelas IE6",
+    "kelas IE5 dimasukkan dengan tabel batas untuk 50 Hz dan 60 Hz",
+    "lingkup daya dipersempit menjadi 0,75 sampai 375 kW"
+   ],
+   "a": 2,
+   "explain": "Edisi 2025 memasukkan kelas IE5 lengkap dengan dua tabel batas, untuk 50 Hz dan 60 Hz, serta merevisi koefisien interpolasi. Batas IE1 sampai IE4 motor 50 Hz 0,75 sampai 375 kW justru dipertahankan agar sejalan dengan aturan Eropa. Kelas IE1 tidak dihapus, tidak ada IE6, dan lingkup daya tetap 0,12 sampai 1.000 kW.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Motor mana yang dikecualikan dari klasifikasi IEC 60034-30-1:2025?",
+   "opts": [
+    "motor induksi 4 kutub 15 kW untuk pompa",
+    "motor bergigi (geared motor) 2,2 kW",
+    "motor pembuang asap dengan kelas suhu 300 °C",
+    "motor kecepatan tunggal 10 kutub"
+   ],
+   "a": 3,
+   "explain": "Motor kecepatan tunggal dengan 10 kutub atau lebih tidak dicakup. Motor induksi 4 kutub 15 kW jelas termasuk. Motor bergigi juga termasuk, termasuk yang poros dan flensanya tidak standar. Motor pembuang asap sampai kelas suhu 400 °C juga dicakup, jadi kelas 300 °C masih termasuk.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Untuk motor induksi tiga fase, metode uji IEC 60034-2-1:2024 mana yang menjumlahkan rugi-rugi dengan rugi beban tambahan dari metode rugi sisa?",
+   "opts": [
+    "metode 2-1-1B",
+    "metode 2-1-1A",
+    "metode 2-1-1D",
+    "metode 2-1-1H"
+   ],
+   "a": 0,
+   "explain": "Metode 2-1-1B adalah penjumlahan rugi dengan rugi beban tambahan yang ditentukan dari rugi sisa uji berbeban, dan merupakan metode pilihan yang umum. Metode 2-1-1A mengukur langsung daya masuk dan torsi. Metode 2-1-1D adalah uji back-to-back dua mesin untuk uji lapangan. Metode 2-1-1H memakai parameter rangkaian ekivalen.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam IEC 61800-9-2, apa yang dinilai dengan kelas IES?",
+   "opts": [
+    "motor yang dioperasikan langsung dari jaringan",
+    "sistem penggerak lengkap (PDS), yaitu modul penggerak ditambah motor",
+    "modul penggerak (CDM) saja tanpa motor",
+    "fan berpenggerak pada kecepatan maksimum"
+   ],
+   "a": 1,
+   "explain": "Kelas IES dipakai untuk PDS, yaitu CDM dan motor bersama, dan pada edisi 2023 diperluas sampai IES5. Motor operasi jaringan memakai kelas IE dari IEC 60034-30-1. CDM saja memakai kelas IE0 sampai IE2 di IEC 61800-9-2. Fan berpenggerak dinilai dengan ISO 12759-4.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam seri ISO 12759, kategori instalasi B berarti susunan fan seperti apa?",
+   "opts": [
+    "masuk bersaluran dan keluar bebas",
+    "masuk dan keluar bebas tanpa partisi",
+    "masuk bebas dan keluar bersaluran",
+    "masuk dan keluar sama-sama bersaluran"
+   ],
+   "a": 2,
+   "explain": "Kategori B adalah masuk bebas dan keluar bersaluran. Masuk bersaluran dan keluar bebas adalah kategori C. Masuk dan keluar bebas tanpa partisi adalah kategori E, misalnya jet fan. Masuk dan keluar bersaluran adalah kategori D. Efisiensi fan harus selalu dirujuk ke kategori instalasinya.",
+   "bab": "inti-6"
+  }
+ ],
+ "5Y.06": [
+  {
+   "type": "theory",
+   "q": "Menurut ASME EA-3, bagian apa saja yang harus dipandang sebagai satu sistem saat asesmen energi sistem uap?",
+   "opts": [
+    "boiler saja, karena bahan bakar hanya terbakar di boiler",
+    "pembangkitan, distribusi, pemakaian akhir, dan pengembalian kondensat serta kogenerasi bila ada",
+    "pipa distribusi dan steam trap, karena di situlah kebocoran terjadi",
+    "alat proses pemakai uap saja, karena di sana uap diubah menjadi produk"
+   ],
+   "a": 1,
+   "explain": "ASME EA-3 memandang sistem uap dari masukan energi sampai kerja yang dihasilkan: pembangkit uap, distribusi, pemakaian akhir, serta pengembalian kondensat dan kogenerasi bila ada. Memeriksa boiler saja melewatkan rugi trap dan kondensat. Fokus hanya pada pipa atau hanya pada alat proses juga membuat peluang besar di bagian lain terlewat.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa status ASME EA-3 per Desember 2026 yang perlu ditulis benar di laporan asesmen?",
+   "opts": [
+    "edisi 2009, ditegaskan ulang pada 2019 tanpa perubahan isi, dan berstatus stabilized maintenance",
+    "edisi 2023 yang menggantikan edisi 2009 sepenuhnya",
+    "sudah ditarik dan diganti ISO 50001",
+    "masih berupa rancangan yang belum terbit"
+   ],
+   "a": 0,
+   "explain": "Halaman resmi ASME mencantumkan EA-3-2009 (R2019): edisi 2009 ditegaskan ulang pada 2019 dan kini dalam status stabilized maintenance, artinya tetap berlaku tetapi tidak direvisi rutin. Tidak ada edisi 2023. ISO 50001 adalah standar sistem manajemen energi, bukan pengganti metode asesmen uap. Standar ini juga sudah terbit sejak 2009, bukan rancangan.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa auditor lebih memilih metode tidak langsung daripada metode langsung saat mencari perbaikan boiler?",
+   "opts": [
+    "karena metode tidak langsung tidak memerlukan alat ukur apa pun",
+    "karena metode langsung dilarang oleh peraturan",
+    "karena metode tidak langsung selalu memberi efisiensi yang lebih tinggi",
+    "karena metode tidak langsung merinci setiap rugi sehingga terlihat rugi mana yang harus ditekan"
+   ],
+   "a": 3,
+   "explain": "Metode tidak langsung menghitung efisiensi dari 100% dikurangi rugi gas buang kering, uap air, bahan bakar tidak terbakar, radiasi, dan lainnya, sehingga penyebab rendahnya efisiensi terlihat. Metode ini justru butuh penganalisis gas dan termometer. Metode langsung tidak dilarang dan tetap berguna untuk tren. Kedua metode seharusnya memberi hasil yang mendekati, bukan selalu lebih tinggi.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa kadar O2 gas buang dipakai sebagai acuan menyetel udara pembakaran boiler?",
+   "opts": [
+    "karena O2 menunjukkan langsung kadar sulfur bahan bakar",
+    "karena O2 sisa di gas buang mencerminkan besarnya udara lebih yang ikut dipanaskan lalu dibuang",
+    "karena O2 yang tinggi selalu berarti pembakaran sempurna dan aman",
+    "karena peraturan ketenagakerjaan menetapkan batas O2 untuk setiap boiler"
+   ],
+   "a": 1,
+   "explain": "O2 sisa di gas buang berasal dari udara yang tidak terpakai dalam pembakaran, jadi makin tinggi O2 makin besar udara lebih dan makin besar rugi gas buang. O2 tidak mengukur sulfur. O2 tinggi memang menjauhi CO, tetapi boros. Peraturan operator pesawat uap tidak menetapkan angka O2; target ditentukan dari uji pembakaran tiap boiler.",
+   "bab": "inti-3"
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi steam trap yang benar dalam sistem uap?",
+   "opts": [
+    "menahan kondensat di alat agar panasnya habis terpakai",
+    "menurunkan tekanan uap sebelum masuk ke alat proses",
+    "membuang kondensat serta udara dan gas tak terkondensasi, sambil menahan uap",
+    "mengukur laju aliran uap yang dipakai setiap mesin"
+   ],
+   "a": 2,
+   "explain": "Steam trap membuang kondensat, udara, dan gas tak terkondensasi secara otomatis, tetapi menahan uap agar tetap bekerja di alat. Menahan kondensat justru membuat alat terendam dan lambat panas. Menurunkan tekanan adalah tugas katup penurun tekanan. Mengukur aliran adalah tugas meter uap, bukan trap.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut Permenaker 4/2025, kewenangan apa yang dimiliki operator pesawat uap kelas I tetapi tidak dimiliki operator kelas II?",
+   "opts": [
+    "melayani sterilizer dan pemanas minyak semua ukuran",
+    "menghentikan pesawat uap bila perlengkapan keselamatan rusak",
+    "mengisi buku laporan harian pengoperasian pesawat uap",
+    "melayani ketel uap lebih dari 10 ton/jam dan mengawasi operator kelas II"
+   ],
+   "a": 3,
+   "explain": "Kelas I berwenang melayani ketel uap berkapasitas lebih dari 10 ton/jam dan mengawasi operator kelas II bila dibutuhkan beberapa operator. Melayani sterilizer dan pemanas minyak semua ukuran adalah kewenangan kedua kelas. Menghentikan pesawat bila perlengkapan keselamatan rusak juga kewenangan keduanya. Mengisi buku laporan harian adalah kewajiban kedua kelas.",
+   "bab": "inti-8"
+  }
+ ],
+ "6Y.01": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 14064-1:2018, apa yang ditetapkan oleh batas organisasi dalam inventarisasi GRK?",
+   "opts": [
+    "jenis gas yang dihitung dan nilai GWP yang dipakai",
+    "fasilitas mana yang emisinya dikonsolidasikan, dengan pendekatan kendali atau bagian ekuitas",
+    "kategori emisi tidak langsung yang dianggap signifikan",
+    "tahun dasar dan ambang penghitungan ulang"
+   ],
+   "a": 1,
+   "explain": "Batas organisasi menjawab fasilitas mana yang emisinya dijumlahkan, memakai pendekatan kendali (finansial atau operasional) atau bagian ekuitas. Jenis gas dan GWP adalah urusan kuantifikasi. Kategori signifikan adalah urusan batas pelaporan. Tahun dasar diatur di klausul 6.4, bukan bagian dari batas organisasi.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Listrik yang dibeli dari PLN dan uap yang dibeli dari kawasan industri masuk kategori apa dalam ISO 14064-1:2018?",
+   "opts": [
+    "kategori 1, emisi langsung",
+    "kategori 3, emisi tidak langsung dari transportasi",
+    "kategori 2, emisi tidak langsung dari energi impor",
+    "kategori 4, emisi tidak langsung dari produk yang dipakai"
+   ],
+   "a": 2,
+   "explain": "Listrik dan uap yang dibeli adalah energi impor, sehingga emisinya masuk kategori 2 yang setara cakupan 2. Kategori 1 untuk sumber milik sendiri seperti boiler dan genset. Kategori 3 untuk transportasi. Kategori 4 untuk barang dan jasa yang dibeli, bukan energi impor.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana padanan enam kategori ISO 14064-1:2018 dengan cakupan 1, 2, dan 3 dalam GHG Protocol?",
+   "opts": [
+    "kategori 1 setara cakupan 1, kategori 2 setara cakupan 2, kategori 3 sampai 6 menutup cakupan 3",
+    "kategori 1 dan 2 setara cakupan 1, kategori 3 sampai 6 setara cakupan 2",
+    "kategori 1 sampai 3 setara cakupan 1, kategori 4 sampai 6 setara cakupan 3",
+    "kategori 2 setara cakupan 1, kategori 1 setara cakupan 2, sisanya cakupan 3"
+   ],
+   "a": 0,
+   "explain": "Kategori 1 adalah emisi langsung seperti cakupan 1. Kategori 2 adalah energi impor seperti cakupan 2. Kategori 3 sampai 6 merinci emisi tidak langsung lain yang dalam GHG Protocol tergabung di cakupan 3. Pasangan lain mencampur emisi langsung dengan tidak langsung atau membalik urutannya.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan potensi pemanasan global (GWP) dalam inventarisasi GRK?",
+   "opts": [
+    "persen kenaikan suhu bumi akibat emisi satu organisasi",
+    "faktor pengali yang mengubah liter bahan bakar menjadi kilogram CO2",
+    "batas emisi yang boleh dilepas organisasi setiap tahun",
+    "bobot kemampuan satu gas memerangkap panas dibanding CO2 dalam jangka tertentu, biasanya 100 tahun"
+   ],
+   "a": 3,
+   "explain": "GWP membandingkan daya pemanasan satu kilogram gas dengan satu kilogram CO2, biasanya untuk jangka 100 tahun, sehingga gas berbeda bisa dijumlahkan dalam CO2e. Pengali liter ke kilogram CO2 adalah faktor emisi, bukan GWP. Batas emisi adalah kuota regulasi. GWP tidak menyatakan kenaikan suhu akibat satu organisasi.",
+   "bab": "inti-5"
+  },
+  {
+   "type": "theory",
+   "q": "Kapan tahun dasar inventarisasi GRK perlu dihitung ulang menurut prinsip klausul 6.4.2?",
+   "opts": [
+    "setiap kali produksi naik atau turun lebih dari 5%",
+    "bila terjadi perubahan kumulatif signifikan seperti akuisisi, divestasi, perubahan metode, atau temuan kesalahan",
+    "setiap lima tahun tanpa melihat ada perubahan atau tidak",
+    "hanya bila verifikator pihak ketiga memintanya"
+   ],
+   "a": 1,
+   "explain": "Tahun dasar dihitung ulang bila perubahan batas, metode, faktor, atau kesalahan menghasilkan perubahan kumulatif yang melewati ambang signifikansi organisasi. Naik turun produksi adalah pertumbuhan organik dan tidak memicu penghitungan ulang. Jadwal lima tahunan tidak dikenal standar. Keputusan mengikuti prosedur organisasi sendiri, bukan permintaan verifikator saja.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Peraturan presiden mana yang saat ini berlaku sebagai dasar penyelenggaraan instrumen nilai ekonomi karbon di Indonesia?",
+   "opts": [
+    "Perpres 98/2021, karena belum pernah diubah",
+    "Perpres 61/2011 tentang rencana aksi nasional penurunan emisi",
+    "Perpres 110/2025, yang mencabut Perpres 98/2021",
+    "UU 32/2009 tanpa peraturan presiden turunan"
+   ],
+   "a": 2,
+   "explain": "Perpres 110/2025 tentang Penyelenggaraan Instrumen Nilai Ekonomi Karbon dan Pengendalian Emisi Gas Rumah Kaca Nasional berlaku sejak Oktober 2025 dan mencabut Perpres 98/2021. Jadi Perpres 98/2021 tidak lagi menjadi rujukan. Perpres 61/2011 adalah aturan lama tentang rencana aksi. UU 32/2009 adalah undang-undang lingkungan hidup, bukan pengatur rinci instrumen nilai ekonomi karbon.",
+   "bab": "inti-8"
+  }
+ ],
+ "6Y.02": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 14068-1, apa arti kata karbon dalam istilah netralitas karbon?",
+   "opts": [
+    "hanya gas karbon dioksida dari pembakaran bahan bakar fosil",
+    "semua gas rumah kaca yang disetarakan ke CO2e dengan GWP",
+    "hanya CO2 dan metana karena keduanya paling banyak",
+    "karbon padat seperti batubara dan arang yang dipakai pabrik"
+   ],
+   "a": 1,
+   "explain": "Standar ini memakai kata karbon sebagai singkatan untuk semua GRK, termasuk CH4, N2O, dan gas berfluor, lalu menyetarakannya ke CO2e dengan GWP. Membatasi hanya pada CO2, atau hanya CO2 dan metana, membuat jejak karbon terlalu kecil. Karbon padat seperti batubara adalah bahan bakar, bukan pengertian karbon dalam standar.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Subjek mana yang tidak dimaksudkan untuk klaim netralitas karbon menurut ruang lingkup ISO 14068-1?",
+   "opts": [
+    "perusahaan manufaktur beserta pabriknya",
+    "konser musik dua hari di Jakarta",
+    "sebuah provinsi yang melaporkan capaian iklimnya",
+    "satu merek kopi kemasan"
+   ],
+   "a": 2,
+   "explain": "Ruang lingkup standar mencakup organisasi dan produk, termasuk acara dan bangunan. Standar ini tidak dimaksudkan untuk wilayah seperti negara, provinsi, atau kota. Perusahaan termasuk subjek organisasi. Konser dan kopi kemasan termasuk subjek produk, karena acara dan barang diperlakukan sebagai produk.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Apa urutan hierarki pengelolaan netralitas karbon menurut klausul 5.2?",
+   "opts": [
+    "kurangi emisi dan tingkatkan penyerapan di rantai nilai dulu, lalu imbangi sisanya dengan kredit",
+    "beli kredit untuk seluruh emisi, lalu kurangi emisi bila ada dana",
+    "imbangi emisi kategori 1 dengan kredit, lalu kurangi emisi kategori 2",
+    "pilih antara mengurangi emisi atau membeli kredit sesuai mana yang lebih murah"
+   ],
+   "a": 0,
+   "explain": "Hierarki mendahulukan pengurangan emisi langsung dan tidak langsung serta peningkatan penyerapan di dalam rantai nilai. Kredit hanya untuk jejak karbon yang tersisa. Membeli kredit lebih dulu membalik hierarki. Memilih berdasarkan harga saja juga melanggar hierarki. Membagi perlakuan per kategori tidak dikenal dalam standar.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Kredit karbon seperti apa yang memenuhi kriteria klausul 11.2 untuk penyeimbangan?",
+   "opts": [
+    "kredit ex-ante dari penanaman pohon yang dijadwalkan tahun depan",
+    "kredit yang sudah dipakai perusahaan lain untuk klaimnya sendiri",
+    "kredit dari proyek yang diwajibkan peraturan sehingga pasti berjalan",
+    "kredit ex-post yang nyata, tambahan, terukur, terverifikasi, dan belum diklaim pihak lain"
+   ],
+   "a": 3,
+   "explain": "Klausul 11.2 mensyaratkan kredit yang nyata, tambahan, terukur, permanen atau dilindungi dari pembalikan, terverifikasi, ex-post, dan belum dipakai pihak lain. Kredit ex-ante hanya janji masa depan. Kredit yang sudah dipakai pihak lain menimbulkan klaim ganda. Proyek yang memang diwajibkan peraturan diragukan sifat tambahannya.",
+   "bab": "inti-6"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perubahan ISO 14068:2026 dibanding ISO 14068-1:2023 menurut kata pengantarnya?",
+   "opts": [
+    "kredit penghindaran tidak lagi boleh dipakai",
+    "judulnya diperbarui dan nomor bagiannya dihapus, sebagai revisi kecil",
+    "verifikasi pihak ketiga dihapus dan diganti deklarasi sendiri",
+    "klausul bertambah menjadi 20 dengan struktur harmonis"
+   ],
+   "a": 1,
+   "explain": "ISO 14068:2026 membatalkan dan menggantikan edisi 2023 sebagai revisi kecil. Perubahan yang disebut hanya judul yang diperbarui dan penghapusan nomor bagian. Susunan 13 klausul dan empat lampiran tetap. Tidak ada larangan kredit penghindaran, verifikasi tetap dirujuk ke ISO 14064-3, dan jumlah klausul tidak berubah.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan netral karbon menurut ISO 14068-1 dengan net zero untuk organisasi?",
+   "opts": [
+    "keduanya sama persis dan boleh dipakai bergantian di label produk",
+    "net zero boleh memakai kredit apa saja, netral karbon hanya kredit penyerapan",
+    "netral karbon adalah jalur bertahap yang boleh memakai kredit pengurangan dan penyerapan, net zero menuntut emisi tinggal residu dan umumnya hanya diimbangi penyerapan",
+    "netral karbon hanya untuk produk, net zero hanya untuk acara"
+   ],
+   "a": 2,
+   "explain": "Netral karbon dalam standar ini dipandang sebagai jalur perbaikan, dengan kredit pengurangan maupun penyerapan yang memenuhi kriteria. Net zero organisasi menuntut emisi turun sampai tinggal emisi residu dan penyeimbangan umumnya dibatasi pada kredit penyerapan. Kedua istilah tidak sama. Ketentuan kredit pada pilihan kedua terbalik. Netral karbon berlaku untuk organisasi dan produk.",
+   "bab": "inti-1"
+  }
+ ],
+ "6Y.03": [
+  {
+   "type": "theory",
+   "q": "Menurut ISO 50100:2026, apa yang dimaksud dengan ERGE yang wajib diturunkan organisasi?",
+   "opts": [
+    "Seluruh emisi GRK Cakupan 1, 2, dan 3 dari semua kegiatan organisasi",
+    "Emisi Cakupan 1 dari konsumsi energi ditambah emisi Cakupan 2, dengan Cakupan 3 terkait energi sebagai pilihan",
+    "Hanya emisi CO2 dari listrik yang dibeli dari jaringan",
+    "Emisi proses produksi dan kebocoran refrigeran"
+   ],
+   "a": 1,
+   "explain": "ERGE adalah emisi Cakupan 1 yang berasal dari konsumsi energi ditambah emisi Cakupan 2 dari energi yang dibeli; Cakupan 3 terkait energi boleh dimasukkan. Seluruh emisi Cakupan 1 sampai 3 adalah lingkup inventaris GRK, bukan ERGE. Listrik saja terlalu sempit karena bahan bakar boiler dan genset juga termasuk. Emisi proses dan refrigeran justru tidak masuk karena bukan dari konsumsi energi.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Jenis penurunan apa yang harus dibuktikan organisasi menurut klausul 1 ISO 50100:2026?",
+   "opts": [
+    "Penurunan intensitas tCO2e per ton produk",
+    "Penurunan konsumsi energi ternormalisasi",
+    "Penurunan ERGE absolut dalam tCO2e per tahun yang selaras dengan target",
+    "Penurunan biaya energi tahunan"
+   ],
+   "a": 2,
+   "explain": "Klausul 1 menuntut bukti penurunan ERGE absolut yang selaras dengan target, dan satuannya tCO2e per tahun. Intensitas bisa turun sementara emisi absolut naik bila produksi tumbuh. Konsumsi ternormalisasi adalah ukuran kinerja energi ISO 50001, bukan ukuran ERGE. Biaya energi bisa turun karena tarif berubah tanpa emisi ikut turun.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan validasi dan verifikasi klaim dalam ISO 50100?",
+   "opts": [
+    "Validasi dilakukan internal, verifikasi dilakukan oleh pemerintah",
+    "Validasi menilai kebenaran data masa lalu, verifikasi menilai rencana masa depan",
+    "Keduanya sama, hanya beda istilah antarnegara",
+    "Validasi menilai kewajaran klaim tentang rencana masa depan, verifikasi menilai kebenaran klaim tentang hasil yang sudah terjadi"
+   ],
+   "a": 3,
+   "explain": "Istilah keduanya diambil dari ISO/IEC 17029. Validasi menguji kewajaran asumsi dan metode di balik rencana, sedangkan verifikasi menguji kebenaran klaim berdasarkan data historis. Pilihan yang menukar keduanya terbalik. Keduanya bukan istilah yang sama, dan keduanya dapat dilakukan lembaga penilai pihak ketiga, bukan dibedakan oleh pelakunya.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana ISO 50100:2026 mendefinisikan tahun dasar untuk ERGE?",
+   "opts": [
+    "Periode historis 12 bulan berurutan, boleh bukan tahun kalender dan boleh rata-rata beberapa periode",
+    "Wajib tahun kalender 2019 untuk semua organisasi",
+    "Tahun ketika organisasi pertama kali bersertifikat ISO 50001",
+    "Rata-rata lima tahun terakhir yang wajib dipakai semua organisasi"
+   ],
+   "a": 0,
+   "explain": "Tahun dasar adalah periode historis 12 bulan berurutan sebagai pembanding penurunan ERGE. Periodenya tidak harus Januari sampai Desember, dan boleh berupa rata-rata beberapa periode. Tidak ada tahun dasar tunggal yang diwajibkan untuk semua organisasi. Tahun sertifikasi ISO 50001 tidak ada hubungannya, dan rata-rata lima tahun hanyalah salah satu pilihan, bukan kewajiban.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Apa status ISO 50100:2026 bila dibandingkan dengan ISO 50001:2018?",
+   "opts": [
+    "ISO 50100 menggantikan ISO 50001 mulai 2026",
+    "ISO 50100 adalah standar sistem manajemen yang wajib disertifikasi bersama ISO 50001",
+    "ISO 50100 bukan standar sistem manajemen; prosesnya dapat diintegrasikan ke SME ISO 50001 atau sistem lain",
+    "ISO 50100 hanya berlaku bagi organisasi yang belum memiliki ISO 50001"
+   ],
+   "a": 2,
+   "explain": "Pendahuluan ISO 50100 menyatakan dokumen ini bukan standar sistem manajemen, tetapi prosesnya dapat diintegrasikan dengan SME atau sistem lain. ISO 50001:2018 tetap berlaku dan tidak digantikan. ISO 50100 tidak dipakai untuk sertifikasi sistem. Standar ini justru paling mudah diterapkan oleh organisasi yang sudah memiliki ISO 50001.",
+   "bab": "inti-2"
+  },
+  {
+   "type": "theory",
+   "q": "Jika perusahaan ingin mengklaim produknya netral karbon, standar apa yang mengatur klaim itu menurut pendahuluan ISO 50100?",
+   "opts": [
+    "ISO 50100:2026 klausul 12",
+    "ISO 14068-1 tentang netralitas karbon",
+    "ISO 50001:2018 klausul 9",
+    "ISO 50006:2023"
+   ],
+   "a": 1,
+   "explain": "Catatan di pendahuluan ISO 50100 menyebut klaim netralitas karbon diatur ISO 14068-1. Klausul 12 ISO 50100 hanya mengatur klaim tentang rencana atau capaian target ERGE. ISO 50001 klausul 9 membahas evaluasi kinerja sistem manajemen energi. ISO 50006 membahas garis dasar dan indikator kinerja energi, bukan klaim emisi.",
+   "bab": "inti-1"
+  }
+ ],
+ "6Y.04": [
+  {
+   "type": "theory",
+   "q": "Ruang lingkup ISO 46001 menyebut tiga pendekatan untuk mencapai pemakaian air yang efisien. Apa tiga pendekatan itu?",
+   "opts": [
+    "kurangi, ganti, dan pakai ulang",
+    "ukur, laporkan, dan verifikasi",
+    "rencanakan, kerjakan, dan periksa",
+    "kumpulkan, olah, dan buang"
+   ],
+   "a": 0,
+   "explain": "Ruang lingkup ISO 46001 menyebut pendekatan kurangi, ganti, dan pakai ulang: mengurangi kebutuhan, mengganti air minum dengan sumber lain, dan memakai ulang air. Ukur, laporkan, verifikasi adalah pola pelaporan emisi. Rencanakan, kerjakan, periksa adalah bagian siklus PDCA, bukan pendekatan efisiensi air. Kumpulkan, olah, buang menggambarkan pengelolaan limbah, bukan efisiensi air.",
+   "bab": "teori"
+  },
+  {
+   "type": "theory",
+   "q": "Dalam ISO 46001, apa yang dimaksud dengan indikator aktivitas usaha?",
+   "opts": [
+    "biaya air per bulan yang tercantum di tagihan PDAM",
+    "besaran kegiatan inti yang menggerakkan pemakaian air, misalnya ton produk atau kamar terisi",
+    "jumlah meter air yang terpasang di lokasi",
+    "persentase air tak tercatat dalam neraca air"
+   ],
+   "a": 1,
+   "explain": "Indikator aktivitas usaha adalah ukuran kegiatan inti di lokasi yang memengaruhi pemakaian air, seperti ton produk, tamu-malam, atau pasien-hari. Indikator inilah yang menjadi pembagi indikator efisiensi air. Biaya tagihan adalah data keuangan. Jumlah meter adalah sarana pengukuran. Persentase air tak tercatat adalah hasil neraca air, bukan ukuran kegiatan.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Pada nomor klausul berapa ISO 46001:2019 meminta organisasi melakukan tinjauan pemakaian air?",
+   "opts": [
+    "4.3",
+    "8.1",
+    "6.2.4",
+    "9.3"
+   ],
+   "a": 2,
+   "explain": "Tinjauan pemakaian air ada di klausul 6.2.4, bagian perencanaan tujuan efisiensi air. Klausul 4.3 menetapkan lingkup sistem. Klausul 8.1 berisi perencanaan dan pengendalian operasi. Klausul 9.3 berisi tinjauan manajemen oleh pimpinan, yang memakai hasil tinjauan air tetapi bukan tempat tinjauan itu dilakukan.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Lampiran informatif mana dalam ISO 46001:2019 yang memberi panduan menyusun diagram neraca air?",
+   "opts": [
+    "Lampiran A",
+    "Lampiran B",
+    "Lampiran D",
+    "Lampiran C"
+   ],
+   "a": 3,
+   "explain": "Lampiran C berisi panduan menyusun diagram neraca air. Lampiran A adalah panduan umum penggunaan standar klausul demi klausul. Lampiran B memuat contoh skenario efisiensi air. Lampiran D memuat contoh indikator aktivitas usaha. Semua lampiran itu informatif, jadi dipakai sebagai panduan dan bukan persyaratan audit.",
+   "bab": "inti-1"
+  },
+  {
+   "type": "theory",
+   "q": "Menurut ISO 46001, baseline efisiensi air adalah tingkat acuan dari besaran apa?",
+   "opts": [
+    "total tagihan air selama satu tahun",
+    "air yang dipakai per indikator aktivitas usaha, tanpa menghitung dua kali air yang diolah ulang",
+    "debit maksimum pompa sumur dalam",
+    "jumlah kebocoran yang ditemukan saat uji aliran malam"
+   ],
+   "a": 1,
+   "explain": "Baseline adalah tingkat acuan air yang dipakai per indikator aktivitas usaha. Air yang dipakai di sini adalah pemakaian bersih, sehingga air yang diolah lalu dipakai lagi tidak dihitung dua kali. Tagihan adalah ukuran biaya, bukan efisiensi. Debit pompa adalah kapasitas peralatan. Kebocoran adalah salah satu komponen neraca, bukan acuan kinerja.",
+   "bab": "inti-4"
+  },
+  {
+   "type": "theory",
+   "q": "Edisi ISO 46001 mana yang menjadi kriteria audit pada Desember 2026?",
+   "opts": [
+    "ISO 46001:2019 beserta Amd 1:2024",
+    "ISO 46001:2026 edisi kedua yang sudah terbit",
+    "ISO/CD 46001 karena draf komite sudah dikonsultasikan",
+    "ISO 46001:2016 edisi percobaan"
+   ],
+   "a": 0,
+   "explain": "Acuan yang berlaku adalah ISO 46001:2019 beserta Amandemen 1:2024 tentang perubahan aksi iklim. Edisi kedua belum terbit; draf komitenya, ISO/CD 46001, baru memasuki konsultasi pada November 2026 dan isinya masih bisa berubah, jadi tidak boleh dipakai sebagai kriteria audit. Tidak ada edisi 2016.",
+   "bab": "inti-1"
+  }
  ]
 };

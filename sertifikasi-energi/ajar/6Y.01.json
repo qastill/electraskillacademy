@@ -1,0 +1,1496 @@
+{
+  "kode": "6Y.01",
+  "tujuan": {
+    "kenapa": [
+      {
+        "k": "Perumpamaan",
+        "t": "Inventarisasi GRK seperti pembukuan keuangan untuk karbon: ada batas perusahaan, daftar pos, kurs yang jelas, tahun pembanding, dan buku yang bisa diaudit."
+      },
+      {
+        "k": "Permintaan pasar",
+        "t": "Pembeli ekspor, investor, dan bank makin sering meminta angka emisi yang bisa diverifikasi, bukan sekadar perkiraan."
+      },
+      {
+        "k": "Regulasi Indonesia",
+        "t": "Perpres 110/2025 tentang nilai ekonomi karbon menggantikan Perpres 98/2021, dan inventarisasi yang rapi menjadi bahan dasar untuk mengikutinya."
+      },
+      {
+        "k": "Kaitan energi",
+        "t": "Sebagian besar emisi kategori 1 dan 2 berasal dari energi, jadi data audit energi dan ISO 50001 langsung menjadi data aktivitas."
+      }
+    ],
+    "bisa": [
+      "Menetapkan batas organisasi dengan pendekatan kendali atau bagian ekuitas dan menghitung emisi konsolidasi grup.",
+      "Mengelompokkan sumber ke enam kategori emisi dan menyaring emisi tidak langsung dengan kriteria signifikansi tertulis.",
+      "Menghitung emisi bahan bakar, listrik, refrigeran, dan metana dalam ton CO2e dengan faktor emisi dan GWP yang sumbernya jelas.",
+      "Menghitung ulang tahun dasar setelah divestasi dan menggabungkan ketidakpastian inventarisasi.",
+      "Menyusun laporan GRK yang memuat informasi wajib dan menyiapkan verifikasi menurut ISO 14064-3."
+    ],
+    "hasil": "Satu berkas inventarisasi GRK untuk satu pabrik: pernyataan batas, daftar sumber per kategori dengan hasil penyaringan, lembar hitung per sumber dan per gas, register faktor emisi dan GWP, catatan tahun dasar, penilaian ketidakpastian, dan draf laporan GRK.",
+    "bekal": "Sebaiknya kamu sudah bisa membaca tagihan listrik dan bahan bakar, serta mengenal satuan energi seperti kWh, MWh, dan GJ."
+  },
+  "singkatan": [
+    {
+      "s": "GRK",
+      "p": "Gas Rumah Kaca",
+      "a": "Gas di atmosfer yang memerangkap panas, misalnya karbon dioksida, metana, dan dinitrogen oksida."
+    },
+    {
+      "s": "ISO",
+      "p": "International Organization for Standardization",
+      "a": "Organisasi internasional penyusun standar, termasuk seri ISO 14064 tentang gas rumah kaca."
+    },
+    {
+      "s": "CO2e",
+      "p": "Karbon dioksida ekuivalen",
+      "a": "Satuan bersama untuk menjumlahkan berbagai gas rumah kaca setelah dikalikan GWP."
+    },
+    {
+      "s": "CH4",
+      "p": "Metana",
+      "a": "Gas rumah kaca dari limbah organik, kebocoran gas bumi, dan pembakaran tidak sempurna."
+    },
+    {
+      "s": "N2O",
+      "p": "Dinitrogen oksida",
+      "a": "Gas rumah kaca dari pembakaran dan pupuk nitrogen, dengan GWP ratusan kali CO2."
+    },
+    {
+      "s": "HFC",
+      "p": "Hidrofluorokarbon",
+      "a": "Kelompok refrigeran berfluor pada AC dan chiller, misalnya R-32 dan R-410A."
+    },
+    {
+      "s": "PFC",
+      "p": "Perfluorokarbon",
+      "a": "Kelompok gas berfluor dari industri tertentu, misalnya peleburan aluminium."
+    },
+    {
+      "s": "SF6",
+      "p": "Sulfur heksafluorida",
+      "a": "Gas isolasi pada pemutus tenaga tegangan tinggi dengan GWP sangat besar."
+    },
+    {
+      "s": "NF3",
+      "p": "Nitrogen trifluorida",
+      "a": "Gas berfluor yang dipakai di industri elektronik dan panel surya."
+    },
+    {
+      "s": "GWP",
+      "p": "Global Warming Potential",
+      "a": "Potensi pemanasan global, yaitu bobot daya pemanasan satu gas dibanding CO2 dalam jangka 100 tahun."
+    },
+    {
+      "s": "IPCC",
+      "p": "Intergovernmental Panel on Climate Change",
+      "a": "Panel antarpemerintah tentang perubahan iklim yang menerbitkan pedoman inventarisasi dan laporan penilaian."
+    },
+    {
+      "s": "AR4",
+      "p": "Fourth Assessment Report",
+      "a": "Laporan penilaian keempat IPCC tahun 2007, sumber GWP lama."
+    },
+    {
+      "s": "AR5",
+      "p": "Fifth Assessment Report",
+      "a": "Laporan penilaian kelima IPCC tahun 2014; GWP CH4 28 dan N2O 265."
+    },
+    {
+      "s": "AR6",
+      "p": "Sixth Assessment Report",
+      "a": "Laporan penilaian keenam IPCC; GWP CH4 fosil 29,8, CH4 nonfosil 27,0, dan N2O 273."
+    },
+    {
+      "s": "GHG",
+      "p": "Greenhouse Gas",
+      "a": "Istilah bahasa Inggris untuk gas rumah kaca, misalnya dalam nama GHG Protocol."
+    },
+    {
+      "s": "PLN",
+      "p": "Perusahaan Listrik Negara",
+      "a": "Perusahaan negara yang menyalurkan listrik jaringan di Indonesia."
+    },
+    {
+      "s": "PLTS",
+      "p": "Pembangkit Listrik Tenaga Surya",
+      "a": "Pembangkit dari panel surya, misalnya PLTS atap di pabrik atau gedung."
+    },
+    {
+      "s": "PLTU",
+      "p": "Pembangkit Listrik Tenaga Uap",
+      "a": "Pembangkit berbahan bakar batubara atau lainnya yang memutar turbin uap."
+    },
+    {
+      "s": "PLTD",
+      "p": "Pembangkit Listrik Tenaga Diesel",
+      "a": "Pembangkit bermesin diesel, banyak dipakai di pulau kecil."
+    },
+    {
+      "s": "ESDM",
+      "p": "Energi dan Sumber Daya Mineral",
+      "a": "Kementerian yang menerbitkan faktor emisi jaringan listrik Indonesia."
+    },
+    {
+      "s": "KESDM",
+      "p": "Kementerian Energi dan Sumber Daya Mineral",
+      "a": "Singkatan lain untuk Kementerian ESDM."
+    },
+    {
+      "s": "IPAL",
+      "p": "Instalasi Pengolahan Air Limbah",
+      "a": "Fasilitas pengolah air limbah; bila anaerob, ia menghasilkan metana."
+    },
+    {
+      "s": "LPG",
+      "p": "Liquefied Petroleum Gas",
+      "a": "Gas minyak bumi cair untuk dapur dan pemanas."
+    },
+    {
+      "s": "MMBTU",
+      "p": "Million British Thermal Units",
+      "a": "Satuan energi tagihan gas bumi; 1 MMBTU sama dengan 1,055 GJ."
+    },
+    {
+      "s": "TJ",
+      "p": "Terajoule",
+      "a": "Satu juta megajoule atau seribu GJ, satuan energi faktor emisi IPCC."
+    },
+    {
+      "s": "NEK",
+      "p": "Nilai Ekonomi Karbon",
+      "a": "Nilai atas setiap unit emisi yang dijalankan melalui instrumen seperti perdagangan karbon."
+    },
+    {
+      "s": "OJK",
+      "p": "Otoritas Jasa Keuangan",
+      "a": "Lembaga yang mengawasi bursa karbon di Indonesia."
+    },
+    {
+      "s": "KAN",
+      "p": "Komite Akreditasi Nasional",
+      "a": "Lembaga akreditasi Indonesia, termasuk untuk lembaga validasi dan verifikasi GRK."
+    },
+    {
+      "s": "JDIH",
+      "p": "Jaringan Dokumentasi dan Informasi Hukum",
+      "a": "Basis data peraturan resmi, misalnya JDIH BPK untuk mengecek status peraturan."
+    },
+    {
+      "s": "BPK",
+      "p": "Badan Pemeriksa Keuangan",
+      "a": "Lembaga negara yang mengelola basis data peraturan di peraturan.bpk.go.id."
+    },
+    {
+      "s": "TPA",
+      "p": "Tempat Pemrosesan Akhir",
+      "a": "Tempat akhir sampah dan limbah padat; emisinya masuk kategori 4 bila signifikan."
+    },
+    {
+      "s": "SML",
+      "p": "Sistem Manajemen Lingkungan",
+      "a": "Sistem manajemen menurut ISO 14001 yang sering menjadi rumah inventarisasi GRK."
+    },
+    {
+      "s": "SMEn",
+      "p": "Sistem Manajemen Energi",
+      "a": "Sistem manajemen menurut ISO 50001 yang datanya menjadi data aktivitas emisi energi."
+    }
+  ],
+  "kata": [
+    {
+      "t": "Inventarisasi GRK",
+      "a": "Daftar sumber dan rosot GRK organisasi beserta jumlah emisi dan penyerapannya dalam satu periode.",
+      "contoh": "Inventarisasi pabrik makanan 2025 berisi emisi boiler, genset, refrigeran, IPAL, dan listrik PLN."
+    },
+    {
+      "t": "Batas organisasi",
+      "a": "Garis yang menentukan fasilitas mana yang emisinya dikonsolidasikan.",
+      "contoh": "Usaha patungan 40% yang dioperasikan mitra tidak masuk bila grup memakai kendali operasional."
+    },
+    {
+      "t": "Batas pelaporan",
+      "a": "Garis yang menentukan emisi apa saja yang dihitung dan dilaporkan.",
+      "contoh": "Kemasan plastik masuk karena lolos kriteria signifikansi, perjalanan karyawan tidak."
+    },
+    {
+      "t": "Emisi langsung",
+      "a": "Emisi dari sumber yang dimiliki atau dikendalikan organisasi.",
+      "contoh": "Gas buang boiler pabrik sendiri."
+    },
+    {
+      "t": "Emisi tidak langsung",
+      "a": "Emisi akibat kegiatan organisasi yang keluar dari sumber milik pihak lain.",
+      "contoh": "Emisi pembangkit PLN untuk listrik yang dibeli pabrik."
+    },
+    {
+      "t": "Data aktivitas",
+      "a": "Besaran kegiatan penyebab emisi.",
+      "contoh": "11.000 MWh listrik atau 120 kL solar dalam setahun."
+    },
+    {
+      "t": "Faktor emisi",
+      "a": "Angka pengali yang mengubah data aktivitas menjadi emisi.",
+      "contoh": "74.100 kg CO2 per TJ solar menurut nilai bawaan IPCC 2006."
+    },
+    {
+      "t": "Faktor emisi jaringan",
+      "a": "Emisi rata-rata per MWh listrik yang disalurkan satu sistem jaringan.",
+      "contoh": "Angka ilustrasi 0,87 tCO2/MWh untuk sistem Jawa-Madura-Bali di modul ini."
+    },
+    {
+      "t": "Tahun dasar",
+      "a": "Periode pembanding historis untuk mengukur kemajuan pengurangan emisi.",
+      "contoh": "Tahun 2022 dipilih karena datanya lengkap dan pabrik beroperasi normal."
+    },
+    {
+      "t": "Penghitungan ulang",
+      "a": "Penyesuaian emisi tahun dasar saat batas atau metode berubah signifikan.",
+      "contoh": "Tahun dasar turun dari 20.000 menjadi 17.600 tCO2e setelah pabrik Medan dijual."
+    },
+    {
+      "t": "Ketidakpastian",
+      "a": "Rentang di sekitar hasil hitung yang kemungkinan besar memuat nilai sebenarnya.",
+      "contoh": "Total 12.138,4 tCO2e dengan ketidakpastian plus minus 8,1%."
+    },
+    {
+      "t": "Materialitas",
+      "a": "Batas besaran salah saji yang bisa mengubah keputusan pengguna laporan.",
+      "contoh": "Ambang 5% dari total emisi yang disepakati dengan verifikator."
+    },
+    {
+      "t": "CO2 biogenik",
+      "a": "CO2 dari pembakaran atau penguraian bahan organik seperti biomassa, dilaporkan terpisah.",
+      "contoh": "CO2 dari pembakaran cangkang sawit di boiler pabrik kelapa sawit."
+    }
+  ],
+  "teori": [
+    {
+      "nama": "Lima Prinsip Inventarisasi GRK",
+      "inti": "Lima prinsip menjadi pegangan saat standar memberi ruang penilaian sendiri.",
+      "butir": [
+        {
+          "k": "Relevansi",
+          "t": "Pilih sumber, data, dan metode yang sesuai kebutuhan pengguna laporan."
+        },
+        {
+          "k": "Kelengkapan",
+          "t": "Masukkan semua emisi dan penyerapan yang relevan; setiap pengecualian dijelaskan."
+        },
+        {
+          "k": "Konsistensi",
+          "t": "Pakai metode yang sama dari tahun ke tahun agar perbandingan bermakna."
+        },
+        {
+          "k": "Akurasi",
+          "t": "Kurangi bias dan ketidakpastian sejauh praktis."
+        },
+        {
+          "k": "Transparansi",
+          "t": "Ungkapkan asumsi, metode, dan sumber data agar pengguna bisa mengambil keputusan dengan yakin."
+        }
+      ],
+      "analogi": "Seperti aturan menimbang di pasar: timbangan harus tepat, semua barang ditimbang, caranya sama setiap hari, dan pembeli boleh melihat angkanya."
+    },
+    {
+      "nama": "Emisi Langsung, Emisi Tidak Langsung, dan Enam Kategori",
+      "inti": "Emisi dikelompokkan menurut siapa pemilik sumbernya dan dari kegiatan apa asalnya.",
+      "butir": [
+        {
+          "k": "Kategori 1",
+          "t": "Emisi dan penyerapan langsung dari sumber milik organisasi, setara cakupan 1."
+        },
+        {
+          "k": "Kategori 2",
+          "t": "Emisi tidak langsung dari energi impor seperti listrik PLN dan uap, setara cakupan 2."
+        },
+        {
+          "k": "Kategori 3 dan 4",
+          "t": "Emisi tidak langsung dari transportasi dan dari produk yang dipakai organisasi."
+        },
+        {
+          "k": "Kategori 5 dan 6",
+          "t": "Emisi tidak langsung dari pemakaian produk organisasi dan dari sumber lain."
+        },
+        {
+          "k": "Signifikansi",
+          "t": "Kategori 3 sampai 6 dihitung bila lolos kriteria signifikansi tertulis organisasi."
+        }
+      ],
+      "analogi": "Seperti struk belanja rumah tangga: ada pengeluaran dapur sendiri, tagihan listrik, ongkos ojek, dan belanja barang. Semua dicatat di pos masing-masing."
+    },
+    {
+      "nama": "Rumus Dasar Kuantifikasi Emisi",
+      "inti": "Emisi umumnya dihitung dari data aktivitas dikali faktor emisi, per gas.",
+      "butir": [
+        {
+          "k": "Data aktivitas",
+          "t": "Besaran kegiatan dari tagihan, meter, atau catatan pembelian."
+        },
+        {
+          "k": "Faktor emisi",
+          "t": "Pengali dari pedoman IPCC 2006, nilai lokal, atau faktor jaringan Kementerian ESDM."
+        },
+        {
+          "k": "Bahan bakar",
+          "t": "Volume diubah ke massa dengan massa jenis, lalu ke energi dengan nilai kalor neto."
+        },
+        {
+          "k": "Listrik",
+          "t": "MWh dari jaringan dikali faktor emisi jaringan untuk tahun dan sistem yang sesuai."
+        },
+        {
+          "k": "Metode lain",
+          "t": "Pengukuran langsung di cerobong atau gabungan, bila lebih akurat dan dapat diulang."
+        }
+      ],
+      "analogi": "Seperti menghitung ongkos bensin: jarak tempuh adalah data aktivitas, dan liter per kilometer adalah faktornya.",
+      "rumus": "Emisi gas = data aktivitas × faktor emisi gas. Contoh energi solar = volume (kL) × massa jenis (t/kL) × nilai kalor neto (GJ/t)."
+    },
+    {
+      "nama": "Potensi Pemanasan Global dan Satuan CO2e",
+      "inti": "Setiap gas dikalikan GWP agar bisa dijumlahkan dalam ton CO2e.",
+      "butir": [
+        {
+          "k": "Definisi",
+          "t": "GWP adalah bobot daya pemanasan satu kilogram gas dibanding satu kilogram CO2 dalam 100 tahun."
+        },
+        {
+          "k": "Nilai AR5",
+          "t": "CO2 1, CH4 28, N2O 265, HFC-32 677, dan R-410A 1.923,5."
+        },
+        {
+          "k": "Nilai AR6",
+          "t": "CH4 fosil 29,8, CH4 nonfosil 27,0, N2O 273, dan HFC-32 771."
+        },
+        {
+          "k": "Aturan pakai",
+          "t": "Sebut sumber GWP di laporan dan pakai sumber yang sama untuk tahun dasar dan tahun berjalan."
+        }
+      ],
+      "analogi": "Seperti kurs mata uang: dolar, yen, dan euro baru bisa dijumlahkan setelah diubah ke rupiah dengan kurs yang disebut tanggalnya.",
+      "rumus": "Emisi CO2e = Σ (massa gas × GWP gas)."
+    }
+  ],
+  "inti": [
+    {
+      "judul": "Batas Organisasi dengan Pendekatan Kendali dan Bagian Ekuitas",
+      "poin": "Organisasi memilih pendekatan kendali atau bagian ekuitas untuk menentukan fasilitas yang dihitung, lalu memakainya konsisten.",
+      "butir": [
+        {
+          "k": "Kendali",
+          "t": "Fasilitas yang dikendalikan dihitung 100%, yang tidak dikendalikan 0%. Kendali bisa finansial atau operasional."
+        },
+        {
+          "k": "Bagian ekuitas",
+          "t": "Emisi setiap fasilitas dihitung sesuai persen kepemilikan."
+        },
+        {
+          "k": "Tujuan menentukan pilihan",
+          "t": "Kendali operasional cocok untuk mengelola emisi; ekuitas cocok untuk melihat risiko investor."
+        },
+        {
+          "k": "Lampiran A",
+          "t": "Lampiran informatif ini memberi panduan cara mengonsolidasikan data banyak fasilitas."
+        },
+        {
+          "k": "Data awal",
+          "t": "Bagan struktur grup, persen kepemilikan, pemegang izin, dan pengendali operasi tiap fasilitas."
+        },
+        {
+          "k": "Larangan",
+          "t": "Berganti pendekatan tiap tahun agar emisi tampak turun melanggar prinsip konsistensi."
+        }
+      ],
+      "analogi": "Batas organisasi seperti menentukan siapa saja yang masuk kartu keluarga sebelum menghitung belanja rumah tangga.",
+      "ingat": "Tulis pendekatan konsolidasi dan alasannya di laporan.",
+      "studi": {
+        "judul": "Konsolidasi Emisi Grup PT Nusa Pangan",
+        "keluaran": {
+          "judul": "Tabel konsolidasi Grup PT Nusa Pangan (fiktif)",
+          "tabel": {
+            "head": [
+              "Fasilitas",
+              "Emisi (tCO2e)",
+              "Kendali operasional",
+              "Bagian ekuitas"
+            ],
+            "rows": [
+              [
+                "Cikarang, 100%, dioperasikan grup",
+                "12.000",
+                "12.000",
+                "12.000"
+              ],
+              [
+                "Medan, 70%, dioperasikan grup",
+                "5.000",
+                "5.000",
+                "3.500"
+              ],
+              [
+                "Gresik, 40%, dioperasikan mitra",
+                "8.000",
+                "0",
+                "3.200"
+              ],
+              [
+                "Total",
+                "25.000",
+                "17.000",
+                "18.700"
+              ]
+            ]
+          },
+          "catatan": "Angka ilustrasi dari contoh hitung pendalaman."
+        }
+      }
+    },
+    {
+      "judul": "Batas Pelaporan dan Enam Kategori Emisi",
+      "poin": "Batas pelaporan menentukan emisi yang dihitung; kategori 1 dan 2 dihitung, kategori 3 sampai 6 dihitung bila signifikan.",
+      "butir": [
+        {
+          "k": "Istilah baru",
+          "t": "Edisi 2018 mengganti istilah batas operasional menjadi batas pelaporan."
+        },
+        {
+          "k": "Enam kategori",
+          "t": "Langsung, energi impor, transportasi, produk yang dipakai, pemakaian produk organisasi, dan sumber lain."
+        },
+        {
+          "k": "Per gas",
+          "t": "Emisi langsung dihitung terpisah untuk CO2, CH4, N2O, NF3, SF6, HFC, dan PFC."
+        },
+        {
+          "k": "Biogenik",
+          "t": "CO2 biogenik dilaporkan terpisah sesuai Lampiran D yang normatif."
+        },
+        {
+          "k": "Lampiran H",
+          "t": "Panduan menyaring emisi tidak langsung dengan kriteria seperti besaran, pengaruh, dan kepentingan pengguna."
+        },
+        {
+          "k": "Pengecualian",
+          "t": "Sumber yang tidak lolos tetap ditulis bersama skor dan alasannya."
+        }
+      ],
+      "analogi": "Menyaring kategori seperti menyusun daftar belanja prioritas: barang yang besar harganya dan sering dipakai dicatat rinci, yang kecil cukup disebut.",
+      "ingat": "Tetapkan kriteria signifikansi sebelum menghitung.",
+      "studi": {
+        "judul": "Penyaringan Emisi Tidak Langsung Pabrik Makanan",
+        "keluaran": {
+          "judul": "Lembar penyaringan signifikansi PT Nusa Pangan Cikarang",
+          "tabel": {
+            "head": [
+              "Sumber",
+              "Kategori",
+              "Skor (besaran + pengaruh + kepentingan)",
+              "Keputusan"
+            ],
+            "rows": [
+              [
+                "Angkutan bahan baku",
+                "3",
+                "4 + 3 + 4 = 11",
+                "Dihitung"
+              ],
+              [
+                "Karyawan pulang pergi",
+                "3",
+                "2 + 2 + 2 = 6",
+                "Pengecualian"
+              ],
+              [
+                "Kemasan plastik",
+                "4",
+                "5 + 3 + 5 = 13",
+                "Dihitung"
+              ],
+              [
+                "Limbah ke TPA",
+                "4",
+                "2 + 4 + 3 = 9",
+                "Pengecualian"
+              ],
+              [
+                "Pemakaian produk",
+                "5",
+                "1 + 1 + 1 = 3",
+                "Pengecualian"
+              ]
+            ]
+          },
+          "catatan": "Ambang 10 adalah aturan contoh organisasi, bukan angka standar."
+        }
+      }
+    },
+    {
+      "judul": "Metode Kuantifikasi, Data Aktivitas, dan Faktor Emisi Bahan Bakar",
+      "poin": "Metode dipilih yang paling mengurangi ketidakpastian; untuk bahan bakar, volume diubah ke energi lalu dikali faktor emisi per gas.",
+      "butir": [
+        {
+          "k": "Tiga metode",
+          "t": "Perhitungan dengan faktor emisi, pengukuran langsung, atau gabungan keduanya."
+        },
+        {
+          "k": "Urutan data",
+          "t": "Meter alir di mesin lebih baik daripada catatan stok, dan catatan stok lebih baik daripada faktur."
+        },
+        {
+          "k": "Nilai IPCC solar",
+          "t": "Faktor CO2 74.100 kg per TJ dan nilai kalor neto 43,0 TJ per Gg."
+        },
+        {
+          "k": "Nilai IPCC gas",
+          "t": "Faktor CO2 gas bumi 56.100 kg per TJ."
+        },
+        {
+          "k": "Konversi gas",
+          "t": "Tagihan gas dalam MMBTU diubah ke GJ dengan 1 MMBTU sama dengan 1,055 GJ."
+        },
+        {
+          "k": "Batubara",
+          "t": "Nilai kalor batubara Indonesia bervariasi, jadi hasil uji pemasok lebih tepat daripada nilai bawaan."
+        }
+      ],
+      "analogi": "Menghitung emisi bahan bakar seperti menghitung gizi makanan: berat makanan dikali kandungan per gram, lalu dijumlah per zat.",
+      "ingat": "Simpan setiap angka bersama dokumen sumbernya.",
+      "studi": {
+        "judul": "Emisi Genset Solar dan Boiler Gas Bumi",
+        "keluaran": {
+          "judul": "Lembar hitung bahan bakar PT Nusa Pangan Cikarang 2025",
+          "tabel": {
+            "head": [
+              "Sumber",
+              "Energi (GJ)",
+              "CO2 (t)",
+              "CH4 dan N2O (tCO2e)",
+              "Total (tCO2e)"
+            ],
+            "rows": [
+              [
+                "Solar genset 120 kL",
+                "4.334,4",
+                "321,18",
+                "1,05",
+                "322,2"
+              ],
+              [
+                "Gas bumi boiler",
+                "40.000",
+                "2.244,0",
+                "2,18",
+                "2.246,2"
+              ],
+              [
+                "Total",
+                "44.334,4",
+                "2.565,2",
+                "3,23",
+                "2.568,4"
+              ]
+            ]
+          },
+          "catatan": "GWP AR5; faktor CH4 dan N2O pembakaran stasioner IPCC 2006."
+        }
+      }
+    },
+    {
+      "judul": "Faktor Emisi Jaringan Listrik Indonesia dan Emisi Kategori 2",
+      "poin": "Emisi listrik PLN sama dengan MWh dari jaringan dikali faktor emisi jaringan resmi Kementerian ESDM untuk tahun dan sistem yang sesuai.",
+      "butir": [
+        {
+          "k": "Lampiran E",
+          "t": "Lampiran normatif ini mengatur perlakuan listrik impor dan instrumen kontraktual."
+        },
+        {
+          "k": "Sumber resmi",
+          "t": "Faktor jaringan diterbitkan Kementerian ESDM melalui Ditjen Ketenagalistrikan, berbeda per sistem dan per tahun."
+        },
+        {
+          "k": "Angka modul",
+          "t": "Nilai 0,87 tCO2/MWh di modul ini adalah angka ilustrasi, bukan angka resmi terbaru."
+        },
+        {
+          "k": "Jenis faktor",
+          "t": "Margin operasi, margin bangun, dan margin gabungan berasal dari metodologi proyek; jenis yang dipakai harus disebut."
+        },
+        {
+          "k": "PLTS atap",
+          "t": "Listrik PLTS milik sendiri tidak dibeli dari jaringan, jadi tidak masuk kategori 2."
+        },
+        {
+          "k": "Sertifikat",
+          "t": "Sertifikat energi terbarukan tidak mengubah angka berbasis lokasi; pengaruhnya disajikan terpisah."
+        }
+      ],
+      "analogi": "Faktor jaringan seperti harga rata-rata beras di pasar daerahmu: harga di Medan dan di Jakarta bisa berbeda, jadi pakai harga pasar tempatmu belanja.",
+      "ingat": "Catat nilai, tahun, sistem, dan dokumen sumber faktor jaringan.",
+      "studi": {
+        "judul": "Emisi Listrik dan Dampak PLTS Atap",
+        "keluaran": {
+          "judul": "Lembar hitung kategori 2 PT Nusa Pangan Cikarang 2025",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Listrik (MWh)",
+              "Faktor (tCO2/MWh)",
+              "Emisi (tCO2e)"
+            ],
+            "rows": [
+              [
+                "Pembelian PLN, berbasis lokasi",
+                "11.000",
+                "0,87 (ilustrasi)",
+                "9.570"
+              ],
+              [
+                "Dihindari oleh PLTS atap",
+                "1.300",
+                "0,87 (ilustrasi)",
+                "1.131"
+              ],
+              [
+                "Informasi berbasis kontrak",
+                "9.000",
+                "0,87 (ilustrasi)",
+                "7.830"
+              ]
+            ]
+          },
+          "catatan": "Angka berbasis kontrak disajikan terpisah dan tidak mengganti angka berbasis lokasi. Hitung ulang dengan faktor resmi Kementerian ESDM."
+        }
+      }
+    },
+    {
+      "judul": "Potensi Pemanasan Global, Refrigeran, dan Metana",
+      "poin": "Setiap gas dihitung terpisah lalu dikalikan GWP; refrigeran dihitung dengan neraca massa dan metana IPAL anaerob dihitung sebagai CH4 nonfosil.",
+      "butir": [
+        {
+          "k": "Sumber GWP",
+          "t": "Pakai satu laporan IPCC, misalnya AR5 atau AR6, dan sebut di laporan."
+        },
+        {
+          "k": "Pelaporan nasional",
+          "t": "Pelaporan nasional di bawah Persetujuan Paris memakai GWP AR5."
+        },
+        {
+          "k": "Neraca massa",
+          "t": "Refrigeran lepas sama dengan stok awal ditambah pembelian, dikurangi stok akhir dan yang dikembalikan."
+        },
+        {
+          "k": "R-410A",
+          "t": "Campuran 50% HFC-32 dan 50% HFC-125 menurut massa, GWP AR5 1.923,5."
+        },
+        {
+          "k": "Metana limbah",
+          "t": "Metana dari limbah organik termasuk nonfosil; GWP AR6-nya 27,0."
+        },
+        {
+          "k": "Biogas dibakar",
+          "t": "CO2 dari pembakaran biogas dilaporkan sebagai CO2 biogenik secara terpisah."
+        }
+      ],
+      "analogi": "Refrigeran yang bocor seperti air di bak mandi: isi awal ditambah air yang dituang, dikurangi isi akhir, sama dengan air yang hilang.",
+      "ingat": "Ganti sumber GWP hanya bersama tahun dasarnya.",
+      "studi": {
+        "judul": "Refrigeran dan Metana IPAL Pabrik Makanan",
+        "keluaran": {
+          "judul": "Lembar hitung gas non-energi PT Nusa Pangan Cikarang 2025",
+          "tabel": {
+            "head": [
+              "Gas",
+              "Massa",
+              "GWP AR5",
+              "Emisi AR5 (tCO2e)",
+              "Emisi AR6 (tCO2e)"
+            ],
+            "rows": [
+              [
+                "R-32",
+                "60 kg",
+                "677",
+                "40,62",
+                "46,26"
+              ],
+              [
+                "R-410A",
+                "25 kg",
+                "1.923,5",
+                "48,09",
+                "56,39"
+              ],
+              [
+                "CH4 nonfosil IPAL",
+                "5 t",
+                "28",
+                "140",
+                "135"
+              ],
+              [
+                "Total",
+                "-",
+                "-",
+                "228,7",
+                "237,7"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Tahun Dasar dan Penghitungan Ulang",
+      "poin": "Tahun dasar dihitung ulang bila perubahan kumulatif batas, metode, atau kesalahan melewati ambang kebijakan organisasi.",
+      "butir": [
+        {
+          "k": "Memilih tahun dasar",
+          "t": "Pilih tahun dengan data lengkap dan operasi normal, atau rata-rata beberapa tahun."
+        },
+        {
+          "k": "Pemicu",
+          "t": "Akuisisi, divestasi, alih daya, perubahan metode atau faktor, dan temuan kesalahan besar."
+        },
+        {
+          "k": "Bukan pemicu",
+          "t": "Naik turun produksi di fasilitas yang sama adalah pertumbuhan organik."
+        },
+        {
+          "k": "Ambang",
+          "t": "Banyak perusahaan memakai 5% dari emisi tahun dasar, tetapi angka ini kebijakan organisasi."
+        },
+        {
+          "k": "Kumulatif",
+          "t": "Perubahan kecil yang bertumpuk dijumlahkan sebelum dibandingkan dengan ambang."
+        },
+        {
+          "k": "Pelaporan",
+          "t": "Laporan menampilkan tahun dasar asli, alasan penghitungan ulang, dan angka baru."
+        }
+      ],
+      "analogi": "Seperti membandingkan berat badan setelah memakai timbangan baru: angka lama ditimbang ulang dengan timbangan yang sama dulu.",
+      "ingat": "Penurunan karena menjual pabrik bukan prestasi pengurangan emisi.",
+      "studi": {
+        "judul": "Divestasi Pabrik Medan",
+        "keluaran": {
+          "judul": "Catatan penghitungan ulang tahun dasar Grup PT Nusa Pangan",
+          "tabel": {
+            "head": [
+              "Butir",
+              "Nilai",
+              "Keterangan"
+            ],
+            "rows": [
+              [
+                "Tahun dasar 2022 asli",
+                "20.000 tCO2e",
+                "Kategori 1 dan 2"
+              ],
+              [
+                "Emisi Medan 2022",
+                "2.400 tCO2e",
+                "Dijual pada 2025"
+              ],
+              [
+                "Uji ambang",
+                "12% ≥ 5%",
+                "Wajib dihitung ulang"
+              ],
+              [
+                "Tahun dasar baru",
+                "17.600 tCO2e",
+                "20.000 − 2.400"
+              ],
+              [
+                "Penurunan sah 2025",
+                "4,0%",
+                "Bukan 15,5%"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "judul": "Manajemen Mutu dan Penilaian Ketidakpastian",
+      "poin": "Klausul 8 meminta prosedur informasi GRK, penyimpanan dokumen, dan penilaian ketidakpastian yang digabung dengan akar jumlah kuadrat.",
+      "butir": [
+        {
+          "k": "Klausul 8.1",
+          "t": "Prosedur informasi GRK: penanggung jawab, pemeriksaan rutin, pelatihan, dan peninjauan."
+        },
+        {
+          "k": "Klausul 8.2",
+          "t": "Dokumen pendukung disimpan agar bisa diverifikasi."
+        },
+        {
+          "k": "Klausul 8.3",
+          "t": "Ketidakpastian dinilai untuk parameter dan model kuantifikasi."
+        },
+        {
+          "k": "Perkalian",
+          "t": "Ketidakpastian relatif data dan faktor digabung dengan akar jumlah kuadrat."
+        },
+        {
+          "k": "Penjumlahan",
+          "t": "Ketidakpastian tiap sumber diubah ke ton, digabung, lalu dibagi total emisi."
+        },
+        {
+          "k": "Pemeriksaan silang",
+          "t": "Bandingkan tagihan PLN dengan meter utama dan tagihan gas dengan meter boiler."
+        }
+      ],
+      "analogi": "Ketidakpastian seperti toleransi ukuran baju: tertulis M, tetapi bisa sedikit lebih besar atau kecil, dan kamu perlu tahu seberapa jauh.",
+      "ingat": "Perbaiki dulu sumber yang menyumbang ketidakpastian terbesar.",
+      "studi": {
+        "judul": "Ketidakpastian Tiga Sumber Utama",
+        "keluaran": {
+          "judul": "Lembar ketidakpastian PT Nusa Pangan Cikarang 2025",
+          "tabel": {
+            "head": [
+              "Sumber",
+              "Emisi (tCO2e)",
+              "Ketidakpastian emisi",
+              "Dalam ton"
+            ],
+            "rows": [
+              [
+                "Listrik PLN",
+                "9.570",
+                "±10,2%",
+                "976"
+              ],
+              [
+                "Gas bumi boiler",
+                "2.246,2",
+                "±3,2%",
+                "71"
+              ],
+              [
+                "Solar genset",
+                "322,2",
+                "±7,1%",
+                "22,8"
+              ],
+              [
+                "Total",
+                "12.138,4",
+                "±8,1%",
+                "979"
+              ]
+            ]
+          },
+          "catatan": "Ketidakpastian faktor jaringan ±10% adalah angka ilustrasi."
+        }
+      }
+    },
+    {
+      "judul": "Laporan GRK, Verifikasi ISO 14064-3, dan Nilai Ekonomi Karbon",
+      "poin": "Laporan memuat informasi wajib klausul 9.3.1, dapat diverifikasi menurut ISO 14064-3:2019, dan menjadi bahan dasar instrumen nilai ekonomi karbon menurut Perpres 110/2025.",
+      "butir": [
+        {
+          "k": "Informasi wajib",
+          "t": "Organisasi, periode, batas, emisi per gas dan per kategori, tahun dasar, metode, faktor, GWP, pengecualian, dan ketidakpastian."
+        },
+        {
+          "k": "Kredit karbon",
+          "t": "Kredit yang dibeli atau dijual disajikan terpisah dan tidak mengurangi angka inventarisasi."
+        },
+        {
+          "k": "Tingkat keyakinan",
+          "t": "Keyakinan terbatas berkesimpulan negatif; keyakinan wajar berkesimpulan positif dengan bukti lebih banyak."
+        },
+        {
+          "k": "Materialitas",
+          "t": "Ambang salah saji disepakati di awal, sering 5% untuk keyakinan wajar."
+        },
+        {
+          "k": "Perpres 110/2025",
+          "t": "Mencabut Perpres 98/2021; menurut catatan JDIH BPK ditetapkan dan berlaku 10 Oktober 2025."
+        },
+        {
+          "k": "Bursa karbon",
+          "t": "Bursa karbon di Bursa Efek Indonesia beroperasi sejak September 2023 di bawah pengawasan OJK."
+        }
+      ],
+      "analogi": "Verifikasi seperti pemeriksaan buku kas oleh akuntan dari luar: ia tidak menghitung ulang semuanya, tetapi menguji contoh sampai yakin.",
+      "ingat": "Sepakati tingkat keyakinan dan materialitas sebelum verifikasi dimulai.",
+      "studi": {
+        "judul": "Salah Saji Temuan Verifikasi",
+        "keluaran": {
+          "judul": "Daftar salah saji temuan verifikator",
+          "tabel": {
+            "head": [
+              "Temuan",
+              "Jenis",
+              "tCO2e",
+              "Tindakan"
+            ],
+            "rows": [
+              [
+                "Refrigeran tidak dihitung",
+                "Kurang saji",
+                "88,7",
+                "Ditambahkan"
+              ],
+              [
+                "Faktur solar 20 kL tercatat dua kali",
+                "Lebih saji",
+                "53,7",
+                "Dihapus"
+              ],
+              [
+                "Jumlah nilai mutlak",
+                "-",
+                "142,4 (1,2%)",
+                "Di bawah ambang 5%"
+              ],
+              [
+                "Total setelah koreksi",
+                "-",
+                "12.173,4",
+                "Dilaporkan"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "peta": {
+    "baca": [
+      {
+        "k": "Pusat",
+        "t": "Mulailah dari kotak tengah: inventarisasi GRK menurut ISO 14064-1:2018."
+      },
+      {
+        "k": "Cabang",
+        "t": "Lima cabang mengikuti urutan kerja: batas, data dan faktor, GWP, tahun dasar dan mutu, lalu laporan dan regulasi."
+      },
+      {
+        "k": "Alur",
+        "t": "Hasil cabang awal menjadi masukan cabang berikutnya, jadi baca dari batas sampai laporan."
+      }
+    ],
+    "cabang": [
+      "Batas organisasi dan pelaporan: pendekatan kendali finansial atau operasional, bagian ekuitas sesuai porsi saham, dan enam kategori emisi.",
+      "Data aktivitas dan faktor emisi: tagihan, meter, dan catatan pembelian dikali faktor bawaan IPCC 2006 atau nilai lokal, serta faktor jaringan listrik Kementerian ESDM.",
+      "GWP dan satuan CO2e: setiap gas dihitung terpisah lalu dikali GWP, misalnya AR5 CH4 28 dan N2O 265, dengan sumber GWP ditulis di laporan.",
+      "Tahun dasar dan mutu data: hitung ulang tahun dasar bila batas berubah melewati ambang tertulis, dan gabungkan ketidakpastian dengan akar jumlah kuadrat.",
+      "Laporan, verifikasi, regulasi: informasi wajib klausul 9.3.1, verifikasi ISO 14064-3:2019, dan nilai ekonomi karbon menurut Perpres 110/2025."
+    ],
+    "urutan": {
+      "judul": "Urutan Tepat Menyusun Inventarisasi GRK Organisasi",
+      "alasan": "Setiap langkah memakai hasil langkah sebelumnya, jadi batas harus jelas sebelum data dikumpulkan.",
+      "langkah": [
+        {
+          "k": "Batas organisasi",
+          "klausul": "5.1",
+          "t": "Pilih kendali atau bagian ekuitas dan daftar fasilitas.",
+          "hasil": "Pernyataan batas organisasi"
+        },
+        {
+          "k": "Batas pelaporan",
+          "klausul": "5.2",
+          "t": "Kelompokkan sumber ke enam kategori dan saring signifikansi.",
+          "hasil": "Daftar sumber per kategori"
+        },
+        {
+          "k": "Identifikasi sumber",
+          "klausul": "6.1",
+          "t": "Data semua sumber dan rosot di dalam batas.",
+          "hasil": "Daftar sumber dan rosot"
+        },
+        {
+          "k": "Metode dan data",
+          "klausul": "6.2",
+          "t": "Pilih metode, kumpulkan data aktivitas, dan susun register faktor.",
+          "hasil": "Register faktor emisi dan GWP"
+        },
+        {
+          "k": "Perhitungan",
+          "klausul": "6.3",
+          "t": "Hitung emisi per sumber dan per gas dalam ton CO2e.",
+          "hasil": "Lembar hitung emisi"
+        },
+        {
+          "k": "Tahun dasar",
+          "klausul": "6.4",
+          "t": "Tetapkan tahun dasar dan uji penghitungan ulang.",
+          "hasil": "Catatan tahun dasar"
+        },
+        {
+          "k": "Mutu",
+          "klausul": "8.1–8.3",
+          "t": "Lakukan pemeriksaan silang dan nilai ketidakpastian.",
+          "hasil": "Lembar ketidakpastian"
+        },
+        {
+          "k": "Laporan",
+          "klausul": "9.2–9.3",
+          "t": "Susun laporan GRK dengan informasi wajib.",
+          "hasil": "Laporan GRK"
+        },
+        {
+          "k": "Verifikasi",
+          "klausul": "10",
+          "t": "Sepakati lingkup dan dukung verifikator.",
+          "hasil": "Pernyataan verifikasi"
+        }
+      ]
+    }
+  },
+  "kasus": {
+    "judul": "Inventarisasi GRK PT Nusa Pangan Cikarang Tahun 2025",
+    "cerita": [
+      {
+        "k": "Tokoh",
+        "t": "Dewi, staf energi dan lingkungan PT Nusa Pangan Cikarang, pabrik makanan kemasan (perusahaan fiktif)."
+      },
+      {
+        "k": "Pemicu",
+        "t": "Pembeli ritel ekspor meminta inventarisasi kategori 1 dan 2 tahun 2025 yang siap diverifikasi."
+      },
+      {
+        "k": "Kondisi data",
+        "t": "Data energi tersedia dari tagihan, tetapi refrigeran dan IPAL belum pernah dihitung."
+      },
+      {
+        "k": "Permintaan",
+        "t": "Direktur meminta total emisi, intensitas per ton produk, dan perbandingan dengan tahun dasar 2022."
+      }
+    ],
+    "data": [
+      [
+        "Listrik PLN",
+        "11.000 MWh; faktor jaringan ilustrasi 0,87 tCO2/MWh"
+      ],
+      [
+        "Gas bumi boiler",
+        "40.000 GJ"
+      ],
+      [
+        "Solar genset",
+        "120 kL; massa jenis 0,84 t/kL; nilai kalor 43,0 GJ/t"
+      ],
+      [
+        "Refrigeran",
+        "R-32 lepas 60 kg; R-410A diisi ulang 25 kg"
+      ],
+      [
+        "IPAL anaerob",
+        "5 t CH4 nonfosil tidak ditangkap"
+      ],
+      [
+        "Produksi 2025",
+        "30.000 ton produk"
+      ],
+      [
+        "Tahun dasar 2022",
+        "13.000 tCO2e; produksi 28.000 ton"
+      ],
+      [
+        "GWP",
+        "AR5: CH4 28, N2O 265, R-32 677, R-410A 1.923,5"
+      ]
+    ],
+    "tanya": "Berapa emisi kategori 1 dan 2 tahun 2025, berapa intensitasnya per ton produk, dan bagaimana perbandingannya dengan tahun dasar 2022?",
+    "langkah": [
+      {
+        "t": "Tetapkan batas dan kategori",
+        "isi": "Pabrik dimiliki 100% dan dioperasikan sendiri, jadi dihitung penuh. Boiler, genset, refrigeran, dan IPAL masuk kategori 1. Listrik PLN masuk kategori 2.",
+        "kenapa": "Batas yang jelas mencegah sumber terlewat atau terhitung dua kali."
+      },
+      {
+        "t": "Hitung emisi bahan bakar",
+        "isi": "Solar: 120 × 0,84 × 43,0 = 4.334,4 GJ, emisi 322,2 tCO2e. Gas: 40.000 × 56,1 kg = 2.244,0 t CO2, ditambah CH4 dan N2O menjadi 2.246,2 tCO2e.",
+        "kenapa": "Bahan bakar adalah sumber kategori 1 terbesar dan datanya paling tersedia."
+      },
+      {
+        "t": "Hitung refrigeran dan metana",
+        "isi": "R-32: 60 × 677 = 40,62 t. R-410A: 25 × 1.923,5 = 48,09 t. CH4: 5 × 28 = 140 t. Jumlah 228,7 tCO2e.",
+        "kenapa": "Sumber non-energi sering terlupa padahal termasuk emisi langsung."
+      },
+      {
+        "t": "Hitung kategori 2",
+        "isi": "Listrik: 11.000 × 0,87 = 9.570 tCO2e dengan faktor ilustrasi.",
+        "kenapa": "Listrik adalah sumber terbesar, jadi faktornya harus resmi dan sesuai sistem."
+      },
+      {
+        "t": "Jumlahkan dan hitung intensitas",
+        "isi": "Kategori 1 = 322,2 + 2.246,2 + 228,7 = 2.797,1 tCO2e. Total = 2.797,1 + 9.570 = 12.367,1 tCO2e. Intensitas = 12.367,1 ÷ 30.000 = 0,412 tCO2e per ton.",
+        "kenapa": "Intensitas menunjukkan efisiensi walau produksi berubah."
+      },
+      {
+        "t": "Bandingkan dengan tahun dasar",
+        "isi": "Intensitas 2022 = 13.000 ÷ 28.000 = 0,464 tCO2e per ton. Emisi mutlak turun (13.000 − 12.367,1) ÷ 13.000 = 4,9%. Intensitas turun (0,464 − 0,412) ÷ 0,464 = 11,2%.",
+        "kenapa": "Batas tidak berubah, jadi tahun dasar tidak perlu dihitung ulang dan perbandingan langsung sah."
+      }
+    ],
+    "jawaban": "Emisi 2025 adalah 2.797,1 tCO2e kategori 1 dan 9.570 tCO2e kategori 2, total 12.367,1 tCO2e. Intensitasnya 0,412 tCO2e per ton produk. Dibanding tahun dasar 2022, emisi mutlak turun 4,9% dan intensitas turun 11,2%. Angka listrik harus dihitung ulang dengan faktor resmi Kementerian ESDM sebelum dilaporkan.",
+    "pelajaran": [
+      {
+        "k": "Sumber terbesar",
+        "t": "Listrik menyumbang sekitar 77% total, jadi mutu faktor jaringan paling menentukan mutu inventarisasi."
+      },
+      {
+        "k": "Sumber tersembunyi",
+        "t": "Refrigeran dan metana IPAL menambah 228,7 tCO2e yang tidak terlihat di tagihan energi."
+      },
+      {
+        "k": "Dua ukuran",
+        "t": "Laporkan emisi mutlak dan intensitas, karena produksi naik membuat keduanya bergerak berbeda."
+      }
+    ]
+  },
+  "langkah": [
+    {
+      "t": "Tetapkan tujuan, pengguna, dan batas organisasi",
+      "cara": "Tanyakan siapa pemakai laporan dan untuk apa. Kumpulkan bagan struktur grup dan data kepemilikan. Pilih kendali atau bagian ekuitas, lalu tulis alasannya.",
+      "kenapa": "Tujuan menentukan pendekatan konsolidasi dan tingkat ketelitian.",
+      "hasil": "Pernyataan batas organisasi.",
+      "contoh": {
+        "judul": "Pernyataan batas PT Nusa Pangan Cikarang",
+        "tabel": {
+          "head": [
+            "Butir",
+            "Isi"
+          ],
+          "rows": [
+            [
+              "Pengguna",
+              "Pembeli ritel ekspor dan direksi"
+            ],
+            [
+              "Pendekatan",
+              "Kendali operasional"
+            ],
+            [
+              "Fasilitas",
+              "Pabrik Cikarang, 100%, dioperasikan sendiri"
+            ],
+            [
+              "Periode",
+              "1 Januari sampai 31 Desember 2025"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Tetapkan batas pelaporan dan saring signifikansi",
+      "cara": "Daftar semua sumber dan kelompokkan ke enam kategori. Tulis kriteria signifikansi sebelum menghitung. Beri skor setiap sumber tidak langsung dan catat keputusannya.",
+      "kenapa": "Kriteria tertulis mencegah penyaringan yang menyesuaikan hasil.",
+      "hasil": "Daftar sumber per kategori dan pengecualian.",
+      "contoh": {
+        "judul": "Daftar sumber PT Nusa Pangan Cikarang",
+        "tabel": {
+          "head": [
+            "Sumber",
+            "Kategori",
+            "Keputusan"
+          ],
+          "rows": [
+            [
+              "Boiler gas, genset solar",
+              "1",
+              "Dihitung"
+            ],
+            [
+              "Refrigeran R-32 dan R-410A, IPAL anaerob",
+              "1",
+              "Dihitung"
+            ],
+            [
+              "Listrik PLN",
+              "2",
+              "Dihitung"
+            ],
+            [
+              "Angkutan bahan baku, kemasan plastik",
+              "3 dan 4",
+              "Dihitung tahap berikut"
+            ],
+            [
+              "Karyawan pulang pergi, limbah ke TPA",
+              "3 dan 4",
+              "Pengecualian, skor di bawah 10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Kumpulkan data aktivitas",
+      "cara": "Ambil data dari sumber terdekat dengan emisi: meter, catatan stok, lalu faktur. Ubah satuan tagihan ke satuan hitung. Simpan berkas sumber setiap angka.",
+      "kenapa": "Data aktivitas yang dapat ditelusuri adalah dasar verifikasi.",
+      "hasil": "Tabel data aktivitas dengan sumbernya.",
+      "contoh": {
+        "judul": "Data aktivitas 2025",
+        "tabel": {
+          "head": [
+            "Sumber",
+            "Jumlah",
+            "Dokumen"
+          ],
+          "rows": [
+            [
+              "Listrik PLN",
+              "11.000 MWh",
+              "Tagihan PLN bulanan"
+            ],
+            [
+              "Gas bumi",
+              "40.000 GJ",
+              "Tagihan distributor gas"
+            ],
+            [
+              "Solar",
+              "120 kL",
+              "Catatan stok tangki"
+            ],
+            [
+              "R-32 dan R-410A",
+              "60 kg dan 25 kg",
+              "Register refrigeran"
+            ],
+            [
+              "CH4 IPAL",
+              "5 t",
+              "Hitungan beban organik IPAL"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Susun register faktor emisi dan GWP",
+      "cara": "Untuk setiap faktor, tulis nilai, satuan, sumber, tahun, dan alasan. Ambil faktor jaringan dari publikasi resmi Kementerian ESDM. Pilih satu sumber GWP.",
+      "kenapa": "Register membuat angka transparan dan konsisten antar tahun.",
+      "hasil": "Register faktor emisi dan GWP.",
+      "contoh": {
+        "judul": "Register faktor PT Nusa Pangan Cikarang",
+        "tabel": {
+          "head": [
+            "Faktor",
+            "Nilai",
+            "Sumber"
+          ],
+          "rows": [
+            [
+              "CO2 solar",
+              "74.100 kg/TJ",
+              "IPCC 2006 nilai bawaan"
+            ],
+            [
+              "CO2 gas bumi",
+              "56.100 kg/TJ",
+              "IPCC 2006 nilai bawaan"
+            ],
+            [
+              "Jaringan listrik",
+              "0,87 tCO2/MWh",
+              "Ilustrasi; ganti dengan faktor resmi Kementerian ESDM"
+            ],
+            [
+              "GWP",
+              "AR5",
+              "Laporan penilaian kelima IPCC"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Hitung emisi per sumber dan per gas",
+      "cara": "Hitung setiap sumber per gas di lembar kerja dengan rumus terkunci. Kalikan dengan GWP. Jumlahkan per kategori.",
+      "kenapa": "Perhitungan per gas diminta untuk emisi langsung dan memudahkan pemeriksaan.",
+      "hasil": "Lembar hitung emisi.",
+      "contoh": {
+        "judul": "Hasil hitung 2025",
+        "tabel": {
+          "head": [
+            "Sumber",
+            "Kategori",
+            "tCO2e"
+          ],
+          "rows": [
+            [
+              "Solar genset",
+              "1",
+              "322,2"
+            ],
+            [
+              "Gas bumi boiler",
+              "1",
+              "2.246,2"
+            ],
+            [
+              "Refrigeran dan CH4 IPAL",
+              "1",
+              "228,7"
+            ],
+            [
+              "Listrik PLN",
+              "2",
+              "9.570"
+            ],
+            [
+              "Total",
+              "1 dan 2",
+              "12.367,1"
+            ]
+          ]
+        },
+        "catatan": "Listrik memakai faktor ilustrasi."
+      }
+    },
+    {
+      "t": "Tetapkan tahun dasar dan uji penghitungan ulang",
+      "cara": "Pilih tahun dasar dengan data lengkap. Tulis kebijakan ambang penghitungan ulang. Uji setiap perubahan batas atau metode terhadap ambang itu.",
+      "kenapa": "Tahun dasar yang setara membuat klaim penurunan dapat dipercaya.",
+      "hasil": "Catatan tahun dasar dan hasil uji.",
+      "contoh": {
+        "judul": "Perbandingan dengan tahun dasar 2022",
+        "tabel": {
+          "head": [
+            "Butir",
+            "2022",
+            "2025"
+          ],
+          "rows": [
+            [
+              "Emisi kategori 1 dan 2",
+              "13.000 tCO2e",
+              "12.367,1 tCO2e"
+            ],
+            [
+              "Produksi",
+              "28.000 ton",
+              "30.000 ton"
+            ],
+            [
+              "Intensitas",
+              "0,464 tCO2e/ton",
+              "0,412 tCO2e/ton"
+            ],
+            [
+              "Status",
+              "Batas tidak berubah",
+              "Tidak perlu dihitung ulang"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Nilai ketidakpastian dan jalankan kendali mutu",
+      "cara": "Tentukan ketidakpastian data dan faktor untuk setiap sumber. Gabungkan dengan akar jumlah kuadrat. Lakukan pemeriksaan silang tagihan dengan meter.",
+      "kenapa": "Penilaian ini menunjukkan data mana yang paling perlu diperbaiki.",
+      "hasil": "Lembar ketidakpastian dan catatan pemeriksaan silang.",
+      "contoh": {
+        "judul": "Kendali mutu 2025",
+        "tabel": {
+          "head": [
+            "Pemeriksaan",
+            "Hasil",
+            "Tindak lanjut"
+          ],
+          "rows": [
+            [
+              "Tagihan PLN dan meter utama",
+              "Selisih 0,8%",
+              "Diterima"
+            ],
+            [
+              "Tagihan gas dan meter boiler",
+              "Selisih 1,1%",
+              "Diterima"
+            ],
+            [
+              "Ketidakpastian tiga sumber energi",
+              "±8,1%",
+              "Cari faktor jaringan resmi terbaru"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": "Susun laporan GRK dan siapkan verifikasi",
+      "cara": "Isi laporan dengan informasi wajib klausul 9.3.1. Pisahkan kredit karbon dan angka berbasis kontrak. Sepakati tingkat keyakinan dan materialitas dengan verifikator.",
+      "kenapa": "Laporan yang lengkap mempercepat verifikasi dan memenuhi permintaan pembeli.",
+      "hasil": "Draf laporan GRK dan berkas pendukung.",
+      "contoh": {
+        "judul": "Daftar periksa laporan GRK",
+        "tabel": {
+          "head": [
+            "Isi wajib",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Batas organisasi dan pelaporan",
+              "Ada"
+            ],
+            [
+              "Emisi langsung per gas dan tidak langsung per kategori",
+              "Ada"
+            ],
+            [
+              "Tahun dasar, metode, faktor, dan GWP",
+              "Ada"
+            ],
+            [
+              "Pengecualian dan ketidakpastian",
+              "Ada"
+            ],
+            [
+              "Kesepakatan keyakinan terbatas dan materialitas 5%",
+              "Disetujui"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "rangkuman": [
+    "ISO 14064-1:2018 adalah edisi kedua yang menggantikan edisi 2006 dan mengatur inventarisasi GRK tingkat organisasi.",
+    "Batas organisasi memakai pendekatan kendali atau bagian ekuitas secara konsisten, dan batas pelaporan membagi emisi menjadi enam kategori.",
+    "Kategori 1 setara cakupan 1, kategori 2 setara cakupan 2, dan kategori 3 sampai 6 menutup cakupan 3; emisi tidak langsung disaring dengan kriteria tertulis.",
+    "Emisi dihitung dari data aktivitas dikali faktor emisi per gas, lalu dikali GWP menjadi ton CO2e, dengan sumber faktor dan GWP ditulis.",
+    "Emisi listrik PLN memakai faktor jaringan resmi Kementerian ESDM untuk tahun dan sistem yang sesuai; angka 0,87 tCO2/MWh di modul ini hanya ilustrasi.",
+    "Tahun dasar dihitung ulang bila perubahan kumulatif melewati ambang kebijakan, dan ketidakpastian digabung dengan akar jumlah kuadrat.",
+    "Laporan GRK dapat diverifikasi menurut ISO 14064-3:2019, dan nilai ekonomi karbon Indonesia kini diatur Perpres 110/2025 yang mencabut Perpres 98/2021."
+  ],
+  "cek": [
+    {
+      "q": "Apa enam kategori emisi dalam ISO 14064-1:2018?",
+      "a": "Langsung, tidak langsung dari energi impor, dari transportasi, dari produk yang dipakai, dari pemakaian produk organisasi, dan dari sumber lain."
+    },
+    {
+      "q": "Mengapa refrigeran yang bocor termasuk kategori 1?",
+      "a": "Karena refrigeran lepas dari peralatan milik dan kendali organisasi sendiri, jadi termasuk emisi langsung."
+    },
+    {
+      "q": "Usaha patungan 40% beremisi 8.000 tCO2e dan dioperasikan mitra. Berapa yang masuk dengan bagian ekuitas?",
+      "a": "8.000 × 40% = 3.200 tCO2e. Dengan kendali operasional, angkanya 0."
+    },
+    {
+      "q": "Pabrik memakai 2.000 MWh listrik PLN. Dengan faktor ilustrasi 0,87 tCO2/MWh, berapa emisi kategori 2?",
+      "a": "2.000 × 0,87 = 1.740 tCO2e, yang harus dihitung ulang dengan faktor resmi Kementerian ESDM."
+    },
+    {
+      "q": "Tahun dasar 30.000 tCO2e dan grup menjual pabrik yang emisinya 2.100 tCO2e pada tahun dasar. Dengan ambang 5%, apa keputusannya?",
+      "a": "2.100 ÷ 30.000 = 7%, melewati ambang, jadi tahun dasar dihitung ulang menjadi 27.900 tCO2e."
+    },
+    {
+      "q": "Data aktivitas ±5% dan faktor emisi ±12%. Berapa ketidakpastian emisinya?",
+      "a": "√(5² + 12²) = √169 = 13%."
+    },
+    {
+      "q": "Verifikator menemukan salah saji 300 tCO2e pada total 12.000 tCO2e dengan materialitas 5%. Apakah material?",
+      "a": "300 ÷ 12.000 = 2,5%, di bawah 5%, jadi tidak material secara angka. Namun salah saji tetap sebaiknya dikoreksi."
+    }
+  ]
+}
