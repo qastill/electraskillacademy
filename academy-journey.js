@@ -31,19 +31,33 @@
   // master 1.145×1.374 px (1,5–2,1 MB). Kartunya sendiri hanya ±140 px di
   // ponsel; enam PNG itu (9,8 MB) dulu ikut terunduh setiap kali sebuah
   // Academy dibuka dan menjadi penyebab utama halaman terasa berat di HP.
+  // Potret untuk tahap kurikulum peran (kurikulum-peran.js). Enam potret lama
+  // dipakai ulang menurut jenjangnya: fondasi memakai potret pemula, peran
+  // memakai potret Pelaksana/Engineer/Ahli, tahap lanjutan potret konsultan.
+  const POTRET_TAHAP = { F0: 'L1', F1: 'L2', D1: 'L5', D0: 'L2', K1: 'L6' };
+  const POTRET_JENJANG = { P: 'L3', E: 'L4', A: 'L5' };
+  const potretTahap = (trackId, levelId) => {
+    if (/^L[1-6]$/.test(levelId)) return levelId;
+    if (/^F2/.test(levelId)) return 'L2';
+    if (POTRET_TAHAP[levelId]) return POTRET_TAHAP[levelId];
+    const info = typeof window.esaTahapInfo === 'function' ? window.esaTahapInfo(trackId, levelId) : null;
+    return (info && POTRET_JENJANG[info.jenjang]) || null;
+  };
   window.esaJourneyCover = (trackId, levelId, num) => {
     const t = themes[trackId];
     if (!t) return '';
     const stageNames = {L1:'Pemula',L2:'Teknisi pemula',L3:'Praktisi',L4:'Perancang',L5:'Ahli',L6:'Konsultan'};
-    if (!stageNames[levelId]) return '';
-    return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${levelId.toLowerCase()}.webp" alt="${esc(stageNames[levelId])} — ${esc(window.ACADEMY_NAMES[trackId])}" loading="lazy" decoding="async"><span class="journey-cover-topic">${esc(t[5])}</span><span class="journey-cover-level">TAHAP ${esc(num != null ? String(num) : levelId.slice(1))}</span>`;
+    const potret = potretTahap(trackId, levelId);
+    if (!potret) return '';
+    return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${potret.toLowerCase()}.webp" alt="${esc(stageNames[potret])} — ${esc(window.ACADEMY_NAMES[trackId])}" loading="lazy" decoding="async"><span class="journey-cover-topic">${esc(t[5])}</span><span class="journey-cover-level">TAHAP ${esc(num != null ? String(num) : levelId.slice(1))}</span>`;
   };
   // Sampul kartu skema: dunia Academy + potret profesi, tanpa label "TAHAP n"
   // karena skema sertifikasi tidak berurutan. Teks nama ada di kartu, jadi
   // gambarnya dekoratif (alt kosong).
   window.esaSkemaCover = (trackId, levelId) => {
-    if (!themes[trackId] || !/^L[1-6]$/.test(levelId)) return '';
-    return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${levelId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async">`;
+    const potret = themes[trackId] && potretTahap(trackId, levelId);
+    if (!potret) return '';
+    return `<img class="journey-stage-world" src="/track-art/${trackId.toLowerCase()}.webp" alt="" loading="lazy" decoding="async"><span class="journey-stage-shade" aria-hidden="true"></span><img class="journey-stage-person" src="/img/journey/${potret.toLowerCase()}.webp" alt="" loading="lazy" decoding="async">`;
   };
   // ------------------------------------------------------------------
   // HALAMAN ACADEMY: satu layar per langkah.
@@ -61,6 +75,8 @@
   const IKON = {
     teori: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A1.5 1.5 0 0 1 3 16.5v-11Z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-11Z"/></svg>',
     praktik: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>',
+    proyek: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v12A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 5H16"/><path d="m9 13 2.2 2.2L15.5 11"/></svg>',
+    uji: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.6 6.7 4.6-2.4 4.6 2.4-1.6-6.7"/><path d="m10 9 1.4 1.4L14.2 7.6"/></svg>',
     panah: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     kembali: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
   };
@@ -114,9 +130,9 @@
       <span class="jl-panah">${IKON.panah}</span>
     </button>`;
 
-  // Kartu skema/paket. k = { trackId, levelId, kode, nama, untuk, meta, aksi }
+  // Kartu skema/paket/peran. k = { trackId, levelId, grup (kartu grup tahap), kode, nama, untuk, meta, aksi }
   window.esaJalurKartuSkema = k => `
-    <button type="button" class="jl-kartu jl-kartu-skema" data-level="${esc(k.levelId)}" onclick="${k.aksi}">
+    <button type="button" class="jl-kartu jl-kartu-skema" data-level="${esc(k.levelId)}"${k.grup ? ` data-grup="${esc(k.grup)}"` : ''} onclick="${k.aksi}">
       <span class="jl-foto">${window.esaSkemaCover(k.trackId, k.levelId)}</span>
       <span class="jl-isi">
         <span class="jl-kode">${esc(k.kode)}</span>
@@ -139,13 +155,13 @@
 
   // Kepala langkah materi: tombol kembali, judul, dan sakelar Teori/Praktik
   // supaya peserta bisa berpindah tanpa kembali ke layar pilihan.
-  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik} (aksi) }
+  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?, uji?} (aksi) }
   window.esaJalurKepalaMateri = o => `
     <header class="jl-kepala">
       <button type="button" class="jl-kembali jl-kembali-terang" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>
       <div class="jl-kepala-teks"><span class="journey-eyebrow">${esc(o.eyebrow || '')}</span><h2 id="jl-judul" tabindex="-1">${esc(o.judul)}</h2></div>
       ${o.sakelar ? `<div class="jl-sakelar" role="group" aria-label="Pindah bagian">
-        ${['teori', 'praktik'].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${b === 'teori' ? 'Teori' : 'Praktik'}</span></button>`).join('')}
+        ${['teori', 'praktik', ...(o.sakelar.proyek ? ['proyek'] : []), ...(o.sakelar.uji ? ['uji'] : [])].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik', proyek: 'Proyek', uji: 'Sertifikasi' }[b]}</span></button>`).join('')}
       </div>` : ''}
     </header>`;
 })();

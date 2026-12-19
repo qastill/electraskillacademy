@@ -153,6 +153,8 @@
   </div>
 </div>
 
+<script src="/academy-names.js?v=3"></script>
+<script src="/data/kurikulum-peran.js?v=1"></script>
 <script>
   // Auto-fill dari URL ?id=<cert>
   (function(){
@@ -164,16 +166,37 @@
     }
   })();
 
-  // Sertifikat Kelulusan Pelatihan (Teori + Praktik) dicatat dengan level_id
-  // "LULUS" (satu Academy) atau "LULUS-L3" (satu skema/paket).
+  // Sertifikat Kelulusan Pelatihan dicatat dengan level_id "LULUS" (satu
+  // Academy, susunan lama), "LULUS-L3" (satu skema/paket), atau "LULUS-P1"
+  // (satu peran kerja). Nama peran dan tahap dibaca dari kurikulum per peran
+  // bila berkasnya termuat; kalau tidak, kodenya ditampilkan apa adanya.
+  var TAHAP_BERSAMA = { F0: 'Gerbang Keselamatan', F1: 'Fondasi Bersama', D1: 'Pendalaman', D0: 'Pustaka Fondasi', K1: 'Kit Profesi' };
+  function namaAkademi(track) { return (window.ACADEMY_NAMES && window.ACADEMY_NAMES[track]) || track; }
+  function namaTahap(level, track) {
+    var K = window.ESA_KURIKULUM || {};
+    var a = K.academy && K.academy[track];
+    var p = a && !a.asli && (a.peran || []).filter(function (x) { return x.id === level; })[0];
+    if (p) return { nama: p.nama, peran: true, proyek: !!p.proyek, lab: (p.lab || []).length };
+    if (TAHAP_BERSAMA[level]) return { nama: TAHAP_BERSAMA[level] };
+    var r = /^F2([A-Z])$/.exec(level);
+    if (r) return { nama: (K.rumpun && K.rumpun[r[1]] && K.rumpun[r[1]].nama) || 'Fondasi Rumpun' };
+    return null;
+  }
   function labelLevel(level, track) {
     level = level || '-'; track = track || '-';
+    var penafian = '<br><small style="opacity:.7">Sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</small>';
     if (/^LULUS/.test(level)) {
       var skema = level.split('-')[1];
-      return 'Kelulusan Pelatihan (Teori + Praktik) — ' + esc(track) + (skema ? ' · skema ' + esc(skema) : '') +
-        '<br><small style="opacity:.7">Sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</small>';
+      var t = skema && namaTahap(skema, track);
+      if (t && t.peran) {
+        var isi = t.proyek ? (t.lab ? 'Teori + Praktik + Proyek akhir mandiri' : 'Teori + Proyek akhir mandiri') : 'Teori + Praktik';
+        return 'Kelulusan Pelatihan (' + isi + ') — peran kerja ' + esc(t.nama) + ' · ' + esc(namaAkademi(track)) + penafian;
+      }
+      return 'Kelulusan Pelatihan (Teori + Praktik) — ' + esc(namaAkademi(track)) + (skema ? ' · skema ' + esc(skema) : '') + penafian;
     }
-    return esc(level) + ' — ' + esc(track);
+    var n = namaTahap(level, track);
+    if (n) return esc(n.nama) + ' — ' + esc(/^(F0|F1|F2[A-Z]|K1)$/.test(level) ? 'semua jalur' : namaAkademi(track));
+    return esc(level) + ' — ' + esc(namaAkademi(track));
   }
 
   async function verifyCert() {
