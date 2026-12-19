@@ -1,0 +1,170 @@
+/**
+ * ============================================================
+ * Electra Skill Academy — data peran kerja untuk halaman SEO
+ * ============================================================
+ *
+ * Membaca tiga berkas yang juga dipakai aplikasi:
+ *   data/app-data.js           → CURRICULUM (modul, JP)
+ *   data/kurikulum-peran.js    → tahap belajar, peran kerja, unit kerja
+ *   data/skema-sertifikasi.js  → skema resmi dan lembaga pengujinya
+ *
+ * Halaman SEO tidak boleh menyalin nama peran atau skema dengan tangan:
+ * begitu kurikulum digeser, salinan itu basi tanpa ada yang tahu. Semua
+ * angka dan nama di halaman jalur diambil dari sini, jadi cukup jalankan
+ * ulang build-seo-pages.mjs setelah data berubah.
+ *
+ * Label status sertifikasi di bawah sengaja SAMA dengan yang tampil di
+ * aplikasi (kurikulum-peran.js, bagian Sertifikasi). Electra bukan lembaga
+ * sertifikasi; label ini petunjuk arah, bukan janji lulus.
+ */
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+function muat(...berkas) {
+  const ctx = { console };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const rel of berkas) vm.runInContext(readFileSync(join(ROOT, rel), 'utf8'), ctx);
+  return ctx;
+}
+
+const ctx = muat('data/app-data.js', 'data/kurikulum-peran.js', 'data/skema-sertifikasi.js');
+const K = ctx.ESA_KURIKULUM;
+const SKEMA = ctx.ESA_SKEMA;
+const CUR = ctx.CURRICULUM;
+
+if (!K || !SKEMA || !CUR) {
+  throw new Error('peran-data: data kurikulum tidak terbaca (app-data, kurikulum-peran, skema-sertifikasi).');
+}
+
+// Kode modul → modul. Satu kode hanya ada satu di seluruh kurikulum; unit kerja
+// boleh meminjam modul Academy lain tanpa menyalinnya.
+const MODUL = new Map();
+for (const daftar of Object.values(CUR)) for (const m of daftar) if (!MODUL.has(m.code)) MODUL.set(m.code, m);
+
+const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+/** '2026-12-19' → '19 Des 2026' (sama dengan format di aplikasi). */
+export const tgl = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  return m ? `${+m[3]} ${BULAN[+m[2] - 1]} ${m[1]}` : '';
+};
+
+const jp = (kode) => kode.reduce((n, c) => n + ((MODUL.get(c) || {}).jp || 0), 0);
+const unik = (a) => [...new Set(a)];
+
+export const PINTU = { B: 'BNSP', E: 'ESDM', K: 'Kemnaker', N: 'BAPETEN', I: 'Internasional', X: 'Belum ada' };
+export const SIAP = {
+  A: 'Ada uji resmi',
+  B: 'Ada uji, ada syarat lain',
+  C: 'Belum ada uji terbuka',
+};
+export const SIAP_ARTI = {
+  A: 'ada uji resmi yang bisa didaftar sendiri ke lembaga pengujinya setelah pembekalan',
+  B: 'ada uji resmi, tetapi lembaganya mewajibkan langkah di luar belajar daring (pembinaan resmi, pengalaman kerja, atau pelatihan tatap muka)',
+  C: 'belum ditemukan lembaga yang membuka uji untuk umum',
+};
+
+const kodeUnit = (unit) => unik((unit || []).flatMap((u) => u.modul || []));
+
+/** Tahap pertama: sama untuk semua jalur, kecuali Fondasi Rumpun. */
+export const FONDASI = {
+  gerbang: { nama: K.gerbang.nama, untuk: K.gerbang.untuk, skor: K.gerbang.skor, modul: K.gerbang.modul.length },
+  bersama: { nama: K.bersama.nama, untuk: K.bersama.untuk, modul: kodeUnit(K.bersama.unit).length },
+  rumpun: Object.fromEntries(
+    Object.entries(K.rumpun).map(([id, r]) => [id, { id, nama: r.nama, untuk: r.untuk, modul: r.modul.length }])
+  ),
+  pustaka: { nama: K.pustaka.nama, untuk: K.pustaka.untuk },
+  profesi: { nama: K.profesi.nama, untuk: K.profesi.untuk, modul: kodeUnit(K.profesi.unit).length },
+};
+
+function skemaPeran(s) {
+  return (s.skema || []).map((k) => {
+    const L = k.lsp && SKEMA.lsp[k.lsp] ? SKEMA.lsp[k.lsp] : null;
+    // Lisensi lembaga yang tercatat sudah lewat pada tanggal data diperiksa
+    // ditulis terang di halaman, supaya pembaca memastikan dulu ke lembaganya.
+    const lewat = !!(L && L.sampai && SKEMA.dicek && L.sampai < SKEMA.dicek);
+    return {
+      pintu: k.pintu,
+      pintuNama: PINTU[k.pintu] || '',
+      nama: k.nama,
+      unit: k.unit || 0,
+      lsp: L ? L.nama : '',
+      lspSampai: L ? L.sampai || '' : '',
+      lspLewat: lewat,
+      ket: k.ket || '',
+    };
+  });
+}
+
+/**
+ * Peran kerja satu jalur. `namaAsli` dipakai jalur skema (S6, S24) yang id
+ * perannya masih L3–L6 dan namanya ada di LEVEL_OVERRIDES.
+ */
+export function peranJalur(id, namaAsli = {}) {
+  const a = K.academy[id];
+  if (!a) return null;
+  const semua = CUR[id] || [];
+  const peran = a.peran.map((p) => {
+    const kode = a.asli ? semua.filter((m) => m.level === p.id).map((m) => m.code) : kodeUnit(p.unit);
+    const s = p.sertifikasi || { siap: 'C', cocok: 'tiada', skema: [] };
+    const skema = skemaPeran(s);
+    return {
+      id: p.id,
+      nama: p.nama || namaAsli[p.id] || p.id,
+      proyek: p.proyek || '',
+      lab: (p.lab || []).length,
+      unit: (p.unit || []).map((u) => ({ nama: u.nama, modul: (u.modul || []).length })),
+      modul: kode.length,
+      jp: jp(kode),
+      siap: s.siap,
+      siapLabel: SIAP[s.siap] || SIAP.C,
+      cocok: s.cocok,
+      skema,
+      // skemaResmi: semua skema yang tercatat. skemaTerbuka: hanya milik peran
+      // yang ujinya benar-benar bisa didaftar (status A atau B). Untuk status C,
+      // skema yang tercatat adalah "yang kami temukan", bukan tujuan uji.
+      skemaResmi: skema.filter((k) => k.pintu !== 'X'),
+      skemaTerbuka: s.siap === 'C' ? [] : skema.filter((k) => k.pintu !== 'X'),
+    };
+  });
+  const rumpun = FONDASI.rumpun[a.rumpun];
+  return {
+    id,
+    asli: !!a.asli,
+    acuan: a.acuan || '',
+    rumpun,
+    fondasiModul: FONDASI.gerbang.modul + FONDASI.bersama.modul + (rumpun ? rumpun.modul : 0),
+    modulJalur: semua.length,
+    peran,
+    skemaResmi: peran.reduce((n, p) => n + p.skemaResmi.length, 0),
+    skemaTerbuka: peran.reduce((n, p) => n + p.skemaTerbuka.length, 0),
+  };
+}
+
+/** Ringkasan seluruh kurikulum, untuk kalimat yang menyebut angka. */
+export const RINGKAS = (() => {
+  const ids = Object.keys(K.academy);
+  let peran = 0;
+  const siap = { A: 0, B: 0, C: 0 };
+  for (const id of ids) {
+    for (const p of K.academy[id].peran) {
+      peran += 1;
+      const s = (p.sertifikasi || {}).siap || 'C';
+      siap[s] = (siap[s] || 0) + 1;
+    }
+  }
+  return {
+    academy: ids.length,
+    peran,
+    siap,
+    skema: Object.keys(SKEMA.skema).length,
+    lsp: Object.keys(SKEMA.lsp).length,
+    dicek: SKEMA.dicek,
+    modul: Object.values(CUR).reduce((n, a) => n + a.length, 0),
+  };
+})();
