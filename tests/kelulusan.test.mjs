@@ -12,9 +12,10 @@
 //      selesai; satuan tanpa lab wajib tidak otomatis lulus; terbit sekali;
 //   3. penafian "bukan sertifikat kompetensi BNSP" tercetak di selebrasi,
 //      sertifikat, dan halaman verifikasi;
-//   2b. peran kerja (kurikulum per peran): Gerbang Keselamatan + modul peran
-//      + lab berpanduan + proyek akhir yang dinilai mandiri; tahap fondasi
-//      dan lanjutan tidak punya kelulusan; skema asli (S6/S24) tidak berubah;
+//   2b. peran kerja (kurikulum per peran): modul unit kerja peran (Teori)
+//      + lab berpanduan (Praktik) + proyek akhir yang dinilai mandiri, TANPA
+//      gerbang keselamatan; bagian opsional (bekal dasar, pendalaman, kit)
+//      tidak dihitung dan tidak punya kelulusan; skema asli (S6/S24) tetap;
 //      sertifikat menyebut proyeknya dinilai mandiri;
 //   4. (dengan ESA_URL) selebrasi muncul sekali, lencana membuka ulang tanpa
 //      konfeti, profil mencantumkan sertifikatnya, menyelesaikan lab terakhir
@@ -151,21 +152,21 @@ function bikinKonteks() {
   const { ctx, tulisModul } = bikinKonteks();
   ctx.ACADEMY_NAMES.S3 = 'Distribution Academy';
   ctx.TRACK_EXTRA = { S6: { customStages: true, peran: true }, S3: { customStages: true, peran: true } };
-  ctx.LEVEL_OVERRIDES = { S6_L3: { name: 'Manajer Energi' }, S6_F0: { name: 'Gerbang Keselamatan' },
-    S3_F0: { name: 'Gerbang Keselamatan' }, S3_F1: { name: 'Fondasi Bersama' }, S3_P1: { name: 'Teknisi Jaringan' }, S3_P2: { name: 'Analis Susut' }, S3_D1: { name: 'Pendalaman' } };
+  ctx.LEVEL_OVERRIDES = { S6_L3: { name: 'Manajer Energi' },
+    S3_B0: { name: 'Bekal dasar' }, S3_P1: { name: 'Teknisi Jaringan' }, S3_P2: { name: 'Analis Susut' }, S3_D1: { name: 'Pendalaman' }, S3_K1: { name: 'Kit profesi' } };
   const TAHAP = {
-    S6: [{ id: 'F0', jenis: 'gerbang' }, { id: 'L3', jenis: 'peran', name: 'Manajer Energi', unit: null }],
-    S3: [{ id: 'F0', jenis: 'gerbang' }, { id: 'F1', jenis: 'bersama' },
+    S6: [{ id: 'L3', jenis: 'peran', name: 'Manajer Energi', unit: null }],
+    S3: [
       { id: 'P1', jenis: 'peran', name: 'Teknisi Jaringan', proyek: 'Paket pemeliharaan satu penyulang', unit: [{ nama: 'Memeriksa jaringan' }, { nama: 'Mengganti isolator' }] },
       { id: 'P2', jenis: 'peran', name: 'Analis Susut', proyek: 'Kajian susut satu gardu', unit: [{ nama: 'Menghitung susut' }] },
-      { id: 'D1', jenis: 'pendalaman' }]
+      { id: 'B0', jenis: 'opsional' }, { id: 'D1', jenis: 'opsional' }, { id: 'K1', jenis: 'opsional' }]
   };
   ctx.esaTahapInfo = (t, id) => (TAHAP[t] || []).find((x) => x.id === id) || null;
   ctx.CURRICULUM = {
-    S6: [{ code: 'K1', title: 'Bahaya listrik', level: 'F0' }, { code: 'M1', title: 'Konteks', level: 'L3' }],
-    S3: [{ code: 'K1', title: 'Bahaya listrik', level: 'F0' }, { code: 'B1', title: 'Hukum Ohm', level: 'F1' },
-      { code: 'T1', title: 'Inspeksi', level: 'P1' }, { code: 'T2', title: 'Isolator', level: 'P1' },
-      { code: 'A1', title: 'Susut teknis', level: 'P2' }, { code: 'D9', title: 'Lanjutan', level: 'D1' }]
+    S6: [{ code: 'M1', title: 'Konteks', level: 'L3' }],
+    S3: [{ code: 'T1', title: 'Inspeksi', level: 'P1' }, { code: 'T2', title: 'Isolator', level: 'P1' },
+      { code: 'A1', title: 'Susut teknis', level: 'P2' },
+      { code: 'B1', title: 'Hukum Ohm', level: 'B0' }, { code: 'D9', title: 'Proteksi lanjut', level: 'D1' }, { code: 'Q1', title: 'Menulis laporan', level: 'K1' }]
   };
   ctx.LAB = { S6_L3: [{ id: 'manajer-energi', nama: 'Praktikum Manajer Energi' }], S3_P1: [{ id: 'voltage-drop', nama: 'Jatuh Tegangan' }], S3_P2: [] };
   ctx.PROYEK = {};
@@ -176,23 +177,27 @@ function bikinKonteks() {
     return { ada: k.length > 0, kriteria: k, terpenuhi: selesai ? k.length : 0, penuh: selesai, selesai, tanggal: selesai ? '2026-12-01T00:00:00.000Z' : null };
   };
 
-  // Tahap selain peran tidak punya kelulusan sendiri.
-  for (const id of ['F0', 'F1', 'D1', null]) assert.equal(ctx.esaStatusKelulusan('S3', id), null, `S3 ${id}: bukan satuan kelulusan`);
-  assert.equal(ctx.esaKelulusanLencana('S3', 'F0'), '', 'tahap fondasi tanpa lencana kelulusan');
+  // Bagian opsional tidak punya kelulusan sendiri.
+  for (const id of ['B0', 'D1', 'K1', 'F0', null]) assert.equal(ctx.esaStatusKelulusan('S3', id), null, `S3 ${id}: bukan satuan kelulusan`);
+  assert.equal(ctx.esaKelulusanLencana('S3', 'B0'), '', 'bekal dasar tanpa lencana kelulusan');
 
   let st = ctx.esaStatusKelulusan('S3', 'P1');
   assert.equal(st.kunci, 'S3_P1'); assert.equal(st.jenis, 'peran'); assert.equal(st.pelatihan, 'Teknisi Jaringan');
-  sama(st.modul.map((m) => m.code), ['K1', 'T1', 'T2'], 'modul peran = Gerbang Keselamatan + unit kerjanya, tanpa fondasi lain');
+  sama(st.modul.map((m) => m.code), ['T1', 'T2'], 'modul peran = modul unit kerjanya saja: tanpa gerbang, bekal, pendalaman, atau kit');
   assert.equal(st.tersedia, true); assert.equal(st.lengkap, false);
 
-  // Modul peran lulus, lab selesai, proyek selesai, tetapi gerbang belum: belum lulus.
-  tulisModul({ T1: { passed: true, bestScore: 90 }, T2: { passed: true, bestScore: 80 } });
+  // Satu modul peran belum lulus: belum lulus walau lab dan proyek selesai.
+  tulisModul({ T1: { passed: true, bestScore: 90 } });
   ctx.SELESAI.add('voltage-drop'); ctx.PROYEK.S3_P1 = true;
   st = ctx.esaStatusKelulusan('S3', 'P1');
-  assert.equal(st.lengkap, false, 'Gerbang Keselamatan wajib lulus');
-  assert.equal(st.persen, 80, '4 dari 5 butir (3 modul + 1 lab + 1 proyek)');
-  // Gerbang lulus tetapi proyek belum dinyatakan selesai: belum lulus.
-  tulisModul({ K1: { passed: true, bestScore: 76 }, T1: { passed: true, bestScore: 90 }, T2: { passed: true, bestScore: 80 } });
+  assert.equal(st.lengkap, false, 'Teori wajib 100%');
+  assert.equal(st.persen, 75, '3 dari 4 butir (2 modul + 1 lab + 1 proyek)');
+  // Modul opsional yang lulus tidak mengubah hitungan apa pun.
+  tulisModul({ T1: { passed: true, bestScore: 90 }, B1: { passed: true, bestScore: 100 }, D9: { passed: true, bestScore: 100 }, Q1: { passed: true, bestScore: 100 } });
+  st = ctx.esaStatusKelulusan('S3', 'P1');
+  assert.equal(st.persen, 75, 'modul opsional tidak dihitung'); assert.equal(st.lengkap, false);
+  // Teori lulus tetapi proyek belum dinyatakan selesai: belum lulus.
+  tulisModul({ T1: { passed: true, bestScore: 90 }, T2: { passed: true, bestScore: 80 } });
   ctx.PROYEK.S3_P1 = false;
   st = ctx.esaStatusKelulusan('S3', 'P1');
   assert.equal(st.lengkap, false, 'proyek akhir wajib selesai'); assert.equal(st.proyek.selesai, false);
@@ -200,14 +205,14 @@ function bikinKonteks() {
   sama(ctx.esaPeriksaKelulusan('S3', { rayakan: false }), [], 'tidak terbit sebelum proyek selesai');
   ctx.PROYEK.S3_P1 = true;
   const baru = ctx.esaPeriksaKelulusan('S3', { rayakan: false });
-  sama(baru.map((x) => x.kunci), ['S3_P1'], 'hanya peran yang lengkap yang terbit');
+  sama(baru.map((x) => x.kunci), ['S3_P1'], 'Teori, Praktik, dan Proyek akhir 100% → terbit, tanpa syarat gerbang keselamatan');
   const r = baru[0];
-  assert.match(r.certId, /^ESA-LULUS-S3-P1-/); assert.equal(r.jenis, 'peran'); assert.equal(r.modul.length, 3); assert.equal(r.lab.length, 1);
+  assert.match(r.certId, /^ESA-LULUS-S3-P1-/); assert.equal(r.jenis, 'peran'); assert.equal(r.modul.length, 2); assert.equal(r.lab.length, 1);
   sama(r.proyek, { judul: 'Paket pemeliharaan satu penyulang', kriteria: 4, tanggal: '2026-12-01T00:00:00.000Z' });
   assert.equal(ctx.SINK.at(-1)[0].levelId, 'LULUS-P1'); assert.equal(ctx.SINK.at(-1)[0].trackId, 'S3');
 
   // Peran tanpa lab berpanduan: lulus lewat Teori + Proyek akhir, dan sertifikatnya berkata begitu.
-  tulisModul({ K1: { passed: true, bestScore: 76 }, T1: { passed: true, bestScore: 90 }, T2: { passed: true, bestScore: 80 }, A1: { passed: true, bestScore: 88 } });
+  tulisModul({ T1: { passed: true, bestScore: 90 }, T2: { passed: true, bestScore: 80 }, A1: { passed: true, bestScore: 88 } });
   st = ctx.esaStatusKelulusan('S3', 'P2');
   assert.equal(st.lab.length, 0); assert.equal(st.tersedia, true); assert.equal(st.lengkap, false, 'tanpa lab tetap butuh proyek');
   ctx.PROYEK.S3_P2 = true;
@@ -231,7 +236,7 @@ function bikinKonteks() {
   const s6 = ctx.esaStatusKelulusan('S6', 'L3');
   assert.equal(s6.jenis, 'skema'); sama(s6.modul.map((m) => m.code), ['M1']); assert.equal(s6.proyek, null); assert.equal(s6.lengkap, true);
   assert.equal(ctx.esaStatusKelulusan('S6', 'F0'), null);
-  console.log('PASS peran   : gerbang + modul peran + lab + proyek mandiri; fondasi tanpa kelulusan; skema asli tetap');
+  console.log('PASS peran   : modul peran + lab + proyek mandiri tanpa gerbang; bagian opsional tidak dihitung; skema asli tetap');
 }
 
 // ---------- 3. Penafian dan pemasangan ----------
@@ -325,12 +330,12 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   const profil = await p.evaluate(() => esaDaftarSertifikat().filter((c) => c.jenis === 'lulus').map((c) => c.jalur));
   cek(`${label}: profil mencantumkan sertifikat kelulusan`, profil.length === 1 && /Manajer Energi/.test(profil[0]), JSON.stringify(profil));
 
-  // Peran kerja (S1): teori + gerbang + lab sudah lulus; menyatakan proyek
+  // Peran kerja (S1): teori + lab sudah lulus (tanpa gerbang); menyatakan proyek
   // akhir selesai lewat rubrik adalah syarat terakhir dan memicu selebrasi.
   await p.evaluate(() => {
     const d = JSON.parse(localStorage.getItem('esa_data_v1'));
     const peran = esaTahapJalur('S1').find((s) => s.jenis === 'peran').id;
-    CURRICULUM.S1.filter((m) => m.level === peran || m.level === 'F0').forEach((m) => { d.modules[m.code] = { passed: true, bestScore: 82, attempts: 1 }; });
+    CURRICULUM.S1.filter((m) => m.level === peran).forEach((m) => { d.modules[m.code] = { passed: true, bestScore: 82, attempts: 1 }; });
     localStorage.setItem('esa_data_v1', JSON.stringify(d));
     const s = JSON.parse(localStorage.getItem('esa_labs_panduan'));
     esaAcademyPracticeWajib('S1', peran).forEach((x) => { s[x.id] = { selesai: '2026-12-01' }; });
@@ -343,8 +348,11 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   await p.evaluate(() => esaJalurKe('bagian', { level: window.__peran }));
   await p.waitForTimeout(1200);
   const pr = await p.evaluate(() => ({ overlay: !!document.getElementById('kl-overlay'), st: esaStatusKelulusan('S1', window.__peran),
-    lencana: document.querySelector('.journey-kicker .kl-lencana')?.textContent || '', kartu: [...document.querySelectorAll('.jl-kartu-bagian')].map((k) => k.dataset.bagian).join() }));
-  cek(`${label}: peran belum lulus sebelum proyek akhir`, !pr.overlay && !pr.st.lengkap && pr.st.modulLulus === pr.st.modul.length && pr.st.labSelesai === pr.st.lab.length && /Kelulusan 9\d%/.test(pr.lencana) && pr.kartu === 'teori,praktik,proyek,uji', JSON.stringify({ lencana: pr.lencana, kartu: pr.kartu }));
+    lencana: document.querySelector('.journey-kicker .kl-lencana')?.textContent || '', kartu: [...document.querySelectorAll('.jl-kartu-bagian')].map((k) => k.dataset.bagian).join(),
+    pie: [...document.querySelectorAll('.jl-progres .jl-pie')].map((e) => e.getAttribute('aria-label')), ket: document.querySelector('.jl-pg-ket')?.textContent || '' }));
+  cek(`${label}: peran belum lulus sebelum proyek akhir`, !pr.overlay && !pr.st.lengkap && pr.st.modulLulus === pr.st.modul.length && pr.st.labSelesai === pr.st.lab.length && /Kelulusan 9\d%/.test(pr.lencana) && pr.kartu === 'teori,praktik,proyek', JSON.stringify({ lencana: pr.lencana, kartu: pr.kartu }));
+  // Pie chart menggantikan kartu Sertifikasi: Teori dan Praktik penuh, Proyek akhir belum.
+  cek(`${label}: pie Teori & Praktik 100%, Proyek akhir belum, sertifikat menunggu ketiganya`, pr.pie.length === 3 && /^Teori: 100%/.test(pr.pie[0]) && /^Praktik: 100%/.test(pr.pie[1]) && /^Proyek akhir: 0%/.test(pr.pie[2]) && /terbit saat ketiganya 100%/.test(pr.ket), JSON.stringify({ pie: pr.pie, ket: pr.ket }));
   await p.evaluate(() => esaJalurKe('materi', { bagian: 'proyek' }));
   await p.waitForTimeout(400);
   const nk = await p.evaluate(() => document.querySelectorAll('.proyek-rubrik input').length);
@@ -361,6 +369,18 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   await p.keyboard.press('Escape');
   const profil2 = await p.evaluate(() => esaDaftarSertifikat().filter((c) => c.jenis === 'lulus').map((c) => c.levelLabel));
   cek(`${label}: profil mencantumkan kelulusan peran`, profil2.includes('Teori + Praktik + Proyek'), JSON.stringify(profil2));
+  // Sesudah lulus: ketiga pie penuh, Menuju Ahli mencatat satu peran, dan
+  // panel menawarkan sertifikatnya.
+  const sesudah = await p.evaluate(async () => {
+    esaJalurKe('bagian', { level: window.__peran });
+    await new Promise((r) => setTimeout(r, 300));
+    const bagian = { pie: [...document.querySelectorAll('.jl-progres .jl-pie')].map((e) => e.getAttribute('aria-label')), buka: !!document.querySelector('.jl-progres.is-lulus .jl-pg-buka') };
+    esaJalurKe('pilih');
+    await new Promise((r) => setTimeout(r, 300));
+    return { ...bagian, ahli: document.querySelector('.jl-ahli .jl-pie')?.getAttribute('aria-label') || '', peranLulus: document.querySelectorAll('.jl-ahli-peran li.is-lulus').length };
+  });
+  cek(`${label}: sesudah lulus ketiga pie 100% dan sertifikat bisa dibuka dari panel`, sesudah.pie.length === 3 && sesudah.pie.every((x) => /: 100%/.test(x)) && sesudah.buka, JSON.stringify(sesudah));
+  cek(`${label}: pie Menuju Ahli mencatat 1 dari 3 peran lulus`, /^Menuju Ahli: \d+%, 1 dari 3 peran lulus$/.test(sesudah.ahli) && sesudah.peranLulus === 1, JSON.stringify(sesudah));
   cek(`${label}: tanpa galat JavaScript`, galat.length === 0, galat.join(' | '));
   await konteks.close();
 }

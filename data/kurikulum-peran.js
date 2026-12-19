@@ -1,77 +1,75 @@
 /* Kurikulum berbasis peran kerja: peta data.
  *
  * Dibaca kurikulum-peran.js untuk menyusun ulang CURRICULUM (data/app-data.js)
- * dari enam tingkatan (L1–L6) menjadi alur:
- *   Gerbang Keselamatan → Fondasi Bersama → Fondasi Rumpun → Peran
- *     → Pendalaman → Kit Profesi
+ * dari enam tingkatan (L1–L6) menjadi peran kerja. Tidak ada tahap bersama:
+ * semua yang dipelajari ada di dalam peran.
+ *
+ *   Peran = Teori (modul per unit kerja) + Praktik (lab) + Proyek akhir.
+ *   Ketiganya 100% → sertifikat Kelulusan Pelatihan Electra untuk peran itu.
+ *   Di dalam Teori tiap peran ada dua bagian opsional yang tidak dihitung:
+ *     - Bekal dasar   : modul dasar yang relevan dengan bidang itu saja.
+ *     - Lanjut        : pendalaman bidang dan kit profesi sesuai jenjang.
  *
  * Berkas ini hanya berisi KODE modul yang sudah ada; isi modul tidak diubah.
- *   - gerbang, bersama, rumpun, profesi: modul yang sama untuk semua Academy.
+ *   - academy[ID].dasar: bekal dasar opsional untuk bidang itu. Hanya modul
+ *     yang relevan; modul K3 listrik dasar (1.07–1.11) tidak dimasukkan ke
+ *     peran mana pun kecuali di Academy K3 Listrik, dan tetap bisa dibuka
+ *     lewat katalog modul.
  *   - academy[ID].peran[].unit[]: unit kerja dan modul yang mengajarkannya.
  *     Modul jalur itu yang tidak disebut di unit mana pun otomatis menjadi
- *     Pendalaman. Unit boleh meminjam modul Academy lain (mis. PLC dan SCADA
- *     di Industrial); modulnya tidak disalin, kodenya tetap satu.
+ *     pendalaman opsional, dibagi ke peran menurut jenjangnya (lihat
+ *     kurikulum-peran.js). Unit boleh meminjam modul Academy lain (mis. PLC
+ *     dan SCADA di Industrial); modulnya tidak disalin, kodenya tetap satu.
+ *   - kit: modul kit profesi per jenjang peran (P Pelaksana, E Engineer,
+ *     A Ahli). `listrik` hanya untuk rumpun teknik lapangan (L).
+ *   - academy[ID].rumpun: kelompok bidang (L teknik lapangan, P energi dan
+ *     proses, D data dan digital, B bisnis dan kebijakan).
  *   - academy[ID].acuan: standar kompetensi yang dirujuk Academy itu.
- *   - peran[].sertifikasi: ujian yang dituju peran itu.
+ *   - peran[].sertifikasi: ujian resmi yang searah dengan peran itu. Tidak
+ *     ditampilkan di aplikasi; dipakai halaman publik (tools/peran-data.mjs).
  *       siap  A = ada uji resmi yang bisa didaftar setelah pembekalan;
  *             B = ada uji resmi, tetapi ada langkah wajib di luar Electra;
  *             C = belum ada uji yang terbuka untuk umum.
  *       cocok selaras / sebagian / tiada: seberapa jauh modul mengikuti skema.
  *       skema[] pintu B = BNSP lewat LSP, E = ESDM lewat LSK (SKTTK),
  *             K = Kemnaker, N = BAPETEN, I = internasional, X = belum ada.
- *       sid dan lsp merujuk data/skema-sertifikasi.js (unit kompetensi resmi,
- *       lembaga penguji, dan modul yang menutup tiap unit). Hanya skema yang
- *       unitnya sudah diperiksa di laman BNSP yang diberi sid.
+ *       sid dan lsp merujuk data/skema-sertifikasi.js.
  *     Electra bukan lembaga sertifikasi; data ini petunjuk arah, bukan janji.
  *   - academy[ID].asli: jalur skema/paket (S6, S24) yang sudah berbasis peran;
  *     id perannya tetap L3–L6 dan modulnya tidak dipindah.
  *   - lab: id lab di bagian Praktik peran itu (lihat academy-labs.js).
  * Aturan yang dijaga tests/kurikulum-peran.test.mjs: semua kode ada, satu kode
- * hanya dipakai sekali per Academy, setiap peran punya proyek akhir dan target
- * sertifikasi, dan tidak ada unit kerja tanpa modul.
+ * hanya dipakai sekali per Academy, setiap peran punya proyek akhir, tidak ada
+ * unit kerja tanpa modul, dan modul K3 dasar tidak masuk ke peran.
  */
 window.ESA_KURIKULUM = {
-  gerbang: {
-    nama: 'Gerbang Keselamatan', skor: 70,
-    untuk: 'Lima modul K3 listrik yang wajib lulus sebelum sertifikat peran terbit: bahaya listrik, APD, LOTO, P3K, dan HIRARC.',
-    modul: ['1.07', '1.08', '1.09', '1.10', '1.11']
-  },
-  bersama: {
-    nama: 'Fondasi Bersama',
-    untuk: 'Dasar yang dipakai semua bidang: hitungan listrik, membaca gambar dan alat ukur, serta aturan profesi. Lewati bila sudah menguasainya.',
-    unit: [
-      { nama: 'Listrik dan energi esensial', modul: ['1.02', '1.03', '1.04'] },
-      { nama: 'Membaca gambar dan mengukur', modul: ['1.21', '1.12', '1.15'] },
-      { nama: 'Profesi dan regulasi', modul: ['1.23', '1.25', '2.23'] }
-    ]
-  },
+  // Nama rumpun masih dibaca verify.html untuk sertifikat tahap lama.
   rumpun: {
-    L: { nama: 'Teknik Lapangan', untuk: 'Bekal bidang instalasi, jaringan, dan peralatan listrik: instalasi dasar, pembumian, motor, trafo, dan rangkaian kontrol.',
-      modul: ['2.01', '2.07', '2.10', '2.14', '2.17'] },
-    P: { nama: 'Energi & Proses', untuk: 'Bekal bidang pembangkitan dan proses: siklus daya, neraca massa dan energi, motor penggerak, dan utilitas pabrik.',
-      modul: ['3G.02', '4N.02', '3B.12', '2.10', '2.13'] },
-    D: { nama: 'Data & Digital', untuk: 'Bekal bidang data dan otomasi: Python dan SQL, spreadsheet lanjut, statistik, dan dasar sistem kontrol.',
-      modul: ['3E.02', '3E.03', '3E.04', '3Q.01', '3Q.03'] },
-    B: { nama: 'Bisnis & Kebijakan', untuk: 'Bekal bidang bisnis, kebijakan, dan keberlanjutan: pasar kelistrikan, lanskap energi, ekonomi proyek, dan dasar iklim.',
-      modul: ['3I.01', '3T.03', '3T.02', '4E.10', '3K.01'] }
+    L: { nama: 'Teknik Lapangan' },
+    P: { nama: 'Energi & Proses' },
+    D: { nama: 'Data & Digital' },
+    B: { nama: 'Bisnis & Kebijakan' }
   },
-  pustaka: {
-    nama: 'Pustaka Fondasi',
-    untuk: 'Modul dasar kelistrikan lain dari kurikulum lama: komponen, alat ukur, instalasi, dan kontrol. Buka sesuai kebutuhan.'
+  dasar: {
+    nama: 'Bekal dasar',
+    untuk: 'Opsional. Modul dasar yang relevan dengan bidang ini. Lewati bila sudah kamu kuasai; tidak dihitung untuk sertifikat.'
   },
-  profesi: {
-    nama: 'Kit Profesi',
-    untuk: 'Keterampilan lintas bidang untuk naik kelas: menulis, mengelola proyek dan kontrak, menyiapkan uji kompetensi, dan membangun usaha.',
-    unit: [
-      { nama: 'Komunikasi teknis', modul: ['6A.14'] },
-      { nama: 'Proyek dan kontrak', modul: ['2.20', '2.21', '5A.06', '6A.10'] },
-      { nama: 'Karier dan usaha', modul: ['1.24', '6A.13', '6A.12', '6A.15'] },
-      { nama: 'Alat kerja modern', modul: ['6A.06'] }
-    ]
+  pendalaman: {
+    nama: 'Pendalaman',
+    untuk: 'Opsional sesudah unit kerja tuntas. Modul lanjutan bidang ini: per sistem, perangkat lunak, dan standar internasional.'
+  },
+  kit: {
+    nama: 'Kit profesi',
+    untuk: 'Opsional. Keterampilan pendukung sesuai jenjang peran: mengurus sertifikasi, mengelola proyek dan kontrak, menulis, dan membangun usaha.',
+    P: ['1.24'],
+    E: ['1.24', '2.21', '6A.14'],
+    A: ['1.24', '5A.06', '6A.10', '6A.13', '6A.15', '6A.14', '6A.06'],
+    listrik: { E: ['2.20'], A: ['6A.12'] }
   },
   academy: {
     // Electrical Installation Academy
     S1: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.12', '1.16', '1.17', '1.21', '2.01', '2.07', '1.23'],
       acuan: "SKKNI 304/2019 Instalasi Pemanfaatan Tenaga Listrik (292 unit)",
       peran: [
       { id: 'P1', nama: "Teknisi Instalasi Bangunan", jenjang: 'P', proyek: "Instalasi rumah 2 lantai: rancang, pasang, uji + lembar uji",
@@ -124,6 +122,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Industrial Academy
     S2: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.12', '1.16', '1.21', '2.10', '2.14', '2.16', '2.17'],
       acuan: "SKKNI 304/2019 (motor dan kontrol motor); SKKNI 259/2025 Teknik Listrik Migas untuk switchboard dan trafo",
       peran: [
       { id: 'P1', nama: "Teknisi Listrik Industri", jenjang: 'P', proyek: "Diagnosis dan dokumentasi 5 gangguan MCC",
@@ -185,6 +184,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Distribution Academy
     S3: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.07', '2.15', '1.23'],
       acuan: "SKKNI 306/2019 Distribusi Tenaga Listrik (260 unit); SKKNI 178/2019 pekerjaan dalam keadaan bertegangan tegangan menengah",
       peran: [
       { id: 'P1', nama: "Teknisi Jaringan Distribusi", jenjang: 'P', proyek: "Rencana pemeliharaan satu penyulang + laporan gangguan",
@@ -230,6 +230,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Transmission Academy
     S4: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.07', '2.09'],
       acuan: "SKKNI 305/2019 Transmisi Tenaga Listrik (411 unit); SKKNI 226/2019 pekerjaan bertegangan tegangan tinggi dan ekstra tinggi",
       peran: [
       { id: 'P1', nama: "Teknisi Gardu Induk dan Transmisi", jenjang: 'P', proyek: "Laporan pemeliharaan satu bay GI",
@@ -272,6 +273,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Power System Studies Academy
     S20: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.09', '2.16'],
       acuan: "Tidak ada unit tersendiri. Aliran daya dan hubung singkat hanya muncul sebagai pengetahuan pendukung di SKKNI 220/2019, 305/2019 dan 307/2019; kata arc flash tidak muncul sama sekali",
       peran: [
       { id: 'P1', nama: "Teknisi Pemodelan Jaringan", jenjang: 'P', proyek: "Model jaringan pabrik yang tervalidasi",
@@ -315,6 +317,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Electrical Safety Academy
     S8: { rumpun: 'L',
+      dasar: ['1.07', '1.08', '1.09', '1.10', '1.11', '1.02', '1.03', '1.12', '1.15', '1.16', '1.17', '2.07', '1.23'],
       acuan: "SKKNI 131/2018 K3 Ketenagalistrikan (24 unit); SKKNI 38/2019 Personil K3; Permenaker 12/2015 K3 Listrik di Tempat Kerja",
       peran: [
       { id: 'P1', nama: "Pekerja Kompeten K3 Listrik", jenjang: 'P', proyek: "Paket izin kerja + JSA untuk pemeliharaan panel",
@@ -366,6 +369,7 @@ window.ESA_KURIKULUM = {
     ] },
     // EV Academy
     S12: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.12', '1.17', '1.21', '2.07', '2.18'],
       acuan: "SKKNI 8/2024 Electrified Vehicles (21 unit); SKKNI 163/2021. Untuk SPKLU: SKKNI dan skema BNSP tidak ditemukan",
       peran: [
       { id: 'P1', nama: "Teknisi Infrastruktur Pengisian", jenjang: 'P', proyek: "Pemasangan dan uji satu SPKLU (berkas komisioning)",
@@ -409,6 +413,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Data Center Power Academy
     S23: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.04', '2.07', '2.09', '2.16'],
       acuan: "SKKNI 45/2015 Pengelolaan Pusat Data (17 unit, berorientasi manajemen, tanpa unit UPS atau genset)",
       peran: [
       { id: 'P1', nama: "Teknisi Fasilitas Data Center", jenjang: 'P', proyek: "Uji beban genset + laporan MOP",
@@ -452,6 +457,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Solar Academy
     S10: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.12', '1.21', '2.03', '2.07', '2.08', '2.18'],
       acuan: "SKKNI aneka EBT: 231/2022 perencanaan, 166/2019 pemasangan, 138/2019 operasi, 161/2019 pemeliharaan, 160/2019 pemeriksaan dan pengujian",
       peran: [
       { id: 'P1', nama: "Teknisi Pemasangan PLTS", jenjang: 'P', proyek: "Komisioning PLTS atap + laporan uji",
@@ -506,6 +512,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Battery & BESS Academy
     S15: { rumpun: 'L',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.07', '2.09', '2.13', '2.18'],
       acuan: "SKKNI 242/2022 Pak Baterai (8 unit, sisi produksi). Untuk BESS skala jaringan: tidak ditemukan",
       peran: [
       { id: 'P1', nama: "Teknisi BESS", jenjang: 'P', proyek: "Checklist komisioning BESS kontainer",
@@ -547,6 +554,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Power & Renewable Academy
     S7: { rumpun: 'P',
+      dasar: ['1.02', '1.03', '1.04', '1.21', '2.10', '2.13', '2.14', '3G.02'],
       acuan: "SKKNI 307/2019 Pembangkit Tenaga Listrik (658 unit, berjenjang Pelaksana, Analis, Ahli)",
       peran: [
       { id: 'P1', nama: "Operator Pembangkit", jenjang: 'P', proyek: "Prosedur start-up unit + analisis satu kejadian trip",
@@ -593,6 +601,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Geothermal Academy
     S21: { rumpun: 'P',
+      dasar: ['1.04', '2.10', '2.13', '2.14', '3G.02'],
       acuan: "SKKNI 206/2023 steam field; 74/2017 geologi, 126/2017 geokimia, 93/2018 geofisika panas bumi; unit PLTP ada di SKKNI 307/2019",
       peran: [
       { id: 'P1', nama: "Operator PLTP", jenjang: 'P', proyek: "Prosedur operasi harian unit PLTP",
@@ -637,6 +646,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Waste to Energy Academy
     S13: { rumpun: 'P',
+      dasar: ['1.04', '2.10', '2.13', '3G.02', '4N.02'],
       acuan: "Tidak ada SKKNI khusus PLTSa. Unit terkait ada di SKKNI 61/2018 penanganan sampah dan 307/2019 (PLT Sampah)",
       peran: [
       { id: 'P1', nama: "Operator Pembangkit WtE", jenjang: 'P', proyek: "Log operasi + laporan emisi satu bulan",
@@ -681,6 +691,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Hydrogen Academy
     S14: { rumpun: 'P',
+      dasar: ['1.02', '1.04', '2.13', '2.18', '4E.10'],
       acuan: "Tidak ada SKKNI atau skema nasional hidrogen. Unit \"Mengoperasikan Hidrogen Plant\" di SKKNI 307/2019 adalah alat bantu pembangkit, bukan hidrogen sebagai energi",
       peran: [
       { id: 'P1', nama: "Teknisi Sistem Hidrogen", jenjang: 'P', proyek: "Prosedur operasi aman stasiun hidrogen kecil",
@@ -719,6 +730,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Nuclear Academy
     S18: { rumpun: 'P',
+      dasar: ['1.03', '1.04', '2.13', '2.14', '3G.02'],
       acuan: "PP 45/2023 Pasal 116: petugas tertentu wajib punya izin bekerja dari BAPETEN. Satu-satunya SKKNI ketenaganukliran adalah 149/2025 (radioisotop)",
       peran: [
       { id: 'P1', nama: "Teknisi Kelistrikan Fasilitas Nuklir", jenjang: 'P', proyek: "Rencana uji catu daya darurat",
@@ -760,6 +772,7 @@ window.ESA_KURIKULUM = {
     ] },
     // CCUS Academy
     S22: { rumpun: 'P',
+      dasar: ['1.04', '2.13', '3G.02', '3K.01', '4E.10'],
       acuan: "Tidak ada SKKNI operasi CCS. Terdekat: SKKNI 293/2025 validasi dan verifikasi aksi mitigasi sektor energi (26 unit, ada unit penyimpanan karbon)",
       peran: [
       { id: 'P1', nama: "Teknisi Proses Penangkapan Karbon", jenjang: 'P', proyek: "Log operasi + neraca CO2 harian",
@@ -818,6 +831,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Automation Academy
     S16: { rumpun: 'D',
+      dasar: ['1.02', '1.03', '1.06', '2.17', '2.18', '2.19', '3Q.01', '3Q.03'],
       acuan: "SKKNI 631/2016 Otomasi Industri (45 unit); SKKNI 142/2018 Teknik Mekatronika (PLC, HMI, DCS)",
       peran: [
       { id: 'P1', nama: "Teknisi Otomasi", jenjang: 'P', proyek: "Program PLC + HMI konveyor sederhana",
@@ -871,6 +885,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Energy Data Science Academy
     S5: { rumpun: 'D',
+      dasar: ['1.04', '2.13', '2.15', '2.16', '3T.03', '3E.02', '3E.03', '3E.04'],
       acuan: "SKKNI 299/2020 Kecerdasan Artifisial subbidang Data Science (21 unit); SKKNI 200/2021 Data Analitik (14 unit)",
       peran: [
       { id: 'P1', nama: "Analis Data Energi", jenjang: 'E', proyek: "Model prakiraan beban harian + dashboard",
@@ -911,6 +926,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Sustainability & Carbon Academy
     S11: { rumpun: 'B',
+      dasar: ['1.04', '3T.03', '3T.02', '4E.10', '3K.01'],
       acuan: "SKKNI 178/2024 Penilaian Daur Hidup (12 unit); 166/2016 Auditor Lingkungan Hidup; 293/2025 validasi dan verifikasi mitigasi sektor energi. Tidak ditemukan SKKNI inventarisasi GRK umum, perdagangan karbon, atau laporan keberlanjutan",
       peran: [
       { id: 'P1', nama: "Analis Emisi GRK", jenjang: 'E', proyek: "Inventarisasi GRK satu pabrik",
@@ -966,6 +982,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Energy Policy Academy
     S19: { rumpun: 'B',
+      dasar: ['1.04', '2.13', '1.23', '3I.01', '3T.03', '3T.02', '4E.10'],
       acuan: "SKKNI 106/2018 Analis Kebijakan Publik (9 unit, pembina LAN). Skema BNSP untuk non-ASN tidak ditemukan",
       peran: [
       { id: 'P1', nama: "Analis Kebijakan Energi", jenjang: 'E', proyek: "Policy brief + model dampak tarif",
@@ -995,6 +1012,7 @@ window.ESA_KURIKULUM = {
     ] },
     // Technical Sales Academy
     S9: { rumpun: 'B',
+      dasar: ['1.02', '1.04', '1.16', '1.18', '2.04', '2.10', '2.14', '3I.01'],
       acuan: "SKKNI 124/2022 Bidang Pemasaran (50 unit; penjualan unit 031 sampai 050); SKKNI 70/2016 Pengadaan Barang/Jasa",
       peran: [
       { id: 'P1', nama: "Sales Engineer", jenjang: 'P', proyek: "Paket penawaran untuk satu proyek panel atau PLTS",

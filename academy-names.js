@@ -30,9 +30,9 @@ window.ACADEMY_NAMES = {
    `short` dipakai di tab supaya enam kategori muat satu baris. `learn`, `expert`,
    `fit` dan `start` mengisi panel arahan di bawah tab untuk calon member. */
 window.ACADEMY_CATEGORIES = [
-  { id: 'fondasi', name: 'Fondasi & Keselamatan', short: 'Fondasi & Keselamatan', desc: 'Dasar instalasi dan keselamatan kerja listrik', ids: ['S1', 'S8'],
+  { id: 'fondasi', name: 'Instalasi & K3 Listrik', short: 'Instalasi & K3', desc: 'Instalasi listrik bangunan dan keselamatan kerja listrik', ids: ['S1', 'S8'],
     learn: 'dasar instalasi listrik dan K3 listrik', expert: 'instalasi bangunan dan keselamatan kerja listrik',
-    fit: ['Baru mulai di dunia kelistrikan', 'Teknisi atau instalatir yang ingin naik level', 'Bekal wajib sebelum masuk bidang lain'], start: 'S1' },
+    fit: ['Baru mulai di dunia kelistrikan', 'Teknisi atau instalatir yang ingin naik level', 'Titik mulai yang umum sebelum masuk bidang lain'], start: 'S1' },
   { id: 'pembangkitan', name: 'Pembangkitan & Energi Baru', short: 'Pembangkitan', desc: 'Dari pembangkit konvensional sampai teknologi energi baru', ids: ['S7', 'S10', 'S21', 'S18', 'S13', 'S14', 'S15', 'S22'],
     learn: 'cara listrik dibangkitkan, dari PLTU sampai surya, panas bumi dan hidrogen', expert: 'pembangkit dan energi baru terbarukan',
     fit: ['Tertarik transisi energi dan EBT', 'Ingin berkarir di pembangkit, IPP atau EPC', 'Mahasiswa teknik elektro, mesin atau kimia'], start: 'S7' },
