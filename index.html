@@ -10826,7 +10826,8 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
   // reload, state in-memory di addon IIFE akan stale dan saveData() akan
   // overwrite profile yg baru di-set handleCred.
   async function syncMemberStatusFromServer(email) {
-    if (!email) return;
+    if (!email) return null;
+    email = String(email).trim().toLowerCase();
     // Reload state dari localStorage supaya pick up profile yg baru ditulis
     state = loadData();
     // Tidak ada lagi auto-aktivasi admin. Status keaktifan ditentukan server
@@ -10837,11 +10838,15 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email })
       });
-      if (!r.ok) return;
+      if (!r.ok) return null;
       const data = await r.json();
-      if (!data || !data.ok || !data.exists) return;
+      if (!data || !data.ok || !data.exists) return null;
       // Reload lagi (mungkin handleCred lain sudah ubah state lagi)
       state = loadData();
+      // Jawaban ini milik `email`. Kalau sementara itu akun di perangkat ini
+      // sudah berganti, jangan tempelkan status akun lain ke profil sekarang.
+      if (state.profile && state.profile.email &&
+          String(state.profile.email).trim().toLowerCase() !== email) return null;
       if (data.active) {
         // Server says user aktif → populate state lokal
         if (data.promo_code) state.promoCode = data.promo_code;
@@ -10853,10 +10858,20 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         if (!state.profile.phone) state.profile.phone = '-';
         state.profile.activationMethod = data.activation_method || 'server';
         if (data.expires_at) state.profile.subscriptionExpiresAt = data.expires_at;
-        if (data.activation_method === 'payment') state.profile.isPaid = true;
+        // `paid` = server menemukan pembayaran lunas untuk akun aktif ini,
+        // walau activation_method-nya bukan 'payment' (mis. diaktifkan manual).
+        const sebelumnya = state.profile.isPaid === true;
+        if (data.activation_method === 'payment' || data.paid === true) state.profile.isPaid = true;
         saveData(state);
         console.info('[ESA] member status synced dari server: AKTIF — promoCode:', state.promoCode);
         try { updateHomeProgress && updateHomeProgress(); } catch(e) {}
+        if (state.profile.isPaid === true && !sebelumnya) {
+          // Akses baru terbuka di perangkat ini → tutup ajakan bayar yang
+          // mungkin sedang tampil dan gambar ulang daftar modul tanpa gembok.
+          try { if (document.getElementById('esa-qris-modal') && typeof window.esaCloseQrisPayment === 'function') { window.esaCloseQrisPayment(); if (typeof showToast === 'function') showToast('Akses sudah aktif', 'Akun ini sudah berbayar. Tidak perlu membayar lagi.', '✅'); } } catch(e) {}
+          try { if (typeof currentTrackId !== 'undefined' && currentTrackId && typeof window.renderLevels === 'function') window.renderLevels(currentTrackId); } catch(e) {}
+        }
+        return state.profile.isPaid === true;
       } else {
         // Server bilang BELUM AKTIF. Kalau localStorage masih menyimpan isPaid
         // (mis. dari tombol "Saya Sudah Bayar" lama sebelum verifikasi admin),
@@ -10872,9 +10887,11 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
           try { if (typeof currentTrackId !== 'undefined' && currentTrackId && typeof window.renderLevels === 'function') window.renderLevels(currentTrackId); } catch(e) {}
         }
         console.info('[ESA] member status server: BELUM AKTIF —', data.reason);
+        return false;
       }
     } catch (e) {
       console.warn('[ESA] sync member status gagal:', e.message);
+      return null;
     }
   }
   window.esaSyncMemberStatus = syncMemberStatusFromServer;
@@ -11309,7 +11326,9 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         alert('Format email tidak valid');
         return;
       }
-      email = emailRaw;
+      // Email disimpan huruf kecil: server mencocokkan akun lewat email, jadi
+      // "Budi@Gmail.com" dan "budi@gmail.com" harus dianggap akun yang sama.
+      email = emailRaw.toLowerCase();
     }
 
     // Wajib centang ToS
@@ -11344,6 +11363,17 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
       }
     }
 
+    // Profil ditulis ulang di bawah. Kalau ini AKUN YANG SAMA (mis. formulir
+    // "lengkapi profil" setelah login Google di perangkat baru), status akses
+    // yang baru saja diambil dari server WAJIB ikut — dulu ikut terbuang, jadi
+    // peserta yang sudah bayar tampak "belum bayar" di perangkat itu.
+    const profilLama = (function () {
+      try { const d = loadData(); if (d && d.profile) return d.profile; } catch (e) {}
+      return state.profile || null;
+    })();
+    const akunSama = !!(profilLama && profilLama.email &&
+      String(profilLama.email).trim().toLowerCase() === String(email).trim().toLowerCase());
+
     state.profile = {
       name: name,
       email: email,
@@ -11363,6 +11393,11 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
       tosAcceptedAt: new Date().toISOString(),
       referredByEmail: referralEmail.toLowerCase() || null
     };
+    if (akunSama) {
+      ['isPaid', 'subscriptionExpiresAt', 'isBanned', 'paymentMethod'].forEach(function (k) {
+        if (profilLama[k] !== undefined && profilLama[k] !== null) state.profile[k] = profilLama[k];
+      });
+    }
 
     // Kode/voucher DINONAKTIFKAN — pendaftaran tidak pernah membuka akses.
     // Bersihkan juga kode lama yang mungkin tersimpan supaya tidak menyesatkan.
@@ -11393,6 +11428,10 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     if (typeof window.esaSyncParticipant === 'function') {
       window.esaSyncParticipant(state.profile, state.promoCode);
     }
+    // Status akses SELALU ditanyakan ke server setelah login/isi profil.
+    // Jalur formulir ini dulu tidak menanyakannya, jadi akun yang sudah aktif
+    // tetap terkunci di perangkat baru sampai halaman dimuat ulang.
+    try { syncMemberStatusFromServer(state.profile.email); } catch (e) {}
     const modalEl = document.getElementById('esa-onboarding-modal');
     if (modalEl) {
       delete modalEl.dataset.required; // clear "wajib" lock
@@ -14942,10 +14981,17 @@ else{setTimeout(init,200);}
     if (err) console.warn('[ESA-Sync] ' + label + ':', err.message || err);
   }
 
-  // UPSERT participant by email. Pertama coba UPSERT (insert + update kalau
-  // konflik email) — ini mengurus update profil setelah user lengkapi
-  // nomor HP. Kalau RLS belum allow UPDATE untuk anon, fall-back ke INSERT
-  // saja (tetap simpan pendaftar baru, profil update di-skip silently).
+  // Catat/perbarui DATA PROFIL peserta (nama, HP, kota) berdasarkan email.
+  //
+  // ATURAN: browser TIDAK PERNAH mengirim status akses (is_active,
+  // activated_at, activation_method, subscription_expires_at). Status itu
+  // hanya ditulis admin/server. Perangkat yang baru login belum tahu apa-apa
+  // soal pembayaran; kalau ia ikut mengirim "belum aktif", akun yang sudah
+  // dibayar bisa tertimpa dan peserta diminta bayar lagi di perangkat lain.
+  //
+  // Dua langkah supaya baris lama tidak pernah tertimpa nilai kosong:
+  //   1) baris BARU saja  → INSERT ... ON CONFLICT DO NOTHING
+  //   2) baris yang ada   → UPDATE hanya kolom profil yang benar-benar terisi
   window.esaSyncParticipant = async function (profile, promoCode) {
     const sb = getClient();
     if (!sb) {
@@ -14957,60 +15003,55 @@ else{setTimeout(init,200);}
       return;
     }
     if (!profile || !profile.email) { console.warn('[ESA-Sync] participant tanpa email — skip'); return; }
-    const phone = (profile.phone && profile.phone.trim()) ? profile.phone.trim() : '-';
-    const isActive = (typeof window.esaIsMemberActive === 'function') ? window.esaIsMemberActive() : !!promoCode;
-    const row = {
-      email: profile.email,
-      name: profile.name || profile.email,
-      phone: phone,
-      nik: profile.nik && profile.nik !== '-' ? profile.nik : null,
-      city: profile.city && profile.city !== '-' ? profile.city : null,
+    const email = String(profile.email).trim().toLowerCase();
+    const terisi = function (v) {
+      const t = (v === undefined || v === null) ? '' : String(v).trim();
+      return (t && t !== '-') ? t : null;
+    };
+    const phone = terisi(profile.phone);
+    // Baris baru — kolom dasar (schema.sql) + kolom migrasi yang sah diisi peserta.
+    const barisMin = {
+      email: email,
+      name: terisi(profile.name) || email,
+      phone: phone || '-',
+      nik: terisi(profile.nik),
+      city: terisi(profile.city),
       promo_code: promoCode || null,
       auth_method: profile.authMethod || 'manual',
-      join_date: profile.joinDate || new Date().toISOString(),
-      // Member status fields (butuh migration-002)
-      is_active: isActive,
-      activated_at: isActive ? (profile.activatedAt || new Date().toISOString()) : null,
-      activation_method: profile.activationMethod || (promoCode ? 'promo:'+promoCode : null),
-      // Migration-003 fields
+      join_date: profile.joinDate || new Date().toISOString()
+    };
+    const barisBaru = Object.assign({}, barisMin, {
       tos_accepted_at: profile.tosAcceptedAt || null,
       referred_by_email: profile.referredByEmail || null,
-      subscription_expires_at: profile.subscriptionExpiresAt || null,
       // Migration-006: referral via kode (?ref=XXX di URL saat signup)
       referred_by_code: (typeof window.esaGetReferredByCode === 'function')
         ? window.esaGetReferredByCode()
         : null
-    };
-    // Subset minimal — dipakai sebagai fallback kalau migration belum run
-    // (kolom is_active / tos_accepted_at / dst belum ada).
-    const rowMin = {
-      email: row.email, name: row.name, phone: row.phone, nik: row.nik, city: row.city,
-      promo_code: row.promo_code, auth_method: row.auth_method, join_date: row.join_date
-    };
+    });
+    const kolomHilang = function (err) { return !!(err && /column|schema cache/i.test(err.message || '')); };
     try {
-      let { error: upsertErr } = await sb.from('participants')
-        .upsert(row, { onConflict: 'email' });
-      // Fallback 1: kolom member-status belum ada (migration-002 belum run).
-      // Detect via PGRST204 / "Could not find the X column" error.
-      if (upsertErr && /column|schema cache/i.test(upsertErr.message || '')) {
-        console.warn('[ESA-Sync] kolom is_active belum ada — jalankan migration-002. Upsert tanpa fields tsb.');
-        const r2 = await sb.from('participants').upsert(rowMin, { onConflict: 'email' });
-        upsertErr = r2.error;
+      // 1) Daftarkan kalau belum ada. Baris yang sudah ada TIDAK disentuh.
+      let ins = await sb.from('participants').upsert(barisBaru, { onConflict: 'email', ignoreDuplicates: true });
+      if (kolomHilang(ins.error)) {
+        ins = await sb.from('participants').upsert(barisMin, { onConflict: 'email', ignoreDuplicates: true });
       }
-      if (!upsertErr) {
-        console.info('[ESA-Sync] participant upserted:', profile.email, 'active=' + isActive);
-        return;
+      if (ins.error && ins.error.code !== '23505') {
+        // Kebijakan RLS tertentu menolak ON CONFLICT untuk anon → INSERT biasa.
+        const ins2 = await sb.from('participants').insert(barisMin);
+        if (ins2.error && ins2.error.code !== '23505') logSyncError('insert participant', ins2.error);
       }
-      // Fallback 2: kalau UPDATE policy belum ada (42501/401), coba INSERT min.
-      const { error: insErr } = await sb.from('participants').insert(rowMin);
-      if (!insErr) {
-        console.info('[ESA-Sync] participant tercatat (insert min):', profile.email);
-      } else if (insErr.code === '23505') {
-        console.info('[ESA-Sync] participant sudah ada — UPDATE policy belum aktif (lihat migration-001):', profile.email);
-      } else {
-        logSyncError('upsert/insert participant', insErr);
+      // 2) Perbarui profil — hanya nilai nyata, tidak pernah '-' / null.
+      const ubah = {};
+      if (terisi(profile.name)) ubah.name = terisi(profile.name);
+      if (phone) ubah.phone = phone;
+      if (terisi(profile.nik)) ubah.nik = terisi(profile.nik);
+      if (terisi(profile.city)) ubah.city = terisi(profile.city);
+      if (Object.keys(ubah).length) {
+        const up = await sb.from('participants').update(ubah).eq('email', email);
+        if (up.error) logSyncError('update profil participant', up.error);
       }
-    } catch (e) { logSyncError('upsert participant', e); }
+      console.info('[ESA-Sync] participant tersinkron (profil saja):', email);
+    } catch (e) { logSyncError('sync participant', e); }
   };
 
   // Append exam attempt + upsert module_progress
@@ -15456,6 +15497,11 @@ else{setTimeout(init,200);}
   window.esaShowQrisPayment = function(){
     close();
     var u = getUserInfo();
+    // Sebelum meminta bayar, tanyakan dulu ke server apakah akun ini SUDAH
+    // aktif (mis. sudah bayar dari perangkat lain). Kalau sudah, sinkronisasi
+    // menutup ajakan ini sendiri dan membuka aksesnya — peserta tidak boleh
+    // diminta membayar dua kali untuk akun yang sama.
+    try { if (u && u.email && typeof window.esaSyncMemberStatus === 'function') window.esaSyncMemberStatus(u.email); } catch(e) {}
     var overlay = document.createElement('div');
     overlay.id = 'esa-qris-modal';
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(10,12,24,0.93);z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:32px 18px;overflow-y:auto;backdrop-filter:blur(6px);font-family:Inter,sans-serif;';
