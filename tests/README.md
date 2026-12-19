@@ -28,7 +28,7 @@ node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localh
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
 node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
-node tests/skema-sertifikasi.test.mjs # tanpa browser: bagian Sertifikasi (skema resmi, lembaga, peta unit → modul); dengan ESA_URL ikut cek tampilan
+node tests/skema-sertifikasi.test.mjs # tanpa browser: data skema resmi (lembaga, peta unit → modul) dan penjaga bahwa aplikasi tidak lagi memuat panel Sertifikasi
 node tests/seo-kurikulum-peran.test.mjs # tanpa browser: halaman SEO, llms.txt, dan manual sejalan dengan kurikulum per peran (peran, skema, status uji; tanpa sisa L1–L6)
 node tests/akses-lintas-perangkat.test.mjs # tanpa browser/jaringan; dengan ESA_URL=http://localhost:8080 ikut menguji login di perangkat baru: akun berbayar tidak diminta bayar lagi
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
@@ -289,28 +289,38 @@ tambah `--shots` untuk memotret ulang praktikum (kunci jawaban tiap kasus diisi
 dan dikirim dulu agar hasil yang terkunci terbuka).
 
 ### `jalur-alur.test.mjs` — halaman Academy satu layar per langkah
-Halaman Academy satu keputusan per layar, dan sejak kurikulum per peran semua
-Academy memakai alur yang sama: layar pertama berisi Fondasi & Keselamatan,
-peran kerja (atau skema Energy Audit / paket ISO), dan Lanjutan; sebuah peran
-membuka Teori/Praktik/Proyek akhir/Sertifikasi; sebuah grup membuka tahap di
-dalamnya.
-Tes ini membuka SEMUA layar pilihan (layar pertama, kedua grup, dan layar
-Teori/Praktik tiap peran: 138 layar) di ke-23 Academy pada 1440×900, 1280×720,
-dan iPhone 12 (tinggi tampilan Safari 664 px) dan gagal kalau panggungnya
-melewati bawah layar, halaman melebar ke samping, atau kartu modul/lab sudah
-muncul sebelum pengguna memilih. Tes ini juga mengklik alur S6, S1, dan S24
-sampai materi: Praktik tiap skema hanya berisi lab skema itu, Teori sebuah
-peran dikelompokkan per unit kerja, Proyek akhir menampilkan rubriknya, grup
-Fondasi membuka Gerbang Keselamatan, tombol kembali mengembalikan ke langkah
-yang sama, dan tidak ada galat JavaScript.
+Halaman Academy satu keputusan per layar, dan semua Academy memakai alur yang
+sama: layar pertama berisi peran kerja saja (atau skema Energy Audit / paket
+ISO) dengan pie "Menuju Ahli"; sebuah peran membuka Teori/Praktik/Proyek akhir
+dengan satu pie progres di bawah tiap kartu. Tidak ada tahap bersama (Fondasi
+& Keselamatan, Lanjutan) dan tidak ada kartu Sertifikasi.
+Tes ini membuka SEMUA layar pilihan (layar pertama dan layar Teori/Praktik
+tiap peran: 94 layar) di ke-23 Academy pada 1440×900, 1280×720, dan iPhone 12
+(tinggi tampilan Safari 664 px) dan gagal kalau panggungnya melewati bawah
+layar, halaman melebar ke samping, kartu modul/lab sudah muncul sebelum
+pengguna memilih, masih ada kartu grup tahap, atau jumlah pie tidak sama
+dengan jumlah kartu bagian. Tes ini juga mengklik alur S6, S1, dan S24 sampai
+materi: Praktik tiap skema hanya berisi lab skema itu, Teori sebuah peran
+dikelompokkan per unit kerja dengan tiga bagian opsional (Bekal dasar tertutup
+di atas, Pendalaman dan Kit profesi di bawah), tanpa modul K3 dasar
+1.07–1.11, modul bekal terbuka dengan tingkatnya sendiri, Proyek akhir
+menampilkan rubriknya, tombol kembali mengembalikan ke langkah yang sama, dan
+tidak ada galat JavaScript.
 
 ### `kurikulum-peran.test.mjs` — kurikulum per peran kerja
-Enam tingkat L1–L6 diganti susunan Fondasi & Keselamatan → peran kerja →
-Lanjutan. `data/app-data.js` tidak diubah; `kurikulum-peran.js` menyusun ulang
-`CURRICULUM` dari `data/kurikulum-peran.js` saat halaman dimuat. Tes ini gagal
-kalau data menyebut kode modul atau lab yang tidak ada, memakai satu modul dua
-kali dalam satu Academy, atau ada peran tanpa jenjang, unit kerja, atau proyek
-akhir; kalau sesudah disusun ada modul yang hilang, dobel, atau tanpa tahap
+Enam tingkat L1–L6 diganti peran kerja, tanpa tahap bersama: tiap Academy
+langsung berisi peran (unit kerja, lab, proyek akhir). Bekal dasar, Pendalaman,
+dan Kit profesi ada di dalam peran sebagai bagian opsional yang tidak dihitung
+untuk sertifikat. `data/app-data.js` tidak diubah; `kurikulum-peran.js`
+menyusun ulang `CURRICULUM` dari `data/kurikulum-peran.js` saat halaman dimuat.
+Tes ini gagal kalau data menyebut kode modul atau lab yang tidak ada, memakai
+satu modul dua kali dalam satu Academy, atau ada peran tanpa jenjang, unit
+kerja, atau proyek akhir; kalau data masih punya tahap bersama (gerbang,
+fondasi bersama, pustaka, tahap kit); kalau modul K3 dasar 1.07–1.11 muncul di
+unit kerja mana pun atau di bekal selain K3 Listrik Academy; kalau modul peran
+tidak persis modul unit kerjanya; kalau bekal atau lanjutan mengulang modul
+unit kerja, atau ada modul pendalaman/kit yang tidak terjangkau dari peran mana
+pun; kalau sesudah disusun ada modul yang hilang, dobel, atau tanpa tingkat
 (katalog harus tetap mencatat tiap modul sekali); kalau fondasi lama L1/L2
 ikut berubah; atau kalau tanpa berkas data mesin tetap mengubah kurikulum
 (cadangan ke alur lama). Daftar unit kerja yang materinya belum ada ("Sedang
@@ -319,33 +329,27 @@ penambahannya disengaja. Setiap peran, termasuk skema asli, wajib punya target
 sertifikasi dengan status kesiapan (A ada uji resmi, B ada uji dengan syarat
 lain, C belum ada uji terbuka) dan kecocokan (selaras, sebagian, tiada);
 sebarannya dikunci supaya label "Ada uji resmi" tidak bertambah tanpa
-pemeriksaan sumber. Tes ini juga menjaga kejujuran proyek akhir (rubrik penuh dulu baru
-bisa dinyatakan selesai, dan ditulis sebagai penilaian mandiri), Gerbang
-Keselamatan (lima modul, skor minimal 70), skema Energy Audit dan paket ISO
-yang tidak diberi unit atau proyek buatan, serta halaman verifikasi yang
-menampilkan nama peran, bukan kode tahap.
+pemeriksaan sumber. Data itu kini hanya dipakai halaman publik. Tes ini juga
+menjaga kejujuran proyek akhir (rubrik penuh dulu baru bisa dinyatakan selesai,
+dan ditulis sebagai penilaian mandiri), tanda "Opsional" di ketiga bagian
+opsional, skema Energy Audit dan paket ISO yang tidak diberi unit, proyek, atau
+bekal buatan, serta halaman verifikasi yang menampilkan nama peran, bukan kode
+tahap (sertifikat tahap lama tetap terbaca).
 
-### `skema-sertifikasi.test.mjs` — bagian Sertifikasi di halaman peran
-Setiap peran punya kartu keempat, Sertifikasi: ujian resmi yang bisa dituju
-sesudah peran itu, lembaga pengujinya, unit kompetensi resminya, dan modul yang
-berkaitan dengan tiap unit. Electra bukan lembaga sertifikasi, jadi tes ini
-terutama menjaga kejujuran bagian itu. Gagal kalau sebuah peran menunjuk skema
-atau lembaga yang tidak ada di `data/skema-sertifikasi.js`; kalau jumlah unit
-tidak cocok; kalau peta unit → modul tidak memuat semua unit resmi (unit tanpa
-modul harus tetap punya baris kosong, supaya tampil sebagai "Belum ada modul");
-kalau peta menunjuk modul yang tidak ada di Academy itu; kalau unit dihitung
-tuntas padahal kaitannya hanya sebagian atau ada modulnya yang belum lulus;
-kalau panel tidak menyebut "Electra bukan lembaga sertifikasi", batas
-sertifikat pelatihan, dan "bukan jaminan lulus", atau memuat janji lulus; kalau
-peran berstatus "belum ada uji terbuka" menyebut ada uji resmi; kalau lisensi
-lembaga yang sudah lewat tidak diberi peringatan; atau kalau daftar unit (±85
-KB) dimuat sebelum panel dibuka. Sebaran kaitan (445 unit ada modul, 76
-sebagian, 83 belum, dari 604 baris) dikunci: ubah angkanya bila peta
+### `skema-sertifikasi.test.mjs` — data skema sertifikasi resmi
+Bagian Sertifikasi tidak lagi tampil di dalam aplikasi: halaman peran berisi
+Teori, Praktik, Proyek akhir, dan pie chart progres. Tes panelnya (angka
+cakupan, kalimat panel, muat belakangan, tampilan) dihapus bersama panelnya.
+Nama skema dan lembaga penguji kini hanya tampil di halaman publik. Electra
+bukan lembaga sertifikasi, jadi tes ini tetap menjaga kejujuran datanya. Gagal
+kalau sebuah peran menunjuk skema atau lembaga yang tidak ada di
+`data/skema-sertifikasi.js`; kalau jumlah unit tidak cocok; kalau peta unit →
+modul tidak memuat semua unit resmi; kalau peta menunjuk modul yang tidak ada
+di Academy itu maupun di katalog dasar L1/L2; kalau aplikasi masih memuat
+berkas skema, masih punya kartu, sakelar, gaya, atau fungsi Sertifikasi; atau
+kalau pie chart penggantinya tidak terpasang. Sebaran kaitan (445 unit ada
+modul, 76 sebagian, 83 belum, dari 604 baris) dikunci: ubah angkanya bila peta
 diperbarui. Kaitan dibuat dari judul unit, belum per kriteria unjuk kerja.
-Dengan `ESA_URL`, tes membuka enam peran di desktop, laptop pendek, dan ponsel:
-kartu Sertifikasi ada dan layar pilihan tetap satu layar, panel tanpa geser
-samping dan tanpa galat, data skema diminta tepat sekali, tombol modul membuka
-modulnya.
 
 Data dibangun dari laman skema dan lembaga BNSP (tanggal pemeriksaan tercatat
 di `ESA_SKEMA.dicek`). Lisensi lembaga punya masa berlaku, jadi data ini perlu
@@ -356,10 +360,13 @@ Sertifikat level terbit begitu Teori satu tahap lulus. Kelulusan Pelatihan
 adalah tingkat di atasnya: terbit setelah seluruh Teori (semua modul lulus,
 rata-rata ≥70) DAN seluruh lab wajib di daftar Praktik selesai, per skema/paket
 untuk Energy Audit dan ISO, per peran kerja untuk Academy lain. Untuk peran
-kerja, modul Gerbang Keselamatan ikut dihitung dan proyek akhir (penilaian
-mandiri dengan rubrik) wajib dinyatakan selesai; peran tanpa lab berpanduan
-lulus lewat Teori + Proyek akhir, dan tahap fondasi/lanjutan tidak punya
-kelulusan sendiri. Lab wajib = lab yang punya panduan + soal bukti paham (bisa
+kerja, yang dihitung hanya modul unit kerjanya (tanpa gerbang keselamatan)
+dan proyek akhir (penilaian mandiri dengan rubrik) wajib dinyatakan selesai;
+peran tanpa lab berpanduan lulus lewat Teori + Proyek akhir, dan bagian
+opsional (bekal dasar, pendalaman, kit) tidak dihitung dan tidak punya
+kelulusan sendiri. Di browser, tes juga memeriksa pie chart: Teori dan Praktik
+100% dengan Proyek akhir 0% sebelum proyek, ketiganya 100% dan tombol sertifikat
+sesudahnya, serta pie "Menuju Ahli" yang mencatat peran lulus. Lab wajib = lab yang punya panduan + soal bukti paham (bisa
 ditandai "Selesai"). Tes ini gagal kalau
 daftar lab berpanduan di `academy-labs.js` tidak sama dengan `LAB_PANDUAN`
 (kelulusan bisa mustahil atau ada lab terlewat), kalau sertifikat terbit

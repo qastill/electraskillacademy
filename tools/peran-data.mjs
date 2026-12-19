@@ -5,7 +5,7 @@
  *
  * Membaca tiga berkas yang juga dipakai aplikasi:
  *   data/app-data.js           → CURRICULUM (modul, JP)
- *   data/kurikulum-peran.js    → tahap belajar, peran kerja, unit kerja
+ *   data/kurikulum-peran.js    → peran kerja, unit kerja, bagian opsional
  *   data/skema-sertifikasi.js  → skema resmi dan lembaga pengujinya
  *
  * Halaman SEO tidak boleh menyalin nama peran atau skema dengan tangan:
@@ -13,9 +13,10 @@
  * angka dan nama di halaman jalur diambil dari sini, jadi cukup jalankan
  * ulang build-seo-pages.mjs setelah data berubah.
  *
- * Label status sertifikasi di bawah sengaja SAMA dengan yang tampil di
- * aplikasi (kurikulum-peran.js, bagian Sertifikasi). Electra bukan lembaga
- * sertifikasi; label ini petunjuk arah, bukan janji lulus.
+ * Peta sertifikasi resmi hanya tampil di halaman publik; di dalam aplikasi
+ * halaman peran berisi Teori, Praktik, Proyek akhir, dan pie chart progres.
+ * Electra bukan lembaga sertifikasi; label status di bawah petunjuk arah,
+ * bukan janji lulus.
  */
 
 import { readFileSync } from 'node:fs';
@@ -71,15 +72,17 @@ export const SIAP_ARTI = {
 
 const kodeUnit = (unit) => unik((unit || []).flatMap((u) => u.modul || []));
 
-/** Tahap pertama: sama untuk semua jalur, kecuali Fondasi Rumpun. */
-export const FONDASI = {
-  gerbang: { nama: K.gerbang.nama, untuk: K.gerbang.untuk, skor: K.gerbang.skor, modul: K.gerbang.modul.length },
-  bersama: { nama: K.bersama.nama, untuk: K.bersama.untuk, modul: kodeUnit(K.bersama.unit).length },
-  rumpun: Object.fromEntries(
-    Object.entries(K.rumpun).map(([id, r]) => [id, { id, nama: r.nama, untuk: r.untuk, modul: r.modul.length }])
-  ),
-  pustaka: { nama: K.pustaka.nama, untuk: K.pustaka.untuk },
-  profesi: { nama: K.profesi.nama, untuk: K.profesi.untuk, modul: kodeUnit(K.profesi.unit).length },
+/**
+ * Susunan satu peran. Tidak ada tahap bersama: tiap jalur langsung berisi
+ * peran kerja. Yang wajib untuk sertifikat pelatihan hanya tiga bagian peran
+ * (Teori, Praktik, Proyek akhir). Bekal dasar, Pendalaman, dan Kit profesi
+ * ada di dalam halaman Teori peran sebagai bagian opsional.
+ */
+export const SUSUNAN = {
+  wajib: ['Teori', 'Praktik', 'Proyek akhir'],
+  dasar: { nama: K.dasar.nama, untuk: K.dasar.untuk },
+  pendalaman: { nama: K.pendalaman.nama, untuk: K.pendalaman.untuk },
+  kit: { nama: K.kit.nama, untuk: K.kit.untuk },
 };
 
 function skemaPeran(s) {
@@ -132,13 +135,16 @@ export function peranJalur(id, namaAsli = {}) {
       skemaTerbuka: s.siap === 'C' ? [] : skema.filter((k) => k.pintu !== 'X'),
     };
   });
-  const rumpun = FONDASI.rumpun[a.rumpun];
+  // Bekal dasar opsional jalur ini: modul dasar yang relevan dengan bidangnya
+  // dan belum menjadi modul unit kerja salah satu perannya.
+  const inti = new Set(a.asli ? [] : a.peran.flatMap((p) => kodeUnit(p.unit)));
+  const dasar = unik((a.dasar || []).filter((c) => MODUL.has(c) && !inti.has(c)));
   return {
     id,
     asli: !!a.asli,
     acuan: a.acuan || '',
-    rumpun,
-    fondasiModul: FONDASI.gerbang.modul + FONDASI.bersama.modul + (rumpun ? rumpun.modul : 0),
+    dasarModul: dasar.length,
+    lab: peran.reduce((n, p) => n + p.lab, 0),
     modulJalur: semua.length,
     peran,
     skemaResmi: peran.reduce((n, p) => n + p.skemaResmi.length, 0),

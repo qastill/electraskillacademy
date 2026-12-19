@@ -6,7 +6,7 @@
 // aplikasi, pengunjung dijanjikan sesuatu yang tidak akan mereka temui. Yang
 // dijaga:
 //   1. sumber: tools/peran-data.mjs membaca data yang sama dengan aplikasi
-//      (jumlah peran, status A/B/C, tahap fondasi);
+//      (jumlah peran, status A/B/C, tiga bagian wajib peran, bagian opsional);
 //   2. halaman jalur: setiap peran, unit kerja, proyek akhir, dan skema yang
 //      ada di data tertulis di halaman, lengkap dengan catatan bahwa Electra
 //      bukan lembaga sertifikasi;
@@ -14,7 +14,12 @@
 //      seolah punya skema yang "dituju", dan lisensi lembaga yang tercatat
 //      sudah lewat diberi tanda;
 //   4. tidak ada sisa susunan lama (L1–L6, Level 3–6, empat jenjang) di
-//      halaman hasil generator maupun berkas llms;
+//      halaman hasil generator maupun berkas llms, dan tidak ada sisa susunan
+//      bertahap yang juga sudah diganti: tahap bersama di depan peran, lima
+//      modul K3 sebagai syarat sertifikat, dan bagian Sertifikasi di aplikasi.
+//      Sekarang tiap jalur langsung berisi peran kerja; tiap peran berisi
+//      Teori, Praktik, dan Proyek akhir; Bekal dasar, Pendalaman, dan Kit
+//      profesi opsional;
 //   5. angka: jumlah modul di halaman sama dengan jumlah modul di data.
 //
 // Halaman hasil generate tidak boleh diedit tangan. Kalau tes ini gagal
@@ -25,7 +30,7 @@ import path from 'node:path';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const { peranJalur, RINGKAS, FONDASI, SIAP } = await import(path.join(ROOT, 'tools/peran-data.mjs'));
+const { peranJalur, RINGKAS, SUSUNAN, SIAP } = await import(path.join(ROOT, 'tools/peran-data.mjs'));
 const { TRACK_PAGES } = await import(path.join(ROOT, 'tools/track-data.generated.mjs'));
 const { FACTS } = await import(path.join(ROOT, 'tools/seo-pages.data.mjs'));
 
@@ -46,6 +51,40 @@ const uji = (nama, fn) => {
   console.log(`  ✓ ${nama}`);
 };
 
+// Nama tahap dan syarat dari susunan bertahap yang sudah diganti. Tidak boleh
+// muncul lagi di halaman publik, berkas llms, maupun manual. "Lanjutan" hanya
+// dilarang sebagai nama tahap; kata "lanjutan" dalam arti biasa tetap boleh.
+const TAHAP_LAMA = [
+  /tiga tahap/,
+  /3 tahap/,
+  /Fondasi (?:&|&amp;) Keselamatan/,
+  /Gerbang Keselamatan/,
+  /Fondasi Bersama/,
+  /Fondasi Rumpun/,
+  /Pustaka Dasar/,
+  /Pustaka Fondasi/,
+  /empat bagian/,
+  /Tahap belajar:/,
+  /[Tt]ahap\s+Lanjutan/,
+  /Peran kerja,?\s+(?:dan\s+|lalu\s+)?Lanjutan/,
+  /\bLanjutan\s*[.:(]\s*Pendalaman/,
+  /(?:^|\n)\s*\d\.\s*Lanjutan\b/,
+  /<strong>Lanjutan\.?<\/strong>/,
+  // Peta sertifikasi hanya ada di halaman publik, bukan bagian aplikasi.
+  /[Bb]agian <strong>Sertifikasi<\/strong>/,
+  /[Bb]agian Sertifikasi (?:di|aplikasi)/,
+  /Sertifikasi \(peta ke skema resmi\)/,
+];
+/** Periksa berkas mentah (termasuk JSON-LD) dan teks tampilnya sekaligus. */
+const tanpaTahapLama = (f, mentah) => {
+  for (const isi of [mentah, teks(mentah)]) {
+    for (const re of TAHAP_LAMA) {
+      const m = re.exec(isi);
+      assert.ok(!m, `${f}: sisa susunan bertahap "${m && m[0]}" → …${m ? isi.slice(Math.max(0, m.index - 120), m.index + 120) : ''}…`);
+    }
+  }
+};
+
 console.log('Halaman SEO vs kurikulum per peran');
 
 /* ---------- 1. sumber data ---------- */
@@ -53,11 +92,19 @@ console.log('Halaman SEO vs kurikulum per peran');
 uji('peran-data membaca data yang sama dengan aplikasi', () => {
   assert.equal(RINGKAS.peran, 71, 'jumlah peran di seluruh kurikulum');
   assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
-  assert.equal(FONDASI.gerbang.modul, 5, 'Gerbang Keselamatan berisi 5 modul');
-  assert.equal(FONDASI.gerbang.skor, 70);
-  assert.ok(FONDASI.bersama.modul > 0 && Object.keys(FONDASI.rumpun).length === 4);
+  assert.deepEqual([...SUSUNAN.wajib], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian wajib tiap peran');
+  assert.equal(SUSUNAN.dasar.nama, 'Bekal dasar');
+  assert.equal(SUSUNAN.pendalaman.nama, 'Pendalaman');
+  assert.equal(SUSUNAN.kit.nama, 'Kit profesi');
+  for (const b of [SUSUNAN.dasar, SUSUNAN.kit]) assert.ok(/^Opsional/.test(b.untuk), 'bagian di luar unit kerja bersifat opsional');
+  assert.ok(/^Opsional/.test(SUSUNAN.pendalaman.untuk), 'Pendalaman bersifat opsional');
+  // Tidak ada tahap bersama: jalur tidak lagi membawa modul fondasi wajib.
+  const s1 = peranJalur('S1');
+  assert.ok(!('fondasiModul' in s1) && !('rumpun' in s1), 'peranJalur tidak lagi mengembalikan tahap fondasi');
+  assert.ok(s1.dasarModul > 0, 'jalur per peran punya Bekal dasar opsional');
   assert.equal(parseInt(String(FACTS.modul).replace(/\D/g, ''), 10), RINGKAS.modul, 'FACTS.modul = jumlah modul nyata');
-  assert.equal(FACTS.tahap, 3);
+  assert.ok(!('tahap' in FACTS), 'FACTS tidak lagi menyebut jumlah tahap');
+  assert.equal(FACTS.modulK3, 5, 'lima modul K3 listrik dasar (1.07–1.11)');
 });
 
 /* ---------- 2 & 3. halaman jalur ---------- */
@@ -98,7 +145,23 @@ for (const t of dariTemplat) {
     }
     assert.ok(isi.includes('Electra bukan lembaga sertifikasi'), 'catatan bukan lembaga sertifikasi');
     assert.ok(isi.includes('bukan jaminan lulus'), 'tidak menjanjikan lulus');
-    assert.ok(isi.includes('Fondasi & Keselamatan') && isi.includes('Lanjutan'), 'tiga tahap disebut');
+    assert.ok(
+      isi.includes('sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar'),
+      'kalimat jenis sertifikat tetap ada'
+    );
+    for (const b of SUSUNAN.wajib) assert.ok(isi.includes(b), `bagian wajib "${b}" disebut`);
+    assert.ok(/tiga bagian wajib/.test(isi), 'peran punya tiga bagian wajib');
+    assert.ok(/ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra/.test(isi), 'syarat sertifikat: ketiga bagian 100%');
+    assert.ok(isi.includes('Menuju Ahli'), 'pie Menuju Ahli disebut');
+    for (const b of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(b.nama), `bagian opsional "${b.nama}" disebut`);
+    assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
+    if (j.dasarModul > 0) {
+      assert.ok(isi.includes(`${j.dasarModul} Modul Bekal Dasar (Opsional)`), 'jumlah modul Bekal dasar di kotak angka');
+      assert.ok(isi.includes(`berisi ${j.dasarModul} modul`), 'jumlah modul Bekal dasar di teks');
+    }
+    assert.ok(/tidak ada modul prasyarat/i.test(isi), 'tidak ada prasyarat');
+    assert.ok(/Peta ini hanya ada di halaman publik/.test(isi), 'peta sertifikasi hanya di halaman publik');
+    tanpaTahapLama(`jalur/${t.slug}/index.html`, html);
     assert.ok(isi.includes(`${j.modulJalur}`), 'jumlah modul jalur');
   });
 }
@@ -164,13 +227,41 @@ uji('tidak ada sisa susunan enam level di halaman publik', () => {
   }
 });
 
+uji('tidak ada sisa susunan bertahap (tahap bersama, syarat lima modul K3, bagian Sertifikasi aplikasi)', () => {
+  for (const f of HASIL) tanpaTahapLama(f, baca(f));
+  // Halaman topik yang menjelaskan susunan kurikulum memakai susunan baru.
+  for (const f of ['platform-belajar-energi/index.html', 'karir-ketenagalistrikan/index.html', 'jalur/index.html', 'manual-book.html']) {
+    const isi = teks(baca(f));
+    for (const b of SUSUNAN.wajib) assert.ok(isi.includes(b), `${f}: bagian wajib "${b}" disebut`);
+    assert.ok(isi.includes(SUSUNAN.dasar.nama), `${f}: ${SUSUNAN.dasar.nama} disebut`);
+  }
+  // Lima modul K3 listrik dasar tetap ada, tetapi bukan syarat sertifikat.
+  for (const f of ['belajar-kelistrikan/index.html', 'pelatihan-k3-listrik/index.html']) {
+    const isi = teks(baca(f));
+    assert.ok(isi.includes(`${FACTS.modulK3} Modul K3 Listrik`), `${f}: kotak angka modul K3 listrik`);
+    assert.ok(isi.includes(SUSUNAN.dasar.nama), `${f}: modul dasar tampil sebagai ${SUSUNAN.dasar.nama}`);
+  }
+  assert.ok(/Tidak wajib untuk sertifikat peran/.test(teks(baca('pelatihan-k3-listrik/index.html'))), 'modul K3 dasar tidak wajib untuk sertifikat');
+  assert.ok(/bukan tahap wajib/.test(teks(baca('belajar-kelistrikan/index.html'))), 'urutan belajar umum bukan tahap wajib program');
+});
+
 /* ---------- 5. angka dan kalimat kunci ---------- */
 
-uji('llms.txt dan llms-full.txt menyebut tiga tahap, peran, dan batas janji sertifikasi', () => {
+uji('llms.txt dan llms-full.txt menyebut tiga bagian peran, bagian opsional, dan batas janji sertifikasi', () => {
   const a = baca('llms.txt');
   const b = baca('llms-full.txt');
   for (const isi of [a, b]) {
-    assert.ok(isi.includes('Fondasi & Keselamatan') && isi.includes('Peran kerja') && isi.includes('Lanjutan'));
+    for (const bagian of SUSUNAN.wajib) assert.ok(isi.includes(bagian), `bagian wajib "${bagian}"`);
+    assert.ok(isi.includes('Peran kerja') && isi.includes('tiga bagian wajib'));
+    for (const o of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(o.nama), `bagian opsional "${o.nama}"`);
+    assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
+    assert.ok(/100%,\s+Sertifikat Kelulusan Pelatihan Electra/.test(isi), 'sertifikat terbit saat ketiga bagian 100%');
+    // Mesin AI diberi tahu terang bahwa susunan bertahap dan syarat lima modul
+    // K3 sudah tidak berlaku.
+    assert.ok(/[Ss]udah tidak dipakai[\s\S]{0,400}syarat lulus lima modul K3 listrik/.test(isi), 'catatan: syarat lima modul K3 sudah tidak dipakai');
+    assert.ok(/[Ss]udah tidak dipakai[\s\S]{0,300}susunan bertahap/.test(isi), 'catatan: susunan bertahap sudah tidak dipakai');
+    assert.ok(/hanya (?:tampil|ada) di halaman publik/.test(isi), 'peta sertifikasi hanya di halaman publik');
+    tanpaTahapLama('llms', isi);
     assert.ok(/BUKAN lembaga sertifikasi|bukan lembaga sertifikasi/.test(isi));
     assert.ok(isi.includes(FACTS.modul), 'jumlah modul');
   }

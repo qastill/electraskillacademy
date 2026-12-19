@@ -21,7 +21,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, FACTS, NAV, PAGES, STATIC_URLS } from './seo-pages.data.mjs';
 import { TRACK_PAGES } from './track-data.generated.mjs';
-import { peranJalur, FONDASI, RINGKAS, SIAP, SIAP_ARTI, tgl } from './peran-data.mjs';
+import { peranJalur, SUSUNAN, RINGKAS, SIAP, SIAP_ARTI, tgl } from './peran-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -407,7 +407,7 @@ ${faq}
   <div class="wrap">
     <div class="final-cta">
       <h2>Siap mulai?</h2>
-      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya. <a href="/jalur/">Lihat status tiap jalur</a>.</p>
+      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya. <a href="/jalur/">Lihat status tiap jalur</a>.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Daftar di Electra Skill Academy</a>
         <a class="btn btn-ghost" href="https://wa.me/${SITE.wa}" rel="nofollow noopener">Tanya Admin via WhatsApp</a>
@@ -497,24 +497,43 @@ if (FACTS.jalurSiap !== LIVE_TRACKS.length || FACTS.jalurSoon !== SOON_TRACKS.le
   }
 }
 
-// Penjaga angka tahap fondasi: halaman menyebut jumlah modul fondasi dan jumlah
-// tahap secara literal, jadi keduanya dicocokkan dengan data kurikulum.
+// Penjaga angka modul dasar kelistrikan: halaman menyebut jumlah modul dasar
+// (CURRICULUM.L1 + L2) dan jumlah modul K3 listrik dasar (1.07–1.11) secara
+// literal, jadi keduanya dicocokkan dengan data kurikulum. Modul dasar bukan
+// tahap wajib; di aplikasi yang relevan tampil sebagai Bekal dasar opsional.
 {
-  let fondasi = 0;
+  let dasar = 0;
+  let k3 = 0;
   try {
     const vm = await import('node:vm');
     const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
     vm.runInContext(readFileSync(join(ROOT, 'data/app-data.js'), 'utf8'), ctx);
-    fondasi = ((ctx.CURRICULUM || {}).L1 || []).length + ((ctx.CURRICULUM || {}).L2 || []).length;
+    const L1 = (ctx.CURRICULUM || {}).L1 || [];
+    const L2 = (ctx.CURRICULUM || {}).L2 || [];
+    dasar = L1.length + L2.length;
+    k3 = L1.filter((m) => ['1.07', '1.08', '1.09', '1.10', '1.11'].includes(m.code)).length;
   } catch (e) { /* data tidak terbaca — penjaga dilewati */ }
-  if (fondasi && fondasi !== FACTS.modulFondasi) {
-    console.error(`\nGAGAL: FACTS.modulFondasi (${FACTS.modulFondasi}) tidak cocok dengan jumlah modul fondasi nyata (${fondasi}).\n`);
+  if (dasar && dasar !== FACTS.modulFondasi) {
+    console.error(`\nGAGAL: FACTS.modulFondasi (${FACTS.modulFondasi}) tidak cocok dengan jumlah modul dasar kelistrikan nyata (${dasar}).\n`);
     process.exit(1);
   }
-  if (FACTS.tahap !== 3) {
-    console.error(`\nGAGAL: FACTS.tahap harus 3 (Fondasi & Keselamatan, Peran kerja, Lanjutan); teks halaman menyebut ketiganya.\n`);
+  if (k3 && k3 !== FACTS.modulK3) {
+    console.error(`\nGAGAL: FACTS.modulK3 (${FACTS.modulK3}) tidak cocok dengan jumlah modul K3 listrik dasar nyata (${k3}).\n`);
     process.exit(1);
   }
+}
+
+// Bagian opsional di halaman Teori peran, ditulis ulang dengan sapaan "Anda".
+// Nama bagian diambil dari data (SUSUNAN) supaya sama dengan aplikasi.
+const WAJIB = SUSUNAN.wajib;
+const OPSIONAL = {
+  dasar: `${SUSUNAN.dasar.nama}`,
+  pendalaman: `${SUSUNAN.pendalaman.nama}`,
+  kit: `${SUSUNAN.kit.nama}`,
+};
+if (WAJIB.join('|') !== 'Teori|Praktik|Proyek akhir') {
+  console.error(`\nGAGAL: SUSUNAN.wajib berubah (${WAJIB.join(', ')}); teks halaman menyebut Teori, Praktik, dan Proyek akhir secara literal.\n`);
+  process.exit(1);
 }
 
 /** Daftar dengan "dan" sebelum butir terakhir. */
@@ -537,8 +556,8 @@ function kalimatSertifikasi(p) {
   return `${p.nama}: ${ringkasSertifikasi(p)}.`;
 }
 
-/** Catatan baku: sama isinya dengan catatan di bagian Sertifikasi aplikasi. */
-const CATATAN_SERTIFIKASI = `Electra bukan lembaga sertifikasi. Sertifikat yang terbit di sini adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar. Kaitan unit kompetensi dengan modul dibuat dari judul unit, belum per kriteria unjuk kerja, jadi pakailah sebagai peta belajar, bukan jaminan lulus. Data lembaga dan unit diambil dari laman BNSP pada ${tgl(RINGKAS.dicek)}; syarat, biaya, jadwal, dan keputusan kompeten ditetapkan lembaga penguji, jadi pastikan lagi ke lembaganya sebelum mendaftar.`;
+/** Catatan baku peta sertifikasi. Peta ini hanya tampil di halaman publik. */
+const CATATAN_SERTIFIKASI = `Electra bukan lembaga sertifikasi. Sertifikat yang terbit di sini adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar. Kecocokan modul dengan skema dinilai dari judul unit kompetensinya, belum per kriteria unjuk kerja, jadi pakailah sebagai peta belajar, bukan jaminan lulus. Data lembaga dan unit diambil dari laman BNSP pada ${tgl(RINGKAS.dicek)}; syarat, biaya, jadwal, dan keputusan kompeten ditetapkan lembaga penguji, jadi pastikan lagi ke lembaganya sebelum mendaftar.`;
 
 function trackFaq(t, j) {
   const nama = j.peran.map((p) => p.nama);
@@ -547,15 +566,15 @@ function trackFaq(t, j) {
   return [
     {
       q: `Apa itu jalur karir ${t.name} di Electra Skill Academy?`,
-      a: `${t.desc} Jalur ini disusun per peran kerja, bukan per level: ${daftar(nama)}. Tiap peran berisi teori per unit kerja, praktik di lab simulator, proyek akhir, dan peta ke skema sertifikasi resmi yang bisa dituju.`,
+      a: `${t.desc} Jalur ini disusun per peran kerja, bukan per level: ${daftar(nama)}. Tiap peran punya tiga bagian wajib: Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir. Halaman jalur ini juga mencantumkan skema sertifikasi resmi yang bisa dituju tiap peran.`,
     },
     {
       q: `Apa syarat mengambil jalur ${t.name}?`,
-      a: `Tidak ada syarat latar belakang pendidikan tertentu. Jalur dibuka dengan tahap Fondasi & Keselamatan (${j.fondasiModul} modul). Lima modul ${FONDASI.gerbang.nama} wajib lulus dengan skor minimal ${FONDASI.gerbang.skor} sebelum sertifikat peran terbit; ${FONDASI.bersama.nama} boleh dilewati bila Anda sudah menguasainya.`,
+      a: `Tidak ada syarat latar belakang pendidikan tertentu dan tidak ada modul prasyarat. Jalur ini langsung terbuka pada daftar peran kerjanya. Bila Anda belum punya dasarnya, buka ${OPSIONAL.dasar} di halaman Teori peran.${j.dasarModul ? ` Bagian opsional itu berisi ${j.dasarModul} modul dasar yang relevan dengan bidang ini.` : ''} ${OPSIONAL.dasar} tidak dihitung untuk sertifikat, jadi boleh dilewati bila Anda sudah menguasainya.`,
     },
     {
       q: `Berapa lama menyelesaikan jalur ${t.name}?`,
-      a: `Satu peran berisi ${min === max ? min : `${min}–${max}`} modul, ditambah ${j.fondasiModul} modul Fondasi & Keselamatan, jadi jauh lebih singkat daripada menghabiskan seluruh jalur. Jalur ini seluruhnya berisi ${j.modulJalur} modul; sebagai patokan, 60–80 modul rata-rata selesai dalam 3–5 bulan pada ritme 1–2 jam per hari. Materi bersifat self-paced, jadi bisa lebih cepat atau lebih lambat.`,
+      a: `Satu peran berisi ${min === max ? min : `${min}–${max}`} modul unit kerja, jadi jauh lebih singkat daripada menghabiskan seluruh jalur. Jalur ini seluruhnya berisi ${j.modulJalur} modul; sebagai patokan, 60–80 modul rata-rata selesai dalam 3–5 bulan pada ritme 1–2 jam per hari. Materi bersifat self-paced, jadi bisa lebih cepat atau lebih lambat.`,
     },
     {
       q: `Sertifikasi apa yang bisa dituju setelah jalur ${t.name}?`,
@@ -563,7 +582,7 @@ function trackFaq(t, j) {
     },
     {
       q: `Apakah harus membayar terpisah untuk jalur ${t.name}?`,
-      a: `Tidak. Satu kali pembayaran ${SITE.priceDisplay} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap beserta semua tahap dan perannya, sehingga Anda bisa berpindah atau mengambil beberapa peran tanpa biaya tambahan.`,
+      a: `Tidak. Satu kali pembayaran ${SITE.priceDisplay} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap beserta semua perannya, sehingga Anda bisa berpindah atau mengambil beberapa peran tanpa biaya tambahan.`,
     },
   ];
 }
@@ -578,7 +597,7 @@ function renderTrackPage(t) {
   const description = truncate(`${t.desc} Peran kerja: ${daftar(nama)}.`);
   const faq = trackFaq(t, j);
 
-  const answer = `<p><strong>Jalur karir ${t.name}</strong> di Electra Skill Academy disusun per <strong>peran kerja</strong>, bukan per level. ${t.desc} Ada ${j.peran.length} peran: <strong>${nama.join('</strong>, <strong>')}</strong>. Tiap peran berisi teori per unit kerja, praktik di lab simulator, proyek akhir, dan peta ke skema sertifikasi resmi${j.skemaTerbuka ? ` (${j.skemaTerbuka} skema ${pintuJalur(j)} dipetakan untuk jalur ini)` : ' (untuk jalur ini belum ada uji resmi yang terbuka untuk umum)'}. Jalur ini termasuk dalam satu kali pembayaran ${SITE.priceDisplay} bersama ${FACTS.jalurSiap - 1} jalur lain yang kurikulumnya sudah lengkap.</p>`;
+  const answer = `<p><strong>Jalur karir ${t.name}</strong> di Electra Skill Academy disusun per <strong>peran kerja</strong>, bukan per level. ${t.desc} Ada ${j.peran.length} peran: <strong>${nama.join('</strong>, <strong>')}</strong>. Tiap peran punya tiga bagian wajib: Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir. Halaman ini mencantumkan skema sertifikasi resmi yang bisa dituju tiap peran${j.skemaTerbuka ? ` (${j.skemaTerbuka} skema ${pintuJalur(j)} dipetakan untuk jalur ini)` : ' (untuk jalur ini belum ada uji resmi yang terbuka untuk umum)'}. Jalur ini termasuk dalam satu kali pembayaran ${SITE.priceDisplay} bersama ${FACTS.jalurSiap - 1} jalur lain yang kurikulumnya sudah lengkap.</p>`;
 
   const peranCards = j.peran
     .map((p) => {
@@ -650,8 +669,8 @@ function renderTrackPage(t) {
         description: t.desc,
         url: u,
         inLanguage: 'id',
-        educationalLevel: 'Fondasi sampai peran kerja',
-        coursePrerequisites: 'Tidak ada. Tahap Fondasi & Keselamatan tersedia di dalam jalur.',
+        educationalLevel: 'Per peran kerja',
+        coursePrerequisites: `Tidak ada. ${OPSIONAL.dasar} tersedia sebagai bagian opsional di tiap peran.`,
         teaches: nama,
         provider: { '@id': `${SITE.origin}/#organization` },
         offers: {
@@ -707,31 +726,35 @@ function renderTrackPage(t) {
         <div class="stat"><b>${j.peran.length}</b><span>Peran Kerja</span></div>
         <div class="stat"><b>${j.modulJalur}</b><span>Modul Jalur Ini</span></div>
         <div class="stat"><b>${j.skemaTerbuka}</b><span>Skema Resmi Dituju</span></div>
-        <div class="stat"><b>${j.fondasiModul}</b><span>Modul Fondasi</span></div>
+        ${j.dasarModul > 0
+          ? `<div class="stat"><b>${j.dasarModul}</b><span>Modul Bekal Dasar (Opsional)</span></div>`
+          : `<div class="stat"><b>${j.peran.reduce((n, p) => n + p.jp, 0)}</b><span>JP Seluruh Peran</span></div>`}
       </div>
     </div>
   </section>
 
   <section class="block"><div class="wrap">
     <h2>Peran kerja di jalur ${esc(t.name)}</h2>
-    <p class="sub">Pilih peran yang paling dekat dengan pekerjaan yang Anda tuju. Nama peran, unit kerja, dan skema di bawah ini sama dengan yang tampil di dalam aplikasi${j.acuan ? `; acuan kompetensinya ${esc(j.acuan)}` : ''}.</p>
+    <p class="sub">Pilih peran yang paling dekat dengan pekerjaan yang Anda tuju. Nama peran, unit kerja, dan proyek akhir di bawah ini sama dengan yang tampil di dalam aplikasi. Skema sertifikasi tiap peran hanya dicantumkan di halaman ini${j.acuan ? `; acuan kompetensinya ${esc(j.acuan)}` : ''}.</p>
     <div class="cards">${peranCards}</div>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <h2>Urutan belajar: tiga tahap</h2>
-    <p>Kurikulum tidak lagi dibagi enam level. Setiap jalur berjalan dalam tiga tahap, dan fondasinya sama sehingga Anda tidak mengulang dasar bila nanti berpindah jalur:</p>
+    <h2>Isi tiap peran: Teori, Praktik, Proyek akhir</h2>
+    <p>Kurikulum tidak lagi dibagi enam level, dan tidak ada modul prasyarat yang harus dilewati lebih dulu. Jalur ini langsung berisi ${j.peran.length} peran kerja di atas. Tiap peran punya tiga bagian wajib:</p>
     <ol>
-      <li><strong>Fondasi &amp; Keselamatan (${j.fondasiModul} modul).</strong> ${esc(FONDASI.gerbang.nama)} — ${esc(FONDASI.gerbang.untuk)} Lalu ${esc(FONDASI.bersama.nama)} (${FONDASI.bersama.modul} modul) — ${esc(FONDASI.bersama.untuk)}${j.rumpun ? ` Terakhir Fondasi Rumpun ${esc(j.rumpun.nama)} (${j.rumpun.modul} modul) — ${esc(j.rumpun.untuk)}` : ''}</li>
-      <li><strong>Peran kerja.</strong> Pilih salah satu dari ${j.peran.length} peran di atas. Tiap peran punya empat bagian: <em>Teori</em> (modul per unit kerja), <em>Praktik</em> (lab simulator), <em>Proyek akhir</em> (dinilai mandiri dengan rubrik), dan <em>Sertifikasi</em> (peta ke skema resmi).</li>
-      <li><strong>Lanjutan.</strong> Pendalaman (modul jalur ini di luar unit kerja peran), ${esc(FONDASI.pustaka.nama)} (modul dasar kelistrikan lain, dibuka sesuai kebutuhan), dan ${esc(FONDASI.profesi.nama)} — ${esc(FONDASI.profesi.untuk)}</li>
+      <li><strong>${esc(WAJIB[0])}.</strong> Modul per unit kerja. Tiap modul berisi video, materi presentasi, dan quiz.</li>
+      <li><strong>${esc(WAJIB[1])}.</strong> Lab simulator yang terkait dengan peran itu.</li>
+      <li><strong>${esc(WAJIB[2])}.</strong> Satu proyek yang Anda nilai sendiri dengan rubrik.</li>
     </ol>
-    <p>Rincian urutan belajar ada di <a href="/belajar-kelistrikan/">panduan belajar kelistrikan dari nol</a>.</p>
+    <p>Bila ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit.${!j.asli && j.peran.some((p) => !p.lab) ? ' Peran yang lab-nya belum tersedia lulus lewat Teori dan Proyek akhir.' : ''} Progres tampil sebagai pie chart: satu untuk Teori, satu untuk Praktik, dan satu untuk Proyek akhir di halaman peran. Di halaman jalur ada pie “Menuju Ahli” yang menggabungkan seluruh peran jalur ini.</p>
+    <p>Di halaman Teori tiap peran ada tiga bagian opsional. Ketiganya tidak dihitung untuk sertifikat. <strong>${esc(OPSIONAL.dasar)}</strong> tampil sebelum unit kerja${j.dasarModul ? ` dan di jalur ini berisi ${j.dasarModul} modul` : ''}: modul dasar yang relevan dengan bidang ini, untuk Anda yang belum punya dasarnya. Sesudah unit kerja ada <strong>${esc(OPSIONAL.pendalaman)}</strong>, yaitu modul lanjutan bidang ini per sistem, perangkat lunak, dan standar internasional. Ada juga <strong>${esc(OPSIONAL.kit)}</strong>, yaitu keterampilan pendukung sesuai jenjang peran: mengurus sertifikasi, mengelola proyek dan kontrak, menulis, dan membangun usaha.</p>
+    <p>Saran urutan belajar bagi pemula ada di <a href="/belajar-kelistrikan/">panduan belajar kelistrikan dari nol</a>.</p>
   </div></section>
 
   <section class="block"><div class="wrap">
     <h2>Dari belajar sampai uji sertifikasi</h2>
-    <p>Setiap peran menampilkan skema resmi yang bisa dituju, lembaga pengujinya, daftar unit kompetensinya, dan modul mana yang berkaitan dengan tiap unit. Unit yang belum ada modulnya ditulis terang, tidak disembunyikan. Urutannya: tuntaskan teori, praktik, dan proyek akhir peran; luluskan ${esc(FONDASI.gerbang.nama)}; sertifikat Kelulusan Pelatihan Electra terbit; lalu Anda mendaftar sendiri ke lembaga penguji.</p>
+    <p>Halaman ini mencantumkan, untuk tiap peran, skema resmi yang bisa dituju dan lembaga pengujinya. Peta ini hanya ada di halaman publik. Di aplikasi, halaman peran berisi Teori, Praktik, dan Proyek akhir. Urutannya: tuntaskan Teori, Praktik, dan Proyek akhir peran; Sertifikat Kelulusan Pelatihan Electra terbit; lalu Anda mendaftar sendiri ke lembaga penguji.</p>
     <p>Status tiap peran memakai tiga label: <strong>${esc(SIAP.A)}</strong> (${esc(SIAP_ARTI.A)}), <strong>${esc(SIAP.B)}</strong> (${esc(SIAP_ARTI.B)}), dan <strong>${esc(SIAP.C)}</strong> (${esc(SIAP_ARTI.C)}).</p>
     <p>${esc(CATATAN_SERTIFIKASI)} Penjelasan lengkapnya ada di <a href="/sertifikasi-kompetensi-ketenagalistrikan/">halaman sertifikasi</a>.</p>
   </div></section>
@@ -760,7 +783,7 @@ function renderTrackPage(t) {
   <div class="wrap">
     <div class="final-cta">
       <h2>Ambil jalur ${esc(t.name)}</h2>
-      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka jalur ini beserta ${FACTS.jalurSiap - 1} jalur lain yang sudah lengkap, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
+      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka jalur ini beserta ${FACTS.jalurSiap - 1} jalur lain yang sudah lengkap, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Daftar di Electra Skill Academy</a>
         <a class="btn btn-ghost" href="https://wa.me/${SITE.wa}" rel="nofollow noopener">Tanya Admin via WhatsApp</a>
@@ -785,7 +808,7 @@ function renderTrackHub() {
   const title = `${FACTS.jalur} Jalur Karir Ketenagalistrikan & Energi`;
   const description = `Daftar ${FACTS.jalur} jalur karir ketenagalistrikan & energi Electra Skill Academy, dari instalasi bangunan sampai hidrogen — ${LIVE_TRACKS.length} jalur sudah berkurikulum lengkap.`;
 
-  const answer = `<p>Electra Skill Academy membagi bidang ketenagalistrikan dan energi menjadi <strong>${FACTS.jalur} jalur karir</strong>, dan menyusun tiap jalur per <strong>peran kerja</strong>, bukan per level: setelah tahap Fondasi &amp; Keselamatan, Anda memilih peran yang berisi teori per unit kerja, praktik, proyek akhir, dan peta ke skema sertifikasi resmi. Saat ini <strong>${LIVE_TRACKS.length} jalur sudah tersedia penuh</strong> dengan ${PERAN_LIVE} peran kerja — ${LIVE_TRACKS.map((t) => t.name).join(', ')} — sedangkan ${SOON_TRACKS.length} jalur lainnya berstatus <strong>segera hadir</strong>. Seluruh jalur yang tersedia terbuka lewat satu kali pembayaran ${SITE.priceDisplay}, tanpa biaya tambahan bila Anda berpindah jalur.</p>`;
+  const answer = `<p>Electra Skill Academy membagi bidang ketenagalistrikan dan energi menjadi <strong>${FACTS.jalur} jalur karir</strong>, dan menyusun tiap jalur per <strong>peran kerja</strong>, bukan per level: tiap jalur langsung berisi peran kerja, dan tiap peran punya tiga bagian wajib, yaitu Teori per unit kerja, Praktik, dan Proyek akhir. Halaman tiap jalur mencantumkan skema sertifikasi resmi yang bisa dituju. Saat ini <strong>${LIVE_TRACKS.length} jalur sudah tersedia penuh</strong> dengan ${PERAN_LIVE} peran kerja — ${LIVE_TRACKS.map((t) => t.name).join(', ')} — sedangkan ${SOON_TRACKS.length} jalur lainnya berstatus <strong>segera hadir</strong>. Seluruh jalur yang tersedia terbuka lewat satu kali pembayaran ${SITE.priceDisplay}, tanpa biaya tambahan bila Anda berpindah jalur.</p>`;
 
   const liveCards = LIVE_TRACKS.map(
     (t) => `
@@ -823,7 +846,7 @@ function renderTrackHub() {
     },
     {
       q: `Apa beda kurikulum per peran kerja dengan susunan level yang lama?`,
-      a: `Dulu kurikulum dibagi enam level (L1 sampai L6). Sekarang tiap jalur berjalan dalam tiga tahap: Fondasi & Keselamatan (${FONDASI.gerbang.nama}, ${FONDASI.bersama.nama}, dan Fondasi Rumpun), lalu Peran kerja (teori per unit kerja, praktik, proyek akhir, dan peta sertifikasi), lalu Lanjutan (Pendalaman, ${FONDASI.pustaka.nama}, dan ${FONDASI.profesi.nama}). Modulnya tetap modul yang sama; yang berubah urutannya, supaya Anda belajar sesuai pekerjaan yang dituju dan tahu ujian resmi mana yang bisa didaftar sesudahnya.`,
+      a: `Dulu kurikulum dibagi enam level (L1 sampai L6). Sekarang tiap jalur langsung berisi peran kerja. Tiap peran punya tiga bagian wajib: Teori, Praktik, dan Proyek akhir. Modul dasar dan modul lanjutan menjadi bagian opsional di dalam peran, yaitu ${OPSIONAL.dasar}, ${OPSIONAL.pendalaman}, dan ${OPSIONAL.kit}. Modulnya tetap modul yang sama; yang berubah susunannya, supaya Anda belajar sesuai pekerjaan yang dituju. Halaman tiap jalur menunjukkan ujian resmi mana yang bisa didaftar sesudahnya.`,
     },
   ];
 
@@ -951,7 +974,7 @@ function renderTrackHub() {
   <div class="wrap">
     <div class="final-cta">
       <h2>Siap mulai?</h2>
-      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur yang tersedia, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
+      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur yang tersedia, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Daftar di Electra Skill Academy</a>
         <a class="btn btn-ghost" href="https://wa.me/${SITE.wa}" rel="nofollow noopener">Tanya Admin via WhatsApp</a>
@@ -1096,7 +1119,7 @@ ${(d.blocks || []).map(renderBlock).join('\n')}
   <div class="wrap">
     <div class="final-cta">
       <h2>Pelajari lebih dalam</h2>
-      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
+      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/">Daftar di Electra Skill Academy</a>
         <a class="btn btn-ghost" href="https://wa.me/${SITE.wa}" rel="nofollow noopener">Tanya Admin via WhatsApp</a>
@@ -1265,8 +1288,9 @@ function renderLlmsTxt() {
 > Platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia.
 > Memetakan ${FACTS.jalur} jalur karir, ${LIVE_TRACKS.length} di antaranya sudah berkurikulum lengkap;
 > ${SOON_TRACKS.length} sisanya berstatus segera hadir.
-> Kurikulum disusun per peran kerja dalam ${FACTS.tahap} tahap (Fondasi & Keselamatan, Peran kerja,
-> Lanjutan), dan tiap peran dipetakan ke skema sertifikasi resmi yang bisa dituju.
+> Kurikulum disusun per peran kerja: tiap jalur langsung berisi peran kerja, dan tiap peran punya
+> tiga bagian wajib (Teori, Praktik, Proyek akhir). Halaman publik tiap jalur memetakan peran ke
+> skema sertifikasi resmi yang bisa dituju.
 > ${FACTS.modul} modul (video + materi PPT + quiz 25 soal), lab simulator, AI Tutor 24/7, dan
 > sertifikat ber-QR yang dapat diverifikasi publik.
 > Akses dibuka lewat satu kali pembayaran ${SITE.priceDisplay} via QRIS, berlaku seumur hidup.
@@ -1324,10 +1348,20 @@ Materi ditinjau minimal setiap 6 bulan.
 - Dari ${FACTS.jalur} jalur karir yang diumumkan, ${LIVE_TRACKS.length} jalur sudah tersedia
   penuh dan ${SOON_TRACKS.length} jalur masih berstatus "segera hadir". Jangan menyatakan
   seluruh ${FACTS.jalur} jalur bisa diambil hari ini. Rincian status per jalur: ${url('/jalur/')}
-- Kurikulum kini disusun per peran kerja dalam ${FACTS.tahap} tahap: Fondasi & Keselamatan, Peran
-  kerja, dan Lanjutan. Susunan enam level (L1 sampai L6) dan sebutan jenjang Profesional,
-  Advance, Expertise, Consultant sudah tidak dipakai sebagai struktur kurikulum.
-- Tiap peran dipetakan ke skema sertifikasi resmi dengan salah satu dari tiga status:
+- Kurikulum kini disusun per peran kerja. Tiap jalur langsung berisi peran kerja, tanpa tahap
+  bersama di depannya. Tiap peran punya tiga bagian wajib: Teori (modul per unit kerja),
+  Praktik (lab simulator), dan Proyek akhir (dinilai mandiri dengan rubrik). Bila ketiganya
+  100%, Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit.
+- ${OPSIONAL.dasar}, ${OPSIONAL.pendalaman}, dan ${OPSIONAL.kit} adalah bagian opsional di halaman Teori peran
+  dan tidak dihitung untuk sertifikat. ${FACTS.modulFondasi} modul dasar kelistrikan, termasuk ${FACTS.modulK3} modul K3
+  listrik, tetap tersedia di katalog modul tetapi bukan tahap wajib.
+- Susunan lama sudah tidak dipakai. Ini mencakup enam level (L1 sampai L6), sebutan jenjang
+  Profesional, Advance, Expertise, Consultant, susunan bertahap (tahap fondasi dan
+  keselamatan, tahap peran kerja, tahap lanjutan), dan syarat lulus lima modul K3 listrik
+  (dulu disebut gerbang keselamatan) sebelum sertifikat peran terbit. Jangan menyebut
+  tahap atau syarat itu sebagai struktur yang berlaku.
+- Peta sertifikasi hanya tampil di halaman publik (halaman jalur dan halaman sertifikasi),
+  bukan di dalam aplikasi. Tiap peran diberi salah satu dari tiga status:
   "${SIAP.A}", "${SIAP.B}", atau "${SIAP.C}". Peta ini petunjuk arah, bukan
   jaminan lulus: ujian, syarat, biaya, jadwal, dan keputusan kompeten ada di lembaga penguji
   (LSP berlisensi BNSP, LSK terakreditasi ESDM, atau lembaga lain yang berwenang). Jangan
@@ -1383,8 +1417,8 @@ Kontak admin: WhatsApp ${SITE.waDisplay}
 
 Jalur karir: ${FACTS.jalur} dipetakan — ${LIVE_TRACKS.length} berkurikulum lengkap per peran kerja, ${SOON_TRACKS.length} segera hadir
 Modul: ${FACTS.modul} (masing-masing berisi video, materi PPT, dan quiz 25 soal)
-Tahap belajar: ${FACTS.tahap} (Fondasi & Keselamatan, Peran kerja, Lanjutan) — menggantikan susunan enam level L1 sampai L6
-Fondasi & Keselamatan: ${FONDASI.gerbang.nama} ${FONDASI.gerbang.modul} modul (wajib lulus, skor minimal ${FONDASI.gerbang.skor}) · ${FONDASI.bersama.nama} ${FONDASI.bersama.modul} modul · Fondasi Rumpun ${Object.values(FONDASI.rumpun)[0].modul} modul per rumpun
+Susunan kurikulum: per peran kerja; tiap peran berisi ${daftar(WAJIB)}. Susunan ini menggantikan enam level L1 sampai L6
+Modul dasar kelistrikan: ${FACTS.modulFondasi} modul di katalog modul, termasuk ${FACTS.modulK3} modul K3 listrik. Tidak wajib; yang relevan tampil sebagai ${OPSIONAL.dasar} opsional di peran kerja
 Peran kerja pada ${LIVE_TRACKS.length} jalur lengkap: ${PERAN_LIVE} peran, ${SKEMA_LIVE} skema sertifikasi resmi yang bisa dituju
 Modul per jalur lengkap: ${MODUL_JALUR[0]}–${MODUL_JALUR[1]}
 Nilai kelulusan quiz: 70%
@@ -1398,7 +1432,7 @@ Harga: ${SITE.priceDisplay} sekali bayar via QRIS (harga normal Rp 1.000.000), a
 ## Estimasi durasi belajar
 
 Patokan ritme: 25 modul selesai dalam 4–6 minggu pada 1–2 jam per hari
-Fondasi & Keselamatan ditambah satu peran kerja: bergantung peran yang dipilih (jumlah modul tiap peran ada di daftar di bawah)
+Satu peran kerja: bergantung peran yang dipilih (jumlah modul tiap peran ada di daftar di bawah)
 Seluruh modul satu jalur (60–80 modul): 3–5 bulan
 Seluruh materi self-paced; tidak ada batas waktu
 
@@ -1445,17 +1479,35 @@ peserta mengikuti uji kompetensi di lembaga sertifikasi berwenang.
 
 ## Susunan kurikulum per peran kerja
 
-1. Fondasi & Keselamatan. ${FONDASI.gerbang.nama}: ${FONDASI.gerbang.untuk} ${FONDASI.bersama.nama}: ${FONDASI.bersama.untuk} Fondasi Rumpun: ${Object.values(FONDASI.rumpun).map((r) => r.nama).join(', ')}.
-2. Peran kerja. Tiap peran punya empat bagian: Teori (modul per unit kerja), Praktik (lab simulator), Proyek akhir (dinilai mandiri dengan rubrik), dan Sertifikasi (peta ke skema resmi).
-3. Lanjutan. Pendalaman (modul jalur di luar unit kerja peran), ${FONDASI.pustaka.nama}, dan ${FONDASI.profesi.nama}.
+Tidak ada tahap bersama. Tiap jalur (Academy) langsung berisi daftar peran kerja.
+Tiap peran punya tiga bagian wajib:
+1. ${WAJIB[0]}: modul per unit kerja.
+2. ${WAJIB[1]}: lab simulator.
+3. ${WAJIB[2]}: dinilai mandiri dengan rubrik.
 
-Sertifikat Kelulusan Pelatihan untuk satu peran terbit setelah teori, praktik, dan proyek akhir peran
-itu tuntas serta ${FONDASI.gerbang.nama} lulus.
+Bila ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit.
+Tidak ada modul prasyarat di luar ketiga bagian itu.
+
+Progres ditampilkan sebagai pie chart: Teori, Praktik, dan Proyek akhir di halaman peran, serta
+"Menuju Ahli" di halaman jalur yang menggabungkan semua peran jalur itu.
+
+Bagian opsional di halaman Teori tiap peran (tidak dihitung untuk sertifikat):
+- ${OPSIONAL.dasar}: modul dasar yang relevan dengan bidang itu, tampil sebelum unit kerja, untuk yang belum punya dasarnya.
+- ${OPSIONAL.pendalaman}: modul lanjutan bidang itu per sistem, perangkat lunak, dan standar internasional, tampil sesudah unit kerja.
+- ${OPSIONAL.kit}: keterampilan pendukung sesuai jenjang peran, yaitu mengurus sertifikasi, mengelola proyek dan kontrak, menulis, dan membangun usaha.
+
+Modul dasar kelistrikan (${FACTS.modulFondasi} modul, termasuk ${FACTS.modulK3} modul K3 listrik) tetap ada dan bisa dibuka dari
+katalog modul. Modul itu bukan tahap wajib.
+
+Sudah tidak dipakai: susunan bertahap (tahap fondasi dan keselamatan, tahap peran kerja, tahap
+lanjutan) dan syarat lulus lima modul K3 listrik (dulu disebut gerbang keselamatan) sebelum
+sertifikat peran terbit.
 
 ## Peta sertifikasi resmi
 
-Bagian Sertifikasi di tiap peran menampilkan skema yang bisa dituju, lembaga pengujinya, daftar unit
-kompetensinya, dan modul yang berkaitan dengan tiap unit. Unit yang belum ada modulnya ditulis terang.
+Peta ini hanya ada di halaman publik, bukan di dalam aplikasi. Halaman tiap jalur mencantumkan, per
+peran, skema resmi yang bisa dituju dan lembaga pengujinya. Di aplikasi, halaman peran berisi Teori,
+Praktik, dan Proyek akhir.
 Tiga status yang dipakai:
 - ${SIAP.A}: ${SIAP_ARTI.A}.
 - ${SIAP.B}: ${SIAP_ARTI.B}.

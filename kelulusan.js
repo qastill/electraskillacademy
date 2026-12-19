@@ -9,12 +9,13 @@
      - jalur skema/paket (Energy Audit S6, ISO S24): per skema/paket,
        mis. "S6_L3" = Manajer Energi;
      - Academy lain (kurikulum per peran, kurikulum-peran.js): per PERAN
-       KERJA, mis. "S1_P1" = Teknisi Instalasi Bangunan. Tahap fondasi,
-       pendalaman, dan kit profesi tidak punya kelulusan sendiri;
+       KERJA, mis. "S1_P1" = Teknisi Instalasi Bangunan. Bekal dasar,
+       pendalaman, dan kit profesi di dalam peran bersifat opsional dan
+       tidak punya kelulusan sendiri;
      - tanpa kurikulum-peran.js: per Academy penuh, mis. "S1".
    Syarat:
      - Teori: semua modul satuan itu lulus kuis (≥70) dan rata-ratanya ≥70.
-       Untuk peran kerja, modul Gerbang Keselamatan ikut dihitung;
+       Untuk peran kerja yang dihitung hanya modul unit kerjanya;
      - Praktik: semua lab BERPANDUAN di daftar Praktik berstatus "Selesai"
        (langkah dicentang + 2 soal bukti paham benar). Lab tanpa panduan
        tetap tampil tetapi tidak dihitung;
@@ -89,8 +90,9 @@
     // Di jalur per peran hanya peran yang punya kelulusan.
     if (ekstra(t).peran) { const s = tahapInfo(t, l); if (!s || s.jenis !== 'peran') return null; }
     const modul = [];
-    // Peran kerja: Gerbang Keselamatan dulu, lalu modul unit kerjanya.
-    (peran ? ['F0', l] : tingkat(t, l)).forEach((x) => modulTingkat(t, x).forEach((m) => { if (!modul.some((y) => y.code === m.code)) modul.push(Object.assign({ tingkat: x }, m)); }));
+    // Peran kerja: hanya modul unit kerjanya. Bekal dasar, pendalaman, dan
+    // kit profesi di dalam peran bersifat opsional dan tidak dihitung.
+    (peran ? [l] : tingkat(t, l)).forEach((x) => modulTingkat(t, x).forEach((m) => { if (!modul.some((y) => y.code === m.code)) modul.push(Object.assign({ tingkat: x }, m)); }));
     const rek = dataESA().modules || {};
     const lulus = modul.filter((m) => rek[m.code] && rek[m.code].passed);
     const skor = lulus.length ? Math.round(lulus.reduce((a, m) => a + (rek[m.code].bestScore || 0), 0) / lulus.length) : 0;

@@ -31,14 +31,13 @@
   // master 1.145×1.374 px (1,5–2,1 MB). Kartunya sendiri hanya ±140 px di
   // ponsel; enam PNG itu (9,8 MB) dulu ikut terunduh setiap kali sebuah
   // Academy dibuka dan menjadi penyebab utama halaman terasa berat di HP.
-  // Potret untuk tahap kurikulum peran (kurikulum-peran.js). Enam potret lama
-  // dipakai ulang menurut jenjangnya: fondasi memakai potret pemula, peran
-  // memakai potret Pelaksana/Engineer/Ahli, tahap lanjutan potret konsultan.
-  const POTRET_TAHAP = { F0: 'L1', F1: 'L2', D1: 'L5', D0: 'L2', K1: 'L6' };
+  // Potret untuk peran kerja (kurikulum-peran.js). Enam potret lama dipakai
+  // ulang menurut jenjangnya: Pelaksana, Engineer, Ahli. Wadah modul opsional
+  // (bekal dasar, pendalaman, kit) memakai potret pemula dan konsultan.
+  const POTRET_TAHAP = { B0: 'L2', D1: 'L5', K1: 'L6' };
   const POTRET_JENJANG = { P: 'L3', E: 'L4', A: 'L5' };
   const potretTahap = (trackId, levelId) => {
     if (/^L[1-6]$/.test(levelId)) return levelId;
-    if (/^F2/.test(levelId)) return 'L2';
     if (POTRET_TAHAP[levelId]) return POTRET_TAHAP[levelId];
     const info = typeof window.esaTahapInfo === 'function' ? window.esaTahapInfo(trackId, levelId) : null;
     return (info && POTRET_JENJANG[info.jenjang]) || null;
@@ -76,7 +75,6 @@
     teori: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A1.5 1.5 0 0 1 3 16.5v-11Z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-11Z"/></svg>',
     praktik: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>',
     proyek: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v12A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 5H16"/><path d="m9 13 2.2 2.2L15.5 11"/></svg>',
-    uji: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.6 6.7 4.6-2.4 4.6 2.4-1.6-6.7"/><path d="m10 9 1.4 1.4L14.2 7.6"/></svg>',
     panah: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     kembali: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
   };
@@ -96,6 +94,7 @@
   // Panggung satu layar. o = { trackId, langkah, kicker, lencana, lulus (HTML
   // lencana kelulusan dari kelulusan.js), judul, sub,
   // teks (HTML aman), kembali: {label, aksi}, progres: {passed,total},
+  // tambahan (HTML aman di bawah teks, mis. pie Menuju Ahli),
   // potret (HTML gambar pengganti seni jalur), pilihan (HTML kartu), n }.
   window.esaJalurPanggung = o => {
     const t = themes[o.trackId];
@@ -112,6 +111,7 @@
         <div class="journey-kicker"><span class="jl-kicker-utama">${esc(o.kicker || 'ELECTRA ORIGINAL LEARNING PATH')}</span>${o.lencana ? ` <span>● ${esc(o.lencana)}</span>` : ''}${o.lulus || ''}</div>
         <h1 id="jl-judul" tabindex="-1">${esc(o.judul || name.replace(' Academy', ''))}${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</h1>
         ${o.teks ? `<p class="journey-learn">${o.teks}</p>` : ''}
+        ${o.tambahan || ''}
         ${p ? `<div class="journey-progress"><span>${p.passed} dari ${p.total} modul lulus</span><span>${Math.round(p.passed / Math.max(p.total, 1) * 100)}%</span><progress aria-label="Progres modul" value="${p.passed}" max="${p.total || 1}"></progress></div>` : ''}
       </div>
       <div class="jl-pilihan" style="--n:${o.n || 1}" data-n="${o.n || 1}">${o.pilihan || ''}</div>
@@ -130,9 +130,9 @@
       <span class="jl-panah">${IKON.panah}</span>
     </button>`;
 
-  // Kartu skema/paket/peran. k = { trackId, levelId, grup (kartu grup tahap), kode, nama, untuk, meta, aksi }
+  // Kartu skema/paket/peran. k = { trackId, levelId, kode, nama, untuk, meta, aksi }
   window.esaJalurKartuSkema = k => `
-    <button type="button" class="jl-kartu jl-kartu-skema" data-level="${esc(k.levelId)}"${k.grup ? ` data-grup="${esc(k.grup)}"` : ''} onclick="${k.aksi}">
+    <button type="button" class="jl-kartu jl-kartu-skema" data-level="${esc(k.levelId)}" onclick="${k.aksi}">
       <span class="jl-foto">${window.esaSkemaCover(k.trackId, k.levelId)}</span>
       <span class="jl-isi">
         <span class="jl-kode">${esc(k.kode)}</span>
@@ -153,15 +153,80 @@
       </span>
     </button>`;
 
+  // ------------------------------------------------------------------
+  // PIE CHART PROGRES
+  //
+  // Satu pie = satu bagian dari satu keseluruhan (berapa persen yang sudah
+  // tuntas), jadi hanya satu warna di atas alurnya. Angka persen di tengah
+  // dan rinciannya di bawah selalu berupa teks, sehingga artinya tidak
+  // bergantung pada warna. Lingkaran r = 15,915 berkeliling tepat 100, jadi
+  // panjang busurnya sama dengan nilai persennya.
+  // ------------------------------------------------------------------
+  // o = { persen 0–100, nama, rinci, mati (bagian tidak disyaratkan) }
+  const pie = o => {
+    const p = Math.max(0, Math.min(100, Math.round(o.persen || 0)));
+    const penuh = p === 100 && !o.mati;
+    return `<div class="jl-pie${penuh ? ' is-penuh' : ''}${o.mati ? ' is-mati' : ''}" role="img" aria-label="${esc(o.nama)}: ${o.mati ? esc(o.rinci) : `${p}%, ${esc(o.rinci)}`}">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="jl-pie-alur" cx="18" cy="18" r="15.915"/>
+        ${o.mati || !p ? '' : `<circle class="jl-pie-isi" cx="18" cy="18" r="15.915" stroke-dasharray="${p} ${100 - p}" transform="rotate(-90 18 18)"/>`}
+        <text x="18" y="18" dy=".35em" text-anchor="middle">${o.mati ? '–' : penuh ? '✓' : p + '%'}</text>
+      </svg>
+      <span class="jl-pie-nama">${esc(o.nama)}</span>
+      <span class="jl-pie-rinci">${esc(o.rinci)}</span>
+    </div>`;
+  };
+  // Tiga bagian menuju sertifikat pelatihan, dari status kelulusan.js.
+  const bagianProgres = st => {
+    const b = [{ nama: 'Teori', persen: st.modul.length ? st.modulLulus / st.modul.length * 100 : 0, rinci: `${st.modulLulus}/${st.modul.length} modul` }];
+    if (st.lab.length) b.push({ nama: 'Praktik', persen: st.labSelesai / st.lab.length * 100, rinci: `${st.labSelesai}/${st.lab.length} lab` });
+    else b.push({ nama: 'Praktik', mati: true, rinci: 'Lab disiapkan' });
+    if (st.proyek) {
+      const k = st.proyek.kriteria.length;
+      // Rubrik penuh belum berarti selesai: peserta masih harus menyatakannya.
+      b.push({ nama: 'Proyek akhir', persen: st.proyek.selesai ? 100 : Math.min(99, k ? st.proyek.terpenuhi / k * 100 : 0),
+        rinci: st.proyek.selesai ? 'Selesai' : st.proyek.terpenuhi === k && k ? 'Nyatakan selesai' : `${st.proyek.terpenuhi}/${k} kriteria` });
+    }
+    return b;
+  };
+  // Panel di bawah kartu bagian: satu pie untuk tiap kartu di atasnya,
+  // sehingga lajurnya sejajar. Menggantikan kartu Sertifikasi.
+  window.esaJalurPanelProgres = st => {
+    const b = bagianProgres(st);
+    const wajib = b.filter(x => !x.mati).length;
+    const kunci = String(st.kunci).replace(/[^A-Za-z0-9_-]/g, '');
+    return `<div class="jl-progres${st.sertifikat ? ' is-lulus' : ''}" data-bagian="progres" role="group" aria-label="Progres menuju sertifikat pelatihan">
+      <div class="jl-pies">${b.map(pie).join('')}</div>
+      <p class="jl-pg-ket">${st.sertifikat
+        ? `<b>Lulus.</b> Sertifikat pelatihanmu sudah terbit. <button type="button" class="jl-pg-buka" onclick="esaBukaKelulusan('${kunci}')">Buka sertifikat</button>`
+        : `<b>Sertifikat pelatihan</b> terbit saat ${wajib > 2 ? 'ketiganya' : wajib === 2 ? 'keduanya' : 'bagian ini'} 100%.`}</p>
+    </div>`;
+  };
+  // Menuju Ahli: gabungan semua peran di satu bidang. daftar = [{ nama, st }]
+  window.esaJalurPieAhli = daftar => {
+    const d = (daftar || []).filter(x => x.st && x.st.tersedia);
+    if (d.length < 2) return '';
+    const hitung = st => ({
+      selesai: st.modulLulus + st.labSelesai + (st.proyek && st.proyek.selesai ? 1 : 0),
+      total: st.modul.length + st.lab.length + (st.proyek ? 1 : 0)
+    });
+    const semua = d.map(x => hitung(x.st));
+    const selesai = semua.reduce((n, x) => n + x.selesai, 0), total = semua.reduce((n, x) => n + x.total, 0);
+    const lulus = d.filter(x => x.st.sertifikat || x.st.lengkap).length;
+    return `<div class="jl-ahli">${pie({ nama: 'Menuju Ahli', persen: total ? selesai / total * 100 : 0, rinci: `${lulus} dari ${d.length} peran lulus` })}
+      <ol class="jl-ahli-peran">${d.map(x => `<li${x.st.sertifikat || x.st.lengkap ? ' class="is-lulus"' : ''}><span>${esc(x.nama)}</span><b>${x.st.sertifikat || x.st.lengkap ? 'Lulus' : x.st.persen + '%'}</b></li>`).join('')}</ol>
+    </div>`;
+  };
+
   // Kepala langkah materi: tombol kembali, judul, dan sakelar Teori/Praktik
   // supaya peserta bisa berpindah tanpa kembali ke layar pilihan.
-  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?, uji?} (aksi) }
+  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?} (aksi) }
   window.esaJalurKepalaMateri = o => `
     <header class="jl-kepala">
       <button type="button" class="jl-kembali jl-kembali-terang" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>
       <div class="jl-kepala-teks"><span class="journey-eyebrow">${esc(o.eyebrow || '')}</span><h2 id="jl-judul" tabindex="-1">${esc(o.judul)}</h2></div>
       ${o.sakelar ? `<div class="jl-sakelar" role="group" aria-label="Pindah bagian">
-        ${['teori', 'praktik', ...(o.sakelar.proyek ? ['proyek'] : []), ...(o.sakelar.uji ? ['uji'] : [])].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik', proyek: 'Proyek', uji: 'Sertifikasi' }[b]}</span></button>`).join('')}
+        ${['teori', 'praktik', ...(o.sakelar.proyek ? ['proyek'] : [])].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik', proyek: 'Proyek' }[b]}</span></button>`).join('')}
       </div>` : ''}
     </header>`;
 })();
