@@ -1,0 +1,188 @@
+// Penjaga halaman SEO, llms.txt, dan llms-full.txt terhadap kurikulum per peran.
+//   node tests/seo-kurikulum-peran.test.mjs        # tanpa browser, tanpa jaringan
+//
+// Halaman publik inilah yang dibaca mesin pencari dan mesin AI. Kalau isinya
+// masih menyebut "enam level L1–L6" atau nama peran yang berbeda dengan
+// aplikasi, pengunjung dijanjikan sesuatu yang tidak akan mereka temui. Yang
+// dijaga:
+//   1. sumber: tools/peran-data.mjs membaca data yang sama dengan aplikasi
+//      (jumlah peran, status A/B/C, tahap fondasi);
+//   2. halaman jalur: setiap peran, unit kerja, proyek akhir, dan skema yang
+//      ada di data tertulis di halaman, lengkap dengan catatan bahwa Electra
+//      bukan lembaga sertifikasi;
+//   3. kejujuran status: peran yang belum ada uji terbukanya tidak ditulis
+//      seolah punya skema yang "dituju", dan lisensi lembaga yang tercatat
+//      sudah lewat diberi tanda;
+//   4. tidak ada sisa susunan lama (L1–L6, Level 3–6, empat jenjang) di
+//      halaman hasil generator maupun berkas llms;
+//   5. angka: jumlah modul di halaman sama dengan jumlah modul di data.
+//
+// Halaman hasil generate tidak boleh diedit tangan. Kalau tes ini gagal
+// setelah data kurikulum berubah, jalankan: node tools/build-seo-pages.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const { peranJalur, RINGKAS, FONDASI, SIAP } = await import(path.join(ROOT, 'tools/peran-data.mjs'));
+const { TRACK_PAGES } = await import(path.join(ROOT, 'tools/track-data.generated.mjs'));
+const { FACTS } = await import(path.join(ROOT, 'tools/seo-pages.data.mjs'));
+
+const teks = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ');
+
+let lulus = 0;
+const uji = (nama, fn) => {
+  fn();
+  lulus += 1;
+  console.log(`  ✓ ${nama}`);
+};
+
+console.log('Halaman SEO vs kurikulum per peran');
+
+/* ---------- 1. sumber data ---------- */
+
+uji('peran-data membaca data yang sama dengan aplikasi', () => {
+  assert.equal(RINGKAS.peran, 71, 'jumlah peran di seluruh kurikulum');
+  assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
+  assert.equal(FONDASI.gerbang.modul, 5, 'Gerbang Keselamatan berisi 5 modul');
+  assert.equal(FONDASI.gerbang.skor, 70);
+  assert.ok(FONDASI.bersama.modul > 0 && Object.keys(FONDASI.rumpun).length === 4);
+  assert.equal(parseInt(String(FACTS.modul).replace(/\D/g, ''), 10), RINGKAS.modul, 'FACTS.modul = jumlah modul nyata');
+  assert.equal(FACTS.tahap, 3);
+});
+
+/* ---------- 2 & 3. halaman jalur ---------- */
+
+const siap = TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length >= 3);
+const dariTemplat = siap.filter((t) => t.levels.length === 4);
+assert.ok(dariTemplat.length >= 7, 'minimal 7 jalur dibangun dari templat');
+
+for (const t of dariTemplat) {
+  uji(`jalur/${t.slug}: peran, unit kerja, proyek, dan skema dari data`, () => {
+    const html = baca(`jalur/${t.slug}/index.html`);
+    const isi = teks(html);
+    const j = peranJalur(t.id);
+    assert.ok(j.peran.length >= 2, 'jalur punya peran');
+    for (const p of j.peran) {
+      assert.ok(isi.includes(p.nama), `nama peran "${p.nama}" tertulis`);
+      assert.ok(isi.includes(`${p.modul} modul · ${p.jp} JP`), `jumlah modul dan JP peran "${p.nama}"`);
+      for (const u of p.unit) assert.ok(isi.includes(u.nama), `unit kerja "${u.nama}" tertulis`);
+      if (p.proyek) assert.ok(isi.includes(p.proyek), `proyek akhir "${p.nama}" tertulis`);
+      assert.ok(isi.includes(`Sertifikasi · ${p.siapLabel}`), `status sertifikasi "${p.nama}"`);
+      for (const k of p.skemaResmi) assert.ok(isi.includes(k.nama), `skema "${k.nama}" tertulis`);
+    }
+    // Peran tanpa uji terbuka tidak boleh diberi judul "Sertifikasi yang dituju".
+    const kartu = html.split('<article class="card">').slice(1);
+    for (const p of j.peran) {
+      const k = kartu.find((x) => x.includes(`<h3>${p.nama.replace(/&/g, '&amp;')}</h3>`));
+      assert.ok(k, `kartu peran "${p.nama}" ada`);
+      const blok = k.split('</article>')[0];
+      if (p.siap === 'C') {
+        assert.ok(!blok.includes('Sertifikasi yang dituju'), `"${p.nama}" belum ada uji: tidak boleh "yang dituju"`);
+        assert.ok(blok.includes(SIAP.C), `"${p.nama}" memakai label ${SIAP.C}`);
+      } else {
+        assert.ok(blok.includes('Sertifikasi yang dituju'));
+      }
+      const lewat = p.skemaResmi.filter((x) => x.lspLewat).length;
+      const tanda = (blok.match(/lisensi lembaga tercatat berakhir/g) || []).length;
+      assert.equal(tanda, lewat, `tanda lisensi lewat pada "${p.nama}"`);
+    }
+    assert.ok(isi.includes('Electra bukan lembaga sertifikasi'), 'catatan bukan lembaga sertifikasi');
+    assert.ok(isi.includes('bukan jaminan lulus'), 'tidak menjanjikan lulus');
+    assert.ok(isi.includes('Fondasi & Keselamatan') && isi.includes('Lanjutan'), 'tiga tahap disebut');
+    assert.ok(isi.includes(`${j.modulJalur}`), 'jumlah modul jalur');
+  });
+}
+
+uji('direktori jalur menyebut peran tiap jalur yang sudah lengkap', () => {
+  const isi = teks(baca('jalur/index.html'));
+  for (const t of siap) {
+    const nama = Object.fromEntries(t.levels.map((l) => [l.id, l.name]));
+    for (const p of peranJalur(t.id, nama).peran) assert.ok(isi.includes(p.nama), `peran "${p.nama}" (${t.name})`);
+  }
+  assert.ok(isi.includes('Segera hadir') || isi.includes('segera hadir'), 'status segera hadir tetap ditulis');
+});
+
+/* ---------- 4. sisa susunan lama ---------- */
+
+const HASIL = [
+  'platform-belajar-energi/index.html',
+  'belajar-kelistrikan/index.html',
+  'kursus-listrik-online/index.html',
+  'sertifikasi-kompetensi-ketenagalistrikan/index.html',
+  'belajar-energi-terbarukan/index.html',
+  'pelatihan-k3-listrik/index.html',
+  'karir-ketenagalistrikan/index.html',
+  'faq/index.html',
+  'bandingkan/index.html',
+  'jalur/index.html',
+  ...siap.map((t) => `jalur/${t.slug}/index.html`),
+  'llms.txt',
+  'llms-full.txt',
+  'manual-book.html',
+];
+// "Level 2" masih boleh muncul hanya pada aturan layanan Career Advisory, dan
+// "tenaga teknik level N" adalah nama jenjang SKTTK dari ESDM, bukan level Electra.
+const LAMA = [
+  /L[1-6]\s*[–-]\s*L[1-6]/,
+  /Level\s+[3-6]\b/,
+  /Level\s+1\s+Esensial/,
+  /\b6 level\b/i,
+  /enam jenjang/i,
+  /empat jenjang/i,
+  /Jenjang L3/,
+  /L[3-6] (Profesional|Advance|Expertise|Consultant)/,
+];
+uji('tidak ada sisa susunan enam level di halaman publik', () => {
+  for (const f of HASIL) {
+    const isi = f.endsWith('.txt') ? baca(f) : teks(baca(f));
+    for (const re of LAMA) {
+      const m = re.exec(isi);
+      // Satu-satunya penyebutan yang disengaja: kalimat yang menjelaskan bahwa
+      // susunan lama sudah diganti.
+      if (m) {
+        const sekitar = isi.slice(Math.max(0, m.index - 160), m.index + 160);
+        assert.ok(/tidak lagi|sudah tidak dipakai|menggantikan|Dulu kurikulum|yang lama/.test(sekitar), `${f}: sisa susunan lama "${m[0]}" → …${sekitar}…`);
+      }
+    }
+  }
+});
+
+/* ---------- 5. angka dan kalimat kunci ---------- */
+
+uji('llms.txt dan llms-full.txt menyebut tiga tahap, peran, dan batas janji sertifikasi', () => {
+  const a = baca('llms.txt');
+  const b = baca('llms-full.txt');
+  for (const isi of [a, b]) {
+    assert.ok(isi.includes('Fondasi & Keselamatan') && isi.includes('Peran kerja') && isi.includes('Lanjutan'));
+    assert.ok(/BUKAN lembaga sertifikasi|bukan lembaga sertifikasi/.test(isi));
+    assert.ok(isi.includes(FACTS.modul), 'jumlah modul');
+  }
+  assert.ok(a.includes('bukan jaminan lulus') || a.includes('bukan\n  jaminan lulus'), 'llms.txt: peta sertifikasi bukan jaminan lulus');
+  assert.ok(b.includes('bukan jaminan lulus'));
+  for (const s of Object.values(SIAP)) assert.ok(b.includes(s), `status "${s}" dijelaskan`);
+  const s1 = peranJalur('S1');
+  for (const p of s1.peran) assert.ok(a.includes(p.nama) && b.includes(p.nama), `peran "${p.nama}" di llms`);
+});
+
+uji('jumlah modul di beranda dan halaman tulisan tangan sama dengan data', () => {
+  const tulis = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const angka = tulis(RINGKAS.modul);
+  assert.equal(FACTS.modul, angka);
+  for (const f of ['index.html', 'jalur/energy-auditor/index.html']) {
+    const isi = baca(f);
+    assert.ok(isi.includes(`${angka} modul`), `${f} menyebut ${angka} modul`);
+    assert.ok(!/1\.489 modul/.test(isi), `${f} tidak lagi menyebut angka lama`);
+  }
+});
+
+console.log(`\nLULUS — ${lulus} pemeriksaan.`);

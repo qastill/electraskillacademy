@@ -29,6 +29,7 @@ node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
 node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
 node tests/skema-sertifikasi.test.mjs # tanpa browser: bagian Sertifikasi (skema resmi, lembaga, peta unit → modul); dengan ESA_URL ikut cek tampilan
+node tests/seo-kurikulum-peran.test.mjs # tanpa browser: halaman SEO, llms.txt, dan manual sejalan dengan kurikulum per peran (peran, skema, status uji; tanpa sisa L1–L6)
 node tests/akses-lintas-perangkat.test.mjs # tanpa browser/jaringan; dengan ESA_URL=http://localhost:8080 ikut menguji login di perangkat baru: akun berbayar tidak diminta bayar lagi
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 

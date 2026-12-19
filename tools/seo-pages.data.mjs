@@ -19,6 +19,9 @@
  * mesin pencari maupun mesin AI.
  */
 
+import { TRACK_PAGES } from './track-data.generated.mjs';
+import { peranJalur, FONDASI, SIAP, SIAP_ARTI, RINGKAS, tgl } from './peran-data.mjs';
+
 export const SITE = {
   origin: 'https://electraacademy.com',
   name: 'Electra Skill Academy',
@@ -39,21 +42,26 @@ export const SITE = {
 /** Angka kunci yang dipakai berulang di banyak halaman. */
 export const FACTS = {
   jalur: 16,
-  // Dari 16 jalur yang diumumkan, baru 8 yang kurikulum L3–L6-nya lengkap
+  // Dari 16 jalur yang diumumkan, baru 8 yang kurikulumnya lengkap
   // (S1–S8); 8 sisanya masih "Coming soon" di TRACKS_META index.html.
   // Jangan menulis "16 jalur tersedia" di halaman mana pun — build-seo-pages.mjs
   // memeriksa angka di bawah terhadap data nyata dan akan gagal bila berselisih.
   jalurSiap: 8,
   jalurSoon: 8,
-  // Diperbarui 11 Des 2026. Dihitung dari seluruh CURRICULUM di data/app-data.js
+  // Diperbarui 19 Des 2026. Dihitung dari seluruh CURRICULUM di data/app-data.js
   // (termasuk kurikulum jalur yang masih "segera hadir"). Teks halaman di bawah
   // mengutip ${FACTS.modul}, jadi cukup ubah angka ini; build-seo-pages.mjs
   // gagal bila angkanya menyimpang >2% dari data nyata.
-  modul: '1.489',
+  modul: '1.517',
   // Dari seluruh modul kurikulum, sekian yang videonya sudah tayang. Dipisah
   // supaya halaman bisa jujur: kurikulum lengkap, produksi video berjalan.
   modulVideo: 655,
-  level: 6,
+  // Kurikulum disusun per peran kerja dalam tiga tahap (Fondasi & Keselamatan,
+  // Peran kerja, Lanjutan); susunan enam level L1–L6 sudah tidak dipakai.
+  // modulFondasi = seluruh modul dasar kelistrikan (CURRICULUM.L1 + L2).
+  // build-seo-pages.mjs memeriksa angka ini terhadap data.
+  tahap: 3,
+  modulFondasi: 48,
   library: '80+',
   okupasi: 380,
   region: 8,
@@ -113,6 +121,31 @@ export const NAV = [
      schemaType  — jenis tambahan: 'Course' | 'Article' | null
    ============================================================ */
 
+/* ---------- turunan data peran kerja ----------
+   Nama peran, jumlah modul, dan skema sertifikasi di halaman TIDAK ditulis
+   tangan; semuanya dibaca dari data kurikulum lewat tools/peran-data.mjs. */
+
+const namaLevel = (t) => Object.fromEntries(t.levels.map((l) => [l.id, l.name]));
+const JALUR_SIAP = TRACK_PAGES.filter((t) => !t.comingSoon && t.levels.length >= 3).map((t) => ({
+  ...t,
+  kur: peranJalur(t.id, namaLevel(t)),
+}));
+const PERAN_SIAP = JALUR_SIAP.flatMap((t) => t.kur.peran.map((p) => ({ ...p, jalur: t })));
+const SKEMA_SIAP = PERAN_SIAP.reduce((n, p) => n + p.skemaTerbuka.length, 0);
+const PERAN_MODUL = [Math.min(...PERAN_SIAP.map((p) => p.modul)), Math.max(...PERAN_SIAP.map((p) => p.modul))];
+const dan = (a) => (a.length <= 1 ? a.join('') : a.length === 2 ? a.join(' dan ') : `${a.slice(0, -1).join(', ')}, dan ${a[a.length - 1]}`);
+const escHtml = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const skemaHtml = (p) =>
+  p.skemaResmi.length
+    ? (p.siap === 'C' ? '<em>Yang kami temukan:</em> ' : '') +
+      p.skemaResmi
+        .map((k) => `${escHtml(k.pintuNama)}: ${escHtml(k.nama)}${k.lspLewat ? ` <em>(lisensi lembaga tercatat berakhir ${tgl(k.lspSampai)})</em>` : ''}`)
+        .join('<br>')
+    : 'Belum ada skema resmi yang terbuka';
+const K3 = JALUR_SIAP.find((t) => t.id === 'S8').kur;
+const S1 = JALUR_SIAP.find((t) => t.id === 'S1').kur;
+const contohPeranS1 = dan(S1.peran.map((p) => p.nama));
+
 export const PAGES = [
   /* ---------------------------------------------------------- 1 */
   {
@@ -138,7 +171,7 @@ export const PAGES = [
     stats: [
       { n: '8', label: 'Jalur Siap Pakai' },
       { n: `${FACTS.modul}`, label: 'Modul & Video' },
-      { n: '6', label: 'Level L1–L6' },
+      { n: String(PERAN_SIAP.length), label: 'Peran Kerja' },
       { n: '24/7', label: 'AI Tutor' },
     ],
     blocks: [
@@ -163,7 +196,7 @@ export const PAGES = [
         sub: 'Perbandingan antar kategori, bukan antar merek — supaya Anda bisa memilih berdasarkan kebutuhan, bukan iklan.',
         head: ['Kriteria', 'Marketplace kursus umum', 'Training offline konvensional', 'Kanal video gratis', 'Electra Skill Academy'],
         rows: [
-          ['Kurikulum selaras SKKNI/PUIL', 'Jarang', 'Umumnya ya', 'Tidak terstruktur', '<strong>Ya, L1–L6</strong>'],
+          ['Kurikulum selaras SKKNI/PUIL', 'Jarang', 'Umumnya ya', 'Tidak terstruktur', '<strong>Ya, per peran kerja</strong>'],
           ['Jalur karir spesifik', 'Tidak', '1–2 topik per batch', 'Tidak', '<strong>8 jalur lengkap, 16 dipetakan</strong>'],
           ['Lab / simulator', 'Tidak', 'Ya, di lokasi', 'Tidak', '<strong>Simulator 3D + 9 kalkulator</strong>'],
           ['Fleksibel untuk pekerja shift', 'Ya', 'Tidak', 'Ya', '<strong>Ya, 100% self-paced</strong>'],
@@ -178,7 +211,7 @@ export const PAGES = [
         h2: 'Yang membuat Electra berbeda',
         sub: 'Bukan klaim umum — ini fitur yang bisa Anda cek sendiri di situs sebelum membayar.',
         cards: [
-          { tag: 'Kedalaman', h: '8 jalur lengkap, 6 level', p: 'Dari Level 1 Esensial (25 modul) sampai Level 6 Consultant. Satu langganan membuka seluruh jalur yang tersedia, bukan satu kelas. Delapan jalur lain sudah dipetakan dan berstatus segera hadir — <a href="/jalur/">lihat status tiap jalur</a>.' },
+          { tag: 'Kedalaman', h: '8 jalur lengkap, per peran kerja', p: 'Dari Fondasi &amp; Keselamatan sampai peran kerja yang dipetakan ke skema sertifikasi resmi. Satu langganan membuka seluruh jalur yang tersedia, bukan satu kelas. Delapan jalur lain sudah dipetakan dan berstatus segera hadir — <a href="/jalur/">lihat status tiap jalur</a>.' },
           { tag: 'Praktik', h: 'Lab simulator & kalkulator', p: 'ElectraSim 3D, Virtual Labs, Wiring Lab, CapBankSim, dan 9 kalkulator desain (cable sizing, arc flash IEEE 1584, voltage drop, koordinasi proteksi).' },
           { tag: 'Data', h: 'Peta energi interaktif', p: 'Peta Ketenagalistrikan Indonesia 8 region, Peta 3D, World Electricity Maps 34.900+ pembangkit di 167 negara, dan simulator transisi energi.' },
           { tag: 'Pendampingan', h: 'AI Tutor + Live Class', p: 'Asisten AI yang memahami konteks kelistrikan Indonesia, ditambah Live Class Zoom bersama founder dan co-founder.' },
@@ -192,11 +225,11 @@ export const PAGES = [
         html: `
 <p>Urutan yang kami sarankan, dan yang dipakai mayoritas member baru:</p>
 <ol>
-  <li><strong>Level 1 — Esensial (25 modul, ± 4–6 minggu).</strong> Arus, tegangan, hambatan, daya, hukum Ohm &amp; Kirchhoff, K3 listrik, APD, LOTO, alat ukur, dan pembacaan gambar teknik. Tidak butuh latar belakang teknik.</li>
-  <li><strong>Level 2 — Fundamental (23 modul, ± 4–5 minggu).</strong> Trafo distribusi, motor listrik, generator, power quality, PLC dasar, panel &amp; MCC, capacitor bank, inverter/VFD, PLTS, BESS, dan EV charging.</li>
-  <li><strong>Level 3–6 — Spesialisasi (60–80 modul per jalur, ± 3–5 bulan).</strong> Pilih satu jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur), lanjut sampai tingkat Consultant.</li>
+  <li><strong>Fondasi &amp; Keselamatan.</strong> ${FONDASI.gerbang.nama} (${FONDASI.gerbang.modul} modul K3 listrik: bahaya listrik, APD, LOTO, P3K, dan HIRARC), ${FONDASI.bersama.nama} (hitungan listrik, membaca gambar dan alat ukur, aturan profesi), lalu Fondasi Rumpun sesuai bidang. Tidak butuh latar belakang teknik.</li>
+  <li><strong>Peran kerja.</strong> Pilih satu peran pada jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur, ${PERAN_SIAP.length} peran). Tiap peran berisi teori per unit kerja, praktik di lab simulator, proyek akhir, dan peta ke skema sertifikasi resmi yang bisa dituju.</li>
+  <li><strong>Lanjutan.</strong> Pendalaman jalur, ${FONDASI.pustaka.nama} (modul dasar lain seperti trafo, motor, generator, power quality, PLC dasar, panel &amp; MCC, PLTS, BESS, dan EV charging), serta ${FONDASI.profesi.nama}.</li>
 </ol>
-<p>Estimasi sampai sertifikat tertinggi (Level 6) adalah 8–12 bulan dengan ritme 1–2 jam per hari. Karena seluruh materi <em>self-paced</em>, pekerja shift bisa memperlambat atau mempercepat tanpa kehilangan progres — riwayat belajar tersimpan di akun dan lanjut otomatis di perangkat lain.</p>`,
+<p>Sebagai patokan, 25 modul selesai dalam 4–6 minggu dengan ritme 1–2 jam per hari, dan seluruh modul satu jalur (60–80 modul) dalam 3–5 bulan; satu peran kerja jauh lebih singkat. Karena seluruh materi <em>self-paced</em>, pekerja shift bisa memperlambat atau mempercepat tanpa kehilangan progres — riwayat belajar tersimpan di akun dan lanjut otomatis di perangkat lain.</p>`,
       },
       {
         type: 'prose',
@@ -213,11 +246,11 @@ export const PAGES = [
       },
       {
         q: 'Berapa biaya belajar di Electra Skill Academy?',
-        a: `Skema saat ini adalah sekali bayar Rp 299.000 via QRIS untuk akses seluruh jalur karir yang tersedia, semua level L1–L6, dan seluruh ${FACTS.modul} modul. Untuk paket korporat atau promo aktif, hubungi admin via WhatsApp +62 851-2153-2407.`,
+        a: `Skema saat ini adalah sekali bayar Rp 299.000 via QRIS untuk akses seluruh jalur karir yang tersedia, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul. Untuk paket korporat atau promo aktif, hubungi admin via WhatsApp +62 851-2153-2407.`,
       },
       {
         q: 'Apakah bisa diikuti tanpa latar belakang teknik listrik?',
-        a: 'Bisa. Program dimulai dari Level 1 Esensial yang membahas konsep dasar arus, tegangan, hambatan, dan daya tanpa mensyaratkan latar belakang teknik. Yang dibutuhkan adalah konsistensi mengerjakan modul dan quiz.',
+        a: 'Bisa. Program dimulai dari tahap Fondasi & Keselamatan yang membahas konsep dasar arus, tegangan, hambatan, dan daya tanpa mensyaratkan latar belakang teknik. Yang dibutuhkan adalah konsistensi mengerjakan modul dan quiz.',
       },
       {
         q: 'Apa bedanya belajar energi dan belajar kelistrikan?',
@@ -238,7 +271,7 @@ export const PAGES = [
     title: 'Belajar Kelistrikan dari Nol sampai Ahli — Panduan 2026',
     h1: 'Belajar Kelistrikan <em>dari Nol sampai Ahli</em>',
     description:
-      'Panduan belajar kelistrikan dari nol: urutan materi, 6 level kompetensi, alat ukur, PUIL 2011, K3 listrik, dan latihan lewat lab simulator online.',
+      'Panduan belajar kelistrikan dari nol: urutan materi, tahap fondasi sampai peran kerja, alat ukur, PUIL 2011, K3 listrik, dan latihan lewat lab simulator online.',
     keywords: [
       'belajar kelistrikan',
       'belajar listrik dari nol',
@@ -249,14 +282,14 @@ export const PAGES = [
       'belajar listrik untuk pemula',
       'pelatihan kelistrikan indonesia',
     ],
-    eyebrow: 'Kurikulum Terstruktur · L1–L6',
+    eyebrow: 'Kurikulum Terstruktur · Per Peran Kerja',
     lede:
       'Kebanyakan orang gagal belajar kelistrikan bukan karena materinya sulit, tetapi karena urutannya acak — melompat dari video wiring ke rumus daya tanpa fondasi. Halaman ini memberi urutan belajar yang dipakai praktisi, lengkap dengan apa yang harus dikuasai di tiap tahap.',
     answer:
-      '<p><strong>Belajar kelistrikan dari nol</strong> paling efektif dilakukan dalam empat tahap berurutan: (1) <strong>fondasi teori</strong> — arus, tegangan, hambatan, daya, hukum Ohm dan Kirchhoff, AC/fasor 3 fasa; (2) <strong>keselamatan</strong> — K3 listrik, APD, LOTO, HIRARC, dan P3K sebelum menyentuh peralatan apa pun; (3) <strong>alat ukur &amp; komponen</strong> — multimeter, tang ampere, megger, earth tester, MCB/MCCB, ELCB/RCCB, KHA kabel; (4) <strong>membaca gambar &amp; praktik</strong> — simbol standar, single line diagram, denah instalasi, lalu berlatih di simulator sebelum ke lapangan. Di Electra Skill Academy, keempat tahap ini adalah Level 1 Esensial (25 modul) dan Level 2 Fundamental (23 modul), rata-rata selesai 8–11 minggu dengan ritme 1–2 jam per hari.</p>',
+      '<p><strong>Belajar kelistrikan dari nol</strong> paling efektif dilakukan dalam empat tahap berurutan: (1) <strong>fondasi teori</strong> — arus, tegangan, hambatan, daya, hukum Ohm dan Kirchhoff, AC/fasor 3 fasa; (2) <strong>keselamatan</strong> — K3 listrik, APD, LOTO, HIRARC, dan P3K sebelum menyentuh peralatan apa pun; (3) <strong>alat ukur &amp; komponen</strong> — multimeter, tang ampere, megger, earth tester, MCB/MCCB, ELCB/RCCB, KHA kabel; (4) <strong>membaca gambar &amp; praktik</strong> — simbol standar, single line diagram, denah instalasi, lalu berlatih di simulator sebelum ke lapangan. Di Electra Skill Academy, keempat tahap ini dicakup ' + FACTS.modulFondasi + ' modul fondasi kelistrikan: yang wajib dan inti dirangkai menjadi tahap Fondasi &amp; Keselamatan di awal setiap jalur, sisanya tersedia di Pustaka Fondasi. Seluruhnya rata-rata selesai 8–11 minggu dengan ritme 1–2 jam per hari.</p>',
     stats: [
-      { n: '25', label: 'Modul Level 1' },
-      { n: '23', label: 'Modul Level 2' },
+      { n: String(FACTS.modulFondasi), label: 'Modul Fondasi' },
+      { n: String(FONDASI.gerbang.modul), label: 'Modul Gerbang Keselamatan' },
       { n: '8–11', label: 'Minggu Fondasi' },
       { n: '0', label: 'Prasyarat' },
     ],
@@ -320,7 +353,7 @@ export const PAGES = [
       {
         type: 'cards',
         h2: 'Setelah fondasi selesai: pilih spesialisasi',
-        sub: 'Delapan jalur di bawah ini kurikulum Level 3–6-nya sudah lengkap dan semuanya terbuka dalam satu langganan. Delapan jalur lain sudah dipetakan tetapi berstatus segera hadir — status tiap jalur ada di halaman <a href="/jalur/">direktori jalur karir</a>.',
+        sub: 'Delapan jalur di bawah ini kurikulum per peran kerjanya sudah lengkap dan semuanya terbuka dalam satu langganan. Delapan jalur lain sudah dipetakan tetapi berstatus segera hadir — status tiap jalur ada di halaman <a href="/jalur/">direktori jalur karir</a>.',
         cards: [
           { tag: 'Jalur 1', h: 'Instalasi Bangunan (MEP)', p: 'Instalasi listrik gedung komersial dan residensial sesuai PUIL dan SNI, sampai tingkat konsultan MEP.' },
           { tag: 'Jalur 2', h: 'Industri & Manufaktur', p: 'Panel, MCC, motor, PLC, keandalan pabrik, dan otomasi tenaga industri.' },
@@ -334,11 +367,11 @@ export const PAGES = [
     faq: [
       {
         q: 'Bagaimana cara belajar kelistrikan dari nol?',
-        a: 'Ikuti empat tahap berurutan: fondasi teori (arus, tegangan, daya, hukum Ohm dan Kirchhoff, AC 3 fasa), lalu keselamatan (K3 listrik, APD, LOTO, HIRARC), lalu alat ukur dan komponen proteksi (multimeter, megger, earth tester, MCB, ELCB, KHA kabel), baru membaca gambar teknik dan berlatih di simulator. Di Electra Skill Academy, tahap ini setara Level 1 dan Level 2 dengan total 48 modul.',
+        a: 'Ikuti empat tahap berurutan: fondasi teori (arus, tegangan, daya, hukum Ohm dan Kirchhoff, AC 3 fasa), lalu keselamatan (K3 listrik, APD, LOTO, HIRARC), lalu alat ukur dan komponen proteksi (multimeter, megger, earth tester, MCB, ELCB, KHA kabel), baru membaca gambar teknik dan berlatih di simulator. Di Electra Skill Academy, tahap ini dicakup ' + FACTS.modulFondasi + ' modul fondasi kelistrikan.',
       },
       {
         q: 'Berapa lama waktu belajar kelistrikan sampai bisa bekerja?',
-        a: 'Fondasi Level 1 dan Level 2 rata-rata selesai 8–11 minggu dengan ritme 1–2 jam per hari. Untuk spesialisasi Level 3–6 pada satu jalur karir dibutuhkan tambahan 3–5 bulan, dan sampai sertifikat tertinggi Level 6 Consultant sekitar 8–12 bulan.',
+        a: `Seluruh ${FACTS.modulFondasi} modul fondasi rata-rata selesai 8–11 minggu dengan ritme 1–2 jam per hari. Satu peran kerja berisi ${PERAN_MODUL[0]}–${PERAN_MODUL[1]} modul di luar fondasi, sedangkan seluruh modul satu jalur (60–80 modul) membutuhkan sekitar 3–5 bulan.`,
       },
       {
         q: 'Apakah bisa belajar kelistrikan tanpa alat dan panel sendiri?',
@@ -377,7 +410,7 @@ export const PAGES = [
     lede:
       'Belajar kelistrikan tidak harus mengorbankan jam kerja. Seluruh materi Electra dapat diakses kapan saja dari laptop, tablet, atau ponsel — progres tersimpan di akun dan lanjut otomatis di perangkat mana pun.',
     answer:
-      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 25 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) dan 6 level (L1 Esensial sampai L6 Consultant), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
+      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 25 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja dalam tiga tahap (Fondasi &amp; Keselamatan, Peran kerja, Lanjutan), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
     stats: [
       { n: `${FACTS.modul}`, label: 'Modul' },
       { n: '25', label: 'Soal / Quiz' },
@@ -402,7 +435,7 @@ export const PAGES = [
         type: 'cards',
         h2: 'Yang termasuk dalam satu langganan',
         cards: [
-          { tag: 'Materi', h: `${FACTS.modul} modul, 8 jalur lengkap`, p: 'Seluruh jalur yang tersedia dan seluruh level L1–L6 terbuka. Tidak ada paywall per kelas atau per jalur. Delapan jalur lain berstatus segera hadir — <a href="/jalur/">lihat statusnya</a>.' },
+          { tag: 'Materi', h: `${FACTS.modul} modul, 8 jalur lengkap`, p: 'Seluruh jalur yang tersedia beserta semua tahap dan peran kerjanya terbuka. Tidak ada paywall per kelas atau per jalur. Delapan jalur lain berstatus segera hadir — <a href="/jalur/">lihat statusnya</a>.' },
           { tag: 'Pendampingan', h: 'AI Tutor 24/7', p: 'Asisten modul berbasis AI yang memahami konteks kelistrikan Indonesia, dengan kuota 50 pertanyaan per akun.' },
           { tag: 'Tatap muka', h: 'Live Class Zoom', p: 'Kelas langsung setiap 3 hari bersama Founder dan Co-Founder. Gratis untuk member aktif dan direkam bila berhalangan hadir.' },
           { tag: 'Praktik', h: 'Lab & simulator', p: 'ElectraSim 3D, Virtual Labs, Wiring Lab, CapBankSim, dan 9 kalkulator desain kelistrikan.' },
@@ -425,7 +458,7 @@ export const PAGES = [
   <li><strong>Lulusan SMK/D3/S1 teknik</strong> yang ingin menutup jarak antara materi kampus dan kebutuhan lapangan.</li>
   <li><strong>Teknisi aktif</strong> yang ingin naik level ke engineer, specialist, atau consultant.</li>
   <li><strong>Pekerja shift</strong> yang tidak bisa mengikuti kelas offline berjadwal tetap.</li>
-  <li><strong>Pindah karir dari bidang lain</strong> — Level 1 tidak mensyaratkan latar belakang teknik.</li>
+  <li><strong>Pindah karir dari bidang lain</strong> — tahap fondasi tidak mensyaratkan latar belakang teknik.</li>
   <li><strong>Perusahaan</strong> yang ingin melatih karyawan secara massal; skema korporat tersedia lewat admin.</li>
 </ul>`,
       },
@@ -433,7 +466,7 @@ export const PAGES = [
     faq: [
       {
         q: 'Berapa biaya kursus listrik online di Electra Skill Academy?',
-        a: `Rp 299.000 sekali bayar via QRIS untuk akses seumur hidup ke seluruh jalur karir yang tersedia, semua level L1–L6, dan seluruh ${FACTS.modul} modul. Harga normal Rp 1.000.000. Untuk paket korporat atau cicilan, hubungi admin via WhatsApp +62 851-2153-2407.`,
+        a: `Rp 299.000 sekali bayar via QRIS untuk akses seumur hidup ke seluruh jalur karir yang tersedia, semua tahap dan peran kerjanya, serta seluruh ${FACTS.modul} modul. Harga normal Rp 1.000.000. Untuk paket korporat atau cicilan, hubungi admin via WhatsApp +62 851-2153-2407.`,
       },
       {
         q: 'Apakah kursusnya berjadwal atau bisa kapan saja?',
@@ -481,8 +514,8 @@ export const PAGES = [
     stats: [
       { n: '70%', label: 'Skor Minimum' },
       { n: 'QR', label: 'Verifikasi Publik' },
-      { n: '16', label: 'Skema Jalur' },
-      { n: 'L1–L6', label: 'Jenjang Level' },
+      { n: String(PERAN_SIAP.length), label: 'Peran Kerja Dipetakan' },
+      { n: String(SKEMA_SIAP), label: 'Skema Resmi Dituju' },
     ],
     blocks: [
       {
@@ -508,11 +541,32 @@ export const PAGES = [
       },
       {
         type: 'prose',
+        h2: 'Peta sertifikasi per peran kerja',
+        html: `
+<p>Kurikulum Electra disusun per peran kerja, dan tiap peran punya bagian <strong>Sertifikasi</strong> yang menjawab empat hal: ujian resmi mana yang bisa dituju, lembaga mana yang mengujinya, apa saja unit kompetensinya, dan modul mana yang berkaitan dengan tiap unit. Unit yang belum ada modulnya ditulis terang, tidak disembunyikan.</p>
+<p>Tiap peran diberi salah satu dari tiga status:</p>
+<ul>
+  <li><strong>${SIAP.A}</strong> — ${SIAP_ARTI.A}.</li>
+  <li><strong>${SIAP.B}</strong> — ${SIAP_ARTI.B}.</li>
+  <li><strong>${SIAP.C}</strong> — ${SIAP_ARTI.C}. Yang diperoleh adalah kemampuan kerja dan sertifikat Kelulusan Pelatihan Electra.</li>
+</ul>
+<p>Urutannya: tuntaskan teori, praktik, dan proyek akhir peran; luluskan ${FONDASI.gerbang.nama}; sertifikat Kelulusan Pelatihan Electra terbit; lalu Anda mendaftar sendiri ke lembaga penguji. Lembaga itulah yang menetapkan syarat, biaya, jadwal, dan keputusan kompeten.</p>
+<p>Electra bukan lembaga sertifikasi dan tidak menjamin kelulusan uji. Kaitan unit kompetensi dengan modul dibuat dari judul unit, belum per kriteria unjuk kerja, jadi pakailah sebagai peta belajar. Data lembaga dan unit diambil dari laman BNSP pada ${tgl(RINGKAS.dicek)}; lisensi lembaga bisa berakhir atau diperpanjang, jadi pastikan lagi ke lembaganya sebelum mendaftar.</p>`,
+      },
+      {
+        type: 'table',
+        h2: 'Skema yang dituju tiap peran pada 8 jalur yang sudah lengkap',
+        sub: 'Diambil langsung dari data kurikulum, sama dengan yang tampil di bagian Sertifikasi aplikasi.',
+        head: ['Peran kerja', 'Status', 'Skema yang dituju'],
+        rows: PERAN_SIAP.map((p) => [`<strong>${escHtml(p.nama)}</strong><br>Jalur ${escHtml(p.jalur.name)}`, escHtml(p.siapLabel), skemaHtml(p)]),
+      },
+      {
+        type: 'prose',
         h2: 'Cara mempersiapkan uji kompetensi',
         html: `
 <ol>
   <li><strong>Tentukan okupasi target.</strong> Gunakan <a href="/peta-karir.html">Peta Karir</a> untuk menemukan okupasi yang sesuai dengan pengalaman dan minat Anda, beserta unit kompetensi yang dituntut.</li>
-  <li><strong>Tutup celah pengetahuan.</strong> Selesaikan Level 1 Esensial dan Level 2 Fundamental, lalu modul spesialisasi pada jalur yang relevan.</li>
+  <li><strong>Tutup celah pengetahuan.</strong> Selesaikan tahap Fondasi &amp; Keselamatan, lalu modul per unit kerja pada peran yang sesuai okupasi target. Bagian Sertifikasi di peran itu menunjukkan unit kompetensi resmi mana yang sudah ada modulnya dan mana yang belum.</li>
   <li><strong>Latih sisi praktik.</strong> Gunakan <a href="/electrasim3d.html">ElectraSim 3D</a> untuk instalasi 1/3 fasa dan operasi gardu 20 kV, serta kalkulator desain untuk cable sizing, voltage drop, arc flash, dan koordinasi proteksi.</li>
   <li><strong>Uji diri dengan quiz.</strong> Setiap modul memiliki quiz 25 soal; targetkan konsisten di atas 85% sebelum mendaftar uji resmi.</li>
   <li><strong>Ikuti Workshop atau Bootcamp.</strong> Untuk komponen uji praktik, sesi hands-on di lokasi mitra training memberi pengalaman menggunakan alat nyata.</li>
@@ -531,6 +585,10 @@ export const PAGES = [
       {
         q: 'Apakah sertifikat Electra Skill Academy diakui pemerintah?',
         a: 'Tidak. Electra Skill Academy bukan lembaga sertifikasi, sehingga sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan (knowledge competency), bukan sertifikat kompetensi resmi pemerintah. Materinya disusun selaras SKKNI agar Anda lebih siap mengikuti uji kompetensi di lembaga sertifikasi resmi.',
+      },
+      {
+        q: 'Apakah belajar di Electra menjamin lulus uji kompetensi BNSP atau SKTTK?',
+        a: 'Tidak. Electra menyiapkan materi per unit kerja dan menunjukkan skema resmi yang bisa dituju tiap peran, tetapi ujian, syarat, biaya, jadwal, dan keputusan kompeten sepenuhnya ada di lembaga penguji (LSP berlisensi BNSP, LSK terakreditasi ESDM, atau lembaga lain yang berwenang). Sebagian skema juga mensyaratkan pengalaman kerja atau pelatihan tatap muka yang tidak bisa dipenuhi lewat belajar daring.',
       },
       {
         q: 'Apa itu SKKNI ketenagalistrikan?',
@@ -574,7 +632,7 @@ export const PAGES = [
     lede:
       'Transisi energi menciptakan okupasi yang belum ada di kurikulum lama: solar engineer, battery specialist, carbon analyst, hydrogen engineer. Halaman ini memetakan apa yang perlu dipelajari, dalam urutan apa, dan dengan data apa.',
     answer:
-      '<p><strong>Belajar energi terbarukan di Indonesia</strong> paling efektif dimulai dari fondasi kelistrikan (arus, tegangan, daya, elektronika daya) sebelum masuk teknologi spesifik, karena PLTS, BESS, dan EV charging semuanya bertumpu pada konversi dan kualitas daya. Di Electra Skill Academy, jalur transisi energi yang <strong>kurikulumnya sudah lengkap hari ini</strong> ada dua: <strong>Pembangkitan &amp; Renewable Energy</strong> (PLTU, PLTG, PLTA, PLTS, BESS, sampai green hydrogen) dan <strong>Energy Auditor</strong> (ISO 50001, audit industri &amp; gedung). Pengantar Solar PV, BESS, dan EV Charging juga sudah tersedia di Level 2 Fundamental. Lima jalur bertema energi lainnya — PV &amp; Solar Engineer, Baterai &amp; BESS, EV &amp; EV Charging, Waste to Energy, Hydrogen Energy, dan Sustainability &amp; Carbon Engineer — sudah dipetakan tetapi <strong>berstatus segera hadir</strong>. Materi mengacu <strong>Permen ESDM 26/2021</strong> dan didukung data pembangkit nyata lewat peta energi interaktif.</p>',
+      '<p><strong>Belajar energi terbarukan di Indonesia</strong> paling efektif dimulai dari fondasi kelistrikan (arus, tegangan, daya, elektronika daya) sebelum masuk teknologi spesifik, karena PLTS, BESS, dan EV charging semuanya bertumpu pada konversi dan kualitas daya. Di Electra Skill Academy, jalur transisi energi yang <strong>kurikulumnya sudah lengkap hari ini</strong> ada dua: <strong>Pembangkitan &amp; Renewable Energy</strong> (PLTU, PLTG, PLTA, PLTS, BESS, sampai green hydrogen) dan <strong>Energy Auditor</strong> (ISO 50001, audit industri &amp; gedung). Pengantar Solar PV, BESS, dan EV Charging juga sudah tersedia di modul fondasi. Lima jalur bertema energi lainnya — PV &amp; Solar Engineer, Baterai &amp; BESS, EV &amp; EV Charging, Waste to Energy, Hydrogen Energy, dan Sustainability &amp; Carbon Engineer — sudah dipetakan tetapi <strong>berstatus segera hadir</strong>. Materi mengacu <strong>Permen ESDM 26/2021</strong> dan didukung data pembangkit nyata lewat peta energi interaktif.</p>',
     stats: [
       { n: '2', label: 'Jalur Energi Siap' },
       { n: '34.900+', label: 'Pembangkit Dunia' },
@@ -585,7 +643,7 @@ export const PAGES = [
       {
         type: 'cards',
         h2: 'Jalur energi yang sudah tersedia penuh',
-        sub: 'Dua jalur ini punya kurikulum lengkap Level 3 sampai Level 6 dan bisa diambil hari ini.',
+        sub: 'Dua jalur ini kurikulum per peran kerjanya sudah lengkap dan bisa diambil hari ini.',
         cards: [
           { tag: 'Jalur S7 · Tersedia', h: '<a href="/jalur/pembangkitan-renewable/">Pembangkitan & Renewable</a>', p: 'Dari Profesional Power Plant Operator, Advance Renewable Energy Engineer, Expertise Power Generation Specialist, sampai Consultant Renewable & Hydrogen Power. Mencakup PLTU, PLTG, PLTA, PLTS skala MW, BESS sizing, PVsyst, HOMER, dan green hydrogen.' },
           { tag: 'Jalur S6 · Tersedia', h: '<a href="/jalur/energy-auditor/">Energy Auditor</a>', p: 'Audit energi industri &amp; gedung, ISO 50001, Energy Management System, ROI analysis, sampai Consultant Energy Audit & Sustainability. Sisi permintaan sering memberi penghematan lebih cepat daripada menambah pembangkit.' },
@@ -609,9 +667,9 @@ export const PAGES = [
         h2: 'Urutan belajar yang disarankan',
         html: `
 <ol>
-  <li><strong>Fondasi kelistrikan (Level 1–2).</strong> Tanpa pemahaman daya aktif/reaktif, faktor daya, dan elektronika daya, materi inverter dan konverter DC-DC akan terasa seperti hafalan. Mulai dari <a href="/belajar-kelistrikan/">jalur belajar kelistrikan</a>.</li>
-  <li><strong>Modul teknologi inti di Level 2.</strong> Solar PV System, BESS &amp; Energy Storage, EV Charging Station, Inverter &amp; VFD, UPS &amp; Power Conditioning, serta Power Quality. Inilah alasan Anda tetap bisa mulai belajar PLTS dan BESS sekarang meski jalur spesialisasinya belum rilis.</li>
-  <li><strong>Ambil jalur Pembangkitan &amp; Renewable atau Energy Auditor (Level 3–6).</strong> Dua jalur ini yang kurikulumnya sudah lengkap, dan keduanya mencakup materi PLTS, BESS, serta efisiensi energi sampai tingkat konsultan.</li>
+  <li><strong>Fondasi kelistrikan.</strong> Tanpa pemahaman daya aktif/reaktif, faktor daya, dan elektronika daya, materi inverter dan konverter DC-DC akan terasa seperti hafalan. Mulai dari <a href="/belajar-kelistrikan/">jalur belajar kelistrikan</a>.</li>
+  <li><strong>Modul teknologi inti di fondasi.</strong> Solar PV System, BESS &amp; Energy Storage, EV Charging Station, Inverter &amp; VFD, UPS &amp; Power Conditioning, serta Power Quality. Inilah alasan Anda tetap bisa mulai belajar PLTS dan BESS sekarang meski jalur spesialisasinya belum rilis.</li>
+  <li><strong>Ambil peran di jalur Pembangkitan &amp; Renewable atau Energy Auditor.</strong> Dua jalur ini yang kurikulumnya sudah lengkap, dan keduanya mencakup materi PLTS, BESS, serta efisiensi energi.</li>
   <li><strong>Latih dengan data nyata.</strong> Gunakan peta dan simulator energi di bawah untuk memahami skala dan kendala sistem tenaga sesungguhnya.</li>
 </ol>`,
       },
@@ -643,7 +701,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah ada kursus PLTS atau solar panel di Electra Skill Academy?',
-        a: 'Ada, tetapi perlu dibedakan. Modul Solar PV System sudah tersedia sekarang di Level 2 Fundamental sebagai pengantar, dan materi PLTS skala MW beserta PVsyst dan HOMER ada di jalur Pembangkitan & Renewable Energy yang kurikulumnya sudah lengkap. Jalur khusus PV & Solar Engineer (site survey, BoQ, PPA, komisioning) masih berstatus segera hadir.',
+        a: 'Ada, tetapi perlu dibedakan. Modul Solar PV System sudah tersedia sekarang di modul fondasi sebagai pengantar, dan materi PLTS skala MW beserta PVsyst dan HOMER ada di jalur Pembangkitan & Renewable Energy yang kurikulumnya sudah lengkap. Jalur khusus PV & Solar Engineer (site survey, BoQ, PPA, komisioning) masih berstatus segera hadir.',
       },
       {
         q: 'Apakah materi energi terbarukan mengikuti regulasi Indonesia?',
@@ -683,18 +741,18 @@ export const PAGES = [
     lede:
       'Kecelakaan kerja kelistrikan jarang disebabkan kurangnya pengetahuan teori. Penyebab tersering adalah prosedur yang dilewati: isolasi energi tidak dikunci, APD tidak sesuai kelas tegangan, atau penilaian risiko tidak pernah dibuat.',
     answer:
-      '<p><strong>Pelatihan K3 listrik</strong> mencakup lima kelompok kompetensi wajib: (1) pengenalan bahaya — sengatan listrik, <em>arc flash</em>, dan kebakaran listrik; (2) <strong>APD ketenagalistrikan</strong> — sarung tangan isolasi berkelas tegangan, pelindung wajah <em>arc-rated</em>, dan cara mengujinya; (3) <strong>LOTO dan Permit to Work</strong> — isolasi energi, penguncian, penandaan, serta izin kerja; (4) <strong>HIRARC dan JSA</strong> — identifikasi bahaya dan penilaian risiko sebelum eksekusi; (5) <strong>P3K, CPR, dan AED</strong> untuk penanganan korban sengatan. Di Electra Skill Academy materi ini ada di Level 1 Esensial dan berlanjut sebagai jalur karir tersendiri sampai tingkat Consultant Electrical Safety &amp; Risk, mengacu <strong>NFPA 70E</strong> dan <strong>IEEE 1584</strong>.</p>',
+      '<p><strong>Pelatihan K3 listrik</strong> mencakup lima kelompok kompetensi wajib: (1) pengenalan bahaya — sengatan listrik, <em>arc flash</em>, dan kebakaran listrik; (2) <strong>APD ketenagalistrikan</strong> — sarung tangan isolasi berkelas tegangan, pelindung wajah <em>arc-rated</em>, dan cara mengujinya; (3) <strong>LOTO dan Permit to Work</strong> — isolasi energi, penguncian, penandaan, serta izin kerja; (4) <strong>HIRARC dan JSA</strong> — identifikasi bahaya dan penilaian risiko sebelum eksekusi; (5) <strong>P3K, CPR, dan AED</strong> untuk penanganan korban sengatan. Di Electra Skill Academy materi ini menjadi ' + FONDASI.gerbang.nama + ' di awal setiap jalur dan berlanjut sebagai jalur karir K3 Listrik tersendiri dengan ' + K3.peran.length + ' peran kerja, mengacu <strong>NFPA 70E</strong> dan <strong>IEEE 1584</strong>.</p>',
     stats: [
-      { n: '5', label: 'Modul K3 Level 1' },
-      { n: '4', label: 'Jenjang Jalur K3' },
+      { n: String(FONDASI.gerbang.modul), label: 'Modul Gerbang Keselamatan' },
+      { n: String(K3.peran.length), label: 'Peran Kerja K3' },
       { n: 'IEEE 1584', label: 'Standar Arc Flash' },
       { n: 'NFPA 70E', label: 'Electrical Safety' },
     ],
     blocks: [
       {
         type: 'prose',
-        h2: 'Materi K3 listrik di Level 1 Esensial',
-        sub: 'Lima modul ini wajib diselesaikan sebelum modul praktik apa pun terbuka.',
+        h2: 'Gerbang Keselamatan: lima modul K3 listrik',
+        sub: `Lima modul ini ada di awal setiap jalur dan wajib lulus dengan skor minimal ${FONDASI.gerbang.skor} sebelum sertifikat peran terbit.`,
         html: `
 <ul>
   <li><strong>K3 Listrik.</strong> Mekanisme cedera akibat sengatan, ambang arus berbahaya bagi tubuh, bahaya <em>arc flash</em> dan <em>arc blast</em>, serta kebakaran akibat gangguan listrik.</li>
@@ -706,15 +764,14 @@ export const PAGES = [
       },
       {
         type: 'table',
-        h2: 'Jenjang jalur karir K3 Listrik',
-        sub: 'Jalur 8 dari 16 jalur Electra. Setiap jenjang menambah cakupan tanggung jawab, bukan sekadar menambah materi.',
-        head: ['Level', 'Sebutan', 'Fokus kompetensi'],
-        rows: [
-          ['L3 Profesional', '<strong>K3 Listrik Officer</strong>', 'Pengawasan pelaksanaan prosedur di lapangan, inspeksi APD, penerapan LOTO'],
-          ['L4 Advance', '<strong>K3 Listrik Engineer</strong>', 'Penyusunan prosedur, analisis arc flash, penetapan batas pendekatan dan zona kerja'],
-          ['L5 Expertise', '<strong>Senior K3 Specialist (Ahli K3)</strong>', 'Audit sistem keselamatan, investigasi insiden, program pelatihan internal'],
-          ['L6 Consultant', '<strong>Consultant Electrical Safety &amp; Risk</strong>', 'Strategi manajemen risiko kelistrikan tingkat organisasi dan kepatuhan regulasi'],
-        ],
+        h2: 'Peran kerja di jalur karir K3 Listrik',
+        sub: 'Jalur 8 dari 16 jalur Electra. Tiap peran berisi teori per unit kerja, praktik, proyek akhir, dan peta ke skema sertifikasi resmi. Electra bukan lembaga sertifikasi; ujian dan keputusan kompeten ada di lembaga penguji.',
+        head: ['Peran kerja', 'Unit kerja', 'Sertifikasi yang dituju'],
+        rows: K3.peran.map((p) => [
+          `<strong>${escHtml(p.nama)}</strong><br>${p.modul} modul`,
+          escHtml(p.unit.map((u) => u.nama).join('; ')),
+          `<strong>${escHtml(p.siapLabel)}</strong><br>${skemaHtml(p)}`,
+        ]),
       },
       {
         type: 'prose',
@@ -768,7 +825,7 @@ export const PAGES = [
     title: 'Karir Ketenagalistrikan Indonesia — 16 Jalur & Roadmap',
     h1: 'Karir <em>Ketenagalistrikan</em> Indonesia: 16 Jalur, 380 Okupasi, dan Roadmap Naik Level',
     description:
-      'Peta karir ketenagalistrikan Indonesia: 16 jalur spesialisasi, 380 okupasi standar KKNI dari buku resmi ESDM, jenjang L1–L6, dan cara memilih jalur yang tepat.',
+      'Peta karir ketenagalistrikan Indonesia: 16 jalur spesialisasi, 380 okupasi standar KKNI dari buku resmi ESDM, kurikulum per peran kerja, dan cara memilih jalur.',
     keywords: [
       'karir ketenagalistrikan',
       'karir kelistrikan',
@@ -783,7 +840,7 @@ export const PAGES = [
     lede:
       'Pertanyaan yang paling sering diajukan bukan "apa yang harus dipelajari", tetapi "setelah belajar, saya jadi apa". Halaman ini menjawabnya dengan peta okupasi resmi dan jenjang yang terukur.',
     answer:
-      '<p><strong>Karir ketenagalistrikan Indonesia</strong> terbagi ke dalam okupasi-okupasi yang distandarkan lewat KKNI dan SKKNI. Electra Skill Academy menyediakan <a href="/peta-karir.html"><strong>Peta Karir Ketenagalistrikan</strong></a> berisi <strong>380 okupasi standar KKNI</strong> lengkap dengan tugas, skill, tanggung jawab, dan wewenang, bersumber dari buku resmi <strong>Kementerian ESDM</strong>. Okupasi tersebut dikelompokkan ke <strong>16 jalur karir</strong> — dari Instalasi Bangunan, Distribusi, dan Transmisi, sampai PV &amp; Solar, BESS, EV Charging, Hidrogen, dan Carbon Engineer — dan <strong>8 di antaranya sudah berkurikulum lengkap</strong> hari ini. Setiap jalur memiliki empat jenjang: <strong>Profesional (L3) → Advance (L4) → Expertise (L5) → Consultant (L6)</strong>.</p>',
+      '<p><strong>Karir ketenagalistrikan Indonesia</strong> terbagi ke dalam okupasi-okupasi yang distandarkan lewat KKNI dan SKKNI. Electra Skill Academy menyediakan <a href="/peta-karir.html"><strong>Peta Karir Ketenagalistrikan</strong></a> berisi <strong>380 okupasi standar KKNI</strong> lengkap dengan tugas, skill, tanggung jawab, dan wewenang, bersumber dari buku resmi <strong>Kementerian ESDM</strong>. Okupasi tersebut dikelompokkan ke <strong>16 jalur karir</strong> — dari Instalasi Bangunan, Distribusi, dan Transmisi, sampai PV &amp; Solar, BESS, EV Charging, Hidrogen, dan Carbon Engineer — dan <strong>8 di antaranya sudah berkurikulum lengkap</strong> hari ini. Setiap jalur disusun per <strong>peran kerja</strong>, dari pelaksana lapangan sampai ahli atau pengelola, dan tiap peran dipetakan ke skema sertifikasi resmi yang bisa dituju.</p>',
     stats: [
       { n: '380', label: 'Okupasi KKNI' },
       { n: '16', label: 'Jalur Karir' },
@@ -794,7 +851,7 @@ export const PAGES = [
       {
         type: 'table',
         h2: 'Enam belas jalur karir dan muara pekerjaannya',
-        sub: 'Kolom status menunjukkan jalur mana yang kurikulum Level 3–6-nya sudah lengkap. Satu langganan membuka seluruh jalur yang tersedia, sehingga Anda dapat mencoba beberapa sebelum memutuskan.',
+        sub: 'Kolom status menunjukkan jalur mana yang kurikulumnya sudah lengkap. Satu langganan membuka seluruh jalur yang tersedia, sehingga Anda dapat mencoba beberapa sebelum memutuskan.',
         head: ['Jalur', 'Fokus', 'Contoh tempat kerja', 'Status'],
         rows: [
           ['<a href="/jalur/instalasi-listrik-bangunan/"><strong>Instalasi Bangunan (MEP)</strong></a>', 'Instalasi listrik gedung komersial & residensial sesuai PUIL', 'Kontraktor MEP, konsultan bangunan, pengelola gedung', '<strong>Tersedia</strong>'],
@@ -817,16 +874,15 @@ export const PAGES = [
       },
       {
         type: 'prose',
-        h2: 'Empat jenjang di setiap jalur',
+        h2: 'Tiga tahap di setiap jalur',
         html: `
-<p>Struktur jenjang yang sama berlaku di seluruh jalur, sehingga perpindahan antar jalur tidak berarti memulai dari nol:</p>
+<p>Susunan yang sama berlaku di seluruh jalur, sehingga perpindahan antar jalur tidak berarti memulai dari nol:</p>
 <ol>
-  <li><strong>Level 3 — Profesional.</strong> Eksekusi pekerjaan teknis di lapangan sesuai prosedur dan standar.</li>
-  <li><strong>Level 4 — Advance.</strong> Perancangan, perhitungan, dan pengambilan keputusan teknis.</li>
-  <li><strong>Level 5 — Expertise.</strong> Spesialisasi mendalam, penyelesaian masalah kompleks, dan pembinaan tim.</li>
-  <li><strong>Level 6 — Consultant.</strong> Strategi, kepatuhan, dan rekomendasi tingkat organisasi.</li>
+  <li><strong>Fondasi &amp; Keselamatan.</strong> ${FONDASI.gerbang.nama} (${FONDASI.gerbang.modul} modul K3 listrik yang wajib lulus sebelum sertifikat peran terbit), ${FONDASI.bersama.nama}, dan Fondasi Rumpun sesuai bidang.</li>
+  <li><strong>Peran kerja.</strong> Teori per unit kerja, praktik di lab simulator, proyek akhir, dan peta ke skema sertifikasi resmi. Peran dalam satu jalur umumnya bergerak dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola.</li>
+  <li><strong>Lanjutan.</strong> Pendalaman jalur, ${FONDASI.pustaka.nama}, dan ${FONDASI.profesi.nama} untuk keterampilan lintas bidang.</li>
 </ol>
-<p>Sebelum masuk Level 3, seluruh peserta melewati <strong>Level 1 Esensial</strong> (25 modul) dan <strong>Level 2 Fundamental</strong> (23 modul) sebagai fondasi bersama.</p>`,
+<p>Contoh pada jalur <a href="/jalur/instalasi-listrik-bangunan/">Instalasi Bangunan</a>: ${escHtml(contohPeranS1)}. Rincian peran tiap jalur ada di <a href="/jalur/">direktori jalur karir</a>.</p>`,
       },
       {
         type: 'prose',
@@ -836,7 +892,7 @@ export const PAGES = [
   <li><strong>Mulai dari kondisi nyata Anda.</strong> Lokasi kerja, pengalaman, dan jenis perusahaan di sekitar Anda lebih menentukan daripada tren global. Jalur distribusi masuk akal bila banyak kontraktor utilitas di kota Anda; jalur MEP masuk akal bila pembangunan gedung sedang aktif.</li>
   <li><strong>Cek okupasi targetnya.</strong> Buka <a href="/peta-karir.html">Peta Karir</a>, cari okupasi yang menarik, dan baca tugas serta wewenangnya. Bila deskripsi pekerjaannya tidak menarik, jalurnya juga tidak akan menarik.</li>
   <li><strong>Gunakan Career Advisory.</strong> Member aktif yang telah menyelesaikan Level 2 mendapat pemetaan jalur karir personal, review CV dan portofolio, mock interview teknis (simulasi AI plus satu sesi live bulanan dengan engineer senior), serta mentoring 30 menit per bulan.</li>
-  <li><strong>Bangun portofolio sejak awal.</strong> Setiap level memandu penyusunan studi kasus dan dokumen kerja yang bisa langsung dipakai saat interview maupun tender.</li>
+  <li><strong>Bangun portofolio sejak awal.</strong> Setiap peran ditutup proyek akhir berupa studi kasus dan dokumen kerja, yang bisa Anda pakai sebagai bahan portofolio saat interview maupun tender.</li>
 </ol>`,
       },
       {
@@ -854,11 +910,11 @@ export const PAGES = [
     faq: [
       {
         q: 'Ada berapa jalur karir di bidang ketenagalistrikan?',
-        a: 'Electra Skill Academy mengelompokkan bidang ketenagalistrikan ke dalam 16 jalur karir, mulai dari Instalasi Bangunan, Industri, Distribusi, dan Transmisi, sampai jalur transisi energi seperti PV & Solar, BESS, EV Charging, Hidrogen, dan Carbon Engineer. Dari 16 jalur itu, 8 sudah berkurikulum lengkap Level 3–6 dan 8 lainnya berstatus segera hadir. Peta Karir Electra juga memuat 380 okupasi standar KKNI dari buku resmi Kementerian ESDM.',
+        a: 'Electra Skill Academy mengelompokkan bidang ketenagalistrikan ke dalam 16 jalur karir, mulai dari Instalasi Bangunan, Industri, Distribusi, dan Transmisi, sampai jalur transisi energi seperti PV & Solar, BESS, EV Charging, Hidrogen, dan Carbon Engineer. Dari 16 jalur itu, 8 sudah berkurikulum lengkap dan 8 lainnya berstatus segera hadir. Peta Karir Electra juga memuat 380 okupasi standar KKNI dari buku resmi Kementerian ESDM.',
       },
       {
         q: 'Bagaimana jenjang karir seorang teknisi listrik?',
-        a: 'Struktur jenjang di Electra terdiri dari empat tingkat setelah fondasi: Profesional (L3) untuk eksekusi teknis lapangan, Advance (L4) untuk perancangan dan perhitungan, Expertise (L5) untuk spesialisasi dan penyelesaian masalah kompleks, serta Consultant (L6) untuk strategi dan kepatuhan tingkat organisasi.',
+        a: `Di Electra, jenjang itu dipetakan sebagai peran kerja di tiap jalur, umumnya dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola. Contoh pada jalur Instalasi Bangunan: ${contohPeranS1}. Tiap peran menunjukkan skema sertifikasi resmi yang bisa dituju.`,
       },
       {
         q: 'Apa itu Peta Karir Ketenagalistrikan Electra?',
@@ -870,7 +926,7 @@ export const PAGES = [
       },
       {
         q: 'Bisakah pindah jalur karir di tengah jalan?',
-        a: 'Bisa, tanpa biaya tambahan. Satu langganan membuka seluruh jalur yang tersedia, dan karena Level 1 serta Level 2 merupakan fondasi bersama, perpindahan jalur tidak berarti memulai dari nol.',
+        a: 'Bisa, tanpa biaya tambahan. Satu langganan membuka seluruh jalur yang tersedia, dan karena Gerbang Keselamatan serta Fondasi Bersama dipakai semua jalur, perpindahan jalur tidak berarti memulai dari nol.',
       },
     ],
     related: ['sertifikasi-kompetensi-ketenagalistrikan', 'belajar-energi-terbarukan', 'belajar-kelistrikan', 'platform-belajar-energi'],
@@ -896,7 +952,7 @@ export const PAGES = [
     lede:
       'Kumpulan jawaban atas pertanyaan yang paling sering masuk ke admin. Halaman ini sengaja dibuat dapat dibaca mesin pencari dan asisten AI, sehingga jawaban yang beredar tentang Electra berasal dari sumber resmi.',
     answer:
-      `<p><strong>Electra Skill Academy</strong> adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan <strong>16 jalur karir</strong> — <strong>8 di antaranya sudah berkurikulum lengkap</strong> Level 3–6 — dengan <strong>${FACTS.modul} modul</strong> berisi video, materi presentasi, dan quiz, enam jenjang level (L1 Esensial sampai L6 Consultant), lab simulator, AI Tutor 24/7, Live Class, dan sertifikat ber-QR yang dapat diverifikasi publik. Akses dibuka lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk seumur hidup. Didirikan oleh <strong>Dr. Qashtalani Haramaini, S.T., M.T.</strong> bersama Co-Founder <strong>Farda Najih</strong>.</p>`,
+      `<p><strong>Electra Skill Academy</strong> adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan <strong>16 jalur karir</strong> — <strong>8 di antaranya sudah berkurikulum lengkap</strong> — dengan <strong>${FACTS.modul} modul</strong> berisi video, materi presentasi, dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, Live Class, dan sertifikat ber-QR yang dapat diverifikasi publik. Akses dibuka lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk seumur hidup. Didirikan oleh <strong>Dr. Qashtalani Haramaini, S.T., M.T.</strong> bersama Co-Founder <strong>Farda Najih</strong>.</p>`,
     stats: [
       { n: '16', label: 'Jalur Karir' },
       { n: `${FACTS.modul}`, label: 'Modul' },
@@ -924,11 +980,11 @@ export const PAGES = [
     faq: [
       {
         q: 'Apa itu Electra Skill Academy?',
-        a: `Electra Skill Academy adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan 16 jalur karir, 8 di antaranya sudah berkurikulum lengkap Level 3–6, dengan ${FACTS.modul} modul berisi video, materi presentasi dan quiz, enam jenjang level dari L1 Esensial sampai L6 Consultant, lab simulator, AI Tutor 24/7, Live Class, serta sertifikat ber-QR yang dapat diverifikasi publik.`,
+        a: `Electra Skill Academy adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan 16 jalur karir, 8 di antaranya sudah berkurikulum lengkap, dengan ${FACTS.modul} modul berisi video, materi presentasi dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, Live Class, serta sertifikat ber-QR yang dapat diverifikasi publik.`,
       },
       {
         q: 'Berapa biaya Electra Skill Academy?',
-        a: 'Rp 299.000 sekali bayar via QRIS untuk akses seumur hidup ke seluruh jalur, level, dan modul. Harga normal Rp 1.000.000. Untuk paket korporat atau cicilan, hubungi admin via WhatsApp +62 851-2153-2407.',
+        a: 'Rp 299.000 sekali bayar via QRIS untuk akses seumur hidup ke seluruh jalur, peran kerja, dan modul. Harga normal Rp 1.000.000. Untuk paket korporat atau cicilan, hubungi admin via WhatsApp +62 851-2153-2407.',
       },
       {
         q: 'Bagaimana cara mendaftar di Electra Skill Academy?',
@@ -936,11 +992,11 @@ export const PAGES = [
       },
       {
         q: 'Saya pemula tanpa background teknik listrik, bisa ikut?',
-        a: 'Bisa. Program dimulai dari Level 1 Esensial yang membahas konsep dasar arus, tegangan, hambatan, dan daya tanpa mensyaratkan latar belakang teknik. Kuncinya konsisten mengerjakan modul dan quiz, serta memanfaatkan asisten modul untuk bertanya.',
+        a: 'Bisa. Program dimulai dari tahap Fondasi & Keselamatan yang membahas konsep dasar arus, tegangan, hambatan, dan daya tanpa mensyaratkan latar belakang teknik. Kuncinya konsisten mengerjakan modul dan quiz, serta memanfaatkan asisten modul untuk bertanya.',
       },
       {
         q: 'Berapa lama waktu untuk menyelesaikan program?',
-        a: 'Level 1 Esensial (25 modul) sekitar 4–6 minggu dengan ritme 1–2 jam per hari, Level 2 Fundamental (23 modul) sekitar 4–5 minggu, spesialisasi L3–L6 per jalur (60–80 modul) sekitar 3–5 bulan, dan sampai sertifikat tertinggi Level 6 Consultant sekitar 8–12 bulan.',
+        a: `Bergantung peran yang dipilih. Sebagai patokan, 25 modul selesai dalam 4–6 minggu dengan ritme 1–2 jam per hari, ${FACTS.modulFondasi} modul fondasi sekitar 8–11 minggu, dan seluruh modul satu jalur (60–80 modul) sekitar 3–5 bulan. Satu peran kerja berisi ${PERAN_MODUL[0]}–${PERAN_MODUL[1]} modul di luar fondasi, jadi bisa ditempuh lebih singkat.`,
       },
       {
         q: 'Apa beda sertifikat Electra dengan sertifikat kompetensi resmi?',
@@ -1024,7 +1080,7 @@ export const PAGES = [
         head: ['Kriteria', 'Video gratis', 'Marketplace kursus', 'Training offline', 'SMK / kampus', 'Electra Skill Academy'],
         rows: [
           ['Biaya', 'Gratis', 'Per kelas', 'Jutaan / batch', 'Semester', '<strong>Sekali bayar</strong>'],
-          ['Struktur kurikulum', 'Acak', 'Per topik', 'Terstruktur', 'Terstruktur', '<strong>Berjenjang L1–L6</strong>'],
+          ['Struktur kurikulum', 'Acak', 'Per topik', 'Terstruktur', 'Terstruktur', '<strong>Per peran kerja, bertahap</strong>'],
           ['Cakupan jalur karir', 'Acak', '1 topik', '1–2 topik', 'Umum', '<strong>8 jalur lengkap, 16 dipetakan</strong>'],
           ['Praktik alat fisik', 'Tidak', 'Jarang', '<strong>Ya</strong>', '<strong>Ya</strong>', 'Lewat Workshop/Bootcamp'],
           ['Simulator digital', 'Tidak', 'Jarang', 'Jarang', 'Terbatas', '<strong>Ya</strong>'],
@@ -1054,7 +1110,7 @@ export const PAGES = [
 <ul>
   <li><strong>Anda belum yakin jalur mana yang cocok.</strong> Delapan jalur berkurikulum lengkap terbuka sekaligus, sehingga Anda bisa mencoba beberapa tanpa biaya tambahan sebelum memutuskan.</li>
   <li><strong>Anda bekerja shift atau jauh dari kota besar.</strong> Seluruh materi self-paced dan berjalan di browser, termasuk simulator.</li>
-  <li><strong>Anda butuh kurikulum berjenjang, bukan potongan topik.</strong> L1 sampai L6 dengan prasyarat yang jelas mencegah belajar melompat-lompat.</li>
+  <li><strong>Anda butuh kurikulum berurutan, bukan potongan topik.</strong> Fondasi &amp; Keselamatan, lalu peran kerja, lalu lanjutan: urutan yang jelas mencegah belajar melompat-lompat.</li>
   <li><strong>Anda menyiapkan uji kompetensi.</strong> Materi dipetakan ke SKKNI, PUIL 2011, IEEE 1584, dan NFPA 70E, dan tersedia kalkulator serta simulator untuk melatih sisi perhitungan.</li>
   <li><strong>Anda ingin sertifikat yang bisa dibuktikan recruiter.</strong> Verifikasi QR publik menghilangkan keraguan tanpa perlu menghubungi admin.</li>
 </ul>`,
@@ -1086,7 +1142,7 @@ export const PAGES = [
       },
       {
         q: 'Apa keunggulan utama Electra dibanding kursus per kelas?',
-        a: 'Satu kali pembayaran membuka seluruh jalur karir yang tersedia dan seluruh level L1–L6, sehingga Anda dapat berpindah jalur tanpa biaya tambahan. Selain itu tersedia simulator, 9 kalkulator desain, AI Tutor 24/7, Live Class, Talent Pool, dan sertifikat ber-QR yang dapat diverifikasi publik.',
+        a: 'Satu kali pembayaran membuka seluruh jalur karir yang tersedia beserta semua tahap dan peran kerjanya, sehingga Anda dapat berpindah jalur tanpa biaya tambahan. Selain itu tersedia simulator, 9 kalkulator desain, AI Tutor 24/7, Live Class, Talent Pool, dan sertifikat ber-QR yang dapat diverifikasi publik.',
       },
     ],
     related: ['platform-belajar-energi', 'kursus-listrik-online', 'faq', 'belajar-kelistrikan'],
