@@ -28,6 +28,7 @@ node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localh
 node tests/sertifikat-profil.test.mjs # tanpa browser
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
 node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
+node tests/skema-sertifikasi.test.mjs # tanpa browser: bagian Sertifikasi (skema resmi, lembaga, peta unit → modul); dengan ESA_URL ikut cek tampilan
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
 # butuh server statis + Chromium
@@ -35,6 +36,7 @@ npx http-server . -p 8080 --cors -s &
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tests/alur-sertifikat.test.mjs
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tests/mobile-ringan.test.mjs
 ESA_URL=http://localhost:8080 node tests/jalur-alur.test.mjs
+ESA_URL=http://localhost:8080 node tests/skema-sertifikasi.test.mjs
 ```
 
 ## Apa yang dijaga masing-masing
@@ -288,7 +290,8 @@ dan dikirim dulu agar hasil yang terkunci terbuka).
 Halaman Academy satu keputusan per layar, dan sejak kurikulum per peran semua
 Academy memakai alur yang sama: layar pertama berisi Fondasi & Keselamatan,
 peran kerja (atau skema Energy Audit / paket ISO), dan Lanjutan; sebuah peran
-membuka Teori/Praktik/Proyek akhir; sebuah grup membuka tahap di dalamnya.
+membuka Teori/Praktik/Proyek akhir/Sertifikasi; sebuah grup membuka tahap di
+dalamnya.
 Tes ini membuka SEMUA layar pilihan (layar pertama, kedua grup, dan layar
 Teori/Praktik tiap peran: 138 layar) di ke-23 Academy pada 1440×900, 1280×720,
 dan iPhone 12 (tinggi tampilan Safari 664 px) dan gagal kalau panggungnya
@@ -309,12 +312,42 @@ akhir; kalau sesudah disusun ada modul yang hilang, dobel, atau tanpa tahap
 (katalog harus tetap mencatat tiap modul sekali); kalau fondasi lama L1/L2
 ikut berubah; atau kalau tanpa berkas data mesin tetap mengubah kurikulum
 (cadangan ke alur lama). Daftar unit kerja yang materinya belum ada ("Sedang
-ditulis") dan daftar peran tanpa lab dikunci di tes, supaya penambahannya
-disengaja. Tes ini juga menjaga kejujuran proyek akhir (rubrik penuh dulu baru
+ditulis", kini kosong) dan daftar peran tanpa lab dikunci di tes, supaya
+penambahannya disengaja. Setiap peran, termasuk skema asli, wajib punya target
+sertifikasi dengan status kesiapan (A ada uji resmi, B ada uji dengan syarat
+lain, C belum ada uji terbuka) dan kecocokan (selaras, sebagian, tiada);
+sebarannya dikunci supaya label "Ada uji resmi" tidak bertambah tanpa
+pemeriksaan sumber. Tes ini juga menjaga kejujuran proyek akhir (rubrik penuh dulu baru
 bisa dinyatakan selesai, dan ditulis sebagai penilaian mandiri), Gerbang
 Keselamatan (lima modul, skor minimal 70), skema Energy Audit dan paket ISO
 yang tidak diberi unit atau proyek buatan, serta halaman verifikasi yang
 menampilkan nama peran, bukan kode tahap.
+
+### `skema-sertifikasi.test.mjs` — bagian Sertifikasi di halaman peran
+Setiap peran punya kartu keempat, Sertifikasi: ujian resmi yang bisa dituju
+sesudah peran itu, lembaga pengujinya, unit kompetensi resminya, dan modul yang
+berkaitan dengan tiap unit. Electra bukan lembaga sertifikasi, jadi tes ini
+terutama menjaga kejujuran bagian itu. Gagal kalau sebuah peran menunjuk skema
+atau lembaga yang tidak ada di `data/skema-sertifikasi.js`; kalau jumlah unit
+tidak cocok; kalau peta unit → modul tidak memuat semua unit resmi (unit tanpa
+modul harus tetap punya baris kosong, supaya tampil sebagai "Belum ada modul");
+kalau peta menunjuk modul yang tidak ada di Academy itu; kalau unit dihitung
+tuntas padahal kaitannya hanya sebagian atau ada modulnya yang belum lulus;
+kalau panel tidak menyebut "Electra bukan lembaga sertifikasi", batas
+sertifikat pelatihan, dan "bukan jaminan lulus", atau memuat janji lulus; kalau
+peran berstatus "belum ada uji terbuka" menyebut ada uji resmi; kalau lisensi
+lembaga yang sudah lewat tidak diberi peringatan; atau kalau daftar unit (±85
+KB) dimuat sebelum panel dibuka. Sebaran kaitan (445 unit ada modul, 76
+sebagian, 83 belum, dari 604 baris) dikunci: ubah angkanya bila peta
+diperbarui. Kaitan dibuat dari judul unit, belum per kriteria unjuk kerja.
+Dengan `ESA_URL`, tes membuka enam peran di desktop, laptop pendek, dan ponsel:
+kartu Sertifikasi ada dan layar pilihan tetap satu layar, panel tanpa geser
+samping dan tanpa galat, data skema diminta tepat sekali, tombol modul membuka
+modulnya.
+
+Data dibangun dari laman skema dan lembaga BNSP (tanggal pemeriksaan tercatat
+di `ESA_SKEMA.dicek`). Lisensi lembaga punya masa berlaku, jadi data ini perlu
+diperiksa ulang berkala.
 
 ### `kelulusan.test.mjs` — selebrasi dan sertifikat Kelulusan Pelatihan
 Sertifikat level terbit begitu Teori satu tahap lulus. Kelulusan Pelatihan

@@ -122,7 +122,7 @@
       ...A.peran.map((p) => {
         const kriteria = p.kriteria || (p.unit || []).map((u) => u.nama);
         return Object.assign({}, lama(p.id), {
-          id: p.id, jenis: 'peran', jenjang: p.jenjang, proyek: p.proyek, kriteria, lab: p.lab,
+          id: p.id, jenis: 'peran', jenjang: p.jenjang, proyek: p.proyek, kriteria, lab: p.lab, sertifikasi: p.sertifikasi || null,
           name: (A.asli && lama(p.id).name) || p.nama,
           subtitle: (A.asli && lama(p.id).subtitle) || `${JENJANG[p.jenjang]} · ${kriteria.length} unit kerja`,
           untuk: (A.asli && lama(p.id).untuk) || p.untuk || ringkasUnit(kriteria),
@@ -265,6 +265,183 @@
           : `<button type="button" class="proyek-tombol"${st.penuh ? '' : ' disabled'} onclick="esaProyekSelesai(${a})">Nyatakan proyek selesai</button>`}
       </div>
       <p class="proyek-catatan">Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini menjadi syarat sertifikat Kelulusan Pelatihan, yaitu sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>
+    </section>`;
+  };
+
+  // ---------------------------------------------------------------
+  // 5. Sertifikasi: ujian resmi yang dituju sebuah peran
+  // ---------------------------------------------------------------
+  // Electra bukan lembaga sertifikasi. Bagian ini menunjukkan ujian mana yang
+  // bisa dituju sesudah belajar di sini, lembaga mana yang mengujinya, unit
+  // kompetensi resminya, dan modul mana yang berkaitan dengan tiap unit.
+  // Daftar unit resmi (data/skema-sertifikasi.js, ±85 KB) baru dimuat saat
+  // bagian ini dibuka.
+  const PINTU = { B: 'BNSP', E: 'ESDM', K: 'Kemnaker', N: 'BAPETEN', I: 'Internasional', X: 'Belum ada' };
+  const SIAP = {
+    A: { label: 'Ada uji resmi', judul: 'Ada uji resmi yang bisa kamu daftar', teks: 'Sesudah tuntas di sini, kamu mendaftar sendiri ke lembaga penguji di bawah. Lembaga itu yang menetapkan syarat, biaya, jadwal, dan keputusan kompeten.' },
+    B: { label: 'Ada uji, ada syarat lain', judul: 'Ada uji resmi, dengan langkah wajib di luar Electra', teks: 'Ujiannya ada, tetapi lembaganya mewajibkan hal yang tidak bisa dipenuhi lewat belajar daring, misalnya pembinaan resmi, pengalaman kerja, atau pelatihan tatap muka. Rinciannya ada di tiap skema.' },
+    C: { label: 'Belum ada uji terbuka', judul: 'Belum ada uji yang terbuka untuk umum', teks: 'Kami belum menemukan lembaga yang membuka uji untuk peran ini. Yang kamu peroleh di sini adalah kemampuan kerja dan sertifikat Kelulusan Pelatihan Electra.' }
+  };
+  const COCOK = {
+    selaras: 'Modul peran ini disusun mengikuti unit kompetensi skema di bawah.',
+    sebagian: 'Modul peran ini berkaitan dengan sebagian unit skema di bawah. Unit yang belum ada modulnya ditulis terang.',
+    tiada: 'Belum ada skema resmi yang isinya cocok dengan peran ini.'
+  };
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const tgl = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? `${+m[3]} ${BULAN[+m[2] - 1]} ${m[1]}` : ''; };
+
+  const SKEMA_SRC = '/data/skema-sertifikasi.js?v=1';
+  let muatSkema = window.ESA_SKEMA ? 'siap' : 'belum';
+  const mintaSkema = () => {
+    if (window.ESA_SKEMA) { muatSkema = 'siap'; return; }
+    if (muatSkema !== 'belum' || typeof document === 'undefined') return;
+    muatSkema = 'memuat';
+    const el = document.createElement('script');
+    el.src = SKEMA_SRC;
+    el.onload = () => { muatSkema = window.ESA_SKEMA ? 'siap' : 'gagal'; segarkan(); };
+    el.onerror = () => { muatSkema = 'gagal'; segarkan(); };
+    document.head.appendChild(el);
+  };
+  window.esaSertifikasiUlang = () => { if (muatSkema === 'gagal') { muatSkema = 'belum'; mintaSkema(); segarkan(); } };
+
+  const sertPeran = (t, id) => { const s = window.esaTahapInfo(t, id); return s && s.jenis === 'peran' && s.sertifikasi ? s.sertifikasi : null; };
+  const lulusModul = (c) => typeof window.esaIsModulePassed === 'function' && !!window.esaIsModulePassed(c);
+
+  // Cakupan satu skema bagi satu peran. null bila skema itu belum punya peta.
+  //   unit: [{ kode, judul, modul: [kode modul], sebagian, tuntas }]
+  window.esaSertifikasiCakupan = (t, id, sid) => {
+    const D = window.ESA_SKEMA;
+    const sk = D && D.skema && D.skema[sid];
+    const peta = D && D.peta && D.peta[t] && D.peta[t][id] && D.peta[t][id][sid];
+    if (!sk || !peta) return null;
+    const unit = sk.unit.map(([kode, judul]) => {
+      const v = peta[kode] || [];
+      const sebagian = v[0] === '~';
+      const modul = sebagian ? v.slice(1) : v;
+      return { kode, judul, modul, sebagian, tuntas: modul.length > 0 && !sebagian && modul.every(lulusModul) };
+    });
+    return {
+      unit, total: unit.length,
+      ada: unit.filter((u) => u.modul.length && !u.sebagian).length,
+      sebagian: unit.filter((u) => u.sebagian).length,
+      kosong: unit.filter((u) => !u.modul.length).length,
+      tuntas: unit.filter((u) => u.tuntas).length
+    };
+  };
+
+  // Ringkasan untuk kartu "Sertifikasi" di layar pilihan bagian.
+  window.esaSertifikasiRingkas = (t, id) => {
+    const s = sertPeran(t, id);
+    if (!s) return null;
+    const resmi = s.skema.filter((k) => k.pintu !== 'X');
+    const pintu = [...new Set(resmi.map((k) => PINTU[k.pintu]))];
+    return {
+      siap: s.siap, label: (SIAP[s.siap] || SIAP.C).label,
+      desc: resmi.length ? `Ujian resmi yang bisa dituju sesudah peran ini, lembaga pengujinya, dan unit kompetensinya.` : 'Belum ada ujian resmi untuk peran ini. Lihat alasannya dan pilihan terdekat.',
+      meta: resmi.length ? `<b>${esc((SIAP[s.siap] || SIAP.C).label)}</b> · ${resmi.length} skema${pintu.length ? '<span class="jl-meta-lanjut"> · ' + esc(pintu.join(', ')) + '</span>' : ''}` : `<b>${esc(SIAP.C.label)}</b>`
+    };
+  };
+
+  const htmlLsp = (slug) => {
+    const D = window.ESA_SKEMA;
+    const l = D && D.lsp && D.lsp[slug];
+    if (!l) return '';
+    const habis = l.sampai && new Date(l.sampai + 'T23:59:59') < new Date();
+    return `<p class="sert-lsp${habis ? ' is-habis' : ''}"><b>Lembaga penguji:</b> LSP ${esc(l.nama)}${l.jenis ? ` (${esc(l.jenis.replace(/^LSP\s+/i, '').toLowerCase())})` : ''}${l.no ? `, lisensi ${esc(l.no)}` : ''}.
+      ${l.sampai ? (habis
+        ? `<span class="sert-peringatan">Lisensinya tercatat berakhir ${tgl(l.sampai)}. Tanyakan status perpanjangannya ke LSP sebelum mendaftar.</span>`
+        : `Lisensi tercatat berlaku sampai ${tgl(l.sampai)}.`) : ''}
+      ${l.web ? `<a href="${esc(l.web)}" target="_blank" rel="noopener noreferrer">Situs LSP</a>` : ''}</p>`;
+  };
+
+  const htmlUnit = (t, id, c) => {
+    const judulModul = (kode) => { const m = (CURRICULUM[t] || []).find((x) => x.code === kode); return m ? m : null; };
+    return `<ol class="sert-unit">${c.unit.map((u) => {
+      const tombol = u.modul.map((kode) => {
+        const m = judulModul(kode);
+        if (!m) return '';
+        const ok = lulusModul(kode);
+        return `<button type="button" class="sert-modul${ok ? ' is-lulus' : ''}" onclick="openModul('${esc(kode)}','${esc(t)}','${esc(m.level)}')" title="${esc(m.title || '')}"><span class="sert-modul-kode">${esc(kode)}</span><span class="sert-modul-judul">${esc(m.title || kode)}</span>${ok ? '<span class="sert-modul-ok" aria-label="Lulus">✓</span>' : ''}</button>`;
+      }).join('');
+      const status = !u.modul.length ? '<span class="sert-tag is-kosong">Belum ada modul</span>'
+        : u.sebagian ? '<span class="sert-tag is-sebagian">Sebagian</span>'
+        : u.tuntas ? '<span class="sert-tag is-tuntas">Modulnya lulus</span>' : '';
+      return `<li class="sert-baris${!u.modul.length ? ' is-kosong' : ''}">
+        <div class="sert-baris-kepala"><code>${esc(u.kode)}</code><span>${esc(u.judul)}</span>${status}</div>
+        ${tombol ? `<div class="sert-modul-daftar">${tombol}</div>` : ''}
+      </li>`;
+    }).join('')}</ol>`;
+  };
+
+  const htmlSkema = (t, id, k, i) => {
+    const D = window.ESA_SKEMA;
+    const c = k.sid && D ? window.esaSertifikasiCakupan(t, id, k.sid) : null;
+    const resmi = k.sid && D && D.skema[k.sid];
+    const catatan = [k.ket, resmi && resmi.catatan, k.sid && D && D.catatanPeta && D.catatanPeta[`${t}.${id}.${k.sid}`]].filter(Boolean);
+    const jumlah = c ? c.total : k.unit;
+    const ringkas = [
+      jumlah ? `${jumlah} unit kompetensi` : '',
+      c ? `${c.ada} unit ada modulnya${c.sebagian ? `, ${c.sebagian} sebagian` : ''}${c.kosong ? `, ${c.kosong} belum` : ''}` : ''
+    ].filter(Boolean).join(' · ');
+    let badan = catatan.map((x) => `<p class="sert-ket">${esc(x)}</p>`).join('');
+    if (k.lsp) badan += muatSkema === 'siap' ? htmlLsp(k.lsp) : '';
+    if (k.sid) {
+      if (muatSkema === 'siap' && c) {
+        badan += `<p class="sert-hitung"><b>${c.tuntas} dari ${c.total} unit</b> sudah kamu tuntaskan modulnya.</p>` + htmlUnit(t, id, c);
+      } else if (muatSkema === 'gagal') {
+        badan += `<p class="sert-ket">Daftar unit tidak bisa dimuat. Periksa koneksi, lalu <button type="button" class="sert-tautan" onclick="esaSertifikasiUlang()">coba lagi</button>.</p>`;
+      } else if (muatSkema !== 'siap') {
+        badan += '<p class="sert-ket" role="status">Memuat daftar unit kompetensi…</p>';
+      }
+    } else if (k.pintu !== 'X') {
+      badan += '<p class="sert-ket">Daftar unit kompetensinya belum kami periksa di sumber resmi, jadi belum dipetakan ke modul.</p>';
+    }
+    const kepala = `<span class="sert-pintu">${esc(PINTU[k.pintu] || '')}</span><span class="sert-nama">${esc(k.nama)}</span>${ringkas ? `<span class="sert-ringkas">${esc(ringkas)}</span>` : ''}`;
+    // Tanpa rincian (mis. "belum ada skema nasional"): baris biasa, bukan yang bisa dibuka.
+    if (!badan) return `<div class="sert-skema is-datar" data-pintu="${esc(k.pintu)}"><div class="sert-skema-kepala">${kepala}</div></div>`;
+    return `<details class="sert-skema" data-pintu="${esc(k.pintu)}"${k.sid ? ` data-sid="${esc(k.sid)}"` : ''}${i === 0 ? ' open' : ''}>
+      <summary>${kepala}</summary>
+      <div class="sert-badan">${badan}</div>
+    </details>`;
+  };
+
+  // Langkah dari belajar sampai mendaftar uji, dengan status peserta saat ini.
+  const htmlAlur = (t, id, s) => {
+    const info = window.esaTahapInfo(t, id);
+    const st = typeof window.esaStatusKelulusan === 'function' ? window.esaStatusKelulusan(t, id) : null;
+    const g = info.unit && typeof window.esaGerbang === 'function' ? window.esaGerbang() : null;
+    const modul = window.esaModulTahap(t, id);
+    const lulus = modul.filter((m) => lulusModul(m.code)).length;
+    const langkah = [];
+    if (g) langkah.push({ nama: 'Gerbang Keselamatan', ket: `${g.lulus} dari ${g.total} modul lulus`, ok: g.ok });
+    langkah.push({ nama: 'Teori', ket: `${lulus} dari ${modul.length} modul lulus`, ok: modul.length > 0 && lulus === modul.length });
+    if (st && st.lab.length) langkah.push({ nama: 'Praktik', ket: `${st.labSelesai} dari ${st.lab.length} lab wajib selesai`, ok: st.labSelesai === st.lab.length });
+    if (st && st.proyek) langkah.push({ nama: 'Proyek akhir', ket: st.proyek.selesai ? 'Selesai' : `${st.proyek.terpenuhi} dari ${st.proyek.kriteria.length} kriteria rubrik`, ok: !!st.proyek.selesai });
+    langkah.push({ nama: 'Sertifikat Kelulusan Pelatihan Electra', ket: st && st.sertifikat ? 'Sudah terbit' : 'Terbit otomatis setelah langkah di atas tuntas. Bukti pelatihan, bukan sertifikat kompetensi.', ok: !!(st && st.sertifikat) });
+    langkah.push(s.siap === 'C'
+      ? { nama: 'Uji kompetensi', ket: 'Belum ada lembaga yang membuka uji untuk peran ini.', luar: true }
+      : { nama: 'Daftar uji ke lembaga penguji', ket: 'Kamu mendaftar sendiri. Biasanya diminta portofolio atau bukti kerja, lalu uji tulis, wawancara, dan praktik di depan asesor.', luar: true });
+    return `<ol class="sert-alur">${langkah.map((l) => `<li class="${l.ok ? 'is-ok' : ''}${l.luar ? ' is-luar' : ''}"><span class="sert-alur-nama">${esc(l.nama)}</span><span class="sert-alur-ket">${esc(l.ket)}</span></li>`).join('')}</ol>`;
+  };
+
+  window.esaSertifikasiHtml = (t, id) => {
+    const s = sertPeran(t, id);
+    const info = window.esaTahapInfo(t, id);
+    if (!s || !info) return '';
+    if (s.skema.some((k) => k.sid || k.lsp)) mintaSkema();
+    const siap = SIAP[s.siap] || SIAP.C;
+    const D = window.ESA_SKEMA;
+    return `<section class="sert" data-siap="${esc(s.siap)}" aria-labelledby="sert-judul">
+      <header class="sert-head">
+        <span class="sert-eyebrow">Sertifikasi${info.jenjang ? ' · ' + esc(JENJANG[info.jenjang] || '') : ''}</span>
+        <h3 id="sert-judul">${esc(siap.judul)}</h3>
+        <p>${esc(siap.teks)} ${esc(COCOK[s.cocok] || '')}</p>
+      </header>
+      <h4 class="sert-sub">Dari belajar sampai uji</h4>
+      ${htmlAlur(t, id, s)}
+      <h4 class="sert-sub">${s.siap === 'C' ? 'Yang kami temukan' : s.skema.length > 1 ? 'Skema yang bisa dituju' : 'Skema yang dituju'}</h4>
+      <div class="sert-daftar">${s.skema.map((k, i) => htmlSkema(t, id, k, i)).join('')}</div>
+      <p class="sert-catatan">Electra bukan lembaga sertifikasi. Sertifikat yang terbit di sini adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar. Kaitan unit dengan modul dibuat dari judul unit, belum per kriteria unjuk kerja, jadi pakai sebagai peta belajar, bukan jaminan lulus.${D && D.dicek ? ` Data lembaga dan unit diambil dari laman BNSP pada ${tgl(D.dicek)}; pastikan lagi ke lembaganya sebelum mendaftar.` : ''}</p>
     </section>`;
   };
 })();

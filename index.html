@@ -570,7 +570,7 @@ if ('serviceWorker' in navigator) {
 </style>
 <link rel="stylesheet" href="/academy-lobby.css?v=17">
 <link rel="stylesheet" href="/membership.css?v=1">
-<link rel="stylesheet" href="/academy-journey.css?v=4">
+<link rel="stylesheet" href="/academy-journey.css?v=5">
 <link rel="stylesheet" href="/library-covers.css?v=1">
 <link rel="stylesheet" href="/academy-labs.css?v=2">
 <link rel="stylesheet" href="/kelulusan.css?v=2">
@@ -4055,9 +4055,9 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/data/app-data.js"></script>
 <script src="/data/module-thumbs.js?v=3"></script>
 <script src="/academy-names.js?v=3"></script>
-<script src="/data/kurikulum-peran.js?v=1"></script>
-<script src="/kurikulum-peran.js?v=1"></script>
-<script src="/academy-journey.js?v=6"></script>
+<script src="/data/kurikulum-peran.js?v=2"></script>
+<script src="/kurikulum-peran.js?v=2"></script>
+<script src="/academy-journey.js?v=7"></script>
 <script src="/catalog-art.js?v=2"></script>
 <script src="/academy-labs.js?v=6"></script>
 <script src="/kelulusan.js?v=2"></script>
@@ -7743,8 +7743,11 @@ function renderLevels(trackId) {
   const dataGrup = g => data.filter(d => d.tahap && d.tahap.grup === g);
   const proyek = a.tahap && a.tahap.proyek && typeof window.esaProyekStatus === 'function' ? window.esaProyekStatus(trackId, a.lvl.id) : null;
   const gerbang = tahapPeran && !asli && typeof window.esaGerbang === 'function' ? window.esaGerbang() : null;
-  let bagian = ['praktik', 'katalog', 'proyek'].includes(window._esaBagian) ? window._esaBagian : 'teori';
+  // Sertifikasi: ujian resmi yang dituju peran ini (kurikulum-peran.js).
+  const sert = a.tahap && a.tahap.sertifikasi && typeof window.esaSertifikasiRingkas === 'function' ? window.esaSertifikasiRingkas(trackId, a.lvl.id) : null;
+  let bagian = ['praktik', 'katalog', 'proyek', 'uji'].includes(window._esaBagian) ? window._esaBagian : 'teori';
   if (bagian === 'katalog' && !paket) bagian = 'teori';
+  if (bagian === 'uji' && !sert) bagian = 'teori';
   if (bagian === 'proyek' && !(proyek && proyek.ada)) bagian = 'teori';
   if (bagian === 'praktik' && !(skema ? jumlahLab(a.lvl.id) : labJalur)) bagian = 'teori';
   if (grupAktif && bagian !== 'katalog') bagian = 'teori';
@@ -7800,6 +7803,7 @@ function renderLevels(trackId) {
         meta: n ? metaLab(n, a.lvl.id) : 'Lab untuk bagian ini sedang disiapkan', aksi: ke('materi', { bagian: 'praktik' }), nonaktif: !n });
     if (proyek && proyek.ada) kartu += esaJalurKartuBagian({ bagian: 'proyek', judul: 'Proyek akhir', desc: a.tahap.proyek,
         meta: proyek.selesai ? '<b>✓ Selesai</b>' : `${proyek.terpenuhi}/${proyek.kriteria.length} kriteria rubrik`, aksi: ke('materi', { bagian: 'proyek' }) });
+    if (sert) kartu += esaJalurKartuBagian({ bagian: 'uji', judul: 'Sertifikasi', desc: sert.desc, meta: sert.meta, aksi: ke('materi', { bagian: 'uji' }) });
     const catatanGerbang = gerbang && !gerbang.ok
       ? ` <span class="jl-catatan">Gerbang Keselamatan ${gerbang.lulus}/${gerbang.total} lulus. Wajib tuntas sebelum sertifikat peran ini terbit. <button type="button" class="jl-tautan" onclick="${ke('materi', { bagian: 'teori', level: 'F0' })}">Buka gerbang</button></span>` : '';
     isi = esaJalurPanggung({ trackId, langkah, kicker: namaPendek.toUpperCase(), lencana: rinci(a)[0], lulus: klLencana(a.lvl.id), judul: a.lvl.name, sub: rinci(a).slice(1).join(' · '),
@@ -7807,7 +7811,7 @@ function renderLevels(trackId) {
       // ponsel pengantar layar pertama disembunyikan agar tetap satu layar.
       teks: `<span class="jl-untuk">${escapeHtml(a.lvl.untuk || '')}</span>` + catatanGerbang + (paket ? ' <span class="jl-catatan">Sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</span>' : ''),
       kembali: { label: paket ? 'Semua paket' : peranBaru ? 'Semua peran' : 'Semua skema', aksi: ke('pilih') },
-      potret: window.esaSkemaCover ? esaSkemaCover(trackId, a.lvl.id) : '', pilihan: kartu, n: proyek && proyek.ada ? 3 : 2 });
+      potret: window.esaSkemaCover ? esaSkemaCover(trackId, a.lvl.id) : '', pilihan: kartu, n: 2 + (proyek && proyek.ada ? 1 : 0) + (sert ? 1 : 0) });
     jejak.push({ label: a.lvl.name });
   } else if (langkah === 'pilih') {
     const kartu = esaJalurKartuBagian({ bagian: 'teori', judul: 'Teori', desc: `${data.length} tahap dari fondasi sampai pendalaman. Modul, video, dan kuis.`,
@@ -7834,6 +7838,7 @@ function renderLevels(trackId) {
     const kePraktik = nLab ? ke('materi', { bagian: 'praktik' }) : null;
     const sakelar = { teori: keTeori, praktik: kePraktik };
     if (proyek && proyek.ada) sakelar.proyek = ke('materi', { bagian: 'proyek' });
+    if (sert && !grupAktif) sakelar.uji = ke('materi', { bagian: 'uji' });
     if (bagian === 'katalog') {
       isi = esaJalurKepalaMateri({ eyebrow: 'Katalog pelatihan', judul: `${namaPendek} · Katalog`, kembali: { label: namaPendek, aksi: ke('pilih') } }) + esaKatalogIsoHtml();
       jejak.push({ label: 'Katalog' });
@@ -7848,6 +7853,11 @@ function renderLevels(trackId) {
         + window.esaProyekHtml(trackId, a.lvl.id);
       jejak.push({ label: a.lvl.name, aksi: ke('bagian') });
       jejak.push({ label: 'Proyek akhir' });
+    } else if (bagian === 'uji') {
+      isi = esaJalurKepalaMateri({ eyebrow: rinci(a)[0], judul: `${a.lvl.name} · Sertifikasi`, kembali: { label: a.lvl.name, aksi: ke('bagian') }, bagian, sakelar })
+        + window.esaSertifikasiHtml(trackId, a.lvl.id);
+      jejak.push({ label: a.lvl.name, aksi: ke('bagian') });
+      jejak.push({ label: 'Sertifikasi' });
     } else if (bagian === 'praktik') {
       const judul = skema ? `${a.lvl.name} · Praktik` : `${namaPendek} · Praktik`;
       isi = esaJalurKepalaMateri({ eyebrow: skema ? rinci(a)[0] : 'Lab & simulator', judul,
@@ -12839,6 +12849,9 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
       setTimeout(() => {
         const levelCards = document.querySelectorAll('#level-list .level-card, #level-list > *');
         levelCards.forEach(card => {
+          // Panel Sertifikasi berisi kode unit dan nama skema, bukan satu tingkat:
+          // jangan diberi gembok atau batang progres tingkat.
+          if (card.classList.contains('sert')) return;
           const levelMatch = card.textContent.match(/L([1-6])/);
           if (!levelMatch) return;
           const levelId = 'L' + levelMatch[1];

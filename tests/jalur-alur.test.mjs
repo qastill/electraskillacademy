@@ -116,7 +116,7 @@ for (const [nama, ukuran] of UKURAN) {
   let k = await keadaan(p);
   cek('S6: layar pertama berisi tiga skema di antara Fondasi dan Lanjutan', k.langkah === 'pilih' && k.skema === 3 && k.grup.join() === 'fondasi,lanjut', JSON.stringify({ langkah: k.langkah, skema: k.skema, grup: k.grup }));
   k = await klik('.jl-kartu-skema[data-level="L3"]');
-  cek('S6: pilih Manajer Energi → Teori lalu Praktik', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik' && /MANAJER ENERGI/i.test(k.bc), k.bc);
+  cek('S6: pilih Manajer Energi → Teori, Praktik, Sertifikasi', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik,uji' && /MANAJER ENERGI/i.test(k.bc), k.bc);
   k = await klik('.jl-kartu-bagian[data-bagian="praktik"]');
   cek('S6 Manajer Energi · Praktik: hanya lab skema ini', k.langkah === 'materi' && k.labIds.join() === 'manajer-energi,lighting-retrofit', k.labIds.join());
   k = await klik('.jl-sakelar button:first-child');
@@ -143,7 +143,7 @@ for (const [nama, ukuran] of UKURAN) {
   cek('S1: layar pertama Fondasi, tiga peran kerja, Lanjutan', k.langkah === 'pilih' && k.skema === peranS1.length && peranS1.length === 3 && k.grup.join() === 'fondasi,lanjut' && /3 PERAN KERJA/.test(k.lencana), JSON.stringify({ skema: k.skema, grup: k.grup, lencana: k.lencana }));
   const P1 = peranS1[0];
   k = await klik(`.jl-kartu-skema[data-level="${P1.id}"]`);
-  cek('S1: pilih peran → Teori, Praktik, Proyek akhir', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik,proyek', k.bagian.join());
+  cek('S1: pilih peran → Teori, Praktik, Proyek akhir, Sertifikasi', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik,proyek,uji', k.bagian.join());
   k = await klik('.jl-kartu-bagian[data-bagian="teori"]');
   cek('S1: Teori peran → modul dikelompokkan per unit kerja', k.langkah === 'materi' && k.modul === P1.modul && k.unit === P1.unit && k.lab === 0, `${k.modul}/${P1.modul} modul, ${k.unit}/${P1.unit} unit`);
   k = await klik('.jl-kepala .jl-kembali');

@@ -8,7 +8,8 @@
 // CURRICULUM saat halaman dimuat. Yang dijaga:
 //   1. data: setiap kode modul ada di kurikulum, satu modul hanya dipakai
 //      sekali per Academy, setiap peran punya jenjang, unit kerja, dan proyek
-//      akhir, setiap lab yang disebut memang ada;
+//      akhir, setiap lab yang disebut memang ada; setiap peran (termasuk
+//      skema asli) punya target sertifikasi dengan status yang sah;
 //   2. mesin: tidak ada modul yang hilang atau dobel, setiap modul punya
 //      tahap, modul milik sebuah Academy tetap tercatat sekali (katalog),
 //      fondasi lama L1/L2 tidak disentuh, urutan tahap benar;
@@ -69,7 +70,7 @@ const jalurBerkurikulum = Object.keys(lama.CURRICULUM).filter((k) => /^S\d+$/.te
 sama(Object.keys(K.academy).sort(), jalurBerkurikulum.sort(), 'setiap Academy berkurikulum punya susunan peran');
 
 const teksLab = baca('index.html') + baca('academy-labs.js') + baca('data/lab-panduan.js');
-const kosong = [], tanpaLab = [];
+const kosong = [], tanpaLab = [], kombinasi = {};
 let jumlahPeran = 0;
 for (const [t, a] of Object.entries(K.academy)) {
   assert(K.rumpun[a.rumpun], `${t}: rumpun ${a.rumpun} dikenal`);
@@ -78,6 +79,18 @@ for (const [t, a] of Object.entries(K.academy)) {
   jumlahPeran += a.peran.length;
   for (const p of a.peran) {
     assert(['P', 'E', 'A'].includes(p.jenjang), `${t} ${p.id}: jenjang Pelaksana/Engineer/Ahli`);
+    // Target sertifikasi: status kesiapan, tingkat kecocokan, dan daftar pintu uji.
+    const st = p.sertifikasi;
+    assert(st && ['A', 'B', 'C'].includes(st.siap) && ['selaras', 'sebagian', 'tiada'].includes(st.cocok), `${t} ${p.id}: sertifikasi punya siap dan cocok`);
+    assert(Array.isArray(st.skema) && st.skema.length >= 1 && st.skema.length <= 5, `${t} ${p.id}: 1–5 skema`);
+    for (const k of st.skema) {
+      assert(['B', 'E', 'K', 'N', 'I', 'X'].includes(k.pintu) && k.nama && k.nama.length >= 8, `${t} ${p.id}: skema punya pintu dan nama`);
+      assert(!k.sid || (k.pintu === 'B' && k.lsp && k.unit > 0), `${t} ${p.id} ${k.sid}: skema resmi BNSP mencatat lembaga dan jumlah unit`);
+    }
+    // "Ada uji resmi" hanya bila memang ada skema selain penanda "belum ada".
+    if (st.siap !== 'C') assert(st.skema.some((k) => k.pintu !== 'X'), `${t} ${p.id}: siap ${st.siap} tetapi tanpa skema`);
+    if (st.cocok === 'selaras') assert(st.skema.some((k) => k.sid), `${t} ${p.id}: selaras harus menunjuk skema resmi`);
+    kombinasi[`${st.siap}/${st.cocok}`] = (kombinasi[`${st.siap}/${st.cocok}`] || 0) + 1;
     if (a.asli) {
       // Skema BNSP dan paket ISO memakai tahap aslinya: tanpa unit atau proyek buatan.
       assert.match(p.id, /^L[3-6]$/, `${t} ${p.id}: skema asli memakai tahap lama`);
@@ -98,14 +111,18 @@ for (const [t, a] of Object.entries(K.academy)) {
   }
   if (!a.asli) unik(a.peran.flatMap((p) => p.unit.flatMap((u) => u.modul)), `${t} antar-peran`);
 }
-assert.equal(jumlahPeran, 69, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
+assert.equal(jumlahPeran, 71, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
 // Unit yang materinya belum ada tampil sebagai "Sedang ditulis". Daftarnya
 // dikunci supaya unit kosong baru tidak masuk tanpa disadari; kurangi daftar
 // ini begitu materinya ditulis.
-sama(kosong.sort(), ['S1 P2 u7', 'S1 P3 u1', 'S1 P3 u5', 'S11 P1 u4', 'S12 P3 u3', 'S2 P3 u3', 'S2 P3 u4', 'S21 P1 u4', 'S22 P1 u4',
-  'S3 P1 u6', 'S4 P1 u5', 'S4 P1 u6', 'S4 P2 u3', 'S4 P2 u4', 'S4 P2 u5', 'S4 P3 u3', 'S7 P2 u4', 'S7 P2 u6', 'S7 P3 u3'], 'daftar unit kerja tanpa modul');
+// Sejak susunan beracuan skema resmi, unit kerja tanpa modul sudah dilebur
+// ke unit lain; daftar ini kosong dan harus tetap kosong.
+sama(kosong.sort(), [], 'daftar unit kerja tanpa modul');
 // Peran tanpa lab berpanduan lulus lewat Teori + Proyek akhir; daftarnya juga dikunci.
-sama(tanpaLab.sort(), ['S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
+sama(tanpaLab.sort(), ['S11 P4', 'S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
+// Sebaran status sertifikasi dikunci supaya label "Ada uji resmi" tidak
+// bertambah tanpa pemeriksaan sumber. Ubah angka ini bila datanya memang diperbarui.
+sama(Object.entries(kombinasi).sort(), Object.entries({ 'A/selaras': 20, 'A/sebagian': 20, 'B/sebagian': 2, 'B/tiada': 1, 'C/sebagian': 5, 'C/tiada': 23 }).sort(), 'sebaran status sertifikasi');
 console.log(`PASS data    : ${Object.keys(K.academy).length} Academy, ${jumlahPeran} peran, kode modul sah dan tidak dobel, ${kosong.length} unit sedang ditulis`);
 
 // ---------- 2. Mesin ----------

@@ -344,7 +344,7 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   await p.waitForTimeout(1200);
   const pr = await p.evaluate(() => ({ overlay: !!document.getElementById('kl-overlay'), st: esaStatusKelulusan('S1', window.__peran),
     lencana: document.querySelector('.journey-kicker .kl-lencana')?.textContent || '', kartu: [...document.querySelectorAll('.jl-kartu-bagian')].map((k) => k.dataset.bagian).join() }));
-  cek(`${label}: peran belum lulus sebelum proyek akhir`, !pr.overlay && !pr.st.lengkap && pr.st.modulLulus === pr.st.modul.length && pr.st.labSelesai === pr.st.lab.length && /Kelulusan 9\d%/.test(pr.lencana) && pr.kartu === 'teori,praktik,proyek', JSON.stringify({ lencana: pr.lencana, kartu: pr.kartu }));
+  cek(`${label}: peran belum lulus sebelum proyek akhir`, !pr.overlay && !pr.st.lengkap && pr.st.modulLulus === pr.st.modul.length && pr.st.labSelesai === pr.st.lab.length && /Kelulusan 9\d%/.test(pr.lencana) && pr.kartu === 'teori,praktik,proyek,uji', JSON.stringify({ lencana: pr.lencana, kartu: pr.kartu }));
   await p.evaluate(() => esaJalurKe('materi', { bagian: 'proyek' }));
   await p.waitForTimeout(400);
   const nk = await p.evaluate(() => document.querySelectorAll('.proyek-rubrik input').length);
