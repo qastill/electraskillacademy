@@ -400,6 +400,12 @@ if (BASE) {
     const ukuran = await pg.textContent('#hasil-ukuran');
     assert(/kWp/.test(ukuran) && !/NaN|undefined|Infinity/.test(ukuran), `${w}px: hasil sizing`);
     await luap('sizing');
+    // Baterai sangat mahal dan batas terkecil 0: hasilnya tanpa baterai, tanpa baris unit 0 kWh.
+    await pg.fill('#bess-harga', '80000000'); await pg.fill('#cari-b-lo', '0');
+    await pg.click('#jalankan-ukuran');
+    await pg.waitForFunction(() => /tanpa baterai/.test(document.getElementById('status-ukuran').textContent), null, { timeout: 180000 });
+    assert(await pg.$$eval('#hasil-ukuran table', (a) => a.length) === 0 && await pg.$$eval('#hasil-ukuran .bar.nol', (a) => a.length) === 2 && /Tanpa baterai/.test(await pg.textContent('#hasil-ukuran')), `${w}px: sizing tanpa baterai harus satu batang kosong per skenario dan tanpa tabel unit`);
+    await luap('sizing tanpa baterai');
     assert(errs.length === 0, `${w}px: galat JavaScript: ${errs.join(' | ')}`);
     await pg.close();
   }

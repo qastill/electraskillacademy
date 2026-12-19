@@ -944,15 +944,20 @@ function tampilkanUkuran() {
   F('cetak-ukuran').disabled = !u;
   if (!u) { el.innerHTML = '<div class="kosong"><b>Belum ada hasil</b>Tekan "Jalankan optimasi ukuran" untuk mencari ukuran terbaik.</div>'; return; }
   const a = u.asumsi, N = a.umurPV, lebar = (x) => (x / N * 100).toFixed(2) + '%';
-  const skenario = (judul, sk) => `
+  const skenario = (judul, sk) => {
+    // Rentang tanpa baterai yang berurutan digabung menjadi satu batang, dan tidak masuk tabel unit.
+    const batang = []; for (const x of sk.unit) { const t = batang[batang.length - 1]; if (t && !(t.kwh > 0) && !(x.kwh > 0)) t.akhir = x.akhir; else batang.push({ mulai: x.mulai, akhir: x.akhir, kwh: x.kwh }); }
+    const nyata = sk.unit.filter((x) => x.kwh > 0);
+    return `
     <h3 class="sub">${judul}</h3>
     <div class="garis-waktu">
       <span>PV</span><div class="rel"><div class="bar pv" style="left:0;width:100%">${angka(sk.kwp, 2)} kWp · ${a.tahun}–${a.tahun + N}</div></div>
-      <span>Baterai</span><div class="rel">${sk.unit.map((x) => `<div class="bar ${x.kwh > 0 ? 'bt' : 'nol'}" style="left:${lebar(x.mulai)};width:${lebar(x.akhir - x.mulai)}" title="${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'}, ${a.tahun + x.mulai}–${a.tahun + x.akhir}">${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'} · ${a.tahun + x.mulai}–${a.tahun + x.akhir}</div>`).join('')}</div>
+      <span>Baterai</span><div class="rel">${batang.map((x) => `<div class="bar ${x.kwh > 0 ? 'bt' : 'nol'}" style="left:${lebar(x.mulai)};width:${lebar(x.akhir - x.mulai)}" title="${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'}, ${a.tahun + x.mulai}–${a.tahun + x.akhir}">${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'} · ${a.tahun + x.mulai}–${a.tahun + x.akhir}</div>`).join('')}</div>
     </div>
-    <div class="gulir" style="margin-top:8px"><table class="rapat"><thead><tr><th>Baterai</th><th class="n">Dipasang</th><th class="n">Harga/kWh</th><th class="n">Ukuran [kWh]</th><th class="n">Daya [kW]</th><th class="n">Umur [th]</th><th class="n">Hemat tahun pertama</th><th class="n">SoH akhir</th><th class="n">NPV</th><th class="n">AROI</th></tr></thead><tbody>
-      ${sk.unit.map((x, i) => `<tr><td>Ke-${i + 1}</td><td class="n">${a.tahun + x.mulai}</td><td class="n">${uang(x.hargaPerKwh)}</td><td class="n">${angka(x.kwh, 1)}</td><td class="n">${angka(x.kw, 2)}</td><td class="n">${angka(x.umur)}</td><td class="n">${uang(x.hematTahun1)}</td><td class="n">${persen(x.sohAkhir)}</td><td class="n ${kelasTanda(x.npv)}">${uang(x.npv)}</td><td class="n">${persen(x.aroi)}</td></tr>`).join('')}
-    </tbody></table></div>`;
+    ${nyata.length ? `<div class="gulir" style="margin-top:8px"><table class="rapat"><thead><tr><th>Baterai</th><th class="n">Dipasang</th><th class="n">Harga/kWh</th><th class="n">Ukuran [kWh]</th><th class="n">Daya [kW]</th><th class="n">Umur [th]</th><th class="n">Hemat tahun pertama</th><th class="n">SoH akhir</th><th class="n">NPV</th><th class="n">AROI</th></tr></thead><tbody>
+      ${nyata.map((x, i) => `<tr><td>Ke-${i + 1}</td><td class="n">${a.tahun + x.mulai}</td><td class="n">${uang(x.hargaPerKwh)}</td><td class="n">${angka(x.kwh, 1)}</td><td class="n">${angka(x.kw, 2)}</td><td class="n">${angka(x.umur)}</td><td class="n">${uang(x.hematTahun1)}</td><td class="n">${persen(x.sohAkhir)}</td><td class="n ${kelasTanda(x.npv)}">${uang(x.npv)}</td><td class="n">${persen(x.aroi)}</td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="ket">Tidak ada ukuran baterai dalam batas pencarian yang nilai kininya positif, jadi skenario ini tidak memasang baterai.</p>'}`;
+  };
   el.innerHTML = `
     <div class="tiles">
       <div class="tile utama"><div class="l">Ukuran PV ${u.mode === 'bess' ? 'terpasang' : 'optimal'}</div><div class="v">${angka(u.garansi.kwp, 2)} kWp</div><div class="k">NPV PV ${uangRingkas(u.garansi.pv.npv)}</div></div>
