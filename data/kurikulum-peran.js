@@ -479,7 +479,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang PLTS: pembangunan dan pemasangan", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
       { id: 'P2', nama: "Perancang PLTS", jenjang: 'E', proyek: "Proposal PLTS atap 500 kWp pabrik",
-        lab: ["pv-string","cs-iec-60364","world-electricity-s10"],
+        lab: ["pv-string","pv-bess","cs-iec-60364","world-electricity-s10"],
         unit: [
           { nama: "Menyurvei lokasi dan bayangan", modul: ["3J.04"] },
           { nama: "Merancang sistem on-grid, off-grid dan hibrid", modul: ["4J.01","4J.03","4J.04"] },

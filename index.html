@@ -4055,11 +4055,11 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/data/app-data.js"></script>
 <script src="/data/module-thumbs.js?v=3"></script>
 <script src="/academy-names.js?v=4"></script>
-<script src="/data/kurikulum-peran.js?v=3"></script>
+<script src="/data/kurikulum-peran.js?v=4"></script>
 <script src="/kurikulum-peran.js?v=3"></script>
 <script src="/academy-journey.js?v=8"></script>
 <script src="/catalog-art.js?v=2"></script>
-<script src="/academy-labs.js?v=6"></script>
+<script src="/academy-labs.js?v=7"></script>
 <script src="/kelulusan.js?v=3"></script>
 <script src="/sertifikat-share.js?v=1" defer></script>
 <script src="/academy-lobby.js?v=17" defer></script>
@@ -4958,6 +4958,7 @@ const SIMULATORS = [
   { id: 'bess-puncak', jalur: 'S15', category: 'Battery & BESS · Operasi', name: 'Jadwal BESS Pangkas Beban Puncak', desc: 'Klik batang jam untuk menjadwalkan pengisian & pelepasan baterai pada profil beban 24 jam; lihat puncak baru, jalur SoC, dan penghematannya.', level: 'Advance', duration: '~25 menit', icon: SIM_ICONS.battery, working: true },
   { id: 'gen-sinkron', jalur: 'S7', category: 'Pembangkitan · Paralel', name: 'Sinkronisasi Generator ke Jaringan', desc: 'Setel governor & AVR, amati synchroscope berputar, lalu tutup PMT tepat saat jarum di zona hijau — menutup di luar syarat memperlihatkan akibat hentakan torsinya.', level: 'Advance', duration: '~20 menit', icon: SIM_ICONS.phase, working: true },
   { id: 'pv-string', jalur: 'S10', category: 'Solar · Desain DC', name: 'Perancang String PV & Jendela MPPT', desc: 'Susun modul per string dan string paralel per MPPT dengan tombol; sistem mengecek Voc saat dingin, Vmp saat panas, arus masukan, dan rasio DC/AC.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.pv, working: true },
+  { id: 'pv-bess', jalur: 'S10', category: 'Solar · Tekno-ekonomi', name: 'Lab Analisis PLTS + Baterai (Kelayakan & Sizing)', desc: 'Simulasikan satu tahun operasi PLTS atap dan baterai per langkah waktu: tagihan dengan dan tanpa sistem, umur baterai dari degradasi siklus dan kalender, lima penilaian investasi (NPV, AROI, balik modal, subsidi), lalu cari ukuran PV dan baterai dengan NPV tertinggi. Data bisa diunggah (CSV/Excel) atau dibuat di tempat; tarif PLN tunggal atau WBP/LWBP.', level: 'Profesional', duration: '~40 menit', icon: SIM_ICONS.pv, working: true, embed: 'pv-bess.html' },
   { id: 'karbon-aksi', jalur: 'S11', category: 'Keberlanjutan · GRK', name: 'Jejak Karbon & Aksi Mitigasi', desc: 'Hitung emisi Scope 1 & 2 sebuah gedung, lalu pasang aksi efisiensi satu per satu sampai target penurunan 30% tercapai — lengkap investasi & payback.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.audit, working: true },
   { id: 'ev-sesi', jalur: 'S12', category: 'EV · SPKLU', name: 'Sesi Pengisian Kendaraan Listrik', desc: 'Pilih kendaraan & charger, jalankan sesi pengisian, dan lihat daya menurun di atas 80% — durasi serta biaya dihitung langsung.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.battery, working: true },
   { id: 'wte-komposisi', jalur: 'S13', category: 'Waste to Energy · Bahan Bakar', name: 'Komposisi Sampah & Nilai Kalor PLTSa', desc: 'Atur komposisi sampah kota dengan tombol dan lihat nilai kalor basah, daya listrik netto, serta apakah pembakaran bisa mandiri tanpa bahan bakar bantu.', level: 'Advance', duration: '~20 menit', icon: SIM_ICONS.grid, working: true },
@@ -6298,7 +6299,8 @@ function openSimulator(simId) {
 
   // Panel penjelasan detail: Fungsi / Tujuan / Kegunaan dunia nyata
   const WIRING_INFO = { w: 'Papan rangkai virtual: sambungkan terminal antar komponen (sumber, saklar, MCB, lampu, motor, stop kontak, kWh meter) untuk membentuk instalasi yang benar, lalu jalankan simulasi.', g: 'Melatih membaca diagram dan merangkai instalasi 1 fasa, 3 fasa, serta instalasi rumah dengan benar dan aman — dipandu langkah demi langkah.', r: 'Bekal praktik wiring sebelum memegang panel/instalasi nyata: teknisi instalasi, panel builder, dan pemeliharaan listrik.' };
-  const info = (window.SIM_INFO || {})[simId] || (sim.embed ? WIRING_INFO : null);
+  // Teks papan rangkai hanya untuk lab wiring; lab tanam lain memakai deskripsinya sendiri.
+  const info = (window.SIM_INFO || {})[simId] || (/^(wiring|wlab)\.html/.test(sim.embed || '') ? WIRING_INFO : null);
   const about = info
     ? `<div class="sim-about">
         <div class="sim-about-h">ℹ️ Tentang lab ini — fungsi &amp; tujuan</div>
@@ -6380,7 +6382,7 @@ function esaLoadSimBuilders(cb) {
     var cbs = window.__esaSBcbs || []; window.__esaSBcbs = [];
     cbs.forEach(function (f) { try { f(); } catch (e) {} });
   }
-  ['/data/sim-builders.js', '/data/lab-panduan.js?v=3'].forEach(function (src) {
+  ['/data/sim-builders.js', '/data/lab-panduan.js?v=4'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src; s.onload = s.onerror = siap;
     document.head.appendChild(s);

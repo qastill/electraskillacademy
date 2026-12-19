@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Analisis PLTS + Baterai</title>
+<meta name="description" content="Lab Analisis PLTS + Baterai Electra Skill Academy: simulasikan setahun operasi baterai, hitung tagihan dan penghematan, perkirakan umur baterai, nilai kelayakan investasi, dan cari ukuran PLTS serta baterai yang paling menguntungkan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: pita atas + tab; di Analisis dan Sizing, masukan di kolom kiri dan hasil di kanan. */
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.nav{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{color:#fff}
+.nav button[aria-selected="true"]{background:var(--gold-500);color:var(--navy-900)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 44px}
+.kerja{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.kiri,.kanan{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card>h2{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.15;margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+.card>h2 .no{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:1px 8px;transform:translateY(-3px)}
+h3.sub{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+.muted{color:var(--ink-mute)}.small{font-size:12.5px}
+p.ket{color:var(--ink-3);font-size:12.5px;margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f label .u{font-weight:500;color:var(--ink-mute)}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 9px;font-size:14px;min-height:36px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.bulat{width:34px;height:34px;padding:0;border-radius:999px}
+.pilih{display:flex;flex-direction:column;gap:6px}
+.pilih label{display:flex;gap:9px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:500}
+.pilih label:has(input:checked){border-color:var(--navy-900);background:var(--cream);font-weight:600}
+.pilih input{accent-color:var(--navy-900)}
+.cek{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-weight:500}
+.cek input{margin-top:3px;accent-color:var(--navy-900)}
+.status{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.catatan{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.catatan.warn{background:var(--warn-bg);border-color:rgba(138,90,18,.25);color:#5d3d0c}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.gulir{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gulir table{min-width:560px}
+table.rapat th{white-space:normal;vertical-align:bottom;line-height:1.3}
+table.rapat th,table.rapat td{padding-left:7px;padding-right:7px}
+tr.tegas td{font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream);min-width:0}
+.tile .l{font-size:11.5px;color:var(--ink-mute);font-weight:600;line-height:1.35}
+.tile .v{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .k{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.tile.utama{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tile.utama .l,.tile.utama .k{color:rgba(255,255,255,.72)}
+.tile.utama .v{color:var(--gold-400)}
+
+.grafik{position:relative;margin-top:6px}
+.grafik svg{display:block;width:100%;overflow:visible}
+.grafik .sumbu text{font-size:11px;fill:var(--ink-mute);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.grafik .kisi{stroke:rgba(26,29,46,.08);stroke-width:1}
+.grafik .nol{stroke:rgba(26,29,46,.3);stroke-width:1}
+.grafik .garis{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.legenda button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.legenda button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legenda i{width:16px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:150px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.tip span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.tip i{width:10px;height:3px;border-radius:2px;display:block}
+.tip em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jendela{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.jendela .f{flex:1;min-width:140px}
+.jendela input[type=range]{padding:0;min-height:36px;accent-color:var(--navy-900)}
+
+.garis-waktu{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px;font-size:12px}
+.garis-waktu .rel{position:relative;height:30px;background:var(--cream);border-radius:8px;overflow:hidden}
+.garis-waktu .bar{position:absolute;top:3px;bottom:3px;border-radius:6px;color:#fff;font-weight:600;font-size:11.5px;display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden;border-right:2px solid #fff}
+.bar.pv{background:#b5651f}.bar.bt{background:#1b64be}.bar.nol{background:var(--cream);color:var(--ink-mute);border:1px dashed var(--line)}
+
+.kosong{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink-3)}
+.kosong b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:4px}
+progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
+
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:var(--r);padding:28px 26px;margin-bottom:16px}
+.hero h2{font-family:var(--serif);font-size:38px;line-height:1.05;font-weight:700;max-width:22ch;text-wrap:balance}
+.hero p{color:rgba(255,255,255,.78);max-width:70ch;margin-top:10px}
+.aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.aksi button{text-align:left;border:1px solid rgba(201,169,110,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.aksi button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.aksi strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-400)}
+.aksi span{font-size:13px;color:rgba(255,255,255,.78)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.isi ul,.isi ol{margin:6px 0 6px 20px}.isi li{margin:3px 0}
+.isi p{margin:6px 0;max-width:78ch}.isi h3{font-family:var(--serif);font-size:20px;margin:16px 0 2px}
+.isi code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rumus{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;overflow-x:auto}
+
+@media (max-width:900px){.kerja{grid-template-columns:1fr}.hero h2{font-size:30px}.wrap{padding:14px 14px 36px}.top-in{padding:12px 14px}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top,.kiri,.nav,.btn,.legenda,.jendela,.skip,.tak-cetak{display:none!important}
+  .wrap{padding:0;max-width:none}.kerja{display:block}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  section[data-view="beranda"],section[data-view="metode"],.kosong{display:none!important}
+  .gulir{overflow:visible}.gulir table{min-width:0}
+  h3.sub{break-after:avoid}.grafik,svg{break-inside:avoid}
+  table.rapat{font-size:10px}table.rapat th{font-size:9px}table.rapat td.n{white-space:normal}
+  table.rapat th,table.rapat td{padding-left:4px;padding-right:4px}
+  .cetak-saja{display:block!important}
+}
+.cetak-saja{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/><rect x="13" y="13" width="8" height="8.5" rx="1.6"/><path d="M15.6 13v-1.4h2.8V13M15.4 17.2h3.2M17 15.6v3.2"/></svg></div>
+    <div class="brand">
+      <h1>Lab Analisis PLTS + Baterai</h1>
+      <p>Analisis tekno-ekonomi dan penentuan ukuran PLTS serta baterai skala kecil</p>
+    </div>
+    <div class="top-sp"></div>
+    <nav class="nav" role="tablist" aria-label="Bagian lab">
+      <button role="tab" data-buka="beranda" aria-selected="true">Beranda</button>
+      <button role="tab" data-buka="analisis" aria-selected="false">Analisis</button>
+      <button role="tab" data-buka="sizing" aria-selected="false">Sizing</button>
+      <button role="tab" data-buka="metode" aria-selected="false">Metode &amp; asumsi</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="utama">
+
+<!-- ───────────── BERANDA ───────────── -->
+<section data-view="beranda">
+  <div class="hero">
+    <h2>Layakkah PLTS dan baterai untuk bangunan ini?</h2>
+    <p>Masukkan satu tahun data beban, produksi surya, dan pengisian kendaraan listrik, atau buat profil contohnya di sini. Lab ini menyimulasikan baterai langkah demi langkah, menghitung tagihan dengan dan tanpa sistem, memperkirakan umur baterai, lalu menilai investasinya.</p>
+    <div class="aksi">
+      <button type="button" data-buka="analisis"><strong>Analisis PLTS + Baterai</strong><span>Simulasi setahun operasi baterai, penuaan, dan lima penilaian investasi untuk tarif Anda.</span></button>
+      <button type="button" data-buka="sizing"><strong>Sizing PLTS + Baterai</strong><span>Cari ukuran PLTS dan baterai yang memberi nilai kini bersih (NPV) tertinggi.</span></button>
+    </div>
+  </div>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Yang bisa Anda kerjakan</h2>
+      <ul>
+        <li><b>Cek sebelum membeli.</b> Lihat tagihan, penghematan, dan apakah baterai balik modal pada tarif Anda.</li>
+        <li><b>Bandingkan ukuran dan tarif.</b> Lima penilaian investasi (NPV, imbal hasil, balik modal, subsidi yang diperlukan) untuk tarif tunggal atau dua tarif WBP/LWBP.</li>
+        <li><b>Tentukan ukuran sistem baru.</b> Optimalkan PLTS dan baterai sekaligus, atau salah satunya bila yang lain sudah terpasang.</li>
+        <li><b>Setel baterai yang sudah ada.</b> Pengoptimal isi malam mencari porsi pengisian dari jaringan yang paling menguntungkan.</li>
+        <li><b>Pahami aturan Indonesia.</b> Sejak Permen ESDM 2/2024, kelebihan listrik PLTS atap yang masuk ke jaringan tidak mengurangi tagihan, sehingga swakonsumsi dan baterai menjadi kuncinya.</li>
+      </ul>
+    </article>
+    <article class="card isi">
+      <h2>Asal metode</h2>
+      <p>Fungsi lab ini mengikuti alat riset PV-BESS Tool (PVBT) yang dijelaskan dalam makalah A. A. R. Mohamed, R. J. Best, X. A. Liu, dan D. J. Morrow, "A Comprehensive Robust Techno-Economic Analysis and Sizing Tool for the Small-Scale PV and BESS", <i>IEEE Transactions on Energy Conversion</i>, 2021, doi:10.1109/TEC.2021.3107103.</p>
+      <p>Versi ini ditulis sendiri oleh Electra Skill Academy dalam bahasa Indonesia dari metode yang dipublikasikan, dengan nilai awal untuk kondisi Indonesia (rupiah, tarif PLN, musim hujan dan kemarau). Lab ini tidak berafiliasi dengan penulis makalah, dan angkanya bisa berbeda dari alat aslinya. Contoh rumah di Inggris dari makalah tetap tersedia sebagai skenario pembanding.</p>
+      <div class="catatan warn"><b>Batasan.</b> Hasilnya indikatif, bukan pengganti desain teknik atau nasihat keuangan. Profil buatan adalah perkiraan; pakai data terukur untuk studi kelayakan yang akan diajukan ke bank.</div>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── ANALISIS + SIZING ───────────── -->
+<div class="kerja" id="kerja" hidden>
+<div class="kiri" id="masukan">
+
+  <div class="card">
+    <h2>Skenario awal</h2>
+    <div class="f wide"><label for="preset">Mulai dari contoh</label>
+      <select id="preset">
+        <option value="rumah">Rumah, tarif tunggal PLN</option>
+        <option value="pabrik">Pabrik, dua tarif WBP/LWBP</option>
+        <option value="inggris">Contoh makalah: rumah di Inggris</option>
+      </select></div>
+    <p class="ket">Memilih skenario mengisi semua kolom dengan nilai contoh dan membuat profilnya. Semua angka boleh Anda ganti.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">1</span>Data</h2>
+    <div class="baris" style="margin-top:6px">
+      <button type="button" class="btn" id="pilih-berkas">Unggah CSV / Excel</button>
+      <input type="file" id="berkas" accept=".csv,.txt,.xlsx" hidden>
+      <button type="button" class="btn dark" id="muat-contoh">Muat contoh</button>
+      <button type="button" class="btn bulat" id="bantuan-berkas" aria-expanded="false" aria-controls="format-berkas" title="Format berkas">?</button>
+    </div>
+    <div id="format-berkas" class="catatan" hidden>
+      <b>Format berkas.</b> CSV atau Excel (.xlsx, lembar pertama, angka saja). Satu baris per langkah waktu, tiga kolom:
+      <table style="margin:6px 0"><thead><tr><th>Kolom</th><th>Isi</th><th>Satuan</th></tr></thead><tbody>
+        <tr><td>1</td><td>Beban bangunan (termasuk AC dan pompa)</td><td>kW</td></tr>
+        <tr><td>2</td><td>Produksi PV untuk ukuran sistem Anda</td><td>kW</td></tr>
+        <tr><td>3</td><td>Pengisian kendaraan listrik (nol bila tidak ada)</td><td>kW</td></tr>
+      </tbody></table>
+      Satu tahun data dianjurkan; resolusi 10, 30, atau 60 menit diterima. Semua nilai berupa daya (kW), bukan energi, dan tidak negatif. Baris judul dan kolom tambahan boleh ada; pilih kolomnya di bawah.
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="f"><label for="resolusi">Resolusi data</label><select id="resolusi"><option value="10">10 menit</option><option value="30">30 menit</option><option value="60" selected>60 menit</option></select></div>
+    </div>
+    <div id="peta-kolom" hidden>
+      <div class="grid" style="margin-top:10px">
+        <div class="f"><label for="map-beban">Kolom beban</label><select id="map-beban"></select></div>
+        <div class="f"><label for="map-pv">Kolom PV</label><select id="map-pv"></select></div>
+        <div class="f"><label for="map-ev">Kolom EV</label><select id="map-ev"></select></div>
+      </div>
+      <div class="baris"><button type="button" class="btn" id="terapkan-kolom">Terapkan kolom</button></div>
+    </div>
+    <p class="status" id="status-data" role="status" aria-live="polite">Belum ada data.</p>
+    <p class="ket">Resolusi harus sama dengan berkas karena dipakai mengubah daya menjadi energi. Mengganti resolusi hanya bisa ke yang lebih kasar; jumlah hari tidak berubah.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">2</span>Buat profil</h2>
+    <h3 class="sub">Beban</h3>
+    <div class="grid">
+      <div class="f"><label for="gen-kwh">Energi per tahun <span class="u">[kWh]</span></label><input id="gen-kwh" type="number" step="10" min="0"></div>
+      <div class="f"><label for="gen-jenis">Jenis beban</label><select id="gen-jenis"><option value="rumah">Rumah (tropis)</option><option value="kantor">Kantor / komersial</option><option value="pabrik">Pabrik dua shift</option><option value="rumah4musim">Rumah (empat musim)</option></select></div>
+      <div class="f"><label for="gen-penghuni">Penghuni</label><input id="gen-penghuni" type="number" min="1" max="12" step="1"></div>
+      <div class="f"><label for="gen-ac">Jumlah AC</label><input id="gen-ac" type="number" min="0" max="10" step="1"></div>
+      <div class="f"><label for="gen-pemanas">Pemanas air listrik</label><select id="gen-pemanas"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+      <div class="f"><label for="gen-benih">Benih acak</label><input id="gen-benih" type="number" min="0" step="1"></div>
+    </div>
+    <div class="baris"><button type="button" class="btn" id="perkirakan">Perkirakan kWh rumah</button><button type="button" class="btn" data-buat="beban">Buat beban</button></div>
+
+    <h3 class="sub">PV</h3>
+    <div class="grid">
+      <div class="f"><label for="pv-kota">Kota</label><select id="pv-kota"></select></div>
+      <div class="f"><label for="pv-lat">Lintang <span class="u">[°]</span></label><input id="pv-lat" type="number" step="0.01"></div>
+      <div class="f"><label for="pv-lon">Bujur <span class="u">[°]</span></label><input id="pv-lon" type="number" step="0.01"></div>
+      <div class="f"><label for="pv-kwp">Ukuran PV <span class="u">[kWp]</span></label><input id="pv-kwp" type="number" step="0.1" min="0"></div>
+      <div class="f"><label for="pv-miring">Kemiringan <span class="u">[°]</span></label><input id="pv-miring" type="number" step="1" min="0" max="90"></div>
+      <div class="f"><label for="pv-azimut">Arah hadap <span class="u">[° kompas]</span></label><input id="pv-azimut" type="number" step="5" min="0" max="359"></div>
+      <div class="f"><label for="pv-yield">Yield spesifik <span class="u">[kWh/kWp/th]</span></label><input id="pv-yield" type="number" step="10" min="100"></div>
+      <div class="f"><label for="pv-basah">Turun di musim hujan <span class="u">[%]</span></label><input id="pv-basah" type="number" step="5" min="0" max="80"></div>
+    </div>
+    <div class="baris"><button type="button" class="btn" data-buat="pv">Buat PV</button></div>
+    <p class="ket">Arah hadap: 0° utara, 90° timur, 180° selatan, 270° barat. Di selatan khatulistiwa panel dihadapkan ke utara.</p>
+
+    <h3 class="sub">Kendaraan listrik (EV)</h3>
+    <div class="grid">
+      <div class="f"><label for="ev-kw">Daya charger <span class="u">[kW]</span></label><input id="ev-kw" type="number" step="0.1" min="0.1"></div>
+      <div class="f"><label for="ev-km">Jarak <span class="u">[km/minggu]</span></label><input id="ev-km" type="number" step="10" min="0"></div>
+      <div class="f"><label for="ev-porsi">Diisi di rumah <span class="u">[%]</span></label><input id="ev-porsi" type="number" step="5" min="0" max="100"></div>
+      <div class="f"><label for="ev-baterai">Baterai mobil <span class="u">[kWh]</span></label><input id="ev-baterai" type="number" step="1" min="1"></div>
+      <div class="f"><label for="ev-jam">Jam colok</label><input id="ev-jam" type="number" step="0.5" min="0" max="23.5"></div>
+      <div class="f"><label for="ev-benih">Benih acak</label><input id="ev-benih" type="number" min="0" step="1"></div>
+    </div>
+    <div class="baris"><button type="button" class="btn" data-buat="ev">Buat EV</button></div>
+    <p class="status" id="status-ev"></p>
+    <p class="ket">PV memakai model langit cerah yang disetel ke yield spesifik; EV dihitung dari jarak tempuh dengan 0,18 kWh/km. Rinciannya ada di Metode &amp; asumsi.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">3</span>Sistem</h2>
+    <div class="pilih" role="radiogroup" aria-label="Susunan sistem">
+      <label><input type="radio" name="sistem" value="baterai"> Baterai saja</label>
+      <label><input type="radio" name="sistem" value="baterai_pv"> Baterai + PV</label>
+      <label><input type="radio" name="sistem" value="baterai_ev_pv"> Baterai + EV + PV</label>
+    </div>
+    <h3 class="sub">Baterai (BESS)</h3>
+    <div class="grid">
+      <div class="f"><label for="bess-kwh">Kapasitas <span class="u">[kWh]</span></label><input id="bess-kwh" type="number" step="0.1" min="0"></div>
+      <div class="f"><label for="bess-kw">Daya <span class="u">[kW]</span></label><input id="bess-kw" type="number" step="0.1" min="0"></div>
+      <div class="f"><label for="bess-dod">Kedalaman pakai (DoD) <span class="u">[%]</span></label><input id="bess-dod" type="number" step="0.5" min="1" max="100"></div>
+      <div class="f"><label for="bess-eff">Efisiensi bolak-balik <span class="u">[%]</span></label><input id="bess-eff" type="number" step="0.25" min="30" max="100"></div>
+      <div class="f"><label for="bess-garansi">Garansi <span class="u">[tahun]</span></label><input id="bess-garansi" type="number" step="1" min="1"></div>
+      <div class="f"><label for="bess-harga">Harga terpasang <span class="u">[<span class="mu">Rp</span>/kWh]</span></label><input id="bess-harga" type="number" step="any" min="0"></div>
+      <div class="f"><label for="bess-suhu">Suhu sel rata-rata <span class="u">[°C]</span></label><input id="bess-suhu" type="number" step="1"></div>
+      <div class="f"><label for="bess-minsoh">SoH akhir umur <span class="u">[%]</span></label><input id="bess-minsoh" type="number" step="5" min="20" max="95"></div>
+    </div>
+    <h3 class="sub">PV</h3>
+    <div class="grid">
+      <div class="f"><label for="pv-umur">Umur PV <span class="u">[tahun]</span></label><input id="pv-umur" type="number" step="1" min="1"></div>
+      <div class="f"><label for="pv-harga">Harga terpasang <span class="u">[<span class="mu">Rp</span>/kWp]</span></label><input id="pv-harga" type="number" step="any" min="0"></div>
+      <div class="f"><label for="pv-deg">Penurunan keluaran <span class="u">[%/th]</span></label><input id="pv-deg" type="number" step="0.1" min="0"></div>
+      <div class="f"><label for="pv-om">O&amp;M <span class="u">[% modal/th]</span></label><input id="pv-om" type="number" step="0.1" min="0"></div>
+    </div>
+    <p class="ket">Ukuran PV diisi di bagian 2 (Buat profil).</p>
+    <h3 class="sub">Asumsi ekonomi</h3>
+    <div class="grid">
+      <div class="f"><label for="eko-diskonto">Tingkat diskonto <span class="u">[%]</span></label><input id="eko-diskonto" type="number" step="0.1"></div>
+      <div class="f"><label for="eko-inflasi">Kenaikan harga listrik <span class="u">[%/th]</span></label><input id="eko-inflasi" type="number" step="0.1"></div>
+      <div class="f"><label for="eko-turun">Turun harga baterai <span class="u">[%/th]</span></label><input id="eko-turun" type="number" step="0.5"></div>
+      <div class="f"><label for="eko-tahun">Tahun pasang</label><input id="eko-tahun" type="number" step="1"></div>
+    </div>
+    <div id="blok-isi">
+      <h3 class="sub">Kontrol baterai: isi malam</h3>
+      <div class="grid" id="isi-musim"></div>
+      <p class="ket">Porsi ruang kosong baterai yang diisi dari jaringan saat tarif murah, untuk dipakai di jam mahal. Nilai tinggi menangkap selisih tarif lebih banyak, tetapi menyisakan lebih sedikit ruang untuk surplus surya.</p>
+      <div class="baris"><button type="button" class="btn" id="optimalkan-isi">Optimalkan isi malam</button><span class="muted small">Perkiraan: beberapa detik.</span></div>
+      <p class="status" id="status-isi" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">4</span>Tarif</h2>
+    <div class="grid">
+      <div class="f wide"><label for="tarif-jenis">Jenis tarif</label><select id="tarif-jenis"><option value="tunggal">Tarif tunggal (satu harga)</option><option value="dua">Dua tarif (jam murah dan jam mahal)</option></select></div>
+      <div class="f"><label for="tarif-normal"><span id="lbl-normal">Tarif</span> <span class="u">[<span class="mu">Rp</span>/kWh]</span></label><input id="tarif-normal" type="number" step="any" min="0"></div>
+      <div class="f dua-saja"><label for="tarif-murah">Tarif murah / LWBP <span class="u">[<span class="mu">Rp</span>/kWh]</span></label><input id="tarif-murah" type="number" step="any" min="0"></div>
+      <div class="f dua-saja"><label for="jam-mulai"><span class="lbl-jendela-a">Jam murah mulai</span></label><input id="jam-mulai" type="number" min="0" max="23" step="1"></div>
+      <div class="f dua-saja"><label for="jam-akhir"><span class="lbl-jendela-a2">Jam murah berakhir</span></label><input id="jam-akhir" type="number" min="0" max="24" step="1"></div>
+      <div class="f dua-saja uk-saja"><label for="jam-mulai-b">Jam murah mulai, Apr–Sep</label><input id="jam-mulai-b" type="number" min="0" max="23" step="1"></div>
+      <div class="f dua-saja uk-saja"><label for="jam-akhir-b">Jam murah berakhir, Apr–Sep</label><input id="jam-akhir-b" type="number" min="0" max="24" step="1"></div>
+      <div class="f"><label for="tarif-tetap">Biaya tetap <span class="u">[<span class="mu">Rp</span>/bulan]</span></label><input id="tarif-tetap" type="number" step="any" min="0"></div>
+      <div class="f"><label for="tarif-ekspor">Harga ekspor <span class="u">[<span class="mu">Rp</span>/kWh]</span></label><input id="tarif-ekspor" type="number" step="any" min="0"></div>
+      <div class="f"><label for="tarif-batas">Batas ekspor <span class="u">[kW]</span></label><input id="tarif-batas" type="number" step="any" min="0" placeholder="tanpa batas"></div>
+    </div>
+    <p class="ket" id="ket-tarif"></p>
+    <label class="cek"><input type="checkbox" id="multi-tahun"><span>Simulasi multi-tahun dengan penyusutan kapasitas <span class="muted small">(menambah beberapa detik)</span></span></label>
+    <div class="baris"><button type="button" class="btn pri" id="jalankan">Jalankan analisis</button><span class="muted small">Perkiraan waktu: beberapa detik.</span></div>
+    <p class="status" id="status-jalan" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="kanan">
+  <!-- hasil analisis -->
+  <section data-view="analisis" hidden>
+    <div class="card">
+      <h2>Hasil analisis <span class="top-sp" style="flex:1"></span><button type="button" class="btn" id="cetak-analisis" disabled>Cetak laporan</button></h2>
+      <div id="hasil-analisis"><div class="kosong"><b>Belum ada hasil</b>Muat contoh atau unggah data, lalu tekan "Jalankan analisis".</div></div>
+    </div>
+  </section>
+  <!-- sizing -->
+  <section data-view="sizing" hidden>
+    <div class="card">
+      <h2>Ruang pencarian</h2>
+      <p class="ket">Memakai profil beban, PV, EV, tarif, dan harga dari kolom kiri. Daya baterai mengikuti kapasitasnya lewat rasio daya terhadap energi.</p>
+      <div class="grid" style="margin-top:10px">
+        <div class="f wide"><label for="cari-mode">Apa yang ingin ditentukan ukurannya?</label><select id="cari-mode"><option value="keduanya">PV dan baterai (sistem baru)</option><option value="pv">PV saja (baterai sudah terpasang)</option><option value="bess">Baterai saja (PV sudah terpasang)</option></select></div>
+        <div class="f pv-cari"><label for="cari-pv-lo">PV terkecil <span class="u">[kWp]</span></label><input id="cari-pv-lo" type="number" step="0.1" min="0"></div>
+        <div class="f pv-cari"><label for="cari-pv-hi">PV terbesar <span class="u">[kWp]</span></label><input id="cari-pv-hi" type="number" step="0.1" min="0"></div>
+        <div class="f bess-cari"><label for="cari-b-lo">Baterai terkecil <span class="u">[kWh]</span></label><input id="cari-b-lo" type="number" step="0.1" min="0"></div>
+        <div class="f bess-cari"><label for="cari-b-hi">Baterai terbesar <span class="u">[kWh]</span></label><input id="cari-b-hi" type="number" step="0.1" min="0"></div>
+        <div class="f bess-cari"><label for="cari-rasio">Rasio daya/energi <span class="u">[kW per kWh]</span></label><input id="cari-rasio" type="number" step="0.05" min="0.05"></div>
+      </div>
+      <div class="baris"><button type="button" class="btn pri" id="jalankan-ukuran">Jalankan optimasi ukuran</button><span class="muted small">Perkiraan: beberapa detik sampai setengah menit.</span></div>
+      <progress id="progres-ukuran" max="1" value="0" hidden></progress>
+      <p class="status" id="status-ukuran" role="status" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2>Hasil sizing <span class="top-sp" style="flex:1"></span><button type="button" class="btn" id="cetak-ukuran" disabled>Cetak laporan</button></h2>
+      <div id="hasil-ukuran"><div class="kosong"><b>Belum ada hasil</b>Tekan "Jalankan optimasi ukuran" untuk mencari ukuran terbaik.</div></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ───────────── METODE ───────────── -->
+<section data-view="metode" hidden>
+  <div class="card isi">
+    <h2>Metode &amp; asumsi</h2>
+    <p class="muted">Semua tentang masukan, cara hasil dihitung, dan asal datanya.</p>
+
+    <h3>1. Apa yang dikerjakan lab ini</h3>
+    <p>Lab mengambil satu tahun data daya (beban bangunan, produksi surya, dan pengisian kendaraan listrik bila ada), lalu menyimulasikan bagaimana baterai akan bekerja langkah demi langkah pada tarif listrik Anda. Dari situ keluar tagihan dengan dan tanpa sistem, penghematan per tahun, kesehatan baterai setelah setahun, dan lima penilaian investasi.</p>
+
+    <h3>2. Data Anda sendiri (CSV / Excel)</h3>
+    <ul>
+      <li>Satu baris per langkah waktu, sampai tiga kolom: beban, produksi PV, dan pengisian EV, semuanya dalam kW (daya, bukan kWh).</li>
+      <li>Satu tahun dianjurkan agar pola musim lengkap. Bila kurang dari setahun, hasil energi dan tagihan disetarakan ke 365 hari.</li>
+      <li>Nilai negatif dipotong menjadi nol. Baris judul dan kolom tambahan boleh ada.</li>
+      <li>Produksi PV di berkas harus sesuai dengan ukuran PV yang diisi di bagian 2.</li>
+    </ul>
+
+    <h3>3. Profil beban</h3>
+    <p>Pembuat profil menyusun bentuk harian khas (rumah tropis dengan puncak malam, kantor dengan beban siang, pabrik dua shift, atau rumah di iklim empat musim), menambah variasi antarhari dari benih acak, lalu menyetelnya agar jumlah setahun sama dengan kWh yang Anda isi. Benih yang sama selalu menghasilkan profil yang sama.</p>
+    <div class="rumus">Perkiraan kWh rumah per tahun ≈ 500 + 300 × penghuni + 1.100 × jumlah AC + 600 bila ada pemanas air listrik</div>
+    <p>Angka 1.100 kWh per AC setara AC ±0,8 kW yang menyala sekitar 4 jam per hari. Ini perkiraan kasar; rekening listrik 12 bulan terakhir selalu lebih baik.</p>
+
+    <h3>4. Produksi PV</h3>
+    <p>Bentuk harian dihitung dari posisi matahari untuk lintang, bujur, kemiringan, dan arah hadap panel: iradiasi global langit cerah dari rumus Haurwitz, iradiasi langsung dari pelemahan massa udara (Meinel), dan langit difus isotropik (Liu dan Jordan) pada bidang miring. Faktor awan harian kemudian disetel sehingga produksi setahun sama dengan <b>yield spesifik</b> yang Anda isi, dengan hari-hari di musim hujan dibuat lebih redup.</p>
+    <p>Nilai awal 1.350 kWh/kWp per tahun adalah angka contoh untuk Indonesia. Ganti dengan angka lokasi Anda dari studi iradiasi (misalnya Global Solar Atlas atau PVGIS) atau dari data produksi terukur. Model ini cocok untuk latihan dan perbandingan, bukan untuk yield yang akan dibiayai bank.</p>
+
+    <h3>5. Pengisian kendaraan listrik</h3>
+    <p>Energi mingguan = jarak tempuh × 0,18 kWh/km × porsi yang diisi di rumah. Satu sesi mengisi paling banyak setengah kapasitas baterai mobil, dimulai sekitar jam colok dengan daya charger. Pengisian pintar dan vehicle-to-grid tidak dimodelkan; mobil mengisi begitu dicolok.</p>
+
+    <h3>6. Tarif</h3>
+    <ul>
+      <li><b>Tarif tunggal.</b> Satu harga sepanjang hari. Baterai hanya bisa menghemat dengan menyimpan surplus surya.</li>
+      <li><b>Dua tarif.</b> Ada jam murah dan jam mahal. Baterai membeli di jam murah dan memakainya di jam mahal; inilah fungsi setelan isi malam.</li>
+    </ul>
+    <p><b>Nilai awal Indonesia.</b> Tarif rumah tangga nonsubsidi R-1 1.300 sampai 2.200 VA Rp 1.444,70 per kWh (berlaku sepanjang 2026). Untuk pelanggan bisnis dan industri besar, contoh dua tarif memakai LWBP Rp 1.035,78 per kWh dan WBP = K × LWBP dengan K = 1,4, serta WBP pukul 17.00 sampai 22.00. Angka dua tarif ini adalah contoh; periksa tagihan dan ketetapan tarif PLN yang berlaku untuk golongan Anda.</p>
+    <p><b>Ekspor.</b> Menurut Permen ESDM Nomor 2 Tahun 2024, kelebihan energi PLTS atap yang masuk ke jaringan tidak diperhitungkan dalam tagihan pelanggan. Karena itu harga ekspor awal adalah nol. Sistem yang sudah beroperasi sebelum aturan itu masih mengikuti ketentuan peralihan. Batas ekspor memangkas daya yang melewati batas; bagian yang terpangkas tidak dibayar.</p>
+
+    <h3>7. Harga baterai dan PV</h3>
+    <p>Harga adalah biaya terpasang (peralatan, inverter, dan pemasangan). Nilai awalnya angka contoh, bukan hasil survei harga; pakai penawaran yang Anda terima. Sebanyak 15% harga baterai dianggap biaya tetap yang tidak ikut turun, sehingga baterai pengganti menjadi lebih murah hanya untuk 85% sisanya.</p>
+
+    <h3>8. Asumsi ekonomi</h3>
+    <ul>
+      <li><b>Tingkat diskonto</b> mengubah penghematan di masa depan menjadi nilai hari ini. Makin tinggi, makin kecil nilai penghematan masa depan.</li>
+      <li><b>Kenaikan harga listrik</b> menaikkan nilai penghematan tiap tahun.</li>
+      <li><b>Turun harga baterai</b> menentukan seberapa murah baterai pengganti.</li>
+      <li><b>Tahun pasang</b> menjadi patokan jadwal penggantian.</li>
+    </ul>
+
+    <h3>9. Cara baterai dikendalikan</h3>
+    <ol>
+      <li><b>Isi dari surplus surya</b> saat produksi melebihi beban (beban bersih di bawah nol).</li>
+      <li><b>Lepas</b> saat beban melebihi produksi surya. Pada dua tarif, baterai ditahan selama jam murah supaya energinya dipakai di jam mahal.</li>
+      <li><b>Isi malam</b> dari jaringan saat jam murah dimulai, sebanyak porsi ruang kosong yang Anda tetapkan per musim.</li>
+    </ol>
+    <p>Daya isi dan lepas dibatasi daya baterai. Energi yang bisa dipakai = kapasitas × DoD × SoH. Rugi-rugi dibagi rata: efisiensi sekali jalan = akar dari efisiensi bolak-balik. Baterai hanya melayani beban, tidak mengekspor ke jaringan.</p>
+
+    <h3>10. Kesehatan dan umur baterai</h3>
+    <p>State of health (SoH) adalah bagian kapasitas awal yang masih tersedia. Lab menghitung siklus dari profil SoC hasil simulasi dengan metode rainflow (ASTM E1049-85), lalu memakai model penuaan Li-ion Xu dkk. (2018):</p>
+    <div class="rumus">f<sub>d</sub> = Σ n<sub>i</sub> · S<sub>δ</sub>(DoD<sub>i</sub>) · S<sub>σ</sub>(SoC<sub>i</sub>) · S<sub>T</sub>(T) + k<sub>t</sub> · t · S<sub>σ</sub>(SoC rata-rata) · S<sub>T</sub>(T)<br>SoH = α · e<sup>−β f<sub>d</sub></sup> + (1 − α) · e<sup>−f<sub>d</sub></sup></div>
+    <p>Siklus yang dalam, SoC rata-rata yang tinggi, dan suhu yang panas mempercepat penuaan. Suhu sel rata-rata di Indonesia umumnya lebih tinggi daripada 25 °C acuan model, kecuali ruang baterainya berpendingin. Umur dari degradasi adalah tahun saat SoH menyentuh batas akhir umur, dengan anggapan tiap tahun menua sama seperti tahun yang disimulasikan.</p>
+
+    <h3>11. Hasil investasi</h3>
+    <ul>
+      <li><b>Total hemat</b>: jumlah seluruh penghematan masa depan, didiskonto ke hari ini.</li>
+      <li><b>NPV</b>: total hemat dikurangi nilai kini biaya. Positif berarti layak.</li>
+      <li><b>AROI</b>: imbal hasil rata-rata per tahun = NPV ÷ biaya ÷ jumlah tahun.</li>
+      <li><b>Balik modal</b>: tahun saat penghematan terdiskonto menutup biaya. "Tidak tercapai" berarti tidak balik modal dalam umur yang dinilai.</li>
+      <li><b>Subsidi yang diperlukan</b>: dukungan per kWp atau per kWh yang membuat investasi impas (nol bila sudah layak).</li>
+    </ul>
+    <div class="rumus">Hemat PV tahun y = hemat tahun pertama × (1 − penurunan keluaran)<sup>y−1</sup> × (1 + kenaikan harga listrik)<sup>y−1</sup> − O&amp;M<br>Hemat baterai tahun y = hemat tahun pertama × SoH di tengah tahun itu × (1 + kenaikan harga listrik)<sup>y−1</sup><br>NPV = Σ arus kas<sub>y</sub> ÷ (1 + diskonto)<sup>y</sup> − modal awal</div>
+    <p>Lima penilaian ditampilkan: PV saja, baterai saja selama garansi, baterai saja selama umur dari degradasi, dan PV + baterai untuk kedua anggapan umur. Pada PV + baterai, baterai diganti tiap habis umurnya sampai umur PV berakhir, dan biaya penggantian didiskonto ke hari ini.</p>
+
+    <h3>12. Simulasi multi-tahun (opsional)</h3>
+    <p>Kapasitas baterai menyusut tahun demi tahun, dan tiap tahun disimulasikan ulang dengan baterai yang lebih kecil, sehingga penghematannya ikut turun. Simulasi berhenti saat SoH menyentuh batas akhir umur, lalu menampilkan NPV, balik modal, dan tabel per tahun.</p>
+
+    <h3>13. Cara kerja sizing</h3>
+    <ul>
+      <li>Pencarian kisi: setiap ukuran di antara batas dievaluasi dengan simulasi setahun penuh, dan NPV terbaik disimpan. Hasilnya deterministik.</li>
+      <li>Profil PV dianggap milik ukuran PV di bagian 2; ukuran lain diskalakan sebanding.</li>
+      <li>Daya baterai = kapasitas × rasio daya/energi.</li>
+      <li>Dua skenario umur: baterai diganti saat garansi habis, atau saat umur dari degradasinya habis. Tiap baterai pengganti dipilih ukurannya sendiri dengan harga pada tahun pemasangannya.</li>
+      <li>Pada dua tarif, porsi isi malam ikut dioptimalkan untuk ukuran terbaik, lalu pencarian diulang dengan porsi itu.</li>
+      <li>NPV tiap baterai pengganti didiskonto ke tahun nol menurut tahun pemasangannya.</li>
+    </ul>
+
+    <h3>14. Batasan</h3>
+    <ul>
+      <li>Tahun cuaca dan beban yang sama diulang; tahun nyata berbeda-beda.</li>
+      <li>Penghematan baterai dianggap sebanding dengan kapasitas yang tersisa.</li>
+      <li>Tidak ada pemodelan pemadaman atau cadangan daya, biaya kVA, denda kVArh, atau batas impor.</li>
+      <li>Baterai yang belum habis umurnya di akhir proyek tidak diberi nilai sisa.</li>
+      <li>Model penuaan adalah pendekatan dari literatur untuk satu jenis sel, bukan jaminan umur produk mana pun.</li>
+      <li>Harga dan tarif adalah potret sesaat dan sering berubah.</li>
+    </ul>
+
+    <h3>Acuan</h3>
+    <ol>
+      <li>A. A. R. Mohamed, R. J. Best, X. A. Liu, D. J. Morrow, "A Comprehensive Robust Techno-Economic Analysis and Sizing Tool for the Small-Scale PV and BESS", IEEE Transactions on Energy Conversion, 2021. doi:10.1109/TEC.2021.3107103</li>
+      <li>B. Xu, A. Oudalov, A. Ulbig, G. Andersson, D. S. Kirschen, "Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment", IEEE Transactions on Smart Grid 9(2), 2018. doi:10.1109/TSG.2016.2578950</li>
+      <li>ASTM E1049-85, "Standard Practices for Cycle Counting in Fatigue Analysis".</li>
+      <li>J. A. Duffie, W. A. Beckman, <i>Solar Engineering of Thermal Processes</i>, Wiley.</li>
+      <li>B. Haurwitz, "Insolation in relation to cloudiness and cloud density", Journal of Meteorology, 1945.</li>
+      <li>B. Y. H. Liu, R. C. Jordan, "The interrelationship and characteristic distribution of direct, diffuse and total solar radiation", Solar Energy 4(3), 1960.</li>
+      <li>A. B. Meinel, M. P. Meinel, <i>Applied Solar Energy</i>, Addison-Wesley, 1976.</li>
+      <li>Peraturan Menteri ESDM Nomor 2 Tahun 2024 tentang PLTS Atap yang Terhubung pada Jaringan Tenaga Listrik Pemegang IUPTLU.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script src="pv-bess-engine.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const E = window.PVBESS;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const F = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nilaiF = (id, d = 0) => E.num(F(id).value, d);
+
+/* ───────────── data tetap ───────────── */
+const MUSIM = {
+  id: [{ nama: 'Musim hujan (Nov–Mar)', bulan: [10, 11, 0, 1, 2] }, { nama: 'Musim kemarau (Apr–Okt)', bulan: [3, 4, 5, 6, 7, 8, 9] }],
+  uk: [{ nama: 'Musim dingin (Des–Feb)', bulan: [11, 0, 1] }, { nama: 'Musim semi (Mar–Mei)', bulan: [2, 3, 4] }, { nama: 'Musim panas (Jun–Agu)', bulan: [5, 6, 7] }, { nama: 'Musim gugur (Sep–Nov)', bulan: [8, 9, 10] }]
+};
+const KOTA = [
+  ['Jakarta', -6.21, 106.85, 7], ['Surabaya', -7.26, 112.75, 7], ['Bandung', -6.91, 107.61, 7], ['Semarang', -6.97, 110.42, 7], ['Medan', 3.59, 98.67, 7],
+  ['Makassar', -5.15, 119.43, 8], ['Denpasar', -8.65, 115.22, 8], ['Balikpapan', -1.27, 116.83, 8], ['Kupang', -10.18, 123.61, 8], ['Jayapura', -2.53, 140.72, 9],
+  ['Belfast (contoh makalah)', 54.60, -5.93, 0]
+];
+const PRESET = {
+  rumah: {
+    musim: 'id', uang: { simbol: 'Rp', desimal: 0 }, sistem: 'baterai_pv', kota: 'Jakarta', zona: 7,
+    f: { 'gen-kwh': 3900, 'gen-jenis': 'rumah', 'gen-penghuni': 4, 'gen-ac': 2, 'gen-pemanas': 0, 'gen-benih': 1,
+      'pv-lat': -6.21, 'pv-lon': 106.85, 'pv-kwp': 2, 'pv-miring': 10, 'pv-azimut': 0, 'pv-yield': 1350, 'pv-basah': 20,
+      'ev-kw': 7.4, 'ev-km': 200, 'ev-porsi': 75, 'ev-baterai': 60, 'ev-jam': 18, 'ev-benih': 1,
+      'bess-kwh': 5, 'bess-kw': 2.5, 'bess-dod': 90, 'bess-eff': 90, 'bess-garansi': 10, 'bess-harga': 8000000, 'bess-suhu': 30, 'bess-minsoh': 60,
+      'pv-umur': 25, 'pv-harga': 14000000, 'pv-deg': 0.5, 'pv-om': 1,
+      'eko-diskonto': 6, 'eko-inflasi': 3, 'eko-turun': 5, 'eko-tahun': 2026,
+      'tarif-jenis': 'tunggal', 'tarif-normal': 1444.7, 'tarif-murah': 1444.7, 'jam-mulai': 22, 'jam-akhir': 17, 'jam-mulai-b': 22, 'jam-akhir-b': 17, 'tarif-tetap': 0, 'tarif-ekspor': 0, 'tarif-batas': '',
+      'cari-pv-lo': 1, 'cari-pv-hi': 6, 'cari-b-lo': 2, 'cari-b-hi': 12, 'cari-rasio': 0.5 },
+    isi: [0, 0]
+  },
+  pabrik: {
+    musim: 'id', uang: { simbol: 'Rp', desimal: 0 }, sistem: 'baterai_pv', kota: 'Jakarta', zona: 7,
+    f: { 'gen-kwh': 3000000, 'gen-jenis': 'pabrik', 'gen-penghuni': 4, 'gen-ac': 2, 'gen-pemanas': 0, 'gen-benih': 1,
+      'pv-lat': -6.21, 'pv-lon': 106.85, 'pv-kwp': 500, 'pv-miring': 10, 'pv-azimut': 0, 'pv-yield': 1350, 'pv-basah': 20,
+      'ev-kw': 22, 'ev-km': 0, 'ev-porsi': 100, 'ev-baterai': 60, 'ev-jam': 8, 'ev-benih': 1,
+      'bess-kwh': 500, 'bess-kw': 250, 'bess-dod': 90, 'bess-eff': 90, 'bess-garansi': 10, 'bess-harga': 6000000, 'bess-suhu': 30, 'bess-minsoh': 60,
+      'pv-umur': 25, 'pv-harga': 10000000, 'pv-deg': 0.5, 'pv-om': 1,
+      'eko-diskonto': 8, 'eko-inflasi': 3, 'eko-turun': 5, 'eko-tahun': 2026,
+      'tarif-jenis': 'dua', 'tarif-normal': 1450.09, 'tarif-murah': 1035.78, 'jam-mulai': 22, 'jam-akhir': 17, 'jam-mulai-b': 22, 'jam-akhir-b': 17, 'tarif-tetap': 0, 'tarif-ekspor': 0, 'tarif-batas': '',
+      'cari-pv-lo': 200, 'cari-pv-hi': 1000, 'cari-b-lo': 100, 'cari-b-hi': 1000, 'cari-rasio': 0.5 },
+    isi: [50, 30]
+  },
+  inggris: {
+    musim: 'uk', uang: { simbol: '£', desimal: 2 }, sistem: 'baterai_ev_pv', kota: 'Belfast (contoh makalah)', zona: 0,
+    f: { 'gen-kwh': 3750, 'gen-jenis': 'rumah4musim', 'gen-penghuni': 3, 'gen-ac': 0, 'gen-pemanas': 0, 'gen-benih': 1,
+      'pv-lat': 54.6, 'pv-lon': -5.93, 'pv-kwp': 3.3, 'pv-miring': 35, 'pv-azimut': 180, 'pv-yield': 860, 'pv-basah': 0,
+      'ev-kw': 7.4, 'ev-km': 193, 'ev-porsi': 75, 'ev-baterai': 60, 'ev-jam': 18, 'ev-benih': 1,
+      'bess-kwh': 6.5, 'bess-kw': 3.3, 'bess-dod': 94.5, 'bess-eff': 90.25, 'bess-garansi': 10, 'bess-harga': 1421, 'bess-suhu': 25, 'bess-minsoh': 60,
+      'pv-umur': 30, 'pv-harga': 1700, 'pv-deg': 0, 'pv-om': 0,
+      'eko-diskonto': 4, 'eko-inflasi': 4, 'eko-turun': 8, 'eko-tahun': 2026,
+      'tarif-jenis': 'dua', 'tarif-normal': 0.3965, 'tarif-murah': 0.1895, 'jam-mulai': 1, 'jam-akhir': 8, 'jam-mulai-b': 2, 'jam-akhir-b': 9, 'tarif-tetap': 4.39, 'tarif-ekspor': 0.1188, 'tarif-batas': 3.68,
+      'cari-pv-lo': 1, 'cari-pv-hi': 6, 'cari-b-lo': 4.5, 'cari-b-hi': 13.5, 'cari-rasio': 0.5 },
+    isi: [70, 23, 0, 45]
+  }
+};
+const WARNA = { s1: '#257de0', s2: '#f47230', s3: '#00b894', s4: '#6a4ce2' };
+
+const state = { preset: 'rumah', musim: MUSIM.id, uang: PRESET.rumah.uang, zona: 7, profil: null, mentah: null, tabel: null, sumber: null, hasil: null, ukuran: null, tampil: { mulai: 0, rentang: 7 } };
+
+/* ───────────── format ───────────── */
+const angka = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, '−') : '–';
+const uang = (v, d) => { if (!Number.isFinite(v)) return '–'; const des = d == null ? 0 : d; return (v < 0 ? '−' : '') + state.uang.simbol + ' ' + angka(Math.abs(v), des); };
+const uangRingkas = (v) => {
+  if (!Number.isFinite(v)) return '–';
+  const a = Math.abs(v), t = v < 0 ? '−' : '';
+  if (state.uang.simbol !== 'Rp') return uang(v, 0);
+  if (a >= 1e9) return `${t}Rp ${angka(a / 1e9, 2)} miliar`;
+  if (a >= 1e6) return `${t}Rp ${angka(a / 1e6, a >= 1e8 ? 0 : 1)} juta`;
+  return uang(v, 0);
+};
+const persen = (v, d = 1) => Number.isFinite(v) ? angka(v * 100, d) + '%' : '–';
+const tanggal = (hari) => { const h = ((Math.round(hari) % 365) + 365) % 365, b = E.bulanDari(h); let awal = 0; for (let i = 0; i < b; i++) awal += E.HARI_BULAN[i]; return `${h - awal + 1} ${E.NAMA_BULAN[b]}`; };
+const kelasTanda = (v) => v < 0 ? 'neg' : (v > 0 ? 'pos' : '');
+const pesan = (id, teks, jenis) => { const el = F(id); el.textContent = teks || ''; el.className = 'status' + (jenis ? ' ' + jenis : ''); };
+
+/* ───────────── navigasi ───────────── */
+function buka(nama) {
+  $$('.nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.buka === nama)));
+  const kerja = nama === 'analisis' || nama === 'sizing';
+  F('kerja').hidden = !kerja;
+  $$('section[data-view]').forEach((s) => { s.hidden = s.dataset.view !== nama; });
+  if (kerja) requestAnimationFrame(() => $$('.grafik').forEach((g) => g._gambar && g._gambar()));
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+/* ───────────── preset dan kolom ───────────── */
+function tataMusim(isi) {
+  F('isi-musim').innerHTML = state.musim.map((m, i) => `<div class="f"><label for="isi-${i}">${esc(m.nama)} <span class="u">[% ruang kosong]</span></label><input id="isi-${i}" type="number" min="0" max="100" step="5" value="${isi && isi[i] != null ? isi[i] : 0}"></div>`).join('');
+}
+function tataTarif() {
+  const dua = F('tarif-jenis').value === 'dua', uk = state.preset === 'inggris';
+  $$('.dua-saja').forEach((e) => { e.hidden = !dua || (e.classList.contains('uk-saja') && !uk); });
+  F('lbl-normal').textContent = dua ? 'Tarif mahal / WBP' : 'Tarif';
+  $('.lbl-jendela-a').textContent = uk ? 'Jam murah mulai, Okt–Mar' : 'Jam murah mulai';
+  $('.lbl-jendela-a2').textContent = uk ? 'Jam murah berakhir, Okt–Mar' : 'Jam murah berakhir';
+  F('optimalkan-isi').disabled = !dua;
+  F('ket-tarif').textContent = uk
+    ? 'Contoh makalah: tarif Economy 7 di Irlandia Utara (siang dan malam) dalam pound per kWh, dengan jam murah yang bergeser antara musim dingin dan musim panas.'
+    : (dua ? 'Jam murah dari pukul mulai sampai pukul berakhir; di luar itu berlaku tarif mahal (WBP). Contoh: jam murah 22 sampai 17 berarti WBP pukul 17.00 sampai 22.00. Harga ekspor nol mengikuti Permen ESDM 2/2024.'
+      : 'Harga ekspor nol mengikuti Permen ESDM 2/2024: kelebihan listrik PLTS atap yang masuk ke jaringan tidak mengurangi tagihan.');
+}
+function tataCari() {
+  const m = F('cari-mode').value;
+  $$('.pv-cari').forEach((e) => { e.hidden = m === 'bess'; });
+  $$('.bess-cari').forEach((e) => { e.hidden = m === 'pv'; });
+}
+function terapkanPreset(nama) {
+  const p = PRESET[nama]; state.preset = nama; state.musim = MUSIM[p.musim]; state.uang = p.uang; state.zona = p.zona;
+  for (const id in p.f) F(id).value = p.f[id];
+  $$('.mu').forEach((e) => { e.textContent = p.uang.simbol; });
+  F('pv-kota').value = p.kota;
+  $$('input[name=sistem]').forEach((r) => { r.checked = r.value === p.sistem; });
+  tataMusim(p.isi); tataTarif(); tataCari(); infoEV();
+  state.hasil = null; state.ukuran = null; tampilkanAnalisis(); tampilkanUkuran();
+  muatContoh();
+}
+
+/* ───────────── profil ───────────── */
+const dtKini = () => parseInt(F('resolusi').value, 10);
+const opsiBeban = (dt) => ({ kwhTahun: nilaiF('gen-kwh', 0), jenis: F('gen-jenis').value, benih: nilaiF('gen-benih', 1), dt });
+const opsiPV = (dt) => ({ lat: nilaiF('pv-lat', -6.2), lon: nilaiF('pv-lon', 106.8), zona: state.zona, kwp: nilaiF('pv-kwp', 0), miring: nilaiF('pv-miring', 10), azimut: nilaiF('pv-azimut', 0), yieldSpesifik: nilaiF('pv-yield', 1350), turunBasah: nilaiF('pv-basah', 0), bulanBasah: state.musim[0].bulan, benih: nilaiF('gen-benih', 1), dt });
+const opsiEV = (dt) => ({ kwCharger: nilaiF('ev-kw', 7.4), kmMinggu: nilaiF('ev-km', 0), porsiRumah: nilaiF('ev-porsi', 75), kwhBaterai: nilaiF('ev-baterai', 60), jamColok: nilaiF('ev-jam', 18), benih: nilaiF('ev-benih', 1), dt });
+function infoEV() {
+  const r = E.rencanaEV(opsiEV(60));
+  pesan('status-ev', r.kwhMinggu ? `≈ ${angka(r.kwhMinggu, 1)} kWh/minggu diisi di rumah → ${angka(r.sesiMinggu, 1)} sesi/minggu, sekitar ${angka(r.kwhSesi, 1)} kWh per sesi.` : 'Isi jarak tempuh per minggu untuk menghitung sesi pengisian.');
+}
+function statusData(catatan) {
+  const p = state.profil;
+  if (!p) { pesan('status-data', 'Belum ada data.'); F('jalankan').disabled = true; return; }
+  const hari = p.beban.length / E.langkahPerHari(p.dt);
+  const asal = state.sumber === 'berkas' ? 'Berkas' : 'Profil buatan';
+  pesan('status-data', `${asal}: ${angka(hari)} hari, ${p.dt} menit. Beban ${angka(E.kWhDari(p.beban, p.dt))} kWh, PV ${angka(E.kWhDari(p.pv, p.dt))} kWh, EV ${angka(E.kWhDari(p.ev, p.dt))} kWh.${catatan ? ' ' + catatan : ''}`, catatan && /tidak|dipotong|tertinggi/i.test(catatan) ? 'warn' : 'ok');
+  F('jalankan').disabled = false;
+}
+function muatContoh() {
+  const dt = dtKini();
+  const pv = E.buatPV(opsiPV(dt));
+  state.profil = { dt, beban: E.buatBeban(opsiBeban(dt)), pv: pv.pv, ev: E.buatEV(opsiEV(dt)) };
+  state.sumber = 'contoh'; state.mentah = null; state.kwpProfil = nilaiF('pv-kwp', 0);
+  F('peta-kolom').hidden = true;
+  statusData(pv.yieldTercapai < nilaiF('pv-yield', 0) - 5 ? `Yield tertinggi yang mungkin di lokasi ini ${angka(pv.yieldTercapai)} kWh/kWp, jadi itu yang dipakai.` : '');
+}
+function buat(jenis) {
+  if (!state.profil) return muatContoh();
+  const p = state.profil, dt = p.dt, hari = p.beban.length / E.langkahPerHari(dt);
+  let catatan = '';
+  if (jenis === 'beban') p.beban = E.buatBeban(Object.assign(opsiBeban(dt), { hari }));
+  if (jenis === 'pv') { const r = E.buatPV(Object.assign(opsiPV(dt), { hari })); p.pv = r.pv; state.kwpProfil = nilaiF('pv-kwp', 0); if (r.yieldTercapai < nilaiF('pv-yield', 0) - 5) catatan = `Yield tertinggi yang mungkin di lokasi ini ${angka(r.yieldTercapai)} kWh/kWp.`; }
+  if (jenis === 'ev') { p.ev = E.buatEV(Object.assign(opsiEV(dt), { hari })); infoEV(); }
+  statusData(catatan);
+}
+
+/* berkas */
+async function bukaZip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('bukan berkas .xlsx yang sah');
+  const n = dv.getUint16(e + 10, true); let o = dv.getUint32(e + 16, true); const isi = {};
+  for (let i = 0; i < n; i++) {
+    const metode = dv.getUint16(o + 10, true), ukuran = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true), xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lokal = dv.getUint32(o + 42, true);
+    isi[td.decode(u8.subarray(o + 46, o + 46 + nl))] = { metode, ukuran, lokal }; o += 46 + nl + xl + cl;
+  }
+  return async (nama) => {
+    const f = isi[nama]; if (!f) return null;
+    const mulai = f.lokal + 30 + dv.getUint16(f.lokal + 26, true) + dv.getUint16(f.lokal + 28, true), data = u8.subarray(mulai, mulai + f.ukuran);
+    if (f.metode === 0) return td.decode(data);
+    const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(s).text();
+  };
+}
+async function bacaXlsx(buf) {
+  const ambil = await bukaZip(buf), xml = (t) => new DOMParser().parseFromString(t, 'application/xml');
+  const ss = await ambil('xl/sharedStrings.xml'), teks = ss ? [...xml(ss).getElementsByTagName('si')].map((s) => [...s.getElementsByTagName('t')].map((t) => t.textContent).join('')) : [];
+  const lembar = await ambil('xl/worksheets/sheet1.xml'); if (!lembar) throw new Error('lembar pertama tidak ditemukan');
+  const baris = [];
+  for (const r of xml(lembar).getElementsByTagName('row')) {
+    const sel = [];
+    for (const c of r.getElementsByTagName('c')) {
+      const huruf = (c.getAttribute('r') || '').replace(/\d+/g, ''); let k = 0; for (const h of huruf) k = k * 26 + (h.charCodeAt(0) - 64);
+      const v = c.getElementsByTagName('v')[0], is = c.getElementsByTagName('is')[0];
+      let isiSel = v ? v.textContent : (is ? is.textContent : '');
+      if (c.getAttribute('t') === 's') isiSel = teks[parseInt(isiSel, 10)] || '';
+      sel[Math.max(0, k - 1)] = String(isiSel).replace(/[\t\n]/g, ' ');
+    }
+    baris.push(Array.from(sel, (x) => x == null ? '' : x).join('\t'));
+  }
+  return E.bacaCSV(baris.join('\n'), '\t');
+}
+async function unggah(file) {
+  try {
+    const t = /\.xlsx$/i.test(file.name) ? await bacaXlsx(await file.arrayBuffer()) : E.bacaCSV(await file.text());
+    if (!t.data.length) throw new Error('tidak ada baris angka');
+    state.tabel = t;
+    const pilihan = (pilih) => ['<option value="-1">tidak ada</option>'].concat(t.kolom.map((k, i) => `<option value="${i}"${i === pilih ? ' selected' : ''}>${esc(k)}</option>`)).join('');
+    const tebak = E.tebakKolom(t.kolom, t.data);
+    F('map-beban').innerHTML = pilihan(tebak.beban); F('map-pv').innerHTML = pilihan(tebak.pv); F('map-ev').innerHTML = pilihan(tebak.ev);
+    F('peta-kolom').hidden = false;
+    state.dtMentah = E.tebakResolusi(t.data.length); F('resolusi').value = String([10, 30, 60].includes(state.dtMentah) ? state.dtMentah : 60);
+    terapkanKolom(file.name);
+  } catch (err) { pesan('status-data', `Berkas tidak bisa dibaca: ${err.message}.`, 'bad'); }
+}
+function terapkanKolom(nama) {
+  if (!state.tabel) return;
+  const peta = { beban: +F('map-beban').value, pv: +F('map-pv').value, ev: +F('map-ev').value };
+  const dt = state.dtMentah || dtKini(), p = E.profilDariTabel(state.tabel.data, peta, dt);
+  if (!p.hari) return pesan('status-data', 'Data kurang dari satu hari penuh pada resolusi ini.', 'bad');
+  state.mentah = p; state.sumber = 'berkas'; state.kwpProfil = nilaiF('pv-kwp', 0);
+  gantiResolusi(`${p.dipotong ? `${angka(p.dipotong)} nilai negatif dipotong ke nol.` : ''}${p.sisaBaris ? ` ${angka(p.sisaBaris)} baris terakhir tidak dipakai karena bukan satu hari penuh.` : ''}`);
+}
+function gantiResolusi(catatan) {
+  const dt = dtKini();
+  if (state.sumber === 'berkas' && state.mentah) {
+    try { state.profil = E.resample(state.mentah, dt); statusData(catatan || ''); }
+    catch (err) { F('resolusi').value = String(state.mentah.dt); state.profil = state.mentah; statusData(err.message); }
+  } else if (state.sumber === 'contoh') muatContoh();
+}
+
+/* ───────────── kumpulkan setelan ───────────── */
+function kumpulkan() {
+  const mode = ($('input[name=sistem]:checked') || {}).value || 'baterai_pv';
+  const isi = new Array(12).fill(0);
+  state.musim.forEach((m, i) => m.bulan.forEach((b) => { isi[b] = nilaiF('isi-' + i, 0); }));
+  const a = { mulai: nilaiF('jam-mulai', 22), akhir: nilaiF('jam-akhir', 17) % 24 }, b = { mulai: nilaiF('jam-mulai-b', 22), akhir: nilaiF('jam-akhir-b', 17) % 24 };
+  const jendela = Array.from({ length: 12 }, (_, m) => state.preset === 'inggris' && m >= 3 && m <= 8 ? b : a);
+  const kwp = nilaiF('pv-kwp', 0);
+  const setelan = {
+    kwp, pakaiPV: mode !== 'baterai', pakaiEV: mode === 'baterai_ev_pv',
+    skalaPV: state.kwpProfil > 0 && kwp > 0 ? kwp / state.kwpProfil : 1,
+    bess: { kwh: nilaiF('bess-kwh', 0), kw: nilaiF('bess-kw', 0), dod: nilaiF('bess-dod', 90), eff: nilaiF('bess-eff', 90), suhu: nilaiF('bess-suhu', 25) },
+    kontrol: { ambangBawah: 0, ambangAtas: 0, tahanSaatMurah: true, isiMalam: isi },
+    tarif: { jenis: F('tarif-jenis').value, normal: nilaiF('tarif-normal', 0), murah: nilaiF('tarif-murah', 0), jendela, tetapBulanan: nilaiF('tarif-tetap', 0), ekspor: nilaiF('tarif-ekspor', 0), batasEkspor: F('tarif-batas').value }
+  };
+  const eko = { diskonto: nilaiF('eko-diskonto', 6), inflasi: nilaiF('eko-inflasi', 3), turunBESS: nilaiF('eko-turun', 5), hargaBESS: nilaiF('bess-harga', 0), hargaPV: nilaiF('pv-harga', 0), umurPV: nilaiF('pv-umur', 25), garansi: nilaiF('bess-garansi', 10), minSoH: nilaiF('bess-minsoh', 60), degPV: nilaiF('pv-deg', 0), omPV: nilaiF('pv-om', 0), tahunPasang: nilaiF('eko-tahun', 2026) };
+  return { setelan, eko, mode };
+}
+function periksa(k) {
+  if (!state.profil) return 'Muat atau buat profil dulu (bagian 1 dan 2).';
+  if (!(k.setelan.bess.kwh > 0) || !(k.setelan.bess.kw > 0)) return 'Periksa masukan baterai: kapasitas dan daya harus positif.';
+  if (!(k.setelan.tarif.normal > 0) || (k.setelan.tarif.jenis === 'dua' && !(k.setelan.tarif.murah > 0))) return 'Isi tarif yang sah.';
+  if (k.setelan.pakaiPV && !(k.setelan.kwp > 0)) return 'Isi ukuran PV di bagian 2.';
+  return '';
+}
+
+/* ───────────── grafik garis ───────────── */
+function tikRapi(lo, hi, n) {
+  const kasar = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(kasar))), f = kasar / p;
+  const langkah = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, o = [];
+  for (let v = Math.floor(lo / langkah) * langkah; v < hi + langkah * 0.999; v += langkah) o.push(Math.abs(v) < langkah * 1e-9 ? 0 : v);
+  return o;
+}
+function grafik(wadah, cfg) {
+  wadah.classList.add('grafik');
+  const mati = wadah._mati || (wadah._mati = new Set());
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 230, m = { l: 56, r: 12, t: 10, b: 24 };
+    const seri = cfg.seri.filter((s) => !mati.has(s.nama)), N = cfg.seri[0].data.length;
+    let lo = Infinity, hi = -Infinity; seri.forEach((s) => { for (const v of s.data) { if (v < lo) lo = v; if (v > hi) hi = v; } });
+    if (!Number.isFinite(lo)) { lo = 0; hi = 1; }
+    if (cfg.dariNol !== false) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    if (cfg.batas) { lo = cfg.batas[0]; hi = cfg.batas[1]; }
+    if (hi - lo < 1e-9) hi = lo + 1;
+    const tik = tikRapi(lo, hi, 4); lo = Math.min(lo, tik[0]); hi = Math.max(hi, tik[tik.length - 1]);
+    const x = (i) => m.l + (W - m.l - m.r) * (N > 1 ? i / (N - 1) : 0.5), y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const fy = cfg.fmtY || ((v) => angka(v, Math.abs(hi - lo) < 5 ? 1 : 0));
+    const nx = Math.max(2, Math.min(N, Math.floor(W / 110))), tx = Array.from({ length: nx }, (_, i) => Math.round(i * (N - 1) / (nx - 1)));
+    const jalur = (d) => { let p = ''; for (let i = 0; i < d.length; i++) p += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[i]).toFixed(1); return p; };
+    wadah.innerHTML = (cfg.seri.length > 1 ? `<div class="legenda">${cfg.seri.map((s) => `<button type="button" aria-pressed="${!mati.has(s.nama)}" data-seri="${esc(s.nama)}"><i style="background:${s.warna}"></i>${esc(s.nama)}</button>`).join('')}</div>` : '') +
+      `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+        <g class="sumbu">${tik.map((v) => `<line class="${v === 0 ? 'nol' : 'kisi'}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(fy(v))}</text>`).join('')}
+        ${tx.map((i, k) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === tx.length - 1 ? 'end' : 'middle'}">${esc(cfg.labelX(i))}</text>`).join('')}
+        ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 1}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+        ${seri.map((s) => `<path class="garis" d="${jalur(s.data)}" stroke="${s.warna}"${s.putus ? ' stroke-dasharray="5 4"' : ''}/>`).join('')}
+        <g class="sorot" hidden><line class="nol" y1="${m.t}" y2="${H - m.b}"/>${seri.map((s) => `<circle r="4" fill="${s.warna}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+        <rect class="tangkap" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>
+      </svg><div class="tip" hidden></div>`;
+    const svg = $('svg', wadah), sorot = $('.sorot', wadah), tip = $('.tip', wadah), tangkap = $('.tangkap', wadah);
+    const gerak = (ev) => {
+      const k = svg.getBoundingClientRect(), px = (ev.clientX - k.left) * W / k.width;
+      const i = Math.max(0, Math.min(N - 1, Math.round((px - m.l) / (W - m.l - m.r) * (N - 1))));
+      sorot.removeAttribute('hidden'); const g = $('line', sorot); g.setAttribute('x1', x(i)); g.setAttribute('x2', x(i));
+      $$('circle', sorot).forEach((c, j) => { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(seri[j].data[i])); });
+      tip.hidden = false;
+      tip.innerHTML = `<b>${esc((cfg.labelTip || cfg.labelX)(i))}</b>` + seri.map((s) => `<div><span><i style="background:${s.warna}"></i>${esc(s.nama)}</span><em>${esc((cfg.fmtTip || fy)(s.data[i]))}</em></div>`).join('');
+      const kiri = x(i) * k.width / W; tip.style.left = Math.min(Math.max(4, kiri + 12), wadah.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = (svg.offsetTop + 8) + 'px';
+    };
+    tangkap.addEventListener('pointermove', gerak); tangkap.addEventListener('pointerdown', gerak);
+    tangkap.addEventListener('pointerleave', () => { sorot.setAttribute('hidden', ''); tip.hidden = true; });
+    $$('.legenda button', wadah).forEach((b) => b.addEventListener('click', () => { const n = b.dataset.seri; if (mati.has(n)) mati.delete(n); else if (mati.size < cfg.seri.length - 1) mati.add(n); wadah._gambar(); }));
+  };
+  wadah._gambar();
+}
+let tundaUkur; window.addEventListener('resize', () => { clearTimeout(tundaUkur); tundaUkur = setTimeout(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()), 150); });
+
+/* ───────────── hasil analisis ───────────── */
+function potong(a, dt, mulaiHari, rentang) {
+  const n = E.langkahPerHari(dt), hari = a.length / n;
+  if (rentang >= 365) { const o = []; for (let d = 0; d < hari; d++) { let s = 0; for (let k = 0; k < n; k++) s += a[d * n + k]; o.push(s / n); } return { data: o, perTitik: 1440, awal: 0 }; }
+  const awal = Math.min(Math.max(0, mulaiHari), Math.max(0, hari - rentang)) * n, total = Math.min(a.length - awal, rentang * n);
+  const gabung = Math.max(1, Math.ceil(total / 720)), o = [];
+  for (let i = 0; i + gabung <= total; i += gabung) { let s = 0; for (let k = 0; k < gabung; k++) s += a[awal + i + k]; o.push(s / gabung); }
+  return { data: o, perTitik: dt * gabung, awal: awal * dt };
+}
+function gambarDeret() {
+  const h = state.hasil; if (!h || !F('g-daya')) return;
+  const d = h.sim.deret, dt = h.sim.dt, { mulai, rentang } = state.tampil;
+  const ambil = (a) => potong(a, dt, mulai, rentang), b = ambil(d.beban);
+  const label = (i) => { const menit = b.awal + i * b.perTitik, hari = Math.floor(menit / 1440), j = Math.floor((menit % 1440) / 60), mn = Math.round(menit % 60); return rentang >= 365 ? tanggal(hari) : (rentang > 2 ? `${tanggal(hari)} ${String(j).padStart(2, '0')}.00` : `${String(j).padStart(2, '0')}.${String(mn).padStart(2, '0')}`); };
+  const tip = (i) => { const menit = b.awal + i * b.perTitik, hari = Math.floor(menit / 1440), j = Math.floor((menit % 1440) / 60), mn = Math.round(menit % 60); return rentang >= 365 ? `${tanggal(hari)} (rata-rata harian)` : `${tanggal(hari)}, ${String(j).padStart(2, '0')}.${String(mn).padStart(2, '0')}`; };
+  grafik(F('g-daya'), { judul: 'Daya beban, produksi PV, dan daya jaringan', satuan: 'kW', labelX: label, labelTip: tip, fmtTip: (v) => angka(v, 2) + ' kW', seri: [
+    { nama: h.mode === 'baterai_ev_pv' ? 'Beban + EV' : 'Beban', warna: WARNA.s1, data: b.data },
+    { nama: 'Produksi PV', warna: WARNA.s2, data: ambil(d.pv).data },
+    { nama: 'Jaringan tanpa baterai', warna: WARNA.s3, data: ambil(d.jarPV).data },
+    { nama: 'Jaringan dengan baterai', warna: WARNA.s4, data: ambil(d.jarBESS).data }] });
+  const soc = ambil(h.sim.soc).data.map((v) => v * 100);
+  grafik(F('g-soc'), { judul: 'Isi baterai (SoC)', satuan: 'SoC %', batas: [0, 100], labelX: label, labelTip: tip, fmtTip: (v) => angka(v, 1) + '%', seri: [{ nama: 'SoC baterai', warna: WARNA.s1, data: soc }] });
+  F('lbl-mulai').textContent = rentang >= 365 ? 'sepanjang data' : `${tanggal(mulai)} sampai ${tanggal(mulai + rentang - 1)}`;
+}
+function barisTagihan(nama, k) { return `<tr><td>${nama}</td><td class="n">${angka(k.impor)}</td><td class="n">${angka(k.ekspor)}</td><td class="n">${angka(k.pangkas)}</td><td class="n">${uang(k.tagihan)}</td></tr>`; }
+function tampilkanAnalisis() {
+  const h = state.hasil, el = F('hasil-analisis');
+  F('cetak-analisis').disabled = !h;
+  if (!h) { el.innerHTML = '<div class="kosong"><b>Belum ada hasil</b>Muat contoh atau unggah data, lalu tekan "Jalankan analisis".</div>'; return; }
+  const s = h.sim, e = h.eko, t = h.tua, a = e.asumsi, satu = [['PV saja', e.pv, 'kWp'], ['Baterai saja, umur garansi', e.bessGaransi, 'kWh'], ['Baterai saja, umur dari degradasi', e.bessSoH, 'kWh'], ['PV + baterai, umur garansi', e.proyekGaransi, 'kWh'], ['PV + baterai, umur dari degradasi', e.proyekSoH, 'kWh']];
+  const pakaiPV = s.setelan.pakaiPV, kolom = pakaiPV ? satu : [satu[1], satu[2]];
+  const balik = (v) => v.balikModal == null ? `Tidak tercapai (> ${v.tahun} th)` : angka(v.balikModal, 1) + ' tahun';
+  const k = h.masukan;
+  el.innerHTML = `
+    <div class="tiles">
+      <div class="tile"><div class="l">Tagihan tanpa PV dan baterai</div><div class="v">${uangRingkas(s.tanpa.tagihan)}</div><div class="k">per tahun</div></div>
+      ${pakaiPV ? `<div class="tile"><div class="l">Tagihan dengan PV</div><div class="v">${uangRingkas(s.denganPV.tagihan)}</div><div class="k">hemat ${uangRingkas(s.hematPV)}</div></div>` : ''}
+      <div class="tile"><div class="l">Tagihan dengan ${pakaiPV ? 'PV + baterai' : 'baterai'}</div><div class="v">${uangRingkas(s.denganBESS.tagihan)}</div><div class="k">baterai menambah hemat ${uangRingkas(s.hematBESS)}</div></div>
+      <div class="tile utama"><div class="l">Hemat per tahun</div><div class="v">${uangRingkas(s.hematTotal)}</div><div class="k">${persen(s.tanpa.tagihan ? s.hematTotal / s.tanpa.tagihan : 0, 0)} dari tagihan awal</div></div>
+      <div class="tile"><div class="l">SoH baterai setelah 1 tahun</div><div class="v">${persen(t.sohAkhir)}</div><div class="k">${angka(s.energi.siklusSetara)} siklus setara per tahun</div></div>
+      <div class="tile"><div class="l">Umur baterai dari degradasi</div><div class="v">${angka(e.umurSoH)} tahun</div><div class="k">sampai SoH ${persen(a.minSoH, 0)}; garansi ${angka(a.garansi)} tahun</div></div>
+    </div>
+
+    <h3 class="sub">Energi dan tagihan per tahun</h3>
+    <div class="gulir"><table><thead><tr><th>Kasus</th><th class="n">Impor [kWh]</th><th class="n">Ekspor [kWh]</th><th class="n">PV terpangkas [kWh]</th><th class="n">Tagihan</th></tr></thead><tbody>
+      ${barisTagihan('Tanpa PV, tanpa baterai', s.tanpa)}${pakaiPV ? barisTagihan('Dengan PV, tanpa baterai', s.denganPV) : ''}${barisTagihan(pakaiPV ? 'Dengan PV dan baterai' : 'Dengan baterai', s.denganBESS)}
+    </tbody></table></div>
+    <p class="ket">Beban ${angka(s.energi.beban)} kWh${pakaiPV ? `, produksi PV ${angka(s.energi.pv)} kWh. Swakonsumsi PV ${persen(s.energi.swakonsumsiPV, 0)} tanpa baterai dan ${persen(s.energi.swakonsumsiBESS, 0)} dengan baterai; kemandirian energi ${persen(s.energi.mandiriPV, 0)} menjadi ${persen(s.energi.mandiriBESS, 0)}` : ''}. Baterai melepas ${angka(s.energi.lepas)} kWh setahun.</p>
+
+    <h3 class="sub">Lima penilaian investasi</h3>
+    <div class="gulir"><table class="rapat"><thead><tr><th></th>${kolom.map((c) => `<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>
+      <tr><td>Umur yang dinilai</td>${kolom.map((c) => `<td class="n">${angka(c[1].tahun)} tahun</td>`).join('')}</tr>
+      <tr><td>Biaya (nilai kini)</td>${kolom.map((c) => `<td class="n">${uang(c[1].biaya)}</td>`).join('')}</tr>
+      <tr><td>Total hemat</td>${kolom.map((c) => `<td class="n">${uang(c[1].totalHemat)}</td>`).join('')}</tr>
+      <tr class="tegas"><td>NPV</td>${kolom.map((c) => `<td class="n ${kelasTanda(c[1].npv)}">${uang(c[1].npv)}</td>`).join('')}</tr>
+      <tr><td>AROI</td>${kolom.map((c) => `<td class="n">${persen(c[1].aroi)} per tahun</td>`).join('')}</tr>
+      <tr><td>Balik modal</td>${kolom.map((c) => `<td class="n">${balik(c[1])}</td>`).join('')}</tr>
+      <tr><td>Subsidi yang diperlukan</td>${kolom.map((c) => `<td class="n">${c[1].subsidi > 0 ? uang(c[1].subsidiPerSatuan) + '/' + c[2] : 'Tidak perlu'}</td>`).join('')}</tr>
+    </tbody></table></div>
+    <p class="ket">NPV positif berarti penghematan terdiskonto melebihi biayanya. SoH di akhir garansi ${persen(e.sohGaransi)}; di akhir umur dari degradasi ${persen(e.sohUmur)}.</p>
+
+    <h3 class="sub">Daya per langkah waktu</h3>
+    <div class="jendela tak-cetak">
+      <div class="f"><label for="geser-hari">Mulai: <span id="lbl-mulai"></span></label><input type="range" id="geser-hari" min="0" max="${Math.max(0, Math.round(s.hari) - 1)}" step="1" value="${state.tampil.mulai}"></div>
+      <div class="f" style="max-width:180px"><label for="rentang">Rentang</label><select id="rentang">${[[1, '1 hari'], [3, '3 hari'], [7, '7 hari'], [30, '30 hari'], [365, 'Sepanjang data']].map(([v, n]) => `<option value="${v}"${v === state.tampil.rentang ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
+    </div>
+    <div id="g-daya"></div>
+    <h3 class="sub">Isi baterai (SoC)</h3>
+    <div id="g-soc"></div>
+    <h3 class="sub">SoH baterai sepanjang tahun simulasi</h3>
+    <div id="g-soh"></div>
+    <h3 class="sub">NPV kumulatif</h3>
+    <div id="g-npv"></div>
+    <div id="blok-multi"></div>
+
+    <div class="cetak-saja">
+      <h3 class="sub">Ringkasan masukan</h3>
+      <table><tbody>
+        <tr><td>Sistem</td><td>${esc({ baterai: 'Baterai saja', baterai_pv: 'Baterai + PV', baterai_ev_pv: 'Baterai + EV + PV' }[h.mode])}; PV ${angka(k.setelan.kwp, 2)} kWp; baterai ${angka(k.setelan.bess.kwh, 2)} kWh / ${angka(k.setelan.bess.kw, 2)} kW; DoD ${angka(k.setelan.bess.dod, 1)}%; efisiensi ${angka(k.setelan.bess.eff, 2)}%; suhu sel ${angka(k.setelan.bess.suhu)} °C</td></tr>
+        <tr><td>Tarif</td><td>${k.setelan.tarif.jenis === 'dua' ? `Dua tarif: mahal ${uang(k.setelan.tarif.normal, 2)}, murah ${uang(k.setelan.tarif.murah, 2)} per kWh` : `Tunggal ${uang(k.setelan.tarif.normal, 2)} per kWh`}; ekspor ${uang(k.setelan.tarif.ekspor, 2)} per kWh</td></tr>
+        <tr><td>Ekonomi</td><td>Diskonto ${angka(k.eko.diskonto, 1)}%; kenaikan harga listrik ${angka(k.eko.inflasi, 1)}%/th; harga baterai ${uang(k.eko.hargaBESS)}/kWh; harga PV ${uang(k.eko.hargaPV)}/kWp; umur PV ${angka(k.eko.umurPV)} tahun</td></tr>
+        <tr><td>Data</td><td>${angka(s.hari)} hari, resolusi ${s.dt} menit</td></tr>
+      </tbody></table>
+      <p class="ket">Hasil indikatif dari Lab Analisis PLTS + Baterai Electra Skill Academy; bukan pengganti desain teknik atau nasihat keuangan.</p>
+    </div>`;
+
+  F('geser-hari').addEventListener('input', (ev) => { state.tampil.mulai = +ev.target.value; gambarDeret(); });
+  F('rentang').addEventListener('change', (ev) => { state.tampil.rentang = +ev.target.value; gambarDeret(); });
+  gambarDeret();
+  grafik(F('g-soh'), { judul: 'SoH baterai per hari', satuan: 'SoH %', dariNol: false, labelX: (i) => tanggal(i), fmtY: (v) => angka(v, 1), fmtTip: (v) => angka(v, 2) + '%', seri: [{ nama: 'SoH baterai', warna: WARNA.s1, data: Array.from(t.sohHarian, (v) => v * 100) }] });
+  const N = e.asumsi.umurPV, isiKum = (a) => Array.from({ length: N + 1 }, (_, y) => a[Math.min(y, a.length - 1)]);
+  const seriNpv = pakaiPV ? [{ nama: 'PV saja', warna: WARNA.s1, data: isiKum(e.pv.kumulatif) }, { nama: 'PV + baterai, umur garansi', warna: WARNA.s2, data: isiKum(e.proyekGaransi.kumulatif) }, { nama: 'PV + baterai, umur dari degradasi', warna: WARNA.s3, data: isiKum(e.proyekSoH.kumulatif) }]
+    : [{ nama: 'Baterai, umur garansi', warna: WARNA.s2, data: isiKum(e.bessGaransi.kumulatif) }, { nama: 'Baterai, umur dari degradasi', warna: WARNA.s3, data: isiKum(e.bessSoH.kumulatif) }];
+  grafik(F('g-npv'), { judul: 'NPV kumulatif per tahun', satuan: state.uang.simbol === 'Rp' ? 'juta Rp' : state.uang.simbol, labelX: (i) => 'Tahun ' + i, fmtY: (v) => state.uang.simbol === 'Rp' ? angka(v / 1e6, Math.abs(v) < 2e7 ? 1 : 0) : angka(v), fmtTip: (v) => uang(v), seri: seriNpv });
+  if (h.multi) {
+    const mt = h.multi;
+    F('blok-multi').innerHTML = `<h3 class="sub">Simulasi multi-tahun</h3>
+      <div class="tiles"><div class="tile"><div class="l">Umur sampai SoH ${persen(a.minSoH, 0)}</div><div class="v">${angka(mt.umur)} tahun</div></div>
+      <div class="tile"><div class="l">NPV baterai</div><div class="v">${uangRingkas(mt.npv)}</div></div>
+      <div class="tile"><div class="l">Balik modal</div><div class="v">${mt.balikModal == null ? 'Tidak tercapai' : angka(mt.balikModal, 1) + ' tahun'}</div></div></div>
+      <div class="gulir"><table><thead><tr><th>Tahun</th><th class="n">SoH awal</th><th class="n">Kapasitas [kWh]</th><th class="n">Hemat baterai</th><th class="n">Nilai kini</th><th class="n">NPV kumulatif</th></tr></thead><tbody>
+      ${mt.baris.map((r) => `<tr><td>${r.kalender} (ke-${r.tahun})</td><td class="n">${persen(r.sohAwal)}</td><td class="n">${angka(r.kapasitas, 2)}</td><td class="n">${uang(r.hemat)}</td><td class="n">${uang(r.hematKini)}</td><td class="n ${kelasTanda(r.npv)}">${uang(r.npv)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+}
+function jalankan() {
+  const k = kumpulkan(), salah = periksa(k);
+  if (salah) return pesan('status-jalan', salah, 'bad');
+  pesan('status-jalan', 'Menghitung…'); F('jalankan').disabled = true;
+  setTimeout(() => {
+    try {
+      const r = E.analisis(state.profil, k.setelan, k.eko);
+      r.mode = k.mode; r.masukan = k;
+      r.multi = F('multi-tahun').checked ? E.multiTahun(state.profil, k.setelan, k.eko) : null;
+      state.hasil = r; state.tampil.mulai = Math.min(state.tampil.mulai, Math.max(0, Math.round(r.sim.hari) - 1));
+      tampilkanAnalisis();
+      pesan('status-jalan', `Selesai. Hemat per tahun ${uang(r.sim.hematTotal)}.`, 'ok');
+    } catch (err) { pesan('status-jalan', 'Gagal menghitung: ' + err.message, 'bad'); }
+    F('jalankan').disabled = false;
+  }, 30);
+}
+function optimalkanIsi() {
+  const k = kumpulkan(), salah = periksa(k);
+  if (salah) return pesan('status-isi', salah, 'bad');
+  if (k.setelan.tarif.jenis !== 'dua') return pesan('status-isi', 'Isi malam hanya berguna pada dua tarif.', 'warn');
+  pesan('status-isi', 'Mencari porsi terbaik…'); F('optimalkan-isi').disabled = true;
+  setTimeout(() => {
+    const r = E.optimasiIsiMalam(state.profil, k.setelan, k.eko, state.musim.map((m) => m.bulan), 10);
+    r.perMusim.forEach((v, i) => { F('isi-' + i).value = v; });
+    pesan('status-isi', `Dioptimalkan: NPV baterai ${uang(r.npv)} (sebelumnya ${uang(r.npvAwal)}), ${angka(r.evaluasi)} simulasi.`, 'ok');
+    F('optimalkan-isi').disabled = false;
+  }, 30);
+}
+
+/* ───────────── sizing ───────────── */
+function tampilkanUkuran() {
+  const u = state.ukuran, el = F('hasil-ukuran');
+  F('cetak-ukuran').disabled = !u;
+  if (!u) { el.innerHTML = '<div class="kosong"><b>Belum ada hasil</b>Tekan "Jalankan optimasi ukuran" untuk mencari ukuran terbaik.</div>'; return; }
+  const a = u.asumsi, N = a.umurPV, lebar = (x) => (x / N * 100).toFixed(2) + '%';
+  const skenario = (judul, sk) => `
+    <h3 class="sub">${judul}</h3>
+    <div class="garis-waktu">
+      <span>PV</span><div class="rel"><div class="bar pv" style="left:0;width:100%">${angka(sk.kwp, 2)} kWp · ${a.tahun}–${a.tahun + N}</div></div>
+      <span>Baterai</span><div class="rel">${sk.unit.map((x) => `<div class="bar ${x.kwh > 0 ? 'bt' : 'nol'}" style="left:${lebar(x.mulai)};width:${lebar(x.akhir - x.mulai)}" title="${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'}, ${a.tahun + x.mulai}–${a.tahun + x.akhir}">${x.kwh > 0 ? angka(x.kwh, 1) + ' kWh' : 'Tanpa baterai'} · ${a.tahun + x.mulai}–${a.tahun + x.akhir}</div>`).join('')}</div>
+    </div>
+    <div class="gulir" style="margin-top:8px"><table class="rapat"><thead><tr><th>Baterai</th><th class="n">Dipasang</th><th class="n">Harga/kWh</th><th class="n">Ukuran [kWh]</th><th class="n">Daya [kW]</th><th class="n">Umur [th]</th><th class="n">Hemat tahun pertama</th><th class="n">SoH akhir</th><th class="n">NPV</th><th class="n">AROI</th></tr></thead><tbody>
+      ${sk.unit.map((x, i) => `<tr><td>Ke-${i + 1}</td><td class="n">${a.tahun + x.mulai}</td><td class="n">${uang(x.hargaPerKwh)}</td><td class="n">${angka(x.kwh, 1)}</td><td class="n">${angka(x.kw, 2)}</td><td class="n">${angka(x.umur)}</td><td class="n">${uang(x.hematTahun1)}</td><td class="n">${persen(x.sohAkhir)}</td><td class="n ${kelasTanda(x.npv)}">${uang(x.npv)}</td><td class="n">${persen(x.aroi)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  el.innerHTML = `
+    <div class="tiles">
+      <div class="tile utama"><div class="l">Ukuran PV ${u.mode === 'bess' ? 'terpasang' : 'optimal'}</div><div class="v">${angka(u.garansi.kwp, 2)} kWp</div><div class="k">NPV PV ${uangRingkas(u.garansi.pv.npv)}</div></div>
+      <div class="tile"><div class="l">Baterai pertama</div>${u.garansi.unit[0] && u.garansi.unit[0].kwh > 0 ? `<div class="v">${angka(u.garansi.unit[0].kwh, 1)} kWh</div><div class="k">${angka(u.garansi.unit[0].kw, 2)} kW; NPV ${uangRingkas(u.garansi.unit[0].npv)}</div>` : '<div class="v">Tanpa baterai</div><div class="k">baterai belum layak pada harga ini</div>'}</div>
+      <div class="tile"><div class="l">NPV proyek, umur garansi</div><div class="v">${uangRingkas(u.garansi.npv)}</div><div class="k">AROI ${persen(u.garansi.aroi)} per tahun</div></div>
+      <div class="tile"><div class="l">NPV proyek, umur dari degradasi</div><div class="v">${uangRingkas(u.soh.npv)}</div><div class="k">AROI ${persen(u.soh.aroi)} per tahun; PV ${angka(u.soh.kwp, 2)} kWp</div></div>
+    </div>
+    <p class="ket">${angka(u.jumlahSimulasi)} simulasi setahun; langkah pencarian ${u.mode === 'bess' ? '' : `PV ${angka(u.langkahPV, 2)} kWp`}${u.mode === 'keduanya' ? ' dan ' : ''}${u.mode === 'pv' ? '' : `baterai ${angka(u.langkahBESS, 2)} kWh`}. Proyek dinilai selama umur PV ${angka(N)} tahun.${u.isiMalam ? ` Porsi isi malam terbaik: ${state.musim.map((m, i) => `${m.nama.split(' (')[0].toLowerCase()} ${angka(u.isiMalam[i])}%`).join(', ')}.` : ''}</p>
+    ${u.mode !== 'pv' && u.garansi.unit[0] && u.garansi.unit[0].kwh > 0 && u.garansi.unit[0].npv < 0 ? `<div class="catatan warn"><b>Baterai pertama masih merugi.</b> NPV unit pertama ${uang(u.garansi.unit[0].npv)}. Baterai tetap dipasang karena batas terkecil baterai di atas nol; isi batas terkecil 0 agar pilihan tanpa baterai ikut dinilai.</div>` : ''}
+    ${u.garansi.npv < 0 && u.soh.npv < 0 ? '<div class="catatan warn"><b>Belum layak pada batas ini.</b> NPV proyek terbaik masih negatif. Coba turunkan batas terkecil baterai, periksa harga, atau lihat berapa subsidi yang diperlukan di tab Analisis.</div>' : ''}
+    ${skenario('Skenario 1: baterai diganti saat garansi habis', u.garansi)}
+    ${skenario('Skenario 2: baterai diganti saat umur dari degradasi habis', u.soh)}`;
+}
+function jalankanUkuran() {
+  const k = kumpulkan(), salah = periksa(k);
+  if (salah) return pesan('status-ukuran', salah, 'bad');
+  const cari = { mode: F('cari-mode').value, pvLo: nilaiF('cari-pv-lo', 1), pvHi: nilaiF('cari-pv-hi', 6), bessLo: nilaiF('cari-b-lo', 2), bessHi: nilaiF('cari-b-hi', 12), rasioDaya: nilaiF('cari-rasio', 0.5) };
+  if (cari.mode !== 'bess' && !(cari.pvHi >= cari.pvLo && cari.pvLo > 0)) return pesan('status-ukuran', 'Batas PV tidak sah: terkecil harus positif dan tidak melebihi terbesar.', 'bad');
+  if (cari.mode !== 'pv' && !(cari.bessHi >= cari.bessLo && cari.bessLo >= 0 && cari.bessHi > 0)) return pesan('status-ukuran', 'Batas baterai tidak sah: terkecil tidak boleh negatif dan tidak melebihi terbesar.', 'bad');
+  // Profil PV disetarakan dulu ke ukuran PV di kolom, lalu pencarian menskalakannya dari situ.
+  const skala = k.setelan.skalaPV, profil = skala === 1 ? state.profil : Object.assign({}, state.profil, { pv: state.profil.pv.map((v) => v * skala) });
+  const s0 = Object.assign({}, k.setelan, { pakaiPV: true, skalaPV: 1 });
+  const dua = k.setelan.tarif.jenis === 'dua', prog = F('progres-ukuran'), tombol = F('jalankan-ukuran');
+  tombol.disabled = true; prog.hidden = false; prog.value = 0; pesan('status-ukuran', 'Mencari ukuran terbaik…');
+  const putaran = (setelan, bagian, lalu) => {
+    const pu = E.penilaiUkuran(profil, setelan, k.eko, cari); let i = 0;
+    const kerja = () => {
+      const batas = performance.now() + 40;
+      while (i < pu.titik.length && performance.now() < batas) pu.hitung(i++);
+      prog.value = bagian[0] + (bagian[1] - bagian[0]) * i / pu.titik.length;
+      if (i < pu.titik.length) setTimeout(kerja, 0); else lalu(pu.hasil());
+    };
+    setTimeout(kerja, 20);
+  };
+  const selesai = (h, isi) => {
+    h.isiMalam = isi || null; state.ukuran = h; tampilkanUkuran();
+    prog.hidden = true; tombol.disabled = false;
+    pesan('status-ukuran', `Selesai: PV ${angka(h.garansi.kwp, 2)} kWp, ${h.garansi.unit[0] && h.garansi.unit[0].kwh > 0 ? `baterai pertama ${angka(h.garansi.unit[0].kwh, 1)} kWh` : 'tanpa baterai'}.`, 'ok');
+  };
+  try {
+    putaran(s0, [0, dua ? 0.45 : 1], (h1) => {
+      if (!dua) return selesai(h1);
+      const u = h1.garansi.unit[0], sOpt = Object.assign({}, s0, { kwp: h1.garansi.kwp, skalaPV: h1.garansi.kwp / s0.kwp, bess: Object.assign({}, s0.bess, { kwh: u ? u.kwh : s0.bess.kwh, kw: u ? u.kw : s0.bess.kw }) });
+      const o = E.optimasiIsiMalam(profil, sOpt, k.eko, state.musim.map((m) => m.bulan), 10);
+      prog.value = 0.55;
+      putaran(Object.assign({}, s0, { kontrol: Object.assign({}, s0.kontrol, { isiMalam: o.isiMalam }) }), [0.55, 1], (h2) => selesai(h2, o.perMusim));
+    });
+  } catch (err) { prog.hidden = true; tombol.disabled = false; pesan('status-ukuran', 'Gagal menghitung: ' + err.message, 'bad'); }
+}
+
+/* ───────────── pasang ───────────── */
+F('pv-kota').innerHTML = KOTA.map((k) => `<option>${esc(k[0])}</option>`).join('') + '<option value="lain">Lainnya (isi sendiri)</option>';
+F('pv-kota').addEventListener('change', (ev) => {
+  const k = KOTA.find((x) => x[0] === ev.target.value); if (!k) { state.zona = null; return; }
+  F('pv-lat').value = k[1]; F('pv-lon').value = k[2]; state.zona = k[3];
+  F('pv-miring').value = Math.max(10, Math.round(Math.abs(k[1]) * (Math.abs(k[1]) > 25 ? 0.65 : 1))); F('pv-azimut').value = k[1] < 0 ? 0 : 180;
+});
+['pv-lat', 'pv-lon'].forEach((id) => F(id).addEventListener('input', () => { F('pv-kota').value = 'lain'; state.zona = null; }));
+F('preset').addEventListener('change', (ev) => terapkanPreset(ev.target.value));
+F('muat-contoh').addEventListener('click', muatContoh);
+F('bantuan-berkas').addEventListener('click', (ev) => { const b = F('format-berkas'); b.hidden = !b.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!b.hidden)); });
+F('pilih-berkas').addEventListener('click', () => F('berkas').click());
+F('berkas').addEventListener('change', (ev) => { if (ev.target.files[0]) unggah(ev.target.files[0]); ev.target.value = ''; });
+F('terapkan-kolom').addEventListener('click', () => { state.dtMentah = dtKini(); terapkanKolom(); });
+F('resolusi').addEventListener('change', () => gantiResolusi());
+F('perkirakan').addEventListener('click', () => { F('gen-kwh').value = E.perkiraanKwhRumah({ penghuni: nilaiF('gen-penghuni', 3), ac: nilaiF('gen-ac', 0), pemanasAir: F('gen-pemanas').value === '1' }); });
+$$('[data-buat]').forEach((b) => b.addEventListener('click', () => buat(b.dataset.buat)));
+['ev-kw', 'ev-km', 'ev-porsi', 'ev-baterai'].forEach((id) => F(id).addEventListener('input', infoEV));
+F('tarif-jenis').addEventListener('change', tataTarif);
+F('cari-mode').addEventListener('change', tataCari);
+F('jalankan').addEventListener('click', jalankan);
+F('optimalkan-isi').addEventListener('click', optimalkanIsi);
+F('jalankan-ukuran').addEventListener('click', jalankanUkuran);
+F('cetak-analisis').addEventListener('click', () => window.print());
+F('cetak-ukuran').addEventListener('click', () => window.print());
+
+terapkanPreset('rumah');
+buka('beranda');
+window.PVBESS_LAB = { state, buka, jalankan, jalankanUkuran, kumpulkan, terapkanPreset };
+})();
+</script>
+</body>
+</html>
