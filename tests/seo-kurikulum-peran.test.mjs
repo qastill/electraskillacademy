@@ -129,6 +129,7 @@ const HASIL = [
   'llms.txt',
   'llms-full.txt',
   'manual-book.html',
+  'jalur/energy-auditor/index.html',
 ];
 // "Level 2" masih boleh muncul hanya pada aturan layanan Career Advisory, dan
 // "tenaga teknik level N" adalah nama jenjang SKTTK dari ESDM, bukan level Electra.
@@ -141,6 +142,12 @@ const LAMA = [
   /empat jenjang/i,
   /Jenjang L3/,
   /L[3-6] (Profesional|Advance|Expertise|Consultant)/,
+  /Level 1 dan Level 2/,
+  /semua levelnya/,
+  /pemegang, level,/,
+  /per level\/jalur/,
+  /progres level/,
+  /syarat level/,
 ];
 uji('tidak ada sisa susunan enam level di halaman publik', () => {
   for (const f of HASIL) {

@@ -447,7 +447,7 @@ export const PAGES = [
         type: 'prose',
         h2: 'Sertifikat yang bisa dibuktikan, bukan sekadar PDF',
         html: `
-<p>Setiap sertifikat Electra memiliki <strong>ID unik dan QR code</strong>. Recruiter cukup memindai QR pada PDF sertifikat untuk diarahkan ke <a href="/verify.html">halaman verifikasi resmi</a>, yang menampilkan nama pemegang, level, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data kami. Verifikasi berjalan real-time sehingga sertifikat tidak dapat dipalsukan dan recruiter tidak perlu menghubungi admin.</p>
+<p>Setiap sertifikat Electra memiliki <strong>ID unik dan QR code</strong>. Recruiter cukup memindai QR pada PDF sertifikat untuk diarahkan ke <a href="/verify.html">halaman verifikasi resmi</a>, yang menampilkan nama pemegang, tahap atau peran kerja, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data kami. Verifikasi berjalan real-time sehingga sertifikat tidak dapat dipalsukan dan recruiter tidak perlu menghubungi admin.</p>
 <p>Perlu diketahui secara jujur: sertifikat Electra adalah <strong>sertifikat penyelesaian (knowledge competency)</strong>, bukan sertifikat kompetensi resmi pemerintah. Electra bukan lembaga sertifikasi. Materi disusun selaras SKKNI agar Anda lebih siap mengikuti <a href="/sertifikasi-kompetensi-ketenagalistrikan/">uji kompetensi di LSP resmi</a>.</p>`,
       },
       {
@@ -577,7 +577,7 @@ export const PAGES = [
         type: 'prose',
         h2: 'Cara recruiter memverifikasi sertifikat Electra',
         html: `
-<p>Setiap sertifikat memuat ID unik dan QR code. Recruiter memindai QR pada berkas PDF, lalu diarahkan ke <a href="/verify.html">electraacademy.com/verify.html</a>. Halaman verifikasi menampilkan nama pemegang, level, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data — tanpa perlu menghubungi admin, dan tidak dapat dipalsukan karena pengecekan dilakukan real-time ke server.</p>
+<p>Setiap sertifikat memuat ID unik dan QR code. Recruiter memindai QR pada berkas PDF, lalu diarahkan ke <a href="/verify.html">electraacademy.com/verify.html</a>. Halaman verifikasi menampilkan nama pemegang, tahap atau peran kerja, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data — tanpa perlu menghubungi admin, dan tidak dapat dipalsukan karena pengecekan dilakukan real-time ke server.</p>
 <p>ID sertifikat juga dapat dimasukkan secara manual di halaman verifikasi bila QR tidak terbaca.</p>`,
       },
     ],
@@ -596,7 +596,7 @@ export const PAGES = [
       },
       {
         q: 'Bagaimana cara memverifikasi keaslian sertifikat Electra?',
-        a: 'Pindai QR code pada PDF sertifikat, atau masukkan ID sertifikat secara manual di electraacademy.com/verify.html. Sistem menampilkan nama pemegang, level, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data secara real-time.',
+        a: 'Pindai QR code pada PDF sertifikat, atau masukkan ID sertifikat secara manual di electraacademy.com/verify.html. Sistem menampilkan nama pemegang, tahap atau peran kerja, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data secara real-time.',
       },
       {
         q: 'Berapa nilai minimum untuk lulus dan mendapat sertifikat?',
@@ -1036,7 +1036,7 @@ export const PAGES = [
       },
       {
         q: 'Bagaimana perusahaan memverifikasi sertifikat karyawan?',
-        a: 'Setiap sertifikat memiliki ID unik dan QR code. Pemindaian QR pada PDF sertifikat mengarahkan ke electraacademy.com/verify.html dan menampilkan nama pemegang, level, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data resmi secara real-time.',
+        a: 'Setiap sertifikat memiliki ID unik dan QR code. Pemindaian QR pada PDF sertifikat mengarahkan ke electraacademy.com/verify.html dan menampilkan nama pemegang, tahap atau peran kerja, jalur, skor rata-rata, dan tanggal terbit langsung dari basis data resmi secara real-time.',
       },
       {
         q: 'Apa beda Electra Academy dengan kursus lain?',
