@@ -290,6 +290,7 @@ const html = fs.readFileSync(path.join(ROOT, 'pv-bess.html'), 'utf8');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert(/<html lang="id">/.test(html) && /<title>Lab Analisis PLTS \+ Baterai/.test(html), 'halaman berbahasa Indonesia dengan judul lab');
 assert(/pv-bess-engine\.js\?v=\d+/.test(html), 'halaman tidak memuat mesin hitung');
+assert(/<link rel="icon"[^>]*href="\/logo\.svg"/.test(html) && fs.existsSync(path.join(ROOT, 'logo.svg')), 'halaman harus menunjuk ikon yang ada agar browser tidak meminta /favicon.ico');
 assert(/doi:10\.1109\/TEC\.2021\.3107103/.test(html) && /tidak berafiliasi/.test(html), 'asal metode harus disebut dan lab tidak mengaku berafiliasi');
 assert(/Permen ESDM 2\/2024/.test(html), 'aturan ekspor PLTS atap harus disebut');
 assert(/bukan pengganti desain teknik/.test(html), 'batasan hasil harus disebut');
@@ -337,7 +338,9 @@ if (BASE) {
     const pg = await b.newPage({ viewport: { width: w, height: 860 } });
     const errs = [];
     pg.on('pageerror', (e) => errs.push(e.message));
-    pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    // Berkas dari server sendiri yang gagal dimuat dicatat beserta alamatnya.
+    pg.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) errs.push(`${r.status()} ${r.url()}`); });
     const luap = async (di) => { const x = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); assert(x <= 0, `${w}px ${di}: luapan horizontal ${x}px`); };
     await pg.goto(BASE + '/pv-bess.html');
     await luap('beranda');
