@@ -1387,6 +1387,28 @@ window.LAB_PANDUAN = {
 
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
+'pv-bess': {
+  tujuan: 'Menilai kelayakan PLTS atap dan baterai untuk satu bangunan: tagihan, umur baterai, dan lima ukuran investasi, lalu mencari ukuran sistem dengan nilai kini bersih (NPV) tertinggi.',
+  langkah: [
+    'Di "Skenario awal" pilih rumah atau pabrik, buka tab "Analisis", lalu tekan "Muat contoh" atau unggah data beban Anda sendiri.',
+    'Periksa bagian "Sistem" dan "Tarif": ukuran PLTS, kapasitas dan harga baterai, tarif, dan harga ekspor (nol sesuai Permen ESDM 2/2024).',
+    'Tekan "Jalankan analisis". Bandingkan tagihan tanpa sistem, dengan PV, dan dengan PV + baterai.',
+    'Baca NPV, AROI, balik modal, dan subsidi yang diperlukan, untuk PV saja dan untuk baterai.',
+    'Ubah harga baterai atau suhu sel, jalankan lagi, dan amati perubahan umur baterai dan NPV.',
+    'Buka tab "Sizing", tekan "Jalankan optimasi ukuran", lalu baca ukuran PV dan baterai terbaik beserta jadwal penggantiannya.'
+  ],
+  hasil: [
+    'Tanpa ekspor berbayar, nilai PLTS atap datang dari swakonsumsi; PV yang jauh lebih besar dari beban siang membuang energi dan menurunkan NPV.',
+    'Baterai layak hanya bila penghematan terdiskonto selama umurnya melebihi harganya; selisih tarif WBP/LWBP dan harga baterai adalah penentunya.',
+    'Umur baterai ditentukan degradasi siklus dan kalender (kedalaman siklus, rata-rata SoC, suhu sel), bukan hanya angka garansi.',
+    'NPV, AROI, balik modal, dan subsidi yang diperlukan menjawab pertanyaan berbeda; keputusan investasi memakai NPV sebagai ukuran utama.'
+  ],
+  uji: [
+    { q: 'Rumah bertarif tunggal memasang PLTS atap tanpa baterai dan harga ekspor nol. Menambah PV jauh di atas beban siang akan…', o: ['Menaikkan penghematan sebanding dengan kWp', 'Menambah energi yang mengalir ke jaringan tanpa mengurangi tagihan', 'Membuat biaya pemasangan balik modal lebih cepat'], j: 1 },
+    { q: 'Tagihan turun setelah baterai dipasang, tetapi NPV baterai negatif. Artinya…', o: ['Baterai menghemat, tetapi penghematan terdiskonto selama umurnya belum menutup harganya', 'Simulasinya salah karena tagihan turun', 'Baterai pasti balik modal sebelum garansi habis'], j: 0 }
+  ]
+},
+
 'capbank-s1': {
   tujuan: 'Merancang panel kapasitor bank untuk gedung agar faktor daya naik dan denda kVAR PLN hilang, dari perhitungan sampai wiring controller.',
   langkah: [

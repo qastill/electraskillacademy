@@ -22,6 +22,7 @@ node tests/modul-desain.test.mjs    # tanpa browser: poles desain halaman modul 
 node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, katalog pelatihan, pemuat per berkas)
 node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji alur kasus di Chromium
 node tests/manajer-energi.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan lima kasus di Chromium
+node tests/pv-bess.test.mjs         # tanpa browser; dengan BASE=http://localhost:8080 ikut menjalankan lab PLTS + baterai di Chromium
 node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
@@ -376,3 +377,20 @@ dari selebrasi, sertifikat, atau halaman verifikasi. Dengan `ESA_URL`, tes ini
 mengerjakan alurnya di desktop dan iPhone: lab terakhir memicu selebrasi sekali,
 lencana "Lulus" membukanya lagi tanpa konfeti, dan profil mencantumkan
 sertifikatnya.
+
+### `pv-bess.test.mjs` — Lab Analisis PLTS + Baterai (Solar Academy)
+
+Menjaga mesin hitung `pv-bess-engine.js` dan halaman `pv-bess.html`:
+
+- kalender (batas bulan), profil buatan beban/PV/EV, pembaca CSV dan tebakan
+  kolom serta resolusi;
+- simulasi baterai per langkah waktu: neraca energi tertutup, SoC di dalam
+  batas, tagihan tarif tunggal dan dua tarif (WBP/LWBP), batas ekspor;
+- penuaan baterai: rainflow sama dengan contoh ASTM E1049, penuaan kalender
+  sama dengan rumusnya, pengaruh suhu dan SoC;
+- lima penilaian investasi (NPV, AROI, balik modal, subsidi) dihitung tangan,
+  jadwal penggantian baterai, pengoptimal isi malam, dan sizing;
+- pendaftaran lab di Solar Academy (S10), daftar lab berpanduan, panduan, dan
+  lab peran Perancang PLTS;
+- dengan `BASE`: tiga skenario, multi-tahun, pengoptimal, unggah CSV dan .xlsx,
+  dan sizing di lebar 1280 dan 390 px tanpa galat dan tanpa luapan horizontal.
