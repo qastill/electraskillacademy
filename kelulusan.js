@@ -41,6 +41,21 @@
   const BATAS_SKOR = 70;
   const PENAFIAN = 'Sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.';
 
+  // Predikat dari nilai akhir (rata-rata kuis modul). Hanya dipakai bila
+  // sudah lulus, jadi nilai di bawah 70 tidak punya predikat.
+  const predikat = (n) => (n >= 90 ? 'Sangat Baik' : n >= 80 ? 'Baik' : n >= BATAS_SKOR ? 'Cukup' : '');
+  window.esaPredikat = predikat;
+  // Jam pelatihan: jumlah JP modul teori (1 JP = 45 menit). Rekaman lama
+  // belum menyimpan JP, jadi dihitung ulang dari kurikulum.
+  const MENIT_JP = 45;
+  const jpModul = (code) => {
+    if (typeof CURRICULUM === 'undefined') return 0;
+    for (const k of Object.keys(CURRICULUM)) { const m = (CURRICULUM[k] || []).find((x) => x.code === code); if (m) return +m.jp || 0; }
+    return 0;
+  };
+  const jpRekaman = (r) => (r.jp != null ? r.jp : (r.modul || []).reduce((n, m) => n + jpModul(m.code), 0));
+  const jamDariJp = (jp) => (Math.round(jp * MENIT_JP / 60 * 2) / 2).toLocaleString('id-ID');
+
   const esc = (t) => String(t == null ? '' : t)
     .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bacaJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
@@ -140,6 +155,7 @@
       tanggal: new Date().toISOString(),
       skor: st.skor,
       modul: st.modul.map((m) => ({ code: m.code, title: m.title, tingkat: m.tingkat, skor: (rek[m.code] && rek[m.code].bestScore) || 0 })),
+      jp: st.modul.reduce((n, m) => n + (+m.jp || 0), 0),
       lab: st.lab.map((x) => ({ id: x.id, nama: x.nama })),
       proyek: st.proyek ? { judul: st.proyek.judul, kriteria: st.proyek.kriteria.length, tanggal: st.proyek.tanggal } : null,
       nama: profil.name || null,
@@ -235,7 +251,7 @@
         <p class="kl-sub">Kamu menuntaskan ${esc(jenis)} <strong>${esc(r.pelatihan)}</strong>: ${esc(cakupan(r))} selesai 100%.</p>
         <dl class="kl-angka">
           <div><dt>Teori</dt><dd>${r.modul.length}/${r.modul.length}</dd><span>modul lulus</span></div>
-          <div><dt>Rata-rata kuis</dt><dd>${esc(r.skor)}%</dd><span>batas lulus ${BATAS_SKOR}%</span></div>
+          <div><dt>Nilai akhir</dt><dd>${esc(r.skor)}</dd><span>predikat ${esc(predikat(r.skor))} · batas lulus ${BATAS_SKOR}</span></div>
           ${r.lab.length || !r.proyek ? `<div><dt>Praktik</dt><dd>${r.lab.length}/${r.lab.length}</dd><span>lab wajib selesai</span></div>` : ''}
           ${r.proyek ? `<div><dt>Proyek akhir</dt><dd>${r.proyek.kriteria}/${r.proyek.kriteria}</dd><span class="kl-mandiri">dinilai mandiri</span></div>` : ''}
         </dl>
@@ -387,7 +403,8 @@
           </div>
           ${hi === 0 ? `<div class="esa-cert-p2-summary">
             <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.modul.length}</div><div class="esa-cert-p2-summary-label">Modul Teori</div></div>
-            <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${esc(r.skor)}%</div><div class="esa-cert-p2-summary-label">Rata-rata Kuis</div></div>
+            <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${esc(r.skor)}</div><div class="esa-cert-p2-summary-label">Nilai Akhir · ${esc(predikat(r.skor))}</div></div>
+            ${jpRekaman(r) ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${jpRekaman(r)}</div><div class="esa-cert-p2-summary-label">JP Teori (1 JP = 45 menit)</div></div>` : ''}
             ${r.lab.length || !r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>` : ''}
             ${r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">1</div><div class="esa-cert-p2-summary-label">Proyek Akhir (mandiri)</div></div>` : ''}
           </div>` : ''}
@@ -420,6 +437,7 @@
               Atas penyelesaian ${esc(jenis)} <strong>${esc(program)}</strong>:
               ${isiSertifikat(r)}. Diterbitkan di Indramayu, <strong>${esc(tgl)}</strong>.
             </p>
+            <p class="kl-cert-nilai">Nilai akhir <strong>${esc(r.skor)}</strong> · Predikat <strong>${esc(predikat(r.skor))}</strong>${jpRekaman(r) ? ` · <strong>${jpRekaman(r)} JP</strong> (${jamDariJp(jpRekaman(r))} jam pelatihan)` : ''}</p>
             <p class="kl-cert-penafian">${esc(PENAFIAN)}</p>
           </div>
           <div class="esa-cert-footer">

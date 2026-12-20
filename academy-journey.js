@@ -219,6 +219,85 @@
     </div>`;
   };
 
+
+  // ------------------------------------------------------------------
+  // RINGKASAN KURSUS PER PERAN
+  //
+  // Format baku halaman kursus: tujuan, untuk siapa, prasyarat, isi, jam
+  // belajar, cara lulus, sertifikat. Di layar peran tampil sebagai satu baris
+  // fakta singkat (supaya tetap satu layar); rinciannya dibuka di dialog.
+  // Jam belajar: 1 JP = 45 menit. Lab memakai durasi di daftar lab; proyek
+  // akhir memakai perkiraan per jenjang dan ditulis sebagai perkiraan.
+  // ------------------------------------------------------------------
+  const MENIT_JP = 45;
+  const JAM_PROYEK = { P: 6, E: 10, A: 16 };
+  const JAM_PER_MINGGU = 5;
+  const SASARAN = {
+    P: 'Teknisi, lulusan SMK/D3, atau pekerja lapangan yang ingin bekerja sebagai {peran}.',
+    E: 'Lulusan D4/S1 teknik, atau teknisi berpengalaman yang ingin naik ke peran engineer.',
+    A: 'Engineer berpengalaman yang menyiapkan diri merancang, memimpin, atau meninjau pekerjaan di bidang ini.'
+  };
+  const menitLab = id => {
+    const cari = typeof SIMULATORS !== 'undefined' && Array.isArray(SIMULATORS) ? SIMULATORS.find(x => x.id === id) : null;
+    const m = cari && /(\d+)\s*menit/.exec(cari.duration || '');
+    return m ? +m[1] : 30;
+  };
+  const fmtJam = j => (Math.round(j * 2) / 2).toLocaleString('id-ID');
+  const _ringkas = {};
+  // o = { trackId, levelId, tahap, modules, labs, peran (semua peran di Academy), akademi }
+  window.esaRingkasanPeran = o => {
+    const t = o.tahap;
+    if (!t || !t.unit) return null;
+    const jp = (o.modules || []).reduce((n, m) => n + (+m.jp || 0), 0);
+    const lab = (o.labs || []).map(l => ({ nama: l.nama, menit: menitLab(l.id) }));
+    const jamTeori = jp * MENIT_JP / 60;
+    const jamLab = lab.reduce((n, l) => n + l.menit, 0) / 60;
+    const jamProyek = t.proyek ? (JAM_PROYEK[t.jenjang] || 8) : 0;
+    const jam = jamTeori + jamLab + jamProyek;
+    const urut = ['P', 'E', 'A'];
+    const sebelum = (o.peran || []).filter(p => p.id !== t.id && urut.indexOf(p.jenjang) === urut.indexOf(t.jenjang) - 1);
+    const r = {
+      kunci: `${o.trackId}_${o.levelId}`, judul: t.name, akademi: o.akademi || '', jenjang: (window.ESA_JENJANG || {})[t.jenjang] || '',
+      tujuan: t.unit.map(u => u.nama), proyek: t.proyek || '',
+      sasaran: (SASARAN[t.jenjang] || SASARAN.E).replace('{peran}', t.name),
+      prasyarat: sebelum.length ? `Disarankan sudah menuntaskan peran ${sebelum.map(p => p.name).join(' atau ')}, atau punya pengalaman setara.`
+        : 'Tidak ada. Kalau dasarnya belum kuat, mulai dari Bekal dasar yang tersedia di dalam peran ini (opsional).',
+      unit: t.unit.length, modul: (o.modules || []).length, jp, lab, jamTeori, jamLab, jamProyek, jam,
+      minggu: Math.max(1, Math.ceil(jam / JAM_PER_MINGGU))
+    };
+    _ringkas[r.kunci] = r;
+    return r;
+  };
+  // Baris fakta di layar peran.
+  window.esaRingkasanFakta = r => !r ? '' : `<div class="jl-fakta" role="group" aria-label="Ringkasan kursus">
+      <span><b>${fmtJam(r.jam)} jam</b> belajar</span>
+      <span>± <b>${r.minggu} minggu</b> (${JAM_PER_MINGGU} jam/minggu)</span>
+      <span>${r.unit} unit kerja · ${r.modul} modul${r.lab.length ? ` · ${r.lab.length} lab` : ''}</span>
+      <button type="button" class="jl-fakta-buka" onclick="esaBukaRingkasan('${esc(r.kunci)}')">Ringkasan kursus</button>
+    </div>`;
+  // Dialog rincian.
+  window.esaBukaRingkasan = kunci => {
+    const r = _ringkas[kunci];
+    if (!r) return;
+    let d = document.getElementById('jl-ringkas');
+    if (!d) { d = document.createElement('dialog'); d.id = 'jl-ringkas'; d.className = 'jl-ringkas'; document.body.appendChild(d); }
+    const baris = (k, v) => `<div class="jl-rk-baris"><dt>${k}</dt><dd>${v}</dd></div>`;
+    d.innerHTML = `<form method="dialog" class="jl-rk">
+      <header><small>${esc(r.akademi)}${r.jenjang ? ' · ' + esc(r.jenjang) : ''}</small><h2>${esc(r.judul)}</h2>
+        <button type="submit" class="jl-rk-tutup" aria-label="Tutup">×</button></header>
+      <dl>
+        ${baris('Tujuan', `Sesudah tuntas, kamu mampu:<ul>${r.tujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+        ${baris('Untuk siapa', esc(r.sasaran))}
+        ${baris('Prasyarat', esc(r.prasyarat))}
+        ${baris('Isi', `${r.unit} unit kerja, ${r.modul} modul (video, materi, kuis)${r.lab.length ? `, ${r.lab.length} lab praktik` : ''}${r.proyek ? ', dan 1 proyek akhir' : ''}.`)}
+        ${baris('Jam belajar', `<b>± ${fmtJam(r.jam)} jam</b>: teori ${r.jp} JP (${fmtJam(r.jamTeori)} jam, 1 JP = ${MENIT_JP} menit)${r.lab.length ? `, lab ${fmtJam(r.jamLab)} jam` : ''}${r.jamProyek ? `, proyek akhir ± ${r.jamProyek} jam (perkiraan)` : ''}. Dengan ${JAM_PER_MINGGU} jam per minggu, selesai sekitar ${r.minggu} minggu. Belajar mandiri, mulai kapan saja.`)}
+        ${baris('Cara lulus', `<ol><li>Semua modul unit kerja lulus kuis dengan skor minimal 70, dan rata-ratanya minimal 70.</li>${r.lab.length ? '<li>Semua lab wajib selesai: langkah dicentang dan dua soal bukti paham dijawab benar.</li>' : ''}${r.proyek ? `<li>Proyek akhir: ${esc(r.proyek)} Rubriknya dicentang penuh lalu dinyatakan selesai (penilaian mandiri).</li>` : ''}</ol>`)}
+        ${baris('Sertifikat', 'Sertifikat penyelesaian pelatihan Electra, mencantumkan nilai akhir, predikat, jumlah JP, dan kode QR untuk verifikasi. Ini bukan sertifikat kompetensi BNSP.')}
+      </dl>
+    </form>`;
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  };
+
   // Kepala langkah materi: tombol kembali, judul, dan sakelar Teori/Praktik
   // supaya peserta bisa berpindah tanpa kembali ke layar pilihan.
   // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?} (aksi) }

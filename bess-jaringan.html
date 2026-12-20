@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab BESS Layanan Jaringan</title>
+<meta name="description" content="Lab BESS Layanan Jaringan Electra Skill Academy: hitung titik terendah frekuensi sistem pulau saat PLTD lepas atau PLTS turun, daya baterai minimum agar tidak terjadi pelepasan beban, dan kondisi muatan baterai saat regulasi frekuensi harian.">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: pita atas + tab; di Respons frekuensi dan Regulasi harian, masukan di kolom kiri dan hasil di kanan. */
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.nav{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{color:#fff}
+.nav button[aria-selected="true"]{background:var(--gold-500);color:var(--navy-900)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 44px}
+.kerja{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.kiri,.kanan{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card>h2{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.15;margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+.card>h2 .no{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:1px 8px;transform:translateY(-3px)}
+h3.sub{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+.muted{color:var(--ink-mute)}.small{font-size:12.5px}
+p.ket{color:var(--ink-3);font-size:12.5px;margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f label .u{font-weight:500;color:var(--ink-mute)}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 9px;font-size:14px;min-height:36px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.bulat{width:34px;height:34px;padding:0;border-radius:999px}
+.pilih{display:flex;flex-direction:column;gap:6px}
+.pilih label{display:flex;gap:9px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:500}
+.pilih label:has(input:checked){border-color:var(--navy-900);background:var(--cream);font-weight:600}
+.pilih input{accent-color:var(--navy-900)}
+.cek{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-weight:500}
+.cek input{margin-top:3px;accent-color:var(--navy-900)}
+.status{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.catatan{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.catatan.warn{background:var(--warn-bg);border-color:rgba(138,90,18,.25);color:#5d3d0c}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.gulir{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gulir table{min-width:560px}
+table.rapat th{white-space:normal;vertical-align:bottom;line-height:1.3}
+table.rapat th,table.rapat td{padding-left:7px;padding-right:7px}
+tr.tegas td{font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream);min-width:0}
+.tile .l{font-size:11.5px;color:var(--ink-mute);font-weight:600;line-height:1.35}
+.tile .v{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .k{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.tile.utama{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tile.utama .l,.tile.utama .k{color:rgba(255,255,255,.72)}
+.tile.utama .v{color:var(--gold-400)}
+
+.grafik{position:relative;margin-top:6px}
+.grafik svg{display:block;width:100%;overflow:visible}
+.grafik .sumbu text{font-size:11px;fill:var(--ink-mute);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.grafik .kisi{stroke:rgba(26,29,46,.08);stroke-width:1}
+.grafik .nol{stroke:rgba(26,29,46,.3);stroke-width:1}
+.grafik .garis{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.legenda button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.legenda button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legenda i{width:16px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:150px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.tip span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.tip i{width:10px;height:3px;border-radius:2px;display:block}
+.tip em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jendela{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.jendela .f{flex:1;min-width:140px}
+.jendela input[type=range]{padding:0;min-height:36px;accent-color:var(--navy-900)}
+
+
+.kosong{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink-3)}
+.kosong b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:4px}
+progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
+
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:var(--r);padding:28px 26px;margin-bottom:16px}
+.hero h2{font-family:var(--serif);font-size:38px;line-height:1.05;font-weight:700;max-width:22ch;text-wrap:balance}
+.hero p{color:rgba(255,255,255,.78);max-width:70ch;margin-top:10px}
+.aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.aksi button{text-align:left;border:1px solid rgba(201,169,110,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.aksi button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.aksi strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-400)}
+.aksi span{font-size:13px;color:rgba(255,255,255,.78)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.isi ul,.isi ol{margin:6px 0 6px 20px}.isi li{margin:3px 0}
+.isi p{margin:6px 0;max-width:78ch}.isi h3{font-family:var(--serif);font-size:20px;margin:16px 0 2px}
+.isi code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rumus{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;overflow-x:auto}
+
+@media (max-width:900px){.kerja{grid-template-columns:1fr}.hero h2{font-size:30px}.wrap{padding:14px 14px 36px}.top-in{padding:12px 14px}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top,.kiri,.nav,.btn,.legenda,.jendela,.skip,.tak-cetak{display:none!important}
+  .wrap{padding:0;max-width:none}.kerja{display:block}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  section[data-view="beranda"],section[data-view="metode"],section[data-view="latihan"],.kosong{display:none!important}
+  .gulir{overflow:visible}.gulir table{min-width:0}
+  h3.sub{break-after:avoid}.grafik,svg{break-inside:avoid}
+  table.rapat{font-size:10px}table.rapat th{font-size:9px}table.rapat td.n{white-space:normal}
+  table.rapat th,table.rapat td{padding-left:4px;padding-right:4px}
+  .cetak-saja{display:block!important}
+}
+.cetak-saja{display:none}
+/* khusus Lab BESS Layanan Jaringan */
+.pilih-baris{flex-direction:row;flex-wrap:wrap}
+.pilih-baris label{flex:1;min-width:120px;justify-content:center}
+.tugas{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.tugas h3{font-size:14.5px;margin-bottom:4px}
+.tugas .baris input{max-width:180px;border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;min-height:36px;font-variant-numeric:tabular-nums}
+.tugas.benar{border-color:rgba(5,112,79,.4);background:var(--ok-bg)}
+.skor{font-family:var(--serif);font-size:30px;font-weight:700}
+.pil{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pil.ok{background:var(--ok-bg);color:var(--ok)}.pil.bad{background:var(--bad-bg);color:var(--bad)}.pil.warn{background:var(--warn-bg);color:var(--warn)}
+.tile .v .pil{font-family:var(--sans);font-size:12px;vertical-align:middle}
+#ubin-f,#ubin-r{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.f.cek-baris{flex-direction:row;align-items:center;gap:8px}
+.f.cek-baris input{width:auto;min-height:0;accent-color:var(--navy-900)}
+@media (max-width:900px){.kerja .kanan{order:-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10.5h2.5v3H18"/><path d="M7 12h2l1.5-2.5 2 5L14 12h1.5"/></svg></div>
+    <div class="brand">
+      <h1>Lab BESS Layanan Jaringan</h1>
+      <p>Baterai penjaga frekuensi sistem pulau: respons gangguan dan regulasi harian</p>
+    </div>
+    <div class="top-sp"></div>
+    <nav class="nav" role="tablist" aria-label="Bagian lab">
+      <button role="tab" data-buka="beranda" aria-selected="true">Beranda</button>
+      <button role="tab" data-buka="frekuensi" aria-selected="false">Respons frekuensi</button>
+      <button role="tab" data-buka="regulasi" aria-selected="false">Regulasi harian</button>
+      <button role="tab" data-buka="latihan" aria-selected="false">Latihan</button>
+      <button role="tab" data-buka="metode" aria-selected="false">Cara hitung</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="utama">
+
+<!-- ───────────── BERANDA ───────────── -->
+<section data-view="beranda">
+  <div class="hero">
+    <h2>Satu PLTD lepas. Apakah lampu sepulau ikut padam?</h2>
+    <p>Di sistem pulau yang kecil, mesin yang berputar sedikit, jadi frekuensi jatuh cepat ketika satu unit pembangkit lepas atau awan menutup PLTS. Baterai bisa menyuntikkan daya dalam hitungan ratus milidetik, jauh lebih cepat dari governor PLTD. Lab ini menghitung seberapa dalam frekuensi jatuh, berapa megawatt baterai yang dibutuhkan, dan bagaimana kondisi muatan baterai bila ia juga dipakai untuk regulasi frekuensi setiap hari.</p>
+    <div class="aksi">
+      <button type="button" data-buka="frekuensi"><strong>1. Uji gangguan</strong><span>Unit PLTD lepas atau PLTS turun karena awan. Baca titik terendah frekuensi dan laju jatuhnya.</span></button>
+      <button type="button" data-buka="regulasi"><strong>2. Regulasi harian</strong><span>Baterai mengikuti naik turun frekuensi selama seminggu. Cukupkah kapasitas MWh-nya?</span></button>
+      <button type="button" data-buka="latihan"><strong>3. Kerjakan latihan</strong><span>Empat soal hitung yang diperiksa langsung dari model.</span></button>
+    </div>
+  </div>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Yang bisa Anda kerjakan</h2>
+      <ul>
+        <li><b>Bandingkan malam dan siang.</b> Saat PLTS menanggung sebagian beban, PLTD yang menyala lebih sedikit. Energi putarnya mengecil dan frekuensi jatuh lebih dalam.</li>
+        <li><b>Cari daya baterai minimum</b> agar titik terendah frekuensi tidak menyentuh ambang pelepasan beban.</li>
+        <li><b>Atur droop, pita mati, dan tunda deteksi</b> baterai, lalu lihat pengaruhnya pada kurva frekuensi.</li>
+        <li><b>Uji regulasi seminggu.</b> Lihat siklus per hari, rugi energi, dan apakah pemulihan muatan menjaga baterai tetap siap.</li>
+      </ul>
+    </article>
+    <article class="card isi">
+      <h2>Kasus contoh: sistem pulau 5 MW</h2>
+      <p>Sebuah sistem pulau dengan beban 5 MW dipasok enam unit PLTD 1 MW. Pada siang hari PLTS 2 MW menanggung sebagian beban sehingga hanya empat PLTD menyala. Sistem ini bisa Anda bayangkan seperti sistem di Rote Ndao pada Lab Prakiraan Beban.</p>
+      <div class="catatan warn"><b>Semua angka bawaan adalah angka contoh untuk latihan</b>, termasuk konstanta inersia, droop, dan ambang pelepasan beban. Angka ini bukan data PLN dan bukan isi aturan jaringan. Untuk studi sungguhan, pakai data unit dan setelan proteksi yang berlaku.</div>
+      <p class="ket">Model ini satu simpul (frekuensi sama di seluruh sistem). Lab ini alat belajar, bukan pengganti studi stabilitas dinamik.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── KERJA ───────────── -->
+<div class="kerja" id="kerja" hidden>
+  <aside class="kiri">
+    <div data-sisi="frekuensi">
+      <div class="card">
+        <h2><span class="no">1</span>Sistem</h2>
+        <div class="pilih pilih-baris" role="radiogroup" aria-label="Skenario">
+          <label><input type="radio" name="skenario" value="malam" checked> Malam, tanpa PLTS</label>
+          <label><input type="radio" name="skenario" value="siang"> Siang, PLTS 2 MW</label>
+        </div>
+        <div class="grid" style="margin-top:10px">
+          <div class="f"><label for="beban">Beban <span class="u">MW</span></label><input id="beban" type="number" step="0.1"></div>
+          <div class="f"><label for="pv">PLTS saat itu <span class="u">MW</span></label><input id="pv" type="number" step="0.1"></div>
+          <div class="f"><label for="unit">PLTD menyala <span class="u">unit</span></label><input id="unit" type="number" step="1"></div>
+          <div class="f"><label for="kapUnit">Kapasitas per unit <span class="u">MW</span></label><input id="kapUnit" type="number" step="0.1"></div>
+          <div class="f"><label for="hUnit">Konstanta inersia H <span class="u">detik</span></label><input id="hUnit" type="number" step="0.1"></div>
+          <div class="f"><label for="droop">Droop governor <span class="u">%</span></label><input id="droop" type="number" step="0.5"></div>
+          <div class="f"><label for="tg">Tunda governor <span class="u">detik</span></label><input id="tg" type="number" step="0.1"></div>
+          <div class="f"><label for="redaman">Redaman beban <span class="u">%/%</span></label><input id="redaman" type="number" step="0.1"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="no">2</span>Gangguan</h2>
+        <div class="grid">
+          <div class="f wide"><label for="gangguan">Jenis gangguan</label><select id="gangguan"><option value="unit">Satu unit PLTD lepas</option><option value="awan">PLTS turun karena awan</option></select></div>
+          <div class="f"><label for="turunPV">Penurunan PLTS <span class="u">%</span></label><input id="turunPV" type="number" step="5"></div>
+          <div class="f"><label for="rampAwan">Lama penurunan <span class="u">detik</span></label><input id="rampAwan" type="number" step="1"></div>
+          <div class="f"><label for="batasUfls">Ambang pelepasan beban <span class="u">Hz</span></label><input id="batasUfls" type="number" step="0.1"></div>
+          <div class="f"><label for="batasNormal">Batas bawah normal <span class="u">Hz</span></label><input id="batasNormal" type="number" step="0.1"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="no">3</span>Baterai</h2>
+        <div class="grid">
+          <div class="f"><label for="bessMW">Daya baterai <span class="u">MW</span></label><input id="bessMW" type="number" step="0.05"></div>
+          <div class="f"><label for="bessPenuhHz">Deviasi untuk daya penuh <span class="u">Hz</span></label><input id="bessPenuhHz" type="number" step="0.05"></div>
+          <div class="f"><label for="pitaMati">Pita mati <span class="u">Hz</span></label><input id="pitaMati" type="number" step="0.01"></div>
+          <div class="f"><label for="bessTunda">Tunda deteksi <span class="u">detik</span></label><input id="bessTunda" type="number" step="0.05"></div>
+        </div>
+        <div class="baris">
+          <button type="button" class="btn pri" id="hitung-f">Hitung ulang</button>
+          <button type="button" class="btn dark" id="cari-min">Cari daya baterai minimum</button>
+          <button type="button" class="btn" id="kembalikan-f">Kembalikan angka contoh</button>
+        </div>
+        <p class="status" id="status-f" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div data-sisi="regulasi" hidden>
+      <div class="card">
+        <h2><span class="no">1</span>Baterai</h2>
+        <div class="grid">
+          <div class="f"><label for="rMW">Daya <span class="u">MW</span></label><input id="rMW" type="number" step="0.1"></div>
+          <div class="f"><label for="rMWh">Kapasitas <span class="u">MWh</span></label><input id="rMWh" type="number" step="0.1"></div>
+          <div class="f"><label for="rRte">Efisiensi bolak-balik <span class="u">%</span></label><input id="rRte" type="number" step="1"></div>
+          <div class="f"><label for="rSocAwal">SoC awal <span class="u">%</span></label><input id="rSocAwal" type="number" step="5"></div>
+          <div class="f"><label for="rSocMin">SoC minimum <span class="u">%</span></label><input id="rSocMin" type="number" step="5"></div>
+          <div class="f"><label for="rSocMax">SoC maksimum <span class="u">%</span></label><input id="rSocMax" type="number" step="5"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="no">2</span>Setelan regulasi</h2>
+        <div class="grid">
+          <div class="f"><label for="rPenuh">Deviasi untuk daya penuh <span class="u">Hz</span></label><input id="rPenuh" type="number" step="0.05"></div>
+          <div class="f"><label for="rPita">Pita mati <span class="u">Hz</span></label><input id="rPita" type="number" step="0.01"></div>
+          <div class="f cek-baris wide"><input id="rPulih" type="checkbox"><label for="rPulih">Pemulihan SoC di dalam pita mati</label></div>
+          <div class="f"><label for="rPulihPersen">Daya pemulihan <span class="u">% daya</span></label><input id="rPulihPersen" type="number" step="5"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="no">3</span>Sinyal frekuensi</h2>
+        <div class="grid">
+          <div class="f"><label for="rSigma">Simpangan baku <span class="u">Hz</span></label><input id="rSigma" type="number" step="0.01"></div>
+          <div class="f"><label for="rTau">Waktu korelasi <span class="u">detik</span></label><input id="rTau" type="number" step="10"></div>
+          <div class="f"><label for="rHari">Lama <span class="u">hari</span></label><input id="rHari" type="number" step="1"></div>
+          <div class="f"><label for="rBenih">Benih acak</label><input id="rBenih" type="number" step="1"></div>
+        </div>
+        <p class="ket">Sinyal frekuensi dibangkitkan acak dengan benih tetap, jadi hasilnya bisa diulang. Ganti benih untuk minggu yang lain.</p>
+        <div class="baris">
+          <button type="button" class="btn pri" id="hitung-r">Hitung ulang</button>
+          <button type="button" class="btn" id="kembalikan-r">Kembalikan angka contoh</button>
+        </div>
+        <p class="status" id="status-r" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="kanan">
+    <section data-sisi="frekuensi">
+      <div class="card">
+        <h2>Hasil gangguan</h2>
+        <div class="tiles" id="ubin-f"></div>
+        <p class="ket" id="ket-f"></p>
+      </div>
+      <div class="card">
+        <h2>Frekuensi sesudah gangguan</h2>
+        <p class="ket">Garis putus-putus emas: kurva tanpa baterai sebagai pembanding. Garis merah tipis: ambang pelepasan beban.</p>
+        <div id="grafik-f"></div>
+      </div>
+      <div class="card">
+        <h2>Siapa yang menutup kekurangan daya</h2>
+        <p class="ket">Tambahan daya governor PLTD yang tersisa dan daya baterai, dibandingkan dengan daya yang hilang.</p>
+        <div id="grafik-p"></div>
+      </div>
+    </section>
+
+    <section data-sisi="regulasi" hidden>
+      <div class="card">
+        <h2>Hasil regulasi</h2>
+        <div class="tiles" id="ubin-r"></div>
+        <p class="ket" id="ket-r"></p>
+      </div>
+      <div class="card">
+        <h2>Kondisi muatan selama periode uji</h2>
+        <p class="ket">SoC baterai tiap 15 menit. Garis merah tipis: batas SoC minimum dan maksimum.</p>
+        <div id="grafik-soc"></div>
+      </div>
+      <div class="card">
+        <h2>Frekuensi yang diikuti</h2>
+        <p class="ket">Nilai sesaat tiap 15 menit dari sinyal frekuensi 10 detik.</p>
+        <div id="grafik-fr"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ───────────── LATIHAN ───────────── -->
+<section data-view="latihan" hidden>
+  <div class="card">
+    <h2>Latihan hitung</h2>
+    <p class="ket">Kerjakan berurutan. Jawaban diperiksa dari model dengan toleransi 3% (soal daya baterai: tepat sampai 0,05 MW). Setiap soal menyebut pengaturan yang harus dipakai; mulai dari angka contoh.</p>
+    <div id="daftar-tugas"></div>
+    <div class="baris"><span class="skor" id="skor">0/4</span><span class="muted small">soal benar</span></div>
+  </div>
+</section>
+
+<!-- ───────────── METODE ───────────── -->
+<section data-view="metode" hidden>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Persamaan ayun</h2>
+      <div class="rumus">df/dt = f₀ × (ΔP<sub>governor</sub> + ΔP<sub>baterai</sub> − ΔP<sub>hilang</sub> − ΔP<sub>redaman</sub>) ÷ (2 × E<sub>kin</sub>)</div>
+      <ul>
+        <li>E<sub>kin</sub> = H × kapasitas PLTD yang masih menyala [MW·s]. PLTS dan baterai berbasis inverter tidak menyumbang inersia.</li>
+        <li>Laju jatuh awal (RoCoF) = f₀ × ΔP<sub>hilang</sub> ÷ (2 × E<sub>kin</sub>), karena di detik pertama governor belum bergerak.</li>
+        <li>Governor: target = −(kapasitas ÷ droop) × Δf ÷ f₀, dibatasi cadangan putar, didekati dengan tunda orde satu.</li>
+        <li>Redaman beban: ΔP<sub>redaman</sub> = beban × D × Δf ÷ f₀.</li>
+        <li>Baterai: setelah tunda deteksi, daya = −(|Δf| − pita mati) ÷ deviasi daya penuh × daya maksimum, dibatasi ±daya maksimum, dengan tunda daya 50 ms.</li>
+      </ul>
+      <h3>Mengapa siang lebih rawan</h3>
+      <p>PLTS menggeser PLTD. Dengan empat unit menyala, energi putar tinggal 3 × 2 = 6 MW·s sesudah satu unit lepas, dibanding 10 MW·s pada malam hari. Laju jatuh frekuensi naik dan titik terendahnya turun.</p>
+    </article>
+    <article class="card isi">
+      <h2>Regulasi dan kondisi muatan</h2>
+      <ul>
+        <li>Deviasi frekuensi dibangkitkan sebagai proses Ornstein–Uhlenbeck: rata-rata nol, simpangan baku dan waktu korelasi bisa diatur.</li>
+        <li>Daya baterai mengikuti droop yang sama. Energi yang dilepas dibagi √efisiensi, energi yang diisi dikali √efisiensi.</li>
+        <li>Karena rugi-rugi, baterai yang hanya mengikuti sinyal simetris pelan-pelan kehabisan muatan. Pemulihan SoC mengisi atau melepas sedikit daya di dalam pita mati supaya SoC kembali ke 50%.</li>
+        <li>Ketahanan = (SoC terendah − SoC minimum) × kapasitas × √efisiensi ÷ daya penuh. Ini menunjukkan berapa menit baterai masih bisa menahan daya penuh pada saat terburuk minggu itu.</li>
+      </ul>
+      <h3>Yang tidak dimodelkan</h3>
+      <ul>
+        <li>Perbedaan frekuensi antarbus, osilasi antarmesin, dan tegangan.</li>
+        <li>Setelan pelepasan beban bertahap dan pemulihannya.</li>
+        <li>Inersia sintetis atau mode pembentuk jaringan (grid-forming) pada inverter.</li>
+        <li>Nilai ekonomi, misalnya bahan bakar yang dihemat karena cadangan putar PLTD bisa dikurangi.</li>
+      </ul>
+      <div class="catatan warn">Ambang 49,0 Hz dan batas normal 49,5 Hz di sini adalah angka contoh. Nilai yang berlaku ditetapkan oleh aturan jaringan dan setelan proteksi sistem masing-masing.</div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<script src="bess-jaringan-engine.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const E = window.BESSJAR;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const F = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const angka = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, '−') : '–';
+const ubin = (l, v, k, utama) => `<div class="tile${utama ? ' utama' : ''}"><div class="l">${esc(l)}</div><div class="v">${v}</div>${k ? `<div class="k">${esc(k)}</div>` : ''}</div>`;
+const pesan = (id, teks, jenis) => { const el = F(id); el.textContent = teks || ''; el.className = 'status' + (jenis ? ' ' + jenis : ''); };
+const state = { tab: 'beranda' };
+
+/* ───────────── grafik garis ───────────── */
+function tikRapi(lo, hi, n) {
+  const kasar = (hi - lo) / n || 1, p = Math.pow(10, Math.floor(Math.log10(kasar))), f = kasar / p;
+  const langkah = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, o = [];
+  for (let v = Math.floor(lo / langkah) * langkah; v < hi + langkah * 0.999; v += langkah) o.push(Math.abs(v) < langkah * 1e-9 ? 0 : v);
+  return o;
+}
+function grafik(wadah, cfg) {
+  wadah.classList.add('grafik');
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 230, m = { l: 52, r: 14, t: 16, b: 24 }, N = cfg.seri[0].data.length;
+    let lo = Infinity, hi = -Infinity;
+    cfg.seri.forEach((s) => s.data.forEach((v) => { if (v > hi) hi = v; if (v < lo) lo = v; }));
+    (cfg.garisY || []).forEach((g) => { if (g.v > hi) hi = g.v; if (g.v < lo) lo = g.v; });
+    if (cfg.lo != null) lo = Math.min(lo, cfg.lo);
+    if (cfg.hi != null) hi = Math.max(hi, cfg.hi);
+    if (!(hi > lo)) hi = lo + 1;
+    const tik = tikRapi(lo, hi, 4); lo = tik[0]; hi = tik[tik.length - 1];
+    const x = (i) => m.l + (W - m.l - m.r) * (N > 1 ? i / (N - 1) : 0.5), y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const tx = []; let akhir = -Infinity; const kand = cfg.tikX ? cfg.tikX(N) : Array.from({ length: N }, (_, i) => i);
+    kand.forEach((i) => { if (x(i) - akhir >= 56 && (i === N - 1 || W - m.r - x(i) >= 24)) { tx.push(i); akhir = x(i); } });
+    const jalur = (d) => { let s = ''; const lompat = Math.max(1, Math.floor(N / (W * 1.5))); for (let i = 0; i < N; i += lompat) s += (s ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[i]).toFixed(1); return s + 'L' + x(N - 1).toFixed(1) + ' ' + y(d[N - 1]).toFixed(1); };
+    const legenda = cfg.seri.length > 1 ? `<div class="legenda">${cfg.seri.map((s) => `<button type="button" aria-pressed="true" tabindex="-1"><i style="background:${s.warna}"></i>${esc(s.nama)}</button>`).join('')}</div>` : '';
+    wadah.innerHTML = legenda + `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+      <g class="sumbu">${tik.map((v) => `<line class="${v === 0 ? 'nol' : 'kisi'}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(cfg.fmtY(v))}</text>`).join('')}
+      ${tx.map((i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle'}">${esc(cfg.labelX(i))}</text>`).join('')}
+      ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 5}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+      ${(cfg.garisY || []).map((g) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g.v)}" y2="${y(g.v)}" stroke="var(--bad)" stroke-width="1" opacity=".7"/>`).join('')}
+      ${cfg.seri.map((s) => `<path class="garis" d="${jalur(s.data)}" stroke="${s.warna}"${s.putus ? ' stroke-dasharray="5 4"' : ''}/>`).join('')}
+      <g class="sorot" hidden><line class="nol" y1="${m.t}" y2="${H - m.b}"/>${cfg.seri.map((s) => `<circle r="4" fill="${s.warna}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+      <rect class="tangkap" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>
+    </svg><div class="tip" hidden></div>`;
+    const svg = $('svg', wadah), sorot = $('.sorot', wadah), tip = $('.tip', wadah), tangkap = $('.tangkap', wadah);
+    const gerak = (ev) => {
+      const k = svg.getBoundingClientRect(), px = (ev.clientX - k.left) * W / k.width;
+      const i = Math.max(0, Math.min(N - 1, Math.round((px - m.l) / (W - m.l - m.r) * (N - 1))));
+      sorot.removeAttribute('hidden'); const g = $('line', sorot); g.setAttribute('x1', x(i)); g.setAttribute('x2', x(i));
+      $$('circle', sorot).forEach((c, j) => { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(cfg.seri[j].data[i])); });
+      tip.hidden = false;
+      tip.innerHTML = `<b>${esc(cfg.labelTip(i))}</b>` + cfg.seri.map((s) => `<div><span><i style="background:${s.warna}"></i>${esc(s.nama)}</span><em>${esc(cfg.fmtTip(s.data[i]))}</em></div>`).join('');
+      const kiri = x(i) * k.width / W; tip.style.left = Math.min(Math.max(4, kiri + 12), wadah.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = (svg.offsetTop + 8) + 'px';
+    };
+    tangkap.addEventListener('pointermove', gerak); tangkap.addEventListener('pointerdown', gerak);
+    tangkap.addEventListener('pointerleave', () => { sorot.setAttribute('hidden', ''); tip.hidden = true; });
+  };
+  wadah._gambar();
+}
+let tundaUkur; window.addEventListener('resize', () => { clearTimeout(tundaUkur); tundaUkur = setTimeout(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()), 150); });
+
+/* ───────────── respons frekuensi ───────────── */
+const KUNCI_F = ['beban', 'pv', 'unit', 'kapUnit', 'hUnit', 'droop', 'tg', 'redaman', 'turunPV', 'rampAwan', 'batasUfls', 'batasNormal', 'bessMW', 'bessPenuhHz', 'pitaMati', 'bessTunda'];
+const AWAL_F = Object.assign({}, E.BAWAAN, { bessMW: 1 });
+function isiF(p) { KUNCI_F.forEach((k) => { F(k).value = p[k]; }); F('gangguan').value = p.gangguan; }
+function bacaF() { const p = { gangguan: F('gangguan').value }; KUNCI_F.forEach((k) => { p[k] = E.num(F(k).value, E.BAWAAN[k]); }); return E.lengkapi(p); }
+const pilF = (d) => d.ufls ? '<span class="pil bad">memicu pelepasan beban</span>' : d.keluarNormal ? '<span class="pil warn">di bawah batas normal</span>' : '<span class="pil ok">aman</span>';
+function hitungF() {
+  const p = bacaF(), d = E.dinamika(p), tanpa = E.dinamika(Object.assign({}, p, { bessMW: 0 }));
+  state.f = { p, d, tanpa };
+  F('ubin-f').innerHTML =
+    ubin('Titik terendah frekuensi', angka(d.nadir, 2) + ' Hz', pilF(d).replace(/<[^>]+>/g, '') + ' · detik ke-' + angka(d.tNadir, 2), true) +
+    ubin('Tanpa baterai', angka(tanpa.nadir, 2) + ' Hz', tanpa.ufls ? 'memicu pelepasan beban' : tanpa.keluarNormal ? 'di bawah batas normal' : 'aman') +
+    ubin('Laju jatuh awal (RoCoF)', angka(Math.abs(d.rocof), 2) + ' Hz/s', 'energi putar ' + angka(d.a.ekin, 1) + ' MW·s') +
+    ubin('Frekuensi sesudah 30 detik', angka(d.akhir, 2) + ' Hz', 'daya hilang ' + angka(d.a.hilang, 2) + ' MW · cadangan putar ' + angka(d.a.cadangan, 2) + ' MW');
+  const kurang = d.a.hilang > d.a.cadangan + 1e-9;
+  F('ket-f').textContent = (d.a.beban ? 'Perhatian: beban per unit PLTD melebihi kapasitasnya. ' : '') +
+    (kurang ? `Cadangan putar ${angka(d.a.cadangan, 2)} MW lebih kecil dari daya yang hilang ${angka(d.a.hilang, 2)} MW, jadi frekuensi tidak bisa kembali dekat 50 Hz tanpa bantuan baterai atau pelepasan beban. ` : '') +
+    (p.bessMW > 0 ? `Baterai menyuntikkan sampai ${angka(d.bessPuncak, 2)} MW.` : 'Baterai tidak dipasang.');
+  const t = d.t;
+  grafik(F('grafik-f'), {
+    judul: 'Frekuensi sesudah gangguan', satuan: 'Hz', tinggi: 240, hi: p.f0 + 0.1,
+    seri: [{ nama: 'Dengan baterai', data: d.f, warna: 'var(--s1)' }, { nama: 'Tanpa baterai', data: tanpa.f, warna: 'var(--gold-500)', putus: true }],
+    garisY: [{ v: p.batasUfls }],
+    fmtY: (v) => angka(v, 1), fmtTip: (v) => angka(v, 3) + ' Hz', labelX: (i) => angka(t[i], 0) + ' s', labelTip: (i) => 'Detik ke-' + angka(t[i], 2),
+    tikX: (N) => Array.from({ length: N }, (_, i) => i).filter((i) => Math.abs(t[i] % 5) < 1e-6)
+  });
+  grafik(F('grafik-p'), {
+    judul: 'Daya governor dan baterai', satuan: 'MW', tinggi: 210, lo: 0,
+    seri: [{ nama: 'Daya hilang', data: t.map((s) => p.gangguan === 'awan' ? d.a.hilang * Math.min(1, s / p.rampAwan) : d.a.hilang), warna: 'var(--bad)', putus: true },
+      { nama: 'Governor PLTD', data: d.pg, warna: 'var(--s3)' }, { nama: 'Baterai', data: d.pb, warna: 'var(--s1)' }],
+    fmtY: (v) => angka(v, Number.isInteger(Math.round(v * 1e6) / 1e5) ? 1 : 2), fmtTip: (v) => angka(v, 3) + ' MW', labelX: (i) => angka(t[i], 0) + ' s', labelTip: (i) => 'Detik ke-' + angka(t[i], 2),
+    tikX: (N) => Array.from({ length: N }, (_, i) => i).filter((i) => Math.abs(t[i] % 5) < 1e-6)
+  });
+  pesan('status-f', `Dihitung ulang: titik terendah ${angka(d.nadir, 2)} Hz.`, d.ufls ? 'bad' : 'ok');
+}
+$$('input[name=skenario]').forEach((r) => r.addEventListener('change', () => { const s = E.SKENARIO[r.value]; F('beban').value = s.beban; F('pv').value = s.pv; F('unit').value = s.unit; hitungF(); }));
+$$('[data-sisi=frekuensi] input[type=number], #gangguan').forEach((el) => el.addEventListener('change', hitungF));
+F('hitung-f').addEventListener('click', hitungF);
+F('kembalikan-f').addEventListener('click', () => { isiF(AWAL_F); $$('input[name=skenario]').forEach((r) => { r.checked = r.value === 'malam'; }); hitungF(); pesan('status-f', 'Angka contoh dipulihkan.', 'ok'); });
+F('cari-min').addEventListener('click', () => {
+  const p = bacaF(), mw = E.bessMinimum(p);
+  if (!Number.isFinite(mw)) { pesan('status-f', 'Tidak ada daya baterai sampai 100 MW yang cukup. Periksa masukan.', 'bad'); return; }
+  F('bessMW').value = mw; hitungF();
+  pesan('status-f', mw === 0 ? 'Tanpa baterai pun frekuensi tidak menyentuh ambang.' : `Daya baterai minimum ${angka(mw, 2)} MW agar frekuensi tetap di atas ${angka(p.batasUfls, 1)} Hz.`, 'ok');
+});
+
+/* ───────────── regulasi ───────────── */
+const PETA_R = { rMW: 'bessMW', rMWh: 'bessMWh', rRte: 'rte', rSocAwal: 'socAwal', rSocMin: 'socMin', rSocMax: 'socMax', rPenuh: 'penuhHz', rPita: 'pitaMati', rPulihPersen: 'pulihPersen', rSigma: 'sigma', rTau: 'tau', rHari: 'hari', rBenih: 'benih' };
+function isiR(q) { Object.entries(PETA_R).forEach(([id, k]) => { F(id).value = q[k]; }); F('rPulih').checked = !!q.pulih; }
+function bacaR() { const q = { pulih: F('rPulih').checked }; Object.entries(PETA_R).forEach(([id, k]) => { q[k] = E.num(F(id).value, E.BAWAAN_REG[k]); }); q.hari = E.clamp(Math.round(q.hari), 1, 30); return q; }
+function hitungR() {
+  const q = bacaR(), r = E.regulasi(q);
+  state.r = r;
+  const pilR = r.persenGagal > 0 ? `<span class="pil bad">tidak selalu siap</span>` : r.menitTahan < 15 ? `<span class="pil warn">tipis</span>` : `<span class="pil ok">siap</span>`;
+  F('ubin-r').innerHTML =
+    ubin('Ketahanan daya penuh saat terburuk', angka(r.menitTahan, 1) + ' menit', r.persenGagal > 0 ? 'SoC pernah menyentuh batas' : 'dari SoC terendah ' + angka(r.socMin, 1) + '%', true) +
+    ubin('Rentang SoC', angka(r.socMin, 0) + '–' + angka(r.socMax, 0) + '%', 'akhir periode ' + angka(r.socAkhir, 0) + '%') +
+    ubin('Siklus setara per hari', angka(r.siklusHari, 2), 'rugi energi ' + angka(r.rugiMWh, 2) + ' MWh selama ' + angka(r.hari, 0) + ' hari') +
+    ubin('Langkah gagal mengikuti', angka(r.persenGagal, 2) + '% ' + pilR, 'langkah 10 detik ketika SoC sudah di batas');
+  F('ket-r').textContent = r.persenGagal > 0
+    ? 'Baterai pernah tidak bisa mengikuti sinyal karena muatannya habis atau penuh. Tambah kapasitas MWh atau aktifkan pemulihan SoC.'
+    : (r.menitTahan < 15 ? 'Baterai selalu bisa mengikuti sinyal, tetapi cadangan energinya tipis bila sesudah itu terjadi gangguan besar.' : 'Baterai selalu bisa mengikuti sinyal dan masih menyimpan cadangan energi untuk gangguan.');
+  const N = r.seriSoc.length, mpt = r.menitPerTitik, lab = (i) => 'Hari ' + (Math.floor(i * mpt / 1440) + 1);
+  const tikHari = (n) => Array.from({ length: n }, (_, i) => i).filter((i) => (i * mpt) % 1440 === 0);
+  const tipJam = (i) => { const m = i * mpt; return 'Hari ' + (Math.floor(m / 1440) + 1) + ', ' + String(Math.floor(m % 1440 / 60)).padStart(2, '0') + '.' + String(m % 60).padStart(2, '0'); };
+  grafik(F('grafik-soc'), { judul: 'SoC baterai', satuan: '%', tinggi: 220, lo: 0, hi: 100, seri: [{ nama: 'SoC', data: r.seriSoc, warna: 'var(--s1)' }],
+    garisY: [{ v: r.q.socMin }, { v: r.q.socMax }], fmtY: (v) => angka(v), fmtTip: (v) => angka(v, 1) + '%', labelX: lab, labelTip: tipJam, tikX: tikHari });
+  grafik(F('grafik-fr'), { judul: 'Frekuensi', satuan: 'Hz', tinggi: 190, seri: [{ nama: 'Frekuensi', data: r.seriF, warna: 'var(--s4)' }],
+    fmtY: (v) => angka(v, 2), fmtTip: (v) => angka(v, 3) + ' Hz', labelX: lab, labelTip: tipJam, tikX: tikHari });
+  pesan('status-r', `Dihitung ulang: ${angka(r.hari, 0)} hari, ${angka(r.n)} langkah 10 detik.`, 'ok');
+}
+$$('[data-sisi=regulasi] input').forEach((el) => el.addEventListener('change', hitungR));
+F('hitung-r').addEventListener('click', hitungR);
+F('kembalikan-r').addEventListener('click', () => { isiR(E.BAWAAN_REG); hitungR(); pesan('status-r', 'Angka contoh dipulihkan.', 'ok'); });
+
+/* ───────────── latihan ───────────── */
+const TUGAS = [
+  { judul: 'Malam tanpa baterai', soal: 'Skenario malam (beban 5 MW, enam PLTD 1 MW), satu unit lepas, daya baterai 0. Berapa titik terendah frekuensi dalam Hz?', satuan: 'Hz', toleransi: 0.002,
+    benar: () => E.dinamika(Object.assign({}, E.BAWAAN, { bessMW: 0 })).nadir },
+  { judul: 'Siang lebih rawan', soal: 'Skenario siang (PLTS 2 MW, empat PLTD menyala), satu unit lepas, daya baterai 0. Berapa laju jatuh awal frekuensi (RoCoF) dalam Hz/s?', satuan: 'Hz/s',
+    benar: () => Math.abs(E.dinamika(Object.assign({}, E.BAWAAN, E.SKENARIO.siang, { bessMW: 0 })).rocof) },
+  { judul: 'Daya baterai minimum', soal: 'Skenario siang, satu unit lepas. Berapa daya baterai terkecil (kelipatan 0,05 MW) agar frekuensi tidak turun di bawah 49,0 Hz? Gunakan tombol "Cari daya baterai minimum".', satuan: 'MW', toleransi: 0.001,
+    benar: () => E.bessMinimum(Object.assign({}, E.BAWAAN, E.SKENARIO.siang)) },
+  { judul: 'Kapasitas untuk regulasi', soal: 'Tab Regulasi harian, angka contoh tetapi kapasitas baterai 2 MWh. Berapa menit baterai masih bisa menahan daya penuh pada saat terburuk minggu itu?', satuan: 'menit',
+    benar: () => E.regulasi(Object.assign({}, E.BAWAAN_REG, { bessMWh: 2 })).menitTahan }
+];
+function tampilTugas() {
+  F('daftar-tugas').innerHTML = TUGAS.map((t, i) => `<div class="tugas" id="tugas-${i}"><h3>${i + 1}. ${esc(t.judul)}</h3><p class="small">${esc(t.soal)}</p>
+    <div class="baris"><label class="small" for="jawab-${i}">Jawaban <span class="muted">[${esc(t.satuan)}]</span></label><input id="jawab-${i}" type="text" inputmode="decimal" autocomplete="off">
+    <button type="button" class="btn" data-periksa="${i}">Periksa</button></div><p class="status" id="hasil-${i}" role="status" aria-live="polite"></p></div>`).join('');
+}
+function periksa(i, tampil) {
+  const t = TUGAS[i], kunci = t.benar(), jawab = F('jawab-' + i).value.trim();
+  if (!jawab) { if (tampil) pesan('hasil-' + i, 'Isi jawaban dulu.', 'warn'); return false; }
+  const ok = E.periksa(jawab, kunci, t.toleransi);
+  F('tugas-' + i).classList.toggle('benar', ok);
+  if (tampil) pesan('hasil-' + i, ok ? `Benar. Nilai model ${angka(kunci, 2)} ${t.satuan}.` : 'Belum tepat. Periksa pengaturannya, hitung ulang, lalu baca lagi hasilnya.', ok ? 'ok' : 'bad');
+  return ok;
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-periksa]');
+  if (!b) return;
+  periksa(+b.dataset.periksa, true);
+  F('skor').textContent = TUGAS.filter((_, i) => F('jawab-' + i).value.trim() && periksa(i, false)).length + '/' + TUGAS.length;
+});
+
+/* ───────────── navigasi ───────────── */
+function buka(nama) {
+  state.tab = nama;
+  $$('.nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.buka === nama)));
+  const kerja = nama === 'frekuensi' || nama === 'regulasi';
+  F('kerja').hidden = !kerja;
+  $$('section[data-view]').forEach((s) => { s.hidden = s.dataset.view !== nama; });
+  $$('[data-sisi]').forEach((s) => { s.hidden = s.dataset.sisi !== nama; });
+  if (nama === 'regulasi' && !state.r) hitungR();
+  requestAnimationFrame(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()));
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+isiF(AWAL_F); isiR(E.BAWAAN_REG);
+tampilTugas();
+hitungF();
+window.__bessjar = state;
+})();
+</script>
+</body>
+</html>

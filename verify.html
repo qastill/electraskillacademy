@@ -225,7 +225,7 @@
           '<div class="row"><div class="key">ID Sertifikat</div><div class="val mono">' + esc(data.cert_id) + '</div></div>' +
           '<div class="row"><div class="key">Nama Pemegang</div><div class="val">' + esc(data.name || '-') + '</div></div>' +
           '<div class="row"><div class="key">Tahap / Peran</div><div class="val">' + labelLevel(data.level_id, data.track_id) + '</div></div>' +
-          '<div class="row"><div class="key">Skor Rata-rata</div><div class="val">' + esc(data.avg_score || '-') + '%</div></div>' +
+          '<div class="row"><div class="key">Nilai Akhir</div><div class="val">' + esc(data.avg_score || '-') + (predikat(+data.avg_score) ? ' · ' + predikat(+data.avg_score) : '') + '</div></div>' +
           '<div class="row"><div class="key">Modul Selesai</div><div class="val">' + esc(data.module_count || '-') + ' modul</div></div>' +
           '<div class="row"><div class="key">Tanggal Terbit</div><div class="val">' + (data.completed_at ? new Date(data.completed_at).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) : '-') + '</div></div>' +
           '<div class="row"><div class="key">Penerbit</div><div class="val">' + esc(data.issuer) + '</div></div>';
@@ -252,6 +252,8 @@
     }
   }
 
+  // Predikat nilai akhir, sama dengan kelulusan.js: ≥90 Sangat Baik, 80–89 Baik, 70–79 Cukup.
+  function predikat(n) { return n >= 90 ? 'Sangat Baik' : n >= 80 ? 'Baik' : n >= 70 ? 'Cukup' : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 </script>
 

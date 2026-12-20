@@ -1409,6 +1409,50 @@ window.LAB_PANDUAN = {
   ]
 },
 
+'lcoh-hidrogen': {
+  tujuan: 'Menghitung biaya hidrogen hijau terlevelisasi (LCOH) dari PLTS dan elektroliser, lalu mencari ukuran dan parameter yang paling menentukan harganya.',
+  langkah: [
+    'Buka tab "Hitung LCOH" dan baca LCOH, produksi tahun pertama, dan faktor kapasitas elektroliser pada angka contoh.',
+    'Baca "Dari mana biaya per kilogram berasal": komponen mana yang paling besar?',
+    'Pilih "Alkaline", lalu bandingkan LCOH dan faktor kapasitasnya dengan PEM.',
+    'Ganti "Listrik jaringan" ke "Jaringan menutup kekurangan sampai penuh" dan amati LCOH serta intensitas emisi terhadap ambang.',
+    'Tekan "Kembalikan angka contoh", buka tab "Rasio & sensitivitas", lalu catat rasio terbaik dan parameter dengan batang terpanjang.',
+    'Buka tab "Latihan" dan kerjakan empat soal sampai benar.'
+  ],
+  hasil: [
+    'Elektroliser yang hanya mengikuti PLTS bekerja sekitar sepertiga waktu, sehingga CAPEX dan konsumsi energi per kg paling menentukan LCOH.',
+    'Rasio PLTS : elektroliser punya titik termurah: terlalu kecil membuat elektroliser menganggur, terlalu besar membuang listrik.',
+    'Listrik jaringan menaikkan jam operasi dan bisa menurunkan LCOH, tetapi dengan faktor emisi jaringan saat ini hidrogennya tidak lagi rendah karbon.',
+    'Uji sensitivitas menunjukkan parameter mana yang perlu dinegosiasikan atau diukur paling teliti.'
+  ],
+  uji: [
+    { q: 'Elektroliser 10 MW yang hanya memakai PLTS mempunyai faktor kapasitas 32%. Mengapa CAPEX elektroliser sangat berpengaruh pada LCOH?', o: ['Karena biaya alat dibagi ke produksi yang hanya sekitar sepertiga kapasitas penuh', 'Karena CAPEX dibayar ulang setiap tahun', 'Karena faktor kapasitas tidak memengaruhi LCOH'], j: 0 },
+    { q: 'Memakai listrik jaringan untuk operasi penuh menurunkan LCOH, tetapi intensitas emisinya 30 kgCO₂e/kg H₂, jauh di atas ambang 3,38. Kesimpulan yang tepat…', o: ['Hidrogen itu tetap boleh disebut hijau karena ada PLTS', 'Hidrogen itu tidak lagi rendah karbon; perlu listrik terbarukan tambahan atau penyimpanan', 'Ambang emisi tidak berlaku bila LCOH lebih murah'], j: 1 }
+  ]
+},
+
+'bess-jaringan': {
+  tujuan: 'Menilai seberapa dalam frekuensi sistem pulau jatuh saat terjadi gangguan, menentukan daya baterai minimum agar tidak terjadi pelepasan beban, dan memeriksa apakah kapasitas baterai cukup untuk regulasi frekuensi harian.',
+  langkah: [
+    'Buka tab "Respons frekuensi" dengan skenario "Malam, tanpa PLTS". Bandingkan titik terendah frekuensi dengan baterai dan "Tanpa baterai".',
+    'Pilih "Siang, PLTS 2 MW". Amati laju jatuh awal (RoCoF) dan energi putar yang lebih kecil.',
+    'Tekan "Cari daya baterai minimum" dan catat daya baterai yang membuat frekuensi tetap di atas ambang.',
+    'Ganti "Jenis gangguan" ke "PLTS turun karena awan" dan bandingkan daya hilang dengan cadangan putar.',
+    'Buka tab "Regulasi harian". Baca ketahanan daya penuh, rentang SoC, dan siklus setara per hari, lalu matikan "Pemulihan SoC di dalam pita mati" dan bandingkan.',
+    'Buka tab "Latihan" dan kerjakan empat soal sampai benar.'
+  ],
+  hasil: [
+    'Inverter PLTS dan baterai tidak menyumbang inersia, jadi saat PLTS menggeser PLTD frekuensi jatuh lebih cepat dan lebih dalam.',
+    'Baterai yang bereaksi dalam ratusan milidetik menahan titik terendah frekuensi jauh lebih baik daripada governor PLTD.',
+    'Daya baterai (MW) menentukan respons gangguan, sedangkan kapasitas (MWh) dan pemulihan SoC menentukan kesiapan selama regulasi harian.',
+    'Bila daya hilang lebih besar dari cadangan putar, frekuensi tidak kembali dekat 50 Hz tanpa baterai atau pelepasan beban.'
+  ],
+  uji: [
+    { q: 'Mengapa titik terendah frekuensi lebih dalam pada siang hari ketika PLTS menanggung 2 MW beban?', o: ['Karena PLTD yang menyala lebih sedikit sehingga energi putar sistem lebih kecil', 'Karena PLTS menambah inersia sistem', 'Karena beban siang selalu lebih besar'], j: 0 },
+    { q: 'Regulasi seminggu menunjukkan SoC pernah menyentuh batas dan sebagian langkah gagal diikuti. Tindakan yang paling tepat…', o: ['Menambah daya MW baterai saja', 'Menambah kapasitas MWh atau mengaktifkan pemulihan SoC', 'Memperlebar ambang pelepasan beban'], j: 1 }
+  ]
+},
+
 'pv-bess': {
   tujuan: 'Menilai kelayakan PLTS atap dan baterai untuk satu bangunan: tagihan, umur baterai, dan lima ukuran investasi, lalu mencari ukuran sistem dengan nilai kini bersih (NPV) tertinggi.',
   langkah: [
