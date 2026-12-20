@@ -6,7 +6,8 @@
 //      soal kelistrikan umum;
 //   2. ratusan modul lain hanya punya 1-2 soal, jadi "kuis"-nya cuma satu soal
 //      dan nilai kelulusan ditentukan sekali tebak.
-// Tes ini gagal kalau salah satu keadaan itu muncul lagi.
+// Tes ini gagal kalau salah satu keadaan itu muncul lagi (termasuk modul yang
+// soal sendirinya kurang dari MIN_PER_MODULE).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -52,7 +53,25 @@ for (const track of Object.keys(CURRICULUM)) {
   }
 }
 
-const questionsFor = (code) => [].concat(BANK[code] || [], EXT[code] || [], KUIS[code] || []);
+// Academy dengan bank soal sendiri (TRACK_EXTRA[jalur].quizBank, mis. S6, S17,
+// S19, S24) memuat berkas itu saat modulnya dibuka; isinya masuk ke
+// window.QUIZ_BANK_S6. Di sini setiap berkas dimuat terpisah dan dihitung hanya
+// untuk modul asal Academy itu, sama seperti yang terjadi di aplikasi.
+const BANK_JALUR = {};
+for (const [t, ex] of Object.entries(ctx.window.TRACK_EXTRA || {})) {
+  if (!ex || !ex.quizBank) continue;
+  const p = path.join(ROOT, ex.quizBank.replace(/^\//, ''));
+  assert(fs.existsSync(p), `TRACK_EXTRA.${t}.quizBank menunjuk berkas yang tidak ada: ${ex.quizBank}`);
+  const c3 = vm.createContext({}); c3.window = c3; c3.globalThis = c3;
+  vm.runInContext(fs.readFileSync(p, 'utf8'), c3, { filename: ex.quizBank });
+  BANK_JALUR[t] = c3.window.QUIZ_BANK_S6 || {};
+}
+
+const questionsFor = (code) => {
+  const mod = modules.get(code);
+  const jalur = (mod && BANK_JALUR[mod.track] && BANK_JALUR[mod.track][code]) || [];
+  return [].concat(BANK[code] || [], EXT[code] || [], KUIS[code] || [], jalur);
+};
 
 // Daftar Academy di index.html (ESA_KUIS_JALUR) harus sama persis dengan isi
 // folder data/kuis: kalau tidak, aplikasi meminta berkas yang tidak ada atau
@@ -148,6 +167,10 @@ const report = (title, list, limit = 15) => {
 
 report('Modul yang kuisnya akan KELUAR BIDANG (Academy-nya belum punya soal sama sekali)', keluarBidang);
 report('Cacat bentuk soal', defects);
+// Sejak bank soal per Academy lengkap, setiap modul wajib punya minimal
+// MIN_PER_MODULE soal sendiri. Dulu ini hanya dicetak sebagai backlog; kini
+// kegagalan, supaya modul baru tidak bisa masuk tanpa bank soalnya.
+report(`Modul yang belum punya ${MIN_PER_MODULE} soal sendiri`, backlog);
 
 if (failed) {
   console.error('\nJaminan yang dijaga tes ini: tidak ada modul yang menyajikan soal\n' +
@@ -159,8 +182,4 @@ if (failed) {
 const totalQuestions = [...modules.keys()].reduce((n, c) => n + questionsFor(c).length, 0);
 console.log(`PASS bidang: ${modules.size} modul, tidak ada yang kuisnya keluar bidang`);
 console.log(`PASS bentuk : ${totalQuestions} soal lolos cek opsi/kunci/pembahasan/hint`);
-// Backlog bukan kegagalan — ini daftar kerja yang tersisa, dicetak supaya
-// kemajuannya kelihatan dan tidak diam-diam terlupakan.
-console.log(`BACKLOG     : ${backlog.length} modul belum punya ${MIN_PER_MODULE} soal sendiri ` +
-  `(sementara ditambal soal se-Academy)`);
-if (process.argv.includes('--backlog')) backlog.forEach(b => console.log('  · ' + b));
+console.log(`PASS jumlah : setiap modul punya minimal ${MIN_PER_MODULE} soal sendiri`);

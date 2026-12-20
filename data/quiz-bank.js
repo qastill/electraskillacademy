@@ -15500,14 +15500,14 @@ window.QUIZ_BANK = {
  "4A.10": [
   {
    "type": "tf",
-   "q": "Pengguna energi 6.000 TOE per tahun atau lebih wajib melakukan audit energi secara berkala dan melaporkannya, sesuai PP 70/2009 tentang Konservasi Energi.",
+   "q": "Menurut PP 33/2023 tentang Konservasi Energi (pengganti PP 70/2009), bangunan gedung yang memakai energi 500 TOE per tahun atau lebih wajib menerapkan manajemen energi, termasuk audit energi berkala dan pelaporan.",
    "opts": [
     "BENAR",
     "SALAH"
    ],
    "a": 0,
-   "explain": "BENAR. Ambang 6.000 TOE menyasar gedung besar dan industri. Auditnya dilakukan auditor bersertifikat mengikuti standar seperti SNI ISO 50002, dan hasil beserta rencana tindak lanjutnya dilaporkan ke pemerintah.",
-   "hint": "Berapa ambang konsumsi yang memicu kewajiban audit energi?"
+   "explain": "BENAR. PP 33/2023 menggantikan PP 70/2009 dan menurunkan ambangnya: bangunan gedung 500 TOE per tahun, industri 4.000 TOE per tahun. Ambang lama 6.000 TOE dari PP 70/2009 tidak lagi menjadi ambang gedung. Auditnya mengikuti standar seperti SNI ISO 50002, dan hasil beserta rencana tindak lanjutnya dilaporkan ke pemerintah.",
+   "hint": "Peraturan konservasi energi yang baru membedakan ambang gedung dan industri."
   },
   {
    "type": "tf",

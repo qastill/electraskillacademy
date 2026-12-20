@@ -18,6 +18,757 @@
 // Dijaga oleh tests/quiz-coverage.test.mjs dan tests/quiz-integrity.test.mjs.
 
 window.QUIZ_BANK_EXT = {
+ "2.17": [
+  {
+   "type": "pg",
+   "q": "Pada rangkaian start-stop motor, kontak bantu NO kontaktor dipasang paralel dengan tombol START. Apa fungsi kontak tersebut?",
+   "opts": [
+    "Memutus kumparan kontaktor saat arus motor melebihi setelan",
+    "Menahan kumparan tetap bertegangan setelah tombol START dilepas",
+    "Mencegah kontaktor arah putar lain bekerja pada saat yang sama",
+    "Menunda pemberian tegangan ke kumparan selama beberapa detik"
+   ],
+   "a": 1,
+   "explain": "Kontak bantu NO yang paralel dengan tombol START membentuk rangkaian pengunci diri (self-holding): setelah kontaktor menarik, kontak itu menutup dan menggantikan tombol sehingga kumparan tetap bertegangan. Memutus saat beban lebih adalah tugas relai beban lebih, sedangkan mencegah dua arah putar bekerja bersamaan adalah tugas interlock dengan kontak NC.",
+   "hint": "Pikirkan apa yang terjadi pada kumparan begitu jari operator melepas tombol tekan yang hanya menutup sesaat."
+  },
+  {
+   "type": "pg",
+   "q": "Pada rangkaian motor maju-mundur, kontak bantu NC kontaktor maju dipasang seri dengan kumparan kontaktor mundur, dan sebaliknya. Apa tujuan utama susunan ini?",
+   "opts": [
+    "Agar motor berhenti otomatis setelah waktu putar yang disetel tercapai",
+    "Agar arus start motor turun ketika arah putarnya dibalik secara cepat",
+    "Agar kontaktor tetap menarik walaupun tombol arah putar sudah dilepas",
+    "Agar kedua kontaktor tidak menutup bersamaan dan menghubung-singkat fasa"
+   ],
+   "a": 3,
+   "explain": "Ini adalah interlock listrik: selama kontaktor maju menarik, kontak NC-nya terbuka sehingga kumparan kontaktor mundur tidak dapat diberi tegangan. Jika keduanya menutup bersamaan, dua fasa suplai yang ditukar akan terhubung langsung dan terjadi hubung singkat antarfasa. Pengunci diri memakai kontak NO, bukan NC, dan susunan ini tidak memengaruhi arus start.",
+   "hint": "Bandingkan urutan fasa yang disambungkan kontaktor maju dan kontaktor mundur, lalu bayangkan keduanya menutup sekaligus."
+  },
+  {
+   "type": "pg",
+   "q": "Pada starter bintang-segitiga otomatis, jenis timer apa yang lazim dipakai untuk memindahkan hubungan motor dari bintang ke segitiga?",
+   "opts": [
+    "Timer tunda-hidup (on-delay) yang mulai menghitung saat motor distart",
+    "Timer tunda-mati (off-delay) yang mulai menghitung saat motor dihentikan",
+    "Timer siklik (flasher) yang menyalakan dan mematikan beban bergantian",
+    "Timer pulsa tunggal yang mengeluarkan satu pulsa pendek saat diberi daya"
+   ],
+   "a": 0,
+   "explain": "Saat tombol start ditekan, timer on-delay mulai menghitung sementara motor berakselerasi dalam hubungan bintang; setelah waktu setelan habis, kontaknya berpindah sehingga kontaktor bintang lepas dan kontaktor segitiga menarik. Timer off-delay baru mulai menghitung ketika suplai kumparannya diputus, jadi tidak cocok untuk perpindahan saat motor mulai berputar.",
+   "hint": "Perpindahan terjadi beberapa detik setelah motor mulai berputar; tentukan kapan timer harus mulai menghitung."
+  },
+  {
+   "type": "calc",
+   "q": "Sebuah motor induksi berarus nominal 20 A memiliki arus start 6 kali arus nominal bila dihidupkan langsung (DOL) dalam hubungan segitiga. Berapa kira-kira arus start dari jaringan bila motor itu distart dengan starter bintang-segitiga?",
+   "calc": "I_start,Y = I_start,DOL / 3 = (6 × 20) / 3",
+   "opts": [
+    "120 A",
+    "69 A",
+    "40 A",
+    "20 A"
+   ],
+   "a": 2,
+   "explain": "Arus start DOL = 6 × 20 = 120 A. Pada hubungan bintang, tegangan tiap kumparan turun menjadi 1/√3 sehingga arus kumparan turun 1/√3, dan arus saluran turun lagi 1/√3 dibanding hubungan segitiga; totalnya menjadi 1/3. Jadi 120 / 3 = 40 A. Nilai 69 A muncul bila arus DOL hanya dibagi √3.",
+   "hint": "Arus jaringan pada start bintang berkurang dua kali faktor √3 dibanding start segitiga langsung."
+  },
+  {
+   "type": "pg",
+   "q": "Sebuah motor yang dihidupkan langsung (DOL) memiliki arus nominal 11 A pada pelat namanya. Berapa setelan arus relai beban lebih termal yang tepat?",
+   "opts": [
+    "Sekitar 66 A, mengikuti arus start langsung motor",
+    "Sekitar 11 A, sesuai arus nominal pada pelat nama",
+    "Sekitar 6,4 A, yaitu arus nominal dibagi akar tiga",
+    "Sekitar 22 A, dua kali arus nominal agar tidak trip"
+   ],
+   "a": 1,
+   "explain": "Relai beban lebih termal disetel pada arus nominal motor sesuai pelat nama karena kurva waktu-terbaliknya sudah mengizinkan arus start yang singkat tanpa trip. Setelan dua kali arus nominal membuat motor tidak terlindungi dari beban lebih, sedangkan pembagian dengan √3 hanya berlaku bila relai dipasang pada arus kumparan di starter bintang-segitiga.",
+   "hint": "Ingat bahwa relai termal bekerja dengan kurva waktu-terbalik, jadi arus start yang singkat tidak perlu dimasukkan ke setelan."
+  },
+  {
+   "type": "pg",
+   "q": "Mengapa kumparan relai 24 V DC yang dikendalikan transistor biasanya diberi dioda yang dipasang paralel dan berlawanan arah dengan sumber?",
+   "opts": [
+    "Untuk menaikkan tegangan kumparan agar relai menarik lebih cepat",
+    "Untuk mencegah arus mengalir ke kumparan saat transistor menghantar",
+    "Untuk meredam tegangan induksi balik saat arus kumparan diputus",
+    "Untuk mengubah relai DC agar dapat juga dioperasikan dengan AC"
+   ],
+   "a": 2,
+   "explain": "Kumparan adalah induktor; saat arusnya diputus mendadak, timbul tegangan induksi balik yang tinggi dan dapat merusak transistor pengendali. Dioda freewheeling memberi jalan bagi arus itu sehingga tegangannya terbatas. Dioda dipasang terbalik sehingga tidak menghantar saat kumparan diberi tegangan normal, dan tidak membuat relai menarik lebih cepat.",
+   "hint": "Ingat sifat induktor ketika arus yang melaluinya tiba-tiba dihentikan."
+  },
+  {
+   "type": "tf",
+   "q": "Tombol STOP pada rangkaian kontrol motor memakai kontak NC yang dipasang seri dengan kumparan kontaktor.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 0,
+   "explain": "BENAR. Kontak NC yang seri dengan kumparan akan membuka saat ditekan sehingga kumparan kehilangan tegangan dan pengunci diri lepas. Susunan ini juga bersifat aman-gagal: bila kabel tombol STOP putus, motor berhenti, bukan menjadi tidak dapat dihentikan.",
+   "hint": "Pikirkan cara memutus arus kumparan yang sedang dikunci oleh kontak pengunci diri."
+  },
+  {
+   "type": "tf",
+   "q": "Relai beban lebih termal sudah cukup melindungi motor dari arus hubung singkat sehingga fuse atau MCB di depannya tidak diperlukan.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Relai beban lebih termal bekerja lambat dan dirancang untuk beban lebih bertahap; ia tidak mampu memutus arus hubung singkat yang sangat besar. Perlindungan hubung singkat tetap diberikan oleh fuse, MCB, MCCB, atau pengaman motor (MPCB) di sisi depan kontaktor.",
+   "hint": "Bandingkan kecepatan kerja elemen bimetal dengan besarnya arus saat terjadi hubung singkat."
+  }
+ ],
+ "2.18": [
+  {
+   "type": "calc",
+   "q": "Sebuah trafo 12 V RMS mencatu penyearah setengah gelombang tanpa kapasitor filter dengan beban resistif. Jika jatuh tegangan dioda diabaikan, berapa kira-kira tegangan DC rata-rata pada beban?",
+   "calc": "Vdc = Vm / π, dengan Vm = √2 × V_RMS",
+   "opts": [
+    "10,8 V",
+    "17,0 V",
+    "8,5 V",
+    "5,4 V"
+   ],
+   "a": 3,
+   "explain": "Tegangan puncak Vm = √2 × 12 ≈ 16,97 V. Penyearah setengah gelombang tanpa filter menghasilkan rata-rata Vm/π ≈ 0,318 × 16,97 ≈ 5,4 V. Nilai 10,8 V adalah rata-rata penyearah gelombang penuh (2Vm/π), sedangkan 17,0 V adalah tegangan puncak yang hanya didekati bila ada kapasitor filter besar.",
+   "hint": "Hitung dulu tegangan puncaknya, lalu ingat bahwa hanya separuh siklus yang diteruskan ke beban."
+  },
+  {
+   "type": "calc",
+   "q": "Sebuah regulator linier 5 V dicatu dari 12 V DC dan memasok beban 0,5 A. Berapa daya yang terbuang sebagai panas pada regulator jika arus diam regulator diabaikan?",
+   "calc": "P = (Vin − Vout) × I",
+   "opts": [
+    "3,5 W",
+    "2,5 W",
+    "6,0 W",
+    "8,5 W"
+   ],
+   "a": 0,
+   "explain": "Pada regulator linier, selisih tegangan masukan dan keluaran jatuh pada transistor seri yang dilalui arus beban: P = (12 − 5) × 0,5 = 3,5 W. Nilai 2,5 W adalah daya yang diterima beban, dan 6,0 W adalah daya total dari sumber. Karena itu regulator linier dengan selisih tegangan besar memerlukan heatsink.",
+   "hint": "Tentukan tegangan yang ditanggung regulator, lalu kalikan dengan arus yang melewatinya."
+  },
+  {
+   "type": "calc",
+   "q": "Penyearah jembatan gelombang penuh dari sumber 50 Hz memakai kapasitor filter 4.700 µF dan memasok beban 1 A. Berapa perkiraan tegangan riak puncak-ke-puncak pada keluarannya?",
+   "calc": "Vr(p-p) ≈ I / (f_riak × C), dengan f_riak = 2 × 50 Hz",
+   "opts": [
+    "4,3 V",
+    "2,1 V",
+    "0,2 V",
+    "21 V"
+   ],
+   "a": 1,
+   "explain": "Pada penyearah gelombang penuh kapasitor diisi ulang dua kali per siklus, sehingga frekuensi riak 100 Hz. Vr ≈ 1 / (100 × 0,0047) ≈ 2,1 V. Jika memakai 50 Hz hasilnya 4,3 V, yang berlaku untuk penyearah setengah gelombang. Riak dapat diperkecil dengan kapasitor lebih besar atau arus beban lebih kecil.",
+   "hint": "Tentukan berapa kali kapasitor diisi ulang dalam satu detik, lalu pakai hubungan muatan Q = C × ΔV."
+  },
+  {
+   "type": "pg",
+   "q": "Mengapa tegangan puncak keluaran penyearah jembatan dioda silikon sekitar 1,4 V lebih rendah daripada tegangan puncak sekunder trafo?",
+   "opts": [
+    "Karena kapasitor filter menyerap sebagian tegangan puncak trafo",
+    "Karena hanya satu dioda yang menghantar pada setiap setengah siklus",
+    "Karena dua dioda menghantar secara seri pada setiap setengah siklus",
+    "Karena trafo kehilangan tegangan akibat arus magnetisasi intinya"
+   ],
+   "a": 2,
+   "explain": "Pada penyearah jembatan, arus beban selalu melewati dua dioda yang seri pada tiap setengah siklus, masing-masing dengan jatuh tegangan maju sekitar 0,7 V, sehingga totalnya sekitar 1,4 V. Penyearah dua dioda dengan trafo center-tap hanya melewatkan satu dioda per setengah siklus, sehingga jatuh tegangannya sekitar 0,7 V.",
+   "hint": "Telusuri jalur arus dari satu ujung sekunder ke beban dan kembali ke ujung lainnya."
+  },
+  {
+   "type": "pg",
+   "q": "Mengapa catu daya mode-saklar (SMPS) umumnya jauh lebih efisien daripada catu daya linier dengan keluaran yang sama?",
+   "opts": [
+    "Karena SMPS tidak memakai trafo sehingga tidak ada rugi inti sama sekali",
+    "Karena transistornya bekerja sebagai saklar on-off, bukan sebagai resistor",
+    "Karena SMPS bekerja pada frekuensi jala-jala sehingga riaknya lebih kecil",
+    "Karena SMPS memakai kapasitor filter yang jauh lebih besar dari catu linier"
+   ],
+   "a": 1,
+   "explain": "Pada SMPS transistor daya hanya berada pada kondisi jenuh (tegangan kecil) atau mati (arus nol), sehingga rugi dayanya kecil; tegangan diatur dengan lebar pulsa. Regulator linier membuang selisih tegangan sebagai panas pada transistor yang bekerja di daerah aktif. SMPS tetap memakai trafo atau induktor, hanya berukuran kecil karena bekerja pada frekuensi tinggi, bukan frekuensi jala-jala.",
+   "hint": "Daya rugi transistor sama dengan tegangan di kakinya dikali arus yang lewat; bandingkan kedua mode kerja itu."
+  },
+  {
+   "type": "pg",
+   "q": "Dalam regulator sederhana, bagaimana dioda Zener dipasang dan dioperasikan agar tegangan keluarannya stabil?",
+   "opts": [
+    "Dipasang seri dengan beban dan diberi bias maju seperti dioda biasa",
+    "Dipasang paralel dengan beban dan diberi bias maju tanpa resistor seri",
+    "Dipasang seri dengan beban dan dibiarkan bekerja di bawah tegangan tembus",
+    "Dipasang paralel dengan beban, bias mundur, melalui resistor seri pembatas"
+   ],
+   "a": 3,
+   "explain": "Zener dipasang paralel dengan beban dalam bias mundur dan bekerja di daerah tembus, sehingga tegangan di kakinya hampir tetap walau arus berubah. Resistor seri membatasi arus dan menanggung selisih tegangan sumber; tanpa resistor itu arus Zener tidak terbatas dan dioda rusak. Dalam bias maju, Zener hanya berperilaku seperti dioda biasa dengan jatuh tegangan sekitar 0,7 V.",
+   "hint": "Ingat di daerah kerja mana tegangan Zener hampir tidak berubah terhadap perubahan arus."
+  },
+  {
+   "type": "tf",
+   "q": "Dioda penyearah cukup dipilih berdasarkan arus maju rata-ratanya saja, tanpa perlu memperhatikan rating tegangan balik puncaknya (PIV).",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Selain arus maju rata-rata, dioda harus mampu menahan tegangan balik puncak (PIV atau VRRM) saat tidak menghantar. Pada penyearah dengan kapasitor filter, tegangan balik ini dapat mendekati bahkan melebihi tegangan puncak sekunder, sehingga dioda dengan rating PIV terlalu rendah akan tembus.",
+   "hint": "Pikirkan kondisi dioda ketika sedang tidak menghantar dan berapa tegangan yang menekannya."
+  }
+ ],
+ "2.19": [
+  {
+   "type": "pg",
+   "q": "Sebuah sensor proximity induktif dengan jarak deteksi nominal 8 mm dipakai untuk mendeteksi target aluminium. Bagaimana jarak deteksi efektifnya dibanding saat mendeteksi baja lunak?",
+   "opts": [
+    "Lebih pendek, karena jarak nominal ditetapkan dengan target baja lunak",
+    "Lebih jauh, karena aluminium menghantarkan listrik lebih baik dari baja",
+    "Sama persis, karena sensor induktif mendeteksi semua logam secara setara",
+    "Nol, karena sensor induktif sama sekali tidak bisa mendeteksi aluminium"
+   ],
+   "a": 0,
+   "explain": "Jarak deteksi nominal sensor induktif diukur dengan target baja lunak standar. Logam non-besi seperti aluminium dan tembaga memiliki faktor koreksi kurang dari 1, sehingga jarak deteksinya lebih pendek, sering sekitar separuhnya atau kurang. Aluminium tetap terdeteksi asalkan didekatkan; hanya sensor khusus jenis semua-logam yang faktor koreksinya mendekati 1.",
+   "hint": "Cari tahu bahan target yang dipakai pabrikan saat menetapkan jarak nominal, lalu bandingkan dengan aluminium."
+  },
+  {
+   "type": "pg",
+   "q": "Modul input PLC bertipe sinking, yaitu terminal common-nya dihubungkan ke 0 V. Jenis keluaran sensor proximity 3-kawat apa yang cocok?",
+   "opts": [
+    "NPN, karena keluarannya menarik input ke 0 V saat aktif",
+    "Relai NC, karena kontaknya membuka saat target terdeteksi",
+    "PNP, karena keluarannya memberi +24 V ke input saat aktif",
+    "Analog 4–20 mA, karena arusnya dapat dibaca input digital"
+   ],
+   "a": 2,
+   "explain": "Input sinking menerima arus yang masuk ke terminal input lalu mengalir ke common 0 V, sehingga sensor harus memasok (sourcing) tegangan positif, yaitu tipe PNP. Sensor NPN justru menarik sinyal ke 0 V dan cocok untuk input sourcing yang common-nya di +24 V.",
+   "hint": "Telusuri arah arus: dari mana arus harus datang agar mengalir melalui input menuju common 0 V?"
+  },
+  {
+   "type": "pg",
+   "q": "Mode sensor photoelectric mana yang umumnya memberikan jarak deteksi terjauh dan paling tahan terhadap debu atau kotoran ringan?",
+   "opts": [
+    "Mode difus, yang memakai pantulan langsung dari permukaan benda",
+    "Mode through-beam, dengan pemancar dan penerima terpisah berhadapan",
+    "Mode retroreflektif, yang memantulkan cahaya lewat reflektor prisma",
+    "Mode difus dengan penekan latar belakang untuk benda berwarna gelap"
+   ],
+   "a": 1,
+   "explain": "Pada mode through-beam cahaya pemancar langsung diterima penerima di seberang, sehingga energi yang diterima paling besar dan cadangan sinyalnya (excess gain) tinggi; inilah yang membuatnya berjangkauan jauh dan toleran terhadap kotoran. Mode retroreflektif kehilangan energi karena cahaya menempuh jarak dua kali, sedangkan mode difus bergantung pada pantulan benda yang lemah.",
+   "hint": "Bandingkan seberapa banyak cahaya pemancar yang benar-benar sampai ke penerima pada tiap mode."
+  },
+  {
+   "type": "pg",
+   "q": "Sensor retroreflektif di jalur pengemasan sering gagal mendeteksi kaleng mengkilap karena pantulan kaleng terbaca seperti pantulan reflektor. Solusi apa yang umum dipakai?",
+   "opts": [
+    "Mengganti reflektor prisma dengan pita reflektor yang jauh lebih lebar",
+    "Menaikkan sensitivitas sensor hingga nilai maksimum yang masih tersedia",
+    "Memindahkan reflektor lebih jauh agar cahaya pantulannya menjadi lemah",
+    "Memakai sensor berfilter polarisasi yang dipadukan dengan reflektor prisma"
+   ],
+   "a": 3,
+   "explain": "Reflektor prisma memutar bidang polarisasi cahaya, sedangkan permukaan mengkilap memantulkan cahaya dengan polarisasi tetap. Sensor berfilter polarisasi hanya menerima cahaya yang polarisasinya sudah diputar, sehingga pantulan kaleng diabaikan. Menaikkan sensitivitas justru membuat pantulan kaleng makin mudah terbaca sebagai reflektor.",
+   "hint": "Cari sifat cahaya yang berubah ketika dipantulkan reflektor prisma tetapi tidak berubah ketika dipantulkan logam mengkilap."
+  },
+  {
+   "type": "pg",
+   "q": "Sebuah sensor through-beam disetel pada mode dark-on (dark operate). Kapan keluaran sensor menjadi aktif?",
+   "opts": [
+    "Saat berkas terhalang benda sehingga penerima tidak menerima cahaya",
+    "Saat penerima menerima cahaya penuh dari pemancar di seberangnya",
+    "Saat cahaya sekitar ruangan turun di bawah ambang batas sensor",
+    "Saat penerima menangkap pantulan dari permukaan benda di depannya"
+   ],
+   "a": 0,
+   "explain": "Mode dark-on berarti keluaran aktif ketika penerima tidak menerima cahaya pemancar, yaitu saat benda memotong berkas. Mode light-on adalah kebalikannya: keluaran aktif ketika cahaya diterima. Sensor photoelectric industri dirancang mengabaikan cahaya sekitar, sehingga perubahan pencahayaan ruangan bukan dasar kerjanya.",
+   "hint": "Istilah light dan dark merujuk pada kondisi yang dialami penerima, bukan kondisi ruangan."
+  },
+  {
+   "type": "pg",
+   "q": "Limit switch dipakai untuk memantau pintu pelindung mesin sebagai fungsi keselamatan. Kontak jenis apa yang sebaiknya dipakai?",
+   "opts": [
+    "Kontak NO yang menutup saat pintu tertutup, tanpa mekanisme khusus",
+    "Kontak NO berpegas lemah agar responsnya lebih cepat terhadap pintu",
+    "Kontak NC dengan pembukaan paksa yang membuka saat pintu dibuka",
+    "Kontak NC yang dirangkai paralel dengan kontak NO sebagai cadangan"
+   ],
+   "a": 2,
+   "explain": "Untuk fungsi keselamatan dipakai kontak NC dengan pembukaan paksa (positive opening): gerakan aktuator membuka kontak secara mekanis walaupun kontaknya lengket atau pegasnya patah. Kontak NO bergantung pada pegas untuk membuka; bila kontaknya lengket atau pegasnya gagal, sinyal tetap menunjukkan pintu tertutup walaupun pintu sudah dibuka. Memparalelkan NC dengan NO justru menghilangkan fungsi pemutusan.",
+   "hint": "Bayangkan kegagalan yang paling mungkin, seperti kontak lengket atau pegas patah, dan apa akibatnya pada sinyal pintu."
+  },
+  {
+   "type": "tf",
+   "q": "Sensor proximity 2-kawat tetap mengalirkan arus bocor kecil saat keluarannya OFF, sehingga dapat membuat input tertentu terbaca ON secara keliru.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 0,
+   "explain": "BENAR. Sensor 2-kawat mengambil daya untuk rangkaian internalnya melalui beban yang diseri dengannya, sehingga saat OFF masih ada arus bocor kecil. Pada input yang sangat sensitif atau beban berimpedansi tinggi, arus ini dapat cukup untuk memicu status ON; solusinya memakai resistor bleeder paralel dengan input atau memakai sensor 3-kawat.",
+   "hint": "Pikirkan dari mana sensor 2-kawat memperoleh daya untuk rangkaian internalnya ketika keluarannya mati."
+  },
+  {
+   "type": "tf",
+   "q": "Sensor photoelectric mode difus (diffuse) memerlukan reflektor yang dipasang di seberang sensor agar dapat bekerja.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Mode difus mendeteksi cahaya yang dipantulkan langsung oleh permukaan benda, jadi pemancar dan penerima berada dalam satu rumah tanpa reflektor. Yang memerlukan reflektor di seberang sensor adalah mode retroreflektif.",
+   "hint": "Ingat dari mana cahaya pantulan berasal pada mode yang mengandalkan permukaan benda itu sendiri."
+  }
+ ],
+ "2.20": [
+  {
+   "type": "calc",
+   "q": "Analisa harga satuan pemasangan satu titik lampu memakai koefisien tenaga kerja 0,2 OH (orang-hari) pekerja dan 0,1 OH tukang listrik. Dengan upah contoh Rp120.000/OH untuk pekerja dan Rp150.000/OH untuk tukang, berapa biaya upah per titik?",
+   "calc": "Upah = Σ (koefisien OH × upah per OH)",
+   "opts": [
+    "Rp27.000",
+    "Rp54.000",
+    "Rp270.000",
+    "Rp39.000"
+   ],
+   "a": 3,
+   "explain": "Upah pekerja = 0,2 × Rp120.000 = Rp24.000 dan upah tukang = 0,1 × Rp150.000 = Rp15.000, sehingga total Rp39.000 per titik. Nilai Rp270.000 muncul bila koefisien diabaikan, sedangkan Rp54.000 muncul bila kedua upah dijumlahkan lalu dikalikan satu koefisien saja.",
+   "hint": "Setiap jenis tenaga kerja dikalikan dengan koefisiennya sendiri sebelum hasilnya dijumlahkan."
+  },
+  {
+   "type": "calc",
+   "q": "Biaya langsung sebuah proyek instalasi (bahan, upah, dan alat) adalah Rp80.000.000. Jika overhead dan keuntungan ditetapkan 15% dari biaya langsung (angka contoh), berapa harga sebelum pajak?",
+   "calc": "Harga = biaya langsung × (1 + 15%)",
+   "opts": [
+    "Rp92.000.000",
+    "Rp94.117.647",
+    "Rp68.000.000",
+    "Rp95.000.000"
+   ],
+   "a": 0,
+   "explain": "Overhead dan keuntungan = 15% × Rp80.000.000 = Rp12.000.000, sehingga harga sebelum pajak Rp92.000.000. Rp94.117.647 adalah hasil membagi dengan 0,85, yaitu memperlakukan 15% sebagai margin dari harga jual, bukan tambahan atas biaya langsung. Rp68.000.000 muncul bila persentase justru dikurangkan.",
+   "hint": "Perhatikan dasar persentasenya: tambahan dihitung dari biaya langsung, bukan dari harga akhir."
+  },
+  {
+   "type": "calc",
+   "q": "Perhitungan volume dari dokumen desain menunjukkan kebutuhan kabel 960 m. Dengan faktor susut (sisa potongan) 5% dan kabel dibeli per rol 100 m, berapa rol yang perlu dianggarkan?",
+   "calc": "Jumlah rol = pembulatan ke atas dari (960 × 1,05 / 100)",
+   "opts": [
+    "9 rol",
+    "10 rol",
+    "11 rol",
+    "12 rol"
+   ],
+   "a": 2,
+   "explain": "Kebutuhan dengan susut = 960 × 1,05 = 1.008 m. Dibagi 100 m per rol menghasilkan 10,08 rol, dan karena rol tidak dibeli pecahan, hasilnya dibulatkan ke atas menjadi 11 rol. Jawaban 10 rol muncul bila faktor susut diabaikan (960 / 100 = 9,6 lalu dibulatkan ke atas).",
+   "hint": "Tambahkan faktor susut lebih dulu, lalu bulatkan hasil pembagian ke arah yang menjamin kabel cukup."
+  },
+  {
+   "type": "pg",
+   "q": "Dalam penyusunan RAB, apa yang dimaksud dengan bill of quantity (BoQ)?",
+   "opts": [
+    "Daftar harga dasar bahan dan upah yang berlaku di lokasi proyek",
+    "Daftar item pekerjaan beserta volume dan satuannya masing-masing",
+    "Jadwal pembayaran termin yang disepakati pemilik dan kontraktor",
+    "Rekap biaya akhir proyek setelah semua pekerjaan selesai dibayar"
+   ],
+   "a": 1,
+   "explain": "BoQ adalah daftar item pekerjaan yang disusun dari dokumen desain, lengkap dengan volume dan satuannya (titik, meter, unit). Volume ini kemudian dikalikan harga satuan pekerjaan untuk membentuk RAB. Daftar harga dasar bahan dan upah adalah masukan untuk analisa harga satuan, bukan BoQ itu sendiri.",
+   "hint": "Pikirkan langkah menghitung berapa banyak pekerjaan sebelum menghitung berapa harganya."
+  },
+  {
+   "type": "pg",
+   "q": "Pada kontrak harga satuan (unit price), bagaimana nilai pembayaran akhir kepada kontraktor ditentukan?",
+   "opts": [
+    "Sama persis dengan nilai kontrak awal, berapa pun volume terpasang",
+    "Berdasarkan biaya aktual kontraktor ditambah persentase keuntungan",
+    "Berdasarkan nilai RAB pemilik proyek dikurangi potongan negosiasi",
+    "Volume terpasang hasil pengukuran bersama dikali harga satuan kontrak"
+   ],
+   "a": 3,
+   "explain": "Pada kontrak harga satuan, harga per satuan pekerjaan tetap, tetapi volume dibayar sesuai hasil pengukuran bersama di lapangan, sehingga nilai akhir dapat berbeda dari nilai kontrak awal. Pembayaran tetap berapa pun volumenya adalah ciri kontrak lump sum, sedangkan biaya aktual ditambah keuntungan adalah ciri kontrak cost-plus.",
+   "hint": "Bedakan unsur mana yang dikunci dalam kontrak ini: harga per satuannya atau total nilainya."
+  },
+  {
+   "type": "pg",
+   "q": "Mengapa estimasi biaya pada tahap konsep proyek memiliki rentang ketelitian lebih lebar daripada RAB yang disusun dari dokumen desain rinci?",
+   "opts": [
+    "Karena volume dan spesifikasi belum rinci sehingga banyak asumsi",
+    "Karena harga bahan pada tahap konsep selalu lebih murah dari pasar",
+    "Karena estimasi konsep tidak boleh memasukkan biaya upah pekerja",
+    "Karena RAB rinci selalu memakai cadangan tak terduga lebih besar"
+   ],
+   "a": 0,
+   "explain": "Pada tahap konsep, jumlah titik, panjang kabel, dan spesifikasi peralatan masih diperkirakan dari luas bangunan atau proyek serupa, sehingga ketidakpastiannya besar. Begitu desain rinci tersedia, volume dapat dihitung dari BoQ sehingga ketelitian meningkat. Justru estimasi konsep biasanya memakai cadangan tak terduga yang lebih besar.",
+   "hint": "Bandingkan seberapa banyak data volume dan spesifikasi yang sudah pasti pada kedua tahap itu."
+  },
+  {
+   "type": "case",
+   "q": "Langkah apa yang paling tepat dilakukan kontraktor?",
+   "caseText": "Saat pelaksanaan, kontraktor instalasi menemukan bahwa panjang kabel feeder yang benar-benar dibutuhkan di lapangan sekitar 30% lebih besar dari volume di BoQ kontrak harga satuan, karena jalur tray harus memutar menghindari balok struktur.",
+   "opts": [
+    "Memasang kabel sesuai BoQ lalu menyambung sisa jalur dengan kabel lebih kecil",
+    "Menanggung sendiri kelebihan kabel karena selisih volume adalah risiko kontraktor",
+    "Mengukur jalur bersama pengawas dan mengajukan pekerjaan tambah secara tertulis",
+    "Menaikkan harga satuan kabel secara sepihak pada tagihan termin berikutnya"
+   ],
+   "a": 2,
+   "explain": "Perubahan volume pada kontrak harga satuan diselesaikan dengan pengukuran bersama dan usulan pekerjaan tambah yang disetujui tertulis. Menyambung dengan kabel lebih kecil melanggar desain dan membahayakan, menanggung sendiri tidak sesuai sifat kontrak harga satuan yang membayar volume terpasang, sedangkan menaikkan harga satuan sepihak tidak sah karena harga satuan sudah disepakati.",
+   "hint": "Ingat unsur apa yang tetap dan apa yang dapat berubah dalam kontrak harga satuan, serta perlunya bukti yang disepakati."
+  },
+  {
+   "type": "tf",
+   "q": "Harga satuan dari RAB proyek beberapa tahun lalu dapat langsung dipakai pada RAB baru tanpa penyesuaian, karena harga bahan instalasi listrik relatif tetap.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Harga kabel, panel, dan komponen lain berubah mengikuti harga tembaga dan aluminium, kurs, serta upah setempat. Harga satuan lama harus dimutakhirkan dengan survei harga terbaru atau indeks penyesuaian agar RAB tidak terlalu rendah atau terlalu tinggi.",
+   "hint": "Pikirkan faktor pasar apa saja yang memengaruhi harga kabel tembaga dari tahun ke tahun."
+  }
+ ],
+ "2.21": [
+  {
+   "type": "calc",
+   "q": "Kegiatan A (3 hari) harus selesai sebelum B (5 hari) dan C (4 hari) dimulai, sedangkan D (2 hari) baru dapat dimulai setelah B dan C selesai. Berapa float (kelonggaran waktu) kegiatan C?",
+   "calc": "Float C = durasi lintasan kritis − durasi lintasan melalui C",
+   "opts": [
+    "0 hari",
+    "1 hari",
+    "2 hari",
+    "4 hari"
+   ],
+   "a": 1,
+   "explain": "Lintasan A–B–D = 3 + 5 + 2 = 10 hari dan A–C–D = 3 + 4 + 2 = 9 hari, sehingga lintasan kritis adalah A–B–D dengan durasi proyek 10 hari. C dapat terlambat 10 − 9 = 1 hari tanpa menggeser selesainya proyek. Float nol hanya dimiliki kegiatan di lintasan kritis, yaitu A, B, dan D.",
+   "hint": "Hitung durasi setiap lintasan dari awal sampai akhir, lalu bandingkan lintasan yang melewati C dengan yang terpanjang."
+  },
+  {
+   "type": "calc",
+   "q": "Sebuah proyek memiliki tiga item: kabel (bobot 40%) selesai 50%, panel (bobot 35%) selesai 80%, dan armatur lampu (bobot 25%) selesai 20%. Berapa progres fisik proyek secara keseluruhan?",
+   "calc": "Progres = Σ (bobot × persentase selesai)",
+   "opts": [
+    "50%",
+    "47%",
+    "53%",
+    "60%"
+   ],
+   "a": 2,
+   "explain": "Progres tertimbang = 0,40 × 50% + 0,35 × 80% + 0,25 × 20% = 20% + 28% + 5% = 53%. Nilai 50% adalah rata-rata biasa (50 + 80 + 20) / 3 yang mengabaikan bobot, padahal item berbobot besar lebih berpengaruh pada progres keseluruhan.",
+   "hint": "Setiap item berkontribusi sesuai porsinya terhadap nilai proyek, bukan sama rata."
+  },
+  {
+   "type": "pg",
+   "q": "Pada laporan mingguan, kurva S realisasi berada di bawah kurva S rencana pada minggu yang sama. Apa artinya?",
+   "opts": [
+    "Progres pekerjaan tertinggal dari jadwal yang telah direncanakan",
+    "Progres pekerjaan lebih cepat dari jadwal yang telah direncanakan",
+    "Biaya proyek sudah melampaui anggaran yang telah disetujui",
+    "Bobot pekerjaan perlu dihitung ulang karena belum mencapai 100%"
+   ],
+   "a": 0,
+   "explain": "Kurva S menunjukkan progres kumulatif terhadap waktu. Bila realisasi lebih rendah dari rencana pada minggu yang sama, persentase pekerjaan yang selesai lebih sedikit dari yang dijadwalkan, artinya proyek terlambat (deviasi negatif). Kurva S progres fisik tidak langsung menunjukkan kondisi biaya; itu memerlukan perbandingan dengan biaya aktual.",
+   "hint": "Kurva S memuat persentase kumulatif pekerjaan selesai; bandingkan nilai keduanya pada titik waktu yang sama."
+  },
+  {
+   "type": "pg",
+   "q": "Apa ciri kegiatan yang berada pada lintasan kritis jadwal proyek?",
+   "opts": [
+    "Kegiatan dengan biaya terbesar sehingga perlu diawasi lebih ketat",
+    "Kegiatan dengan risiko keselamatan paling tinggi di lokasi proyek",
+    "Kegiatan yang dapat ditunda tanpa memengaruhi tanggal selesai proyek",
+    "Kegiatan yang keterlambatannya langsung menggeser tanggal selesai"
+   ],
+   "a": 3,
+   "explain": "Lintasan kritis adalah rangkaian kegiatan terpanjang dari awal sampai akhir proyek; kegiatan di dalamnya tidak memiliki float, sehingga setiap hari keterlambatan langsung menunda penyelesaian proyek. Kata kritis di sini berkaitan dengan waktu, bukan dengan biaya atau risiko keselamatan.",
+   "hint": "Ingat hubungan antara float sebuah kegiatan dan tanggal selesai proyek."
+  },
+  {
+   "type": "case",
+   "q": "Tindakan supervisor proyek yang paling tepat adalah?",
+   "caseText": "Pengiriman panel utama sebuah gedung terlambat dua minggu dari jadwal. Pemasangan panel berada pada lintasan kritis, sedangkan penarikan kabel lantai atas dan pemasangan armatur masih memiliki float.",
+   "opts": [
+    "Menghentikan seluruh pekerjaan sampai panel tiba agar urutan kerja tetap rapi",
+    "Menata ulang urutan kerja, memajukan kegiatan lain, dan melaporkan dampaknya",
+    "Membiarkan jadwal apa adanya dan menunggu pemberi kerja menanyakan progres",
+    "Memasang panel sementara bekas tanpa pengujian agar jadwal tidak bergeser"
+   ],
+   "a": 1,
+   "explain": "Keterlambatan pada lintasan kritis harus segera dianalisis dampaknya: kegiatan yang masih memiliki float dapat dimajukan agar tenaga kerja tetap produktif, rencana percepatan disusun, dan pemberi kerja diberi laporan tertulis. Menghentikan semua pekerjaan memperbesar keterlambatan, sedangkan memasang panel tanpa uji melanggar keselamatan dan spesifikasi.",
+   "hint": "Manfaatkan kegiatan yang tidak kritis dan ingat kewajiban komunikasi kepada pemberi kerja."
+  },
+  {
+   "type": "case",
+   "q": "Bagaimana penanganan yang lazim atas temuan tersebut?",
+   "caseText": "Pada inspeksi bersama menjelang serah terima pertama, pengawas menemukan beberapa label sirkit belum terpasang dan cat pintu satu panel tergores. Semua sistem sudah diuji dan berfungsi normal.",
+   "opts": [
+    "Membatalkan serah terima dan mengulang seluruh pengujian instalasi dari awal",
+    "Mengabaikan temuan karena tidak memengaruhi fungsi listrik di gedung itu",
+    "Menunda serah terima sampai masa pemeliharaan berakhir dan semua lengkap",
+    "Mencatatnya dalam daftar cacat (punch list) beserta tenggat perbaikannya"
+   ],
+   "a": 3,
+   "explain": "Cacat kecil yang tidak mengganggu fungsi dan keselamatan dicatat dalam daftar cacat (punch list) beserta penanggung jawab dan tenggatnya; serah terima pertama dapat dilanjutkan dengan syarat daftar itu diselesaikan. Mengabaikannya tidak benar karena label sirkit penting untuk pemeliharaan, sedangkan mengulang semua pengujian tidak diperlukan untuk temuan seperti ini.",
+   "hint": "Bedakan cacat yang menghalangi fungsi dan keselamatan dengan cacat kecil yang cukup dicatat dan ditindaklanjuti."
+  },
+  {
+   "type": "pg",
+   "q": "Apa tujuan masa pemeliharaan setelah serah terima pertama pada proyek instalasi?",
+   "opts": [
+    "Memberi waktu kontraktor untuk mulai menyusun RAB proyek berikutnya",
+    "Memberi waktu pemilik untuk menguji ulang seluruh instalasi dari awal",
+    "Mewajibkan kontraktor memperbaiki cacat yang muncul selama periode itu",
+    "Membebaskan kontraktor dari tanggung jawab atas instalasi yang dipasang"
+   ],
+   "a": 2,
+   "explain": "Selama masa pemeliharaan, kontraktor tetap bertanggung jawab memperbaiki cacat atau kerusakan akibat mutu pekerjaan yang muncul, dan biasanya sebagian nilai kontrak ditahan (retensi) atau dijamin dengan jaminan pemeliharaan. Setelah masa ini selesai dan cacat ditangani, dilakukan serah terima akhir.",
+   "hint": "Pikirkan siapa yang menanggung perbaikan bila cacat baru muncul beberapa bulan setelah gedung dipakai."
+  },
+  {
+   "type": "pg",
+   "q": "Teknisi lapangan menemukan jalur kabel pada dokumen desain bertabrakan dengan saluran udara (ducting) yang sudah terpasang. Bagaimana cara resmi meminta keputusan kepada perencana atau pengawas?",
+   "opts": [
+    "Mengajukan RFI (request for information) tertulis beserta foto lokasi",
+    "Mengubah jalur kabel sendiri lalu memberi tahu pengawas bila ditanya",
+    "Menunggu rapat bulanan berikutnya dan membahasnya secara lisan saja",
+    "Meminta tim mekanikal membongkar ducting agar jalur kabel tetap sama"
+   ],
+   "a": 0,
+   "explain": "RFI tertulis membuat pertanyaan dan jawaban tercatat, dapat dilacak, dan menjadi dasar bila ada perubahan biaya atau jadwal; foto mempercepat pemahaman masalah. Mengubah jalur sendiri tanpa persetujuan berisiko melanggar desain dan tidak tercatat untuk dokumen as-built, sedangkan menunggu rapat bulanan menunda pekerjaan.",
+   "hint": "Pilih cara yang menghasilkan jejak tertulis dan keputusan dari pihak yang berwenang atas desain."
+  },
+  {
+   "type": "tf",
+   "q": "Keputusan yang disepakati secara lisan dalam rapat koordinasi tidak perlu dicatat dalam notulen karena semua peserta sudah mendengarnya.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Notulen mencatat keputusan, penanggung jawab, dan tenggat sehingga dapat ditindaklanjuti dan menjadi bukti bila terjadi perselisihan atau perubahan biaya. Ingatan peserta berbeda-beda, dan pihak yang tidak hadir hanya dapat mengetahui keputusan dari catatan tertulis.",
+   "hint": "Pikirkan apa yang terjadi beberapa minggu kemudian ketika dua pihak mengingat isi kesepakatan secara berbeda."
+  }
+ ],
+ "2.22": [
+  {
+   "type": "pg",
+   "q": "Apa yang membedakan dokumen as-built dari dokumen desain (perencanaan) pada proyek instalasi listrik?",
+   "opts": [
+    "Dokumen as-built dibuat sebelum tender sebagai dasar penawaran harga",
+    "Dokumen as-built hanya berisi daftar bahan tanpa letak dan jalur kabel",
+    "Dokumen as-built mencatat kondisi instalasi yang benar-benar terpasang",
+    "Dokumen as-built disusun perencana tanpa melihat pekerjaan di lapangan"
+   ],
+   "a": 2,
+   "explain": "Dokumen as-built mencatat instalasi sebagaimana terpasang di lapangan, termasuk semua perubahan jalur, ukuran kabel, dan rating pengaman yang terjadi selama pelaksanaan. Dokumen desain adalah rencana sebelum pelaksanaan dan dipakai untuk tender serta pemasangan. Karena itu dokumen as-built menjadi acuan utama untuk pemeliharaan dan pemeriksaan.",
+   "hint": "Perhatikan arti harfiah istilah as-built dan kapan dokumen itu diselesaikan."
+  },
+  {
+   "type": "pg",
+   "q": "Praktik mana yang paling andal agar dokumen as-built akurat di akhir proyek?",
+   "opts": [
+    "Menandai setiap perubahan pada salinan dokumen lapangan saat terjadi",
+    "Menyusun ulang seluruh dokumen dari ingatan tim setelah proyek selesai",
+    "Menyalin dokumen desain awal lalu memberi cap as-built di tiap lembar",
+    "Meminta pemilik gedung mencatat sendiri perubahan setelah serah terima"
+   ],
+   "a": 0,
+   "explain": "Perubahan yang ditandai (redline) pada salinan dokumen lapangan segera ketika terjadi akan tercatat lengkap dan dapat diverifikasi pengawas; di akhir proyek tanda itu dirapikan menjadi dokumen as-built. Mengandalkan ingatan setelah proyek selesai membuat banyak detail hilang, dan menyalin dokumen desain tanpa memeriksa lapangan menghasilkan dokumen yang menyesatkan.",
+   "hint": "Pikirkan kapan informasi tentang sebuah perubahan paling lengkap dan paling mudah dicatat."
+  },
+  {
+   "type": "pg",
+   "q": "Pihak mana yang berwenang menerbitkan Sertifikat Laik Operasi (SLO) untuk instalasi pemanfaatan tenaga listrik?",
+   "opts": [
+    "Kontraktor pelaksana setelah menguji instalasi yang dipasangnya",
+    "Konsultan perencana yang menyusun dokumen desain instalasinya",
+    "Pemilik bangunan setelah instalasi dipakai beberapa bulan aman",
+    "Lembaga inspeksi teknik terakreditasi setelah memeriksa instalasi"
+   ],
+   "a": 3,
+   "explain": "SLO diterbitkan oleh lembaga inspeksi teknik yang terakreditasi dan terdaftar, setelah memeriksa dan menguji instalasi terhadap standar seperti PUIL 2011. Kontraktor dan perencana tidak boleh menerbitkan SLO atas pekerjaannya sendiri karena pemeriksaan harus independen dari pihak yang memasang atau merancang.",
+   "hint": "Pemeriksaan kelaikan harus dilakukan pihak yang independen dan diakui kompetensinya."
+  },
+  {
+   "type": "pg",
+   "q": "Kapan SLO instalasi pemanfaatan pada bangunan baru seharusnya sudah dimiliki?",
+   "opts": [
+    "Setelah instalasi beroperasi selama masa pemeliharaan satu tahun",
+    "Sebelum instalasi diberi tegangan dan dioperasikan secara tetap",
+    "Hanya bila terjadi gangguan atau kebakaran yang perlu diselidiki",
+    "Ketika pemilik bangunan akan menjual atau menyewakan gedungnya"
+   ],
+   "a": 1,
+   "explain": "Prinsip SLO adalah memastikan instalasi laik dan aman sebelum dioperasikan, sehingga pemeriksaan dilakukan dan sertifikat diterbitkan sebelum instalasi diberi tegangan untuk pemakaian tetap; penyambungan baru dari penyedia listrik umumnya mensyaratkan SLO. Menunggu sampai instalasi beroperasi atau sampai terjadi gangguan bertentangan dengan tujuan pencegahan itu.",
+   "hint": "Tujuan sertifikat ini adalah pencegahan; tentukan kapan pemeriksaan paling bermanfaat."
+  },
+  {
+   "type": "case",
+   "q": "Langkah perbaikan yang paling tepat bagi kontraktor adalah?",
+   "caseText": "Saat pemeriksaan untuk SLO, inspektur mendapati SLD yang diserahkan mencantumkan MCB 16 A untuk sirkit stopkontak dapur, sedangkan yang terpasang adalah MCB 32 A dengan kabel 2,5 mm². Inspektur menunda penerbitan sertifikat.",
+   "opts": [
+    "Mengubah SLD menjadi 32 A agar sesuai kondisi terpasang, lalu mengajukan ulang",
+    "Meminta inspektur menerbitkan sertifikat dahulu dan memperbaikinya kemudian",
+    "Mengganti MCB sesuai kemampuan kabel, menyelaraskan SLD, lalu minta uji ulang",
+    "Menambah label peringatan pada panel tanpa mengubah pengaman yang terpasang"
+   ],
+   "a": 2,
+   "explain": "MCB 32 A tidak melindungi kabel 2,5 mm² dari beban lebih, jadi masalahnya bukan sekadar perbedaan dokumen. Pengaman harus diganti sesuai kemampuan hantar arus kabel dan desain, SLD as-built dipastikan sama dengan kondisi terpasang, lalu pemeriksaan ulang diajukan. Menyamakan SLD dengan kondisi yang salah hanya mendokumentasikan instalasi yang tidak aman.",
+   "hint": "Periksa dulu apakah kondisi terpasang itu sendiri aman sebelum memutuskan dokumen mana yang disesuaikan."
+  },
+  {
+   "type": "case",
+   "q": "Dokumen apa yang seharusnya disiapkan kontraktor?",
+   "caseText": "Inspektur lembaga inspeksi meminta bukti hasil uji tahanan isolasi dan tahanan pembumian instalasi sebuah ruko. Tim kontraktor mengaku sudah mengukur, tetapi hanya menyimpan beberapa foto layar alat ukur tanpa keterangan sirkit.",
+   "opts": [
+    "Laporan uji berisi nilai tiap sirkit, alat ukur, tanggal, dan penguji",
+    "Surat pernyataan bahwa instalasi sudah diuji dan dinyatakan aman",
+    "Foto layar yang sama dicetak berwarna lalu dijilid bersama faktur",
+    "Brosur alat ukur yang dipakai beserta sertifikat kalibrasinya saja"
+   ],
+   "a": 0,
+   "explain": "Bukti uji yang sah harus dapat ditelusuri: nilai terukur per sirkit atau titik, tegangan uji, alat ukur yang dipakai (sebaiknya terkalibrasi), tanggal, dan penguji yang bertanggung jawab. Foto layar tanpa keterangan tidak menunjukkan sirkit mana yang diukur, dan surat pernyataan tanpa data tidak dapat diverifikasi.",
+   "hint": "Bukti yang baik memungkinkan orang lain menelusuri apa yang diukur, di mana, dengan apa, dan oleh siapa."
+  },
+  {
+   "type": "pg",
+   "q": "Mengapa label sirkit pada panel dan ujung kabel harus sesuai dengan dokumen as-built?",
+   "opts": [
+    "Agar panel terlihat rapi saat difoto untuk laporan dokumentasi proyek",
+    "Agar pemilik dapat menghitung pemakaian energi tiap sirkit tanpa meter",
+    "Agar kontraktor tidak perlu lagi menyerahkan SLD kepada pemilik gedung",
+    "Agar petugas dapat mengisolasi sirkit yang benar sebelum mulai bekerja"
+   ],
+   "a": 3,
+   "explain": "Label yang cocok dengan dokumen as-built memungkinkan petugas menemukan pengaman yang tepat untuk dimatikan, dikunci, dan diberi tanda (LOTO) sebelum bekerja, serta mempercepat pelacakan gangguan. Label yang salah dapat membuat petugas mematikan sirkit lain lalu bekerja pada sirkit yang masih bertegangan. Label juga tidak menggantikan SLD.",
+   "hint": "Bayangkan teknisi pemeliharaan yang harus mematikan satu sirkit tertentu bertahun-tahun setelah proyek selesai."
+  },
+  {
+   "type": "tf",
+   "q": "Perubahan jalur kabel yang disetujui selama pelaksanaan harus tercantum pada dokumen as-built, walaupun ukuran kabel dan rating pengamannya tidak berubah.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 0,
+   "explain": "BENAR. Dokumen as-built harus mencatat letak dan jalur yang sebenarnya, bukan hanya data listriknya. Jalur kabel yang salah tercatat dapat menyebabkan kabel terpotong saat renovasi atau pengeboran, dan menyulitkan pelacakan gangguan.",
+   "hint": "Pikirkan pekerjaan lain di gedung yang bergantung pada pengetahuan tentang letak kabel tertanam."
+  },
+  {
+   "type": "tf",
+   "q": "Setelah SLO terbit, pemilik bangunan boleh menambah panel dan sirkit baru tanpa memperbarui dokumen as-built maupun pemeriksaan ulang, karena sertifikat sudah dimiliki.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. SLO menyatakan kelaikan instalasi sebagaimana yang diperiksa. Panel dan sirkit tambahan belum pernah diperiksa, sehingga dokumen as-built perlu diperbarui dan perubahan itu perlu diperiksa ulang oleh lembaga inspeksi sebelum dioperasikan.",
+   "hint": "Pikirkan cakupan instalasi yang sebenarnya dinilai saat sertifikat itu diterbitkan."
+  }
+ ],
+ "2.23": [
+  {
+   "type": "pg",
+   "q": "Apa isi yang paling tepat untuk ringkasan eksekutif pada laporan teknis yang akan dibaca manajemen?",
+   "opts": [
+    "Uraian lengkap metode pengukuran dan spesifikasi alat ukur yang dipakai",
+    "Temuan utama, dampaknya, dan rekomendasi tindakan dalam satu halaman",
+    "Daftar istilah teknis beserta definisinya untuk pembaca yang awam",
+    "Riwayat proyek sejak awal beserta nama seluruh anggota tim lapangan"
+   ],
+   "a": 1,
+   "explain": "Ringkasan eksekutif ditujukan bagi pembaca yang mungkin hanya membaca bagian itu untuk mengambil keputusan, sehingga berisi temuan terpenting, dampaknya, dan rekomendasi secara singkat. Uraian metode dan spesifikasi alat ditempatkan di badan laporan atau lampiran, sedangkan daftar istilah adalah bagian tersendiri.",
+   "hint": "Pikirkan apa yang dibutuhkan pembaca yang hanya punya waktu beberapa menit untuk memutuskan."
+  },
+  {
+   "type": "pg",
+   "q": "Penulisan nilai daya mana yang sesuai kaidah satuan SI dalam laporan teknis?",
+   "opts": [
+    "15 K.W",
+    "15kw",
+    "15 kW",
+    "15 Kwatt"
+   ],
+   "a": 2,
+   "explain": "Awalan kilo ditulis dengan huruf kecil k, simbol watt yang berasal dari nama orang ditulis dengan huruf besar W, simbol tidak diberi titik, dan di antara angka dan satuan diberi spasi. Huruf besar K adalah simbol kelvin, w kecil bukan simbol watt, dan mencampur simbol awalan dengan nama satuan seperti Kwatt juga keliru.",
+   "hint": "Ingat aturan huruf besar-kecil untuk awalan dan untuk satuan yang diambil dari nama ilmuwan."
+  },
+  {
+   "type": "pg",
+   "q": "Seorang engineer akan mempresentasikan usulan penggantian panel tua kepada manajemen nonteknis. Pendekatan mana yang paling efektif?",
+   "opts": [
+    "Fokus pada risiko, biaya, manfaat, dan keputusan yang diminta dari manajemen",
+    "Menampilkan seluruh data ukur mentah agar manajemen menilai sendiri kondisinya",
+    "Memakai istilah teknis sebanyak mungkin agar usulan terlihat lebih meyakinkan",
+    "Menjelaskan teori kerja pemutus daya secara rinci sebelum masuk ke usulan"
+   ],
+   "a": 0,
+   "explain": "Manajemen nonteknis memutuskan berdasarkan risiko, biaya, manfaat, dan waktu, sehingga presentasi perlu menerjemahkan temuan teknis ke dampak bisnis dan ditutup dengan keputusan yang diminta. Data mentah dan istilah teknis yang berlebihan justru menyulitkan pemahaman; data rinci cukup disiapkan sebagai cadangan atau lampiran.",
+   "hint": "Sesuaikan isi dengan apa yang perlu diputuskan oleh audiens, bukan dengan apa yang menarik bagi penyaji."
+  },
+  {
+   "type": "case",
+   "q": "Susunan pesan mana yang paling efektif untuk laporan lisan tersebut?",
+   "caseText": "Seorang teknisi shift malam menemukan MCCB feeder pompa trip dan tercium bau hangus di panel. Ia akan melapor kepada supervisor melalui telepon, sementara pompa cadangan sudah dijalankan oleh operator.",
+   "opts": [
+    "Kronologi lengkap sejak awal shift agar supervisor memahami seluruh suasana",
+    "Dugaan penyebab dan siapa yang salah lebih dulu, baru kemudian kondisinya",
+    "Permintaan agar supervisor datang tanpa penjelasan supaya tidak salah info",
+    "Lokasi dan kondisi, tindakan yang sudah diambil, lalu bantuan yang diminta"
+   ],
+   "a": 3,
+   "explain": "Laporan lisan yang efektif dimulai dengan apa dan di mana masalahnya, lalu kondisi saat ini (pompa cadangan berjalan, panel berbau hangus), tindakan yang sudah diambil, dan apa yang dibutuhkan dari supervisor. Kronologi panjang dan dugaan yang menyalahkan memperlambat keputusan, sedangkan pesan tanpa informasi membuat supervisor tidak dapat menyiapkan respons.",
+   "hint": "Supervisor perlu segera tahu apa yang terjadi, seberapa aman kondisinya sekarang, dan apa yang diminta darinya."
+  },
+  {
+   "type": "case",
+   "q": "Perbaikan yang paling tepat untuk draf tersebut adalah?",
+   "caseText": "Draf laporan insiden yang ditulis seorang teknisi berbunyi: Operator ceroboh sehingga motor konveyor terbakar. Supervisor meminta laporan itu direvisi sebelum dikirim ke manajemen.",
+   "opts": [
+    "Memperhalus kalimat menjadi operator kurang berhati-hati tanpa data tambahan",
+    "Menuliskan fakta: waktu, urutan kejadian, data terukur, dan pengamatan lokasi",
+    "Menghapus uraian kejadian dan hanya menulis rekomendasi pelatihan operator",
+    "Menambahkan pendapat rekan kerja lain yang juga menilai operator ceroboh"
+   ],
+   "a": 1,
+   "explain": "Laporan insiden harus memisahkan fakta dari penilaian: waktu, urutan kejadian, data ukur, dan kondisi yang diamati, baru kemudian analisis penyebab dengan metode yang jelas. Label seperti ceroboh, walau diperhalus atau didukung pendapat lain, tetap opini yang belum terbukti dan dapat menutupi penyebab teknis seperti setelan proteksi yang salah.",
+   "hint": "Bedakan pernyataan yang dapat diverifikasi orang lain dengan pernyataan yang berupa penilaian."
+  },
+  {
+   "type": "pg",
+   "q": "Apa ciri surel (email) teknis yang efektif untuk meminta persetujuan perubahan material?",
+   "opts": [
+    "Subjek umum seperti Info, isi panjang, dan beberapa topik digabung sekaligus",
+    "Isi singkat tanpa lampiran agar penerima memeriksa data teknisnya di lokasi",
+    "Subjek spesifik, satu topik, data pendukung, serta permintaan dan tenggat jelas",
+    "Dikirim ke seluruh kontak proyek agar siapa pun yang sempat dapat memutuskan"
+   ],
+   "a": 2,
+   "explain": "Subjek yang spesifik memudahkan penerima memprioritaskan dan mencari surel itu kembali; satu topik per surel mencegah permintaan terlewat; data pendukung seperti spesifikasi, harga, dan alasan memungkinkan keputusan; permintaan dan tenggat yang jelas menunjukkan tindakan yang diharapkan. Mengirim ke semua kontak membuat tanggung jawab keputusan menjadi kabur.",
+   "hint": "Pikirkan apa yang dibutuhkan penerima agar bisa memutuskan tanpa harus bertanya balik."
+  },
+  {
+   "type": "pg",
+   "q": "Hasil ukur tahanan isolasi dari 24 sirkit perlu disajikan dalam laporan agar mudah dibandingkan dengan batas minimum. Bentuk penyajian apa yang paling tepat?",
+   "opts": [
+    "Tabel berkolom nama sirkit, nilai terukur, batas minimum, dan status",
+    "Paragraf panjang yang menyebutkan nilai setiap sirkit satu per satu",
+    "Lampiran berisi foto layar alat ukur tanpa keterangan nama sirkit",
+    "Satu nilai rata-rata seluruh sirkit agar ringkasan terlihat sederhana"
+   ],
+   "a": 0,
+   "explain": "Tabel memungkinkan pembaca membandingkan banyak nilai sekaligus dan langsung melihat sirkit mana yang tidak memenuhi batas. Paragraf panjang sulit dipindai, foto tanpa keterangan tidak dapat ditelusuri, dan nilai rata-rata menyembunyikan sirkit yang buruk karena tertutup nilai sirkit lain yang baik.",
+   "hint": "Pilih bentuk yang memudahkan pembaca menemukan satu sirkit bermasalah di antara banyak data."
+  },
+  {
+   "type": "tf",
+   "q": "Bagian kesimpulan laporan teknis boleh memuat temuan baru yang tidak dibahas di bagian hasil, agar laporan terlihat lebih lengkap.",
+   "opts": [
+    "BENAR",
+    "SALAH"
+   ],
+   "a": 1,
+   "explain": "SALAH. Kesimpulan harus ditarik dari data dan pembahasan yang sudah disajikan; temuan baru yang muncul tiba-tiba di kesimpulan tidak memiliki dasar yang dapat diperiksa pembaca. Bila ada temuan penting, temuan itu harus disajikan dan dibahas terlebih dahulu di bagian hasil.",
+   "hint": "Pikirkan hubungan antara kesimpulan dan bukti yang sudah ditunjukkan sebelumnya dalam laporan."
+  }
+ ],
  "3I.01": [
   {
    "type": "pg",
