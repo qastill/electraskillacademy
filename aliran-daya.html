@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Aliran Daya</title>
+<meta name="description" content="Lab Aliran Daya Electra Skill Academy: susun bus dan saluran, hitung aliran daya dengan Newton-Raphson dan Gauss-Seidel, lalu baca tegangan tiap bus, aliran dan rugi saluran, serta pelanggaran batas tegangan. Kasus 3 bus, WSCC 9 bus, IEEE 14 bus, dan sistem pulau 150/20 kV (angka contoh).">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<style>
+/* Tata letak: pita atas + tab; di Respons frekuensi dan Regulasi harian, masukan di kolom kiri dan hasil di kanan. */
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.nav{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{color:#fff}
+.nav button[aria-selected="true"]{background:var(--gold-500);color:var(--navy-900)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 44px}
+.kerja{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.kiri,.kanan{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card>h2{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.15;margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+.card>h2 .no{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:1px 8px;transform:translateY(-3px)}
+h3.sub{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+.muted{color:var(--ink-mute)}.small{font-size:12.5px}
+p.ket{color:var(--ink-3);font-size:12.5px;margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f label .u{font-weight:500;color:var(--ink-mute)}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 9px;font-size:14px;min-height:36px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.bulat{width:34px;height:34px;padding:0;border-radius:999px}
+.pilih{display:flex;flex-direction:column;gap:6px}
+.pilih label{display:flex;gap:9px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:500}
+.pilih label:has(input:checked){border-color:var(--navy-900);background:var(--cream);font-weight:600}
+.pilih input{accent-color:var(--navy-900)}
+.cek{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-weight:500}
+.cek input{margin-top:3px;accent-color:var(--navy-900)}
+.status{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.catatan{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.catatan.warn{background:var(--warn-bg);border-color:rgba(138,90,18,.25);color:#5d3d0c}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.gulir{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gulir table{min-width:560px}
+table.rapat th{white-space:normal;vertical-align:bottom;line-height:1.3}
+table.rapat th,table.rapat td{padding-left:7px;padding-right:7px}
+tr.tegas td{font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream);min-width:0}
+.tile .l{font-size:11.5px;color:var(--ink-mute);font-weight:600;line-height:1.35}
+.tile .v{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .k{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.tile.utama{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tile.utama .l,.tile.utama .k{color:rgba(255,255,255,.72)}
+.tile.utama .v{color:var(--gold-400)}
+
+.grafik{position:relative;margin-top:6px}
+.grafik svg{display:block;width:100%;overflow:visible}
+.grafik .sumbu text{font-size:11px;fill:var(--ink-mute);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.grafik .kisi{stroke:rgba(26,29,46,.08);stroke-width:1}
+.grafik .nol{stroke:rgba(26,29,46,.3);stroke-width:1}
+.grafik .garis{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.legenda button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.legenda button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legenda i{width:16px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:150px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.tip span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.tip i{width:10px;height:3px;border-radius:2px;display:block}
+.tip em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jendela{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.jendela .f{flex:1;min-width:140px}
+.jendela input[type=range]{padding:0;min-height:36px;accent-color:var(--navy-900)}
+
+
+.kosong{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink-3)}
+.kosong b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:4px}
+progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
+
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:var(--r);padding:28px 26px;margin-bottom:16px}
+.hero h2{font-family:var(--serif);font-size:38px;line-height:1.05;font-weight:700;max-width:22ch;text-wrap:balance}
+.hero p{color:rgba(255,255,255,.78);max-width:70ch;margin-top:10px}
+.aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.aksi button{text-align:left;border:1px solid rgba(201,169,110,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.aksi button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.aksi strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-400)}
+.aksi span{font-size:13px;color:rgba(255,255,255,.78)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.isi ul,.isi ol{margin:6px 0 6px 20px}.isi li{margin:3px 0}
+.isi p{margin:6px 0;max-width:78ch}.isi h3{font-family:var(--serif);font-size:20px;margin:16px 0 2px}
+.isi code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rumus{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;overflow-x:auto}
+
+@media (max-width:900px){.kerja{grid-template-columns:1fr}.hero h2{font-size:30px}.wrap{padding:14px 14px 36px}.top-in{padding:12px 14px}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top,.kiri,.nav,.btn,.legenda,.jendela,.skip,.tak-cetak{display:none!important}
+  .wrap{padding:0;max-width:none}.kerja{display:block}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  section[data-view="beranda"],section[data-view="metode"],section[data-view="latihan"],.kosong{display:none!important}
+  .gulir{overflow:visible}.gulir table{min-width:0}
+  h3.sub{break-after:avoid}.grafik,svg{break-inside:avoid}
+  table.rapat{font-size:10px}table.rapat th{font-size:9px}table.rapat td.n{white-space:normal}
+  table.rapat th,table.rapat td{padding-left:4px;padding-right:4px}
+  .cetak-saja{display:block!important}
+}
+.cetak-saja{display:none}
+/* khusus Lab Aliran Daya */
+.atas{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;align-items:start}
+.atas>div{min-width:0}
+.tugas{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.tugas h3{font-size:14.5px;margin-bottom:4px}
+.tugas .baris input{max-width:180px;border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;min-height:36px;font-variant-numeric:tabular-nums}
+.tugas.benar{border-color:rgba(5,112,79,.4);background:var(--ok-bg)}
+.skor{font-family:var(--serif);font-size:30px;font-weight:700}
+.pil{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pil.ok{background:var(--ok-bg);color:var(--ok)}.pil.bad{background:var(--bad-bg);color:var(--bad)}.pil.warn{background:var(--warn-bg);color:var(--warn)}.pil.info{background:#e8f0fb;color:#1d5fae}
+.tile .v .pil{font-family:var(--sans);font-size:12px;vertical-align:middle}
+.f.cek-baris{flex-direction:row;align-items:center;gap:8px}
+.f.cek-baris input{width:auto;min-height:0;accent-color:var(--navy-900)}
+/* tabel data yang bisa disunting */
+table.data{min-width:880px}
+table.data td{padding:4px 5px;vertical-align:middle}
+table.data th{padding:6px 5px}
+table.data input,table.data select{width:100%;min-width:60px;border:1px solid var(--line-2);border-radius:7px;padding:5px 6px;font-size:13px;background:#fff;font-variant-numeric:tabular-nums}
+table.data input[type=checkbox]{width:auto;min-width:0;accent-color:var(--navy-900)}
+table.data input.nama{min-width:130px}
+table.data select{min-width:78px}
+table.data input:focus,table.data select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 2px rgba(201,169,110,.25)}
+table.data td.hapus{width:40px;text-align:center}
+.btn.mini{padding:4px 9px;font-size:12px;border-radius:8px}
+.btn.x{width:30px;height:30px;padding:0;border-radius:8px;color:var(--bad)}
+table.hasil{min-width:640px}
+tr.langgar td{background:var(--bad-bg)}
+tr.waspada td{background:var(--warn-bg)}
+.diagram{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fdfcf8}
+.diagram svg{display:block;width:100%;min-width:860px;height:auto}
+.diagram text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.diagram .halo{paint-order:stroke;stroke:#fdfcf8;stroke-width:4px;stroke-linejoin:round}
+.leg-dg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--ink-3)}
+.leg-dg span{display:inline-flex;align-items:center;gap:6px}
+.leg-dg i{display:block;width:18px;height:5px;border-radius:3px}
+.konversi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px 10px;margin-top:8px}
+details.lipat summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-2);margin-top:10px}
+@media (max-width:900px){.atas{grid-template-columns:1fr}}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .v{font-size:21px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h5M15 6h5M4 18h5M15 18h5"/><path d="M6.5 6v12M17.5 6v12"/><path d="M6.5 12h11"/><path d="M10 10.5l2 1.5-2 1.5"/></svg></div>
+    <div class="brand">
+      <h1>Lab Aliran Daya</h1>
+      <p>Newton-Raphson dan Gauss-Seidel: tegangan bus, aliran saluran, dan rugi jaringan</p>
+    </div>
+    <div class="top-sp"></div>
+    <nav class="nav" role="tablist" aria-label="Bagian lab">
+      <button role="tab" data-buka="beranda" aria-selected="true">Beranda</button>
+      <button role="tab" data-buka="studi" aria-selected="false">Studi aliran daya</button>
+      <button role="tab" data-buka="banding" aria-selected="false">Bandingkan metode</button>
+      <button role="tab" data-buka="latihan" aria-selected="false">Latihan</button>
+      <button role="tab" data-buka="metode" aria-selected="false">Cara hitung</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="utama">
+
+<!-- ───────────── BERANDA ───────────── -->
+<section data-view="beranda">
+  <div class="hero">
+    <h2>Beban baru masuk. Masih amankah tegangan di ujung penyulang?</h2>
+    <p>Studi aliran daya menjawab pertanyaan paling dasar dalam perencanaan dan operasi jaringan: berapa tegangan di setiap bus, berapa daya yang mengalir di setiap saluran dan trafo, dan berapa yang hilang sebagai rugi. Lab ini menyelesaikan persamaan aliran daya dengan metode Newton-Raphson dan Gauss-Seidel, menggambar diagram satu garis lengkap dengan arah aliran, dan menandai bus yang tegangannya keluar batas.</p>
+    <div class="aksi">
+      <button type="button" data-buka="studi"><strong>1. Jalankan studi</strong><span>Pilih kasus, sunting data bus dan cabang, lalu baca tegangan, aliran, dan rugi.</span></button>
+      <button type="button" data-buka="banding"><strong>2. Bandingkan metode</strong><span>Newton-Raphson, Gauss-Seidel, dan aliran daya DC pada kasus yang sama.</span></button>
+      <button type="button" data-buka="latihan"><strong>3. Kerjakan latihan</strong><span>Empat soal yang jawabannya diperiksa langsung dari model.</span></button>
+    </div>
+  </div>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Yang bisa Anda kerjakan</h2>
+      <ul>
+        <li><b>Empat kasus siap pakai:</b> buku teks 3 bus, WSCC 9 bus, IEEE 14 bus, dan sistem pulau 150/20 kV.</li>
+        <li><b>Sunting data langsung di tabel.</b> Tambah atau hapus bus dan cabang, ubah beban, setelan tegangan generator, tap trafo, atau pasang kapasitor shunt.</li>
+        <li><b>Baca hasil lengkap:</b> |V| dan sudut tiap bus, daya pembangkit, aliran P, Q, dan arus di kedua ujung cabang, rugi tiap cabang, serta pembebanan terhadap rating.</li>
+        <li><b>Lihat batas daya reaktif bekerja:</b> generator yang menyentuh Qmax atau Qmin berubah menjadi bus PQ dan tegangannya tidak lagi bisa dipertahankan.</li>
+      </ul>
+    </article>
+    <article class="card isi">
+      <h2>Tentang angka di lab ini</h2>
+      <p>Kasus 3 bus, WSCC 9 bus, dan IEEE 14 bus memakai data standar yang dipublikasikan di buku teks dan dipakai luas untuk menguji program aliran daya. Hasil Newton-Raphson di lab ini sudah dicocokkan dengan nilai terbitan untuk kasus 9 dan 14 bus.</p>
+      <div class="catatan warn"><b>Sistem pulau 150/20 kV adalah angka contoh rekaan untuk latihan.</b> Angka impedansi, beban, dan setelan tegangannya bukan data jaringan milik perusahaan listrik mana pun. Untuk studi sungguhan, pakai data jaringan dan batas operasi yang berlaku.</div>
+      <p class="ket">Model ini aliran daya seimbang satu fasa ekuivalen pada keadaan tunak. Lab ini alat belajar, bukan pengganti perangkat lunak studi sistem tenaga.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── STUDI ───────────── -->
+<section data-view="studi" hidden>
+  <div class="atas">
+    <div>
+      <div class="card">
+        <h2><span class="no">1</span>Kasus dan pengaturan</h2>
+        <div class="grid">
+          <div class="f wide"><label for="kasus">Kasus</label><select id="kasus"></select></div>
+          <div class="f"><label for="baseMVA">Daya dasar <span class="u">MVA</span></label><input id="baseMVA" type="number" step="10"></div>
+          <div class="f"><label for="metodeHitung">Metode</label><select id="metodeHitung"><option value="nr">Newton-Raphson</option><option value="gs">Gauss-Seidel</option></select></div>
+          <div class="f"><label for="vMin">Batas bawah tegangan <span class="u">pu</span></label><input id="vMin" type="number" step="0.01"></div>
+          <div class="f"><label for="vMax">Batas atas tegangan <span class="u">pu</span></label><input id="vMax" type="number" step="0.01"></div>
+          <div class="f"><label for="tol">Toleransi selisih daya <span class="u">pu</span></label><input id="tol" type="number" step="0.00001"></div>
+          <div class="f"><label for="maksIter">Batas iterasi</label><input id="maksIter" type="number" step="1"></div>
+          <div class="f"><label for="percepatan">Faktor percepatan GS</label><input id="percepatan" type="number" step="0.1"></div>
+          <div class="f cek-baris wide"><input id="batasQ" type="checkbox"><label for="batasQ">Terapkan batas Qmin/Qmax bus PV</label></div>
+        </div>
+        <p class="ket" id="ket-kasus"></p>
+        <div class="baris">
+          <button type="button" class="btn pri" id="jalankan">Jalankan aliran daya</button>
+          <button type="button" class="btn" id="kembalikan">Kembalikan kasus</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Ringkasan hasil</h2>
+        <div class="tiles" id="ubin"></div>
+        <div id="catatan-hasil"></div>
+      </div>
+      <div class="card">
+        <h2>Diagram satu garis</h2>
+        <p class="ket">Angka di tengah cabang: daya aktif (MW) yang mengalir ke arah panah, dan daya reaktif (Mvar) di bawahnya. Di bawah nama bus: |V| dalam pu dan sudut dalam derajat. Geser ke samping bila layar sempit.</p>
+        <div class="diagram" id="diagram"></div>
+        <div class="leg-dg">
+          <span><i style="background:var(--navy-900)"></i>Tegangan normal</span>
+          <span><i style="background:var(--bad)"></i>Di bawah batas</span>
+          <span><i style="background:#8a4fd3"></i>Di atas batas</span>
+          <span><i style="background:#1d5fae;height:3px"></i>Cabang ≥ 100 kV</span>
+          <span><i style="background:#5e9d6a;height:3px"></i>Cabang &lt; 100 kV</span>
+          <span><i style="background:var(--bad);height:3px"></i>Melebihi rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">2</span>Data bus</h2>
+    <p class="ket">Slack: tegangan dan sudut tetap, menutup sisa daya. PV: daya aktif dan |V| tetap (generator). PQ: daya aktif dan reaktif tetap (beban, atau pembangkit yang tidak mengatur tegangan seperti PLTS). Beban dan pembangkit dalam MW dan Mvar; Bs positif berarti kapasitor shunt (Mvar pada 1 pu).</p>
+    <div class="gulir"><table class="data" id="tabel-bus"></table></div>
+    <div class="baris"><button type="button" class="btn mini" id="tambah-bus">+ Tambah bus</button></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">3</span>Data cabang</h2>
+    <p class="ket">R, X, dan B (suseptansi total saluran) dalam pu pada daya dasar. Isi tap dengan rasio tak nominal untuk trafo (misalnya 0,95; tap di sisi bus "dari"), atau 0 untuk saluran. Rating dalam MVA, 0 bila tidak dibatasi.</p>
+    <div class="gulir"><table class="data" id="tabel-cabang"></table></div>
+    <div class="baris"><button type="button" class="btn mini" id="tambah-cabang">+ Tambah cabang</button></div>
+    <details class="lipat">
+      <summary>Konversi ohm ke pu</summary>
+      <div class="konversi">
+        <div class="f"><label for="kv-ohm">Tegangan dasar <span class="u">kV</span></label><input id="kv-ohm" type="number" step="any" value="20"></div>
+        <div class="f"><label for="r-ohm">R <span class="u">Ω</span></label><input id="r-ohm" type="number" step="any" value="2.16"></div>
+        <div class="f"><label for="x-ohm">X <span class="u">Ω</span></label><input id="x-ohm" type="number" step="any" value="3.3"></div>
+      </div>
+      <p class="status" id="hasil-ohm"></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Tegangan bus</h2>
+    <p class="ket">Garis merah tipis: batas bawah dan atas tegangan.</p>
+    <div id="grafik-v"></div>
+    <div class="gulir" style="margin-top:10px"><table class="hasil rapat" id="hasil-bus"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Aliran cabang dan rugi</h2>
+    <p class="ket">P dan Q positif berarti daya keluar dari bus itu masuk ke cabang. Rugi = jumlah daya masuk dari kedua ujung. Arus dalam pu dan kA (bila kV bus diisi).</p>
+    <div class="gulir"><table class="hasil rapat" id="hasil-cabang"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Log iterasi</h2>
+    <p class="ket">Selisih daya terbesar (MW atau Mvar) di setiap iterasi, skala logaritmik. Newton-Raphson biasanya turun sangat tajam (konvergensi kuadratik) setelah dua atau tiga iterasi.</p>
+    <div id="grafik-iter"></div>
+    <div class="gulir" style="margin-top:8px"><table class="hasil rapat" id="tabel-iter" style="min-width:320px"></table></div>
+  </div>
+</section>
+
+<!-- ───────────── BANDINGKAN ───────────── -->
+<section data-view="banding" hidden>
+  <div class="card">
+    <h2>Tiga metode, satu kasus</h2>
+    <p class="ket" id="ket-banding">Kasus yang sedang dibuka di tab Studi aliran daya dihitung dengan Newton-Raphson, Gauss-Seidel, dan aliran daya DC. Toleransi dan faktor percepatan memakai pengaturan di tab Studi.</p>
+    <div class="gulir"><table class="hasil rapat" id="tabel-banding"></table></div>
+  </div>
+  <div class="dua">
+    <div class="card">
+      <h2>Penurunan selisih daya</h2>
+      <p class="ket">Skala logaritmik. Newton-Raphson butuh sedikit iterasi tetapi tiap iterasi menyusun dan menyelesaikan Jacobian; Gauss-Seidel murah per iterasi tetapi butuh jauh lebih banyak.</p>
+      <div id="grafik-banding"></div>
+    </div>
+    <div class="card">
+      <h2>Pengaruh faktor percepatan</h2>
+      <p class="ket">Jumlah iterasi Gauss-Seidel untuk faktor percepatan 1,0 sampai 1,9. Terlalu kecil: lambat; terlalu besar: berosilasi atau gagal konvergen.</p>
+      <div id="grafik-alfa"></div>
+      <p class="status" id="ket-alfa"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Sudut tegangan: AC dibanding DC</h2>
+    <p class="ket">Aliran daya DC mengabaikan resistansi, daya reaktif, dan menganggap semua |V| = 1 pu. Hasilnya cepat dan cukup dekat untuk sudut dan daya aktif, tetapi tidak memberi tegangan maupun rugi.</p>
+    <div class="gulir"><table class="hasil rapat" id="tabel-sudut"></table></div>
+  </div>
+</section>
+
+<!-- ───────────── LATIHAN ───────────── -->
+<section data-view="latihan" hidden>
+  <div class="card">
+    <h2>Latihan hitung</h2>
+    <p class="ket">Kerjakan di tab Studi aliran daya dengan metode Newton-Raphson dan pengaturan bawaan, lalu masukkan jawaban di sini. Jawaban diperiksa dari model dengan toleransi kecil. Angka sistem pulau adalah angka contoh.</p>
+    <div id="daftar-tugas"></div>
+    <div class="baris"><span class="skor" id="skor">0/4</span><span class="muted small">soal benar</span></div>
+  </div>
+</section>
+
+<!-- ───────────── METODE ───────────── -->
+<section data-view="metode" hidden>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Per unit dan Ybus</h2>
+      <p>Semua besaran dinyatakan relatif terhadap nilai dasar: daya dasar S<sub>dasar</sub> (MVA) untuk seluruh sistem dan tegangan dasar V<sub>dasar</sub> (kV) di setiap level tegangan. Impedansi dasar Z<sub>dasar</sub> = V<sub>dasar</sub>² ÷ S<sub>dasar</sub>, jadi Z<sub>pu</sub> = Z<sub>Ω</sub> ÷ Z<sub>dasar</sub>.</p>
+      <p>Setiap cabang dimodelkan sebagai rangkaian π: admitansi seri y = 1 ÷ (R + jX) dan setengah suseptansi B di tiap ujung. Untuk trafo dengan rasio tap t di sisi "dari":</p>
+      <div class="rumus">Y<sub>ff</sub> = (y + jB/2) ÷ t² &nbsp;·&nbsp; Y<sub>tt</sub> = y + jB/2 &nbsp;·&nbsp; Y<sub>ft</sub> = Y<sub>tf</sub> = −y ÷ t</div>
+      <p>Ybus disusun dengan menjumlahkan sumbangan semua cabang dan shunt. Arus injeksi bus I = Ybus · V.</p>
+      <h3>Persamaan aliran daya</h3>
+      <div class="rumus">P<sub>i</sub> = Σ<sub>k</sub> |V<sub>i</sub>||V<sub>k</sub>| (G<sub>ik</sub> cos θ<sub>ik</sub> + B<sub>ik</sub> sin θ<sub>ik</sub>)<br>Q<sub>i</sub> = Σ<sub>k</sub> |V<sub>i</sub>||V<sub>k</sub>| (G<sub>ik</sub> sin θ<sub>ik</sub> − B<sub>ik</sub> cos θ<sub>ik</sub>)</div>
+      <ul>
+        <li>Bus slack: |V| dan θ diketahui; P dan Q dihitung di akhir.</li>
+        <li>Bus PV: P dan |V| diketahui; θ dan Q dicari.</li>
+        <li>Bus PQ: P dan Q diketahui; |V| dan θ dicari.</li>
+      </ul>
+      <h3>Newton-Raphson</h3>
+      <p>Selisih daya ΔP (bus PV dan PQ) dan ΔQ (bus PQ) diselesaikan dengan Jacobian penuh:</p>
+      <div class="rumus">[ΔP; ΔQ] = [H N; M L] · [Δθ; Δ|V|]</div>
+      <p>Iterasi berhenti bila selisih terbesar lebih kecil dari toleransi. Bila sebuah bus PV melampaui Qmax atau Qmin, bus itu diubah menjadi PQ dengan Q di batas, lalu dihitung ulang dari hasil terakhir.</p>
+    </article>
+    <article class="card isi">
+      <h2>Gauss-Seidel dan aliran daya DC</h2>
+      <div class="rumus">V<sub>i</sub> ← [ (P<sub>i</sub> − jQ<sub>i</sub>) ÷ V<sub>i</sub>* − Σ<sub>k≠i</sub> Y<sub>ik</sub> V<sub>k</sub> ] ÷ Y<sub>ii</sub></div>
+      <ul>
+        <li>Tegangan baru langsung dipakai untuk bus berikutnya dalam iterasi yang sama.</li>
+        <li>Faktor percepatan α: V ← V<sub>lama</sub> + α (V<sub>baru</sub> − V<sub>lama</sub>) untuk bus PQ. Nilai 1,4–1,7 biasanya mempercepat.</li>
+        <li>Bus PV: Q dihitung dulu dari tegangan saat itu, lalu |V| dikembalikan ke setelan. Bila Q melewati batas, Q ditahan di batas dan bus diperlakukan sebagai PQ.</li>
+      </ul>
+      <h3>Aliran daya DC</h3>
+      <div class="rumus">P = B′ · θ &nbsp;dengan&nbsp; B′<sub>ij</sub> = −1/X<sub>ij</sub></div>
+      <p>Linear, tanpa iterasi, dan tanpa rugi. Dipakai untuk studi kontingensi cepat dan pasar listrik.</p>
+      <h3>Membaca hasil</h3>
+      <ul>
+        <li>Rugi cabang = S<sub>dari</sub> + S<sub>ke</sub>. Rugi reaktif bisa negatif pada saluran panjang yang suseptansinya besar.</li>
+        <li>Pembebanan = daya semu terbesar di kedua ujung ÷ rating.</li>
+        <li>Arus kA = I<sub>pu</sub> × S<sub>dasar</sub> ÷ (√3 × kV<sub>dasar</sub>).</li>
+        <li>Cara memperbaiki tegangan rendah: turunkan rasio tap trafo (menaikkan sisi tegangan rendah), pasang kapasitor shunt, atau naikkan setelan tegangan generator.</li>
+      </ul>
+      <h3>Yang tidak dimodelkan</h3>
+      <ul>
+        <li>Ketidakseimbangan fasa dan harmonisa.</li>
+        <li>Pengatur tap otomatis (OLTC) dan kontrol tegangan jarak jauh.</li>
+        <li>Beban yang bergantung tegangan (semua beban daya tetap).</li>
+        <li>Dinamika, hubung singkat, dan stabilitas.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<script src="aliran-daya-engine.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const E = window.ALIRANDAYA;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const F = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const angka = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, '−') : '–';
+const ubin = (l, v, k, utama) => `<div class="tile${utama ? ' utama' : ''}"><div class="l">${esc(l)}</div><div class="v">${v}</div>${k ? `<div class="k">${esc(k)}</div>` : ''}</div>`;
+const pesan = (id, teks, jenis) => { const el = F(id); el.textContent = teks || ''; el.className = 'status' + (jenis ? ' ' + jenis : ''); };
+const state = { tab: 'beranda', kunci: 'pulau', kasus: null, hasil: null };
+const NAMA_TIPE = { slack: 'Slack', pv: 'PV', pq: 'PQ' };
+
+/* ───────────── grafik ───────────── */
+function tikRapi(lo, hi, n) {
+  const kasar = (hi - lo) / n || 1, p = Math.pow(10, Math.floor(Math.log10(kasar))), f = kasar / p;
+  const langkah = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, o = [];
+  for (let v = Math.floor(lo / langkah) * langkah; v < hi + langkah * 0.999; v += langkah) o.push(Math.abs(v) < langkah * 1e-9 ? 0 : v);
+  return o;
+}
+// Grafik garis dengan sumbu x numerik; opsi log untuk sumbu y.
+function grafikGaris(wadah, cfg) {
+  wadah.classList.add('grafik');
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 220, m = { l: 56, r: 14, t: 28, b: cfg.labelX ? 42 : 28 };
+    const semua = cfg.seri.flatMap((s) => s.data);
+    if (!semua.length) { wadah.innerHTML = '<p class="ket">Belum ada data.</p>'; return; }
+    const tf = cfg.log ? (v) => Math.log10(Math.max(v, 1e-16)) : (v) => v;
+    let xlo = Math.min(...semua.map((d) => d[0])), xhi = Math.max(...semua.map((d) => d[0]));
+    if (!(xhi > xlo)) xhi = xlo + 1;
+    let ylo = Math.min(...semua.map((d) => tf(d[1]))), yhi = Math.max(...semua.map((d) => tf(d[1])));
+    (cfg.garisY || []).forEach((g) => { ylo = Math.min(ylo, tf(g.v)); yhi = Math.max(yhi, tf(g.v)); });
+    let tik;
+    if (cfg.log) { ylo = Math.floor(ylo); yhi = Math.ceil(yhi); if (yhi === ylo) yhi++; const st = Math.max(1, Math.ceil((yhi - ylo) / 6)); tik = []; for (let v = ylo; ; v += st) { tik.push(v); if (v >= yhi) break; } yhi = tik[tik.length - 1]; }
+    else { if (cfg.lo != null) ylo = Math.min(ylo, cfg.lo); if (!(yhi > ylo)) yhi = ylo + 1; tik = tikRapi(ylo, yhi, 4); ylo = tik[0]; yhi = tik[tik.length - 1]; }
+    const tikX = tikRapi(xlo, xhi, Math.min(8, Math.max(2, Math.floor(W / 80)))).filter((v) => v >= xlo - 1e-9 && v <= xhi + 1e-9 && (!cfg.xBulat || Number.isInteger(v)));
+    const x = (v) => m.l + (W - m.l - m.r) * (v - xlo) / (xhi - xlo), y = (v) => m.t + (H - m.t - m.b) * (1 - (tf(v) - ylo) / (yhi - ylo));
+    const yt = (t) => m.t + (H - m.t - m.b) * (1 - (t - ylo) / (yhi - ylo));
+    const fy = cfg.log ? (t) => '10' + String(t).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]) : cfg.fmtY;
+    const legenda = cfg.seri.length > 1 ? `<div class="legenda">${cfg.seri.map((s) => `<button type="button" aria-pressed="true" tabindex="-1"><i style="background:${s.warna}"></i>${esc(s.nama)}</button>`).join('')}</div>` : '';
+    wadah.innerHTML = legenda + `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+      <g class="sumbu">${tik.map((t) => `<line class="kisi" x1="${m.l}" x2="${W - m.r}" y1="${yt(t)}" y2="${yt(t)}"/><text x="${m.l - 8}" y="${yt(t)}" dy=".32em" text-anchor="end">${esc(fy(t))}</text>`).join('')}
+      ${tikX.map((v) => `<text x="${x(v)}" y="${H - m.b + 16}" text-anchor="middle">${esc(cfg.fmtX ? cfg.fmtX(v) : angka(v))}</text>`).join('')}
+      ${cfg.satuan ? `<text x="${m.l - 8}" y="${m.t - 14}" text-anchor="end">${esc(cfg.satuan)}</text>` : ''}
+      ${cfg.labelX ? `<text x="${W - m.r}" y="${H - 4}" text-anchor="end">${esc(cfg.labelX)} →</text>` : ''}</g>
+      ${(cfg.garisY || []).map((g) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g.v)}" y2="${y(g.v)}" stroke="var(--bad)" stroke-width="1" opacity=".7"/>`).join('')}
+      ${cfg.seri.map((s) => `<path class="garis" d="${s.data.map((d, i) => (i ? 'L' : 'M') + x(d[0]).toFixed(1) + ' ' + y(d[1]).toFixed(1)).join('')}" stroke="${s.warna}"${s.putus ? ' stroke-dasharray="5 4"' : ''}/>${s.titik !== false ? s.data.map((d) => `<circle cx="${x(d[0]).toFixed(1)}" cy="${y(d[1]).toFixed(1)}" r="3" fill="${s.warna}"><title>${esc(s.nama)}: ${esc(cfg.fmtTip ? cfg.fmtTip(d) : d[1])}</title></circle>`).join('') : ''}`).join('')}
+    </svg>`;
+  };
+  wadah._gambar();
+}
+function grafikBatang(wadah, cfg) {
+  wadah.classList.add('grafik');
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 220, m = { l: 52, r: 10, t: 16, b: 34 }, N = cfg.data.length;
+    let lo = cfg.lo, hi = cfg.hi;
+    cfg.data.forEach((d) => { lo = Math.min(lo, d.v); hi = Math.max(hi, d.v); });
+    const tik = tikRapi(lo, hi, 4); lo = tik[0]; hi = tik[tik.length - 1];
+    const lebar = (W - m.l - m.r) / Math.max(1, N), y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const lompat = Math.max(1, Math.ceil(26 / lebar));
+    wadah.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+      <g class="sumbu">${tik.map((v) => `<line class="kisi" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(cfg.fmtY(v))}</text>`).join('')}
+      ${cfg.data.map((d, i) => i % lompat === 0 ? `<text x="${m.l + lebar * (i + 0.5)}" y="${H - 14}" text-anchor="middle">${esc(d.l)}</text>` : '').join('')}
+      ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 5}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+      ${cfg.data.map((d, i) => `<rect x="${(m.l + lebar * i + lebar * 0.18).toFixed(1)}" y="${Math.min(y(d.v), y(cfg.dasar)).toFixed(1)}" width="${(lebar * 0.64).toFixed(1)}" height="${Math.max(1, Math.abs(y(cfg.dasar) - y(d.v))).toFixed(1)}" rx="3" fill="${d.warna}"><title>${esc(d.tip)}</title></rect>`).join('')}
+      ${(cfg.garisY || []).map((g) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--bad)" stroke-width="1" opacity=".75"/>`).join('')}
+    </svg>`;
+  };
+  wadah._gambar();
+}
+let tundaUkur; window.addEventListener('resize', () => { clearTimeout(tundaUkur); tundaUkur = setTimeout(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()), 150); });
+
+/* ───────────── tabel data ───────────── */
+const KOLOM_BUS = [
+  ['no', 'No', 'n', 1], ['nama', 'Nama', 't'], ['tipe', 'Tipe', 's'], ['kV', 'kV', 'n', 'any'],
+  ['Pd', 'Beban P<br>MW', 'n', 'any'], ['Qd', 'Beban Q<br>Mvar', 'n', 'any'], ['Pg', 'Pembangkit P<br>MW', 'n', 'any'], ['Qg', 'Pembangkit Q<br>Mvar (PQ)', 'n', 'any'],
+  ['V', '|V| setelan<br>pu', 'n', 'any'], ['Qmin', 'Qmin<br>Mvar', 'n', 'any'], ['Qmax', 'Qmax<br>Mvar', 'n', 'any'], ['Bs', 'Shunt Bs<br>Mvar', 'n', 'any']
+];
+const KOLOM_CABANG = [
+  ['dari', 'Dari', 'n', 1], ['ke', 'Ke', 'n', 1], ['R', 'R<br>pu', 'n', 'any'], ['X', 'X<br>pu', 'n', 'any'], ['B', 'B total<br>pu', 'n', 'any'],
+  ['tap', 'Tap<br>(0 = saluran)', 'n', 'any'], ['geser', 'Geser<br>°', 'n', 'any'], ['rating', 'Rating<br>MVA', 'n', 'any'], ['nama', 'Nama', 't'], ['aktif', 'Aktif', 'c']
+];
+function sel(jenis, i, [k, , t, step], nilai) {
+  const atr = `data-jenis="${jenis}" data-i="${i}" data-k="${k}" aria-label="${esc(k)} baris ${i + 1}"`;
+  if (t === 's') return `<select ${atr}>${Object.entries(NAMA_TIPE).map(([v, l]) => `<option value="${v}"${nilai === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+  if (t === 't') return `<input class="nama" type="text" ${atr} value="${esc(nilai)}">`;
+  if (t === 'c') return `<input type="checkbox" ${atr}${nilai !== false ? ' checked' : ''}>`;
+  return `<input type="number" step="${step}" ${atr} value="${esc(nilai)}">`;
+}
+function renderTabel() {
+  const k = state.kasus;
+  F('tabel-bus').innerHTML = `<thead><tr>${KOLOM_BUS.map((c) => `<th>${c[1]}</th>`).join('')}<th class="hapus"><span class="muted">Hapus</span></th></tr></thead><tbody>${k.bus.map((b, i) =>
+    `<tr>${KOLOM_BUS.map((c) => `<td>${sel('bus', i, c, b[c[0]])}</td>`).join('')}<td class="hapus"><button type="button" class="btn x" data-hapus="bus" data-i="${i}" aria-label="Hapus bus ${esc(b.no)}">×</button></td></tr>`).join('')}</tbody>`;
+  F('tabel-cabang').innerHTML = `<thead><tr>${KOLOM_CABANG.map((c) => `<th>${c[1]}</th>`).join('')}<th class="hapus"><span class="muted">Hapus</span></th></tr></thead><tbody>${k.cabang.map((c, i) =>
+    `<tr>${KOLOM_CABANG.map((col) => `<td>${sel('cabang', i, col, c[col[0]])}</td>`).join('')}<td class="hapus"><button type="button" class="btn x" data-hapus="cabang" data-i="${i}" aria-label="Hapus cabang ${i + 1}">×</button></td></tr>`).join('')}</tbody>`;
+}
+document.addEventListener('change', (ev) => {
+  const el = ev.target.closest('[data-jenis]');
+  if (!el) return;
+  const daftar = el.dataset.jenis === 'bus' ? state.kasus.bus : state.kasus.cabang, i = +el.dataset.i, k = el.dataset.k;
+  const kol = (el.dataset.jenis === 'bus' ? KOLOM_BUS : KOLOM_CABANG).find((c) => c[0] === k);
+  if (kol[2] === 'c') daftar[i][k] = el.checked;
+  else if (kol[2] === 'n') {
+    const lama = daftar[i][k];
+    daftar[i][k] = E.num(el.value, 0);
+    // nomor bus berubah: ikutkan cabang yang memakainya
+    if (el.dataset.jenis === 'bus' && k === 'no') state.kasus.cabang.forEach((c) => { if (c.dari === lama) c.dari = daftar[i].no; if (c.ke === lama) c.ke = daftar[i].no; });
+  } else daftar[i][k] = el.value;
+  if (el.dataset.jenis === 'bus' && k === 'no') renderTabel();
+  hitung();
+});
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-hapus]');
+  if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.hapus === 'bus') {
+    const no = state.kasus.bus[i].no, sebelum = state.kasus.cabang.length;
+    state.kasus.bus.splice(i, 1);
+    state.kasus.cabang = state.kasus.cabang.filter((c) => c.dari !== no && c.ke !== no);
+    renderTabel(); hitung();
+    pesan('status', `Bus ${no} dihapus${sebelum > state.kasus.cabang.length ? ` bersama ${sebelum - state.kasus.cabang.length} cabang yang terhubung` : ''}.`, 'warn');
+  } else { state.kasus.cabang.splice(i, 1); renderTabel(); hitung(); }
+});
+F('tambah-bus').addEventListener('click', () => {
+  const k = state.kasus, no = k.bus.reduce((m, b) => Math.max(m, b.no), 0) + 1;
+  k.bus.push({ no, nama: 'Bus ' + no, tipe: 'pq', kV: k.bus.length ? k.bus[k.bus.length - 1].kV : 20, Pd: 0, Qd: 0, Pg: 0, Qg: 0, V: 1, Qmin: 0, Qmax: 0, Gs: 0, Bs: 0 });
+  renderTabel();
+  pesan('status', `Bus ${no} ditambahkan. Hubungkan dengan sebuah cabang agar bisa dihitung.`, 'warn');
+  hitung();
+});
+F('tambah-cabang').addEventListener('click', () => {
+  const k = state.kasus, a = k.bus[0] ? k.bus[0].no : 1, b = k.bus[k.bus.length - 1] ? k.bus[k.bus.length - 1].no : 2;
+  k.cabang.push({ dari: a, ke: b, R: 0.01, X: 0.05, B: 0, tap: 0, geser: 0, rating: 0, nama: '', aktif: true });
+  renderTabel(); hitung();
+});
+function konversiOhm() {
+  const kv = E.num(F('kv-ohm').value), base = E.num(F('baseMVA').value, 100);
+  const r = E.ohmKePu(E.num(F('r-ohm').value), kv, base), x = E.ohmKePu(E.num(F('x-ohm').value), kv, base);
+  pesan('hasil-ohm', Number.isFinite(r) ? `Z dasar = ${angka(kv * kv / base, 3)} Ω → R = ${angka(r, 4)} pu, X = ${angka(x, 4)} pu (pada ${angka(base)} MVA).` : 'Isi tegangan dasar.', 'ok');
+}
+['kv-ohm', 'r-ohm', 'x-ohm'].forEach((id) => F(id).addEventListener('input', konversiOhm));
+
+/* ───────────── pengaturan ───────────── */
+F('kasus').innerHTML = Object.entries(E.KASUS).map(([k, v]) => `<option value="${k}">${esc(v.nama)}</option>`).join('');
+function bacaOpsi() {
+  return { metode: F('metodeHitung').value, tol: E.num(F('tol').value, 1e-5), maksIter: E.num(F('maksIter').value, 30), maksIterGS: Math.max(E.num(F('maksIter').value, 30), 1000),
+    percepatan: E.num(F('percepatan').value, 1.6), batasQ: F('batasQ').checked };
+}
+function kasusSekarang() {
+  const k = state.kasus;
+  k.baseMVA = E.num(F('baseMVA').value, 100); k.vMin = E.num(F('vMin').value, 0.95); k.vMax = E.num(F('vMax').value, 1.05);
+  return k;
+}
+function muatKasus(kunci) {
+  state.kunci = kunci; state.kasus = E.salin(E.KASUS[kunci]);
+  F('kasus').value = kunci;
+  F('baseMVA').value = state.kasus.baseMVA; F('vMin').value = state.kasus.vMin; F('vMax').value = state.kasus.vMax;
+  F('ket-kasus').textContent = state.kasus.ket || '';
+  state.banding = null;
+  renderTabel(); hitung();
+}
+function aturBawaan() {
+  F('metodeHitung').value = 'nr'; F('tol').value = E.BAWAAN_OPSI.tol; F('maksIter').value = E.BAWAAN_OPSI.maksIter;
+  F('percepatan').value = E.BAWAAN_OPSI.percepatan; F('batasQ').checked = true;
+}
+F('kasus').addEventListener('change', () => muatKasus(F('kasus').value));
+['baseMVA', 'vMin', 'vMax', 'tol', 'maksIter', 'percepatan', 'metodeHitung', 'batasQ'].forEach((id) => F(id).addEventListener('change', () => { state.banding = null; hitung(); }));
+F('jalankan').addEventListener('click', () => hitung(true));
+F('kembalikan').addEventListener('click', () => { aturBawaan(); muatKasus(state.kunci); pesan('status', 'Data kasus dan pengaturan bawaan dipulihkan.', 'ok'); });
+
+/* ───────────── hitung dan tampilkan ───────────── */
+function hitung(tombol) {
+  const r = E.hitung(kasusSekarang(), bacaOpsi());
+  state.hasil = r;
+  if (!r.ok) {
+    F('ubin').innerHTML = ubin('Status', '<span class="pil bad">tidak bisa dihitung</span>', '', true);
+    F('catatan-hasil').innerHTML = `<div class="catatan warn">${r.galat.map(esc).join('<br>')}</div>`;
+    ['diagram', 'grafik-v', 'grafik-iter'].forEach((id) => { F(id).innerHTML = ''; });
+    ['hasil-bus', 'hasil-cabang', 'tabel-iter'].forEach((id) => { F(id).innerHTML = ''; });
+    pesan('status', r.galat[0], 'bad');
+    return;
+  }
+  const nm = r.metode === 'gs' ? 'Gauss-Seidel' : 'Newton-Raphson';
+  F('ubin').innerHTML =
+    ubin('Status ' + nm, r.konvergen ? `${angka(r.iterasi)} iterasi <span class="pil ok">konvergen</span>` : '<span class="pil bad">belum konvergen</span>', `selisih akhir ${(r.maks * r.kasus.baseMVA).toExponential(1).replace('.', ',')} MW/Mvar`, true) +
+    ubin('Rugi daya aktif', angka(r.total.rugiP, 2) + ' MW', angka(r.persenRugi, 2) + '% dari beban ' + angka(r.total.Pd, 1) + ' MW · rugi reaktif ' + angka(r.total.rugiQ, 2) + ' Mvar') +
+    ubin('Tegangan terendah', angka(r.vMinBus.V, 4) + ' pu', `${r.vMinBus.nama} · tertinggi ${angka(r.vMaksBus.V, 4)} pu di ${r.vMaksBus.nama}`) +
+    ubin('Bus slack', angka(r.slack.Pg, 2) + ' MW', `Q ${angka(r.slack.Qg, 2)} Mvar · ${r.slack.nama}`) +
+    ubin('Pelanggaran', r.pelanggaranV.length + r.bebanLebih.length === 0 ? '<span class="pil ok">tidak ada</span>' : `${r.pelanggaranV.length} bus · ${r.bebanLebih.length} cabang`,
+      r.pelanggaranV.length ? 'tegangan di luar ' + angka(r.kasus.vMin, 2) + '–' + angka(r.kasus.vMax, 2) + ' pu' : 'batas tegangan ' + angka(r.kasus.vMin, 2) + '–' + angka(r.kasus.vMax, 2) + ' pu');
+  const cat = [];
+  if (!r.konvergen) cat.push(...r.galat);
+  cat.push(...r.catatan);
+  if (r.pelanggaranV.length) cat.push('Tegangan keluar batas di ' + r.pelanggaranV.map((b) => `${b.nama} (${angka(b.V, 4)} pu)`).join(', ') + '.');
+  if (r.bebanLebih.length) cat.push('Cabang melebihi rating: ' + r.bebanLebih.map((c) => `${c.dari}–${c.ke} (${angka(c.beban, 0)}%)`).join(', ') + '.');
+  F('catatan-hasil').innerHTML = cat.length ? `<div class="catatan${r.pelanggaranV.length || !r.konvergen ? ' warn' : ''}">${cat.map(esc).join('<br>')}</div>` : '';
+  gambarDiagram(r);
+  tabelHasil(r);
+  pesan('status', tombol ? `Dihitung dengan ${nm}: ${r.iterasi} iterasi, ${r.ms} ms.` : `Dihitung ulang dengan ${nm} (${r.iterasi} iterasi).`, r.konvergen ? 'ok' : 'bad');
+  if (state.tab === 'banding') hitungBanding();
+}
+
+function tabelHasil(r) {
+  const base = r.kasus.baseMVA;
+  F('hasil-bus').innerHTML = `<thead><tr><th>Bus</th><th>Nama</th><th>Tipe</th><th class="n">|V| pu</th><th class="n">Sudut °</th><th class="n">kV</th><th class="n">P gen MW</th><th class="n">Q gen Mvar</th><th class="n">P beban MW</th><th class="n">Q beban Mvar</th><th class="n">Q shunt Mvar</th><th>Status</th></tr></thead><tbody>${r.bus.map((b) =>
+    `<tr class="${b.status !== 'normal' ? 'langgar' : b.diBatasQ ? 'waspada' : ''}"><td>${b.no}</td><td>${esc(b.nama)}</td><td>${NAMA_TIPE[b.tipe]}${b.diBatasQ ? ' → PQ' : ''}</td><td class="n">${angka(b.V, 4)}</td><td class="n">${angka(b.sudut, 3)}</td><td class="n">${b.kV ? angka(b.kVnyata, 2) : '–'}</td>
+    <td class="n">${b.tipe !== 'pq' || b.Pg ? angka(b.Pg, 2) : ''}</td><td class="n">${b.tipe !== 'pq' || b.Qg ? angka(b.Qg, 2) : ''}</td><td class="n">${b.Pd ? angka(b.Pd, 2) : ''}</td><td class="n">${b.Qd ? angka(b.Qd, 2) : ''}</td><td class="n">${b.Qshunt ? angka(b.Qshunt, 2) : ''}</td>
+    <td>${b.status === 'rendah' ? '<span class="pil bad">rendah</span>' : b.status === 'tinggi' ? '<span class="pil warn">tinggi</span>' : '<span class="pil ok">normal</span>'}${b.diBatasQ ? ` <span class="pil warn">Q${b.diBatasQ === 'maks' ? 'max' : 'min'}</span>` : ''}</td></tr>`).join('')}
+    <tr class="tegas"><td colspan="6">Jumlah</td><td class="n">${angka(r.total.Pg, 2)}</td><td class="n">${angka(r.total.Qg, 2)}</td><td class="n">${angka(r.total.Pd, 2)}</td><td class="n">${angka(r.total.Qd, 2)}</td><td class="n">${angka(r.total.Qshunt, 2)}</td><td></td></tr></tbody>`;
+  F('hasil-cabang').innerHTML = `<thead><tr><th>Cabang</th><th class="n">P dari MW</th><th class="n">Q dari Mvar</th><th class="n">P ke MW</th><th class="n">Q ke Mvar</th><th class="n">I pu</th><th class="n">I kA (dari)</th><th class="n">Rugi P MW</th><th class="n">Rugi Q Mvar</th><th class="n">Beban % rating</th></tr></thead><tbody>${r.cabang.map((c) =>
+    `<tr class="${c.beban > 100 ? 'langgar' : c.beban > 80 ? 'waspada' : ''}"><td>${c.dari}→${c.ke}${c.nama ? ' <span class="muted">' + esc(c.nama) + '</span>' : ''}</td><td class="n">${angka(c.Pdari, 2)}</td><td class="n">${angka(c.Qdari, 2)}</td><td class="n">${angka(c.Pke, 2)}</td><td class="n">${angka(c.Qke, 2)}</td>
+    <td class="n">${angka(Math.max(c.Idari, c.Ike), 4)}</td><td class="n">${angka(c.kAdari, 3)}</td><td class="n">${angka(c.rugiP, 3)}</td><td class="n">${angka(c.rugiQ, 3)}</td><td class="n">${Number.isFinite(c.beban) ? angka(c.beban, 1) : '–'}</td></tr>`).join('')}
+    <tr class="tegas"><td>Jumlah</td><td colspan="6"></td><td class="n">${angka(r.total.rugiP, 3)}</td><td class="n">${angka(r.total.rugiQ, 3)}</td><td></td></tr></tbody>`;
+  const vlo = Math.min(0.9, r.kasus.vMin - 0.02), vhi = Math.max(1.1, r.kasus.vMax + 0.02);
+  grafikBatang(F('grafik-v'), { judul: 'Profil tegangan bus', satuan: 'pu', tinggi: 210, lo: vlo, hi: vhi, dasar: vlo, garisY: [r.kasus.vMin, r.kasus.vMax],
+    data: r.bus.map((b) => ({ l: String(b.no), v: b.V, warna: b.status === 'rendah' ? 'var(--bad)' : b.status === 'tinggi' ? '#8a4fd3' : 'var(--s1)', tip: `${b.nama}: ${angka(b.V, 4)} pu` })), fmtY: (v) => angka(v, 2) });
+  grafikGaris(F('grafik-iter'), { judul: 'Log iterasi', satuan: 'MW/Mvar', tinggi: 200, log: true, xBulat: true, labelX: 'iterasi',
+    seri: [{ nama: r.metode === 'gs' ? 'Gauss-Seidel' : 'Newton-Raphson', data: r.log.map((l, i) => [i, l.maks * base]), warna: 'var(--s1)', titik: r.log.length < 80 }],
+    fmtTip: (d) => `iterasi ${d[0]}: ${d[1].toExponential(2)}` });
+  const baris = r.log.length > 40 ? r.log.filter((_, i) => i < 10 || i > r.log.length - 6 || i % Math.ceil(r.log.length / 20) === 0) : r.log;
+  F('tabel-iter').innerHTML = `<thead><tr><th class="n">Iterasi</th><th class="n">Selisih terbesar MW/Mvar</th></tr></thead><tbody>${baris.map((l) => `<tr><td class="n">${l.iter}</td><td class="n">${(l.maks * base).toExponential(3).replace('.', ',')}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ───────────── diagram satu garis ───────────── */
+function gambarDiagram(r) {
+  const bus = r.bus, k = state.kasus;
+  const W = 1000, H = k.dgTinggi || 600, ml = 90, mr = 90, mt = 70, mb = 70;
+  // posisi: dari data, atau disebar melingkar untuk bus tanpa koordinat
+  const tanpa = k.bus.filter((b) => !(Number.isFinite(b.x) && Number.isFinite(b.y)));
+  const pos = new Map();
+  k.bus.forEach((b) => {
+    let x = b.x, y = b.y;
+    if (!(Number.isFinite(x) && Number.isFinite(y))) { const j = tanpa.indexOf(b), a = (j + 0.5) / tanpa.length * 2 * Math.PI; x = 50 + 38 * Math.cos(a); y = 50 + 38 * Math.sin(a); }
+    pos.set(b.no, { x: ml + (W - ml - mr) * x / 100, y: mt + (H - mt - mb) * y / 100 });
+  });
+  const warnaBus = (b) => b.status === 'rendah' ? 'var(--bad)' : b.status === 'tinggi' ? '#8a4fd3' : 'var(--navy-900)';
+  const kvBus = new Map(bus.map((b) => [b.no, b.kV]));
+  let garis = '', label = '', simbol = '';
+  r.cabang.forEach((c) => {
+    const a = pos.get(c.dari), b = pos.get(c.ke);
+    if (!a || !b) return;
+    const lebih = c.beban > 100, kv = Math.max(kvBus.get(c.dari) || 0, kvBus.get(c.ke) || 0);
+    const warna = lebih ? 'var(--bad)' : kv >= 100 ? '#1d5fae' : '#5e9d6a';
+    garis += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${warna}" stroke-width="${lebih ? 3.2 : 2.4}"${lebih ? ' stroke-dasharray="7 4"' : ''}/>`;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    if (c.trafo) simbol += `<circle cx="${mx - ux * 7}" cy="${my - uy * 7}" r="9" fill="#fdfcf8" stroke="${warna}" stroke-width="2"/><circle cx="${mx + ux * 7}" cy="${my + uy * 7}" r="9" fill="none" stroke="${warna}" stroke-width="2"/>`;
+    // panah searah aliran P
+    const arah = c.Pdari >= 0 ? 1 : -1, ax = mx + ux * arah * (c.trafo ? 26 : 14), ay = my + uy * arah * (c.trafo ? 26 : 14);
+    const px = -uy, py = ux;
+    simbol += `<polygon points="${ax + ux * arah * 8},${ay + uy * arah * 8} ${ax - ux * arah * 4 + px * 6},${ay - uy * arah * 4 + py * 6} ${ax - ux * arah * 4 - px * 6},${ay - uy * arah * 4 - py * 6}" fill="${warna}"/>`;
+    // label di sisi garis
+    let ox = px, oy = py; if (oy > 0 || (Math.abs(oy) < 0.2 && ox < 0)) { ox = -ox; oy = -oy; }
+    // garis hampir tegak: teks di samping (rata kiri/kanan); selain itu teks di tengah, digeser menjauhi garis
+    const tegak = Math.abs(ox) > 0.85, jauh = c.trafo ? (tegak ? 20 : 36) : (tegak ? 10 : 22);
+    const lx = mx + ox * jauh, ly = my + oy * jauh - (tegak ? 2 : 0), anc = tegak ? (ox > 0 ? 'start' : 'end') : 'middle';
+    const pMW = c.Pdari >= 0 ? c.Pdari : -c.Pke;
+    label += `<text class="halo" x="${lx}" y="${ly}" text-anchor="${anc}" font-size="13" font-weight="700" fill="var(--ink)">${esc(angka(Math.abs(pMW), 1))} MW<title>Cabang ${c.dari}–${c.ke}: P ${angka(c.Pdari, 2)} MW, Q ${angka(c.Qdari, 2)} Mvar di ujung ${c.dari}; rugi ${angka(c.rugiP, 3)} MW${Number.isFinite(c.beban) ? '; ' + angka(c.beban, 0) + '% rating' : ''}</title></text>`;
+    const q = c.Pdari >= 0 ? c.Qdari : c.Qke;
+    label += `<text class="halo" x="${lx}" y="${ly + 14}" text-anchor="${anc}" font-size="11" fill="var(--ink-3)">${esc(angka(q, 1))} Mvar${Number.isFinite(c.beban) ? ' · ' + esc(angka(c.beban, 0)) + '%' : ''}</text>`;
+  });
+  bus.forEach((b, bi) => {
+    const p = pos.get(b.no), w = 64, col = warnaBus(b);
+    // petunjuk tata letak per bus (opsional di data kasus): lab = posisi nama, gen = posisi simbol
+    // generator, muat = posisi panah beban; nilai 'a' atas, 'b' bawah, 'l' kiri, 'r' kanan.
+    const dg = Object.assign({ lab: 'b', gen: 'a', muat: 'b' }, (k.bus[bi] && k.bus[bi].dg) || {});
+    simbol += `<line x1="${p.x - w / 2}" y1="${p.y}" x2="${p.x + w / 2}" y2="${p.y}" stroke="${col}" stroke-width="8" stroke-linecap="round"><title>${esc(b.nama)}: ${angka(b.V, 4)} pu ∠ ${angka(b.sudut, 2)}°</title></line>`;
+    const gen = b.tipe !== 'pq' || b.Pg > 0;
+    const muatan = b.Pd > 0 || b.Qd > 0;
+    const ink = 'var(--ink-2)';
+    const lingkar = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="11" fill="#fff" stroke="${ink}" stroke-width="1.6"/><path d="M${cx - 6} ${cy} q3 -5 6 0 t6 0" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+    if (gen) {
+      const teks = esc(angka(b.Pg, 1)) + ' MW';
+      if (dg.gen === 'l' || dg.gen === 'r') {
+        const sg = dg.gen === 'l' ? -1 : 1, x0 = p.x + sg * w / 2, cx = x0 + sg * 34;
+        simbol += `<line x1="${x0}" y1="${p.y}" x2="${cx - sg * 11}" y2="${p.y}" stroke="${ink}" stroke-width="1.6"/>` + lingkar(cx, p.y);
+        label += `<text class="halo" x="${cx}" y="${sg < 0 ? p.y + 27 : p.y - 18}" text-anchor="middle" font-size="11" fill="var(--ok)" font-weight="600">${teks}</text>`;
+      } else {
+        const sg = dg.gen === 'b' ? 1 : -1, gy = p.y + sg * 30;
+        simbol += `<line x1="${p.x - 18}" y1="${p.y}" x2="${p.x - 18}" y2="${gy - sg * 11}" stroke="${ink}" stroke-width="1.6"/>` + lingkar(p.x - 18, gy);
+        label += `<text class="halo" x="${p.x - 34}" y="${gy + 4}" text-anchor="end" font-size="11" fill="var(--ok)" font-weight="600">${teks}</text>`;
+      }
+    }
+    if (muatan) {
+      const sg = dg.muat === 'a' ? -1 : 1, ly = p.y + sg * 28;
+      simbol += `<line x1="${p.x + 18}" y1="${p.y}" x2="${p.x + 18}" y2="${ly}" stroke="${ink}" stroke-width="1.6"/><polygon points="${p.x + 12},${ly - sg * 6} ${p.x + 24},${ly - sg * 6} ${p.x + 18},${ly + sg * 4}" fill="${ink}"/>`;
+      label += `<text class="halo" x="${p.x + 30}" y="${ly + (sg < 0 ? 8 : 0)}" font-size="11" fill="var(--ink-3)">${esc(angka(b.Pd, 1))} MW</text>`;
+    }
+    if (b.Qshunt > 0.001) label += `<text class="halo" x="${p.x - w / 2 - 6}" y="${p.y - 8}" text-anchor="end" font-size="11" fill="#1d5fae" font-weight="600">C ${esc(angka(b.Qshunt, 1))} Mvar</text>`;
+    let tx = p.x, ty, anchor = 'middle';
+    if (dg.lab === 'l' || dg.lab === 'r') {
+      const sg = dg.lab === 'l' ? -1 : 1;
+      tx = p.x + sg * (w / 2 + (gen && dg.gen === dg.lab ? 58 : 10)); ty = p.y - 2; anchor = sg < 0 ? 'end' : 'start';
+    } else if (dg.lab === 'a') {
+      ty = p.y - ((gen && dg.gen === 'a') || (muatan && dg.muat === 'a') ? 62 : 30);
+    } else {
+      ty = p.y + ((muatan && dg.muat === 'b') || (gen && dg.gen === 'b') ? 52 : 22);
+    }
+    label += `<text class="halo" x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${col}">${esc(b.no)} · ${esc(b.nama)}</text>`;
+    label += `<text class="halo" x="${tx}" y="${ty + 15}" text-anchor="${anchor}" font-size="12" fill="${col}">${esc(angka(b.V, 3))} pu ∠ ${esc(angka(b.sudut, 1))}°</text>`;
+  });
+  F('diagram').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram satu garis hasil aliran daya">${garis}${simbol}${label}</svg>`;
+}
+
+/* ───────────── bandingkan metode ───────────── */
+function hitungBanding() {
+  const k = kasusSekarang(), o = bacaOpsi();
+  const nr = E.hitung(k, Object.assign({}, o, { metode: 'nr' })), gs = E.hitung(k, Object.assign({}, o, { metode: 'gs' })), dc = E.hitungDC(k);
+  state.banding = { nr, gs, dc };
+  F('ket-banding').textContent = `Kasus: ${E.KASUS[state.kunci] ? E.KASUS[state.kunci].nama : 'disunting'} termasuk suntingan Anda bila ada. Toleransi ${String(o.tol).replace('.', ',')} pu, faktor percepatan GS ${angka(o.percepatan, 1)}.`;
+  if (!nr.ok) { F('tabel-banding').innerHTML = `<tbody><tr><td>${esc(nr.galat[0])}</td></tr></tbody>`; F('tabel-sudut').innerHTML = ''; F('grafik-banding').innerHTML = ''; F('grafik-alfa').innerHTML = ''; return; }
+  const baris = (nama, r, dcR) => dcR
+    ? `<tr><td>Aliran daya DC</td><td class="n">0 (langsung)</td><td>–</td><td class="n">–</td><td class="n">0 (diabaikan)</td><td class="n">${angka(dcR.Pslack, 2)}</td><td class="n">–</td></tr>`
+    : `<tr><td>${nama}</td><td class="n">${r.iterasi}</td><td>${r.konvergen ? '<span class="pil ok">konvergen</span>' : '<span class="pil bad">belum</span>'}</td><td class="n">${(r.maks * k.baseMVA).toExponential(1).replace('.', ',')}</td><td class="n">${angka(r.total.rugiP, 3)}</td><td class="n">${angka(r.slack.Pg, 2)}</td><td class="n">${angka(r.vMinBus.V, 4)}</td></tr>`;
+  F('tabel-banding').innerHTML = `<thead><tr><th>Metode</th><th class="n">Iterasi</th><th>Status</th><th class="n">Selisih akhir MW</th><th class="n">Rugi P MW</th><th class="n">P slack MW</th><th class="n">|V| terendah pu</th></tr></thead><tbody>${baris('Newton-Raphson', nr)}${gs.ok ? baris('Gauss-Seidel', gs) : ''}${dc.ok ? baris('', null, dc) : ''}</tbody>`;
+  grafikGaris(F('grafik-banding'), { judul: 'Penurunan selisih daya', satuan: 'MW/Mvar', tinggi: 220, log: true, xBulat: true, labelX: 'iterasi',
+    seri: [{ nama: 'Newton-Raphson', data: nr.log.map((l, i) => [i, l.maks * k.baseMVA]), warna: 'var(--s1)' },
+      { nama: 'Gauss-Seidel', data: gs.ok ? gs.log.map((l, i) => [i, l.maks * k.baseMVA]) : [], warna: 'var(--s2)', titik: false }],
+    fmtTip: (d) => `iterasi ${d[0]}: ${d[1].toExponential(2)}` });
+  const alfa = [];
+  for (let a = 1; a <= 1.901; a += 0.1) { const g = E.hitung(k, Object.assign({}, o, { metode: 'gs', percepatan: a })); alfa.push([Math.round(a * 10) / 10, g.ok && g.konvergen ? g.iterasi : NaN]); }
+  const alfaOk = alfa.filter((d) => Number.isFinite(d[1])), gagal = alfa.filter((d) => !Number.isFinite(d[1]));
+  const terbaik = alfaOk.reduce((m, d) => (!m || d[1] < m[1] ? d : m), null);
+  pesan('ket-alfa', (terbaik ? `Paling cepat pada α = ${angka(terbaik[0], 1)} (${terbaik[1]} iterasi). ` : '') + (gagal.length ? `Tidak konvergen dalam ${Math.max(E.num(F('maksIter').value, 30), 1000)} iterasi: α = ${gagal.map((d) => angka(d[0], 1)).join('; ')}.` : ''), gagal.length ? 'warn' : 'ok');
+  grafikGaris(F('grafik-alfa'), { judul: 'Iterasi Gauss-Seidel terhadap faktor percepatan', satuan: 'iterasi', tinggi: 220, lo: 0, labelX: 'faktor percepatan',
+    seri: [{ nama: 'Gauss-Seidel', data: alfaOk, warna: 'var(--s2)' }], fmtY: (v) => angka(v), fmtX: (v) => angka(v, 1), fmtTip: (d) => `α ${angka(d[0], 1)}: ${d[1]} iterasi` });
+  F('tabel-sudut').innerHTML = `<thead><tr><th>Bus</th><th class="n">|V| NR pu</th><th class="n">|V| GS pu</th><th class="n">Sudut NR °</th><th class="n">Sudut GS °</th><th class="n">Sudut DC °</th><th class="n">Selisih DC − NR °</th></tr></thead><tbody>${nr.bus.map((b, i) =>
+    `<tr><td>${b.no} <span class="muted">${esc(b.nama)}</span></td><td class="n">${angka(b.V, 4)}</td><td class="n">${gs.ok ? angka(gs.bus[i].V, 4) : '–'}</td><td class="n">${angka(b.sudut, 3)}</td><td class="n">${gs.ok ? angka(gs.bus[i].sudut, 3) : '–'}</td><td class="n">${dc.ok ? angka(dc.sudut[i], 3) : '–'}</td><td class="n">${dc.ok ? angka(dc.sudut[i] - b.sudut, 3) : '–'}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ───────────── latihan ───────────── */
+const kasusUbah = (kunci, f) => { const k = E.salin(E.KASUS[kunci]); f && f(k); return k; };
+const TUGAS = [
+  { judul: 'Tegangan bus beban', soal: 'Kasus "Buku teks 3 bus", Newton-Raphson, pengaturan bawaan. Berapa |V| di bus 2 dalam pu? Tulis sampai empat desimal.', satuan: 'pu', toleransi: 0.0005, d: 4,
+    benar: () => E.hitung(E.KASUS.tiga).bus[1].V },
+  { judul: 'Rugi sistem 9 bus', soal: 'Kasus "WSCC 9 bus", pengaturan bawaan. Berapa rugi daya aktif total seluruh cabang dalam MW?', satuan: 'MW', toleransi: 0.01, d: 2,
+    benar: () => E.hitung(E.KASUS.wscc9).total.rugiP },
+  { judul: 'Tap trafo menaikkan tegangan', soal: 'Kasus "Sistem pulau 150/20 kV". Ubah tap trafo 60 MVA (cabang 2–4) dari 1 menjadi 0,95. Berapa |V| di bus 5 (ujung penyulang kota) dalam pu?', satuan: 'pu', toleransi: 0.0005, d: 4,
+    benar: () => E.hitung(kasusUbah('pulau', (k) => { k.cabang[3].tap = 0.95; })).bus[4].V },
+  { judul: 'Kapasitor di ujung penyulang', soal: 'Kasus "Sistem pulau 150/20 kV" dengan tap kembali 1 (angka contoh). Pasang kapasitor shunt Bs = 3 Mvar di bus 5. Berapa rugi daya aktif total dalam MW sesudahnya?', satuan: 'MW', toleransi: 0.01, d: 3,
+    benar: () => E.hitung(kasusUbah('pulau', (k) => { k.bus[4].Bs = 3; })).total.rugiP }
+];
+function tampilTugas() {
+  F('daftar-tugas').innerHTML = TUGAS.map((t, i) => `<div class="tugas" id="tugas-${i}"><h3>${i + 1}. ${esc(t.judul)}</h3><p class="small">${esc(t.soal)}</p>
+    <div class="baris"><label class="small" for="jawab-${i}">Jawaban <span class="muted">[${esc(t.satuan)}]</span></label><input id="jawab-${i}" type="text" inputmode="decimal" autocomplete="off">
+    <button type="button" class="btn" data-periksa="${i}">Periksa</button></div><p class="status" id="hasil-${i}" role="status" aria-live="polite"></p></div>`).join('');
+}
+function periksa(i, tampil) {
+  const t = TUGAS[i], kunci = t.benar(), jawab = F('jawab-' + i).value.trim();
+  if (!jawab) { if (tampil) pesan('hasil-' + i, 'Isi jawaban dulu.', 'warn'); return false; }
+  const ok = E.periksa(jawab, kunci, t.toleransi);
+  F('tugas-' + i).classList.toggle('benar', ok);
+  if (tampil) pesan('hasil-' + i, ok ? `Benar. Nilai model ${angka(kunci, t.d)} ${t.satuan}.` : 'Belum tepat. Periksa kasus dan data yang diubah, jalankan lagi, lalu baca hasilnya.', ok ? 'ok' : 'bad');
+  return ok;
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-periksa]');
+  if (!b) return;
+  periksa(+b.dataset.periksa, true);
+  F('skor').textContent = TUGAS.filter((_, i) => F('jawab-' + i).value.trim() && periksa(i, false)).length + '/' + TUGAS.length;
+});
+
+/* ───────────── navigasi ───────────── */
+function buka(nama) {
+  state.tab = nama;
+  $$('.nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.buka === nama)));
+  $$('section[data-view]').forEach((s) => { s.hidden = s.dataset.view !== nama; });
+  if (nama === 'banding') hitungBanding();
+  requestAnimationFrame(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()));
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+aturBawaan();
+tampilTugas();
+konversiOhm();
+muatKasus('pulau');
+window.__aliranDaya = state;
+})();
+</script>
+</body>
+</html>

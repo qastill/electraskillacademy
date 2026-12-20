@@ -4963,6 +4963,8 @@ const SIMULATORS = [
   { id: 'pv-bess', jalur: 'S10', category: 'Solar · Tekno-ekonomi', name: 'Lab Analisis PLTS + Baterai (Kelayakan & Sizing)', desc: 'Simulasikan satu tahun operasi PLTS atap dan baterai per langkah waktu: tagihan dengan dan tanpa sistem, umur baterai dari degradasi siklus dan kalender, lima penilaian investasi (NPV, AROI, balik modal, subsidi), lalu cari ukuran PV dan baterai dengan NPV tertinggi. Data bisa diunggah (CSV/Excel) atau dibuat di tempat; tarif PLN tunggal atau WBP/LWBP.', level: 'Profesional', duration: '~40 menit', icon: SIM_ICONS.pv, working: true, embed: 'pv-bess.html' },
   { id: 'lcoh-hidrogen', jalur: 'S14', category: 'Hidrogen · Ekonomi proyek', name: 'Lab Biaya Hidrogen Hijau (LCOH per jam)', desc: 'Hitung biaya hidrogen terlevelisasi dari PLTS dan elektroliser PEM atau alkaline, jam per jam selama umur proyek: produksi, faktor kapasitas, listrik terbuang, ganti stack, dan intensitas emisi bila memakai listrik jaringan. Cari rasio PLTS : elektroliser termurah, uji sensitivitas ±20%, lalu kerjakan empat latihan hitung. Kasus contoh: PLTS 20 MWp di Kupang (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.audit, working: true, embed: 'lcoh-hidrogen.html' },
   { id: 'bess-jaringan', jalur: 'S15', category: 'BESS · Layanan jaringan', name: 'Lab BESS Layanan Jaringan (Respons Frekuensi)', desc: 'Sistem pulau 5 MW dengan PLTD dan PLTS: hitung titik terendah frekuensi dan laju jatuhnya saat satu PLTD lepas atau PLTS turun karena awan, cari daya baterai minimum agar tidak terjadi pelepasan beban, lalu uji kondisi muatan baterai selama seminggu regulasi frekuensi. Dilengkapi empat latihan hitung (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.battery, working: true, embed: 'bess-jaringan.html' },
+  { id: 'aliran-daya', jalur: 'S20', category: 'Studi Sistem · Aliran Daya', name: 'Lab Aliran Daya (Newton-Raphson & Gauss-Seidel)', desc: 'Susun bus dan cabang, jalankan Newton-Raphson, Gauss-Seidel, atau aliran daya DC, lalu baca tegangan, aliran cabang, rugi, dan pelanggaran batas pada diagram satu garis. Empat kasus (3 bus, WSCC 9 bus, IEEE 14 bus, sistem pulau 150/20 kV) dan empat latihan (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.grid, working: true, embed: 'aliran-daya.html' },
+  { id: 'dispatch-unit', jalur: 'S20', category: 'Studi Sistem · Operasi Ekonomis', name: 'Lab Economic Dispatch & Unit Commitment', desc: 'Bagi beban antarpembangkit dengan iterasi lambda, hitung rugi transmisi dengan koefisien B, lalu susun jadwal nyala-mati 24 jam dengan daftar prioritas dan pemrograman dinamis lengkap dengan cadangan putar dan biaya start. Empat latihan (angka contoh).', level: 'Profesional', duration: '~50 menit', icon: SIM_ICONS.data, working: true, embed: 'dispatch-unit.html' },
   { id: 'prakiraan-beban', jalur: 'S17', category: 'Pemodelan · Prakiraan beban', name: 'Lab Prakiraan Beban (Multi-skenario & Multi-metode)', desc: 'Prakirakan energi dan beban puncak sistem pulau sampai sepuluh tahun ke depan dengan tren, ekonometrik, dan end-use, dalam skenario rendah, dasar, dan tinggi. Uji balik dengan MAPE, uji sensitivitas, neraca daya N-1, lalu bangun profil 8.760 jam dan kirim langsung ke Lab Analisis PLTS + Baterai. Kasus contoh: Rote Ndao (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.pv, working: true, embed: 'prakiraan-beban.html' },
   { id: 'karbon-aksi', jalur: 'S11', category: 'Keberlanjutan · GRK', name: 'Jejak Karbon & Aksi Mitigasi', desc: 'Hitung emisi Scope 1 & 2 sebuah gedung, lalu pasang aksi efisiensi satu per satu sampai target penurunan 30% tercapai — lengkap investasi & payback.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.audit, working: true },
   { id: 'ev-sesi', jalur: 'S12', category: 'EV · SPKLU', name: 'Sesi Pengisian Kendaraan Listrik', desc: 'Pilih kendaraan & charger, jalankan sesi pengisian, dan lihat daya menurun di atas 80% — durasi serta biaya dihitung langsung.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.battery, working: true },
@@ -5204,14 +5206,13 @@ const _ESA_TOOLS_ADJIE = 'https://tool.adjiebrotots.com/';
 });
 // Load Flow — studi aliran daya. Masuk ke Academy yang modulnya memang
 // menghitung aliran daya: Instalasi (4A.01), Industri (4B.09), Distribusi
-// (aliran daya & tegangan penyulang), Transmisi, dan Power System Studies
-// (S20 — grupnya ditambahkan ke SIM_GROUPS supaya tampil di halaman Labs).
+// (aliran daya & tegangan penyulang), dan Transmisi. Power System Studies (S20)
+// memakai lab sendiri berbahasa Indonesia: aliran-daya.html dan dispatch-unit.html.
 [
   { jalur: 'S1', category: 'Instalasi · Aliran Daya' },
   { jalur: 'S2', category: 'Industri · Aliran Daya' },
   { jalur: 'S3', category: 'Distribusi · Aliran Daya' },
-  { jalur: 'S4', category: 'Transmisi · Aliran Daya' },
-  { jalur: 'S20', category: 'Studi Sistem · Aliran Daya' }
+  { jalur: 'S4', category: 'Transmisi · Aliran Daya' }
 ].forEach(o => {
   SIMULATORS.push({
     id: 'loadflow-' + o.jalur.toLowerCase(), jalur: o.jalur, category: o.category,
@@ -6093,6 +6094,23 @@ function esaLoadQuizBank(cb) {
   });
 }
 window.esaLoadQuizBank = esaLoadQuizBank;
+
+// Academy yang punya bank soal sendiri di /data/kuis/<jalur>.js. Daftar ini
+// dijaga tests/quiz-coverage.test.mjs supaya selalu sama dengan isi folder.
+var ESA_KUIS_JALUR = [];
+function esaJalurAsalModul(module, code, trackId) {
+  if (module && module.bersama && module.jalurAsal) return module.jalurAsal;
+  if (typeof CURRICULUM !== 'undefined') {
+    var asal = Object.keys(CURRICULUM).find(function (t) { return (CURRICULUM[t] || []).some(function (x) { return x.code === code && !x.bersama; }); });
+    if (asal) return asal;
+  }
+  return trackId || null;
+}
+function esaBerkasKuisJalur(module, code, trackId) {
+  var asal = esaJalurAsalModul(module, code, trackId);
+  return asal && ESA_KUIS_JALUR.indexOf(asal) >= 0 ? '/data/kuis/' + asal + '.js' : null;
+}
+window.esaBerkasKuisJalur = esaBerkasKuisJalur;
 
 // Lazy-loader data okupasi SKTTK (/peta-karir-okupasi-min.js). Hanya dipakai
 // panel "Mendukung Sertifikasi SKTTK" di halaman modul.
@@ -9073,11 +9091,17 @@ function openModul(code, trackId, levelId) {
   // Jalur dengan bank soal sendiri (TRACK_EXTRA[track].quizBank, mis. S6) memuat
   // berkas itu setelah bank bersama, lalu renderQuiz() menggabungkannya.
   const quizBankJalur = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? TRACK_EXTRA[trackId].quizBank : null;
+  // Bank soal per Academy (/data/kuis/<jalur>.js → window.QUIZ_BANK_KUIS) dipilih
+  // menurut jalur ASAL modul, bukan Academy tempat modul dibuka: modul bersama
+  // membawa soalnya sendiri ke mana pun ia ditampilkan.
+  const kuisJalur = esaBerkasKuisJalur(module, code, trackId);
   esaLoadQuizBank(function () {
-    if (!quizBankJalur) { renderQuiz(module); return; }
-    esaMuatSekali(quizBankJalur, function () {
-      if (currentModuleCode === code) renderQuiz(module);
-    }, function () { if (typeof window.QUIZ_BANK_S6 === 'undefined') window.QUIZ_BANK_S6 = {}; });
+    const tunggu = [quizBankJalur, kuisJalur].filter(Boolean);
+    if (!tunggu.length) { renderQuiz(module); return; }
+    let sisa = tunggu.length;
+    const selesai = function () { if (--sisa === 0 && currentModuleCode === code) renderQuiz(module); };
+    if (quizBankJalur) esaMuatSekali(quizBankJalur, selesai, function () { if (typeof window.QUIZ_BANK_S6 === 'undefined') window.QUIZ_BANK_S6 = {}; });
+    if (kuisJalur) esaMuatSekali(kuisJalur, selesai, function () { if (typeof window.QUIZ_BANK_KUIS === 'undefined') window.QUIZ_BANK_KUIS = {}; });
   });
 
   // Reset tabs
@@ -9323,7 +9347,10 @@ function renderQuiz(module) {
   const bankUtama = (typeof QUIZ_BANK !== 'undefined' && QUIZ_BANK[module.code]) ? QUIZ_BANK[module.code] : [];
   const bankTambahan = (window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[module.code]) ? window.QUIZ_BANK_EXT[module.code] : [];
   const bankJalur = (window.QUIZ_BANK_S6 && window.QUIZ_BANK_S6[module.code]) ? window.QUIZ_BANK_S6[module.code] : [];
-  const gabungan = [].concat(bankJalur, bankUtama, bankTambahan);
+  // Bank soal per Academy (data/kuis/<jalur>.js): melengkapi setiap modul
+  // sampai sekurang-kurangnya 10 soal miliknya sendiri.
+  const bankAcademy = (window.QUIZ_BANK_KUIS && window.QUIZ_BANK_KUIS[module.code]) ? window.QUIZ_BANK_KUIS[module.code] : [];
+  const gabungan = [].concat(bankJalur, bankUtama, bankTambahan, bankAcademy);
   const handcrafted = gabungan.length > 0 ? gabungan : null;
   const generic = Array.isArray(window.QUIZ_TEMPLATE) ? window.QUIZ_TEMPLATE.map(q => ({ ...q, type: q.type || 'pg' })) : [];
 
@@ -9349,7 +9376,8 @@ function renderQuiz(module) {
       const hintAsal = (window.QUIZ_HINTS && window.QUIZ_HINTS[x.code]) || '';
       const milik = [].concat(
         ((typeof QUIZ_BANK !== 'undefined' && QUIZ_BANK[x.code]) || []),
-        ((window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[x.code]) || [])
+        ((window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[x.code]) || []),
+        ((window.QUIZ_BANK_KUIS && window.QUIZ_BANK_KUIS[x.code]) || [])
       ).map(q => ({ ...q, __hintModul: hintAsal }));
       return acc.concat(milik);
     }, []);

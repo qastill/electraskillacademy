@@ -277,7 +277,7 @@ window.ESA_KURIKULUM = {
       acuan: "Tidak ada unit tersendiri. Aliran daya dan hubung singkat hanya muncul sebagai pengetahuan pendukung di SKKNI 220/2019, 305/2019 dan 307/2019; kata arc flash tidak muncul sama sekali",
       peran: [
       { id: 'P1', nama: "Teknisi Pemodelan Jaringan", jenjang: 'P', proyek: "Model jaringan pabrik yang tervalidasi",
-        lab: ["loadflow-s20","power-sys","measure"],
+        lab: ["aliran-daya","power-sys","measure"],
         unit: [
           { nama: "Mengumpulkan data nameplate dan SLD", modul: ["3U.01","3U.03"] },
           { nama: "Membangun basis data jaringan", modul: ["3U.05","3U.06"] },
@@ -287,7 +287,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Pemodelan jaringan: belum ada skema nasional" }
         ] } },
       { id: 'P2', nama: "Analis Studi Sistem Tenaga", jenjang: 'E', proyek: "Laporan studi lengkap fasilitas industri",
-        lab: ["loadflow-s20","power-sys","protection-coord","arc-flash"],
+        lab: ["aliran-daya","dispatch-unit","power-sys","protection-coord","arc-flash"],
         unit: [
           { nama: "Memodelkan jaringan di perangkat lunak studi", modul: ["3U.02","3U.04"] },
           { nama: "Menghitung aliran daya dan profil tegangan", modul: ["3U.08","3U.09","4U.02"] },
@@ -303,7 +303,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "Terdekat: SKTTK konsultansi perencanaan (tenaga teknik level 4, penanggung jawab teknik level 6)", ket: "Hanya beririsan; bukan skema studi sistem tenaga." }
         ] } },
       { id: 'P3', nama: "Ahli Interkoneksi dan Grid Code", jenjang: 'A', proyek: "Studi interkoneksi PLTS 50 MW",
-        lab: ["loadflow-s20","power-sys"],
+        lab: ["aliran-daya","dispatch-unit","power-sys"],
         unit: [
           { nama: "Menyusun studi interkoneksi pembangkit", modul: ["4U.14","5U.04"] },
           { nama: "Menganalisis dinamika pembangkit berbasis inverter", modul: ["5U.05"] },

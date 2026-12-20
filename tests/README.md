@@ -26,6 +26,8 @@ node tests/pv-bess.test.mjs         # tanpa browser; dengan BASE=http://localhos
 node tests/prakiraan-beban.test.mjs # tanpa browser; dengan BASE ikut membuka Lab Prakiraan Beban dan serah terima ke lab PLTS + baterai
 node tests/lcoh-hidrogen.test.mjs  # tanpa browser; dengan BASE ikut membuka Lab Biaya Hidrogen Hijau di 1366 dan 390 px
 node tests/bess-jaringan.test.mjs  # tanpa browser; dengan BASE ikut membuka Lab BESS Layanan Jaringan di 1366 dan 390 px
+node tests/aliran-daya.test.mjs    # tanpa browser; dengan BASE ikut membuka Lab Aliran Daya di 1366 dan 390 px
+node tests/dispatch-unit.test.mjs  # tanpa browser; dengan BASE ikut membuka Lab Economic Dispatch & Unit Commitment di 1366 dan 390 px
 BASE=http://localhost:8080 node tests/daftar-slide.test.mjs  # daftar modul satu layar: slide per unit kerja, tombol Kembali
 node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
@@ -453,6 +455,31 @@ Menjaga mesin hitung `bess-jaringan-engine.js` dan halaman `bess-jaringan.html`:
   di halaman, peran Ahli BESS Skala Utilitas;
 - dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan, tombol daya
   minimum dan latihan pertama berjalan, tanpa galat.
+
+### `aliran-daya.test.mjs` — Lab Aliran Daya (Power System Studies)
+
+Menjaga mesin hitung `aliran-daya-engine.js` dan halaman `aliran-daya.html`:
+
+- Newton-Raphson pada WSCC 9 bus dan IEEE 14 bus cocok dengan hasil acuan
+  (tegangan, sudut, daya slack, rugi); Gauss-Seidel memberi hasil sama;
+- bus PV berpindah ke PQ saat mencapai batas Q; aliran daya DC hanya sudut;
+- kasus sistem pulau 150/20 kV berlabel angka contoh dan memunculkan
+  pelanggaran tegangan untuk latihan;
+- tidak menyebut atau meniru situs rujukan; pendaftaran di S20, panduan, peran;
+- dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan dan tanpa galat.
+
+### `dispatch-unit.test.mjs` — Lab Economic Dispatch & Unit Commitment (Power System Studies)
+
+Menjaga mesin hitung `dispatch-unit-engine.js` dan halaman `dispatch-unit.html`:
+
+- iterasi lambda cocok dengan hitungan buku teks, batas Pmin/Pmax dihormati,
+  beban di luar rentang ditolak; dengan koefisien B, faktor penalti × biaya
+  inkremental sama untuk semua unit;
+- unit commitment: pemrograman dinamis sama dengan pencarian menyeluruh pada
+  kasus acak dan tidak pernah lebih mahal dari daftar prioritas; cadangan putar,
+  waktu nyala/mati minimum, dan biaya start terpenuhi;
+- pendaftaran di S20, panduan, peran;
+- dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan dan tanpa galat.
 
 ### `daftar-slide.test.mjs` — Daftar modul satu layar
 

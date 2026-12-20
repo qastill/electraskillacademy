@@ -15,7 +15,15 @@ for (const f of ['data/quiz-template.js', 'data/quiz-bank.js', 'data/quiz-bank-s
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 // Bank jalur S6 (data/quiz-bank-s6.js) ikut diperiksa dengan kunci bertanda.
-const BANK = Object.assign({}, ctx.window.QUIZ_BANK || {},
+// Bank soal per Academy (data/kuis/<jalur>.js) ikut diperiksa, juga dengan kunci bertanda.
+const KUIS_DIR = path.join(ROOT, 'data/kuis');
+const kuisCtx = vm.createContext({}); kuisCtx.window = kuisCtx; kuisCtx.globalThis = kuisCtx;
+for (const f of (fs.existsSync(KUIS_DIR) ? fs.readdirSync(KUIS_DIR) : []).filter(f => /^S\d+\.js$/.test(f))) {
+  vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), kuisCtx, { filename: 'data/kuis/' + f });
+}
+const BANK = Object.assign({},
+  Object.fromEntries(Object.entries(kuisCtx.window.QUIZ_BANK_KUIS || {}).map(([k, v]) => [k + ' (kuis)', v])),
+  ctx.window.QUIZ_BANK || {},
   Object.fromEntries(Object.entries(ctx.window.QUIZ_BANK_S6 || {}).map(([k, v]) => [k + ' (s6)', v])));
 const TEMPLATE = ctx.window.QUIZ_TEMPLATE || [];
 assert(Object.keys(BANK).length > 400, 'bank soal termuat');
