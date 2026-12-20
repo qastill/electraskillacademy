@@ -214,7 +214,8 @@
     'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
     'mrv-gedung', 'manajer-energi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
     'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'loadflow-s20', 'pv-bess',
-    'prakiraan-beban', 'lcoh-hidrogen', 'bess-jaringan'
+    'lcoh-hidrogen', 'bess-jaringan',
+    'prakiraan-beban'
   ]);
   const berpanduan = (id) => BERPANDUAN.has(id) || /^(wiring|capbank|world-electricity)-/.test(id);
   window.esaLabBerpanduan = berpanduan;

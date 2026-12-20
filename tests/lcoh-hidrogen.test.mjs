@@ -108,7 +108,9 @@ cek(/'lcoh-hidrogen': \{/.test(panduan), 'panduan lab ada');
 const kp = baca('data/kurikulum-peran.js');
 cek(/"Engineer Hidrogen"[\s\S]{0,200}"lcoh-hidrogen"/.test(kp), 'peran Engineer Hidrogen memakai lab ini');
 cek(/"Ahli Ekonomi Hidrogen"[\s\S]{0,200}"lcoh-hidrogen"/.test(kp), 'peran Ahli Ekonomi Hidrogen memakai lab ini');
-const blok = panduan.slice(panduan.indexOf("'lcoh-hidrogen': {"), panduan.indexOf("'pv-bess': {"));
+// Panduan berikutnya di berkas adalah 'bess-jaringan'; potong di sana agar
+// istilah lab lain tidak ikut diperiksa di halaman ini.
+const blok = panduan.slice(panduan.indexOf("'lcoh-hidrogen': {"), panduan.indexOf("'bess-jaringan': {"));
 const teksHalaman = html + baca('lcoh-engine.js');
 for (const [, istilah] of blok.matchAll(/"([^"]+)"/g)) cek(teksHalaman.includes(istilah), 'istilah panduan ada di halaman: ' + istilah);
 cek(/lcoh-hidrogen\.test\.mjs/.test(baca('tests/README.md')), 'tes tercatat di tests/README.md');

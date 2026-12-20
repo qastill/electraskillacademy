@@ -512,7 +512,16 @@
 .jl-rk dd ul,.jl-rk dd ol{margin:6px 0 0;padding-left:20px}
 .jl-rk dd li{margin:2px 0}
 @media(max-width:600px){
-  .jl-fakta{gap:4px 10px;font-size:11.5px;margin-bottom:8px}
-  .jl-fakta span:nth-child(3){display:none}
+  /* Ponsel: layar peran harus muat satu layar, dan tombol di ponsel minimal
+     44px. Tombol Ringkasan kursus menempati ruang kosong di kanan tombol
+     "Semua peran" (baris yang sama), tanpa menambah tinggi. Jam, minggu,
+     unit, dan modul dibaca di dialognya. */
+  .jl-salin:has(> .jl-kembali){position:relative}
+  .jl-salin:has(> .jl-kembali) > .jl-fakta{position:absolute;top:0;right:0;margin:0}
+  .jl-fakta span{display:none}
+  .jl-fakta-buka{font-size:12px;white-space:nowrap;padding:0 14px}
   .jl-rk-baris{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:360px){
+  .jl-fakta-buka{font-size:11px;padding:0 10px}
 }
