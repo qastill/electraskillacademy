@@ -541,5 +541,6 @@ window.QUIZ_HINTS = {
   '5R.02': 'Buka kembali peta konsep "Model akuntansi skenario ala LEAP": cabang Pohon permintaan, Transformasi, dan Sumber daya memuat petunjuknya.',
   '5R.03': 'Buka kembali peta konsep "Optimasi perluasan kapasitas": cabang Fungsi tujuan, Variabel keputusan, dan Kendala memuat petunjuknya.',
   '5R.04': 'Buka kembali peta konsep "Simulasi operasi sistem tenaga": cabang Biaya marjinal dan urutan merit, Economic dispatch, dan Unit commitment memuat petunjuknya.',
+  '6T.11': 'Buka kembali peta konsep "Pembiayaan hijau sektor energi": cabang Empat komponen GBP, Pinjaman hijau (GLP), Penerapan pada proyek energi, dan Aturan dan taksonomi Indonesia memuat petunjuknya.',
   '5R.05': 'Buka kembali peta konsep "Studi skenario energi": cabang Pertanyaan dan alat, Asumsi dan data, dan Kalibrasi tahun dasar memuat petunjuknya.',
 };

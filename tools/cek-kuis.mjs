@@ -103,6 +103,24 @@ export function cekModul(kode, daftar, adaLama = []) {
     if (lihat.has(k)) m.push(`${kode}#${i}: soal kembar (dengan soal lain atau soal lama)`);
     lihat.add(k);
   });
+  // Condong panjang juga diperiksa per modul: satu kuis disajikan dari satu
+  // modul, jadi kalau lebih dari separuh kuncinya opsi terpanjang (atau
+  // terpendek), peserta bisa lulus modul itu dengan menebak dari panjang opsi
+  // walaupun rata-rata satu Academy terlihat seimbang.
+  {
+    const pg = daftar.filter(q => q && q.type !== 'tf' && Array.isArray(q.opts) && q.opts.length === 4);
+    if (pg.length >= 6) {
+      let pj = 0, pd = 0;
+      for (const q of pg) {
+        const len = q.opts.map(o => String(o).length);
+        const max = Math.max(...len), min = Math.min(...len);
+        if (len[q.a] === max && len.filter(x => x === max).length === 1) pj++;
+        if (len[q.a] === min && len.filter(x => x === min).length === 1) pd++;
+      }
+      if (pj * 2 > pg.length) m.push(`${kode}: ${pj} dari ${pg.length} kunci adalah opsi terpanjang — samakan panjang opsi`);
+      if (pd * 2 > pg.length) m.push(`${kode}: ${pd} dari ${pg.length} kunci adalah opsi terpendek — samakan panjang opsi`);
+    }
+  }
   const tf = daftar.filter(q => q && q.type === 'tf');
   if (tf.length > 3) m.push(`${kode}: soal benar/salah maksimal 3 per modul`);
   if (tf.length >= 2 && (tf.every(q => q.a === 0) || tf.every(q => q.a === 1))) m.push(`${kode}: kunci soal benar/salah jangan semuanya sama`);

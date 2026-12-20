@@ -8,7 +8,7 @@ Semuanya lahir dari keluhan peserta yang nyata.
 node tests/quiz-integrity.test.mjs   # tanpa browser
 node tests/quiz-coverage.test.mjs    # tanpa browser
 node tests/quiz-kejelasan.test.mjs   # tanpa browser
-node tests/quiz-coverage.test.mjs --backlog   # + daftar modul yang banknya masih tipis
+node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalur>.js termuat dan hanya berisi modul asli; dengan ESA_URL ikut membuka modul S9 dan S23 dan memastikan hanya berkas Academy asal yang dimuat dan soalnya tampil
 node tests/academy-labs.test.mjs     # tanpa browser
 node tests/lab-handson.test.mjs      # tanpa browser
 node tests/aset-ringan.test.mjs      # tanpa browser
@@ -156,9 +156,13 @@ kosong, dan tersedia petunjuk — entah pada soal itu sendiri atau pada modulnya
 di `data/quiz-hints.js`. Petunjuk juga tidak boleh menyalin pembahasan atau
 menyebut teks jawaban benar, karena itu sama saja membocorkan kuncinya.
 
-**BACKLOG** yang dicetak di akhir bukan kegagalan: itu daftar modul yang belum
-punya 6 soal miliknya sendiri dan untuk sementara ditambal soal se-Academy.
-Angkanya harus turun seiring bank soal dilengkapi.
+**Minimal 6 soal sendiri per modul** kini kegagalan, bukan lagi backlog yang
+hanya dicetak. Soal dihitung gabungan dari `data/quiz-bank.js`,
+`data/quiz-bank-ext.js`, bank per Academy `data/kuis/<jalur>.js`, dan bank
+jalur khusus (`TRACK_EXTRA[jalur].quizBank`, mis. S6/S17/S19/S24) untuk modul
+asal Academy itu. Bank per Academy dirakit `node tools/build-kuis.mjs` dari
+`.kuis-staging/` dan diperiksa `node tools/cek-kuis.mjs` (termasuk kunci yang
+condong ke opsi terpanjang/terpendek, per Academy dan per modul).
 
 ### `alur-sertifikat.test.mjs` — dari mengerjakan kuis sampai sertifikat diunduh
 Menjawab pertanyaan yang paling sering diajukan peserta, *"sertifikatnya
