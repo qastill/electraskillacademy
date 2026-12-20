@@ -76,14 +76,20 @@ export function cekSoal(q, di) {
 export function cekCondong(daftar, label) {
   const pg = daftar.filter(q => q && q.type !== 'tf' && Array.isArray(q.opts) && q.opts.length === 4);
   if (pg.length < 8) return [];
-  let terpanjang = 0;
+  // Koreksi yang kebablasan sama buruknya: kalau kunci selalu opsi terpendek,
+  // peserta cukup memilih opsi paling pendek.
+  let terpanjang = 0, terpendek = 0;
   for (const q of pg) {
     const len = q.opts.map(o => String(o).length);
-    const max = Math.max(...len);
+    const max = Math.max(...len), min = Math.min(...len);
     if (len[q.a] === max && len.filter(x => x === max).length === 1) terpanjang++;
+    if (len[q.a] === min && len.filter(x => x === min).length === 1) terpendek++;
   }
-  const r = terpanjang / pg.length;
-  return r > 0.4 ? [`${label}: ${(r * 100).toFixed(0)}% kunci jawaban adalah opsi terpanjang (batas 40%) — samakan panjang opsi`] : [];
+  const r = terpanjang / pg.length, s = terpendek / pg.length;
+  const m = [];
+  if (r > 0.4) m.push(`${label}: ${(r * 100).toFixed(0)}% kunci jawaban adalah opsi terpanjang (batas 40%) — samakan panjang opsi`);
+  if (s > 0.4) m.push(`${label}: ${(s * 100).toFixed(0)}% kunci jawaban adalah opsi terpendek (batas 40%) — samakan panjang opsi`);
+  return m;
 }
 
 export function cekModul(kode, daftar, adaLama = []) {

@@ -49,7 +49,7 @@
     // Energy Policy: perencanaan sistem tenaga dan estimasi kebutuhan beban.
     S19: { vlab: ['power-sys'], calc: ['max-demand'] },
     // Power System Studies: model jaringan, hubung singkat, arc flash, dan koordinasi proteksi.
-    S20: { vlab: ['power-sys', 'measure'], calc: ['protection-coord', 'arc-flash'] },
+    S20: { sim: ['aliran-daya', 'dispatch-unit'], vlab: ['power-sys', 'measure'], calc: ['protection-coord', 'arc-flash'] },
     // Geothermal: generator-turbin PLTP dan evakuasi daya ke grid.
     S21: { vlab: ['machines', 'power-sys'], calc: [] },
     // CCUS: instrumentasi proses dan pengukuran (aliran, tekanan, MRV).
@@ -213,8 +213,8 @@
     'wlab-inst-1f-pe', 'wlab-gardu-induk', 'wlab-bess-dccoupled',
     'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
     'mrv-gedung', 'manajer-energi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
-    'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'loadflow-s20', 'pv-bess',
-    'lcoh-hidrogen', 'bess-jaringan',
+    'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'pv-bess',
+    'lcoh-hidrogen', 'bess-jaringan', 'aliran-daya', 'dispatch-unit',
     'prakiraan-beban'
   ]);
   const berpanduan = (id) => BERPANDUAN.has(id) || /^(wiring|capbank|world-electricity)-/.test(id);

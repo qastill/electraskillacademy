@@ -1536,6 +1536,50 @@ window.LAB_PANDUAN = {
   ]
 },
 
+/* ───────── POWER SYSTEM STUDIES (S20): lab sendiri berbahasa Indonesia ───────── */
+
+'aliran-daya': {
+  tujuan: 'Menghitung tegangan setiap bus, aliran daya cabang, dan rugi jaringan dengan Newton-Raphson, membandingkannya dengan Gauss-Seidel dan aliran daya DC, serta menemukan bus yang keluar dari batas tegangan.',
+  langkah: [
+    'Buka tab "Studi aliran daya", pilih kasus WSCC 9 bus, lalu tekan "Jalankan aliran daya". Catat jumlah iterasi, daya slack, dan rugi total.',
+    'Pilih kasus "Sistem pulau 150/20 kV" (angka contoh). Cari bus berwarna merah pada diagram dan baca tegangannya di tabel tegangan bus.',
+    'Ubah tap trafo 150/20 kV atau tambah kompensasi Bs pada bus ujung penyulang, jalankan lagi, dan bandingkan tegangan serta rugi.',
+    'Buka tab "Bandingkan metode". Bandingkan iterasi Newton-Raphson dengan "Gauss-Seidel" dan selisih sudut aliran daya DC.',
+    'Buka tab "Latihan" dan kerjakan empat soal sampai benar. Gunakan "Tambah bus" bila ingin mencoba jaringan sendiri.'
+  ],
+  hasil: [
+    'Newton-Raphson biasanya konvergen dalam 3–5 iterasi, sedangkan Gauss-Seidel memerlukan puluhan iterasi untuk toleransi yang sama.',
+    'Bus PV yang mencapai batas daya reaktif berubah menjadi bus PQ sehingga tegangannya tidak lagi bisa dipertahankan.',
+    'Penyulang 20 kV yang panjang menurunkan tegangan di ujungnya; tap trafo dan kapasitor shunt menaikkannya dan juga mengurangi rugi.',
+    'Aliran daya DC cukup untuk memperkirakan sudut dan aliran daya aktif, tetapi tidak menghasilkan besar tegangan maupun rugi.'
+  ],
+  uji: [
+    { q: 'Sebuah bus generator (PV) mencapai Qmax saat aliran daya dijalankan. Apa yang terjadi pada bus itu?', o: ['Bus diperlakukan sebagai PQ dengan Q = Qmax dan tegangannya dibiarkan berubah', 'Bus menjadi slack', 'Daya aktif generator diturunkan otomatis'], j: 0 },
+    { q: 'Tegangan di ujung penyulang 20 kV 0,93 pu. Tindakan mana yang menaikkan tegangan dan sekaligus mengurangi rugi?', o: ['Menambah beban di ujung penyulang', 'Memasang kapasitor shunt di dekat ujung penyulang', 'Menaikkan resistansi penyulang'], j: 1 }
+  ]
+},
+
+'dispatch-unit': {
+  tujuan: 'Membagi beban antarpembangkit dengan biaya termurah (economic dispatch), memperhitungkan rugi transmisi, dan menyusun jadwal nyala-mati 24 jam (unit commitment) yang memenuhi cadangan putar.',
+  langkah: [
+    'Buka tab "Economic dispatch", pilih "Buku teks 3 unit", lalu tekan "Hitung dispatch". Catat lambda dan daya setiap unit, kemudian naikkan beban sampai satu unit mencapai Pmax.',
+    'Aktifkan "Hitung rugi transmisi (koefisien B)". Bandingkan lambda, faktor penalti, dan daya unit dengan hasil tanpa rugi.',
+    'Buka tab "Unit commitment", pilih "Sistem pulau 5 unit (angka contoh)", lalu tekan "Hitung jadwal".',
+    'Bandingkan biaya harian "Daftar prioritas" dengan "Pemrograman dinamis", lalu baca jam start unit dan biaya start-nya.',
+    'Buka tab "Latihan" dan kerjakan empat soal sampai benar.'
+  ],
+  hasil: [
+    'Pada dispatch optimum tanpa rugi, semua unit yang tidak di batas memiliki biaya inkremental sama dengan lambda.',
+    'Unit yang menambah rugi transmisi mendapat faktor penalti lebih besar, sehingga dayanya dikurangi walaupun biaya bahan bakarnya murah.',
+    'Pemrograman dinamis menemukan jadwal termurah; daftar prioritas cepat, tetapi bisa lebih mahal karena keputusan diambil jam per jam.',
+    'Waktu nyala/mati minimum dan biaya start dingin bisa membuat unit tetap menyala walaupun beban sedang rendah.'
+  ],
+  uji: [
+    { q: 'Pada economic dispatch tanpa rugi, satu unit mencapai Pmax. Apa yang berlaku untuk unit itu?', o: ['Biaya inkrementalnya sama dengan lambda', 'Biaya inkrementalnya di bawah lambda', 'Unit itu harus dimatikan'], j: 1 },
+    { q: 'Mengapa jadwal pemrograman dinamis bisa lebih murah daripada daftar prioritas?', o: ['Karena menilai seluruh 24 jam sekaligus, termasuk biaya start dan waktu nyala/mati minimum', 'Karena mengabaikan cadangan putar', 'Karena selalu menyalakan semua unit'], j: 0 }
+  ]
+},
+
 /* ───────── SIMULATOR PIHAK KETIGA (tool.adjiebrotots.com, iframe) ─────────
    Isi lab berada di domain lain sehingga tidak bisa dibaca dari sini; langkah
    ditulis tanpa menyebut nama tombol/menu dalam tanda kutip. Satu entri per
@@ -1584,10 +1628,10 @@ window.LAB_PANDUAN = {
 };
 
 /* Simulator pihak ketiga dipasang di beberapa Academy dengan id berakhiran
-   jalur (ed-uc-s5, ed-uc-s7, loadflow-s1 … s4, s20); panduannya sama, progresnya
+   jalur (ed-uc-s5, ed-uc-s7, loadflow-s1 … s4); panduannya sama, progresnya
    tetap tersimpan per id. */
 ['s7'].forEach(function (j) { window.LAB_PANDUAN['ed-uc-' + j] = window.LAB_PANDUAN['ed-uc-s5']; });
-['s1', 's2', 's4', 's20'].forEach(function (j) { window.LAB_PANDUAN['loadflow-' + j] = window.LAB_PANDUAN['loadflow-s3']; });
+['s1', 's2', 's4'].forEach(function (j) { window.LAB_PANDUAN['loadflow-' + j] = window.LAB_PANDUAN['loadflow-s3']; });
 
 /* ============================================================
    RENDER & STATE PANDUAN — dipakai openSimulator() di index.html
