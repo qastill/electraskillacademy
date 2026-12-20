@@ -570,10 +570,10 @@ if ('serviceWorker' in navigator) {
 </style>
 <link rel="stylesheet" href="/academy-lobby.css?v=17">
 <link rel="stylesheet" href="/membership.css?v=1">
-<link rel="stylesheet" href="/academy-journey.css?v=7">
+<link rel="stylesheet" href="/academy-journey.css?v=9">
 <link rel="stylesheet" href="/library-covers.css?v=1">
 <link rel="stylesheet" href="/academy-labs.css?v=2">
-<link rel="stylesheet" href="/kelulusan.css?v=2">
+<link rel="stylesheet" href="/kelulusan.css?v=4">
 <link rel="stylesheet" href="/catalog-art.css?v=2">
 <script src="/membership.js?v=1" defer></script>
 <style id="esa-materi-css">
@@ -1506,6 +1506,7 @@ html.esa-pop-buka{overflow:hidden}
           <a href="/karir-ketenagalistrikan/" style="color:rgba(201,169,110,0.9);text-decoration:none;">Karir Ketenagalistrikan</a>
           <a href="/faq/" style="color:rgba(201,169,110,0.9);text-decoration:none;">Tanya Jawab</a>
           <a href="/bandingkan/" style="color:rgba(201,169,110,0.9);text-decoration:none;">Perbandingan</a>
+          <a href="/institusi/" style="color:rgba(201,169,110,0.9);text-decoration:none;">Untuk Institusi</a>
         </nav>
         <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
           <!-- "Tentang Kami" disembunyikan bersama menu About Us; halamannya tetap ada. -->
@@ -4055,13 +4056,13 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/data/app-data.js"></script>
 <script src="/data/module-thumbs.js?v=3"></script>
 <script src="/academy-names.js?v=4"></script>
-<script src="/data/kurikulum-peran.js?v=5"></script>
+<script src="/data/kurikulum-peran.js?v=6"></script>
 <script src="/kurikulum-peran.js?v=3"></script>
 <script src="/daftar-slide.js?v=1"></script>
-<script src="/academy-journey.js?v=9"></script>
+<script src="/academy-journey.js?v=10"></script>
 <script src="/catalog-art.js?v=2"></script>
-<script src="/academy-labs.js?v=8"></script>
-<script src="/kelulusan.js?v=3"></script>
+<script src="/academy-labs.js?v=9"></script>
+<script src="/kelulusan.js?v=4"></script>
 <script src="/sertifikat-share.js?v=1" defer></script>
 <script src="/academy-lobby.js?v=17" defer></script>
 <script>
@@ -4960,6 +4961,8 @@ const SIMULATORS = [
   { id: 'gen-sinkron', jalur: 'S7', category: 'Pembangkitan · Paralel', name: 'Sinkronisasi Generator ke Jaringan', desc: 'Setel governor & AVR, amati synchroscope berputar, lalu tutup PMT tepat saat jarum di zona hijau — menutup di luar syarat memperlihatkan akibat hentakan torsinya.', level: 'Advance', duration: '~20 menit', icon: SIM_ICONS.phase, working: true },
   { id: 'pv-string', jalur: 'S10', category: 'Solar · Desain DC', name: 'Perancang String PV & Jendela MPPT', desc: 'Susun modul per string dan string paralel per MPPT dengan tombol; sistem mengecek Voc saat dingin, Vmp saat panas, arus masukan, dan rasio DC/AC.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.pv, working: true },
   { id: 'pv-bess', jalur: 'S10', category: 'Solar · Tekno-ekonomi', name: 'Lab Analisis PLTS + Baterai (Kelayakan & Sizing)', desc: 'Simulasikan satu tahun operasi PLTS atap dan baterai per langkah waktu: tagihan dengan dan tanpa sistem, umur baterai dari degradasi siklus dan kalender, lima penilaian investasi (NPV, AROI, balik modal, subsidi), lalu cari ukuran PV dan baterai dengan NPV tertinggi. Data bisa diunggah (CSV/Excel) atau dibuat di tempat; tarif PLN tunggal atau WBP/LWBP.', level: 'Profesional', duration: '~40 menit', icon: SIM_ICONS.pv, working: true, embed: 'pv-bess.html' },
+  { id: 'lcoh-hidrogen', jalur: 'S14', category: 'Hidrogen · Ekonomi proyek', name: 'Lab Biaya Hidrogen Hijau (LCOH per jam)', desc: 'Hitung biaya hidrogen terlevelisasi dari PLTS dan elektroliser PEM atau alkaline, jam per jam selama umur proyek: produksi, faktor kapasitas, listrik terbuang, ganti stack, dan intensitas emisi bila memakai listrik jaringan. Cari rasio PLTS : elektroliser termurah, uji sensitivitas ±20%, lalu kerjakan empat latihan hitung. Kasus contoh: PLTS 20 MWp di Kupang (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.audit, working: true, embed: 'lcoh-hidrogen.html' },
+  { id: 'bess-jaringan', jalur: 'S15', category: 'BESS · Layanan jaringan', name: 'Lab BESS Layanan Jaringan (Respons Frekuensi)', desc: 'Sistem pulau 5 MW dengan PLTD dan PLTS: hitung titik terendah frekuensi dan laju jatuhnya saat satu PLTD lepas atau PLTS turun karena awan, cari daya baterai minimum agar tidak terjadi pelepasan beban, lalu uji kondisi muatan baterai selama seminggu regulasi frekuensi. Dilengkapi empat latihan hitung (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.battery, working: true, embed: 'bess-jaringan.html' },
   { id: 'prakiraan-beban', jalur: 'S17', category: 'Pemodelan · Prakiraan beban', name: 'Lab Prakiraan Beban (Multi-skenario & Multi-metode)', desc: 'Prakirakan energi dan beban puncak sistem pulau sampai sepuluh tahun ke depan dengan tren, ekonometrik, dan end-use, dalam skenario rendah, dasar, dan tinggi. Uji balik dengan MAPE, uji sensitivitas, neraca daya N-1, lalu bangun profil 8.760 jam dan kirim langsung ke Lab Analisis PLTS + Baterai. Kasus contoh: Rote Ndao (angka contoh).', level: 'Profesional', duration: '~45 menit', icon: SIM_ICONS.pv, working: true, embed: 'prakiraan-beban.html' },
   { id: 'karbon-aksi', jalur: 'S11', category: 'Keberlanjutan · GRK', name: 'Jejak Karbon & Aksi Mitigasi', desc: 'Hitung emisi Scope 1 & 2 sebuah gedung, lalu pasang aksi efisiensi satu per satu sampai target penurunan 30% tercapai — lengkap investasi & payback.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.audit, working: true },
   { id: 'ev-sesi', jalur: 'S12', category: 'EV · SPKLU', name: 'Sesi Pengisian Kendaraan Listrik', desc: 'Pilih kendaraan & charger, jalankan sesi pengisian, dan lihat daya menurun di atas 80% — durasi serta biaya dihitung langsung.', level: 'Profesional', duration: '~20 menit', icon: SIM_ICONS.battery, working: true },
@@ -6384,7 +6387,7 @@ function esaLoadSimBuilders(cb) {
     var cbs = window.__esaSBcbs || []; window.__esaSBcbs = [];
     cbs.forEach(function (f) { try { f(); } catch (e) {} });
   }
-  ['/data/sim-builders.js', '/data/lab-panduan.js?v=5'].forEach(function (src) {
+  ['/data/sim-builders.js', '/data/lab-panduan.js?v=6'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src; s.onload = s.onerror = siap;
     document.head.appendChild(s);
@@ -7778,7 +7781,12 @@ function renderLevels(trackId) {
     // pelatihan. Lajurnya sejajar dengan kartu di atasnya.
     const stKl = klStatus(a.lvl.id);
     if (stKl && stKl.tersedia && typeof window.esaJalurPanelProgres === 'function') kartu += window.esaJalurPanelProgres(stKl);
+    // Ringkasan kursus baku (jam belajar, prasyarat, cara lulus) untuk peran kerja.
+    const ringkas = peranBaru && typeof window.esaRingkasanPeran === 'function'
+      ? window.esaRingkasanPeran({ trackId, levelId: a.lvl.id, tahap: a.tahap, modules: a.modules, labs: stKl ? stKl.lab : [],
+          peran: (tahapPeran || []).filter(s => s.jenis === 'peran'), akademi: namaAcademy }) : null;
     isi = esaJalurPanggung({ trackId, langkah, kicker: namaPendek.toUpperCase(), lencana: rinci(a)[0], lulus: klLencana(a.lvl.id), judul: a.lvl.name, sub: rinci(a).slice(1).join(' · '),
+      tambahan: ringkas && typeof window.esaRingkasanFakta === 'function' ? window.esaRingkasanFakta(ringkas) : '',
       // Paket ISO: pernyataan jenis sertifikat ikut tampil di sini, karena di
       // ponsel pengantar layar pertama disembunyikan agar tetap satu layar.
       teks: `<span class="jl-untuk">${escapeHtml(a.lvl.untuk || '')}</span>` + (paket ? ' <span class="jl-catatan">Sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</span>' : ''),
@@ -8915,7 +8923,8 @@ function openModul(code, trackId, levelId) {
     if (lama) lama.remove();
   });
   esaLabelTabMateri(false);
-  const materiSrc = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? TRACK_EXTRA[trackId].materi : null;
+  // materiModul: jalur biasa yang baru sebagian modulnya bermateri lengkap (tampilan jalur tidak diringkas).
+  const materiSrc = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? (TRACK_EXTRA[trackId].materi || TRACK_EXTRA[trackId].materiModul) : null;
 
   // SKTTK Support — okupasi yang didukung modul ini (peta-karir reverse lookup)
   if (esaJalurMateri(trackId)) { const _sk0 = document.getElementById('video-info-skttk'); if (_sk0) _sk0.style.display = 'none'; }

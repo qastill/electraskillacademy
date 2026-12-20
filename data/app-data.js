@@ -131,7 +131,7 @@ window.TRACK_EXTRA = {
   'S16': { photo: 'https://images.unsplash.com/photo-1565608087341-404b25492fee?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Control & Automation Engineer' },
   'S17': { photo: 'track-art/s17.webp', expertTitle: 'Energy System Modeller', materi: '/data/materi-s17.js', quizSize: 20, quizMinutes: 30, quizBank: '/data/quiz-bank-s17.js', quizUrut: true },
   'S18': { photo: 'track-art/s18.webp', expertTitle: 'Nuclear Engineer' },
-  'S19': { photo: 'track-art/s19.webp', expertTitle: 'Energy Policy Analyst' },
+  'S19': { photo: 'track-art/s19.webp', expertTitle: 'Energy Policy Analyst', materiModul: '/data/materi-tambahan.js', quizBank: '/data/quiz-bank-tambahan.js' },
   'S20': { photo: 'track-art/s20.webp', expertTitle: 'Power System Study Engineer' },
   'S21': { photo: 'track-art/s21.webp', expertTitle: 'Geothermal Engineer' },
   'S22': { photo: 'track-art/s22.webp', expertTitle: 'CCUS Engineer' },

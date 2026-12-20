@@ -542,7 +542,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Perancang sistem penyimpanan energi: belum ada skema nasional" }
         ] } },
       { id: 'P3', nama: "Ahli BESS Skala Utilitas", jenjang: 'A', proyek: "Spesifikasi teknis tender BESS",
-        lab: ["bess-puncak"],
+        lab: ["bess-puncak","bess-jaringan"],
         unit: [
           { nama: "Merancang layanan ancillary", modul: ["4P.13","5P.09","6P.02"] },
           { nama: "Menyusun kontrak dan garansi kinerja", modul: ["4P.15","5P.10","6P.05"] },
@@ -706,7 +706,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Teknisi sistem hidrogen: belum ada skema nasional" }
         ] } },
       { id: 'P2', nama: "Engineer Hidrogen", jenjang: 'E', proyek: "Studi konsep hidrogen hijau dari PLTS 10 MW",
-        lab: ["h2-pabrik","wlab-h2-electrolyzer"],
+        lab: ["h2-pabrik","lcoh-hidrogen","wlab-h2-electrolyzer"],
         unit: [
           { nama: "Membandingkan elektrolisis PEM, alkaline dan SMR+CCS", modul: ["3O.04","3O.05","4O.01"] },
           { nama: "Menghitung kapasitas elektroliser dari EBT", modul: ["4O.02","4O.04","4O.15"] },
@@ -719,7 +719,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Engineer hidrogen: belum ada skema nasional" }
         ] } },
       { id: 'P3', nama: "Ahli Ekonomi Hidrogen", jenjang: 'A', proyek: "Peta jalan hidrogen untuk kawasan industri",
-        lab: ["h2-pabrik"],
+        lab: ["h2-pabrik","lcoh-hidrogen"],
         unit: [
           { nama: "Memetakan offtaker dan pasar", modul: ["3O.13","6O.10","6O.11"] },
           { nama: "Menyusun peta jalan hidrogen industri", modul: ["6O.01","6O.12","6O.13"] }
@@ -1042,7 +1042,8 @@ window.ESA_KURIKULUM = {
           { nama: "Merancang desain pasar dan skema pengadaan", modul: ["4T.05","4T.07","5T.05"] },
           { nama: "Menyusun kebijakan harga EBT", modul: ["3T.14","4T.06","5T.01"] },
           { nama: "Menulis policy brief dan advokasi", modul: ["3T.18","5T.13","6T.09"] },
-          { nama: "Mengevaluasi program", modul: ["5T.11","5T.12"] }
+          { nama: "Mengevaluasi program", modul: ["5T.11","5T.12"] },
+          { nama: "Menilai pembiayaan hijau dan risiko iklim", modul: ["6T.11"] }
         ],
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Ahli kebijakan dan regulasi: belum ada jalur sertifikasi terbuka" }

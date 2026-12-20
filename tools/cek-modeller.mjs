@@ -12,7 +12,8 @@ import path from 'node:path';
 import { cekBab } from './cek-pendalaman.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
-const DIR = path.join(ROOT, 'sertifikasi-energi/modeller');
+// MODUL_DIR=sertifikasi-energi/tambahan memeriksa modul tambahan jalur lain dengan aturan yang sama.
+const DIR = path.join(ROOT, process.env.MODUL_DIR || 'sertifikasi-energi/modeller');
 const PAKET = JSON.parse(fs.readFileSync(path.join(DIR, 'paket.json'), 'utf8'));
 const RENCANA = new Map(PAKET.modul.map(m => [m.kode, m]));
 const HANYA_ADA = process.argv.includes('--ada'), RILIS = process.argv.includes('--rilis');
@@ -128,4 +129,4 @@ if (semuaMasalah.length) {
   semuaMasalah.forEach(x => console.error('  - ' + x));
   process.exit(1);
 }
-console.log(`OK: ${total} modul Energy Modeller lolos pemeriksaan.`);
+console.log(`OK: ${total} modul ${process.env.MODUL_DIR ? 'tambahan' : 'Energy Modeller'} lolos pemeriksaan.`);

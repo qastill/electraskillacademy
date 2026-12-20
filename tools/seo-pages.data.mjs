@@ -1158,6 +1158,145 @@ export const PAGES = [
     related: ['platform-belajar-energi', 'kursus-listrik-online', 'faq', 'belajar-kelistrikan'],
     schemaType: 'Article',
   },
+
+  /* ---------- Electra untuk Institusi (B2B) ----------
+     Sengaja TIDAK mencantumkan harga: penawaran institusi bergantung pada
+     jumlah peserta dan jalur, dan dibuat tertulis lewat admin. Halaman ini
+     juga tidak menjanjikan sertifikat kompetensi — Electra bukan LSP. */
+  {
+    slug: 'institusi',
+    title: 'Electra untuk Institusi: SMK, Politeknik, BLK dan Perusahaan',
+    h1: 'Electra untuk <em>Institusi</em>',
+    description:
+      'Kurikulum energi per peran kerja untuk SMK, politeknik, BLK, perusahaan energi dan program beasiswa CSR. Minta penawaran lewat WhatsApp admin.',
+    keywords: [
+      'pelatihan energi untuk perusahaan',
+      'kurikulum energi terbarukan smk',
+      'pelatihan kelistrikan karyawan',
+      'program beasiswa pelatihan energi',
+      'train the trainer energi',
+      'kemitraan pelatihan ketenagalistrikan',
+    ],
+    eyebrow: 'Untuk sekolah, kampus, BLK dan perusahaan',
+    lede:
+      'Satu platform untuk banyak peserta: kurikulum per peran kerja, lab simulator berpanduan, aturan lulus yang tertulis, dan sertifikat penyelesaian yang bisa diverifikasi lewat QR.',
+    answer: `<p><strong>Electra untuk Institusi</strong> adalah kerja sama pelatihan untuk lembaga yang melatih banyak orang sekaligus: <strong>SMK dan politeknik</strong>, <strong>BLK dan lembaga pelatihan vokasi</strong>, <strong>perusahaan energi dan anak usahanya</strong>, serta <strong>sponsor beasiswa atau program CSR</strong>. Peserta belajar ${PERAN_SIAP.length} peran kerja dari ${FACTS.jalurSiap} jalur berkurikulum lengkap dengan urutan Teori, Praktik di lab simulator, lalu Proyek akhir. Penawaran dibuat tertulis sesuai jumlah peserta dan jalur yang dipilih.</p>`,
+    stats: [
+      { n: String(PERAN_SIAP.length), label: 'Peran Kerja' },
+      { n: String(FACTS.jalurSiap), label: 'Jalur Lengkap' },
+      { n: '70', label: 'Nilai Lulus per Modul' },
+    ],
+    cta: {
+      utama: { href: `https://wa.me/${SITE.wa}?text=${encodeURIComponent('Halo admin Electra, saya ingin minta penawaran Electra untuk Institusi.')}`, label: 'Minta Penawaran via WhatsApp' },
+      kedua: { href: '#alur', label: 'Lihat Alur Kerja Sama' },
+    },
+    akhir: {
+      h2: 'Minta penawaran',
+      html: `<p>Kirim pesan ke admin di WhatsApp <strong>${SITE.waDisplay}</strong> dengan nama lembaga, perkiraan jumlah peserta, jalur atau peran yang dibutuhkan, dan waktu mulai. Penawaran tertulis dikirim setelah kebutuhan dibahas.</p>`,
+      tombol: [
+        { href: `https://wa.me/${SITE.wa}?text=${encodeURIComponent('Halo admin Electra, saya ingin minta penawaran Electra untuk Institusi.')}`, label: 'Chat Admin via WhatsApp', primary: true },
+        { href: '/jalur/', label: 'Lihat Daftar Jalur' },
+      ],
+    },
+    blocks: [
+      {
+        type: 'cards',
+        h2: 'Empat bentuk kerja sama',
+        sub: 'Pilih yang paling dekat dengan kebutuhan lembaga Anda. Bentuk akhirnya disepakati saat diskusi.',
+        cards: [
+          {
+            tag: 'Pendidikan',
+            h: 'SMK dan politeknik',
+            p: 'Pelengkap mata pelajaran kejuruan dan mata kuliah praktik. Siswa atau mahasiswa mengerjakan Teori dan lab simulator di luar jam bengkel, lalu guru atau dosen memakai Proyek akhir sebagai bahan penilaian.',
+          },
+          {
+            tag: 'Vokasi',
+            h: 'BLK dan lembaga pelatihan',
+            p: 'Bahan belajar mandiri sebelum dan sesudah sesi tatap muka. Waktu di bengkel dipakai untuk keterampilan tangan karena dasar teori dan perhitungan sudah dikerjakan peserta lebih dulu.',
+          },
+          {
+            tag: 'Perusahaan',
+            h: 'Perusahaan energi dan anak usaha',
+            p: 'Pelatihan karyawan baru dan penyegaran untuk teknisi, operator, dan staf perencanaan. Jalur dan peran dipilih sesuai jabatan, sehingga tiap orang hanya mengerjakan yang relevan.',
+          },
+          {
+            tag: 'Sponsor',
+            h: 'Kursi beasiswa dan program CSR',
+            p: 'Sponsor membiayai sejumlah kursi untuk peserta yang dipilih, misalnya pemuda di daerah sekitar proyek. Sponsor dapat melihat siapa yang sudah lulus lewat verifikasi QR sertifikat.',
+          },
+        ],
+      },
+      {
+        type: 'table',
+        h2: 'Apa yang didapat tiap pihak',
+        sub: 'Semua komponen di bawah sudah ada di platform hari ini. Tidak ada yang dijanjikan "segera hadir".',
+        head: ['Komponen', 'Peserta', 'Guru, dosen, atau pembina', 'Lembaga atau sponsor'],
+        rows: [
+          ['Ringkasan kursus per peran', 'Tahu jumlah unit, modul, lab, dan perkiraan jam belajar sebelum mulai', 'Bahan menyusun jadwal dan silabus', 'Dasar memilih peran yang akan dibiayai'],
+          ['Kurikulum Teori, Praktik, Proyek', 'Urutan belajar yang jelas per peran kerja', 'Proyek akhir bisa dipakai sebagai tugas penilaian', 'Hasil belajar yang bisa dibandingkan antar peserta'],
+          ['Lab simulator berpanduan', 'Latihan perhitungan dan pengambilan keputusan di browser', 'Panduan langkah dan soal uji siap pakai', 'Tidak perlu alat tambahan untuk bagian ini'],
+          ['Aturan lulus tertulis', 'Setiap modul lulus kuis dengan nilai minimal 70, dan rata-ratanya minimal 70', 'Kriteria yang sama untuk semua peserta', 'Standar yang bisa dijelaskan ke pemangku kepentingan'],
+          ['Sertifikat penyelesaian ber-QR', 'Bukti selesai pelatihan dengan nilai akhir, predikat, dan jam pelajaran', 'Tidak perlu membuat sertifikat sendiri', 'Verifikasi publik tanpa menghubungi admin'],
+        ],
+      },
+      {
+        type: 'prose',
+        h2: 'Pelatihan untuk pengajar (train-the-trainer)',
+        sub: 'Pengajar yang memahami platform dan lab akan memakai waktu kelas jauh lebih efektif.',
+        html: `
+<ul>
+  <li><strong>Pengajar ikut jalur yang sama dengan peserta</strong> lebih dulu, sehingga tahu letak bagian yang sulit dan berapa lama tiap lab dikerjakan.</li>
+  <li><strong>Lab simulator dipakai sebagai bahan diskusi kelas</strong>: pengajar mengubah satu angka masukan, peserta menebak arah perubahan hasilnya, lalu dicek bersama.</li>
+  <li><strong>Proyek akhir menjadi tugas terstruktur</strong> dengan kriteria yang sudah tertulis di platform.</li>
+</ul>
+<p>Format sesi pengajar (daring atau tatap muka, jumlah sesi) dibahas saat penawaran.</p>`,
+      },
+      {
+        type: 'prose',
+        h2: 'Alur kerja sama',
+        html: `
+<ol id="alur">
+  <li><strong>Diskusi kebutuhan</strong> lewat WhatsApp admin: jumlah peserta, jalur atau peran, waktu mulai, dan siapa pembinanya.</li>
+  <li><strong>Pemetaan kurikulum.</strong> Kami cocokkan peran Electra dengan mata pelajaran, mata kuliah, atau jabatan di lembaga Anda, memakai ringkasan kursus per peran.</li>
+  <li><strong>Penawaran tertulis</strong> berisi ruang lingkup, jumlah akun, masa akses, dan bentuk laporan kemajuan yang disepakati.</li>
+  <li><strong>Aktivasi akun peserta</strong> dan sesi pengenalan platform.</li>
+  <li><strong>Pemantauan dan penutupan.</strong> Peserta yang memenuhi aturan lulus menerima sertifikat penyelesaian yang bisa diverifikasi lewat QR.</li>
+</ol>`,
+      },
+      {
+        type: 'prose',
+        h2: 'Batasan yang perlu Anda ketahui',
+        sub: 'Ditulis di depan supaya tidak ada salah paham saat kerja sama berjalan.',
+        html: `
+<ul>
+  <li><strong>Electra bukan Lembaga Sertifikasi Profesi.</strong> Sertifikat yang diterbitkan adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar.</li>
+  <li><strong>Simulator tidak menggantikan bengkel.</strong> Lab melatih perhitungan dan keputusan teknis; keterampilan tangan tetap butuh alat fisik dan pengawasan.</li>
+  <li><strong>Angka di lab adalah angka contoh</strong> untuk latihan. Untuk keputusan proyek nyata, gunakan data lapangan dan kajian yang sesuai.</li>
+  <li><strong>Harga tidak dicantumkan di halaman ini</strong> karena bergantung pada jumlah peserta, jalur, dan masa akses. Harga individu tetap ${SITE.priceDisplay} sekali bayar.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Berapa biaya Electra untuk Institusi?',
+        a: `Tidak ada harga tetap untuk institusi karena biayanya bergantung pada jumlah peserta, jalur atau peran yang dipilih, dan masa akses. Penawaran dibuat tertulis setelah diskusi lewat WhatsApp admin ${SITE.waDisplay}. Harga untuk peserta individu tetap ${SITE.priceDisplay} sekali bayar.`,
+      },
+      {
+        q: 'Apakah peserta mendapat sertifikat kompetensi BNSP?',
+        a: 'Tidak. Electra bukan Lembaga Sertifikasi Profesi. Peserta yang memenuhi aturan lulus menerima sertifikat penyelesaian pelatihan Electra dengan nilai akhir, predikat, jam pelajaran, dan QR verifikasi. Untuk sertifikat kompetensi, peserta tetap perlu mengikuti uji di lembaga sertifikasi yang berwenang.',
+      },
+      {
+        q: 'Bisakah sekolah atau perusahaan memilih jalur tertentu saja?',
+        a: 'Bisa. Jalur dan peran kerja dipilih sesuai kebutuhan, misalnya hanya jalur PLTS untuk SMK jurusan ketenagalistrikan atau hanya peran operator untuk karyawan pembangkit. Ruang lingkupnya ditulis di penawaran.',
+      },
+      {
+        q: 'Bagaimana sponsor beasiswa memantau hasil?',
+        a: 'Setiap sertifikat penyelesaian memiliki QR dan nomor yang bisa diverifikasi publik di halaman verifikasi, sehingga sponsor dapat memeriksa kelulusan tanpa menghubungi admin. Bentuk laporan kemajuan tambahan disepakati saat penawaran.',
+      },
+    ],
+    related: ['bandingkan', 'sertifikasi-kompetensi-ketenagalistrikan', 'karir-ketenagalistrikan', 'faq'],
+    schemaType: null,
+  },
 ];
 
 /** Halaman non-generated yang tetap perlu masuk sitemap. */

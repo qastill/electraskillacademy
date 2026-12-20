@@ -116,6 +116,7 @@ const footer = () => `
           <li><a href="/kamus/">Kamus Kelistrikan</a></li>
           <li><a href="/faq/">Tanya Jawab</a></li>
           <li><a href="/bandingkan/">Perbandingan</a></li>
+          <li><a href="/institusi/">Electra untuk Institusi</a></li>
           <li><a href="/panduan.html">Panduan Pendaftar</a></li>
           <li><a href="/manual-book.html">Manual Book</a></li>
           <li><a href="https://wa.me/${SITE.wa}" rel="nofollow noopener">WhatsApp Admin</a></li>
@@ -336,6 +337,21 @@ function buildSchema(p) {
 
 function renderPage(p) {
   const u = pageUrl(p.slug);
+  // Tombol hero dan penutup bawaan mengarah ke pendaftaran individu.
+  // Halaman seperti /institusi/ menggantinya lewat p.cta dan p.akhir.
+  const rel = (h) => (/^https?:/.test(h) ? ' rel="nofollow noopener"' : '');
+  const cta = p.cta || {
+    utama: { href: '/', label: 'Mulai Belajar di Electra' },
+    kedua: { href: '#faq', label: 'Baca Tanya Jawab' },
+  };
+  const akhir = p.akhir || {
+    h2: 'Siap mulai?',
+    html: `<p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya. <a href="/jalur/">Lihat status tiap jalur</a>.</p>`,
+    tombol: [
+      { href: '/', label: 'Daftar di Electra Skill Academy', primary: true },
+      { href: `https://wa.me/${SITE.wa}`, label: 'Tanya Admin via WhatsApp' },
+    ],
+  };
 
   const stats = p.stats?.length
     ? `<div class="stats">${p.stats
@@ -393,8 +409,8 @@ function renderPage(p) {
       <p class="lede">${p.lede}</p>
       <div class="answer-box">${p.answer}</div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/">Mulai Belajar di Electra</a>
-        <a class="btn btn-ghost" href="#faq">Baca Tanya Jawab</a>
+        <a class="btn btn-primary" href="${esc(cta.utama.href)}"${rel(cta.utama.href)}>${esc(cta.utama.label)}</a>
+        <a class="btn btn-ghost" href="${esc(cta.kedua.href)}"${rel(cta.kedua.href)}>${esc(cta.kedua.label)}</a>
       </div>
       ${stats}
     </div>
@@ -406,11 +422,10 @@ ${faq}
 
   <div class="wrap">
     <div class="final-cta">
-      <h2>Siap mulai?</h2>
-      <p>Satu kali bayar ${esc(SITE.priceDisplay)} membuka seluruh ${FACTS.jalurSiap} jalur karir yang kurikulumnya sudah lengkap, semua peran kerjanya, serta seluruh ${FACTS.modul} modul — selamanya. <a href="/jalur/">Lihat status tiap jalur</a>.</p>
+      <h2>${esc(akhir.h2)}</h2>
+      ${akhir.html}
       <div class="cta-row">
-        <a class="btn btn-primary" href="/">Daftar di Electra Skill Academy</a>
-        <a class="btn btn-ghost" href="https://wa.me/${SITE.wa}" rel="nofollow noopener">Tanya Admin via WhatsApp</a>
+        ${akhir.tombol.map((t) => `<a class="btn ${t.primary ? 'btn-primary' : 'btn-ghost'}" href="${esc(t.href)}"${rel(t.href)}>${esc(t.label)}</a>`).join('\n        ')}
       </div>
     </div>
   </div>

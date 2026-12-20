@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Biaya Hidrogen Hijau</title>
+<meta name="description" content="Lab Biaya Hidrogen Hijau Electra Skill Academy: hitung biaya hidrogen terlevelisasi (LCOH) dari PLTS dan elektroliser PEM atau alkaline, jam per jam selama setahun, lengkap dengan rasio PLTS : elektroliser terbaik, sensitivitas, intensitas emisi, dan latihan hitung.">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: pita atas + tab; di Hitung LCOH dan Rasio, masukan di kolom kiri dan hasil di kanan. */
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.nav{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{color:#fff}
+.nav button[aria-selected="true"]{background:var(--gold-500);color:var(--navy-900)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 44px}
+.kerja{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.kiri,.kanan{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card>h2{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.15;margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+.card>h2 .no{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:1px 8px;transform:translateY(-3px)}
+h3.sub{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+.muted{color:var(--ink-mute)}.small{font-size:12.5px}
+p.ket{color:var(--ink-3);font-size:12.5px;margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f label .u{font-weight:500;color:var(--ink-mute)}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 9px;font-size:14px;min-height:36px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.bulat{width:34px;height:34px;padding:0;border-radius:999px}
+.pilih{display:flex;flex-direction:column;gap:6px}
+.pilih label{display:flex;gap:9px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:500}
+.pilih label:has(input:checked){border-color:var(--navy-900);background:var(--cream);font-weight:600}
+.pilih input{accent-color:var(--navy-900)}
+.cek{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-weight:500}
+.cek input{margin-top:3px;accent-color:var(--navy-900)}
+.status{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.catatan{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.catatan.warn{background:var(--warn-bg);border-color:rgba(138,90,18,.25);color:#5d3d0c}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.gulir{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gulir table{min-width:560px}
+table.rapat th{white-space:normal;vertical-align:bottom;line-height:1.3}
+table.rapat th,table.rapat td{padding-left:7px;padding-right:7px}
+tr.tegas td{font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream);min-width:0}
+.tile .l{font-size:11.5px;color:var(--ink-mute);font-weight:600;line-height:1.35}
+.tile .v{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .k{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.tile.utama{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tile.utama .l,.tile.utama .k{color:rgba(255,255,255,.72)}
+.tile.utama .v{color:var(--gold-400)}
+
+.grafik{position:relative;margin-top:6px}
+.grafik svg{display:block;width:100%;overflow:visible}
+.grafik .sumbu text{font-size:11px;fill:var(--ink-mute);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.grafik .kisi{stroke:rgba(26,29,46,.08);stroke-width:1}
+.grafik .nol{stroke:rgba(26,29,46,.3);stroke-width:1}
+.grafik .garis{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.legenda button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.legenda button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legenda i{width:16px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:150px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.tip span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.tip i{width:10px;height:3px;border-radius:2px;display:block}
+.tip em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jendela{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.jendela .f{flex:1;min-width:140px}
+.jendela input[type=range]{padding:0;min-height:36px;accent-color:var(--navy-900)}
+
+
+.kosong{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink-3)}
+.kosong b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:4px}
+progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
+
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:var(--r);padding:28px 26px;margin-bottom:16px}
+.hero h2{font-family:var(--serif);font-size:38px;line-height:1.05;font-weight:700;max-width:22ch;text-wrap:balance}
+.hero p{color:rgba(255,255,255,.78);max-width:70ch;margin-top:10px}
+.aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.aksi button{text-align:left;border:1px solid rgba(201,169,110,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.aksi button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.aksi strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-400)}
+.aksi span{font-size:13px;color:rgba(255,255,255,.78)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.isi ul,.isi ol{margin:6px 0 6px 20px}.isi li{margin:3px 0}
+.isi p{margin:6px 0;max-width:78ch}.isi h3{font-family:var(--serif);font-size:20px;margin:16px 0 2px}
+.isi code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rumus{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;overflow-x:auto}
+
+@media (max-width:900px){.kerja{grid-template-columns:1fr}.hero h2{font-size:30px}.wrap{padding:14px 14px 36px}.top-in{padding:12px 14px}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top,.kiri,.nav,.btn,.legenda,.jendela,.skip,.tak-cetak{display:none!important}
+  .wrap{padding:0;max-width:none}.kerja{display:block}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  section[data-view="beranda"],section[data-view="metode"],section[data-view="latihan"],.kosong{display:none!important}
+  .gulir{overflow:visible}.gulir table{min-width:0}
+  h3.sub{break-after:avoid}.grafik,svg{break-inside:avoid}
+  table.rapat{font-size:10px}table.rapat th{font-size:9px}table.rapat td.n{white-space:normal}
+  table.rapat th,table.rapat td{padding-left:4px;padding-right:4px}
+  .cetak-saja{display:block!important}
+}
+.cetak-saja{display:none}
+/* khusus Lab Biaya Hidrogen Hijau */
+.pilih-baris{flex-direction:row;flex-wrap:wrap}
+.pilih-baris label{flex:1;min-width:96px;justify-content:center}
+.tornado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(90px,1fr) auto;gap:8px 10px;align-items:center;font-size:12.5px}
+.tornado .t-nama{color:var(--ink-2);line-height:1.3}
+.tornado .rel{position:relative;height:16px;background:var(--cream);border-radius:5px}
+.tornado .isi-bar{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.tornado .tengah{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(26,29,46,.45)}
+.tornado .t-angka{font-size:11.5px;color:var(--ink-3);white-space:nowrap;text-align:right}
+.tumpuk{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px;background:var(--card);margin-top:10px}
+.tumpuk span{display:block;min-width:2px}
+.kunci-warna{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;margin-top:10px;font-size:12.5px}
+.kunci-warna div{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
+.kunci-warna span{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
+.kunci-warna i{width:11px;height:11px;border-radius:3px;display:block;flex:none}
+.kunci-warna em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.tugas{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.tugas h3{font-size:14.5px;margin-bottom:4px}
+.tugas .baris input{max-width:180px;border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;min-height:36px;font-variant-numeric:tabular-nums}
+.tugas.benar{border-color:rgba(5,112,79,.4);background:var(--ok-bg)}
+.skor{font-family:var(--serif);font-size:30px;font-weight:700}
+a.btn{text-decoration:none}
+#ubin{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media (max-width:900px){.kerja .kanan{order:-1}}
+@media (max-width:560px){.tornado{grid-template-columns:1fr}.tornado .t-angka{text-align:left;margin-bottom:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><circle cx="16.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/><path d="M11 10.6l3.5-1.9M11 13.4l3.5 1.9"/></svg></div>
+    <div class="brand">
+      <h1>Lab Biaya Hidrogen Hijau</h1>
+      <p>Berapa rupiah per kilogram hidrogen dari PLTS dan elektroliser, dihitung jam per jam</p>
+    </div>
+    <div class="top-sp"></div>
+    <nav class="nav" role="tablist" aria-label="Bagian lab">
+      <button role="tab" data-buka="beranda" aria-selected="true">Beranda</button>
+      <button role="tab" data-buka="hitung" aria-selected="false">Hitung LCOH</button>
+      <button role="tab" data-buka="rasio" aria-selected="false">Rasio &amp; sensitivitas</button>
+      <button role="tab" data-buka="latihan" aria-selected="false">Latihan</button>
+      <button role="tab" data-buka="metode" aria-selected="false">Cara hitung</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="utama">
+
+<!-- ───────────── BERANDA ───────────── -->
+<section data-view="beranda">
+  <div class="hero">
+    <h2>Berapa biaya satu kilogram hidrogen hijau?</h2>
+    <p>Hidrogen hijau dibuat dengan memecah air memakai listrik terbarukan. Harganya ditentukan oleh tiga hal: berapa mahal alatnya, berapa jam elektroliser bisa bekerja, dan berapa banyak listrik yang dibutuhkan per kilogram. Lab ini menghitung ketiganya jam per jam selama setahun, lalu merangkumnya menjadi biaya hidrogen terlevelisasi (LCOH).</p>
+    <div class="aksi">
+      <button type="button" data-buka="hitung"><strong>1. Hitung LCOH</strong><span>Atur PLTS, elektroliser, air, jaringan, dan biaya modal. Baca LCOH dan rinciannya.</span></button>
+      <button type="button" data-buka="rasio"><strong>2. Cari ukuran terbaik</strong><span>Berapa kWp PLTS per kW elektroliser yang paling murah, dan parameter mana yang paling berpengaruh.</span></button>
+      <button type="button" data-buka="latihan"><strong>3. Kerjakan latihan</strong><span>Empat soal hitung yang diperiksa langsung dari model.</span></button>
+    </div>
+  </div>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Yang bisa Anda kerjakan</h2>
+      <ul>
+        <li><b>Simulasi per jam.</b> Elektroliser mengikuti pasokan PLTS. Di bawah beban minimum ia berhenti, di atas kapasitasnya sisa listrik terbuang.</li>
+        <li><b>Bandingkan PEM dan alkaline.</b> Konsumsi energi, beban minimum, umur stack, dan harga yang berbeda.</li>
+        <li><b>Tambah listrik jaringan.</b> Jam operasi naik dan LCOH bisa turun, tetapi intensitas emisi ikut naik. Bandingkan dengan ambang hidrogen rendah karbon.</li>
+        <li><b>Cari rasio PLTS : elektroliser</b> yang memberi LCOH terendah, lalu uji sensitivitas ±20%.</li>
+      </ul>
+    </article>
+    <article class="card isi">
+      <h2>Kasus contoh: PLTS 20 MWp di Kupang</h2>
+      <p>Lab dibuka dengan PLTS 20 MWp dan elektroliser PEM 10 MW di sekitar Kupang, Nusa Tenggara Timur, daerah dengan penyinaran matahari tinggi. Air diambil dari unit pengolahan air laut.</p>
+      <div class="catatan warn"><b>Semua angka bawaan adalah angka contoh untuk latihan.</b> Harga alat, tarif, faktor emisi, dan kurs bukan data resmi dan bukan penawaran pemasok. Profil PLTS dibangkitkan dari posisi matahari dan hasil spesifik contoh, bukan data ukur lapangan.</div>
+      <p class="ket">Lab ini adalah alat belajar. Hasilnya indikatif dan tidak menggantikan studi kelayakan.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── KERJA: HITUNG & RASIO ───────────── -->
+<div class="kerja" id="kerja" hidden>
+  <aside class="kiri">
+    <div class="card">
+      <h2><span class="no">1</span>PLTS</h2>
+      <div class="grid">
+        <div class="f wide"><label for="lokasi">Lokasi</label><select id="lokasi"></select></div>
+        <div class="f"><label for="yieldPV">Hasil spesifik <span class="u">kWh/kWp·th</span></label><input id="yieldPV" type="number" step="10"></div>
+        <div class="f"><label for="pvKwp">Kapasitas PLTS <span class="u">kWp</span></label><input id="pvKwp" type="number" step="500"></div>
+        <div class="f"><label for="capexPV">CAPEX PLTS <span class="u">USD/kWp</span></label><input id="capexPV" type="number" step="10"></div>
+        <div class="f"><label for="omPV">O&amp;M PLTS <span class="u">% CAPEX/th</span></label><input id="omPV" type="number" step="0.1"></div>
+        <div class="f"><label for="degradasiPV">Penurunan PLTS <span class="u">%/th</span></label><input id="degradasiPV" type="number" step="0.1"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">2</span>Elektroliser</h2>
+      <div class="pilih pilih-baris" role="radiogroup" aria-label="Teknologi elektroliser">
+        <label><input type="radio" name="teknologi" value="pem" checked> PEM</label>
+        <label><input type="radio" name="teknologi" value="alk"> Alkaline</label>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div class="f"><label for="mw">Kapasitas <span class="u">MW listrik</span></label><input id="mw" type="number" step="0.5"></div>
+        <div class="f"><label for="kwhKg">Konsumsi energi <span class="u">kWh/kg</span></label><input id="kwhKg" type="number" step="0.5"></div>
+        <div class="f"><label for="bebanMin">Beban minimum <span class="u">%</span></label><input id="bebanMin" type="number" step="1"></div>
+        <div class="f"><label for="umurStack">Umur stack <span class="u">jam operasi</span></label><input id="umurStack" type="number" step="5000"></div>
+        <div class="f"><label for="degradasi">Degradasi <span class="u">% per 1.000 jam</span></label><input id="degradasi" type="number" step="0.01"></div>
+        <div class="f"><label for="gantiStack">Biaya ganti stack <span class="u">% CAPEX</span></label><input id="gantiStack" type="number" step="1"></div>
+        <div class="f"><label for="capexElz">CAPEX elektroliser <span class="u">USD/kW</span></label><input id="capexElz" type="number" step="50"></div>
+        <div class="f"><label for="omElz">O&amp;M elektroliser <span class="u">% CAPEX/th</span></label><input id="omElz" type="number" step="0.1"></div>
+        <div class="f"><label for="kompresi">Kompresi <span class="u">kWh/kg</span></label><input id="kompresi" type="number" step="0.1"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">3</span>Air dan jaringan</h2>
+      <div class="grid">
+        <div class="f"><label for="airLKg">Air baku <span class="u">L/kg H₂</span></label><input id="airLKg" type="number" step="1"></div>
+        <div class="f"><label for="hargaAir">Harga air <span class="u">Rp/m³</span></label><input id="hargaAir" type="number" step="1000"></div>
+        <div class="f wide"><label for="jaringan">Listrik jaringan</label><select id="jaringan"></select></div>
+        <div class="f"><label for="tarif">Tarif jaringan <span class="u">Rp/kWh</span></label><input id="tarif" type="number" step="10"></div>
+        <div class="f"><label for="faktorEmisi">Faktor emisi <span class="u">kgCO₂/kWh</span></label><input id="faktorEmisi" type="number" step="0.01"></div>
+        <div class="f"><label for="ambangEmisi">Ambang emisi <span class="u">kgCO₂e/kg H₂</span></label><input id="ambangEmisi" type="number" step="0.01"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="no">4</span>Keuangan</h2>
+      <div class="grid">
+        <div class="f"><label for="wacc">WACC <span class="u">%/th</span></label><input id="wacc" type="number" step="0.5"></div>
+        <div class="f"><label for="umur">Umur proyek <span class="u">tahun</span></label><input id="umur" type="number" step="1"></div>
+        <div class="f"><label for="lainPersen">Biaya lain <span class="u">% CAPEX</span></label><input id="lainPersen" type="number" step="1"></div>
+        <div class="f"><label for="kurs">Kurs <span class="u">Rp/USD</span></label><input id="kurs" type="number" step="100"></div>
+      </div>
+      <p class="ket">Biaya lain: tanah, interkoneksi, bangunan, pengembangan, dan tak terduga, sebagai persen CAPEX PLTS + elektroliser.</p>
+      <div class="baris">
+        <button type="button" class="btn pri" id="jalankan">Hitung ulang</button>
+        <button type="button" class="btn" id="kembalikan">Kembalikan angka contoh</button>
+      </div>
+      <p class="status" id="status-hitung" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <div class="kanan">
+    <section data-sisi="hitung">
+      <div class="card">
+        <h2>Hasil</h2>
+        <div class="tiles" id="ubin"></div>
+        <p class="ket" id="ket-hasil"></p>
+      </div>
+      <div class="card">
+        <h2>Dari mana biaya per kilogram berasal</h2>
+        <p class="ket">Setiap komponen sudah didiskonto dan dibagi produksi terdiskonto, jadi jumlahnya sama dengan LCOH.</p>
+        <div class="tumpuk" id="tumpuk" role="img" aria-label="Rincian LCOH per komponen"></div>
+        <div class="kunci-warna" id="kunci"></div>
+      </div>
+      <div class="card">
+        <h2>Satu minggu operasi</h2>
+        <p class="ket">Daya PLTS yang tersedia dan daya yang masuk ke elektroliser, per jam. Geser untuk memilih minggu.</p>
+        <div class="jendela">
+          <div class="f"><label for="minggu">Minggu ke- <span class="u" id="label-minggu"></span></label><input id="minggu" type="range" min="1" max="52" value="27"></div>
+        </div>
+        <div id="grafik-minggu"></div>
+      </div>
+      <div class="card">
+        <h2>Tahun per tahun</h2>
+        <div class="gulir"><table class="rapat" id="tabel-tahun"></table></div>
+      </div>
+    </section>
+
+    <section data-sisi="rasio" hidden>
+      <div class="card">
+        <h2>Rasio PLTS : elektroliser</h2>
+        <p class="ket">Elektroliser tetap, kapasitas PLTS diubah. PLTS terlalu kecil membuat elektroliser banyak menganggur. PLTS terlalu besar membuat banyak listrik terbuang. LCOH terendah ada di antaranya.</p>
+        <div class="tiles" id="ubin-rasio"></div>
+        <div id="grafik-rasio"></div>
+        <div class="gulir" style="margin-top:10px"><table class="rapat" id="tabel-rasio"></table></div>
+        <div class="baris"><button type="button" class="btn dark" id="pakai-terbaik">Pakai rasio terbaik</button></div>
+      </div>
+      <div class="card">
+        <h2>Sensitivitas ±20%</h2>
+        <p class="ket">Setiap parameter dinaikkan dan diturunkan 20% sementara parameter lain tetap. Batang terpanjang adalah parameter yang paling menentukan LCOH.</p>
+        <div class="tornado" id="tornado"></div>
+        <p class="ket"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--s3)"></i> parameter −20% &nbsp; <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--s2)"></i> parameter +20%</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ───────────── LATIHAN ───────────── -->
+<section data-view="latihan" hidden>
+  <div class="card">
+    <h2>Latihan hitung</h2>
+    <p class="ket">Kerjakan berurutan. Jawaban diperiksa dari model dengan toleransi 3%. Setiap soal menyebut pengaturan yang harus dipakai, jadi tekan "Kembalikan angka contoh" di tab Hitung LCOH sebelum mulai.</p>
+    <div id="daftar-tugas"></div>
+    <div class="baris"><span class="skor" id="skor">0/4</span><span class="muted small">soal benar</span></div>
+  </div>
+</section>
+
+<!-- ───────────── METODE ───────────── -->
+<section data-view="metode" hidden>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Rumus LCOH</h2>
+      <p>LCOH adalah harga jual rata-rata yang membuat nilai kini pendapatan sama dengan nilai kini seluruh biaya selama umur proyek.</p>
+      <div class="rumus">LCOH = [ CAPEX + Σ<sub>t</sub> (O&amp;M<sub>t</sub> + ganti stack<sub>t</sub> + listrik jaringan<sub>t</sub> + air<sub>t</sub>) / (1+r)<sup>t</sup> ] ÷ Σ<sub>t</sub> H₂<sub>t</sub> / (1+r)<sup>t</sup></div>
+      <p>r adalah WACC, t tahun ke-1 sampai umur proyek, H₂<sub>t</sub> produksi tahun t dalam kg. CAPEX dibayar di tahun ke-0.</p>
+      <h3>Operasi per jam</h3>
+      <ul>
+        <li>P<sub>PLTS</sub> = profil 1 kWp × kapasitas × (1 − penurunan)<sup>t−1</sup>.</li>
+        <li>Bila P<sub>PLTS</sub> ≥ beban minimum: P<sub>masuk</sub> = min(P<sub>PLTS</sub>, kapasitas). Bila kurang: elektroliser berhenti, kecuali jaringan dipilih untuk menjaga beban minimum.</li>
+        <li>H₂ per jam = P<sub>masuk</sub> ÷ (konsumsi energi × faktor degradasi + kompresi).</li>
+        <li>Faktor degradasi = 1 + degradasi% × jam sejak ganti stack ÷ 1.000. Stack diganti ketika jam operasinya mencapai umur stack.</li>
+      </ul>
+      <h3>Emisi</h3>
+      <p>Intensitas emisi = listrik jaringan × faktor emisi ÷ hidrogen yang dihasilkan. Listrik PLTS dihitung nol emisi. Emisi dari pembuatan alat, air, dan pengangkutan tidak dihitung.</p>
+      <p>Ambang bawaan 3,38 kgCO₂e/kg H₂ mengikuti ambang bahan bakar terbarukan asal non-biologis (RFNBO) di Uni Eropa, yaitu 70% di bawah acuan fosil 94 gCO₂e/MJ. Di sini angka itu dipakai sebagai contoh pembanding, bukan aturan yang berlaku di Indonesia.</p>
+    </article>
+    <article class="card isi">
+      <h2>Angka yang perlu dipahami</h2>
+      <ul>
+        <li><b>39,4 kWh/kg</b> adalah nilai kalor atas (HHV) hidrogen. Elektroliser nyata memakai sekitar 50–58 kWh/kg di tingkat sistem, termasuk pompa, pendingin, dan pemurnian.</li>
+        <li><b>9 liter air</b> secara stoikiometri untuk 1 kg hidrogen. Pengolahan air menambah kebutuhan air baku, sehingga angka 15 L/kg di sini sudah termasuk air yang terbuang saat pemurnian (angka contoh).</li>
+        <li><b>Faktor kapasitas</b> elektroliser yang hanya mengikuti PLTS biasanya 25–35%. Itulah sebabnya CAPEX sangat berpengaruh: alat mahal hanya bekerja sepertiga waktu.</li>
+        <li><b>Beban minimum</b> PEM lebih rendah daripada alkaline, sehingga PEM bisa memanfaatkan pagi dan sore yang redup.</li>
+      </ul>
+      <h3>Yang tidak dimodelkan</h3>
+      <ul>
+        <li>Baterai atau penyimpanan hidrogen untuk memperhalus pasokan ke pembeli.</li>
+        <li>Penjualan oksigen, panas sisa, dan listrik PLTS yang terbuang.</li>
+        <li>Pajak, insentif, inflasi biaya, dan struktur pendanaan rinci.</li>
+        <li>Biaya pengangkutan dan distribusi hidrogen ke pembeli.</li>
+      </ul>
+      <div class="catatan warn">Semua angka bawaan adalah angka contoh. Untuk studi sungguhan, pakai penawaran pemasok, data radiasi terukur, dan tarif yang berlaku saat itu.</div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<script src="pv-bess-engine.js?v=1"></script>
+<script src="lcoh-engine.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const E = window.LCOH, PV = window.PVBESS;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const F = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const angka = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, '−') : '–';
+const ubin = (l, v, k, utama) => `<div class="tile${utama ? ' utama' : ''}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${k ? `<div class="k">${esc(k)}</div>` : ''}</div>`;
+const pesan = (id, teks, jenis) => { const el = F(id); el.textContent = teks || ''; el.className = 'status' + (jenis ? ' ' + jenis : ''); };
+
+const ANGKA = ['yieldPV', 'pvKwp', 'capexPV', 'omPV', 'degradasiPV', 'mw', 'kwhKg', 'bebanMin', 'umurStack', 'degradasi', 'gantiStack', 'capexElz', 'omElz', 'kompresi',
+  'airLKg', 'hargaAir', 'tarif', 'faktorEmisi', 'ambangEmisi', 'wacc', 'umur', 'lainPersen', 'kurs'];
+const KOMPONEN = [
+  ['elz', 'CAPEX elektroliser', 'var(--s1)'], ['pv', 'CAPEX PLTS', 'var(--gold-500)'], ['lain', 'Biaya modal lain', '#9aa0b8'],
+  ['om', 'O&M tetap', 'var(--s3)'], ['stack', 'Ganti stack', 'var(--s4)'], ['listrik', 'Listrik jaringan', 'var(--s2)'], ['air', 'Air', '#4fb3d9']
+];
+const state = { tab: 'beranda', h: null, profil: null, profilKunci: '' };
+
+/* ───────────── masukan ───────────── */
+F('lokasi').innerHTML = Object.entries(E.LOKASI).map(([k, l]) => `<option value="${k}">${esc(l.nama)}</option>`).join('');
+F('jaringan').innerHTML = Object.entries(E.MODE_JARINGAN).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
+function isi(p) {
+  ANGKA.forEach((k) => { F(k).value = p[k]; });
+  F('lokasi').value = p.lokasi; F('jaringan').value = p.jaringan;
+  $$('input[name=teknologi]').forEach((r) => { r.checked = r.value === p.teknologi; });
+}
+function baca() {
+  const p = { lokasi: F('lokasi').value, jaringan: F('jaringan').value, teknologi: ($('input[name=teknologi]:checked') || {}).value || 'pem' };
+  ANGKA.forEach((k) => { p[k] = E.num(F(k).value, E.BAWAAN[k]); });
+  return E.lengkapi(p);
+}
+function profil(p) {
+  const kunci = p.lokasi + '|' + p.yieldPV;
+  if (state.profilKunci !== kunci) { state.profil = E.profilPV(p, PV); state.profilKunci = kunci; }
+  return state.profil;
+}
+F('lokasi').addEventListener('change', () => { F('yieldPV').value = E.LOKASI[F('lokasi').value].yield; hitungUlang(); });
+$$('input[name=teknologi]').forEach((r) => r.addEventListener('change', () => {
+  const t = E.TEKNOLOGI[r.value];
+  F('kwhKg').value = t.kwhKg; F('bebanMin').value = t.bebanMin; F('umurStack').value = t.umurStack; F('degradasi').value = t.degradasi;
+  F('gantiStack').value = t.gantiStack; F('capexElz').value = t.capex; F('omElz').value = t.om; hitungUlang();
+}));
+let tunda; $$('.kiri input[type=number], #jaringan').forEach((el) => el.addEventListener('change', () => { clearTimeout(tunda); tunda = setTimeout(hitungUlang, 120); }));
+F('jalankan').addEventListener('click', hitungUlang);
+F('kembalikan').addEventListener('click', () => { isi(E.BAWAAN); hitungUlang(); pesan('status-hitung', 'Angka contoh dipulihkan.', 'ok'); });
+
+/* ───────────── grafik garis sederhana ───────────── */
+function tikRapi(lo, hi, n) {
+  const kasar = (hi - lo) / n || 1, p = Math.pow(10, Math.floor(Math.log10(kasar))), f = kasar / p;
+  const langkah = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, o = [];
+  for (let v = Math.floor(lo / langkah) * langkah; v < hi + langkah * 0.999; v += langkah) o.push(Math.abs(v) < langkah * 1e-9 ? 0 : v);
+  return o;
+}
+function grafik(wadah, cfg) {
+  wadah.classList.add('grafik');
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 230, m = { l: 56, r: 14, t: 16, b: 24 }, N = cfg.seri[0].data.length;
+    let lo = cfg.lo != null ? cfg.lo : 0, hi = -Infinity;
+    cfg.seri.forEach((s) => s.data.forEach((v) => { if (v > hi) hi = v; if (cfg.lo == null && v < lo) lo = v; }));
+    if (!(hi > lo)) hi = lo + 1;
+    const tik = tikRapi(lo, hi, 4); lo = Math.min(lo, tik[0]); hi = tik[tik.length - 1];
+    const xs = cfg.x || cfg.seri[0].data.map((_, i) => i), x0 = xs[0], x1 = xs[N - 1];
+    const x = (i) => m.l + (W - m.l - m.r) * (N > 1 ? (xs[i] - x0) / (x1 - x0) : 0.5), y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const tx = cfg.tikX ? cfg.tikX(N, W) : (() => { const o = []; let akhir = -Infinity; for (let i = 0; i < N; i++) { if (x(i) - akhir >= 40 && (i === N - 1 || W - m.r - x(i) >= 20)) { o.push(i); akhir = x(i); } } return o; })();
+    const jalur = (d) => d.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    const legenda = cfg.seri.length > 1 ? `<div class="legenda">${cfg.seri.map((s) => `<button type="button" aria-pressed="true" tabindex="-1"><i style="background:${s.warna}"></i>${esc(s.nama)}</button>`).join('')}</div>` : '';
+    wadah.innerHTML = legenda + `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+      <g class="sumbu">${tik.map((v) => `<line class="${v === 0 ? 'nol' : 'kisi'}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(cfg.fmtY(v))}</text>`).join('')}
+      ${tx.map((i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle'}">${esc(cfg.labelX(i))}</text>`).join('')}
+      ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 5}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+      ${cfg.seri.map((s) => s.isi ? `<path d="${jalur(s.data)}L${x(N - 1)} ${y(lo)}L${x(0)} ${y(lo)}Z" fill="${s.warna}" opacity=".18"/>` : '').join('')}
+      ${cfg.seri.map((s) => `<path class="garis" d="${jalur(s.data)}" stroke="${s.warna}"/>`).join('')}
+      ${cfg.tanda != null ? `<circle cx="${x(cfg.tanda)}" cy="${y(cfg.seri[0].data[cfg.tanda])}" r="5.5" fill="var(--gold-500)" stroke="#fff" stroke-width="2"/>` : ''}
+      <g class="sorot" hidden><line class="nol" y1="${m.t}" y2="${H - m.b}"/>${cfg.seri.map((s) => `<circle r="4" fill="${s.warna}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+      <rect class="tangkap" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>
+    </svg><div class="tip" hidden></div>`;
+    const svg = $('svg', wadah), sorot = $('.sorot', wadah), tip = $('.tip', wadah), tangkap = $('.tangkap', wadah);
+    const gerak = (ev) => {
+      const k = svg.getBoundingClientRect(), px = (ev.clientX - k.left) * W / k.width;
+      let i = 0, best = Infinity; for (let j = 0; j < N; j++) { const d = Math.abs(x(j) - px); if (d < best) { best = d; i = j; } }
+      sorot.removeAttribute('hidden'); const g = $('line', sorot); g.setAttribute('x1', x(i)); g.setAttribute('x2', x(i));
+      $$('circle', sorot).forEach((c, j) => { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(cfg.seri[j].data[i])); });
+      tip.hidden = false;
+      tip.innerHTML = `<b>${esc(cfg.labelTip(i))}</b>` + cfg.seri.map((s) => `<div><span><i style="background:${s.warna}"></i>${esc(s.nama)}</span><em>${esc(cfg.fmtTip(s.data[i]))}</em></div>`).join('') + (cfg.tambahTip ? cfg.tambahTip(i) : '');
+      const kiri = x(i) * k.width / W; tip.style.left = Math.min(Math.max(4, kiri + 12), wadah.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = (svg.offsetTop + 8) + 'px';
+    };
+    tangkap.addEventListener('pointermove', gerak); tangkap.addEventListener('pointerdown', gerak);
+    tangkap.addEventListener('pointerleave', () => { sorot.setAttribute('hidden', ''); tip.hidden = true; });
+  };
+  wadah._gambar();
+}
+let tundaUkur; window.addEventListener('resize', () => { clearTimeout(tundaUkur); tundaUkur = setTimeout(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()), 150); });
+
+/* ───────────── tampil: hitung ───────────── */
+function hitungUlang() {
+  const p = baca(), pv = profil(p);
+  const h = E.hitung(p, pv);
+  state.h = h;
+  const rp = (v) => 'Rp ' + angka(v);
+  F('ubin').innerHTML =
+    ubin('LCOH', rp(h.lcohRp) + '/kg', '≈ USD ' + angka(h.lcohUsd, 2) + '/kg', true) +
+    ubin('Produksi tahun pertama', angka(h.kgTahun1 / 1000, 1) + ' ton', 'rata-rata ' + angka(h.tonRata, 1) + ' ton/th') +
+    ubin('Faktor kapasitas elektroliser', angka(h.cf1 * 100, 1) + '%', angka(h.jamOp1) + ' jam beroperasi') +
+    ubin('Listrik PLTS terbuang', angka(h.buangPersen, 1) + '%', 'rasio PLTS : elektroliser ' + angka(h.rasio, 2)) +
+    ubin('Intensitas emisi', angka(h.emisi, 2) + ' kgCO₂e/kg', h.lolosEmisi ? 'di bawah ambang ' + angka(p.ambangEmisi, 2) : 'melewati ambang ' + angka(p.ambangEmisi, 2)) +
+    ubin('CAPEX total', 'USD ' + angka(h.capex / 1e6, 1) + ' juta', 'Rp ' + angka(h.capex * p.kurs / 1e9, 0) + ' miliar');
+  F('ket-hasil').textContent = (h.gantiStack.length ? `Stack diganti pada tahun ke-${h.gantiStack.join(', ')}. ` : 'Stack tidak perlu diganti selama umur proyek. ') +
+    (p.jaringan !== 'tanpa' ? `Listrik jaringan menyumbang ${angka(h.porsiGrid, 1)}% energi masuk elektroliser.` : 'Elektroliser hanya memakai listrik PLTS.');
+  // rincian
+  const total = KOMPONEN.reduce((s, [k]) => s + h.bagian[k], 0) || 1;
+  F('tumpuk').innerHTML = KOMPONEN.filter(([k]) => h.bagian[k] > 1e-6).map(([k, n, w]) => `<span title="${esc(n)}" style="flex:${h.bagian[k] / total};background:${w}"></span>`).join('');
+  F('kunci').innerHTML = KOMPONEN.map(([k, n, w]) => `<div><span><i style="background:${w}"></i>${esc(n)}</span><em>Rp ${angka(h.bagian[k] * p.kurs)} · ${angka(h.bagian[k] / total * 100, 0)}%</em></div>`).join('');
+  // tabel tahun
+  F('tabel-tahun').innerHTML = `<thead><tr><th class="n">Tahun</th><th class="n">H₂ [ton]</th><th class="n">Jam operasi</th><th class="n">kWh/kg</th><th class="n">Listrik jaringan [MWh]</th><th class="n">Terbuang [MWh]</th><th class="n">Ganti stack [USD]</th></tr></thead><tbody>` +
+    h.tahun.map((t) => `<tr><td class="n">${t.tahun}</td><td class="n">${angka(t.kg / 1000, 1)}</td><td class="n">${angka(t.jamOp)}</td><td class="n">${angka(t.kwhPerKg, 1)}</td><td class="n">${angka(t.eGrid / 1000)}</td><td class="n">${angka(t.buang / 1000)}</td><td class="n">${t.stack ? angka(t.stack) : '–'}</td></tr>`).join('') + '</tbody>';
+  gambarMinggu();
+  if (state.tab === 'rasio') tampilRasio();
+  else state.rasioBasi = true;
+  pesan('status-hitung', 'Dihitung ulang: LCOH Rp ' + angka(h.lcohRp) + '/kg.', 'ok');
+  periksaSemua(false);
+}
+function gambarMinggu() {
+  const h = state.h, p = h.p, pv = profil(p), w = +F('minggu').value, awal = (w - 1) * 168;
+  const P = p.mw * 1000, Pmin = P * p.bebanMin / 100;
+  const ada = [], masuk = [];
+  for (let i = 0; i < 168; i++) {
+    const a = pv[awal + i] * p.pvKwp / 1000;
+    let m = 0;
+    if (p.jaringan === 'penuh') m = P / 1000;
+    else if (a * 1000 >= Pmin && a > 0) m = Math.min(a, P / 1000);
+    else if (p.jaringan === 'minimum') m = Pmin / 1000;
+    ada.push(a); masuk.push(m);
+  }
+  const hari = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+  F('label-minggu').textContent = '(' + w + ')';
+  grafik(F('grafik-minggu'), {
+    judul: 'Daya PLTS dan daya masuk elektroliser selama satu minggu', satuan: 'MW', tinggi: 220,
+    seri: [{ nama: 'PLTS tersedia', data: ada, warna: 'var(--gold-500)', isi: true }, { nama: 'Masuk elektroliser', data: masuk, warna: 'var(--s1)' }],
+    fmtY: (v) => angka(v, v < 10 && v % 1 ? 1 : 0), fmtTip: (v) => angka(v, 2) + ' MW',
+    labelX: (i) => 'Hari ' + (Math.floor(i / 24) + 1), tikX: () => [0, 24, 48, 72, 96, 120, 144],
+    labelTip: (i) => 'Hari ' + (Math.floor(i / 24) + 1) + ', jam ' + String(i % 24).padStart(2, '0') + '.00'
+  });
+}
+F('minggu').addEventListener('input', () => state.h && gambarMinggu());
+
+/* ───────────── tampil: rasio & sensitivitas ───────────── */
+function tampilRasio() {
+  state.rasioBasi = false;
+  const p = state.h.p, pv = profil(p);
+  const s = E.sapuRasio(p, pv), iTerbaik = s.titik.indexOf(s.terbaik);
+  state.sapu = s;
+  F('ubin-rasio').innerHTML = ubin('Rasio terbaik', angka(s.terbaik.rasio, 1) + ' kWp/kW', 'PLTS ' + angka(s.terbaik.rasio * p.mw, 1) + ' MWp untuk ' + angka(p.mw, 1) + ' MW', true) +
+    ubin('LCOH terendah', 'Rp ' + angka(s.terbaik.lcohRp) + '/kg', '≈ USD ' + angka(s.terbaik.lcohUsd, 2) + '/kg') +
+    ubin('Pengaturan sekarang', angka(state.h.rasio, 2) + ' kWp/kW', 'Rp ' + angka(state.h.lcohRp) + '/kg');
+  grafik(F('grafik-rasio'), {
+    judul: 'LCOH terhadap rasio PLTS : elektroliser', satuan: 'Rp ribu/kg', tinggi: 230, lo: Math.floor(Math.min(...s.titik.map((t) => t.lcohRp)) / 1000 * 0.8),
+    x: s.titik.map((t) => t.rasio), seri: [{ nama: 'LCOH', data: s.titik.map((t) => t.lcohRp / 1000), warna: 'var(--s1)' }], tanda: iTerbaik,
+    fmtY: (v) => angka(v), fmtTip: (v) => 'Rp ' + angka(v * 1000) + '/kg',
+    labelX: (i) => angka(s.titik[i].rasio, 1), labelTip: (i) => 'Rasio ' + angka(s.titik[i].rasio, 1) + ' kWp/kW',
+    tambahTip: (i) => `<div><span>Faktor kapasitas</span><em>${angka(s.titik[i].cf * 100, 1)}%</em></div><div><span>PLTS terbuang</span><em>${angka(s.titik[i].buang, 1)}%</em></div>`
+  });
+  F('tabel-rasio').innerHTML = `<thead><tr><th class="n">Rasio [kWp/kW]</th><th class="n">PLTS [MWp]</th><th class="n">LCOH [Rp/kg]</th><th class="n">Faktor kapasitas</th><th class="n">Terbuang</th></tr></thead><tbody>` +
+    s.titik.map((t, i) => `<tr${i === iTerbaik ? ' class="tegas"' : ''}><td class="n">${angka(t.rasio, 1)}</td><td class="n">${angka(t.rasio * p.mw, 1)}</td><td class="n">${angka(t.lcohRp)}</td><td class="n">${angka(t.cf * 100, 1)}%</td><td class="n">${angka(t.buang, 1)}%</td></tr>`).join('') + '</tbody>';
+  // tornado
+  const se = E.sensitivitas(p, pv, null, 20);
+  state.sens = se;
+  const maks = Math.max(...se.baris.map((b) => Math.max(Math.abs(b.rendah - se.dasar), Math.abs(b.tinggi - se.dasar)))) || 1;
+  const pos = (v) => 50 + (v - se.dasar) / maks * 50;
+  F('tornado').innerHTML = se.baris.filter((b) => b.rentang > se.dasar * 0.002).map((b) => {
+    const a = pos(b.rendah), c = pos(b.tinggi);
+    const bar = (u, warna) => { const l = Math.min(50, u), w = Math.abs(u - 50); return `<span class="isi-bar" style="left:${l}%;width:${w}%;background:${warna}"></span>`; };
+    return `<div class="t-nama">${esc(b.nama)}</div><div class="rel">${bar(a, 'var(--s3)')}${bar(c, 'var(--s2)')}<span class="tengah"></span></div>` +
+      `<div class="t-angka">Rp ${angka(b.rendah * p.kurs / 1000)} – ${angka(b.tinggi * p.kurs / 1000)} ribu</div>`;
+  }).join('');
+}
+F('pakai-terbaik').addEventListener('click', () => { if (!state.sapu) return; F('pvKwp').value = Math.round(state.sapu.terbaik.rasio * baca().mw * 1000); hitungUlang(); tampilRasio(); });
+
+/* ───────────── latihan ───────────── */
+// Setiap soal menghitung jawabannya sendiri dari angka contoh, jadi tidak bergantung pada isian di layar.
+const TUGAS = [
+  { judul: 'LCOH kasus contoh', soal: 'Dengan angka contoh (PEM 10 MW, PLTS 20 MWp, tanpa jaringan), berapa LCOH dalam ribu rupiah per kg?', satuan: 'ribu Rp/kg',
+    benar: (pv) => E.hitung(E.BAWAAN, pv).lcohRp / 1000 },
+  { judul: 'Ganti ke alkaline', soal: 'Pilih teknologi Alkaline (angka bawaannya ikut berganti), sisanya angka contoh. Berapa faktor kapasitas elektroliser tahun pertama, dalam persen?', satuan: '%',
+    benar: (pv) => { const t = E.TEKNOLOGI.alk; return E.hitung(Object.assign({}, E.BAWAAN, { teknologi: 'alk', kwhKg: t.kwhKg, bebanMin: t.bebanMin, umurStack: t.umurStack, degradasi: t.degradasi, gantiStack: t.gantiStack, capexElz: t.capex, omElz: t.om }), pv).cf1 * 100; } },
+  { judul: 'Rasio terbaik', soal: 'Dengan angka contoh, buka tab Rasio & sensitivitas. Berapa rasio PLTS : elektroliser (kWp per kW) yang memberi LCOH terendah?', satuan: 'kWp/kW', toleransi: 0.001,
+    benar: (pv) => E.sapuRasio(E.BAWAAN, pv).terbaik.rasio },
+  { judul: 'Jaringan dan emisi', soal: 'Pilih "Jaringan menutup kekurangan sampai penuh", sisanya angka contoh. Berapa intensitas emisinya dalam kgCO₂e per kg H₂? Apakah masih di bawah ambang?', satuan: 'kgCO₂e/kg',
+    benar: (pv) => E.hitung(Object.assign({}, E.BAWAAN, { jaringan: 'penuh' }), pv).emisi }
+];
+function tampilTugas() {
+  F('daftar-tugas').innerHTML = TUGAS.map((t, i) => `<div class="tugas" id="tugas-${i}"><h3>${i + 1}. ${esc(t.judul)}</h3><p class="small">${esc(t.soal)}</p>
+    <div class="baris"><label class="small" for="jawab-${i}">Jawaban <span class="muted">[${esc(t.satuan)}]</span></label><input id="jawab-${i}" type="text" inputmode="decimal" autocomplete="off">
+    <button type="button" class="btn" data-periksa="${i}">Periksa</button></div><p class="status" id="hasil-${i}" role="status" aria-live="polite"></p></div>`).join('');
+}
+function periksa(i, tampil) {
+  const t = TUGAS[i], pv = E.profilPV(E.BAWAAN, PV), kunci = t.benar(pv), jawab = F('jawab-' + i).value.trim();
+  if (!jawab) { if (tampil) pesan('hasil-' + i, 'Isi jawaban dulu.', 'warn'); return false; }
+  const ok = E.periksa(jawab, kunci, t.toleransi);
+  F('tugas-' + i).classList.toggle('benar', ok);
+  if (tampil) pesan('hasil-' + i, ok ? `Benar. Nilai model ${angka(kunci, kunci < 10 ? 2 : 1)} ${t.satuan}.` : 'Belum tepat. Periksa pengaturannya, hitung ulang, lalu baca lagi hasilnya.', ok ? 'ok' : 'bad');
+  return ok;
+}
+function periksaSemua(tampil) { const n = TUGAS.filter((_, i) => F('jawab-' + i) && F('jawab-' + i).value.trim() && periksa(i, tampil)).length; F('skor').textContent = n + '/' + TUGAS.length; }
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-periksa]'); if (b) { periksa(+b.dataset.periksa, true); periksaSemua(false); } });
+
+/* ───────────── navigasi ───────────── */
+function buka(nama) {
+  state.tab = nama;
+  $$('.nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.buka === nama)));
+  const kerja = nama === 'hitung' || nama === 'rasio';
+  F('kerja').hidden = !kerja;
+  $$('section[data-view]').forEach((s) => { s.hidden = s.dataset.view !== nama; });
+  $$('[data-sisi]').forEach((s) => { s.hidden = s.dataset.sisi !== nama; });
+  if (nama === 'rasio' && (state.rasioBasi || !state.sapu)) tampilRasio();
+  requestAnimationFrame(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()));
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+isi(E.BAWAAN);
+tampilTugas();
+hitungUlang();
+window.__lcoh = state;
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,8 @@ node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhos
 node tests/manajer-energi.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan lima kasus di Chromium
 node tests/pv-bess.test.mjs         # tanpa browser; dengan BASE=http://localhost:8080 ikut menjalankan lab PLTS + baterai di Chromium
 node tests/prakiraan-beban.test.mjs # tanpa browser; dengan BASE ikut membuka Lab Prakiraan Beban dan serah terima ke lab PLTS + baterai
+node tests/lcoh-hidrogen.test.mjs  # tanpa browser; dengan BASE ikut membuka Lab Biaya Hidrogen Hijau di 1366 dan 390 px
+node tests/bess-jaringan.test.mjs  # tanpa browser; dengan BASE ikut membuka Lab BESS Layanan Jaringan di 1366 dan 390 px
 BASE=http://localhost:8080 node tests/daftar-slide.test.mjs  # daftar modul satu layar: slide per unit kerja, tombol Kembali
 node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
@@ -33,6 +35,9 @@ node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://loca
 node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
 node tests/skema-sertifikasi.test.mjs # tanpa browser: data skema resmi (lembaga, peta unit → modul) dan penjaga bahwa aplikasi tidak lagi memuat panel Sertifikasi
 node tests/seo-kurikulum-peran.test.mjs # tanpa browser: halaman SEO, llms.txt, dan manual sejalan dengan kurikulum per peran (peran, skema, status uji; tanpa sisa L1–L6)
+node tests/institusi.test.mjs          # tanpa browser: halaman /institusi/ tanpa harga karangan, dengan disclaimer, WA sebagai teks, masuk sitemap dan footer
+node tests/materi-tambahan.test.mjs   # tanpa browser: modul tambahan (6T.11 pembiayaan hijau) lolos cek format dan terpasang di S19; dengan ESA_URL ikut membuka tab Materi dan kuisnya
+ESA_URL=http://127.0.0.1:8080 node tests/ringkasan-kursus.test.mjs # browser: ringkasan kursus per peran (hitungan jam/minggu, dialog, tombol sebaris "Semua peran" di ponsel)
 node tests/akses-lintas-perangkat.test.mjs # tanpa browser/jaringan; dengan ESA_URL=http://localhost:8080 ikut menguji login di perangkat baru: akun berbayar tidak diminta bayar lagi
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
@@ -414,6 +419,40 @@ Menjaga mesin hitung `prakiraan-beban-engine.js` dan halaman `prakiraan-beban.ht
   dan serah terima profil ke `pv-bess.html?dari=prakiraan`;
 - dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan, serah terima
   memilih preset sistem pulau, tanpa galat.
+
+### `lcoh-hidrogen.test.mjs` — Lab Biaya Hidrogen Hijau (Hydrogen Academy)
+
+Menjaga mesin hitung `lcoh-engine.js` dan halaman `lcoh-hidrogen.html`:
+
+- angka bawaan berlabel angka contoh; teknologi PEM dan alkaline lengkap;
+  konsumsi energi tidak boleh di bawah HHV 39,4 kWh/kg;
+- neraca energi per jam (PLTS = dipakai + terbuang), beban minimum
+  menghentikan elektroliser;
+- LCOH = jumlah komponen per kg dan sama dengan CAPEX × CRF / produksi untuk
+  kasus tangan dengan profil datar;
+- arah pengaruh CAPEX, WACC, dan listrik jaringan (faktor kapasitas, emisi,
+  ganti stack); rasio PLTS : elektroliser termurah ada di tengah sapuan;
+  sensitivitas terurut;
+- pendaftaran di Hydrogen Academy (S14), panduan dengan istilah yang ada di
+  halaman, peran Engineer dan Ahli Ekonomi Hidrogen;
+- dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan, latihan pertama
+  dijawab benar, tanpa galat.
+
+### `bess-jaringan.test.mjs` — Lab BESS Layanan Jaringan (Baterai & BESS Academy)
+
+Menjaga mesin hitung `bess-jaringan-engine.js` dan halaman `bess-jaringan.html`:
+
+- angka bawaan berlabel angka contoh, bukan data PLN;
+- laju jatuh awal frekuensi dan deviasi kuasi-tunak sama dengan hitungan
+  tangan; siang (PLTD lebih sedikit) lebih rawan daripada malam;
+- baterai menaikkan titik terendah frekuensi; daya minimum tepat di batas
+  ambang; cadangan putar kurang membuat frekuensi tidak pulih;
+- regulasi: neraca SoC dengan efisiensi, rugi tidak negatif, sinyal berbenih
+  dapat diulang, kapasitas lebih besar memberi ketahanan lebih lama;
+- pendaftaran di Baterai & BESS Academy (S15), panduan dengan istilah yang ada
+  di halaman, peran Ahli BESS Skala Utilitas;
+- dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan, tombol daya
+  minimum dan latihan pertama berjalan, tanpa galat.
 
 ### `daftar-slide.test.mjs` — Daftar modul satu layar
 
