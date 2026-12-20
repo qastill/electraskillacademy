@@ -6094,6 +6094,23 @@ function esaLoadQuizBank(cb) {
 }
 window.esaLoadQuizBank = esaLoadQuizBank;
 
+// Academy yang punya bank soal sendiri di /data/kuis/<jalur>.js. Daftar ini
+// dijaga tests/quiz-coverage.test.mjs supaya selalu sama dengan isi folder.
+var ESA_KUIS_JALUR = [];
+function esaJalurAsalModul(module, code, trackId) {
+  if (module && module.bersama && module.jalurAsal) return module.jalurAsal;
+  if (typeof CURRICULUM !== 'undefined') {
+    var asal = Object.keys(CURRICULUM).find(function (t) { return (CURRICULUM[t] || []).some(function (x) { return x.code === code && !x.bersama; }); });
+    if (asal) return asal;
+  }
+  return trackId || null;
+}
+function esaBerkasKuisJalur(module, code, trackId) {
+  var asal = esaJalurAsalModul(module, code, trackId);
+  return asal && ESA_KUIS_JALUR.indexOf(asal) >= 0 ? '/data/kuis/' + asal + '.js' : null;
+}
+window.esaBerkasKuisJalur = esaBerkasKuisJalur;
+
 // Lazy-loader data okupasi SKTTK (/peta-karir-okupasi-min.js). Hanya dipakai
 // panel "Mendukung Sertifikasi SKTTK" di halaman modul.
 function esaLoadSkttk(cb) {
@@ -9073,11 +9090,17 @@ function openModul(code, trackId, levelId) {
   // Jalur dengan bank soal sendiri (TRACK_EXTRA[track].quizBank, mis. S6) memuat
   // berkas itu setelah bank bersama, lalu renderQuiz() menggabungkannya.
   const quizBankJalur = (typeof TRACK_EXTRA !== 'undefined' && TRACK_EXTRA[trackId]) ? TRACK_EXTRA[trackId].quizBank : null;
+  // Bank soal per Academy (/data/kuis/<jalur>.js → window.QUIZ_BANK_KUIS) dipilih
+  // menurut jalur ASAL modul, bukan Academy tempat modul dibuka: modul bersama
+  // membawa soalnya sendiri ke mana pun ia ditampilkan.
+  const kuisJalur = esaBerkasKuisJalur(module, code, trackId);
   esaLoadQuizBank(function () {
-    if (!quizBankJalur) { renderQuiz(module); return; }
-    esaMuatSekali(quizBankJalur, function () {
-      if (currentModuleCode === code) renderQuiz(module);
-    }, function () { if (typeof window.QUIZ_BANK_S6 === 'undefined') window.QUIZ_BANK_S6 = {}; });
+    const tunggu = [quizBankJalur, kuisJalur].filter(Boolean);
+    if (!tunggu.length) { renderQuiz(module); return; }
+    let sisa = tunggu.length;
+    const selesai = function () { if (--sisa === 0 && currentModuleCode === code) renderQuiz(module); };
+    if (quizBankJalur) esaMuatSekali(quizBankJalur, selesai, function () { if (typeof window.QUIZ_BANK_S6 === 'undefined') window.QUIZ_BANK_S6 = {}; });
+    if (kuisJalur) esaMuatSekali(kuisJalur, selesai, function () { if (typeof window.QUIZ_BANK_KUIS === 'undefined') window.QUIZ_BANK_KUIS = {}; });
   });
 
   // Reset tabs
@@ -9323,7 +9346,10 @@ function renderQuiz(module) {
   const bankUtama = (typeof QUIZ_BANK !== 'undefined' && QUIZ_BANK[module.code]) ? QUIZ_BANK[module.code] : [];
   const bankTambahan = (window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[module.code]) ? window.QUIZ_BANK_EXT[module.code] : [];
   const bankJalur = (window.QUIZ_BANK_S6 && window.QUIZ_BANK_S6[module.code]) ? window.QUIZ_BANK_S6[module.code] : [];
-  const gabungan = [].concat(bankJalur, bankUtama, bankTambahan);
+  // Bank soal per Academy (data/kuis/<jalur>.js): melengkapi setiap modul
+  // sampai sekurang-kurangnya 10 soal miliknya sendiri.
+  const bankAcademy = (window.QUIZ_BANK_KUIS && window.QUIZ_BANK_KUIS[module.code]) ? window.QUIZ_BANK_KUIS[module.code] : [];
+  const gabungan = [].concat(bankJalur, bankUtama, bankTambahan, bankAcademy);
   const handcrafted = gabungan.length > 0 ? gabungan : null;
   const generic = Array.isArray(window.QUIZ_TEMPLATE) ? window.QUIZ_TEMPLATE.map(q => ({ ...q, type: q.type || 'pg' })) : [];
 
@@ -9349,7 +9375,8 @@ function renderQuiz(module) {
       const hintAsal = (window.QUIZ_HINTS && window.QUIZ_HINTS[x.code]) || '';
       const milik = [].concat(
         ((typeof QUIZ_BANK !== 'undefined' && QUIZ_BANK[x.code]) || []),
-        ((window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[x.code]) || [])
+        ((window.QUIZ_BANK_EXT && window.QUIZ_BANK_EXT[x.code]) || []),
+        ((window.QUIZ_BANK_KUIS && window.QUIZ_BANK_KUIS[x.code]) || [])
       ).map(q => ({ ...q, __hintModul: hintAsal }));
       return acc.concat(milik);
     }, []);

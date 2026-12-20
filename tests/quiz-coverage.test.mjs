@@ -25,10 +25,18 @@ for (const f of ['data/app-data.js', 'data/quiz-template.js', 'data/quiz-bank.js
   vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: f });
 }
 
+// Bank soal per Academy (data/kuis/<jalur>.js) — dimuat aplikasi menurut jalur
+// asal modul, jadi di sini semuanya dimuat sekaligus.
+const KUIS_DIR = path.join(ROOT, 'data/kuis');
+const berkasKuis = fs.existsSync(KUIS_DIR) ? fs.readdirSync(KUIS_DIR).filter(f => /^S\d+\.js$/.test(f)) : [];
+for (const f of berkasKuis) {
+  vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), ctx, { filename: 'data/kuis/' + f });
+}
 const CURRICULUM = ctx.window.CURRICULUM || {};
 const BANK = ctx.window.QUIZ_BANK || {};
 const EXT = ctx.window.QUIZ_BANK_EXT || {};
 const HINTS = ctx.window.QUIZ_HINTS || {};
+const KUIS = ctx.window.QUIZ_BANK_KUIS || {};
 
 assert(Object.keys(CURRICULUM).length > 0, 'kurikulum termuat');
 
@@ -44,7 +52,29 @@ for (const track of Object.keys(CURRICULUM)) {
   }
 }
 
-const questionsFor = (code) => [].concat(BANK[code] || [], EXT[code] || []);
+const questionsFor = (code) => [].concat(BANK[code] || [], EXT[code] || [], KUIS[code] || []);
+
+// Daftar Academy di index.html (ESA_KUIS_JALUR) harus sama persis dengan isi
+// folder data/kuis: kalau tidak, aplikasi meminta berkas yang tidak ada atau
+// melewatkan bank soal yang sudah ditulis.
+{
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const mm = html.match(/var ESA_KUIS_JALUR = (\[[^\]]*\]);/);
+  assert(mm, 'index.html memuat daftar ESA_KUIS_JALUR');
+  const diIndex = JSON.parse(mm[1].replace(/'/g, '"')).sort();
+  const diFolder = berkasKuis.map(f => f.replace(/\.js$/, '')).sort();
+  assert.deepEqual(diIndex, diFolder, 'ESA_KUIS_JALUR sama dengan berkas di data/kuis (jalankan node tools/build-kuis.mjs)');
+  // Setiap kode di bank Academy harus modul asli Academy itu (bukan salinan bersama).
+  for (const f of berkasKuis) {
+    const t = f.replace(/\.js$/, '');
+    const c2 = vm.createContext({}); c2.window = c2; c2.globalThis = c2;
+    vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), c2);
+    const asli = new Set((CURRICULUM[t] || []).filter(m => !m.bersama).map(m => m.code));
+    for (const kode of Object.keys(c2.window.QUIZ_BANK_KUIS || {})) {
+      assert(asli.has(kode), `data/kuis/${f}: ${kode} bukan modul asli ${t}`);
+    }
+  }
+}
 
 // Soal yang tersedia di satu Academy (dipakai mesin kuis untuk menambal modul
 // yang banknya masih tipis — lihat ambilSoalSeAcademy() di index.html).

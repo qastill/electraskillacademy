@@ -24,7 +24,11 @@ ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of ['data/quiz-bank.js', 'data/quiz-bank-ext.js', 'data/quiz-bank-s6.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
-const banks = { 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {}, 'quiz-bank-s6': ctx.window.QUIZ_BANK_S6 || {} };
+const KUIS_DIR = path.join(ROOT, 'data/kuis');
+for (const f of (fs.existsSync(KUIS_DIR) ? fs.readdirSync(KUIS_DIR) : []).filter(f => /^S\d+\.js$/.test(f))) {
+  vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), ctx, { filename: 'data/kuis/' + f });
+}
+const banks = { 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {}, 'quiz-bank-s6': ctx.window.QUIZ_BANK_S6 || {}, 'kuis-academy': ctx.window.QUIZ_BANK_KUIS || {} };
 
 // "PF correction", "correction factor" dsb. sah; yang dicari kalimat orang
 // pertama yang sedang meragukan hitungannya sendiri.
