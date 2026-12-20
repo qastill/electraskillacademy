@@ -1,0 +1,1141 @@
+{
+  "kode": "3R.08",
+  "judul": "Uji Balik, Neraca Daya, dan Serah Terima Prakiraan ke Model PLTS dan Baterai",
+  "acuan": "Uji balik dengan data tahan · MAPE, bias, RMSE · neraca daya · HOMER",
+  "sumber": "Metode umum evaluasi prakiraan deret waktu (data tahan, MAPE, bias, RMSE) dan penggabungan prakiraan; praktik umum neraca daya sistem kelistrikan terisolasi (cadangan dan kriteria unit terbesar); dokumentasi HOMER untuk masukan profil beban per jam; seluruh data kasus sistem pulau Rote Ndao adalah angka contoh untuk latihan, bukan data resmi.",
+  "elemen": [
+    "Menguji balik metode prakiraan dengan menahan data tahun terakhir",
+    "Menghitung MAPE, bias, dan RMSE serta membandingkan dan menggabungkan metode",
+    "Menyusun neraca daya: beban puncak, daya mampu, cadangan, kriteria unit terbesar, dan tahun defisit",
+    "Menyusun dokumen asumsi dan menyerahkan profil beban 8.760 jam ke model PLTS dan baterai"
+  ],
+  "bukti": "Paket serah terima prakiraan beban: tabel uji balik tiga metode dengan MAPE, bias, dan RMSE; prakiraan gabungan beserta bobotnya; neraca daya per tahun dengan cadangan, uji kriteria unit terbesar, dan tahun defisit; dokumen asumsi; serta berkas profil beban 8.760 jam yang sudah lolos pemeriksaan energi, puncak, faktor beban, satuan, dan titik ukur.",
+  "tujuan": [
+    "Melakukan uji balik dengan memisahkan data latih dan data uji, lalu menyusun ulang model dari data latih",
+    "Menghitung dan menafsirkan MAPE, bias, dan RMSE, serta menggabungkan beberapa metode dengan bobot",
+    "Menyusun neraca daya per tahun dan menentukan cadangan, pemenuhan kriteria unit terbesar, dan tahun defisit",
+    "Menyiapkan dokumen asumsi dan memeriksa profil 8.760 jam sebelum diserahkan ke model PLTS dan baterai"
+  ],
+  "konsep": [
+    "Uji balik adalah cara menguji metode prakiraan pada masa lalu. Sebagian data terakhir ditahan, model disusun dari data yang lebih lama, lalu hasilnya dibandingkan dengan data yang ditahan. Pada kasus latihan sistem pulau Rote Ndao (angka contoh, bukan data resmi), data 2015–2021 dipakai menyusun model dan data 2022–2024 ditahan sebagai data uji. Cara ini meniru keadaan nyata, yaitu saat penyusun prakiraan belum tahu masa depan. Model yang sangat pas dengan data lama belum tentu baik untuk meramal, sehingga galat pada data uji lebih jujur daripada galat pada data latih.",
+    "Tiga ukuran galat dipakai bersama. MAPE adalah rata-rata galat mutlak dalam persen, sehingga mudah dibandingkan antarsistem. Bias adalah rata-rata galat bertanda dan menunjukkan apakah metode cenderung terlalu tinggi atau terlalu rendah. RMSE adalah akar rata-rata kuadrat galat dan memberi bobot lebih pada galat besar. Pada angka contoh, tren linear memberi MAPE 4,40% dengan bias +1.358 MWh, regresi terhadap PDRB 0,94%, dan end-use 1,25%. Hasil beberapa metode bisa dirata-rata atau diberi bobot. Tiga titik uji terlalu sedikit untuk kesimpulan yang kuat, sehingga hasilnya dibaca sebagai petunjuk.",
+    "Neraca daya membandingkan beban puncak dengan daya mampu pembangkit tiap tahun. Cadangan adalah daya mampu dikurangi beban puncak. Pada sistem terisolasi, kriteria yang lazim adalah sistem tetap sanggup memasok beban puncak saat unit terbesarnya keluar. Pada angka contoh, daya mampu PLTD 7.200 kW dan unit terbesar 1.200 kW, sehingga daya mampu andal hanya 6.000 kW. Beban puncak 2024 sebesar 6.858 kW sudah melampaui angka itu. Pada skenario Dasar, beban puncak 2025 sebesar 7.318 kW melampaui seluruh daya mampu, sehingga 2025 menjadi tahun defisit.",
+    "Hasil akhir pekerjaan prakiraan adalah paket yang bisa dipakai orang lain. Dokumen asumsi mencatat data, metode, skenario, dan batas pemakaian. Profil beban 8.760 jam diserahkan ke model PLTS dan baterai, karena model itu menghitung neraca daya per jam. Sebelum diserahkan, profil diperiksa: jumlah nilainya 8.760, energinya sama dengan produksi tahunan, puncaknya sama dengan beban puncak prakiraan, dan satuannya jelas. Lab Prakiraan Beban mengikuti alur yang sama, lalu mengirim profilnya ke Lab Analisis PLTS + Baterai. Profil yang keliru titik ukur membuat ukuran PLTS dan baterai ikut keliru."
+  ],
+  "map": {
+    "c": "Uji balik, neraca daya, serah terima",
+    "b": [
+      {
+        "t": "Uji balik dengan data tahan",
+        "l": [
+          "Data latih 2015–2021",
+          "Data uji 2022–2024 ditahan",
+          "Model disusun ulang dari data latih"
+        ]
+      },
+      {
+        "t": "Ukuran galat",
+        "l": [
+          "MAPE: galat mutlak dalam persen",
+          "Bias: arah galat rata-rata",
+          "RMSE: peka terhadap galat besar"
+        ]
+      },
+      {
+        "t": "Membandingkan dan menggabungkan",
+        "l": [
+          "Bandingkan pada data uji yang sama",
+          "Rata-rata sederhana atau berbobot",
+          "Bobot dari kebalikan MAPE"
+        ]
+      },
+      {
+        "t": "Neraca daya",
+        "l": [
+          "Cadangan: daya mampu − beban puncak",
+          "Kriteria unit terbesar keluar",
+          "Tahun defisit per skenario"
+        ]
+      },
+      {
+        "t": "Dokumen asumsi dan serah terima",
+        "l": [
+          "Catat data, metode, dan skenario",
+          "Profil 8.760 jam di sisi produksi",
+          "Periksa energi, puncak, dan satuan"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Galat = prakiraan − aktual; MAPE = rata-rata dari |galat| ÷ aktual × 100",
+    "Bias = jumlah galat bertanda ÷ jumlah tahun uji; bias positif berarti prakiraan cenderung terlalu tinggi",
+    "RMSE = akar(jumlah kuadrat galat ÷ jumlah tahun uji); nilainya tidak pernah lebih kecil daripada rata-rata galat mutlak",
+    "Bobot gabungan sebuah metode = (1 ÷ MAPE metode itu) ÷ jumlah semua nilai 1 ÷ MAPE; jumlah semua bobot harus 1",
+    "Cadangan = daya mampu − beban puncak; kriteria unit terbesar terpenuhi bila daya mampu − unit terbesar ≥ beban puncak",
+    "Pemeriksaan profil: 8.760 nilai, jumlah energi = produksi tahunan, nilai tertinggi = beban puncak, faktor beban = beban rata-rata ÷ beban puncak"
+  ],
+  "praktik": [
+    "Tahan data 2022–2024, susun ulang tren linear dan regresi dari data 2015–2021, lalu ramal tiga tahun yang ditahan",
+    "Hitung MAPE, bias, dan RMSE tiap metode pada data uji yang sama dan susun dalam satu lembar perbandingan",
+    "Hitung bobot kebalikan MAPE, susun prakiraan gabungan, lalu bandingkan hasil uji balik di Lab Prakiraan Beban dengan hitungan tangan",
+    "Susun neraca daya 2024–2030 untuk tiga skenario, hitung cadangan, uji kriteria unit terbesar, dan tandai tahun defisit",
+    "Tulis dokumen asumsi, lalu periksa jumlah nilai, energi, puncak, faktor beban, dan satuan profil 8.760 jam sebelum diserahkan"
+  ],
+  "salah": [
+    "Menghitung galat pada data yang juga dipakai menyusun model, lalu menyebutnya hasil uji balik",
+    "Memilih metode hanya dari MAPE terkecil tanpa melihat bias dan tanpa memeriksa masukan yang harus diproyeksikan",
+    "Menganggap PLTS tanpa baterai menambah daya mampu pada puncak malam saat menyusun neraca daya",
+    "Menyerahkan profil yang diskalakan ke energi terjual, padahal model pembangkit membutuhkan energi produksi"
+  ],
+  "video": [
+    {
+      "id": "0vtRKLVNhQ8",
+      "t": "Ukuran ketepatan prakiraan: MSE, RMSE, MAD, dan MAPE (bahasa Inggris)",
+      "ch": "RESEARCH HUB"
+    },
+    {
+      "id": "4DJMIABiAjY",
+      "t": "Pengantar uji balik (backtesting) untuk model prakiraan (bahasa Inggris)",
+      "ch": "Soledad Galli | Data Scientist @ Train in Data"
+    },
+    {
+      "id": "RxXcMEf2VZI",
+      "t": "Validasi maju bertahap (walk-forward) untuk menguji model deret waktu dengan benar (bahasa Inggris)",
+      "ch": "Sam Whitby Coding"
+    }
+  ],
+  "visual": {
+    "analogi": "Uji balik seperti menguji peramal cuaca dengan menutup catatan tiga tahun terakhir. Ia meramal tiga tahun itu hanya dari catatan sebelumnya, lalu Anda membuka catatan dan menghitung selisihnya. Neraca daya seperti memeriksa apakah armada perahu masih cukup mengangkut penumpang saat perahu terbesar sedang diperbaiki.",
+    "angka": [
+      [
+        "3",
+        "tahun uji",
+        "data 2022, 2023, dan 2024 ditahan dari penyusunan model"
+      ],
+      [
+        "0,94",
+        "%",
+        "MAPE terkecil pada uji balik contoh (regresi terhadap PDRB)"
+      ],
+      [
+        "6.000",
+        "kW",
+        "daya mampu andal saat unit terbesar 1.200 kW keluar (angka contoh)"
+      ],
+      [
+        "8.760",
+        "nilai",
+        "isi profil beban per jam yang diserahkan ke model PLTS dan baterai"
+      ]
+    ],
+    "masuk": [
+      "Data historis 2015–2024 dan hasil tiap metode prakiraan",
+      "Beban puncak per skenario dan data unit pembangkit",
+      "Profil beban ternormalisasi per jam"
+    ],
+    "keluar": [
+      "Tabel uji balik dan bobot prakiraan gabungan",
+      "Neraca daya per tahun dan tahun defisit",
+      "Dokumen asumsi dan profil 8.760 jam yang sudah diperiksa"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Kumpulkan data historis dan hasil tiap metode"
+      ],
+      [
+        "proses",
+        "Tahan data tahun terakhir",
+        "Susun ulang model hanya dari data latih"
+      ],
+      [
+        "proses",
+        "Hitung MAPE, bias, dan RMSE",
+        "Pada data uji yang sama untuk semua metode"
+      ],
+      [
+        "putus",
+        "Galat dan bias tiap metode bisa diterima?",
+        "Perbaiki data atau model, atau beri metode itu bobot kecil"
+      ],
+      [
+        "proses",
+        "Pilih atau gabungkan metode",
+        "Rata-rata sederhana atau bobot kebalikan MAPE"
+      ],
+      [
+        "proses",
+        "Susun neraca daya per skenario",
+        "Cadangan, kriteria unit terbesar, tahun defisit"
+      ],
+      [
+        "proses",
+        "Skalakan dan periksa profil 8.760 jam",
+        "Energi, puncak, faktor beban, satuan, titik ukur"
+      ],
+      [
+        "dok",
+        "Dokumen asumsi dan berkas profil beban"
+      ],
+      [
+        "selesai",
+        "Serahkan paket ke pemodelan PLTS dan baterai"
+      ]
+    ],
+    "grafik": {
+      "judul": "Beban puncak skenario Dasar per tahun (angka contoh)",
+      "satuan": "kW",
+      "data": [
+        [
+          "2024",
+          6858
+        ],
+        [
+          "2025",
+          7318
+        ],
+        [
+          "2026",
+          8054
+        ],
+        [
+          "2027",
+          9102
+        ],
+        [
+          "2028",
+          9621
+        ],
+        [
+          "2030",
+          10721
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Daya mampu PLTD contoh 7.200 kW dan daya mampu andal 6.000 kW. Beban puncak melewati 7.200 kW pada 2025, sehingga 2025 adalah tahun defisit skenario Dasar."
+    },
+    "istilah": [
+      [
+        "Uji balik",
+        "Menguji metode prakiraan pada masa lalu dengan menahan data terakhir dan membandingkan ramalan terhadap data itu."
+      ],
+      [
+        "Data uji",
+        "Data tahun-tahun terakhir yang ditahan dan tidak dipakai saat menyusun model."
+      ],
+      [
+        "MAPE",
+        "Rata-rata galat mutlak dalam persen terhadap nilai aktual."
+      ],
+      [
+        "Bias",
+        "Rata-rata galat bertanda; menunjukkan kecenderungan terlalu tinggi atau terlalu rendah."
+      ],
+      [
+        "Kriteria unit terbesar",
+        "Syarat bahwa sistem tetap sanggup memasok beban puncak saat unit pembangkit terbesarnya keluar."
+      ]
+    ],
+    "detail": [
+      "Uji balik menahan data tahun terakhir, menyusun ulang model dari data latih, lalu mengukur galat pada data yang ditahan.",
+      "MAPE menunjukkan besar galat, bias menunjukkan arahnya, dan RMSE menonjolkan galat besar; ketiganya dibaca bersama.",
+      "Metode dibandingkan pada data uji yang sama, lalu bisa digabung dengan rata-rata sederhana atau bobot kebalikan MAPE.",
+      "Neraca daya menunjukkan cadangan, pemenuhan kriteria unit terbesar, dan tahun pertama beban puncak melampaui daya mampu.",
+      "Dokumen asumsi dan profil 8.760 jam yang sudah diperiksa membuat pemodel PLTS dan baterai bisa bekerja tanpa menebak."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Uji balik: menahan data tahun terakhir",
+      "intinya": "Uji balik menguji metode prakiraan pada masa lalu. Data tahun-tahun terakhir ditahan, model disusun dari data sebelumnya, lalu hasilnya dibandingkan dengan data yang ditahan.",
+      "istilah": [
+        {
+          "t": "Uji balik (backtesting)",
+          "d": "Cara menilai metode prakiraan dengan data yang sudah terjadi: meramal periode yang datanya disembunyikan, lalu menghitung selisihnya."
+        },
+        {
+          "t": "Data latih",
+          "d": "Bagian data historis yang dipakai untuk menyusun model, misalnya menghitung kemiringan garis tren."
+        },
+        {
+          "t": "Data uji (holdout)",
+          "d": "Bagian data terakhir yang ditahan dan tidak dipakai menyusun model. Data ini hanya dipakai untuk mengukur galat."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu uji balik",
+          "t": "Uji balik adalah cara menilai metode prakiraan dengan data yang sudah terjadi. Dalam bahasa Inggris istilahnya backtesting. Anda berpura-pura berada di masa lalu. Sebagian data terakhir disembunyikan. Model disusun hanya dari data sebelumnya. Model itu lalu dipakai meramal tahun-tahun yang disembunyikan. Selisih antara ramalan dan data nyata menunjukkan seberapa baik metode itu bekerja."
+        },
+        {
+          "k": "Data latih dan data uji",
+          "t": "Data yang dipakai menyusun model disebut data latih. Data yang ditahan disebut data uji, atau holdout dalam bahasa Inggris. Pada deret waktu, data uji selalu diambil dari ujung akhir. Jangan mengambilnya secara acak dari tengah, karena itu sama dengan mengintip masa depan. Kasus latihan punya sepuluh tahun data, 2015 sampai 2024. Tujuh tahun pertama menjadi data latih. Tiga tahun terakhir, 2022 sampai 2024, menjadi data uji. Semua angkanya angka contoh, bukan data resmi."
+        },
+        {
+          "k": "Mengapa model harus disusun ulang",
+          "t": "Koefisien model harus dihitung ulang dari data latih saja. Bila Anda memakai koefisien dari seluruh sepuluh tahun, data uji sudah ikut membentuk model. Hasil ujinya menjadi terlalu bagus. Contohnya tren linear. Dari data 2015 sampai 2021, garisnya adalah energi terjual = 16.671,4 + 1.739,3 × t, dengan t = tahun − 2014. Garis ini berbeda dari garis yang disusun dari sepuluh tahun data. Perbedaan itulah yang membuat uji balik jujur."
+        },
+        {
+          "k": "Membaca hasilnya",
+          "t": "Galat dihitung per tahun uji. Galat = prakiraan − aktual. Galat positif berarti prakiraan terlalu tinggi. Pada kasus latihan, tren linear memberi galat positif di ketiga tahun uji. Sebabnya, pertumbuhan penjualan melambat sejak 2020, sedangkan garis tren masih membawa kemiringan tahun-tahun sebelumnya. Pola seperti ini adalah tanda patahan pada data. Uji balik membuat patahan itu terlihat sebelum Anda memakai metode itu untuk masa depan."
+        },
+        {
+          "k": "Batas uji balik",
+          "t": "Uji balik punya batas yang perlu ditulis. Tiga titik uji terlalu sedikit untuk kesimpulan yang kuat. Metode yang baik di masa lalu juga belum tentu baik di masa depan, terutama bila beban baru besar akan masuk. Metode ekonometrik punya catatan khusus. Pada uji balik, PDRB tahun uji sudah diketahui. Pada prakiraan nyata, PDRB masih harus diproyeksikan. Galat nyata metode itu akan lebih besar daripada galat uji baliknya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun uji",
+          "Aktual (MWh)",
+          "Tren linear (MWh)",
+          "Galat (MWh)",
+          "Galat (%)"
+        ],
+        "rows": [
+          [
+            "2022",
+            "29.200",
+            "30.586",
+            "+1.386",
+            "+4,75%"
+          ],
+          [
+            "2023",
+            "30.900",
+            "32.325",
+            "+1.425",
+            "+4,61%"
+          ],
+          [
+            "2024",
+            "32.800",
+            "34.064",
+            "+1.264",
+            "+3,85%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus latihan Rote Ndao (angka contoh, bukan data resmi), tren linear dari data 2015–2021 adalah energi terjual = 16.671,4 + 1.739,3 × t, dengan t = tahun − 2014. Hitung prakiraan 2022, 2023, dan 2024, lalu galatnya terhadap data aktual 29.200, 30.900, dan 32.800 MWh.",
+        "langkah": [
+          "Nilai t untuk 2022 adalah 8, untuk 2023 adalah 9, dan untuk 2024 adalah 10.",
+          "Prakiraan 2022 = 16.671,4 + 1.739,3 × 8 = 16.671,4 + 13.914,4 = 30.585,8, dibulatkan 30.586 MWh.",
+          "Prakiraan 2023 = 16.671,4 + 1.739,3 × 9 = 16.671,4 + 15.653,7 = 32.325,1, dibulatkan 32.325 MWh.",
+          "Prakiraan 2024 = 16.671,4 + 1.739,3 × 10 = 16.671,4 + 17.393,0 = 34.064,4, dibulatkan 34.064 MWh.",
+          "Galat 2022 = 30.586 − 29.200 = +1.386 MWh, atau 1.386 ÷ 29.200 × 100 = 4,75%.",
+          "Galat 2023 = 32.325 − 30.900 = +1.425 MWh, atau 1.425 ÷ 30.900 × 100 = 4,61%.",
+          "Galat 2024 = 34.064 − 32.800 = +1.264 MWh, atau 1.264 ÷ 32.800 × 100 = 3,85%."
+        ],
+        "hasil": "Tren linear dari data latih 2015–2021 meramal 30.586, 32.325, dan 34.064 MWh. Ketiganya di atas data aktual, dengan galat +3,85% sampai +4,75%. Galat yang selalu positif menunjukkan tren linear membawa pertumbuhan lama yang sudah melambat. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Simpan lembar kerja uji balik terpisah dari lembar kerja prakiraan. Di lembar uji balik, hapus data tahun uji dari rentang rumus, agar koefisien benar-benar hanya dihitung dari data latih.",
+        "Bila data hanya sekitar sepuluh tahun, tahan dua atau tiga tahun terakhir saja. Menahan terlalu banyak membuat data latih terlalu pendek, sedangkan menahan satu tahun membuat hasil uji bergantung pada satu angka."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa koefisien model harus dihitung ulang dari data latih saat uji balik?",
+          "a": "Karena koefisien yang dihitung dari seluruh data sudah dibentuk oleh data uji. Hasil ujinya menjadi terlalu bagus dan tidak meniru keadaan nyata, yaitu saat masa depan belum diketahui."
+        },
+        {
+          "q": "Garis tren contoh adalah 16.671,4 + 1.739,3 × t dengan t = tahun − 2014. Berapa prakiraan untuk 2022?",
+          "a": "Untuk 2022, t = 8. Prakiraan = 16.671,4 + 1.739,3 × 8 = 16.671,4 + 13.914,4 = 30.585,8, dibulatkan 30.586 MWh."
+        },
+        {
+          "q": "Apa arti galat positif di semua tahun uji?",
+          "a": "Prakiraan selalu di atas data aktual. Ini tanda metode membawa pertumbuhan lama yang sudah melambat, atau ada patahan pada data yang belum ditangani."
+        }
+      ]
+    },
+    {
+      "h": "2. Ukuran galat: MAPE, bias, dan RMSE",
+      "intinya": "MAPE menunjukkan besar galat dalam persen, bias menunjukkan arahnya, dan RMSE menonjolkan galat besar. Ketiganya dibaca bersama karena tiap ukuran menutup kelemahan ukuran lain.",
+      "istilah": [
+        {
+          "t": "MAPE",
+          "d": "Mean absolute percentage error: rata-rata galat mutlak tiap periode, dinyatakan dalam persen terhadap nilai aktual periode itu."
+        },
+        {
+          "t": "Bias",
+          "d": "Rata-rata galat dengan tandanya. Positif berarti prakiraan cenderung terlalu tinggi, negatif berarti cenderung terlalu rendah."
+        },
+        {
+          "t": "RMSE",
+          "d": "Root mean square error: akar dari rata-rata kuadrat galat. Satuannya sama dengan data dan nilainya peka terhadap galat besar."
+        }
+      ],
+      "p": [
+        {
+          "k": "MAPE: besar galat dalam persen",
+          "t": "MAPE adalah singkatan dari mean absolute percentage error, yaitu rata-rata galat mutlak dalam persen. Cara hitungnya tiga langkah. Ambil nilai mutlak galat tiap tahun. Bagi dengan nilai aktual tahun itu, lalu kalikan 100. Rata-ratakan hasilnya. Rumusnya, MAPE = rata-rata dari |galat| ÷ aktual × 100. MAPE tidak punya satuan energi, sehingga mudah dibandingkan antara sistem besar dan sistem kecil. Kelemahannya, tanda galat hilang."
+        },
+        {
+          "k": "Bias: arah galat",
+          "t": "Bias adalah rata-rata galat dengan tandanya. Rumusnya, bias = jumlah galat ÷ jumlah tahun uji. Bias positif berarti metode cenderung meramal terlalu tinggi. Bias negatif berarti cenderung terlalu rendah. Bias dekat nol berarti galat positif dan negatif saling menutup. Bias penting untuk investasi. Metode yang selalu terlalu tinggi mendorong pembangkit dan baterai kebesaran. Bias juga bisa dinyatakan dalam persen terhadap rata-rata nilai aktual."
+        },
+        {
+          "k": "RMSE: peka terhadap galat besar",
+          "t": "RMSE adalah singkatan dari root mean square error. Galat tiap tahun dikuadratkan, dirata-ratakan, lalu diakarkan. Rumusnya, RMSE = akar(jumlah kuadrat galat ÷ jumlah tahun uji). Satuannya sama dengan data, di sini MWh. Karena galat dikuadratkan, satu galat besar menaikkan RMSE lebih banyak daripada beberapa galat kecil. RMSE cocok bila galat besar jauh lebih merugikan, misalnya saat menentukan kapasitas. RMSE tidak pernah lebih kecil daripada rata-rata galat mutlak."
+        },
+        {
+          "k": "Membaca ketiganya bersama",
+          "t": "Tiga ukuran ini saling melengkapi. Pada kasus latihan, tren linear punya MAPE 4,40% dan bias +1.358 MWh. Bias sebesar itu sama dengan rata-rata galat mutlaknya, artinya semua galat searah. Metode end-use punya MAPE 1,25% dengan bias +202 MWh dan RMSE 418 MWh. Galatnya berganti tanda, sehingga biasnya kecil. RMSE yang jauh di atas bias menandakan galat yang berubah-ubah dari tahun ke tahun. Semua angka itu angka contoh."
+        },
+        {
+          "k": "Kesalahan yang sering terjadi",
+          "t": "Ada tiga kesalahan yang sering muncul. Pertama, menghitung galat pada data latih lalu menyebutnya hasil uji. Kedua, membandingkan MAPE dua metode pada tahun uji yang berbeda. Ketiga, membagi galat dengan prakiraan, padahal pembaginya nilai aktual. MAPE juga menjadi sangat besar bila nilai aktual dekat nol. Hal ini jarang terjadi pada energi tahunan. Pada data per jam dengan beban sangat rendah, pakailah ukuran yang dinormalkan terhadap rata-rata."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Metode (angka contoh)",
+          "Galat 2022 / 2023 / 2024 (MWh)",
+          "MAPE",
+          "Bias (MWh)",
+          "RMSE (MWh)"
+        ],
+        "rows": [
+          [
+            "Tren linear",
+            "+1.386 / +1.425 / +1.264",
+            "4,40%",
+            "+1.358",
+            "1.360"
+          ],
+          [
+            "Regresi terhadap PDRB",
+            "+262 / +370 / +236",
+            "0,94%",
+            "+289",
+            "295"
+          ],
+          [
+            "End-use (pelanggan × kWh per pelanggan)",
+            "+629 / +241 / −264",
+            "1,25%",
+            "+202",
+            "418"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Metode end-use pada kasus latihan (angka contoh) meramal 29.829, 31.141, dan 32.536 MWh untuk 2022, 2023, dan 2024. Data aktualnya 29.200, 30.900, dan 32.800 MWh. Hitung MAPE, bias, dan RMSE metode itu.",
+        "langkah": [
+          "Galat 2022 = 29.829 − 29.200 = +629 MWh; galat 2023 = 31.141 − 30.900 = +241 MWh; galat 2024 = 32.536 − 32.800 = −264 MWh.",
+          "Galat mutlak dalam persen: 629 ÷ 29.200 × 100 = 2,154%; 241 ÷ 30.900 × 100 = 0,780%; 264 ÷ 32.800 × 100 = 0,805%.",
+          "MAPE = (2,154 + 0,780 + 0,805) ÷ 3 = 3,739 ÷ 3 = 1,25%.",
+          "Bias = (629 + 241 − 264) ÷ 3 = 606 ÷ 3 = +202 MWh.",
+          "Kuadrat galat: 629 × 629 = 395.641; 241 × 241 = 58.081; 264 × 264 = 69.696; jumlahnya 523.418.",
+          "RMSE = akar(523.418 ÷ 3) = akar 174.472,7 = 417,7, dibulatkan 418 MWh."
+        ],
+        "hasil": "Metode end-use contoh punya MAPE 1,25%, bias +202 MWh, dan RMSE 418 MWh. Bias kecil karena galat 2024 berlawanan tanda dengan dua tahun sebelumnya. RMSE lebih besar daripada bias karena galat 2022 cukup besar. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Tulis tanda galat secara tetap di seluruh laporan, misalnya galat = prakiraan − aktual. Sebagian orang memakai urutan sebaliknya, sehingga bias positif bisa dibaca terbalik bila tidak dijelaskan.",
+        "Laporkan MAPE bersama bias dalam satu baris. Dua metode dengan MAPE sama bisa sangat berbeda: yang satu selalu meleset ke atas, yang lain meleset bergantian ke atas dan ke bawah."
+      ],
+      "cek": [
+        {
+          "q": "Galat tiga tahun uji adalah +300, −400, dan +500 MWh. Berapa biasnya?",
+          "a": "Bias = (300 − 400 + 500) ÷ 3 = 400 ÷ 3 = +133 MWh. Bias positif berarti metode itu rata-rata meramal sedikit terlalu tinggi."
+        },
+        {
+          "q": "Mengapa MAPE saja tidak cukup untuk menilai metode prakiraan?",
+          "a": "Karena MAPE memakai nilai mutlak, sehingga arah galat hilang. Metode yang selalu terlalu tinggi dan metode yang meleset bergantian bisa punya MAPE sama, padahal akibatnya bagi investasi berbeda."
+        },
+        {
+          "q": "Prakiraan 10.500 MWh dan aktual 10.000 MWh. Berapa galat persennya?",
+          "a": "Galat = 10.500 − 10.000 = +500 MWh. Galat persen = 500 ÷ 10.000 × 100 = 5,0%. Pembaginya nilai aktual, bukan nilai prakiraan."
+        }
+      ]
+    },
+    {
+      "h": "3. Membandingkan dan menggabungkan metode",
+      "intinya": "Metode dibandingkan pada data uji yang sama, dengan melihat galat, bias, dan kecocokannya dengan keadaan ke depan. Hasil beberapa metode bisa digabung dengan rata-rata sederhana atau berbobot agar tidak bergantung pada satu metode.",
+      "istilah": [
+        {
+          "t": "Prakiraan gabungan",
+          "d": "Prakiraan yang disusun dari hasil beberapa metode, dengan rata-rata sederhana atau rata-rata berbobot."
+        },
+        {
+          "t": "Bobot kebalikan MAPE",
+          "d": "Bobot yang sebanding dengan satu dibagi MAPE tiap metode, sehingga metode dengan galat kecil mendapat bobot lebih besar."
+        }
+      ],
+      "p": [
+        {
+          "k": "Cara membandingkan yang adil",
+          "t": "Semua metode harus diuji pada data uji yang sama dan disusun dari data latih yang sama. Ukuran galatnya juga sama. Susun hasilnya dalam satu lembar agar mudah dibaca. Pada kasus latihan, tiga metode diuji pada 2022 sampai 2024. Regresi terhadap PDRB punya MAPE terkecil, yaitu 0,94%. End-use berada di tengah dengan 1,25%. Tren linear paling besar dengan 4,40%. Semua angka itu angka contoh."
+        },
+        {
+          "k": "Jangan hanya melihat MAPE terkecil",
+          "t": "MAPE terkecil belum tentu berarti metode terbaik untuk masa depan. Periksa tiga hal lain. Pertama, bias, karena galat yang selalu searah merugikan investasi. Kedua, masukan yang dibutuhkan. Regresi terhadap PDRB terlihat unggul karena PDRB tahun uji sudah diketahui. Ketiga, kecocokan dengan keadaan ke depan. Beban baru seperti pabrik garam tidak terlihat oleh tren dan regresi. Untuk bagian itu, metode end-use lebih tepat walau MAPE masa lalunya bukan yang terkecil."
+        },
+        {
+          "k": "Mengapa menggabungkan",
+          "t": "Tiap metode punya kelemahan yang berbeda. Tren buta terhadap perubahan ekonomi. Regresi bergantung pada proyeksi penggerak. End-use bergantung pada banyak asumsi rinci. Bila hasilnya digabung, galat yang berlawanan arah sebagian saling menutup. Gabungan jarang menjadi yang terbaik, tetapi juga jarang menjadi yang terburuk. Sifat ini berharga karena Anda tidak tahu metode mana yang akan unggul di masa depan."
+        },
+        {
+          "k": "Cara menggabungkan",
+          "t": "Cara paling sederhana adalah rata-rata biasa. Semua metode diberi bobot sama. Cara kedua memberi bobot lebih pada metode yang galatnya kecil. Bobot metode = (1 ÷ MAPE metode) ÷ jumlah semua nilai 1 ÷ MAPE. Jumlah semua bobot harus 1. Prakiraan gabungan = jumlah dari bobot × prakiraan tiap metode. Bobot dari tiga titik uji mudah berubah bila datanya bertambah. Karena itu bulatkan bobot dan tinjau ulang setiap tahun."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah tim perencana di sistem terisolasi memakai tren saja selama bertahun-tahun. Uji balik menunjukkan tren selalu terlalu tinggi sejak pertumbuhan melambat. Tim lalu menambah metode regresi dan end-use. Untuk dua tahun pertama, tim memakai gabungan berbobot. Untuk tahun-tahun berikutnya, tim memakai skenario dengan beban baru dari metode end-use. Lembar uji balik dilampirkan di laporan agar penilai tahu alasan pilihan itu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Cara (angka contoh)",
+          "Prakiraan 2024 (MWh)",
+          "Galat 2024 (MWh)",
+          "MAPE 2022–2024"
+        ],
+        "rows": [
+          [
+            "Tren linear",
+            "34.064",
+            "+1.264",
+            "4,40%"
+          ],
+          [
+            "Regresi terhadap PDRB",
+            "33.036",
+            "+236",
+            "0,94%"
+          ],
+          [
+            "End-use",
+            "32.536",
+            "−264",
+            "1,25%"
+          ],
+          [
+            "Rata-rata sederhana tiga metode",
+            "33.212",
+            "+412",
+            "2,02%"
+          ],
+          [
+            "Gabungan berbobot 0,11 / 0,51 / 0,38",
+            "32.959",
+            "+159",
+            "1,23%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Tiga metode pada kasus latihan (angka contoh) punya MAPE uji balik 4,40% (tren linear), 0,94% (regresi terhadap PDRB), dan 1,25% (end-use). Prakiraan 2024 masing-masing 34.064, 33.036, dan 32.536 MWh, sedangkan aktualnya 32.800 MWh. Hitung bobot kebalikan MAPE, prakiraan gabungan 2024, dan galatnya. Bandingkan dengan rata-rata sederhana.",
+        "langkah": [
+          "Kebalikan MAPE: 1 ÷ 4,40 = 0,227; 1 ÷ 0,94 = 1,064; 1 ÷ 1,25 = 0,800; jumlahnya 2,091.",
+          "Bobot: tren 0,227 ÷ 2,091 = 0,11; regresi 1,064 ÷ 2,091 = 0,51; end-use 0,800 ÷ 2,091 = 0,38; jumlah bobot 1,00.",
+          "Gabungan berbobot 2024 = 0,11 × 34.064 + 0,51 × 33.036 + 0,38 × 32.536 = 3.747 + 16.848 + 12.364 = 32.959 MWh.",
+          "Galat gabungan berbobot = 32.959 − 32.800 = +159 MWh, atau 159 ÷ 32.800 × 100 = 0,48%.",
+          "Rata-rata sederhana 2024 = (34.064 + 33.036 + 32.536) ÷ 3 = 99.636 ÷ 3 = 33.212 MWh.",
+          "Galat rata-rata sederhana = 33.212 − 32.800 = +412 MWh, atau 412 ÷ 32.800 × 100 = 1,26%."
+        ],
+        "hasil": "Bobot kebalikan MAPE adalah 0,11 untuk tren, 0,51 untuk regresi, dan 0,38 untuk end-use. Gabungan berbobot 2024 sebesar 32.959 MWh meleset +159 MWh, lebih dekat daripada rata-rata sederhana 33.212 MWh yang meleset +412 MWh. Bobot ini berasal dari tiga titik uji saja, jadi perlu ditinjau ulang tiap tahun. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Ingat bahwa bobot dihitung dari data uji yang sama. Galat gabungan berbobot pada data itu terlihat lebih baik daripada kenyataan nanti, jadi jangan menjanjikan ketepatan yang sama untuk tahun-tahun mendatang.",
+        "Bila satu metode punya bias besar yang searah, pertimbangkan memperbaikinya dulu sebelum menggabungkan. Contohnya, susun ulang tren hanya dari tahun-tahun setelah pertumbuhan melambat."
+      ],
+      "cek": [
+        {
+          "q": "Dua metode punya MAPE 2% dan 3%. Berapa bobot kebalikan MAPE masing-masing?",
+          "a": "Kebalikan MAPE: 1 ÷ 2 = 0,500 dan 1 ÷ 3 = 0,333, jumlahnya 0,833. Bobot metode pertama = 0,500 ÷ 0,833 = 0,60 dan metode kedua = 0,333 ÷ 0,833 = 0,40."
+        },
+        {
+          "q": "Mengapa regresi terhadap PDRB terlihat unggul pada uji balik tetapi perlu dibaca hati-hati?",
+          "a": "Karena pada uji balik PDRB tahun uji sudah diketahui. Pada prakiraan nyata, PDRB harus diproyeksikan dulu, sehingga galat proyeksi PDRB ikut masuk dan galat nyata menjadi lebih besar."
+        },
+        {
+          "q": "Apa keuntungan utama menggabungkan beberapa metode?",
+          "a": "Galat yang berlawanan arah sebagian saling menutup, sehingga hasil gabungan jarang menjadi yang terburuk. Ini berguna karena tidak ada yang tahu metode mana yang akan unggul di masa depan."
+        }
+      ]
+    },
+    {
+      "h": "4. Neraca daya: beban puncak, daya mampu, cadangan, dan tahun defisit",
+      "intinya": "Neraca daya membandingkan beban puncak dengan daya mampu pembangkit tiap tahun. Dari neraca ini terlihat besar cadangan, terpenuhi atau tidaknya kriteria unit terbesar, dan tahun pertama sistem defisit.",
+      "istilah": [
+        {
+          "t": "Daya mampu",
+          "d": "Daya yang benar-benar bisa dikeluarkan pembangkit pada keadaan sekarang. Nilainya bisa lebih rendah daripada daya terpasang di papan nama mesin."
+        },
+        {
+          "t": "Cadangan",
+          "d": "Selisih antara daya mampu dan beban puncak. Sering dinyatakan dalam kW atau dalam persen terhadap beban puncak."
+        },
+        {
+          "t": "Kriteria unit terbesar",
+          "d": "Syarat keandalan sistem terisolasi: beban puncak tetap bisa dipasok saat unit pembangkit terbesar keluar karena gangguan atau pemeliharaan."
+        },
+        {
+          "t": "Tahun defisit",
+          "d": "Tahun pertama beban puncak prakiraan melampaui daya mampu, sehingga pemadaman terjadi walau semua mesin sehat."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu neraca daya",
+          "t": "Neraca daya adalah perbandingan antara kebutuhan daya dan kemampuan pasokan pada saat beban tertinggi. Sisi kebutuhan adalah beban puncak hasil prakiraan. Sisi pasokan adalah daya mampu pembangkit. Daya mampu berbeda dari daya terpasang. Daya terpasang adalah angka di papan nama mesin. Daya mampu adalah daya yang benar-benar bisa dikeluarkan setelah memperhitungkan keadaan mesin. Neraca disusun per tahun dan per skenario."
+        },
+        {
+          "k": "Cadangan",
+          "t": "Cadangan adalah selisih daya mampu dan beban puncak. Rumusnya, cadangan = daya mampu − beban puncak. Cadangan sering dinyatakan dalam persen terhadap beban puncak. Pada kasus latihan, daya mampu PLTD contoh 7.200 kW dan beban puncak 2024 sebesar 6.858 kW. Cadangannya 342 kW, atau 5,0%. Cadangan diperlukan karena mesin bisa rusak, perlu dipelihara, dan beban bisa lebih tinggi dari prakiraan. Cadangan yang tipis berarti satu gangguan kecil sudah memicu pemadaman."
+        },
+        {
+          "k": "Kriteria unit terbesar",
+          "t": "Sistem terisolasi tidak punya tetangga yang bisa membantu. Karena itu kriteria yang lazim dipakai adalah kriteria unit terbesar. Sistem harus tetap sanggup memasok beban puncak saat unit terbesarnya keluar. Rumusnya, daya mampu andal = daya mampu − unit terbesar. Syaratnya, daya mampu andal harus sama atau lebih besar daripada beban puncak. Pada kasus latihan, unit terbesar 1.200 kW, sehingga daya mampu andal 6.000 kW. Beban puncak 2024 sudah 858 kW di atasnya."
+        },
+        {
+          "k": "Tahun defisit",
+          "t": "Tahun defisit adalah tahun pertama beban puncak melampaui daya mampu. Pada tahun itu, pemadaman terjadi walaupun semua mesin sehat. Cara mencarinya sederhana. Susun beban puncak per tahun, lalu bandingkan dengan daya mampu. Pada skenario Dasar kasus latihan, beban puncak 2025 sebesar 7.318 kW. Angka itu 118 kW di atas daya mampu 7.200 kW. Pada skenario Rendah, defisit baru muncul pada 2026. Jarak antara tahun ini dan tahun defisit menentukan seberapa cepat tambahan kapasitas harus dibangun."
+        },
+        {
+          "k": "Catatan untuk PLTS dan baterai",
+          "t": "Neraca daya dihitung pada jam puncak. Pada kasus latihan, puncak terjadi malam hari sekitar pukul 19. Pada jam itu PLTS tidak menghasilkan daya. Karena itu PLTS tanpa baterai tidak menambah daya mampu pada puncak malam. Baterai bisa menambah daya pada jam puncak selama energinya cukup untuk lama puncak itu. Inilah alasan neraca daya dan profil per jam diserahkan bersama ke model PLTS dan baterai. Neraca tahunan saja tidak bisa menjawab pertanyaan itu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun",
+          "Beban puncak Dasar (kW)",
+          "Cadangan terhadap 7.200 kW",
+          "Selisih terhadap daya mampu andal 6.000 kW",
+          "Status"
+        ],
+        "rows": [
+          [
+            "2024",
+            "6.858",
+            "+342",
+            "−858",
+            "Cadangan tipis; kriteria unit terbesar tidak terpenuhi"
+          ],
+          [
+            "2025",
+            "7.318",
+            "−118",
+            "−1.318",
+            "Defisit"
+          ],
+          [
+            "2026",
+            "8.054",
+            "−854",
+            "−2.054",
+            "Defisit"
+          ],
+          [
+            "2027",
+            "9.102",
+            "−1.902",
+            "−3.102",
+            "Defisit"
+          ],
+          [
+            "2028",
+            "9.621",
+            "−2.421",
+            "−3.621",
+            "Defisit"
+          ],
+          [
+            "2030",
+            "10.721",
+            "−3.521",
+            "−4.721",
+            "Defisit"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus latihan (angka contoh), daya mampu PLTD 7.200 kW dan unit terbesar 1.200 kW. Beban puncak 2024 adalah 6.858 kW. Energi terjual skenario Dasar 2025 adalah 35.002 MWh dan 2030 adalah 51.280 MWh. Susut dan pemakaian sendiri 9%, faktor beban 0,60. Hitung cadangan 2024, uji kriteria unit terbesar, tentukan apakah 2025 defisit, dan hitung tambahan daya mampu yang dibutuhkan pada 2030.",
+        "langkah": [
+          "Cadangan 2024 = 7.200 − 6.858 = 342 kW, atau 342 ÷ 6.858 × 100 = 5,0% dari beban puncak.",
+          "Daya mampu andal = 7.200 − 1.200 = 6.000 kW; selisihnya terhadap beban puncak 2024 = 6.000 − 6.858 = −858 kW, jadi kriteria unit terbesar tidak terpenuhi.",
+          "Produksi 2025 = 35.002 ÷ 0,91 = 38.464 MWh; beban puncak 2025 = 38.464 ÷ 5.256 = 7,318 MW atau 7.318 kW.",
+          "Cadangan 2025 = 7.200 − 7.318 = −118 kW, jadi 2025 adalah tahun defisit pada skenario Dasar.",
+          "Produksi 2030 = 51.280 ÷ 0,91 = 56.352 MWh; beban puncak 2030 = 56.352 ÷ 5.256 = 10,721 MW atau 10.721 kW.",
+          "Daya mampu yang dibutuhkan 2030 = 10.721 + 1.200 = 11.921 kW; tambahan = 11.921 − 7.200 = 4.721 kW, dengan anggapan unit terbesar tetap 1.200 kW dan tidak ada mesin yang pensiun."
+        ],
+        "hasil": "Cadangan 2024 hanya 342 kW (5,0%) dan kriteria unit terbesar sudah tidak terpenuhi. Skenario Dasar defisit mulai 2025 dengan kekurangan 118 kW. Untuk memenuhi kriteria unit terbesar pada 2030, dibutuhkan tambahan daya mampu sekitar 4.721 kW yang tersedia pada jam puncak malam. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Tanyakan ke operator PLTD daya mampu tiap unit saat ini, bukan daya di papan nama. Mesin tua di pulau sering dibatasi di bawah daya terpasangnya, dan selisih itu langsung mengurangi cadangan.",
+        "Susun neraca daya untuk tiga skenario dalam satu lembar. Tahun defisit yang berbeda antarskenario menunjukkan seberapa besar keputusan bergantung pada asumsi pertumbuhan."
+      ],
+      "cek": [
+        {
+          "q": "Daya mampu 5.000 kW, unit terbesar 1.000 kW, dan beban puncak 4.300 kW. Apakah kriteria unit terbesar terpenuhi?",
+          "a": "Daya mampu andal = 5.000 − 1.000 = 4.000 kW. Angka ini 300 kW di bawah beban puncak 4.300 kW, jadi kriteria unit terbesar tidak terpenuhi walaupun cadangan totalnya masih 700 kW."
+        },
+        {
+          "q": "Mengapa PLTS tanpa baterai tidak menambah daya mampu pada sistem yang puncaknya malam hari?",
+          "a": "Karena neraca daya dihitung pada jam puncak, sedangkan PLTS tidak menghasilkan daya pada malam hari. PLTS mengurangi bahan bakar siang, tetapi kebutuhan daya pada puncak malam tetap harus dipasok pembangkit lain atau baterai."
+        },
+        {
+          "q": "Apa yang dimaksud dengan tahun defisit?",
+          "a": "Tahun pertama beban puncak prakiraan melampaui daya mampu pembangkit. Pada tahun itu pemadaman terjadi walaupun semua mesin sehat, sehingga tambahan kapasitas harus sudah beroperasi sebelum tahun itu."
+        }
+      ]
+    },
+    {
+      "h": "5. Dokumen asumsi: agar prakiraan bisa diperiksa dan diulang",
+      "intinya": "Dokumen asumsi mencatat data, metode, skenario, dan batas pemakaian prakiraan. Tanpa dokumen ini, orang lain tidak bisa memeriksa, mengulang, atau memperbarui hasil Anda.",
+      "istilah": [
+        {
+          "t": "Dokumen asumsi",
+          "d": "Catatan tertulis tentang data, metode, skenario, dan nilai tiap asumsi yang membentuk hasil prakiraan, lengkap dengan sumbernya."
+        },
+        {
+          "t": "Titik ukur",
+          "d": "Tempat sebuah besaran diukur, misalnya di meter pelanggan (energi terjual) atau di keluaran pembangkit (energi produksi)."
+        },
+        {
+          "t": "Catatan versi",
+          "d": "Keterangan tanggal, nomor versi, dan perubahan yang dilakukan terhadap dokumen atau berkas dibanding versi sebelumnya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu dokumen asumsi",
+          "t": "Dokumen asumsi adalah catatan tertulis tentang semua hal yang membentuk hasil prakiraan. Isinya data yang dipakai, cara membersihkannya, metode, skenario, dan nilai tiap asumsi. Dokumen ini berbeda dari laporan hasil. Laporan menjawab berapa hasilnya. Dokumen asumsi menjawab dari mana hasil itu datang. Panjangnya cukup beberapa halaman. Yang penting, orang lain bisa mengulang hitungan Anda hanya dengan membaca dokumen itu."
+        },
+        {
+          "k": "Mengapa diperlukan",
+          "t": "Prakiraan dipakai orang lain untuk keputusan mahal. Pemodel PLTS dan baterai perlu tahu apakah angka energi diukur di sisi penjualan atau di sisi produksi. Penilai anggaran perlu tahu beban baru apa yang sudah dihitung. Tahun depan, orang yang memperbarui prakiraan mungkin bukan Anda. Tanpa catatan, ia harus menebak. Dokumen asumsi juga melindungi Anda. Bila hasil meleset, terlihat asumsi mana yang berubah, bukan sekadar siapa yang salah."
+        },
+        {
+          "k": "Isi minimal",
+          "t": "Ada tujuh bagian yang sebaiknya selalu ada. Bagian pertama adalah lingkup, yaitu sistem, tahun dasar, dan cakrawala. Bagian kedua adalah data dan sumbernya, termasuk koreksi yang dilakukan. Bagian ketiga adalah metode dan hasil uji baliknya. Bagian keempat adalah skenario beserta alur ceritanya. Bagian kelima adalah asumsi teknis seperti susut, faktor beban, dan titik ukur. Bagian keenam adalah daftar beban baru dengan status proyeknya. Bagian ketujuh adalah batas pemakaian dan hal yang belum diketahui."
+        },
+        {
+          "k": "Cara menulisnya",
+          "t": "Tulis tiap asumsi dalam satu baris dengan empat kolom. Kolomnya nama asumsi, nilai, sumber, dan tingkat keyakinan. Bedakan data terukur, perkiraan ahli, dan angka contoh. Jangan menulis angka tanpa satuan. Sebut juga tanggal dan nomor versi dokumen. Bila sebuah angka berasal dari wawancara dengan calon pelanggan, tulis tanggal wawancaranya. Hindari kalimat yang kabur seperti pertumbuhan wajar atau beban normal."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang pemodel menerima berkas profil beban tanpa keterangan. Ia mengira angkanya diukur di sisi produksi. Ternyata angka itu energi terjual, yang lebih kecil karena belum memuat susut dan pemakaian sendiri. Ukuran PLTS dan baterai yang ia hitung menjadi terlalu kecil. Kesalahan baru ketahuan setelah hasil dibandingkan dengan catatan produksi. Satu halaman dokumen asumsi yang menyebut satuan dan titik ukur akan mencegah pekerjaan ulang itu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bagian",
+          "Isi",
+          "Contoh untuk kasus latihan (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Lingkup",
+            "Sistem, tahun dasar, cakrawala",
+            "Sistem pulau terisolasi, tahun dasar 2024, cakrawala 2025–2035"
+          ],
+          [
+            "Data",
+            "Sumber, periode, koreksi yang dilakukan",
+            "Energi terjual 2015–2024, pelanggan, penduduk, indeks PDRB"
+          ],
+          [
+            "Metode dan uji balik",
+            "Metode yang dipakai dan galatnya",
+            "Tren, regresi terhadap PDRB, end-use; MAPE 4,40%, 0,94%, 1,25%"
+          ],
+          [
+            "Skenario",
+            "Alur cerita dan asumsi pembeda",
+            "Rendah, Dasar, Tinggi; PDRB 2,5%, 4%, 5,5% per tahun"
+          ],
+          [
+            "Asumsi teknis",
+            "Susut, faktor beban, titik ukur, jam puncak",
+            "Susut dan pemakaian sendiri 9%, faktor beban 0,60, puncak sekitar pukul 19"
+          ],
+          [
+            "Beban baru",
+            "Daya, tahun masuk, status proyek",
+            "Cold storage 200 kW (2026), pengolahan garam 600 kW (2027)"
+          ],
+          [
+            "Batas pemakaian",
+            "Hal yang belum diketahui dan penyederhanaan",
+            "Faktor beban dianggap tetap; uji balik hanya tiga titik"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Letakkan dokumen asumsi di lembar pertama berkas kerja, bukan di berkas terpisah. Berkas yang berpindah lewat surel atau diska lepas sering kehilangan lampirannya.",
+        "Setiap kali sebuah asumsi diubah, tambahkan satu baris di catatan versi: tanggal, asumsi yang diubah, nilai lama, nilai baru, dan alasannya. Catatan ini menghemat banyak waktu saat hasil dipertanyakan."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda dokumen asumsi dan laporan hasil prakiraan?",
+          "a": "Laporan hasil menjawab berapa hasilnya, sedangkan dokumen asumsi menjawab dari mana hasil itu datang: data, metode, skenario, dan nilai tiap asumsi beserta sumbernya."
+        },
+        {
+          "q": "Mengapa titik ukur harus ditulis di dokumen asumsi?",
+          "a": "Karena energi terjual dan energi produksi berbeda sebesar susut dan pemakaian sendiri. Pemodel pembangkit membutuhkan angka di sisi produksi, sehingga salah titik ukur membuat ukuran PLTS dan baterai keliru."
+        },
+        {
+          "q": "Apa saja empat kolom yang dianjurkan untuk mencatat tiap asumsi?",
+          "a": "Nama asumsi, nilai beserta satuannya, sumber, dan tingkat keyakinan. Dengan empat kolom ini pembaca bisa membedakan data terukur, perkiraan ahli, dan angka contoh."
+        }
+      ]
+    },
+    {
+      "h": "6. Serah terima profil 8.760 jam ke model PLTS dan baterai",
+      "intinya": "Model PLTS dan baterai bekerja per jam, sehingga membutuhkan profil beban 8.760 nilai, bukan hanya angka tahunan. Sebelum diserahkan, profil diperiksa jumlah nilai, energi, puncak, faktor beban, satuan, dan titik ukurnya.",
+      "istilah": [
+        {
+          "t": "Profil beban 8.760 jam",
+          "d": "Deret beban per jam selama satu tahun bukan kabisat: 365 hari kali 24 jam, satu nilai untuk tiap jam."
+        },
+        {
+          "t": "Profil ternormalisasi",
+          "d": "Profil yang tiap nilainya dibagi beban puncak, sehingga nilai tertingginya 1 dan bentuknya bisa dipakai ulang untuk tahun lain."
+        },
+        {
+          "t": "Faktor skala",
+          "d": "Angka pengali untuk mengubah profil asal menjadi profil tahun prakiraan, misalnya energi tahun prakiraan dibagi energi profil asal."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu profil per jam",
+          "t": "Model PLTS dan baterai menghitung neraca daya tiap jam. PLTS menghasilkan daya pada siang hari. Pada kasus latihan, beban puncak terjadi malam hari. Selisih waktu itulah yang diisi baterai atau PLTD. Angka energi tahunan tidak memuat informasi waktu. Dua sistem dengan energi tahunan sama bisa membutuhkan baterai yang sangat berbeda. Karena itu hasil prakiraan diserahkan sebagai profil beban 8.760 jam, satu nilai untuk tiap jam dalam setahun."
+        },
+        {
+          "k": "Menskalakan profil ke tahun prakiraan",
+          "t": "Profil biasanya disimpan dalam bentuk ternormalisasi, yaitu tiap nilai dibagi beban puncak. Nilai tertingginya 1. Untuk tahun prakiraan, tiap nilai dikalikan beban puncak tahun itu. Cara lain adalah menskalakan menurut energi. Faktor skala = energi produksi tahun prakiraan ÷ jumlah energi profil asal. Bila bentuk profil dianggap tetap, dua cara itu memberi hasil yang sama. Beban baru dengan pola berbeda, misalnya pabrik yang bekerja siang, ditambahkan sebagai profil tersendiri."
+        },
+        {
+          "k": "Lima pemeriksaan sebelum serah terima",
+          "t": "Periksa lima hal. Pertama, jumlah nilai harus 8.760. Kedua, jumlah seluruh nilai harus sama dengan energi produksi tahunan. Ketiga, nilai tertinggi harus sama dengan beban puncak prakiraan. Keempat, faktor beban = beban rata-rata ÷ beban puncak harus cocok dengan asumsi. Kelima, satuan dan titik ukur harus tertulis. Untuk data per jam, nilai kW rata-rata dalam satu jam sama angkanya dengan kWh pada jam itu. Tetap tulis satuannya agar tidak disalahartikan."
+        },
+        {
+          "k": "Kesalahan yang sering terjadi",
+          "t": "Kesalahan paling sering adalah salah titik ukur. Profil diskalakan ke energi terjual, padahal pembangkit harus memasok energi produksi. Selisihnya 9% dari produksi pada kasus latihan. Kesalahan kedua adalah pergeseran jam, misalnya berkas memakai waktu yang berbeda dari waktu setempat. Akibatnya puncak malam bergeser dan hitungan baterai keliru. Kesalahan ketiga adalah tahun kabisat yang memberi 8.784 nilai. Banyak alat simulasi memakai 8.760 nilai, sehingga satu hari perlu dibuang dan dicatat."
+        },
+        {
+          "k": "Isi paket serah terima",
+          "t": "Paket serah terima berisi empat hal. Berkas profil 8.760 jam untuk tiap skenario dan tahun yang diminta. Ringkasan satu halaman berisi energi, beban puncak, dan faktor beban tiap profil. Neraca daya dan tahun defisit. Dokumen asumsi. Lab Prakiraan Beban mengikuti alur yang sama dan mengirim profilnya ke Lab Analisis PLTS + Baterai. Dengan paket ini, pemodel hibrida bisa langsung bekerja tanpa menebak asal angka."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Pemeriksaan",
+          "Nilai yang diharapkan (Dasar 2027, angka contoh)",
+          "Tanda ada masalah"
+        ],
+        "rows": [
+          [
+            "Jumlah nilai",
+            "8.760",
+            "8.784 (tahun kabisat) atau ada baris kosong"
+          ],
+          [
+            "Jumlah energi",
+            "47.842 MWh (produksi)",
+            "43.536 MWh berarti masih energi terjual"
+          ],
+          [
+            "Nilai tertinggi",
+            "9.102 kW",
+            "Jauh berbeda dari beban puncak prakiraan"
+          ],
+          [
+            "Beban rata-rata dan faktor beban",
+            "5.461 kW dan 0,60",
+            "Faktor beban berubah tanpa alasan yang dicatat"
+          ],
+          [
+            "Jam puncak",
+            "Sekitar pukul 19 waktu setempat",
+            "Puncak bergeser beberapa jam"
+          ],
+          [
+            "Satuan dan titik ukur",
+            "kW di sisi produksi",
+            "Tidak ada keterangan satuan atau titik ukur"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Anda menerima berkas profil beban skenario Dasar 2027 (angka contoh). Berkas berisi 8.760 nilai dalam kW, jumlah energinya 43.536 MWh, dan nilai tertingginya 8.283 kW. Prakiraan menyebut energi terjual 43.536 MWh, susut dan pemakaian sendiri 9%, serta faktor beban 0,60. Periksa berkas itu dan perbaiki bila perlu.",
+        "langkah": [
+          "Energi produksi yang diharapkan = 43.536 ÷ 0,91 = 47.842 MWh.",
+          "Beban puncak yang diharapkan = 47.842 ÷ 5.256 = 9,102 MW atau 9.102 kW.",
+          "Jumlah energi berkas 43.536 MWh sama dengan energi terjual, bukan produksi; rasionya 43.536 ÷ 47.842 = 0,91.",
+          "Faktor skala perbaikan = 47.842 ÷ 43.536 = 1,0989, sama dengan 1 ÷ 0,91.",
+          "Nilai tertinggi setelah perbaikan = 8.283 × 1,0989 = 9.102 kW, cocok dengan beban puncak prakiraan.",
+          "Beban rata-rata = 47.842.000 kWh ÷ 8.760 jam = 5.461 kW; faktor beban = 5.461 ÷ 9.102 = 0,60, cocok dengan asumsi."
+        ],
+        "hasil": "Berkas masih diskalakan ke energi terjual. Setelah tiap nilai dikalikan 1,0989, jumlah energinya 47.842 MWh, puncaknya 9.102 kW, dan faktor bebannya 0,60. Berkas yang sudah diperbaiki diberi keterangan kW di sisi produksi sebelum diserahkan. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Beri nama berkas yang memuat skenario, tahun, satuan, dan titik ukur, misalnya profil Dasar 2027 kW produksi. Nama seperti ini mencegah berkas tertukar saat ada banyak skenario dan tahun.",
+        "Sebelum mengirim, buka berkas dan lihat tiga hari pertama. Pastikan beban naik pada sore hari dan puncaknya sekitar pukul 19 waktu setempat. Pergeseran jam paling cepat ketahuan dengan cara ini."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah profil 8.760 jam berjumlah 26.280 MWh dan nilai tertingginya 5.000 kW. Berapa faktor bebannya?",
+          "a": "Beban rata-rata = 26.280.000 kWh ÷ 8.760 jam = 3.000 kW. Faktor beban = 3.000 ÷ 5.000 = 0,60."
+        },
+        {
+          "q": "Mengapa angka energi tahunan saja tidak cukup untuk menghitung ukuran baterai?",
+          "a": "Karena energi tahunan tidak memuat informasi waktu. Baterai mengisi selisih waktu antara produksi PLTS siang hari dan beban malam hari, sehingga model membutuhkan beban tiap jam."
+        },
+        {
+          "q": "Apa yang perlu dilakukan bila berkas profil berisi 8.784 nilai?",
+          "a": "Berkas itu berasal dari tahun kabisat. Bila alat simulasi memakai 8.760 nilai, satu hari dibuang, misalnya 29 Februari, lalu jumlah energi diperiksa ulang dan perubahan itu dicatat di dokumen asumsi."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan uji balik pada prakiraan beban?",
+      "o": [
+        "menghitung ulang prakiraan dengan rumus yang sama oleh orang kedua",
+        "mengubah satu asumsi ke nilai rendah dan tingginya",
+        "menguji metode dengan menahan data tahun terakhir, lalu membandingkan ramalan terhadap data yang ditahan itu",
+        "membandingkan prakiraan dengan target penjualan perusahaan"
+      ],
+      "a": 2,
+      "x": "Uji balik meniru keadaan saat masa depan belum diketahui: data terakhir ditahan, model disusun dari data sebelumnya, lalu ramalan dibandingkan dengan data yang ditahan. Hitung ulang oleh orang kedua hanya memeriksa kesalahan hitung. Mengubah satu asumsi adalah uji sensitivitas. Target penjualan adalah keinginan manajemen, bukan data nyata untuk mengukur galat."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa data uji pada deret waktu diambil dari ujung akhir, bukan secara acak dari tengah?",
+      "o": [
+        "karena mengambil acak dari tengah berarti memakai informasi masa depan untuk meramal masa lalu",
+        "karena data tahun-tahun awal selalu salah catat",
+        "karena data terakhir nilainya paling besar sehingga galatnya paling kecil",
+        "karena jumlah data uji harus selalu sama dengan jumlah data latih"
+      ],
+      "a": 0,
+      "x": "Prakiraan nyata selalu meramal ke depan dari data yang sudah ada. Bila data uji diambil dari tengah, model disusun dengan data sesudahnya, sehingga ia mengintip masa depan dan hasil uji terlalu bagus. Data awal tidak selalu salah catat. Besar nilai data tidak membuat galat kecil. Jumlah data uji juga tidak harus sama dengan data latih."
+    },
+    {
+      "t": "konsep",
+      "q": "Jika galat dihitung sebagai prakiraan dikurangi aktual, apa arti bias positif pada hasil uji balik?",
+      "o": [
+        "metode cenderung meramal terlalu rendah",
+        "metode cenderung meramal terlalu tinggi",
+        "metode tidak punya galat sama sekali",
+        "galat metode berubah-ubah tanda setiap tahun"
+      ],
+      "a": 1,
+      "x": "Bias adalah rata-rata galat bertanda. Dengan galat = prakiraan − aktual, bias positif berarti prakiraan rata-rata di atas data nyata, yaitu terlalu tinggi. Terlalu rendah ditandai bias negatif. Bias positif justru menunjukkan ada galat. Galat yang berganti tanda cenderung memberi bias dekat nol, bukan bias positif yang besar."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa kelebihan RMSE dibandingkan MAPE saat menilai prakiraan untuk penentuan kapasitas?",
+      "o": [
+        "RMSE tidak terpengaruh oleh galat yang besar",
+        "RMSE selalu lebih kecil daripada MAPE",
+        "RMSE menunjukkan arah galat, ke atas atau ke bawah",
+        "RMSE memberi bobot lebih pada galat besar karena galat dikuadratkan"
+      ],
+      "a": 3,
+      "x": "Pada RMSE, galat dikuadratkan sebelum dirata-ratakan, sehingga satu galat besar menaikkan nilainya lebih banyak. Ini berguna bila galat besar jauh lebih merugikan, seperti pada penentuan kapasitas. RMSE justru sangat terpengaruh galat besar. RMSE dan MAPE berbeda satuan sehingga tidak bisa dibandingkan besar-kecilnya. Arah galat ditunjukkan oleh bias, bukan RMSE."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa arti kriteria unit terbesar pada neraca daya sistem terisolasi?",
+      "o": [
+        "sistem tetap sanggup memasok beban puncak saat unit pembangkit terbesarnya keluar",
+        "unit terbesar harus selalu beroperasi pada beban penuh",
+        "daya unit terbesar harus sama dengan beban puncak",
+        "unit terbesar harus diganti lebih dulu saat ada penambahan kapasitas"
+      ],
+      "a": 0,
+      "x": "Sistem terisolasi tidak bisa meminta bantuan sistem lain, jadi ia harus tetap memasok beban puncak walau unit terbesarnya keluar karena gangguan atau pemeliharaan. Syaratnya, daya mampu dikurangi unit terbesar tidak boleh lebih kecil daripada beban puncak. Kriteria ini tidak mengatur beban operasi unit, tidak meminta unit sebesar beban puncak, dan tidak mengatur urutan penggantian mesin."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa model PLTS dan baterai membutuhkan profil beban per jam, bukan hanya energi tahunan?",
+      "o": [
+        "karena energi tahunan tidak boleh dipakai untuk menghitung bahan bakar",
+        "karena profil per jam selalu lebih teliti daripada data meter",
+        "karena PLTS berproduksi siang hari sedangkan beban berubah tiap jam, sehingga selisih waktunya menentukan ukuran baterai",
+        "karena baterai hanya bisa diisi pada jam yang sama setiap hari"
+      ],
+      "a": 2,
+      "x": "Ukuran baterai ditentukan oleh selisih waktu antara produksi PLTS dan beban. Energi tahunan tidak memuat informasi waktu, sehingga dua sistem dengan energi sama bisa butuh baterai berbeda. Energi tahunan tetap berguna untuk hitungan kasar bahan bakar. Profil hasil prakiraan tidak lebih teliti daripada data meter. Baterai juga tidak terikat pada jam isi yang sama tiap hari."
+    },
+    {
+      "t": "hitung",
+      "q": "Prakiraan pada tiga tahun uji meleset +629, +241, dan −264 MWh. Berapa bias metode itu?",
+      "o": [
+        "378 MWh",
+        "+202 MWh",
+        "606 MWh",
+        "418 MWh"
+      ],
+      "a": 1,
+      "x": "Bias = (629 + 241 − 264) ÷ 3 = 606 ÷ 3 = +202 MWh. Angka 378 MWh adalah rata-rata galat mutlak, yaitu bila tanda minus diabaikan. Angka 606 MWh adalah jumlah galat yang belum dibagi tiga. Angka 418 MWh adalah RMSE dari tiga galat itu, bukan bias."
+    },
+    {
+      "t": "hitung",
+      "q": "Prakiraan 2024 sebesar 34.064 MWh, sedangkan data aktualnya 32.800 MWh. Berapa galat persen tahun itu terhadap nilai aktual?",
+      "o": [
+        "3,71%",
+        "4,75%",
+        "12,64%",
+        "3,85%"
+      ],
+      "a": 3,
+      "x": "Galat = 34.064 − 32.800 = 1.264 MWh. Galat persen = 1.264 ÷ 32.800 × 100 = 3,85%. Angka 3,71% muncul bila galat dibagi nilai prakiraan, padahal pembaginya nilai aktual. Angka 4,75% adalah galat persen tahun uji yang lain. Angka 12,64% muncul bila galat dibagi 10.000 tanpa dasar."
+    },
+    {
+      "t": "hitung",
+      "q": "Galat pada tiga tahun uji adalah +300, −400, dan +500 MWh. Berapa RMSE dari ketiga galat itu?",
+      "o": [
+        "sekitar 408 MWh",
+        "400 MWh",
+        "sekitar 133 MWh",
+        "sekitar 707 MWh"
+      ],
+      "a": 0,
+      "x": "Jumlah kuadrat galat = 90.000 + 160.000 + 250.000 = 500.000. RMSE = akar(500.000 ÷ 3) = akar 166.666,7 = 408 MWh. Angka 400 MWh adalah rata-rata galat mutlak. Angka 133 MWh adalah bias, yaitu rata-rata galat bertanda. Angka 707 MWh muncul bila jumlah kuadrat diakarkan tanpa dibagi jumlah tahun uji."
+    },
+    {
+      "t": "hitung",
+      "q": "Dua metode punya MAPE 1% dan 4%. Jika bobot dihitung dari kebalikan MAPE, berapa bobot metode yang MAPE-nya 1%?",
+      "o": [
+        "0,20",
+        "0,50",
+        "0,80",
+        "0,25"
+      ],
+      "a": 2,
+      "x": "Kebalikan MAPE: 1 ÷ 1 = 1,00 dan 1 ÷ 4 = 0,25, jumlahnya 1,25. Bobot metode pertama = 1,00 ÷ 1,25 = 0,80 dan metode kedua 0,20. Angka 0,20 adalah bobot metode yang galatnya lebih besar. Angka 0,50 adalah bobot rata-rata sederhana. Angka 0,25 hanyalah kebalikan MAPE metode kedua yang belum dibagi jumlahnya."
+    },
+    {
+      "t": "hitung",
+      "q": "Daya mampu pembangkit 7.200 kW dan beban puncak 6.858 kW. Berapa cadangan dalam persen terhadap beban puncak?",
+      "o": [
+        "4,75%",
+        "16,7%",
+        "95,3%",
+        "5,0%"
+      ],
+      "a": 3,
+      "x": "Cadangan = 7.200 − 6.858 = 342 kW. Dalam persen terhadap beban puncak = 342 ÷ 6.858 × 100 = 5,0%. Angka 4,75% muncul bila pembaginya daya mampu, bukan beban puncak. Angka 16,7% adalah porsi unit 1.200 kW terhadap daya mampu, bukan cadangan. Angka 95,3% adalah beban puncak dibagi daya mampu."
+    },
+    {
+      "t": "hitung",
+      "q": "Daya mampu 7.200 kW, unit terbesar 1.200 kW, dan beban puncak 2030 sebesar 10.721 kW (angka contoh). Berapa tambahan daya mampu agar kriteria unit terbesar terpenuhi, jika unit terbesar tetap 1.200 kW?",
+      "o": [
+        "3.521 kW",
+        "4.721 kW",
+        "2.321 kW",
+        "11.921 kW"
+      ],
+      "a": 1,
+      "x": "Daya mampu yang dibutuhkan = beban puncak + unit terbesar = 10.721 + 1.200 = 11.921 kW. Tambahan = 11.921 − 7.200 = 4.721 kW. Angka 3.521 kW hanya menutup selisih beban puncak tanpa memperhitungkan unit terbesar. Angka 2.321 kW muncul bila unit terbesar dikurangkan, padahal harus ditambahkan. Angka 11.921 kW adalah kebutuhan total, bukan tambahannya."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah profil 8.760 jam berjumlah 43.536 MWh, padahal energi produksi yang benar 47.842 MWh. Berapa faktor skala untuk memperbaikinya?",
+      "o": [
+        "0,9100",
+        "1,0900",
+        "1,0989",
+        "4.306"
+      ],
+      "a": 2,
+      "x": "Faktor skala = energi yang benar ÷ jumlah energi profil = 47.842 ÷ 43.536 = 1,0989, sama dengan 1 ÷ 0,91. Angka 0,9100 adalah rasio terbalik dan akan mengecilkan profil. Angka 1,0900 muncul bila susut 9% dihitung dengan mengalikan 1,09, padahal susut dinyatakan terhadap produksi. Angka 4.306 adalah selisih energi dalam MWh, bukan faktor pengali."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah metode regresi terhadap PDRB punya MAPE uji balik sangat kecil. Apa catatan yang perlu ditulis sebelum memakainya untuk prakiraan lima tahun ke depan?",
+      "o": [
+        "pada uji balik PDRB tahun uji sudah diketahui, sedangkan ke depan PDRB harus diproyeksikan sehingga galat nyata akan lebih besar",
+        "metode itu tidak perlu diberi catatan karena MAPE kecil sudah menjamin ketepatan",
+        "metode itu harus dibuang karena MAPE kecil selalu tanda kesalahan hitung",
+        "metode itu hanya boleh dipakai untuk meramal beban puncak, bukan energi"
+      ],
+      "a": 0,
+      "x": "Regresi membutuhkan nilai penggerak. Pada uji balik, PDRB tahun uji memakai data nyata, sehingga galatnya hanya galat hubungan. Pada prakiraan sesungguhnya, PDRB masih harus diproyeksikan dan galat proyeksinya ikut masuk. MAPE kecil di masa lalu tidak menjamin ketepatan ke depan. MAPE kecil juga bukan tanda salah hitung, dan metode ini tidak terbatas pada beban puncak."
+    },
+    {
+      "t": "kasus",
+      "q": "Tren linear pada uji balik meleset ke atas selama tiga tahun berturut-turut. Apa tafsiran dan tindakan yang paling tepat?",
+      "o": [
+        "galat itu kebetulan, sehingga tren bisa dipakai tanpa perubahan",
+        "data aktual tiga tahun itu salah dan harus dinaikkan agar cocok",
+        "MAPE tren pasti nol karena galatnya searah",
+        "pertumbuhan sudah melambat sehingga tren membawa kemiringan lama; susun ulang tren atau beri bobot kecil"
+      ],
+      "a": 3,
+      "x": "Galat yang selalu positif menunjukkan bias: garis tren masih membawa kemiringan dari masa pertumbuhan cepat. Tindakannya menyusun ulang tren dari periode yang lebih mewakili, atau memberi bobot kecil saat digabung. Tiga galat searah sulit disebut kebetulan. Mengubah data aktual agar cocok adalah manipulasi. Galat searah justru memberi MAPE yang besar, bukan nol."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang perencana mengusulkan PLTS tanpa baterai untuk menutup defisit daya, padahal puncak sistem terjadi sekitar pukul 19. Apa tanggapan yang tepat?",
+      "o": [
+        "usul itu tepat karena kapasitas PLTS selalu dihitung penuh pada neraca daya",
+        "PLTS tanpa baterai tidak menambah daya mampu pada puncak malam, sehingga defisit daya tetap ada walau bahan bakar siang berkurang",
+        "usul itu tepat asalkan kapasitas PLTS dua kali beban puncak",
+        "PLTS tidak berguna sama sekali untuk sistem pulau"
+      ],
+      "a": 1,
+      "x": "Neraca daya dihitung pada jam puncak. Pada pukul 19 PLTS tidak menghasilkan daya, sehingga tanpa baterai ia tidak menambah daya mampu pada jam itu, berapa pun kapasitasnya. PLTS tetap berguna karena mengurangi bahan bakar siang hari. Untuk menutup defisit puncak malam diperlukan baterai dengan energi yang cukup atau pembangkit lain."
+    },
+    {
+      "t": "kasus",
+      "q": "Pemodel hibrida menerima profil beban tanpa keterangan satuan dan titik ukur. Apa tindakan yang paling tepat?",
+      "o": [
+        "langsung memakainya dan menganggap angkanya kW di sisi produksi",
+        "mengalikan semua nilai dengan 1,09 untuk berjaga-jaga",
+        "meminta dokumen asumsi, lalu mencocokkan jumlah energi dan puncak profil dengan angka prakiraan sebelum memakainya",
+        "menghapus nilai yang terlihat terlalu tinggi agar profil lebih rata"
+      ],
+      "a": 2,
+      "x": "Tanpa satuan dan titik ukur, profil tidak bisa dipakai dengan aman. Langkahnya meminta dokumen asumsi dan memeriksa jumlah energi, nilai tertinggi, dan faktor beban terhadap angka prakiraan. Menganggap begitu saja berisiko salah 9% atau lebih. Mengalikan 1,09 tanpa tahu keadaannya bisa menggandakan koreksi. Menghapus nilai tinggi merusak puncak yang justru menentukan ukuran sistem."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah uji balik yang benar?",
+      "o": [
+        "tahan data tahun terakhir, susun model dari data latih, ramal tahun yang ditahan, lalu hitung galatnya",
+        "susun model dari semua data, ramal tahun terakhir, lalu tahan datanya",
+        "hitung galat, susun model, lalu pilih data uji yang galatnya terkecil",
+        "ramal sepuluh tahun ke depan, lalu tunggu sampai data nyata tersedia"
+      ],
+      "a": 0,
+      "x": "Data uji harus dipisahkan lebih dulu agar tidak ikut membentuk model. Setelah itu model disusun dari data latih, dipakai meramal tahun yang ditahan, dan galatnya dihitung. Menyusun model dari semua data membuat hasil uji terlalu bagus. Memilih data uji berdasarkan galat terkecil adalah memilih hasil yang disukai. Menunggu sepuluh tahun bukan uji balik dan tidak membantu keputusan sekarang."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa saja pemeriksaan yang harus dilakukan sebelum menyerahkan profil 8.760 jam?",
+      "o": [
+        "cukup memastikan nama berkas sudah benar",
+        "cukup memeriksa nilai tertinggi, karena energi tidak penting bagi baterai",
+        "warna grafik, jenis huruf, dan ukuran berkas",
+        "jumlah nilai, jumlah energi terhadap produksi, nilai tertinggi terhadap beban puncak, faktor beban, serta satuan dan titik ukur"
+      ],
+      "a": 3,
+      "x": "Lima pemeriksaan itu memastikan profil lengkap, energinya sama dengan produksi tahunan, puncaknya sama dengan prakiraan, bentuknya sesuai asumsi faktor beban, dan satuannya tidak disalahartikan. Nama berkas saja tidak menjamin isinya. Energi justru penting bagi baterai dan bahan bakar. Tampilan grafik dan ukuran berkas tidak berhubungan dengan kebenaran angka."
+    },
+    {
+      "t": "prosedur",
+      "q": "Hal apa yang tidak termasuk isi dokumen asumsi prakiraan beban?",
+      "o": [
+        "data yang dipakai beserta sumber dan koreksinya",
+        "nama pemenang pengadaan pembangkit yang akan ditunjuk",
+        "metode, hasil uji balik, dan skenario beserta alur ceritanya",
+        "asumsi teknis seperti susut, faktor beban, dan titik ukur"
+      ],
+      "a": 1,
+      "x": "Dokumen asumsi menjelaskan dari mana hasil prakiraan datang: data dan sumbernya, metode dan uji baliknya, skenario, asumsi teknis, daftar beban baru, dan batas pemakaian. Keputusan pengadaan adalah tahap lain yang memakai hasil prakiraan, bukan bagian dari asumsi prakiraan. Tiga hal lainnya memang bagian inti dokumen asumsi."
+    }
+  ]
+}

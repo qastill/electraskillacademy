@@ -1,0 +1,1171 @@
+{
+ "kode": "4R.02",
+ "judul": "Sumber Daya Surya dan Produksi PLTS: Iradiasi, Yield Spesifik, dan Rasio Kinerja",
+ "acuan": "IEC 61724-1 · HOMER · Global Solar Atlas · NASA POWER",
+ "sumber": "IEC 61724-1, Photovoltaic system performance – Part 1: Monitoring (definisi yield acuan, yield akhir, dan rasio kinerja); dokumentasi HOMER (masukan sumber daya surya, indeks kecerahan, dan faktor derating); Global Solar Atlas (Grup Bank Dunia dan ESMAP) serta NASA POWER sebagai contoh sumber data iradiasi satelit.",
+ "elemen": [
+  "Membaca data iradiasi: GHI, DNI, DHI, satuan kWh/m², dan jam matahari puncak",
+  "Menghitung produksi PLTS dari iradiasi bidang modul, kapasitas kWp, dan rasio kinerja",
+  "Menguraikan rugi-rugi PLTS: suhu, kotoran, kabel, inverter, dan ketersediaan",
+  "Menilai pengaruh kemiringan, arah, musim, awan, dan pilihan sumber data iradiasi"
+ ],
+ "bukti": "Lembar kerja sumber daya surya untuk satu lokasi pulau: GHI bulanan beserta sumber datanya, iradiasi bidang modul, uraian rugi-rugi dan rasio kinerja, yield spesifik tahunan dan bulanan, nilai P50 dan P90, serta profil produksi PLTS per jam yang siap dipakai simulasi 8.760 jam.",
+ "tujuan": [
+  "Menjelaskan beda iradiansi dan iradiasi, komponen GHI, DNI, DHI, serta arti jam matahari puncak",
+  "Menghitung yield spesifik, energi tahunan, dan faktor kapasitas PLTS dari iradiasi dan rasio kinerja",
+  "Menguraikan rasio kinerja menjadi rantai rugi-rugi, termasuk rugi suhu dari suhu sel",
+  "Menilai pengaruh kemiringan, musim, variabilitas awan, dan ketidakpastian data iradiasi terhadap hasil model"
+ ],
+ "konsep": [
+  "Produksi PLTS berawal dari iradiasi, yaitu energi matahari yang jatuh ke permukaan. Besaran yang paling sering dipakai adalah GHI (global horizontal irradiance), total radiasi yang diterima bidang datar. Satuannya kWh/m² per hari atau per tahun. Angka harian itu juga bisa dibaca sebagai jam matahari puncak: GHI 5,5 kWh/m² per hari setara 5,5 jam penyinaran pada 1.000 W/m². Angka 1.000 W/m² adalah iradiansi pada kondisi uji standar modul, tempat daya kWp ditetapkan.",
+  "Dari iradiasi, pemodel menghitung energi dengan satu rumus pendek. Energi setahun = kapasitas (kWp) × iradiasi di bidang modul (kWh/m²) ÷ 1 kW/m² × rasio kinerja. Hasil bagi energi dengan kapasitas disebut yield spesifik, satuannya kWh per kWp per tahun. Untuk kasus latihan Rote Ndao dipakai angka contoh: GHI 5,5 kWh/m² per hari, faktor kemiringan 1,03, dan rasio kinerja 0,75. Hasilnya sekitar 1.550 kWh per kWp per tahun, atau faktor kapasitas sekitar 17,7%.",
+  "Rasio kinerja (performance ratio, PR) menunjukkan berapa bagian energi ideal yang benar-benar sampai ke sisi AC. IEC 61724-1 mendefinisikannya sebagai yield akhir dibagi yield acuan. PR merangkum banyak rugi: suhu sel yang panas, kotoran di kaca modul, ketidaksesuaian antarmodul, kabel, inverter, trafo, dan waktu padam. Di daerah tropis, rugi suhu biasanya yang terbesar. PR sering berada di kisaran 0,70 sampai 0,85, tetapi itu rentang umum, bukan angka baku. Pemodel sebaiknya menguraikan rantai ruginya sendiri.",
+  "Iradiasi tidak rata sepanjang tahun dan tidak pasti dari tahun ke tahun. Musim hujan menurunkan produksi bulanan, awan yang lewat menurunkan daya dalam hitungan detik sampai menit, dan tiap sumber data satelit memberi angka yang sedikit berbeda. Karena itu pemodel memakai data per jam untuk simulasi, memeriksa pola bulanan, dan menyatakan hasil sebagai P50 dan P90. Untuk sistem pulau, bulan terlemah dan penurunan daya yang cepat lebih menentukan ukuran baterai dan cadangan PLTD daripada angka rata-rata tahunan."
+ ],
+ "map": {
+  "c": "Sumber daya surya dan produksi PLTS",
+  "b": [
+   {
+    "t": "Iradiasi",
+    "l": [
+     "Iradiansi W/m² dan iradiasi kWh/m²",
+     "GHI, DNI, dan DHI",
+     "Jam matahari puncak"
+    ]
+   },
+   {
+    "t": "Yield spesifik",
+    "l": [
+     "Energi = kWp × iradiasi × PR",
+     "kWh per kWp per tahun",
+     "Faktor kapasitas dari yield ÷ 8.760"
+    ]
+   },
+   {
+    "t": "Rasio kinerja dan rugi",
+    "l": [
+     "Yield akhir ÷ yield acuan",
+     "Suhu, kotoran, kabel, inverter",
+     "Rentang umum, bukan angka baku"
+    ]
+   },
+   {
+    "t": "Kemiringan dan musim",
+    "l": [
+     "Iradiasi bidang modul",
+     "Menghadap khatulistiwa",
+     "Bulan hujan dan bulan kemarau"
+    ]
+   },
+   {
+    "t": "Variabilitas dan data",
+    "l": [
+     "Awan lewat dan penurunan daya cepat",
+     "P50, P90, dan variasi antar-tahun",
+     "Data satelit dan ukur darat"
+    ]
+   }
+  ]
+ },
+ "kunci": [
+  "Jam matahari puncak (jam per hari) = iradiasi harian (kWh/m²) ÷ 1 kW/m²; iradiasi tahunan = iradiasi harian rata-rata × 365",
+  "Energi PLTS setahun (kWh) = kapasitas (kWp) × iradiasi bidang modul (kWh/m²) ÷ 1 kW/m² × rasio kinerja",
+  "Yield spesifik = energi setahun ÷ kapasitas kWp; faktor kapasitas = yield spesifik ÷ 8.760 jam",
+  "Rasio kinerja = yield akhir ÷ yield acuan; bisa diuraikan sebagai hasil kali faktor rugi satu per satu",
+  "Suhu sel ≈ suhu udara + (NOCT − 20) ÷ 800 × iradiansi; rugi suhu = (suhu sel − 25) × koefisien suhu daya",
+  "P90 ≈ P50 × (1 − 1,282 × ketidakpastian), bila ketidakpastian dinyatakan sebagai simpangan baku"
+ ],
+ "praktik": [
+  "Ambil GHI bulanan lokasi dari satu sumber data satelit, catat nama sumber, periode data, dan koordinatnya",
+  "Ubah GHI menjadi iradiasi bidang modul untuk kemiringan dan arah yang dipilih, lalu hitung iradiasi tahunan",
+  "Susun rantai rugi-rugi sendiri, hitung rasio kinerja, lalu bandingkan dengan rentang umum dan PLTS pembanding",
+  "Hitung yield spesifik tahunan dan bulanan, tandai bulan terlemah, dan hitung nilai P90",
+  "Siapkan profil produksi per jam satu tahun dan cocokkan total tahunannya dengan yield spesifik yang dihitung",
+  "Masukkan profil dan asumsi itu ke Lab Analisis PLTS + Baterai, lalu uji ulang dengan GHI dari sumber data kedua"
+ ],
+ "salah": [
+  "Mengalikan kapasitas kWp dengan 24 jam atau dengan lama siang hari, bukan dengan jam matahari puncak dan rasio kinerja",
+  "Memakai rasio kinerja dari brosur tanpa menguraikan rugi suhu, kotoran, dan ketersediaan untuk lokasi tropis",
+  "Membagi rata produksi tahunan ke dua belas bulan sehingga bulan hujan tampak sama kuatnya dengan bulan kemarau",
+  "Menyajikan satu angka yield sebagai kepastian tanpa menyebut sumber data iradiasi dan rentang ketidakpastiannya"
+ ],
+ "video": [],
+ "visual": {
+  "analogi": "Iradiasi itu seperti hujan yang turun ke atap, dan PLTS seperti talang yang menampungnya. GHI memberi tahu berapa banyak air jatuh per meter persegi. Luas atap adalah kapasitas kWp. Rasio kinerja adalah bagian air yang benar-benar sampai ke bak, setelah sebagian tercecer di talang bocor, menguap, atau tertahan lumut. Musim dan awan menentukan kapan bak cepat penuh dan kapan hampir kosong.",
+  "angka": [
+   [
+    "5,5",
+    "kWh/m² per hari",
+    "GHI rata-rata, angka contoh kasus Rote Ndao"
+   ],
+   [
+    "1.550",
+    "kWh/kWp per tahun",
+    "yield spesifik contoh, dari PR 0,75 dan faktor kemiringan 1,03"
+   ],
+   [
+    "0,75",
+    "rasio kinerja",
+    "angka contoh; rentang umum sekitar 0,70 sampai 0,85"
+   ],
+   [
+    "17,7",
+    "%",
+    "faktor kapasitas contoh, yaitu 1.550 ÷ 8.760 jam"
+   ]
+  ],
+  "masuk": [
+   "GHI bulanan atau per jam dari data satelit atau ukur darat",
+   "Kapasitas kWp, kemiringan, arah, dan koefisien suhu modul",
+   "Asumsi rugi: kotoran, kabel, inverter, trafo, ketersediaan"
+  ],
+  "keluar": [
+   "Yield spesifik dan energi PLTS tahunan dan bulanan",
+   "Rasio kinerja beserta uraian ruginya, P50 dan P90",
+   "Profil produksi PLTS per jam untuk simulasi 8.760 jam"
+  ],
+  "alur": [
+   [
+    "mulai",
+    "Tentukan lokasi dan koordinat PLTS"
+   ],
+   [
+    "proses",
+    "Ambil data GHI",
+    "Bulanan dan per jam, catat sumber dan periodenya"
+   ],
+   [
+    "putus",
+    "Dua sumber data selisihnya wajar?",
+    "Cari data ukur darat atau pakai nilai yang lebih hati-hati"
+   ],
+   [
+    "proses",
+    "Hitung iradiasi bidang modul",
+    "Sesuaikan dengan kemiringan dan arah"
+   ],
+   [
+    "proses",
+    "Susun rantai rugi dan rasio kinerja",
+    "Suhu, kotoran, kabel, inverter, ketersediaan"
+   ],
+   [
+    "proses",
+    "Hitung yield, energi, dan P90",
+    "Tahunan dan bulanan, tandai bulan terlemah"
+   ],
+   [
+    "dok",
+    "Lembar asumsi surya dan profil per jam"
+   ],
+   [
+    "selesai",
+    "Serahkan profil PLTS ke simulasi operasi"
+   ]
+  ],
+  "grafik": {
+   "judul": "GHI bulanan, angka contoh untuk latihan kasus Rote Ndao",
+   "satuan": "kWh/m² per hari",
+   "data": [
+    [
+     "Jan",
+     4.3
+    ],
+    [
+     "Mar",
+     5.0
+    ],
+    [
+     "Mei",
+     5.4
+    ],
+    [
+     "Jul",
+     5.5
+    ],
+    [
+     "Sep",
+     6.6
+    ],
+    [
+     "Nov",
+     6.3
+    ]
+   ],
+   "catatan": "Angka contoh untuk latihan, bukan data resmi. Polanya meniru daerah dengan musim hujan pendek dan kemarau panjang: bulan hujan lebih rendah, akhir kemarau paling tinggi. Rata-rata dua belas bulannya 5,5 kWh/m² per hari."
+  },
+  "istilah": [
+   [
+    "GHI",
+    "Global horizontal irradiance: total radiasi matahari, langsung dan baur, yang diterima bidang datar."
+   ],
+   [
+    "Jam matahari puncak",
+    "Iradiasi harian yang dinyatakan sebagai jumlah jam penyinaran pada 1.000 W/m²."
+   ],
+   [
+    "Yield spesifik",
+    "Energi listrik setahun dibagi kapasitas terpasang, dalam kWh per kWp per tahun."
+   ],
+   [
+    "Rasio kinerja (PR)",
+    "Perbandingan yield akhir dengan yield acuan; menunjukkan bagian energi ideal yang sampai ke sisi AC."
+   ],
+   [
+    "P90",
+    "Nilai produksi yang diperkirakan terlampaui dengan peluang 90%; lebih hati-hati daripada nilai tengah P50."
+   ]
+  ],
+  "detail": [
+   "Iradiasi adalah bahan baku PLTS: GHI harian dalam kWh/m² sama dengan jam matahari puncak.",
+   "Yield spesifik mengubah iradiasi menjadi kWh per kWp, sehingga ukuran PLTS mudah dihitung dari target energi.",
+   "Rasio kinerja merangkum semua rugi; uraikan satu per satu agar angkanya bisa dipertanggungjawabkan.",
+   "Kemiringan dan musim menggeser produksi antarbulan; bulan terlemah menentukan kebutuhan PLTD.",
+   "Awan dan variasi antar-tahun membuat produksi tidak pasti; nyatakan sumber data, P50, dan P90."
+  ]
+ },
+ "pendalaman": [
+  {
+   "h": "1. Iradiasi matahari: GHI, DNI, DHI, dan jam matahari puncak",
+   "intinya": "Iradiasi adalah energi matahari yang jatuh ke permukaan, diukur dalam kWh per meter persegi. GHI adalah total yang diterima bidang datar. Jam matahari puncak adalah GHI harian yang dibaca sebagai jam penyinaran pada 1.000 W/m².",
+   "istilah": [
+    {
+     "t": "Iradiansi",
+     "d": "Daya radiasi matahari sesaat per satuan luas, dalam W/m². Setara dengan kW pada beban listrik."
+    },
+    {
+     "t": "Iradiasi",
+     "d": "Energi radiasi matahari yang terkumpul selama waktu tertentu per satuan luas, dalam kWh/m². Setara dengan kWh pada beban listrik."
+    },
+    {
+     "t": "DNI dan DHI",
+     "d": "DNI adalah radiasi langsung pada bidang yang tegak lurus arah matahari. DHI adalah radiasi baur dari langit dan awan pada bidang datar."
+    },
+    {
+     "t": "STC (standard test conditions)",
+     "d": "Kondisi uji standar modul: iradiansi 1.000 W/m², suhu sel 25 °C, dan spektrum AM 1,5. Daya Wp modul ditetapkan pada kondisi ini."
+    }
+   ],
+   "p": [
+    {
+     "k": "Daya sesaat dan energi terkumpul",
+     "t": "Ada dua besaran yang sering tertukar. Iradiansi adalah daya matahari sesaat per luas, satuannya W/m². Iradiasi adalah energi yang terkumpul selama waktu tertentu, satuannya kWh/m². Hubungannya sama seperti kW dan kWh pada beban listrik. Pada siang yang cerah, iradiansi di permukaan bumi bisa mendekati 1.000 W/m². Angka 1.000 W/m² juga dipakai sebagai kondisi uji standar modul surya, disingkat STC. Daya modul dalam Wp atau kWp adalah daya keluarannya pada kondisi itu."
+    },
+    {
+     "k": "Tiga komponen iradiasi",
+     "t": "Radiasi matahari sampai ke tanah lewat dua jalan. Sebagian datang lurus dari piringan matahari, disebut radiasi langsung. Sebagian lagi dihamburkan udara dan awan, disebut radiasi baur. DNI mengukur radiasi langsung pada bidang yang menghadap tepat ke matahari. DHI mengukur radiasi baur pada bidang datar. GHI adalah jumlah keduanya pada bidang datar. Rumusnya: GHI = DNI × cos(sudut zenit) + DHI. Sudut zenit adalah sudut antara arah matahari dan garis tegak lurus ke atas."
+    },
+    {
+     "k": "Jam matahari puncak",
+     "t": "GHI harian biasanya ditulis dalam kWh/m² per hari. Angka itu bisa dibaca sebagai jam matahari puncak, atau peak sun hours. Caranya, bagi iradiasi harian dengan 1 kW/m². GHI 5,5 kWh/m² per hari berarti 5,5 jam matahari puncak. Artinya energi sehari itu setara dengan penyinaran 1.000 W/m² selama 5,5 jam. Ini bukan lama matahari bersinar. Matahari berada di atas cakrawala sekitar dua belas jam, tetapi pagi dan sore iradiansinya rendah."
+    },
+    {
+     "k": "Mengapa pemodel memerlukannya",
+     "t": "Model PLTS membutuhkan iradiasi sebagai masukan utama. Untuk hitungan cepat, GHI rata-rata tahunan sudah cukup. Untuk simulasi 8.760 jam, model memerlukan iradiansi per jam selama satu tahun. Modul datar tetap memanfaatkan radiasi langsung dan baur, jadi GHI adalah titik awal yang tepat. DNI lebih penting untuk sistem yang mengikuti arah matahari. Pada hari berawan, hampir seluruh GHI berupa radiasi baur. Karena itu PLTS tetap berproduksi saat mendung, hanya jauh lebih kecil."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Seorang perencana di sebuah pulau di Nusa Tenggara Timur menerima dua angka dari dua laporan. Laporan pertama menulis 5,5 kWh/m² per hari. Laporan kedua menulis 2.008 kWh/m² per tahun. Keduanya angka contoh yang sama, hanya beda satuan waktu. Ia mengalikan 5,5 dengan 365 dan mendapat 2.007,5. Ia juga memeriksa apakah angka itu GHI atau iradiasi di bidang miring. Dua besaran itu sering dicampur dalam laporan, padahal selisihnya bisa beberapa persen."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Besaran",
+     "Satuan",
+     "Arti",
+     "Dipakai untuk"
+    ],
+    "rows": [
+     [
+      "Iradiansi",
+      "W/m²",
+      "Daya matahari sesaat per luas",
+      "Menghitung daya PLTS pada satu saat"
+     ],
+     [
+      "Iradiasi",
+      "kWh/m² per hari atau per tahun",
+      "Energi matahari terkumpul per luas",
+      "Menghitung energi PLTS"
+     ],
+     [
+      "GHI",
+      "W/m² atau kWh/m²",
+      "Total radiasi pada bidang datar",
+      "Titik awal hampir semua model PLTS"
+     ],
+     [
+      "DNI",
+      "W/m² atau kWh/m²",
+      "Radiasi langsung pada bidang tegak lurus matahari",
+      "Sistem pelacak matahari dan hitungan bidang miring"
+     ],
+     [
+      "DHI",
+      "W/m² atau kWh/m²",
+      "Radiasi baur pada bidang datar",
+      "Hitungan bidang miring dan hari berawan"
+     ],
+     [
+      "Jam matahari puncak",
+      "jam per hari",
+      "Iradiasi harian dibagi 1 kW/m²",
+      "Hitungan cepat energi per kWp"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Sebuah lokasi punya GHI rata-rata 5,5 kWh/m² per hari (angka contoh). Pada satu saat di siang hari, DNI terukur 800 W/m², DHI 120 W/m², dan sudut zenit matahari 30°. Hitung jam matahari puncak, iradiasi tahunan, dan GHI sesaat.",
+    "langkah": [
+     "Jam matahari puncak = 5,5 kWh/m² ÷ 1 kW/m² = 5,5 jam per hari.",
+     "Iradiasi tahunan = 5,5 × 365 = 2.007,5 kWh/m² per tahun.",
+     "cos 30° = 0,866, sehingga radiasi langsung pada bidang datar = 800 × 0,866 = 692,8 W/m².",
+     "GHI sesaat = 692,8 + 120 = 812,8 W/m²."
+    ],
+    "hasil": "Lokasi contoh ini menerima 5,5 jam matahari puncak per hari atau 2.007,5 kWh/m² per tahun. Pada saat yang diukur, GHI sesaat sekitar 813 W/m², dengan radiasi baur menyumbang 120 W/m²."
+   },
+   "tips": [
+    "Saat membaca laporan, selalu cari tiga keterangan: besarannya GHI atau iradiasi bidang miring, satuan waktunya per hari atau per tahun, dan periode datanya. Tanpa tiga keterangan itu, angka iradiasi tidak bisa dibandingkan.",
+    "Jangan memakai lama penyinaran matahari dari stasiun cuaca sebagai jam matahari puncak. Lama penyinaran menghitung jam saat matahari terlihat, sedangkan jam matahari puncak menghitung energi."
+   ],
+   "cek": [
+    {
+     "q": "Apa beda iradiansi dan iradiasi?",
+     "a": "Iradiansi adalah daya matahari sesaat per luas dalam W/m². Iradiasi adalah energi yang terkumpul selama waktu tertentu per luas dalam kWh/m². Hubungannya seperti kW dan kWh."
+    },
+    {
+     "q": "GHI sebuah lokasi 4,8 kWh/m² per hari. Berapa jam matahari puncak dan iradiasi tahunannya?",
+     "a": "Jam matahari puncak = 4,8 ÷ 1 = 4,8 jam per hari. Iradiasi tahunan = 4,8 × 365 = 1.752 kWh/m² per tahun."
+    },
+    {
+     "q": "Mengapa PLTS masih berproduksi saat langit mendung?",
+     "a": "Karena modul juga menerima radiasi baur yang dihamburkan awan dan udara. Saat mendung, radiasi langsung hampir hilang, tetapi radiasi baur tetap ada, sehingga produksi turun jauh namun tidak nol."
+    }
+   ]
+  },
+  {
+   "h": "2. Dari iradiasi ke energi listrik: yield spesifik dan faktor kapasitas",
+   "intinya": "Energi PLTS setahun adalah kapasitas kWp dikali iradiasi di bidang modul dikali rasio kinerja. Energi per kWp disebut yield spesifik. Untuk kasus latihan dipakai angka contoh 1.550 kWh per kWp per tahun.",
+   "istilah": [
+    {
+     "t": "Yield acuan",
+     "d": "Iradiasi di bidang modul dibagi 1 kW/m². Satuannya jam, dan menyatakan produksi ideal per kWp tanpa rugi apa pun."
+    },
+    {
+     "t": "Yield akhir atau yield spesifik",
+     "d": "Energi AC yang benar-benar dihasilkan dibagi kapasitas terpasang, dalam kWh per kWp untuk periode tertentu."
+    },
+    {
+     "t": "Faktor kapasitas",
+     "d": "Energi setahun dibagi energi bila PLTS bekerja pada kapasitas penuh selama 8.760 jam."
+    }
+   ],
+   "p": [
+    {
+     "k": "Rumus dasar energi PLTS",
+     "t": "Modul 1 kWp menghasilkan 1 kW saat iradiansi di permukaannya 1.000 W/m², pada kondisi uji standar. Jadi tiap jam matahari puncak memberi 1 kWh per kWp bila tidak ada rugi. Kenyataannya selalu ada rugi, dan semuanya dirangkum dalam rasio kinerja. Rumusnya: energi (kWh) = kapasitas (kWp) × iradiasi bidang modul (kWh/m²) ÷ 1 kW/m² × rasio kinerja. Iradiasi yang dipakai adalah iradiasi di bidang modul, bukan GHI mentah. Keduanya berbeda bila modul dipasang miring."
+    },
+    {
+     "k": "Yield spesifik",
+     "t": "Yield spesifik adalah energi setahun dibagi kapasitas terpasang. Satuannya kWh per kWp per tahun. Besaran ini praktis karena tidak bergantung pada ukuran PLTS. Dua PLTS di lokasi yang sama, satu 100 kWp dan satu 5.000 kWp, punya yield spesifik yang mirip. Dengan yield spesifik, Anda bisa berpindah cepat antara kapasitas dan energi. Energi = kapasitas × yield spesifik. Kapasitas yang dibutuhkan = target energi ÷ yield spesifik."
+    },
+    {
+     "k": "Faktor kapasitas",
+     "t": "Faktor kapasitas membandingkan energi nyata dengan energi bila pembangkit bekerja penuh sepanjang tahun. Rumusnya: faktor kapasitas = yield spesifik ÷ 8.760 jam. Yield 1.550 kWh per kWp memberi faktor kapasitas sekitar 17,7%. Angka ini jauh di bawah PLTD karena matahari hanya ada siang hari dan jarang mencapai 1.000 W/m². Ini bukan tanda PLTS buruk. Ini sifat sumbernya. Karena itu kapasitas kWp PLTS selalu jauh lebih besar daripada daya rata-rata yang dipasoknya."
+    },
+    {
+     "k": "Angka contoh kasus Rote Ndao",
+     "t": "Untuk kasus latihan, semua angka berikut adalah angka contoh, bukan data resmi. GHI rata-rata 5,5 kWh/m² per hari, atau 2.007,5 kWh/m² per tahun. Modul dimiringkan sedikit ke utara, dan iradiasi di bidang modul dianggap 3% lebih tinggi daripada GHI. Rasio kinerja dianggap 0,75. Hasilnya yield spesifik sekitar 1.551 kWh per kWp, dibulatkan menjadi 1.550. Angka 1.550 inilah yang dipakai di modul lain dalam jalur ini."
+    },
+    {
+     "k": "Batas hitungan tahunan",
+     "t": "Hitungan dengan yield spesifik memberi energi yang bisa dihasilkan, bukan energi yang pasti terpakai. Pada sistem pulau, sebagian produksi siang bisa terbuang karena beban rendah dan PLTD punya batas beban minimum. Yield spesifik juga tidak memberi tahu kapan energi itu tersedia. Padahal puncak beban kasus latihan terjadi malam hari. Karena itu hitungan tahunan hanya langkah awal. Ukuran akhir PLTS dan baterai ditentukan dengan simulasi per jam."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Kapasitas PLTS (kWp)",
+     "Energi setahun (MWh)",
+     "Setara porsi produksi 2024"
+    ],
+    "rows": [
+     [
+      "1.000",
+      "1.550",
+      "4,3%"
+     ],
+     [
+      "2.000",
+      "3.100",
+      "8,6%"
+     ],
+     [
+      "5.000",
+      "7.750",
+      "21,5%"
+     ],
+     [
+      "7.000",
+      "10.850",
+      "30,1%"
+     ],
+     [
+      "10.000",
+      "15.500",
+      "43,0%"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Kasus latihan Rote Ndao (angka contoh): GHI 5,5 kWh/m² per hari, iradiasi bidang modul 3% di atas GHI, rasio kinerja 0,75, dan produksi listrik tahun 2024 sebesar 36.044 MWh. Hitung yield spesifik, lalu energi, faktor kapasitas, dan porsi energi untuk PLTS 5.000 kWp sebelum memperhitungkan energi terbuang.",
+    "langkah": [
+     "Iradiasi tahunan GHI = 5,5 × 365 = 2.007,5 kWh/m².",
+     "Iradiasi bidang modul = 2.007,5 × 1,03 = 2.067,7 kWh/m², atau yield acuan 2.067,7 jam.",
+     "Yield spesifik = 2.067,7 × 0,75 = 1.550,8 kWh per kWp, dibulatkan menjadi 1.550.",
+     "Energi PLTS 5.000 kWp = 5.000 × 1.550 = 7.750.000 kWh = 7.750 MWh per tahun.",
+     "Faktor kapasitas = 1.550 ÷ 8.760 = 0,177 atau 17,7%.",
+     "Porsi terhadap produksi = 7.750 ÷ 36.044 × 100% = 21,5%."
+    ],
+    "hasil": "Dengan angka contoh ini, yield spesifik sekitar 1.550 kWh per kWp per tahun. PLTS 5.000 kWp berpotensi menghasilkan 7.750 MWh, setara 21,5% produksi 2024, dengan faktor kapasitas 17,7%. Porsi yang benar-benar terpakai bisa lebih kecil bila ada energi terbuang."
+   },
+   "tips": [
+    "Bila Anda menerima angka yield spesifik dari pihak lain, hitung mundur rasio kinerjanya: bagi yield dengan iradiasi bidang modul. Bila hasilnya di atas 0,85 untuk lokasi tropis yang panas, minta uraian ruginya.",
+    "Kolom porsi produksi dalam tabel bab ini adalah potensi sebelum energi terbuang. Untuk PLTS besar tanpa baterai, porsi nyata bisa jauh lebih rendah. Selalu tulis keterangan itu di laporan."
+   ],
+   "cek": [
+    {
+     "q": "Iradiasi bidang modul 1.900 kWh/m² per tahun dan rasio kinerja 0,78. Berapa yield spesifiknya?",
+     "a": "Yield spesifik = 1.900 × 0,78 = 1.482 kWh per kWp per tahun. Faktor kapasitasnya 1.482 ÷ 8.760 = 16,9%."
+    },
+    {
+     "q": "Berapa kapasitas PLTS untuk menghasilkan 3.100 MWh setahun bila yield spesifik 1.550 kWh per kWp?",
+     "a": "Kapasitas = 3.100.000 kWh ÷ 1.550 kWh per kWp = 2.000 kWp. Ini potensi produksi; energi yang terpakai bergantung pada beban dan operasi sistem."
+    },
+    {
+     "q": "Mengapa yield spesifik tahunan saja tidak cukup untuk menentukan ukuran PLTS di sistem pulau?",
+     "a": "Karena yield tahunan tidak menunjukkan kapan energi tersedia. Produksi siang bisa melebihi beban dan terbuang, sedangkan puncak beban malam tetap dipasok PLTD atau baterai. Ukuran akhir perlu simulasi per jam."
+    }
+   ]
+  },
+  {
+   "h": "3. Rasio kinerja dan rantai rugi-rugi PLTS",
+   "intinya": "Rasio kinerja adalah yield akhir dibagi yield acuan. Nilainya bisa diuraikan menjadi hasil kali faktor rugi: suhu, kotoran, kabel, inverter, trafo, dan ketersediaan. Uraian ini membuat angka PR bisa diperiksa orang lain.",
+   "istilah": [
+    {
+     "t": "Kotoran modul (soiling)",
+     "d": "Debu, garam, dan kotoran burung di kaca modul yang mengurangi cahaya masuk. Rugi ini naik saat kemarau panjang dan turun setelah hujan atau pencucian."
+    },
+    {
+     "t": "Ketidaksesuaian (mismatch)",
+     "d": "Rugi karena modul dalam satu rangkaian tidak persis sama keluarannya, sehingga rangkaian mengikuti modul yang paling lemah."
+    },
+    {
+     "t": "Ketersediaan",
+     "d": "Bagian waktu saat PLTS siap berproduksi. Gangguan inverter, pemeliharaan, dan pemadaman jaringan menurunkan ketersediaan."
+    },
+    {
+     "t": "Faktor derating",
+     "d": "Satu angka pengali yang merangkum rugi-rugi PLTS di luar pengaruh suhu. Istilah ini dipakai antara lain di HOMER."
+    }
+   ],
+   "p": [
+    {
+     "k": "Apa itu rasio kinerja",
+     "t": "Rasio kinerja, atau performance ratio, membandingkan produksi nyata dengan produksi ideal. IEC 61724-1 mendefinisikannya sebagai yield akhir dibagi yield acuan. Yield akhir adalah energi AC per kWp. Yield acuan adalah iradiasi di bidang modul dibagi 1 kW/m². PR 0,75 berarti 75% energi ideal sampai ke sisi AC. Sisanya 25% hilang di sepanjang jalur. PR tidak bergantung pada besar iradiasi lokasi. Karena itu PR cocok untuk membandingkan mutu PLTS di tempat yang berbeda."
+    },
+    {
+     "k": "Rantai rugi-rugi",
+     "t": "Rugi PLTS terjadi berurutan dari kaca modul sampai titik sambung. Kotoran dan bayangan mengurangi cahaya yang masuk. Suhu sel yang tinggi menurunkan daya modul. Ketidaksesuaian antarmodul dan kabel DC mengurangi daya sebelum inverter. Inverter kehilangan sedikit energi saat mengubah DC menjadi AC. Kabel AC dan trafo menambah rugi. Terakhir, PLTS tidak berproduksi saat padam atau dipelihara. Tiap rugi ditulis sebagai faktor pengali, misalnya rugi 3% menjadi faktor 0,97."
+    },
+    {
+     "k": "Cara menghitung dari rantai rugi",
+     "t": "PR perkiraan adalah hasil kali semua faktor rugi. Rugi tidak dijumlahkan, karena tiap rugi bekerja pada sisa energi dari tahap sebelumnya. Contoh rantai dalam bab ini memakai tujuh faktor dan menghasilkan 0,749. Semua faktornya angka contoh. Nilai nyata bergantung pada iklim, mutu peralatan, dan pemeliharaan. HOMER memakai pendekatan serupa: satu faktor derating merangkum rugi selain suhu, dan pengaruh suhu bisa dihitung terpisah."
+    },
+    {
+     "k": "Cara mengukur dari data operasi",
+     "t": "Untuk PLTS yang sudah beroperasi, PR dihitung dari dua data. Pertama, energi AC dari meter untuk satu periode. Kedua, iradiasi di bidang modul dari sensor pada periode yang sama. Rumusnya: PR = (energi ÷ kapasitas kWp) ÷ (iradiasi bidang modul ÷ 1 kW/m²). PR bulanan biasanya naik turun. Bulan yang sejuk dan sering hujan cenderung memberi PR lebih tinggi. Bulan yang panas dan berdebu memberi PR lebih rendah."
+    },
+    {
+     "k": "Rentang umum dan cara menyikapinya",
+     "t": "PR PLTS yang terawat sering berada di kisaran 0,70 sampai 0,85. Di daerah tropis yang panas, nilainya cenderung di sisi bawah karena rugi suhu besar. Rentang ini hanya gambaran umum, bukan angka baku. Jangan menyalin PR dari brosur atau dari proyek di negara beriklim sejuk. Susun rantai rugi untuk lokasi Anda. Bila ada PLTS pembanding di daerah yang sama, bandingkan hasil hitungan dengan PR terukurnya."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Rugi",
+     "Penyebab utama",
+     "Faktor contoh"
+    ],
+    "rows": [
+     [
+      "Suhu",
+      "Suhu sel jauh di atas 25 °C pada siang hari",
+      "0,90"
+     ],
+     [
+      "Kotoran",
+      "Debu, garam laut, kotoran burung di kaca modul",
+      "0,97"
+     ],
+     [
+      "Ketidaksesuaian dan kabel DC",
+      "Beda keluaran antarmodul dan hambatan kabel DC",
+      "0,97"
+     ],
+     [
+      "Inverter",
+      "Rugi ubah DC ke AC",
+      "0,97"
+     ],
+     [
+      "Kabel AC dan trafo",
+      "Hambatan kabel AC dan rugi trafo",
+      "0,98"
+     ],
+     [
+      "Ketersediaan",
+      "Gangguan, pemeliharaan, dan pemadaman",
+      "0,98"
+     ],
+     [
+      "Lain-lain",
+      "Bayangan, pantulan kaca, dan iradiansi rendah",
+      "0,95"
+     ],
+     [
+      "Hasil kali semua faktor",
+      "Rasio kinerja perkiraan",
+      "0,749"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Hitung rasio kinerja perkiraan dari tujuh faktor rugi contoh: suhu 0,90, kotoran 0,97, ketidaksesuaian dan kabel DC 0,97, inverter 0,97, kabel AC dan trafo 0,98, ketersediaan 0,98, dan lain-lain 0,95. Lalu hitung PR terukur sebuah PLTS 5.000 kWp yang dalam sebulan menghasilkan 610.000 kWh dengan iradiasi bidang modul 165 kWh/m² (angka contoh).",
+    "langkah": [
+     "Tiga faktor pertama: 0,90 × 0,97 × 0,97 = 0,8468.",
+     "Tambah inverter: 0,8468 × 0,97 = 0,8214.",
+     "Tambah kabel AC dan trafo serta ketersediaan: 0,8214 × 0,98 × 0,98 = 0,7889.",
+     "Tambah rugi lain-lain: 0,7889 × 0,95 = 0,749, dibulatkan menjadi 0,75.",
+     "PR terukur: yield akhir = 610.000 kWh ÷ 5.000 kWp = 122 kWh per kWp.",
+     "Yield acuan = 165 kWh/m² ÷ 1 kW/m² = 165 jam, sehingga PR = 122 ÷ 165 = 0,739."
+    ],
+    "hasil": "Rantai rugi contoh memberi PR perkiraan 0,75. PR terukur bulan itu 0,739, sedikit di bawah perkiraan. Selisih sekecil ini wajar untuk satu bulan. Bila selisihnya besar dan menetap, periksa kotoran modul, gangguan inverter, dan sensor iradiasi."
+   },
+   "tips": [
+    "Di pulau kecil yang dekat pantai, debu dan garam cepat menumpuk saat kemarau panjang. Masukkan jadwal pencucian modul ke biaya operasi, dan jangan memakai rugi kotoran dari lokasi yang sering hujan.",
+    "Tulis rantai rugi di lembar asumsi lengkap dengan sumber tiap angka. Saat hasil model dipertanyakan, Anda cukup menunjukkan faktor mana yang berbeda, tanpa memperdebatkan PR secara keseluruhan."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa faktor rugi dikalikan, bukan dijumlahkan?",
+     "a": "Karena tiap rugi bekerja pada sisa energi dari tahap sebelumnya. Rugi 10% lalu rugi 3% menyisakan 0,90 × 0,97 = 0,873, bukan 0,87. Selisihnya makin besar bila rugi makin banyak."
+    },
+    {
+     "q": "PLTS 1.000 kWp menghasilkan 118.000 kWh dalam sebulan dengan iradiasi bidang modul 155 kWh/m². Berapa PR bulan itu?",
+     "a": "Yield akhir = 118.000 ÷ 1.000 = 118 kWh per kWp. Yield acuan = 155 jam. PR = 118 ÷ 155 = 0,761."
+    },
+    {
+     "q": "Mengapa PR dari proyek di negara beriklim sejuk tidak boleh langsung dipakai untuk pulau tropis?",
+     "a": "Karena rugi suhu di daerah tropis jauh lebih besar, dan rugi kotoran serta ketersediaan juga berbeda. PR harus disusun dari rantai rugi lokasi sendiri atau dibandingkan dengan PLTS di daerah yang serupa."
+    }
+   ]
+  },
+  {
+   "h": "4. Pengaruh suhu pada daya modul",
+   "intinya": "Daya modul silikon turun saat sel makin panas. Besarnya ditentukan koefisien suhu daya dan selisih suhu sel terhadap 25 °C. Di daerah tropis, rugi suhu pada siang hari bisa melampaui sepuluh persen.",
+   "istilah": [
+    {
+     "t": "Koefisien suhu daya",
+     "d": "Persen perubahan daya modul untuk tiap kenaikan 1 °C suhu sel. Nilainya negatif dan tertulis di lembar data modul."
+    },
+    {
+     "t": "NOCT",
+     "d": "Nominal operating cell temperature: suhu sel pada iradiansi 800 W/m², suhu udara 20 °C, dan angin 1 m/s. Dipakai untuk memperkirakan suhu sel."
+    },
+    {
+     "t": "Suhu sel",
+     "d": "Suhu bagian dalam modul saat bekerja. Pada siang hari suhu sel jauh lebih tinggi daripada suhu udara."
+    }
+   ],
+   "p": [
+    {
+     "k": "Mengapa panas menurunkan daya",
+     "t": "Sel surya silikon menghasilkan tegangan yang turun saat suhunya naik. Arusnya hanya naik sedikit. Hasilnya, daya keluaran turun. Besarnya dinyatakan dengan koefisien suhu daya di lembar data modul. Untuk modul silikon kristalin, nilainya umumnya antara −0,25% dan −0,45% per °C. Bab ini memakai angka contoh −0,35% per °C. Daya kWp ditetapkan pada suhu sel 25 °C. Jadi tiap derajat di atas 25 °C mengurangi daya sebesar koefisien itu."
+    },
+    {
+     "k": "Suhu sel bukan suhu udara",
+     "t": "Yang menentukan rugi adalah suhu sel, bukan suhu udara. Modul menyerap cahaya dan sebagian besar berubah menjadi panas. Pada siang yang cerah, suhu sel bisa 20 sampai 30 °C di atas suhu udara. Perkiraan sederhana memakai NOCT dari lembar data. Rumusnya: suhu sel ≈ suhu udara + (NOCT − 20) ÷ 800 × iradiansi. NOCT modul umumnya sekitar 45 °C. Angin dan ruang udara di belakang modul membantu pendinginan, sehingga suhu sel nyata bisa lebih rendah."
+    },
+    {
+     "k": "Menghitung rugi suhu",
+     "t": "Setelah suhu sel diketahui, rugi suhu mudah dihitung. Rumusnya: rugi suhu (%) = (suhu sel − 25) × koefisien suhu daya. Pada suhu sel 60 °C dan koefisien 0,35% per °C, rugi sekitar 12%. Rugi ini berubah tiap jam. Pagi hari rugi kecil karena modul masih sejuk. Tengah hari rugi paling besar, justru saat iradiansi paling tinggi. Rugi suhu tahunan adalah rata-rata yang ditimbang dengan produksi tiap jam, bukan rata-rata sederhana."
+    },
+    {
+     "k": "Cara model memperlakukan suhu",
+     "t": "Ada dua cara umum. Cara pertama memasukkan rugi suhu ke dalam satu angka rasio kinerja tahunan. Cara ini sederhana, tetapi produksi tengah hari cenderung terlalu tinggi dalam model. Cara kedua menghitung suhu sel tiap jam dari suhu udara dan iradiansi. Cara ini memerlukan data suhu udara per jam. Untuk studi pra-kelayakan, cara pertama sering cukup. Untuk memeriksa energi terbuang pada tengah hari, cara kedua lebih jujur."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Operator sebuah PLTS di pulau kecil heran karena daya tertinggi tercatat pukul sepuluh pagi, bukan tengah hari. Padahal iradiansi tengah hari lebih tinggi. Penyebabnya suhu. Pukul sepuluh modul masih relatif sejuk dan angin laut bertiup. Tengah hari suhu sel melewati 60 °C dan angin melemah. Setelah rangka modul ditinggikan agar udara mengalir di belakangnya, selisih itu mengecil. Pengalaman ini menunjukkan bahwa cara pemasangan ikut menentukan rugi suhu."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Suhu sel (°C)",
+     "Selisih terhadap 25 °C",
+     "Rugi daya pada koefisien contoh −0,35% per °C"
+    ],
+    "rows": [
+     [
+      "25",
+      "0",
+      "0%"
+     ],
+     [
+      "35",
+      "10",
+      "3,5%"
+     ],
+     [
+      "45",
+      "20",
+      "7,0%"
+     ],
+     [
+      "55",
+      "30",
+      "10,5%"
+     ],
+     [
+      "65",
+      "40",
+      "14,0%"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "PLTS 5.000 kWp bekerja pada siang hari dengan suhu udara 32 °C dan iradiansi bidang modul 900 W/m². NOCT modul 45 °C dan koefisien suhu daya −0,35% per °C (semua angka contoh). Hitung suhu sel, rugi suhu, dan daya DC sebelum rugi lain.",
+    "langkah": [
+     "Kenaikan suhu sel = (45 − 20) ÷ 800 × 900 = 28,1 °C.",
+     "Suhu sel = 32 + 28,1 = 60,1 °C.",
+     "Rugi suhu = (60,1 − 25) × 0,35% = 12,3%.",
+     "Daya tanpa rugi suhu = 5.000 kWp × 900 ÷ 1.000 = 4.500 kW.",
+     "Daya setelah rugi suhu = 4.500 × (1 − 0,123) = 3.947 kW."
+    ],
+    "hasil": "Suhu sel sekitar 60 °C dan rugi suhu 12,3%. Dari 4.500 kW yang tersedia pada iradiansi itu, hanya sekitar 3.947 kW yang tersisa sebelum rugi kotoran, kabel, dan inverter. Rugi suhu rata-rata tahunan lebih kecil daripada angka tengah hari ini."
+   },
+   "tips": [
+    "Saat membandingkan dua modul, lihat koefisien suhu dayanya di lembar data. Selisih 0,1% per °C tampak kecil, tetapi pada suhu sel 60 °C artinya beda daya sekitar 3,5%.",
+    "PLTS di atas tanah dengan rangka terbuka biasanya lebih sejuk daripada modul yang menempel di atap seng. Bila data proyek pembanding berasal dari PLTS atap, jangan langsung memakai rugi suhunya untuk PLTS di atas tanah."
+   ],
+   "cek": [
+    {
+     "q": "Suhu udara 30 °C, iradiansi 800 W/m², dan NOCT 45 °C. Berapa perkiraan suhu sel?",
+     "a": "Kenaikan = (45 − 20) ÷ 800 × 800 = 25 °C. Suhu sel = 30 + 25 = 55 °C. Dengan koefisien −0,35% per °C, rugi suhu = (55 − 25) × 0,35% = 10,5%."
+    },
+    {
+     "q": "Mengapa rugi suhu tahunan lebih kecil daripada rugi suhu tengah hari?",
+     "a": "Karena pagi, sore, dan hari berawan suhu sel lebih rendah, sehingga rugi pada jam-jam itu kecil. Rugi tahunan adalah rata-rata yang ditimbang dengan produksi tiap jam, jadi nilainya di antara rugi pagi dan rugi tengah hari."
+    }
+   ]
+  },
+  {
+   "h": "5. Kemiringan, arah, dan musim",
+   "intinya": "Modul tetap dipasang menghadap khatulistiwa dengan kemiringan kecil agar menangkap lebih banyak iradiasi dan terbilas hujan. Produksi tetap berubah antarbulan mengikuti musim. Bulan terlemah menentukan kebutuhan PLTD.",
+   "istilah": [
+    {
+     "t": "Iradiasi bidang modul",
+     "d": "Iradiasi yang diterima permukaan modul yang miring. Dalam literatur disebut plane-of-array irradiance. Nilainya berbeda dari GHI."
+    },
+    {
+     "t": "Kemiringan",
+     "d": "Sudut antara permukaan modul dan bidang datar. Kemiringan 0° berarti modul rebah datar."
+    },
+    {
+     "t": "Arah (azimut)",
+     "d": "Arah mata angin yang dihadapi permukaan modul, misalnya utara atau selatan."
+    }
+   ],
+   "p": [
+    {
+     "k": "Dari GHI ke bidang modul",
+     "t": "GHI mengukur iradiasi pada bidang datar, sedangkan modul biasanya dipasang miring. Iradiasi di bidang modul dihitung dari GHI, komponen langsung dan baur, posisi matahari, serta kemiringan dan arah modul. Perangkat simulasi melakukan hitungan ini tiap jam. Untuk hitungan cepat, pemodel memakai satu faktor kemiringan tahunan. Kasus latihan memakai angka contoh 1,03. Artinya bidang modul menerima 3% lebih banyak daripada bidang datar dalam setahun. Dekat khatulistiwa, faktor ini memang kecil."
+    },
+    {
+     "k": "Arah dan kemiringan yang umum",
+     "t": "Aturan praktisnya, modul tetap dihadapkan ke arah khatulistiwa. Lokasi di belahan bumi selatan menghadap utara, dan sebaliknya. Kemiringan yang sering dipakai mendekati besar lintang lokasi. Rote berada di sekitar 10 sampai 11 derajat lintang selatan, jadi modul menghadap utara dengan kemiringan kecil. Di daerah dekat khatulistiwa, banyak perancang tetap memakai kemiringan sekitar 10 derajat. Tujuannya agar air hujan mengalir dan membilas debu. Ini praktik umum, bukan aturan baku."
+    },
+    {
+     "k": "Pengaruh salah arah",
+     "t": "Pada kemiringan kecil, salah arah tidak banyak mengurangi energi tahunan. Modul yang hampir datar menerima iradiasi yang mirip ke mana pun ia menghadap. Pengaruhnya lebih terasa pada bentuk profil harian. Modul yang menghadap timur berproduksi lebih awal. Modul yang menghadap barat berproduksi lebih sore. Untuk sistem pulau dengan puncak malam, sebagian perancang sengaja mengarahkan sebagian modul ke barat. Produksi sore yang lebih besar bisa mengurangi kerja baterai."
+    },
+    {
+     "k": "Musim hujan dan kemarau",
+     "t": "Iradiasi berubah sepanjang tahun. Di banyak wilayah Nusa Tenggara, musim hujan pendek dan kemarau panjang. Pada musim hujan, awan tebal menurunkan GHI. Pada akhir kemarau, langit cerah dan GHI tinggi. Data contoh bab ini meniru pola itu: 4,3 kWh/m² per hari pada Januari dan 6,8 pada Oktober. Selisih produksi antara dua bulan itu lebih dari 50%. Model yang membagi rata produksi ke dua belas bulan akan meremehkan pemakaian bahan bakar pada musim hujan."
+    },
+    {
+     "k": "Arti musim bagi sistem pulau",
+     "t": "Sistem pulau tidak bisa meminjam energi dari tempat lain. Saat produksi PLTS rendah, PLTD harus menutup kekurangannya. Jadi daya mampu PLTD tetap harus cukup untuk bulan terlemah dan untuk malam hari. PLTS mengurangi bahan bakar, tetapi tidak otomatis mengurangi jumlah mesin yang harus siap. Periksa juga apakah musim hujan bertepatan dengan beban tinggi. Bila ya, penghematan bahan bakar tahunan lebih kecil daripada perkiraan rata-rata."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Bulan",
+     "GHI contoh (kWh/m² per hari)",
+     "Iradiasi sebulan (kWh/m²)",
+     "Yield sebulan (kWh per kWp)"
+    ],
+    "rows": [
+     [
+      "Januari",
+      "4,3",
+      "133,3",
+      "103,0"
+     ],
+     [
+      "Februari",
+      "4,5",
+      "126,0",
+      "97,3"
+     ],
+     [
+      "Maret",
+      "5,0",
+      "155,0",
+      "119,7"
+     ],
+     [
+      "April",
+      "5,5",
+      "165,0",
+      "127,5"
+     ],
+     [
+      "Mei",
+      "5,4",
+      "167,4",
+      "129,3"
+     ],
+     [
+      "Juni",
+      "5,2",
+      "156,0",
+      "120,5"
+     ],
+     [
+      "Juli",
+      "5,5",
+      "170,5",
+      "131,7"
+     ],
+     [
+      "Agustus",
+      "6,1",
+      "189,1",
+      "146,1"
+     ],
+     [
+      "September",
+      "6,6",
+      "198,0",
+      "153,0"
+     ],
+     [
+      "Oktober",
+      "6,8",
+      "210,8",
+      "162,8"
+     ],
+     [
+      "November",
+      "6,3",
+      "189,0",
+      "146,0"
+     ],
+     [
+      "Desember",
+      "4,8",
+      "148,8",
+      "114,9"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Dengan data GHI bulanan contoh, faktor kemiringan 1,03, dan rasio kinerja 0,75, hitung produksi PLTS 5.000 kWp pada Januari (GHI 4,3 kWh/m² per hari, 31 hari) dan Oktober (GHI 6,8 kWh/m² per hari, 31 hari). Bandingkan keduanya.",
+    "langkah": [
+     "Iradiasi Januari = 4,3 × 31 = 133,3 kWh/m².",
+     "Yield Januari = 133,3 × 1,03 × 0,75 = 103,0 kWh per kWp.",
+     "Produksi Januari = 5.000 × 103,0 = 515.000 kWh = 515 MWh.",
+     "Iradiasi Oktober = 6,8 × 31 = 210,8 kWh/m².",
+     "Yield Oktober = 210,8 × 1,03 × 0,75 = 162,8 kWh per kWp.",
+     "Produksi Oktober = 5.000 × 162,8 = 814.000 kWh = 814 MWh.",
+     "Perbandingan = 814 ÷ 515 = 1,58."
+    ],
+    "hasil": "Produksi Oktober sekitar 814 MWh, sedangkan Januari hanya 515 MWh. Oktober 58% lebih tinggi. Pada Januari, PLTD harus menutup selisih sekitar 299 MWh dibanding Oktober. Hitungan ini memakai satu faktor kemiringan dan satu PR untuk semua bulan, jadi hasilnya penyederhanaan."
+   },
+   "tips": [
+    "Selalu tampilkan produksi per bulan, bukan hanya total tahunan. Pengelola pembangkit di pulau perlu tahu bulan mana pemakaian solar tetap tinggi, agar jadwal pengiriman bahan bakar tidak salah.",
+    "Bila lahan sempit, modul berkemiringan kecil bisa dipasang lebih rapat karena bayangan antarbaris pendek. Tetapi jangan memasang modul benar-benar datar, karena air menggenang dan debu menempel di tepi bingkai."
+   ],
+   "cek": [
+    {
+     "q": "Ke arah mana modul tetap dihadapkan di lokasi belahan bumi selatan, dan mengapa?",
+     "a": "Ke utara, yaitu ke arah khatulistiwa. Pada sebagian besar tahun, matahari tengah hari berada di sisi utara langit, sehingga modul yang menghadap utara menerima iradiasi lebih banyak."
+    },
+    {
+     "q": "GHI bulan Maret 5,0 kWh/m² per hari selama 31 hari, faktor kemiringan 1,03, dan PR 0,75. Berapa yield bulan itu?",
+     "a": "Iradiasi sebulan = 5,0 × 31 = 155 kWh/m². Yield = 155 × 1,03 × 0,75 = 119,7 kWh per kWp."
+    },
+    {
+     "q": "Mengapa PLTS tidak otomatis mengurangi jumlah mesin PLTD yang harus siap?",
+     "a": "Karena pada malam hari dan pada hari hujan produksi PLTS rendah atau nol. PLTD tetap harus mampu memasok beban pada saat-saat itu, kecuali ada baterai yang cukup besar."
+    }
+   ]
+  },
+  {
+   "h": "6. Variabilitas awan, ketidakpastian antar-tahun, dan sumber data iradiasi",
+   "intinya": "Daya PLTS bisa turun cepat saat awan lewat, dan iradiasi tahunan berbeda dari tahun ke tahun. Data satelit membantu, tetapi tiap sumber punya galat. Nyatakan hasil sebagai P50 dan P90 dan sebutkan sumber datanya.",
+   "istilah": [
+    {
+     "t": "Indeks kecerahan",
+     "d": "Perbandingan iradiasi di permukaan bumi dengan iradiasi di luar atmosfer pada bidang datar. Nilai tinggi berarti langit cerah. Dalam literatur disebut clearness index."
+    },
+    {
+     "t": "Tahun tipikal",
+     "d": "Satu tahun data per jam yang disusun dari potongan beberapa tahun agar mewakili kondisi rata-rata jangka panjang. Dalam literatur disebut typical meteorological year."
+    },
+    {
+     "t": "P50 dan P90",
+     "d": "P50 adalah nilai tengah: peluang terlampaui 50%. P90 adalah nilai yang peluang terlampauinya 90%, sehingga lebih hati-hati."
+    }
+   ],
+   "p": [
+    {
+     "k": "Awan lewat dan penurunan daya cepat",
+     "t": "Saat awan menutupi PLTS, radiasi langsung hilang dan hanya radiasi baur yang tersisa. Daya PLTS kecil bisa turun lebih dari separuh dalam hitungan detik sampai menit. PLTS yang luas turun lebih pelan karena awan tidak menutup seluruh lahan sekaligus. Di sistem pulau, penurunan ini harus ditutup oleh cadangan putar PLTD atau oleh baterai. Data per jam meratakan kejadian ini. Jadi simulasi per jam tidak menunjukkan seluruh kebutuhan cadangan cepat."
+    },
+    {
+     "k": "Variasi antar-tahun",
+     "t": "Iradiasi tahunan tidak sama tiap tahun. Tahun dengan musim hujan panjang memberi iradiasi lebih rendah. Tahun kering memberi lebih tinggi. Variasinya umumnya beberapa persen di sekitar rata-rata jangka panjang. Karena itu pemodel memakai data banyak tahun, bukan satu tahun saja. Bila hanya satu tahun data yang tersedia, hasilnya bisa kebetulan tinggi atau rendah. Tahun tipikal dibuat untuk mewakili rata-rata jangka panjang, tetapi tidak menunjukkan tahun buruk."
+    },
+    {
+     "k": "Sumber data satelit",
+     "t": "Data iradiasi satelit dihitung dari citra awan dan model atmosfer. Kelebihannya, data tersedia untuk hampir semua lokasi dan mencakup banyak tahun. Global Solar Atlas dan NASA POWER adalah dua contoh sumber yang terbuka untuk umum. Tiap sumber memakai metode dan ukuran sel peta yang berbeda. Pada data berpeta kasar, satu sel bisa mencakup puluhan kilometer. Di pulau kecil, satu sel bisa memuat laut dan darat sekaligus. Akibatnya angka dua sumber untuk titik yang sama bisa berbeda beberapa persen."
+    },
+    {
+     "k": "Pengukuran di darat",
+     "t": "Pengukuran di lokasi memakai piranometer, yaitu alat ukur iradiansi. Data ukur lebih tepat untuk titik itu, asalkan alatnya dikalibrasi dan dibersihkan. Kelemahannya, data ukur biasanya pendek, sering hanya satu atau dua tahun. Praktik yang baik menggabungkan keduanya. Data ukur yang pendek dipakai untuk mengoreksi data satelit yang panjang. Bila data ukur tidak ada, bandingkan minimal dua sumber satelit dan catat selisihnya."
+    },
+    {
+     "k": "Menyatakan ketidakpastian",
+     "t": "Hasil model sebaiknya tidak disajikan sebagai satu angka pasti. Nilai tengah disebut P50. Nilai hati-hati yang sering diminta pemberi dana adalah P90. Bila ketidakpastian dinyatakan sebagai simpangan baku, rumus pendekatannya: P90 = P50 × (1 − 1,282 × ketidakpastian). Angka 1,282 berasal dari sebaran normal. Ketidakpastian itu menggabungkan galat data iradiasi, variasi antar-tahun, dan galat model rugi-rugi. Untuk kasus latihan dipakai angka contoh 5%."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Jenis data",
+     "Kelebihan",
+     "Keterbatasan"
+    ],
+    "rows": [
+     [
+      "Peta satelit jangka panjang",
+      "Tersedia hampir di semua lokasi, mencakup banyak tahun",
+      "Ada galat sistematis, terutama di pesisir dan pulau kecil"
+     ],
+     [
+      "Data satelit berpeta kasar",
+      "Mudah diunduh per bulan atau per jam untuk banyak tahun",
+      "Satu sel peta mencakup wilayah luas, laut dan darat tercampur"
+     ],
+     [
+      "Tahun tipikal per jam",
+      "Siap dipakai simulasi 8.760 jam",
+      "Tidak menunjukkan tahun buruk dan kejadian ekstrem"
+     ],
+     [
+      "Pengukuran piranometer di lokasi",
+      "Paling tepat untuk titik itu bila alat terawat",
+      "Periode pendek, perlu kalibrasi dan pembersihan rutin"
+     ],
+     [
+      "Data produksi PLTS terdekat",
+      "Mencerminkan rugi nyata di iklim setempat",
+      "Bergantung pada mutu dan pemeliharaan PLTS itu"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Yield spesifik P50 kasus latihan 1.550 kWh per kWp per tahun. Ketidakpastian gabungan dianggap 5% sebagai simpangan baku (angka contoh). Hitung yield P90 dan energi P90 untuk PLTS 5.000 kWp. Hitung juga penurunan daya bila awan menurunkan keluaran dari 3.800 kW menjadi 1.500 kW.",
+    "langkah": [
+     "Faktor pengurang = 1,282 × 0,05 = 0,0641.",
+     "Yield P90 = 1.550 × (1 − 0,0641) = 1.450,6 kWh per kWp, dibulatkan menjadi 1.451.",
+     "Energi P50 = 5.000 × 1.550 = 7.750 MWh; energi P90 = 5.000 × 1.451 = 7.255 MWh.",
+     "Selisih P50 dan P90 = 7.750 − 7.255 = 495 MWh per tahun.",
+     "Penurunan daya karena awan = 3.800 − 1.500 = 2.300 kW."
+    ],
+    "hasil": "Yield P90 sekitar 1.451 kWh per kWp, dan energi P90 PLTS 5.000 kWp sekitar 7.255 MWh, atau 495 MWh di bawah P50. Penurunan daya 2.300 kW saat awan lewat harus ditutup cadangan putar PLTD atau baterai dalam waktu singkat."
+   },
+   "tips": [
+    "Di lembar asumsi, tulis nama sumber data iradiasi, periode tahunnya, koordinat yang dipakai, dan tanggal data diunduh. Sumber data sesekali diperbarui, dan angka untuk titik yang sama bisa berubah.",
+    "Untuk pulau kecil, ambil titik data di darat dekat lokasi PLTS, bukan di tengah laut. Lalu bandingkan dengan titik tetangga. Bila angkanya melompat jauh antar-sel, anggap ketidakpastiannya lebih besar."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa simulasi per jam tidak menunjukkan seluruh kebutuhan cadangan cepat?",
+     "a": "Karena data per jam adalah rata-rata satu jam. Penurunan daya akibat awan terjadi dalam detik sampai menit, lalu pulih lagi. Rata-rata satu jam meratakan kejadian itu, sehingga kebutuhan cadangan cepat harus dinilai terpisah."
+    },
+    {
+     "q": "Yield P50 1.600 kWh per kWp dan ketidakpastian 6%. Berapa yield P90?",
+     "a": "Faktor pengurang = 1,282 × 0,06 = 0,0769. Yield P90 = 1.600 × (1 − 0,0769) = 1.477 kWh per kWp."
+    },
+    {
+     "q": "Apa yang sebaiknya dilakukan bila tidak ada pengukuran iradiasi di lokasi?",
+     "a": "Bandingkan minimal dua sumber data satelit untuk titik yang sama, catat selisihnya, pakai nilai yang lebih hati-hati atau uji keduanya, dan nyatakan ketidakpastiannya di laporan."
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "t": "konsep",
+   "q": "Apa yang diukur oleh GHI (global horizontal irradiance) pada sebuah lokasi PLTS?",
+   "o": [
+    "radiasi langsung saja pada bidang yang tegak lurus arah matahari",
+    "total radiasi matahari, langsung dan baur, yang diterima bidang datar",
+    "radiasi yang dipantulkan tanah ke bagian belakang modul",
+    "daya listrik keluaran modul pada kondisi uji standar"
+   ],
+   "a": 1,
+   "x": "GHI adalah total radiasi yang diterima bidang datar, yaitu radiasi langsung yang diproyeksikan ke bidang datar ditambah radiasi baur. Radiasi langsung pada bidang tegak lurus matahari adalah DNI, bukan GHI. Radiasi pantulan tanah adalah komponen kecil yang dihitung terpisah. Daya modul pada kondisi uji standar adalah besaran listrik, bukan besaran iradiasi."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa arti pernyataan bahwa sebuah lokasi punya 5,5 jam matahari puncak per hari?",
+   "o": [
+    "matahari berada di atas cakrawala selama 5,5 jam tiap hari",
+    "modul bekerja pada daya penuh tepat 5,5 jam lalu berhenti",
+    "langit cerah tanpa awan selama 5,5 jam tiap hari",
+    "energi surya sehari setara penyinaran 1.000 W/m² selama 5,5 jam"
+   ],
+   "a": 3,
+   "x": "Jam matahari puncak adalah iradiasi harian dibagi 1 kW/m². Nilai 5,5 berarti energi sehari sama dengan 5,5 kWh/m², setara penyinaran 1.000 W/m² selama 5,5 jam. Matahari sebenarnya berada di atas cakrawala sekitar dua belas jam, tetapi iradiansi pagi dan sore rendah. Angka ini juga bukan lama langit cerah, dan modul tidak bekerja penuh lalu berhenti."
+  },
+  {
+   "t": "konsep",
+   "q": "Yield spesifik sebuah PLTS paling tepat didefinisikan sebagai apa?",
+   "o": [
+    "energi listrik setahun dibagi kapasitas terpasang dalam kWp",
+    "daya puncak modul dibagi luas permukaannya",
+    "iradiasi tahunan dibagi jumlah hari dalam setahun",
+    "energi listrik setahun dibagi luas lahan PLTS"
+   ],
+   "a": 0,
+   "x": "Yield spesifik adalah energi yang dihasilkan dalam setahun dibagi kapasitas terpasang, dengan satuan kWh per kWp per tahun. Daya puncak dibagi luas modul adalah ukuran efisiensi modul. Iradiasi tahunan dibagi jumlah hari memberi iradiasi harian rata-rata. Energi dibagi luas lahan adalah kerapatan energi lahan, yang bergantung pada tata letak, bukan yield spesifik."
+  },
+  {
+   "t": "konsep",
+   "q": "Rasio kinerja (performance ratio) PLTS membandingkan dua besaran yang mana?",
+   "o": [
+    "energi PLTS dengan energi PLTD pada bulan yang sama",
+    "daya inverter dengan daya modul terpasang",
+    "yield akhir dengan yield acuan dari iradiasi bidang modul",
+    "iradiasi bidang miring dengan iradiasi bidang datar"
+   ],
+   "a": 2,
+   "x": "Rasio kinerja adalah yield akhir (energi AC per kWp) dibagi yield acuan (iradiasi bidang modul dibagi 1 kW/m²). Hasilnya menunjukkan bagian energi ideal yang sampai ke sisi AC. Perbandingan energi PLTS dengan PLTD adalah porsi energi. Perbandingan daya inverter dengan daya modul adalah rasio ukuran inverter. Perbandingan iradiasi bidang miring dengan bidang datar adalah faktor kemiringan."
+  },
+  {
+   "t": "konsep",
+   "q": "Mengapa daya modul silikon turun pada siang yang sangat panas, padahal iradiansinya tinggi?",
+   "o": [
+    "karena inverter otomatis membatasi daya saat suhu udara naik",
+    "karena tegangan sel turun saat suhu sel naik, sesuai koefisien suhu daya yang negatif",
+    "karena radiasi baur lebih besar daripada radiasi langsung saat panas",
+    "karena kabel DC berhenti menghantar pada suhu di atas 25 °C"
+   ],
+   "a": 1,
+   "x": "Tegangan sel silikon turun saat suhunya naik, sedangkan arus hanya naik sedikit, sehingga daya turun. Besarnya dinyatakan oleh koefisien suhu daya yang bernilai negatif. Pembatasan oleh inverter adalah hal lain dan tidak dipicu oleh suhu udara semata. Panas tidak membuat radiasi baur lebih besar daripada radiasi langsung. Kabel DC tetap menghantar; ruginya hanya naik sedikit."
+  },
+  {
+   "t": "konsep",
+   "q": "Untuk lokasi di belahan bumi selatan seperti Rote, ke arah mana modul tetap umumnya dihadapkan dan apa alasannya?",
+   "o": [
+    "ke utara, karena pada sebagian besar tahun matahari tengah hari berada di sisi utara langit",
+    "ke selatan, karena lokasi berada di lintang selatan dan modul harus mengikuti arah lintangnya",
+    "ke timur, karena beban puncak sistem terjadi pagi hari dan matahari terbit dari arah itu",
+    "ke atas mendatar sempurna, karena kemiringan selalu merugikan"
+   ],
+   "a": 0,
+   "x": "Modul tetap dihadapkan ke arah khatulistiwa. Di belahan bumi selatan itu berarti utara, karena pada sebagian besar tahun matahari tengah hari berada di sisi utara langit. Menghadap selatan justru menjauhi matahari. Menghadap timur menggeser produksi ke pagi, padahal puncak beban kasus latihan terjadi malam. Modul yang datar sempurna membuat air menggenang dan debu menumpuk."
+  },
+  {
+   "t": "hitung",
+   "q": "GHI rata-rata sebuah lokasi 5,5 kWh/m² per hari (angka contoh). Berapa iradiasi GHI tahunannya?",
+   "o": [
+    "1.550 kWh/m²",
+    "2.068 kWh/m²",
+    "2.007,5 kWh/m²",
+    "20.075 kWh/m²"
+   ],
+   "a": 2,
+   "x": "Iradiasi tahunan = 5,5 × 365 = 2.007,5 kWh/m². Angka 1.550 adalah yield spesifik dalam kWh per kWp, yang sudah memuat rasio kinerja. Angka 2.068 adalah iradiasi bidang modul setelah dikali faktor kemiringan 1,03, bukan GHI. Angka 20.075 muncul bila tanda desimal 5,5 terbaca sebagai 55."
+  },
+  {
+   "t": "hitung",
+   "q": "Iradiasi bidang modul 2.068 kWh/m² per tahun dan rasio kinerja 0,75 (angka contoh). Berapa yield spesifik PLTS itu?",
+   "o": [
+    "2.757 kWh per kWp",
+    "1.506 kWh per kWp",
+    "1.650 kWh per kWp",
+    "1.551 kWh per kWp"
+   ],
+   "a": 3,
+   "x": "Yield spesifik = iradiasi bidang modul ÷ 1 kW/m² × rasio kinerja = 2.068 × 0,75 = 1.551 kWh per kWp. Angka 2.757 muncul bila iradiasi dibagi 0,75, padahal rugi mengurangi energi. Angka 1.506 muncul bila yang dipakai GHI 2.007,5, bukan iradiasi bidang modul. Angka 1.650 muncul bila rasio kinerja keliru dianggap sekitar 0,80."
+  },
+  {
+   "t": "hitung",
+   "q": "PLTS 5.000 kWp punya yield spesifik 1.550 kWh per kWp per tahun (angka contoh). Berapa energi setahun dan faktor kapasitasnya?",
+   "o": [
+    "7.750 MWh dan 21,5%",
+    "7.750 MWh dan 17,7%",
+    "3.226 MWh dan 17,7%",
+    "43.800 MWh dan 100%"
+   ],
+   "a": 1,
+   "x": "Energi = 5.000 × 1.550 = 7.750.000 kWh = 7.750 MWh. Faktor kapasitas = 1.550 ÷ 8.760 = 17,7%. Angka 21,5% adalah porsi terhadap produksi sistem 36.044 MWh, bukan faktor kapasitas. Angka 3.226 muncul bila kapasitas dibagi yield. Angka 43.800 MWh adalah energi bila PLTS bekerja penuh 8.760 jam, yang tidak mungkin terjadi."
+  },
+  {
+   "t": "hitung",
+   "q": "PLTS 2.000 kWp menghasilkan 248.000 kWh dalam sebulan, dengan iradiasi bidang modul 160 kWh/m² pada bulan itu. Berapa rasio kinerjanya?",
+   "o": [
+    "0,775",
+    "0,645",
+    "1,29",
+    "0,124"
+   ],
+   "a": 0,
+   "x": "Yield akhir = 248.000 ÷ 2.000 = 124 kWh per kWp. Yield acuan = 160 ÷ 1 = 160 jam. Rasio kinerja = 124 ÷ 160 = 0,775. Angka 0,645 muncul bila 160 dibagi 248. Angka 1,29 muncul bila 2.000 dibagi 1.550, dan nilai di atas 1 mustahil untuk rasio kinerja. Angka 0,124 muncul bila yield akhir dibagi 1.000."
+  },
+  {
+   "t": "hitung",
+   "q": "Suhu udara 32 °C, iradiansi 900 W/m², NOCT modul 45 °C, dan koefisien suhu daya −0,35% per °C. Berapa rugi daya karena suhu pada saat itu?",
+   "o": [
+    "sekitar 2,5%",
+    "sekitar 21,0%",
+    "sekitar 9,8%",
+    "sekitar 12,3%"
+   ],
+   "a": 3,
+   "x": "Suhu sel = 32 + (45 − 20) ÷ 800 × 900 = 32 + 28,1 = 60,1 °C. Rugi = (60,1 − 25) × 0,35% = 12,3%. Angka 2,5% muncul bila yang dipakai suhu udara 32 °C, bukan suhu sel. Angka 21,0% muncul bila suhu sel tidak dikurangi 25 °C. Angka 9,8% muncul bila hanya kenaikan 28,1 °C yang dikalikan koefisien."
+  },
+  {
+   "t": "hitung",
+   "q": "Yield P50 sebuah PLTS 1.550 kWh per kWp dan ketidakpastiannya 5% sebagai simpangan baku. Berapa yield P90 dengan pendekatan sebaran normal?",
+   "o": [
+    "1.473 kWh per kWp",
+    "1.395 kWh per kWp",
+    "1.451 kWh per kWp",
+    "1.649 kWh per kWp"
+   ],
+   "a": 2,
+   "x": "P90 = P50 × (1 − 1,282 × 0,05) = 1.550 × 0,9359 = 1.451 kWh per kWp. Angka 1.473 muncul bila P50 hanya dikurangi 5% tanpa pengali 1,282. Angka 1.395 muncul bila dikurangi 10%. Angka 1.649 muncul bila faktor ketidakpastian ditambahkan, padahal P90 adalah nilai hati-hati yang lebih rendah daripada P50."
+  },
+  {
+   "t": "hitung",
+   "q": "PLTS ditargetkan menghasilkan energi setara 30% dari produksi 36.044 MWh, sebelum energi terbuang. Dengan yield 1.550 kWh per kWp, berapa kapasitas yang dibutuhkan?",
+   "o": [
+    "sekitar 6.976 kWp",
+    "sekitar 23.254 kWp",
+    "sekitar 1.234 kWp",
+    "sekitar 4.115 kWp"
+   ],
+   "a": 0,
+   "x": "Target energi = 30% × 36.044 = 10.813 MWh. Kapasitas = 10.813.000 kWh ÷ 1.550 = 6.976 kWp. Angka 23.254 muncul bila seluruh produksi dibagi yield tanpa dikali 30%. Angka 1.234 muncul bila target energi dibagi 8.760 jam, seolah PLTS bekerja penuh sepanjang tahun. Angka 4.115 adalah beban rata-rata sistem dalam kW, bukan kapasitas PLTS."
+  },
+  {
+   "t": "kasus",
+   "q": "Dua sumber data satelit memberi GHI tahunan yang berbeda 6% untuk titik yang sama di sebuah pulau kecil. Apa tindakan pemodel yang paling tepat?",
+   "o": [
+    "memakai angka yang lebih tinggi agar proyek tampak lebih layak, lalu menghapus sumber yang lebih rendah",
+    "membandingkan dengan data ukur bila ada, mencatat kedua sumber, dan menguji hasil dengan kedua nilai",
+    "mengambil rata-rata keduanya tanpa mencatat asalnya di laporan",
+    "mengabaikan kedua data iradiasi dan menghitung energi dari kapasitas kWp dikali 24 jam tiap hari"
+   ],
+   "a": 1,
+   "x": "Selisih antarsumber adalah tanda ketidakpastian yang harus ditampilkan. Pemodel membandingkannya dengan data ukur bila ada, mencatat sumber dan periodenya, lalu menguji hasil dengan kedua nilai. Memilih angka tertinggi membuat hasil terlalu optimistis. Rata-rata tanpa catatan menyembunyikan ketidakpastian. Kapasitas dikali 24 jam mengabaikan sifat sumber surya sama sekali."
+  },
+  {
+   "t": "kasus",
+   "q": "Rasio kinerja sebuah PLTS turun dari 0,78 menjadi 0,70 pada akhir kemarau panjang, lalu pulih setelah hujan pertama. Apa penyebab yang paling mungkin?",
+   "o": [
+    "degradasi permanen sel surya",
+    "inverter yang terlalu kecil untuk kapasitas modul",
+    "arah modul yang salah sejak awal pemasangan",
+    "kotoran debu dan garam di permukaan modul"
+   ],
+   "a": 3,
+   "x": "Penurunan yang bertahap saat kemarau dan pulih setelah hujan adalah ciri rugi kotoran: debu dan garam menumpuk lalu terbilas. Degradasi sel bersifat permanen dan tidak pulih oleh hujan. Inverter yang terlalu kecil memotong daya pada jam terik sepanjang tahun, bukan hanya akhir kemarau. Salah arah juga menetap sejak awal dan tidak berubah setelah hujan."
+  },
+  {
+   "t": "kasus",
+   "q": "Seorang pemodel membagi rata produksi PLTS tahunan ke dua belas bulan untuk sistem pulau dengan musim hujan yang jelas. Apa risiko utamanya?",
+   "o": [
+    "tidak ada risiko, karena total energi tahunannya tetap sama dan hanya itu yang menentukan bahan bakar",
+    "produksi kemarau menjadi terlalu tinggi sehingga baterai tampak terlalu kecil",
+    "produksi musim hujan terlalu tinggi dalam model sehingga pemakaian PLTD dan bahan bakar bulan itu diremehkan",
+    "rasio kinerja tahunan berubah menjadi lebih dari satu sehingga yield spesifik tampak berlipat"
+   ],
+   "a": 2,
+   "x": "Pembagian rata menaikkan produksi bulan hujan dan menurunkan produksi bulan kemarau di dalam model. Akibatnya pemakaian PLTD dan bahan bakar pada musim hujan diremehkan, dan energi terbuang saat kemarau juga tidak terlihat. Total tahunan memang sama, tetapi operasi bulanan salah. Produksi kemarau justru menjadi terlalu rendah, bukan terlalu tinggi. Rasio kinerja tidak berubah karena pembagian ini."
+  },
+  {
+   "t": "kasus",
+   "q": "Di sebuah sistem pulau, awan lewat menurunkan keluaran PLTS dari 3.800 kW menjadi 1.500 kW dalam satu menit. Apa artinya bagi rancangan sistem?",
+   "o": [
+    "sistem perlu cadangan putar atau baterai yang mampu menutup 2.300 kW dengan cepat",
+    "kapasitas PLTS harus digandakan agar penurunan tidak terasa",
+    "PLTD boleh dimatikan seluruhnya karena awan cepat berlalu",
+    "kejadian ini bisa diabaikan karena simulasi per jam tidak menunjukkannya"
+   ],
+   "a": 0,
+   "x": "Penurunan 3.800 − 1.500 = 2.300 kW harus ditutup seketika oleh cadangan putar PLTD atau baterai, agar frekuensi tidak jatuh. Menggandakan PLTS justru memperbesar penurunan daya saat awan lewat. Mematikan seluruh PLTD tanpa baterai dan inverter pembentuk jaringan menghilangkan cadangan. Simulasi per jam memang meratakan kejadian ini, dan itu alasan untuk menilainya terpisah, bukan mengabaikannya."
+  },
+  {
+   "t": "prosedur",
+   "q": "Urutan mana yang benar untuk menghitung produksi PLTS tahunan dari data iradiasi?",
+   "o": [
+    "kalikan kapasitas dengan 8.760 jam, kurangi rugi inverter, lalu bandingkan dengan produksi PLTD setahun",
+    "ambil suhu udara rata-rata, kalikan koefisien suhu daya, kalikan kapasitas, lalu kalikan jumlah hari setahun",
+    "ambil lama penyinaran matahari, kalikan kapasitas, lalu bagi jumlah modul",
+    "ambil GHI, ubah ke iradiasi bidang modul, kalikan kapasitas dan rasio kinerja, lalu bandingkan dengan yield pembanding"
+   ],
+   "a": 3,
+   "x": "Urutan yang benar dimulai dari GHI, diubah ke iradiasi bidang modul, dikalikan kapasitas dan rasio kinerja, lalu hasilnya diperiksa terhadap yield pembanding. Kapasitas dikali 8.760 jam menganggap PLTS bekerja penuh siang dan malam. Suhu udara saja tidak memberi energi. Lama penyinaran matahari bukan jam matahari puncak, dan jumlah modul tidak ada hubungannya dengan rumus energi."
+  },
+  {
+   "t": "prosedur",
+   "q": "Langkah mana yang tepat saat menyiapkan data surya per jam untuk simulasi 8.760 jam bersama profil beban?",
+   "o": [
+    "memakai data satu hari cerah dari sumber tepercaya, menyalinnya 365 kali, lalu menskalakannya ke total tahunan",
+    "memakai data per jam satu tahun dari satu sumber, memeriksa total tahunan dan pola bulanannya, lalu menyamakan zona waktunya dengan profil beban",
+    "memakai rata-rata tahunan yang sama untuk setiap jam siang",
+    "memakai data per jam satu tahun dari sumber mana pun dan langsung menggabungkannya dengan profil beban tanpa memeriksa zona waktu"
+   ],
+   "a": 1,
+   "x": "Data per jam satu tahun dari satu sumber menjaga pola musim dan awan. Total tahunan dan pola bulanannya dicek terhadap GHI yang dipakai, lalu zona waktunya disamakan dengan profil beban agar siang surya bertemu siang beban. Menyalin satu hari cerah menghapus musim hujan. Rata-rata yang sama tiap jam menghapus bentuk harian. Data yang zona waktunya bergeser membuat produksi jatuh pada jam yang salah."
+  },
+  {
+   "t": "prosedur",
+   "q": "Bagaimana cara memeriksa kewajaran rasio kinerja 0,92 yang tertulis dalam sebuah proposal PLTS untuk daerah tropis yang panas?",
+   "o": [
+    "menerimanya karena angka itu berasal dari pemasok peralatan yang paling mengenal produknya sendiri",
+    "menggantinya dengan 0,50 agar hasilnya pasti aman",
+    "menguraikan rantai ruginya satu per satu dan membandingkan dengan rentang umum serta PLTS pembanding",
+    "membandingkannya dengan faktor kapasitas PLTD di sistem yang sama, lalu memakai nilai yang lebih kecil"
+   ],
+   "a": 2,
+   "x": "Angka 0,92 berarti seluruh rugi hanya 8%, padahal rugi suhu di daerah panas saja sudah bisa mendekati atau melebihi angka itu. Cara memeriksanya adalah menguraikan rantai rugi satu per satu, lalu membandingkan dengan rentang umum dan PLTS pembanding. Menerima begitu saja atau mengganti dengan angka sembarang sama-sama tidak berdasar. Faktor kapasitas PLTD adalah besaran lain yang tidak bisa jadi pembanding."
+  }
+ ]
+}

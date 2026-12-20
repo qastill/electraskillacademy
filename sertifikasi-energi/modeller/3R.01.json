@@ -1,0 +1,1128 @@
+{
+  "kode": "3R.01",
+  "judul": "Besaran Beban Listrik: Energi, Beban Puncak, Faktor Beban, dan Kurva Beban",
+  "acuan": "Definisi umum teknik tenaga listrik · IEC 60050-691 · HOMER",
+  "sumber": "Definisi umum besaran beban dalam teknik tenaga listrik (kosakata elektroteknik IEC 60050 bagian 691, Tariffs for electricity); dokumentasi HOMER untuk pengertian faktor beban dan profil beban; kasus sistem pulau Rote Ndao adalah angka contoh buatan untuk latihan, bukan data resmi",
+  "elemen": [
+    "Membedakan energi (kWh) dan daya (kW) serta menghitung beban rata-rata dan beban puncak",
+    "Menghitung faktor beban, faktor kebutuhan, serta faktor keserempakan dan faktor diversitas",
+    "Membaca kurva beban harian dan kurva durasi beban (LDC)",
+    "Mengubah energi terjual menjadi energi produksi dan menjelaskan artinya bagi ukuran PLTS dan baterai"
+  ],
+  "bukti": "Lembar kerja besaran beban sistem contoh: energi produksi dari energi terjual, beban rata-rata, beban puncak, faktor beban, faktor keserempakan antarpenyulang, kurva beban harian per blok jam, dan kurva durasi beban, masing-masing lengkap dengan rumus, satuan, dan keterangan asumsi.",
+  "tujuan": [
+    "Menjelaskan beda energi dan daya serta menghitung beban rata-rata dari energi tahunan",
+    "Menghitung beban puncak dari energi produksi dan faktor beban, lalu menguji pengaruh asumsi faktor beban",
+    "Menghitung faktor kebutuhan, faktor keserempakan, dan faktor diversitas untuk kumpulan pelanggan atau penyulang",
+    "Membaca kurva beban harian dan kurva durasi beban, lalu menjelaskan artinya bagi ukuran PLTS dan baterai"
+  ],
+  "konsep": [
+    "Besaran beban adalah bahasa dasar seorang analis prakiraan. Daya, dalam kW, adalah laju pemakaian listrik pada satu saat. Energi, dalam kWh, adalah jumlah listrik yang terpakai selama selang waktu. Keduanya terhubung lewat waktu: energi sama dengan daya dikali lama waktu. Daya menentukan ukuran mesin, jaringan, dan inverter. Energi menentukan bahan bakar, pendapatan, dan kapasitas simpan baterai.",
+    "Beban puncak adalah daya tertinggi pada suatu periode, sedangkan beban rata-rata adalah energi dibagi jumlah jam. Perbandingan keduanya disebut faktor beban. Pada kasus latihan sistem pulau Rote Ndao (angka contoh, bukan data resmi), produksi 2024 sebesar 36.044 MWh dan faktor beban 0,60 memberi beban puncak 6.858 kW. Faktor beban adalah jembatan dari prakiraan energi ke kebutuhan daya, sehingga asumsinya harus ditulis dan diuji.",
+    "Tidak semua alat menyala bersamaan dan tidak semua pelanggan memuncak pada jam yang sama. Faktor kebutuhan membandingkan beban maksimum dengan daya tersambung. Faktor keserempakan membandingkan puncak gabungan dengan jumlah puncak tiap bagian, dan faktor diversitas adalah kebalikannya. Ketiganya mencegah perencana menjumlahkan daya tersambung atau puncak pelanggan begitu saja, yang membuat beban puncak sistem terhitung terlalu besar.",
+    "Bentuk beban dibaca dari dua kurva. Kurva beban harian menunjukkan beban tiap jam, sehingga terlihat puncak malam, beban siang, dan beban dasar dini hari. Kurva durasi beban mengurutkan beban setahun dari besar ke kecil, sehingga terlihat berapa lama tiap tingkat beban terjadi. Semua hitungan pembangkit memakai energi produksi, yaitu energi terjual ditambah susut dan pemakaian sendiri. Bentuk beban inilah yang nanti menentukan ukuran PLTS dan baterai."
+  ],
+  "map": {
+    "c": "Besaran beban listrik",
+    "b": [
+      {
+        "t": "Energi dan daya",
+        "l": [
+          "kWh adalah energi, kW adalah daya",
+          "Energi = daya × lama waktu",
+          "Beban rata-rata = energi ÷ jam"
+        ]
+      },
+      {
+        "t": "Puncak dan faktor beban",
+        "l": [
+          "Beban puncak: daya tertinggi",
+          "Faktor beban = rata-rata ÷ puncak",
+          "Faktor beban rendah, puncak tajam"
+        ]
+      },
+      {
+        "t": "Kebutuhan dan keserempakan",
+        "l": [
+          "Faktor kebutuhan: maksimum ÷ tersambung",
+          "Keserempakan: puncak gabungan ÷ jumlah",
+          "Diversitas: kebalikan keserempakan"
+        ]
+      },
+      {
+        "t": "Kurva harian dan kurva durasi",
+        "l": [
+          "Kurva harian: beban tiap jam sehari",
+          "LDC: beban diurutkan besar ke kecil",
+          "Luas di bawah kurva adalah energi"
+        ]
+      },
+      {
+        "t": "Terjual, produksi, PLTS, baterai",
+        "l": [
+          "Produksi = terjual ÷ (1 − porsi susut)",
+          "PLTS mengisi beban siang",
+          "Baterai menggeser energi ke malam"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Energi (kWh) = daya (kW) × lama waktu (jam); beban rata-rata = energi ÷ jumlah jam pada periode itu",
+    "Faktor beban = energi ÷ (beban puncak × jam) = beban rata-rata ÷ beban puncak; nilainya antara 0 dan 1",
+    "Beban puncak = energi produksi ÷ (8.760 jam × faktor beban tahunan)",
+    "Faktor kebutuhan = beban maksimum ÷ daya tersambung; faktor keserempakan = puncak gabungan ÷ jumlah puncak tiap bagian; faktor diversitas = 1 ÷ faktor keserempakan",
+    "Energi produksi = energi terjual ÷ (1 − porsi susut dan pemakaian sendiri terhadap produksi)",
+    "Luas di bawah kurva beban harian atau kurva durasi beban adalah energi, sedangkan tinggi kurva adalah daya"
+  ],
+  "praktik": [
+    "Hitung energi produksi 2024 sistem contoh dari energi terjual 32.800 MWh dan porsi susut 9%, lalu tulis satuan dan titik ukurnya",
+    "Hitung beban rata-rata dan beban puncak dengan faktor beban 0,60, lalu ulangi dengan 0,55 dan 0,65 untuk melihat pengaruh asumsi",
+    "Susun kurva beban hari contoh per blok jam, hitung energi hariannya, dan tentukan faktor beban hariannya",
+    "Urutkan beban dari besar ke kecil menjadi kurva durasi beban, lalu baca berapa jam beban berada di atas 5.000 kW",
+    "Hitung faktor keserempakan empat penyulang contoh dan jelaskan mengapa puncak sistem lebih kecil dari jumlah puncak penyulang",
+    "Bandingkan hitungan tangan Anda dengan beban puncak pada neraca daya di Lab Prakiraan Beban"
+  ],
+  "salah": [
+    "Menyebut kW sebagai energi atau kWh sebagai daya, sehingga ukuran pembangkit dan ukuran baterai tertukar",
+    "Menghitung produksi dengan energi terjual × 1,09, padahal susut 9% dinyatakan terhadap produksi, bukan terhadap penjualan",
+    "Menjumlahkan beban puncak tiap penyulang atau tiap pelanggan sebagai beban puncak sistem tanpa faktor keserempakan",
+    "Memakai faktor beban harian untuk menghitung beban puncak tahunan, sehingga puncak tahunan terhitung terlalu rendah"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Daya seperti laju air dari keran (liter per menit), sedangkan energi seperti air yang terkumpul di ember (liter). Beban puncak adalah saat keran dibuka paling besar. Faktor beban menunjukkan seberapa rata keran itu dibuka sepanjang hari. Pipa harus cukup besar untuk laju tertinggi, walau laju itu hanya terjadi sebentar.",
+    "angka": [
+      [
+        "36.044",
+        "MWh",
+        "produksi 2024 (angka contoh) dari 32.800 MWh terjual"
+      ],
+      [
+        "6.858",
+        "kW",
+        "beban puncak contoh pada faktor beban 0,60"
+      ],
+      [
+        "0,60",
+        "faktor beban",
+        "beban rata-rata 4.115 kW dibagi beban puncak (angka contoh)"
+      ],
+      [
+        "8.760",
+        "jam",
+        "jumlah jam dalam setahun (bukan tahun kabisat)"
+      ]
+    ],
+    "masuk": [
+      "Energi terjual tahunan dan porsi susut",
+      "Catatan beban per jam atau per blok jam",
+      "Daya tersambung dan puncak tiap penyulang"
+    ],
+    "keluar": [
+      "Energi produksi, beban rata-rata, dan beban puncak",
+      "Faktor beban, faktor kebutuhan, dan faktor keserempakan",
+      "Kurva beban harian dan kurva durasi beban"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Kumpulkan energi terjual dan catatan beban"
+      ],
+      [
+        "proses",
+        "Ubah energi terjual menjadi energi produksi",
+        "Bagi dengan (1 − porsi susut dan pemakaian sendiri)"
+      ],
+      [
+        "proses",
+        "Hitung beban rata-rata",
+        "Energi produksi dibagi jumlah jam pada periode itu"
+      ],
+      [
+        "putus",
+        "Ada catatan beban puncak terukur?",
+        "Pakai faktor beban dari sistem sejenis, lalu uji dengan dua nilai lain"
+      ],
+      [
+        "proses",
+        "Hitung faktor beban",
+        "Beban rata-rata dibagi beban puncak terukur"
+      ],
+      [
+        "proses",
+        "Susun kurva beban harian dan kurva durasi beban",
+        "Urutkan beban per jam dari besar ke kecil"
+      ],
+      [
+        "dok",
+        "Lembar besaran beban dengan rumus, satuan, dan asumsi"
+      ],
+      [
+        "selesai",
+        "Besaran siap dipakai untuk prakiraan serta ukuran PLTS dan baterai"
+      ]
+    ],
+    "grafik": {
+      "judul": "Kurva beban hari contoh per blok jam (angka contoh)",
+      "satuan": "kW",
+      "data": [
+        [
+          "00–05",
+          3200
+        ],
+        [
+          "05–08",
+          3800
+        ],
+        [
+          "08–17",
+          3700
+        ],
+        [
+          "17–22",
+          5950
+        ],
+        [
+          "22–24",
+          4150
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Energi hari itu 98.750 kWh, beban rata-rata 4.115 kW, dan puncak 6.500 kW terjadi sekitar pukul 19."
+    },
+    "istilah": [
+      [
+        "Beban puncak",
+        "Daya tertinggi yang diminta sistem pada suatu periode, biasanya dirata-rata dalam selang ukur 15 sampai 60 menit."
+      ],
+      [
+        "Faktor beban",
+        "Beban rata-rata dibagi beban puncak pada periode yang sama; nilainya antara 0 dan 1."
+      ],
+      [
+        "Faktor kebutuhan",
+        "Beban maksimum dibagi daya tersambung; menunjukkan bahwa tidak semua alat menyala penuh bersamaan."
+      ],
+      [
+        "Faktor keserempakan",
+        "Puncak gabungan dibagi jumlah puncak tiap bagian; kebalikannya disebut faktor diversitas."
+      ],
+      [
+        "Kurva durasi beban (LDC)",
+        "Beban per jam selama setahun yang diurutkan dari terbesar ke terkecil, sehingga terlihat lama tiap tingkat beban."
+      ]
+    ],
+    "detail": [
+      "Daya adalah laju pada satu saat dan energi adalah jumlah selama selang waktu; beban rata-rata menghubungkan keduanya.",
+      "Beban puncak menentukan ukuran pembangkit, dan faktor beban mengubah energi tahunan menjadi beban puncak.",
+      "Faktor kebutuhan dan faktor keserempakan mencegah daya tersambung atau puncak pelanggan dijumlahkan begitu saja.",
+      "Kurva harian menunjukkan kapan beban terjadi, sedangkan kurva durasi menunjukkan berapa lama tiap tingkat beban terjadi.",
+      "Pembangkit diukur dari energi produksi, PLTS dibatasi beban siang, dan baterai memindahkan energi ke puncak malam."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Energi dan daya: beda kWh dan kW, dan cara menghitung beban rata-rata",
+      "intinya": "Daya (kW) adalah laju pemakaian listrik pada satu saat. Energi (kWh) adalah jumlah listrik yang terpakai selama selang waktu. Beban rata-rata didapat dengan membagi energi dengan jumlah jam.",
+      "istilah": [
+        {
+          "t": "Daya (kW)",
+          "d": "Laju pemakaian atau pembangkitan listrik pada satu saat. Satuannya watt, kilowatt (kW), atau megawatt (MW)."
+        },
+        {
+          "t": "Energi (kWh)",
+          "d": "Jumlah listrik yang terpakai selama selang waktu. Satu kWh adalah daya 1 kW yang dipakai selama 1 jam."
+        },
+        {
+          "t": "Beban (load)",
+          "d": "Daya yang diminta pelanggan dari sistem pada suatu saat. Dalam perencanaan, kata beban hampir selalu berarti daya dalam kW atau MW."
+        },
+        {
+          "t": "Beban rata-rata",
+          "d": "Daya tetap yang menghasilkan energi yang sama pada periode itu. Dihitung dari energi dibagi jumlah jam."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu daya dan energi",
+          "t": "Daya adalah laju pemakaian listrik pada satu saat. Satuannya watt (W), kilowatt (kW), atau megawatt (MW). Energi adalah jumlah listrik yang terpakai selama selang waktu tertentu. Satuannya kilowatt-jam (kWh), megawatt-jam (MWh), atau gigawatt-jam (GWh). Hubungannya sederhana: energi sama dengan daya dikali lama waktu. Lampu 10 W yang menyala 5 jam memakai 50 Wh. Dalam perencanaan, kata beban (load) biasanya berarti daya yang diminta pelanggan dari sistem pada suatu saat."
+        },
+        {
+          "k": "Mengapa keduanya harus dibedakan",
+          "t": "Daya dan energi menjawab pertanyaan yang berbeda. Daya menentukan ukuran mesin, kabel, trafo, dan inverter. Semua alat itu harus sanggup melayani laju tertinggi, walau hanya sebentar. Energi menentukan jumlah bahan bakar, pendapatan penjualan, dan ukuran tangki atau baterai. Baterai malah punya dua angka sekaligus. Angka kW menyatakan seberapa cepat baterai bisa diisi atau dikosongkan. Angka kWh menyatakan seberapa banyak energi yang bisa disimpan. Bila kedua besaran tertukar, ukuran pembangkit dan baterai ikut salah."
+        },
+        {
+          "k": "Cara menghitung beban rata-rata",
+          "t": "Beban rata-rata adalah daya tetap yang menghasilkan energi yang sama pada periode itu. Rumusnya: beban rata-rata = energi ÷ jumlah jam. Satu hari punya 24 jam. Satu tahun biasa punya 8.760 jam, sedangkan tahun kabisat punya 8.784 jam. Modul ini memakai 8.760 jam agar hitungan antarmodul konsisten. Perhatikan satuan sebelum membagi. Energi dalam MWh harus dikali 1.000 dulu agar menjadi kWh. Hasil bagi kWh dengan jam adalah kW."
+        },
+        {
+          "k": "Satuan yang sering tertukar",
+          "t": "Ada tiga pasangan satuan yang sering keliru. Pertama, kW dan kWh, seperti dijelaskan tadi. Kedua, kW dan kVA. Daya tersambung pelanggan di Indonesia ditulis dalam VA, misalnya 900 VA atau 1.300 VA. Angka VA adalah daya semu, sedangkan kW adalah daya nyata. Daya nyata sama dengan daya semu dikali faktor daya. Ketiga, awalan kilo, mega, dan giga. Satu MWh sama dengan 1.000 kWh, dan satu GWh sama dengan 1.000 MWh. Tulis satuan di setiap kolom lembar kerja agar tidak tertukar."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Operator PLTD mencatat daya keluaran mesin tiap jam di lembar catatan operasi (logsheet). Angka itu adalah daya dalam kW. Meter energi di gardu mencatat kWh yang mengalir sejak pembacaan sebelumnya. Bagian niaga melaporkan energi terjual per bulan dalam kWh atau MWh. Seorang analis pernah menjumlahkan angka kW per jam selama sehari lalu menyebutnya beban puncak. Jumlah itu sebenarnya energi sehari dalam kWh, karena tiap catatan mewakili satu jam. Beban puncak adalah angka terbesar di kolom itu, bukan jumlahnya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Besaran",
+          "Satuan",
+          "Menjawab pertanyaan",
+          "Contoh pada sistem contoh"
+        ],
+        "rows": [
+          [
+            "Daya (beban)",
+            "kW, MW",
+            "Seberapa besar mesin dan jaringan harus sanggup melayani?",
+            "Beban puncak 6.858 kW"
+          ],
+          [
+            "Energi",
+            "kWh, MWh, GWh",
+            "Berapa banyak listrik yang dibuat atau dijual?",
+            "Produksi 36.044 MWh setahun"
+          ],
+          [
+            "Beban rata-rata",
+            "kW",
+            "Berapa daya tetap yang setara dengan energi itu?",
+            "4.115 kW"
+          ],
+          [
+            "Daya semu tersambung",
+            "VA, kVA",
+            "Berapa batas daya di meter pelanggan?",
+            "900 VA untuk satu pelanggan kecil"
+          ],
+          [
+            "Kapasitas energi baterai",
+            "kWh, MWh",
+            "Berapa banyak energi yang bisa disimpan?",
+            "4.000 kWh untuk 1.000 kW selama 4 jam"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem contoh memproduksi 36.044 MWh pada 2024 (angka contoh, bukan data resmi). Berapa beban rata-ratanya dalam kW? Lalu, berapa energi yang dipakai beban 1.000 kW yang menyala selama 4 jam?",
+        "langkah": [
+          "Ubah satuan: 36.044 MWh × 1.000 = 36.044.000 kWh.",
+          "Jumlah jam setahun = 365 hari × 24 jam = 8.760 jam.",
+          "Beban rata-rata = 36.044.000 kWh ÷ 8.760 jam = 4.114,6 kW, dibulatkan 4.115 kW.",
+          "Energi beban 1.000 kW selama 4 jam = 1.000 kW × 4 jam = 4.000 kWh = 4 MWh."
+        ],
+        "hasil": "Beban rata-rata sistem contoh 4.115 kW. Beban 1.000 kW selama 4 jam memakai 4.000 kWh. Angka pertama adalah daya, angka kedua adalah energi."
+      },
+      "tips": [
+        "Saat menerima data dari unit atau dinas, tanyakan dulu satuannya: kWh, MWh, atau GWh. Selisih seribu kali sering lolos karena angka di lembar kerja terlihat wajar bagi orang yang belum mengenal sistemnya.",
+        "Bila data hanya berupa catatan kW per jam dari logsheet PLTD, jumlahkan 24 angka itu untuk mendapat perkiraan energi sehari dalam kWh. Cocokkan hasilnya dengan meter energi agar salah catat cepat ketahuan."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda kW dan kWh?",
+          "a": "kW adalah satuan daya, yaitu laju pemakaian listrik pada satu saat. kWh adalah satuan energi, yaitu jumlah listrik yang terpakai selama selang waktu. Energi sama dengan daya dikali lama waktu."
+        },
+        {
+          "q": "Sebuah sistem memproduksi 17.520 MWh setahun. Berapa beban rata-ratanya?",
+          "a": "17.520 MWh = 17.520.000 kWh. Beban rata-rata = 17.520.000 ÷ 8.760 = 2.000 kW."
+        },
+        {
+          "q": "Mengapa baterai punya angka kW dan angka kWh sekaligus?",
+          "a": "Angka kW menyatakan seberapa cepat baterai bisa diisi atau dikosongkan, sedangkan angka kWh menyatakan seberapa banyak energi yang bisa disimpan. Keduanya dibutuhkan untuk menentukan beban yang bisa dipotong dan berapa lama."
+        }
+      ]
+    },
+    {
+      "h": "2. Beban puncak dan faktor beban: jembatan dari energi ke daya",
+      "intinya": "Beban puncak adalah daya tertinggi pada suatu periode dan menentukan ukuran pembangkit. Faktor beban membandingkan beban rata-rata dengan beban puncak. Makin rendah faktor beban, makin tajam puncaknya.",
+      "istilah": [
+        {
+          "t": "Beban puncak (peak load)",
+          "d": "Daya tertinggi yang diminta sistem pada suatu periode, biasanya dirata-rata dalam selang ukur 15, 30, atau 60 menit."
+        },
+        {
+          "t": "Faktor beban (load factor)",
+          "d": "Perbandingan beban rata-rata dengan beban puncak pada periode yang sama. Nilainya antara 0 dan 1."
+        },
+        {
+          "t": "Daya mampu",
+          "d": "Daya yang benar-benar bisa dihasilkan pembangkit saat ini, biasanya lebih kecil dari daya terpasang di papan nama."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu beban puncak",
+          "t": "Beban puncak (peak load) adalah daya tertinggi yang diminta sistem pada suatu periode. Periodenya bisa sehari, sebulan, atau setahun. Angka ini biasanya dirata-rata dalam selang ukur tertentu, misalnya 15, 30, atau 60 menit. Lonjakan sesaat selama beberapa detik umumnya tidak dihitung sebagai beban puncak perencanaan. Pada sistem pulau yang didominasi rumah tangga, puncak biasanya terjadi malam hari saat lampu dan televisi menyala bersamaan. Pada sistem contoh, puncak terjadi sekitar pukul 19."
+        },
+        {
+          "k": "Apa itu faktor beban",
+          "t": "Faktor beban (load factor) adalah perbandingan beban rata-rata dengan beban puncak pada periode yang sama. Rumusnya: faktor beban = energi ÷ (beban puncak × jam). Nilainya selalu antara 0 dan 1. Faktor beban 1 berarti beban rata sepanjang waktu. Faktor beban 0,60 berarti beban rata-rata hanya 60% dari puncak. Sistem dengan banyak industri yang bekerja tiga gilir biasanya punya faktor beban tinggi. Sistem yang hampir seluruhnya rumah tangga biasanya punya faktor beban lebih rendah karena pemakaian menumpuk di malam hari."
+        },
+        {
+          "k": "Mengapa faktor beban penting",
+          "t": "Faktor beban menghubungkan dua dunia, yaitu energi dan daya. Prakiraan biasanya menghasilkan energi tahunan lebih dulu. Ukuran pembangkit justru ditentukan oleh beban puncak. Dengan faktor beban, energi tahunan bisa diubah menjadi beban puncak. Rumusnya: beban puncak = energi ÷ (8.760 jam × faktor beban). Faktor beban juga menunjukkan seberapa baik aset dipakai. Bila faktor beban rendah, mesin besar hanya bekerja penuh beberapa jam, lalu menganggur atau bekerja pada beban rendah."
+        },
+        {
+          "k": "Faktor beban harian dan tahunan",
+          "t": "Faktor beban bergantung pada periodenya. Faktor beban harian membandingkan rata-rata sehari dengan puncak hari itu. Faktor beban tahunan membandingkan rata-rata setahun dengan puncak tertinggi dalam setahun. Puncak tahunan adalah yang tertinggi dari 365 puncak harian. Karena itu, faktor beban tahunan umumnya lebih rendah daripada faktor beban harian pada hari biasa. Jangan memakai faktor beban harian untuk menghitung puncak tahunan. Hasilnya akan terlalu rendah dan cadangan pembangkit terlihat lebih aman dari kenyataan."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang perencana menerima prakiraan energi sebuah sistem pulau, tetapi tidak punya catatan beban per jam. Ia memakai faktor beban 0,70 dari sistem kota besar yang ia kenal. Beban puncak hasil hitungannya jauh lebih rendah daripada catatan operator PLTD. Penyebabnya, pulau itu didominasi rumah tangga dengan puncak malam yang tajam. Setelah memakai faktor beban dari catatan operator, hitungannya cocok. Pelajarannya, faktor beban harus berasal dari sistem itu sendiri atau dari sistem yang mirip."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Faktor beban tahunan",
+          "Beban puncak (kW)",
+          "Selisih terhadap daya mampu contoh 7.200 kW"
+        ],
+        "rows": [
+          [
+            "0,50",
+            "8.229",
+            "Kurang 1.029 kW"
+          ],
+          [
+            "0,55",
+            "7.481",
+            "Kurang 281 kW"
+          ],
+          [
+            "0,60",
+            "6.858",
+            "Tersisa 342 kW"
+          ],
+          [
+            "0,65",
+            "6.330",
+            "Tersisa 870 kW"
+          ],
+          [
+            "0,70",
+            "5.878",
+            "Tersisa 1.322 kW"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem contoh memproduksi 36.044 MWh pada 2024 dengan faktor beban tahunan 0,60 (angka contoh, bukan data resmi). Hitung beban puncaknya. Lalu hitung ulang bila faktor bebannya ternyata 0,55, dan bandingkan dengan daya mampu contoh 7.200 kW.",
+        "langkah": [
+          "Beban rata-rata = 36.044.000 kWh ÷ 8.760 jam = 4.114,6 kW.",
+          "Beban puncak pada faktor beban 0,60 = 4.114,6 ÷ 0,60 = 6.857,7 kW, dibulatkan 6.858 kW.",
+          "Periksa balik: 6.858 kW × 8.760 jam × 0,60 = 36.045.648 kWh, atau sekitar 36.046 MWh. Selisih kecil muncul karena pembulatan.",
+          "Beban puncak pada faktor beban 0,55 = 4.114,6 ÷ 0,55 = 7.481,1 kW, dibulatkan 7.481 kW.",
+          "Bandingkan dengan daya mampu: 7.200 − 6.858 = 342 kW tersisa pada faktor beban 0,60, tetapi 7.200 − 7.481 = −281 kW pada faktor beban 0,55."
+        ],
+        "hasil": "Beban puncak 6.858 kW pada faktor beban 0,60. Bila faktor beban ternyata 0,55, puncak menjadi 7.481 kW dan melampaui daya mampu contoh sebesar 281 kW. Selisih faktor beban 0,05 sudah mengubah kesimpulan."
+      },
+      "tips": [
+        "Minta catatan beban puncak bulanan dari operator, bukan hanya satu angka tahunan. Dari dua belas angka itu Anda bisa melihat bulan puncak, misalnya saat hari raya atau musim kemarau, dan menguji apakah faktor beban tahunan masuk akal.",
+        "Bila catatan beban tidak ada, jangan diam-diam memakai satu angka faktor beban. Hitung beban puncak dengan tiga nilai, misalnya 0,55, 0,60, dan 0,65, lalu tulis ketiganya di laporan sebagai rentang."
+      ],
+      "cek": [
+        {
+          "q": "Energi produksi 26.280 MWh dan beban puncak 5.000 kW. Berapa faktor beban tahunannya?",
+          "a": "Faktor beban = 26.280.000 ÷ (5.000 × 8.760) = 26.280.000 ÷ 43.800.000 = 0,60."
+        },
+        {
+          "q": "Mengapa faktor beban tahunan umumnya lebih rendah daripada faktor beban harian?",
+          "a": "Karena puncak tahunan adalah yang tertinggi dari semua puncak harian. Pembagi yang lebih besar membuat perbandingan rata-rata terhadap puncak menjadi lebih kecil."
+        },
+        {
+          "q": "Apa akibatnya bila faktor beban yang dipakai terlalu tinggi?",
+          "a": "Beban puncak terhitung terlalu rendah. Akibatnya, pembangkit terlihat cukup dan cadangan terlihat aman, padahal pada puncak yang sebenarnya sistem bisa kekurangan daya."
+        }
+      ]
+    },
+    {
+      "h": "3. Faktor kebutuhan, faktor keserempakan, dan faktor diversitas",
+      "intinya": "Tidak semua alat menyala bersamaan, dan tidak semua pelanggan mencapai puncak pada jam yang sama. Faktor kebutuhan mengukur hal pertama, sedangkan faktor keserempakan dan faktor diversitas mengukur hal kedua.",
+      "istilah": [
+        {
+          "t": "Daya tersambung",
+          "d": "Jumlah daya semua alat yang terpasang pada pelanggan, atau batas daya pada kontrak sambungannya."
+        },
+        {
+          "t": "Faktor kebutuhan (demand factor)",
+          "d": "Beban maksimum dibagi daya tersambung. Nilainya biasanya di bawah 1."
+        },
+        {
+          "t": "Faktor keserempakan (coincidence factor)",
+          "d": "Beban puncak gabungan dibagi jumlah beban puncak tiap bagian. Nilainya paling besar 1."
+        },
+        {
+          "t": "Faktor diversitas (diversity factor)",
+          "d": "Jumlah beban puncak tiap bagian dibagi beban puncak gabungan. Kebalikan faktor keserempakan, nilainya paling kecil 1."
+        }
+      ],
+      "p": [
+        {
+          "k": "Faktor kebutuhan",
+          "t": "Faktor kebutuhan (demand factor) adalah perbandingan beban maksimum dengan daya tersambung. Daya tersambung adalah jumlah daya semua alat yang terpasang, atau batas daya pada kontrak pelanggan. Rumusnya: faktor kebutuhan = beban maksimum ÷ daya tersambung. Nilainya biasanya di bawah 1 karena tidak semua alat menyala penuh pada saat yang sama. Contohnya, sebuah hotel punya alat terpasang 80 kW. Beban tertinggi yang pernah terukur hanya 52 kW. Faktor kebutuhannya 52 ÷ 80 = 0,65."
+        },
+        {
+          "k": "Faktor keserempakan dan diversitas",
+          "t": "Faktor keserempakan (coincidence factor) melihat kumpulan pelanggan atau penyulang. Rumusnya: faktor keserempakan = beban puncak gabungan ÷ jumlah beban puncak tiap bagian. Nilainya paling besar 1. Faktor diversitas (diversity factor) adalah kebalikannya, yaitu jumlah puncak tiap bagian dibagi puncak gabungan. Nilainya paling kecil 1. Kedua istilah ini sering tertukar dalam percakapan. Karena itu, tulis rumus yang Anda pakai setiap kali menyebut angkanya."
+        },
+        {
+          "k": "Mengapa puncak tidak bisa dijumlahkan",
+          "t": "Setiap pelanggan mencapai puncak pada jam yang berbeda. Kantor memuncak siang hari, rumah tangga memuncak malam hari, dan penerangan jalan menyala sepanjang malam. Bila semua puncak itu dijumlahkan, hasilnya lebih besar dari puncak yang benar-benar dirasakan pembangkit. Makin beragam jenis pelanggannya, makin kecil faktor keserempakannya. Makin banyak pelanggan sejenis yang berperilaku sama, makin dekat nilainya ke 1. Rumah tangga di satu desa cenderung menyalakan lampu pada jam yang hampir sama."
+        },
+        {
+          "k": "Kapan dipakai dalam prakiraan",
+          "t": "Ketiga faktor ini dipakai saat prakiraan disusun dari bawah. Beban baru sering datang sebagai daya tersambung, misalnya pabrik es 200 kW. Daya tersambung dikali faktor kebutuhan memberi beban maksimum pelanggan itu. Beban maksimum itu lalu dikali faktor keserempakan terhadap jam puncak sistem. Hasilnya adalah tambahan beban pada puncak sistem. Bila pabrik hanya bekerja siang, sumbangannya pada puncak malam bisa kecil. Tanpa dua langkah ini, tambahan beban puncak akan terhitung terlalu besar."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah sistem pulau contoh punya empat penyulang. Petugas menjumlahkan puncak keempat penyulang dan mendapat angka di atas daya mampu PLTD. Ia melaporkan sistem sudah defisit. Padahal mesin tidak pernah kelebihan beban. Setelah diperiksa, puncak tiap penyulang terjadi pada jam yang berbeda. Penyulang kota memuncak pukul 19, sedangkan penyulang pelabuhan memuncak siang hari. Puncak gabungan yang terukur di rel PLTD ternyata masih di bawah daya mampu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Faktor",
+          "Rumus",
+          "Rentang nilai",
+          "Dipakai untuk"
+        ],
+        "rows": [
+          [
+            "Faktor beban",
+            "Beban rata-rata ÷ beban puncak",
+            "0 sampai 1",
+            "Mengubah energi menjadi beban puncak"
+          ],
+          [
+            "Faktor kebutuhan",
+            "Beban maksimum ÷ daya tersambung",
+            "Biasanya di bawah 1",
+            "Mengubah daya tersambung menjadi beban maksimum"
+          ],
+          [
+            "Faktor keserempakan",
+            "Puncak gabungan ÷ jumlah puncak tiap bagian",
+            "Paling besar 1",
+            "Menggabungkan puncak pelanggan atau penyulang"
+          ],
+          [
+            "Faktor diversitas",
+            "Jumlah puncak tiap bagian ÷ puncak gabungan",
+            "Paling kecil 1",
+            "Cara lain menulis faktor keserempakan"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Empat penyulang sistem contoh punya beban puncak masing-masing 2.400 kW, 2.100 kW, 1.900 kW, dan 1.400 kW (angka contoh, bukan data resmi). Puncak gabungan yang terukur di rel PLTD 6.858 kW. Hitung faktor keserempakan dan faktor diversitasnya.",
+        "langkah": [
+          "Jumlah puncak tiap penyulang = 2.400 + 2.100 + 1.900 + 1.400 = 7.800 kW.",
+          "Faktor keserempakan = 6.858 ÷ 7.800 = 0,879, dibulatkan 0,88.",
+          "Faktor diversitas = 7.800 ÷ 6.858 = 1,137, dibulatkan 1,14.",
+          "Selisih = 7.800 − 6.858 = 942 kW. Sebesar itu beban yang tidak terjadi bersamaan.",
+          "Bandingkan dengan daya mampu contoh 7.200 kW: jumlah puncak 7.800 kW tampak defisit, tetapi puncak gabungan 6.858 kW masih di bawahnya."
+        ],
+        "hasil": "Faktor keserempakan 0,88 dan faktor diversitas 1,14. Puncak yang dirasakan pembangkit adalah 6.858 kW, bukan 7.800 kW."
+      },
+      "tips": [
+        "Di lembar kerja beban baru, sediakan tiga kolom terpisah: daya tersambung, faktor kebutuhan, dan faktor keserempakan terhadap puncak sistem. Dengan begitu, penilai bisa melihat asumsi mana yang membuat beban puncak naik.",
+        "Tanyakan jam kerja calon pelanggan besar. Pabrik es, cold storage, dan pompa air punya jam kerja yang berbeda, sehingga sumbangannya pada puncak malam juga berbeda."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah bengkel punya alat terpasang 40 kW dan beban tertinggi 26 kW. Berapa faktor kebutuhannya?",
+          "a": "Faktor kebutuhan = 26 ÷ 40 = 0,65. Artinya beban tertinggi hanya 65% dari daya alat yang terpasang."
+        },
+        {
+          "q": "Tiga kelompok pelanggan punya puncak 300 kW, 250 kW, dan 200 kW, sedangkan puncak gabungannya 600 kW. Berapa faktor keserempakannya?",
+          "a": "Jumlah puncak = 300 + 250 + 200 = 750 kW. Faktor keserempakan = 600 ÷ 750 = 0,80. Faktor diversitasnya 750 ÷ 600 = 1,25."
+        },
+        {
+          "q": "Mengapa beban baru yang bekerja siang hari belum tentu menaikkan puncak sistem?",
+          "a": "Karena puncak sistem contoh terjadi malam hari. Beban yang memuncak siang punya faktor keserempakan yang rendah terhadap jam puncak sistem, sehingga sumbangannya pada puncak malam kecil."
+        }
+      ]
+    },
+    {
+      "h": "4. Kurva beban harian: membaca bentuk beban dalam 24 jam",
+      "intinya": "Kurva beban harian menunjukkan beban tiap jam dalam sehari. Dari kurva ini terlihat jam puncak, beban dasar, dan beban siang yang bisa diisi PLTS. Luas di bawah kurva adalah energi hari itu.",
+      "istilah": [
+        {
+          "t": "Kurva beban harian",
+          "d": "Catatan beban dari jam ke jam selama 24 jam. Di Indonesia bentuknya sering disebut langgam beban."
+        },
+        {
+          "t": "Beban dasar",
+          "d": "Beban terendah yang selalu ada sepanjang hari, biasanya terjadi dini hari."
+        },
+        {
+          "t": "Lereng naik (ramp)",
+          "d": "Kenaikan beban dalam waktu singkat, misalnya menjelang malam saat lampu mulai menyala."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu kurva beban harian",
+          "t": "Kurva beban harian adalah catatan beban dari jam ke jam selama 24 jam. Sumbu mendatar menunjukkan jam, sumbu tegak menunjukkan beban dalam kW. Di Indonesia, bentuk kurva ini sering disebut langgam beban. Datanya berasal dari logsheet operator atau dari meter yang merekam otomatis. Satu kurva hanya mewakili satu hari. Untuk perencanaan, biasanya dipakai rata-rata banyak hari, misalnya hari kerja dan hari libur secara terpisah."
+        },
+        {
+          "k": "Bagian-bagian kurva",
+          "t": "Ada tiga bagian yang perlu dikenali. Beban dasar adalah beban terendah yang selalu ada, biasanya dini hari. Beban puncak adalah titik tertinggi, pada sistem contoh sekitar pukul 19. Di antaranya ada lereng naik menjelang malam, saat lampu mulai menyala. Kecuraman lereng ini penting bagi operator. Pembangkit harus sanggup menaikkan daya secepat beban naik. Pada sistem yang memakai PLTS, lereng sore menjadi lebih curam karena produksi surya turun tepat saat beban naik."
+        },
+        {
+          "k": "Membaca energi dari kurva",
+          "t": "Luas di bawah kurva beban adalah energi. Bila data berupa beban per jam, energi sehari adalah jumlah 24 angka itu dalam kWh. Bila data dikelompokkan per blok jam, kalikan beban rata-rata tiap blok dengan lamanya, lalu jumlahkan. Dari energi sehari, Anda bisa menghitung beban rata-rata dan faktor beban harian. Cara ini juga dipakai untuk memeriksa data. Energi dari kurva harus dekat dengan energi dari meter pada hari yang sama."
+        },
+        {
+          "k": "Mengapa bentuknya penting",
+          "t": "Dua sistem dengan energi harian sama bisa punya bentuk kurva yang sangat berbeda. Sistem pertama rata sepanjang hari. Sistem kedua rendah di siang hari dan melonjak di malam hari. Sistem kedua butuh pembangkit lebih besar untuk energi yang sama. Bentuk kurva juga menentukan nilai PLTS. PLTS hanya berproduksi siang hari. Bila beban siang rendah, sebagian energi surya tidak terserap kecuali disimpan di baterai."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Pada hari contoh di sistem pulau, beban dini hari sekitar 3.200 kW. Beban naik sedikit pagi hari saat warga bersiap beraktivitas. Sepanjang siang, beban bertahan sekitar 3.700 kW dari kantor, toko, dan pendingin. Menjelang pukul 18, beban naik cepat dan mencapai 6.500 kW sekitar pukul 19. Setelah pukul 22, beban turun lagi. Semua angka ini adalah angka contoh untuk latihan, bukan data resmi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Blok jam",
+          "Lama (jam)",
+          "Beban rata-rata (kW)",
+          "Energi (kWh)"
+        ],
+        "rows": [
+          [
+            "00–05",
+            "5",
+            "3.200",
+            "16.000"
+          ],
+          [
+            "05–08",
+            "3",
+            "3.800",
+            "11.400"
+          ],
+          [
+            "08–17",
+            "9",
+            "3.700",
+            "33.300"
+          ],
+          [
+            "17–22",
+            "5",
+            "5.950",
+            "29.750"
+          ],
+          [
+            "22–24",
+            "2",
+            "4.150",
+            "8.300"
+          ],
+          [
+            "Sehari",
+            "24",
+            "4.115",
+            "98.750"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Hari contoh sistem pulau punya lima blok beban: 00–05 sebesar 3.200 kW, 05–08 sebesar 3.800 kW, 08–17 sebesar 3.700 kW, 17–22 sebesar 5.950 kW, dan 22–24 sebesar 4.150 kW. Puncak hari itu 6.500 kW sekitar pukul 19 (semua angka contoh, bukan data resmi). Hitung energi sehari, beban rata-rata, dan faktor beban harian.",
+        "langkah": [
+          "Energi tiap blok: 5 × 3.200 = 16.000; 3 × 3.800 = 11.400; 9 × 3.700 = 33.300; 5 × 5.950 = 29.750; 2 × 4.150 = 8.300 kWh.",
+          "Energi sehari = 16.000 + 11.400 + 33.300 + 29.750 + 8.300 = 98.750 kWh.",
+          "Beban rata-rata = 98.750 kWh ÷ 24 jam = 4.114,6 kW, dibulatkan 4.115 kW.",
+          "Faktor beban harian = 4.114,6 ÷ 6.500 = 0,633, dibulatkan 0,63.",
+          "Porsi energi blok malam 17–22 = 29.750 ÷ 98.750 × 100% = 30,1%, padahal lamanya hanya 5 dari 24 jam."
+        ],
+        "hasil": "Energi hari contoh 98.750 kWh, beban rata-rata 4.115 kW, dan faktor beban harian 0,63. Angka ini lebih tinggi dari faktor beban tahunan 0,60 karena puncak tahunan 6.858 kW lebih tinggi dari puncak hari contoh."
+      },
+      "tips": [
+        "Pisahkan kurva hari kerja, hari Minggu, dan hari raya. Beban malam hari raya bisa menjadi puncak tahunan, sedangkan beban siang hari Minggu biasanya lebih rendah karena kantor tutup.",
+        "Bila logsheet dicatat dengan tangan, periksa jam yang angkanya sama persis berturut-turut atau melompat tajam. Itu sering tanda salah catat, bukan perubahan beban yang nyata."
+      ],
+      "cek": [
+        {
+          "q": "Bagaimana cara menghitung energi sehari dari data beban per blok jam?",
+          "a": "Kalikan beban rata-rata tiap blok dengan lama blok itu dalam jam, lalu jumlahkan semua hasilnya. Jumlah itu adalah energi sehari dalam kWh, sama dengan luas di bawah kurva beban."
+        },
+        {
+          "q": "Energi sehari 72.000 kWh dan puncak hari itu 5.000 kW. Berapa faktor beban hariannya?",
+          "a": "Beban rata-rata = 72.000 ÷ 24 = 3.000 kW. Faktor beban harian = 3.000 ÷ 5.000 = 0,60."
+        },
+        {
+          "q": "Mengapa lereng sore menjadi lebih curam pada sistem yang memakai PLTS?",
+          "a": "Karena produksi PLTS turun menjelang matahari terbenam, tepat saat beban malam mulai naik. Pembangkit lain harus menutup dua perubahan itu sekaligus dalam waktu singkat."
+        }
+      ]
+    },
+    {
+      "h": "5. Kurva durasi beban (LDC): berapa lama beban berada di tiap tingkat",
+      "intinya": "Kurva durasi beban menyusun ulang beban 8.760 jam dari yang terbesar ke yang terkecil. Kurva ini menunjukkan berapa lama beban berada di atas tingkat tertentu, tetapi tidak lagi menunjukkan kapan itu terjadi.",
+      "istilah": [
+        {
+          "t": "Kurva durasi beban (LDC)",
+          "d": "Load duration curve: beban per jam selama setahun yang diurutkan dari terbesar ke terkecil dan dipetakan terhadap jumlah jam."
+        },
+        {
+          "t": "Irisan waktu (time slice)",
+          "d": "Kelompok jam yang diwakili satu tingkat beban dalam model perencanaan jangka panjang, sering diturunkan dari kurva durasi."
+        },
+        {
+          "t": "Profil beban 8.760 jam",
+          "d": "Deret beban per jam selama setahun yang urutan waktunya masih utuh, dipakai untuk simulasi PLTS dan baterai."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu kurva durasi beban",
+          "t": "Kurva durasi beban, atau load duration curve (LDC), dibuat dari data beban per jam selama setahun. Semua 8.760 angka diurutkan dari yang terbesar ke yang terkecil. Sumbu mendatar menunjukkan jumlah jam, dari 0 sampai 8.760. Sumbu tegak menunjukkan beban dalam kW. Titik paling kiri adalah beban puncak tahunan. Titik paling kanan adalah beban terendah. Luas di bawah kurva tetap sama dengan energi setahun."
+        },
+        {
+          "k": "Cara membacanya",
+          "t": "Pilih satu tingkat beban di sumbu tegak, lalu tarik garis mendatar sampai memotong kurva. Titik potong itu menunjukkan berapa jam beban berada di atas tingkat tersebut. Misalnya, pada kurva contoh, beban di atas 5.000 kW hanya terjadi selama 1.500 jam setahun. Artinya, kapasitas di atas 5.000 kW hanya dipakai sekitar 17% dari waktu. Bagian bawah kurva yang lebar adalah beban dasar. Bagian atas yang sempit adalah beban puncak."
+        },
+        {
+          "k": "Mengapa berguna bagi perencana",
+          "t": "Kurva durasi membantu memilih jenis pembangkit. Beban dasar yang menyala hampir sepanjang tahun cocok dilayani mesin yang efisien. Puncak yang sempit cocok dilayani mesin yang murah dipasang walau boros, atau oleh baterai. Kurva ini juga dipakai model perencanaan jangka panjang. Model itu sering membagi setahun menjadi beberapa irisan waktu yang diturunkan dari kurva durasi. Dengan begitu, hitungan menjadi ringan tanpa menghitung tiap jam."
+        },
+        {
+          "k": "Batas kurva durasi",
+          "t": "Saat beban diurutkan, urutan waktunya hilang. Kurva tidak lagi menunjukkan apakah jam puncak terjadi malam atau siang. Padahal PLTS dan baterai sangat bergantung pada waktu. PLTS hanya berproduksi siang, dan baterai harus diisi sebelum dikosongkan. Karena itu, kurva durasi tidak cukup untuk menghitung ukuran PLTS dan baterai. Untuk pekerjaan itu, dipakai profil beban 8.760 jam yang urutan waktunya utuh."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang analis ingin tahu berapa besar mesin yang hanya bekerja saat puncak. Ia menyusun kurva durasi dari catatan beban setahun. Ternyata 200 jam teratas hanya terjadi pada malam hari raya dan beberapa malam kemarau. Mesin terakhir yang dinyalakan untuk jam-jam itu bekerja sangat sedikit. Dari situ ia mengusulkan kajian baterai untuk memotong puncak. Ia tetap memakai profil per jam untuk menghitung ukuran baterainya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Urutan jam",
+          "Lama (jam)",
+          "Beban rata-rata (kW)",
+          "Energi (MWh)"
+        ],
+        "rows": [
+          [
+            "1–200",
+            "200",
+            "6.600",
+            "1.320"
+          ],
+          [
+            "201–1.500",
+            "1.300",
+            "5.920",
+            "7.696"
+          ],
+          [
+            "1.501–4.000",
+            "2.500",
+            "4.400",
+            "11.000"
+          ],
+          [
+            "4.001–7.000",
+            "3.000",
+            "3.700",
+            "11.100"
+          ],
+          [
+            "7.001–8.760",
+            "1.760",
+            "2.800",
+            "4.928"
+          ],
+          [
+            "Setahun",
+            "8.760",
+            "4.115",
+            "36.044"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kurva durasi sistem contoh disederhanakan menjadi lima anak tangga: 200 jam pada 6.600 kW, 1.300 jam pada 5.920 kW, 2.500 jam pada 4.400 kW, 3.000 jam pada 3.700 kW, dan 1.760 jam pada 2.800 kW (angka contoh, bukan data resmi). Berapa jam beban berada di atas 5.000 kW, dan berapa energi yang berada di atas garis 5.000 kW itu?",
+        "langkah": [
+          "Periksa jumlah jam: 200 + 1.300 + 2.500 + 3.000 + 1.760 = 8.760 jam.",
+          "Anak tangga di atas 5.000 kW adalah dua yang pertama: 200 + 1.300 = 1.500 jam.",
+          "Porsi waktu = 1.500 ÷ 8.760 × 100% = 17,1%.",
+          "Energi di atas garis 5.000 kW = 200 × (6.600 − 5.000) + 1.300 × (5.920 − 5.000) = 320.000 + 1.196.000 = 1.516.000 kWh.",
+          "Porsi energi = 1.516 MWh ÷ 36.044 MWh × 100% = 4,2%.",
+          "Daya di atas garis terhadap puncak tahunan = (6.858 − 5.000) ÷ 6.858 × 100% = 27,1%."
+        ],
+        "hasil": "Beban di atas 5.000 kW hanya terjadi 1.500 jam atau 17,1% dari waktu. Lapisan itu butuh 27,1% dari kapasitas puncak, tetapi hanya memuat 4,2% dari energi setahun. Inilah alasan puncak mahal dilayani."
+      },
+      "tips": [
+        "Di lembar kerja, kurva durasi dibuat dengan menyalin kolom beban per jam lalu mengurutkannya dari besar ke kecil. Simpan kolom aslinya, karena urutan waktu masih dibutuhkan untuk profil 8.760 jam.",
+        "Bila hanya ada data beberapa minggu, jangan menyebut hasilnya kurva durasi tahunan. Sebut periode datanya dengan jelas, karena musim dan hari raya belum tentu terwakili."
+      ],
+      "cek": [
+        {
+          "q": "Apa yang hilang saat data beban diubah menjadi kurva durasi beban?",
+          "a": "Urutan waktunya. Kurva durasi masih menunjukkan besar beban dan lamanya, tetapi tidak lagi menunjukkan kapan beban itu terjadi, misalnya siang atau malam."
+        },
+        {
+          "q": "Pada sebuah kurva durasi, beban di atas 4.000 kW terjadi selama 2.190 jam. Berapa persen dari setahun?",
+          "a": "2.190 ÷ 8.760 × 100% = 25%. Kapasitas di atas 4.000 kW hanya dipakai seperempat waktu."
+        },
+        {
+          "q": "Mengapa kurva durasi beban tidak cukup untuk menghitung ukuran baterai?",
+          "a": "Karena baterai harus diisi sebelum dikosongkan, sehingga urutan waktu antara produksi surya dan beban menentukan hasilnya. Urutan itu hanya ada di profil beban 8.760 jam, bukan di kurva durasi."
+        }
+      ]
+    },
+    {
+      "h": "6. Energi terjual, energi produksi, dan artinya bagi PLTS dan baterai",
+      "intinya": "Energi terjual diukur di meter pelanggan, sedangkan energi produksi diukur di pembangkit. Selisihnya adalah susut jaringan dan pemakaian sendiri. Pembangkit, PLTS, dan baterai diukur dari sisi produksi dan dari bentuk bebannya.",
+      "istilah": [
+        {
+          "t": "Energi terjual",
+          "d": "Jumlah kWh yang tercatat di meter pelanggan dan ditagihkan pada suatu periode."
+        },
+        {
+          "t": "Energi produksi",
+          "d": "Jumlah kWh yang dibangkitkan di pembangkit pada suatu periode, sebelum dikurangi pemakaian sendiri dan susut."
+        },
+        {
+          "t": "Susut jaringan",
+          "d": "Energi yang hilang di antara pembangkit dan meter pelanggan, baik karena panas di kabel dan trafo maupun karena tidak tertagih."
+        },
+        {
+          "t": "Pemakaian sendiri",
+          "d": "Energi yang dipakai pembangkit untuk alat bantunya sendiri, misalnya pompa, kipas, dan penerangan sentral."
+        }
+      ],
+      "p": [
+        {
+          "k": "Dua titik ukur energi",
+          "t": "Energi terjual adalah jumlah kWh yang tercatat di meter pelanggan dan ditagihkan. Energi produksi adalah kWh yang dibangkitkan di pembangkit. Angka produksi selalu lebih besar. Sebagian energi dipakai pembangkit sendiri untuk pompa, kipas, dan penerangan. Sebagian lagi hilang menjadi panas di kabel dan trafo, atau tidak tertagih. Bagian pertama disebut pemakaian sendiri. Bagian kedua disebut susut jaringan."
+        },
+        {
+          "k": "Mengubah terjual menjadi produksi",
+          "t": "Prakiraan permintaan biasanya dibuat dari energi terjual. Pembangkit harus diukur dari energi produksi. Pada kasus contoh, susut dan pemakaian sendiri berjumlah 9% dari produksi. Artinya, energi terjual adalah 91% dari produksi. Rumusnya: produksi = energi terjual ÷ 0,91. Kesalahan yang sering terjadi adalah mengalikan energi terjual dengan 1,09. Cara itu keliru karena 9% dihitung terhadap produksi, bukan terhadap penjualan. Selalu tanyakan terhadap angka apa persen susut dinyatakan."
+        },
+        {
+          "k": "Dari besaran beban ke pembangkit",
+          "t": "Setelah energi produksi diketahui, beban puncak dihitung dengan faktor beban. Beban puncak lalu dibandingkan dengan daya mampu pembangkit. Daya mampu adalah daya yang benar-benar bisa dihasilkan, biasanya lebih kecil dari daya terpasang di papan nama. Sistem pulau juga perlu cadangan. Salah satu kriteria yang umum adalah sistem tetap sanggup melayani puncak saat unit terbesar keluar. Pada kasus contoh, daya mampu 7.200 kW dan unit terbesar 1.200 kW."
+        },
+        {
+          "k": "Arti bagi PLTS",
+          "t": "PLTS berproduksi siang hari, sedangkan puncak sistem contoh terjadi malam hari. Jadi PLTS tanpa baterai tidak menurunkan beban puncak malam. PLTS mengurangi energi yang harus dibuat PLTD pada siang hari. Batasnya adalah beban siang. Bila keluaran PLTS mendekati beban siang, PLTD harus turun ke beban yang sangat rendah. Sebagian energi surya bisa terbuang. Karena itu, perencana perlu tahu beban siang, bukan hanya beban puncak."
+        },
+        {
+          "k": "Arti bagi baterai",
+          "t": "Baterai memindahkan energi dari satu waktu ke waktu lain. Baterai diisi saat energi surya berlebih di siang hari, lalu dikosongkan saat malam. Ukuran dayanya dalam kW ditentukan oleh seberapa besar beban yang ingin dipotong. Ukuran energinya dalam kWh ditentukan oleh berapa lama pemotongan itu berlangsung. Kedua angka ini dibaca dari kurva beban harian. Itulah sebabnya besaran beban di modul ini menjadi dasar modul PLTS dan baterai."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Besaran beban",
+          "Dipakai untuk menentukan",
+          "Catatan"
+        ],
+        "rows": [
+          [
+            "Energi produksi tahunan",
+            "Bahan bakar PLTD dan energi yang bisa digantikan PLTS",
+            "Dihitung dari energi terjual dan porsi susut"
+          ],
+          [
+            "Beban puncak malam",
+            "Daya mampu pembangkit dan daya baterai",
+            "PLTS tanpa baterai tidak menurunkannya"
+          ],
+          [
+            "Beban siang",
+            "Batas keluaran PLTS yang terserap langsung",
+            "Di atas batas ini energi surya bisa terbuang"
+          ],
+          [
+            "Energi blok malam",
+            "Kapasitas energi baterai (kWh)",
+            "Daya dikali lama pemotongan"
+          ],
+          [
+            "Beban dasar dini hari",
+            "Beban minimum PLTD dan jumlah unit yang menyala",
+            "Dibahas di modul operasi hibrida"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem contoh menjual 32.800 MWh pada 2024, dengan susut dan pemakaian sendiri 9% dari produksi (angka contoh, bukan data resmi). Hitung energi produksi dan energi yang hilang. Lalu hitung energi yang harus dikeluarkan baterai untuk memotong 1.000 kW dari beban malam selama 4 jam, dengan mengabaikan rugi-rugi baterai.",
+        "langkah": [
+          "Energi terjual adalah 100% − 9% = 91% dari produksi.",
+          "Produksi = 32.800 ÷ 0,91 = 36.043,96 MWh, dibulatkan 36.044 MWh.",
+          "Susut dan pemakaian sendiri = 36.044 − 32.800 = 3.244 MWh.",
+          "Periksa: 3.244 ÷ 36.044 × 100% = 9,0%.",
+          "Cara keliru: 32.800 × 1,09 = 35.752 MWh, lebih rendah 292 MWh dari hasil yang benar.",
+          "Baterai: daya 1.000 kW, energi yang dikeluarkan = 1.000 kW × 4 jam = 4.000 kWh."
+        ],
+        "hasil": "Produksi 36.044 MWh dan energi yang hilang 3.244 MWh. Untuk memotong 1.000 kW selama 4 jam, baterai perlu daya 1.000 kW dan mengeluarkan energi 4.000 kWh. Kapasitas terpasangnya harus lebih besar karena ada rugi-rugi dan batas pengosongan, yang dibahas di modul baterai."
+      },
+      "tips": [
+        "Di laporan, tulis dengan jelas apakah sebuah angka energi adalah energi terjual atau energi produksi. Banyak perbedaan angka antardokumen ternyata hanya karena titik ukurnya berbeda.",
+        "Sebelum menghitung ukuran PLTS, catat beban siang terendah pada hari Minggu atau hari libur. Pada hari seperti itu beban siang paling rendah, sehingga risiko energi surya terbuang paling besar."
+      ],
+      "cek": [
+        {
+          "q": "Energi terjual 18.200 MWh, sedangkan susut dan pemakaian sendiri 9% dari produksi. Berapa energi produksinya?",
+          "a": "Produksi = 18.200 ÷ 0,91 = 20.000 MWh. Energi yang hilang = 20.000 − 18.200 = 1.800 MWh, atau 9% dari produksi."
+        },
+        {
+          "q": "Mengapa PLTS tanpa baterai tidak menurunkan beban puncak sistem contoh?",
+          "a": "Karena puncak sistem contoh terjadi sekitar pukul 19, saat matahari sudah terbenam dan PLTS tidak berproduksi. PLTS hanya mengurangi energi PLTD pada siang hari."
+        },
+        {
+          "q": "Apa yang menentukan ukuran daya (kW) dan ukuran energi (kWh) sebuah baterai?",
+          "a": "Ukuran daya ditentukan oleh besar beban yang ingin dipotong atau dilayani. Ukuran energi ditentukan oleh daya itu dikali lama pemotongan, lalu ditambah kelonggaran untuk rugi-rugi dan batas pengosongan."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa perbedaan antara daya (kW) dan energi (kWh) pada sistem tenaga listrik?",
+      "o": [
+        "daya adalah jumlah listrik sebulan, sedangkan energi adalah tegangan pada jaringan",
+        "daya adalah laju pemakaian listrik pada satu saat, sedangkan energi adalah jumlah listrik yang terpakai selama selang waktu",
+        "daya dan energi adalah besaran yang sama dengan nama satuan berbeda",
+        "daya hanya berlaku untuk pembangkit, sedangkan energi hanya berlaku untuk pelanggan"
+      ],
+      "a": 1,
+      "x": "Daya adalah laju pemakaian listrik pada satu saat dan diukur dalam kW. Energi adalah daya dikali lama waktu dan diukur dalam kWh. Tegangan adalah besaran lain dan tidak diukur dalam kWh. Daya dan energi bukan besaran yang sama, karena energi memuat unsur waktu. Keduanya berlaku baik di sisi pembangkit maupun di sisi pelanggan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa arti faktor beban tahunan sebesar 0,60 bagi sebuah sistem kelistrikan?",
+      "o": [
+        "beban rata-rata setahun adalah 60% dari beban puncak tahunan",
+        "pembangkit hanya boleh dibebani 60% dari daya mampunya",
+        "sebanyak 60% pelanggan menyalakan listrik pada jam puncak",
+        "susut jaringan dan pemakaian sendiri mencapai 40% dari produksi"
+      ],
+      "a": 0,
+      "x": "Faktor beban adalah beban rata-rata dibagi beban puncak pada periode yang sama, jadi 0,60 berarti rata-rata setahun sebesar 60% dari puncak tahunan. Angka ini bukan batas pembebanan mesin, karena batas itu ditentukan pabrikan dan operator. Angka ini juga bukan porsi pelanggan yang menyala, dan tidak berhubungan dengan susut jaringan yang diukur dari selisih produksi dan penjualan."
+    },
+    {
+      "t": "konsep",
+      "q": "Besaran mana yang membandingkan beban maksimum seorang pelanggan dengan daya tersambungnya?",
+      "o": [
+        "faktor beban",
+        "faktor diversitas",
+        "faktor kebutuhan",
+        "faktor keserempakan"
+      ],
+      "a": 2,
+      "x": "Faktor kebutuhan adalah beban maksimum dibagi daya tersambung, dan nilainya biasanya di bawah 1 karena tidak semua alat menyala penuh bersamaan. Faktor beban membandingkan beban rata-rata dengan beban puncak. Faktor keserempakan membandingkan puncak gabungan dengan jumlah puncak tiap bagian, dan faktor diversitas adalah kebalikan faktor keserempakan."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa beban puncak sebuah sistem lebih kecil daripada jumlah beban puncak semua pelanggannya?",
+      "o": [
+        "karena susut jaringan mengurangi beban pelanggan sebelum sampai ke pembangkit",
+        "karena meter pelanggan selalu mencatat lebih besar daripada meter pembangkit",
+        "karena pembangkit membatasi daya tiap pelanggan pada jam puncak",
+        "karena tiap pelanggan mencapai puncaknya pada jam yang berbeda"
+      ],
+      "a": 3,
+      "x": "Puncak tiap pelanggan terjadi pada jam yang berbeda, sehingga puncak gabungan lebih kecil dari jumlah puncak masing-masing. Hal ini diukur dengan faktor keserempakan. Susut jaringan justru menambah beban di sisi pembangkit, bukan menguranginya. Meter pelanggan tidak mencatat lebih besar dari meter pembangkit, dan pembangkit tidak membatasi daya pelanggan satu per satu."
+    },
+    {
+      "t": "konsep",
+      "q": "Informasi apa yang hilang saat data beban per jam disusun menjadi kurva durasi beban?",
+      "o": [
+        "besar beban puncak tahunan",
+        "urutan waktu, yaitu kapan tiap tingkat beban terjadi",
+        "jumlah energi setahun",
+        "lama beban berada di atas tingkat tertentu"
+      ],
+      "a": 1,
+      "x": "Kurva durasi beban mengurutkan beban dari besar ke kecil, sehingga urutan waktunya hilang dan tidak terlihat lagi apakah puncak terjadi siang atau malam. Beban puncak tetap terlihat sebagai titik paling kiri. Energi setahun tetap sama dengan luas di bawah kurva. Lama beban di atas suatu tingkat justru menjadi informasi utama yang dibaca dari kurva ini."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa energi produksi selalu lebih besar daripada energi terjual?",
+      "o": [
+        "karena pelanggan membayar lebih sedikit dari pemakaian sebenarnya",
+        "karena faktor beban sistem selalu di bawah 1",
+        "karena ada susut jaringan dan pemakaian sendiri pembangkit di antara keduanya",
+        "karena beban puncak terjadi pada malam hari"
+      ],
+      "a": 2,
+      "x": "Energi produksi diukur di pembangkit, sedangkan energi terjual diukur di meter pelanggan. Di antaranya ada energi yang dipakai pembangkit sendiri dan energi yang hilang di jaringan, sehingga produksi selalu lebih besar. Faktor beban menggambarkan bentuk beban, bukan selisih energi. Waktu terjadinya puncak juga tidak menentukan selisih itu, dan tagihan pelanggan mengikuti angka meter."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah sistem memproduksi 17.520 MWh dalam setahun (8.760 jam). Berapa beban rata-rata sistem itu?",
+      "o": [
+        "2.000 kW",
+        "2 kW",
+        "1.460 kW",
+        "730 kW"
+      ],
+      "a": 0,
+      "x": "Ubah dulu satuannya: 17.520 MWh = 17.520.000 kWh. Beban rata-rata = 17.520.000 ÷ 8.760 = 2.000 kW. Angka 2 kW muncul bila MWh tidak diubah menjadi kWh. Angka 1.460 muncul bila energi dibagi 12 bulan, yang menghasilkan MWh per bulan, bukan kW. Angka 730 adalah jumlah jam rata-rata sebulan dan bukan hasil hitungan beban."
+    },
+    {
+      "t": "hitung",
+      "q": "Energi produksi setahun 26.280 MWh dan faktor beban tahunan 0,60. Berapa beban puncak sistem itu?",
+      "o": [
+        "1.800 kW",
+        "3.000 kW",
+        "4.380 kW",
+        "5.000 kW"
+      ],
+      "a": 3,
+      "x": "Beban rata-rata = 26.280.000 kWh ÷ 8.760 jam = 3.000 kW. Beban puncak = 3.000 ÷ 0,60 = 5.000 kW. Angka 3.000 kW adalah beban rata-rata yang belum dibagi faktor beban. Angka 1.800 kW muncul bila beban rata-rata dikali 0,60, padahal seharusnya dibagi. Angka 4.380 kW muncul bila angka energi dalam MWh dibagi 6 tanpa dasar rumus."
+    },
+    {
+      "t": "hitung",
+      "q": "Energi terjual 18.200 MWh, sedangkan susut dan pemakaian sendiri berjumlah 9% dari produksi. Berapa energi produksinya?",
+      "o": [
+        "19.838 MWh",
+        "20.000 MWh",
+        "16.562 MWh",
+        "18.209 MWh"
+      ],
+      "a": 1,
+      "x": "Energi terjual adalah 91% dari produksi, jadi produksi = 18.200 ÷ 0,91 = 20.000 MWh. Angka 19.838 MWh muncul bila energi terjual dikali 1,09, padahal 9% dihitung terhadap produksi. Angka 16.562 MWh muncul bila energi terjual dikali 0,91, yang justru mengecilkan produksi. Angka 18.209 MWh hanya menambah 9 MWh dan tidak memakai persen sama sekali."
+    },
+    {
+      "t": "hitung",
+      "q": "Empat penyulang punya beban puncak 900 kW, 700 kW, 600 kW, dan 300 kW, sedangkan puncak gabungannya 2.000 kW. Berapa faktor keserempakannya?",
+      "o": [
+        "1,25",
+        "0,20",
+        "0,80",
+        "0,45"
+      ],
+      "a": 2,
+      "x": "Jumlah puncak tiap penyulang = 900 + 700 + 600 + 300 = 2.500 kW. Faktor keserempakan = 2.000 ÷ 2.500 = 0,80. Angka 1,25 adalah faktor diversitas, yaitu kebalikannya. Angka 0,20 adalah bagian yang tidak serempak, yaitu 500 ÷ 2.500. Angka 0,45 muncul bila puncak penyulang terbesar dibagi puncak gabungan, yang bukan rumus faktor keserempakan."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah hari punya energi 72.000 kWh dan beban puncak 5.000 kW. Berapa faktor beban harian pada hari itu?",
+      "o": [
+        "0,60",
+        "14,4",
+        "1,67",
+        "0,07"
+      ],
+      "a": 0,
+      "x": "Beban rata-rata = 72.000 kWh ÷ 24 jam = 3.000 kW. Faktor beban harian = 3.000 ÷ 5.000 = 0,60. Angka 14,4 muncul bila energi langsung dibagi beban puncak tanpa membagi 24 jam; hasil itu adalah jam setara beban penuh, bukan faktor beban. Angka 1,67 muncul bila pembagian terbalik, padahal faktor beban tidak bisa lebih dari 1. Angka 0,07 muncul bila beban puncak dibagi energi."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah pabrik es punya daya tersambung 200 kW dan faktor kebutuhan 0,70. Jika faktor keserempakannya terhadap jam puncak sistem 0,50, berapa tambahan beban pada puncak sistem?",
+      "o": [
+        "200 kW",
+        "140 kW",
+        "100 kW",
+        "70 kW"
+      ],
+      "a": 3,
+      "x": "Beban maksimum pabrik = 200 × 0,70 = 140 kW. Tambahan pada puncak sistem = 140 × 0,50 = 70 kW. Angka 200 kW adalah daya tersambung yang belum dikoreksi apa pun. Angka 140 kW baru memakai faktor kebutuhan dan menganggap pabrik memuncak tepat pada jam puncak sistem. Angka 100 kW hanya memakai faktor keserempakan tanpa faktor kebutuhan."
+    },
+    {
+      "t": "hitung",
+      "q": "Pada sebuah kurva durasi beban, beban di atas 4.000 kW terjadi selama 2.190 jam dalam setahun. Berapa persen waktu kapasitas di atas 4.000 kW itu terpakai?",
+      "o": [
+        "45,7%",
+        "25%",
+        "54,8%",
+        "4%"
+      ],
+      "a": 1,
+      "x": "Porsi waktu = 2.190 ÷ 8.760 × 100% = 25%. Artinya kapasitas di atas 4.000 kW hanya terpakai seperempat waktu. Angka 45,7% muncul bila 4.000 dibagi 8.760, yang mencampur kW dengan jam. Angka 54,8% muncul bila 2.190 dibagi 4.000, yang juga mencampur satuan. Angka 4% muncul bila 8.760 dibagi 2.190 lalu dianggap persen."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis memakai faktor beban harian 0,68 dari satu hari biasa untuk menghitung beban puncak tahunan. Apa akibat yang paling mungkin dari cara itu?",
+      "o": [
+        "beban puncak tahunan terhitung terlalu tinggi sehingga pembangkit terlihat kurang",
+        "energi produksi tahunan berubah karena faktor beban harian lebih besar",
+        "beban puncak tahunan terhitung terlalu rendah sehingga cadangan terlihat lebih aman dari kenyataan",
+        "tidak ada akibat karena faktor beban harian dan tahunan selalu sama"
+      ],
+      "a": 2,
+      "x": "Puncak tahunan adalah yang tertinggi dari semua puncak harian, sehingga faktor beban tahunan umumnya lebih rendah dari faktor beban harian pada hari biasa. Memakai angka harian yang lebih tinggi membuat beban puncak terhitung terlalu rendah, bukan terlalu tinggi. Energi produksi tidak berubah karena faktor beban hanya dipakai untuk mengubah energi menjadi daya. Kedua faktor beban itu juga tidak sama."
+    },
+    {
+      "t": "kasus",
+      "q": "Petugas menjumlahkan beban puncak empat penyulang menjadi 7.800 kW dan menyimpulkan PLTD berdaya mampu 7.200 kW sudah defisit, padahal puncak terukur di rel PLTD 6.858 kW (angka contoh). Apa penilaian yang tepat?",
+      "o": [
+        "kesimpulan itu keliru, karena puncak penyulang tidak terjadi bersamaan dan yang dipakai adalah puncak gabungan 6.858 kW",
+        "kesimpulan itu benar, karena jumlah puncak penyulang adalah beban puncak sistem",
+        "kesimpulan itu benar, karena puncak gabungan harus dikali faktor diversitas",
+        "kesimpulan itu keliru, karena beban puncak sistem adalah rata-rata puncak penyulang, yaitu 1.950 kW"
+      ],
+      "a": 0,
+      "x": "Beban yang dirasakan pembangkit adalah puncak gabungan, yaitu 6.858 kW, yang masih di bawah daya mampu 7.200 kW. Jumlah puncak penyulang 7.800 kW lebih besar karena tiap penyulang memuncak pada jam berbeda; faktor keserempakannya 6.858 ÷ 7.800 = 0,88. Mengalikan puncak gabungan dengan faktor diversitas hanya mengembalikan angka 7.800 kW. Rata-rata puncak penyulang bukan beban puncak sistem."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah sistem pulau punya puncak malam sekitar pukul 19 dan beban siang yang jauh lebih rendah. Apa pengaruh PLTS tanpa baterai pada sistem seperti itu?",
+      "o": [
+        "menurunkan beban puncak malam sebesar kapasitas PLTS",
+        "menaikkan faktor beban sistem karena beban siang bertambah",
+        "menghilangkan kebutuhan cadangan pembangkit pada malam hari",
+        "mengurangi energi PLTD pada siang hari, tetapi tidak menurunkan beban puncak malam"
+      ],
+      "a": 3,
+      "x": "PLTS hanya berproduksi siang hari, jadi ia mengurangi energi yang harus dibuat PLTD pada siang hari tetapi tidak membantu saat puncak malam. Beban puncak malam tetap harus dilayani pembangkit lain atau baterai. PLTS tidak menambah beban siang pelanggan, sehingga tidak menaikkan faktor beban dengan cara itu. Cadangan malam tetap dibutuhkan karena PLTS tidak berproduksi setelah matahari terbenam."
+    },
+    {
+      "t": "kasus",
+      "q": "Dua laporan menyebut energi sistem yang sama pada tahun yang sama, yaitu 32.800 MWh dan 36.044 MWh (angka contoh). Apa penjelasan yang paling masuk akal sebelum menganggap salah satu laporan keliru?",
+      "o": [
+        "salah satu laporan memakai tahun kabisat dengan 8.784 jam",
+        "angka pertama adalah energi terjual dan angka kedua adalah energi produksi",
+        "angka pertama dalam MWh dan angka kedua dalam GWh",
+        "salah satu laporan memakai faktor beban yang berbeda"
+      ],
+      "a": 1,
+      "x": "Selisih 3.244 MWh setara 9% dari 36.044 MWh, cocok dengan susut jaringan dan pemakaian sendiri. Jadi angka pertama adalah energi terjual dan angka kedua energi produksi. Tahun kabisat hanya menambah satu hari dan tidak mengubah energi tercatat sebesar itu. Beda satuan MWh dan GWh akan membuat angka berbeda seribu kali. Faktor beban tidak mengubah energi, hanya hubungan energi dengan beban puncak."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan yang benar untuk mendapatkan beban puncak tahunan dari data energi terjual?",
+      "o": [
+        "ubah energi terjual menjadi produksi, hitung beban rata-rata, lalu bagi dengan faktor beban tahunan",
+        "bagi energi terjual dengan faktor beban, lalu kurangi susut jaringan",
+        "kalikan energi terjual dengan faktor beban, lalu bagi dengan 24 jam",
+        "jumlahkan daya tersambung semua pelanggan, lalu kalikan dengan faktor beban"
+      ],
+      "a": 0,
+      "x": "Beban puncak pembangkit dihitung dari sisi produksi. Energi terjual dibagi dengan 1 dikurangi porsi susut untuk mendapat produksi, produksi dibagi 8.760 jam untuk mendapat beban rata-rata, lalu beban rata-rata dibagi faktor beban tahunan. Mengurangi susut justru mengecilkan beban. Mengalikan dengan faktor beban dan membagi 24 jam tidak menghasilkan puncak tahunan. Daya tersambung perlu faktor kebutuhan dan keserempakan, bukan faktor beban."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa langkah yang benar untuk menyusun kurva durasi beban dari data beban per jam selama setahun?",
+      "o": [
+        "merata-ratakan beban tiap jam yang sama dari semua hari menjadi 24 angka",
+        "menjumlahkan beban tiap bulan lalu mengurutkan dua belas angka itu",
+        "mengurutkan 8.760 angka beban dari terbesar ke terkecil, lalu memetakannya terhadap jumlah jam",
+        "mengurutkan data menurut tanggal lalu mengambil beban puncak tiap hari"
+      ],
+      "a": 2,
+      "x": "Kurva durasi beban dibuat dengan mengurutkan seluruh 8.760 angka beban dari terbesar ke terkecil, dengan sumbu mendatar berupa jumlah jam. Merata-ratakan per jam yang sama menghasilkan kurva beban harian rata-rata, bukan kurva durasi. Menjumlahkan per bulan menghasilkan energi bulanan. Mengambil puncak tiap hari menghasilkan deret puncak harian, yang berguna tetapi bukan kurva durasi."
+    },
+    {
+      "t": "prosedur",
+      "q": "Saat catatan beban puncak tidak tersedia, bagaimana cara yang paling tepat untuk menyajikan beban puncak hasil hitungan?",
+      "o": [
+        "memakai faktor beban dari sistem kota besar tanpa keterangan",
+        "menjumlahkan daya tersambung semua pelanggan sebagai beban puncak",
+        "menyamakan beban puncak dengan beban rata-rata",
+        "menghitungnya dengan beberapa nilai faktor beban yang wajar, lalu menyajikan rentangnya beserta asumsi"
+      ],
+      "a": 3,
+      "x": "Tanpa data ukur, faktor beban adalah asumsi. Cara yang jujur adalah menghitung beban puncak dengan beberapa nilai yang wajar untuk sistem sejenis, lalu menyajikan rentang dan sumber asumsinya. Faktor beban sistem kota besar belum tentu cocok untuk pulau yang didominasi rumah tangga. Jumlah daya tersambung jauh lebih besar dari puncak nyata. Menyamakan puncak dengan rata-rata berarti menganggap faktor beban 1, yang hampir tidak pernah terjadi."
+    }
+  ]
+}

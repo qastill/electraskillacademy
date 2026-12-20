@@ -90,7 +90,7 @@ console.log('Halaman SEO vs kurikulum per peran');
 /* ---------- 1. sumber data ---------- */
 
 uji('peran-data membaca data yang sama dengan aplikasi', () => {
-  assert.equal(RINGKAS.peran, 71, 'jumlah peran di seluruh kurikulum');
+  assert.equal(RINGKAS.peran, 74, 'jumlah peran di seluruh kurikulum');
   assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
   assert.deepEqual([...SUSUNAN.wajib], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian wajib tiap peran');
   assert.equal(SUSUNAN.dasar.nama, 'Bekal dasar');

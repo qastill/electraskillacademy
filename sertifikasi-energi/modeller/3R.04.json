@@ -1,0 +1,1197 @@
+{
+  "kode": "3R.04",
+  "judul": "Prakiraan Ekonometrik: Regresi, Elastisitas, PDRB, dan Jumlah Pelanggan",
+  "acuan": "Regresi kuadrat terkecil · model log-log · cara kerja Simple-E",
+  "sumber": "Metode regresi kuadrat terkecil dan model log-log dari buku ajar ekonometrika umum; cara kerja alat regresi Simple-E yang menurut makalah perguruan tinggi dipakai untuk prakiraan kebutuhan listrik; seluruh data kasus adalah angka contoh untuk latihan.",
+  "elemen": [
+    "Menyusun model regresi kuadrat terkecil energi terjual terhadap penggerak seperti PDRB dan jumlah pelanggan",
+    "Menafsirkan koefisien bentuk linear dan bentuk log-log, termasuk arti elastisitas",
+    "Menilai mutu model dengan R², galat baku, pola sisaan, dan uji multikolinearitas antar-penggerak",
+    "Memproyeksikan penggerak per skenario dan menghitung prakiraan energi dengan cara kerja ala Simple-E"
+  ],
+  "bukti": "Lembar kerja prakiraan ekonometrik untuk sistem pulau contoh: tabel data energi terjual dan penggerak, persamaan linear dan log-log beserta R² dan galat bakunya, tabel sisaan per tahun, hasil uji korelasi dan VIF antar-penggerak, proyeksi indeks PDRB tiga skenario, serta prakiraan energi terjual, produksi, dan beban puncak dengan catatan asumsinya.",
+  "tujuan": [
+    "Menjelaskan gagasan prakiraan ekonometrik dan memilih penggerak yang masuk akal untuk penjualan listrik",
+    "Menghitung kemiringan dan konstanta regresi kuadrat terkecil serta menafsirkan elastisitas pada bentuk log-log",
+    "Menilai model dengan R², galat baku, pola sisaan, dan VIF, termasuk saat data hanya sekitar sepuluh tahun",
+    "Menghitung prakiraan energi per skenario dari proyeksi penggerak dan mengubahnya menjadi produksi dan beban puncak"
+  ],
+  "konsep": [
+    "Prakiraan ekonometrik menghubungkan penjualan listrik dengan penggeraknya. Penggerak yang umum adalah PDRB riil, jumlah pelanggan, dan harga listrik riil. Hubungan itu dihitung dari data historis dengan regresi kuadrat terkecil. Hasilnya berupa persamaan yang bisa diisi proyeksi penggerak. Berbeda dengan tren, metode ini menjelaskan mengapa beban berubah. Karena itu metode ini cocok untuk menyusun skenario pertumbuhan ekonomi rendah, dasar, dan tinggi.",
+    "Regresi kuadrat terkecil memilih garis dengan jumlah kuadrat sisaan paling kecil. Pada bentuk linear, kemiringan berarti tambahan MWh untuk tiap satuan penggerak. Pada bentuk log-log, koefisien berarti elastisitas, yaitu persen perubahan energi untuk tiap satu persen perubahan penggerak. Pada angka contoh sistem pulau Rote Ndao 2015–2024, kemiringan terhadap indeks PDRB sekitar 402 MWh per poin dan elastisitasnya sekitar 1,92. Elastisitas setinggi itu mencerminkan penyambungan pelanggan baru yang masih giat.",
+    "Mutu model dibaca dari beberapa ukuran sekaligus. R² menunjukkan bagian naik-turun data yang dijelaskan model. Galat baku regresi menunjukkan kesalahan khas dalam MWh. Pola sisaan menunjukkan tahun yang tidak terjelaskan. R² tinggi tidak cukup, karena dua deret yang sama-sama naik hampir selalu berkorelasi. Penggerak yang bergerak bersama, seperti PDRB dan pelanggan, menimbulkan multikolinearitas. Gejalanya koefisien goyah dan galat bakunya membengkak, dan ukurannya adalah VIF.",
+    "Data tahunan sistem kecil biasanya pendek, sehingga model harus sederhana. Sepuluh tahun data wajar untuk satu penggerak dan paling banyak dua. Prakiraan dihitung dengan memasukkan proyeksi penggerak tiap skenario ke persamaan, seperti cara kerja alat regresi Simple-E. Hasilnya adalah energi terjual, yang lalu diubah menjadi energi produksi dan beban puncak. Beban baru yang besar ditambahkan terpisah. Hasil ekonometrik selalu dibandingkan dengan metode tren dan end-use."
+  ],
+  "map": {
+    "c": "Prakiraan ekonometrik beban listrik",
+    "b": [
+      {
+        "t": "Penggerak beban",
+        "l": [
+          "PDRB riil sebagai kegiatan ekonomi",
+          "Jumlah pelanggan dan sambungan baru",
+          "Harga listrik riil, arah berlawanan"
+        ]
+      },
+      {
+        "t": "Regresi kuadrat terkecil",
+        "l": [
+          "Garis dengan kuadrat sisaan terkecil",
+          "Kemiringan: MWh per satuan penggerak",
+          "Sisaan: bagian yang tidak terjelaskan"
+        ]
+      },
+      {
+        "t": "Log-log dan elastisitas",
+        "l": [
+          "Koefisien terbaca persen per persen",
+          "Di atas 1: listrik tumbuh lebih cepat",
+          "Turunkan elastisitas untuk tahun jauh"
+        ]
+      },
+      {
+        "t": "Mutu model",
+        "l": [
+          "R² dan R² disesuaikan",
+          "Galat baku regresi dalam MWh",
+          "VIF untuk multikolinearitas"
+        ]
+      },
+      {
+        "t": "Proyeksi per skenario",
+        "l": [
+          "Proyeksi PDRB rendah, dasar, tinggi",
+          "Energi terjual, produksi, beban puncak",
+          "Beban baru besar ditambah terpisah"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Model linear: energi terjual = a + b × penggerak; b = jumlah hasil kali simpangan ÷ jumlah kuadrat simpangan penggerak, dan a = rata-rata energi − b × rata-rata penggerak",
+    "Model log-log: ln energi = a + b × ln penggerak; b adalah elastisitas, dan pertumbuhan energi kira-kira elastisitas × pertumbuhan penggerak",
+    "R² = 1 − jumlah kuadrat sisaan ÷ jumlah kuadrat total; galat baku regresi = akar(jumlah kuadrat sisaan ÷ (jumlah data − jumlah koefisien))",
+    "VIF = 1 ÷ (1 − r²); VIF di atas sekitar 10 menandakan dua penggerak terlalu berkorelasi untuk dipisahkan",
+    "Indeks penggerak tahun ke-n = indeks awal × (1 + laju) pangkat n, dihitung terpisah untuk skenario rendah, dasar, dan tinggi",
+    "Produksi = energi terjual ÷ (1 − porsi susut dan pemakaian sendiri); beban puncak = produksi ÷ (8.760 jam × faktor beban)"
+  ],
+  "praktik": [
+    "Susun tabel data tahunan energi terjual, indeks PDRB riil, dan jumlah pelanggan dengan tahun dasar yang sama, lalu buat diagram pencarnya",
+    "Hitung kemiringan, konstanta, R², dan galat baku model linear energi terhadap PDRB, lalu periksa sisaan tiap tahun",
+    "Hitung elastisitas dengan regresi log-log dan bandingkan dengan elastisitas dua titik",
+    "Tambahkan jumlah pelanggan sebagai penggerak kedua, hitung korelasi dan VIF, lalu putuskan model yang dipakai beserta alasannya",
+    "Proyeksikan indeks PDRB untuk skenario rendah, dasar, dan tinggi, lalu hitung energi terjual, produksi, dan beban puncak",
+    "Jalankan metode ekonometrik di Lab Prakiraan Beban dan bandingkan hasilnya dengan hitungan lembar kerja Anda"
+  ],
+  "salah": [
+    "Memilih model hanya karena R² paling tinggi tanpa memeriksa nalar penggerak, tanda koefisien, dan pola sisaan",
+    "Memasukkan PDRB, pelanggan, dan penduduk sekaligus pada 10 data tahunan, sehingga koefisien goyah karena multikolinearitas",
+    "Memakai elastisitas tinggi dari masa penyambungan pelanggan terus-menerus sampai tahun jauh, sehingga prakiraan terlalu tinggi",
+    "Mencampur PDRB harga berlaku dengan tarif nominal, atau memakai tahun dasar yang berbeda antar-deret"
+  ],
+  "video": [
+    {
+      "id": "aXBFKKh54Es",
+      "t": "Menafsirkan koefisien regresi pada model logaritma, bagian 1 (bahasa Inggris)",
+      "ch": "Ben Lambert"
+    },
+    {
+      "id": "NZCSt9WkpkI",
+      "t": "Regresi log-log dan cara membaca koefisiennya sebagai elastisitas (bahasa Inggris)",
+      "ch": "economicurtis"
+    },
+    {
+      "id": "MTD-xWhLGXo",
+      "t": "Arti koefisien regresi pada model log-log, log-linear, dan linear-log (bahasa Inggris)",
+      "ch": "Rohan Byanjankar"
+    }
+  ],
+  "visual": {
+    "analogi": "Prakiraan ekonometrik seperti memperkirakan belanja dapur sebuah keluarga dari gajinya. Anda tidak menebak belanja bulan depan dari kebiasaan saja, tetapi dari hubungan belanja dengan gaji selama ini. Bila gaji diperkirakan naik, belanja ikut dihitung naik. Elastisitas adalah seberapa kuat belanja mengikuti gaji.",
+    "angka": [
+      [
+        "402",
+        "MWh per poin",
+        "kemiringan energi terhadap indeks PDRB (angka contoh)"
+      ],
+      [
+        "1,92",
+        "persen per persen",
+        "elastisitas energi terhadap PDRB (angka contoh)"
+      ],
+      [
+        "0,993",
+        "korelasi",
+        "indeks PDRB dan jumlah pelanggan (angka contoh)"
+      ],
+      [
+        "10",
+        "tahun data",
+        "wajar untuk satu penggerak, paling banyak dua"
+      ]
+    ],
+    "masuk": [
+      "Data historis energi terjual per tahun",
+      "Data penggerak: PDRB riil, pelanggan, harga",
+      "Proyeksi penggerak tiap skenario"
+    ],
+    "keluar": [
+      "Persamaan regresi dan ukuran mutunya",
+      "Prakiraan energi terjual per skenario",
+      "Catatan asumsi dan batas model"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Kumpulkan data energi terjual dan penggerak"
+      ],
+      [
+        "proses",
+        "Selaraskan satuan dan tahun dasar",
+        "PDRB riil, tarif riil, tahun yang sama"
+      ],
+      [
+        "proses",
+        "Pilih bentuk model",
+        "Linear atau log-log"
+      ],
+      [
+        "proses",
+        "Hitung koefisien dengan kuadrat terkecil",
+        "Kemiringan, konstanta, elastisitas"
+      ],
+      [
+        "putus",
+        "Tanda koefisien wajar dan sisaan acak?",
+        "Ganti penggerak atau bentuk model, lalu hitung ulang"
+      ],
+      [
+        "putus",
+        "VIF antar-penggerak di bawah batas?",
+        "Buang atau gabungkan penggerak yang kembar"
+      ],
+      [
+        "proses",
+        "Masukkan proyeksi penggerak per skenario",
+        "Rendah, dasar, tinggi"
+      ],
+      [
+        "dok",
+        "Prakiraan energi terjual dan catatan asumsi"
+      ],
+      [
+        "selesai",
+        "Bandingkan dengan metode tren dan end-use"
+      ]
+    ],
+    "grafik": {
+      "judul": "Prakiraan energi terjual 2030 menurut skenario PDRB (angka contoh Rote Ndao)",
+      "satuan": "MWh",
+      "data": [
+        [
+          "Data 2024",
+          32800
+        ],
+        [
+          "Rendah 2030",
+          41600
+        ],
+        [
+          "Dasar 2030",
+          47426
+        ],
+        [
+          "Tinggi 2030",
+          53683
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Dihitung dengan model linear energi terjual = −22.328,3 + 402,09 × indeks PDRB, belum termasuk beban baru."
+    },
+    "istilah": [
+      [
+        "Regresi kuadrat terkecil",
+        "Cara menghitung garis hubungan dengan membuat jumlah kuadrat sisaan sekecil mungkin."
+      ],
+      [
+        "Elastisitas",
+        "Persen perubahan energi untuk tiap satu persen perubahan penggerak."
+      ],
+      [
+        "R²",
+        "Bagian naik-turun data yang dijelaskan model, bernilai antara 0 dan 1."
+      ],
+      [
+        "Multikolinearitas",
+        "Keadaan saat dua penggerak bergerak hampir bersamaan sehingga pengaruhnya sulit dipisahkan."
+      ],
+      [
+        "Sisaan",
+        "Selisih antara data sebenarnya dan nilai yang dihitung model."
+      ]
+    ],
+    "detail": [
+      "Penggerak dipilih dengan nalar lebih dulu: PDRB riil, jumlah pelanggan, dan harga riil punya alasan jelas memengaruhi penjualan listrik.",
+      "Regresi kuadrat terkecil memberi kemiringan dan konstanta, sedangkan sisaan menunjukkan tahun yang tidak dijelaskan model.",
+      "Bentuk log-log memberi elastisitas; elastisitas tinggi dari masa penyambungan pelanggan perlu diturunkan untuk tahun jauh.",
+      "R², galat baku, pola sisaan, dan VIF dibaca bersama, karena R² tinggi saja belum menjamin prakiraan yang baik.",
+      "Proyeksi penggerak tiap skenario dimasukkan ke persamaan, lalu energi terjual diubah menjadi produksi dan beban puncak."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Gagasan dasar: beban listrik mengikuti penggeraknya",
+      "intinya": "Prakiraan ekonometrik mencari hubungan angka antara penjualan listrik dan penggeraknya, misalnya PDRB, jumlah pelanggan, dan harga. Hubungan itu lalu dipakai untuk menghitung beban masa depan dari proyeksi penggerak.",
+      "istilah": [
+        {
+          "t": "Variabel terikat",
+          "d": "Besaran yang ingin dijelaskan dan diramalkan. Dalam modul ini, variabel terikat adalah energi listrik terjual per tahun."
+        },
+        {
+          "t": "Penggerak (variabel bebas)",
+          "d": "Besaran yang dianggap mendorong perubahan beban, misalnya PDRB riil, jumlah pelanggan, atau harga listrik riil."
+        },
+        {
+          "t": "PDRB riil",
+          "d": "Produk domestik regional bruto atas dasar harga konstan. Pengaruh kenaikan harga sudah dikeluarkan, sehingga yang tersisa adalah perubahan volume kegiatan ekonomi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu prakiraan ekonometrik",
+          "t": "Ekonometrik berarti mengukur hubungan ekonomi dengan data. Dalam prakiraan beban, yang diukur adalah hubungan antara energi listrik terjual dan hal yang mendorongnya. Hal yang mendorong itu disebut penggerak atau variabel bebas. Energi terjual disebut variabel terikat. Metode tren hanya memakai waktu sebagai penjelas. Metode ekonometrik bertanya lebih jauh, yaitu mengapa beban naik. Jawabannya dicari pada kegiatan ekonomi, jumlah pelanggan, dan harga listrik."
+        },
+        {
+          "k": "Penggerak yang umum dipakai",
+          "t": "Ada tiga penggerak yang paling sering dipakai untuk penjualan listrik. Pertama, PDRB riil, yaitu nilai kegiatan ekonomi daerah setelah pengaruh kenaikan harga dikeluarkan. Kedua, jumlah pelanggan, yang mewakili perluasan sambungan baru. Ketiga, harga listrik riil, yang biasanya bekerja berlawanan arah dengan pemakaian. Penduduk dan jumlah rumah tangga juga sering dipakai, terutama untuk sektor rumah tangga. Penggerak yang baik punya data historis yang rapi. Penggerak itu juga punya proyeksi resmi atau proyeksi yang bisa dipertanggungjawabkan."
+        },
+        {
+          "k": "Mengapa tidak cukup dengan tren",
+          "t": "Tren mengandaikan masa depan bergerak seperti masa lalu. Andaian itu lemah bila ekonomi berubah arah. Pada kasus contoh sistem pulau Rote Ndao, indeks PDRB turun pada 2020. Kenaikan penjualan listrik tahun itu ikut melambat. Semua angka kasus ini adalah angka contoh untuk latihan, bukan data resmi. Garis tren tidak bisa menjelaskan kejadian seperti itu. Model ekonometrik bisa, karena penjualan dihubungkan dengan PDRB. Model ini juga memudahkan penyusunan skenario. Anda cukup mengganti proyeksi penggerak, lalu melihat akibatnya pada beban."
+        },
+        {
+          "k": "Cara kerja secara garis besar",
+          "t": "Langkahnya ada lima. Kumpulkan data historis energi terjual dan penggerak untuk tahun yang sama. Pilih bentuk hubungan, misalnya garis lurus atau bentuk log-log. Hitung koefisien dengan metode kuadrat terkecil. Periksa mutu model lewat ukuran kecocokan dan pola sisaan. Terakhir, masukkan proyeksi penggerak tiap skenario dan hitung energi masa depan. Alat regresi bernama Simple-E bekerja dengan alur seperti ini. Menurut makalah perguruan tinggi, alat itu dipakai PLN untuk prakiraan kebutuhan listrik di RUPTL."
+        },
+        {
+          "k": "Batas metode ini",
+          "t": "Metode ekonometrik bergantung pada dua hal. Hubungan masa lalu harus tetap berlaku di masa depan. Proyeksi penggerak juga harus masuk akal. Bila sebuah pabrik pengolahan garam masuk pada tahun tertentu, model tidak akan melihatnya. Beban baru seperti itu lebih tepat dihitung dengan metode end-use, yaitu hitungan dari sisi pemakai. Data yang pendek juga membatasi jumlah penggerak yang bisa dipakai. Sepuluh tahun data hanya cukup untuk satu atau dua penggerak."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Penggerak",
+          "Arah pengaruh",
+          "Mengapa berpengaruh",
+          "Hal yang perlu diperiksa"
+        ],
+        "rows": [
+          [
+            "PDRB riil",
+            "Searah",
+            "Kegiatan usaha dan pendapatan naik, pemakaian listrik ikut naik",
+            "Harga konstan dan tahun dasar yang sama untuk semua tahun"
+          ],
+          [
+            "Jumlah pelanggan",
+            "Searah",
+            "Tiap sambungan baru menambah pemakaian",
+            "Sangat berkorelasi dengan PDRB dan penduduk"
+          ],
+          [
+            "Harga listrik riil",
+            "Berlawanan",
+            "Listrik yang lebih mahal mendorong penghematan",
+            "Tarif sering tetap lama, sehingga datanya hampir tidak bergerak"
+          ],
+          [
+            "Penduduk atau rumah tangga",
+            "Searah",
+            "Menentukan jumlah calon pelanggan rumah tangga",
+            "Bergerak pelan dan mirip garis tren"
+          ],
+          [
+            "Rasio elektrifikasi",
+            "Searah, lalu jenuh",
+            "Menunjukkan sisa rumah tangga yang belum tersambung",
+            "Tidak bisa melewati 100%"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Sebelum menghitung apa pun, tulis satu kalimat alasan untuk tiap penggerak. Bila Anda tidak bisa menjelaskan mengapa penggerak itu menaikkan atau menurunkan pemakaian listrik, jangan masukkan ke model.",
+        "Periksa apakah data PDRB daerah memakai harga konstan dengan tahun dasar yang sama. Pergantian tahun dasar di tengah deret membuat angka melompat, padahal ekonominya tidak."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda utama metode ekonometrik dan metode tren dalam menjelaskan beban?",
+          "a": "Metode tren hanya memakai waktu sebagai penjelas, sedangkan metode ekonometrik menghubungkan beban dengan penggerak seperti PDRB, jumlah pelanggan, dan harga. Karena itu metode ekonometrik bisa dipakai untuk skenario ekonomi yang berbeda."
+        },
+        {
+          "q": "Mengapa beban baru seperti pabrik pengolahan garam tidak terlihat oleh model regresi?",
+          "a": "Karena model hanya belajar dari hubungan yang ada di data historis. Beban yang belum pernah ada tidak tercermin di koefisien, sehingga harus dihitung terpisah lalu ditambahkan."
+        },
+        {
+          "q": "Apa dua syarat penggerak yang baik untuk prakiraan?",
+          "a": "Penggerak punya alasan yang masuk akal untuk memengaruhi pemakaian listrik dan data historisnya rapi. Selain itu, tersedia proyeksi masa depan yang resmi atau bisa dipertanggungjawabkan."
+        }
+      ]
+    },
+    {
+      "h": "2. Regresi kuadrat terkecil dengan satu penggerak: energi terhadap PDRB",
+      "intinya": "Regresi kuadrat terkecil mencari garis yang membuat jumlah kuadrat selisih antara data dan garis menjadi paling kecil. Hasilnya dua angka, yaitu konstanta dan kemiringan. Kemiringan menunjukkan tambahan energi untuk tiap kenaikan satu satuan penggerak.",
+      "istilah": [
+        {
+          "t": "Kemiringan (koefisien b)",
+          "d": "Tambahan variabel terikat untuk tiap kenaikan satu satuan penggerak. Pada model contoh, satuannya MWh per poin indeks PDRB."
+        },
+        {
+          "t": "Konstanta (a)",
+          "d": "Titik potong garis saat penggerak bernilai nol. Sering berada jauh di luar rentang data, sehingga tidak perlu ditafsirkan sebagai keadaan nyata."
+        },
+        {
+          "t": "Sisaan (residual)",
+          "d": "Selisih antara data sebenarnya dan nilai yang dihitung model untuk tahun yang sama."
+        }
+      ],
+      "p": [
+        {
+          "k": "Bentuk modelnya",
+          "t": "Model paling sederhana adalah garis lurus. Energi terjual = a + b × penggerak. Huruf a disebut konstanta, yaitu titik potong garis. Huruf b disebut kemiringan atau koefisien. Bila penggeraknya indeks PDRB, b berarti tambahan MWh untuk tiap kenaikan satu poin indeks. Garis ini tidak akan melewati semua titik data. Selisih antara data dan garis disebut sisaan atau residual."
+        },
+        {
+          "k": "Apa arti kuadrat terkecil",
+          "t": "Ada banyak garis yang bisa ditarik melewati sekumpulan titik. Metode kuadrat terkecil memilih satu garis dengan aturan yang jelas. Tiap sisaan dikuadratkan, lalu semuanya dijumlahkan. Garis terpilih adalah garis dengan jumlah kuadrat sisaan paling kecil. Pengkuadratan membuat sisaan positif dan negatif tidak saling menghapus. Pengkuadratan juga memberi bobot besar pada titik yang jauh dari garis. Karena itu satu data pencilan bisa menarik garis cukup kuat."
+        },
+        {
+          "k": "Cara menghitung kemiringan dan konstanta",
+          "t": "Hitung dulu rata-rata penggerak dan rata-rata energi. Lalu hitung simpangan tiap tahun terhadap rata-ratanya. Kemiringan b = jumlah hasil kali simpangan ÷ jumlah kuadrat simpangan penggerak. Konstanta a = rata-rata energi − b × rata-rata penggerak. Lembar kerja menghitungnya dengan fungsi kemiringan dan titik potong. Anda tetap perlu paham rumusnya agar bisa memeriksa hasil. Garis regresi selalu melewati titik rata-rata kedua variabel."
+        },
+        {
+          "k": "Membaca hasil pada kasus contoh",
+          "t": "Pada angka contoh Rote Ndao 2015–2024, kemiringannya sekitar 402 MWh per poin indeks PDRB. Konstantanya sekitar −22.328 MWh. Konstanta negatif tidak berarti penjualan pernah negatif. Angka itu hanya letak garis bila ditarik sampai indeks nol, jauh di luar rentang data. Yang penting adalah perilaku garis di dalam dan sedikit di luar rentang data. Indeks PDRB pada data contoh bergerak dari 100 sampai 137,1."
+        },
+        {
+          "k": "Sisaan sebagai sumber informasi",
+          "t": "Sisaan menunjukkan tahun yang tidak dijelaskan model. Pada kasus contoh, sisaan terbesar terjadi pada 2020, yaitu sekitar 415 MWh di atas garis. Tahun itu indeks PDRB turun, tetapi pelanggan tetap bertambah. Penjualan listrik karena itu tidak ikut turun. Sisaan 2019 justru negatif, sekitar 227 MWh di bawah garis. Pola seperti ini memberi petunjuk bahwa ada penggerak lain yang bekerja, yaitu jumlah pelanggan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun (angka contoh)",
+          "Indeks PDRB",
+          "Energi terjual (MWh)",
+          "Nilai model (MWh)",
+          "Sisaan (MWh)"
+        ],
+        "rows": [
+          [
+            "2015",
+            "100,0",
+            "17.800",
+            "17.881",
+            "−81"
+          ],
+          [
+            "2016",
+            "105,1",
+            "19.900",
+            "19.931",
+            "−31"
+          ],
+          [
+            "2017",
+            "110,4",
+            "22.100",
+            "22.062",
+            "38"
+          ],
+          [
+            "2018",
+            "116,1",
+            "24.300",
+            "24.354",
+            "−54"
+          ],
+          [
+            "2019",
+            "122,0",
+            "26.500",
+            "26.727",
+            "−227"
+          ],
+          [
+            "2020",
+            "121,4",
+            "26.900",
+            "26.485",
+            "415"
+          ],
+          [
+            "2021",
+            "124,4",
+            "27.900",
+            "27.692",
+            "208"
+          ],
+          [
+            "2022",
+            "128,4",
+            "29.200",
+            "29.300",
+            "−100"
+          ],
+          [
+            "2023",
+            "132,8",
+            "30.900",
+            "31.069",
+            "−169"
+          ],
+          [
+            "2024",
+            "137,1",
+            "32.800",
+            "32.798",
+            "2"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Data contoh Rote Ndao 2015–2024 (angka contoh, bukan data resmi) memberi jumlah indeks PDRB 1.197,7 dan jumlah energi terjual 258.300 MWh untuk 10 tahun. Jumlah hasil kali simpangan 515.069 dan jumlah kuadrat simpangan indeks 1.280,981. Hitung kemiringan, konstanta, dan nilai model untuk 2024 saat indeks 137,1.",
+        "langkah": [
+          "Rata-rata indeks PDRB = 1.197,7 ÷ 10 = 119,77.",
+          "Rata-rata energi terjual = 258.300 ÷ 10 = 25.830 MWh.",
+          "Kemiringan b = 515.069 ÷ 1.280,981 = 402,09 MWh per poin indeks.",
+          "Konstanta a = 25.830 − 402,09 × 119,77 = 25.830 − 48.158,3 = −22.328,3 MWh.",
+          "Nilai model 2024 = −22.328,3 + 402,09 × 137,1 = −22.328,3 + 55.126,5 = 32.798,2 MWh.",
+          "Sisaan 2024 = 32.800 − 32.798,2 = 1,8 MWh, hampir nol."
+        ],
+        "hasil": "Model contoh: energi terjual = −22.328,3 + 402,09 × indeks PDRB. Tiap kenaikan satu poin indeks menambah sekitar 402 MWh penjualan setahun. Untuk 2024 model memberi 32.798 MWh, hampir sama dengan data 32.800 MWh."
+      },
+      "tips": [
+        "Di lembar kerja, hitung kemiringan dan titik potong dengan dua cara, yaitu fungsi bawaan dan rumus simpangan. Bila hasilnya berbeda, biasanya ada baris tahun yang tergeser atau sel kosong yang ikut terbaca.",
+        "Selalu buat diagram pencar energi terhadap penggerak sebelum menghitung. Titik yang menyendiri langsung terlihat, misalnya tahun dengan pemadaman panjang atau tahun saat ekonomi terganggu."
+      ],
+      "cek": [
+        {
+          "q": "Apa arti kemiringan 402 MWh per poin indeks pada model contoh?",
+          "a": "Tiap kenaikan indeks PDRB sebesar satu poin diikuti tambahan penjualan listrik sekitar 402 MWh setahun, selama hubungan masa lalu tetap berlaku."
+        },
+        {
+          "q": "Rata-rata energi 20.000 MWh, rata-rata indeks 110, dan kemiringan 300 MWh per poin. Berapa konstantanya?",
+          "a": "Konstanta a = 20.000 − 300 × 110 = 20.000 − 33.000 = −13.000 MWh. Konstanta negatif wajar karena indeks nol berada jauh di luar rentang data."
+        },
+        {
+          "q": "Mengapa satu data pencilan bisa menggeser garis regresi cukup jauh?",
+          "a": "Karena sisaan dikuadratkan sebelum dijumlahkan. Titik yang jauh dari garis mendapat bobot sangat besar, sehingga garis tertarik mendekati titik itu."
+        }
+      ]
+    },
+    {
+      "h": "3. Bentuk log-log dan arti elastisitas",
+      "intinya": "Pada bentuk log-log, logaritma energi dihubungkan dengan logaritma penggerak. Koefisiennya langsung berarti elastisitas, yaitu persen perubahan energi untuk tiap satu persen perubahan penggerak.",
+      "istilah": [
+        {
+          "t": "Elastisitas",
+          "d": "Perbandingan persen perubahan energi terhadap persen perubahan penggerak. Elastisitas 1,5 berarti penggerak naik 1% diikuti energi naik sekitar 1,5%."
+        },
+        {
+          "t": "Logaritma natural (ln)",
+          "d": "Logaritma berbasis bilangan e. Selisih dua nilai ln mendekati perubahan dalam persen bila perubahannya kecil."
+        },
+        {
+          "t": "Model log-log",
+          "d": "Model regresi yang variabel terikat dan penggeraknya sama-sama dalam bentuk logaritma. Koefisiennya terbaca sebagai elastisitas yang dianggap tetap."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu elastisitas",
+          "t": "Elastisitas adalah perbandingan dua perubahan dalam persen. Elastisitas energi terhadap PDRB menjawab satu pertanyaan. Bila PDRB naik 1%, berapa persen energi listrik naik? Elastisitas 1 berarti keduanya tumbuh sama cepat. Elastisitas di atas 1 berarti listrik tumbuh lebih cepat daripada ekonomi. Keadaan itu wajar di daerah yang masih giat menyambung pelanggan baru. Elastisitas di bawah 1 wajar di sistem yang sudah jenuh atau makin hemat energi."
+        },
+        {
+          "k": "Mengapa memakai logaritma",
+          "t": "Model log-log ditulis ln energi = a + b × ln penggerak. Lambang ln berarti logaritma natural. Selisih dua nilai ln mendekati perubahan dalam persen. Karena itu koefisien b langsung terbaca sebagai elastisitas. Bentuk ini mengandaikan elastisitas tetap sepanjang data. Bentuk garis lurus mengandaikan hal lain, yaitu tambahan MWh yang tetap untuk tiap poin indeks. Kedua andaian itu memberi hasil mirip di dalam rentang data. Hasilnya berbeda jauh bila ditarik panjang ke depan."
+        },
+        {
+          "k": "Cara menghitungnya",
+          "t": "Ubah dulu tiap angka energi dan penggerak menjadi ln. Setelah itu jalankan regresi kuadrat terkecil seperti biasa pada angka ln tersebut. Untuk perkiraan cepat, Anda bisa memakai dua titik saja. Elastisitas = ln(energi akhir ÷ energi awal) ÷ ln(penggerak akhir ÷ penggerak awal). Cara dua titik peka terhadap tahun yang dipilih. Regresi memakai semua tahun, sehingga hasilnya lebih stabil."
+        },
+        {
+          "k": "Hasil pada kasus contoh",
+          "t": "Regresi log-log pada angka contoh Rote Ndao memberi elastisitas sekitar 1,92. Artinya, tiap kenaikan PDRB 1% diikuti kenaikan penjualan listrik sekitar 1,92%. Angka ini tergolong tinggi. Penyebabnya terlihat pada data pelanggan contoh, yang naik dari 21.500 menjadi 38.900 dalam sembilan tahun. Sebagian besar pertumbuhan listrik berasal dari sambungan baru, bukan dari ekonomi saja. PDRB dalam model ini ikut mewakili pengaruh penambahan pelanggan."
+        },
+        {
+          "k": "Hati-hati saat memproyeksikan",
+          "t": "Elastisitas tinggi tidak bertahan selamanya. Saat hampir semua rumah tangga sudah tersambung, sambungan baru melambat. Elastisitas lalu cenderung turun. Bila elastisitas 1,92 dipakai terus sampai 2035, hasil prakiraan bisa jauh terlalu tinggi. Praktik yang lebih aman adalah menurunkan elastisitas bertahap pada tahun-tahun jauh. Alasan penurunannya ditulis di dokumen asumsi. Bandingkan juga hasilnya dengan metode end-use."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bentuk model",
+          "Persamaan",
+          "Arti koefisien b",
+          "Andaian"
+        ],
+        "rows": [
+          [
+            "Linear",
+            "energi = a + b × penggerak",
+            "Tambahan MWh per satu satuan penggerak",
+            "Tambahan mutlak tetap"
+          ],
+          [
+            "Log-log",
+            "ln energi = a + b × ln penggerak",
+            "Elastisitas: persen energi per satu persen penggerak",
+            "Elastisitas tetap"
+          ],
+          [
+            "Log-linear terhadap waktu",
+            "ln energi = a + b × tahun",
+            "Laju tumbuh per tahun, kira-kira b × 100%",
+            "Laju tumbuh tetap"
+          ],
+          [
+            "Linear-log",
+            "energi = a + b × ln penggerak",
+            "Penggerak naik 1% menambah kira-kira b ÷ 100 satuan energi",
+            "Tambahan mengecil saat penggerak makin besar"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada angka contoh Rote Ndao, energi terjual naik dari 17.800 MWh (2015) menjadi 32.800 MWh (2024), sedangkan indeks PDRB naik dari 100 menjadi 137,1. Hitung elastisitas dua titik. Lalu, dengan elastisitas hasil regresi 1,92, hitung energi terjual 2025 bila PDRB tumbuh 4%.",
+        "langkah": [
+          "Rasio energi = 32.800 ÷ 17.800 = 1,8427, sehingga ln rasio energi = 0,6112.",
+          "Rasio PDRB = 137,1 ÷ 100 = 1,371, sehingga ln rasio PDRB = 0,3155.",
+          "Elastisitas dua titik = 0,6112 ÷ 0,3155 = 1,94, dekat dengan hasil regresi 1,92.",
+          "Perkiraan cepat pertumbuhan energi 2025 = 1,92 × 4% = 7,7%.",
+          "Hitungan tepat: faktor energi = 1,04 pangkat 1,92 = 1,0782, atau naik 7,8%.",
+          "Energi terjual 2025 = 32.800 × 1,0782 = 35.365 MWh."
+        ],
+        "hasil": "Elastisitas dua titik 1,94 dan elastisitas regresi 1,92. Dengan PDRB tumbuh 4%, penjualan 2025 diperkirakan sekitar 35.365 MWh, naik 7,8% dari 2024. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Bandingkan elastisitas hasil hitungan Anda dengan akal sehat. Elastisitas mendekati 2 hanya wajar bila jumlah pelanggan masih tumbuh cepat. Bila rasio elektrifikasi sudah tinggi, curigai datanya atau bentuk modelnya.",
+        "Fungsi ln tidak bisa menerima angka nol atau negatif. Bila ada sektor dengan penjualan nol pada tahun awal, jangan pakai bentuk log-log untuk sektor itu."
+      ],
+      "cek": [
+        {
+          "q": "Elastisitas energi terhadap PDRB 1,5 dan PDRB tumbuh 4%. Berapa kira-kira pertumbuhan energi?",
+          "a": "Kira-kira 1,5 × 4% = 6% per tahun. Hitungan tepatnya 1,04 pangkat 1,5 = 1,0606, atau naik 6,1%."
+        },
+        {
+          "q": "Mengapa elastisitas pada kasus contoh bisa setinggi 1,92?",
+          "a": "Karena pada angka contoh itu jumlah pelanggan tumbuh cepat. Sambungan baru menambah penjualan lebih cepat daripada pertumbuhan ekonomi, dan pengaruh itu ikut terbawa ke koefisien PDRB."
+        },
+        {
+          "q": "Apa beda andaian model linear dan model log-log saat ditarik jauh ke depan?",
+          "a": "Model linear mengandaikan tambahan MWh yang tetap per satuan penggerak, sedangkan model log-log mengandaikan elastisitas tetap. Dengan elastisitas di atas 1, model log-log memberi hasil yang makin jauh di atas model linear."
+        }
+      ]
+    },
+    {
+      "h": "4. Menilai mutu model: R², galat baku, dan pola sisaan",
+      "intinya": "R² menunjukkan bagian naik-turun data yang dijelaskan model, sedangkan galat baku menunjukkan besar kesalahan khas dalam satuan asli. Keduanya dibaca bersama pola sisaan, karena R² tinggi belum menjamin prakiraan yang baik.",
+      "istilah": [
+        {
+          "t": "R² (koefisien determinasi)",
+          "d": "Bagian naik-turun variabel terikat yang dijelaskan model. Nilainya antara 0 dan 1, dan makin dekat ke 1 makin pas dengan data historis."
+        },
+        {
+          "t": "Galat baku regresi",
+          "d": "Ukuran besar sisaan yang khas, dalam satuan yang sama dengan data. Dihitung dari jumlah kuadrat sisaan dibagi derajat bebas, lalu diakarkan."
+        },
+        {
+          "t": "Derajat bebas",
+          "d": "Jumlah data dikurangi jumlah koefisien yang dihitung, termasuk konstanta. Makin kecil derajat bebas, makin tidak andal hasilnya."
+        },
+        {
+          "t": "Regresi semu",
+          "d": "Hubungan yang tampak kuat secara angka antara dua deret yang sama-sama naik, padahal tidak ada sebab-akibat yang masuk akal."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu R²",
+          "t": "R² disebut koefisien determinasi. Nilainya antara 0 dan 1. R² = 1 − jumlah kuadrat sisaan ÷ jumlah kuadrat total. Jumlah kuadrat total mengukur naik-turun data energi di sekitar rata-ratanya. Jumlah kuadrat sisaan mengukur bagian yang tidak dijelaskan garis. R² sebesar 0,95 berarti 95% naik-turun data dijelaskan model. Angka ini mudah dibaca, tetapi juga mudah menyesatkan."
+        },
+        {
+          "k": "Mengapa R² tinggi belum cukup",
+          "t": "Dua deret yang sama-sama naik hampir selalu memberi R² tinggi. Penjualan listrik dan PDRB sama-sama naik tiap tahun. Jumlah sepeda motor juga naik tiap tahun, dan R² terhadap listrik bisa sama tinggi. Hubungan seperti itu disebut regresi semu bila tidak ada sebab-akibat yang masuk akal. Karena itu pilih penggerak dengan nalar dulu, baru dengan angka. Periksa juga tanda koefisien. Koefisien PDRB yang negatif hampir pasti tanda ada yang salah."
+        },
+        {
+          "k": "Galat baku regresi",
+          "t": "Galat baku regresi mengukur besar sisaan yang khas. Satuannya sama dengan data, yaitu MWh. Rumusnya akar dari jumlah kuadrat sisaan ÷ derajat bebas. Derajat bebas adalah jumlah data dikurangi jumlah koefisien yang dihitung. Model satu penggerak punya dua koefisien, yaitu konstanta dan kemiringan. Dengan 10 data, derajat bebasnya 8. Galat baku lebih berguna daripada R² untuk menjawab seberapa jauh prakiraan bisa meleset."
+        },
+        {
+          "k": "Rentang prakiraan makin lebar",
+          "t": "Kesalahan prakiraan tidak sama untuk semua tahun. Makin jauh penggerak dari rata-rata data historis, makin lebar rentang ketidakpastiannya. Pada angka contoh Rote Ndao, rata-rata indeks PDRB historis 119,77. Indeks skenario Dasar tahun 2030 sekitar 173, jauh di luar rentang data. Rentang statistik di titik itu sekitar 1,7 kali rentang di tengah data. Rentang ini pun hanya mencakup kesalahan garis. Kesalahan proyeksi PDRB dan perubahan perilaku belum masuk."
+        },
+        {
+          "k": "Membaca pola sisaan",
+          "t": "Sisaan yang baik tampak acak di sekitar nol. Waspadai tiga pola. Pertama, sisaan positif berturut-turut lalu negatif berturut-turut, tanda bentuk model kurang pas. Kedua, sisaan yang makin lebar dari tahun ke tahun. Ketiga, satu sisaan yang jauh lebih besar dari lainnya, tanda ada pencilan. Pada kasus contoh, sisaan 2020 dan 2021 positif setelah beberapa tahun negatif. Itu terkait turunnya indeks PDRB 2020 saat pelanggan tetap bertambah."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Ukuran",
+          "Rumus singkat",
+          "Nilai pada model contoh",
+          "Cara membaca"
+        ],
+        "rows": [
+          [
+            "R²",
+            "1 − jumlah kuadrat sisaan ÷ jumlah kuadrat total",
+            "0,9985",
+            "99,85% naik-turun energi dijelaskan indeks PDRB"
+          ],
+          [
+            "R² disesuaikan",
+            "1 − (1 − R²) × (n − 1) ÷ (n − k)",
+            "0,9983",
+            "Memberi penalti untuk tiap tambahan koefisien"
+          ],
+          [
+            "Galat baku regresi",
+            "akar(jumlah kuadrat sisaan ÷ (n − k))",
+            "199 MWh",
+            "Sisaan khas sekitar 0,8% dari rata-rata energi"
+          ],
+          [
+            "Sisaan terbesar",
+            "data − nilai model",
+            "415 MWh pada 2020",
+            "Tahun yang tidak dijelaskan PDRB"
+          ],
+          [
+            "Rata-rata galat persen mutlak dalam sampel",
+            "rata-rata dari nilai mutlak sisaan ÷ data",
+            "0,5%",
+            "Kecocokan dengan data lama, bukan bukti ketepatan ramalan"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Model contoh energi terhadap indeks PDRB (angka contoh Rote Ndao) punya jumlah kuadrat sisaan 317.167 dan jumlah kuadrat total 207.421.000, dari 10 data dan 2 koefisien. Hitung R², galat baku regresi, dan galat baku prakiraan untuk indeks 173,48 (skenario Dasar 2030). Rata-rata indeks 119,77 dan jumlah kuadrat simpangan indeks 1.280,981.",
+        "langkah": [
+          "R² = 1 − 317.167 ÷ 207.421.000 = 1 − 0,00153 = 0,9985.",
+          "Derajat bebas = 10 − 2 = 8.",
+          "Galat baku regresi = akar(317.167 ÷ 8) = akar 39.645,9 = 199,1 MWh.",
+          "Jarak indeks dari rata-rata = 173,48 − 119,77 = 53,71, dan kuadratnya 2.884,76.",
+          "Pengali jarak = akar(1 + 1 ÷ 10 + 2.884,76 ÷ 1.280,981) = akar(1 + 0,1 + 2,252) = akar 3,352 = 1,831.",
+          "Galat baku prakiraan = 199,1 × 1,831 = 364,5 MWh.",
+          "Rentang 95% kira-kira ± 2,306 × 364,5 = ± 841 MWh; 2,306 adalah nilai t untuk derajat bebas 8."
+        ],
+        "hasil": "R² 0,9985 dan galat baku regresi 199 MWh. Untuk indeks 173,48, galat baku prakiraan naik menjadi 364,5 MWh dan rentang 95% sekitar ± 841 MWh. Rentang ini hanya mencakup ketidakpastian garis, belum ketidakpastian proyeksi PDRB."
+      },
+      "tips": [
+        "Laporkan galat baku dalam MWh dan dalam persen terhadap rata-rata energi. Pengambil keputusan lebih mudah memahami kalimat meleset sekitar 1% daripada angka R² 0,99.",
+        "Buat diagram batang sisaan per tahun. Tiga atau empat batang berturut-turut di sisi yang sama adalah tanda bentuk model perlu diperiksa, walau R² sangat tinggi."
+      ],
+      "cek": [
+        {
+          "q": "Jumlah kuadrat sisaan 80 dan jumlah kuadrat total 2.000. Berapa R²?",
+          "a": "R² = 1 − 80 ÷ 2.000 = 1 − 0,04 = 0,96. Artinya 96% naik-turun data dijelaskan model."
+        },
+        {
+          "q": "Mengapa R² tinggi belum menjamin model layak dipakai meramal?",
+          "a": "Karena dua deret yang sama-sama naik hampir selalu berkorelasi tinggi, walau tidak ada sebab-akibat. R² juga hanya mengukur kecocokan dengan data lama, bukan ketepatan di luar rentang data."
+        },
+        {
+          "q": "Model dua koefisien dari 12 data punya jumlah kuadrat sisaan 90.000. Berapa galat baku regresinya?",
+          "a": "Derajat bebas = 12 − 2 = 10. Galat baku = akar(90.000 ÷ 10) = akar 9.000 = 94,9 dalam satuan data."
+        }
+      ]
+    },
+    {
+      "h": "5. Lebih dari satu penggerak: jumlah pelanggan, harga, dan multikolinearitas",
+      "intinya": "Menambah penggerak seperti jumlah pelanggan dan harga bisa memperbaiki model, tetapi penggerak yang bergerak bersama membuat koefisien tidak stabil. Gejala ini disebut multikolinearitas dan diperiksa dengan korelasi antar-penggerak serta angka VIF.",
+      "istilah": [
+        {
+          "t": "Regresi berganda",
+          "d": "Regresi dengan dua penggerak atau lebih. Tiap koefisien dibaca dengan syarat penggerak lain dianggap tetap."
+        },
+        {
+          "t": "Multikolinearitas",
+          "d": "Keadaan saat dua penggerak atau lebih bergerak hampir bersamaan, sehingga model sulit memisahkan pengaruh masing-masing."
+        },
+        {
+          "t": "VIF (variance inflation factor)",
+          "d": "Angka yang menunjukkan seberapa besar ragam koefisien membengkak karena korelasi antar-penggerak. Untuk dua penggerak, VIF dihitung dari kuadrat korelasinya."
+        },
+        {
+          "t": "Harga riil",
+          "d": "Harga atau tarif setelah pengaruh inflasi dikeluarkan, sehingga bisa dibandingkan antar-tahun."
+        }
+      ],
+      "p": [
+        {
+          "k": "Regresi berganda",
+          "t": "Regresi berganda memakai dua penggerak atau lebih sekaligus. Bentuknya energi = a + b1 × PDRB + b2 × pelanggan. Tiap koefisien dibaca dengan syarat penggerak lain tetap. Koefisien b1 berarti tambahan energi per poin indeks PDRB bila jumlah pelanggan tidak berubah. Cara hitungnya tetap kuadrat terkecil, tetapi dikerjakan lembar kerja atau perangkat statistik. Makin banyak penggerak, makin banyak data yang dibutuhkan."
+        },
+        {
+          "k": "Jumlah pelanggan sebagai penggerak",
+          "t": "Jumlah pelanggan menangkap perluasan sambungan, hal yang tidak selalu sejalan dengan ekonomi. Pada angka contoh Rote Ndao, regresi energi terhadap pelanggan saja memberi kemiringan sekitar 0,81 MWh per pelanggan. Artinya tiap pelanggan baru menambah sekitar 813 kWh setahun. R² model ini 0,990, sedikit di bawah model PDRB. Model pelanggan berguna bila ada rencana penyambungan yang jelas, misalnya target rasio elektrifikasi. Proyeksi pelanggan lalu menjadi masukan langsung."
+        },
+        {
+          "k": "Harga listrik",
+          "t": "Harga bekerja berlawanan arah dengan pemakaian, sehingga koefisiennya diharapkan negatif. Yang dipakai adalah harga riil, yaitu tarif setelah pengaruh inflasi dikeluarkan. Pengaruh harga dalam jangka pendek biasanya kecil, karena orang tidak langsung mengganti peralatan. Di banyak sistem, tarif jarang berubah. Data yang hampir tidak bergerak tidak bisa memberi koefisien yang andal. Dalam keadaan itu, pengaruh harga lebih jujur dimasukkan sebagai asumsi skenario dengan elastisitas rujukan."
+        },
+        {
+          "k": "Apa itu multikolinearitas",
+          "t": "Multikolinearitas terjadi bila dua penggerak bergerak hampir bersamaan. Pada angka contoh, korelasi indeks PDRB dan jumlah pelanggan 0,993. Model sulit memisahkan pengaruh keduanya. Akibatnya koefisien berubah besar saat satu penggerak ditambah atau satu tahun data dibuang. Galat baku koefisien juga membengkak. Ukuran yang umum dipakai adalah VIF, singkatan dari variance inflation factor. VIF = 1 ÷ (1 − r²), dengan r korelasi antar-penggerak. Aturan praktis yang sering dipakai menyebut VIF di atas 10 sebagai tanda bahaya."
+        },
+        {
+          "k": "Yang terjadi pada kasus contoh",
+          "t": "Saat pelanggan ditambahkan ke model PDRB, R² naik tipis dari 0,9985 menjadi 0,9991. Namun koefisien PDRB turun dari 402 menjadi 318 MWh per poin. Galat bakunya naik dari 5,6 menjadi 38,5, hampir tujuh kali. Prakiraan di dalam rentang data hampir tidak berubah. Masalah muncul saat skenario menggerakkan PDRB dan pelanggan dengan laju berbeda. Koefisien yang goyah akan memberi hasil yang goyah pula."
+        },
+        {
+          "k": "Cara menanganinya",
+          "t": "Ada beberapa jalan keluar yang sederhana. Pakai satu penggerak saja yang paling masuk akal. Gabungkan dua penggerak menjadi satu, misalnya kWh per pelanggan dijelaskan oleh PDRB per kapita. Pisahkan model per sektor, karena rumah tangga lebih cocok dengan pelanggan dan bisnis dengan PDRB. Jangan menilai model hanya dari R² yang naik. Tambahan penggerak hampir selalu menaikkan R², walau tidak menambah kemampuan meramal."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Model (angka contoh)",
+          "Koefisien PDRB (galat baku)",
+          "Koefisien pelanggan (galat baku)",
+          "R²",
+          "Galat baku regresi"
+        ],
+        "rows": [
+          [
+            "Energi terhadap indeks PDRB",
+            "402,09 (5,56)",
+            "tidak dipakai",
+            "0,9985",
+            "199 MWh"
+          ],
+          [
+            "Energi terhadap pelanggan",
+            "tidak dipakai",
+            "0,8126 (0,0285)",
+            "0,9903",
+            "503 MWh"
+          ],
+          [
+            "Energi terhadap PDRB dan pelanggan",
+            "318,15 (38,48)",
+            "0,1716 (0,0781)",
+            "0,9991",
+            "164 MWh"
+          ],
+          [
+            "ln energi terhadap ln PDRB",
+            "1,92 (0,043), dibaca sebagai elastisitas",
+            "tidak dipakai",
+            "0,9959",
+            "0,013 dalam satuan ln"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada angka contoh Rote Ndao, korelasi indeks PDRB dan jumlah pelanggan 0,9929. Hitung VIF. Lalu hitung dampak kenaikan tarif riil 10% bila elastisitas harga rujukan −0,2 (angka contoh) dan penjualan dasar 35.000 MWh.",
+        "langkah": [
+          "Kuadrat korelasi r² = 0,9929 × 0,9929 = 0,98585.",
+          "VIF = 1 ÷ (1 − 0,98585) = 1 ÷ 0,01415 = 70,7.",
+          "VIF 70,7 jauh di atas batas praktis 10, jadi pengaruh kedua penggerak tidak bisa dipisahkan dengan andal.",
+          "Perkiraan cepat dampak harga = −0,2 × 10% = −2%.",
+          "Hitungan tepat: faktor = 1,10 pangkat −0,2 = 0,9811, atau turun 1,9%.",
+          "Penjualan setelah kenaikan tarif = 35.000 × 0,9811 = 34.339 MWh, turun 661 MWh."
+        ],
+        "hasil": "VIF sekitar 71, sehingga PDRB dan pelanggan sebaiknya tidak dipakai bersama pada data contoh ini. Dengan elastisitas harga rujukan −0,2, kenaikan tarif riil 10% menurunkan penjualan sekitar 1,9%, yaitu dari 35.000 menjadi sekitar 34.339 MWh."
+      },
+      "tips": [
+        "Hitung matriks korelasi semua calon penggerak sebelum menjalankan regresi berganda. Pasangan dengan korelasi di atas 0,9 hampir pasti menimbulkan masalah pada data tahunan yang pendek.",
+        "Uji kestabilan dengan membuang satu tahun data lalu menghitung ulang. Bila koefisien berubah banyak atau berganti tanda, model terlalu rapuh untuk dipakai menyusun skenario."
+      ],
+      "cek": [
+        {
+          "q": "Korelasi dua penggerak 0,90. Berapa VIF dan apa artinya?",
+          "a": "VIF = 1 ÷ (1 − 0,81) = 1 ÷ 0,19 = 5,3. Angka ini masih di bawah batas praktis 10, tetapi sudah menandakan galat baku koefisien membengkak cukup besar."
+        },
+        {
+          "q": "Mengapa pengaruh harga sering tidak bisa dihitung dari data historis tarif?",
+          "a": "Karena tarif sering tidak berubah selama bertahun-tahun. Deret yang hampir tidak bergerak tidak memberi informasi cukup, sehingga koefisiennya tidak andal. Pengaruh harga lebih baik dimasukkan sebagai asumsi skenario."
+        },
+        {
+          "q": "Apa gejala multikolinearitas yang terlihat pada kasus contoh?",
+          "a": "Koefisien PDRB turun dari 402 menjadi 318 saat pelanggan ditambahkan, dan galat bakunya naik hampir tujuh kali. R² hanya naik tipis, sehingga tambahan penggerak tidak sepadan dengan kerapuhannya."
+        }
+      ]
+    },
+    {
+      "h": "6. Data sedikit, proyeksi penggerak per skenario, dan cara kerja ala Simple-E",
+      "intinya": "Dengan data tahunan yang pendek, model harus sederhana dan diuji dengan menahan sebagian data. Prakiraan lalu dihitung dengan memasukkan proyeksi penggerak tiap skenario ke persamaan, seperti cara kerja alat regresi Simple-E.",
+      "istilah": [
+        {
+          "t": "Overfitting",
+          "d": "Model terlalu pas dengan data lama karena koefisiennya terlalu banyak, sehingga buruk saat dipakai meramal tahun baru."
+        },
+        {
+          "t": "Uji balik",
+          "d": "Pengujian dengan menahan data beberapa tahun terakhir, meramalkannya dari data sebelumnya, lalu membandingkan hasilnya dengan data yang ditahan."
+        },
+        {
+          "t": "Skenario penggerak",
+          "d": "Seperangkat asumsi tentang jalur penggerak di masa depan, misalnya pertumbuhan PDRB rendah, dasar, dan tinggi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Masalah data yang sedikit",
+          "t": "Data tahunan sistem kecil jarang lebih dari 10 sampai 15 tahun. Tiap koefisien yang dihitung memakan satu derajat bebas. Dengan 10 data dan tiga penggerak, derajat bebas tinggal 6. Model seperti itu mudah terlalu pas dengan data lama, tetapi buruk untuk meramal. Gejala ini disebut overfitting. Aturan praktis yang sering dipakai adalah sekitar 10 data untuk tiap penggerak. Untuk 10 data, satu penggerak sudah wajar dan dua penggerak sudah batas atas."
+        },
+        {
+          "k": "Menguji dengan menahan data",
+          "t": "Cara paling jujur menguji model adalah menahan data terakhir. Hitung koefisien dengan data 2015–2021 saja. Lalu ramalkan 2022–2024 memakai PDRB yang sebenarnya terjadi. Bandingkan hasilnya dengan penjualan nyata. Ukuran galat yang umum adalah MAPE, yaitu rata-rata galat persen mutlak. Uji balik dibahas lebih lengkap pada modul tentang uji balik dan neraca daya. Lab Prakiraan Beban menjalankan uji balik untuk ketiga metode, termasuk ekonometrik."
+        },
+        {
+          "k": "Memproyeksikan penggerak",
+          "t": "Model ekonometrik memindahkan pertanyaan dari beban ke penggerak. Anda tidak lagi menebak beban, tetapi menebak PDRB dan pelanggan. Proyeksi PDRB sebaiknya diambil dari dokumen perencanaan daerah atau asumsi makro yang resmi. Bila tidak ada, susun beberapa skenario pertumbuhan. Kasus contoh memakai tiga skenario, yaitu Rendah 2,5%, Dasar 4%, dan Tinggi 5,5% per tahun. Indeks tahun ke-n = indeks awal × (1 + laju) pangkat n."
+        },
+        {
+          "k": "Cara kerja ala Simple-E",
+          "t": "Simple-E adalah alat regresi kuadrat terkecil. Menurut makalah perguruan tinggi, alat ini dipakai PLN untuk prakiraan kebutuhan listrik di RUPTL. Penggerak utamanya PDRB, jumlah pelanggan, dan harga listrik. Alurnya bisa ditiru di lembar kerja apa pun. Masukkan data historis, tentukan persamaan, lalu hitung koefisien. Periksa kecocokan, masukkan proyeksi penggerak, dan hitung prakiraan. Dalam praktik prakiraan, persamaan sering dibuat terpisah per sektor, yaitu rumah tangga, bisnis, publik, dan industri."
+        },
+        {
+          "k": "Dari energi terjual ke kebutuhan sistem",
+          "t": "Hasil regresi adalah energi terjual. Perencana pembangkit butuh energi produksi dan beban puncak. Produksi = energi terjual ÷ (1 − porsi susut dan pemakaian sendiri). Beban puncak = produksi ÷ (8.760 jam × faktor beban). Kasus contoh memakai susut dan pemakaian sendiri 9% serta faktor beban 0,60. Beban baru yang besar, seperti pengolahan garam, ditambahkan terpisah. Regresi tidak bisa melihat beban yang belum pernah ada di data."
+        },
+        {
+          "k": "Menggabungkan dengan metode lain",
+          "t": "Tidak ada satu metode yang selalu benar. Hasil ekonometrik dibandingkan dengan tren dan end-use untuk tahun yang sama. Bila selisihnya besar, cari penyebabnya pada asumsi, bukan pada hitungan saja. Pada angka contoh, model linear dan log-log sama-sama cocok dengan data lama. Namun untuk 2035 skenario Dasar, keduanya berbeda sekitar 12.600 MWh. Selisih sebesar itu adalah ketidakpastian model yang harus dilaporkan, bukan disembunyikan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Skenario dan tahun (angka contoh)",
+          "Indeks PDRB",
+          "Model linear (MWh)",
+          "Elastisitas tetap 1,92 (MWh)",
+          "Selisih (MWh)"
+        ],
+        "rows": [
+          [
+            "Rendah 2030",
+            "158,99",
+            "41.600",
+            "43.591",
+            "1.991"
+          ],
+          [
+            "Dasar 2030",
+            "173,48",
+            "47.426",
+            "51.537",
+            "4.111"
+          ],
+          [
+            "Tinggi 2030",
+            "189,04",
+            "53.683",
+            "60.778",
+            "7.095"
+          ],
+          [
+            "Rendah 2035",
+            "179,89",
+            "50.004",
+            "55.255",
+            "5.251"
+          ],
+          [
+            "Dasar 2035",
+            "211,06",
+            "62.537",
+            "75.097",
+            "12.560"
+          ],
+          [
+            "Tinggi 2035",
+            "247,07",
+            "77.016",
+            "101.619",
+            "24.603"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Dengan model contoh energi terjual = −22.328,3 + 402,09 × indeks PDRB (angka contoh Rote Ndao), hitung prakiraan 2030 skenario Dasar. Indeks 2024 adalah 137,1 dan PDRB tumbuh 4% per tahun. Lanjutkan ke energi produksi dan beban puncak dengan susut dan pemakaian sendiri 9% serta faktor beban 0,60.",
+        "langkah": [
+          "Jarak tahun = 2030 − 2024 = 6 tahun, sehingga faktor tumbuh = 1,04 pangkat 6 = 1,26532.",
+          "Indeks PDRB 2030 = 137,1 × 1,26532 = 173,48.",
+          "Energi terjual 2030 = −22.328,3 + 402,09 × 173,48 = −22.328,3 + 69.754,6 = 47.426 MWh.",
+          "Energi produksi = 47.426 ÷ 0,91 = 52.116 MWh.",
+          "Beban puncak = 52.116 MWh ÷ (8.760 jam × 0,60) = 52.116 ÷ 5.256 = 9,916 MW, atau 9.916 kW.",
+          "Kenaikan dari beban puncak 2024 = 9.916 − 6.858 = 3.058 kW, belum termasuk beban baru."
+        ],
+        "hasil": "Skenario Dasar 2030: indeks PDRB 173,48, energi terjual sekitar 47.426 MWh, produksi 52.116 MWh, dan beban puncak sekitar 9.916 kW. Angka contoh ini melampaui daya mampu PLTD contoh 7.200 kW, sehingga perlu diuji lagi di neraca daya."
+      },
+      "tips": [
+        "Tulis sumber proyeksi PDRB di dokumen asumsi, lengkap dengan tahun terbitnya. Bila proyeksi itu buatan Anda sendiri, tulis terang-terangan sebagai asumsi skenario, bukan sebagai angka resmi.",
+        "Hitung prakiraan dengan model linear dan model log-log sekaligus. Bila keduanya berbeda jauh pada tahun akhir, tampilkan keduanya sebagai rentang, lalu jelaskan andaian masing-masing."
+      ],
+      "cek": [
+        {
+          "q": "Indeks PDRB awal 120 dan tumbuh 5% per tahun. Berapa indeks setelah 3 tahun?",
+          "a": "Indeks = 120 × 1,05 pangkat 3 = 120 × 1,157625 = 138,9."
+        },
+        {
+          "q": "Mengapa 10 data tahunan tidak cocok untuk model dengan tiga penggerak?",
+          "a": "Karena model itu punya empat koefisien termasuk konstanta, sehingga derajat bebas tinggal 6. Koefisien menjadi tidak andal dan model mudah terlalu pas dengan data lama tetapi buruk untuk meramal."
+        },
+        {
+          "q": "Energi terjual 40.000 MWh, susut dan pemakaian sendiri 9%, faktor beban 0,60. Berapa beban puncaknya?",
+          "a": "Produksi = 40.000 ÷ 0,91 = 43.956 MWh. Beban puncak = 43.956 ÷ (8.760 × 0,60) = 43.956 ÷ 5.256 = 8,363 MW, atau sekitar 8.363 kW."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa ciri utama yang membedakan prakiraan ekonometrik dari prakiraan tren deret waktu?",
+      "o": [
+        "prakiraan ekonometrik hanya memakai waktu sebagai penjelas beban",
+        "prakiraan ekonometrik menghubungkan beban dengan penggerak seperti PDRB dan jumlah pelanggan",
+        "prakiraan ekonometrik menjumlahkan pemakaian tiap peralatan satu per satu",
+        "prakiraan ekonometrik tidak membutuhkan data historis sama sekali"
+      ],
+      "a": 1,
+      "x": "Metode ekonometrik mengukur hubungan antara beban dan penggeraknya, lalu memakai proyeksi penggerak untuk meramal. Memakai waktu saja adalah ciri metode tren. Menjumlahkan pemakaian peralatan adalah ciri metode end-use. Data historis justru wajib, karena koefisien dihitung dari data itu."
+    },
+    {
+      "t": "konsep",
+      "q": "Pada model linear energi terjual = a + b × indeks PDRB, apa arti koefisien b?",
+      "o": [
+        "tambahan energi terjual untuk tiap kenaikan satu poin indeks PDRB",
+        "persen kenaikan energi untuk tiap satu persen kenaikan PDRB",
+        "energi terjual saat indeks PDRB bernilai nol",
+        "bagian naik-turun data yang dijelaskan oleh model"
+      ],
+      "a": 0,
+      "x": "Pada bentuk linear, kemiringan b menunjukkan tambahan variabel terikat dalam satuan aslinya, yaitu MWh per poin indeks. Persen per persen adalah arti koefisien pada bentuk log-log, bukan linear. Energi saat indeks nol adalah konstanta a. Bagian naik-turun yang dijelaskan model adalah R²."
+    },
+    {
+      "t": "konsep",
+      "q": "Pada model log-log, apa arti koefisien yang menempel pada ln penggerak?",
+      "o": [
+        "tambahan MWh untuk tiap satu satuan penggerak",
+        "laju pertumbuhan energi per tahun",
+        "elastisitas, yaitu persen perubahan energi untuk tiap satu persen perubahan penggerak",
+        "korelasi antara energi dan penggerak"
+      ],
+      "a": 2,
+      "x": "Karena kedua sisi persamaan berbentuk logaritma, koefisiennya terbaca sebagai perbandingan perubahan dalam persen, yaitu elastisitas. Tambahan MWh per satuan adalah arti kemiringan model linear. Laju tumbuh per tahun muncul bila ln energi diregresikan terhadap waktu. Korelasi adalah ukuran lain yang nilainya dibatasi antara −1 dan 1."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang diukur oleh R² pada sebuah model regresi?",
+      "o": [
+        "besar kesalahan prakiraan dalam MWh",
+        "peluang bahwa prakiraan tahun depan tepat",
+        "tambahan energi untuk tiap satuan penggerak",
+        "bagian naik-turun data energi yang dijelaskan oleh model"
+      ],
+      "a": 3,
+      "x": "R² adalah satu dikurangi perbandingan jumlah kuadrat sisaan terhadap jumlah kuadrat total, sehingga menunjukkan bagian ragam data yang dijelaskan model. Kesalahan dalam MWh diukur galat baku regresi. R² bukan peluang ketepatan ramalan, karena hanya menilai kecocokan dengan data lama. Tambahan energi per satuan penggerak adalah kemiringan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan multikolinearitas pada regresi berganda?",
+      "o": [
+        "sisaan model makin besar dari tahun ke tahun",
+        "dua penggerak atau lebih bergerak hampir bersamaan sehingga pengaruhnya sulit dipisahkan",
+        "jumlah data lebih banyak daripada jumlah penggerak",
+        "koefisien harga bernilai negatif"
+      ],
+      "a": 1,
+      "x": "Multikolinearitas adalah korelasi kuat antar-penggerak, misalnya PDRB dan jumlah pelanggan yang sama-sama naik. Akibatnya koefisien goyah dan galat bakunya membengkak. Sisaan yang makin lebar adalah masalah lain pada ragam sisaan. Data yang lebih banyak daripada penggerak justru keadaan yang diinginkan. Koefisien harga yang negatif adalah tanda yang wajar."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa elastisitas energi terhadap PDRB bisa jauh di atas 1 pada sistem pulau yang masih giat menyambung pelanggan baru?",
+      "o": [
+        "karena PDRB selalu dihitung dengan harga berlaku",
+        "karena tarif listrik selalu turun tiap tahun",
+        "karena sambungan baru menambah penjualan lebih cepat daripada pertumbuhan ekonomi",
+        "karena susut jaringan ikut dihitung sebagai penjualan"
+      ],
+      "a": 2,
+      "x": "Saat banyak rumah baru tersambung, penjualan listrik naik karena tambahan pelanggan, bukan hanya karena ekonomi tumbuh. Pengaruh itu ikut terbawa ke koefisien PDRB, sehingga elastisitas tampak tinggi. Cara menghitung PDRB dan arah tarif tidak menjelaskan gejala ini. Susut jaringan adalah energi yang hilang, bukan bagian dari penjualan."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah model contoh berbentuk energi terjual = −22.300 + 400 × indeks PDRB, dalam MWh. Berapa energi terjual yang dihitung model jika indeks PDRB 150?",
+      "o": [
+        "37.700 MWh",
+        "60.000 MWh",
+        "82.300 MWh",
+        "22.300 MWh"
+      ],
+      "a": 0,
+      "x": "Energi terjual = −22.300 + 400 × 150 = −22.300 + 60.000 = 37.700 MWh. Angka 60.000 muncul bila konstanta lupa dimasukkan. Angka 82.300 muncul bila konstanta dijumlahkan sebagai angka positif. Angka 22.300 hanya mengulang besar konstanta tanpa menghitung bagian kemiringan."
+    },
+    {
+      "t": "hitung",
+      "q": "Elastisitas energi terhadap PDRB 1,9 dan PDRB diperkirakan tumbuh 5% setahun. Dengan pendekatan elastisitas kali pertumbuhan, berapa kira-kira pertumbuhan energi?",
+      "o": [
+        "2,6%",
+        "6,9%",
+        "5,0%",
+        "9,5%"
+      ],
+      "a": 3,
+      "x": "Pertumbuhan energi kira-kira 1,9 × 5% = 9,5% setahun. Hitungan tepatnya 1,05 pangkat 1,9 memberi sekitar 9,7%, dekat dengan pendekatan itu. Angka 2,6% muncul bila 5 dibagi 1,9. Angka 6,9% muncul bila keduanya dijumlahkan. Angka 5,0% berarti elastisitas dianggap 1, padahal nilainya 1,9."
+    },
+    {
+      "t": "hitung",
+      "q": "Energi terjual naik dari 20.000 MWh menjadi 24.200 MWh saat indeks PDRB naik dari 100 menjadi 110. Berapa elastisitas dua titik yang dihitung dengan logaritma?",
+      "o": [
+        "2,1",
+        "2,0",
+        "0,5",
+        "1,21"
+      ],
+      "a": 1,
+      "x": "Rasio energi 24.200 ÷ 20.000 = 1,21 dan rasio PDRB 1,10. Elastisitas = ln 1,21 ÷ ln 1,10 = 0,1906 ÷ 0,0953 = 2,0, karena 1,21 adalah 1,10 kuadrat. Angka 2,1 muncul bila persen langsung dibagi, yaitu 21 ÷ 10, tanpa logaritma. Angka 0,5 adalah kebalikannya. Angka 1,21 hanya rasio energi."
+    },
+    {
+      "t": "hitung",
+      "q": "Jumlah kuadrat sisaan sebuah model 50 dan jumlah kuadrat totalnya 1.000. Berapa nilai R² dari model tersebut?",
+      "o": [
+        "0,05",
+        "0,50",
+        "0,95",
+        "20"
+      ],
+      "a": 2,
+      "x": "R² = 1 − 50 ÷ 1.000 = 1 − 0,05 = 0,95. Angka 0,05 adalah bagian yang tidak dijelaskan model, bukan R². Angka 0,50 tidak sesuai dengan hitungan mana pun. Angka 20 muncul bila pembagian dibalik, padahal R² tidak mungkin lebih dari 1."
+    },
+    {
+      "t": "hitung",
+      "q": "Korelasi antara dua penggerak adalah 0,95. Berapa nilai VIF yang dihitung dengan rumus 1 ÷ (1 − r²)?",
+      "o": [
+        "sekitar 20",
+        "sekitar 1,05",
+        "sekitar 0,10",
+        "sekitar 10,3"
+      ],
+      "a": 3,
+      "x": "Kuadrat korelasi r² = 0,95 × 0,95 = 0,9025. VIF = 1 ÷ (1 − 0,9025) = 1 ÷ 0,0975 = 10,3. Angka 20 muncul bila korelasi tidak dikuadratkan, yaitu 1 ÷ 0,05. Angka 1,05 muncul bila 1 dibagi 0,95. Angka 0,10 hanya penyebutnya, belum dibalik."
+    },
+    {
+      "t": "hitung",
+      "q": "Model satu penggerak dari 10 data tahunan punya jumlah kuadrat sisaan 320.000 dalam satuan MWh kuadrat. Berapa galat baku regresi jika derajat bebasnya 8?",
+      "o": [
+        "200 MWh",
+        "179 MWh",
+        "566 MWh",
+        "40.000 MWh"
+      ],
+      "a": 0,
+      "x": "Galat baku regresi = akar(320.000 ÷ 8) = akar 40.000 = 200 MWh. Angka 179 MWh muncul bila pembaginya 10 data, bukan derajat bebas 8. Angka 566 MWh adalah akar dari 320.000 tanpa dibagi. Angka 40.000 adalah hasil bagi yang belum diakarkan."
+    },
+    {
+      "t": "hitung",
+      "q": "Indeks PDRB 2024 adalah 137,1 dan skenario dasar mengandaikan pertumbuhan 4% per tahun. Berapa indeks PDRB pada 2030?",
+      "o": [
+        "170,0",
+        "173,5",
+        "142,6",
+        "211,1"
+      ],
+      "a": 1,
+      "x": "Jarak waktunya 6 tahun, sehingga indeks = 137,1 × 1,04 pangkat 6 = 137,1 × 1,2653 = 173,5. Angka 170,0 muncul bila pertumbuhan dijumlahkan sederhana, yaitu 6 × 4% = 24%. Angka 142,6 adalah indeks setelah satu tahun saja. Angka 211,1 adalah indeks setelah 11 tahun, yaitu tahun 2035."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis menambahkan jumlah penduduk ke model yang sudah berisi PDRB dan pelanggan, dengan 10 data tahunan. R² naik tipis, tetapi koefisien PDRB berubah menjadi negatif. Apa kesimpulan yang paling tepat?",
+      "o": [
+        "model baru lebih baik karena R² naik",
+        "PDRB memang menurunkan pemakaian listrik di daerah itu",
+        "penggerak saling berkorelasi kuat dan data terlalu sedikit, sehingga model perlu disederhanakan",
+        "data penduduk pasti salah catat dan harus dibuang"
+      ],
+      "a": 2,
+      "x": "Koefisien yang berganti tanda saat penggerak ditambah adalah gejala khas multikolinearitas, apalagi dengan derajat bebas yang tinggal 6. Jalan keluarnya menyederhanakan model. R² hampir selalu naik saat penggerak ditambah, jadi kenaikan itu bukan bukti model lebih baik. Tanda negatif PDRB tidak masuk akal secara ekonomi. Data penduduk belum tentu salah; masalahnya ada pada korelasi antar-penggerak."
+    },
+    {
+      "t": "kasus",
+      "q": "Model PDRB memberi sisaan positif besar pada tahun ketika PDRB turun tetapi jumlah pelanggan tetap naik. Apa tafsir yang paling masuk akal?",
+      "o": [
+        "ada penggerak lain, yaitu sambungan baru, yang membuat penjualan tetap naik",
+        "meter pelanggan pasti rusak pada tahun tersebut",
+        "model harus diganti dengan garis tren terhadap waktu",
+        "sisaan positif berarti model terlalu tinggi menghitung penjualan"
+      ],
+      "a": 0,
+      "x": "Sisaan positif berarti data sebenarnya lebih tinggi daripada nilai model. Bila PDRB turun tetapi pelanggan bertambah, tambahan sambungan menahan penjualan tetap naik, dan model PDRB tidak menangkapnya. Kerusakan meter tidak punya dasar bukti di sini. Garis tren tidak menjelaskan sebab apa pun. Model yang terlalu tinggi justru menghasilkan sisaan negatif."
+    },
+    {
+      "t": "kasus",
+      "q": "Tarif listrik di sebuah sistem hampir tidak berubah selama 10 tahun data. Bagaimana sebaiknya pengaruh harga diperlakukan dalam prakiraan?",
+      "o": [
+        "dihitung dengan regresi karena datanya lengkap 10 tahun",
+        "diabaikan selamanya karena harga tidak pernah berpengaruh",
+        "diganti dengan jumlah penduduk sebagai wakil harga",
+        "dimasukkan sebagai asumsi skenario dengan elastisitas rujukan, bukan dihitung dari data itu"
+      ],
+      "a": 3,
+      "x": "Deret yang hampir tidak bergerak tidak memberi informasi untuk menghitung koefisien, sehingga hasil regresinya tidak andal walau datanya lengkap. Pengaruh harga lebih jujur dimasukkan sebagai asumsi skenario dengan elastisitas rujukan yang dicatat sumbernya. Mengabaikan harga selamanya keliru bila tarif direncanakan berubah. Jumlah penduduk tidak mewakili harga."
+    },
+    {
+      "t": "kasus",
+      "q": "Model log-log memberi elastisitas 1,9 dari data saat rasio elektrifikasi masih naik cepat. Prakiraan diminta sampai 11 tahun ke depan, ketika hampir semua rumah sudah tersambung. Apa perlakuan yang paling tepat?",
+      "o": [
+        "memakai elastisitas 1,9 untuk semua tahun karena R² tinggi",
+        "menurunkan elastisitas bertahap untuk tahun jauh dan mencatat alasannya",
+        "menaikkan elastisitas karena ekonomi makin besar",
+        "membuang model dan memakai angka tahun terakhir untuk semua tahun"
+      ],
+      "a": 1,
+      "x": "Elastisitas tinggi berasal dari masa penyambungan pelanggan. Saat sambungan baru melambat, elastisitas cenderung turun, sehingga penurunan bertahap dengan alasan tertulis adalah perlakuan yang wajar. Memakai 1,9 sampai akhir membuat prakiraan terlalu tinggi, dan R² tinggi tidak membenarkannya. Menaikkan elastisitas berlawanan dengan nalar kejenuhan. Memakai angka tahun terakhir berarti mengandaikan beban tidak tumbuh."
+    },
+    {
+      "t": "kasus",
+      "q": "Pengolahan garam berdaya 600 kW akan masuk pada tahun tertentu dan belum pernah ada di data historis. Bagaimana beban ini diperlakukan dalam prakiraan ekonometrik?",
+      "o": [
+        "sudah otomatis tercakup dalam koefisien PDRB",
+        "diabaikan karena bukan pelanggan rumah tangga",
+        "dihitung terpisah lalu ditambahkan ke hasil regresi",
+        "dimasukkan dengan cara menaikkan R² model"
+      ],
+      "a": 2,
+      "x": "Regresi hanya belajar dari hubungan yang ada di data historis, sehingga beban baru yang besar tidak tercermin di koefisien. Beban itu dihitung terpisah dari daya, faktor beban, dan tahun masuknya, lalu ditambahkan. Menganggapnya sudah tercakup membuat prakiraan terlalu rendah. Mengabaikannya menghilangkan beban yang nyata. R² adalah hasil hitungan, bukan sesuatu yang bisa dinaikkan untuk memasukkan beban."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan kerja yang benar untuk menyusun prakiraan ekonometrik?",
+      "o": [
+        "masukkan proyeksi penggerak, hitung koefisien, lalu kumpulkan data",
+        "hitung koefisien, pilih penggerak yang R²-nya tertinggi, lalu cari alasannya",
+        "periksa mutu model, kumpulkan data, lalu pilih bentuk model",
+        "kumpulkan data, pilih bentuk model, hitung koefisien, periksa mutu, lalu masukkan proyeksi penggerak"
+      ],
+      "a": 3,
+      "x": "Urutan yang benar dimulai dari data, lalu bentuk model, hitungan koefisien, pemeriksaan mutu, dan terakhir proyeksi penggerak per skenario. Proyeksi tidak bisa dimasukkan sebelum koefisien ada. Memilih penggerak hanya dari R² lalu mencari alasan belakangan membuka jalan bagi regresi semu. Mutu model tidak bisa diperiksa sebelum model dihitung."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa langkah yang paling tepat untuk menguji kemampuan meramal sebuah model regresi dengan data yang pendek?",
+      "o": [
+        "menahan beberapa tahun terakhir, menghitung koefisien dari tahun sebelumnya, lalu membandingkan ramalan dengan data yang ditahan",
+        "menambah penggerak sampai R² mendekati 1",
+        "membandingkan R² model dengan R² model daerah lain",
+        "menghapus tahun yang sisaannya besar sampai garis pas dengan semua titik"
+      ],
+      "a": 0,
+      "x": "Uji balik dengan menahan data terakhir menunjukkan seberapa baik model meramal tahun yang belum dilihatnya, dan galatnya bisa diringkas dengan MAPE. Menambah penggerak sampai R² mendekati 1 justru menimbulkan overfitting. R² daerah lain tidak mengatakan apa pun tentang ketepatan ramalan di sistem ini. Menghapus tahun bersisaan besar berarti memilih data agar cocok dengan model."
+    }
+  ]
+}

@@ -1,0 +1,1170 @@
+{
+  "kode": "3R.06",
+  "judul": "Profil Beban per Jam: Langgam Beban, Profil Sintetis, dan Rakitan Peralatan",
+  "acuan": "HOMER (profil sintetis) · RAMP (Lombardi dkk., 2019) · IAEA MAED-EL",
+  "sumber": "Dokumentasi HOMER tentang profil beban sintetis dan variabilitas acak; Lombardi, Balderrama, Quoilin, dan Colombo (2019), model RAMP, jurnal Energy, serta makalah perangkat lunaknya di JOSS (2024); IAEA MAED-2, Computer Manual Series No. 18 (2006) untuk modul MAED-EL; seluruh data kasus adalah angka contoh untuk latihan.",
+  "elemen": [
+    "Membaca langgam beban harian dan menyusun profil ternormalisasi untuk hari kerja, akhir pekan, dan musim",
+    "Menskalakan profil ke energi tahunan prakiraan sampai menjadi profil 8.760 jam",
+    "Menyusun profil sintetis dengan variabilitas harian dan per langkah waktu serta merakit profil dari peralatan",
+    "Menambahkan bentuk beban baru siang, malam, atau rata dan menilai pengaruhnya pada beban puncak dan faktor beban"
+  ],
+  "bukti": "Lembar kerja profil beban sistem pulau contoh: profil harian ternormalisasi untuk hari kerja dan akhir pekan, faktor bulan, hitungan faktor skala ke energi tahun target, contoh penerapan variabilitas harian dan per langkah waktu, rakitan peralatan satu kelompok pengguna, serta profil 8.760 jam yang sudah memuat beban baru dengan ringkasan energi, beban puncak, faktor beban, dan catatan asumsinya.",
+  "tujuan": [
+    "Menjelaskan langgam beban, profil ternormalisasi, dan alasan model PLTS dan baterai membutuhkan beban per jam",
+    "Menyusun profil menurut jenis hari dan musim, lalu menskalakannya ke energi tahunan prakiraan",
+    "Menjelaskan dan menghitung profil sintetis ala HOMER serta rakitan peralatan stokastik ala RAMP",
+    "Menambahkan beban baru menurut bentuknya dan menghitung beban puncak serta faktor beban yang baru"
+  ],
+  "konsep": [
+    "Langgam beban adalah bentuk naik-turun beban dari jam ke jam. Prakiraan tahunan hanya memberi energi dan beban puncak, sedangkan model PLTS dan baterai butuh beban tiap jam selama setahun, yaitu 8.760 angka. Profil ternormalisasi memisahkan bentuk dari besar. Tiap jam dinyatakan sebagai bagian dari energi sehari atau sebagai bagian dari beban puncak. Pada angka contoh sistem pulau Rote Ndao, hari rata-rata punya puncak 6.500 kW sekitar pukul 19 dan beban terendah 3.100 kW sekitar pukul 03.",
+    "Beban tidak sama tiap hari. Profil yang baik membedakan hari kerja dan akhir pekan serta memberi faktor bulan untuk musim. Profil lalu diskalakan ke energi tahunan prakiraan dengan satu faktor skala, yaitu energi target dibagi jumlah energi profil. Penskalaan tidak mengubah bentuk, sehingga faktor beban tetap. Energi yang dipakai harus energi produksi di sisi pembangkit, bukan energi terjual, karena model PLTS dan baterai menghitung di sisi pembangkit.",
+    "Profil rata-rata terlalu halus untuk mewakili tahun nyata. Perangkat HOMER menyusun profil sintetis dari profil harian yang diberi dua acakan. Variabilitas harian diambil sekali per hari dan menggeser besar seluruh hari. Variabilitas per langkah waktu diambil tiap langkah waktu dan mengubah bentuk di dalam hari. Di daerah tanpa data meter, profil dirakit dari bawah seperti pada model RAMP: kelompok pengguna, peralatan, daya, lama pakai, dan jendela waktu, dengan waktu nyala yang diacak.",
+    "Beban baru harus diberi bentuk, bukan hanya energi. Beban siang menambah energi tanpa menambah puncak malam, sehingga faktor beban naik. Beban malam menambah puncak dengan energi kecil, sehingga faktor beban turun. Beban rata berada di antaranya. Menghitung puncak dengan faktor beban lama bisa meleset ratusan kW bila bentuk beban baru berbeda. Hasil akhir modul ini adalah profil 8.760 jam per skenario yang diserahkan ke model PLTS dan baterai beserta catatan asumsinya."
+  ],
+  "map": {
+    "c": "Profil beban per jam",
+    "b": [
+      {
+        "t": "Langgam dan profil ternormalisasi",
+        "l": [
+          "Beban tiap jam selama 24 jam",
+          "Fraksi jam terhadap energi sehari",
+          "Puncak malam, beban dasar dini hari"
+        ]
+      },
+      {
+        "t": "Jenis hari dan musim",
+        "l": [
+          "Hari kerja dan akhir pekan",
+          "Faktor bulan untuk musim",
+          "Rata-rata tertimbang faktor tetap 1"
+        ]
+      },
+      {
+        "t": "Skala ke energi tahunan",
+        "l": [
+          "Faktor skala dari energi target",
+          "Bentuk tetap, besar berubah",
+          "Periksa jumlah 8.760 jam"
+        ]
+      },
+      {
+        "t": "Profil sintetis dan rakitan",
+        "l": [
+          "Acakan harian dan per langkah waktu",
+          "Rakitan peralatan dan jendela waktu",
+          "Jalankan berulang, ambil rata-rata"
+        ]
+      },
+      {
+        "t": "Bentuk beban baru",
+        "l": [
+          "Siang, malam, atau rata",
+          "Puncak dan faktor beban berubah",
+          "Serahkan profil di sisi pembangkit"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Fraksi jam = beban jam itu ÷ energi sehari; jumlah 24 fraksi sama dengan 1",
+    "Faktor skala = energi target ÷ jumlah energi profil; semua jam dikalikan faktor yang sama sehingga faktor beban tetap",
+    "Energi seminggu = 5 × energi hari kerja + 2 × energi akhir pekan; rata-rata tertimbang faktor bulan harus 1",
+    "Profil sintetis ala HOMER: beban jam = beban dasar × (1 + simpangan harian + simpangan langkah waktu), lalu diskalakan ke rata-rata tahunan",
+    "Rakitan peralatan: beban rata-rata dalam jendela = jumlah pengguna × jumlah unit × daya × (lama pakai ÷ panjang jendela)",
+    "Faktor beban = energi ÷ (beban puncak × jumlah jam); beban baru dijumlahkan jam demi jam, bukan puncak ditambah puncak"
+  ],
+  "praktik": [
+    "Susun profil 24 jam hari rata-rata dari logsheet atau data meter, lalu hitung fraksi tiap jam dan faktor beban hariannya",
+    "Pisahkan profil hari kerja dan akhir pekan, hitung faktor bulan dari produksi bulanan, dan periksa rata-rata tertimbangnya",
+    "Hitung faktor skala ke energi produksi tahun target dan periksa jumlah 8.760 jam serta beban puncaknya",
+    "Terapkan variabilitas harian dan per langkah waktu pada satu minggu contoh, lalu skalakan kembali ke rata-rata yang diminta",
+    "Rakit profil satu kelompok rumah tangga dari daftar peralatan, daya, lama pakai, dan jendela waktunya",
+    "Tambahkan beban baru menurut bentuknya, lalu kirim profil dari Lab Prakiraan Beban ke Lab Analisis PLTS + Baterai"
+  ],
+  "salah": [
+    "Mengulang satu profil hari rata-rata 365 kali, sehingga puncak tahunan terlalu rendah dan tahun buatan terlalu tenang",
+    "Menskalakan profil ke energi terjual padahal model PLTS dan baterai menghitung di sisi pembangkit",
+    "Menghitung puncak tahun target dengan faktor beban lama walau beban baru bekerja pada jam yang berbeda",
+    "Menjumlahkan daya semua peralatan sebagai beban puncak tanpa memperhitungkan lama pakai dan jendela waktu"
+  ],
+  "video": [
+    {
+      "id": "eGiaVWkbwqs",
+      "t": "Pelatihan HOMER: membuat beban listrik dan profil hariannya (bahasa Inggris)",
+      "ch": "UL Solutions HOMER Software"
+    },
+    {
+      "id": "XDN8qFU_llY",
+      "t": "Menyusun beban listrik di HOMER Pro sesuai kebutuhan sistem (bahasa Inggris)",
+      "ch": "UL Solutions HOMER Software"
+    }
+  ],
+  "visual": {
+    "analogi": "Profil beban seperti jadwal ramainya sebuah warung makan. Jumlah piring setahun tidak cukup untuk menentukan jumlah juru masak. Pemilik perlu tahu jam berapa warung paling ramai dan jam berapa sepi. Hari pasar lebih ramai dari hari biasa, dan tiap hari sedikit berbeda. Rombongan baru yang datang siang tidak menambah antrean malam.",
+    "angka": [
+      [
+        "8.760",
+        "jam",
+        "panjang profil beban untuk satu tahun"
+      ],
+      [
+        "6.500",
+        "kW",
+        "puncak hari rata-rata sekitar pukul 19 (angka contoh)"
+      ],
+      [
+        "0,633",
+        "faktor beban harian",
+        "hari rata-rata sistem contoh (angka contoh)"
+      ],
+      [
+        "30%",
+        "energi sehari",
+        "dipakai pada blok malam pukul 17–22 (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Data beban per jam dari logsheet atau meter",
+      "Energi tahunan prakiraan tiap skenario",
+      "Daftar beban baru dengan jam kerjanya"
+    ],
+    "keluar": [
+      "Profil ternormalisasi per jenis hari",
+      "Profil 8.760 jam tiap skenario",
+      "Ringkasan energi, puncak, dan faktor beban"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Kumpulkan data beban per jam yang tersedia"
+      ],
+      [
+        "putus",
+        "Ada data meter per jam yang layak?",
+        "Rakit profil dari survei peralatan dan jam pakainya"
+      ],
+      [
+        "proses",
+        "Susun profil harian ternormalisasi",
+        "Hari kerja dan akhir pekan"
+      ],
+      [
+        "proses",
+        "Tambahkan faktor musim dan variabilitas",
+        "Faktor bulan, acakan harian dan per langkah waktu"
+      ],
+      [
+        "proses",
+        "Skalakan ke energi tahunan prakiraan",
+        "Faktor skala dari energi produksi target"
+      ],
+      [
+        "proses",
+        "Tambahkan bentuk beban baru",
+        "Siang, malam, atau rata"
+      ],
+      [
+        "putus",
+        "Jumlah energi dan puncak sudah wajar?",
+        "Periksa faktor skala dan bentuk beban, lalu ulangi"
+      ],
+      [
+        "dok",
+        "Profil 8.760 jam dan catatan asumsi"
+      ],
+      [
+        "selesai",
+        "Serahkan ke model PLTS dan baterai"
+      ]
+    ],
+    "grafik": {
+      "judul": "Beban hari rata-rata pada jam terpilih (angka contoh Rote Ndao)",
+      "satuan": "kW",
+      "data": [
+        [
+          "Pukul 03",
+          3100
+        ],
+        [
+          "Pukul 07",
+          4000
+        ],
+        [
+          "Pukul 12",
+          3650
+        ],
+        [
+          "Pukul 17",
+          4700
+        ],
+        [
+          "Pukul 19",
+          6500
+        ],
+        [
+          "Pukul 23",
+          3650
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Enam jam terpilih dari profil 24 jam hari rata-rata; energi sehari 98.750 kWh dan faktor beban harian 0,633."
+    },
+    "istilah": [
+      [
+        "Langgam beban",
+        "Bentuk naik-turun beban dari jam ke jam, biasanya digambarkan untuk 24 jam."
+      ],
+      [
+        "Profil ternormalisasi",
+        "Profil yang tiap jamnya dinyatakan sebagai bagian dari energi sehari atau dari beban puncak."
+      ],
+      [
+        "Faktor skala",
+        "Angka pengali yang membuat jumlah energi profil sama dengan energi target."
+      ],
+      [
+        "Profil sintetis",
+        "Profil buatan yang disusun dari profil harian rata-rata ditambah acakan agar menyerupai tahun nyata."
+      ],
+      [
+        "Jendela waktu",
+        "Rentang jam saat sebuah peralatan mungkin menyala dalam rakitan peralatan."
+      ]
+    ],
+    "detail": [
+      "Langgam beban dinyatakan sebagai fraksi tiap jam, sehingga bentuknya bisa dipakai ulang untuk besar beban yang berbeda.",
+      "Hari kerja, akhir pekan, dan faktor bulan membuat profil setahun tidak seragam, tanpa mengubah energi tahunannya.",
+      "Satu faktor skala mengubah profil menjadi profil tahun target dengan bentuk dan faktor beban yang sama.",
+      "Acakan ala HOMER dan rakitan peralatan ala RAMP menghasilkan profil yang menyerupai kenyataan walau data meter terbatas.",
+      "Beban baru dijumlahkan jam demi jam menurut bentuknya, lalu profil 8.760 jam diserahkan di sisi pembangkit."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Langgam beban dan profil ternormalisasi",
+      "intinya": "Langgam beban adalah bentuk naik-turun beban dari jam ke jam. Bila tiap jam dinyatakan sebagai bagian dari energi sehari, hasilnya profil ternormalisasi yang bisa dipakai ulang untuk tahun dan besar beban yang berbeda.",
+      "istilah": [
+        {
+          "t": "Langgam beban",
+          "d": "Bentuk naik-turun beban dari jam ke jam. Untuk satu hari berisi 24 angka, untuk satu tahun berisi 8.760 angka."
+        },
+        {
+          "t": "Profil ternormalisasi",
+          "d": "Profil yang tiap jamnya dibagi energi sehari atau beban puncak, sehingga yang tersimpan hanya bentuknya."
+        },
+        {
+          "t": "Beban dasar",
+          "d": "Beban terendah yang selalu ada, biasanya terjadi dini hari."
+        },
+        {
+          "t": "Faktor beban harian",
+          "d": "Beban rata-rata sehari dibagi beban puncak hari itu. Makin mendekati 1, makin rata bebannya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu langgam beban",
+          "t": "Langgam beban adalah catatan beban dari jam ke jam. Untuk satu hari ada 24 angka. Untuk satu tahun ada 8.760 angka, yaitu 24 jam kali 365 hari. Prakiraan tahunan hanya memberi dua angka, yaitu energi dan beban puncak. Model PLTS dan baterai butuh lebih dari itu. Model itu perlu tahu beban pada tiap jam, karena matahari hanya ada siang hari. Profil per jam menjembatani prakiraan tahunan dan simulasi sistem."
+        },
+        {
+          "k": "Bentuk khas sistem pulau",
+          "t": "Sistem pulau yang didominasi rumah tangga punya bentuk yang khas. Beban terendah terjadi dini hari. Beban naik sedikit pagi hari, lalu datar sepanjang siang. Menjelang malam beban naik cepat saat lampu dan televisi menyala. Pada hari rata-rata sistem contoh, beban terendah 3.100 kW sekitar pukul 03. Puncaknya 6.500 kW sekitar pukul 19. Semua angka ini adalah angka contoh untuk latihan, bukan data resmi."
+        },
+        {
+          "k": "Profil ternormalisasi",
+          "t": "Profil ternormalisasi memisahkan bentuk dari besar. Ada dua cara yang umum. Cara pertama, tiap jam dibagi energi sehari. Hasilnya 24 fraksi yang jumlahnya 1. Cara kedua, tiap jam dibagi beban puncak. Hasilnya angka antara 0 dan 1, dengan nilai 1 pada jam puncak. Kedua cara menyimpan bentuk yang sama. Cara pertama lebih praktis untuk menskalakan ke energi. Cara kedua lebih praktis untuk membandingkan bentuk dua sistem."
+        },
+        {
+          "k": "Dari mana datanya",
+          "t": "Sumber terbaik adalah meter yang merekam otomatis di pembangkit atau penyulang. Sumber kedua adalah logsheet operator yang dicatat tiap jam. Periksa dulu datanya sebelum dipakai. Jam saat terjadi pemadaman memberi angka yang terlalu rendah. Jam seperti itu perlu ditandai atau diganti dengan hari sejenis. Bila hanya ada data beberapa minggu, pakai sebagai bentuk dasar. Tulis periode datanya di catatan asumsi."
+        },
+        {
+          "k": "Membaca profil",
+          "t": "Ada empat hal yang dibaca dari profil harian. Pertama, jam dan besar beban puncak. Kedua, beban dasar, yaitu beban terendah. Ketiga, kecuraman kenaikan sore, yang menentukan seberapa cepat pembangkit harus menambah daya. Keempat, porsi energi siang dan malam. Pada hari contoh, blok pukul 17 sampai 22 memakai sekitar 30% energi sehari. Padahal lamanya hanya lima jam. Energi malam sebesar itu harus dilayani PLTD atau baterai."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Jam mulai (angka contoh)",
+          "Beban (kW)",
+          "Jam mulai",
+          "Beban (kW) "
+        ],
+        "rows": [
+          [
+            "00",
+            "3.350",
+            "12",
+            "3.650"
+          ],
+          [
+            "01",
+            "3.200",
+            "13",
+            "3.600"
+          ],
+          [
+            "02",
+            "3.150",
+            "14",
+            "3.650"
+          ],
+          [
+            "03",
+            "3.100",
+            "15",
+            "3.700"
+          ],
+          [
+            "04",
+            "3.200",
+            "16",
+            "3.750"
+          ],
+          [
+            "05",
+            "3.500",
+            "17",
+            "4.700"
+          ],
+          [
+            "06",
+            "3.900",
+            "18",
+            "6.100"
+          ],
+          [
+            "07",
+            "4.000",
+            "19",
+            "6.500"
+          ],
+          [
+            "08",
+            "3.800",
+            "20",
+            "6.350"
+          ],
+          [
+            "09",
+            "3.750",
+            "21",
+            "6.100"
+          ],
+          [
+            "10",
+            "3.700",
+            "22",
+            "4.650"
+          ],
+          [
+            "11",
+            "3.700",
+            "23",
+            "3.650"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Hari rata-rata sistem contoh (angka contoh, bukan data resmi) punya energi 98.750 kWh, beban puncak 6.500 kW pada pukul 19, dan beban terendah 3.100 kW pada pukul 03. Hitung fraksi energi kedua jam itu, nilai per unit terhadap puncak untuk pukul 03, dan faktor beban harian.",
+        "langkah": [
+          "Fraksi pukul 19 = 6.500 kWh ÷ 98.750 kWh = 0,0658, atau 6,58% energi sehari.",
+          "Fraksi pukul 03 = 3.100 ÷ 98.750 = 0,0314, atau 3,14% energi sehari.",
+          "Nilai per unit pukul 03 = 3.100 ÷ 6.500 = 0,477 dari beban puncak.",
+          "Beban rata-rata = 98.750 kWh ÷ 24 jam = 4.114,6 kW.",
+          "Faktor beban harian = 4.114,6 ÷ 6.500 = 0,633.",
+          "Bila beban rata sepanjang hari, tiap jam bernilai 1 ÷ 24 = 0,0417; pukul 19 berada 0,0658 ÷ 0,0417 = 1,58 kali di atasnya."
+        ],
+        "hasil": "Pukul 19 memakai 6,58% energi sehari dan pukul 03 hanya 3,14%. Beban terendah adalah 0,477 dari puncak, dan faktor beban harian contoh 0,633. Bentuk ini bisa dipakai ulang untuk tahun lain dengan mengalikan fraksi tiap jam dengan energi sehari tahun itu."
+      },
+      "tips": [
+        "Saat menyalin logsheet, catat apakah angka itu beban sesaat pada jam tersebut atau rata-rata satu jam. Untuk energi, yang dibutuhkan adalah rata-rata satu jam. Bila yang ada beban sesaat, tulis hal itu di catatan asumsi.",
+        "Buat profil rata-rata dari sedikitnya beberapa minggu data, bukan dari satu hari. Satu hari bisa kebetulan hujan, ada pemadaman, atau ada acara besar yang tidak mewakili hari biasa."
+      ],
+      "cek": [
+        {
+          "q": "Beban sebuah jam 4.800 kW dan energi sehari 96.000 kWh. Berapa fraksi jam itu?",
+          "a": "Fraksi = 4.800 ÷ 96.000 = 0,05, atau 5% energi sehari. Angka ini lebih tinggi dari 1 ÷ 24 = 0,0417, jadi jam itu di atas rata-rata."
+        },
+        {
+          "q": "Mengapa model PLTS dan baterai tidak cukup diberi energi tahunan dan beban puncak saja?",
+          "a": "Karena PLTS hanya berproduksi siang hari, sedangkan beban ada sepanjang hari. Model perlu tahu beban tiap jam untuk menghitung berapa energi surya yang terserap, berapa yang disimpan, dan berapa yang masih harus dilayani PLTD."
+        },
+        {
+          "q": "Apa beda normalisasi terhadap energi sehari dan terhadap beban puncak?",
+          "a": "Normalisasi terhadap energi sehari menghasilkan 24 fraksi yang jumlahnya 1 dan praktis untuk penskalaan energi. Normalisasi terhadap beban puncak menghasilkan angka 0 sampai 1 dan praktis untuk membandingkan bentuk dua sistem."
+        }
+      ]
+    },
+    {
+      "h": "2. Hari kerja, akhir pekan, dan musim",
+      "intinya": "Beban tidak sama tiap hari. Profil yang baik membedakan hari kerja dan akhir pekan serta memberi faktor bulan untuk musim, dengan syarat energi setahunnya tetap sama dengan prakiraan.",
+      "istilah": [
+        {
+          "t": "Jenis hari",
+          "d": "Pengelompokan hari menurut pola pemakaian, paling umum hari kerja dan akhir pekan. Hari libur nasional sering digabung dengan akhir pekan."
+        },
+        {
+          "t": "Faktor bulan",
+          "d": "Perbandingan energi rata-rata per hari pada satu bulan terhadap energi rata-rata per hari setahun. Faktor 1,04 berarti 4% di atas rata-rata."
+        },
+        {
+          "t": "Rata-rata tertimbang",
+          "d": "Rata-rata yang memperhitungkan bobot, misalnya jumlah hari tiap bulan atau jumlah hari kerja dan akhir pekan dalam seminggu."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa satu profil tidak cukup",
+          "t": "Satu profil harian yang diulang 365 kali membuat semua hari tampak sama. Kenyataannya tidak begitu. Kantor dan sekolah tutup pada akhir pekan. Hari raya menaikkan beban malam. Bulan yang panas menaikkan pemakaian kipas dan pendingin. Bila perbedaan ini dihapus, puncak tahunan menjadi terlalu rendah. Baterai dan PLTS lalu diuji pada tahun yang terlalu tenang. Karena itu profil dipecah menurut jenis hari dan musim."
+        },
+        {
+          "k": "Hari kerja dan akhir pekan",
+          "t": "Jenis hari yang paling umum ada dua, yaitu hari kerja dan akhir pekan. Di sistem dengan banyak kantor dan sekolah, beban siang akhir pekan lebih rendah. Beban malam biasanya hampir sama, karena berasal dari rumah tangga. Pada angka contoh, energi hari kerja 99.750 kWh dan akhir pekan 96.250 kWh. Rata-rata tertimbang tujuh hari tetap 98.750 kWh. Hari libur nasional bisa diperlakukan seperti akhir pekan."
+        },
+        {
+          "k": "Musim dan faktor bulan",
+          "t": "Musim dimasukkan dengan faktor bulan. Faktor 1,04 berarti energi harian bulan itu 4% di atas rata-rata tahunan. Faktor ini dihitung dari data produksi bulanan. Energi rata-rata per hari tiap bulan dibagi energi rata-rata per hari setahun. Di daerah tropis perbedaan antarbulan biasanya tidak besar. Penyebabnya bisa suhu, musim panen, musim ikan, atau kunjungan wisata. Pakai data beberapa tahun agar faktor tidak terpengaruh satu kejadian."
+        },
+        {
+          "k": "Menjaga jumlah energi",
+          "t": "Faktor jenis hari dan faktor bulan tidak boleh mengubah energi setahun. Rata-rata tertimbang faktor bulan harus 1, dengan bobot jumlah hari tiap bulan. Bila hasilnya bukan 1, bagi semua faktor dengan rata-rata itu. Cara lain yang lebih mudah adalah menskalakan di akhir. Susun dulu profil 8.760 jam dengan semua faktor. Lalu kalikan seluruhnya dengan satu angka agar jumlahnya sama dengan energi target."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Misalkan sebuah pulau wisata ramai pada Juli dan Desember. Data produksi menunjukkan dua bulan itu sekitar 8% di atas rata-rata. Perencana membuat faktor bulan dari data tiga tahun. Ia juga memisahkan profil hari kerja dan akhir pekan, karena hotel paling penuh pada akhir pekan. Di pulau itu, akhir pekan justru lebih tinggi daripada hari kerja. Pola seperti ini hanya terlihat bila data benar-benar diperiksa."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bulan",
+          "Faktor bulan (angka contoh)",
+          "Bulan ",
+          "Faktor bulan (angka contoh) "
+        ],
+        "rows": [
+          [
+            "Januari",
+            "0,98",
+            "Juli",
+            "1,00"
+          ],
+          [
+            "Februari",
+            "0,96",
+            "Agustus",
+            "1,01"
+          ],
+          [
+            "Maret",
+            "0,97",
+            "September",
+            "1,02"
+          ],
+          [
+            "April",
+            "0,98",
+            "Oktober",
+            "1,04"
+          ],
+          [
+            "Mei",
+            "0,99",
+            "November",
+            "1,03"
+          ],
+          [
+            "Juni",
+            "0,99",
+            "Desember",
+            "1,03"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada angka contoh, energi hari kerja 99.750 kWh dan akhir pekan 96.250 kWh. Faktor bulan Oktober 1,04 dan Februari 0,96. Hitung energi seminggu dan rata-rata hariannya. Lalu hitung energi hari kerja pada Oktober dan Februari, serta puncak malam Oktober bila puncak hari rata-rata 6.500 kW.",
+        "langkah": [
+          "Energi seminggu = 5 × 99.750 + 2 × 96.250 = 498.750 + 192.500 = 691.250 kWh.",
+          "Rata-rata harian = 691.250 ÷ 7 = 98.750 kWh, sama dengan hari rata-rata.",
+          "Perbandingan akhir pekan terhadap hari kerja = 96.250 ÷ 99.750 = 0,965.",
+          "Energi hari kerja Oktober = 99.750 × 1,04 = 103.740 kWh.",
+          "Energi hari kerja Februari = 99.750 × 0,96 = 95.760 kWh.",
+          "Puncak malam Oktober = 6.500 × 1,04 = 6.760 kW, bila bentuk harian tidak berubah."
+        ],
+        "hasil": "Energi seminggu contoh 691.250 kWh dengan rata-rata 98.750 kWh per hari. Hari kerja Oktober memakai 103.740 kWh dan hari kerja Februari 95.760 kWh. Puncak malam Oktober sekitar 6.760 kW, lebih tinggi 260 kW dari puncak hari rata-rata."
+      },
+      "tips": [
+        "Hitung faktor bulan dari energi rata-rata per hari, bukan dari energi sebulan. Februari hanya punya 28 atau 29 hari, sehingga energi bulanannya selalu tampak rendah walau pemakaian hariannya biasa.",
+        "Tandai hari raya besar dan hari pasar di kalender data Anda. Di banyak pulau, puncak tahunan justru jatuh pada malam hari raya, bukan pada hari kerja biasa."
+      ],
+      "cek": [
+        {
+          "q": "Energi hari kerja 100.000 kWh dan akhir pekan 90.000 kWh. Berapa rata-rata energi per hari dalam seminggu?",
+          "a": "Energi seminggu = 5 × 100.000 + 2 × 90.000 = 680.000 kWh. Rata-rata per hari = 680.000 ÷ 7 = 97.143 kWh."
+        },
+        {
+          "q": "Apa akibatnya bila satu profil hari rata-rata diulang 365 kali?",
+          "a": "Semua hari menjadi sama, sehingga hari yang tinggi hilang. Puncak tahunan terhitung terlalu rendah dan model PLTS serta baterai diuji pada tahun yang lebih tenang daripada kenyataan."
+        },
+        {
+          "q": "Bagaimana memastikan faktor bulan tidak mengubah energi setahun?",
+          "a": "Hitung rata-rata tertimbang faktor bulan dengan bobot jumlah hari tiap bulan, dan pastikan hasilnya 1. Cara lain, susun profil setahun lebih dulu, lalu skalakan seluruhnya agar jumlahnya sama dengan energi target."
+        }
+      ]
+    },
+    {
+      "h": "3. Menskalakan profil ke energi tahunan prakiraan",
+      "intinya": "Profil diubah menjadi profil tahun target dengan satu faktor skala, yaitu energi target dibagi jumlah energi profil. Bentuknya tetap, sehingga faktor beban juga tetap.",
+      "istilah": [
+        {
+          "t": "Faktor skala",
+          "d": "Angka pengali tunggal untuk semua jam. Nilainya energi target dibagi jumlah energi profil sebelum diskalakan."
+        },
+        {
+          "t": "Sisi pembangkit",
+          "d": "Titik ukur di keluaran pembangkit. Energinya adalah energi terjual ditambah susut jaringan dan pemakaian sendiri."
+        },
+        {
+          "t": "Profil per sektor",
+          "d": "Profil terpisah untuk tiap sektor pelanggan, misalnya rumah tangga dan kantor, yang diskalakan sendiri-sendiri lalu dijumlahkan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Gagasan penskalaan",
+          "t": "Prakiraan tahunan memberi energi untuk tahun target. Profil memberi bentuk. Penskalaan menggabungkan keduanya. Tiap jam pada profil dikalikan dengan satu angka yang sama. Angka itu disebut faktor skala. Faktor skala = energi target ÷ jumlah energi profil. Setelah dikalikan, jumlah 8.760 jam sama dengan energi target. Bentuk profil tidak berubah sama sekali."
+        },
+        {
+          "k": "Energi yang mana",
+          "t": "Pastikan energi target dan profil diukur di titik yang sama. Profil dari pembangkit berada di sisi produksi. Prakiraan biasanya berupa energi terjual. Ubah dulu energi terjual menjadi produksi dengan memasukkan susut dan pemakaian sendiri. Kasus contoh memakai porsi 9%. Model PLTS dan baterai menghitung di sisi pembangkit. Karena itu profil yang diserahkan harus profil produksi, bukan profil penjualan."
+        },
+        {
+          "k": "Apa yang ikut berubah",
+          "t": "Karena semua jam dikalikan angka yang sama, beban puncak ikut naik dengan faktor yang sama. Beban terendah juga naik dengan faktor itu. Faktor beban tidak berubah. Ini sama dengan mengandaikan faktor beban tetap. Andaian itu wajar bila bauran pelanggan tidak banyak berubah. Andaian itu keliru bila masuk beban baru dengan bentuk berbeda. Beban baru seperti itu ditambahkan setelah penskalaan, jam demi jam."
+        },
+        {
+          "k": "Menskalakan per sektor",
+          "t": "Cara yang lebih teliti adalah memakai profil terpisah untuk tiap sektor. Rumah tangga punya puncak malam. Kantor dan sekolah punya puncak siang. Tiap profil sektor diskalakan ke energi sektornya dari prakiraan end-use. Semua profil lalu dijumlahkan jam demi jam. Bila sektor tumbuh dengan laju berbeda, bentuk total ikut berubah. Cara ini butuh data profil per sektor, yang tidak selalu tersedia di sistem kecil."
+        },
+        {
+          "k": "Memeriksa hasil",
+          "t": "Setelah penskalaan, lakukan tiga pemeriksaan. Jumlah 8.760 jam harus sama dengan energi target. Beban puncak harus masuk akal dibanding tahun dasar. Tidak boleh ada jam bernilai nol atau negatif. Periksa juga tahun kabisat, yang punya 8.784 jam. Banyak model memakai 8.760 jam untuk semua tahun. Lab Prakiraan Beban menyusun profil 8.760 jam dari prakiraan tahunan dengan cara seperti ini."
+        }
+      ],
+      "contoh": {
+        "soal": "Profil produksi contoh 2024 berjumlah 36.044 MWh setahun dengan puncak tahunan 6.858 kW. Pada hari rata-rata, puncaknya 6.500 kW dan beban terendahnya 3.100 kW. Prakiraan energi terjual 2030 sebelum beban baru adalah 47.426 MWh, dengan susut dan pemakaian sendiri 9%. Semua angka adalah angka contoh. Skalakan profil ke 2030.",
+        "langkah": [
+          "Energi produksi 2030 = 47.426 ÷ 0,91 = 52.116 MWh.",
+          "Faktor skala = 52.116 ÷ 36.044 = 1,4459.",
+          "Puncak hari rata-rata 2030 = 6.500 × 1,4459 = 9.398 kW.",
+          "Beban terendah hari rata-rata 2030 = 3.100 × 1,4459 = 4.482 kW.",
+          "Puncak tahunan 2030 = 6.858 × 1,4459 = 9.916 kW.",
+          "Periksa faktor beban: 52.116.000 kWh ÷ (8.760 jam × 9.916 kW) = 0,600, sama dengan tahun dasar."
+        ],
+        "hasil": "Faktor skala contoh 1,4459. Puncak hari rata-rata naik dari 6.500 menjadi 9.398 kW, beban terendah dari 3.100 menjadi 4.482 kW, dan puncak tahunan dari 6.858 menjadi 9.916 kW. Faktor beban tetap 0,60 karena bentuk profil tidak berubah."
+      },
+      "tips": [
+        "Tulis faktor skala di satu sel tersendiri dan beri keterangan asal angkanya. Saat prakiraan energi diperbarui, Anda cukup mengganti energi target dan seluruh profil ikut berubah.",
+        "Setelah menskalakan, selalu jumlahkan lagi 8.760 jam dan bandingkan dengan energi target. Selisih kecil karena pembulatan wajar, tetapi selisih di atas satu persen biasanya menandakan rumus yang tergeser."
+      ],
+      "cek": [
+        {
+          "q": "Jumlah energi profil 40.000 MWh dan energi target 50.000 MWh. Berapa faktor skalanya dan berapa puncak baru bila puncak lama 7.600 kW?",
+          "a": "Faktor skala = 50.000 ÷ 40.000 = 1,25. Puncak baru = 7.600 × 1,25 = 9.500 kW."
+        },
+        {
+          "q": "Mengapa faktor beban tidak berubah setelah penskalaan?",
+          "a": "Karena semua jam dikalikan angka yang sama. Energi dan beban puncak naik dengan perbandingan yang sama, sehingga hasil bagi keduanya tetap."
+        },
+        {
+          "q": "Mengapa profil untuk model PLTS dan baterai harus di sisi pembangkit?",
+          "a": "Karena PLTS, baterai, dan PLTD harus memasok energi terjual ditambah susut jaringan dan pemakaian sendiri. Profil penjualan saja akan membuat kebutuhan terhitung terlalu kecil."
+        }
+      ]
+    },
+    {
+      "h": "4. Profil sintetis ala HOMER: variabilitas harian dan per langkah waktu",
+      "intinya": "Profil sintetis disusun dari profil harian rata-rata yang diberi acakan. Acakan harian menggeser besar seluruh hari, acakan per langkah waktu mengubah bentuk di dalam hari, lalu hasilnya diskalakan ke rata-rata tahunan yang diminta.",
+      "istilah": [
+        {
+          "t": "Profil sintetis",
+          "d": "Profil buatan yang disusun dari profil harian rata-rata ditambah acakan, agar tahun buatan menyerupai tahun nyata."
+        },
+        {
+          "t": "Variabilitas harian (day-to-day)",
+          "d": "Acakan yang diambil sekali untuk tiap hari. Seluruh jam pada hari itu naik atau turun bersama, sehingga yang berubah besar bebannya."
+        },
+        {
+          "t": "Variabilitas per langkah waktu (timestep)",
+          "d": "Acakan yang diambil untuk tiap langkah waktu, misalnya tiap jam. Yang berubah adalah bentuk beban di dalam hari."
+        },
+        {
+          "t": "Simpangan baku",
+          "d": "Ukuran sebaran angka di sekitar rata-ratanya. Makin besar simpangan baku, makin lebar naik-turun acaknya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu acakan",
+          "t": "Profil rata-rata terlalu halus. Tidak ada hari yang persis sama dengan rata-rata. Pada tahun nyata ada hari yang lebih tinggi dan ada yang lebih rendah. Puncak tahunan terjadi pada hari yang tinggi, bukan pada hari rata-rata. Pada angka contoh, puncak hari rata-rata 6.500 kW, sedangkan puncak tahunan 6.858 kW. Selisihnya sekitar 5,5%. Profil sintetis menambahkan naik-turun acak agar tahun buatan menyerupai tahun nyata."
+        },
+        {
+          "k": "Variabilitas harian",
+          "t": "Perangkat HOMER menyusun profil sintetis dari profil harian yang dimasukkan pengguna. Ada dua masukan acakan. Yang pertama disebut day-to-day variability atau variabilitas harian. Angka acaknya diambil sekali untuk tiap hari. Seluruh jam pada hari itu naik atau turun bersama. Jadi yang berubah adalah besar beban hari itu, bukan bentuknya. Masukan ini meniru hari yang ramai dan hari yang sepi."
+        },
+        {
+          "k": "Variabilitas per langkah waktu",
+          "t": "Masukan kedua disebut timestep variability atau variabilitas per langkah waktu. Angka acaknya diambil untuk tiap langkah waktu, misalnya tiap jam. Jam yang satu bisa naik, jam berikutnya bisa turun. Jadi yang berubah adalah bentuk di dalam hari. Kurva yang tadinya halus menjadi bergerigi seperti data meter. Kedua acakan digabung menjadi satu pengali. Pengali = 1 + simpangan harian + simpangan langkah waktu."
+        },
+        {
+          "k": "Penskalaan setelah diacak",
+          "t": "Setelah diacak, rata-rata setahun bisa sedikit bergeser. Profil lalu diskalakan ke rata-rata tahunan yang diminta pengguna. Cara menskalakannya sama dengan bab sebelumnya. Semua jam dikalikan satu faktor. Dengan begitu energi setahun tetap sesuai prakiraan. Yang berubah hanya sebarannya. Hari yang tinggi menjadi lebih tinggi, sehingga puncak tahunan naik dan faktor beban tahunan turun."
+        },
+        {
+          "k": "Memilih besar acakan",
+          "t": "Besar acakan sebaiknya diambil dari data. Untuk variabilitas harian, hitung simpangan baku energi harian terhadap rata-ratanya. Bila tidak ada data, pilih angka yang membuat puncak tahunan masuk akal. Bandingkan faktor beban tahunan profil sintetis dengan faktor beban yang diketahui. Sistem kecil biasanya lebih bergerigi daripada sistem besar. Catat angka yang dipakai. Acakan yang terlalu besar membesar-besarkan puncak, sehingga pembangkit dan baterai terhitung terlalu besar."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Unsur profil sintetis",
+          "Kapan diacak",
+          "Yang berubah",
+          "Contoh nilai (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Profil harian dasar",
+            "Tidak diacak",
+            "Bentuk rata-rata 24 jam",
+            "Puncak 6.500 kW sekitar pukul 19"
+          ],
+          [
+            "Variabilitas harian",
+            "Sekali untuk tiap hari",
+            "Besar beban seluruh hari",
+            "Simpangan baku 5%"
+          ],
+          [
+            "Variabilitas per langkah waktu",
+            "Tiap langkah waktu",
+            "Bentuk beban di dalam hari",
+            "Simpangan baku 5%"
+          ],
+          [
+            "Penskalaan",
+            "Setelah semua jam diacak",
+            "Seluruh profil dikali satu faktor",
+            "Rata-rata tahunan 4.115 kW"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Beban dasar pukul 19 pada profil contoh adalah 6.500 kW. Pada hari A, simpangan harian +4% dan simpangan langkah waktu jam itu −1,5%. Pada hari B, simpangan harian −3% dan simpangan langkah waktu +2%. Hitung beban pukul 19 kedua hari. Lalu, bila profil setahun hasil acakan punya rata-rata 4.150 kW padahal yang diminta 4.115 kW, hitung faktor skalanya. Semua angka adalah angka contoh.",
+        "langkah": [
+          "Pengali hari A = 1 + 0,04 − 0,015 = 1,025.",
+          "Beban pukul 19 hari A = 6.500 × 1,025 = 6.662,5 kW.",
+          "Pengali hari B = 1 − 0,03 + 0,02 = 0,99.",
+          "Beban pukul 19 hari B = 6.500 × 0,99 = 6.435 kW.",
+          "Faktor skala = 4.115 ÷ 4.150 = 0,9916.",
+          "Beban pukul 19 hari A setelah skala = 6.662,5 × 0,9916 = 6.606,5 kW."
+        ],
+        "hasil": "Beban pukul 19 menjadi 6.662,5 kW pada hari A dan 6.435 kW pada hari B. Setelah seluruh profil diskalakan dengan faktor 0,9916, beban hari A menjadi sekitar 6.606,5 kW. Energi setahun tetap, tetapi hari-hari kini berbeda satu sama lain."
+      },
+      "tips": [
+        "Setelah membuat profil sintetis, bandingkan tiga angka dengan data nyata: energi setahun, beban puncak tahunan, dan faktor beban. Bila puncak sintetis jauh di atas catatan operator, kecilkan besar acakannya.",
+        "Simpan angka benih acak atau simpan profil hasilnya sebagai berkas. Tanpa itu, tiap kali dijalankan ulang profil berubah dan hasil studi tidak bisa diulang oleh orang lain."
+      ],
+      "cek": [
+        {
+          "q": "Beban dasar 5.000 kW, simpangan harian +3%, dan simpangan langkah waktu −1%. Berapa beban jam itu?",
+          "a": "Pengali = 1 + 0,03 − 0,01 = 1,02. Beban = 5.000 × 1,02 = 5.100 kW."
+        },
+        {
+          "q": "Apa beda pengaruh variabilitas harian dan variabilitas per langkah waktu?",
+          "a": "Variabilitas harian diambil sekali per hari dan menggeser besar seluruh hari naik atau turun bersama. Variabilitas per langkah waktu diambil tiap langkah waktu dan mengubah bentuk di dalam hari sehingga kurva menjadi bergerigi."
+        },
+        {
+          "q": "Mengapa faktor beban tahunan lebih rendah daripada faktor beban hari rata-rata?",
+          "a": "Karena puncak tahunan terjadi pada hari yang lebih tinggi dari rata-rata, sedangkan beban rata-ratanya sama. Pada angka contoh, faktor beban harian 0,633 dan faktor beban tahunan 0,60."
+        }
+      ]
+    },
+    {
+      "h": "5. Rakitan peralatan stokastik ala RAMP",
+      "intinya": "Di daerah tanpa data meter, profil dirakit dari bawah. Pengguna dikelompokkan, tiap kelompok diberi daftar peralatan dengan daya, lama pakai, dan jendela waktu, lalu waktu nyalanya diacak dan dijumlahkan.",
+      "istilah": [
+        {
+          "t": "Kelompok pengguna",
+          "d": "Sekumpulan pengguna yang peralatan dan kebiasaannya mirip, misalnya rumah tangga pemakai kecil, warung, atau sekolah."
+        },
+        {
+          "t": "Jendela waktu",
+          "d": "Rentang jam saat sebuah peralatan mungkin menyala. Lama pakainya selalu lebih pendek atau sama dengan panjang jendela."
+        },
+        {
+          "t": "Stokastik",
+          "d": "Mengandung unsur acak. Hasil tiap kali dijalankan sedikit berbeda, sehingga model dijalankan berulang dan diambil rata-rata serta rentangnya."
+        },
+        {
+          "t": "Beban harapan",
+          "d": "Beban rata-rata yang diperkirakan pada satu jam bila waktu nyala peralatan tersebar acak di dalam jendelanya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Kapan cara ini dipakai",
+          "t": "Banyak desa dan pulau kecil tidak punya meter yang merekam beban per jam. Ada juga desa yang belum berlistrik sama sekali. Di tempat seperti itu tidak ada profil untuk dinormalisasi. Jalan keluarnya adalah merakit profil dari peralatan. RAMP adalah model stokastik sumber terbuka berbahasa Python untuk keperluan ini. Model itu diperkenalkan Lombardi, Balderrama, Quoilin, dan Colombo di jurnal Energy pada 2019. Hasilnya profil beban beresolusi tinggi."
+        },
+        {
+          "k": "Kelompok pengguna",
+          "t": "Langkah pertama adalah mengelompokkan pengguna. Contohnya rumah tangga pemakai kecil, rumah tangga pemakai menengah, warung, sekolah, dan puskesmas. Tiap kelompok punya jumlah anggota. Anggota satu kelompok dianggap punya peralatan dan kebiasaan yang mirip. Pengelompokan ini sejalan dengan tingkat akses pada metode end-use. Data kelompok didapat dari survei, wawancara, atau data desa. Makin jelas kelompoknya, makin mudah profilnya diperiksa."
+        },
+        {
+          "k": "Peralatan dan jendela waktu",
+          "t": "Tiap kelompok diberi daftar peralatan. Untuk tiap peralatan dicatat empat hal. Pertama, jumlah unit per pengguna. Kedua, dayanya dalam watt. Ketiga, lama pakai total dalam sehari. Keempat, jendela waktu, yaitu rentang jam saat alat itu mungkin menyala. Lampu punya jendela malam. Penanak nasi punya jendela pagi dan sore. Lama pakai selalu lebih pendek atau sama dengan panjang jendela."
+        },
+        {
+          "k": "Unsur acaknya",
+          "t": "Model tidak menyalakan semua alat pada jam yang sama. Waktu nyala tiap alat dipilih acak di dalam jendelanya. Lama pakai dan jendela juga bisa diberi simpangan acak. Karena itu tiap rumah punya kurva sendiri yang berbeda. Jumlah banyak rumah menghasilkan kurva yang lebih halus. Inilah arti kata stokastik. Model dijalankan berkali-kali, lalu diambil rata-rata dan rentangnya."
+        },
+        {
+          "k": "Perkiraan cepat dengan lembar kerja",
+          "t": "Anda bisa membuat perkiraan cepat tanpa perangkat khusus. Beban rata-rata satu jenis alat di dalam jendelanya dihitung dengan rumus sederhana. Beban rata-rata = jumlah pengguna × jumlah unit × daya × (lama pakai ÷ panjang jendela). Jumlahkan semua alat yang jendelanya mencakup jam yang sama. Hasilnya beban harapan pada jam itu. Cara ini tidak memberi gerigi acak, tetapi cukup untuk melihat jam puncak dan besarnya."
+        },
+        {
+          "k": "Mencocokkan hasil",
+          "t": "Profil rakitan tetap harus dicocokkan dengan kenyataan. Bandingkan energi tahunannya dengan data rekening atau produksi bila ada. Bandingkan jam puncaknya dengan pengalaman operator. Bila ada sistem sejenis yang punya data meter, bandingkan bentuknya. Jawaban survei tentang jam pakai sering kurang tepat. Karena itu penyesuaian sering dibutuhkan. Tulis sumber tiap angka di catatan asumsi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Peralatan (angka contoh)",
+          "Unit per rumah",
+          "Daya (W)",
+          "Lama pakai per hari",
+          "Jendela waktu",
+          "Beban rata-rata dalam jendela, 1.000 rumah"
+        ],
+        "rows": [
+          [
+            "Lampu",
+            "6",
+            "10",
+            "5 jam",
+            "18–24",
+            "50,0 kW"
+          ],
+          [
+            "Televisi",
+            "1",
+            "80",
+            "4 jam",
+            "17–23",
+            "53,3 kW"
+          ],
+          [
+            "Penanak nasi",
+            "1",
+            "350",
+            "1 jam",
+            "05–07 dan 17–19",
+            "87,5 kW"
+          ],
+          [
+            "Kipas angin",
+            "1",
+            "50",
+            "6 jam",
+            "18–06",
+            "25,0 kW"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sebuah kelompok berisi 1.000 rumah tangga (angka contoh). Tiap rumah punya 6 lampu 10 W yang menyala 5 jam dalam jendela 18–24, televisi 80 W selama 4 jam dalam jendela 17–23, penanak nasi 350 W selama 1 jam dalam jendela 05–07 dan 17–19, serta kipas 50 W selama 6 jam dalam jendela 18–06. Hitung beban harapan kelompok pada pukul 18–19, energi harian per rumah, dan faktor beban kelompok.",
+        "langkah": [
+          "Lampu: 1.000 × 6 × 10 W × (5 ÷ 6) = 50.000 W, atau 50,0 kW.",
+          "Televisi: 1.000 × 80 W × (4 ÷ 6) = 53.333 W, atau 53,3 kW.",
+          "Penanak nasi: jendela total 4 jam, sehingga 1.000 × 350 W × (1 ÷ 4) = 87.500 W, atau 87,5 kW.",
+          "Kipas: jendela 12 jam, sehingga 1.000 × 50 W × (6 ÷ 12) = 25.000 W, atau 25,0 kW.",
+          "Beban harapan pukul 18–19 = 50,0 + 53,3 + 87,5 + 25,0 = 215,8 kW, karena keempat jendela mencakup jam itu.",
+          "Energi harian per rumah = 60 W × 5 jam + 80 W × 4 jam + 350 W × 1 jam + 50 W × 6 jam = 300 + 320 + 350 + 300 = 1.270 Wh.",
+          "Beban rata-rata kelompok = 1.000 × 1.270 Wh ÷ 24 jam = 52.917 W, atau 52,9 kW.",
+          "Faktor beban kelompok = 52,9 ÷ 215,8 = 0,245."
+        ],
+        "hasil": "Beban harapan kelompok contoh pada pukul 18–19 sekitar 215,8 kW, hanya sekitar 40% dari daya semua alat yang berjumlah 540 kW. Tiap rumah memakai 1.270 Wh sehari, atau sekitar 464 kWh setahun. Faktor beban kelompok 0,245, tanda beban rumah tangga sangat menumpuk di malam hari."
+      },
+      "tips": [
+        "Saat survei, tanyakan jam mulai dan jam selesai pemakaian tiap alat, bukan hanya berapa jam. Dari jawaban itu Anda mendapat jendela waktu sekaligus lama pakainya.",
+        "Mulailah dengan tiga sampai lima kelompok pengguna saja. Kelompok yang terlalu banyak sulit diisi datanya dan sulit diperiksa, padahal hasil akhirnya hampir sama."
+      ],
+      "cek": [
+        {
+          "q": "Sebanyak 200 rumah punya pompa air 250 W yang menyala 1 jam dalam jendela 4 jam. Berapa beban rata-rata pompa dalam jendela itu?",
+          "a": "Beban rata-rata = 200 × 250 W × (1 ÷ 4) = 12.500 W, atau 12,5 kW. Bila semua pompa menyala bersamaan, bebannya 50 kW, tetapi itu jarang terjadi."
+        },
+        {
+          "q": "Apa empat data yang dicatat untuk tiap peralatan dalam rakitan peralatan?",
+          "a": "Jumlah unit per pengguna, daya dalam watt, lama pakai total dalam sehari, dan jendela waktu saat alat itu mungkin menyala."
+        },
+        {
+          "q": "Mengapa model stokastik dijalankan berkali-kali?",
+          "a": "Karena waktu nyala tiap alat dipilih acak, sehingga hasil tiap kali berbeda. Dengan menjalankannya berulang, Anda mendapat profil rata-rata sekaligus rentang naik-turunnya."
+        }
+      ]
+    },
+    {
+      "h": "6. Menambah bentuk beban baru: siang, malam, atau rata",
+      "intinya": "Beban baru dengan energi yang sama bisa berakibat sangat berbeda, tergantung jam kerjanya. Beban siang menaikkan faktor beban tanpa menambah puncak malam, sedangkan beban malam menambah puncak dan menurunkan faktor beban.",
+      "istilah": [
+        {
+          "t": "Bentuk beban",
+          "d": "Pola jam kerja sebuah beban dalam sehari. Tiga bentuk dasar adalah rata, siang, dan malam."
+        },
+        {
+          "t": "Puncak bersamaan",
+          "d": "Beban sebuah pelanggan pada jam ketika sistem mencapai puncaknya. Angka inilah yang menambah puncak sistem, bukan puncak pelanggan itu sendiri."
+        },
+        {
+          "t": "Serah terima profil",
+          "d": "Penyerahan profil 8.760 jam beserta ringkasan dan catatan asumsinya kepada pemodel PLTS dan baterai."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tiga bentuk dasar",
+          "t": "Beban baru bisa dikenali dari jam kerjanya. Bentuk rata bekerja sepanjang hari, misalnya cold storage. Bentuk siang bekerja pada jam kerja, misalnya pengolahan garam atau kantor. Bentuk malam bekerja setelah matahari terbenam, misalnya penerangan atau pengisian kendaraan listrik di rumah. Energi tahunan ketiganya bisa sama. Akibatnya bagi sistem sangat berbeda. Karena itu tiap beban baru perlu diberi bentuk, bukan hanya energi."
+        },
+        {
+          "k": "Cara menambahkannya",
+          "t": "Buat profil 24 jam untuk beban baru itu. Isi dayanya pada jam kerja dan nol di luar jam kerja. Ulangi untuk hari kerja dan akhir pekan bila berbeda. Ubah ke sisi pembangkit dengan memasukkan susut. Lalu jumlahkan dengan profil sistem jam demi jam. Lakukan sejak tahun masuk beban itu. Puncak baru dibaca dari hasil penjumlahan, bukan dari penjumlahan dua puncak."
+        },
+        {
+          "k": "Pengaruh pada puncak dan faktor beban",
+          "t": "Puncak sistem contoh terjadi sekitar pukul 19. Beban siang tidak menyentuh jam itu, sehingga puncak tetap. Energi naik tetapi puncak tetap, maka faktor beban naik. Beban rata menambah puncak sebesar dayanya, dan faktor beban naik sedikit. Beban malam menambah puncak sebesar dayanya dengan energi yang kecil. Faktor beban turun. Bagi sistem PLTD, beban malam menuntut tambahan daya mampu paling besar."
+        },
+        {
+          "k": "Mengapa penting bagi PLTS dan baterai",
+          "t": "PLTS berproduksi siang hari. Beban siang yang baru bisa menyerap energi surya yang tadinya berlebih. Beban malam yang baru harus dilayani PLTD atau baterai. Dua skenario dengan energi tahunan sama bisa menghasilkan ukuran baterai yang berbeda jauh. Karena itu prakiraan energi saja belum cukup untuk studi hibrida. Bentuk beban baru harus ikut diserahkan."
+        },
+        {
+          "k": "Kesalahan faktor beban tetap",
+          "t": "Cara cepat menghitung puncak adalah membagi energi dengan faktor beban lama. Cara ini mengandaikan beban baru berbentuk sama dengan beban lama. Bila beban barunya bekerja siang, puncak malam terhitung terlalu tinggi. Pada angka contoh skenario Dasar 2030, selisihnya sekitar 585 kW. Angka itu hampir setengah unit PLTD terbesar pada sistem contoh, yaitu 1.200 kW. Selisih sebesar ini bisa mengubah keputusan menambah mesin."
+        },
+        {
+          "k": "Serah terima profil",
+          "t": "Hasil akhir modul ini adalah profil 8.760 jam untuk tiap skenario. Profil itu dinyatakan dalam kW di sisi pembangkit. Sertakan catatan asumsi, yaitu sumber bentuk, faktor bulan, besar acakan, dan daftar beban baru. Sertakan juga ringkasan berisi energi setahun, beban puncak, dan faktor beban. Lab Prakiraan Beban mengirim profil seperti ini ke Lab Analisis PLTS + Baterai. Di sana profil dipakai untuk menguji ukuran PLTS dan baterai jam demi jam."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bentuk beban baru pada hari rata-rata (angka contoh)",
+          "Tambahan energi sehari (kWh)",
+          "Puncak baru (kW)",
+          "Faktor beban harian baru"
+        ],
+        "rows": [
+          [
+            "Tanpa beban baru",
+            "0",
+            "6.500",
+            "0,633"
+          ],
+          [
+            "Rata: 200 kW selama 24 jam",
+            "4.800",
+            "6.700",
+            "0,644"
+          ],
+          [
+            "Siang: 600 kW pukul 08–16",
+            "4.800",
+            "6.500",
+            "0,664"
+          ],
+          [
+            "Malam: 1.200 kW pukul 18–22",
+            "4.800",
+            "7.700",
+            "0,560"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada skenario Dasar 2030 (angka contoh Rote Ndao), energi produksi sebelum beban baru 52.116 MWh dengan puncak malam 9.916 kW pada pukul 19. Beban baru terdiri atas cold storage 200 kW yang bekerja hampir rata dan pengolahan garam 600 kW yang bekerja pukul 06–18. Energi produksi total menjadi 56.352 MWh. Susut dan pemakaian sendiri 9%. Hitung beban puncak dengan cara faktor beban tetap 0,60 dan dengan cara bentuk beban.",
+        "langkah": [
+          "Cara faktor beban tetap: puncak = 56.352 MWh ÷ (8.760 jam × 0,60) = 56.352 ÷ 5.256 = 10,721 MW, atau 10.721 kW.",
+          "Cara bentuk beban: pengolahan garam berhenti pukul 18, jadi tambahannya pada puncak pukul 19 adalah 0 kW.",
+          "Cold storage di sisi pembangkit = 200 kW ÷ 0,91 = 220 kW.",
+          "Puncak malam baru = 9.916 + 220 = 10.136 kW.",
+          "Periksa beban siang hari rata-rata: 3.700 × 1,4459 = 5.350 kW; ditambah garam 600 ÷ 0,91 = 659 kW dan cold storage 220 kW menjadi 6.229 kW, masih di bawah puncak malam.",
+          "Faktor beban baru = 56.352.000 kWh ÷ (8.760 jam × 10.136 kW) = 0,635.",
+          "Selisih kedua cara = 10.721 − 10.136 = 585 kW."
+        ],
+        "hasil": "Dengan faktor beban tetap 0,60, puncak contoh 2030 terhitung 10.721 kW. Dengan memperhitungkan bentuk beban, puncaknya 10.136 kW dan faktor beban naik menjadi 0,635. Selisih 585 kW muncul karena pengolahan garam bekerja siang dan tidak menambah puncak malam."
+      },
+      "tips": [
+        "Minta jam kerja calon pelanggan besar secara tertulis, termasuk rencana giliran kerja malam. Pabrik yang semula hanya bekerja siang bisa menambah giliran malam saat pesanan naik, dan itu mengubah puncak sistem.",
+        "Sebelum menyerahkan profil, buat ringkasan satu halaman: energi setahun, beban puncak dan jam terjadinya, beban terendah, faktor beban, serta daftar asumsi. Pemodel PLTS dan baterai akan memeriksa angka itu lebih dulu."
+      ],
+      "cek": [
+        {
+          "q": "Hari rata-rata punya energi 96.000 kWh dan puncak malam 6.000 kW. Masuk beban siang 500 kW selama 8 jam. Berapa faktor beban harian yang baru?",
+          "a": "Energi baru = 96.000 + 500 × 8 = 100.000 kWh. Puncak tetap 6.000 kW karena beban itu tidak bekerja malam. Faktor beban = 100.000 ÷ (24 × 6.000) = 0,694, naik dari 0,667."
+        },
+        {
+          "q": "Mengapa puncak baru tidak boleh dihitung dengan menjumlahkan puncak sistem dan puncak beban baru?",
+          "a": "Karena kedua puncak belum tentu terjadi pada jam yang sama. Yang menambah puncak sistem adalah beban pelanggan itu pada jam puncak sistem, sehingga profil harus dijumlahkan jam demi jam."
+        },
+        {
+          "q": "Apa saja yang disertakan saat profil 8.760 jam diserahkan ke pemodel PLTS dan baterai?",
+          "a": "Profil dalam kW di sisi pembangkit untuk tiap skenario, ringkasan energi setahun, beban puncak, dan faktor beban, serta catatan asumsi tentang sumber bentuk, faktor bulan, besar acakan, dan daftar beban baru."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan langgam beban pada sebuah sistem kelistrikan?",
+      "o": [
+        "jumlah energi yang terjual dalam satu tahun",
+        "bentuk naik-turun beban dari jam ke jam",
+        "daftar pelanggan menurut golongan tarif",
+        "perbandingan susut jaringan terhadap produksi"
+      ],
+      "a": 1,
+      "x": "Langgam beban adalah bentuk naik-turun beban dari jam ke jam, biasanya untuk 24 jam atau diperpanjang menjadi 8.760 jam setahun. Energi terjual setahun hanya satu angka dan tidak menunjukkan bentuk. Daftar pelanggan per golongan tarif adalah data niaga. Perbandingan susut terhadap produksi adalah ukuran rugi-rugi, bukan bentuk beban."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa tujuan menormalisasi profil beban harian terhadap energi sehari?",
+      "o": [
+        "agar beban puncak selalu bernilai nol",
+        "agar data pemadaman terhapus dengan sendirinya",
+        "agar profil tidak perlu lagi diskalakan",
+        "agar bentuk terpisah dari besar, sehingga profil bisa dipakai untuk tahun dan besar beban yang berbeda"
+      ],
+      "a": 3,
+      "x": "Normalisasi memisahkan bentuk dari besar: tiap jam menjadi fraksi energi sehari, dan jumlah 24 fraksi sama dengan 1. Bentuk itu lalu bisa dikalikan dengan energi tahun mana pun. Beban puncak tidak menjadi nol. Normalisasi tidak membersihkan data pemadaman. Profil ternormalisasi justru harus diskalakan agar kembali bersatuan kW."
+    },
+    {
+      "t": "konsep",
+      "q": "Pada profil sintetis ala HOMER, apa pengaruh variabilitas harian yang diambil sekali untuk tiap hari?",
+      "o": [
+        "seluruh jam pada hari itu naik atau turun bersama, sehingga besar beban hari itu berubah",
+        "tiap jam berubah sendiri-sendiri, sehingga bentuk di dalam hari berubah",
+        "energi setahun bertambah sebesar persen variabilitas",
+        "jam puncak berpindah dari malam ke siang"
+      ],
+      "a": 0,
+      "x": "Variabilitas harian diambil sekali per hari dan dikenakan pada semua jam hari itu, sehingga yang berubah adalah besar beban hari tersebut. Perubahan tiap jam sendiri-sendiri adalah akibat variabilitas per langkah waktu. Energi setahun tidak bertambah, karena profil diskalakan kembali ke rata-rata yang diminta. Jam puncak tidak berpindah hanya karena acakan ini."
+    },
+    {
+      "t": "konsep",
+      "q": "Data apa yang dibutuhkan untuk merakit profil beban dari bawah seperti pada model RAMP?",
+      "o": [
+        "PDRB, jumlah pelanggan, dan harga listrik",
+        "energi terjual sepuluh tahun terakhir saja",
+        "kelompok pengguna, peralatan, daya, lama pakai, dan jendela waktu",
+        "harga bahan bakar dan biaya investasi pembangkit"
+      ],
+      "a": 2,
+      "x": "Rakitan peralatan stokastik membutuhkan kelompok pengguna beserta jumlahnya, lalu untuk tiap peralatan dicatat daya, lama pakai, dan jendela waktunya. PDRB, pelanggan, dan harga adalah penggerak metode ekonometrik. Energi terjual historis adalah masukan metode tren. Harga bahan bakar dan biaya investasi adalah masukan studi keekonomian, bukan profil beban."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa studi PLTS dan baterai membutuhkan profil beban per jam, bukan hanya energi tahunan?",
+      "o": [
+        "karena energi tahunan tidak bisa dihitung tanpa profil",
+        "karena profil per jam menggantikan data iradiasi matahari",
+        "karena baterai hanya bekerja pada tahun kabisat",
+        "karena PLTS berproduksi siang hari, sehingga perlu diketahui beban pada jam yang sama dan beban malam yang harus dilayani"
+      ],
+      "a": 3,
+      "x": "PLTS hanya berproduksi saat ada matahari, sedangkan beban ada sepanjang hari. Profil per jam menunjukkan berapa energi surya yang langsung terserap, berapa yang perlu disimpan, dan berapa beban malam yang tersisa. Energi tahunan bisa dihitung tanpa profil. Profil beban tidak menggantikan data iradiasi. Baterai tidak ada hubungannya dengan tahun kabisat."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa akibat masuknya beban baru yang hanya bekerja siang hari pada sistem yang puncaknya terjadi malam?",
+      "o": [
+        "puncak malam naik sebesar daya beban baru dan faktor beban turun",
+        "energi naik, puncak malam tetap, sehingga faktor beban naik",
+        "energi dan puncak sama-sama tidak berubah",
+        "puncak pindah ke dini hari"
+      ],
+      "a": 1,
+      "x": "Beban siang menambah energi tetapi tidak menyentuh jam puncak malam, sehingga puncak tetap dan faktor beban naik. Puncak malam yang naik sebesar daya beban baru adalah akibat beban malam, bukan beban siang. Energi jelas berubah karena ada pemakaian baru. Tidak ada alasan puncak berpindah ke dini hari, saat beban paling rendah."
+    },
+    {
+      "t": "hitung",
+      "q": "Fraksi pukul 19 pada sebuah profil ternormalisasi adalah 0,065 dari energi sehari. Jika energi sehari pada tahun target 140.000 kWh, berapa beban pada pukul 19?",
+      "o": [
+        "2.154 kW",
+        "5.833 kW",
+        "9.100 kW",
+        "91.000 kW"
+      ],
+      "a": 2,
+      "x": "Beban pukul 19 = 0,065 × 140.000 kWh = 9.100 kWh dalam satu jam, atau 9.100 kW. Angka 2.154 muncul bila energi dibagi 65. Angka 5.833 adalah beban rata-rata, yaitu 140.000 dibagi 24, bukan beban jam puncak. Angka 91.000 muncul dari salah menggeser koma pada fraksi."
+    },
+    {
+      "t": "hitung",
+      "q": "Jumlah energi sebuah profil 36.000 MWh dengan puncak 6.800 kW. Jika energi target tahun depan 45.000 MWh, berapa puncak setelah profil diskalakan?",
+      "o": [
+        "8.500 kW",
+        "5.440 kW",
+        "6.800 kW",
+        "9.000 kW"
+      ],
+      "a": 0,
+      "x": "Faktor skala = 45.000 ÷ 36.000 = 1,25. Puncak baru = 6.800 × 1,25 = 8.500 kW. Angka 5.440 muncul bila puncak dibagi faktor skala, padahal seharusnya dikali. Angka 6.800 berarti puncak tidak ikut diskalakan. Angka 9.000 tidak sesuai dengan faktor skala 1,25."
+    },
+    {
+      "t": "hitung",
+      "q": "Beban dasar sebuah jam 4.000 kW. Jika simpangan harian +5% dan simpangan langkah waktu −2%, dengan pengali 1 + simpangan harian + simpangan langkah waktu, berapa beban jam itu?",
+      "o": [
+        "4.280 kW",
+        "3.880 kW",
+        "4.200 kW",
+        "4.120 kW"
+      ],
+      "a": 3,
+      "x": "Pengali = 1 + 0,05 − 0,02 = 1,03. Beban = 4.000 × 1,03 = 4.120 kW. Angka 4.280 muncul bila kedua simpangan dijumlahkan sebagai positif. Angka 3.880 muncul bila tanda simpangan harian dibalik. Angka 4.200 hanya memakai simpangan harian dan melupakan simpangan langkah waktu."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebanyak 500 rumah punya penanak nasi 300 W yang menyala 1 jam dalam jendela waktu 4 jam. Berapa beban rata-rata penanak nasi kelompok itu di dalam jendelanya?",
+      "o": [
+        "150 kW",
+        "37,5 kW",
+        "9,4 kW",
+        "600 kW"
+      ],
+      "a": 1,
+      "x": "Beban rata-rata = 500 × 300 W × (1 ÷ 4) = 37.500 W, atau 37,5 kW. Angka 150 kW muncul bila semua penanak nasi dianggap menyala bersamaan. Angka 9,4 kW muncul bila hasilnya dibagi 4 sekali lagi. Angka 600 kW muncul bila daya dikali panjang jendela, padahal seharusnya dikali perbandingan lama pakai terhadap jendela."
+    },
+    {
+      "t": "hitung",
+      "q": "Hari rata-rata punya energi 96.000 kWh dengan puncak malam 6.000 kW. Jika masuk beban siang 500 kW selama 8 jam, berapa faktor beban harian yang baru?",
+      "o": [
+        "0,667",
+        "0,641",
+        "0,694",
+        "0,720"
+      ],
+      "a": 2,
+      "x": "Energi baru = 96.000 + 500 × 8 = 100.000 kWh. Puncak tetap 6.000 kW karena beban baru tidak bekerja malam. Faktor beban = 100.000 ÷ (24 × 6.000) = 0,694. Angka 0,667 adalah faktor beban sebelum beban baru. Angka 0,641 muncul bila puncak keliru dinaikkan menjadi 6.500 kW. Angka 0,720 tidak sesuai hitungan mana pun."
+    },
+    {
+      "t": "hitung",
+      "q": "Energi hari kerja 100.000 kWh dan energi akhir pekan 90.000 kWh. Berapa energi yang dipakai dalam satu minggu?",
+      "o": [
+        "680.000 kWh",
+        "700.000 kWh",
+        "665.000 kWh",
+        "190.000 kWh"
+      ],
+      "a": 0,
+      "x": "Energi seminggu = 5 × 100.000 + 2 × 90.000 = 500.000 + 180.000 = 680.000 kWh. Angka 700.000 muncul bila semua hari dianggap hari kerja. Angka 665.000 muncul bila rata-rata sederhana 95.000 dikali 7, padahal hari kerja lebih banyak. Angka 190.000 hanya menjumlahkan satu hari kerja dan satu hari akhir pekan."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah desa belum punya meter yang merekam beban per jam, tetapi ada hasil survei peralatan rumah tangga. Bagaimana cara paling tepat menyusun profil bebannya?",
+      "o": [
+        "memakai garis tren penjualan lima tahun terakhir",
+        "membagi rata energi setahun ke 8.760 jam",
+        "menunggu sampai meter dipasang beberapa tahun lagi",
+        "merakit profil dari kelompok pengguna, peralatan, daya, lama pakai, dan jendela waktunya"
+      ],
+      "a": 3,
+      "x": "Tanpa data meter, profil dirakit dari bawah memakai hasil survei: kelompok pengguna, peralatan, daya, lama pakai, dan jendela waktu, seperti cara kerja model RAMP. Garis tren hanya memberi energi tahunan, bukan bentuk per jam. Membagi rata menghilangkan puncak malam. Menunggu meter menunda studi padahal data survei sudah cukup untuk perkiraan awal."
+    },
+    {
+      "t": "kasus",
+      "q": "Setelah diberi faktor bulan dan acakan, jumlah profil 8.760 jam ternyata 3% di atas energi tahunan prakiraan. Apa tindakan yang paling tepat?",
+      "o": [
+        "menaikkan prakiraan energi tahunan sebesar 3%",
+        "mengalikan semua jam dengan energi target dibagi jumlah profil",
+        "menghapus jam dengan beban tertinggi sampai jumlahnya pas",
+        "membiarkannya karena selisih 3% tidak berarti"
+      ],
+      "a": 1,
+      "x": "Profil diskalakan kembali dengan satu faktor, yaitu energi target dibagi jumlah energi profil, sehingga bentuk dan sebarannya tetap. Prakiraan energi tidak diubah hanya karena cara menyusun profil. Menghapus jam tertinggi merusak puncak yang justru penting. Selisih 3% energi cukup besar untuk memengaruhi hitungan bahan bakar dan ukuran PLTS."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis mengulang satu profil hari rata-rata sebanyak 365 kali untuk menguji ukuran baterai. Apa kelemahan utama cara ini?",
+      "o": [
+        "semua hari menjadi sama, sehingga puncak tahunan terlalu rendah dan hari-hari sulit tidak teruji",
+        "energi setahun menjadi dua kali lipat",
+        "profil tidak bisa lagi diskalakan",
+        "jam puncak berpindah ke siang hari"
+      ],
+      "a": 0,
+      "x": "Mengulang hari rata-rata menghapus perbedaan antarhari, sehingga hari yang tinggi hilang dan puncak tahunan terhitung terlalu rendah. Baterai lalu diuji pada tahun yang terlalu tenang. Energi setahun tidak berubah, karena rata-ratanya tetap. Profil masih bisa diskalakan seperti biasa. Jam puncak juga tidak berpindah, karena bentuk hariannya sama."
+    },
+    {
+      "t": "kasus",
+      "q": "Pengolahan garam 600 kW akan bekerja pukul 06–18 pada sistem yang puncaknya pukul 19. Analis menghitung puncak baru dengan membagi energi total dengan faktor beban lama. Apa akibatnya?",
+      "o": [
+        "puncak malam terhitung terlalu rendah",
+        "energi setahun terhitung terlalu rendah",
+        "puncak malam terhitung terlalu tinggi, karena beban itu tidak bekerja pada jam puncak",
+        "hasilnya tepat, karena faktor beban tidak pernah berubah"
+      ],
+      "a": 2,
+      "x": "Membagi energi total dengan faktor beban lama mengandaikan beban baru berbentuk sama dengan beban lama. Beban siang menambah energi tanpa menambah puncak malam, sehingga cara itu menghasilkan puncak yang terlalu tinggi. Energi setahun tidak terpengaruh oleh cara menghitung puncak. Faktor beban justru berubah saat bentuk beban berubah, sehingga anggapan faktor beban tetap tidak berlaku."
+    },
+    {
+      "t": "kasus",
+      "q": "Profil yang akan diserahkan ke pemodel PLTS dan baterai diskalakan ke energi terjual 48.000 MWh, padahal susut dan pemakaian sendiri 9%. Apa masalahnya dan bagaimana memperbaikinya?",
+      "o": [
+        "tidak ada masalah, karena model menambahkan susut sendiri tanpa diberi tahu",
+        "profil terlalu besar, sehingga harus dikali 0,91",
+        "profil harus diubah menjadi rata-rata bulanan",
+        "profil terlalu kecil, sehingga harus diskalakan ke energi produksi, yaitu energi terjual dibagi 0,91"
+      ],
+      "a": 3,
+      "x": "Pembangkit harus memasok energi terjual ditambah susut dan pemakaian sendiri, sehingga profil di sisi pembangkit lebih besar daripada profil penjualan. Energi produksi = 48.000 ÷ 0,91, sekitar 52.747 MWh. Mengalikan dengan 0,91 justru memperkecil lagi. Tidak aman mengandaikan model menambahkan susut sendiri. Rata-rata bulanan menghilangkan bentuk per jam yang dibutuhkan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan kerja yang benar untuk menyusun profil 8.760 jam dari prakiraan tahunan?",
+      "o": [
+        "tambahkan beban baru, lalu susun profil harian, lalu kumpulkan data",
+        "susun profil harian ternormalisasi, beri faktor jenis hari dan musim, skalakan ke energi target, lalu tambahkan beban baru",
+        "skalakan ke energi target, lalu kumpulkan data per jam",
+        "serahkan ke model PLTS, lalu periksa jumlah energinya"
+      ],
+      "a": 1,
+      "x": "Urutannya dimulai dari profil harian ternormalisasi, lalu faktor jenis hari dan musim, penskalaan ke energi target, dan terakhir penambahan beban baru jam demi jam. Beban baru tidak bisa ditambahkan sebelum profil sistem ada. Penskalaan tidak mungkin dilakukan sebelum ada data bentuk. Jumlah energi diperiksa sebelum profil diserahkan, bukan sesudahnya."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan penyusunan profil sintetis dengan cara kerja ala HOMER?",
+      "o": [
+        "skalakan lebih dulu, lalu tentukan profil harian, lalu beri acakan",
+        "beri acakan pada energi tahunan, lalu bagi rata ke 8.760 jam",
+        "masukkan profil harian, beri acakan harian dan per langkah waktu, lalu skalakan ke rata-rata tahunan yang diminta",
+        "hitung faktor beban, lalu hapus jam yang berada di atas rata-rata"
+      ],
+      "a": 2,
+      "x": "Profil sintetis dimulai dari profil harian, lalu tiap jam dikalikan pengali acak dari variabilitas harian dan per langkah waktu, dan terakhir seluruh profil diskalakan ke rata-rata tahunan yang diminta. Penskalaan dilakukan di akhir karena acakan bisa menggeser rata-rata. Membagi rata energi menghilangkan bentuk harian. Menghapus jam di atas rata-rata merusak puncak."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa langkah pemeriksaan yang tepat sebelum profil 8.760 jam diserahkan ke pemodel PLTS dan baterai?",
+      "o": [
+        "memastikan jumlah energi sama dengan target, puncak dan faktor beban masuk akal, serta catatan asumsi lengkap",
+        "memastikan semua hari punya profil yang persis sama",
+        "memastikan beban puncak sama dengan daya mampu pembangkit",
+        "memastikan profil memakai energi terjual tanpa susut"
+      ],
+      "a": 0,
+      "x": "Sebelum diserahkan, profil diperiksa jumlah energinya terhadap target, kewajaran puncak dan faktor bebannya, serta kelengkapan catatan asumsinya. Hari yang persis sama justru tanda profil terlalu halus. Beban puncak tidak harus sama dengan daya mampu pembangkit; perbandingan itu dilakukan di neraca daya. Profil untuk model PLTS dan baterai harus di sisi pembangkit, jadi susut ikut dihitung."
+    }
+  ]
+}

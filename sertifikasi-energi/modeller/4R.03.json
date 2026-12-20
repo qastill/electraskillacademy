@@ -1,0 +1,1217 @@
+{
+ "kode": "4R.03",
+ "judul": "Model PLTD dan Baterai: Konsumsi Bahan Bakar Spesifik, Beban Minimum, Efisiensi, dan Umur Baterai",
+ "acuan": "HOMER (kurva bahan bakar, model baterai) · lembar data pabrikan",
+ "sumber": "Dokumentasi HOMER (kurva bahan bakar generator dengan koefisien titik potong dan kemiringan, rasio beban minimum, serta umur baterai dari throughput dan umur apung); lembar data pabrikan mesin diesel dan baterai sebagai sumber angka nyata yang harus dicari peserta.",
+ "elemen": [
+  "Menyusun kurva bahan bakar PLTD dari konsumsi tanpa beban dan kemiringan",
+  "Menghitung konsumsi bahan bakar spesifik dan biaya bahan bakar pada beban parsial",
+  "Menerapkan batas beban minimum dan menentukan jumlah unit PLTD yang menyala",
+  "Memodelkan baterai: energi, daya, kedalaman pengosongan, efisiensi pulang-pergi, dan umur"
+ ],
+ "bukti": "Lembar model komponen untuk satu sistem pulau: kurva bahan bakar tiap unit PLTD beserta sumber datanya, tabel konsumsi spesifik per tingkat beban, aturan beban minimum dan jumlah unit menyala, serta lembar baterai yang memuat energi terpakai, daya, efisiensi pulang-pergi, dan perkiraan umur.",
+ "tujuan": [
+  "Menjelaskan kurva bahan bakar garis lurus dan menghitung konsumsi spesifik pada berbagai tingkat beban",
+  "Menjelaskan alasan batas beban minimum PLTD dan akibatnya bagi PLTS yang bisa diserap",
+  "Menentukan jumlah unit PLTD yang menyala untuk beban dan cadangan tertentu",
+  "Menghitung energi terpakai, lama pengosongan, rugi pulang-pergi, dan umur baterai"
+ ],
+ "konsep": [
+  "Model PLTD yang paling sederhana adalah kurva bahan bakar berbentuk garis lurus. Konsumsi per jam = konsumsi tanpa beban + kemiringan × daya keluaran. Konsumsi tanpa beban adalah bahan bakar yang terpakai selama mesin berputar, walau dayanya nol. Kemiringan adalah tambahan bahan bakar untuk tiap kWh yang dihasilkan. HOMER memakai bentuk yang sama dengan dua koefisien. Untuk kasus latihan dipakai angka contoh: unit 1.200 kW, konsumsi tanpa beban 36 liter per jam, dan kemiringan 0,235 liter per kWh.",
+  "Dari kurva itu lahir konsumsi bahan bakar spesifik, yaitu liter per kWh. Nilainya tidak tetap. Pada beban penuh, unit contoh memakai 0,265 liter per kWh. Pada beban 30%, angkanya naik menjadi 0,335 liter per kWh. Penyebabnya konsumsi tanpa beban dibagi ke kWh yang lebih sedikit. Selain boros, beban rendah yang lama merusak mesin. Karena itu pabrikan menetapkan batas beban minimum, umumnya sekitar 30% sampai 50% daya terpasang. Batas ini menentukan berapa banyak PLTS yang bisa diserap sistem pada siang hari.",
+  "Sistem pulau biasanya punya beberapa unit PLTD. Pemodel harus menentukan berapa unit yang menyala tiap jam. Aturannya: daya mampu unit yang menyala harus menutup beban ditambah cadangan putar, dan tiap unit tidak boleh di bawah beban minimumnya. Terlalu banyak unit menyala berarti tiap unit berbeban rendah dan konsumsi tanpa beban berlipat. Terlalu sedikit berarti tidak ada cadangan saat satu unit lepas. Kasus latihan menganggap enam unit seragam 1.200 kW dengan daya mampu 7.200 kW.",
+  "Baterai punya dua ukuran yang berbeda: kapasitas energi dalam kWh dan kapasitas daya dalam kW. Perbandingan keduanya memberi lama pengosongan dan laju C. Tidak semua energi nominal boleh dipakai, karena ada batas kedalaman pengosongan. Tidak semua energi yang masuk keluar lagi, karena ada rugi yang dinyatakan dengan efisiensi pulang-pergi. Baterai juga menua, baik karena waktu maupun karena pemakaian. Model harus memuat keempat hal itu agar penghematan bahan bakar dan biaya penggantian tidak salah hitung."
+ ],
+ "map": {
+  "c": "Model PLTD dan baterai",
+  "b": [
+   {
+    "t": "Kurva bahan bakar",
+    "l": [
+     "Konsumsi tanpa beban, liter per jam",
+     "Kemiringan, liter per kWh",
+     "Garis lurus dari data uji atau log"
+    ]
+   },
+   {
+    "t": "Konsumsi spesifik",
+    "l": [
+     "Liter per kWh naik di beban rendah",
+     "Biaya = konsumsi spesifik × harga",
+     "Tiap unit menyala menambah boros"
+    ]
+   },
+   {
+    "t": "Beban minimum dan unit",
+    "l": [
+     "Batas umum 30–50% daya terpasang",
+     "Membatasi PLTS yang bisa diserap",
+     "Unit menyala ≥ beban + cadangan"
+    ]
+   },
+   {
+    "t": "Energi dan daya baterai",
+    "l": [
+     "kWh untuk lama, kW untuk besar",
+     "Laju C = daya ÷ energi",
+     "Energi terpakai = nominal × DoD"
+    ]
+   },
+   {
+    "t": "Efisiensi dan umur",
+    "l": [
+     "Pulang-pergi = keluar ÷ masuk",
+     "Penuaan kalender dan siklus",
+     "Umur = yang lebih pendek"
+    ]
+   }
+  ]
+ },
+ "kunci": [
+  "Konsumsi bahan bakar (liter per jam) = konsumsi tanpa beban × jumlah unit menyala + kemiringan × daya keluaran total",
+  "Konsumsi bahan bakar spesifik (liter per kWh) = konsumsi per jam ÷ daya keluaran; biaya bahan bakar per kWh = konsumsi spesifik × harga per liter",
+  "Beban minimum unit = rasio beban minimum × daya terpasang; PLTS yang bisa diserap = beban − beban minimum semua unit yang menyala",
+  "Jumlah unit menyala = bilangan bulat terkecil yang daya mampunya ≥ beban + cadangan putar",
+  "Energi terpakai baterai = energi nominal × kedalaman pengosongan; laju C = daya ÷ energi nominal",
+  "Umur baterai = yang lebih pendek antara umur kalender dan throughput seumur hidup ÷ throughput per tahun"
+ ],
+ "praktik": [
+  "Kumpulkan data daya dan liter per jam tiap unit PLTD pada beberapa tingkat beban, dari uji pabrik atau log harian",
+  "Tarik garis lurus melalui data itu, lalu catat konsumsi tanpa beban dan kemiringannya sebagai masukan model",
+  "Buat tabel konsumsi spesifik dan biaya bahan bakar per kWh pada beban 30%, 50%, 75%, dan 100%",
+  "Tetapkan rasio beban minimum dari keterangan pabrikan dan susun aturan jumlah unit menyala per rentang beban",
+  "Isi lembar baterai: energi nominal, daya, kedalaman pengosongan, efisiensi pulang-pergi, jumlah siklus, dan umur kalender",
+  "Masukkan angka-angka itu ke Lab Analisis PLTS + Baterai dan periksa apakah konsumsi bahan bakar tahun dasar cocok dengan catatan"
+ ],
+ "salah": [
+  "Memakai satu angka liter per kWh untuk semua tingkat beban, sehingga borosnya operasi beban rendah tidak terlihat",
+  "Mengabaikan batas beban minimum, sehingga model membiarkan PLTD turun ke beberapa persen saat PLTS tinggi",
+  "Menyamakan kWh nominal baterai dengan energi yang bisa dipakai, tanpa kedalaman pengosongan dan rugi pulang-pergi",
+  "Menganggap baterai bertahan sepanjang umur proyek tanpa menghitung penuaan dan biaya penggantian"
+ ],
+ "video": [],
+ "visual": {
+  "analogi": "Mesin diesel mirip mobil yang terjebak macet. Saat berhenti pun mesinnya tetap minum bensin, dan itulah konsumsi tanpa beban. Makin pelan mobil berjalan, makin boros hitungan liter per kilometernya. Baterai mirip tandon air dengan pipa: isi tandon adalah kWh, besar pipa adalah kW. Tandon tidak boleh dikuras sampai kering, sebagian air tercecer saat diisi dan dialirkan, dan dindingnya lapuk seiring waktu.",
+  "angka": [
+   [
+    "36",
+    "liter per jam",
+    "konsumsi tanpa beban contoh untuk unit 1.200 kW"
+   ],
+   [
+    "0,27",
+    "liter per kWh",
+    "konsumsi spesifik contoh pada pembebanan sekitar 85%"
+   ],
+   [
+    "30",
+    "%",
+    "beban minimum contoh; rentang umum sekitar 30% sampai 50%"
+   ],
+   [
+    "90",
+    "%",
+    "efisiensi pulang-pergi baterai contoh"
+   ]
+  ],
+  "masuk": [
+   "Data uji atau log: daya dan liter per jam tiap unit PLTD",
+   "Keterangan pabrikan: beban minimum, siklus, umur kalender",
+   "Spesifikasi baterai: kWh, kW, DoD, efisiensi pulang-pergi"
+  ],
+  "keluar": [
+   "Kurva bahan bakar dan tabel konsumsi spesifik per beban",
+   "Aturan beban minimum dan jumlah unit menyala",
+   "Lembar baterai: energi terpakai, rugi, dan perkiraan umur"
+  ],
+  "alur": [
+   [
+    "mulai",
+    "Kumpulkan data unit PLTD dan spesifikasi baterai"
+   ],
+   [
+    "proses",
+    "Susun kurva bahan bakar",
+    "Konsumsi tanpa beban dan kemiringan tiap unit"
+   ],
+   [
+    "putus",
+    "Kurva cocok dengan catatan bahan bakar?",
+    "Periksa ulang data log, meter bahan bakar, dan satuan"
+   ],
+   [
+    "proses",
+    "Tetapkan beban minimum dan aturan unit",
+    "Jumlah unit menyala per rentang beban"
+   ],
+   [
+    "proses",
+    "Isi parameter baterai",
+    "Energi, daya, DoD, efisiensi pulang-pergi"
+   ],
+   [
+    "proses",
+    "Hitung umur baterai",
+    "Bandingkan umur siklus dan umur kalender"
+   ],
+   [
+    "dok",
+    "Lembar model PLTD dan baterai beserta sumbernya"
+   ],
+   [
+    "selesai",
+    "Pakai model komponen dalam simulasi operasi per jam"
+   ]
+  ],
+  "grafik": {
+   "judul": "Konsumsi bahan bakar spesifik unit 1.200 kW menurut pembebanan (angka contoh)",
+   "satuan": "liter per kWh",
+   "data": [
+    [
+     "25%",
+     0.355
+    ],
+    [
+     "30%",
+     0.335
+    ],
+    [
+     "50%",
+     0.295
+    ],
+    [
+     "75%",
+     0.275
+    ],
+    [
+     "100%",
+     0.265
+    ]
+   ],
+   "catatan": "Angka contoh dari kurva garis lurus: 36 liter per jam tanpa beban ditambah 0,235 liter per kWh. Makin rendah pembebanan, makin boros tiap kWh. Mesin nyata punya kurva sendiri, lihat data uji pabrikannya."
+  },
+  "istilah": [
+   [
+    "Konsumsi tanpa beban",
+    "Bahan bakar per jam yang terpakai selama mesin berputar walau daya keluarannya nol."
+   ],
+   [
+    "Konsumsi bahan bakar spesifik",
+    "Liter bahan bakar untuk tiap kWh listrik yang dihasilkan; naik saat mesin berbeban rendah."
+   ],
+   [
+    "Beban minimum",
+    "Batas daya terendah yang diizinkan untuk operasi terus-menerus, dinyatakan sebagai persen daya terpasang."
+   ],
+   [
+    "Kedalaman pengosongan (DoD)",
+    "Bagian energi nominal baterai yang boleh dikeluarkan dalam satu siklus."
+   ],
+   [
+    "Efisiensi pulang-pergi",
+    "Energi yang keluar dari baterai dibagi energi yang dimasukkan untuk mengisinya."
+   ]
+  ],
+  "detail": [
+   "Kurva bahan bakar cukup ditulis dengan dua angka: konsumsi tanpa beban dan kemiringan.",
+   "Konsumsi spesifik naik di beban rendah, sehingga tiap unit tambahan yang menyala menambah boros.",
+   "Beban minimum melindungi mesin, tetapi membatasi PLTS yang bisa diserap dan menentukan jumlah unit menyala.",
+   "Energi baterai menentukan lama pasokan, daya menentukan besar pasokan, dan DoD menentukan energi terpakai.",
+   "Rugi pulang-pergi dan penuaan menentukan penghematan nyata serta kapan baterai harus diganti."
+  ]
+ },
+ "pendalaman": [
+  {
+   "h": "1. Kurva bahan bakar PLTD: konsumsi tanpa beban dan kemiringan",
+   "intinya": "Konsumsi bahan bakar mesin diesel bisa didekati dengan garis lurus. Ada bagian tetap yang terpakai selama mesin menyala, dan ada bagian yang naik sebanding dengan daya keluaran. Dua angka itu cukup untuk memodelkan satu unit.",
+   "istilah": [
+    {
+     "t": "Kurva bahan bakar",
+     "d": "Hubungan antara daya keluaran sebuah mesin dan konsumsi bahan bakarnya per jam. Dalam model sederhana berbentuk garis lurus."
+    },
+    {
+     "t": "Konsumsi tanpa beban",
+     "d": "Titik potong kurva pada daya nol. Bahan bakar ini dipakai untuk memutar mesin, pompa, kipas, dan mengatasi gesekan."
+    },
+    {
+     "t": "Kemiringan kurva",
+     "d": "Tambahan bahan bakar untuk tiap tambahan 1 kWh keluaran, dalam liter per kWh. Disebut juga konsumsi marjinal."
+    }
+   ],
+   "p": [
+    {
+     "k": "Apa itu kurva bahan bakar",
+     "t": "Kurva bahan bakar menjawab satu pertanyaan: berapa liter per jam yang dipakai mesin pada daya tertentu. Bila data uji sebuah mesin diesel diplot, titik-titiknya hampir membentuk garis lurus. Garis itu tidak berangkat dari nol. Pada daya nol pun mesin tetap memakai bahan bakar. Karena itu model memakai rumus: konsumsi (liter per jam) = konsumsi tanpa beban + kemiringan × daya keluaran (kW). Bentuk ini mudah dihitung dan cukup teliti untuk studi pra-kelayakan."
+    },
+    {
+     "k": "Dua angka kunci",
+     "t": "Angka pertama adalah konsumsi tanpa beban, dalam liter per jam. Bahan bakar ini dipakai untuk mengatasi gesekan dan memutar pompa serta kipas. Angka kedua adalah kemiringan, dalam liter per kWh. Ini tambahan bahan bakar untuk tiap kWh yang dihasilkan. HOMER menulis konsumsi tanpa beban sebagai koefisien per kW daya terpasang. Dengan begitu satu koefisien bisa dipakai untuk mesin berbagai ukuran. Unit contoh 1.200 kW memakai koefisien 0,03 liter per jam per kW, atau 36 liter per jam."
+    },
+    {
+     "k": "Cara mendapat angkanya",
+     "t": "Sumber terbaik adalah data uji pabrikan, yang biasanya mencatat konsumsi pada beban 50%, 75%, dan 100%. Sumber kedua adalah log harian pembangkit: daya tiap jam dan pemakaian bahan bakar dari meter alir. Plot pasangan daya dan liter per jam, lalu tarik garis lurus yang paling pas. Bila hanya ada dua titik, kemiringan adalah selisih konsumsi dibagi selisih daya. Konsumsi tanpa beban didapat dengan menarik garis itu mundur ke daya nol."
+    },
+    {
+     "k": "Batas model garis lurus",
+     "t": "Garis lurus adalah pendekatan. Kurva mesin nyata sedikit melengkung, terutama di beban sangat rendah dan mendekati beban penuh. Mesin tua, saringan kotor, dan mutu bahan bakar yang buruk menggeser kurva ke atas. Suhu udara dan ketinggian tempat juga berpengaruh. Karena itu kurva dari brosur perlu dicocokkan dengan catatan pemakaian nyata. Bila konsumsi tahunan hasil model jauh berbeda dari catatan pembangkit, kurvanya yang harus diperiksa lebih dulu."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Seorang pemodel menerima catatan bulanan sebuah PLTD pulau. Catatannya hanya memuat total kWh dan total liter. Dari situ ia mendapat rata-rata 0,27 liter per kWh, tetapi tidak tahu bentuk kurvanya. Ia lalu meminta lembar uji tiap unit dan log daya per jam selama satu minggu. Dari data itu ia menyusun garis lurus untuk tiap unit. Setelah dicoba, model menghasilkan konsumsi bulanan yang selisihnya kecil dari catatan. Barulah kurva itu dipakai untuk menilai skenario PLTS."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Pembebanan",
+     "Daya keluaran (kW)",
+     "Konsumsi (liter per jam)",
+     "Konsumsi spesifik (liter per kWh)"
+    ],
+    "rows": [
+     [
+      "0% (tanpa beban)",
+      "0",
+      "36,0",
+      "tidak terdefinisi"
+     ],
+     [
+      "25%",
+      "300",
+      "106,5",
+      "0,355"
+     ],
+     [
+      "30%",
+      "360",
+      "120,6",
+      "0,335"
+     ],
+     [
+      "50%",
+      "600",
+      "177,0",
+      "0,295"
+     ],
+     [
+      "75%",
+      "900",
+      "247,5",
+      "0,275"
+     ],
+     [
+      "85%",
+      "1.020",
+      "275,7",
+      "0,270"
+     ],
+     [
+      "100%",
+      "1.200",
+      "318,0",
+      "0,265"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Lembar uji sebuah unit PLTD 1.200 kW mencatat dua titik (angka contoh): 177 liter per jam pada 600 kW dan 318 liter per jam pada 1.200 kW. Susun kurva bahan bakarnya, lalu hitung konsumsi dan konsumsi spesifik pada 900 kW.",
+    "langkah": [
+     "Kemiringan = (318 − 177) ÷ (1.200 − 600) = 141 ÷ 600 = 0,235 liter per kWh.",
+     "Konsumsi tanpa beban = 177 − 0,235 × 600 = 177 − 141 = 36 liter per jam.",
+     "Koefisien per kW daya terpasang = 36 ÷ 1.200 = 0,03 liter per jam per kW.",
+     "Konsumsi pada 900 kW = 36 + 0,235 × 900 = 36 + 211,5 = 247,5 liter per jam.",
+     "Konsumsi spesifik pada 900 kW = 247,5 ÷ 900 = 0,275 liter per kWh."
+    ],
+    "hasil": "Kurva unit contoh ini: konsumsi = 36 + 0,235 × daya. Pada 900 kW unit memakai 247,5 liter per jam, atau 0,275 liter per kWh. Konsumsi tanpa beban 36 liter per jam setara sekitar 11% dari konsumsi beban penuh 318 liter per jam."
+   },
+   "tips": [
+    "Periksa satuan di lembar uji pabrikan. Banyak lembar uji menulis konsumsi dalam gram per kWh atau kilogram per jam. Ubah dulu ke liter dengan massa jenis bahan bakar yang dipakai di pembangkit itu.",
+    "Bila log pembangkit hanya mencatat liter per hari, minta operator mencatat daya dan angka meter alir tiap jam selama beberapa hari. Data pendek yang rapi lebih berguna daripada rata-rata tahunan."
+   ],
+   "cek": [
+    {
+     "q": "Apa arti konsumsi tanpa beban dalam kurva bahan bakar?",
+     "a": "Bahan bakar per jam yang tetap terpakai selama mesin berputar walau daya keluarannya nol. Bahan bakar itu dipakai untuk mengatasi gesekan dan memutar peralatan bantu mesin."
+    },
+    {
+     "q": "Sebuah unit punya konsumsi tanpa beban 15 liter per jam dan kemiringan 0,24 liter per kWh. Berapa konsumsinya pada 300 kW?",
+     "a": "Konsumsi = 15 + 0,24 × 300 = 15 + 72 = 87 liter per jam. Konsumsi spesifiknya 87 ÷ 300 = 0,29 liter per kWh."
+    },
+    {
+     "q": "Mengapa kurva dari brosur perlu dicocokkan dengan catatan pembangkit?",
+     "a": "Karena mesin nyata dipengaruhi umur, perawatan, mutu bahan bakar, dan suhu udara. Kurva brosur menggambarkan mesin baru pada kondisi uji, sehingga konsumsi nyata bisa lebih tinggi."
+    }
+   ]
+  },
+  {
+   "h": "2. Konsumsi bahan bakar spesifik pada beban parsial dan biaya bahan bakar",
+   "intinya": "Konsumsi spesifik adalah liter per kWh. Nilainya naik saat mesin berbeban rendah karena konsumsi tanpa beban dibagi ke kWh yang lebih sedikit. Tiap unit tambahan yang menyala menambah konsumsi tanpa beban.",
+   "istilah": [
+    {
+     "t": "Konsumsi bahan bakar spesifik",
+     "d": "Bahan bakar per kWh listrik, dalam liter per kWh. Dalam literatur disebut specific fuel consumption, disingkat SFC."
+    },
+    {
+     "t": "Beban parsial",
+     "d": "Keadaan saat mesin bekerja di bawah daya terpasangnya, misalnya pada 50% atau 30%."
+    },
+    {
+     "t": "Pembebanan",
+     "d": "Daya keluaran dibagi daya terpasang unit yang menyala, dinyatakan dalam persen."
+    }
+   ],
+   "p": [
+    {
+     "k": "Dari kurva ke konsumsi spesifik",
+     "t": "Konsumsi bahan bakar spesifik adalah konsumsi per jam dibagi daya keluaran. Dengan kurva garis lurus, rumusnya menjadi: konsumsi spesifik = konsumsi tanpa beban ÷ daya + kemiringan. Bagian kedua tetap. Bagian pertama membesar saat daya mengecil. Untuk unit contoh, konsumsi spesifik pada beban penuh 0,265 liter per kWh. Pada beban 50% nilainya 0,295. Pada beban 30% nilainya 0,335. Jadi kWh yang dihasilkan pada beban rendah lebih mahal bahan bakarnya."
+    },
+    {
+     "k": "Arti angka rata-rata 0,27",
+     "t": "Kasus latihan memakai konsumsi spesifik rata-rata 0,27 liter per kWh. Angka contoh itu cocok dengan unit yang dibebani sekitar 85%. Angka rata-rata berguna untuk menghitung bahan bakar tahun dasar. Tetapi angka itu tidak boleh dipakai begitu saja untuk skenario PLTS. Saat PLTS masuk, PLTD lebih sering berbeban rendah. Konsumsi spesifiknya naik. Akibatnya penghematan liter lebih kecil daripada penurunan kWh PLTD. Hanya model dengan kurva bahan bakar yang bisa menangkap hal ini."
+    },
+    {
+     "k": "Biaya bahan bakar per kWh",
+     "t": "Biaya bahan bakar per kWh adalah konsumsi spesifik dikali harga per liter. Kasus latihan memakai harga contoh Rp 12.960 per liter sampai di pembangkit. Pada 0,27 liter per kWh, biayanya sekitar Rp 3.500 per kWh. Pada beban 30%, biayanya naik menjadi sekitar Rp 4.342 per kWh. Harga di pulau kecil memuat ongkos angkut laut dan penyimpanan. Karena itu pakai harga sampai di tangki pembangkit, bukan harga di depo asal."
+    },
+    {
+     "k": "Pengaruh jumlah unit menyala",
+     "t": "Pada sistem dengan beberapa unit, konsumsi tanpa beban dihitung untuk tiap unit yang menyala. Rumusnya: konsumsi total = jumlah unit menyala × konsumsi tanpa beban + kemiringan × daya total. Bagian kedua tidak bergantung pada jumlah unit. Jadi untuk beban yang sama, tiap unit tambahan menambah 36 liter per jam pada kasus contoh. Dalam setahun, satu unit yang menyala terus tanpa perlu memboroskan sekitar 315.000 liter. Inilah alasan penjadwalan unit penting bagi biaya."
+    },
+    {
+     "k": "Hubungan dengan efisiensi mesin",
+     "t": "Konsumsi spesifik adalah cermin efisiensi. Satu liter minyak solar mengandung energi sekitar 10 kWh, sebagai angka pendekatan. Pada 0,27 liter per kWh, mesin memakai sekitar 2,7 kWh energi bahan bakar untuk tiap 1 kWh listrik. Efisiensinya sekitar 37%. Pada beban 30% dengan 0,335 liter per kWh, efisiensi turun menjadi sekitar 30%. Sisa energi terbuang sebagai panas di gas buang dan air pendingin."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Unit menyala",
+     "Pembebanan",
+     "Konsumsi (liter per jam)",
+     "Konsumsi spesifik (liter per kWh)",
+     "Biaya bahan bakar (Rp per kWh)"
+    ],
+    "rows": [
+     [
+      "3",
+      "83,3%",
+      "813",
+      "0,271",
+      "3.512"
+     ],
+     [
+      "4",
+      "62,5%",
+      "849",
+      "0,283",
+      "3.668"
+     ],
+     [
+      "5",
+      "50,0%",
+      "885",
+      "0,295",
+      "3.823"
+     ],
+     [
+      "6",
+      "41,7%",
+      "921",
+      "0,307",
+      "3.979"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Beban sistem 3.000 kW dipasok unit PLTD 1.200 kW dengan konsumsi tanpa beban 36 liter per jam per unit dan kemiringan 0,235 liter per kWh. Harga bahan bakar Rp 12.960 per liter (semua angka contoh). Bandingkan operasi dengan tiga unit dan empat unit.",
+    "langkah": [
+     "Tiga unit: konsumsi = 3 × 36 + 0,235 × 3.000 = 108 + 705 = 813 liter per jam.",
+     "Konsumsi spesifik tiga unit = 813 ÷ 3.000 = 0,271 liter per kWh; pembebanan = 3.000 ÷ 3.600 = 83,3%.",
+     "Empat unit: konsumsi = 4 × 36 + 705 = 849 liter per jam.",
+     "Konsumsi spesifik empat unit = 849 ÷ 3.000 = 0,283 liter per kWh; pembebanan = 3.000 ÷ 4.800 = 62,5%.",
+     "Selisih = 849 − 813 = 36 liter per jam, atau 36 × Rp 12.960 = Rp 466.560 per jam."
+    ],
+    "hasil": "Untuk beban yang sama, empat unit memakai 36 liter per jam lebih banyak daripada tiga unit, senilai sekitar Rp 466.560 per jam. Selisihnya persis konsumsi tanpa beban satu unit. Unit keempat hanya layak dinyalakan bila cadangannya memang dibutuhkan."
+   },
+   "tips": [
+    "Saat memeriksa data pembangkit, hitung konsumsi spesifik per bulan. Bulan dengan angka yang melonjak sering menandakan banyak jam operasi beban rendah, meter alir bermasalah, atau kebocoran bahan bakar.",
+    "Jangan membandingkan konsumsi spesifik dua pembangkit tanpa melihat pembebanannya. Mesin yang lebih efisien bisa tampak lebih boros bila dioperasikan pada beban rendah."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa konsumsi spesifik naik saat mesin dibebani rendah?",
+     "a": "Karena konsumsi tanpa beban tetap sama, tetapi dibagi ke kWh yang lebih sedikit. Bagian tetap per kWh membesar, sedangkan kemiringan tidak berubah."
+    },
+    {
+     "q": "Dua unit 1.200 kW memasok 2.000 kW. Konsumsi tanpa beban 36 liter per jam per unit dan kemiringan 0,235 liter per kWh. Berapa konsumsi spesifiknya?",
+     "a": "Konsumsi = 2 × 36 + 0,235 × 2.000 = 72 + 470 = 542 liter per jam. Konsumsi spesifik = 542 ÷ 2.000 = 0,271 liter per kWh."
+    },
+    {
+     "q": "Mengapa penghematan liter bahan bakar bisa lebih kecil daripada penurunan kWh PLTD setelah PLTS masuk?",
+     "a": "Karena PLTD lebih sering bekerja pada beban rendah, sehingga konsumsi spesifiknya naik. Tiap kWh PLTD yang tersisa memerlukan bahan bakar lebih banyak daripada sebelumnya."
+    }
+   ]
+  },
+  {
+   "h": "3. Batas beban minimum PLTD",
+   "intinya": "Mesin diesel tidak boleh lama bekerja pada beban sangat rendah. Pabrikan menetapkan batas beban minimum, umumnya sekitar 30% sampai 50% daya terpasang. Batas ini membatasi PLTS yang bisa diserap sistem.",
+   "istilah": [
+    {
+     "t": "Rasio beban minimum",
+     "d": "Beban terendah yang diizinkan untuk operasi terus-menerus, dibagi daya terpasang unit. Misalnya 30% untuk unit 1.200 kW berarti 360 kW."
+    },
+    {
+     "t": "Unit wajib menyala",
+     "d": "Unit yang harus tetap beroperasi untuk menjaga tegangan, frekuensi, dan cadangan sistem, walau energinya sedang tidak dibutuhkan."
+    },
+    {
+     "t": "Pembatasan PLTS",
+     "d": "Penurunan keluaran PLTS di bawah kemampuannya karena sistem tidak bisa menyerap seluruhnya. Energi yang tidak dihasilkan disebut energi terbuang."
+    }
+   ],
+   "p": [
+    {
+     "k": "Mengapa ada batas minimum",
+     "t": "Pada beban sangat rendah, suhu ruang bakar mesin diesel turun. Pembakaran menjadi kurang sempurna. Sisa bahan bakar dan jelaga menumpuk di ruang bakar, katup, dan saluran gas buang. Pelumas bisa tercemar bahan bakar. Dalam jangka panjang, keausan bertambah dan biaya pemeliharaan naik. Karena itu pabrikan menetapkan beban minimum untuk operasi terus-menerus. Operasi sebentar di bawah batas biasanya masih diizinkan, misalnya saat mesin baru dinyalakan."
+    },
+    {
+     "k": "Berapa besarnya",
+     "t": "Batasnya berbeda antarmesin. Rentang yang umum ditemui sekitar 30% sampai 50% daya terpasang. Sebagian mesin dirancang untuk beban rendah dan punya batas di bawah itu. Angka pastinya harus diambil dari keterangan pabrikan atau buku pedoman operasi. Kasus latihan memakai angka contoh 30%. Untuk unit 1.200 kW, beban minimumnya 360 kW. Bila dua unit menyala, beban minimum gabungannya 720 kW."
+    },
+    {
+     "k": "Akibat bagi PLTS",
+     "t": "Pada sistem tanpa baterai, PLTD yang menyala harus tetap memikul beban minimumnya. Sisa beban itulah yang bisa diisi PLTS. Rumusnya: PLTS yang bisa diserap = beban − beban minimum semua unit yang menyala. Bila kemampuan PLTS lebih besar, kelebihannya harus dibatasi. Makin banyak unit yang wajib menyala, makin kecil ruang untuk PLTS. Jadi batas beban minimum sering menjadi pembatas porsi energi surya, bukan luas lahan atau jumlah modul."
+    },
+    {
+     "k": "Cara memodelkannya",
+     "t": "Dalam model per jam, beban minimum ditulis sebagai kendala. Daya tiap unit yang menyala tidak boleh di bawah rasio beban minimum dikali daya terpasangnya. HOMER menyediakan masukan rasio beban minimum untuk tiap generator. Model lalu memutuskan tiap jam: menyalakan unit pada beban minimum dan membuang kelebihan PLTS, atau mematikan unit bila aturan operasi mengizinkan. Pilihan kedua memerlukan baterai dan inverter pembentuk jaringan."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Sebuah sistem pulau memasang PLTS tanpa baterai. Pada siang yang cerah, operator melihat daya PLTD turun sampai seperlima daya terpasang. Setelah beberapa bulan, gas buang mesin menjadi hitam dan pemakaian pelumas naik. Tim pemeliharaan lalu menetapkan batas beban minimum dan mengatur pengendali PLTS. Sejak itu PLTS dibatasi pada jam-jam tertentu. Energi surya yang terbuang menjadi alasan kuat untuk menambah baterai pada tahap berikutnya."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Unit menyala",
+     "Daya mampu (kW)",
+     "Beban minimum gabungan pada 30% (kW)",
+     "PLTS yang bisa diserap saat beban 4.200 kW (kW)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.200",
+      "360",
+      "3.840"
+     ],
+     [
+      "2",
+      "2.400",
+      "720",
+      "3.480"
+     ],
+     [
+      "3",
+      "3.600",
+      "1.080",
+      "3.120"
+     ],
+     [
+      "4",
+      "4.800",
+      "1.440",
+      "2.760"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Pada satu jam siang, beban sistem 4.200 kW dan PLTS mampu menghasilkan 3.900 kW. Unit PLTD 1.200 kW punya beban minimum 30%, dan sistem belum punya baterai (angka contoh). Hitung pembatasan PLTS bila satu unit menyala dan bila dua unit menyala.",
+    "langkah": [
+     "Beban minimum satu unit = 30% × 1.200 = 360 kW.",
+     "Satu unit menyala: PLTS yang bisa diserap = 4.200 − 360 = 3.840 kW.",
+     "Pembatasan PLTS = 3.900 − 3.840 = 60 kW.",
+     "Dua unit menyala: beban minimum gabungan = 2 × 360 = 720 kW; PLTS yang bisa diserap = 4.200 − 720 = 3.480 kW.",
+     "Pembatasan PLTS = 3.900 − 3.480 = 420 kW."
+    ],
+    "hasil": "Dengan satu unit menyala, PLTS dibatasi 60 kW. Dengan dua unit menyala, PLTS dibatasi 420 kW. Menambah satu unit yang wajib menyala membuang 360 kW daya surya pada jam itu, sama dengan beban minimum unit tambahan."
+   },
+   "tips": [
+    "Tanyakan batas beban minimum kepada bagian pemeliharaan, bukan hanya melihat brosur. Mesin tua sering dioperasikan dengan batas yang lebih tinggi daripada angka pabrikan demi menjaga kondisi mesin.",
+    "Catat juga aturan operasi setempat tentang jumlah unit yang wajib menyala. Di banyak PLTD pulau, operator menjaga minimal dua unit menyala agar sistem tidak padam saat satu unit lepas."
+   ],
+   "cek": [
+    {
+     "q": "Apa yang terjadi pada mesin diesel yang lama bekerja pada beban sangat rendah?",
+     "a": "Suhu ruang bakar rendah sehingga pembakaran kurang sempurna. Jelaga dan sisa bahan bakar menumpuk, pelumas tercemar, keausan bertambah, dan biaya pemeliharaan naik."
+    },
+    {
+     "q": "Beban 2.500 kW, dua unit 1.000 kW menyala dengan beban minimum 40%. Berapa PLTS yang bisa diserap tanpa baterai?",
+     "a": "Beban minimum gabungan = 2 × 40% × 1.000 = 800 kW. PLTS yang bisa diserap = 2.500 − 800 = 1.700 kW. Kelebihan di atas itu harus dibatasi."
+    }
+   ]
+  },
+  {
+   "h": "4. Jumlah unit dan penjadwalan PLTD",
+   "intinya": "Tiap jam pemodel menentukan berapa unit yang menyala. Daya mampu unit yang menyala harus menutup beban ditambah cadangan putar, dan tiap unit harus berada di atas beban minimumnya. Jumlah unit terkecil yang memenuhi syarat biasanya paling hemat.",
+   "istilah": [
+    {
+     "t": "Penjadwalan unit",
+     "d": "Keputusan unit mana yang menyala pada tiap jam. Dalam literatur disebut unit commitment."
+    },
+    {
+     "t": "Cadangan putar",
+     "d": "Selisih antara daya mampu unit yang sedang menyala dan beban yang dipikulnya. Cadangan ini siap dipakai seketika."
+    },
+    {
+     "t": "Kriteria unit terbesar",
+     "d": "Syarat bahwa sistem masih mampu memasok beban puncak walau unit terbesarnya tidak tersedia."
+    }
+   ],
+   "p": [
+    {
+     "k": "Aturan dasar penjadwalan",
+     "t": "Aturan pertama, daya mampu unit yang menyala harus lebih besar atau sama dengan beban ditambah cadangan putar. Aturan kedua, pembebanan tiap unit tidak boleh di bawah beban minimum. Aturan ketiga, pilih jumlah unit terkecil yang memenuhi dua aturan itu. Rumus hitungnya: jumlah unit = (beban + cadangan) ÷ daya mampu per unit, dibulatkan ke atas. Kasus latihan memakai cadangan contoh 10% dari beban."
+    },
+    {
+     "k": "Mengapa tidak dinyalakan semua",
+     "t": "Menyalakan semua unit memang terasa aman. Tetapi tiap unit yang menyala memakai konsumsi tanpa beban. Pembebanan tiap unit juga turun, sehingga konsumsi spesifik naik. Jam operasi mesin bertambah, dan pemeliharaan berkala datang lebih cepat. Sebaliknya, terlalu sedikit unit membuat sistem tidak punya cadangan. Bila satu unit lepas, unit lain bisa kelebihan beban dan sistem padam. Penjadwalan mencari titik tengah antara hemat dan andal."
+    },
+    {
+     "k": "Start, stop, dan waktu minimum",
+     "t": "Mesin tidak bisa dinyalakan dan dimatikan sesuka hati. Mesin perlu waktu pemanasan sebelum dibebani. Start yang terlalu sering menambah keausan. Karena itu operator biasanya menjaga unit tetap menyala selama waktu minimum tertentu. Model per jam yang sederhana sering mengabaikan hal ini. Akibatnya jumlah start dalam model bisa jauh lebih banyak daripada yang diterima operator. Periksa jumlah start per tahun di hasil simulasi, lalu sesuaikan aturannya bila tidak wajar."
+    },
+    {
+     "k": "Ukuran unit dan keluwesan",
+     "t": "Banyak unit kecil lebih luwes daripada sedikit unit besar. Dengan unit kecil, jumlah unit bisa mengikuti naik turunnya beban, dan beban minimum tiap unit juga kecil. Dengan unit besar, satu unit yang wajib menyala sudah membawa beban minimum yang besar. Kasus latihan menganggap enam unit seragam 1.200 kW. Ini penyederhanaan untuk latihan. PLTD nyata biasanya berisi unit dengan ukuran, umur, dan konsumsi yang berbeda-beda."
+    },
+    {
+     "k": "Hubungan dengan neraca daya",
+     "t": "Penjadwalan per jam berbeda dari neraca daya tahunan. Neraca daya memeriksa kecukupan pembangkit saat beban puncak. Pada kasus latihan, beban puncak 6.858 kW dan daya mampu 7.200 kW. Bila unit terbesar 1.200 kW tidak tersedia, daya mampu tinggal 6.000 kW. Angka itu di bawah beban puncak. Jadi sistem contoh ini belum memenuhi kriteria unit terbesar. PLTS tidak menolong, karena puncak terjadi malam hari. Baterai atau unit baru yang bisa menolong."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Beban (kW)",
+     "Beban + cadangan 10% (kW)",
+     "Unit menyala",
+     "Pembebanan",
+     "Cadangan putar (kW)"
+    ],
+    "rows": [
+     [
+      "2.800",
+      "3.080",
+      "3",
+      "77,8%",
+      "800"
+     ],
+     [
+      "4.115",
+      "4.527",
+      "4",
+      "85,7%",
+      "685"
+     ],
+     [
+      "5.000",
+      "5.500",
+      "5",
+      "83,3%",
+      "1.000"
+     ],
+     [
+      "6.858",
+      "7.544",
+      "6 (semua unit)",
+      "95,3%",
+      "342, di bawah 10%"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Sistem contoh punya enam unit PLTD 1.200 kW. Beban rata-rata 4.115 kW dan beban puncak 6.858 kW. Cadangan putar yang diminta 10% dari beban. Kurva tiap unit: 36 liter per jam tanpa beban dan 0,235 liter per kWh. Tentukan jumlah unit, pembebanan, dan konsumsi pada beban rata-rata, lalu periksa keadaan saat beban puncak.",
+    "langkah": [
+     "Beban rata-rata + cadangan = 4.115 × 1,10 = 4.526,5 kW.",
+     "Jumlah unit = 4.526,5 ÷ 1.200 = 3,77, dibulatkan ke atas menjadi 4 unit.",
+     "Pembebanan = 4.115 ÷ (4 × 1.200) = 4.115 ÷ 4.800 = 85,7%; cadangan putar = 4.800 − 4.115 = 685 kW.",
+     "Konsumsi = 4 × 36 + 0,235 × 4.115 = 144 + 967 = 1.111 liter per jam, atau 1.111 ÷ 4.115 = 0,270 liter per kWh.",
+     "Beban puncak + cadangan = 6.858 × 1,10 = 7.543,8 kW, lebih besar daripada daya mampu 7.200 kW.",
+     "Saat puncak semua unit menyala: pembebanan = 6.858 ÷ 7.200 = 95,3%; cadangan = 7.200 − 6.858 = 342 kW, atau 5% dari beban."
+    ],
+    "hasil": "Pada beban rata-rata cukup empat unit dengan pembebanan 85,7% dan konsumsi 0,270 liter per kWh. Saat beban puncak, enam unit menyala penuh dan cadangan putar hanya 342 kW, di bawah 10% yang diminta. Sistem contoh ini memerlukan tambahan daya atau baterai untuk jam puncak."
+   },
+   "tips": [
+    "Minta jadwal pemeliharaan besar tiap unit. Unit yang sedang turun mesin tidak boleh dihitung sebagai daya mampu. Di pulau kecil, satu unit yang keluar berbulan-bulan sudah mengubah neraca daya.",
+    "Bandingkan jumlah unit menyala hasil model dengan catatan operator pada beberapa hari contoh. Bila operator selalu menyalakan satu unit lebih banyak, tanyakan alasannya dan masukkan aturan itu ke model."
+   ],
+   "cek": [
+    {
+     "q": "Beban 3.300 kW, cadangan 10%, dan unit seragam 1.000 kW. Berapa unit yang harus menyala?",
+     "a": "Beban + cadangan = 3.300 × 1,10 = 3.630 kW. Jumlah unit = 3.630 ÷ 1.000 = 3,63, dibulatkan ke atas menjadi 4 unit. Pembebanannya 3.300 ÷ 4.000 = 82,5%."
+    },
+    {
+     "q": "Mengapa menyalakan semua unit sepanjang waktu bukan pilihan yang baik?",
+     "a": "Karena tiap unit memakai konsumsi tanpa beban, pembebanan tiap unit turun sehingga konsumsi spesifik naik, dan jam operasi mesin bertambah sehingga pemeliharaan datang lebih cepat."
+    },
+    {
+     "q": "Mengapa PLTS tidak membantu kriteria unit terbesar pada kasus latihan?",
+     "a": "Karena beban puncak terjadi malam hari saat PLTS tidak berproduksi. Yang bisa membantu adalah baterai yang masih terisi pada jam puncak atau tambahan unit pembangkit."
+    }
+   ]
+  },
+  {
+   "h": "5. Baterai: kapasitas energi, daya, laju C, dan kedalaman pengosongan",
+   "intinya": "Baterai punya dua ukuran: energi dalam kWh dan daya dalam kW. Perbandingannya menentukan lama pengosongan dan laju C. Energi yang boleh dipakai lebih kecil daripada energi nominal karena ada batas kedalaman pengosongan.",
+   "istilah": [
+    {
+     "t": "Laju C",
+     "d": "Daya pengisian atau pengosongan dibagi energi nominal. Laju 1C berarti baterai kosong dalam satu jam, 0,5C dalam dua jam."
+    },
+    {
+     "t": "Tingkat isi (SoC)",
+     "d": "State of charge: energi yang tersimpan saat ini dibagi energi nominal, dalam persen."
+    },
+    {
+     "t": "Kedalaman pengosongan (DoD)",
+     "d": "Depth of discharge: bagian energi nominal yang dikeluarkan dalam satu siklus. DoD 80% berarti SoC bergerak dalam rentang selebar 80%."
+    },
+    {
+     "t": "Energi terpakai",
+     "d": "Energi yang benar-benar boleh dikeluarkan, yaitu energi nominal dikali kedalaman pengosongan yang diizinkan."
+    }
+   ],
+   "p": [
+    {
+     "k": "Dua ukuran yang berbeda",
+     "t": "Kapasitas energi menyatakan berapa banyak listrik yang bisa disimpan, dalam kWh. Kapasitas daya menyatakan seberapa cepat listrik itu bisa diisi atau dikeluarkan, dalam kW. Kapasitas daya ditentukan oleh inverter baterai dan batas arus sel. Dua baterai dengan kWh yang sama bisa punya kW yang berbeda. Karena itu spesifikasi baterai selalu ditulis berpasangan, misalnya 2.000 kW dan 4.000 kWh. Menulis satu angka saja belum menjelaskan baterainya."
+    },
+    {
+     "k": "Lama pengosongan dan laju C",
+     "t": "Lama pengosongan adalah energi dibagi daya. Baterai 4.000 kWh dengan daya 2.000 kW bisa memasok daya penuh selama dua jam, sebelum batas lain diperhitungkan. Laju C adalah kebalikannya: daya dibagi energi nominal. Baterai tadi bekerja pada 0,5C. Laju C yang tinggi berarti arus besar, panas lebih banyak, dan penuaan lebih cepat. Pabrikan mencantumkan laju C terbesar yang diizinkan. Model tidak boleh mengisi atau mengosongkan lebih cepat daripada itu."
+    },
+    {
+     "k": "Kedalaman pengosongan",
+     "t": "Baterai tidak dipakai dari penuh sampai benar-benar kosong. Pengosongan terlalu dalam mempercepat kerusakan. Karena itu ada batas kedalaman pengosongan, disingkat DoD. Rumusnya: energi terpakai = energi nominal × DoD. Dengan DoD contoh 80%, baterai 4.000 kWh hanya memberi 3.200 kWh. Dalam model, batas ini ditulis sebagai SoC terendah, misalnya 20%. Batas yang wajar bergantung pada jenis baterai dan anjuran pabrikan."
+    },
+    {
+     "k": "Memilih perbandingan energi dan daya",
+     "t": "Perbandingan energi dan daya mengikuti tugas baterai. Untuk meredam naik turunnya PLTS saat awan lewat, daya lebih penting dan energi cukup kecil. Untuk memindahkan energi surya dari siang ke puncak malam, energi harus cukup untuk beberapa jam. Untuk mematikan PLTD sepanjang malam, energi harus jauh lebih besar lagi. Pemodel sebaiknya menulis dulu tugas baterai, baru memilih ukurannya. Ukuran akhir diuji dengan simulasi per jam."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Sebuah proposal menulis baterai 2 MW untuk sebuah pulau, tanpa menyebut kWh. Pemodel menanyakan energinya. Ternyata 1.000 kWh, atau setengah jam pada daya penuh. Baterai seperti itu cocok untuk menahan penurunan daya PLTS selama beberapa menit sampai PLTD menambah daya. Baterai itu tidak cukup untuk memasok puncak malam selama tiga jam. Kesalahpahaman ini sering terjadi bila dua ukuran baterai tidak ditulis berpasangan."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Daya (kW)",
+     "Energi nominal (kWh)",
+     "Laju C",
+     "Lama pada daya penuh, DoD 80%",
+     "Tugas yang cocok"
+    ],
+    "rows": [
+     [
+      "2.000",
+      "1.000",
+      "2C",
+      "0,4 jam",
+      "Menahan penurunan daya PLTS saat awan lewat"
+     ],
+     [
+      "2.000",
+      "2.000",
+      "1C",
+      "0,8 jam",
+      "Cadangan cepat dan menunda start PLTD"
+     ],
+     [
+      "2.000",
+      "4.000",
+      "0,5C",
+      "1,6 jam",
+      "Memindahkan surplus siang ke awal malam"
+     ],
+     [
+      "2.000",
+      "8.000",
+      "0,25C",
+      "3,2 jam",
+      "Memasok sebagian besar puncak malam"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Sebuah baterai contoh punya energi nominal 4.000 kWh, daya 2.000 kW, dan kedalaman pengosongan yang diizinkan 80%. Hitung laju C, energi terpakai, dan lama pengosongan pada daya penuh. Hitung juga lama pengosongan bila dayanya hanya 800 kW.",
+    "langkah": [
+     "Laju C = 2.000 kW ÷ 4.000 kWh = 0,5C.",
+     "Energi terpakai = 4.000 × 80% = 3.200 kWh.",
+     "Lama pada daya penuh = 3.200 ÷ 2.000 = 1,6 jam.",
+     "Lama pada 800 kW = 3.200 ÷ 800 = 4 jam."
+    ],
+    "hasil": "Baterai ini bekerja pada 0,5C dan menyediakan 3.200 kWh energi terpakai. Pada daya penuh 2.000 kW baterai bertahan 1,6 jam, sedangkan pada 800 kW bertahan 4 jam. Hitungan ini belum memuat rugi inverter, yang dibahas pada bab efisiensi."
+   },
+   "tips": [
+    "Saat membaca penawaran, tanyakan apakah kWh yang ditulis adalah energi nominal atau energi terpakai. Sebagian pemasok menulis energi terpakai, sebagian menulis nominal. Selisihnya bisa 10% sampai 20%.",
+    "Tulis tugas baterai dalam satu kalimat di lembar asumsi, misalnya memindahkan surplus siang ke pukul 18 sampai 21. Kalimat itu memudahkan orang lain menilai apakah ukuran kW dan kWh masuk akal."
+   ],
+   "cek": [
+    {
+     "q": "Baterai 3.000 kWh dengan daya 1.500 kW dan DoD 90%. Berapa laju C dan lama pengosongan pada daya penuh?",
+     "a": "Laju C = 1.500 ÷ 3.000 = 0,5C. Energi terpakai = 3.000 × 90% = 2.700 kWh. Lama pada daya penuh = 2.700 ÷ 1.500 = 1,8 jam."
+    },
+    {
+     "q": "Mengapa spesifikasi baterai harus ditulis dengan kW dan kWh sekaligus?",
+     "a": "Karena kW menyatakan seberapa besar daya yang bisa dipasok, sedangkan kWh menyatakan berapa lama daya itu bisa bertahan. Satu angka saja tidak cukup untuk menilai apakah baterai sanggup menjalankan tugasnya."
+    }
+   ]
+  },
+  {
+   "h": "6. Efisiensi pulang-pergi baterai",
+   "intinya": "Tidak semua energi yang dimasukkan ke baterai keluar lagi. Efisiensi pulang-pergi adalah energi keluar dibagi energi masuk. Rugi ini mengurangi penghematan bahan bakar dan harus masuk hitungan.",
+   "istilah": [
+    {
+     "t": "Efisiensi pulang-pergi",
+     "d": "Energi yang dikeluarkan baterai dibagi energi yang dipakai untuk mengisinya, diukur di sisi AC. Dalam literatur disebut round-trip efficiency."
+    },
+    {
+     "t": "Efisiensi satu arah",
+     "d": "Efisiensi saat mengisi saja atau mengosongkan saja. Model sering menganggap keduanya sama, yaitu akar kuadrat efisiensi pulang-pergi."
+    },
+    {
+     "t": "Beban bantu",
+     "d": "Listrik yang dipakai sistem baterai sendiri, misalnya untuk pendingin ruangan dan sistem kendali."
+    }
+   ],
+   "p": [
+    {
+     "k": "Apa yang diukur",
+     "t": "Efisiensi pulang-pergi membandingkan energi keluar dengan energi masuk. Rumusnya: efisiensi pulang-pergi = energi yang dikeluarkan ÷ energi yang dimasukkan. Bila 1.000 kWh dimasukkan dan 900 kWh keluar, efisiensinya 90%. Selisih 100 kWh hilang sebagai panas di sel, inverter, dan trafo. Angka ini harus diukur di sisi AC, tempat baterai tersambung ke jaringan. Efisiensi sel saja selalu tampak lebih tinggi karena belum memuat rugi inverter."
+    },
+    {
+     "k": "Rentang umum",
+     "t": "Sistem baterai litium-ion umumnya punya efisiensi pulang-pergi sekitar 85% sampai 95% di sisi AC. Baterai timbal-asam umumnya lebih rendah. Ini rentang umum, bukan angka baku. Nilai nyata bergantung pada laju C, suhu, dan mutu inverter. Kasus latihan memakai angka contoh 90%. Ambil angka proyek dari lembar data pemasok, dan pastikan angka itu sudah memuat inverter serta trafo."
+    },
+    {
+     "k": "Efisiensi satu arah dalam model",
+     "t": "Model per jam memerlukan efisiensi saat mengisi dan saat mengosongkan. Cara yang umum adalah menganggap keduanya sama. Maka efisiensi satu arah = akar kuadrat efisiensi pulang-pergi. Untuk 90%, efisiensi satu arahnya sekitar 0,9487. Saat mengisi, energi yang tersimpan = energi masuk × 0,9487. Saat mengosongkan, energi yang sampai ke jaringan = energi dari simpanan × 0,9487. Hasil kali keduanya kembali menjadi 0,90."
+    },
+    {
+     "k": "Rugi lain yang sering terlupa",
+     "t": "Ada rugi di luar efisiensi pulang-pergi. Sistem baterai memakai listrik untuk pendingin dan kendali, disebut beban bantu. Di iklim panas, pendingin bisa bekerja sepanjang hari. Baterai juga kehilangan sedikit isi saat diam, disebut pengosongan sendiri. Rugi ini kecil per jam, tetapi terkumpul dalam setahun. Bila pemasok tidak memasukkannya ke angka efisiensi, tambahkan beban bantu sebagai beban tetap dalam model."
+    },
+    {
+     "k": "Arti bagi penghematan bahan bakar",
+     "t": "Energi surya yang lewat baterai tidak seluruhnya menggantikan energi PLTD. Dengan efisiensi 90%, tiap 1.000 kWh surplus siang hanya menggantikan 900 kWh PLTD pada malam hari. Energi yang langsung dipakai beban tidak terkena rugi ini. Karena itu urutan yang hemat adalah memakai PLTS langsung dulu, baru menyimpan sisanya. Rugi pulang-pergi juga berarti mengisi baterai dengan PLTD jarang menguntungkan, kecuali ada alasan operasi yang jelas."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Efisiensi pulang-pergi",
+     "Energi keluar dari 1.000 kWh masuk",
+     "Energi hilang",
+     "Efisiensi satu arah"
+    ],
+    "rows": [
+     [
+      "80%",
+      "800 kWh",
+      "200 kWh",
+      "0,894"
+     ],
+     [
+      "85%",
+      "850 kWh",
+      "150 kWh",
+      "0,922"
+     ],
+     [
+      "90%",
+      "900 kWh",
+      "100 kWh",
+      "0,949"
+     ],
+     [
+      "95%",
+      "950 kWh",
+      "50 kWh",
+      "0,975"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Baterai contoh punya energi terpakai 3.200 kWh dan efisiensi pulang-pergi 90%. Efisiensi mengisi dan mengosongkan dianggap sama. Hitung energi AC yang diperlukan untuk mengisi penuh rentang terpakai itu, energi AC yang sampai ke jaringan saat dikosongkan, dan energi yang hilang.",
+    "langkah": [
+     "Efisiensi satu arah = akar kuadrat 0,90 = 0,9487.",
+     "Energi AC untuk mengisi = 3.200 ÷ 0,9487 = 3.373 kWh.",
+     "Energi AC yang sampai ke jaringan = 3.200 × 0,9487 = 3.036 kWh.",
+     "Periksa: 3.036 ÷ 3.373 = 0,90, sama dengan efisiensi pulang-pergi.",
+     "Energi hilang per siklus penuh = 3.373 − 3.036 = 337 kWh."
+    ],
+    "hasil": "Untuk mengisi rentang terpakai 3.200 kWh diperlukan 3.373 kWh dari PLTS, dan yang kembali ke jaringan 3.036 kWh. Tiap siklus penuh kehilangan sekitar 337 kWh. Jadi baterai ini hanya menggantikan sekitar 3.036 kWh energi PLTD per siklus, bukan 4.000 kWh."
+   },
+   "tips": [
+    "Minta pemasok menyebut titik ukur efisiensinya: di terminal sel, di sisi AC inverter, atau di sisi tegangan menengah setelah trafo. Tiga titik itu memberi tiga angka yang berbeda untuk baterai yang sama.",
+    "Di pulau yang panas, tanyakan daya pendingin kontainer baterai. Beban bantu beberapa kW yang menyala sepanjang tahun bisa mencapai puluhan MWh dan patut dimasukkan ke model."
+   ],
+   "cek": [
+    {
+     "q": "Baterai diisi dengan 2.000 kWh dan efisiensi pulang-pergi 88%. Berapa energi yang bisa dikeluarkan?",
+     "a": "Energi keluar = 2.000 × 0,88 = 1.760 kWh. Energi yang hilang 240 kWh, berupa panas di sel, inverter, dan trafo."
+    },
+    {
+     "q": "Mengapa PLTS sebaiknya dipakai langsung oleh beban sebelum disimpan ke baterai?",
+     "a": "Karena energi yang dipakai langsung tidak terkena rugi pulang-pergi. Energi yang lewat baterai berkurang, misalnya 10% pada efisiensi 90%, sehingga penghematan bahan bakarnya lebih kecil."
+    }
+   ]
+  },
+  {
+   "h": "7. Penuaan kalender dan siklus, serta umur baterai",
+   "intinya": "Kapasitas baterai turun karena waktu dan karena pemakaian. Umur baterai dalam model adalah yang lebih pendek antara umur kalender dan umur siklus. Hasilnya menentukan kapan baterai diganti dan berapa biayanya.",
+   "istilah": [
+    {
+     "t": "Penuaan kalender",
+     "d": "Penurunan kapasitas yang terjadi seiring waktu, walau baterai jarang dipakai. Dipercepat oleh suhu tinggi dan tingkat isi yang tinggi."
+    },
+    {
+     "t": "Penuaan siklus",
+     "d": "Penurunan kapasitas karena pengisian dan pengosongan berulang. Dipengaruhi kedalaman pengosongan, laju C, dan suhu."
+    },
+    {
+     "t": "Throughput",
+     "d": "Jumlah energi yang lewat baterai selama periode tertentu. Throughput seumur hidup adalah total energi sampai baterai dianggap habis umur."
+    },
+    {
+     "t": "Akhir umur",
+     "d": "Titik saat kapasitas turun ke batas yang disepakati, sering 70% atau 80% dari kapasitas awal."
+    }
+   ],
+   "p": [
+    {
+     "k": "Dua jalan penuaan",
+     "t": "Baterai menua lewat dua jalan. Penuaan kalender berjalan terus seiring waktu, walau baterai diam. Suhu tinggi dan tingkat isi yang tinggi mempercepatnya. Penuaan siklus terjadi tiap kali baterai diisi dan dikosongkan. Makin dalam pengosongan dan makin tinggi laju C, makin cepat penuaannya. Dua jalan itu berjalan bersamaan. Hasilnya, kapasitas turun sedikit demi sedikit, dan hambatan dalam naik sehingga rugi bertambah."
+    },
+    {
+     "k": "Kapan baterai dianggap habis umur",
+     "t": "Baterai tidak mati mendadak. Kapasitasnya menyusut perlahan. Akhir umur adalah kesepakatan, sering ditetapkan saat kapasitas tinggal 70% atau 80% dari awal. Garansi pabrikan biasanya memuat tiga batas: jumlah tahun, jumlah siklus atau throughput, dan kapasitas tersisa. Angka-angka itu berbeda antarproduk. Kasus latihan memakai angka contoh: 5.000 siklus pada DoD 80%, umur kalender 12 tahun, dan akhir umur pada 80% kapasitas awal."
+    },
+    {
+     "k": "Menghitung umur dari throughput",
+     "t": "Cara sederhana memakai throughput seumur hidup. Rumusnya: throughput seumur hidup = jumlah siklus × DoD × energi nominal. Umur siklus = throughput seumur hidup ÷ throughput per tahun. Throughput per tahun didapat dari simulasi per jam. Umur baterai dalam model adalah yang lebih pendek antara umur siklus dan umur kalender. HOMER memakai gagasan serupa: umur ditentukan oleh throughput seumur hidup atau oleh umur apung, mana yang tercapai lebih dulu."
+    },
+    {
+     "k": "Arti bagi ukuran dan biaya",
+     "t": "Penuaan membawa dua akibat. Pertama, kapasitas pada tahun-tahun akhir lebih kecil. Bila baterai harus memasok energi tertentu sampai akhir umur, ukuran awalnya perlu dilebihkan. Kedua, baterai harus diganti sebelum umur proyek habis. Biaya penggantian masuk ke hitungan keekonomian. Baterai yang dipakai dua siklus per hari menghemat lebih banyak bahan bakar, tetapi lebih cepat diganti. Model harus menimbang keduanya."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Dua pulau memasang baterai sejenis. Di pulau pertama, kontainer baterai berpendingin dan tingkat isi dijaga di tengah saat tidak dipakai. Di pulau kedua, pendingin sering mati dan baterai dibiarkan penuh berhari-hari. Setelah beberapa tahun, kapasitas di pulau kedua turun jauh lebih cepat, padahal jumlah siklusnya lebih sedikit. Penyebabnya penuaan kalender yang dipercepat panas. Pelajarannya, umur baterai bergantung pada cara merawat, bukan hanya pada jumlah siklus."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Faktor",
+     "Pengaruh pada penuaan",
+     "Cara mengurangi"
+    ],
+    "rows": [
+     [
+      "Suhu tinggi",
+      "Mempercepat penuaan kalender dan siklus",
+      "Pendingin yang andal dan ruang yang teduh"
+     ],
+     [
+      "Tingkat isi tinggi dalam waktu lama",
+      "Mempercepat penuaan kalender",
+      "Hindari menyimpan baterai penuh berhari-hari"
+     ],
+     [
+      "Pengosongan sangat dalam",
+      "Mempercepat penuaan siklus",
+      "Tetapkan batas tingkat isi terendah"
+     ],
+     [
+      "Laju C tinggi",
+      "Menambah panas dan penuaan siklus",
+      "Pilih perbandingan energi dan daya yang longgar"
+     ],
+     [
+      "Throughput besar",
+      "Menghabiskan jatah siklus lebih cepat",
+      "Pakai PLTS langsung dulu, simpan sisanya"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Baterai contoh 4.000 kWh punya umur 5.000 siklus pada DoD 80% dan umur kalender 12 tahun. Simulasi menunjukkan energi yang dikeluarkan rata-rata 3.000 kWh per hari. Hitung umur baterai. Hitung juga umurnya bila energi yang dikeluarkan 6.000 kWh per hari, serta energi terpakai pada akhir umur 80%.",
+    "langkah": [
+     "Throughput seumur hidup = 5.000 × 0,80 × 4.000 = 16.000.000 kWh = 16.000 MWh.",
+     "Throughput per tahun pada 3.000 kWh per hari = 3.000 × 365 = 1.095 MWh.",
+     "Umur siklus = 16.000 ÷ 1.095 = 14,6 tahun; lebih panjang daripada umur kalender 12 tahun, jadi umur baterai 12 tahun.",
+     "Pada 6.000 kWh per hari: throughput per tahun = 2.190 MWh; umur siklus = 16.000 ÷ 2.190 = 7,3 tahun, jadi umur baterai 7,3 tahun.",
+     "Energi nominal pada akhir umur = 4.000 × 80% = 3.200 kWh; energi terpakai = 3.200 × 80% = 2.560 kWh."
+    ],
+    "hasil": "Pada 3.000 kWh per hari, umur baterai dibatasi umur kalender 12 tahun. Pada 6.000 kWh per hari, umur dibatasi siklus dan menjadi 7,3 tahun. Pada akhir umur, energi terpakai tinggal 2.560 kWh, turun dari 3.200 kWh saat baru."
+   },
+   "tips": [
+    "Baca syarat garansi baterai dengan teliti. Banyak garansi mensyaratkan suhu ruang tertentu dan batas throughput per tahun. Bila rencana operasi melampaui syarat itu, garansi bisa gugur dan umur dalam model menjadi terlalu optimistis.",
+    "Untuk proyek berumur 20 tahun, masukkan paling sedikit satu kali penggantian baterai ke hitungan biaya, kecuali pemasok memberi jaminan tertulis yang mencakup seluruh umur proyek."
+   ],
+   "cek": [
+    {
+     "q": "Apa beda penuaan kalender dan penuaan siklus?",
+     "a": "Penuaan kalender terjadi seiring waktu walau baterai diam, dan dipercepat suhu tinggi serta tingkat isi tinggi. Penuaan siklus terjadi karena pengisian dan pengosongan berulang, dan dipengaruhi kedalaman pengosongan, laju C, dan suhu."
+    },
+    {
+     "q": "Baterai 1.000 kWh punya 4.000 siklus pada DoD 80%. Throughput per tahun 400 MWh dan umur kalender 10 tahun. Berapa umurnya?",
+     "a": "Throughput seumur hidup = 4.000 × 0,80 × 1.000 = 3.200 MWh. Umur siklus = 3.200 ÷ 400 = 8 tahun. Angka itu lebih pendek daripada umur kalender 10 tahun, jadi umur baterai 8 tahun."
+    },
+    {
+     "q": "Mengapa ukuran awal baterai kadang perlu dilebihkan?",
+     "a": "Karena kapasitas menyusut seiring umur. Bila baterai harus tetap memasok energi tertentu pada tahun-tahun akhir, kapasitas awalnya harus lebih besar agar setelah menyusut masih cukup."
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "t": "konsep",
+   "q": "Dalam kurva bahan bakar garis lurus sebuah mesin diesel, apa arti konsumsi tanpa beban?",
+   "o": [
+    "bahan bakar yang menguap dari tangki harian selama mesin dimatikan dan menunggu giliran",
+    "bahan bakar per kWh yang dipakai pada beban penuh",
+    "bahan bakar per jam yang tetap terpakai selama mesin berputar walau daya keluarannya nol",
+    "bahan bakar yang dipakai hanya pada beberapa detik pertama saat mesin dinyalakan"
+   ],
+   "a": 2,
+   "x": "Konsumsi tanpa beban adalah titik potong kurva pada daya nol: bahan bakar per jam untuk mengatasi gesekan dan memutar peralatan bantu selama mesin berputar. Penguapan dari tangki bukan bagian kurva bahan bakar. Bahan bakar per kWh pada beban penuh adalah konsumsi spesifik, bukan konsumsi tanpa beban. Bahan bakar saat start adalah kejadian sesaat, sedangkan konsumsi tanpa beban berlangsung terus selama mesin menyala."
+  },
+  {
+   "t": "konsep",
+   "q": "Mengapa konsumsi bahan bakar spesifik sebuah mesin diesel naik saat mesin itu dibebani rendah?",
+   "o": [
+    "karena konsumsi tanpa beban dibagi ke jumlah kWh yang lebih sedikit",
+    "karena kemiringan kurva bahan bakar berlipat dua pada beban rendah",
+    "karena harga bahan bakar per liter naik saat beban turun",
+    "karena generator menghasilkan tegangan lebih tinggi pada beban rendah"
+   ],
+   "a": 0,
+   "x": "Konsumsi spesifik = konsumsi tanpa beban ÷ daya + kemiringan. Bagian pertama membesar saat daya mengecil, sehingga liter per kWh naik. Dalam model garis lurus, kemiringan tetap dan tidak berlipat. Harga per liter tidak bergantung pada beban mesin. Tegangan generator dijaga tetap oleh pengatur tegangan dan tidak menjelaskan kenaikan konsumsi spesifik."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa alasan utama pabrikan menetapkan batas beban minimum untuk mesin diesel yang beroperasi terus-menerus?",
+   "o": [
+    "agar tegangan baterai start tetap terjaga selama mesin bekerja dalam waktu yang lama",
+    "agar mesin tidak menghasilkan daya melebihi daya terpasangnya saat beban tiba-tiba naik",
+    "agar meter energi di panel pembangkit tetap bisa membaca daya keluaran dengan teliti",
+    "karena pembakaran kurang sempurna pada beban rendah menimbulkan jelaga dan mempercepat keausan"
+   ],
+   "a": 3,
+   "x": "Pada beban rendah suhu ruang bakar turun, pembakaran kurang sempurna, jelaga dan sisa bahan bakar menumpuk, dan keausan bertambah. Itulah alasan batas beban minimum. Baterai start tidak berhubungan dengan besar beban saat mesin berjalan. Batas agar daya tidak melebihi daya terpasang adalah batas atas, bukan batas minimum. Meter energi tetap membaca pada daya rendah."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa beda kapasitas energi dan kapasitas daya pada sebuah baterai?",
+   "o": [
+    "keduanya besaran yang sama, hanya ditulis dengan satuan berbeda oleh pemasok yang berbeda, sehingga bisa saling menggantikan",
+    "kapasitas energi (kWh) adalah banyaknya listrik tersimpan, sedangkan kapasitas daya (kW) adalah laju pengisian atau pengosongannya",
+    "kapasitas energi hanya berlaku saat baterai mengisi, sedangkan kapasitas daya hanya berlaku saat baterai mengosongkan",
+    "kapasitas energi dimiliki baterai, sedangkan kapasitas daya hanya dimiliki PLTD"
+   ],
+   "a": 1,
+   "x": "Kapasitas energi dalam kWh menyatakan banyaknya listrik yang bisa disimpan. Kapasitas daya dalam kW menyatakan laju pengisian atau pengosongan, yang dibatasi inverter dan arus sel. Keduanya besaran berbeda, bukan satu besaran dengan dua satuan. Keduanya berlaku baik saat mengisi maupun mengosongkan. Baterai punya kapasitas daya sendiri, tidak hanya PLTD."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa arti efisiensi pulang-pergi 90% pada sebuah sistem baterai?",
+   "o": [
+    "baterai boleh dikosongkan sampai 90% dari energi nominalnya",
+    "kapasitas baterai tinggal 90% setelah satu tahun dipakai",
+    "inverter baterai bekerja pada 90% daya terpasangnya",
+    "dari tiap 100 kWh yang dimasukkan, sekitar 90 kWh bisa dikeluarkan lagi"
+   ],
+   "a": 3,
+   "x": "Efisiensi pulang-pergi adalah energi keluar dibagi energi masuk. Nilai 90% berarti dari 100 kWh yang dimasukkan, sekitar 90 kWh keluar lagi dan 10 kWh hilang sebagai panas. Batas pengosongan 90% adalah kedalaman pengosongan. Kapasitas yang tinggal 90% setelah setahun adalah penuaan. Pembebanan inverter 90% adalah keadaan operasi, bukan efisiensi."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa beda penuaan kalender dan penuaan siklus pada baterai?",
+   "o": [
+    "penuaan kalender hanya terjadi pada baterai timbal-asam, sedangkan penuaan siklus hanya terjadi pada baterai litium-ion",
+    "penuaan kalender terjadi seiring waktu walau baterai diam, sedangkan penuaan siklus terjadi karena pengisian dan pengosongan berulang",
+    "penuaan kalender bisa dipulihkan dengan mengisi baterai sampai penuh, sedangkan penuaan siklus tidak bisa dipulihkan sama sekali",
+    "penuaan kalender dihitung per jam, penuaan siklus dihitung per tahun"
+   ],
+   "a": 1,
+   "x": "Penuaan kalender berjalan seiring waktu walau baterai jarang dipakai, dan dipercepat suhu tinggi serta tingkat isi tinggi. Penuaan siklus terjadi karena pengisian dan pengosongan berulang. Keduanya terjadi pada semua jenis baterai, bukan hanya satu jenis. Keduanya tidak bisa dipulihkan dengan mengisi penuh. Pembedanya adalah penyebab, bukan satuan waktu penghitungannya."
+  },
+  {
+   "t": "hitung",
+   "q": "Sebuah unit diesel punya konsumsi tanpa beban 20 liter per jam dan kemiringan 0,24 liter per kWh. Berapa konsumsi dan konsumsi spesifiknya pada daya 400 kW?",
+   "o": [
+    "116 liter per jam dan 0,290 liter per kWh",
+    "96 liter per jam dan 0,240 liter per kWh",
+    "116 liter per jam dan 0,240 liter per kWh",
+    "136 liter per jam dan 0,340 liter per kWh"
+   ],
+   "a": 0,
+   "x": "Konsumsi = 20 + 0,24 × 400 = 20 + 96 = 116 liter per jam. Konsumsi spesifik = 116 ÷ 400 = 0,290 liter per kWh. Angka 96 liter per jam muncul bila konsumsi tanpa beban dilupakan. Pasangan 116 dan 0,240 keliru karena kemiringan bukan konsumsi spesifik. Angka 136 muncul bila konsumsi tanpa beban dihitung dua kali."
+  },
+  {
+   "t": "hitung",
+   "q": "Lembar uji mencatat 177 liter per jam pada 600 kW dan 318 liter per jam pada 1.200 kW. Berapa kemiringan dan konsumsi tanpa beban dari kurva garis lurusnya?",
+   "o": [
+    "0,265 liter per kWh dan 0 liter per jam",
+    "0,295 liter per kWh dan 36 liter per jam",
+    "0,235 liter per kWh dan 36 liter per jam",
+    "0,235 liter per kWh dan 141 liter per jam"
+   ],
+   "a": 2,
+   "x": "Kemiringan = (318 − 177) ÷ (1.200 − 600) = 141 ÷ 600 = 0,235 liter per kWh. Konsumsi tanpa beban = 177 − 0,235 × 600 = 36 liter per jam. Angka 0,265 adalah konsumsi spesifik pada beban penuh, dan garisnya tidak melalui nol. Angka 0,295 adalah konsumsi spesifik pada 600 kW. Angka 141 adalah selisih konsumsi dua titik, bukan titik potong."
+  },
+  {
+   "t": "hitung",
+   "q": "Beban 3.000 kW dipasok unit 1.200 kW dengan konsumsi tanpa beban 36 liter per jam per unit dan kemiringan 0,235 liter per kWh. Berapa selisih konsumsi antara operasi empat unit dan tiga unit?",
+   "o": [
+    "tidak ada selisih, karena bebannya sama",
+    "empat unit memakai 36 liter per jam lebih banyak",
+    "empat unit memakai 141 liter per jam lebih banyak",
+    "empat unit memakai 36 liter per jam lebih sedikit"
+   ],
+   "a": 1,
+   "x": "Tiga unit: 3 × 36 + 0,235 × 3.000 = 813 liter per jam. Empat unit: 4 × 36 + 705 = 849 liter per jam. Selisihnya 36 liter per jam, sama dengan konsumsi tanpa beban satu unit. Anggapan tidak ada selisih melupakan konsumsi tanpa beban unit keempat. Angka 141 adalah selisih konsumsi antara beban 600 kW dan 1.200 kW pada satu unit, bukan selisih karena jumlah unit. Empat unit tidak mungkin lebih hemat karena bagian yang bergantung pada daya tetap sama."
+  },
+  {
+   "t": "hitung",
+   "q": "Sebuah unit bekerja dengan konsumsi spesifik 0,295 liter per kWh, dan harga bahan bakar sampai di pembangkit Rp 12.960 per liter (angka contoh). Berapa biaya bahan bakar per kWh?",
+   "o": [
+    "sekitar Rp 3.434 per kWh",
+    "sekitar Rp 3.500 per kWh",
+    "sekitar Rp 43.932 per kWh",
+    "sekitar Rp 3.823 per kWh"
+   ],
+   "a": 3,
+   "x": "Biaya bahan bakar per kWh = konsumsi spesifik × harga per liter = 0,295 × 12.960 = Rp 3.823. Angka Rp 3.434 berlaku untuk konsumsi spesifik 0,265 pada beban penuh. Angka Rp 3.500 berlaku untuk 0,27 liter per kWh. Angka Rp 43.932 muncul bila harga dibagi konsumsi spesifik, padahal seharusnya dikalikan."
+  },
+  {
+   "t": "hitung",
+   "q": "Baterai punya energi nominal 1.500 kWh, kedalaman pengosongan 80%, dan daya 600 kW. Berapa energi terpakai dan lama pengosongan pada daya penuh?",
+   "o": [
+    "1.200 kWh dan 2 jam",
+    "1.500 kWh dan 2,5 jam",
+    "1.200 kWh dan 0,5 jam",
+    "1.875 kWh dan 3,1 jam"
+   ],
+   "a": 0,
+   "x": "Energi terpakai = 1.500 × 80% = 1.200 kWh. Lama pada daya penuh = 1.200 ÷ 600 = 2 jam. Pasangan 1.500 kWh dan 2,5 jam mengabaikan kedalaman pengosongan. Angka 0,5 jam muncul bila daya dibagi energi, yang sebenarnya mendekati laju C. Angka 1.875 kWh muncul bila energi nominal dibagi 80%, padahal batas pengosongan mengurangi energi yang bisa dipakai."
+  },
+  {
+   "t": "hitung",
+   "q": "Sebuah baterai diisi dengan 500 kWh dari surplus PLTS. Efisiensi pulang-pergi sistem 88%. Berapa energi yang bisa dikeluarkan kembali ke jaringan?",
+   "o": [
+    "568 kWh",
+    "500 kWh",
+    "440 kWh",
+    "60 kWh"
+   ],
+   "a": 2,
+   "x": "Energi keluar = energi masuk × efisiensi pulang-pergi = 500 × 0,88 = 440 kWh. Angka 568 muncul bila 500 dibagi 0,88, padahal energi keluar tidak mungkin melebihi energi masuk. Angka 500 mengabaikan rugi sama sekali. Angka 60 kWh adalah energi yang hilang, bukan energi yang keluar."
+  },
+  {
+   "t": "hitung",
+   "q": "Baterai 2.000 kWh punya 4.000 siklus pada DoD 80% dan umur kalender 12 tahun. Energi yang dikeluarkan rata-rata 1.200 kWh per hari. Berapa umur baterai dalam model?",
+   "o": [
+    "14,6 tahun, dibatasi umur siklus",
+    "12 tahun, dibatasi umur kalender",
+    "18,3 tahun, dibatasi umur siklus",
+    "11 tahun, yaitu 4.000 hari"
+   ],
+   "a": 1,
+   "x": "Throughput seumur hidup = 4.000 × 0,80 × 2.000 = 6.400 MWh. Throughput per tahun = 1.200 × 365 = 438 MWh. Umur siklus = 6.400 ÷ 438 = 14,6 tahun, lebih panjang daripada umur kalender 12 tahun, jadi yang berlaku 12 tahun. Angka 14,6 tahun melupakan batas kalender. Angka 18,3 tahun melupakan DoD. Angka 11 tahun menganggap satu siklus penuh tiap hari, padahal pemakaian harian lebih kecil."
+  },
+  {
+   "t": "kasus",
+   "q": "Pada siang hari beban sistem 4.200 kW dan PLTS mampu menghasilkan 3.900 kW. Satu unit PLTD 1.200 kW harus tetap menyala dengan beban minimum 30%, dan belum ada baterai. Apa yang terjadi pada jam itu?",
+   "o": [
+    "PLTD turun ke 300 kW dan seluruh PLTS terserap",
+    "PLTD dimatikan dan PLTS memasok seluruh beban sendirian",
+    "sebagian beban dipadamkan agar PLTD bisa naik ke beban penuh",
+    "PLTS dibatasi sekitar 60 kW agar PLTD tetap pada 360 kW"
+   ],
+   "a": 3,
+   "x": "Beban minimum unit = 30% × 1.200 = 360 kW. PLTS yang bisa diserap = 4.200 − 360 = 3.840 kW, sehingga 3.900 − 3.840 = 60 kW harus dibatasi. Menurunkan PLTD ke 300 kW melanggar batas beban minimum. Mematikan PLTD tanpa baterai dan inverter pembentuk jaringan menghilangkan pengatur frekuensi dan cadangan. Memadamkan beban tidak perlu karena pasokan justru berlebih."
+  },
+  {
+   "t": "kasus",
+   "q": "Seorang operator menyalakan lima unit 1.200 kW untuk beban 3.000 kW dengan alasan supaya aman. Apa akibat yang paling tepat dari keputusan itu?",
+   "o": [
+    "tiap unit berbeban 50%, konsumsi spesifik naik karena konsumsi tanpa beban lima unit, dan jam operasi mesin bertambah",
+    "konsumsi bahan bakar turun karena beban terbagi lebih rata dan tiap mesin bekerja lebih ringan daripada biasanya",
+    "tidak ada pengaruh pada bahan bakar maupun pemeliharaan, hanya cadangan putar sistem yang bertambah besar",
+    "mesin menjadi lebih awet karena tidak pernah berbeban tinggi"
+   ],
+   "a": 0,
+   "x": "Lima unit untuk 3.000 kW berarti pembebanan 3.000 ÷ 6.000 = 50%. Konsumsi tanpa beban dihitung lima kali, sehingga konsumsi spesifik naik menjadi sekitar 0,295 liter per kWh, dibanding 0,271 dengan tiga unit. Jam operasi tiap mesin juga bertambah. Beban yang terbagi rata tidak menurunkan konsumsi. Cadangan memang bertambah, tetapi ada biaya bahan bakarnya. Beban rendah yang lama justru tidak baik bagi mesin."
+  },
+  {
+   "t": "kasus",
+   "q": "Tersedia dua baterai berdaya sama 2.000 kW: yang pertama berenergi 2.000 kWh, yang kedua 8.000 kWh. Mana yang cocok untuk memindahkan surplus PLTS siang ke puncak malam selama sekitar tiga jam?",
+   "o": [
+    "baterai pertama, karena laju C yang tinggi selalu lebih baik",
+    "keduanya sama saja, karena dayanya sama",
+    "baterai kedua, karena energinya cukup untuk memasok beberapa jam",
+    "baterai pertama, karena energi kecil lebih cepat terisi penuh"
+   ],
+   "a": 2,
+   "x": "Tugas memindahkan energi ke puncak malam selama sekitar tiga jam memerlukan energi yang besar. Baterai kedua 8.000 kWh pada DoD 80% bisa memasok 2.000 kW selama sekitar 3,2 jam. Baterai pertama hanya bertahan kurang dari satu jam. Laju C tinggi tidak selalu lebih baik dan justru mempercepat penuaan. Daya yang sama tidak membuat keduanya setara. Cepat penuh bukan ukuran kecocokan untuk tugas ini."
+  },
+  {
+   "t": "kasus",
+   "q": "Sebuah baterai jarang dipakai, tetapi disimpan dalam keadaan penuh di ruang panas tanpa pendingin. Setelah beberapa tahun kapasitasnya turun banyak. Apa penjelasan yang paling mungkin?",
+   "o": [
+    "penuaan siklus karena jumlah siklus yang sangat banyak",
+    "penuaan kalender yang dipercepat suhu tinggi dan tingkat isi tinggi",
+    "laju C yang terlalu tinggi saat pengosongan harian",
+    "inverter baterai yang terlalu kecil"
+   ],
+   "a": 1,
+   "x": "Baterai yang jarang dipakai tetap menua seiring waktu. Suhu tinggi dan tingkat isi yang tinggi mempercepat penuaan kalender, sehingga kapasitas turun walau siklusnya sedikit. Penuaan siklus tidak cocok karena baterai jarang diisi dan dikosongkan. Laju C tinggi juga tidak cocok karena pemakaian hariannya hampir tidak ada. Ukuran inverter membatasi daya, bukan penyebab susutnya kapasitas."
+  },
+  {
+   "t": "prosedur",
+   "q": "Urutan mana yang benar untuk menyusun kurva bahan bakar sebuah unit PLTD dari data operasi?",
+   "o": [
+    "kumpulkan pasangan daya dan liter per jam pada beberapa tingkat beban, tarik garis lurus, baca titik potong dan kemiringan, lalu uji dengan data periode lain",
+    "bagi total liter setahun dengan total kWh setahun, pakai hasilnya sebagai kemiringan untuk semua tingkat beban, lalu anggap konsumsi tanpa beban nol",
+    "ambil konsumsi beban penuh dari brosur pabrikan, tarik garis lurus dari titik itu ke titik nol, lalu pakai tanpa diuji",
+    "ukur konsumsi saat mesin baru dinyalakan, lalu kalikan dengan daya terpasang"
+   ],
+   "a": 0,
+   "x": "Kurva disusun dari pasangan daya dan liter per jam pada beberapa tingkat beban. Garis lurus yang ditarik memberi titik potong, yaitu konsumsi tanpa beban, dan kemiringan, lalu diuji dengan data lain. Membagi liter setahun dengan kWh setahun hanya memberi rata-rata dan menyembunyikan pengaruh beban. Garis melalui nol menghapus konsumsi tanpa beban. Konsumsi saat start tidak mewakili operasi."
+  },
+  {
+   "t": "prosedur",
+   "q": "Bagaimana cara yang benar menentukan jumlah unit PLTD seragam yang menyala pada satu jam tertentu?",
+   "o": [
+    "nyalakan semua unit yang tersedia pada awal hari, lalu matikan satu per satu bila operator melihat pembebanannya rendah",
+    "bagi beban dengan beban minimum unit, lalu bulatkan ke bawah",
+    "hitung hasil bagi beban puncak tahunan dengan daya mampu per unit, lalu nyalakan unit sebanyak itu pada setiap jam",
+    "hitung beban ditambah cadangan, pilih jumlah unit terkecil yang daya mampunya cukup, lalu periksa pembebanan tiap unit terhadap beban minimum"
+   ],
+   "a": 3,
+   "x": "Langkahnya: hitung beban ditambah cadangan putar, bagi dengan daya mampu per unit dan bulatkan ke atas, lalu periksa bahwa pembebanan tiap unit tidak di bawah beban minimum. Menyalakan semua unit memboroskan konsumsi tanpa beban. Membagi beban dengan beban minimum memberi jumlah unit terbanyak yang masih diizinkan, bukan yang paling hemat. Memakai beban puncak tahunan untuk tiap jam mengabaikan naik turunnya beban."
+  },
+  {
+   "t": "prosedur",
+   "q": "Bagaimana cara yang tepat memasukkan umur baterai ke dalam model sistem hibrida?",
+   "o": [
+    "menganggap baterai bertahan selama umur proyek tanpa penggantian, karena pemasok menyebutnya bebas perawatan",
+    "memakai umur kalender dari brosur tanpa melihat pemakaian",
+    "menghitung umur dari throughput dan dari umur kalender, mengambil yang lebih pendek, lalu menjadwalkan penggantiannya",
+    "membagi jumlah siklus dari brosur dengan 365 hari, tanpa melihat throughput hasil simulasi maupun umur kalender"
+   ],
+   "a": 2,
+   "x": "Umur baterai dihitung dua kali: dari throughput seumur hidup dibagi throughput per tahun, dan dari umur kalender. Yang lebih pendek dipakai, lalu penggantian dijadwalkan dan biayanya dihitung. Menganggap baterai bertahan sepanjang proyek mengabaikan penuaan. Umur kalender saja mengabaikan pemakaian berat. Membagi jumlah siklus dengan 365 menganggap tepat satu siklus penuh tiap hari, padahal pemakaian nyata berasal dari simulasi."
+  }
+ ]
+}

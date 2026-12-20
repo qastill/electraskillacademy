@@ -980,6 +980,44 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Penanggung Jawab Pengendalian Pencemaran Udara", sid: '79747', unit: 10, lsp: "lingkungan-hidup-indonesia" }
         ] } }
     ] },
+    // Energy Modeller Academy: prakiraan beban, model hibrida pulau, skenario energi
+    S17: { rumpun: 'D',
+      dasar: ['1.04', '2.13', '3E.04', '4E.02', '4E.03', '4E.10', '3T.09', '3T.10', '3T.07'],
+      acuan: "Tidak ada SKKNI pemodelan sistem energi yang kami temukan. Metode mengacu pada praktik umum perencanaan (tren, ekonometrik, end-use, model akuntansi dan optimasi)",
+      peran: [
+      { id: 'P1', nama: "Analis Prakiraan Beban", jenjang: 'P', proyek: "Prakiraan beban 10 tahun tiga skenario untuk satu sistem pulau, lengkap dengan uji balik, neraca daya, dan profil per jam",
+        lab: ["prakiraan-beban"],
+        unit: [
+          { nama: "Membaca besaran beban dan menyiapkan data", modul: ["3R.01","3R.02"] },
+          { nama: "Memprakirakan dengan tren, ekonometrik, dan end-use", modul: ["3R.03","3R.04","3R.05"] },
+          { nama: "Menyusun profil beban per jam", modul: ["3R.06"] },
+          { nama: "Menyusun skenario, menguji balik, dan menyerahkan hasil", modul: ["3R.07","3R.08"] }
+        ],
+        sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
+          { pintu: 'X', nama: "Analis prakiraan beban: belum ada skema nasional" }
+        ] } },
+      { id: 'P2', nama: "Pemodel Sistem Hibrida Pulau", jenjang: 'E', proyek: "Studi dedieselisasi pulau: ukuran PLTS dan baterai dengan LCOE, porsi energi terbarukan, dan uji sensitivitas",
+        lab: ["pv-bess"],
+        unit: [
+          { nama: "Memetakan sistem hibrida dan sumber daya surya", modul: ["4R.01","4R.02"] },
+          { nama: "Memodelkan PLTD dan baterai", modul: ["4R.03"] },
+          { nama: "Mensimulasikan operasi per jam", modul: ["4R.04"] },
+          { nama: "Menghitung keekonomian dan ukuran optimum", modul: ["4R.05"] }
+        ],
+        sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
+          { pintu: 'X', nama: "Pemodel sistem hibrida: belum ada skema nasional" }
+        ] } },
+      { id: 'P3', nama: "Perencana Sistem Energi", jenjang: 'A', proyek: "Studi skenario energi jangka panjang satu wilayah: neraca energi, skenario permintaan-pasokan, dan laporan asumsi yang transparan",
+        lab: ["ed-uc-s5"],
+        unit: [
+          { nama: "Menyusun neraca energi dan model akuntansi skenario", modul: ["5R.01","5R.02"] },
+          { nama: "Mengoptimasi perluasan kapasitas dan menyimulasikan operasi", modul: ["5R.03","5R.04"] },
+          { nama: "Menyusun dan mengomunikasikan studi skenario", modul: ["5R.05"] }
+        ],
+        sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
+          { pintu: 'X', nama: "Perencana sistem energi: belum ada skema nasional" }
+        ] } }
+    ] },
     // Energy Policy Academy
     S19: { rumpun: 'B',
       dasar: ['1.04', '2.13', '1.23', '3I.01', '3T.03', '3T.02', '4E.10'],

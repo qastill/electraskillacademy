@@ -224,8 +224,10 @@ progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
         <option value="rumah">Rumah, tarif tunggal PLN</option>
         <option value="pabrik">Pabrik, dua tarif WBP/LWBP</option>
         <option value="inggris">Contoh makalah: rumah di Inggris</option>
+        <option value="pulau">Sistem pulau: PLTD + PLTS + baterai</option>
       </select></div>
     <p class="ket">Memilih skenario mengisi semua kolom dengan nilai contoh dan membuat profilnya. Semua angka boleh Anda ganti.</p>
+    <div class="catatan warn" id="catatan-pulau" hidden><b>Cara membaca skenario pulau.</b> "Jaringan" di sini adalah PLTD, dan tarif diisi dengan biaya bahan bakar PLTD per kWh (angka contoh). Penghematan berarti bahan bakar yang tidak jadi dibakar. Lab ini belum menghitung beban minimum mesin diesel dan cadangan putar, sehingga porsi energi surya yang benar-benar bisa diserap sistem biasanya lebih kecil daripada hasil di sini.</div>
   </div>
 
   <div class="card">
@@ -244,6 +246,10 @@ progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
         <tr><td>3</td><td>Pengisian kendaraan listrik (nol bila tidak ada)</td><td>kW</td></tr>
       </tbody></table>
       Satu tahun data dianjurkan; resolusi 10, 30, atau 60 menit diterima. Semua nilai berupa daya (kW), bukan energi, dan tidak negatif. Baris judul dan kolom tambahan boleh ada; pilih kolomnya di bawah.
+    </div>
+    <div class="catatan" id="kotak-serah" hidden>
+      <b>Profil dari Lab Prakiraan Beban.</b> <span id="ket-serah"></span>
+      <div class="baris"><button type="button" class="btn pri" id="pakai-serah">Pakai profil dari Lab Prakiraan Beban</button></div>
     </div>
     <div class="grid" style="margin-top:10px">
       <div class="f"><label for="resolusi">Resolusi data</label><select id="resolusi"><option value="10">10 menit</option><option value="30">30 menit</option><option value="60" selected>60 menit</option></select></div>
@@ -524,7 +530,7 @@ const MUSIM = {
 };
 const KOTA = [
   ['Jakarta', -6.21, 106.85, 7], ['Surabaya', -7.26, 112.75, 7], ['Bandung', -6.91, 107.61, 7], ['Semarang', -6.97, 110.42, 7], ['Medan', 3.59, 98.67, 7],
-  ['Makassar', -5.15, 119.43, 8], ['Denpasar', -8.65, 115.22, 8], ['Balikpapan', -1.27, 116.83, 8], ['Kupang', -10.18, 123.61, 8], ['Jayapura', -2.53, 140.72, 9],
+  ['Makassar', -5.15, 119.43, 8], ['Denpasar', -8.65, 115.22, 8], ['Balikpapan', -1.27, 116.83, 8], ['Kupang', -10.18, 123.61, 8], ["Ba'a, Rote Ndao", -10.72, 123.05, 8], ['Jayapura', -2.53, 140.72, 9],
   ['Belfast (contoh makalah)', 54.60, -5.93, 0]
 ];
 const PRESET = {
@@ -563,8 +569,22 @@ const PRESET = {
       'tarif-jenis': 'dua', 'tarif-normal': 0.3965, 'tarif-murah': 0.1895, 'jam-mulai': 1, 'jam-akhir': 8, 'jam-mulai-b': 2, 'jam-akhir-b': 9, 'tarif-tetap': 4.39, 'tarif-ekspor': 0.1188, 'tarif-batas': 3.68,
       'cari-pv-lo': 1, 'cari-pv-hi': 6, 'cari-b-lo': 4.5, 'cari-b-hi': 13.5, 'cari-rasio': 0.5 },
     isi: [70, 23, 0, 45]
+  },
+  // Sistem pulau: "jaringan" = PLTD, tarif = biaya bahan bakar per kWh. Semua angka contoh.
+  pulau: {
+    musim: 'id', uang: { simbol: 'Rp', desimal: 0 }, sistem: 'baterai_pv', kota: "Ba'a, Rote Ndao", zona: 8,
+    f: { 'gen-kwh': 36000000, 'gen-jenis': 'rumah', 'gen-penghuni': 4, 'gen-ac': 0, 'gen-pemanas': 0, 'gen-benih': 1,
+      'pv-lat': -10.72, 'pv-lon': 123.05, 'pv-kwp': 14000, 'pv-miring': 11, 'pv-azimut': 0, 'pv-yield': 1550, 'pv-basah': 20,
+      'ev-kw': 22, 'ev-km': 0, 'ev-porsi': 100, 'ev-baterai': 60, 'ev-jam': 8, 'ev-benih': 1,
+      'bess-kwh': 20000, 'bess-kw': 10000, 'bess-dod': 90, 'bess-eff': 90, 'bess-garansi': 10, 'bess-harga': 5000000, 'bess-suhu': 30, 'bess-minsoh': 60,
+      'pv-umur': 25, 'pv-harga': 12000000, 'pv-deg': 0.5, 'pv-om': 1.5,
+      'eko-diskonto': 10, 'eko-inflasi': 3, 'eko-turun': 5, 'eko-tahun': 2027,
+      'tarif-jenis': 'tunggal', 'tarif-normal': 3500, 'tarif-murah': 3500, 'jam-mulai': 22, 'jam-akhir': 17, 'jam-mulai-b': 22, 'jam-akhir-b': 17, 'tarif-tetap': 0, 'tarif-ekspor': 0, 'tarif-batas': '',
+      'cari-pv-lo': 4000, 'cari-pv-hi': 24000, 'cari-b-lo': 0, 'cari-b-hi': 60000, 'cari-rasio': 0.5 },
+    isi: [0, 0]
   }
 };
+const KUNCI_SERAH = 'esa_profil_beban_v1';
 const WARNA = { s1: '#257de0', s2: '#f47230', s3: '#00b894', s4: '#6a4ce2' };
 
 const state = { preset: 'rumah', musim: MUSIM.id, uang: PRESET.rumah.uang, zona: 7, profil: null, mentah: null, tabel: null, sumber: null, hasil: null, ukuran: null, tampil: { mulai: 0, rentang: 7 } };
@@ -624,6 +644,7 @@ function terapkanPreset(nama) {
   F('pv-kota').value = p.kota;
   $$('input[name=sistem]').forEach((r) => { r.checked = r.value === p.sistem; });
   tataMusim(p.isi); tataTarif(); tataCari(); infoEV();
+  F('catatan-pulau').hidden = nama !== 'pulau';
   state.hasil = null; state.ukuran = null; tampilkanAnalisis(); tampilkanUkuran();
   muatContoh();
 }
@@ -641,7 +662,7 @@ function statusData(catatan) {
   const p = state.profil;
   if (!p) { pesan('status-data', 'Belum ada data.'); F('jalankan').disabled = true; return; }
   const hari = p.beban.length / E.langkahPerHari(p.dt);
-  const asal = state.sumber === 'berkas' ? 'Berkas' : 'Profil buatan';
+  const asal = state.sumber === 'berkas' ? 'Berkas' : (state.sumber === 'serah' ? 'Beban dari Lab Prakiraan Beban, PV buatan' : 'Profil buatan');
   pesan('status-data', `${asal}: ${angka(hari)} hari, ${p.dt} menit. Beban ${angka(E.kWhDari(p.beban, p.dt))} kWh, PV ${angka(E.kWhDari(p.pv, p.dt))} kWh, EV ${angka(E.kWhDari(p.ev, p.dt))} kWh.${catatan ? ' ' + catatan : ''}`, catatan && /tidak|dipotong|tertinggi/i.test(catatan) ? 'warn' : 'ok');
   F('jalankan').disabled = false;
 }
@@ -726,6 +747,30 @@ function gantiResolusi(catatan) {
     try { state.profil = E.resample(state.mentah, dt); statusData(catatan || ''); }
     catch (err) { F('resolusi').value = String(state.mentah.dt); state.profil = state.mentah; statusData(err.message); }
   } else if (state.sumber === 'contoh') muatContoh();
+  else if (state.sumber === 'serah') { F('resolusi').value = '60'; statusData('Profil kiriman berisi satu nilai per jam, jadi resolusinya tetap 60 menit.'); }
+}
+
+/* profil kiriman dari Lab Prakiraan Beban (disimpan di peramban yang sama) */
+function bacaSerah() {
+  try {
+    const m = JSON.parse(localStorage.getItem(KUNCI_SERAH) || 'null');
+    if (!m || m.dt !== 60 || !Array.isArray(m.beban) || m.beban.length < 24 || m.beban.length % 24 || m.beban.some((v) => !(v >= 0))) return null;
+    return m;
+  } catch (err) { return null; }
+}
+function tataSerah() {
+  const m = bacaSerah(); F('kotak-serah').hidden = !m; if (!m) return;
+  F('ket-serah').textContent = `${m.nama || 'Kasus'}: tahun ${m.tahun}, skenario ${m.skenario}, ${angka(m.energiMWh)} MWh, beban puncak ${angka(m.puncakKW)} kW. Memakainya mengganti kolom beban; profil PV dibuat ulang dari setelan di bagian 2.`;
+}
+function pakaiSerah() {
+  const m = bacaSerah(); if (!m) return pesan('status-data', 'Profil dari Lab Prakiraan Beban tidak ditemukan di peramban ini. Kirim ulang dari lab tersebut.', 'bad');
+  const dt = 60, hari = m.beban.length / 24; F('resolusi').value = '60';
+  const beban = Float64Array.from(m.beban), pv = E.buatPV(Object.assign(opsiPV(dt), { hari }));
+  state.profil = { dt, beban, pv: pv.pv, ev: new Float64Array(beban.length) };
+  state.sumber = 'serah'; state.mentah = null; state.kwpProfil = nilaiF('pv-kwp', 0); F('peta-kolom').hidden = true;
+  F('gen-kwh').value = Math.round(E.kWhDari(beban, dt));
+  state.hasil = null; state.ukuran = null; tampilkanAnalisis(); tampilkanUkuran();
+  statusData(`Dipakai: ${m.nama || 'kasus'}, tahun ${m.tahun}, skenario ${m.skenario}.`);
 }
 
 /* ───────────── kumpulkan setelan ───────────── */
@@ -1018,6 +1063,8 @@ F('pv-kota').addEventListener('change', (ev) => {
 ['pv-lat', 'pv-lon'].forEach((id) => F(id).addEventListener('input', () => { F('pv-kota').value = 'lain'; state.zona = null; }));
 F('preset').addEventListener('change', (ev) => terapkanPreset(ev.target.value));
 F('muat-contoh').addEventListener('click', muatContoh);
+F('pakai-serah').addEventListener('click', pakaiSerah);
+window.addEventListener('storage', (ev) => { if (ev.key === KUNCI_SERAH) tataSerah(); });
 F('bantuan-berkas').addEventListener('click', (ev) => { const b = F('format-berkas'); b.hidden = !b.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!b.hidden)); });
 F('pilih-berkas').addEventListener('click', () => F('berkas').click());
 F('berkas').addEventListener('change', (ev) => { if (ev.target.files[0]) unggah(ev.target.files[0]); ev.target.value = ''; });
@@ -1036,7 +1083,10 @@ F('cetak-ukuran').addEventListener('click', () => window.print());
 
 terapkanPreset('rumah');
 buka('beranda');
-window.PVBESS_LAB = { state, buka, jalankan, jalankanUkuran, kumpulkan, terapkanPreset };
+tataSerah();
+// Dibuka dari Lab Prakiraan Beban: langsung ke skenario pulau dengan profil kiriman.
+if (/[?&]dari=prakiraan\b/.test(location.search) && bacaSerah()) { F('preset').value = 'pulau'; terapkanPreset('pulau'); pakaiSerah(); buka('analisis'); }
+window.PVBESS_LAB = { state, buka, jalankan, jalankanUkuran, kumpulkan, terapkanPreset, pakaiSerah, bacaSerah };
 })();
 </script>
 </body>

@@ -1,0 +1,1295 @@
+{
+  "kode": "4R.05",
+  "judul": "Keekonomian dan Sizing Sistem Hibrida: Biaya Siklus Hidup, LCOE, Porsi Energi Terbarukan, dan Sensitivitas",
+  "acuan": "HOMER (biaya kini bersih, LCOE, ruang pencarian) · ekonomi teknik",
+  "sumber": "Dokumentasi HOMER (definisi net present cost, levelized cost of energy, faktor pemulihan modal, dan ruang pencarian ukuran); rumus nilai kini dan anuitas dari ekonomi teknik umum. Semua harga, biaya, dan hasil simulasi di modul ini adalah angka contoh untuk latihan kasus Rote Ndao, bukan data resmi.",
+  "elemen": [
+    "Menyusun komponen biaya sistem hibrida: investasi, operasi dan pemeliharaan, bahan bakar, dan penggantian baterai",
+    "Menghitung nilai kini, biaya siklus hidup, nilai kini bersih, masa balik modal, dan LCOE dengan tingkat diskonto",
+    "Menghitung penghematan bahan bakar, energi terbuang, dan porsi energi terbarukan dari hasil simulasi 8.760 jam",
+    "Mencari ukuran PLTS dan baterai dengan pencarian kisi, lalu menguji sensitivitas harga BBM dan beban"
+  ],
+  "bukti": "Lembar kerja keekonomian sistem hibrida pulau: daftar asumsi biaya beserta sumbernya, arus kas 20 tahun, biaya siklus hidup dan LCOE tiap kandidat ukuran, kurva biaya terhadap porsi energi terbarukan, serta tabel sensitivitas harga BBM dan beban.",
+  "tujuan": [
+    "Menjelaskan empat kelompok biaya sistem hibrida dan kapan masing-masing muncul selama umur proyek",
+    "Menghitung nilai kini, biaya siklus hidup, nilai kini bersih, masa balik modal sederhana, dan LCOE",
+    "Menghitung penghematan bahan bakar, energi PLTS yang terbuang, dan porsi energi terbarukan",
+    "Membaca kurva biaya terhadap porsi terbarukan dan hasil uji sensitivitas untuk memilih ukuran PLTS dan baterai"
+  ],
+  "konsep": [
+    "Keekonomian sistem hibrida membandingkan dua jalan. Jalan pertama adalah tetap memakai PLTD sepenuhnya: investasinya kecil, tetapi bahan bakar dibeli setiap tahun. Jalan kedua adalah menambah PLTS dan baterai: investasinya besar di awal, tetapi pembelian bahan bakar turun selama puluhan tahun. Biaya sistem dibagi menjadi empat kelompok, yaitu investasi awal, operasi dan pemeliharaan (O&M), bahan bakar, dan penggantian komponen seperti baterai. Keempatnya muncul pada tahun yang berbeda, sehingga tidak boleh langsung dijumlahkan.",
+    "Alat untuk menjumlahkannya adalah tingkat diskonto. Nilai kini = arus kas ÷ (1 + tingkat diskonto)^tahun. Biaya siklus hidup adalah jumlah nilai kini semua biaya selama umur proyek, dikurangi nilai sisa. HOMER menyebutnya net present cost dan mengurutkan konfigurasi dari yang terendah. Nilai kini bersih (NPV) pilihan hibrida adalah biaya siklus hidup PLTD saja dikurangi biaya siklus hidup hibrida. LCOE (levelized cost of energy) adalah biaya siklus hidup dibagi nilai kini energi yang dilayani, dengan satuan rupiah per kWh.",
+    "Angka energi datang dari simulasi 8.760 jam. Pada kasus contoh Rote Ndao, produksi setahun 36.044 MWh dan biaya variabel PLTD Rp 3.900 per kWh, yaitu bahan bakar Rp 3.500 ditambah O&M Rp 400. Kandidat PLTS 6.000 kWp dengan baterai 6.000 kWh berpotensi menghasilkan 9.300 MWh, tetapi hanya 8.700 MWh yang terpakai. Porsi energi terbarukannya 24,1% dan bahan bakar yang dihemat 2,349 juta liter per tahun. Semua itu angka contoh untuk latihan. Penghematan selalu dihitung dari energi yang terpakai, bukan dari potensi produksi.",
+    "Ukuran dicari dengan pencarian kisi (grid search). Anda menyusun daftar kombinasi ukuran PLTS dan baterai, menyimulasikan tiap kombinasi, lalu menghitung biaya siklus hidupnya. Bila biaya digambar terhadap porsi energi terbarukan, kurvanya biasanya berbentuk huruf U. Biaya turun saat PLTS menggantikan bahan bakar mahal, lalu naik saat energi terbuang dan baterai makin besar. Titik terendah bukan jawaban akhir. Harga BBM dan beban masa depan tidak pasti, jadi hitungan diulang dengan nilai yang lebih rendah dan lebih tinggi sebelum ukuran dipilih."
+  ],
+  "map": {
+    "c": "Keekonomian dan sizing sistem hibrida",
+    "b": [
+      {
+        "t": "Komponen biaya",
+        "l": [
+          "Investasi PLTS, baterai, dan inverter",
+          "O&M dan bahan bakar tiap tahun",
+          "Penggantian baterai di tengah umur"
+        ]
+      },
+      {
+        "t": "Nilai waktu uang",
+        "l": [
+          "Tingkat diskonto dan faktor diskonto",
+          "Faktor anuitas dan CRF",
+          "Nilai kini arus kas tiap tahun"
+        ]
+      },
+      {
+        "t": "Ukuran kelayakan",
+        "l": [
+          "Biaya siklus hidup (net present cost)",
+          "Nilai kini bersih dan balik modal",
+          "LCOE: rupiah per kWh yang dilayani"
+        ]
+      },
+      {
+        "t": "Hasil energi",
+        "l": [
+          "Liter bahan bakar yang dihemat",
+          "Porsi energi terbarukan tahunan",
+          "Energi PLTS yang terbuang"
+        ]
+      },
+      {
+        "t": "Sizing dan sensitivitas",
+        "l": [
+          "Pencarian kisi ukuran PLTS dan baterai",
+          "Kurva biaya terhadap porsi terbarukan",
+          "Uji harga BBM dan beban"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Nilai kini = arus kas ÷ (1 + tingkat diskonto)^tahun; faktor diskonto tahun ke-10 pada 10% adalah 0,3855",
+    "Faktor anuitas = (1 − (1 + i)^−n) ÷ i; untuk 10% dan 20 tahun nilainya 8,5136, dan CRF adalah kebalikannya, 0,1175",
+    "Biaya siklus hidup = investasi + nilai kini (O&M + bahan bakar + penggantian) − nilai kini nilai sisa",
+    "NPV pilihan hibrida = biaya siklus hidup PLTD saja − biaya siklus hidup hibrida, dengan beban dan asumsi yang sama",
+    "LCOE = biaya siklus hidup ÷ nilai kini energi yang dilayani; bila energi sama tiap tahun, sama dengan biaya tahunan setara ÷ energi tahunan",
+    "Porsi energi terbarukan = energi PLTS yang terpakai ÷ produksi total; liter dihemat = kWh PLTD yang digantikan × konsumsi spesifik"
+  ],
+  "praktik": [
+    "Kumpulkan asumsi biaya dalam satu lembar: harga per kWp dan per kWh, O&M, harga BBM, umur baterai, umur proyek, dan tingkat diskonto, masing-masing dengan sumbernya",
+    "Hitung dulu biaya siklus hidup kasus PLTD saja sebagai pembanding, memakai profil beban dari Lab Prakiraan Beban",
+    "Jalankan simulasi 8.760 jam tiap kandidat ukuran di Lab Analisis PLTS + Baterai, lalu catat energi PLTS terpakai, energi terbuang, dan liter bahan bakar",
+    "Susun arus kas 20 tahun tiap kandidat, hitung biaya siklus hidup, NPV, dan LCOE, lalu gambar kurva biaya terhadap porsi terbarukan",
+    "Ulangi hitungan dengan harga BBM naik dan turun 20% serta beban naik dan turun 10%, lalu periksa apakah ukuran terbaik berubah",
+    "Laporkan ukuran terpilih bersama rentang hasilnya dan asumsi yang paling berpengaruh, bukan satu angka saja"
+  ],
+  "salah": [
+    "Menjumlahkan biaya tahun ke-1 sampai ke-20 tanpa diskonto, sehingga bahan bakar dan penggantian baterai masa depan tampak sama berat dengan investasi hari ini",
+    "Membandingkan LCOE PLTS saja dengan biaya PLTD, lalu lupa biaya baterai, energi terbuang, dan PLTD yang tetap harus tersedia",
+    "Menghitung penghematan dari seluruh potensi produksi PLTS, padahal sebagian energi terbuang saat beban rendah",
+    "Memilih ukuran dari satu harga BBM dan satu prakiraan beban saja, tanpa uji sensitivitas"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Memilih sistem hibrida mirip memilih antara terus menyewa rumah atau membelinya. Sewa, seperti bahan bakar PLTD, ringan di awal tetapi dibayar selamanya dan bisa naik kapan saja. Membeli, seperti PLTS dan baterai, berat di depan, lalu pengeluaran tahunan turun tajam. Agar adil, semua pembayaran masa depan dihitung dulu nilainya hari ini, baru dibandingkan.",
+    "angka": [
+      [
+        "3.900",
+        "Rp/kWh",
+        "LCOE contoh PLTD saja: bahan bakar 3.500 ditambah O&M 400"
+      ],
+      [
+        "8,5136",
+        "faktor anuitas",
+        "untuk diskonto 10% selama 20 tahun"
+      ],
+      [
+        "36,9",
+        "%",
+        "porsi terbarukan pada biaya terendah di kisi contoh (kandidat D)"
+      ],
+      [
+        "2,349",
+        "juta liter",
+        "bahan bakar dihemat per tahun oleh kandidat C (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Profil beban 8.760 jam dan hasil simulasi tiap kandidat",
+      "Asumsi biaya: investasi, O&M, harga BBM, penggantian",
+      "Umur proyek dan tingkat diskonto"
+    ],
+    "keluar": [
+      "Biaya siklus hidup, NPV, dan LCOE tiap kandidat",
+      "Kurva biaya terhadap porsi energi terbarukan",
+      "Ukuran terpilih dan tabel sensitivitas"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Terima profil beban dan daftar asumsi biaya"
+      ],
+      [
+        "proses",
+        "Hitung biaya siklus hidup PLTD saja",
+        "Menjadi pembanding semua kandidat"
+      ],
+      [
+        "proses",
+        "Susun kisi ukuran PLTS dan baterai",
+        "Dari tanpa PLTS sampai porsi terbarukan tinggi"
+      ],
+      [
+        "proses",
+        "Simulasikan 8.760 jam tiap kandidat",
+        "Catat energi terpakai, terbuang, dan liter BBM"
+      ],
+      [
+        "proses",
+        "Hitung biaya siklus hidup, NPV, dan LCOE",
+        "Contoh: diskonto 10%, umur 20 tahun"
+      ],
+      [
+        "putus",
+        "Kandidat termurah tetap sama saat harga BBM dan beban diubah?",
+        "Laporkan rentang ukuran dan syarat tiap pilihan"
+      ],
+      [
+        "dok",
+        "Laporan keekonomian dan daftar asumsi"
+      ],
+      [
+        "selesai",
+        "Serahkan ukuran terpilih untuk studi kelayakan"
+      ]
+    ],
+    "grafik": {
+      "judul": "LCOE sistem menurut porsi energi terbarukan, angka contoh kasus Rote Ndao",
+      "satuan": "Rp/kWh",
+      "data": [
+        [
+          "0% (PLTD saja)",
+          3900
+        ],
+        [
+          "12,6%",
+          3539
+        ],
+        [
+          "21,2%",
+          3339
+        ],
+        [
+          "36,9%",
+          3227
+        ],
+        [
+          "52,4%",
+          3285
+        ],
+        [
+          "89,9%",
+          4607
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Diskonto 10%, umur 20 tahun, biaya variabel PLTD Rp 3.900 per kWh. Kurva berbentuk U: LCOE terendah ada di sekitar porsi 37%, lalu naik karena energi terbuang dan baterai makin besar."
+    },
+    "istilah": [
+      [
+        "Biaya siklus hidup",
+        "Jumlah nilai kini semua biaya selama umur proyek, dikurangi nilai sisa. HOMER menyebutnya net present cost."
+      ],
+      [
+        "Nilai kini bersih (NPV)",
+        "Selisih nilai kini antara manfaat dan biaya. Di sini: biaya siklus hidup PLTD saja dikurangi biaya siklus hidup hibrida."
+      ],
+      [
+        "LCOE",
+        "Levelized cost of energy: biaya rata-rata tiap kWh yang dilayani sepanjang umur proyek, setelah didiskonto."
+      ],
+      [
+        "Tingkat diskonto",
+        "Persentase per tahun untuk mengubah arus kas masa depan menjadi nilai hari ini."
+      ],
+      [
+        "Pencarian kisi",
+        "Grid search: mencoba semua kombinasi ukuran dalam daftar, lalu membandingkan hasilnya."
+      ]
+    ],
+    "detail": [
+      "Biaya dibagi menjadi investasi, O&M, bahan bakar, dan penggantian, lalu dicatat menurut tahun munculnya.",
+      "Tingkat diskonto membawa semua arus kas ke nilai hari ini; faktor anuitas dipakai untuk biaya yang sama tiap tahun.",
+      "Biaya siklus hidup, NPV, masa balik modal, dan LCOE menjawab pertanyaan berbeda tentang kelayakan yang sama.",
+      "Simulasi per jam memberi energi PLTS terpakai dan terbuang, yang menjadi dasar liter dihemat dan porsi terbarukan.",
+      "Pencarian kisi menemukan ukuran termurah, lalu uji sensitivitas memeriksa apakah pilihan itu tahan terhadap perubahan."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Komponen biaya sistem hibrida: investasi, O&M, bahan bakar, dan penggantian",
+      "intinya": "Biaya sistem hibrida terdiri atas investasi awal, operasi dan pemeliharaan, bahan bakar, dan penggantian komponen. PLTD murah dibangun tetapi mahal dijalankan, sedangkan PLTS dan baterai mahal dibangun tetapi hampir tanpa biaya bahan bakar.",
+      "istilah": [
+        {
+          "t": "Biaya investasi (CAPEX)",
+          "d": "Capital expenditure: uang yang dikeluarkan sekali di awal untuk membeli dan memasang peralatan."
+        },
+        {
+          "t": "O&M",
+          "d": "Operation and maintenance: biaya operasi dan pemeliharaan rutin, misalnya tenaga kerja, pembersihan modul, dan suku cadang."
+        },
+        {
+          "t": "Biaya penggantian",
+          "d": "Biaya membeli ulang komponen yang umurnya lebih pendek dari umur proyek, terutama baterai dan inverter."
+        },
+        {
+          "t": "Nilai sisa",
+          "d": "Nilai komponen yang masih punya sisa umur pada akhir masa studi. Nilai ini mengurangi biaya siklus hidup."
+        }
+      ],
+      "p": [
+        {
+          "k": "Empat kelompok biaya",
+          "t": "Setiap sistem pembangkit punya empat kelompok biaya. Investasi awal dibayar sekali sebelum sistem beroperasi. O&M dibayar setiap tahun untuk menjaga peralatan tetap bekerja. Bahan bakar dibayar setiap tahun dan besarnya mengikuti kWh yang diproduksi PLTD. Penggantian dibayar beberapa kali saat komponen berumur pendek habis masa pakainya. Di akhir masa studi, komponen yang masih layak pakai punya nilai sisa. Dengan membagi biaya seperti ini, Anda bisa melihat kapan uang keluar dan untuk apa."
+        },
+        {
+          "k": "Mengapa PLTD dan PLTS berbeda sifat",
+          "t": "PLTD dan PLTS punya pola biaya yang berlawanan. PLTD relatif murah dibeli, tetapi setiap kWh butuh bahan bakar yang harus diangkut ke pulau. Pada kasus contoh, bahan bakar saja Rp 3.500 per kWh. PLTS tidak butuh bahan bakar, tetapi hampir seluruh biayanya dibayar di awal. Baterai berada di tengah: mahal di awal dan perlu diganti di tengah umur proyek. Karena pola ini, keekonomian hibrida adalah soal menukar biaya tahunan dengan biaya awal."
+        },
+        {
+          "k": "Cara menyusun daftar asumsi",
+          "t": "Tulis setiap asumsi biaya dalam satu lembar dengan satuan yang jelas. PLTS ditulis dalam rupiah per kWp. Baterai ditulis dalam rupiah per kWh kapasitas, dan inverter dalam rupiah per kW. O&M bisa ditulis sebagai persen dari investasi per tahun atau rupiah per kWh. Harga bahan bakar ditulis per liter di lokasi, termasuk ongkos angkut. Catat juga sumber tiap angka, misalnya penawaran pemasok atau studi sebelumnya. Angka di modul ini hanya angka contoh, jadi jangan dipakai untuk proyek nyata."
+        },
+        {
+          "k": "Biaya yang sering terlupa",
+          "t": "Beberapa pos sering tidak masuk hitungan. Contohnya lahan dan pematangan lahan, penyambungan ke jaringan, sistem kendali, dan pengiriman ke pulau terpencil. Pelatihan operator dan suku cadang awal juga perlu dana. PLTD lama tetap butuh biaya tetap walau jam operasinya turun, karena unit itu masih menjadi cadangan. Bila pos seperti ini berlaku sama untuk semua kandidat, perbandingan antar-kandidat tidak berubah. Namun, pos itu tetap harus ditulis agar pembaca tahu batas hitungan Anda."
+        },
+        {
+          "k": "Contoh kasus Rote Ndao",
+          "t": "Pada kasus contoh, PLTD saja memproduksi 36.044 MWh setahun. Biaya variabelnya Rp 3.900 per kWh, sehingga pengeluaran tahunan sekitar Rp 140,57 miliar. Sebagai pembanding, kandidat C berisi PLTS 6.000 kWp dan baterai 6.000 kWh dengan investasi Rp 108 miliar. Investasi itu lebih kecil daripada biaya PLTD selama satu tahun. Perbandingan ini belum membuktikan kelayakan. Anda masih harus menghitung berapa bahan bakar yang benar-benar dihemat dan kapan baterai harus diganti."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kelompok biaya",
+          "Isi",
+          "Kapan muncul",
+          "Angka contoh kasus"
+        ],
+        "rows": [
+          [
+            "Investasi awal",
+            "Modul PLTS, struktur, inverter, baterai, sistem kendali, pekerjaan sipil",
+            "Tahun ke-0",
+            "PLTS Rp 12 juta per kWp; baterai dan inverternya Rp 6 juta per kWh"
+          ],
+          [
+            "Operasi dan pemeliharaan",
+            "Pembersihan modul, perawatan, suku cadang, tenaga kerja",
+            "Setiap tahun",
+            "PLTS dan baterai 1,5% dari investasi per tahun; PLTD Rp 400 per kWh"
+          ],
+          [
+            "Bahan bakar",
+            "Solar untuk PLTD, termasuk ongkos angkut ke pulau",
+            "Setiap tahun, mengikuti kWh PLTD",
+            "Rp 3.500 per kWh pada konsumsi 0,27 liter per kWh"
+          ],
+          [
+            "Penggantian",
+            "Baterai dan inverter yang umurnya lebih pendek dari proyek",
+            "Di tengah umur proyek",
+            "Baterai diganti tahun ke-10 seharga Rp 4 juta per kWh"
+          ],
+          [
+            "Nilai sisa",
+            "Sisa umur komponen pada akhir masa studi",
+            "Tahun terakhir, sebagai pengurang",
+            "Dianggap nol pada contoh ini"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kasus Rote Ndao (angka contoh): produksi 36.044 MWh per tahun, biaya bahan bakar PLTD Rp 3.500 per kWh, O&M PLTD Rp 400 per kWh, dan konsumsi spesifik 0,27 liter per kWh. Kandidat C berisi PLTS 6.000 kWp seharga Rp 12 juta per kWp dan baterai 6.000 kWh seharga Rp 6 juta per kWh, dengan O&M 1,5% dari investasi per tahun. Hitung biaya tahunan PLTD saja, investasi kandidat C, dan O&M tahunannya.",
+        "langkah": [
+          "Bahan bakar PLTD saja = 36.044.000 kWh × Rp 3.500 = Rp 126,15 miliar per tahun.",
+          "Volume bahan bakar = 36.044.000 kWh × 0,27 liter = 9.731.880 liter per tahun.",
+          "O&M PLTD = 36.044.000 kWh × Rp 400 = Rp 14,42 miliar per tahun, sehingga biaya PLTD saja = 126,15 + 14,42 = Rp 140,57 miliar per tahun.",
+          "Investasi PLTS = 6.000 kWp × Rp 12 juta = Rp 72 miliar.",
+          "Investasi baterai = 6.000 kWh × Rp 6 juta = Rp 36 miliar, sehingga total investasi = 72 + 36 = Rp 108 miliar.",
+          "O&M PLTS dan baterai = 1,5% × Rp 108 miliar = Rp 1,62 miliar per tahun."
+        ],
+        "hasil": "PLTD saja menghabiskan sekitar Rp 140,57 miliar per tahun, dan hampir 90% di antaranya bahan bakar. Kandidat C butuh investasi Rp 108 miliar dan O&M Rp 1,62 miliar per tahun. Kelayakannya baru terlihat setelah penghematan bahan bakar dan penggantian baterai dihitung."
+      },
+      "tips": [
+        "Untuk pulau kecil, minta harga bahan bakar sampai di tangki PLTD, bukan harga di depo. Ongkos kapal, bongkar muat, dan susut angkut bisa membuat harga di lokasi jauh lebih tinggi.",
+        "Pisahkan biaya PLTD yang ikut turun saat produksi turun, seperti bahan bakar dan pelumas, dari biaya tetap seperti gaji operator. Hanya biaya yang ikut turun yang boleh dihitung sebagai penghematan."
+      ],
+      "cek": [
+        {
+          "q": "Apa empat kelompok biaya yang dicatat untuk sebuah sistem hibrida?",
+          "a": "Investasi awal, operasi dan pemeliharaan, bahan bakar, dan penggantian komponen. Di akhir masa studi, nilai sisa komponen dicatat sebagai pengurang biaya."
+        },
+        {
+          "q": "Sebuah PLTD memproduksi 10.000 MWh setahun dengan biaya bahan bakar Rp 3.500 per kWh. Berapa biaya bahan bakarnya?",
+          "a": "Biaya bahan bakar = 10.000.000 kWh × Rp 3.500 = Rp 35 miliar per tahun. Angka ini berulang setiap tahun selama PLTD memproduksi energi sebanyak itu."
+        },
+        {
+          "q": "Mengapa biaya tetap PLTD lama tidak dihitung sebagai penghematan saat PLTS ditambahkan?",
+          "a": "Karena PLTD tetap harus tersedia untuk malam hari dan saat mendung. Gaji operator dan perawatan dasar tetap dibayar, sehingga yang berkurang hanya biaya yang mengikuti produksi, seperti bahan bakar."
+        }
+      ]
+    },
+    {
+      "h": "2. Nilai waktu uang: tingkat diskonto, nilai kini, dan faktor anuitas",
+      "intinya": "Rupiah yang dibayar sepuluh tahun lagi tidak sama nilainya dengan rupiah hari ini. Tingkat diskonto mengubah arus kas masa depan menjadi nilai kini, sehingga investasi awal, bahan bakar tahunan, dan penggantian baterai bisa dijumlahkan secara adil.",
+      "istilah": [
+        {
+          "t": "Nilai kini",
+          "d": "Present value: nilai hari ini dari sejumlah uang yang diterima atau dibayar pada tahun mendatang."
+        },
+        {
+          "t": "Faktor diskonto",
+          "d": "Pengali untuk mengubah arus kas satu tahun tertentu menjadi nilai kini. Rumusnya 1 ÷ (1 + i)^t."
+        },
+        {
+          "t": "Faktor anuitas",
+          "d": "Pengali untuk mengubah arus kas yang sama setiap tahun selama n tahun menjadi satu nilai kini."
+        },
+        {
+          "t": "CRF",
+          "d": "Capital recovery factor, faktor pemulihan modal: kebalikan faktor anuitas, dipakai untuk mengubah investasi menjadi biaya tahunan setara."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa uang punya nilai waktu",
+          "t": "Uang yang ada hari ini bisa dipakai, ditabung, atau diinvestasikan. Karena itu, Rp 1 miliar hari ini lebih berharga daripada Rp 1 miliar sepuluh tahun lagi. Proyek hibrida menukar uang hari ini dengan penghematan bahan bakar di masa depan. Bila kedua hal itu dijumlahkan begitu saja, penghematan masa depan tampak terlalu besar. Tingkat diskonto adalah cara menimbang keduanya pada satu titik waktu, yaitu hari ini."
+        },
+        {
+          "k": "Rumus nilai kini",
+          "t": "Nilai kini = arus kas ÷ (1 + i)^t. Huruf i adalah tingkat diskonto per tahun dan t adalah tahun terjadinya arus kas. Pengali 1 ÷ (1 + i)^t disebut faktor diskonto. Pada diskonto 10%, faktor diskonto tahun ke-10 adalah 0,3855. Artinya biaya Rp 24 miliar pada tahun ke-10 setara Rp 9,25 miliar hari ini. Makin jauh tahunnya, makin kecil faktornya. Itulah sebabnya penggantian baterai di tahun ke-10 terasa lebih ringan daripada investasi awal."
+        },
+        {
+          "k": "Faktor anuitas dan CRF",
+          "t": "Banyak arus kas proyek energi berulang dengan besar yang sama tiap tahun, misalnya O&M. Untuk arus kas seperti itu, Anda tidak perlu menghitung tahun demi tahun. Faktor anuitas = (1 − (1 + i)^−n) ÷ i. Pada 10% dan 20 tahun nilainya 8,5136. Jadi penghematan Rp 1 miliar per tahun selama 20 tahun bernilai kini Rp 8,51 miliar, bukan Rp 20 miliar. Kebalikannya disebut CRF, yaitu 1 ÷ 8,5136 = 0,1175. CRF mengubah investasi menjadi biaya tahunan setara."
+        },
+        {
+          "k": "Memilih tingkat diskonto",
+          "t": "Tingkat diskonto biasanya ditetapkan oleh pemilik proyek atau lembaga pendana, sesuai biaya modalnya. Tugas Anda adalah memakainya secara konsisten. Bila harga dan biaya ditulis dalam nilai tetap tanpa inflasi, pakai tingkat diskonto riil. Bila arus kas memuat inflasi, pakai tingkat diskonto nominal. Jangan mencampur keduanya. Tingkat diskonto yang tinggi mengecilkan nilai penghematan masa depan, sehingga pilihan padat modal seperti PLTS tampak kurang menarik. Karena itu, tingkat diskonto termasuk asumsi yang perlu diuji."
+        },
+        {
+          "k": "Contoh di kasus pulau",
+          "t": "Pada kasus contoh, umur proyek 20 tahun dan tingkat diskonto 10%. Biaya PLTD saja Rp 140,57 miliar per tahun. Tanpa diskonto, jumlahnya selama 20 tahun Rp 2.811 miliar. Dengan faktor anuitas 8,5136, nilai kininya sekitar Rp 1.196,8 miliar. Selisihnya besar, lebih dari separuh. Bila analis lupa mendiskonto, penghematan bahan bakar terlihat lebih dari dua kali nilai yang sebenarnya. Kesalahan seperti ini membuat ukuran PLTS dan baterai yang dipilih terlalu besar."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun ke-",
+          "Faktor diskonto pada 10%",
+          "Nilai kini dari Rp 100 juta"
+        ],
+        "rows": [
+          [
+            "1",
+            "0,9091",
+            "Rp 90,91 juta"
+          ],
+          [
+            "5",
+            "0,6209",
+            "Rp 62,09 juta"
+          ],
+          [
+            "10",
+            "0,3855",
+            "Rp 38,55 juta"
+          ],
+          [
+            "15",
+            "0,2394",
+            "Rp 23,94 juta"
+          ],
+          [
+            "20",
+            "0,1486",
+            "Rp 14,86 juta"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Baterai 6.000 kWh diganti pada tahun ke-10 seharga Rp 4 juta per kWh (angka contoh). Penghematan bersih kandidat C Rp 32,31 miliar per tahun selama 20 tahun, dan investasinya Rp 108 miliar. Tingkat diskonto 10%. Hitung nilai kini penggantian baterai, nilai kini penghematan, dan biaya tahunan setara dari investasi.",
+        "langkah": [
+          "Biaya penggantian = 6.000 kWh × Rp 4 juta = Rp 24 miliar pada tahun ke-10.",
+          "Faktor diskonto tahun ke-10 = 1 ÷ 1,10^10 = 1 ÷ 2,5937 = 0,3855.",
+          "Nilai kini penggantian = 24 × 0,3855 = Rp 9,25 miliar.",
+          "Faktor anuitas = (1 − 1,10^−20) ÷ 0,10 = (1 − 0,14864) ÷ 0,10 = 8,5136.",
+          "Nilai kini penghematan = 32,31 × 8,5136 = Rp 275,07 miliar.",
+          "CRF = 1 ÷ 8,5136 = 0,1175, sehingga biaya tahunan setara investasi = 108 × 0,1175 = Rp 12,69 miliar per tahun."
+        ],
+        "hasil": "Penggantian baterai Rp 24 miliar di tahun ke-10 bernilai kini Rp 9,25 miliar. Penghematan Rp 32,31 miliar per tahun bernilai kini Rp 275,07 miliar, bukan Rp 646 miliar. Investasi Rp 108 miliar setara dengan biaya Rp 12,69 miliar per tahun selama 20 tahun."
+      },
+      "tips": [
+        "Tulis tingkat diskonto, umur proyek, dan tahun dasar harga di baris paling atas lembar kerja. Tiga angka ini mengubah semua hasil, jadi pembaca harus bisa menemukannya tanpa mencari.",
+        "Periksa faktor anuitas dengan dua cara: rumus dan penjumlahan faktor diskonto tahun demi tahun. Bila keduanya sama, rumus di lembar kerja Anda sudah benar."
+      ],
+      "cek": [
+        {
+          "q": "Berapa nilai kini biaya Rp 50 miliar yang jatuh pada tahun ke-5 bila faktor diskontonya 0,6209?",
+          "a": "Nilai kini = 50 × 0,6209 = Rp 31,05 miliar. Biaya itu terasa lebih ringan daripada Rp 50 miliar hari ini karena baru dibayar lima tahun lagi."
+        },
+        {
+          "q": "Mengapa tingkat diskonto yang tinggi cenderung merugikan pilihan PLTS dan baterai?",
+          "a": "Karena PLTS dan baterai dibayar di awal, sedangkan manfaatnya berupa penghematan bahan bakar di tahun-tahun mendatang. Diskonto tinggi mengecilkan nilai kini penghematan itu, sementara investasi awal tidak berubah."
+        },
+        {
+          "q": "Apa kegunaan CRF dalam hitungan keekonomian?",
+          "a": "CRF mengubah investasi sekali bayar menjadi biaya tahunan setara selama umur proyek. Contohnya, investasi Rp 108 miliar dengan CRF 0,1175 setara Rp 12,69 miliar per tahun."
+        }
+      ]
+    },
+    {
+      "h": "3. Biaya siklus hidup, nilai kini bersih, dan masa balik modal",
+      "intinya": "Biaya siklus hidup menjumlahkan nilai kini semua biaya selama umur proyek. Selisih biaya siklus hidup antara PLTD saja dan hibrida adalah nilai kini bersih, yaitu ukuran utama apakah PLTS dan baterai layak ditambahkan.",
+      "istilah": [
+        {
+          "t": "Biaya siklus hidup",
+          "d": "Jumlah nilai kini investasi, O&M, bahan bakar, dan penggantian selama umur proyek, dikurangi nilai sisa. HOMER menyebutnya net present cost."
+        },
+        {
+          "t": "Nilai kini bersih (NPV)",
+          "d": "Net present value: nilai kini manfaat dikurangi nilai kini biaya. Nilai positif berarti pilihan itu lebih murah daripada pembandingnya."
+        },
+        {
+          "t": "Masa balik modal sederhana",
+          "d": "Investasi dibagi penghematan bersih per tahun, tanpa diskonto. Satuannya tahun."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu biaya siklus hidup",
+          "t": "Biaya siklus hidup adalah satu angka yang merangkum seluruh biaya sistem selama umur proyek. Rumusnya: investasi ditambah nilai kini O&M, bahan bakar, dan penggantian, lalu dikurangi nilai kini nilai sisa. HOMER menyebut angka ini net present cost dan mengurutkan konfigurasi dari yang terendah. Angka ini bisa dihitung untuk sistem apa pun, termasuk PLTD saja. Karena satuannya rupiah hari ini, biaya siklus hidup dua sistem bisa dibandingkan langsung."
+        },
+        {
+          "k": "Nilai kini bersih pilihan hibrida",
+          "t": "NPV menjawab pertanyaan sederhana: berapa rupiah hari ini yang dihemat bila hibrida dibangun? Cara menghitungnya, kurangi biaya siklus hidup PLTD saja dengan biaya siklus hidup hibrida. Bila hasilnya positif, hibrida lebih murah sepanjang umur proyek. Bila negatif, investasi tidak tertutup oleh penghematan. Cara lain memberi hasil yang sama. Hitung nilai kini penghematan bersih tahunan, lalu kurangi dengan investasi dan nilai kini penggantian."
+        },
+        {
+          "k": "Masa balik modal sederhana",
+          "t": "Masa balik modal sederhana = investasi ÷ penghematan bersih per tahun. Ukuran ini mudah dipahami oleh orang nonteknis, sehingga sering diminta. Kelemahannya ada dua. Pertama, ukuran ini tidak mendiskonto arus kas. Kedua, ukuran ini tidak melihat apa yang terjadi setelah modal kembali, misalnya penggantian baterai di tahun ke-10. Karena itu, pakai masa balik modal sebagai pelengkap saja. Keputusan tetap didasarkan pada biaya siklus hidup dan NPV."
+        },
+        {
+          "k": "Syarat pembanding yang adil",
+          "t": "Perbandingan hanya sah bila kedua sistem melayani beban yang sama dengan keandalan yang setara. Pakai profil beban 8.760 jam yang sama, umur proyek yang sama, dan tingkat diskonto yang sama. Pada sistem hibrida, PLTD tetap ada sebagai pemasok malam hari dan cadangan. Biaya tetap PLTD berlaku di kedua kasus, sehingga boleh tidak dimasukkan asalkan ditulis jelas. Yang tidak boleh adalah membandingkan hibrida dengan beban tahun depan terhadap PLTD dengan beban tahun ini."
+        },
+        {
+          "k": "Membaca hasil kasus contoh",
+          "t": "Pada kasus contoh, biaya siklus hidup PLTD saja sekitar Rp 1.196,8 miliar. Biaya siklus hidup kandidat C sekitar Rp 1.038,9 miliar. NPV kandidat C sekitar Rp 157,8 miliar, dan masa balik modal sederhananya 3,3 tahun. Perhatikan susunan biayanya. Pada kandidat C, biaya PLTD masih sekitar 87% dari biaya siklus hidup. Artinya sistem masih sangat peka terhadap harga bahan bakar, dan ukuran PLTS yang lebih besar patut diuji."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Pos biaya, nilai kini (Rp miliar)",
+          "PLTD saja",
+          "Hibrida kandidat C"
+        ],
+        "rows": [
+          [
+            "Investasi PLTS dan baterai",
+            "0",
+            "108,00"
+          ],
+          [
+            "Penggantian baterai tahun ke-10",
+            "0",
+            "9,25"
+          ],
+          [
+            "Bahan bakar dan O&M PLTD",
+            "1.196,76",
+            "907,89"
+          ],
+          [
+            "O&M PLTS dan baterai",
+            "0",
+            "13,79"
+          ],
+          [
+            "Biaya siklus hidup",
+            "1.196,76",
+            "1.038,93"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kandidat C (angka contoh): investasi Rp 108 miliar, O&M Rp 1,62 miliar per tahun, dan penggantian baterai bernilai kini Rp 9,25 miliar. Hasil simulasi contoh: PLTS yang terpakai 8.700 MWh per tahun dari produksi total 36.044 MWh. Biaya variabel PLTD Rp 3.900 per kWh. Umur proyek 20 tahun, diskonto 10%, faktor anuitas 8,5136. Hitung biaya siklus hidup kedua kasus, NPV, dan masa balik modal sederhana.",
+        "langkah": [
+          "PLTD saja: biaya tahunan = 36.044.000 kWh × Rp 3.900 = Rp 140,57 miliar; biaya siklus hidup = 140,57 × 8,5136 = Rp 1.196,76 miliar.",
+          "Hibrida: produksi PLTD = 36.044 − 8.700 = 27.344 MWh; biaya PLTD = 27.344.000 kWh × Rp 3.900 = Rp 106,64 miliar per tahun.",
+          "Biaya tahunan hibrida = 106,64 + 1,62 = Rp 108,26 miliar; nilai kininya = 108,26 × 8,5136 = Rp 921,68 miliar.",
+          "Biaya siklus hidup hibrida = 108 + 9,25 + 921,68 = Rp 1.038,93 miliar.",
+          "NPV = 1.196,76 − 1.038,93 = Rp 157,83 miliar.",
+          "Penghematan bersih tahunan = 140,57 − 108,26 = Rp 32,31 miliar; masa balik modal sederhana = 108 ÷ 32,31 = 3,3 tahun."
+        ],
+        "hasil": "Biaya siklus hidup turun dari sekitar Rp 1.196,8 miliar menjadi Rp 1.038,9 miliar. NPV kandidat C sekitar Rp 157,8 miliar dan modal kembali dalam 3,3 tahun. Dengan angka contoh ini, kandidat C layak, tetapi belum tentu ukuran yang terbaik."
+      },
+      "tips": [
+        "Selalu hitung kasus PLTD saja dengan lembar kerja yang sama. Bila pembanding dihitung dengan cara atau asumsi lain, selisihnya tidak lagi berarti.",
+        "Saat menyajikan hasil ke pemerintah daerah atau pengelola sistem, tampilkan susunan biaya siklus hidup per pos. Pembaca langsung melihat bahwa bahan bakar adalah pos terbesar dan paling tidak pasti."
+      ],
+      "cek": [
+        {
+          "q": "Biaya siklus hidup PLTD saja Rp 800 miliar dan hibrida Rp 730 miliar. Berapa NPV pilihan hibrida?",
+          "a": "NPV = 800 − 730 = Rp 70 miliar. Nilainya positif, sehingga hibrida lebih murah daripada PLTD saja sepanjang umur proyek, selama asumsinya terpenuhi."
+        },
+        {
+          "q": "Mengapa masa balik modal sederhana tidak cukup untuk memutuskan investasi baterai?",
+          "a": "Karena ukuran itu tidak mendiskonto arus kas dan tidak melihat biaya setelah modal kembali. Penggantian baterai di tengah umur proyek sama sekali tidak tertangkap."
+        },
+        {
+          "q": "Apa syarat agar perbandingan biaya siklus hidup dua sistem dianggap adil?",
+          "a": "Keduanya melayani profil beban yang sama dengan keandalan setara, memakai umur proyek, tahun dasar harga, dan tingkat diskonto yang sama, serta batas biaya yang sama."
+        }
+      ]
+    },
+    {
+      "h": "4. LCOE: biaya tiap kWh sepanjang umur proyek",
+      "intinya": "LCOE adalah biaya siklus hidup dibagi nilai kini energi yang dilayani. Angka ini memudahkan perbandingan, tetapi LCOE satu komponen seperti PLTS tidak boleh disamakan dengan LCOE seluruh sistem.",
+      "istilah": [
+        {
+          "t": "LCOE",
+          "d": "Levelized cost of energy: biaya rata-rata per kWh sepanjang umur proyek, dengan biaya dan energi sama-sama didiskonto."
+        },
+        {
+          "t": "Energi yang dilayani",
+          "d": "Energi yang benar-benar sampai ke beban. Energi PLTS yang terbuang tidak termasuk."
+        },
+        {
+          "t": "Biaya tahunan setara",
+          "d": "Biaya siklus hidup yang diratakan menjadi jumlah yang sama tiap tahun, yaitu biaya siklus hidup dikali CRF."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu LCOE",
+          "t": "LCOE menjawab pertanyaan: berapa biaya rata-rata tiap kWh selama umur proyek? Rumusnya LCOE = biaya siklus hidup ÷ nilai kini energi yang dilayani. Bila energi sama setiap tahun, rumus ini sama dengan biaya tahunan setara ÷ energi tahunan. HOMER memakai bentuk kedua: total biaya tahunan dibagi energi listrik yang dilayani. Satuannya rupiah per kWh, sehingga mudah dibandingkan dengan biaya bahan bakar PLTD."
+        },
+        {
+          "k": "Mengapa energi ikut didiskonto",
+          "t": "Banyak orang heran mengapa kWh ikut didiskonto. Penjelasannya begini. LCOE adalah harga tetap per kWh yang membuat nilai kini pendapatan sama dengan nilai kini biaya. Pendapatan tiap tahun adalah harga dikali energi tahun itu. Saat pendapatan didiskonto, energi di dalamnya ikut terdiskonto. Bila energi tidak didiskonto, LCOE proyek berumur panjang akan tampak terlalu murah. Kesalahan ini sering muncul di lembar kerja buatan sendiri."
+        },
+        {
+          "k": "LCOE komponen dan LCOE sistem",
+          "t": "Ada dua jenis LCOE yang sering tertukar. LCOE komponen menghitung satu pembangkit saja, misalnya PLTS. Pada kasus contoh nilainya sekitar Rp 1.026 per kWh. LCOE sistem menghitung seluruh biaya untuk melayani beban, termasuk PLTD, baterai, dan penggantian. Untuk kandidat C nilainya Rp 3.386 per kWh. Selisihnya besar karena PLTS hanya memasok sekitar seperempat energi. Sisanya masih dipasok PLTD yang mahal."
+        },
+        {
+          "k": "Jebakan saat membandingkan LCOE",
+          "t": "LCOE PLTS dihitung dari seluruh potensi produksinya. Padahal pada sistem pulau, sebagian energi terbuang saat beban rendah. Bila hanya energi terpakai yang dihitung, biaya per kWh PLTS naik. PLTS juga tidak menyala di malam hari, saat beban puncak terjadi. Untuk memindahkan energi ke malam, dibutuhkan baterai dengan biayanya sendiri. Jadi kalimat PLTS lebih murah dari PLTD benar untuk tiap kWh yang terpakai, tetapi belum menjawab berapa ukuran yang layak."
+        },
+        {
+          "k": "LCOE bukan tarif",
+          "t": "LCOE sistem di modul ini hanya memuat biaya pembangkitan yang berubah antar-kandidat. Biaya jaringan distribusi, biaya tetap PLTD, administrasi, dan pajak tidak dihitung. Karena itu, LCOE tidak sama dengan tarif yang dibayar pelanggan atau biaya pokok penyediaan versi perusahaan listrik. Pakai LCOE untuk membandingkan kandidat dalam satu studi. Jangan membandingkannya dengan angka dari studi lain tanpa memeriksa batas biaya dan asumsinya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Ukuran",
+          "Pembilang",
+          "Penyebut",
+          "Nilai contoh"
+        ],
+        "rows": [
+          [
+            "LCOE PLTS saja",
+            "Biaya tahunan setara PLTS dan O&M PLTS",
+            "Seluruh potensi produksi PLTS",
+            "Rp 1.026 per kWh"
+          ],
+          [
+            "LCOE sistem PLTD saja",
+            "Biaya siklus hidup PLTD",
+            "Nilai kini energi yang dilayani",
+            "Rp 3.900 per kWh"
+          ],
+          [
+            "LCOE sistem hibrida kandidat C",
+            "Biaya siklus hidup PLTS, baterai, dan PLTD",
+            "Nilai kini energi yang dilayani",
+            "Rp 3.386 per kWh"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Dengan angka contoh kasus Rote Ndao, hitung LCOE PLTS 6.000 kWp saja (investasi Rp 72 miliar, O&M 1,5% per tahun, produksi 1.550 kWh per kWp, CRF 0,1175). Hitung juga LCOE sistem untuk PLTD saja dan hibrida kandidat C, dengan biaya siklus hidup Rp 1.196,76 miliar dan Rp 1.038,93 miliar, energi 36.044 MWh per tahun, dan faktor anuitas 8,5136.",
+        "langkah": [
+          "Biaya tahunan setara PLTS = 72 × 0,1175 = Rp 8,46 miliar; O&M = 1,5% × 72 = Rp 1,08 miliar; total Rp 9,54 miliar per tahun.",
+          "Produksi PLTS = 6.000 kWp × 1.550 kWh = 9.300.000 kWh per tahun.",
+          "LCOE PLTS = Rp 9,54 miliar ÷ 9.300.000 kWh = Rp 1.026 per kWh.",
+          "Nilai kini energi = 36.044.000 kWh × 8,5136 = 306,86 juta kWh.",
+          "LCOE PLTD saja = Rp 1.196,76 miliar ÷ 306,86 juta kWh = Rp 3.900 per kWh.",
+          "LCOE hibrida = Rp 1.038,93 miliar ÷ 306,86 juta kWh = Rp 3.386 per kWh."
+        ],
+        "hasil": "LCOE PLTS saja sekitar Rp 1.026 per kWh, jauh di bawah biaya variabel PLTD Rp 3.900. LCOE sistem turun dari Rp 3.900 menjadi Rp 3.386 per kWh, atau sekitar 13%, karena PLTS baru memasok 24,1% energi."
+      },
+      "tips": [
+        "Saat melaporkan LCOE, tulis selalu apa yang dimasukkan dan apa yang tidak. Satu kalimat tentang batas biaya mencegah angka Anda dibandingkan dengan tarif atau biaya pokok penyediaan.",
+        "Bila pemangku kepentingan menyebut harga PLTS per kWh dari proyek di Jawa, ingatkan bahwa ongkos angkut, skala kecil, dan energi terbuang di pulau membuat angkanya berbeda."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah sistem punya biaya tahunan setara Rp 20 miliar dan melayani 8.000 MWh per tahun. Berapa LCOE sistemnya?",
+          "a": "LCOE = Rp 20 miliar ÷ 8.000.000 kWh = Rp 2.500 per kWh. Rumus sederhana ini berlaku karena energi yang dilayani sama setiap tahun."
+        },
+        {
+          "q": "Mengapa LCOE PLTS saja tidak boleh dipakai sebagai LCOE sistem hibrida?",
+          "a": "Karena LCOE PLTS belum memuat baterai, penggantian, energi yang terbuang, dan PLTD yang tetap memasok sebagian besar energi, terutama pada malam hari."
+        },
+        {
+          "q": "Mengapa LCOE di studi ini tidak sama dengan tarif listrik pelanggan?",
+          "a": "Karena hanya biaya pembangkitan yang berubah antar-kandidat yang dihitung. Biaya jaringan, biaya tetap PLTD, administrasi, pajak, dan subsidi tidak masuk dalam hitungan."
+        }
+      ]
+    },
+    {
+      "h": "5. Penghematan bahan bakar, energi terbuang, dan porsi energi terbarukan",
+      "intinya": "Penghematan bahan bakar dihitung dari energi PLTS yang benar-benar terpakai, bukan dari potensi produksinya. Makin besar PLTS, makin besar bagian energinya yang terbuang, sehingga tiap tambahan kWp menghemat bahan bakar lebih sedikit.",
+      "istilah": [
+        {
+          "t": "Porsi energi terbarukan",
+          "d": "Bagian energi tahunan yang dipasok sumber terbarukan: energi terbarukan yang terpakai dibagi produksi total."
+        },
+        {
+          "t": "Energi terbuang",
+          "d": "Energi PLTS yang tersedia tetapi tidak bisa dipakai atau disimpan, sehingga produksinya dibatasi (curtailment)."
+        },
+        {
+          "t": "Konsumsi bahan bakar spesifik",
+          "d": "Liter bahan bakar yang dipakai PLTD untuk menghasilkan satu kWh. Nilai contoh di kasus ini 0,27 liter per kWh."
+        }
+      ],
+      "p": [
+        {
+          "k": "Dari simulasi ke liter",
+          "t": "Simulasi 8.760 jam memberi produksi PLTD jam demi jam. Dari situ Anda mendapat energi PLTD setahun dan liter bahan bakarnya. Cara cepatnya: liter yang dihemat = kWh PLTD yang digantikan × konsumsi bahan bakar spesifik. Cara cepat ini memakai konsumsi spesifik yang tetap. Kenyataannya, PLTD yang bekerja pada beban rendah lebih boros per kWh. Simulasi yang memakai kurva bahan bakar memberi angka lebih teliti. Pakai cara cepat hanya untuk pemeriksaan kasar."
+        },
+        {
+          "k": "Porsi energi terbarukan",
+          "t": "Porsi energi terbarukan = energi terbarukan yang terpakai ÷ produksi total setahun. Pembilangnya adalah energi yang sampai ke beban, langsung atau lewat baterai. Angka ini berbeda dengan porsi daya sesaat. Pada siang yang cerah, PLTS bisa memasok lebih dari separuh daya. Namun, porsi energinya setahun bisa hanya seperempat, karena PLTS tidak berproduksi pada malam hari. Laporan yang baik menyebut keduanya dan tidak mencampurnya."
+        },
+        {
+          "k": "Mengapa ada energi terbuang",
+          "t": "PLTS terpaksa dibatasi bila produksinya melebihi beban dan baterai sudah penuh. Pembatasan juga terjadi bila PLTD harus tetap menyala di atas beban minimumnya. Energi terbuang = potensi produksi − energi terpakai. Di modul ini, rugi pengisian dan pengosongan baterai ikut masuk selisih itu. Energi terbuang bukan tanda desain gagal. Sedikit energi terbuang sering lebih murah daripada baterai tambahan. Yang perlu diawasi adalah saat persentasenya naik cepat."
+        },
+        {
+          "k": "Manfaat yang makin menurun",
+          "t": "Lihat kandidat tanpa baterai pada kasus contoh. PLTS 3.000 kWp pertama memberi 4.557 MWh energi terpakai. Tambahan 3.000 kWp berikutnya hanya memberi 3.069 MWh, karena 18% potensi kandidat B terbuang. Biaya tambahan kWp tetap sama, tetapi bahan bakar yang dihemat makin sedikit. Pola ini disebut manfaat marjinal yang menurun. Pola inilah yang membuat biaya siklus hidup berhenti turun pada ukuran tertentu."
+        },
+        {
+          "k": "Peran baterai",
+          "t": "Baterai memindahkan kelebihan energi siang ke malam. Pada kasus contoh, baterai 6.000 kWh menaikkan energi terpakai dari 7.626 menjadi 8.700 MWh. Tambahannya 1.074 MWh per tahun, setara 179 siklus penuh. Baterai kecil juga membantu kestabilan dan cadangan putar, yang tidak terlihat dalam angka energi. Namun, dari sisi energi saja, baterai kecil belum tentu menurunkan biaya. Itulah alasan ukuran PLTS dan baterai harus dicari bersama, bukan satu per satu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kandidat",
+          "PLTS (kWp)",
+          "Baterai (kWh)",
+          "Potensi PLTS (MWh)",
+          "PLTS terpakai (MWh)",
+          "Tidak terpakai"
+        ],
+        "rows": [
+          [
+            "A",
+            "3.000",
+            "0",
+            "4.650",
+            "4.557",
+            "2,0%"
+          ],
+          [
+            "B",
+            "6.000",
+            "0",
+            "9.300",
+            "7.626",
+            "18,0%"
+          ],
+          [
+            "C",
+            "6.000",
+            "6.000",
+            "9.300",
+            "8.700",
+            "6,5%"
+          ],
+          [
+            "D",
+            "10.000",
+            "12.000",
+            "15.500",
+            "13.300",
+            "14,2%"
+          ],
+          [
+            "E",
+            "14.000",
+            "30.000",
+            "21.700",
+            "18.900",
+            "12,9%"
+          ],
+          [
+            "F",
+            "20.000",
+            "60.000",
+            "31.000",
+            "25.600",
+            "17,4%"
+          ],
+          [
+            "G",
+            "28.000",
+            "110.000",
+            "43.400",
+            "32.400",
+            "25,3%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kandidat C pada kasus Rote Ndao (angka contoh): PLTS 6.000 kWp dengan yield spesifik 1.550 kWh per kWp per tahun. Hasil simulasi contoh menunjukkan PLTS yang terpakai 8.700 MWh dari produksi total 36.044 MWh. Konsumsi spesifik PLTD 0,27 liter per kWh dan biaya bahan bakar Rp 3.500 per kWh. Hitung energi yang tidak terpakai, porsi energi terbarukan, dan penghematan bahan bakar.",
+        "langkah": [
+          "Potensi produksi PLTS = 6.000 kWp × 1.550 kWh = 9.300 MWh per tahun.",
+          "Energi tidak terpakai = 9.300 − 8.700 = 600 MWh, atau 600 ÷ 9.300 = 6,5% dari potensi.",
+          "Porsi energi terbarukan = 8.700 ÷ 36.044 = 24,1%.",
+          "Bahan bakar dihemat = 8.700.000 kWh × 0,27 liter = 2.349.000 liter per tahun.",
+          "Nilai bahan bakar dihemat = 8.700.000 kWh × Rp 3.500 = Rp 30,45 miliar per tahun.",
+          "Sisa pemakaian bahan bakar = 9.731.880 − 2.349.000 = 7.382.880 liter per tahun."
+        ],
+        "hasil": "Kandidat C memasok 24,1% energi dari PLTS dan membuang 6,5% potensinya. Bahan bakar turun 2,349 juta liter per tahun senilai Rp 30,45 miliar, dengan anggapan konsumsi spesifik PLTD tetap 0,27 liter per kWh."
+      },
+      "tips": [
+        "Cocokkan liter bahan bakar hasil simulasi tahun dasar dengan catatan pemakaian bahan bakar PLTD yang sebenarnya. Bila selisihnya besar, perbaiki dulu kurva bahan bakar sebelum menghitung penghematan.",
+        "Laporkan energi terbuang dalam MWh dan persen. Pengelola sistem sering bertanya apakah energi itu bisa dipakai untuk beban siang seperti pabrik es atau pompa air."
+      ],
+      "cek": [
+        {
+          "q": "PLTS menggantikan 2.000 MWh produksi PLTD. Berapa liter bahan bakar yang dihemat pada 0,27 liter per kWh?",
+          "a": "Bahan bakar dihemat = 2.000.000 kWh × 0,27 liter = 540.000 liter per tahun. Angka ini perkiraan kasar karena konsumsi spesifik dianggap tetap."
+        },
+        {
+          "q": "Mengapa porsi energi terbarukan tahunan bisa jauh lebih kecil daripada porsi daya PLTS pada siang hari?",
+          "a": "Karena porsi daya sesaat hanya melihat satu saat ketika matahari terik. Porsi energi menghitung seluruh tahun, termasuk malam hari dan hari mendung ketika PLTS tidak berproduksi."
+        },
+        {
+          "q": "Apa yang dimaksud manfaat marjinal PLTS yang menurun?",
+          "a": "Tiap tambahan kWp menghemat bahan bakar lebih sedikit daripada kWp sebelumnya, karena makin banyak produksinya jatuh pada jam ketika beban sudah terpenuhi dan baterai penuh."
+        }
+      ]
+    },
+    {
+      "h": "6. Pencarian ukuran dengan kisi dan kurva biaya terhadap porsi terbarukan",
+      "intinya": "Pencarian kisi mencoba banyak kombinasi ukuran PLTS dan baterai, lalu membandingkan biaya siklus hidupnya. Hasilnya berupa kurva berbentuk U terhadap porsi energi terbarukan, dengan daerah biaya terendah yang biasanya cukup lebar.",
+      "istilah": [
+        {
+          "t": "Ruang pencarian",
+          "d": "Daftar semua kombinasi ukuran yang akan dicoba, misalnya beberapa ukuran PLTS dikali beberapa ukuran baterai."
+        },
+        {
+          "t": "Pencarian kisi",
+          "d": "Grid search: menyimulasikan setiap kombinasi dalam ruang pencarian, lalu mengurutkan hasilnya menurut ukuran yang dipilih, misalnya biaya siklus hidup."
+        },
+        {
+          "t": "Kandidat",
+          "d": "Satu kombinasi ukuran PLTS dan baterai yang disimulasikan dan dihitung biayanya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu pencarian kisi",
+          "t": "Ukuran terbaik tidak bisa ditebak dari rumus sederhana, karena hasilnya bergantung pada bentuk beban per jam. Cara yang lazim adalah mencoba banyak kombinasi. Anda menetapkan daftar ukuran PLTS dan daftar ukuran baterai. Setiap pasangan disimulasikan 8.760 jam, lalu dihitung biaya siklus hidupnya. HOMER bekerja dengan cara serupa. Perangkat itu menyimulasikan setiap konfigurasi dalam ruang pencarian dan mengurutkannya menurut net present cost."
+        },
+        {
+          "k": "Mengapa kurvanya berbentuk U",
+          "t": "Gambarlah biaya siklus hidup terhadap porsi energi terbarukan. Di sisi kiri, biaya turun. Tiap kWh PLTS menggantikan kWh PLTD yang jauh lebih mahal. Di tengah, kurva mendatar. Tambahan PLTS mulai terbuang dan baterai perlu membesar. Di sisi kanan, biaya naik tajam. Untuk mengejar porsi mendekati 90%, baterai harus menutup malam dan hari mendung beruntun. Pada kisi contoh, biaya terendah ada di kandidat D dengan porsi 36,9%."
+        },
+        {
+          "k": "Memilih titik pada kurva",
+          "t": "Biaya terendah bukan satu-satunya dasar memilih. Di sekitar titik terendah, kurva biasanya datar. Kandidat E menaikkan porsi dari 36,9% menjadi 52,4% dengan tambahan biaya siklus hidup hanya sekitar 1,8%. Bila ada target porsi terbarukan atau risiko harga BBM naik, kandidat E bisa lebih masuk akal. Sebaliknya, investasi kandidat E hampir dua kali kandidat D. Kemampuan pendanaan dan ketersediaan lahan ikut menentukan pilihan."
+        },
+        {
+          "k": "Menghaluskan kisi",
+          "t": "Kisi pertama sebaiknya kasar dan lebar, dari tanpa PLTS sampai porsi sangat tinggi. Tujuannya menemukan di mana lembah kurva berada. Setelah itu, buat kisi kedua yang lebih rapat di sekitar lembah. Misalnya, PLTS 8.000 sampai 14.000 kWp dengan langkah 1.000 kWp. Jangan langsung percaya pada satu titik terendah dari kisi kasar. Periksa juga apakah titik terendah berada di tepi kisi. Bila ya, perluas kisi ke arah itu."
+        },
+        {
+          "k": "Batas hasil pencarian",
+          "t": "Pencarian kisi hanya sebaik simulasi dan asumsi di dalamnya. Bila strategi operasi berubah, urutan kandidat bisa ikut berubah. Kendala teknis juga perlu dicek di luar hitungan biaya. Contohnya cadangan putar, kemampuan inverter membentuk jaringan, dan beban minimum PLTD. Kandidat yang termurah tetapi tidak stabil secara teknis bukan pilihan. Karena itu, hasil pencarian adalah daftar pendek untuk dikaji lebih lanjut, bukan keputusan akhir."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kandidat",
+          "PLTS dan baterai",
+          "Porsi terbarukan",
+          "Investasi (Rp miliar)",
+          "Biaya siklus hidup (Rp miliar)",
+          "LCOE (Rp/kWh)"
+        ],
+        "rows": [
+          [
+            "PLTD saja",
+            "Tanpa PLTS",
+            "0%",
+            "0",
+            "1.196,8",
+            "3.900"
+          ],
+          [
+            "A",
+            "3.000 kWp, tanpa baterai",
+            "12,6%",
+            "36",
+            "1.086,1",
+            "3.539"
+          ],
+          [
+            "B",
+            "6.000 kWp, tanpa baterai",
+            "21,2%",
+            "72",
+            "1.024,8",
+            "3.339"
+          ],
+          [
+            "C",
+            "6.000 kWp, 6.000 kWh",
+            "24,1%",
+            "108",
+            "1.038,9",
+            "3.386"
+          ],
+          [
+            "D",
+            "10.000 kWp, 12.000 kWh",
+            "36,9%",
+            "192",
+            "990,2",
+            "3.227"
+          ],
+          [
+            "E",
+            "14.000 kWp, 30.000 kWh",
+            "52,4%",
+            "348",
+            "1.007,9",
+            "3.285"
+          ],
+          [
+            "F",
+            "20.000 kWp, 60.000 kWh",
+            "71,0%",
+            "600",
+            "1.115,9",
+            "3.637"
+          ],
+          [
+            "G",
+            "28.000 kWp, 110.000 kWh",
+            "89,9%",
+            "996",
+            "1.413,8",
+            "4.607"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kandidat D pada kisi contoh berisi PLTS 10.000 kWp dan baterai 12.000 kWh. Hasil simulasi contoh: PLTS yang terpakai 13.300 MWh dari produksi 36.044 MWh. Harga contoh: PLTS Rp 12 juta per kWp, baterai Rp 6 juta per kWh, O&M 1,5% dari investasi, penggantian baterai tahun ke-10 Rp 4 juta per kWh, biaya variabel PLTD Rp 3.900 per kWh. Faktor diskonto tahun ke-10 sebesar 0,3855 dan faktor anuitas 8,5136. Hitung biaya siklus hidup dan LCOE kandidat D.",
+        "langkah": [
+          "Investasi = 10.000 × Rp 12 juta + 12.000 × Rp 6 juta = 120 + 72 = Rp 192 miliar.",
+          "O&M PLTS dan baterai = 1,5% × 192 = Rp 2,88 miliar per tahun.",
+          "Penggantian baterai = 12.000 × Rp 4 juta = Rp 48 miliar; nilai kininya = 48 × 0,3855 = Rp 18,50 miliar.",
+          "Produksi PLTD = 36.044 − 13.300 = 22.744 MWh; biayanya = 22.744.000 kWh × Rp 3.900 = Rp 88,70 miliar per tahun.",
+          "Nilai kini biaya tahunan = (88,70 + 2,88) × 8,5136 = 91,58 × 8,5136 = Rp 779,68 miliar.",
+          "Biaya siklus hidup = 192 + 18,50 + 779,68 = Rp 990,18 miliar.",
+          "LCOE = Rp 990,18 miliar ÷ 306,86 juta kWh = Rp 3.227 per kWh."
+        ],
+        "hasil": "Biaya siklus hidup kandidat D sekitar Rp 990,2 miliar dengan LCOE Rp 3.227 per kWh. Angka ini terendah di kisi contoh dan lebih rendah Rp 206,6 miliar daripada PLTD saja. Porsi energi terbarukannya 36,9%."
+      },
+      "tips": [
+        "Simpan hasil semua kandidat dalam satu tabel, termasuk yang jelek. Tabel lengkap menunjukkan bentuk kurva dan memudahkan orang lain memeriksa pekerjaan Anda.",
+        "Di pulau kecil, cek dulu luas lahan yang tersedia sebelum membuat kisi. Sebagai patokan kasar yang perlu dikonfirmasi di lokasi, PLTS di atas tanah butuh sekitar satu hektare per megawatt-puncak."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa biaya siklus hidup naik lagi pada porsi energi terbarukan yang sangat tinggi?",
+          "a": "Karena makin banyak produksi PLTS yang terbuang dan dibutuhkan baterai sangat besar untuk menutup malam serta hari mendung. Tambahan investasinya lebih besar daripada bahan bakar yang dihemat."
+        },
+        {
+          "q": "Apa yang perlu dilakukan bila kandidat termurah berada di tepi kisi?",
+          "a": "Perluas kisi ke arah tepi itu dan simulasikan ukuran yang lebih besar atau lebih kecil. Titik terendah yang sebenarnya mungkin berada di luar kisi awal."
+        },
+        {
+          "q": "Biaya siklus hidup kandidat D Rp 990,2 miliar dan kandidat E Rp 1.007,9 miliar. Berapa persen tambahan biayanya?",
+          "a": "Tambahan = 1.007,9 − 990,2 = Rp 17,7 miliar. Dibagi 990,2 hasilnya sekitar 1,8%. Tambahan kecil ini menaikkan porsi terbarukan dari 36,9% menjadi 52,4%."
+        }
+      ]
+    },
+    {
+      "h": "7. Uji sensitivitas: harga BBM, beban, dan asumsi lain",
+      "intinya": "Harga BBM dan beban dua puluh tahun ke depan tidak bisa dipastikan. Uji sensitivitas mengubah satu asumsi setiap kali, lalu melihat seberapa besar NPV berubah dan apakah ukuran terbaik bergeser.",
+      "istilah": [
+        {
+          "t": "Uji sensitivitas satu-per-satu",
+          "d": "Mengubah satu asumsi ke nilai rendah dan tinggi sambil menahan asumsi lain, lalu mencatat perubahan hasilnya."
+        },
+        {
+          "t": "Diagram tornado",
+          "d": "Diagram batang mendatar yang mengurutkan asumsi dari yang paling besar pengaruhnya terhadap hasil sampai yang paling kecil."
+        },
+        {
+          "t": "Harga impas",
+          "d": "Nilai suatu asumsi, misalnya harga BBM, yang membuat NPV tepat nol."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu uji sensitivitas",
+          "t": "Semua hasil di bab sebelumnya bergantung pada asumsi. Harga BBM bisa naik atau turun tajam dalam beberapa tahun. Beban bisa tumbuh lebih lambat dari prakiraan, atau melonjak karena beban baru. Harga baterai dan tingkat diskonto juga bisa berbeda dari dugaan. Bila ukuran dipilih dari satu set asumsi saja, Anda tidak tahu seberapa rapuh pilihan itu. Uji sensitivitas memberi jawaban tanpa perlu meramal masa depan."
+        },
+        {
+          "k": "Cara satu-per-satu",
+          "t": "Caranya sederhana. Tetapkan nilai rendah dan tinggi untuk tiap asumsi penting, misalnya harga BBM naik dan turun 20%. Ubah satu asumsi, tahan yang lain, lalu hitung ulang NPV. Catat selisih antara hasil rendah dan tinggi. Urutkan asumsi dari selisih terbesar. Bila digambar sebagai batang mendatar, hasilnya disebut diagram tornado. Pada kasus contoh, harga BBM berada di urutan teratas dengan rentang NPV sekitar Rp 103,7 miliar."
+        },
+        {
+          "k": "Pengaruh harga BBM",
+          "t": "Harga BBM mengubah nilai tiap kWh PLTD yang digantikan. Pada kandidat C, NPV menjadi Rp 106,0 miliar saat harga turun 20% dan Rp 209,7 miliar saat naik 20%. Ukuran terbaik juga ikut bergeser. Pada harga BBM tinggi, kandidat E menjadi yang termurah. Pada harga BBM rendah, kandidat B dan D hampir sama murahnya. Jadi harga BBM yang mahal mendorong PLTS dan baterai yang lebih besar."
+        },
+        {
+          "k": "Pengaruh beban",
+          "t": "Beban menentukan berapa energi PLTS yang bisa diserap. Bila beban 10% lebih rendah, lebih banyak energi siang terbuang. Pada hasil simulasi contoh kandidat C, energi terpakai turun dari 8.700 menjadi 8.400 MWh dan NPV menjadi Rp 147,9 miliar. Bila beban 10% lebih tinggi, NPV naik menjadi Rp 166,1 miliar. Hubungkan uji ini dengan skenario rendah, dasar, dan tinggi dari prakiraan beban. PLTS yang terlalu besar paling rugi pada skenario rendah."
+        },
+        {
+          "k": "Harga impas dan cara melaporkan",
+          "t": "Pertanyaan yang sering muncul: sampai harga BBM berapa proyek masih layak? Jawabannya harga impas, yaitu harga yang membuat NPV nol. Untuk kandidat C, biaya bahan bakar impasnya sekitar Rp 1.369 per kWh, jauh di bawah Rp 3.500. Artinya kelayakan kandidat C sangat tahan terhadap turunnya harga BBM. Laporkan hasil sebagai rentang, bukan satu angka. Sebutkan asumsi mana yang paling menentukan dan pada kondisi apa pilihan ukuran berubah."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Asumsi yang diubah",
+          "Nilai rendah",
+          "NPV (Rp miliar)",
+          "Nilai tinggi",
+          "NPV (Rp miliar)",
+          "Rentang NPV"
+        ],
+        "rows": [
+          [
+            "Harga BBM",
+            "Rp 2.800 per kWh",
+            "106,0",
+            "Rp 4.200 per kWh",
+            "209,7",
+            "103,7"
+          ],
+          [
+            "Tingkat diskonto",
+            "12%",
+            "125,6",
+            "8%",
+            "198,1",
+            "72,5"
+          ],
+          [
+            "Harga PLTS dan baterai",
+            "Naik 20%",
+            "131,6",
+            "Turun 20%",
+            "184,0",
+            "52,4"
+          ],
+          [
+            "Beban",
+            "Turun 10%",
+            "147,9",
+            "Naik 10%",
+            "166,1",
+            "18,2"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Kandidat C (angka contoh): PLTS terpakai 8.700 MWh per tahun, O&M Rp 1,62 miliar per tahun, investasi Rp 108 miliar, nilai kini penggantian baterai Rp 9,25 miliar, dan faktor anuitas 8,5136. Biaya bahan bakar dasar Rp 3.500 per kWh dan O&M PLTD Rp 400 per kWh. Hitung NPV bila harga BBM naik 20% dan turun 20%, lalu cari biaya bahan bakar impas.",
+        "langkah": [
+          "Harga BBM naik 20%: 3.500 × 1,2 = Rp 4.200 per kWh; biaya variabel PLTD = 4.200 + 400 = Rp 4.600 per kWh.",
+          "Penghematan = 8.700.000 kWh × Rp 4.600 = Rp 40,02 miliar; dikurangi O&M 1,62 menjadi Rp 38,40 miliar per tahun.",
+          "NPV = 38,40 × 8,5136 − 108 − 9,25 = 326,92 − 117,25 = Rp 209,67 miliar.",
+          "Harga BBM turun 20%: biaya variabel = 2.800 + 400 = Rp 3.200 per kWh; penghematan bersih = 27,84 − 1,62 = Rp 26,22 miliar per tahun.",
+          "NPV = 26,22 × 8,5136 − 117,25 = 223,23 − 117,25 = Rp 105,98 miliar.",
+          "Harga impas: penghematan bersih yang dibutuhkan = 117,25 ÷ 8,5136 = Rp 13,77 miliar per tahun; ditambah O&M 1,62 menjadi Rp 15,39 miliar.",
+          "Biaya variabel PLTD impas = Rp 15,39 miliar ÷ 8.700.000 kWh = Rp 1.769 per kWh, sehingga biaya bahan bakar impas = 1.769 − 400 = Rp 1.369 per kWh."
+        ],
+        "hasil": "NPV kandidat C berkisar dari sekitar Rp 106 miliar sampai Rp 210 miliar saat harga BBM berubah 20% ke bawah dan ke atas. Proyek baru tidak layak bila biaya bahan bakar turun sampai sekitar Rp 1.369 per kWh, kurang dari separuh nilai dasarnya."
+      },
+      "tips": [
+        "Ambil rentang harga BBM dari riwayat harga di lokasi beberapa tahun terakhir, bukan dari angka bulat. Rentang yang terlalu sempit membuat hasil tampak lebih pasti daripada kenyataannya.",
+        "Jalankan uji sensitivitas pada semua kandidat di daftar pendek, bukan hanya pada kandidat termurah. Tujuannya mencari kandidat yang tetap baik di banyak keadaan."
+      ],
+      "cek": [
+        {
+          "q": "Apa aturan utama uji sensitivitas satu-per-satu?",
+          "a": "Hanya satu asumsi yang diubah setiap kali, sedangkan asumsi lain ditahan pada nilai dasarnya. Dengan begitu, perubahan hasil bisa dipastikan berasal dari asumsi yang diubah."
+        },
+        {
+          "q": "NPV sebuah kandidat Rp 60 miliar pada harga BBM rendah dan Rp 150 miliar pada harga BBM tinggi. Berapa rentangnya?",
+          "a": "Rentang = 150 − 60 = Rp 90 miliar. Angka ini dibandingkan dengan rentang asumsi lain untuk menentukan asumsi mana yang paling berpengaruh."
+        },
+        {
+          "q": "Mengapa PLTS yang terlalu besar paling dirugikan pada skenario beban rendah?",
+          "a": "Karena beban siang yang lebih kecil menyerap lebih sedikit energi PLTS. Bagian yang terbuang membesar, sehingga bahan bakar yang dihemat lebih sedikit daripada yang direncanakan, sedangkan investasinya sudah telanjur dikeluarkan."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan biaya siklus hidup (net present cost) sebuah sistem hibrida?",
+      "o": [
+        "jumlah investasi awal saja, tanpa biaya operasi dan bahan bakar",
+        "jumlah nilai kini semua biaya selama umur proyek, dikurangi nilai kini nilai sisa",
+        "biaya bahan bakar tahun pertama dikalikan umur proyek",
+        "harga jual listrik dikalikan energi yang terjual selama umur proyek"
+      ],
+      "a": 1,
+      "x": "Biaya siklus hidup menjumlahkan nilai kini investasi, O&M, bahan bakar, dan penggantian selama umur proyek, lalu dikurangi nilai sisa. Investasi awal saja mengabaikan bahan bakar, padahal itu pos terbesar PLTD. Mengalikan biaya tahun pertama dengan umur proyek berarti tidak mendiskonto. Harga jual dikali energi adalah pendapatan, bukan biaya."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa arus kas masa depan harus didiskonto sebelum dijumlahkan dengan investasi awal?",
+      "o": [
+        "karena peralatan PLTS selalu rusak sebelum umur proyek berakhir",
+        "karena harga bahan bakar pasti turun setiap tahun",
+        "karena aturan akuntansi melarang penjumlahan biaya lintas tahun",
+        "karena uang hari ini bisa dipakai atau diinvestasikan, sehingga rupiah masa depan bernilai lebih kecil hari ini"
+      ],
+      "a": 3,
+      "x": "Diskonto mencerminkan nilai waktu uang: rupiah hari ini bisa dipakai atau menghasilkan imbal hasil, sehingga rupiah masa depan bernilai lebih kecil. Alasannya bukan kerusakan peralatan, karena itu ditangani lewat biaya penggantian. Harga bahan bakar tidak pasti turun. Tidak ada larangan menjumlahkan biaya lintas tahun, asalkan sudah dibawa ke nilai kini."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa arti LCOE sistem sebesar Rp 3.386 per kWh pada sebuah studi sistem hibrida?",
+      "o": [
+        "biaya rata-rata tiap kWh yang dilayani sepanjang umur proyek, setelah biaya dan energi didiskonto",
+        "tarif yang wajib dibayar pelanggan rumah tangga",
+        "biaya bahan bakar per kWh pada tahun pertama operasi",
+        "biaya PLTS per kWh tanpa memperhitungkan PLTD dan baterai"
+      ],
+      "a": 0,
+      "x": "LCOE sistem adalah biaya siklus hidup dibagi nilai kini energi yang dilayani, jadi berupa biaya rata-rata per kWh sepanjang umur proyek. LCOE bukan tarif, karena biaya jaringan, administrasi, dan subsidi tidak dihitung. LCOE juga bukan biaya bahan bakar tahun pertama, karena investasi dan penggantian ikut masuk. LCOE PLTS saja adalah LCOE komponen, bukan LCOE sistem."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa kurva biaya siklus hidup terhadap porsi energi terbarukan biasanya berbentuk huruf U?",
+      "o": [
+        "karena harga modul PLTS naik setiap kali kapasitas ditambah",
+        "karena PLTD menjadi lebih hemat bahan bakar saat bekerja pada beban rendah",
+        "karena awalnya PLTS menggantikan bahan bakar mahal, lalu pada porsi tinggi energi terbuang dan baterai besar membuat biaya naik",
+        "karena tingkat diskonto berubah mengikuti ukuran PLTS"
+      ],
+      "a": 2,
+      "x": "Pada porsi rendah, tiap kWh PLTS menggantikan kWh PLTD yang mahal, sehingga biaya turun. Pada porsi tinggi, makin banyak energi PLTS terbuang dan baterai besar dibutuhkan, sehingga tambahan investasi melebihi penghematan. Harga modul per kWp tidak naik karena kapasitas ditambah. PLTD justru lebih boros per kWh pada beban rendah. Tingkat diskonto adalah asumsi tetap, tidak bergantung pada ukuran."
+    },
+    {
+      "t": "konsep",
+      "q": "Besaran mana yang dipakai sebagai pembilang saat menghitung porsi energi terbarukan tahunan?",
+      "o": [
+        "potensi produksi PLTS, termasuk energi yang terbuang",
+        "energi PLTS yang benar-benar terpakai melayani beban",
+        "kapasitas terpasang PLTS dalam kWp",
+        "daya keluaran PLTS tertinggi pada siang hari"
+      ],
+      "a": 1,
+      "x": "Porsi energi terbarukan adalah energi terbarukan yang terpakai dibagi produksi total setahun. Potensi produksi memuat energi yang terbuang, sehingga porsinya terlalu tinggi bila dipakai. Kapasitas kWp adalah daya, bukan energi. Daya tertinggi pada siang hari menghasilkan porsi daya sesaat, yang berbeda dengan porsi energi setahun."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa kelemahan utama masa balik modal sederhana sebagai ukuran kelayakan proyek hibrida?",
+      "o": [
+        "tidak bisa dihitung tanpa perangkat lunak simulasi",
+        "selalu memberi hasil yang lebih lama daripada kenyataan",
+        "hanya berlaku untuk proyek PLTD",
+        "mengabaikan nilai waktu uang dan arus kas setelah modal kembali, termasuk penggantian baterai"
+      ],
+      "a": 3,
+      "x": "Masa balik modal sederhana membagi investasi dengan penghematan tahunan tanpa diskonto, dan berhenti menghitung begitu modal kembali. Penggantian baterai di tengah umur proyek tidak tertangkap. Ukuran ini justru mudah dihitung dengan tangan. Hasilnya cenderung lebih cepat, bukan lebih lama, karena tanpa diskonto. Ukuran ini bisa dipakai untuk proyek apa pun, bukan hanya PLTD."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya penggantian baterai Rp 24 miliar jatuh pada tahun ke-10 (angka contoh). Jika tingkat diskonto 10% dan faktor diskontonya 0,3855, berapa nilai kininya?",
+      "o": [
+        "Rp 62,25 miliar",
+        "Rp 24,00 miliar",
+        "Rp 9,25 miliar",
+        "Rp 2,40 miliar"
+      ],
+      "a": 2,
+      "x": "Nilai kini = 24 × 0,3855 = Rp 9,25 miliar. Angka Rp 62,25 miliar muncul bila biaya dibagi faktor diskonto, padahal harus dikali. Angka Rp 24,00 miliar berarti biaya tidak didiskonto sama sekali. Angka Rp 2,40 miliar muncul bila biaya hanya dikali 10%, yang bukan rumus nilai kini."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah PLTS 4.000 kWp punya yield spesifik 1.550 kWh per kWp per tahun, dan energi PLTS yang terpakai 5.800 MWh (angka contoh). Berapa persen potensi produksinya yang tidak terpakai?",
+      "o": [
+        "6,5%",
+        "6,9%",
+        "93,5%",
+        "4,0%"
+      ],
+      "a": 0,
+      "x": "Potensi produksi = 4.000 × 1.550 = 6.200 MWh. Energi tidak terpakai = 6.200 − 5.800 = 400 MWh, atau 400 ÷ 6.200 = 6,5%. Angka 6,9% muncul bila 400 dibagi energi terpakai 5.800, padahal pembaginya potensi. Angka 93,5% adalah bagian yang terpakai. Angka 4,0% tidak sesuai dengan hitungan mana pun yang benar."
+    },
+    {
+      "t": "hitung",
+      "q": "Sistem pulau memproduksi 36.044 MWh setahun dan energi PLTS yang terpakai 13.300 MWh (angka contoh). Berapa porsi energi terbarukannya?",
+      "o": [
+        "58,5%",
+        "63,1%",
+        "27,0%",
+        "36,9%"
+      ],
+      "a": 3,
+      "x": "Porsi energi terbarukan = 13.300 ÷ 36.044 = 36,9%. Angka 58,5% muncul bila PLTS dibagi produksi PLTD 22.744 MWh, bukan produksi total. Angka 63,1% adalah porsi PLTD. Angka 27,0% muncul bila energi PLTS ditambahkan lagi ke penyebut, padahal 36.044 MWh sudah merupakan produksi total."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTS menggantikan 5.000 MWh produksi PLTD per tahun. Jika konsumsi bahan bakar spesifik 0,27 liter per kWh (angka contoh), berapa liter bahan bakar yang dihemat?",
+      "o": [
+        "135.000 liter",
+        "1.350.000 liter",
+        "18.518.519 liter",
+        "1.350 liter"
+      ],
+      "a": 1,
+      "x": "Bahan bakar dihemat = 5.000.000 kWh × 0,27 liter = 1.350.000 liter per tahun. Angka 135.000 liter muncul bila 5.000 MWh keliru diubah menjadi 500.000 kWh. Angka 18.518.519 liter muncul bila energi dibagi 0,27, padahal harus dikali. Angka 1.350 liter muncul bila MWh tidak diubah ke kWh."
+    },
+    {
+      "t": "hitung",
+      "q": "Investasi Rp 50 miliar memberi penghematan bersih Rp 8 miliar per tahun selama 10 tahun. Jika faktor anuitas pada diskonto 10% adalah 6,1446, berapa NPV proyek itu?",
+      "o": [
+        "minus Rp 0,84 miliar",
+        "Rp 30,00 miliar",
+        "Rp 49,16 miliar",
+        "Rp 99,16 miliar"
+      ],
+      "a": 0,
+      "x": "Nilai kini penghematan = 8 × 6,1446 = Rp 49,16 miliar. NPV = 49,16 − 50 = minus Rp 0,84 miliar, sehingga proyek sedikit tidak layak. Angka Rp 30,00 miliar muncul bila penghematan dijumlahkan tanpa diskonto, yaitu 80 − 50. Angka Rp 49,16 miliar adalah nilai kini penghematan sebelum dikurangi investasi. Angka Rp 99,16 miliar muncul bila investasi ditambahkan, bukan dikurangkan."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTS seharga Rp 48 miliar punya O&M Rp 0,72 miliar per tahun dan produksi 6.200 MWh per tahun (angka contoh). Jika CRF 0,1175, berapa LCOE PLTS itu?",
+      "o": [
+        "sekitar Rp 910 per kWh",
+        "sekitar Rp 7.858 per kWh",
+        "sekitar Rp 1.026 per kWh",
+        "sekitar Rp 116 per kWh"
+      ],
+      "a": 2,
+      "x": "Biaya tahunan setara = 48 × 0,1175 = Rp 5,64 miliar. Ditambah O&M 0,72 menjadi Rp 6,36 miliar per tahun. LCOE = 6,36 miliar ÷ 6.200.000 kWh = sekitar Rp 1.026 per kWh. Angka Rp 910 muncul bila O&M terlupa. Angka Rp 7.858 muncul bila seluruh investasi dibebankan pada satu tahun. Angka Rp 116 hanya menghitung O&M tanpa investasi."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya siklus hidup PLTD saja Rp 1.196,8 miliar dan sistem hibrida Rp 990,2 miliar (angka contoh). Berapa NPV pilihan hibrida terhadap PLTD saja?",
+      "o": [
+        "Rp 2.187,0 miliar",
+        "minus Rp 206,6 miliar",
+        "Rp 990,2 miliar",
+        "Rp 206,6 miliar"
+      ],
+      "a": 3,
+      "x": "NPV = biaya siklus hidup PLTD saja − biaya siklus hidup hibrida = 1.196,8 − 990,2 = Rp 206,6 miliar. Nilai positif berarti hibrida lebih murah. Angka Rp 2.187,0 miliar muncul bila kedua biaya dijumlahkan. Tanda minus muncul bila urutan pengurangan terbalik. Angka Rp 990,2 miliar adalah biaya siklus hidup hibrida itu sendiri, bukan selisihnya."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis membandingkan LCOE PLTS Rp 1.026 per kWh dengan biaya PLTD Rp 3.900 per kWh, lalu menyimpulkan seluruh beban pulau sebaiknya dipasok PLTS. Apa kekeliruan utamanya?",
+      "o": [
+        "LCOE PLTS seharusnya dihitung tanpa tingkat diskonto",
+        "LCOE PLTS belum memuat baterai, energi terbuang, dan PLTD yang dibutuhkan untuk melayani beban malam",
+        "biaya PLTD seharusnya dibandingkan dalam rupiah per liter",
+        "PLTS tidak boleh dibandingkan dengan PLTD dalam studi apa pun"
+      ],
+      "a": 1,
+      "x": "LCOE PLTS adalah LCOE komponen. Untuk memasok seluruh beban, termasuk malam hari, dibutuhkan baterai besar dan sebagian energi PLTS terbuang, sehingga biaya sistem jauh di atas Rp 1.026 per kWh. Diskonto tetap wajib dipakai. Satuan rupiah per liter tidak menjawab persoalan. Perbandingan PLTS dan PLTD sah, asalkan dilakukan pada tingkat sistem dengan beban yang sama."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil pencarian ukuran menunjukkan biaya siklus hidup hampir sama untuk porsi terbarukan 37% dan 52%. Apa langkah yang paling tepat bagi perencana?",
+      "o": [
+        "menyajikan kedua pilihan beserta investasi, kebutuhan lahan, dan hasil uji sensitivitasnya",
+        "memilih investasi terkecil tanpa menyebut pilihan lain",
+        "memilih porsi tertinggi karena pasti paling murah",
+        "menghapus kandidat 52% dari laporan agar tidak membingungkan"
+      ],
+      "a": 0,
+      "x": "Bila kurva biaya datar, beberapa ukuran sama layaknya dari sisi biaya. Pilihan lalu ditentukan oleh hal lain, seperti kemampuan pendanaan, lahan, target porsi terbarukan, dan ketahanan terhadap harga BBM. Menyembunyikan pilihan lain menghilangkan informasi penting bagi pengambil keputusan. Porsi tertinggi tidak pasti paling murah, karena kurva naik lagi pada porsi tinggi."
+    },
+    {
+      "t": "kasus",
+      "q": "Saat harga BBM dinaikkan 20% dalam uji sensitivitas, kandidat termurah bergeser ke ukuran PLTS dan baterai yang lebih besar. Apa penjelasan yang paling masuk akal?",
+      "o": [
+        "simulasi 8.760 jam otomatis menghasilkan lebih banyak energi PLTS saat harga BBM naik",
+        "harga PLTS dan baterai ikut turun 20% saat harga BBM naik",
+        "tiap kWh PLTD yang digantikan bernilai lebih mahal, sehingga tambahan PLTS dan baterai lebih cepat terbayar",
+        "tingkat diskonto otomatis turun saat harga BBM naik"
+      ],
+      "a": 2,
+      "x": "Harga BBM yang lebih tinggi menaikkan nilai tiap kWh PLTD yang digantikan. Tambahan PLTS dan baterai yang tadinya tidak sepadan menjadi layak, sehingga titik biaya terendah bergeser ke porsi terbarukan lebih tinggi. Produksi PLTS bergantung pada matahari dan beban, bukan pada harga BBM. Dalam uji satu-per-satu, harga PLTS, baterai, dan tingkat diskonto ditahan tetap."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah studi menghitung penghematan dari seluruh potensi produksi PLTS 15.500 MWh, padahal simulasi menunjukkan hanya 13.300 MWh yang terpakai. Apa akibatnya terhadap hasil studi?",
+      "o": [
+        "tidak ada akibat, karena energi terbuang tetap mengurangi bahan bakar",
+        "LCOE sistem menjadi terlalu tinggi",
+        "porsi energi terbarukan menjadi terlalu rendah",
+        "penghematan bahan bakar dan NPV terlalu tinggi, karena 2.200 MWh energi terbuang ikut dihitung"
+      ],
+      "a": 3,
+      "x": "Energi terbuang tidak menggantikan produksi PLTD, jadi tidak menghemat bahan bakar. Menghitung 15.500 MWh berarti penghematan terlalu besar 2.200 MWh, sehingga NPV terlalu tinggi dan LCOE sistem terlalu rendah. Porsi energi terbarukan juga menjadi terlalu tinggi, bukan terlalu rendah. Penghematan harus selalu dihitung dari energi yang terpakai."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan kerja yang benar dalam pencarian ukuran sistem hibrida dengan pencarian kisi?",
+      "o": [
+        "tetapkan daftar kandidat, simulasikan 8.760 jam tiap kandidat, hitung biaya siklus hidup, lalu urutkan dan uji sensitivitas",
+        "pilih ukuran dari anggaran yang tersedia, lalu cari asumsi biaya yang cocok",
+        "hitung LCOE PLTS saja, lalu pasang PLTS sebesar beban puncak",
+        "uji sensitivitas dulu, lalu tentukan profil beban dan daftar kandidat"
+      ],
+      "a": 0,
+      "x": "Pencarian kisi dimulai dari daftar kandidat, lalu tiap kandidat disimulasikan per jam agar energi terpakai dan terbuang diketahui. Setelah itu biaya siklus hidup dihitung, kandidat diurutkan, dan hasilnya diuji sensitivitas. Mencari asumsi agar cocok dengan anggaran membalik logika studi. LCOE PLTS saja tidak menentukan ukuran. Uji sensitivitas butuh profil beban dan kandidat lebih dulu."
+    },
+    {
+      "t": "prosedur",
+      "q": "Langkah apa yang harus dilakukan lebih dulu sebelum menghitung NPV sebuah kandidat hibrida?",
+      "o": [
+        "menghitung tarif listrik yang akan dikenakan kepada pelanggan",
+        "menghitung biaya siklus hidup kasus PLTD saja dengan beban dan asumsi yang sama sebagai pembanding",
+        "menetapkan bahwa nilai sisa semua komponen sama dengan investasinya",
+        "menghapus biaya penggantian baterai agar hitungan lebih sederhana"
+      ],
+      "a": 1,
+      "x": "NPV pilihan hibrida adalah selisih terhadap pembanding, jadi kasus PLTD saja harus dihitung dulu dengan profil beban, umur proyek, dan tingkat diskonto yang sama. Tarif pelanggan bukan bagian hitungan biaya pembangkitan. Nilai sisa sebesar investasi tidak masuk akal untuk peralatan yang menua. Menghapus penggantian baterai membuat hibrida tampak lebih murah daripada kenyataannya."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara menjalankan uji sensitivitas satu-per-satu yang benar untuk harga BBM?",
+      "o": [
+        "mengubah harga BBM, beban, dan tingkat diskonto sekaligus agar cepat selesai",
+        "mengubah harga BBM hanya pada kandidat termurah dan mengabaikan kandidat lain",
+        "mengubah harga BBM saja, menahan asumsi lain, lalu menghitung ulang semua kandidat dan mencatat perubahan NPV serta ukuran terbaik",
+        "mengganti hasil simulasi dengan angka perkiraan agar NPV tetap positif"
+      ],
+      "a": 2,
+      "x": "Uji satu-per-satu mengubah satu asumsi dan menahan yang lain, sehingga pengaruh asumsi itu terlihat jelas. Hitungan diulang untuk semua kandidat, karena ukuran terbaik bisa bergeser. Mengubah beberapa asumsi sekaligus membuat sumber perubahan tidak bisa dipisahkan. Menguji kandidat termurah saja tidak menunjukkan pergeseran ukuran. Mengubah hasil agar NPV positif adalah manipulasi, bukan analisis."
+    }
+  ]
+}

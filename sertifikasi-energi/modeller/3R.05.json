@@ -1,0 +1,1178 @@
+{
+  "kode": "3R.05",
+  "judul": "Prakiraan End-Use dari Bawah: Aktivitas Kali Intensitas per Sektor dan Beban Baru",
+  "acuan": "LEAP (SEI) · IAEA MAED-2 · Multi-Tier Framework (ESMAP)",
+  "sumber": "Dokumentasi LEAP, Stockholm Environment Institute; IAEA, Model for Analysis of Energy Demand (MAED-2), Computer Manual Series No. 18 (2006); ESMAP/Bank Dunia, Multi-Tier Framework untuk pengukuran akses energi; seluruh data kasus adalah angka contoh untuk latihan.",
+  "elemen": [
+    "Menyusun pohon permintaan per sektor dan menghitung energi sebagai aktivitas kali intensitas",
+    "Memproyeksikan pelanggan rumah tangga dari jumlah rumah tangga dan rasio elektrifikasi serta kWh per pelanggan dari tingkat akses",
+    "Menghitung sektor bisnis, publik dan sosial, dan industri, termasuk pengaruh efisiensi energi",
+    "Memasukkan beban baru bertahap dengan daya, faktor beban, dan tahun masuk, lalu mencocokkan model dengan tahun dasar"
+  ],
+  "bukti": "Lembar kerja prakiraan end-use untuk sistem pulau contoh: tabel aktivitas dan intensitas empat sektor pada tahun dasar yang cocok dengan penjualan tercatat, proyeksi pelanggan rumah tangga dari rumah tangga dan rasio elektrifikasi, hitungan intensitas dari bauran tingkat akses, daftar beban baru dengan daya, faktor beban, dan tahun masuk, serta tabel energi per sektor per tahun dengan tabel asumsinya.",
+  "tujuan": [
+    "Menjelaskan rumus aktivitas kali intensitas dan cara kerja pohon permintaan ala LEAP dan MAED",
+    "Menghitung pelanggan rumah tangga dari rumah tangga dan rasio elektrifikasi serta intensitasnya dari bauran tingkat akses",
+    "Menghitung energi sektor bisnis, publik dan sosial, industri, dan beban baru bertahap termasuk efisiensi",
+    "Menjumlahkan hasil per sektor, mencocokkannya dengan tahun dasar, dan membandingkannya dengan metode lain"
+  ],
+  "konsep": [
+    "Metode end-use menyusun prakiraan dari sisi pemakai, dari bawah ke atas. Rumus dasarnya energi sama dengan aktivitas kali intensitas. Aktivitas adalah banyaknya pemakai atau kegiatan, misalnya jumlah pelanggan. Intensitas adalah energi per satu satuan aktivitas, misalnya kWh per pelanggan per tahun. Sektor disusun sebagai pohon permintaan: rumah tangga, bisnis, publik dan sosial, serta industri. Cara berpikir ini dipakai perangkat LEAP dari Stockholm Environment Institute dan model MAED dari IAEA.",
+    "Di sektor rumah tangga, jumlah pelanggan dihitung dari jumlah rumah tangga dikali rasio elektrifikasi. Rasio itu tidak bisa melewati 100%, sehingga pertumbuhan pelanggan punya titik jenuh. Pemakaian per pelanggan naik saat rumah tangga membeli peralatan baru. Multi-Tier Framework dari ESMAP membantu membayangkan kenaikan itu sebagai perpindahan ke tingkat akses yang lebih tinggi. Pada angka contoh sistem pulau Rote Ndao 2024, rasio elektrifikasi dimisalkan 90% dan pemakaian sekitar 565 kWh per pelanggan setahun.",
+    "Sektor bisnis mengikuti kegiatan ekonomi, sektor publik dan sosial mengikuti penduduk dan program pemerintah, sedangkan industri mengikuti rencana produksi. Efisiensi energi dimasukkan sebagai pengurang intensitas. Beban baru yang besar, seperti cold storage atau pengolahan garam, tidak mengikuti pertumbuhan biasa. Beban itu masuk sebagai anak tangga pada tahun tertentu. Energinya dihitung dari daya, faktor beban, dan jumlah jam setahun, lalu ditambahkan sejak tahun masuknya.",
+    "Model end-use harus cocok dulu dengan penjualan tahun dasar sebelum dipakai memproyeksikan. Hasil tiap sektor dan beban baru lalu dijumlahkan menjadi energi terjual total. Kekuatan metode ini adalah keterbukaannya, karena tiap angka punya arti nyata. Kelemahannya adalah banyaknya data dan asumsi yang dibutuhkan. Karena itu semua asumsi ditulis dalam tabel asumsi, dan hasilnya dibandingkan dengan metode tren dan ekonometrik untuk tahun yang sama."
+  ],
+  "map": {
+    "c": "Prakiraan end-use dari bawah",
+    "b": [
+      {
+        "t": "Aktivitas kali intensitas",
+        "l": [
+          "Aktivitas: banyaknya pemakai",
+          "Intensitas: kWh per satuan aktivitas",
+          "Pohon permintaan per sektor"
+        ]
+      },
+      {
+        "t": "Rumah tangga",
+        "l": [
+          "Rumah tangga kali rasio elektrifikasi",
+          "Rasio jenuh mendekati 100%",
+          "kWh per pelanggan dan kenaikannya"
+        ]
+      },
+      {
+        "t": "Tingkat akses",
+        "l": [
+          "Multi-Tier Framework tingkat 0 sampai 5",
+          "Peralatan baru menaikkan pemakaian",
+          "Intensitas dari bauran tingkat"
+        ]
+      },
+      {
+        "t": "Sektor nonrumah tangga",
+        "l": [
+          "Bisnis mengikuti kegiatan ekonomi",
+          "Publik dan sosial mengikuti penduduk",
+          "Industri didata per pelanggan besar"
+        ]
+      },
+      {
+        "t": "Beban baru dan kalibrasi",
+        "l": [
+          "Daya, faktor beban, tahun masuk",
+          "Efisiensi sebagai pengurang intensitas",
+          "Cocokkan dengan penjualan tahun dasar"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Energi sektor = aktivitas × intensitas; total energi terjual = jumlah semua sektor + beban baru",
+    "Pelanggan rumah tangga = jumlah rumah tangga × rasio elektrifikasi, dan rasio tidak bisa melewati 100%",
+    "Intensitas rata-rata rumah tangga = jumlah dari (porsi pelanggan tiap tingkat × kWh rata-rata tingkat itu)",
+    "Energi beban baru setahun = daya puncak beban × 8.760 jam × faktor beban; daya puncak beban = daya tersambung × faktor kebutuhan",
+    "Intensitas setelah efisiensi = intensitas lama × (1 − porsi penghematan), tanpa menghitung penghematan yang sama dua kali",
+    "Kalibrasi tahun dasar: jumlah aktivitas × intensitas semua sektor harus sama dengan penjualan tercatat"
+  ],
+  "praktik": [
+    "Susun tabel tahun dasar berisi pelanggan, energi terjual, dan kWh per pelanggan tiap sektor, lalu pastikan jumlahnya sama dengan penjualan tercatat",
+    "Proyeksikan rumah tangga, rasio elektrifikasi, dan pelanggan rumah tangga per tahun sampai tahun target",
+    "Bagi pelanggan rumah tangga ke beberapa tingkat akses dan hitung intensitas rata-rata tertimbangnya untuk tahun dasar dan tahun target",
+    "Hitung energi sektor bisnis, publik dan sosial, dan industri dengan asumsi pertumbuhan yang ditulis sumbernya",
+    "Buat daftar beban baru berisi daya, faktor beban, tahun masuk, dan tingkat kepastian, lalu hitung energinya per tahun",
+    "Jalankan metode end-use di Lab Prakiraan Beban dan bandingkan hasilnya dengan metode tren dan ekonometrik"
+  ],
+  "salah": [
+    "Menumbuhkan jumlah pelanggan rumah tangga dengan laju masa lalu terus-menerus tanpa memeriksa bahwa rasio elektrifikasi sudah mendekati 100%",
+    "Memasukkan proyek besar sebagai beban baru sekaligus menaikkan pertumbuhan umum sektornya, sehingga terhitung dua kali",
+    "Menghitung energi beban baru dari daya tersambung kali 8.760 jam tanpa faktor kebutuhan dan faktor beban",
+    "Langsung memproyeksikan tanpa mencocokkan hasil model dengan penjualan tahun dasar"
+  ],
+  "video": [
+    {
+      "id": "b5GqMxej4gQ",
+      "t": "Tutorial LEAP bagian 9: model pertama, permintaan listrik penerangan rumah tangga dari jumlah rumah tangga dan intensitas (bahasa Inggris)",
+      "ch": "Renewable-energy"
+    },
+    {
+      "id": "0QiB647SNMM",
+      "t": "Tutorial LEAP bagian 10: struktur permintaan rumah tangga per jenis pemakaian dan dua skenario (bahasa Inggris)",
+      "ch": "Renewable-energy"
+    }
+  ],
+  "visual": {
+    "analogi": "Metode end-use seperti menghitung belanja beras sebuah kampung dari dapurnya. Anda menghitung jumlah dapur, lalu mengalikannya dengan beras yang dimasak tiap dapur. Bila ada warung makan besar yang akan buka tahun depan, kebutuhannya ditambahkan tersendiri. Hasilnya bisa diperiksa orang lain, karena tiap angka punya arti nyata.",
+    "angka": [
+      [
+        "4",
+        "sektor",
+        "rumah tangga, bisnis, publik dan sosial, industri"
+      ],
+      [
+        "565",
+        "kWh per pelanggan",
+        "pemakaian rumah tangga setahun (angka contoh 2024)"
+      ],
+      [
+        "90%",
+        "rasio elektrifikasi",
+        "rumah tangga yang sudah berlistrik (angka contoh 2024)"
+      ],
+      [
+        "3.854",
+        "MWh per tahun",
+        "energi dua beban baru skenario Dasar (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Penjualan dan pelanggan per sektor pada tahun dasar",
+      "Proyeksi rumah tangga, rasio elektrifikasi, ekonomi",
+      "Daftar beban baru: daya, faktor beban, tahun masuk"
+    ],
+    "keluar": [
+      "Energi terjual per sektor per tahun",
+      "Daftar beban baru dan energinya",
+      "Tabel asumsi dengan sumbernya"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Tetapkan tahun dasar dan susun pohon sektor"
+      ],
+      [
+        "proses",
+        "Hitung aktivitas dan intensitas tahun dasar",
+        "Pelanggan per sektor, kWh per pelanggan"
+      ],
+      [
+        "putus",
+        "Jumlah sektor cocok dengan penjualan tahun dasar?",
+        "Perbaiki asumsi aktivitas atau intensitas, lalu hitung ulang"
+      ],
+      [
+        "proses",
+        "Proyeksikan aktivitas tiap sektor",
+        "Rumah tangga, rasio elektrifikasi, pelanggan"
+      ],
+      [
+        "proses",
+        "Proyeksikan intensitas dan efisiensi",
+        "Tingkat akses, peralatan baru, penghematan"
+      ],
+      [
+        "proses",
+        "Tambahkan beban baru bertahap",
+        "Daya, faktor beban, tahun masuk"
+      ],
+      [
+        "dok",
+        "Tabel energi per sektor per tahun dan tabel asumsi"
+      ],
+      [
+        "selesai",
+        "Bandingkan dengan tren dan ekonometrik"
+      ]
+    ],
+    "grafik": {
+      "judul": "Energi terjual 2030 per sektor, skenario Dasar (angka contoh Rote Ndao)",
+      "satuan": "MWh",
+      "data": [
+        [
+          "Rumah tangga",
+          28890
+        ],
+        [
+          "Bisnis",
+          7490
+        ],
+        [
+          "Publik dan sosial",
+          4857
+        ],
+        [
+          "Industri lama",
+          3133
+        ],
+        [
+          "Beban baru",
+          3854
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Hasil hitungan end-use dengan asumsi skenario Dasar pada modul ini; jumlahnya 48.224 MWh."
+    },
+    "istilah": [
+      [
+        "Aktivitas",
+        "Ukuran banyaknya pemakai atau kegiatan, misalnya jumlah pelanggan, luas lantai, atau ton produksi."
+      ],
+      [
+        "Intensitas energi",
+        "Energi per satu satuan aktivitas, misalnya kWh per pelanggan per tahun."
+      ],
+      [
+        "Rasio elektrifikasi",
+        "Bagian rumah tangga yang sudah berlistrik dibanding seluruh rumah tangga."
+      ],
+      [
+        "Beban baru bertahap",
+        "Pelanggan besar yang masuk sekaligus pada tahun tertentu, sehingga beban melompat seperti anak tangga."
+      ],
+      [
+        "Kalibrasi tahun dasar",
+        "Pencocokan hasil model dengan penjualan tercatat pada tahun dasar sebelum model dipakai memproyeksikan."
+      ]
+    ],
+    "detail": [
+      "Energi tiap sektor dihitung sebagai aktivitas kali intensitas, lalu dijumlahkan mengikuti pohon permintaan.",
+      "Pelanggan rumah tangga berasal dari jumlah rumah tangga dikali rasio elektrifikasi, yang jenuh saat mendekati 100%.",
+      "Tingkat akses membantu memperkirakan kWh per pelanggan dan kenaikannya saat rumah tangga membeli peralatan baru.",
+      "Bisnis, publik dan sosial, serta industri memakai ukuran aktivitas dan penggerak pertumbuhan yang berbeda.",
+      "Beban baru dihitung dari daya, faktor beban, dan tahun masuk, lalu seluruh model dicocokkan dengan tahun dasar."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Gagasan end-use: energi sama dengan aktivitas kali intensitas",
+      "intinya": "Metode end-use menghitung kebutuhan listrik dari bawah. Tiap sektor dihitung sebagai aktivitas kali intensitas, lalu dijumlahkan. Cara berpikir ini dipakai model seperti LEAP dan MAED.",
+      "istilah": [
+        {
+          "t": "End-use (pemakaian akhir)",
+          "d": "Listrik yang dipakai di sisi pelanggan untuk layanan nyata, misalnya penerangan, pendinginan, atau penggerak mesin."
+        },
+        {
+          "t": "Aktivitas",
+          "d": "Ukuran banyaknya pemakai atau kegiatan dalam satu sektor, misalnya jumlah pelanggan, luas lantai, atau ton produksi."
+        },
+        {
+          "t": "Intensitas energi",
+          "d": "Energi yang dipakai per satu satuan aktivitas, misalnya kWh per pelanggan per tahun atau kWh per ton."
+        },
+        {
+          "t": "Pohon permintaan",
+          "d": "Susunan bercabang dari total permintaan ke sektor, lalu ke jenis pemakaian. Tiap cabang punya aktivitas dan intensitasnya sendiri."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu metode end-use",
+          "t": "End-use berarti pemakaian akhir, yaitu listrik yang dipakai di sisi pelanggan. Metode end-use menyusun prakiraan dari bawah ke atas. Anda tidak mulai dari total penjualan, tetapi dari pemakainya. Ada tiga pertanyaan: siapa pemakainya, berapa jumlahnya, dan berapa pemakaian tiap pemakai. Jawaban ketiganya dikalikan dan dijumlahkan. Hasilnya adalah kebutuhan energi tiap sektor dan totalnya. Cara ini disebut juga pendekatan bottom-up."
+        },
+        {
+          "k": "Rumus dasarnya",
+          "t": "Rumus dasarnya pendek. Energi = aktivitas × intensitas. Aktivitas adalah ukuran banyaknya pemakai atau kegiatan, misalnya jumlah pelanggan. Intensitas adalah energi per satu satuan aktivitas, misalnya kWh per pelanggan per tahun. Untuk rumah tangga, aktivitasnya jumlah pelanggan rumah tangga. Untuk industri, aktivitasnya bisa ton produksi. Kedua angka diproyeksikan terpisah, karena penyebab perubahannya berbeda."
+        },
+        {
+          "k": "Pohon permintaan",
+          "t": "Sektor disusun seperti pohon bercabang. Batangnya total permintaan listrik. Cabang pertamanya sektor, yaitu rumah tangga, bisnis, publik dan sosial, serta industri. Tiap sektor bisa dipecah lagi menurut jenis pemakaian, misalnya penerangan dan pendinginan. Makin rinci cabangnya, makin banyak data yang dibutuhkan. Untuk sistem pulau kecil, empat sektor ditambah daftar beban baru biasanya sudah cukup. Rincian ditambah hanya bila datanya memang ada."
+        },
+        {
+          "k": "Cara kerja ala LEAP dan MAED",
+          "t": "LEAP adalah perangkat pemodelan energi dari Stockholm Environment Institute. Di LEAP, permintaan tiap cabang pohon dihitung sebagai tingkat aktivitas kali intensitas energi, per skenario dan per tahun. MAED adalah model permintaan energi dari IAEA dengan pendekatan skenario dari bawah. Modul MAED-EL menurunkan beban listrik per jam dari permintaan tahunan. Anda tidak perlu memiliki kedua perangkat itu untuk memakai cara berpikirnya. Lembar kerja biasa sudah cukup untuk sistem kecil."
+        },
+        {
+          "k": "Kekuatan dan kelemahannya",
+          "t": "Kekuatan metode end-use adalah keterbukaannya. Tiap angka punya arti nyata yang bisa diperdebatkan. Metode ini juga bisa memasukkan hal yang belum ada di data lama. Contohnya pabrik baru, program efisiensi, atau kompor induksi. Kelemahannya adalah kebutuhan data dan asumsi yang banyak. Bila asumsi intensitas keliru, hasil akhirnya ikut keliru. Karena itu model selalu dicocokkan dulu dengan penjualan tahun dasar."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Sektor (angka contoh 2024)",
+          "Aktivitas",
+          "Energi terjual (MWh)",
+          "Intensitas (kWh per pelanggan)"
+        ],
+        "rows": [
+          [
+            "Rumah tangga",
+            "36.000 pelanggan",
+            "20.336",
+            "564,9"
+          ],
+          [
+            "Bisnis",
+            "2.000 pelanggan",
+            "5.576",
+            "2.788"
+          ],
+          [
+            "Publik dan sosial",
+            "860 pelanggan",
+            "4.264",
+            "4.958"
+          ],
+          [
+            "Industri",
+            "40 pelanggan",
+            "2.624",
+            "65.600"
+          ],
+          [
+            "Jumlah",
+            "38.900 pelanggan",
+            "32.800",
+            "843 (rata-rata semua sektor)"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Penjualan contoh Rote Ndao 2024 adalah 32.800 MWh dengan bauran rumah tangga 62%, bisnis 17%, publik dan sosial 13%, dan industri 8%. Misalkan jumlah pelanggan tiap sektor 36.000, 2.000, 860, dan 40. Semua angka adalah angka contoh untuk latihan, bukan data resmi. Hitung energi dan intensitas tiap sektor.",
+        "langkah": [
+          "Rumah tangga: 62% × 32.800 = 20.336 MWh; intensitas = 20.336.000 kWh ÷ 36.000 = 564,9 kWh per pelanggan.",
+          "Bisnis: 17% × 32.800 = 5.576 MWh; intensitas = 5.576.000 kWh ÷ 2.000 = 2.788 kWh per pelanggan.",
+          "Publik dan sosial: 13% × 32.800 = 4.264 MWh; intensitas = 4.264.000 kWh ÷ 860 = 4.958 kWh per pelanggan.",
+          "Industri: 8% × 32.800 = 2.624 MWh; intensitas = 2.624.000 kWh ÷ 40 = 65.600 kWh per pelanggan.",
+          "Periksa jumlah energi: 20.336 + 5.576 + 4.264 + 2.624 = 32.800 MWh.",
+          "Periksa jumlah pelanggan: 36.000 + 2.000 + 860 + 40 = 38.900."
+        ],
+        "hasil": "Intensitas contoh 2024: rumah tangga 564,9 kWh, bisnis 2.788 kWh, publik dan sosial 4.958 kWh, dan industri 65.600 kWh per pelanggan setahun. Jumlah energi keempat sektor sama dengan penjualan 32.800 MWh, sehingga tabel tahun dasar sudah cocok."
+      },
+      "tips": [
+        "Mulailah dengan empat sektor saja. Tambah rincian per jenis pemakaian hanya bila ada data survei atau data rekening yang mendukung. Pohon yang rinci tanpa data hanya menambah tebakan.",
+        "Pakai pengelompokan sektor yang sama dengan laporan penjualan per golongan tarif. Dengan begitu hasil model bisa langsung dicocokkan dengan data penjualan tiap tahun."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda aktivitas dan intensitas dalam metode end-use?",
+          "a": "Aktivitas adalah banyaknya pemakai atau kegiatan, misalnya jumlah pelanggan. Intensitas adalah energi per satu satuan aktivitas, misalnya kWh per pelanggan per tahun. Energi sektor adalah hasil kali keduanya."
+        },
+        {
+          "q": "Sebuah sektor punya 1.500 pelanggan dengan pemakaian 3.000 kWh per pelanggan setahun. Berapa energinya?",
+          "a": "Energi = 1.500 × 3.000 kWh = 4.500.000 kWh, atau 4.500 MWh setahun."
+        },
+        {
+          "q": "Mengapa aktivitas dan intensitas diproyeksikan terpisah?",
+          "a": "Karena penyebab perubahannya berbeda. Aktivitas berubah karena jumlah pemakai bertambah, sedangkan intensitas berubah karena peralatan, pendapatan, dan efisiensi. Memisahkannya membuat asumsi lebih mudah diperiksa."
+        }
+      ]
+    },
+    {
+      "h": "2. Sektor rumah tangga: pelanggan dari jumlah rumah tangga dan rasio elektrifikasi",
+      "intinya": "Jumlah pelanggan rumah tangga dihitung dari jumlah rumah tangga dikali rasio elektrifikasi. Saat rasio mendekati 100%, pertumbuhan pelanggan melambat dan hanya mengikuti pertambahan rumah tangga.",
+      "istilah": [
+        {
+          "t": "Rumah tangga",
+          "d": "Kelompok orang yang tinggal dan makan bersama dalam satu tempat tinggal. Jumlahnya adalah penduduk dibagi rata-rata anggota per rumah tangga."
+        },
+        {
+          "t": "Rasio elektrifikasi",
+          "d": "Bagian rumah tangga yang sudah berlistrik dibanding seluruh rumah tangga, dinyatakan dalam persen."
+        },
+        {
+          "t": "Titik jenuh",
+          "d": "Keadaan saat hampir semua rumah tangga sudah tersambung, sehingga sambungan baru hanya berasal dari rumah tangga baru."
+        }
+      ],
+      "p": [
+        {
+          "k": "Dari penduduk ke rumah tangga",
+          "t": "Aktivitas sektor rumah tangga adalah jumlah pelanggan rumah tangga. Angka ini diturunkan dari penduduk. Jumlah rumah tangga = penduduk ÷ rata-rata anggota per rumah tangga. Pada angka contoh Rote Ndao 2024, penduduk 152.600 jiwa dan rumah tangga dimisalkan 40.000. Itu setara sekitar 3,8 orang per rumah tangga. Di banyak daerah, ukuran rumah tangga mengecil pelan dari waktu ke waktu. Akibatnya jumlah rumah tangga bisa tumbuh sedikit lebih cepat daripada penduduk."
+        },
+        {
+          "k": "Rasio elektrifikasi",
+          "t": "Rasio elektrifikasi adalah bagian rumah tangga yang sudah berlistrik. Pelanggan rumah tangga = jumlah rumah tangga × rasio elektrifikasi. Pada kasus contoh, rasio 2024 dimisalkan 90%. Pelanggan rumah tangganya 40.000 × 90%, yaitu 36.000. Sisanya 4.000 rumah tangga belum tersambung. Angka sisa ini penting. Itulah batas atas sambungan baru dari rumah yang sudah ada."
+        },
+        {
+          "k": "Mengapa ada titik jenuh",
+          "t": "Rasio elektrifikasi tidak bisa melewati 100%. Selama rasio masih rendah, pelanggan bisa tumbuh jauh lebih cepat daripada penduduk. Itu yang terjadi pada angka contoh 2015–2024. Jumlah pelanggan naik sekitar 6,8% per tahun, sedangkan penduduk hanya sekitar 1,7%. Begitu rasio mendekati 100%, sumber pertumbuhan itu habis. Pelanggan lalu hanya tumbuh secepat pertambahan rumah tangga. Metode tren dan regresi tidak melihat titik jenuh ini, sedangkan metode end-use melihatnya."
+        },
+        {
+          "k": "Cara memproyeksikannya",
+          "t": "Proyeksikan tiga hal secara terpisah. Pertama, penduduk, dari proyeksi resmi bila tersedia. Kedua, ukuran rumah tangga. Ketiga, jalur rasio elektrifikasi sampai tahun target. Jalur rasio sebaiknya mengikuti rencana penyambungan yang nyata, bukan garis lurus asal-asalan. Desa terpencil biasanya tersambung paling akhir dan paling lambat. Daftar tunggu sambungan juga memberi petunjuk untuk satu sampai dua tahun ke depan."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Misalkan sebuah pulau kecil punya 5.000 rumah tangga dan rasio elektrifikasi 70%. Ada rencana memperluas jaringan ke tiga desa. Perencana end-use menghitung 1.500 rumah yang belum tersambung sebagai batas atas. Ia lalu membagi sambungan baru menurut jadwal pembangunan jaringan tiap desa. Hasilnya adalah jumlah pelanggan per tahun yang punya dasar jelas. Angka itu bisa dicek ulang setiap kali jadwal berubah."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun (angka contoh)",
+          "Rumah tangga",
+          "Rasio elektrifikasi",
+          "Pelanggan rumah tangga",
+          "Tambahan dari baris sebelumnya"
+        ],
+        "rows": [
+          [
+            "2024",
+            "40.000",
+            "90%",
+            "36.000",
+            "tahun dasar"
+          ],
+          [
+            "2026",
+            "41.209",
+            "93%",
+            "38.324",
+            "2.324"
+          ],
+          [
+            "2028",
+            "42.455",
+            "96%",
+            "40.757",
+            "2.433"
+          ],
+          [
+            "2030",
+            "43.738",
+            "98%",
+            "42.863",
+            "2.106"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada angka contoh Rote Ndao, rumah tangga 2024 dimisalkan 40.000 dengan rasio elektrifikasi 90%. Rumah tangga tumbuh 1,5% per tahun dan rasio ditargetkan 98% pada 2030. Hitung pelanggan rumah tangga 2030, rata-rata sambungan baru per tahun, dan energi 2030 bila pemakaian tetap 564,9 kWh per pelanggan.",
+        "langkah": [
+          "Pelanggan rumah tangga 2024 = 40.000 × 90% = 36.000.",
+          "Faktor tumbuh rumah tangga selama 6 tahun = 1,015 pangkat 6 = 1,09344.",
+          "Rumah tangga 2030 = 40.000 × 1,09344 = 43.738.",
+          "Pelanggan rumah tangga 2030 = 43.738 × 98% = 42.863.",
+          "Tambahan pelanggan = 42.863 − 36.000 = 6.863, atau rata-rata 6.863 ÷ 6 = 1.144 per tahun.",
+          "Energi 2030 dengan intensitas tetap = 42.863 × 564,9 kWh = 24.213.309 kWh, atau 24.213 MWh.",
+          "Rasio terhadap 2024 = 24.213 ÷ 20.336 = 1,191, atau naik 19,1% hanya dari tambahan pelanggan."
+        ],
+        "hasil": "Pelanggan rumah tangga contoh naik dari 36.000 menjadi 42.863 pada 2030, rata-rata 1.144 sambungan baru per tahun. Bila pemakaian per pelanggan tetap, energi rumah tangga menjadi 24.213 MWh, naik 19,1%. Kenaikan intensitas dihitung terpisah."
+      },
+      "tips": [
+        "Cocokkan jumlah rumah tangga dengan sumber resmi kependudukan terbaru yang Anda punya, lalu tulis sumbernya. Jangan memakai jumlah pelanggan sebagai pengganti jumlah rumah tangga, karena satu rumah bisa punya lebih dari satu sambungan.",
+        "Tanyakan ke unit pelayanan setempat berapa sambungan baru yang sanggup dipasang per tahun. Target rasio yang membutuhkan sambungan jauh di atas kemampuan pasang perlu digeser tahunnya."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah daerah punya 20.000 rumah tangga dengan rasio elektrifikasi 85%. Berapa pelanggan rumah tangga dan berapa yang belum tersambung?",
+          "a": "Pelanggan rumah tangga = 20.000 × 85% = 17.000. Yang belum tersambung = 20.000 − 17.000 = 3.000 rumah tangga."
+        },
+        {
+          "q": "Mengapa pertumbuhan pelanggan melambat saat rasio elektrifikasi mendekati 100%?",
+          "a": "Karena hampir semua rumah yang ada sudah tersambung. Sambungan baru lalu hanya berasal dari rumah tangga baru, sehingga pelanggan tumbuh secepat pertambahan rumah tangga saja."
+        },
+        {
+          "q": "Apa tiga hal yang diproyeksikan terpisah untuk mendapat jumlah pelanggan rumah tangga?",
+          "a": "Jumlah penduduk, rata-rata anggota per rumah tangga, dan jalur rasio elektrifikasi sampai tahun target. Ketiganya digabung menjadi jumlah rumah tangga dan jumlah pelanggan tiap tahun."
+        }
+      ]
+    },
+    {
+      "h": "3. Pemakaian per pelanggan dan tingkat akses Multi-Tier Framework",
+      "intinya": "Intensitas rumah tangga adalah kWh per pelanggan per tahun. Multi-Tier Framework membantu memperkirakannya, karena akses listrik dilihat sebagai tingkat layanan dari 0 sampai 5, bukan sekadar tersambung atau belum.",
+      "istilah": [
+        {
+          "t": "Multi-Tier Framework",
+          "d": "Kerangka pengukuran akses energi dari ESMAP di Bank Dunia. Akses dinilai bertingkat dari 0 sampai 5 menurut beberapa atribut layanan."
+        },
+        {
+          "t": "Tingkat akses (tier)",
+          "d": "Jenjang layanan listrik yang dinikmati rumah tangga. Makin tinggi tingkatnya, makin besar daya dan energi yang tersedia serta makin banyak peralatan yang bisa dipakai."
+        },
+        {
+          "t": "Rata-rata tertimbang",
+          "d": "Rata-rata yang memperhitungkan porsi tiap kelompok. Tiap nilai dikalikan porsinya, lalu semua hasil kali dijumlahkan."
+        }
+      ],
+      "p": [
+        {
+          "k": "kWh per pelanggan",
+          "t": "Intensitas sektor rumah tangga adalah pemakaian rata-rata per pelanggan dalam setahun. Angka ini didapat dari energi terjual rumah tangga dibagi jumlah pelanggannya. Pada angka contoh 2024, hasilnya sekitar 565 kWh per pelanggan. Itu setara sekitar 1,5 kWh per hari. Angka rata-rata menyembunyikan sebaran yang lebar. Ada rumah yang hanya menyalakan lampu dan televisi. Ada juga rumah dengan kulkas dan pompa air."
+        },
+        {
+          "k": "Apa itu Multi-Tier Framework",
+          "t": "Multi-Tier Framework adalah kerangka pengukuran akses energi dari ESMAP, program di Bank Dunia. Kerangka ini tidak hanya bertanya apakah rumah sudah tersambung. Akses dinilai bertingkat, dari tingkat 0 sampai tingkat 5. Penilaiannya memakai beberapa atribut, antara lain kapasitas daya, lama layanan per hari, keandalan, mutu, dan keterjangkauan. Makin tinggi tingkatnya, makin banyak peralatan yang bisa dipakai. Untuk prakiraan beban, kerangka ini berguna sebagai tangga pemakaian."
+        },
+        {
+          "k": "Menghubungkan tingkat dengan pemakaian",
+          "t": "Tiap tingkat punya batas bawah daya dan energi harian. Rumah di tingkat rendah memakai lampu, pengisi daya, dan televisi. Rumah di tingkat menengah menambah kipas, penanak nasi, atau kulkas. Rumah di tingkat tinggi memakai setrika, mesin cuci, atau pendingin ruangan. Anda bisa membagi pelanggan ke beberapa tingkat menurut pemakaian tahunannya. Di modul ini pembagian itu disederhanakan, yaitu hanya berdasar energi. Intensitas rata-rata lalu dihitung sebagai rata-rata tertimbang."
+        },
+        {
+          "k": "Mengapa intensitas naik",
+          "t": "Pemakaian per pelanggan naik karena rumah tangga membeli peralatan baru. Pendapatan yang naik mendorong kepemilikan kulkas, penanak nasi, dan pompa air. Dalam bahasa tingkat akses, sebagian pelanggan pindah ke tingkat yang lebih tinggi. Ada juga gaya yang berlawanan. Pelanggan baru di desa terpencil biasanya pemakai kecil, sehingga menarik rata-rata turun. Pada angka contoh, rata-rata kWh per pelanggan semua sektor hampir datar selama 2015–2024. Itu wajar selama banyak pelanggan kecil baru masuk."
+        },
+        {
+          "k": "Menghitung dari peralatan",
+          "t": "Intensitas juga bisa disusun dari daftar peralatan. Energi harian satu jenis alat adalah jumlah unit kali daya kali jam pakai. Enam lampu 10 W yang menyala 6 jam memakai 360 Wh sehari. Jumlahkan semua alat, lalu kalikan 365 hari. Cara ini teliti, tetapi butuh survei kepemilikan dan jam pakai. Untuk sistem kecil, survei sederhana pada beberapa puluh rumah sudah sangat membantu. Hasil survei lalu dicocokkan dengan data rekening."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tingkat akses",
+          "Daya minimum",
+          "Energi harian minimum",
+          "Setara setahun (harian × 365)",
+          "Contoh peralatan"
+        ],
+        "rows": [
+          [
+            "Tingkat 1",
+            "3 W",
+            "12 Wh",
+            "sekitar 4,4 kWh",
+            "Lampu kerja, pengisi daya ponsel, radio"
+          ],
+          [
+            "Tingkat 2",
+            "50 W",
+            "200 Wh",
+            "73 kWh",
+            "Penerangan beberapa titik, televisi, kipas angin"
+          ],
+          [
+            "Tingkat 3",
+            "200 W",
+            "1,0 kWh",
+            "365 kWh",
+            "Kulkas, penanak nasi, pompa air"
+          ],
+          [
+            "Tingkat 4",
+            "800 W",
+            "3,4 kWh",
+            "sekitar 1.241 kWh",
+            "Setrika, mesin cuci, oven gelombang mikro"
+          ],
+          [
+            "Tingkat 5",
+            "2.000 W",
+            "8,2 kWh",
+            "sekitar 2.993 kWh",
+            "Pendingin ruangan, pemanas air, kompor listrik"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pelanggan rumah tangga contoh 2024 dibagi menurut pemakaian: tingkat 2 sebanyak 35% dengan rata-rata 220 kWh, tingkat 3 sebanyak 55% dengan 600 kWh, tingkat 4 sebanyak 9,5% dengan 1.500 kWh, dan tingkat 5 sebanyak 0,5% dengan 3.100 kWh per tahun. Pada 2030 bauran dimisalkan menjadi 25%, 58%, 16%, dan 1%. Semua angka adalah angka contoh. Hitung intensitas rata-rata kedua tahun dan energi rumah tangga 2030 untuk 42.863 pelanggan.",
+        "langkah": [
+          "Intensitas 2024 = 0,35 × 220 + 0,55 × 600 + 0,095 × 1.500 + 0,005 × 3.100 = 77 + 330 + 142,5 + 15,5 = 565 kWh.",
+          "Intensitas 2030 = 0,25 × 220 + 0,58 × 600 + 0,16 × 1.500 + 0,01 × 3.100 = 55 + 348 + 240 + 31 = 674 kWh.",
+          "Kenaikan intensitas = 674 ÷ 565 = 1,193, atau 19,3% dalam 6 tahun, setara sekitar 3% per tahun.",
+          "Energi rumah tangga 2030 = 42.863 × 674 kWh = 28.889.662 kWh, atau 28.890 MWh.",
+          "Kenaikan dari 2024 = 28.890 − 20.336 = 8.554 MWh.",
+          "Bagian karena tambahan pelanggan = 24.213 − 20.336 = 3.877 MWh; sisanya 8.554 − 3.877 = 4.677 MWh karena kenaikan intensitas."
+        ],
+        "hasil": "Intensitas contoh naik dari 565 menjadi 674 kWh per pelanggan karena pelanggan berpindah ke tingkat akses lebih tinggi. Energi rumah tangga 2030 menjadi 28.890 MWh. Dari kenaikan 8.554 MWh, sekitar 3.877 MWh berasal dari tambahan pelanggan dan 4.677 MWh dari kenaikan intensitas."
+      },
+      "tips": [
+        "Batas daya dan energi tiap tingkat di bab ini mengikuti publikasi Multi-Tier Framework dari ESMAP. Periksa dokumen aslinya sebelum angka itu dikutip di laporan resmi, karena penilaian tingkat yang lengkap memakai beberapa atribut sekaligus.",
+        "Bila data rekening per pelanggan tersedia, buat sebaran pemakaian bulanan. Dari sebaran itu Anda bisa melihat berapa persen pelanggan yang masih memakai sangat sedikit dan berpeluang naik tingkat."
+      ],
+      "cek": [
+        {
+          "q": "Bauran pelanggan 40% memakai 200 kWh, 50% memakai 600 kWh, dan 10% memakai 1.400 kWh setahun. Berapa intensitas rata-ratanya?",
+          "a": "Intensitas = 0,40 × 200 + 0,50 × 600 + 0,10 × 1.400 = 80 + 300 + 140 = 520 kWh per pelanggan setahun."
+        },
+        {
+          "q": "Enam lampu 10 W menyala 6 jam sehari. Berapa energinya dalam setahun?",
+          "a": "Energi harian = 6 × 10 W × 6 jam = 360 Wh. Energi setahun = 360 Wh × 365 = 131.400 Wh, atau sekitar 131 kWh."
+        },
+        {
+          "q": "Mengapa rata-rata kWh per pelanggan bisa datar walau tiap rumah makin banyak memakai listrik?",
+          "a": "Karena pelanggan baru biasanya pemakai kecil. Masuknya banyak pelanggan kecil menarik rata-rata turun dan menutupi kenaikan pemakaian pelanggan lama."
+        }
+      ]
+    },
+    {
+      "h": "4. Sektor bisnis, publik dan sosial, serta industri",
+      "intinya": "Sektor nonrumah tangga dihitung dengan rumus yang sama, tetapi ukuran aktivitasnya berbeda. Bisnis mengikuti kegiatan ekonomi, publik dan sosial mengikuti penduduk dan program pemerintah, sedangkan industri mengikuti rencana produksi.",
+      "istilah": [
+        {
+          "t": "Efisiensi energi",
+          "d": "Pemakaian energi yang lebih kecil untuk layanan yang sama, misalnya lampu LED yang memberi terang setara dengan daya lebih rendah."
+        },
+        {
+          "t": "Hitung ganda",
+          "d": "Kesalahan saat satu beban dimasukkan dua kali, misalnya sebagai beban baru tersendiri dan sekaligus di dalam pertumbuhan umum sektornya."
+        },
+        {
+          "t": "Penerangan jalan umum",
+          "d": "Lampu jalan yang dibayar pemerintah daerah. Energinya mudah dihitung dari jumlah titik, daya lampu, dan jam nyala."
+        }
+      ],
+      "p": [
+        {
+          "k": "Sektor bisnis",
+          "t": "Sektor bisnis mencakup toko, hotel, rumah makan, kantor swasta, dan sejenisnya. Aktivitasnya bisa jumlah pelanggan bisnis, luas lantai, atau jumlah kamar hotel. Pilih ukuran yang datanya tersedia tiap tahun. Jumlah pelanggan bisnis biasanya tumbuh seiring ekonomi daerah. Pada skenario Dasar kasus contoh, pelanggan bisnis dimisalkan tumbuh 4% per tahun, sama dengan PDRB. Intensitasnya dimisalkan naik 1% per tahun karena pendingin dan lemari es bertambah."
+        },
+        {
+          "k": "Sektor publik dan sosial",
+          "t": "Sektor ini mencakup kantor pemerintah, sekolah, puskesmas, rumah ibadah, dan penerangan jalan umum. Pertumbuhannya lebih tenang daripada bisnis. Penggeraknya adalah jumlah penduduk dan program pembangunan pemerintah. Penerangan jalan umum mudah dihitung dari bawah. Energinya adalah jumlah titik lampu kali daya kali jam nyala per tahun. Fasilitas besar seperti rumah sakit baru sebaiknya dicatat sebagai beban baru tersendiri. Dengan begitu tahun masuknya terlihat jelas."
+        },
+        {
+          "k": "Sektor industri",
+          "t": "Industri di pulau kecil biasanya sedikit, tetapi tiap pelanggannya besar. Pada angka contoh, 40 pelanggan industri memakai 8% penjualan. Rata-rata tidak banyak berarti di sektor ini. Lebih baik industri yang ada didata satu per satu. Aktivitasnya adalah produksi, misalnya ton es atau ton garam. Intensitasnya adalah kWh per ton. Rencana perluasan ditanyakan langsung ke pemiliknya. Industri baru yang besar diperlakukan sebagai beban baru bertahap."
+        },
+        {
+          "k": "Efisiensi energi",
+          "t": "Efisiensi menurunkan intensitas tanpa mengurangi layanan. Lampu LED memberi terang yang setara dengan daya lebih kecil. Dalam model end-use, efisiensi dimasukkan sebagai pengurang intensitas. Intensitas baru = intensitas lama × (1 − porsi penghematan). Cara lain adalah menghitung penghematan tiap program, lalu mengurangkannya dari energi sektor. Jangan memasukkan penghematan yang sama dua kali. Catat juga tahun program itu mulai berjalan."
+        },
+        {
+          "k": "Hindari hitung ganda",
+          "t": "Hitung ganda sering terjadi di sektor nonrumah tangga. Contohnya, hotel baru dimasukkan sebagai beban baru tersendiri. Pada saat yang sama, pertumbuhan pelanggan bisnis juga dinaikkan dengan alasan pariwisata. Hotel itu lalu terhitung dua kali. Aturannya sederhana. Pertumbuhan umum hanya mencakup pelanggan kecil dan menengah yang biasa. Proyek besar yang sudah dikenal namanya masuk daftar beban baru saja."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Sektor",
+          "Pilihan ukuran aktivitas",
+          "Satuan intensitas",
+          "Penggerak pertumbuhan",
+          "Asumsi skenario Dasar (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Rumah tangga",
+            "Pelanggan rumah tangga",
+            "kWh per pelanggan",
+            "Rumah tangga, rasio elektrifikasi, pendapatan",
+            "Rumah tangga 1,5% per tahun, rasio 98% pada 2030, intensitas 674 kWh"
+          ],
+          [
+            "Bisnis",
+            "Pelanggan, luas lantai, kamar hotel",
+            "kWh per pelanggan atau per meter persegi",
+            "Kegiatan ekonomi daerah",
+            "Pelanggan 4% dan intensitas 1% per tahun"
+          ],
+          [
+            "Publik dan sosial",
+            "Pelanggan, gedung, titik lampu jalan",
+            "kWh per pelanggan atau per titik lampu",
+            "Penduduk dan program pemerintah",
+            "Pelanggan 2% dan intensitas 1,5% per tahun"
+          ],
+          [
+            "Industri",
+            "Ton produksi atau daftar pelanggan",
+            "kWh per ton",
+            "Rencana produksi tiap pabrik",
+            "Energi industri lama 3% per tahun"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Hitung energi 2030 skenario Dasar untuk tiga sektor (angka contoh Rote Ndao). Bisnis: 2.000 pelanggan dan 2.788 kWh per pelanggan pada 2024, tumbuh 4% dan 1% per tahun. Publik dan sosial: 860 pelanggan dan 4.958 kWh, tumbuh 2% dan 1,5% per tahun, lalu dikurangi program lampu jalan LED untuk 1.000 titik dari 150 W ke 60 W yang menyala 12 jam per malam. Industri lama: 2.624 MWh, tumbuh 3% per tahun.",
+        "langkah": [
+          "Pelanggan bisnis 2030 = 2.000 × 1,04 pangkat 6 = 2.000 × 1,26532 = 2.531.",
+          "Intensitas bisnis 2030 = 2.788 × 1,01 pangkat 6 = 2.788 × 1,06152 = 2.959,5 kWh.",
+          "Energi bisnis 2030 = 2.531 × 2.959,5 kWh = 7.490.495 kWh, atau 7.490 MWh.",
+          "Pelanggan publik dan sosial 2030 = 860 × 1,02 pangkat 6 = 860 × 1,12616 = 968,5.",
+          "Intensitas publik dan sosial 2030 = 4.958 × 1,015 pangkat 6 = 4.958 × 1,09344 = 5.421,3 kWh.",
+          "Energi publik dan sosial sebelum efisiensi = 968,5 × 5.421,3 kWh = 5.250.529 kWh, atau 5.251 MWh.",
+          "Penghematan lampu jalan = 1.000 × (150 − 60) W × 12 jam × 365 hari = 394.200.000 Wh, atau 394 MWh.",
+          "Energi publik dan sosial 2030 = 5.251 − 394 = 4.857 MWh.",
+          "Energi industri lama 2030 = 2.624 × 1,03 pangkat 6 = 2.624 × 1,19405 = 3.133 MWh."
+        ],
+        "hasil": "Energi contoh 2030 skenario Dasar: bisnis 7.490 MWh, publik dan sosial 4.857 MWh setelah program lampu jalan LED, dan industri lama 3.133 MWh. Program LED menghemat sekitar 394 MWh setahun."
+      },
+      "tips": [
+        "Untuk sektor industri dan pelanggan bisnis besar, kunjungi atau hubungi langsung pelanggannya. Satu percakapan tentang rencana produksi sering lebih berharga daripada rumus pertumbuhan apa pun.",
+        "Data titik lampu jalan biasanya ada di dinas yang mengurus perhubungan atau pekerjaan umum. Minta daftar titik beserta daya lampunya, karena penggantian ke LED mengubah energi sektor publik cukup besar."
+      ],
+      "cek": [
+        {
+          "q": "Sebanyak 400 titik lampu jalan 100 W menyala 12 jam per malam. Berapa energinya setahun?",
+          "a": "Energi = 400 × 100 W × 12 jam × 365 hari = 175.200.000 Wh, atau 175,2 MWh setahun."
+        },
+        {
+          "q": "Intensitas 3.000 kWh per pelanggan turun 10% karena program efisiensi. Berapa intensitas barunya?",
+          "a": "Intensitas baru = 3.000 × (1 − 0,10) = 2.700 kWh per pelanggan."
+        },
+        {
+          "q": "Mengapa industri di pulau kecil lebih baik didata satu per satu?",
+          "a": "Karena jumlahnya sedikit tetapi tiap pelanggannya besar. Rata-rata sektor tidak mewakili siapa pun, dan rencana satu pabrik saja bisa mengubah total penjualan secara nyata."
+        }
+      ]
+    },
+    {
+      "h": "5. Beban baru bertahap: daya, faktor beban, dan tahun masuk",
+      "intinya": "Beban baru yang besar tidak mengikuti pertumbuhan biasa, tetapi masuk sebagai anak tangga pada tahun tertentu. Energinya dihitung dari daya, faktor beban, dan jumlah jam setahun, lalu ditambahkan sejak tahun masuknya.",
+      "istilah": [
+        {
+          "t": "Beban baru bertahap (step load)",
+          "d": "Pelanggan besar yang masuk sekaligus pada satu waktu, sehingga beban sistem melompat seperti anak tangga."
+        },
+        {
+          "t": "Daya tersambung",
+          "d": "Daya yang tercantum pada sambungan pelanggan. Beban puncak pelanggan biasanya lebih kecil dan diperkirakan dengan faktor kebutuhan."
+        },
+        {
+          "t": "Faktor beban",
+          "d": "Perbandingan beban rata-rata terhadap beban puncak dalam satu periode. Faktor beban 0,50 berarti rata-ratanya separuh dari puncak."
+        },
+        {
+          "t": "Tahun masuk",
+          "d": "Tahun dan bulan saat beban baru mulai beroperasi. Menentukan sejak kapan energinya ditambahkan ke prakiraan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu beban baru bertahap",
+          "t": "Beban baru bertahap sering disebut step load. Ini adalah pelanggan besar yang masuk sekaligus pada satu waktu. Contohnya cold storage perikanan, pengolahan garam, hotel, atau kawasan industri. Beban sistem tidak naik landai, tetapi melompat seperti anak tangga. Di sistem pulau, satu beban seperti ini bisa setara beberapa persen beban puncak. Karena itu beban baru tidak boleh dilebur ke dalam laju pertumbuhan rata-rata. Tiap beban dicatat sendiri dengan data yang jelas."
+        },
+        {
+          "k": "Tiga data yang wajib ada",
+          "t": "Tiap beban baru butuh tiga data. Pertama, dayanya dalam kW. Kedua, faktor bebannya, yaitu perbandingan beban rata-rata terhadap beban puncaknya. Ketiga, tahun dan bulan mulai beroperasi. Energi setahun = daya puncak × 8.760 jam × faktor beban. Bila yang diketahui hanya daya tersambung, kalikan dulu dengan faktor kebutuhan. Hasil kali itu adalah perkiraan beban puncak pelanggan. Pada kasus contoh, daya yang disebut dianggap sudah beban puncak pelanggan."
+        },
+        {
+          "k": "Tahun masuk dan tahun pertama",
+          "t": "Tahun masuk menentukan sejak kapan energi ditambahkan. Bila beban mulai beroperasi di tengah tahun, energi tahun pertama hanya sebagian. Pabrik yang mulai bulan Juli hanya menyumbang sekitar separuh energi setahunnya. Proyek besar juga sering mundur dari jadwal. Karena itu tahun masuk adalah asumsi yang mudah meleset. Skenario Rendah, Dasar, dan Tinggi bisa dibedakan dari beban mana yang dianggap jadi masuk."
+        },
+        {
+          "k": "Menilai kepastian proyek",
+          "t": "Tidak semua rencana menjadi kenyataan. Bedakan proyek menurut kepastiannya. Proyek yang sudah membayar biaya penyambungan atau sedang dibangun layak masuk skenario Dasar. Proyek yang baru berupa rencana atau nota kesepahaman lebih cocok di skenario Tinggi. Tanyakan juga apakah pelanggan akan memakai pembangkit sendiri. Beban yang dilayani genset sendiri tidak menambah penjualan. Catat sumber informasi tiap proyek di dokumen asumsi."
+        },
+        {
+          "k": "Pengaruh pada beban puncak",
+          "t": "Energi dan beban puncak adalah dua hal berbeda. Tambahan pada puncak sistem bergantung pada jam kerja beban itu. Puncak sistem contoh terjadi malam hari, sekitar pukul 19. Cold storage bekerja hampir terus-menerus, sehingga sebagian besar dayanya ikut menambah puncak malam. Pengolahan garam yang bekerja siang hari menambah energi, tetapi sedikit menambah puncak malam. Bentuk beban seperti ini dibahas pada modul profil beban per jam."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Beban baru (angka contoh)",
+          "Skenario",
+          "Tahun masuk",
+          "Daya (kW)",
+          "Faktor beban",
+          "Energi setahun (MWh)"
+        ],
+        "rows": [
+          [
+            "Cold storage perikanan",
+            "Dasar dan Tinggi",
+            "2026",
+            "200",
+            "0,70",
+            "1.226"
+          ],
+          [
+            "Pengolahan garam",
+            "Dasar dan Tinggi",
+            "2027",
+            "600",
+            "0,50",
+            "2.628"
+          ],
+          [
+            "Pariwisata",
+            "Tinggi",
+            "2028",
+            "500",
+            "0,45",
+            "1.971"
+          ],
+          [
+            "Pengolahan garam tahap 2",
+            "Tinggi",
+            "2029",
+            "1.500",
+            "0,50",
+            "6.570"
+          ],
+          [
+            "Kompor induksi dan kendaraan listrik",
+            "Tinggi",
+            "2030",
+            "400",
+            "0,30",
+            "1.051"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Skenario Dasar contoh memuat cold storage perikanan 200 kW mulai 2026 dan pengolahan garam 600 kW mulai 2027. Faktor bebannya dimisalkan 0,70 dan 0,50 (angka contoh). Hitung energi setahun tiap beban, energi 2027 bila pengolahan garam baru mulai awal Juli, dan total tambahan pada 2030.",
+        "langkah": [
+          "Energi cold storage = 200 kW × 8.760 jam × 0,70 = 1.226.400 kWh, atau 1.226 MWh per tahun.",
+          "Energi pengolahan garam = 600 kW × 8.760 jam × 0,50 = 2.628.000 kWh, atau 2.628 MWh per tahun.",
+          "Energi garam 2027 bila mulai awal Juli = 2.628 × 6 ÷ 12 = 1.314 MWh.",
+          "Tambahan 2027 = 1.226 + 1.314 = 2.540 MWh.",
+          "Tambahan 2030 saat keduanya beroperasi penuh = 1.226 + 2.628 = 3.854 MWh.",
+          "Perbandingan dengan penjualan 2024 = 3.854 ÷ 32.800 = 0,1175, atau sekitar 12%."
+        ],
+        "hasil": "Cold storage contoh menambah 1.226 MWh dan pengolahan garam 2.628 MWh setahun. Bila pengolahan garam baru mulai awal Juli 2027, tambahan tahun itu 2.540 MWh. Pada 2030 keduanya menambah 3.854 MWh, sekitar 12% dari penjualan 2024."
+      },
+      "tips": [
+        "Minta calon pelanggan besar mengisi lembar data sederhana: daya yang diminta, jam kerja per hari, hari kerja per minggu, bulan operasi, dan rencana tahap berikutnya. Dari lembar itu faktor beban bisa diperkirakan dengan dasar yang jelas.",
+        "Beri tiap beban baru tanda kepastian, misalnya pasti, mungkin, dan wacana. Tanda ini memudahkan Anda menyusun skenario Rendah, Dasar, dan Tinggi tanpa berdebat ulang tiap tahun."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah pabrik es punya beban puncak 150 kW dengan faktor beban 0,60. Berapa energinya setahun?",
+          "a": "Energi = 150 kW × 8.760 jam × 0,60 = 788.400 kWh, atau sekitar 788 MWh setahun."
+        },
+        {
+          "q": "Daya tersambung 500 kW dengan faktor kebutuhan 0,7. Berapa perkiraan beban puncak pelanggan itu?",
+          "a": "Beban puncak = 500 kW × 0,7 = 350 kW. Angka inilah yang dipakai untuk menghitung energi bersama faktor beban."
+        },
+        {
+          "q": "Mengapa beban yang bekerja siang hari sedikit menambah puncak sistem yang terjadi malam?",
+          "a": "Karena tambahan pada puncak sistem bergantung pada beban pelanggan di jam puncak sistem. Bila pelanggan itu hampir berhenti pada malam hari, energinya bertambah tetapi puncak malam hampir tidak berubah."
+        }
+      ]
+    },
+    {
+      "h": "6. Menyusun total, mencocokkan tahun dasar, dan membandingkan dengan metode lain",
+      "intinya": "Hasil tiap sektor dan beban baru dijumlahkan menjadi energi terjual total. Model dicocokkan dulu dengan penjualan tahun dasar, lalu hasil proyeksinya dibandingkan dengan metode tren dan ekonometrik.",
+      "istilah": [
+        {
+          "t": "Kalibrasi tahun dasar",
+          "d": "Pencocokan hasil model dengan penjualan tercatat pada tahun dasar. Bila tidak cocok, asumsi aktivitas atau intensitas diperbaiki dulu."
+        },
+        {
+          "t": "Tabel asumsi",
+          "d": "Daftar semua angka masukan model beserta satuan, sumber, dan tahun berlakunya, sehingga orang lain bisa memeriksa dan memperbaruinya."
+        },
+        {
+          "t": "Energi produksi",
+          "d": "Energi yang harus dibangkitkan, yaitu energi terjual ditambah susut jaringan dan pemakaian sendiri pembangkit."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mencocokkan tahun dasar",
+          "t": "Sebelum memproyeksikan, uji model pada tahun dasar. Kalikan aktivitas dan intensitas tiap sektor untuk tahun terakhir yang datanya lengkap. Jumlahnya harus sama dengan penjualan tercatat. Bila berbeda, ada asumsi yang keliru. Langkah ini disebut kalibrasi tahun dasar. Pada angka contoh, empat sektor berjumlah 32.800 MWh, sama dengan penjualan 2024. Model yang tidak cocok di tahun dasar tidak layak dipakai untuk tahun depan."
+        },
+        {
+          "k": "Menjumlahkan sektor dan beban baru",
+          "t": "Total energi terjual adalah jumlah empat sektor ditambah beban baru. Buat satu baris untuk tiap sektor dan satu baris untuk tiap beban baru. Buat satu kolom untuk tiap tahun. Susunan ini memudahkan pemeriksaan. Anda bisa melihat sektor mana yang paling mendorong pertumbuhan. Pada skenario Dasar contoh, rumah tangga menyumbang lebih dari separuh kenaikan sampai 2030. Beban baru menyumbang sekitar seperempatnya."
+        },
+        {
+          "k": "Dari energi terjual ke produksi",
+          "t": "Energi terjual belum sama dengan energi yang harus dibangkitkan. Tambahkan susut jaringan dan pemakaian sendiri. Produksi = energi terjual ÷ (1 − porsi susut dan pemakaian sendiri). Kasus contoh memakai porsi 9%. Beban puncak membutuhkan satu langkah lagi, yaitu bentuk beban per jam. Beban baru bisa mengubah faktor beban sistem. Karena itu beban puncak sebaiknya dihitung dari profil per jam, bukan dari faktor beban lama saja."
+        },
+        {
+          "k": "Membandingkan dengan metode lain",
+          "t": "Bandingkan hasil end-use dengan tren dan ekonometrik untuk tahun yang sama. Pada angka contoh 2030 skenario Dasar, end-use memberi sekitar 48.224 MWh sudah termasuk beban baru. Regresi linear terhadap PDRB memberi 47.426 MWh sebelum beban baru. Bila beban baru ditambahkan, hasil regresi menjadi 51.280 MWh. Selisihnya sekitar 3.056 MWh. Penyebab utamanya jelas. Regresi meneruskan laju penyambungan pelanggan masa lalu, sedangkan end-use membatasinya pada rasio 98%."
+        },
+        {
+          "k": "Dokumen asumsi",
+          "t": "Metode end-use menghasilkan banyak asumsi. Tulis semuanya dalam satu tabel asumsi. Isinya nilai, satuan, sumber, dan tahun berlakunya. Bedakan angka yang berasal dari data dengan angka yang berupa perkiraan. Tabel ini memudahkan orang lain memeriksa dan memperbarui model. Lab Prakiraan Beban menyediakan metode end-use bersama metode tren dan ekonometrik. Anda bisa memakainya untuk membandingkan hasil hitungan lembar kerja Anda."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Sektor (angka contoh, skenario Dasar)",
+          "2024 (MWh)",
+          "2030 (MWh)",
+          "Kenaikan (MWh)",
+          "Porsi kenaikan"
+        ],
+        "rows": [
+          [
+            "Rumah tangga",
+            "20.336",
+            "28.890",
+            "8.554",
+            "55,5%"
+          ],
+          [
+            "Bisnis",
+            "5.576",
+            "7.490",
+            "1.914",
+            "12,4%"
+          ],
+          [
+            "Publik dan sosial",
+            "4.264",
+            "4.857",
+            "593",
+            "3,8%"
+          ],
+          [
+            "Industri lama",
+            "2.624",
+            "3.133",
+            "509",
+            "3,3%"
+          ],
+          [
+            "Beban baru (cold storage dan garam)",
+            "0",
+            "3.854",
+            "3.854",
+            "25,0%"
+          ],
+          [
+            "Jumlah",
+            "32.800",
+            "48.224",
+            "15.424",
+            "100%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Jumlahkan hasil end-use skenario Dasar 2030 (angka contoh Rote Ndao): rumah tangga 28.890 MWh, bisnis 7.490 MWh, publik dan sosial 4.857 MWh, industri lama 3.133 MWh, dan beban baru 3.854 MWh. Hitung total, laju tumbuh rata-rata dari 32.800 MWh pada 2024, energi produksi dengan susut dan pemakaian sendiri 9%, serta selisihnya dengan hasil regresi 51.280 MWh.",
+        "langkah": [
+          "Total 2030 = 28.890 + 7.490 + 4.857 + 3.133 + 3.854 = 48.224 MWh.",
+          "Rasio terhadap 2024 = 48.224 ÷ 32.800 = 1,4702.",
+          "Laju tumbuh rata-rata = 1,4702 pangkat (1 ÷ 6) − 1 = 0,0663, atau 6,6% per tahun.",
+          "Energi produksi 2030 = 48.224 ÷ 0,91 = 52.993 MWh.",
+          "Selisih dengan regresi = 51.280 − 48.224 = 3.056 MWh, atau 3.056 ÷ 48.224 = 6,3% dari hasil end-use."
+        ],
+        "hasil": "Prakiraan end-use contoh 2030 skenario Dasar adalah 48.224 MWh energi terjual, tumbuh rata-rata 6,6% per tahun, dengan energi produksi 52.993 MWh. Hasil ini 3.056 MWh di bawah hasil regresi ditambah beban baru, dan selisih itu dilaporkan sebagai rentang ketidakpastian metode."
+      },
+      "tips": [
+        "Simpan tabel asumsi di lembar tersendiri dan beri warna berbeda untuk angka data dan angka perkiraan. Saat data baru keluar, Anda cukup mengganti angka di lembar itu tanpa membongkar rumus.",
+        "Bila hasil end-use dan regresi berbeda lebih dari beberapa persen, jangan langsung mengambil rata-ratanya. Cari dulu asumsi mana yang menjadi sumber selisih, lalu putuskan mana yang lebih masuk akal untuk daerah itu."
+      ],
+      "cek": [
+        {
+          "q": "Model end-use memberi 30.000 MWh untuk tahun dasar, padahal penjualan tercatat 32.800 MWh. Apa yang harus dilakukan?",
+          "a": "Model belum cocok, karena selisihnya 2.800 MWh atau sekitar 8,5% dari penjualan. Periksa dan perbaiki asumsi aktivitas atau intensitas tiap sektor sampai jumlahnya sama, baru lanjutkan ke proyeksi."
+        },
+        {
+          "q": "Energi terjual 45.000 MWh dengan susut dan pemakaian sendiri 9%. Berapa energi produksinya?",
+          "a": "Produksi = 45.000 ÷ (1 − 0,09) = 45.000 ÷ 0,91 = 49.451 MWh. Selisih 4.451 MWh adalah susut jaringan dan pemakaian sendiri."
+        },
+        {
+          "q": "Mengapa hasil regresi pada kasus contoh lebih tinggi daripada hasil end-use?",
+          "a": "Karena regresi meneruskan hubungan masa lalu, saat jumlah pelanggan tumbuh sangat cepat. Metode end-use membatasi pertumbuhan pelanggan pada rasio elektrifikasi 98%, sehingga hasilnya lebih rendah."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa rumus dasar yang dipakai metode end-use untuk menghitung energi satu sektor?",
+      "o": [
+        "energi tahun lalu ditambah kenaikan rata-rata tiap tahun",
+        "konstanta ditambah koefisien kali PDRB",
+        "aktivitas dikali intensitas energi",
+        "beban puncak dibagi faktor beban"
+      ],
+      "a": 2,
+      "x": "Metode end-use menghitung energi tiap sektor sebagai aktivitas dikali intensitas, misalnya jumlah pelanggan dikali kWh per pelanggan. Menambah kenaikan rata-rata tiap tahun adalah cara tren. Konstanta ditambah koefisien kali PDRB adalah bentuk regresi. Beban puncak dibagi faktor beban tidak menghasilkan energi dan bukan rumus yang benar."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan intensitas energi pada sektor rumah tangga dalam metode end-use?",
+      "o": [
+        "pemakaian listrik rata-rata per pelanggan dalam setahun",
+        "jumlah pelanggan rumah tangga pada akhir tahun",
+        "perbandingan rumah berlistrik terhadap seluruh rumah",
+        "daya tersambung tiap pelanggan dalam VA"
+      ],
+      "a": 0,
+      "x": "Intensitas adalah energi per satu satuan aktivitas, sehingga untuk rumah tangga berarti kWh per pelanggan per tahun. Jumlah pelanggan adalah aktivitas, bukan intensitas. Perbandingan rumah berlistrik terhadap seluruh rumah adalah rasio elektrifikasi. Daya tersambung adalah batas daya sambungan, bukan energi yang dipakai."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana jumlah pelanggan rumah tangga diperoleh dalam metode end-use?",
+      "o": [
+        "penduduk dikali PDRB per kapita",
+        "energi terjual dikali rasio elektrifikasi",
+        "jumlah pelanggan tahun lalu dikali elastisitas",
+        "jumlah rumah tangga dikali rasio elektrifikasi"
+      ],
+      "a": 3,
+      "x": "Pelanggan rumah tangga dihitung dari jumlah rumah tangga dikali rasio elektrifikasi, sehingga titik jenuh di dekat 100% ikut terlihat. Penduduk dikali PDRB per kapita menghasilkan PDRB, bukan pelanggan. Energi dikali rasio elektrifikasi tidak punya arti. Elastisitas adalah alat metode ekonometrik, bukan cara menghitung pelanggan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa ciri khas Multi-Tier Framework dalam menilai akses listrik rumah tangga?",
+      "o": [
+        "akses dinilai hanya dari tersambung atau belum",
+        "akses dinilai bertingkat menurut mutu layanan, bukan hanya tersambung atau belum",
+        "akses dinilai dari besar tagihan bulanan saja",
+        "akses dinilai dari jarak rumah ke gardu"
+      ],
+      "a": 1,
+      "x": "Multi-Tier Framework dari ESMAP menilai akses secara bertingkat, dari tingkat 0 sampai 5, dengan atribut seperti kapasitas daya, lama layanan, dan keandalan. Penilaian tersambung atau belum adalah cara lama yang justru ingin dilengkapi kerangka ini. Tagihan bulanan dan jarak ke gardu bukan dasar penentuan tingkat akses."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa beban baru yang besar dicatat tersendiri dan tidak dilebur ke dalam laju pertumbuhan rata-rata?",
+      "o": [
+        "karena beban itu masuk sekaligus pada tahun tertentu dan tidak tercermin di pola masa lalu",
+        "karena beban baru tidak pernah menambah penjualan listrik",
+        "karena beban baru selalu memakai pembangkit sendiri",
+        "karena faktor bebannya selalu sama dengan faktor beban sistem"
+      ],
+      "a": 0,
+      "x": "Beban baru yang besar membuat beban melompat seperti anak tangga pada tahun masuknya, dan lompatan itu tidak ada di data lama. Karena itu dicatat tersendiri dengan daya, faktor beban, dan tahun masuk. Beban baru yang dilayani jaringan jelas menambah penjualan. Tidak semua memakai pembangkit sendiri, dan faktor bebannya berbeda-beda menurut jam kerjanya."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana LEAP menghitung permintaan energi pada tiap cabang pohon permintaan?",
+      "o": [
+        "dengan mencari biaya terendah dari semua pilihan pembangkit",
+        "dengan meneruskan garis tren penjualan lima tahun terakhir",
+        "dengan mengalikan tingkat aktivitas dan intensitas energi per skenario dan per tahun",
+        "dengan menyimulasikan aliran daya di jaringan tiap jam"
+      ],
+      "a": 2,
+      "x": "Di LEAP, permintaan tiap cabang adalah tingkat aktivitas dikali intensitas energi, dihitung untuk tiap skenario dan tiap tahun. Mencari biaya terendah adalah cara kerja model optimasi perluasan kapasitas. Meneruskan garis tren adalah metode deret waktu. Simulasi aliran daya adalah pekerjaan model operasi sistem tenaga, bukan cara menghitung permintaan."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah daerah punya 50.000 rumah tangga dengan rasio elektrifikasi 92%. Berapa jumlah pelanggan rumah tangganya?",
+      "o": [
+        "54.348 pelanggan",
+        "46.000 pelanggan",
+        "4.000 pelanggan",
+        "50.092 pelanggan"
+      ],
+      "a": 1,
+      "x": "Pelanggan rumah tangga = 50.000 × 92% = 46.000. Angka 54.348 muncul bila 50.000 dibagi 0,92, padahal seharusnya dikali. Angka 4.000 adalah rumah tangga yang belum tersambung, yaitu 8% dari 50.000. Angka 50.092 muncul bila 92 dijumlahkan begitu saja."
+    },
+    {
+      "t": "hitung",
+      "q": "Jika ada 46.000 pelanggan rumah tangga dengan pemakaian rata-rata 600 kWh per pelanggan setahun, berapa energi sektor rumah tangga?",
+      "o": [
+        "27,6 MWh",
+        "2.760 MWh",
+        "76,7 MWh",
+        "27.600 MWh"
+      ],
+      "a": 3,
+      "x": "Energi = 46.000 × 600 kWh = 27.600.000 kWh, atau 27.600 MWh, karena 1 MWh sama dengan 1.000 kWh. Angka 27,6 MWh dan 2.760 MWh muncul dari salah menggeser satuan. Angka 76,7 muncul bila jumlah pelanggan dibagi pemakaian, padahal seharusnya dikali."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah beban baru punya beban puncak 300 kW dengan faktor beban 0,5. Berapa energi yang dipakainya dalam setahun?",
+      "o": [
+        "1.314 MWh",
+        "2.628 MWh",
+        "150 MWh",
+        "131 MWh"
+      ],
+      "a": 0,
+      "x": "Energi = 300 kW × 8.760 jam × 0,5 = 1.314.000 kWh, atau 1.314 MWh. Angka 2.628 MWh muncul bila faktor beban tidak dipakai, seolah beban menyala penuh sepanjang tahun. Angka 150 hanya hasil kali daya dan faktor beban tanpa jumlah jam. Angka 131 MWh muncul dari salah menggeser satuan."
+    },
+    {
+      "t": "hitung",
+      "q": "Bauran pelanggan rumah tangga adalah 40% memakai 200 kWh, 50% memakai 600 kWh, dan 10% memakai 1.500 kWh setahun. Berapa intensitas rata-rata tertimbangnya?",
+      "o": [
+        "767 kWh",
+        "600 kWh",
+        "530 kWh",
+        "2.300 kWh"
+      ],
+      "a": 2,
+      "x": "Intensitas = 0,40 × 200 + 0,50 × 600 + 0,10 × 1.500 = 80 + 300 + 150 = 530 kWh. Angka 767 adalah rata-rata sederhana tiga nilai tanpa memperhitungkan porsi. Angka 600 hanya mengambil kelompok terbesar. Angka 2.300 adalah jumlah ketiga nilai tanpa dikali porsinya."
+    },
+    {
+      "t": "hitung",
+      "q": "Pemakaian rumah tangga 600 kWh per pelanggan diperkirakan naik 3% per tahun. Berapa pemakaian per pelanggan setelah 5 tahun?",
+      "o": [
+        "690 kWh",
+        "696 kWh",
+        "618 kWh",
+        "750 kWh"
+      ],
+      "a": 1,
+      "x": "Pemakaian = 600 × 1,03 pangkat 5 = 600 × 1,1593 = 696 kWh. Angka 690 muncul bila kenaikan dijumlahkan sederhana, yaitu 5 × 3% = 15%. Angka 618 adalah pemakaian setelah satu tahun saja. Angka 750 berarti kenaikan 25%, jauh di atas hasil pertumbuhan majemuk 3% selama 5 tahun."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebanyak 500 titik lampu jalan diganti dari 250 W menjadi 100 W dan menyala 12 jam per malam. Berapa penghematan energi dalam setahun?",
+      "o": [
+        "547,5 MWh",
+        "219 MWh",
+        "27,4 MWh",
+        "328,5 MWh"
+      ],
+      "a": 3,
+      "x": "Penghematan daya = 500 × (250 − 100) W = 75.000 W, atau 75 kW. Jam nyala setahun = 12 × 365 = 4.380 jam. Penghematan = 75 kW × 4.380 jam = 328.500 kWh, atau 328,5 MWh. Angka 547,5 MWh adalah pemakaian lampu lama. Angka 219 MWh adalah pemakaian lampu baru. Angka 27,4 MWh adalah penghematan satu bulan."
+    },
+    {
+      "t": "hitung",
+      "q": "Calon pelanggan industri punya daya tersambung 800 kW, faktor kebutuhan 0,6, dan faktor beban 0,5. Berapa perkiraan energi yang dipakainya dalam setahun?",
+      "o": [
+        "3.504 MWh",
+        "4.205 MWh",
+        "2.102 MWh",
+        "240 MWh"
+      ],
+      "a": 2,
+      "x": "Beban puncak = 800 kW × 0,6 = 480 kW. Energi = 480 kW × 8.760 jam × 0,5 = 2.102.400 kWh, atau sekitar 2.102 MWh. Angka 3.504 MWh muncul bila faktor kebutuhan dilewati. Angka 4.205 MWh muncul bila faktor beban dilewati. Angka 240 hanya hasil kali daya dengan kedua faktor tanpa jumlah jam."
+    },
+    {
+      "t": "kasus",
+      "q": "Rasio elektrifikasi sebuah pulau sudah 98% dan rumah tangga tumbuh 1,5% per tahun. Selama ini pelanggan tumbuh 7% per tahun. Bagaimana pertumbuhan pelanggan rumah tangga sebaiknya diproyeksikan?",
+      "o": [
+        "mendekati pertumbuhan rumah tangga, karena hampir semua rumah sudah tersambung",
+        "tetap 7% per tahun, karena itu laju yang terbukti di data",
+        "nol, karena rasio elektrifikasi sudah hampir penuh",
+        "dua kali pertumbuhan PDRB, mengikuti elastisitas lama"
+      ],
+      "a": 0,
+      "x": "Saat rasio mendekati 100%, sambungan baru hanya berasal dari rumah tangga baru, sehingga pelanggan tumbuh mendekati 1,5% per tahun. Meneruskan 7% berarti rasio melewati 100%, yang mustahil. Pertumbuhan nol juga keliru, karena rumah tangga masih bertambah. Elastisitas lama mencerminkan masa penyambungan cepat yang sudah berakhir."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil kali aktivitas dan intensitas semua sektor pada tahun dasar berjumlah 12% di bawah penjualan tercatat. Apa langkah yang paling tepat sebelum memproyeksikan?",
+      "o": [
+        "melanjutkan proyeksi, karena selisih akan hilang sendiri di tahun depan",
+        "menaikkan semua hasil proyeksi 12% tanpa memeriksa penyebabnya",
+        "mengganti penjualan tercatat dengan hasil model",
+        "memeriksa dan memperbaiki asumsi aktivitas dan intensitas tiap sektor sampai cocok dengan penjualan tercatat"
+      ],
+      "a": 3,
+      "x": "Kalibrasi tahun dasar menuntut model cocok dengan penjualan tercatat, sehingga asumsi tiap sektor diperiksa dan diperbaiki dulu. Selisih tahun dasar tidak hilang sendiri, malah terbawa ke semua tahun. Menaikkan hasil 12% begitu saja menyembunyikan asumsi yang keliru. Data penjualan tercatat adalah acuan, bukan angka yang diganti hasil model."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah pabrik pengolahan garam dijadwalkan mulai beroperasi awal Juli. Bagaimana energi tahun pertamanya dimasukkan ke prakiraan?",
+      "o": [
+        "energi setahun penuh dimasukkan sejak Januari",
+        "sekitar separuh energi setahun, sesuai jumlah bulan beroperasi",
+        "tidak dimasukkan sampai tahun berikutnya",
+        "dua kali energi setahun, karena ada masa uji coba"
+      ],
+      "a": 1,
+      "x": "Beban yang mulai di tengah tahun hanya menyumbang energi untuk bulan operasinya, yaitu sekitar enam dari dua belas bulan. Memasukkan setahun penuh membuat prakiraan tahun itu terlalu tinggi. Menunda sampai tahun berikutnya membuatnya terlalu rendah. Tidak ada dasar untuk menggandakan energi karena masa uji coba."
+    },
+    {
+      "t": "kasus",
+      "q": "Hotel besar baru dimasukkan ke daftar beban baru. Analis juga menaikkan pertumbuhan pelanggan bisnis dari 4% menjadi 7% dengan alasan hotel yang sama. Apa masalah pada pendekatan ini?",
+      "o": [
+        "tidak ada masalah, karena pariwisata memang tumbuh",
+        "faktor beban hotel pasti terlalu rendah",
+        "hotel itu terhitung dua kali, sehingga prakiraan terlalu tinggi",
+        "hotel seharusnya masuk sektor rumah tangga"
+      ],
+      "a": 2,
+      "x": "Ini hitung ganda: beban hotel sudah ada di daftar beban baru, lalu dimasukkan lagi lewat pertumbuhan umum sektor bisnis. Pertumbuhan umum seharusnya hanya mencakup pelanggan biasa, sedangkan proyek besar masuk daftar beban baru saja. Pertumbuhan pariwisata tidak membenarkan penghitungan dua kali. Faktor beban dan golongan sektor bukan inti masalahnya."
+    },
+    {
+      "t": "kasus",
+      "q": "Dalam sembilan tahun jumlah pelanggan hampir dua kali lipat, tetapi rata-rata kWh per pelanggan hampir tidak berubah. Apa tafsir yang paling masuk akal?",
+      "o": [
+        "pelanggan baru umumnya pemakai kecil, sehingga menarik rata-rata turun dan menutupi kenaikan pelanggan lama",
+        "tidak ada rumah tangga yang membeli peralatan baru",
+        "data penjualan pasti keliru",
+        "tarif listrik naik tajam tiap tahun"
+      ],
+      "a": 0,
+      "x": "Saat banyak pelanggan baru masuk, terutama di desa yang baru tersambung, pemakaian mereka kecil dan menurunkan rata-rata. Kenaikan pemakaian pelanggan lama tertutup oleh pengaruh itu. Rata-rata yang datar bukan bukti bahwa tidak ada pembelian peralatan. Tidak ada dasar untuk menyimpulkan data keliru atau tarif naik tajam hanya dari pola ini."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan kerja yang benar untuk menyusun prakiraan end-use?",
+      "o": [
+        "tambahkan beban baru, proyeksikan intensitas, lalu tentukan tahun dasar",
+        "susun sektor dan data tahun dasar, cocokkan dengan penjualan, proyeksikan aktivitas dan intensitas, tambahkan beban baru, lalu jumlahkan",
+        "jumlahkan semua sektor, lalu cari data pelanggan",
+        "proyeksikan intensitas, cocokkan dengan tahun target, lalu hitung tahun dasar"
+      ],
+      "a": 1,
+      "x": "Urutan yang benar dimulai dari pohon sektor dan data tahun dasar, lalu kalibrasi, proyeksi aktivitas dan intensitas, penambahan beban baru, dan penjumlahan. Beban baru tidak bisa ditambahkan sebelum ada tahun dasar. Menjumlahkan sebelum data pelanggan ada tidak mungkin dilakukan. Pencocokan dilakukan terhadap tahun dasar yang datanya nyata, bukan terhadap tahun target."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa urutan langkah yang tepat untuk menghitung energi tahunan sebuah beban baru yang hanya diketahui daya tersambungnya?",
+      "o": [
+        "kalikan daya tersambung dengan 8.760 jam, lalu selesai",
+        "bagi daya tersambung dengan faktor beban, lalu kalikan 365",
+        "kalikan faktor beban dengan faktor kebutuhan, lalu bagi dengan 8.760 jam",
+        "kalikan daya tersambung dengan faktor kebutuhan, lalu kalikan dengan 8.760 jam dan faktor beban"
+      ],
+      "a": 3,
+      "x": "Daya tersambung dikali faktor kebutuhan memberi perkiraan beban puncak pelanggan. Beban puncak itu dikali 8.760 jam dan faktor beban memberi energi setahun. Mengalikan daya tersambung langsung dengan 8.760 jam mengandaikan beban menyala penuh sepanjang tahun. Membagi dengan faktor beban membalik arti faktor itu. Membagi dengan 8.760 jam tidak menghasilkan energi."
+    }
+  ]
+}

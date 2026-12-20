@@ -1387,6 +1387,28 @@ window.LAB_PANDUAN = {
 
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
+'prakiraan-beban': {
+  tujuan: 'Memprakirakan energi terjual dan beban puncak sistem pulau sampai sepuluh tahun ke depan dengan beberapa metode dan skenario, lalu menyerahkan profil per jam ke model PLTS dan baterai.',
+  langkah: [
+    'Buka tab "Data", tekan "Muat contoh Rote Ndao", lalu periksa riwayat penjualan, pelanggan, PDRB, dan beban puncak.',
+    'Buka tab "Prakiraan". Pilih "Metode tren" dan penggerak regresi, lalu bandingkan tren, ekonometrik, end-use, dan gabungannya.',
+    'Baca "Uji balik": metode dengan MAPE terkecil pada tahun yang ditahan paling layak dipercaya.',
+    'Ganti skenario rendah, dasar, dan tinggi, tambah beban baru, lalu periksa "Neraca daya": tahun berapa cadangan habis?',
+    'Buka tab "Profil per jam", pilih "Tahun target", lalu baca puncak, faktor beban, dan kurva durasi beban.',
+    'Tekan "Kirim ke Lab Analisis PLTS + Baterai" untuk memakai profil itu dalam simulasi PLTS dan baterai.'
+  ],
+  hasil: [
+    'Tidak ada satu metode yang selalu benar: tren hanya membaca riwayat, ekonometrik bergantung pada penggerak, end-use bergantung pada asumsi per sektor.',
+    'Uji balik dengan tahun yang ditahan memberi ukuran jujur (MAPE dan bias) untuk memilih atau membobot metode.',
+    'Skenario rendah, dasar, dan tinggi menunjukkan rentang ketidakpastian; perencanaan kapasitas memakai rentang itu, bukan satu angka.',
+    'Profil 8.760 jam menghubungkan prakiraan tahunan dengan model operasi PLTS dan baterai.'
+  ],
+  uji: [
+    { q: 'Metode A punya MAPE uji balik 3,5%, metode B 10,5% pada tahun yang ditahan. Kesimpulan yang tepat…', o: ['Metode A lebih layak dipakai atau diberi bobot lebih besar', 'Metode B lebih aman karena angkanya lebih besar', 'Uji balik tidak berguna untuk memilih metode'], j: 0 },
+    { q: 'Neraca daya menunjukkan cadangan sesudah unit terbesar lepas (N-1) negatif pada 2027 skenario tinggi. Artinya…', o: ['Sistem masih aman karena daya mampu lebih besar dari puncak', 'Tambahan kapasitas harus siap sebelum 2027 bila skenario tinggi terjadi', 'Prakiraan harus diturunkan supaya neraca seimbang'], j: 1 }
+  ]
+},
+
 'pv-bess': {
   tujuan: 'Menilai kelayakan PLTS atap dan baterai untuk satu bangunan: tagihan, umur baterai, dan lima ukuran investasi, lalu mencari ukuran sistem dengan nilai kini bersih (NPV) tertinggi.',
   langkah: [

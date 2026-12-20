@@ -1,0 +1,1005 @@
+{
+  "kode": "4R.01",
+  "judul": "Sistem Hibrida Pulau: PLTD, PLTS, Baterai, dan Tujuan Dedieselisasi",
+  "acuan": "Cara kerja HOMER · kelas penetrasi sistem diesel-terbarukan (literatur NREL)",
+  "sumber": "Dokumentasi HOMER untuk susunan komponen dan cara simulasi sistem hibrida; pengelompokan penetrasi rendah, menengah, dan tinggi dari literatur sistem angin-diesel (antara lain materi National Renewable Energy Laboratory) yang di sini diterapkan pada PLTS; praktik umum operasi PLTD dan inverter pembentuk jaringan; seluruh data kasus sistem pulau Rote Ndao adalah angka contoh untuk latihan, bukan data resmi.",
+  "elemen": [
+    "Menjelaskan komponen sistem hibrida pulau dan peran PLTD, PLTS, baterai, serta inverter pembentuk jaringan",
+    "Menjelaskan tujuan dedieselisasi dan menghitung bahan bakar serta penghematannya",
+    "Membedakan porsi energi terbarukan dan porsi daya sesaat, lalu menentukan tingkat penetrasi",
+    "Menguraikan konsekuensi tiap tingkat penetrasi dan alur studi pra-kelayakan sistem hibrida"
+  ],
+  "bukti": "Lembar tinjauan sistem hibrida pulau: susunan komponen beserta perannya, hitungan bahan bakar dan biaya PLTD tahunan, perkiraan penghematan batas atas, porsi energi terbarukan dan porsi daya sesaat untuk tiga ukuran PLTS, kelas penetrasi dan konsekuensinya, serta kerangka studi pra-kelayakan delapan langkah.",
+  "tujuan": [
+    "Menjelaskan peran PLTD, PLTS, baterai, inverter pembentuk jaringan, dan sistem pengendali dalam sistem hibrida pulau",
+    "Menghitung bahan bakar dan biaya PLTD tahunan serta penghematan batas atas dari PLTS",
+    "Menghitung porsi energi terbarukan dan porsi daya sesaat, lalu menentukan kelas penetrasi rendah, menengah, atau tinggi",
+    "Menyusun urutan studi pra-kelayakan dari tujuan sampai uji sensitivitas"
+  ],
+  "konsep": [
+    "Sistem hibrida pulau menggabungkan PLTD, PLTS, dan baterai dalam satu jaringan yang terisolasi. PLTD memberi daya yang bisa diatur kapan saja, tetapi bahan bakarnya mahal dan harus diangkut dengan kapal. PLTS memberi energi tanpa bahan bakar, tetapi hanya pada siang hari dan berubah cepat saat berawan. Baterai memindahkan energi dari siang ke malam dan menahan perubahan daya yang mendadak. Inverter pembentuk jaringan pada baterai bisa membuat tegangan dan frekuensi sendiri, sehingga semua mesin diesel dapat dimatikan pada jam tertentu.",
+    "Dedieselisasi adalah upaya mengurangi pemakaian PLTD secara bertahap dengan sumber terbarukan dan baterai. Ukuran keberhasilannya adalah liter bahan bakar yang dihemat, biaya pasokan, dan keandalan. Pada kasus latihan sistem pulau Rote Ndao (angka contoh, bukan data resmi), produksi 36.044 MWh setahun membakar sekitar 9,73 juta liter dengan konsumsi 0,27 liter per kWh. Biaya bahan bakarnya sekitar Rp 126,2 miliar per tahun pada Rp 3.500 per kWh. PLTS 4.000 kWp dengan yield 1.550 kWh per kWp paling banyak menghemat 1,67 juta liter per tahun.",
+    "Peran PLTS dinyatakan dengan dua ukuran yang sering tertukar. Porsi energi terbarukan adalah energi terbarukan yang terserap setahun dibagi energi total setahun. Porsi daya sesaat adalah daya PLTS pada suatu saat dibagi beban pada saat itu. Pada angka contoh, PLTS 4.000 kWp memberi porsi energi 17,2%, tetapi pada tengah hari cerah memasok 86,5% beban. Porsi energi menentukan penghematan bahan bakar. Porsi daya sesaat menentukan kerumitan operasi, karena PLTD turun ke beban rendah dan awan bisa menurunkan daya PLTS dengan cepat.",
+    "Tingkat penetrasi dikelompokkan menjadi rendah, menengah, dan tinggi menurut porsi daya sesaat tertinggi. Pada kelas rendah, PLTD tetap bekerja seperti biasa dan penghematannya kecil. Pada kelas menengah, PLTD mendekati batas beban minimum, sehingga dibutuhkan pengendali dan sering baterai kecil. Pada kelas tinggi, PLTS melebihi beban siang, baterai besar menyimpan kelebihannya, dan mesin diesel bisa dimatikan. Studi pra-kelayakan menimbang pilihan itu secara berurutan: tujuan, beban per jam, sumber daya surya, keadaan PLTD, susunan kandidat, simulasi per jam, keekonomian, lalu sensitivitas."
+  ],
+  "map": {
+    "c": "Sistem hibrida pulau dan dedieselisasi",
+    "b": [
+      {
+        "t": "Komponen sistem hibrida",
+        "l": [
+          "PLTD: daya yang bisa diatur",
+          "PLTS: energi siang tanpa bahan bakar",
+          "Baterai dan inverter pembentuk jaringan"
+        ]
+      },
+      {
+        "t": "Dedieselisasi",
+        "l": [
+          "Kurangi jam operasi dan liter solar",
+          "Ukur liter, biaya, dan keandalan",
+          "PLTD tetap ada sebagai cadangan"
+        ]
+      },
+      {
+        "t": "Porsi energi dan daya sesaat",
+        "l": [
+          "Porsi energi: dihitung setahun",
+          "Porsi daya sesaat: pada satu saat",
+          "Energi terbuang mengurangi porsi energi"
+        ]
+      },
+      {
+        "t": "Tingkat penetrasi",
+        "l": [
+          "Rendah: PLTD bekerja seperti biasa",
+          "Menengah: butuh pengendali",
+          "Tinggi: baterai besar, diesel-mati"
+        ]
+      },
+      {
+        "t": "Alur studi pra-kelayakan",
+        "l": [
+          "Tujuan, beban, dan sumber daya surya",
+          "Kandidat dan simulasi per jam",
+          "Keekonomian, sensitivitas, risiko"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Bahan bakar (liter) = energi PLTD (kWh) × konsumsi bahan bakar spesifik (liter per kWh)",
+    "Energi PLTS setahun = kapasitas (kWp) × yield spesifik (kWh per kWp per tahun); penghematan batas atas = energi PLTS terserap × konsumsi bahan bakar spesifik",
+    "Porsi energi terbarukan = energi terbarukan terserap setahun ÷ energi total setahun × 100",
+    "Porsi daya sesaat = daya PLTS pada suatu saat ÷ beban pada saat yang sama × 100",
+    "Batas serap PLTS = beban − jumlah beban minimum PLTD yang menyala + daya isi baterai; daya di atas batas itu menjadi energi terbuang",
+    "Kelas penetrasi (patokan kasar): rendah di bawah sekitar 50% sesaat, menengah sekitar 50–100%, tinggi di atas 100%"
+  ],
+  "praktik": [
+    "Susun daftar komponen sistem contoh (unit PLTD, PLTS, baterai, inverter, pengendali, beban) dan tulis peran tiap komponen dalam satu kalimat",
+    "Hitung liter dan biaya bahan bakar tahunan sistem contoh dari produksi, konsumsi bahan bakar spesifik, dan biaya per kWh",
+    "Hitung porsi energi terbarukan dan porsi daya sesaat untuk PLTS 1.000, 4.000, dan 12.000 kWp, lalu tentukan kelas penetrasinya",
+    "Periksa batas beban minimum PLTD pada tengah hari untuk tiap ukuran PLTS dan hitung daya PLTS yang harus dibatasi",
+    "Susun kerangka studi pra-kelayakan delapan langkah untuk sistem contoh dan tandai data yang masih berupa angka contoh"
+  ],
+  "salah": [
+    "Menyamakan porsi energi terbarukan setahun dengan porsi daya sesaat pada tengah hari",
+    "Menghitung penghematan bahan bakar dari kapasitas kali yield tanpa memperhitungkan energi PLTS yang terbuang",
+    "Menganggap PLTS tanpa baterai mengurangi kebutuhan daya pada puncak malam",
+    "Mengabaikan batas beban minimum PLTD saat PLTS memasok sebagian besar beban siang"
+  ],
+  "video": [
+    {
+      "id": "ICTHvKMfjEM",
+      "t": "Seminar integrasi energi terbarukan ke mikrogrid diesel: teori dan praktik (bahasa Inggris)",
+      "ch": "Alaska Center for Energy and Power | UAF"
+    },
+    {
+      "id": "qtf5R2_zJEM",
+      "t": "Dedieselisasi PLN sebagai kunci menuju net zero emission 2060",
+      "ch": "PT PLN (Persero)"
+    },
+    {
+      "id": "81qAVodRMeA",
+      "t": "Webinar membangun mikrogrid energi hibrida bersama Elum Energy (bahasa Inggris)",
+      "ch": "UL Solutions HOMER Software"
+    }
+  ],
+  "visual": {
+    "analogi": "Sistem hibrida seperti perahu motor yang dipasangi layar. Mesin bisa dipakai kapan saja tetapi boros solar. Layar gratis tetapi hanya bekerja saat ada angin. Baterai seperti tangki air tawar di perahu: diisi saat hujan dan dipakai saat kering. Makin besar layar, makin jarang mesin menyala, tetapi nakhoda harus makin terampil mengatur keduanya.",
+    "angka": [
+      [
+        "9,73",
+        "juta liter",
+        "bahan bakar PLTD setahun untuk 36.044 MWh (angka contoh)"
+      ],
+      [
+        "17,2",
+        "%",
+        "porsi energi PLTS 4.000 kWp bila seluruhnya terserap (angka contoh)"
+      ],
+      [
+        "86,5",
+        "%",
+        "porsi daya sesaat PLTS 4.000 kWp pada tengah hari cerah (angka contoh)"
+      ],
+      [
+        "3",
+        "kelas",
+        "penetrasi rendah, menengah, dan tinggi"
+      ]
+    ],
+    "masuk": [
+      "Profil beban 8.760 jam dan neraca daya",
+      "Data sumber daya surya di lokasi",
+      "Data unit PLTD: daya, bahan bakar, beban minimum"
+    ],
+    "keluar": [
+      "Kelas penetrasi dan susunan kandidat",
+      "Perkiraan penghematan bahan bakar dan porsi energi terbarukan",
+      "Kerangka studi pra-kelayakan dan daftar risiko"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Tetapkan tujuan proyek dan ukuran keberhasilan"
+      ],
+      [
+        "proses",
+        "Ambil profil beban 8.760 jam dan neraca daya",
+        "Dari hasil prakiraan beban per skenario"
+      ],
+      [
+        "proses",
+        "Kumpulkan data surya dan data PLTD",
+        "Yield spesifik, jumlah unit, bahan bakar, beban minimum"
+      ],
+      [
+        "proses",
+        "Susun beberapa kandidat",
+        "PLTS dan baterai untuk tiap kelas penetrasi"
+      ],
+      [
+        "proses",
+        "Simulasikan tiap kandidat per jam",
+        "Energi terserap, energi terbuang, liter bahan bakar"
+      ],
+      [
+        "putus",
+        "Batas beban minimum dan cadangan terpenuhi?",
+        "Tambah baterai atau pengendali, atau kecilkan ukuran PLTS"
+      ],
+      [
+        "proses",
+        "Hitung keekonomian dan uji sensitivitas",
+        "Bandingkan dengan keadaan PLTD saja"
+      ],
+      [
+        "dok",
+        "Laporan pra-kelayakan: kisaran ukuran, biaya, risiko"
+      ],
+      [
+        "selesai",
+        "Putuskan lanjut ke studi kelayakan atau tidak"
+      ]
+    ],
+    "grafik": {
+      "judul": "Porsi daya sesaat pada tengah hari cerah untuk tiga ukuran PLTS (angka contoh)",
+      "satuan": "%",
+      "data": [
+        [
+          "1.000 kWp",
+          21.6
+        ],
+        [
+          "4.000 kWp",
+          86.5
+        ],
+        [
+          "12.000 kWp",
+          259.5
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Beban siang 3.700 kW dan keluaran PLTS 80% dari kapasitas. Di atas 100%, kelebihan daya harus disimpan ke baterai atau dibatasi."
+    },
+    "istilah": [
+      [
+        "Dedieselisasi",
+        "Upaya bertahap mengurangi jam operasi dan bahan bakar PLTD dengan sumber terbarukan dan baterai."
+      ],
+      [
+        "Porsi energi terbarukan",
+        "Energi terbarukan yang terserap setahun dibagi energi total yang dipasok setahun."
+      ],
+      [
+        "Porsi daya sesaat",
+        "Daya sumber terbarukan pada suatu saat dibagi beban pada saat yang sama; disebut juga penetrasi sesaat."
+      ],
+      [
+        "Inverter pembentuk jaringan",
+        "Inverter yang membuat sendiri tegangan dan frekuensi jaringan, sehingga sistem bisa berjalan tanpa PLTD."
+      ],
+      [
+        "Batas beban minimum PLTD",
+        "Beban terendah yang masih boleh dipikul mesin diesel agar pembakaran tetap baik dan mesin tidak cepat rusak."
+      ]
+    ],
+    "detail": [
+      "PLTD memberi daya yang bisa diatur, PLTS memberi energi siang, baterai memindahkan energi, dan inverter pembentuk jaringan menjaga tegangan serta frekuensi.",
+      "Dedieselisasi diukur dari liter bahan bakar yang dihemat, biaya pasokan, dan keandalan, bukan dari kWp yang terpasang.",
+      "Porsi energi dihitung dari energi setahun, sedangkan porsi daya sesaat dihitung pada satu saat dan nilainya bisa beberapa kali lebih besar.",
+      "Kelas penetrasi menentukan peralatan dan cara operasi: makin tinggi kelasnya, makin besar penghematan sekaligus kerumitannya.",
+      "Studi pra-kelayakan berjalan dari tujuan, beban, dan sumber daya ke kandidat, simulasi per jam, keekonomian, lalu sensitivitas."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Komponen sistem hibrida pulau: PLTD, PLTS, baterai, dan inverter pembentuk jaringan",
+      "intinya": "Sistem hibrida pulau menggabungkan PLTD, PLTS, baterai, dan inverter dalam satu jaringan. PLTD memberi daya yang bisa diatur, PLTS memberi energi siang yang murah, baterai memindahkan energi, dan inverter pembentuk jaringan menjaga tegangan serta frekuensi.",
+      "istilah": [
+        {
+          "t": "Sistem hibrida",
+          "d": "Sistem kelistrikan yang memakai lebih dari satu jenis sumber, misalnya PLTD, PLTS, dan baterai, dalam satu jaringan."
+        },
+        {
+          "t": "Inverter pengikut jaringan (grid-following)",
+          "d": "Inverter yang menyalurkan daya dengan mengikuti tegangan dan frekuensi yang sudah dibentuk sumber lain, misalnya PLTD."
+        },
+        {
+          "t": "Inverter pembentuk jaringan (grid-forming)",
+          "d": "Inverter yang membuat sendiri tegangan dan frekuensi jaringan. Biasanya dipasang pada baterai agar sistem bisa berjalan tanpa PLTD."
+        },
+        {
+          "t": "Sistem pengendali",
+          "d": "Perangkat yang mengatur kapan tiap sumber menyala dan berapa dayanya, sambil menjaga cadangan dan batas beban minimum PLTD."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu sistem hibrida pulau",
+          "t": "Sistem hibrida adalah sistem kelistrikan yang memakai lebih dari satu jenis sumber. Di pulau kecil Indonesia, susunan yang paling sering dibahas adalah PLTD, PLTS, dan baterai. Sistem ini terisolasi, artinya tidak tersambung ke jaringan besar. Semua daya harus dibangkitkan di pulau itu, tiap saat, sama dengan beban. Kasus latihan memakai sistem pulau Rote Ndao dengan angka contoh, bukan data resmi. Sistem itu dipasok PLTD dengan daya mampu contoh 7.200 kW dan beban puncak 6.858 kW pada malam hari."
+        },
+        {
+          "k": "PLTD: daya yang bisa diatur",
+          "t": "PLTD adalah pembangkit listrik tenaga diesel. Kelebihannya, dayanya bisa dinaikkan dan diturunkan sesuai beban kapan saja. Generatornya juga membentuk tegangan dan frekuensi jaringan. Kelemahannya ada pada bahan bakar. Solar harus diangkut dengan kapal, harganya mahal, dan pasokannya bisa terganggu cuaca. Mesin diesel juga punya batas beban minimum. Di bawah batas itu, pembakaran kurang sempurna dan mesin lebih cepat rusak. Batas ini penting saat PLTS mulai mengambil alih beban siang."
+        },
+        {
+          "k": "PLTS: energi murah yang berubah-ubah",
+          "t": "PLTS adalah pembangkit listrik tenaga surya. Setelah dibangun, PLTS tidak butuh bahan bakar, sehingga tiap kWh yang terserap menggantikan solar. Namun PLTS hanya berproduksi saat ada matahari. Dayanya naik pagi hari, memuncak sekitar tengah hari, dan nol pada malam hari. Awan yang lewat bisa menurunkan dayanya dengan cepat. Pada kasus latihan, beban puncak terjadi malam hari. Karena itu PLTS saja tidak mengurangi kebutuhan daya pada jam puncak."
+        },
+        {
+          "k": "Baterai: geser energi dan redam guncangan",
+          "t": "Baterai menyimpan energi listrik dan melepaskannya kembali saat dibutuhkan. Ada dua peran utama. Peran pertama adalah memindahkan energi, yaitu menyimpan kelebihan PLTS siang hari untuk dipakai sore dan malam. Peran kedua adalah menahan guncangan. Saat awan menutup PLTS, baterai mengisi kekurangan daya dengan sangat cepat sampai PLTD menyesuaikan. Baterai punya dua ukuran, yaitu daya dalam kW dan energi dalam kWh. Dua ukuran itu ditentukan terpisah sesuai perannya."
+        },
+        {
+          "k": "Inverter pembentuk jaringan dan pengendali",
+          "t": "Inverter mengubah listrik searah dari PLTS dan baterai menjadi listrik bolak-balik. Ada dua jenis kerja. Inverter pengikut jaringan mengikuti tegangan dan frekuensi yang sudah ada, biasanya dari PLTD. Inverter pembentuk jaringan, atau grid-forming, membuat sendiri tegangan dan frekuensi itu. Dengan inverter pembentuk jaringan pada baterai, semua mesin diesel bisa dimatikan pada jam tertentu. Sistem pengendali mengatur kapan PLTD menyala, kapan baterai diisi, dan kapan PLTS dibatasi."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Komponen",
+          "Peran utama",
+          "Kelebihan",
+          "Batasan"
+        ],
+        "rows": [
+          [
+            "PLTD",
+            "Daya yang bisa diatur; pembentuk tegangan dan frekuensi",
+            "Tersedia kapan saja selama ada bahan bakar",
+            "Bahan bakar mahal; ada batas beban minimum"
+          ],
+          [
+            "PLTS",
+            "Energi siang hari tanpa bahan bakar",
+            "Biaya operasi rendah dan bisa dibangun bertahap",
+            "Tidak ada daya malam hari; berubah cepat saat berawan"
+          ],
+          [
+            "Baterai",
+            "Memindahkan energi dan menahan perubahan daya",
+            "Tanggapan sangat cepat",
+            "Energi terbatas; kapasitas menurun seiring umur"
+          ],
+          [
+            "Inverter pembentuk jaringan",
+            "Membuat tegangan dan frekuensi tanpa PLTD",
+            "Memungkinkan operasi diesel-mati",
+            "Butuh sumber energi di belakangnya, biasanya baterai"
+          ],
+          [
+            "Sistem pengendali",
+            "Mengatur urutan dan besar daya tiap sumber",
+            "Menjaga cadangan dan beban minimum PLTD",
+            "Butuh pengukuran dan komunikasi yang andal"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Saat mendata PLTD di lapangan, catat daya mampu tiap unit, jam operasi sejak perbaikan besar terakhir, dan batas beban minimum menurut operator. Tiga angka ini menentukan seberapa jauh PLTS bisa masuk tanpa baterai.",
+        "Tanyakan sejak awal siapa yang akan mengoperasikan sistem. Di banyak pulau, operator PLTD belum pernah menangani inverter dan baterai, sehingga pelatihan dan dukungan jarak jauh perlu masuk rencana."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa PLTS saja tidak mengurangi kebutuhan daya pada sistem yang puncaknya malam hari?",
+          "a": "Karena PLTS tidak menghasilkan daya pada malam hari. PLTS mengurangi bahan bakar siang, tetapi beban puncak malam tetap harus dipasok PLTD atau baterai yang sudah diisi sebelumnya."
+        },
+        {
+          "q": "Apa dua peran utama baterai dalam sistem hibrida pulau?",
+          "a": "Memindahkan energi, yaitu menyimpan kelebihan PLTS siang untuk sore dan malam, serta menahan guncangan, yaitu mengisi kekurangan daya dengan cepat saat awan menutup PLTS."
+        },
+        {
+          "q": "Apa beda inverter pengikut jaringan dan inverter pembentuk jaringan?",
+          "a": "Inverter pengikut jaringan mengikuti tegangan dan frekuensi yang dibentuk sumber lain, biasanya PLTD. Inverter pembentuk jaringan membuat sendiri tegangan dan frekuensi itu, sehingga sistem bisa berjalan saat semua mesin diesel mati."
+        }
+      ]
+    },
+    {
+      "h": "2. Dedieselisasi: tujuan dan ukuran keberhasilan",
+      "intinya": "Dedieselisasi adalah upaya mengurangi peran PLTD dengan sumber terbarukan dan baterai. Keberhasilannya diukur dari liter bahan bakar yang dihemat, biaya pasokan, dan keandalan, bukan sekadar dari kWp yang terpasang.",
+      "istilah": [
+        {
+          "t": "Dedieselisasi",
+          "d": "Upaya bertahap mengurangi jam operasi dan bahan bakar PLTD, dengan memasang sumber terbarukan dan baterai atau menyambung ke jaringan lain."
+        },
+        {
+          "t": "Konsumsi bahan bakar spesifik",
+          "d": "Banyaknya bahan bakar untuk menghasilkan satu kWh, dalam liter per kWh. Nilainya memburuk saat mesin berjalan di beban rendah."
+        },
+        {
+          "t": "Penghematan batas atas",
+          "d": "Penghematan bahan bakar bila seluruh energi PLTS terserap dan konsumsi bahan bakar spesifik PLTD tidak berubah."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu dedieselisasi",
+          "t": "Dedieselisasi adalah upaya mengurangi pemakaian PLTD secara bertahap. Caranya dengan memasang pembangkit energi terbarukan dan baterai, atau menyambungkan sistem ke jaringan yang lebih besar. Di Indonesia istilah ini dipakai untuk upaya penggantian PLTD di daerah terpencil dan pulau kecil. Dedieselisasi tidak selalu berarti mesin diesel dibongkar. Pada banyak rancangan, PLTD tetap ada sebagai cadangan dan penopang malam hari. Yang berubah adalah jumlah jam operasi dan liter bahan bakarnya."
+        },
+        {
+          "k": "Mengapa dilakukan",
+          "t": "Ada empat alasan utama. Pertama, biaya. Bahan bakar adalah bagian besar dari biaya PLTD, dan harganya makin mahal bila lokasinya makin jauh. Kedua, ketahanan pasokan. Kapal bahan bakar bisa tertunda saat musim ombak. Ketiga, emisi dan polusi setempat. Keempat, harga PLTS dan baterai sudah jauh lebih murah dibanding satu dasawarsa lalu. Pada kasus latihan, biaya bahan bakar contoh Rp 3.500 per kWh. Tiap kWh PLTS yang terserap menghemat sebesar itu."
+        },
+        {
+          "k": "Mengukur keberhasilan",
+          "t": "Ukuran utama dedieselisasi adalah bahan bakar yang dihemat. Liter bahan bakar = energi PLTD × konsumsi bahan bakar spesifik. Kasus latihan memakai angka contoh 0,27 liter per kWh. Ukuran kedua adalah porsi energi terbarukan, yaitu bagian energi tahunan yang dipasok sumber terbarukan. Ukuran ketiga adalah biaya pasokan per kWh setelah investasi dihitung. Ukuran keempat adalah keandalan, misalnya lama pemadaman per tahun. Kapasitas terpasang dalam kWp bukan ukuran keberhasilan. PLTS besar yang energinya banyak terbuang tidak menghemat banyak solar."
+        },
+        {
+          "k": "Hitungan kasar dan batasnya",
+          "t": "Hitungan awal bisa dilakukan dengan angka tahunan. Energi PLTS = kapasitas × yield spesifik. Kasus latihan memakai yield contoh 1.550 kWh per kWp per tahun. Penghematan liter = energi PLTS yang terserap × konsumsi bahan bakar spesifik. Hitungan ini adalah batas atas. Sebagian energi PLTS bisa terbuang saat beban siang rendah. Mesin diesel yang berjalan di beban rendah juga memakai lebih banyak liter per kWh. Angka yang lebih teliti baru didapat dari simulasi per jam."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah pulau kecil memasang PLTS besar tanpa baterai dan tanpa pengendali. Pada siang hari cerah, operator terpaksa memutus sebagian PLTS karena mesin diesel sudah di batas beban minimum. Penghematan bahan bakar hanya separuh dari rencana. Pada tahap berikutnya, pengelola menambah baterai dan pengendali otomatis. Mesin diesel bisa dimatikan beberapa jam pada siang hari. Baru setelah itu penghematan mendekati angka rancangan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Ukuran",
+          "Cara menghitung",
+          "Angka contoh kasus latihan"
+        ],
+        "rows": [
+          [
+            "Bahan bakar tahunan",
+            "Energi PLTD × konsumsi bahan bakar spesifik",
+            "36.044 MWh × 0,27 liter per kWh = 9,73 juta liter"
+          ],
+          [
+            "Biaya bahan bakar tahunan",
+            "Energi PLTD × biaya bahan bakar per kWh",
+            "36.044 MWh × Rp 3.500 per kWh = Rp 126,2 miliar"
+          ],
+          [
+            "Energi PLTS",
+            "Kapasitas × yield spesifik",
+            "4.000 kWp × 1.550 kWh per kWp = 6.200 MWh"
+          ],
+          [
+            "Penghematan bahan bakar (batas atas)",
+            "Energi PLTS terserap × konsumsi bahan bakar spesifik",
+            "6.200 MWh × 0,27 liter per kWh = 1,67 juta liter"
+          ],
+          [
+            "Porsi energi terbarukan (batas atas)",
+            "Energi PLTS terserap ÷ produksi total",
+            "6.200 ÷ 36.044 = 17,2%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus latihan Rote Ndao (angka contoh, bukan data resmi), produksi 2024 sebesar 36.044 MWh seluruhnya dari PLTD. Konsumsi bahan bakar spesifik 0,27 liter per kWh dan biaya bahan bakar Rp 3.500 per kWh. Direncanakan PLTS 4.000 kWp dengan yield spesifik 1.550 kWh per kWp per tahun. Hitung bahan bakar dan biayanya sebelum PLTS, lalu penghematan batas atas bila seluruh energi PLTS terserap.",
+        "langkah": [
+          "Bahan bakar sebelum PLTS = 36.044.000 kWh × 0,27 liter per kWh = 9.731.880 liter, atau sekitar 9,73 juta liter per tahun.",
+          "Biaya bahan bakar sebelum PLTS = 36.044.000 kWh × Rp 3.500 = Rp 126.154.000.000, atau sekitar Rp 126,2 miliar per tahun.",
+          "Energi PLTS = 4.000 kWp × 1.550 kWh per kWp = 6.200.000 kWh, atau 6.200 MWh per tahun.",
+          "Penghematan bahan bakar batas atas = 6.200.000 kWh × 0,27 liter per kWh = 1.674.000 liter per tahun.",
+          "Penghematan biaya batas atas = 6.200.000 kWh × Rp 3.500 = Rp 21.700.000.000, atau Rp 21,7 miliar per tahun.",
+          "Porsi terhadap bahan bakar semula = 1.674.000 ÷ 9.731.880 × 100 = 17,2%."
+        ],
+        "hasil": "Sebelum PLTS, sistem contoh membakar sekitar 9,73 juta liter senilai Rp 126,2 miliar per tahun. PLTS 4.000 kWp paling banyak menghemat 1,67 juta liter atau Rp 21,7 miliar per tahun, yaitu 17,2%. Angka nyata akan lebih kecil karena sebagian energi PLTS bisa terbuang dan PLTD kurang hemat di beban rendah. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Minta catatan pemakaian bahan bakar dan produksi kWh bulanan dari PLTD, lalu hitung sendiri liter per kWh. Angka di lapangan sering lebih boros daripada angka pabrikan, terutama pada mesin tua dan saat beban rendah.",
+        "Hitung biaya bahan bakar sampai di tangki PLTD, termasuk ongkos angkut kapal dan penyimpanan. Untuk pulau kecil, ongkos angkut bisa menjadi bagian yang berarti dari harga per liter."
+      ],
+      "cek": [
+        {
+          "q": "PLTD memproduksi 10.000 MWh setahun dengan konsumsi bahan bakar spesifik 0,27 liter per kWh. Berapa liter bahan bakarnya?",
+          "a": "Bahan bakar = 10.000.000 kWh × 0,27 liter per kWh = 2.700.000 liter, atau 2,7 juta liter per tahun."
+        },
+        {
+          "q": "Mengapa kapasitas PLTS dalam kWp bukan ukuran keberhasilan dedieselisasi?",
+          "a": "Karena yang menghemat solar adalah energi PLTS yang benar-benar terserap. PLTS besar yang energinya banyak terbuang pada siang hari tidak menghemat banyak bahan bakar, walaupun kWp terpasangnya tinggi."
+        },
+        {
+          "q": "Mengapa penghematan dari hitungan tahunan disebut batas atas?",
+          "a": "Karena hitungan itu menganggap seluruh energi PLTS terserap dan konsumsi bahan bakar spesifik PLTD tetap. Kenyataannya sebagian energi PLTS bisa terbuang, dan PLTD lebih boros per kWh saat berjalan di beban rendah."
+        }
+      ]
+    },
+    {
+      "h": "3. Porsi energi terbarukan dan porsi daya sesaat",
+      "intinya": "Porsi energi terbarukan dihitung dari energi setahun, sedangkan porsi daya sesaat dihitung pada satu saat. PLTS dengan porsi energi yang kecil bisa memasok hampir seluruh beban pada tengah hari, dan angka sesaat itulah yang menentukan kerumitan operasi.",
+      "istilah": [
+        {
+          "t": "Porsi energi terbarukan",
+          "d": "Energi dari sumber terbarukan yang benar-benar terserap dalam setahun, dibagi energi total yang dipasok dalam setahun."
+        },
+        {
+          "t": "Porsi daya sesaat (penetrasi sesaat)",
+          "d": "Daya sumber terbarukan pada suatu saat dibagi beban pada saat yang sama. Nilainya bisa melebihi 100%."
+        },
+        {
+          "t": "Energi terbuang (curtailment)",
+          "d": "Energi yang sebenarnya bisa dihasilkan PLTS tetapi tidak jadi dihasilkan karena dayanya dibatasi agar sistem tetap aman."
+        }
+      ],
+      "p": [
+        {
+          "k": "Dua ukuran yang sering tertukar",
+          "t": "Ada dua cara menyatakan besar peran PLTS. Cara pertama adalah porsi energi terbarukan. Rumusnya, porsi energi = energi terbarukan yang terserap setahun ÷ energi total yang dipasok setahun. Cara kedua adalah porsi daya sesaat, sering disebut penetrasi sesaat. Rumusnya, porsi daya sesaat = daya PLTS pada suatu saat ÷ beban pada saat yang sama. Yang pertama memakai satuan energi. Yang kedua memakai satuan daya. Keduanya dinyatakan dalam persen, sehingga mudah tertukar."
+        },
+        {
+          "k": "Mengapa angkanya sangat berbeda",
+          "t": "PLTS hanya berproduksi pada siang hari, dan hanya beberapa jam berada dekat daya puncaknya. Dengan yield contoh 1.550 kWh per kWp, energinya setara sekitar empat jam daya penuh per hari. Sementara itu beban berjalan 24 jam. Akibatnya porsi energi tahunan PLTS jauh lebih kecil daripada porsi dayanya pada tengah hari. Pada kasus latihan, PLTS 4.000 kWp memberi porsi energi sekitar 17%. Pada tengah hari cerah, PLTS yang sama bisa memasok sekitar 86% beban. Semua itu angka contoh."
+        },
+        {
+          "k": "Apa yang ditentukan tiap ukuran",
+          "t": "Porsi energi menentukan penghematan bahan bakar dan emisi. Makin besar porsi energi, makin sedikit solar yang dibakar. Porsi daya sesaat menentukan kerumitan operasi. Saat PLTS memasok sebagian besar beban, PLTD turun ke beban rendah. Bila awan lewat, daya PLTS turun mendadak dan sumber lain harus cepat mengganti. Jadi sistem dengan porsi energi yang tampak kecil sudah bisa menuntut pengendali dan baterai."
+        },
+        {
+          "k": "Energi yang terbuang",
+          "t": "Bila daya PLTS melebihi yang bisa diserap, sebagian harus dibatasi. Energi yang tidak jadi dihasilkan itu disebut energi terbuang, atau curtailment. Batas serapnya = beban − daya minimum PLTD yang harus tetap menyala + daya isi baterai. Energi terbuang membuat porsi energi nyata lebih kecil daripada hitungan kapasitas kali yield. Karena itu porsi energi dihitung dari energi yang terserap, bukan dari energi yang bisa dihasilkan."
+        },
+        {
+          "k": "Cara melaporkan",
+          "t": "Laporkan dua ukuran itu bersama dan sebut mana yang dimaksud. Tulis porsi energi terbarukan untuk setahun. Tulis porsi daya sesaat tertinggi beserta jam dan musimnya. Tambahkan energi terbuang dalam persen terhadap produksi PLTS. Kalimat seperti PLTS memasok 50% tidak cukup. Pembaca tidak tahu apakah itu energi setahun atau daya pada tengah hari. Kedua tafsiran itu menghasilkan rancangan yang sangat berbeda."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Hal",
+          "Porsi energi terbarukan",
+          "Porsi daya sesaat"
+        ],
+        "rows": [
+          [
+            "Yang diukur",
+            "Energi terserap selama setahun",
+            "Daya pada satu saat"
+          ],
+          [
+            "Rumus",
+            "Energi terbarukan terserap ÷ energi total",
+            "Daya PLTS ÷ beban pada saat yang sama"
+          ],
+          [
+            "Satuan asal",
+            "kWh atau MWh",
+            "kW"
+          ],
+          [
+            "Yang ditentukan",
+            "Penghematan bahan bakar dan emisi",
+            "Kerumitan operasi, cadangan, kebutuhan baterai"
+          ],
+          [
+            "PLTS 4.000 kWp (angka contoh)",
+            "17,2% setahun",
+            "86,5% pada tengah hari cerah"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus latihan (angka contoh), produksi tahunan 36.044 MWh. PLTS 4.000 kWp punya yield spesifik 1.550 kWh per kWp per tahun. Pada tengah hari cerah, keluaran PLTS contoh 80% dari kapasitasnya, dan beban siang contoh 3.700 kW. Hitung porsi energi terbarukan (anggap seluruh energi terserap), porsi daya sesaat pada tengah hari, dan daya yang masih dipasok PLTD saat itu.",
+        "langkah": [
+          "Energi PLTS setahun = 4.000 kWp × 1.550 kWh per kWp = 6.200.000 kWh = 6.200 MWh.",
+          "Porsi energi terbarukan = 6.200 ÷ 36.044 × 100 = 17,2%.",
+          "Daya PLTS tengah hari = 4.000 kWp × 0,80 = 3.200 kW.",
+          "Porsi daya sesaat = 3.200 ÷ 3.700 × 100 = 86,5%.",
+          "Daya dari PLTD saat itu = 3.700 − 3.200 = 500 kW.",
+          "Perbandingan = 86,5 ÷ 17,2 = 5,0, jadi porsi daya sesaat sekitar lima kali porsi energinya."
+        ],
+        "hasil": "PLTS 4.000 kWp memberi porsi energi terbarukan 17,2% setahun, tetapi pada tengah hari cerah memasok 86,5% beban dan menyisakan hanya 500 kW untuk PLTD. Porsi energi yang tampak sedang sudah membawa sistem ke keadaan operasi yang menuntut. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Saat membaca brosur atau laporan proyek, cari tahu dulu arti angka persennya. Angka penetrasi yang tinggi sering kali adalah porsi daya sesaat pada tengah hari, bukan porsi energi setahun.",
+        "Untuk perkiraan cepat porsi daya sesaat, pakai beban siang pada hari libur, bukan beban rata-rata. Beban terendah saat matahari terik adalah keadaan yang paling menuntut bagi PLTD."
+      ],
+      "cek": [
+        {
+          "q": "PLTS menghasilkan 1.500 kW saat beban 2.500 kW. Berapa porsi daya sesaatnya?",
+          "a": "Porsi daya sesaat = 1.500 ÷ 2.500 × 100 = 60%. PLTD dan sumber lain memasok sisa 1.000 kW pada saat itu."
+        },
+        {
+          "q": "Mengapa porsi energi tahunan PLTS jauh lebih kecil daripada porsi dayanya pada tengah hari?",
+          "a": "Karena PLTS hanya berproduksi pada siang hari dan hanya beberapa jam dekat daya puncaknya, sedangkan beban berjalan 24 jam. Energi setahunnya setara beberapa jam daya penuh per hari saja."
+        },
+        {
+          "q": "Mengapa porsi energi harus dihitung dari energi yang terserap?",
+          "a": "Karena sebagian energi PLTS bisa terbuang saat dayanya dibatasi. Energi yang terbuang tidak menggantikan bahan bakar, sehingga memasukkannya akan membuat porsi energi dan penghematan terlihat lebih besar dari kenyataan."
+        }
+      ]
+    },
+    {
+      "h": "4. Tingkat penetrasi rendah, menengah, dan tinggi serta konsekuensinya",
+      "intinya": "Tingkat penetrasi dikelompokkan menjadi rendah, menengah, dan tinggi menurut porsi daya sesaat tertinggi. Makin tinggi kelasnya, makin besar penghematan bahan bakar, tetapi makin banyak pengendali, baterai, dan perubahan cara operasi yang dibutuhkan.",
+      "istilah": [
+        {
+          "t": "Tingkat penetrasi",
+          "d": "Ukuran seberapa besar peran sumber terbarukan dalam sistem, di sini dikelompokkan menurut porsi daya sesaat tertinggi."
+        },
+        {
+          "t": "Batas beban minimum PLTD",
+          "d": "Beban terendah yang masih boleh dipikul satu unit diesel, sering dinyatakan dalam persen terhadap daya unit itu."
+        },
+        {
+          "t": "Operasi diesel-mati",
+          "d": "Keadaan saat semua mesin diesel dimatikan dan beban dipasok PLTS serta baterai lewat inverter pembentuk jaringan."
+        },
+        {
+          "t": "Cadangan putar",
+          "d": "Daya yang masih bisa segera ditambah oleh mesin yang sedang menyala atau oleh baterai, untuk menutup kehilangan daya mendadak."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tiga kelas penetrasi",
+          "t": "Literatur sistem angin-diesel, antara lain dari National Renewable Energy Laboratory, mengelompokkan penetrasi menjadi tiga kelas. Pengelompokan serupa lazim dipakai untuk gabungan PLTS dan PLTD. Pada kelas rendah, porsi daya sesaat tertinggi di bawah kira-kira 50%. Pada kelas menengah, angkanya kira-kira 50% sampai 100%. Pada kelas tinggi, daya terbarukan bisa melebihi beban, yaitu di atas 100%. Batas-batas ini adalah patokan kasar, bukan aturan baku. Kelas ditentukan oleh daya sesaat karena daya sesaatlah yang mengubah cara operasi."
+        },
+        {
+          "k": "Penetrasi rendah",
+          "t": "Pada penetrasi rendah, PLTS hanya mengurangi sebagian beban PLTD. Mesin diesel tetap berjalan di atas batas beban minimumnya sepanjang hari. Perubahan daya PLTS karena awan masih kecil dibanding cadangan mesin yang menyala. Sistem hampir tidak butuh baterai atau pengendali khusus. Penghematan bahan bakarnya juga kecil. Pada kasus latihan, PLTS 1.000 kWp memberi porsi energi sekitar 4%. Kelas ini cocok sebagai langkah awal yang murah dan berisiko rendah."
+        },
+        {
+          "k": "Penetrasi menengah",
+          "t": "Pada penetrasi menengah, PLTS memasok sebagian besar beban siang. Di sinilah masalah mulai muncul. PLTD turun mendekati batas beban minimum. Bila operator menambah mesin untuk berjaga terhadap awan, jumlah beban minimum mesin ikut naik. Ruang untuk PLTS menyempit dan sebagian energinya terbuang. Sistem butuh pengendali otomatis yang bisa membatasi PLTS. Baterai kecil berdaya besar sering ditambahkan untuk menahan perubahan cepat. Penghematan bahan bakar sudah nyata, tetapi belum besar."
+        },
+        {
+          "k": "Penetrasi tinggi",
+          "t": "Pada penetrasi tinggi, daya PLTS siang hari melebihi beban. Kelebihannya disimpan ke baterai untuk sore dan malam. Mesin diesel bisa dimatikan seluruhnya pada jam tertentu. Keadaan ini disebut operasi diesel-mati. Tegangan dan frekuensi lalu dibentuk oleh inverter pembentuk jaringan pada baterai. Sistem butuh baterai berkapasitas besar, pengendali yang andal, dan proteksi yang disesuaikan. Penghematan bahan bakar besar, tetapi investasi dan tuntutan keahlian operator juga besar."
+        },
+        {
+          "k": "Memilih kelas",
+          "t": "Kelas penetrasi adalah pilihan rancangan, bukan tangga yang wajib dinaiki. Pertimbangannya harga bahan bakar di lokasi, bentuk kurva beban, kemampuan operator, dan dana. Sistem dengan puncak malam, seperti kasus latihan, butuh baterai lebih besar untuk mencapai porsi energi tinggi. Banyak proyek dibangun bertahap. Tahap pertama memakai penetrasi rendah atau menengah. Tahap berikutnya menambah baterai dan inverter pembentuk jaringan setelah operator terbiasa."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kelas",
+          "Porsi daya sesaat tertinggi (patokan kasar)",
+          "Keadaan PLTD",
+          "Peralatan tambahan",
+          "Contoh pada kasus latihan (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Rendah",
+            "Di bawah sekitar 50%",
+            "Selalu menyala di atas beban minimum",
+            "Hampir tidak ada",
+            "PLTS 1.000 kWp: 21,6% sesaat, 4,3% energi"
+          ],
+          [
+            "Menengah",
+            "Sekitar 50% sampai 100%",
+            "Menyala, sering dekat beban minimum",
+            "Pengendali otomatis, pembatas PLTS, baterai kecil",
+            "PLTS 4.000 kWp: 86,5% sesaat, 17,2% energi"
+          ],
+          [
+            "Tinggi",
+            "Di atas 100%",
+            "Bisa dimatikan pada jam tertentu",
+            "Baterai besar, inverter pembentuk jaringan",
+            "PLTS 12.000 kWp dengan baterai: 259% sesaat"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus latihan (angka contoh), beban siang 3.700 kW dan PLTS 4.000 kWp menghasilkan 3.200 kW pada tengah hari cerah. Tiap unit PLTD berdaya 1.200 kW dengan batas beban minimum contoh 30%. Hitung porsi daya sesaat dan kelasnya. Lalu periksa batas beban minimum bila satu unit menyala, dan bila dua unit menyala untuk berjaga terhadap awan.",
+        "langkah": [
+          "Porsi daya sesaat = 3.200 ÷ 3.700 × 100 = 86,5%, termasuk kelas menengah.",
+          "Beban minimum satu unit = 30% × 1.200 kW = 360 kW.",
+          "Daya yang tersisa untuk PLTD = 3.700 − 3.200 = 500 kW.",
+          "Satu unit menyala: 500 kW lebih besar daripada 360 kW, jadi batas beban minimum terpenuhi dan tidak ada daya PLTS yang dibuang.",
+          "Dua unit menyala: beban minimum total = 2 × 360 = 720 kW, lebih besar daripada 500 kW.",
+          "PLTS harus dibatasi menjadi 3.700 − 720 = 2.980 kW, sehingga daya PLTS yang dibuang = 3.200 − 2.980 = 220 kW.",
+          "Bila awan menurunkan daya PLTS sebesar 60% (angka contoh), daya yang hilang = 0,60 × 3.200 = 1.920 kW, sedangkan satu unit hanya punya ruang naik 1.200 − 500 = 700 kW."
+        ],
+        "hasil": "PLTS 4.000 kWp memberi porsi daya sesaat 86,5%, kelas menengah. Dengan satu unit PLTD, batas beban minimum terpenuhi, tetapi ruang naik 700 kW tidak cukup menutup kehilangan 1.920 kW saat awan lewat. Dengan dua unit, cadangan bertambah, tetapi 220 kW daya PLTS harus dibuang. Inilah alasan kelas menengah butuh pengendali dan baterai. Semua angka adalah angka contoh."
+      },
+      "tips": [
+        "Tanyakan batas beban minimum yang dipakai operator untuk tiap mesin, lalu bandingkan dengan anjuran pabrikan. Angka 30% di modul ini hanya angka contoh; mesin dan pabrikan yang berbeda punya batas yang berbeda.",
+        "Saat menilai usulan PLTS tanpa baterai, hitung porsi daya sesaat pada hari libur yang cerah. Bila hasilnya sudah di atas sekitar 50%, minta penjelasan tentang pengendali dan cara menjaga cadangan saat awan lewat."
+      ],
+      "cek": [
+        {
+          "q": "Tiga unit PLTD 1.000 kW menyala dengan batas beban minimum 30%. Berapa beban minimum totalnya?",
+          "a": "Beban minimum satu unit = 30% × 1.000 = 300 kW. Untuk tiga unit, beban minimum total = 3 × 300 = 900 kW. PLTS hanya bisa menyerap beban di atas angka itu bila tidak ada baterai."
+        },
+        {
+          "q": "Mengapa kelas penetrasi ditentukan oleh porsi daya sesaat, bukan porsi energi setahun?",
+          "a": "Karena cara operasi berubah saat daya PLTS besar dibanding beban: PLTD turun ke beban rendah dan perubahan awan harus ditutup dengan cepat. Hal itu terjadi pada satu saat, tidak terlihat dari angka energi setahun."
+        },
+        {
+          "q": "Peralatan apa yang membuat mesin diesel bisa dimatikan seluruhnya pada penetrasi tinggi?",
+          "a": "Baterai dengan inverter pembentuk jaringan, yang membuat sendiri tegangan dan frekuensi, serta sistem pengendali yang andal. Tanpa itu, paling sedikit satu mesin diesel harus tetap menyala."
+        }
+      ]
+    },
+    {
+      "h": "5. Alur studi pra-kelayakan sistem hibrida",
+      "intinya": "Studi pra-kelayakan menjawab apakah sistem hibrida layak dikaji lebih lanjut dan kira-kira berapa ukurannya. Alurnya berjalan dari tujuan, beban, dan sumber daya surya, ke susunan kandidat, simulasi per jam, keekonomian, lalu uji sensitivitas.",
+      "istilah": [
+        {
+          "t": "Studi pra-kelayakan",
+          "d": "Kajian awal untuk memutuskan apakah sebuah gagasan proyek layak dilanjutkan ke studi kelayakan penuh."
+        },
+        {
+          "t": "Susunan kandidat",
+          "d": "Gabungan ukuran PLTS, baterai, dan PLTD yang diuji dalam studi, biasanya beberapa pilihan dengan tingkat penetrasi berbeda."
+        },
+        {
+          "t": "Simulasi per jam",
+          "d": "Hitungan neraca daya untuk tiap jam selama setahun, yang menunjukkan energi terserap, energi terbuang, dan bahan bakar."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu studi pra-kelayakan",
+          "t": "Studi pra-kelayakan adalah kajian awal untuk memutuskan apakah sebuah gagasan layak dilanjutkan. Ketelitiannya belum setinggi studi kelayakan penuh. Datanya boleh sebagian berupa perkiraan, asal ditandai dengan jelas. Hasilnya berupa kisaran ukuran PLTS dan baterai, kisaran biaya, dan daftar risiko. Studi ini juga menunjukkan data apa yang harus diukur pada tahap berikutnya. Keputusan investasi belum diambil di tahap ini."
+        },
+        {
+          "k": "Langkah awal: tujuan, beban, sumber daya",
+          "t": "Mulailah dari tujuan. Apakah sasarannya menghemat bahan bakar, menutup defisit daya, atau mencapai porsi energi terbarukan tertentu? Tujuan menentukan ukuran keberhasilan. Langkah berikutnya adalah beban. Ambil profil 8.760 jam dan neraca daya dari pekerjaan prakiraan beban. Lalu kumpulkan data sumber daya surya untuk lokasi itu. Terakhir, catat keadaan PLTD yang ada. Catat jumlah unit, daya mampu, konsumsi bahan bakar, dan batas beban minimumnya."
+        },
+        {
+          "k": "Langkah tengah: kandidat dan simulasi",
+          "t": "Susun beberapa kandidat, bukan satu saja. Misalnya PLTS kecil tanpa baterai, PLTS sedang dengan baterai kecil, dan PLTS besar dengan baterai besar. Tiap kandidat mewakili satu kelas penetrasi. Lalu jalankan simulasi per jam selama setahun untuk tiap kandidat. Simulasi menghitung berapa energi PLTS yang terserap, berapa yang terbuang, dan berapa liter bahan bakar yang tersisa. Perangkat seperti HOMER bekerja dengan cara ini. Lab Analisis PLTS + Baterai juga mengikuti alur yang sama."
+        },
+        {
+          "k": "Langkah akhir: keekonomian dan risiko",
+          "t": "Hasil simulasi diubah menjadi angka biaya. Ukuran yang lazim adalah biaya siklus hidup dan biaya per kWh. Bandingkan tiap kandidat dengan keadaan tanpa proyek, yaitu PLTD saja. Setelah itu uji sensitivitas terhadap hal yang paling tidak pasti. Biasanya harga bahan bakar, pertumbuhan beban, dan harga baterai. Tuliskan juga risiko di luar angka. Contohnya ketersediaan lahan, kemampuan operator, dan angkutan peralatan ke pulau."
+        },
+        {
+          "k": "Kesalahan yang sering terjadi",
+          "t": "Kesalahan pertama adalah menghitung dengan energi tahunan saja. Cara itu melupakan energi terbuang dan batas beban minimum PLTD. Kesalahan kedua adalah memakai beban tahun ini untuk sistem yang akan beroperasi puluhan tahun. Kesalahan ketiga adalah menganggap PLTS menambah daya pada puncak malam. Kesalahan keempat adalah hanya menguji satu ukuran. Kesalahan kelima adalah menyajikan satu angka biaya tanpa rentang. Kelima kesalahan ini membuat hasil terlihat lebih bagus daripada kenyataan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Langkah",
+          "Pertanyaan yang dijawab",
+          "Keluaran"
+        ],
+        "rows": [
+          [
+            "Tujuan",
+            "Apa sasaran proyek dan ukuran keberhasilannya?",
+            "Sasaran penghematan bahan bakar atau porsi energi terbarukan"
+          ],
+          [
+            "Beban",
+            "Berapa beban tiap jam sekarang dan nanti?",
+            "Profil 8.760 jam per skenario dan neraca daya"
+          ],
+          [
+            "Sumber daya surya",
+            "Berapa energi surya di lokasi?",
+            "Iradiasi dan perkiraan yield spesifik"
+          ],
+          [
+            "PLTD yang ada",
+            "Bagaimana keadaan mesin sekarang?",
+            "Jumlah unit, daya mampu, konsumsi bahan bakar, beban minimum"
+          ],
+          [
+            "Susunan kandidat",
+            "Ukuran apa saja yang diuji?",
+            "Tiga sampai lima gabungan PLTS dan baterai"
+          ],
+          [
+            "Simulasi per jam",
+            "Berapa energi terserap dan terbuang?",
+            "Porsi energi terbarukan, liter bahan bakar, energi terbuang"
+          ],
+          [
+            "Keekonomian",
+            "Berapa biayanya dibanding PLTD saja?",
+            "Biaya siklus hidup dan biaya per kWh"
+          ],
+          [
+            "Sensitivitas dan risiko",
+            "Seberapa tahan hasilnya terhadap perubahan asumsi?",
+            "Rentang hasil dan daftar risiko"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Tandai tiap data di laporan pra-kelayakan dengan tiga label: terukur, perkiraan, atau angka contoh. Label ini langsung menunjukkan data apa yang harus diukur sebelum studi kelayakan penuh.",
+        "Minta profil beban dari tim prakiraan dalam satuan kW di sisi produksi, lengkap dengan dokumen asumsinya. Profil di sisi penjualan lebih kecil dan akan membuat ukuran PLTS serta baterai terlalu kecil."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa studi pra-kelayakan sebaiknya menguji beberapa kandidat dan bukan satu ukuran saja?",
+          "a": "Karena tiap kelas penetrasi punya penghematan, biaya, dan kerumitan yang berbeda. Dengan beberapa kandidat, terlihat ukuran mana yang paling sesuai dengan tujuan, dana, dan kemampuan operator."
+        },
+        {
+          "q": "Data apa saja tentang PLTD yang perlu dicatat pada tahap awal?",
+          "a": "Jumlah unit, daya mampu tiap unit, konsumsi bahan bakar, dan batas beban minimumnya. Data ini menentukan seberapa jauh PLTS bisa masuk dan berapa bahan bakar yang bisa dihemat."
+        },
+        {
+          "q": "Apa akibat menghitung sistem hibrida hanya dengan energi tahunan?",
+          "a": "Energi PLTS yang terbuang dan batas beban minimum PLTD tidak terlihat, sehingga penghematan bahan bakar terlihat lebih besar dari kenyataan. Simulasi per jam diperlukan untuk menangkap dua hal itu."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa peran utama baterai dalam sistem hibrida PLTD, PLTS, dan baterai di sebuah pulau?",
+      "o": [
+        "menghasilkan energi baru pada malam hari tanpa perlu diisi",
+        "memindahkan energi PLTS siang ke sore dan malam serta menahan perubahan daya yang mendadak",
+        "menaikkan yield spesifik PLTS pada musim hujan",
+        "menggantikan sistem pengendali sehingga operator tidak diperlukan"
+      ],
+      "a": 1,
+      "x": "Baterai menyimpan kelebihan energi PLTS siang untuk dipakai sore dan malam, dan mengisi kekurangan daya dengan cepat saat awan menutup PLTS. Baterai tidak menghasilkan energi; ia hanya menyimpan energi yang sudah dibangkitkan. Baterai juga tidak mengubah yield PLTS, dan justru membutuhkan sistem pengendali untuk mengatur kapan diisi dan dilepas."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang membedakan inverter pembentuk jaringan dari inverter pengikut jaringan?",
+      "o": [
+        "inverter pembentuk jaringan hanya bisa dipasang pada PLTD",
+        "inverter pembentuk jaringan tidak bisa menyalurkan daya baterai",
+        "inverter pembentuk jaringan selalu lebih kecil dayanya",
+        "inverter pembentuk jaringan membuat sendiri tegangan dan frekuensi, sehingga sistem bisa berjalan tanpa PLTD"
+      ],
+      "a": 3,
+      "x": "Inverter pembentuk jaringan membuat tegangan dan frekuensi sendiri, sehingga beban tetap terlayani saat semua mesin diesel mati. Inverter pengikut jaringan hanya mengikuti tegangan dan frekuensi dari sumber lain. Inverter tidak dipasang pada PLTD, karena generator diesel sudah menghasilkan listrik bolak-balik. Inverter pembentuk jaringan justru umum dipasang pada baterai, dan dayanya tidak harus lebih kecil."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan dedieselisasi pada sistem kelistrikan pulau?",
+      "o": [
+        "upaya bertahap mengurangi jam operasi dan bahan bakar PLTD dengan sumber terbarukan dan baterai",
+        "penggantian mesin diesel lama dengan mesin diesel baru yang lebih besar",
+        "pemadaman bergilir untuk menghemat bahan bakar",
+        "pembongkaran semua PLTD sebelum PLTS dibangun"
+      ],
+      "a": 0,
+      "x": "Dedieselisasi mengurangi peran PLTD secara bertahap dengan PLTS, baterai, atau sambungan ke jaringan lain. Ukurannya adalah liter bahan bakar yang dihemat, biaya, dan keandalan. Mengganti dengan diesel yang lebih besar justru mempertahankan ketergantungan pada solar. Pemadaman bergilir menurunkan layanan. PLTD juga tidak harus dibongkar; sering kali ia tetap ada sebagai cadangan dan penopang malam."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa beda porsi energi terbarukan dan porsi daya sesaat?",
+      "o": [
+        "keduanya sama, hanya berbeda nama",
+        "porsi energi dihitung pada tengah hari, sedangkan porsi daya sesaat dihitung setahun",
+        "porsi energi dihitung dari energi setahun, sedangkan porsi daya sesaat dihitung dari daya pada satu saat",
+        "porsi energi hanya berlaku untuk baterai, sedangkan porsi daya sesaat hanya untuk PLTD"
+      ],
+      "a": 2,
+      "x": "Porsi energi terbarukan membandingkan energi terbarukan yang terserap setahun dengan energi total setahun. Porsi daya sesaat membandingkan daya PLTS pada suatu saat dengan beban pada saat itu. Keduanya tidak sama dan nilainya bisa berbeda beberapa kali lipat. Pengecoh kedua menukar periode keduanya. Kedua ukuran berlaku untuk sumber terbarukan, bukan khusus baterai atau PLTD."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa batas beban minimum PLTD menjadi penting saat PLTS memasok sebagian besar beban siang?",
+      "o": [
+        "karena PLTD di bawah batas itu menghasilkan daya lebih besar dari yang diminta",
+        "karena PLTD yang dipaksa di bawah batas itu bekerja buruk, sehingga daya PLTS harus dibatasi atau diserap baterai",
+        "karena batas itu menentukan yield spesifik PLTS",
+        "karena batas itu hanya berlaku pada malam hari"
+      ],
+      "a": 1,
+      "x": "Mesin diesel yang berjalan di bawah batas beban minimumnya mengalami pembakaran kurang sempurna dan lebih cepat rusak. Saat PLTS memasok sebagian besar beban, sisa beban untuk PLTD bisa jatuh di bawah batas itu, sehingga PLTS dibatasi atau kelebihannya diserap baterai. Batas ini tidak membuat PLTD menghasilkan daya lebih, tidak menentukan yield PLTS, dan justru paling terasa pada siang hari."
+    },
+    {
+      "t": "konsep",
+      "q": "Ciri apa yang menandai sistem hibrida dengan tingkat penetrasi tinggi?",
+      "o": [
+        "PLTS hanya mengurangi sedikit beban dan tidak butuh peralatan tambahan",
+        "PLTD selalu menyala di beban penuh sepanjang hari",
+        "tidak ada baterai dan tidak ada pengendali",
+        "daya terbarukan bisa melebihi beban, baterai besar menyimpan kelebihannya, dan mesin diesel dapat dimatikan pada jam tertentu"
+      ],
+      "a": 3,
+      "x": "Pada penetrasi tinggi, porsi daya sesaat bisa di atas 100%. Kelebihan daya disimpan di baterai besar, dan inverter pembentuk jaringan memungkinkan mesin diesel dimatikan pada jam tertentu. PLTS yang hanya mengurangi sedikit beban tanpa peralatan tambahan adalah ciri penetrasi rendah. PLTD di beban penuh sepanjang hari berarti hampir tidak ada energi terbarukan. Penetrasi tinggi justru paling membutuhkan baterai dan pengendali."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTD memproduksi 20.000 MWh setahun dengan konsumsi bahan bakar spesifik 0,27 liter per kWh. Berapa bahan bakar yang dibakar setahun?",
+      "o": [
+        "5,4 juta liter",
+        "540.000 liter",
+        "74,1 juta liter",
+        "5.400 liter"
+      ],
+      "a": 0,
+      "x": "Bahan bakar = 20.000.000 kWh × 0,27 liter per kWh = 5.400.000 liter, atau 5,4 juta liter. Angka 540.000 liter keliru satu angka nol saat mengubah MWh ke kWh. Angka 74,1 juta liter muncul bila energi dibagi 0,27, padahal seharusnya dikalikan. Angka 5.400 liter muncul bila MWh langsung dikalikan 0,27 tanpa diubah ke kWh."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTS 2.000 kWp punya yield spesifik 1.550 kWh per kWp per tahun. Jika seluruh energinya terserap dan konsumsi bahan bakar spesifik PLTD 0,27 liter per kWh, berapa liter bahan bakar yang dihemat setahun?",
+      "o": [
+        "3.100.000 liter",
+        "418.500 liter",
+        "837.000 liter",
+        "11,48 juta liter"
+      ],
+      "a": 2,
+      "x": "Energi PLTS = 2.000 × 1.550 = 3.100.000 kWh. Penghematan = 3.100.000 × 0,27 = 837.000 liter per tahun. Angka 3.100.000 adalah energi dalam kWh yang belum dikalikan konsumsi bahan bakar spesifik. Angka 418.500 liter hanya separuh hasil yang benar. Angka 11,48 juta liter muncul bila energi dibagi 0,27, padahal seharusnya dikalikan."
+    },
+    {
+      "t": "hitung",
+      "q": "Produksi tahunan sebuah sistem 36.044 MWh. PLTS 4.000 kWp dengan yield spesifik 1.550 kWh per kWp terserap seluruhnya. Berapa porsi energi terbarukannya?",
+      "o": [
+        "11,1%",
+        "86,5%",
+        "20,8%",
+        "17,2%"
+      ],
+      "a": 3,
+      "x": "Energi PLTS = 4.000 × 1.550 = 6.200.000 kWh = 6.200 MWh. Porsi energi = 6.200 ÷ 36.044 × 100 = 17,2%. Angka 11,1% muncul bila kapasitas 4.000 langsung dibagi 36.044. Angka 86,5% adalah porsi daya sesaat pada tengah hari, bukan porsi energi. Angka 20,8% muncul bila energi PLTS dibagi sisa energi PLTD, bukan energi total."
+    },
+    {
+      "t": "hitung",
+      "q": "Pada tengah hari, PLTS menghasilkan 3.200 kW saat beban 3.700 kW. Berapa porsi daya sesaat PLTS pada saat itu?",
+      "o": [
+        "13,5%",
+        "86,5%",
+        "115,6%",
+        "46,4%"
+      ],
+      "a": 1,
+      "x": "Porsi daya sesaat = 3.200 ÷ 3.700 × 100 = 86,5%. Angka 13,5% adalah bagian yang dipasok PLTD, yaitu 500 kW dari 3.700 kW. Angka 115,6% muncul bila pembagian terbalik, beban dibagi daya PLTS. Angka 46,4% muncul bila daya PLTS dibagi jumlah daya PLTS dan beban."
+    },
+    {
+      "t": "hitung",
+      "q": "Dua unit PLTD 1.200 kW menyala dengan batas beban minimum 30% tiap unit. Jika beban 3.700 kW dan tidak ada baterai, berapa daya PLTS terbesar yang bisa diserap?",
+      "o": [
+        "3.340 kW",
+        "3.700 kW",
+        "2.980 kW",
+        "1.300 kW"
+      ],
+      "a": 2,
+      "x": "Beban minimum satu unit = 30% × 1.200 = 360 kW, sehingga dua unit butuh 720 kW. Daya PLTS terbesar = 3.700 − 720 = 2.980 kW. Angka 3.340 kW hanya memperhitungkan satu unit. Angka 3.700 kW mengabaikan beban minimum sama sekali. Angka 1.300 kW muncul bila yang dikurangkan adalah daya penuh dua unit, bukan beban minimumnya."
+    },
+    {
+      "t": "hitung",
+      "q": "Beban siang 3.700 kW dan keluaran PLTS pada tengah hari 80% dari kapasitasnya. Berapa kapasitas PLTS yang memberi porsi daya sesaat tepat 50%?",
+      "o": [
+        "sekitar 2.313 kWp",
+        "1.850 kWp",
+        "1.480 kWp",
+        "4.625 kWp"
+      ],
+      "a": 0,
+      "x": "Daya PLTS yang dibutuhkan = 50% × 3.700 = 1.850 kW. Karena keluaran hanya 80% dari kapasitas, kapasitas = 1.850 ÷ 0,80 = 2.312,5, atau sekitar 2.313 kWp. Angka 1.850 kWp melupakan faktor 80%. Angka 1.480 kWp muncul bila 1.850 dikalikan 0,80, padahal seharusnya dibagi. Angka 4.625 kWp adalah kapasitas untuk porsi daya sesaat 100%."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah laporan proyek menulis PLTS memasok 50% tanpa keterangan lain. Apa masalah dari kalimat itu?",
+      "o": [
+        "angka 50% terlalu kecil untuk dilaporkan",
+        "PLTS tidak mungkin memasok 50% dalam keadaan apa pun",
+        "tidak jelas apakah itu porsi energi setahun atau porsi daya sesaat, padahal keduanya menuntut rancangan yang sangat berbeda",
+        "laporan seharusnya hanya menulis kapasitas dalam kWp"
+      ],
+      "a": 2,
+      "x": "Porsi energi 50% setahun menuntut baterai besar, sedangkan porsi daya sesaat 50% pada tengah hari bisa dicapai PLTS yang jauh lebih kecil. Tanpa keterangan, pembaca bisa salah menilai ukuran dan biaya proyek. Besar kecilnya angka bukan masalahnya, dan 50% bisa saja tercapai. Menulis kWp saja justru menghilangkan informasi tentang peran PLTS."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah pulau memasang PLTS besar tanpa baterai dan tanpa pengendali, lalu penghematan bahan bakar hanya separuh rencana. Apa penyebab yang paling mungkin?",
+      "o": [
+        "sebagian energi PLTS dibuang pada siang hari karena PLTD sudah di batas beban minimum",
+        "PLTS menghasilkan daya terlalu besar pada malam hari",
+        "konsumsi bahan bakar spesifik PLTD membaik saat beban rendah",
+        "beban puncak malam turun karena adanya PLTS"
+      ],
+      "a": 0,
+      "x": "Tanpa baterai dan pengendali, PLTD harus tetap menyala di atas batas beban minimumnya. Saat PLTS besar, sisa beban untuk PLTD terlalu kecil, sehingga sebagian PLTS diputus dan energinya terbuang. PLTS tidak menghasilkan daya malam hari. Konsumsi bahan bakar spesifik PLTD justru memburuk di beban rendah. PLTS tanpa baterai juga tidak menurunkan beban puncak malam."
+    },
+    {
+      "t": "kasus",
+      "q": "Puncak beban sebuah sistem pulau terjadi sekitar pukul 19 dan sistem itu kekurangan daya. Susunan apa yang paling tepat untuk mengurangi kekurangan itu sekaligus menghemat bahan bakar?",
+      "o": [
+        "PLTS tanpa baterai dengan kapasitas dua kali beban puncak",
+        "menambah jam operasi PLTD pada siang hari",
+        "memasang inverter pengikut jaringan tanpa sumber energi",
+        "PLTS dengan baterai yang energinya cukup untuk dilepas pada jam puncak malam"
+      ],
+      "a": 3,
+      "x": "Pada pukul 19 PLTS tidak menghasilkan daya, sehingga hanya baterai yang sudah diisi siang hari yang bisa membantu pada jam puncak. PLTS dengan baterai mengurangi kekurangan daya malam sekaligus menghemat bahan bakar. PLTS tanpa baterai, berapa pun besarnya, tidak menambah daya pada malam hari. Menambah jam PLTD siang tidak menyelesaikan puncak malam. Inverter tanpa sumber energi tidak memasok apa pun."
+    },
+    {
+      "t": "kasus",
+      "q": "Pengelola sistem ingin semua mesin diesel dimatikan pada siang hari. Peralatan apa yang wajib ada agar hal itu bisa dilakukan?",
+      "o": [
+        "PLTS dengan inverter pengikut jaringan saja",
+        "baterai dengan inverter pembentuk jaringan dan sistem pengendali yang andal",
+        "tangki bahan bakar yang lebih besar",
+        "tambahan satu unit PLTD kecil yang selalu menyala"
+      ],
+      "a": 1,
+      "x": "Saat semua mesin diesel mati, harus ada sumber lain yang membentuk tegangan dan frekuensi. Peran itu diisi inverter pembentuk jaringan pada baterai, dengan pengendali yang mengatur peralihan. Inverter pengikut jaringan butuh tegangan dari sumber lain, sehingga tidak bisa berjalan sendiri. Tangki yang lebih besar tidak berhubungan dengan operasi diesel-mati. Unit PLTD kecil yang selalu menyala berarti diesel tidak benar-benar mati."
+    },
+    {
+      "t": "kasus",
+      "q": "Operator PLTD di sebuah pulau belum pernah menangani PLTS, dan dana proyek terbatas. Langkah awal apa yang paling masuk akal?",
+      "o": [
+        "langsung membangun penetrasi tinggi dengan operasi diesel-mati penuh",
+        "menunda semua proyek sampai operator punya pengalaman sendiri",
+        "memulai dari penetrasi rendah atau menengah, lalu menambah baterai dan inverter pembentuk jaringan secara bertahap",
+        "memasang PLTS sebesar mungkin tanpa pengendali agar murah"
+      ],
+      "a": 2,
+      "x": "Kelas penetrasi adalah pilihan rancangan yang perlu disesuaikan dengan kemampuan operator dan dana. Memulai dari penetrasi rendah atau menengah memberi penghematan awal dengan risiko kecil, lalu sistem ditingkatkan setelah operator terbiasa. Langsung ke penetrasi tinggi menuntut investasi dan keahlian yang belum ada. Menunda tanpa batas tidak menghasilkan pengalaman. PLTS besar tanpa pengendali berujung pada energi terbuang dan gangguan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah awal studi pra-kelayakan sistem hibrida yang benar?",
+      "o": [
+        "tujuan, profil beban per jam, sumber daya surya, keadaan PLTD, lalu susunan kandidat",
+        "susunan kandidat, keekonomian, tujuan, lalu profil beban",
+        "pembelian peralatan, simulasi, lalu penetapan tujuan",
+        "uji sensitivitas, sumber daya surya, lalu tujuan"
+      ],
+      "a": 0,
+      "x": "Tujuan ditetapkan lebih dulu karena menentukan ukuran keberhasilan. Setelah itu dikumpulkan data beban per jam, sumber daya surya, dan keadaan PLTD, baru susunan kandidat disusun. Menyusun kandidat atau menghitung biaya sebelum tujuan dan beban jelas membuat hasil tidak berdasar. Pembelian peralatan bukan bagian dari pra-kelayakan. Uji sensitivitas dilakukan di akhir, setelah ada hasil dasar."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa yang harus dilakukan setelah beberapa susunan kandidat PLTS dan baterai ditetapkan?",
+      "o": [
+        "memilih kandidat dengan kWp terbesar tanpa hitungan lebih lanjut",
+        "menghitung penghematan dari energi tahunan saja lalu menulis laporan",
+        "langsung meminta penawaran harga dari pemasok",
+        "menyimulasikan tiap kandidat per jam selama setahun, lalu menghitung keekonomian dan sensitivitasnya"
+      ],
+      "a": 3,
+      "x": "Simulasi per jam menunjukkan energi yang terserap, energi yang terbuang, dan bahan bakar yang tersisa untuk tiap kandidat. Hasilnya menjadi dasar hitungan biaya dan uji sensitivitas. Memilih kWp terbesar mengabaikan energi terbuang dan biaya. Hitungan energi tahunan saja melupakan batas beban minimum PLTD. Meminta penawaran sebelum ukuran teruji adalah langkah yang terlalu dini."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara melaporkan besar peran PLTS agar tidak disalahartikan pembaca?",
+      "o": [
+        "cukup menulis kapasitas terpasang dalam kWp",
+        "menulis porsi energi setahun, porsi daya sesaat tertinggi beserta waktunya, dan energi terbuang",
+        "menulis satu angka persen tanpa keterangan agar ringkas",
+        "hanya menulis jumlah modul surya yang dipasang"
+      ],
+      "a": 1,
+      "x": "Tiga angka itu menjawab tiga hal berbeda: berapa bahan bakar yang digantikan, seberapa menuntut operasinya, dan berapa energi PLTS yang tidak terpakai. Kapasitas kWp atau jumlah modul tidak menunjukkan energi yang terserap. Satu angka persen tanpa keterangan bisa ditafsirkan sebagai energi setahun atau daya sesaat, sehingga menyesatkan."
+    }
+  ]
+}

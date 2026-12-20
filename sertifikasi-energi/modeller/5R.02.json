@@ -1,0 +1,1134 @@
+{
+  "kode": "5R.02",
+  "judul": "Model Akuntansi Skenario ala LEAP: Permintaan, Transformasi, Sumber Daya, dan Emisi",
+  "acuan": "LEAP (Stockholm Environment Institute) · Pedoman IPCC 2006",
+  "sumber": "Dokumentasi LEAP, Stockholm Environment Institute (analisis permintaan aktivitas kali intensitas, modul transformasi, sumber daya, skenario, dan pustaka faktor emisi); 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, untuk faktor emisi CO2 bawaan bahan bakar. Semua angka kasus adalah angka contoh untuk latihan kasus Rote Ndao, bukan data resmi.",
+  "elemen": [
+    "Menyusun pohon permintaan dan menghitung permintaan energi sebagai tingkat aktivitas kali intensitas energi",
+    "Menghitung modul transformasi: susut, pembangkitan, efisiensi, dan kebutuhan sumber daya bahan bakar",
+    "Menghitung emisi dari pemakaian bahan bakar dengan faktor emisi",
+    "Menyusun skenario dasar dan skenario kebijakan, lalu membaca hasil permintaan, bauran, dan emisi"
+  ],
+  "bukti": "Lembar model akuntansi skenario untuk satu sistem pulau: pohon permintaan tahun dasar yang terkalibrasi, modul transformasi dengan susut dan bauran pembangkitan, daftar faktor emisi beserta sumbernya, skenario dasar dan skenario kebijakan sampai tahun 2030, serta tabel hasil permintaan, bahan bakar, dan emisi.",
+  "tujuan": [
+    "Menjelaskan cara kerja model akuntansi skenario dan bedanya dengan model optimasi",
+    "Menghitung permintaan energi tiap cabang pohon permintaan dan mengkalibrasi tahun dasar",
+    "Menghitung produksi, kebutuhan bahan bakar, dan emisi CO2 dari permintaan energi akhir",
+    "Membandingkan skenario dasar dan skenario kebijakan serta menguraikan sumbangan tiap langkah kebijakan"
+  ],
+  "konsep": [
+    "Model akuntansi skenario bekerja seperti pembukuan yang diproyeksikan ke depan. Anda memasukkan asumsi, lalu model menghitung akibatnya tahun demi tahun. Model ini tidak mencari sendiri bauran yang paling murah. LEAP, perangkat dari Stockholm Environment Institute, adalah contoh yang paling dikenal. Alur hitungnya mengikuti permintaan. Permintaan energi akhir dihitung lebih dulu. Setelah itu modul transformasi menghitung energi yang harus dibangkitkan. Terakhir dihitung kebutuhan sumber daya dan emisinya.",
+    "Sisi permintaan disusun sebagai pohon. Batangnya sektor, misalnya rumah tangga, bisnis, publik, dan industri. Cabangnya bisa dirinci sampai jenis pemakaian dan peralatan. Pada cabang terbawah berlaku rumus yang sama: permintaan energi = tingkat aktivitas × intensitas energi. Pada kasus contoh Rote Ndao, cabang rumah tangga berisi 36.000 pelanggan dengan intensitas 565 kWh per pelanggan per tahun. Hasilnya 20.340 MWh. Jumlah semua cabang harus mendekati statistik tahun dasar, yaitu 32.800 MWh. Langkah ini disebut kalibrasi.",
+    "Modul transformasi mengubah permintaan menjadi kebutuhan pembangkitan. Produksi = permintaan akhir ÷ (1 − susut). Dengan susut dan pemakaian sendiri 9%, permintaan 45.600 MWh pada skenario dasar 2030 menuntut produksi 50.110 MWh. Produksi itu dibagi ke pembangkit menurut bauran yang Anda tetapkan. Tiap pembangkit punya efisiensi, sehingga kebutuhan bahan bakarnya bisa dihitung. Emisi = energi bahan bakar × faktor emisi. Untuk minyak solar, nilai bawaan Pedoman IPCC 2006 adalah 74,1 kg CO2 per GJ.",
+    "Kekuatan model ini ada pada perbandingan skenario. Skenario dasar menggambarkan keadaan tanpa kebijakan baru. Skenario kebijakan mewarisi semua asumsi skenario dasar, lalu mengubah beberapa asumsi saja. Pada contoh, skenario kebijakan memuat efisiensi peralatan, penurunan susut, dan PLTS 30% dari produksi. Emisi 2030 turun dari 36.092 menjadi 23.740 ton CO2, atau turun 34,2%. Semua itu angka contoh. Model ini tidak memeriksa apakah porsi PLTS itu layak dioperasikan jam demi jam. Pemeriksaan itu tugas model simulasi."
+  ],
+  "map": {
+    "c": "Model akuntansi skenario ala LEAP",
+    "b": [
+      {
+        "t": "Pohon permintaan",
+        "l": [
+          "Sektor, subsektor, pemakaian, peralatan",
+          "Aktivitas kali intensitas energi",
+          "Kalibrasi ke statistik tahun dasar"
+        ]
+      },
+      {
+        "t": "Transformasi",
+        "l": [
+          "Susut jaringan dan pemakaian sendiri",
+          "Bauran pembangkitan per skenario",
+          "Efisiensi dan kebutuhan bahan bakar"
+        ]
+      },
+      {
+        "t": "Sumber daya",
+        "l": [
+          "BBM yang didatangkan ke pulau",
+          "Potensi surya dan sumber setempat",
+          "Neraca energi tiap tahun"
+        ]
+      },
+      {
+        "t": "Emisi",
+        "l": [
+          "Faktor emisi per GJ bahan bakar",
+          "Emisi CO2 per tahun",
+          "Intensitas emisi per kWh"
+        ]
+      },
+      {
+        "t": "Skenario dan hasil",
+        "l": [
+          "Skenario dasar sebagai pembanding",
+          "Skenario kebijakan mewarisi asumsi",
+          "Baca permintaan, bauran, dan emisi"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Permintaan energi cabang = tingkat aktivitas × intensitas energi, dihitung per cabang, per skenario, dan per tahun",
+    "Nilai tahun ke-n = nilai tahun dasar × (1 + laju pertumbuhan)^n",
+    "Produksi = permintaan energi akhir ÷ (1 − persen susut dan pemakaian sendiri)",
+    "Bahan bakar = produksi pembangkit × kebutuhan energi per MWh, atau energi listrik ÷ efisiensi",
+    "Emisi = energi bahan bakar × faktor emisi; minyak solar 74,1 kg CO2 per GJ (nilai bawaan IPCC 2006)",
+    "Penurunan emisi = emisi skenario dasar − emisi skenario kebijakan, pada tahun yang sama"
+  ],
+  "praktik": [
+    "Susun pohon permintaan dari data penjualan per golongan, lalu kalibrasi tahun dasar sampai selisihnya terhadap statistik di bawah satu persen",
+    "Isi modul transformasi: persen susut, daftar pembangkit, efisiensi, dan bauran pembangkitan tahun dasar",
+    "Tempelkan faktor emisi pada tiap bahan bakar dan catat sumbernya",
+    "Bangun skenario dasar sampai tahun akhir studi dengan laju pertumbuhan aktivitas dan intensitas, memakai hasil Lab Prakiraan Beban sebagai pembanding",
+    "Buat skenario kebijakan yang mewarisi skenario dasar, lalu ubah satu langkah setiap kali dan catat hasilnya",
+    "Periksa neraca energi tiap tahun dan bandingkan hasil permintaan, bahan bakar, dan emisi kedua skenario"
+  ],
+  "salah": [
+    "Menjalankan skenario tanpa kalibrasi, sehingga hasil tahun dasar sudah berbeda dari statistik",
+    "Menganggap bauran pembangkitan hasil model akuntansi sebagai bauran termurah atau pasti layak dioperasikan",
+    "Menambah peralatan listrik baru di sisi permintaan tanpa menaikkan pembangkitan dan emisinya",
+    "Membandingkan emisi skenario kebijakan dengan emisi tahun dasar, bukan dengan skenario dasar pada tahun yang sama"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Model akuntansi skenario mirip lembar anggaran rumah tangga yang diproyeksikan sepuluh tahun. Anda menulis berapa anggota keluarga dan berapa belanja tiap orang, lalu lembar itu menghitung total belanja, uang yang harus disediakan, dan sisa tabungan. Lembar itu tidak memilihkan gaya hidup yang paling hemat. Lembar itu hanya menunjukkan akibat dari pilihan yang Anda tulis.",
+    "angka": [
+      [
+        "32.800",
+        "MWh",
+        "penjualan tahun dasar 2024 yang menjadi patokan kalibrasi (angka contoh)"
+      ],
+      [
+        "74,1",
+        "kg CO2/GJ",
+        "faktor emisi bawaan IPCC 2006 untuk minyak solar"
+      ],
+      [
+        "0,72",
+        "kg CO2/kWh",
+        "emisi PLTD contoh per kWh produksi, pada 9,72 MJ solar per kWh"
+      ],
+      [
+        "34,2",
+        "%",
+        "penurunan emisi 2030 pada skenario kebijakan contoh"
+      ]
+    ],
+    "masuk": [
+      "Statistik tahun dasar: penjualan, pelanggan, bahan bakar",
+      "Asumsi pertumbuhan aktivitas dan intensitas",
+      "Susut, efisiensi pembangkit, dan faktor emisi"
+    ],
+    "keluar": [
+      "Permintaan energi per sektor sampai tahun akhir",
+      "Produksi, bauran, dan kebutuhan bahan bakar",
+      "Emisi tiap skenario dan selisihnya"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Kumpulkan statistik tahun dasar"
+      ],
+      [
+        "proses",
+        "Susun pohon permintaan",
+        "Aktivitas dan intensitas tiap cabang"
+      ],
+      [
+        "putus",
+        "Hasil tahun dasar cocok dengan statistik?",
+        "Perbaiki aktivitas dan intensitas, lalu hitung ulang"
+      ],
+      [
+        "proses",
+        "Isi modul transformasi dan faktor emisi",
+        "Susut, bauran, efisiensi, kg CO2 per GJ"
+      ],
+      [
+        "proses",
+        "Bangun skenario dasar",
+        "Laju pertumbuhan dan beban baru"
+      ],
+      [
+        "proses",
+        "Bangun skenario kebijakan",
+        "Mewarisi skenario dasar, ubah beberapa asumsi"
+      ],
+      [
+        "dok",
+        "Tabel hasil permintaan, bahan bakar, dan emisi"
+      ],
+      [
+        "selesai",
+        "Laporkan selisih antar-skenario dan asumsinya"
+      ]
+    ],
+    "grafik": {
+      "judul": "Emisi CO2 pembangkitan listrik, angka contoh kasus Rote Ndao",
+      "satuan": "ton CO2 per tahun",
+      "data": [
+        [
+          "Tahun dasar 2024",
+          25961
+        ],
+        [
+          "Dasar 2030",
+          36092
+        ],
+        [
+          "Dasar + efisiensi",
+          34287
+        ],
+        [
+          "+ susut turun",
+          33914
+        ],
+        [
+          "Kebijakan 2030",
+          23740
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Tiga batang terakhir menunjukkan langkah kebijakan yang ditambahkan berurutan: efisiensi, penurunan susut, lalu PLTS 30% dari produksi. Urutan lain memberi pembagian sumbangan yang berbeda."
+    },
+    "istilah": [
+      [
+        "Tingkat aktivitas",
+        "Ukuran kegiatan yang menimbulkan permintaan energi, misalnya jumlah pelanggan, luas lantai, atau ton produk."
+      ],
+      [
+        "Intensitas energi",
+        "Energi yang dipakai per satuan aktivitas, misalnya kWh per pelanggan per tahun."
+      ],
+      [
+        "Modul transformasi",
+        "Bagian model yang mengubah energi, seperti pembangkitan listrik, atau menyalurkannya dengan susut."
+      ],
+      [
+        "Faktor emisi",
+        "Massa gas yang dilepas per satuan energi bahan bakar yang dibakar, misalnya kg CO2 per GJ."
+      ],
+      [
+        "Skenario dasar",
+        "Skenario pembanding yang menggambarkan keadaan tanpa kebijakan baru."
+      ]
+    ],
+    "detail": [
+      "Permintaan dihitung per cabang sebagai aktivitas kali intensitas, lalu dikalibrasi ke statistik tahun dasar.",
+      "Modul transformasi menambahkan susut, membagi produksi ke pembangkit, dan menghitung bahan bakar.",
+      "Sisi sumber daya mencatat bahan bakar yang harus didatangkan dan sumber setempat yang dipakai.",
+      "Emisi dihitung dari energi bahan bakar dikali faktor emisi, lalu dinyatakan per tahun dan per kWh.",
+      "Skenario kebijakan mewarisi skenario dasar, dan selisih keduanya pada tahun yang sama adalah dampak kebijakan."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Apa itu model akuntansi skenario dan kapan dipakai",
+      "intinya": "Model akuntansi skenario menghitung akibat dari asumsi yang Anda masukkan, tahun demi tahun. Model ini tidak mencari jawaban terbaik. Kegunaannya adalah membandingkan beberapa gambaran masa depan secara terbuka dan konsisten.",
+      "tanpaHitung": true,
+      "istilah": [
+        {
+          "t": "Model akuntansi",
+          "d": "Model yang menjumlahkan dan menelusuri aliran energi menurut aturan pembukuan, berdasarkan asumsi yang ditetapkan pengguna."
+        },
+        {
+          "t": "Skenario",
+          "d": "Satu rangkaian asumsi yang konsisten tentang masa depan, lengkap dengan alur ceritanya."
+        },
+        {
+          "t": "Tahun dasar",
+          "d": "Tahun terakhir dengan data lengkap, tempat model dicocokkan dengan statistik. LEAP menyebut data ini Current Accounts."
+        },
+        {
+          "t": "LEAP",
+          "d": "Low Emissions Analysis Platform, perangkat pemodelan energi dan emisi berbasis skenario dari Stockholm Environment Institute."
+        }
+      ],
+      "p": [
+        {
+          "k": "Cara kerja secara umum",
+          "t": "Model akuntansi skenario adalah pembukuan energi yang diperpanjang ke masa depan. Anda menuliskan struktur sistem energi dan asumsi tiap tahunnya. Model lalu menjumlahkan permintaan, menghitung pembangkitan, dan menelusuri kebutuhan bahan bakar serta emisi. Semua hubungan di dalamnya sederhana dan bisa diperiksa dengan kalkulator. Tidak ada rumus tersembunyi yang memutuskan sesuatu untuk Anda. Karena itu, hasilnya mudah dijelaskan kepada orang yang bukan pemodel."
+        },
+        {
+          "k": "Empat bagian model",
+          "t": "LEAP dan model sejenis biasanya punya empat bagian. Bagian pertama adalah permintaan, yang disusun sebagai pohon sektor dan pemakaian. Bagian kedua adalah transformasi, yang memuat pembangkitan dan penyaluran energi. Bagian ketiga adalah sumber daya, yang mencatat energi primer dan bahan bakar yang didatangkan. Bagian keempat adalah emisi, yang ditempelkan pada tiap pemakaian bahan bakar. Hitungan berjalan dari permintaan ke arah sumber daya. Jadi permintaanlah yang menggerakkan seluruh model."
+        },
+        {
+          "k": "Beda dengan model optimasi",
+          "t": "Model optimasi, seperti OSeMOSYS dan TIMES, mencari sendiri bauran teknologi yang biayanya paling rendah. Pengguna memberi biaya dan kendala, lalu model memutuskan. Model akuntansi bekerja sebaliknya. Pengguna yang menetapkan bauran, lalu model menghitung akibatnya. Keduanya saling melengkapi. Model akuntansi cocok untuk menguji arah kebijakan dan menjelaskannya. Model optimasi cocok untuk mencari rencana berbiaya terendah di dalam kendala yang jelas."
+        },
+        {
+          "k": "Kapan model ini cocok",
+          "t": "Pakai model akuntansi bila pertanyaannya berbentuk bagaimana jika. Contohnya, bagaimana emisi pulau bila sepertiga listrik berasal dari PLTS. Contoh lain, berapa solar yang harus didatangkan bila industri garam jadi dibangun. Model ini juga cocok bila data terbatas, karena strukturnya bisa dibuat sederhana dulu lalu dirinci. Sebaliknya, model ini tidak menjawab ukuran PLTS dan baterai yang paling murah. Model ini juga tidak memeriksa keseimbangan daya jam demi jam."
+        },
+        {
+          "k": "Tahun dasar dan skenario",
+          "t": "Setiap model akuntansi berangkat dari tahun dasar. Itu adalah tahun terakhir yang datanya lengkap. LEAP menyebut data tahun dasar sebagai Current Accounts. Dari titik itu, tiap skenario membawa asumsinya sendiri ke masa depan. Skenario dasar menggambarkan keadaan tanpa kebijakan baru. Skenario lain mewarisi skenario dasar dan hanya mengubah sebagian asumsi. Pada kasus contoh, tahun dasarnya 2024 dan tahun akhirnya 2030. Semua angkanya adalah angka contoh untuk latihan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Hal",
+          "Model akuntansi skenario",
+          "Model optimasi"
+        ],
+        "rows": [
+          [
+            "Siapa yang menetapkan bauran",
+            "Pengguna, lewat asumsi skenario",
+            "Model, dengan mencari biaya terendah"
+          ],
+          [
+            "Pertanyaan yang dijawab",
+            "Apa akibatnya bila asumsi ini terjadi",
+            "Rencana apa yang paling murah dalam kendala ini"
+          ],
+          [
+            "Kebutuhan data",
+            "Bisa mulai dari data sederhana",
+            "Butuh biaya dan parameter tiap teknologi"
+          ],
+          [
+            "Kemudahan dijelaskan",
+            "Tinggi, tiap angka bisa ditelusuri",
+            "Lebih sulit, hasil bergantung pada banyak kendala"
+          ],
+          [
+            "Contoh perangkat",
+            "LEAP",
+            "OSeMOSYS, TIMES"
+          ]
+        ]
+      },
+      "tips": [
+        "Sebelum membangun model, tulis dulu pertanyaan kebijakan yang ingin dijawab dalam satu kalimat. Bila pertanyaannya mencari ukuran atau biaya terendah, model akuntansi saja tidak cukup.",
+        "Untuk kabupaten kepulauan dengan data terbatas, mulailah dari listrik saja. Sektor transportasi dan memasak bisa ditambahkan setelah data BBM dan LPG terkumpul."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda utama model akuntansi skenario dan model optimasi?",
+          "a": "Pada model akuntansi, pengguna menetapkan bauran dan asumsi, lalu model menghitung akibatnya. Pada model optimasi, model sendiri yang mencari bauran berbiaya terendah di dalam kendala yang diberikan."
+        },
+        {
+          "q": "Ke arah mana hitungan berjalan dalam model akuntansi energi ala LEAP?",
+          "a": "Dari permintaan energi akhir, ke transformasi seperti pembangkitan dan penyaluran, lalu ke kebutuhan sumber daya. Emisi dihitung dari bahan bakar yang dipakai di sepanjang rantai itu."
+        },
+        {
+          "q": "Mengapa model akuntansi tidak bisa memastikan sebuah bauran layak dioperasikan?",
+          "a": "Karena model ini bekerja dengan energi tahunan dan porsi yang ditetapkan pengguna. Keseimbangan daya jam demi jam, cadangan, dan energi terbuang tidak diperiksa, sehingga perlu model simulasi."
+        }
+      ]
+    },
+    {
+      "h": "2. Pohon permintaan: tingkat aktivitas kali intensitas energi",
+      "intinya": "Permintaan disusun sebagai pohon dari sektor sampai peralatan. Pada tiap cabang terbawah, permintaan energi sama dengan tingkat aktivitas dikali intensitas energi. Jumlah semua cabang harus cocok dengan statistik tahun dasar.",
+      "istilah": [
+        {
+          "t": "Pohon permintaan",
+          "d": "Susunan bertingkat sisi permintaan: sektor, subsektor, jenis pemakaian, dan peralatan."
+        },
+        {
+          "t": "Tingkat aktivitas",
+          "d": "Ukuran kegiatan yang menimbulkan permintaan energi, misalnya jumlah pelanggan, jumlah rumah tangga, atau ton produk."
+        },
+        {
+          "t": "Intensitas energi",
+          "d": "Energi yang dipakai per satuan aktivitas per tahun, misalnya kWh per pelanggan."
+        },
+        {
+          "t": "Kalibrasi",
+          "d": "Penyesuaian masukan model sampai hasil tahun dasar cocok dengan statistik."
+        }
+      ],
+      "p": [
+        {
+          "k": "Menyusun pohon",
+          "t": "Pohon permintaan dimulai dari sektor. Untuk sistem kelistrikan pulau, sektor yang lazim adalah rumah tangga, bisnis, publik dan sosial, serta industri. Tiap sektor bisa dirinci lagi. Rumah tangga bisa dibagi menurut daya tersambung, lalu menurut pemakaian seperti penerangan, pendingin, dan memasak. Rincian hanya berguna bila datanya ada. Pohon sederhana dengan data yang bisa dipercaya lebih baik daripada pohon rinci yang diisi tebakan."
+        },
+        {
+          "k": "Rumus pada tiap cabang",
+          "t": "Pada cabang terbawah berlaku satu rumus: permintaan energi = tingkat aktivitas × intensitas energi. Aktivitas adalah ukuran besarnya kegiatan, seperti jumlah pelanggan. Intensitas adalah energi per satuan aktivitas per tahun. Bila pohon bertingkat, aktivitas dikalikan menurun. Contohnya jumlah rumah tangga × persen yang berlistrik × persen yang punya pendingin. Hasil kali itu lalu dikalikan dengan kWh per pendingin per tahun. Cara ini sama dengan pendekatan end-use pada prakiraan beban."
+        },
+        {
+          "k": "Kalibrasi tahun dasar",
+          "t": "Sebelum memproyeksikan apa pun, cocokkan dulu tahun dasar. Jumlahkan permintaan semua cabang, lalu bandingkan dengan statistik penjualan. Pada kasus contoh, jumlah pohon 32.805,9 MWh, sedangkan statistik 32.800 MWh. Selisihnya 0,02%, jadi kalibrasi diterima. Bila selisihnya besar, periksa jumlah pelanggan dan intensitas tiap cabang. Jangan menutup selisih dengan satu faktor koreksi tanpa penjelasan. Kalibrasi yang buruk terbawa ke semua tahun proyeksi."
+        },
+        {
+          "k": "Memproyeksikan aktivitas dan intensitas",
+          "t": "Tiap skenario memberi jalur untuk aktivitas dan intensitas. Cara termudah adalah laju pertumbuhan per tahun: nilai tahun ke-n = nilai tahun dasar × (1 + laju)^n. Aktivitas biasanya mengikuti penduduk, jumlah rumah tangga, atau PDRB. Intensitas naik bila pelanggan menambah peralatan. Intensitas turun bila peralatan makin hemat. Beban baru yang besar, seperti pabrik, lebih baik dimasukkan sebagai cabang tersendiri dengan tahun masuknya. Cara itu lebih jujur daripada menaikkan laju pertumbuhan."
+        },
+        {
+          "k": "Contoh skenario dasar 2030",
+          "t": "Pada skenario dasar contoh, pelanggan rumah tangga tumbuh 2% dan intensitasnya 2,5% per tahun. Permintaannya naik dari 20.340 menjadi sekitar 26.564 MWh pada 2030. Sektor bisnis menjadi sekitar 7.500 MWh dan sektor publik 5.408 MWh. Industri lama tetap 2.624 MWh. Dua beban baru, yaitu cold storage 200 kW dan pengolahan garam 600 kW, menambah 3.504 MWh pada faktor beban contoh 0,5. Jumlah permintaan 2030 menjadi sekitar 45.600 MWh."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Cabang (tahun dasar 2024)",
+          "Tingkat aktivitas",
+          "Intensitas (kWh per pelanggan)",
+          "Permintaan model (MWh)",
+          "Statistik (MWh)"
+        ],
+        "rows": [
+          [
+            "Rumah tangga",
+            "36.000 pelanggan",
+            "565",
+            "20.340,0",
+            "20.336"
+          ],
+          [
+            "Bisnis",
+            "2.300 pelanggan",
+            "2.425",
+            "5.577,5",
+            "5.576"
+          ],
+          [
+            "Publik dan sosial",
+            "560 pelanggan",
+            "7.615",
+            "4.264,4",
+            "4.264"
+          ],
+          [
+            "Industri",
+            "40 pelanggan",
+            "65.600",
+            "2.624,0",
+            "2.624"
+          ],
+          [
+            "Jumlah",
+            "38.900 pelanggan",
+            "tidak dijumlahkan",
+            "32.805,9",
+            "32.800"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Tahun dasar 2024 (angka contoh): cabang rumah tangga berisi 36.000 pelanggan dengan intensitas 565 kWh per pelanggan per tahun. Statistik penjualan rumah tangga 20.336 MWh. Pada skenario dasar, jumlah pelanggan tumbuh 2% per tahun dan intensitas tumbuh 2,5% per tahun. Periksa kalibrasi tahun dasar, lalu hitung permintaan rumah tangga tahun 2030.",
+        "langkah": [
+          "Permintaan tahun dasar = 36.000 × 565 kWh = 20.340.000 kWh, atau 20.340 MWh.",
+          "Selisih terhadap statistik = 20.340 − 20.336 = 4 MWh, atau 0,02%, sehingga kalibrasi diterima.",
+          "Faktor tumbuh pelanggan selama enam tahun = 1,02^6 = 1,12616; pelanggan 2030 = 36.000 × 1,12616 = 40.542.",
+          "Faktor tumbuh intensitas = 1,025^6 = 1,15969; intensitas 2030 = 565 × 1,15969 = 655,23 kWh.",
+          "Permintaan 2030 = 40.542 × 655,23 kWh = 26.564.335 kWh, atau sekitar 26.564 MWh.",
+          "Perbandingan terhadap 2024 = 26.564 ÷ 20.340 = 1,306, atau naik 30,6%."
+        ],
+        "hasil": "Cabang rumah tangga terkalibrasi dengan selisih 0,02%. Pada skenario dasar, permintaannya naik dari 20.340 MWh menjadi sekitar 26.564 MWh pada 2030, atau naik 30,6% dalam enam tahun."
+      },
+      "tips": [
+        "Ambil jumlah pelanggan dan kWh per golongan tarif dari laporan penjualan yang sama. Intensitas hasil bagi keduanya lalu otomatis cocok dengan statistik, sehingga kalibrasi lebih mudah.",
+        "Bandingkan permintaan skenario dasar dengan hasil Lab Prakiraan Beban. Bila keduanya berbeda jauh, cari penyebabnya dulu sebelum melanjutkan ke transformasi."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah cabang berisi 2.000 pelanggan dengan intensitas 1.500 kWh per pelanggan. Berapa permintaannya?",
+          "a": "Permintaan = 2.000 × 1.500 kWh = 3.000.000 kWh, atau 3.000 MWh per tahun. Rumus aktivitas kali intensitas ini berlaku untuk semua cabang terbawah."
+        },
+        {
+          "q": "Mengapa beban baru yang besar sebaiknya dibuat sebagai cabang tersendiri?",
+          "a": "Karena beban itu masuk pada tahun tertentu dengan besar yang diketahui. Bila hanya dilebur ke laju pertumbuhan, waktu masuk dan besarnya tidak terlihat dan sulit diubah antar-skenario."
+        },
+        {
+          "q": "Apa yang dilakukan bila jumlah pohon permintaan tahun dasar berbeda jauh dari statistik?",
+          "a": "Periksa jumlah pelanggan dan intensitas tiap cabang terhadap sumber datanya, lalu perbaiki cabang yang keliru. Jangan menutup selisih dengan satu faktor koreksi tanpa penjelasan."
+        }
+      ]
+    },
+    {
+      "h": "3. Modul transformasi dan sumber daya: dari permintaan ke bahan bakar",
+      "intinya": "Modul transformasi mengubah permintaan energi akhir menjadi produksi, lalu menjadi kebutuhan bahan bakar. Susut menambah produksi yang dibutuhkan, bauran membaginya ke pembangkit, dan efisiensi menentukan bahan bakar yang harus disediakan.",
+      "istilah": [
+        {
+          "t": "Modul transformasi",
+          "d": "Bagian model yang mewakili satu jenis pengubahan atau penyaluran energi, misalnya pembangkitan listrik atau jaringan distribusi."
+        },
+        {
+          "t": "Proses",
+          "d": "Satu teknologi di dalam modul, misalnya PLTD atau PLTS, dengan kapasitas, efisiensi, dan bahan bakarnya."
+        },
+        {
+          "t": "Bauran pembangkitan",
+          "d": "Pembagian produksi listrik menurut jenis pembangkit, biasanya dalam persen energi."
+        },
+        {
+          "t": "Sumber daya",
+          "d": "Energi primer setempat dan bahan bakar yang didatangkan untuk memenuhi kebutuhan modul transformasi dan permintaan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Urutan modul",
+          "t": "Setelah permintaan dihitung, model bergerak ke arah hulu. Modul pertama biasanya penyaluran, yaitu jaringan beserta susutnya. Modul kedua adalah pembangkitan listrik. Pada sistem yang lebih besar ada modul lain di belakangnya, misalnya kilang minyak. Tiap modul menerima permintaan dari modul di hilirnya. Modul itu lalu menghitung masukan yang dibutuhkan dan meneruskannya ke hulu. Rantai ini berakhir di sisi sumber daya."
+        },
+        {
+          "k": "Susut dan pemakaian sendiri",
+          "t": "Listrik yang dibangkitkan tidak semuanya sampai ke pelanggan. Sebagian hilang di jaringan dan sebagian dipakai pembangkit sendiri. Bila susut ditulis sebagai persen dari produksi, rumusnya: produksi = permintaan akhir ÷ (1 − persen susut). Pada kasus contoh, susut dan pemakaian sendiri 9%. Permintaan 45.600 MWh menuntut produksi 50.110 MWh. Kesalahan yang sering terjadi adalah mengalikan permintaan dengan 1,09. Hasil cara itu terlalu kecil."
+        },
+        {
+          "k": "Bauran dan efisiensi pembangkit",
+          "t": "Modul pembangkitan berisi daftar proses, misalnya PLTD dan PLTS. Dalam model akuntansi, Anda menetapkan pembagian produksinya. Cara paling sederhana adalah persen energi tiap proses per tahun. Model lalu menghitung bahan bakar tiap proses dari efisiensinya. Untuk PLTD pada kasus contoh, kebutuhan solarnya 9,72 GJ per MWh, setara efisiensi sekitar 37%. PLTS tidak butuh bahan bakar. Karena itu, tiap persen produksi yang pindah ke PLTS langsung mengurangi solar."
+        },
+        {
+          "k": "Sisi sumber daya",
+          "t": "Kebutuhan bahan bakar dari semua modul dijumlahkan di sisi sumber daya. Di sini dicatat mana yang tersedia setempat dan mana yang harus didatangkan. Untuk pulau kecil, hampir semua BBM didatangkan dari luar. Sumber setempat adalah radiasi matahari, angin, dan biomassa. Hasil bagian ini berguna bagi perencana logistik. Mereka bisa melihat berapa liter solar yang harus diangkut tiap tahun pada tiap skenario, dan berapa yang berkurang bila PLTS dibangun."
+        },
+        {
+          "k": "Batas hitungan transformasi",
+          "t": "Hitungan transformasi dalam model akuntansi bersifat tahunan. Porsi PLTS 30% diterima begitu saja oleh model. Model tidak tahu apakah PLTS berproduksi saat beban membutuhkannya. Model juga tidak menghitung baterai yang diperlukan atau energi yang terbuang. Karena itu, bauran yang dimasukkan sebaiknya berasal dari simulasi per jam, misalnya dari Lab Analisis PLTS + Baterai. Dengan cara itu, model akuntansi dan model simulasi saling menguatkan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bagian",
+          "Masukan dari pengguna",
+          "Yang dihitung model",
+          "Angka contoh skenario dasar 2030"
+        ],
+        "rows": [
+          [
+            "Permintaan",
+            "Aktivitas dan intensitas tiap cabang",
+            "Permintaan energi akhir",
+            "45.600 MWh"
+          ],
+          [
+            "Penyaluran",
+            "Persen susut dan pemakaian sendiri",
+            "Produksi yang dibutuhkan",
+            "9% dari produksi; 50.110 MWh"
+          ],
+          [
+            "Pembangkitan",
+            "Bauran dan efisiensi tiap proses",
+            "Produksi dan bahan bakar tiap proses",
+            "100% PLTD; 9,72 GJ per MWh"
+          ],
+          [
+            "Sumber daya",
+            "Sumber setempat dan yang didatangkan",
+            "Kebutuhan bahan bakar per tahun",
+            "487.069 GJ, sekitar 13,53 juta liter solar"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Skenario dasar 2030 pada kasus contoh: permintaan listrik akhir 45.600 MWh, susut dan pemakaian sendiri 9% dari produksi, dan seluruh produksi dari PLTD. PLTD butuh 9,72 GJ solar per MWh, atau 0,27 liter per kWh. Hitung produksi, kebutuhan solar dalam GJ dan liter, serta kenaikannya terhadap tahun dasar yang memakai 9.731.880 liter.",
+        "langkah": [
+          "Produksi = 45.600 ÷ (1 − 0,09) = 45.600 ÷ 0,91 = 50.110 MWh.",
+          "Kebutuhan solar = 50.110 MWh × 9,72 GJ = 487.069 GJ.",
+          "Volume solar = 50.110.000 kWh × 0,27 liter = 13.529.700 liter.",
+          "Kenaikan volume = 13.529.700 − 9.731.880 = 3.797.820 liter.",
+          "Persen kenaikan = 3.797.820 ÷ 9.731.880 = 39,0%."
+        ],
+        "hasil": "Pada skenario dasar 2030, PLTD harus memproduksi 50.110 MWh dan membakar sekitar 487.069 GJ atau 13,53 juta liter solar. Kebutuhan solar naik 39,0% dibanding tahun dasar, sama dengan kenaikan permintaan karena susut dan efisiensi dianggap tetap."
+      },
+      "tips": [
+        "Periksa efisiensi PLTD tahun dasar dari catatan bahan bakar dan produksi yang sebenarnya. Efisiensi dari brosur mesin biasanya lebih baik daripada kenyataan di lapangan.",
+        "Tulis susut jaringan dan pemakaian sendiri sebagai dua angka terpisah bila datanya ada. Program penurunan susut hanya menyentuh jaringan, bukan pemakaian sendiri pembangkit."
+      ],
+      "cek": [
+        {
+          "q": "Permintaan akhir 9.200 MWh dan susut 8% dari produksi. Berapa produksi yang dibutuhkan?",
+          "a": "Produksi = 9.200 ÷ (1 − 0,08) = 9.200 ÷ 0,92 = 10.000 MWh. Pembaginya 0,92 karena susut dihitung sebagai bagian dari produksi."
+        },
+        {
+          "q": "Mengapa porsi PLTS dalam model akuntansi sebaiknya diambil dari simulasi per jam?",
+          "a": "Karena model akuntansi menerima porsi itu tanpa memeriksa waktu produksi dan beban. Simulasi per jam memastikan porsi itu bisa dicapai, lengkap dengan baterai dan energi terbuangnya."
+        },
+        {
+          "q": "PLTD memproduksi 1.000 MWh dengan kebutuhan 9,72 GJ per MWh. Berapa kebutuhan solarnya?",
+          "a": "Kebutuhan solar = 1.000 × 9,72 = 9.720 GJ. Dengan nilai kalor contoh 36 MJ per liter, itu setara 270.000 liter."
+        }
+      ]
+    },
+    {
+      "h": "4. Faktor emisi dan perhitungan emisi",
+      "intinya": "Emisi dihitung dengan mengalikan energi bahan bakar yang dibakar dengan faktor emisinya. Faktor emisi CO2 bergantung pada jenis bahan bakar. Untuk minyak solar, nilai bawaan Pedoman IPCC 2006 adalah 74,1 kg CO2 per GJ.",
+      "istilah": [
+        {
+          "t": "Faktor emisi",
+          "d": "Massa gas yang dilepas per satuan energi bahan bakar yang dibakar, misalnya kg CO2 per GJ."
+        },
+        {
+          "t": "Nilai bawaan IPCC",
+          "d": "Faktor emisi umum dari Pedoman IPCC 2006 yang dipakai bila faktor khusus negara atau lokasi tidak tersedia."
+        },
+        {
+          "t": "Intensitas emisi listrik",
+          "d": "Emisi per kWh listrik. Bisa dihitung per kWh yang diproduksi atau per kWh yang terjual."
+        },
+        {
+          "t": "CO2 ekuivalen",
+          "d": "Satuan gabungan untuk beberapa gas rumah kaca, setelah tiap gas dikali potensi pemanasan globalnya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Rumus dasar emisi",
+          "t": "Emisi dari pembakaran dihitung dengan rumus sederhana: emisi = energi bahan bakar × faktor emisi. Energi bahan bakar sudah tersedia dari modul transformasi dan dari pohon permintaan. Faktor emisi ditempelkan pada tiap pasangan teknologi dan bahan bakar. Karena itu, emisi mengikuti hitungan energi secara otomatis. Bila bahan bakar suatu skenario turun, emisinya ikut turun. LEAP menyediakan pustaka faktor emisi, termasuk nilai bawaan IPCC, agar pengguna tidak mengetik satu per satu."
+        },
+        {
+          "k": "Dari mana faktor emisi berasal",
+          "t": "Faktor emisi CO2 bergantung pada kandungan karbon bahan bakar. Pedoman IPCC 2006 memberi nilai bawaan per jenis bahan bakar atas dasar nilai kalor bersih. Untuk minyak solar nilainya 74,1 kg CO2 per GJ. Bensin 69,3, LPG 63,1, dan gas alam 56,1 kg CO2 per GJ. Bila tersedia faktor khusus negara, pakai faktor itu dan catat sumbernya. Pastikan dasar nilai kalornya sama dengan yang dipakai di neraca energi Anda."
+        },
+        {
+          "k": "Gas selain CO2 dan biomassa",
+          "t": "Pembakaran juga melepas sedikit metana dan dinitrogen oksida. Keduanya biasanya digabung dengan CO2 menjadi CO2 ekuivalen memakai potensi pemanasan global. Untuk pembangkit berbahan bakar minyak, sumbangan dua gas itu kecil dibanding CO2. Modul ini hanya menghitung CO2 agar hitungan mudah diikuti. Biomassa diperlakukan khusus. Dalam inventarisasi menurut Pedoman IPCC, CO2 dari pembakaran biomassa dilaporkan terpisah dan tidak dijumlahkan ke total sektor energi."
+        },
+        {
+          "k": "Intensitas emisi listrik",
+          "t": "Selain total emisi, pembaca sering meminta emisi per kWh. Untuk PLTD contoh, kebutuhan solarnya 9,72 MJ per kWh. Dikali 74,1 gram CO2 per MJ, hasilnya sekitar 720 gram CO2 per kWh produksi. Per kWh terjual angkanya lebih tinggi, yaitu sekitar 791 gram, karena ada susut. Sebutkan selalu dasar yang Anda pakai. Intensitas per kWh memudahkan perbandingan antar-skenario dan antar-sistem yang ukurannya berbeda."
+        },
+        {
+          "k": "Batas hitungan emisi",
+          "t": "Hitungan ini hanya mencakup emisi langsung dari pembakaran di dalam batas sistem. Emisi dari pengangkutan solar ke pulau dan dari pembuatan modul PLTS tidak termasuk. Itu wilayah analisis daur hidup, yang metodenya berbeda. Tuliskan batas ini dalam laporan. Bila tidak, pembaca bisa mengira PLTS dihitung tanpa emisi sama sekali. Tulis juga apakah yang dilaporkan hanya CO2 atau CO2 ekuivalen."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bahan bakar",
+          "Faktor emisi CO2 bawaan IPCC 2006 (kg per GJ)",
+          "Catatan"
+        ],
+        "rows": [
+          [
+            "Minyak solar",
+            "74,1",
+            "Bahan bakar PLTD pada kasus contoh"
+          ],
+          [
+            "Bensin",
+            "69,3",
+            "Transportasi darat dan perahu motor"
+          ],
+          [
+            "Minyak tanah",
+            "71,9",
+            "Memasak dan penerangan"
+          ],
+          [
+            "LPG",
+            "63,1",
+            "Memasak"
+          ],
+          [
+            "Gas alam",
+            "56,1",
+            "Paling rendah di antara bahan bakar fosil pada daftar ini"
+          ],
+          [
+            "Kayu bakar",
+            "112,0",
+            "Dilaporkan terpisah, tidak dijumlahkan ke total sektor energi"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada tahun dasar 2024 kasus contoh, PLTD membakar solar 350.348 GJ untuk produksi 36.044 MWh dan penjualan 32.800 MWh. Pada skenario dasar 2030, kebutuhan solarnya 487.069 GJ. Faktor emisi solar 74,1 kg CO2 per GJ. Hitung emisi kedua tahun dan intensitas emisi tahun dasar per kWh produksi dan per kWh terjual.",
+        "langkah": [
+          "Emisi 2024 = 350.348 GJ × 74,1 kg = 25.960.787 kg, atau sekitar 25.961 ton CO2.",
+          "Emisi 2030 skenario dasar = 487.069 GJ × 74,1 kg = 36.091.813 kg, atau sekitar 36.092 ton CO2.",
+          "Intensitas per kWh produksi = 25.961.000 kg ÷ 36.044.000 kWh = 0,720 kg CO2 per kWh.",
+          "Cek dengan jalur lain: 9,72 MJ per kWh × 74,1 gram per MJ = 720 gram per kWh.",
+          "Intensitas per kWh terjual = 25.961.000 kg ÷ 32.800.000 kWh = 0,791 kg CO2 per kWh."
+        ],
+        "hasil": "Emisi CO2 pembangkitan sekitar 25.961 ton pada 2024 dan 36.092 ton pada skenario dasar 2030. Intensitasnya 0,720 kg per kWh produksi atau 0,791 kg per kWh terjual. Selama seluruh listrik dari PLTD, intensitas ini tidak berubah."
+      },
+      "tips": [
+        "Untuk pelaporan resmi di Indonesia, tanyakan dulu faktor emisi yang ditetapkan instansi berwenang untuk bahan bakar dan sistem kelistrikan terkait. Nilai bawaan IPCC dipakai bila faktor khusus belum ada.",
+        "Simpan faktor emisi dalam satu tabel bersama satuan dan dasar nilai kalornya. Kesalahan paling sering adalah mencampur faktor per GJ dengan faktor per liter atau per kilogram."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah pembangkit membakar 100.000 GJ solar. Berapa emisi CO2-nya dengan faktor 74,1 kg per GJ?",
+          "a": "Emisi = 100.000 × 74,1 = 7.410.000 kg, atau 7.410 ton CO2. Hitungan ini hanya mencakup CO2 dari pembakaran langsung."
+        },
+        {
+          "q": "Mengapa intensitas emisi per kWh terjual lebih tinggi daripada per kWh produksi?",
+          "a": "Karena emisi yang sama dibagi energi yang lebih kecil. Sebagian produksi hilang sebagai susut dan pemakaian sendiri, sehingga kWh yang terjual lebih sedikit daripada kWh yang diproduksi."
+        },
+        {
+          "q": "Apa yang tidak tercakup dalam hitungan emisi pembakaran langsung?",
+          "a": "Emisi di luar batas sistem, misalnya dari pengangkutan bahan bakar ke pulau dan dari pembuatan peralatan seperti modul PLTS. Emisi itu dibahas dalam analisis daur hidup."
+        }
+      ]
+    },
+    {
+      "h": "5. Skenario dasar dan skenario kebijakan",
+      "intinya": "Skenario dasar menggambarkan masa depan tanpa kebijakan baru dan menjadi pembanding. Skenario kebijakan mewarisi semua asumsi skenario dasar, lalu mengubah beberapa saja. Selisih keduanya pada tahun yang sama adalah dampak kebijakan.",
+      "istilah": [
+        {
+          "t": "Skenario dasar",
+          "d": "Skenario pembanding yang meneruskan kecenderungan dan rencana yang sudah pasti, tanpa kebijakan baru. Sering disebut baseline."
+        },
+        {
+          "t": "Skenario kebijakan",
+          "d": "Skenario yang menambahkan satu atau beberapa langkah kebijakan di atas skenario dasar."
+        },
+        {
+          "t": "Pewarisan",
+          "d": "Cara menyusun skenario dengan mengambil semua asumsi skenario induk, lalu hanya menuliskan asumsi yang berbeda."
+        }
+      ],
+      "p": [
+        {
+          "k": "Peran skenario dasar",
+          "t": "Skenario dasar menjawab pertanyaan: apa yang terjadi bila tidak ada kebijakan baru? Isinya kelanjutan kecenderungan dan rencana yang sudah pasti. Skenario ini bukan ramalan dan bukan pilihan terburuk. Fungsinya menjadi garis pembanding. Dampak sebuah kebijakan diukur sebagai selisih terhadap skenario dasar pada tahun yang sama. Karena itu, skenario dasar harus disusun secermat skenario kebijakan. Skenario dasar yang terlalu tinggi membuat semua kebijakan tampak berhasil."
+        },
+        {
+          "k": "Pewarisan asumsi",
+          "t": "Skenario kebijakan sebaiknya tidak dibangun dari nol. LEAP memakai pewarisan: skenario baru mengambil semua asumsi skenario induknya. Anda hanya menulis asumsi yang berubah. Cara ini punya dua manfaat. Pertama, perbedaan antar-skenario jelas terlihat dan mudah didokumentasikan. Kedua, bila skenario dasar diperbaiki, semua skenario turunannya ikut diperbarui. Tanpa pewarisan, dua skenario bisa berbeda karena salah ketik, bukan karena kebijakan."
+        },
+        {
+          "k": "Tiga tempat kebijakan bekerja",
+          "t": "Kebijakan bisa masuk di tiga tempat. Di sisi permintaan, kebijakan efisiensi menurunkan intensitas energi. Peralihan bahan bakar, seperti kompor induksi, memindahkan permintaan dari satu cabang ke cabang lain. Di sisi transformasi, kebijakan menurunkan susut atau mengubah bauran pembangkitan. Di sisi sumber daya, kebijakan mengubah asal bahan bakar. Tiap langkah ditulis sebagai perubahan asumsi dengan tahun mulainya. Dengan begitu, model menunjukkan kapan dampaknya mulai terasa."
+        },
+        {
+          "k": "Menjaga konsistensi",
+          "t": "Langkah kebijakan sering saling terkait. Kompor induksi mengurangi LPG, tetapi menambah permintaan listrik. Bila listrik tambahan itu berasal dari PLTD, sebagian penurunan emisi hilang. Kendaraan listrik punya pola yang sama. Periksa setiap peralihan bahan bakar di kedua sisinya. Periksa juga kecocokan dengan skenario prakiraan beban. Beban baru yang ada di skenario dasar prakiraan harus muncul juga di skenario dasar model ini, dengan tahun masuk yang sama."
+        },
+        {
+          "k": "Skenario kebijakan pada kasus contoh",
+          "t": "Skenario kebijakan contoh memuat tiga langkah sampai 2030. Program efisiensi menurunkan permintaan akhir 5%, menjadi 43.320 MWh. Perbaikan jaringan menurunkan susut dan pemakaian sendiri dari 9% menjadi 8%. PLTS dan baterai memasok 30% produksi. Hasilnya, produksi PLTD turun menjadi 32.961 MWh dan emisi menjadi 23.740 ton CO2. Semua ini angka contoh. Porsi 30% perlu dibuktikan dulu dengan simulasi per jam sebelum dipakai dalam studi nyata."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Asumsi",
+          "Skenario dasar",
+          "Skenario kebijakan"
+        ],
+        "rows": [
+          [
+            "Pertumbuhan pelanggan dan intensitas",
+            "Sesuai pohon permintaan",
+            "Diwarisi dari skenario dasar"
+          ],
+          [
+            "Beban baru",
+            "Cold storage 200 kW (2026), garam 600 kW (2027)",
+            "Diwarisi dari skenario dasar"
+          ],
+          [
+            "Efisiensi peralatan",
+            "Tanpa program baru",
+            "Permintaan akhir 5% lebih rendah pada 2030"
+          ],
+          [
+            "Susut dan pemakaian sendiri",
+            "9% dari produksi",
+            "8% dari produksi pada 2030"
+          ],
+          [
+            "Bauran pembangkitan 2030",
+            "100% PLTD",
+            "PLTS dan baterai 30%, PLTD 70%"
+          ],
+          [
+            "Faktor emisi solar",
+            "74,1 kg CO2 per GJ",
+            "Diwarisi dari skenario dasar"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Skenario kebijakan 2030 pada kasus contoh: permintaan akhir 5% lebih rendah daripada skenario dasar 45.600 MWh, susut dan pemakaian sendiri 8% dari produksi, dan PLTS memasok 30% produksi. PLTD melepas 0,72025 ton CO2 per MWh produksi, yaitu 9,72 GJ × 74,1 kg. Emisi skenario dasar 2030 sebesar 36.092 ton. Hitung emisi skenario kebijakan dan penurunannya.",
+        "langkah": [
+          "Permintaan akhir = 45.600 × (1 − 0,05) = 43.320 MWh.",
+          "Produksi = 43.320 ÷ (1 − 0,08) = 43.320 ÷ 0,92 = 47.087 MWh.",
+          "Produksi PLTS = 30% × 47.087 = 14.126 MWh; produksi PLTD = 47.087 − 14.126 = 32.961 MWh.",
+          "Emisi = 32.961 MWh × 0,72025 ton = 23.740 ton CO2.",
+          "Penurunan terhadap skenario dasar = 36.092 − 23.740 = 12.352 ton CO2.",
+          "Persen penurunan = 12.352 ÷ 36.092 = 34,2%."
+        ],
+        "hasil": "Emisi skenario kebijakan 2030 sekitar 23.740 ton CO2, lebih rendah 12.352 ton atau 34,2% daripada skenario dasar pada tahun yang sama. Emisi ini masih di bawah tahun dasar 2024 yang besarnya 25.961 ton, walau permintaan naik."
+      },
+      "tips": [
+        "Beri nama skenario menurut isinya, misalnya Dasar, Efisiensi, dan Efisiensi + PLTS. Nama seperti Skenario 1 dan Skenario 2 membuat pembaca harus terus membuka lampiran.",
+        "Catat tiap perubahan asumsi dalam satu tabel berisi asumsi, nilai lama, nilai baru, tahun mulai, dan sumbernya. Tabel ini bahan utama saat hasil dipaparkan ke pemerintah daerah."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa dampak kebijakan diukur terhadap skenario dasar pada tahun yang sama, bukan terhadap tahun dasar?",
+          "a": "Karena permintaan terus tumbuh. Perbandingan dengan tahun dasar mencampur pengaruh pertumbuhan dengan pengaruh kebijakan. Skenario dasar pada tahun yang sama memisahkan keduanya."
+        },
+        {
+          "q": "Apa manfaat pewarisan asumsi antar-skenario?",
+          "a": "Perbedaan antar-skenario hanya berasal dari asumsi yang sengaja diubah, sehingga mudah didokumentasikan. Bila skenario dasar diperbaiki, skenario turunannya ikut diperbarui tanpa disusun ulang."
+        },
+        {
+          "q": "Permintaan akhir 20.000 MWh, susut 8% dari produksi, dan PLTS memasok 25% produksi. Berapa produksi PLTD?",
+          "a": "Produksi = 20.000 ÷ 0,92 = 21.739 MWh. Produksi PLTD = 75% × 21.739 = 16.304 MWh, sedangkan PLTS memasok 5.435 MWh."
+        }
+      ]
+    },
+    {
+      "h": "6. Membaca dan memeriksa hasil: permintaan, bauran, dan emisi",
+      "intinya": "Hasil model dibaca dari tiga sisi: permintaan per sektor, bauran dan bahan bakar, serta emisi. Sebelum dipercaya, hasil harus lolos pemeriksaan sederhana. Sumbangan tiap langkah kebijakan diuraikan dengan menambahkannya satu per satu.",
+      "istilah": [
+        {
+          "t": "Penguraian bertahap",
+          "d": "Cara membagi selisih dua skenario ke tiap langkah kebijakan, dengan menambahkan langkah satu per satu dan mencatat perubahan hasilnya."
+        },
+        {
+          "t": "Pengaruh urutan",
+          "d": "Sumbangan sebuah langkah bergantung pada langkah yang sudah diterapkan sebelumnya, sehingga urutan penguraian harus disebut."
+        },
+        {
+          "t": "Cek kewajaran",
+          "d": "Pemeriksaan cepat apakah hasil masuk akal, misalnya neraca energi tertutup dan efisiensi berada dalam rentang yang lazim."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tiga sisi hasil",
+          "t": "Mulailah dari permintaan. Lihat sektor mana yang tumbuh paling cepat dan apakah beban baru muncul pada tahun yang benar. Lalu lihat sisi pasokan: produksi, bauran pembangkitan, dan bahan bakar yang harus didatangkan. Terakhir lihat emisi, baik totalnya maupun per kWh. Pada kasus contoh, permintaan 2030 naik 39% dari tahun dasar. Pada skenario dasar, solar dan emisi ikut naik 39%. Pada skenario kebijakan, emisi justru turun di bawah tahun dasar."
+        },
+        {
+          "k": "Pemeriksaan sebelum percaya",
+          "t": "Ada empat pemeriksaan cepat. Pertama, hasil tahun dasar harus cocok dengan statistik. Kedua, neraca energi tiap tahun harus tertutup: produksi dikurangi susut sama dengan permintaan. Ketiga, efisiensi dan intensitas harus berada dalam rentang yang wajar. Keempat, semua skenario harus sama persis pada tahun dasar. Bila dua skenario sudah berbeda di tahun dasar, ada asumsi yang salah tempat. Pemeriksaan ini hanya butuh beberapa menit dan mencegah kesalahan besar."
+        },
+        {
+          "k": "Menguraikan sumbangan tiap langkah",
+          "t": "Pembaca hampir selalu bertanya langkah mana yang paling berpengaruh. Caranya, tambahkan langkah kebijakan satu per satu dan catat emisi tiap tahap. Pada kasus contoh, efisiensi menurunkan emisi 1.805 ton. Penurunan susut menambah 373 ton. PLTS menambah 10.174 ton. Jumlahnya 12.352 ton, sama dengan selisih total. Jelas bahwa PLTS adalah penyumbang terbesar. Namun, angka tiap langkah bergantung pada urutan yang dipakai."
+        },
+        {
+          "k": "Pengaruh urutan",
+          "t": "Coba balik urutannya. Bila PLTS 30% diterapkan lebih dulu pada skenario dasar, sumbangannya menjadi 10.828 ton, bukan 10.174 ton. Sebabnya, PLTS dihitung dari produksi yang belum dikurangi efisiensi dan perbaikan susut. Langkah yang diterapkan belakangan selalu bekerja pada sistem yang sudah lebih kecil. Tidak ada urutan yang paling benar. Yang penting, urutan disebut dalam laporan dan dipakai secara konsisten di semua tahun."
+        },
+        {
+          "k": "Menyajikan hasil",
+          "t": "Sajikan hasil sebagai perbandingan, bukan angka tunggal. Tampilkan skenario dasar dan skenario kebijakan berdampingan untuk tahun yang sama. Sertakan satuan, tahun, dan batas hitungan emisi. Jelaskan bahwa model ini menunjukkan akibat dari asumsi, bukan jaminan hasil. Sebutkan asumsi yang paling menentukan, misalnya porsi PLTS. Tunjukkan juga apa yang terjadi bila asumsi itu hanya tercapai separuhnya. Cara penyajian ini membantu pengambil keputusan melihat risikonya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Besaran (angka contoh)",
+          "Tahun dasar 2024",
+          "Skenario dasar 2030",
+          "Skenario kebijakan 2030"
+        ],
+        "rows": [
+          [
+            "Permintaan listrik akhir (MWh)",
+            "32.800",
+            "45.600",
+            "43.320"
+          ],
+          [
+            "Produksi total (MWh)",
+            "36.044",
+            "50.110",
+            "47.087"
+          ],
+          [
+            "Produksi PLTD (MWh)",
+            "36.044",
+            "50.110",
+            "32.961"
+          ],
+          [
+            "Produksi PLTS (MWh)",
+            "0",
+            "0",
+            "14.126"
+          ],
+          [
+            "Solar (GJ)",
+            "350.348",
+            "487.069",
+            "320.381"
+          ],
+          [
+            "Emisi CO2 (ton)",
+            "25.961",
+            "36.092",
+            "23.740"
+          ],
+          [
+            "Emisi per kWh terjual (kg CO2)",
+            "0,791",
+            "0,791",
+            "0,548"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Emisi skenario dasar 2030 pada kasus contoh 36.092 ton CO2 dan skenario kebijakan 23.740 ton. PLTD melepas 0,72025 ton CO2 per MWh produksi. Uraikan penurunan 12.352 ton menjadi sumbangan tiga langkah dengan urutan: efisiensi (permintaan 43.320 MWh), penurunan susut dari 9% menjadi 8%, lalu PLTS 30% produksi.",
+        "langkah": [
+          "Tahap 1, efisiensi saja: produksi = 43.320 ÷ 0,91 = 47.604 MWh; emisi = 47.604 × 0,72025 = 34.287 ton.",
+          "Sumbangan efisiensi = 36.092 − 34.287 = 1.805 ton.",
+          "Tahap 2, tambah penurunan susut: produksi = 43.320 ÷ 0,92 = 47.087 MWh; emisi = 47.087 × 0,72025 = 33.914 ton.",
+          "Sumbangan penurunan susut = 34.287 − 33.914 = 373 ton.",
+          "Tahap 3, tambah PLTS 30%: emisi = 23.740 ton; sumbangan PLTS = 33.914 − 23.740 = 10.174 ton.",
+          "Periksa jumlah: 1.805 + 373 + 10.174 = 12.352 ton, sama dengan selisih total."
+        ],
+        "hasil": "Dengan urutan ini, efisiensi menyumbang 1.805 ton, penurunan susut 373 ton, dan PLTS 10.174 ton dari total 12.352 ton CO2. PLTS menyumbang lebih dari 80% penurunan. Bila urutannya diubah, pembagiannya ikut berubah, tetapi jumlahnya tetap."
+      },
+      "tips": [
+        "Buat satu grafik batang bertingkat yang menunjukkan emisi skenario dasar, sumbangan tiap langkah, dan emisi skenario kebijakan. Tuliskan urutan penguraian di bawah grafik itu.",
+        "Sebelum memaparkan hasil, minta rekan menghitung ulang satu tahun dengan kalkulator dari asumsi tertulis. Bila hasilnya sama, dokumentasi asumsi Anda sudah cukup jelas."
+      ],
+      "cek": [
+        {
+          "q": "Emisi skenario dasar 50.000 ton dan skenario kebijakan 41.000 ton pada tahun yang sama. Berapa persen penurunannya?",
+          "a": "Penurunan = 50.000 − 41.000 = 9.000 ton. Dibagi 50.000 hasilnya 18%. Pembaginya emisi skenario dasar, bukan emisi skenario kebijakan."
+        },
+        {
+          "q": "Mengapa sumbangan tiap langkah kebijakan bergantung pada urutan penguraian?",
+          "a": "Karena langkah yang diterapkan belakangan bekerja pada sistem yang sudah diperkecil langkah sebelumnya. Sumbangannya menjadi lebih kecil dibanding bila langkah itu diterapkan lebih dulu."
+        },
+        {
+          "q": "Apa tanda bahwa ada asumsi yang salah tempat di antara dua skenario?",
+          "a": "Hasil kedua skenario sudah berbeda pada tahun dasar. Semua skenario seharusnya sama persis pada tahun dasar, karena perbedaan asumsi baru berlaku pada tahun-tahun sesudahnya."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa ciri utama model akuntansi skenario seperti LEAP dibanding model optimasi?",
+      "o": [
+        "model itu mencari sendiri bauran pembangkit yang biayanya paling rendah",
+        "model itu menghitung akibat dari asumsi yang ditetapkan pengguna, tanpa mencari sendiri bauran berbiaya terendah",
+        "model itu hanya bisa dipakai untuk menghitung beban puncak per jam",
+        "model itu tidak membutuhkan data tahun dasar"
+      ],
+      "a": 1,
+      "x": "Model akuntansi skenario menelusuri akibat dari asumsi pengguna tentang permintaan, bauran, dan efisiensi. Mencari bauran berbiaya terendah adalah tugas model optimasi seperti OSeMOSYS dan TIMES. Model akuntansi bekerja dengan energi tahunan, bukan beban per jam. Data tahun dasar tetap wajib, karena semua skenario berangkat dari sana."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana permintaan energi dihitung untuk cabang terbawah sebuah pohon permintaan?",
+      "o": [
+        "kapasitas pembangkit dikalikan jam operasi",
+        "harga energi dikalikan jumlah penduduk",
+        "emisi dibagi faktor emisi",
+        "tingkat aktivitas dikalikan intensitas energi"
+      ],
+      "a": 3,
+      "x": "Pada cabang terbawah, permintaan energi sama dengan tingkat aktivitas dikali intensitas energi, misalnya jumlah pelanggan dikali kWh per pelanggan. Kapasitas dikali jam operasi adalah hitungan produksi pembangkit, bukan permintaan. Harga dikali penduduk tidak menghasilkan energi. Emisi dibagi faktor emisi adalah hitungan mundur yang tidak dipakai untuk menyusun permintaan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa peran modul transformasi dalam model akuntansi energi?",
+      "o": [
+        "mengubah permintaan energi akhir menjadi kebutuhan pembangkitan dan bahan bakar, dengan memperhitungkan susut dan efisiensi",
+        "menetapkan tarif listrik untuk tiap golongan pelanggan",
+        "meramal pertumbuhan penduduk dan PDRB",
+        "menghitung jumlah pelanggan baru tiap tahun"
+      ],
+      "a": 0,
+      "x": "Modul transformasi menerima permintaan energi akhir, menambahkan susut, membagi produksi ke pembangkit, dan menghitung bahan bakar dari efisiensi tiap pembangkit. Tarif listrik bukan keluaran modul ini. Penduduk dan PDRB adalah masukan dari luar model. Jumlah pelanggan termasuk tingkat aktivitas di sisi permintaan, bukan di sisi transformasi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan faktor emisi dalam perhitungan emisi sektor energi?",
+      "o": [
+        "persen energi yang hilang di jaringan distribusi",
+        "jumlah bahan bakar yang dipakai per kWh listrik",
+        "massa gas yang dilepas per satuan energi bahan bakar yang dibakar, misalnya kg CO2 per GJ",
+        "batas emisi tertinggi yang diizinkan pemerintah"
+      ],
+      "a": 2,
+      "x": "Faktor emisi adalah massa gas yang dilepas per satuan energi bahan bakar, misalnya 74,1 kg CO2 per GJ untuk minyak solar. Persen energi yang hilang di jaringan adalah susut. Bahan bakar per kWh adalah konsumsi spesifik atau kebalikan efisiensi. Batas emisi yang diizinkan adalah ketentuan peraturan, bukan sifat bahan bakar."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa fungsi skenario dasar dalam sebuah studi skenario energi?",
+      "o": [
+        "menjadi ramalan pasti tentang masa depan",
+        "menjadi pembanding yang menggambarkan keadaan tanpa kebijakan baru, sehingga dampak skenario kebijakan bisa diukur",
+        "menjadi skenario dengan emisi paling rendah",
+        "menjadi pengganti data statistik tahun dasar"
+      ],
+      "a": 1,
+      "x": "Skenario dasar meneruskan kecenderungan dan rencana yang sudah pasti, tanpa kebijakan baru. Dampak kebijakan diukur sebagai selisih terhadapnya pada tahun yang sama. Skenario dasar bukan ramalan pasti. Emisinya biasanya paling tinggi, bukan paling rendah. Statistik tahun dasar tetap dibutuhkan, karena skenario dasar pun berangkat dari sana."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa data tahun dasar perlu dikalibrasi sebelum skenario dijalankan?",
+      "o": [
+        "agar model berjalan lebih cepat di komputer",
+        "agar emisi skenario kebijakan menjadi lebih rendah",
+        "agar faktor emisi tidak perlu dicatat sumbernya",
+        "agar hasil model untuk tahun dasar cocok dengan statistik, sehingga proyeksi berangkat dari titik yang benar"
+      ],
+      "a": 3,
+      "x": "Kalibrasi memastikan jumlah permintaan, produksi, dan bahan bakar hasil model pada tahun dasar cocok dengan statistik. Bila titik awalnya salah, semua tahun proyeksi ikut salah. Kalibrasi tidak terkait kecepatan komputer. Kalibrasi tidak boleh dipakai untuk membuat satu skenario tampak lebih baik. Sumber faktor emisi tetap harus dicatat."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah cabang rumah tangga berisi 5.000 pelanggan dengan intensitas 600 kWh per pelanggan per tahun (angka contoh). Berapa permintaan listrik cabang itu?",
+      "o": [
+        "300 MWh",
+        "8.333 MWh",
+        "3.000 MWh",
+        "30.000 MWh"
+      ],
+      "a": 2,
+      "x": "Permintaan = 5.000 × 600 kWh = 3.000.000 kWh, atau 3.000 MWh per tahun. Angka 300 MWh dan 30.000 MWh muncul karena salah mengubah kWh ke MWh. Angka 8.333 MWh muncul bila jumlah pelanggan dibagi 0,6, yang bukan rumus aktivitas kali intensitas."
+    },
+    {
+      "t": "hitung",
+      "q": "Permintaan listrik akhir 12.000 MWh, sedangkan susut jaringan dan pemakaian sendiri 8% dari produksi (angka contoh). Berapa produksi yang dibutuhkan?",
+      "o": [
+        "13.043 MWh",
+        "12.960 MWh",
+        "11.040 MWh",
+        "13.333 MWh"
+      ],
+      "a": 0,
+      "x": "Produksi = 12.000 ÷ (1 − 0,08) = 12.000 ÷ 0,92 = 13.043 MWh. Angka 12.960 MWh muncul bila permintaan dikali 1,08, yang berlaku hanya bila susut dihitung dari penjualan. Angka 11.040 MWh muncul bila permintaan dikali 0,92, padahal produksi harus lebih besar. Angka 13.333 MWh memakai susut 10%, bukan 8%."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah PLTD memproduksi 20.000 MWh dengan kebutuhan solar 9,72 GJ per MWh (angka contoh). Jika faktor emisi solar 74,1 kg CO2 per GJ, berapa emisi CO2-nya?",
+      "o": [
+        "194.400 ton",
+        "1.482 ton",
+        "144.050 ton",
+        "14.405 ton"
+      ],
+      "a": 3,
+      "x": "Energi solar = 20.000 × 9,72 = 194.400 GJ. Emisi = 194.400 × 74,1 = 14.405.040 kg, atau sekitar 14.405 ton CO2. Angka 194.400 adalah energi solar dalam GJ, bukan emisi. Angka 1.482 ton muncul bila MWh langsung dikali faktor emisi tanpa kebutuhan solar. Angka 144.050 ton muncul karena salah mengubah kg ke ton."
+    },
+    {
+      "t": "hitung",
+      "q": "Jumlah pelanggan bisnis 40.000 pada tahun dasar dan tumbuh 3% per tahun (angka contoh). Berapa jumlahnya lima tahun kemudian?",
+      "o": [
+        "46.000 pelanggan",
+        "46.371 pelanggan",
+        "41.200 pelanggan",
+        "34.349 pelanggan"
+      ],
+      "a": 1,
+      "x": "Jumlah tahun kelima = 40.000 × 1,03^5 = 40.000 × 1,15927 = 46.371 pelanggan. Angka 46.000 muncul bila pertumbuhan dihitung lurus, yaitu 5 × 3% = 15%, tanpa pemajemukan. Angka 41.200 hanya menghitung satu tahun. Angka 34.349 muncul bila jumlahnya turun 3% per tahun, bukan naik."
+    },
+    {
+      "t": "hitung",
+      "q": "Emisi sebuah sistem pada skenario dasar 36.000 ton CO2 dan pada skenario kebijakan 23.400 ton untuk tahun yang sama (angka contoh). Berapa persen penurunannya terhadap skenario dasar?",
+      "o": [
+        "35%",
+        "53,8%",
+        "65%",
+        "12,6%"
+      ],
+      "a": 0,
+      "x": "Penurunan = 36.000 − 23.400 = 12.600 ton. Persen penurunan = 12.600 ÷ 36.000 = 35%. Angka 53,8% muncul bila selisih dibagi emisi skenario kebijakan, padahal pembaginya skenario dasar. Angka 65% adalah bagian emisi yang tersisa. Angka 12,6% muncul bila selisih dalam ribuan ton keliru dibaca sebagai persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Produksi listrik sebuah pulau 30.000 MWh, dan 30% di antaranya dipasok PLTS. Jika PLTD butuh 9,72 GJ solar per MWh (angka contoh), berapa kebutuhan solarnya?",
+      "o": [
+        "291.600 GJ",
+        "87.480 GJ",
+        "204.120 GJ",
+        "2.160 GJ"
+      ],
+      "a": 2,
+      "x": "Produksi PLTD = 70% × 30.000 = 21.000 MWh. Kebutuhan solar = 21.000 × 9,72 = 204.120 GJ. Angka 291.600 GJ menganggap seluruh produksi dari PLTD. Angka 87.480 GJ menghitung bagian PLTS, yang justru tidak butuh solar. Angka 2.160 GJ muncul bila produksi PLTD dibagi 9,72, padahal harus dikali."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah sistem menjual 32.800 MWh dan melepas 25.961 ton CO2 dari pembangkitan setahun (angka contoh). Berapa intensitas emisinya per kWh terjual?",
+      "o": [
+        "1,263 kg CO2 per kWh",
+        "0,720 kg CO2 per kWh",
+        "7,91 kg CO2 per kWh",
+        "0,791 kg CO2 per kWh"
+      ],
+      "a": 3,
+      "x": "Intensitas = 25.961.000 kg ÷ 32.800.000 kWh = 0,791 kg CO2 per kWh terjual. Angka 1,263 muncul bila energi dibagi emisi, yaitu terbalik. Angka 0,720 adalah intensitas per kWh produksi, yang pembaginya lebih besar karena belum dikurangi susut. Angka 7,91 muncul karena salah menggeser koma saat mengubah satuan."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil model untuk tahun dasar menunjukkan penjualan listrik 36.500 MWh, padahal statistik mencatat 32.800 MWh. Apa langkah yang paling tepat?",
+      "o": [
+        "melanjutkan ke skenario, karena selisih tahun dasar tidak berpengaruh",
+        "memeriksa dan memperbaiki tingkat aktivitas serta intensitas tiap cabang sampai hasil tahun dasar mendekati statistik",
+        "mengganti angka statistik dengan hasil model",
+        "menurunkan faktor emisi agar emisi tetap sama"
+      ],
+      "a": 1,
+      "x": "Selisih lebih dari 11% menunjukkan model belum terkalibrasi. Aktivitas dan intensitas tiap cabang harus diperiksa terhadap sumber datanya sampai jumlahnya mendekati statistik. Melanjutkan ke skenario membawa kesalahan ke semua tahun. Statistik adalah patokan, bukan sebaliknya. Mengubah faktor emisi tidak memperbaiki permintaan dan malah menambah kesalahan baru."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis menambahkan kompor induksi ke skenario kebijakan, tetapi lupa menaikkan permintaan listrik rumah tangga. Apa akibatnya terhadap hasil model?",
+      "o": [
+        "emisi dari LPG turun, tetapi tambahan pembangkitan dan emisi PLTD tidak terhitung, sehingga penurunan emisi terlalu besar",
+        "tidak ada akibat, karena kompor induksi tidak memakai energi",
+        "emisi skenario kebijakan menjadi terlalu tinggi",
+        "permintaan LPG otomatis naik"
+      ],
+      "a": 0,
+      "x": "Peralihan bahan bakar harus dicatat di dua sisi. LPG berkurang, tetapi listrik bertambah. Bila tambahan listrik tidak dimasukkan, produksi PLTD dan emisinya tidak ikut naik, sehingga penurunan emisi terlalu besar. Kompor induksi tetap memakai energi listrik. Emisi menjadi terlalu rendah, bukan terlalu tinggi. Permintaan LPG turun, bukan naik."
+    },
+    {
+      "t": "kasus",
+      "q": "Skenario kebijakan memuat tiga langkah sekaligus: efisiensi, penurunan susut, dan PLTS. Pembaca ingin tahu sumbangan tiap langkah. Apa cara yang tepat?",
+      "o": [
+        "membagi total penurunan emisi sama rata ke tiga langkah",
+        "melaporkan total penurunan saja dan menolak menguraikannya",
+        "menambahkan langkah satu per satu, mencatat emisi tiap tahap, dan menyebut urutan yang dipakai",
+        "menghitung tiap langkah terhadap tahun dasar, lalu menjumlahkannya"
+      ],
+      "a": 2,
+      "x": "Penguraian bertahap menambahkan satu langkah setiap kali dan mencatat perubahan emisinya. Urutan harus disebut, karena sumbangan tiap langkah bergantung pada langkah sebelumnya. Membagi sama rata tidak punya dasar hitung. Menolak menguraikan menghilangkan informasi penting. Menghitung terhadap tahun dasar mencampur pertumbuhan permintaan dengan pengaruh kebijakan."
+    },
+    {
+      "t": "kasus",
+      "q": "Model akuntansi menunjukkan PLTS memasok 60% energi pada 2035, sesuai masukan pengguna. Apa yang belum dijamin oleh hasil itu?",
+      "o": [
+        "bahwa emisi dihitung dengan faktor emisi",
+        "bahwa permintaan dihitung dari aktivitas dan intensitas",
+        "bahwa susut ikut diperhitungkan",
+        "bahwa bauran itu layak dioperasikan jam demi jam dan berbiaya terendah"
+      ],
+      "a": 3,
+      "x": "Model akuntansi menerima porsi 60% sebagai masukan dan hanya menghitung akibatnya pada bahan bakar dan emisi. Model itu tidak memeriksa keseimbangan daya per jam, kebutuhan baterai, energi terbuang, atau biaya. Kelayakan operasi butuh simulasi per jam, dan biaya terendah butuh optimasi atau pencarian ukuran. Tiga pilihan lain memang sudah dikerjakan model akuntansi."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan perhitungan dalam model akuntansi energi ala LEAP?",
+      "o": [
+        "permintaan energi akhir, lalu transformasi, lalu kebutuhan sumber daya, dan emisi dari bahan bakar yang dipakai",
+        "emisi, lalu sumber daya, lalu transformasi, lalu permintaan",
+        "sumber daya, lalu emisi, lalu permintaan, lalu transformasi",
+        "transformasi, lalu permintaan, lalu emisi, lalu sumber daya"
+      ],
+      "a": 0,
+      "x": "Hitungan digerakkan oleh permintaan. Permintaan energi akhir dihitung lebih dulu, lalu modul transformasi menghitung produksi dan bahan bakar, lalu sisi sumber daya mencatat kebutuhan energi primer dan impor. Emisi mengikuti pemakaian bahan bakar. Urutan lain tidak mungkin, karena produksi tidak bisa dihitung sebelum permintaan diketahui."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara menyusun skenario kebijakan yang rapi dalam model akuntansi skenario?",
+      "o": [
+        "menyalin semua angka skenario dasar ke lembar baru, lalu mengetik ulang seluruhnya",
+        "mewariskan semua asumsi skenario dasar, lalu mengubah hanya asumsi yang terkait kebijakan dan mencatat alasannya",
+        "mengubah data tahun dasar agar hasilnya lebih baik",
+        "menghapus skenario dasar setelah skenario kebijakan selesai"
+      ],
+      "a": 1,
+      "x": "Dengan pewarisan, skenario kebijakan hanya memuat asumsi yang berbeda, sehingga selisih hasil benar-benar berasal dari kebijakan. Mengetik ulang seluruh angka membuka peluang salah ketik. Data tahun dasar tidak boleh diubah antar-skenario, karena semua skenario harus sama pada tahun itu. Skenario dasar tetap dibutuhkan sebagai pembanding."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa pemeriksaan yang sebaiknya dilakukan lebih dulu saat membaca hasil sebuah skenario?",
+      "o": [
+        "memilih warna grafik yang paling menarik",
+        "membandingkan hasil dengan negara lain",
+        "memastikan hasil tahun dasar cocok dengan statistik dan neraca energi tiap tahun tertutup",
+        "menghitung rata-rata emisi semua skenario"
+      ],
+      "a": 2,
+      "x": "Hasil baru layak dibaca setelah lolos cek dasar: tahun dasar cocok dengan statistik dan neraca energi tiap tahun tertutup. Tanpa itu, angka permintaan dan emisi bisa salah sejak awal. Tampilan grafik dikerjakan belakangan. Perbandingan dengan negara lain bukan pemeriksaan kebenaran model. Rata-rata emisi semua skenario tidak punya arti."
+    }
+  ]
+}

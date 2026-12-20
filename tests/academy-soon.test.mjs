@@ -62,7 +62,11 @@ assert(/showToast|esaToast/.test(blok), 'jalur coming soon ditutup tanpa memberi
 // --- 4. Energy Modeller lengkap di semua sumbernya ---
 const EM = TRACKS_META.S17;
 assert(EM, 'jalur Energy Modeller (S17) tidak ada di TRACKS_META');
-assert(EM.comingSoon === true, 'Energy Modeller harus bertanda comingSoon');
+// Spesifikasi baru (Desember 2026): Energy Modeller dibuka dengan 18 modul
+// berbasis peran (prakiraan beban, sistem hibrida pulau, perencanaan sistem),
+// jadi penanda comingSoon dicabut.
+assert(!EM.comingSoon, 'Energy Modeller sudah punya kurikulum — penanda comingSoon harus dicabut');
+assert.equal(modul('S17'), 18, 'Energy Modeller harus punya 18 modul');
 assert(/Energy Modeller/i.test(ACADEMY_NAMES.S17 || ''), 'nama Academy S17 belum terdaftar');
 for (const alat of ['LEAP', 'OSeMOSYS', 'HOMER']) {
   assert(EM.desc.includes(alat) || EM.tagline.includes(alat),

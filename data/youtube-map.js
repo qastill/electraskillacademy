@@ -569,6 +569,16 @@ window.YOUTUBE_MAP = {
   '6Y.02': 'ZUMHle9Qdng',
   '6Y.03': 'TMmCOaE-4qI',
   '6Y.04': 'KRuu-t620rA',
+  // ===== S17 · Energy Modeller Academy: video rujukan per modul (dibangkitkan tools/build-materi-s17.mjs) =====
+  '3R.04': 'aXBFKKh54Es',
+  '3R.05': 'b5GqMxej4gQ',
+  '3R.06': 'eGiaVWkbwqs',
+  '3R.07': '6UkXYF0tKDA',
+  '3R.08': '0vtRKLVNhQ8',
+  '4R.01': 'ICTHvKMfjEM',
+  '5R.03': '4Wj-qQPoLLU',
+  '5R.04': 'pkmpPT2b96w',
+  '5R.05': 'nXruTCa_pyA',
 };
 
 // Playlist channel (opsional) — dipakai untuk tombol "Buka playlist di YouTube"

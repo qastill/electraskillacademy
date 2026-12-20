@@ -119,7 +119,7 @@ for (const [t, a] of Object.entries(K.academy)) {
   // K3 dasar hanya jadi bekal di K3 Listrik Academy, karena itu memang bidangnya.
   sama(a.dasar.filter((k) => K3_DASAR.includes(k)), t === 'S8' ? K3_DASAR : [], `${t}: modul K3 dasar di bekal`);
 }
-assert.equal(jumlahPeran, 71, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
+assert.equal(jumlahPeran, 74, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
 // Unit yang materinya belum ada tampil sebagai "Sedang ditulis". Daftarnya
 // dikunci supaya unit kosong baru tidak masuk tanpa disadari; kurangi daftar
 // ini begitu materinya ditulis.
@@ -130,7 +130,7 @@ sama(kosong.sort(), [], 'daftar unit kerja tanpa modul');
 sama(tanpaLab.sort(), ['S11 P4', 'S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
 // Sebaran status sertifikasi dikunci supaya label "Ada uji resmi" tidak
 // bertambah tanpa pemeriksaan sumber. Ubah angka ini bila datanya memang diperbarui.
-sama(Object.entries(kombinasi).sort(), Object.entries({ 'A/selaras': 20, 'A/sebagian': 20, 'B/sebagian': 2, 'B/tiada': 1, 'C/sebagian': 5, 'C/tiada': 23 }).sort(), 'sebaran status sertifikasi');
+sama(Object.entries(kombinasi).sort(), Object.entries({ 'A/selaras': 20, 'A/sebagian': 20, 'B/sebagian': 2, 'B/tiada': 1, 'C/sebagian': 5, 'C/tiada': 26 }).sort(), 'sebaran status sertifikasi');
 console.log(`PASS data    : ${Object.keys(K.academy).length} Academy, ${jumlahPeran} peran, kode modul sah dan tidak dobel, ${kosong.length} unit sedang ditulis`);
 
 // ---------- 2. Mesin ----------
