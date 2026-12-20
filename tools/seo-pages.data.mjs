@@ -48,11 +48,11 @@ export const FACTS = {
   // memeriksa angka di bawah terhadap data nyata dan akan gagal bila berselisih.
   jalurSiap: 8,
   jalurSoon: 8,
-  // Diperbarui 19 Des 2026. Dihitung dari seluruh CURRICULUM di data/app-data.js
+  // Diperbarui 20 Des 2026. Dihitung dari seluruh CURRICULUM di data/app-data.js
   // (termasuk kurikulum jalur yang masih "segera hadir"). Teks halaman di bawah
   // mengutip ${FACTS.modul}, jadi cukup ubah angka ini; build-seo-pages.mjs
   // gagal bila angkanya menyimpang >2% dari data nyata.
-  modul: '1.517',
+  modul: '1.535',
   // Dari seluruh modul kurikulum, sekian yang videonya sudah tayang. Dipisah
   // supaya halaman bisa jujur: kurikulum lengkap, produksi video berjalan.
   modulVideo: 655,

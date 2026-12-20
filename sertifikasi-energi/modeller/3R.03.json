@@ -1,0 +1,1079 @@
+{
+  "kode": "3R.03",
+  "judul": "Prakiraan dengan Tren Deret Waktu: Linear, Pertumbuhan Majemuk, dan Pemulusan Holt",
+  "acuan": "Kuadrat terkecil · CAGR · pemulusan Holt (1957) · tren teredam (1985) · MAPE",
+  "sumber": "Holt, C. C. (1957), Forecasting seasonals and trends by exponentially weighted moving averages (dicetak ulang di International Journal of Forecasting, 2004); Gardner dan McKenzie (1985), Forecasting trends in time series, Management Science, untuk tren teredam; Hyndman dan Athanasopoulos, Forecasting: Principles and Practice (OTexts); kasus sistem pulau Rote Ndao adalah angka contoh buatan untuk latihan, bukan data resmi",
+  "elemen": [
+    "Menghitung garis tren linear dengan kuadrat terkecil terhadap waktu dan memakainya untuk prakiraan",
+    "Menghitung pertumbuhan majemuk (CAGR) dan mengenal regresi log sebagai taksiran laju pertumbuhan",
+    "Menjalankan pemulusan Holt dengan level, tren, dan redaman",
+    "Menilai kapan tren gagal dan menentukan cakrawala yang wajar dengan uji balik"
+  ],
+  "bukti": "Lembar kerja prakiraan tren sistem contoh: garis tren linear dengan hitungan kuadrat terkecil, CAGR untuk beberapa periode, langkah pemulusan Holt beserta versi teredam, hasil uji balik dua tahun terakhir (MAPE), dan tabel perbandingan prakiraan 2025, 2030, dan 2035 dengan catatan batas pemakaiannya.",
+  "tujuan": [
+    "Menghitung kemiringan dan titik potong tren linear dengan kuadrat terkecil, lalu membaca sisanya",
+    "Menghitung CAGR dengan jumlah selang tahun yang benar dan menjelaskan mengapa hasilnya peka terhadap periode",
+    "Memperbarui level dan tren pada pemulusan Holt serta menghitung prakiraan dengan dan tanpa redaman",
+    "Mengenali patahan struktural, beban baru, dan kejenuhan, lalu menguji metode tren dengan uji balik"
+  ],
+  "konsep": [
+    "Metode tren memprakirakan energi hanya dari riwayatnya sendiri. Anggapannya, pola masa lalu akan berlanjut. Data yang dibutuhkan sedikit, yaitu deret energi terjual per tahun yang sudah bersih. Karena itu, tren menjadi titik awal hampir semua prakiraan beban. Modul ini memakai kasus latihan sistem pulau Rote Ndao 2015 sampai 2024 (angka contoh, bukan data resmi) dan membahas tiga bentuk tren: linear, pertumbuhan majemuk, dan pemulusan Holt.",
+    "Tren linear menarik garis lurus dengan kuadrat terkecil, sehingga energi bertambah dengan jumlah MWh yang tetap tiap tahun. Pada data contoh, kemiringannya sekitar 1.568 MWh per tahun. Pertumbuhan majemuk menambah persentase yang tetap. Lajunya dihitung sebagai CAGR dari dua titik atau dengan regresi log dari semua titik. CAGR data contoh 2015 sampai 2024 adalah 7,03% per tahun, tetapi hanya 5,08% bila dihitung dari 2020.",
+    "Pemulusan Holt menyimpan dua taksiran, yaitu level dan tren, dan memperbaruinya tiap ada data baru dengan bobot alfa dan beta. Data terbaru berpengaruh lebih besar, sehingga Holt lebih cepat mengikuti perubahan arah daripada garis lurus dari seluruh data. Untuk cakrawala panjang, tren bisa diberi redaman agar prakiraan melandai. Versi untuk data bermusim dikenal sebagai Holt-Winters, yang tidak diperlukan untuk data tahunan.",
+    "Tren punya batas yang jelas. Tren tidak mengenal patahan struktural, seperti perubahan jalur pertumbuhan pada 2020 di data contoh. Tren tidak memuat beban baru yang belum ada di data, dan tidak tahu kapan pertumbuhan jenuh. Uji balik dengan menahan tahun-tahun terakhir memberi ukuran ketepatan, misalnya MAPE, tetapi hanya untuk cakrawala pendek. Karena itu, tren murni dipakai untuk satu sampai tiga tahun ke depan dan sebagai pembanding bagi metode ekonometrik dan end-use."
+  ],
+  "map": {
+    "c": "Prakiraan dengan tren deret waktu",
+    "b": [
+      {
+        "t": "Tren linear",
+        "l": [
+          "Garis lurus terhadap waktu",
+          "Kuadrat terkecil: kemiringan dan potong",
+          "Kenaikan MWh tetap tiap tahun"
+        ]
+      },
+      {
+        "t": "Pertumbuhan majemuk",
+        "l": [
+          "CAGR dari nilai awal dan akhir",
+          "Regresi log memakai semua titik",
+          "Persen tetap, MWh makin besar"
+        ]
+      },
+      {
+        "t": "Pemulusan Holt",
+        "l": [
+          "Level: taksiran nilai saat ini",
+          "Tren: taksiran kenaikan per tahun",
+          "Redaman membuat prakiraan melandai"
+        ]
+      },
+      {
+        "t": "Kapan tren gagal",
+        "l": [
+          "Patahan struktural, misalnya 2020",
+          "Beban baru yang belum ada di data",
+          "Kejenuhan pelanggan dan pemakaian"
+        ]
+      },
+      {
+        "t": "Cakrawala dan uji balik",
+        "l": [
+          "Tren murni untuk 1–3 tahun ke depan",
+          "Tahan data akhir, hitung MAPE",
+          "Rentang antarmetode makin lebar"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Tren linear: energi = a + b × t; b = (n × Σ(t × E) − Σt × ΣE) ÷ (n × Σt² − (Σt)²); a = rata-rata E − b × rata-rata t",
+    "CAGR = (nilai akhir ÷ nilai awal)^(1 ÷ jumlah selang tahun) − 1; prakiraan = nilai akhir × (1 + CAGR)^jumlah tahun",
+    "Holt: level baru = α × aktual + (1 − α) × (level lama + tren lama); tren baru = β × (level baru − level lama) + (1 − β) × tren lama",
+    "Prakiraan Holt h tahun ke depan = level + h × tren; dengan redaman φ menjadi level + (φ + φ² + … + φ^h) × tren",
+    "MAPE = rata-rata dari |prakiraan − aktual| ÷ aktual × 100% pada tahun-tahun yang ditahan",
+    "Tren tidak mengenal patahan, beban baru, dan kejenuhan; pakai tren murni untuk jangka pendek dan sebagai pembanding metode lain"
+  ],
+  "praktik": [
+    "Hitung garis tren linear data contoh 2015–2024 dengan tangan, lalu prakirakan 2025, 2030, dan 2035",
+    "Hitung CAGR untuk 2015–2024, 2015–2019, dan 2020–2024, lalu jelaskan mengapa ketiganya berbeda",
+    "Jalankan pemulusan Holt pada data 2020–2024 dengan alfa dan beta 0,5, lalu ulangi dengan redaman 0,9",
+    "Tahan data 2023 dan 2024, pasang tren pada 2015–2022, lalu hitung MAPE tiap cara",
+    "Susun tabel perbandingan semua cara tren dan tulis batas cakrawala yang Anda anggap wajar",
+    "Jalankan metode tren di Lab Prakiraan Beban dan bandingkan hasilnya dengan hitungan tangan Anda"
+  ],
+  "salah": [
+    "Memakai laju pertumbuhan dari masa sebelum patahan untuk memprakirakan jauh ke depan",
+    "Menghitung CAGR dengan jumlah titik data, bukan jumlah selang tahun, sehingga laju terhitung terlalu rendah",
+    "Menganggap tren sudah memuat beban baru besar yang belum pernah muncul di data",
+    "Memilih metode hanya dari kecocokan pada data lama tanpa uji balik pada tahun yang ditahan"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Metode tren seperti menyetir dengan melihat kaca spion. Selama jalan lurus, arah di belakang memberi petunjuk yang baik tentang arah di depan. Saat ada tikungan, yaitu patahan, beban baru, atau kejenuhan, kaca spion tidak memberi peringatan. Makin jauh Anda menebak ke depan, makin besar kemungkinan ada tikungan.",
+    "angka": [
+      [
+        "1.568",
+        "MWh per tahun",
+        "kemiringan tren linear data contoh 2015–2024"
+      ],
+      [
+        "7,03%",
+        "per tahun",
+        "CAGR data contoh 2015–2024"
+      ],
+      [
+        "5,08%",
+        "per tahun",
+        "CAGR data contoh sesudah patahan, 2020–2024"
+      ],
+      [
+        "1,88%",
+        "MAPE",
+        "uji balik tren linear pada 2023 dan 2024 (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Deret energi terjual tahunan yang sudah bersih",
+      "Tanda patahan dan catatan peristiwa",
+      "Daftar beban baru yang direncanakan"
+    ],
+    "keluar": [
+      "Prakiraan tren linear, majemuk, dan Holt",
+      "Hasil uji balik (MAPE) tiap cara",
+      "Catatan batas cakrawala dan hal yang tidak dimuat tren"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Siapkan deret energi tahunan yang sudah bersih"
+      ],
+      [
+        "proses",
+        "Lihat pola deret dan tandai patahan",
+        "Hitung pertumbuhan tiap tahun"
+      ],
+      [
+        "putus",
+        "Pola sesudah patahan cukup panjang dan stabil?",
+        "Pakai tren hanya sebagai pembanding dan andalkan metode lain"
+      ],
+      [
+        "proses",
+        "Pasang tren linear, majemuk, dan Holt",
+        "Catat periode data dan parameter yang dipakai"
+      ],
+      [
+        "proses",
+        "Uji balik pada tahun yang ditahan",
+        "Hitung MAPE dan lihat tanda galat tiap cara"
+      ],
+      [
+        "proses",
+        "Tambahkan beban baru di luar tren",
+        "Tren tidak mengenal beban yang belum ada di data"
+      ],
+      [
+        "dok",
+        "Tabel prakiraan, hasil uji balik, dan batas cakrawala"
+      ],
+      [
+        "selesai",
+        "Hasil tren siap dibandingkan dengan metode ekonometrik dan end-use"
+      ]
+    ],
+    "grafik": {
+      "judul": "Prakiraan 2035 menurut cara tren (angka contoh)",
+      "satuan": "MWh",
+      "data": [
+        [
+          "Holt teredam",
+          41703
+        ],
+        [
+          "Linear 2020–2024",
+          48780
+        ],
+        [
+          "Holt 2020–2024",
+          49055
+        ],
+        [
+          "Linear 2015–2024",
+          50132
+        ],
+        [
+          "Majemuk 5,08%",
+          56571
+        ],
+        [
+          "Majemuk 7,03%",
+          69252
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Dari data yang sama, prakiraan 2035 berbeda sampai 66% antara cara terendah dan tertinggi. Rentang selebar ini adalah alasan tren murni tidak dipakai sendirian untuk jangka panjang."
+    },
+    "istilah": [
+      [
+        "Tren linear",
+        "Garis lurus terhadap waktu yang dicari dengan kuadrat terkecil; energi bertambah dengan jumlah MWh yang tetap tiap tahun."
+      ],
+      [
+        "CAGR",
+        "Compound annual growth rate: laju pertumbuhan majemuk rata-rata per tahun antara nilai awal dan nilai akhir."
+      ],
+      [
+        "Pemulusan Holt",
+        "Pemulusan eksponensial yang memperbarui level dan tren tiap ada data baru, dengan bobot lebih besar pada data terbaru."
+      ],
+      [
+        "Redaman",
+        "Parameter sedikit di bawah 1 yang mengecilkan tambahan tren tiap tahun, sehingga prakiraan jangka panjang melandai."
+      ],
+      [
+        "Uji balik",
+        "Menahan beberapa tahun terakhir, memasang metode pada data sisanya, lalu membandingkan prakiraan dengan data yang ditahan."
+      ]
+    ],
+    "detail": [
+      "Tren linear menarik garis lurus dengan kuadrat terkecil, dan sisanya menunjukkan apakah garis lurus cukup mewakili data.",
+      "Pertumbuhan majemuk menambah persentase yang tetap, dan lajunya sangat bergantung pada periode yang dipilih.",
+      "Holt memperbarui level dan tren tiap tahun, dan redaman mencegah prakiraan jangka panjang berlebihan.",
+      "Tren gagal saat ada patahan struktural, beban baru, atau kejenuhan, karena ketiganya tidak ada dalam pola lama.",
+      "Uji balik mengukur ketepatan jangka pendek, sedangkan rentang antar-cara menunjukkan ketidakpastian jangka panjang."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Tren linear: garis lurus terhadap waktu dengan kuadrat terkecil",
+      "intinya": "Tren linear menarik satu garis lurus melalui data tahunan. Garis itu dicari dengan kuadrat terkecil, lalu diperpanjang ke tahun depan. Anggapannya, energi bertambah dengan jumlah MWh yang tetap tiap tahun.",
+      "istilah": [
+        {
+          "t": "Deret waktu",
+          "d": "Data satu besaran yang dicatat berurutan menurut waktu, misalnya energi terjual per tahun."
+        },
+        {
+          "t": "Kuadrat terkecil (least squares)",
+          "d": "Cara mencari garis yang jumlah kuadrat selisihnya terhadap data paling kecil."
+        },
+        {
+          "t": "Kemiringan (b)",
+          "d": "Kenaikan energi per satu tahun pada garis tren, dalam MWh per tahun."
+        },
+        {
+          "t": "Sisa (residual)",
+          "d": "Selisih antara data aktual dan nilai garis tren pada tahun yang sama."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu metode tren",
+          "t": "Metode tren hanya memakai satu deret data, yaitu energi terjual dari tahun ke tahun. Deret seperti ini disebut deret waktu. Anggapan dasarnya sederhana, yaitu pola masa lalu akan berlanjut. Metode ini tidak bertanya mengapa energi tumbuh. Karena itu, datanya sedikit dan hitungannya cepat. Kelemahannya juga berasal dari anggapan yang sama. Bila pola berubah, tren tidak tahu. Modul ini membahas tiga bentuk tren, dimulai dari yang paling sederhana."
+        },
+        {
+          "k": "Garis lurus dan artinya",
+          "t": "Tren linear menulis energi sebagai garis lurus terhadap waktu. Rumusnya: energi = a + b × t. Huruf t adalah nomor waktu, misalnya 1 untuk tahun pertama. Huruf b adalah kemiringan, yaitu kenaikan energi per tahun dalam MWh. Huruf a adalah titik potong, yaitu nilai garis saat t sama dengan nol. Garis lurus berarti kenaikan MWh tiap tahun tetap. Akibatnya, persen pertumbuhan pelan-pelan mengecil karena energinya makin besar."
+        },
+        {
+          "k": "Cara kuadrat terkecil bekerja",
+          "t": "Banyak garis bisa ditarik melalui sepuluh titik data. Kuadrat terkecil (least squares) memilih garis yang jumlah kuadrat sisanya paling kecil. Sisa adalah selisih data aktual dengan garis. Rumus kemiringannya memakai empat jumlah. Rumusnya: b = (n × Σ(t × E) − Σt × ΣE) ÷ (n × Σt² − (Σt)²). Tanda Σ berarti jumlah seluruh data, n adalah banyaknya data, dan E adalah energi. Titik potong dihitung sesudahnya: a = rata-rata E − b × rata-rata t."
+        },
+        {
+          "k": "Membaca sisa",
+          "t": "Setelah garis didapat, lihat sisanya tiap tahun. Bila sisa naik turun tanpa pola, garis lurus cukup mewakili data. Bila sisa berpola, misalnya negatif, lalu positif, lalu negatif lagi, bentuk data bukan garis lurus. Pada data contoh, sisa membentuk bukit yang memuncak pada 2019. Itu tanda ada perubahan arah di sekitar 2020. Lembar kerja biasa punya fungsi garis tren yang memberi hasil sama. Menghitung sekali dengan tangan membantu Anda memahami apa yang dikerjakan fungsi itu."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah unit membuat prakiraan lima tahun dengan menarik garis lurus di lembar kerja. Garisnya tampak pas dengan data. Dua tahun kemudian, realisasi selalu di bawah garis. Saat diperiksa, sisa pada tiga tahun terakhir data ternyata semuanya negatif. Pertumbuhan sudah melambat, tetapi garis lurus masih terpengaruh tahun-tahun awal yang cepat. Sejak itu, unit tersebut selalu melihat sisa sebelum memakai garis tren."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun",
+          "t",
+          "Aktual (MWh)",
+          "Garis tren (MWh)",
+          "Sisa (MWh)"
+        ],
+        "rows": [
+          [
+            "2015",
+            "1",
+            "17.800",
+            "18.775",
+            "−975"
+          ],
+          [
+            "2016",
+            "2",
+            "19.900",
+            "20.342",
+            "−442"
+          ],
+          [
+            "2017",
+            "3",
+            "22.100",
+            "21.910",
+            "190"
+          ],
+          [
+            "2018",
+            "4",
+            "24.300",
+            "23.478",
+            "822"
+          ],
+          [
+            "2019",
+            "5",
+            "26.500",
+            "25.046",
+            "1.454"
+          ],
+          [
+            "2020",
+            "6",
+            "26.900",
+            "26.614",
+            "286"
+          ],
+          [
+            "2021",
+            "7",
+            "27.900",
+            "28.182",
+            "−282"
+          ],
+          [
+            "2022",
+            "8",
+            "29.200",
+            "29.750",
+            "−550"
+          ],
+          [
+            "2023",
+            "9",
+            "30.900",
+            "31.318",
+            "−418"
+          ],
+          [
+            "2024",
+            "10",
+            "32.800",
+            "32.885",
+            "−85"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Data contoh energi terjual 2015–2024 berturut-turut 17.800, 19.900, 22.100, 24.300, 26.500, 26.900, 27.900, 29.200, 30.900, dan 32.800 MWh (angka contoh, bukan data resmi). Hitung garis tren linear dengan kuadrat terkecil, lalu prakirakan 2025, 2030, dan 2035.",
+        "langkah": [
+          "Beri nomor waktu: t = 1 untuk 2015 sampai t = 10 untuk 2024, sehingga n = 10.",
+          "Hitung empat jumlah: Σt = 55; ΣE = 258.300; Σ(t × E) = 1.550.000; Σt² = 385.",
+          "Kemiringan b = (10 × 1.550.000 − 55 × 258.300) ÷ (10 × 385 − 55 × 55) = 1.293.500 ÷ 825 = 1.567,88 MWh per tahun.",
+          "Rata-rata E = 258.300 ÷ 10 = 25.830; rata-rata t = 55 ÷ 10 = 5,5.",
+          "Titik potong a = 25.830 − 1.567,88 × 5,5 = 17.206,7 MWh.",
+          "Prakiraan 2025 (t = 11) = 17.206,7 + 1.567,88 × 11 = 34.453 MWh.",
+          "Prakiraan 2030 (t = 16) = 17.206,7 + 1.567,88 × 16 = 42.293 MWh; prakiraan 2035 (t = 21) = 17.206,7 + 1.567,88 × 21 = 50.132 MWh.",
+          "Kenaikan 2025 terhadap aktual 2024 = 34.453 ÷ 32.800 − 1 = 5,0%. Pada 2035, kenaikan tetap 1.568 MWh hanya setara 1.568 ÷ 48.564 = 3,2%."
+        ],
+        "hasil": "Garis tren: energi = 17.206,7 + 1.567,88 × t. Prakiraannya 34.453 MWh untuk 2025, 42.293 MWh untuk 2030, dan 50.132 MWh untuk 2035. Kenaikan MWh tetap, sehingga persen pertumbuhannya turun dari sekitar 5% menjadi sekitar 3%."
+      },
+      "tips": [
+        "Di lembar kerja, fungsi kemiringan dan titik potong memberi hasil yang sama dengan rumus kuadrat terkecil. Tetap catat periode data yang dipakai, karena mengganti tahun awal bisa mengubah kemiringan cukup besar.",
+        "Buat kolom sisa di samping kolom garis tren. Bila tiga sisa terakhir bertanda sama, garis sedang tertinggal atau terlalu cepat, dan prakiraan tahun depan kemungkinan meleset ke arah yang sama."
+      ],
+      "cek": [
+        {
+          "q": "Garis tren sebuah sistem adalah energi = 12.000 + 800 × t, dengan t = 1 untuk 2020. Berapa prakiraan untuk 2026?",
+          "a": "Tahun 2026 adalah t = 7. Prakiraan = 12.000 + 800 × 7 = 17.600 MWh."
+        },
+        {
+          "q": "Apa arti kemiringan b pada tren linear?",
+          "a": "Kemiringan b adalah kenaikan energi per tahun pada garis tren, dalam MWh per tahun. Pada data contoh nilainya sekitar 1.568 MWh per tahun."
+        },
+        {
+          "q": "Apa yang ditunjukkan oleh sisa yang berpola, misalnya negatif lalu positif lalu negatif?",
+          "a": "Pola itu menunjukkan bentuk data bukan garis lurus. Ada perubahan arah atau lengkungan yang tidak tertangkap garis, sehingga prakiraan dari garis itu perlu dicurigai."
+        }
+      ]
+    },
+    {
+      "h": "2. Pertumbuhan majemuk: CAGR dan regresi log",
+      "intinya": "Pertumbuhan majemuk menganggap energi naik dengan persentase yang tetap tiap tahun. Lajunya bisa dihitung dari dua titik (CAGR) atau dari semua titik dengan regresi log. Karena berlipat, hasilnya membesar sangat cepat pada cakrawala panjang.",
+      "istilah": [
+        {
+          "t": "Pertumbuhan majemuk",
+          "d": "Pertumbuhan dengan persentase tetap tiap periode, sehingga tambahan tahun ini ikut tumbuh pada tahun berikutnya."
+        },
+        {
+          "t": "CAGR",
+          "d": "Compound annual growth rate: laju pertumbuhan majemuk rata-rata per tahun antara nilai awal dan nilai akhir."
+        },
+        {
+          "t": "Regresi log",
+          "d": "Garis kuadrat terkecil melalui logaritma natural data terhadap waktu; kemiringannya adalah taksiran laju pertumbuhan."
+        },
+        {
+          "t": "Jumlah selang tahun",
+          "d": "Tahun akhir dikurangi tahun awal. Sepuluh titik data tahunan hanya punya sembilan selang."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu pertumbuhan majemuk",
+          "t": "Pertumbuhan majemuk berarti energi naik dengan persentase yang tetap tiap tahun. Tambahan tahun ini ikut tumbuh pada tahun berikutnya, seperti bunga berbunga. Bentuk kurvanya melengkung ke atas dan disebut eksponensial. Rumusnya: energi tahun ke-n = energi awal × (1 + laju)^n. Bentuk ini cocok untuk sistem yang sedang berkembang cepat, misalnya saat elektrifikasi meluas. Bentuk ini tidak cocok untuk selamanya, karena tidak ada sistem yang tumbuh tanpa batas."
+        },
+        {
+          "k": "Menghitung CAGR",
+          "t": "Laju pertumbuhan majemuk rata-rata disebut CAGR (compound annual growth rate). Rumusnya: CAGR = (nilai akhir ÷ nilai awal)^(1 ÷ jumlah selang tahun) − 1. Jumlah selang adalah tahun akhir dikurangi tahun awal. Dari 2015 sampai 2024 ada sembilan selang, bukan sepuluh. Kesalahan menghitung selang adalah kesalahan yang paling sering terjadi. CAGR mudah dihitung dan mudah dijelaskan. Namun, CAGR hanya memakai dua titik dan mengabaikan semua data di antaranya."
+        },
+        {
+          "k": "Mengapa CAGR peka terhadap ujung",
+          "t": "Karena hanya memakai titik awal dan titik akhir, CAGR sangat bergantung pada keduanya. Bila tahun awal kebetulan rendah, CAGR menjadi tinggi. Bila periodenya melewati patahan, CAGR mencampur dua jalur pertumbuhan. Pada data contoh, CAGR 2015 sampai 2019 sekitar 10,5%. CAGR 2020 sampai 2024 hanya sekitar 5,1%. CAGR seluruh periode, yaitu 7,0%, tidak mewakili keduanya. Selalu tulis periode yang dipakai setiap kali menyebut CAGR."
+        },
+        {
+          "k": "Regresi log memakai semua titik",
+          "t": "Cara lain adalah regresi log. Ambil logaritma natural (ln) dari energi tiap tahun. Bila pertumbuhannya majemuk, nilai ln itu membentuk garis lurus terhadap waktu. Tarik garis kuadrat terkecil melalui nilai ln tersebut. Kemiringan garisnya adalah taksiran laju pertumbuhan. Pada data contoh, kemiringannya 0,0631. Laju per tahun = e^0,0631 − 1 = 6,5%. Cara ini memakai semua titik, sehingga tidak terlalu bergantung pada dua ujung."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang perencana memakai laju 10% dari masa sambungan baru yang gencar. Ia memproyeksikannya dua puluh tahun ke depan. Hasilnya, energi menjadi hampir tujuh kali lipat. Angka itu menuntut pembangkit yang jauh melebihi kemampuan ekonomi pulau tersebut. Setelah elektrifikasi hampir penuh, pertumbuhan nyata turun ke sekitar separuhnya. Laju majemuk dari masa cepat tidak boleh dibawa jauh ke masa depan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Cara hitung",
+          "Periode data",
+          "Laju per tahun",
+          "Prakiraan 2035 (MWh)"
+        ],
+        "rows": [
+          [
+            "CAGR dua titik",
+            "2015–2024",
+            "7,03%",
+            "69.252"
+          ],
+          [
+            "CAGR dua titik",
+            "2015–2019",
+            "10,46%",
+            "97.978"
+          ],
+          [
+            "CAGR dua titik",
+            "2020–2024",
+            "5,08%",
+            "56.571"
+          ],
+          [
+            "Regresi log semua titik",
+            "2015–2024",
+            "6,51%",
+            "67.508"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Energi terjual sistem contoh 17.800 MWh pada 2015, 26.900 MWh pada 2020, dan 32.800 MWh pada 2024 (angka contoh, bukan data resmi). Hitung CAGR 2015–2024, lalu prakirakan 2025, 2030, dan 2035 dari angka 2024. Bandingkan dengan CAGR 2020–2024.",
+        "langkah": [
+          "Rasio akhir terhadap awal = 32.800 ÷ 17.800 = 1,8427.",
+          "Jumlah selang tahun = 2024 − 2015 = 9.",
+          "CAGR = 1,8427^(1 ÷ 9) − 1 = 0,0703 = 7,03% per tahun.",
+          "Prakiraan 2025 = 32.800 × 1,0703 = 35.106 MWh.",
+          "Prakiraan 2030 = 32.800 × 1,0703^6 = 49.307 MWh; prakiraan 2035 = 32.800 × 1,0703^11 = 69.252 MWh.",
+          "CAGR 2020–2024 = (32.800 ÷ 26.900)^(1 ÷ 4) − 1 = 1,2193^0,25 − 1 = 5,08% per tahun.",
+          "Dengan laju 5,08%, prakiraan 2035 = 32.800 × 1,0508^11 = 56.571 MWh."
+        ],
+        "hasil": "CAGR 2015–2024 sebesar 7,03% memberi 69.252 MWh pada 2035, lebih dari dua kali angka 2024. CAGR sesudah patahan sebesar 5,08% memberi 56.571 MWh. Selisih 12.681 MWh muncul hanya karena periode hitung yang berbeda."
+      },
+      "tips": [
+        "Tulis jumlah selang tahun di sel tersendiri sebelum menghitung CAGR. Untuk data 2015 sampai 2024, selangnya 9. Memakai angka 10 membuat laju terhitung lebih rendah dari yang benar.",
+        "Bandingkan CAGR seluruh periode dengan CAGR lima tahun terakhir. Bila keduanya berbeda jauh, pola pertumbuhan sudah berubah dan laju seluruh periode tidak layak dipakai untuk proyeksi."
+      ],
+      "cek": [
+        {
+          "q": "Energi naik dari 10.000 MWh menjadi 12.100 MWh dalam 2 tahun. Berapa CAGR-nya?",
+          "a": "CAGR = (12.100 ÷ 10.000)^(1 ÷ 2) − 1 = 1,21^0,5 − 1 = 1,10 − 1 = 10% per tahun."
+        },
+        {
+          "q": "Mengapa data 2015 sampai 2024 hanya punya sembilan selang tahun?",
+          "a": "Karena selang dihitung dari satu tahun ke tahun berikutnya. Sepuluh titik data hanya diapit sembilan selang, yaitu 2024 dikurangi 2015."
+        },
+        {
+          "q": "Apa kelebihan regresi log dibanding CAGR dua titik?",
+          "a": "Regresi log memakai semua titik data, sehingga hasilnya tidak terlalu bergantung pada tahun awal dan tahun akhir. CAGR dua titik bisa bergeser jauh bila salah satu ujungnya tahun yang tidak biasa."
+        }
+      ]
+    },
+    {
+      "h": "3. Pemulusan Holt: level, tren, dan redaman",
+      "intinya": "Pemulusan Holt memperbarui dua taksiran tiap ada data baru, yaitu level dan tren. Data terbaru diberi bobot lebih besar daripada data lama. Dengan redaman, tren dibuat melandai sehingga prakiraan jangka panjang tidak berlebihan.",
+      "istilah": [
+        {
+          "t": "Pemulusan eksponensial",
+          "d": "Cara prakiraan yang memberi bobot terbesar pada data terbaru dan bobot yang makin kecil pada data yang makin lama."
+        },
+        {
+          "t": "Level",
+          "d": "Taksiran nilai deret saat ini, setelah naik turun acak diratakan."
+        },
+        {
+          "t": "Alfa (α) dan beta (β)",
+          "d": "Bobot antara 0 dan 1. Alfa mengatur seberapa cepat level mengikuti data baru, beta mengatur seberapa cepat tren berubah."
+        },
+        {
+          "t": "Redaman (φ)",
+          "d": "Parameter sedikit di bawah 1 yang mengecilkan tambahan tren tiap tahun ke depan, sehingga kurva prakiraan melandai."
+        }
+      ],
+      "p": [
+        {
+          "k": "Gagasan pemulusan eksponensial",
+          "t": "Tren linear memberi bobot yang sama pada semua tahun. Padahal data terbaru biasanya lebih mirip dengan masa depan. Pemulusan eksponensial memberi bobot lebih besar pada data terbaru. Bobot data lama mengecil secara bertahap. Metode Holt adalah pemulusan eksponensial untuk data yang punya tren. Metode ini diperkenalkan Charles Holt pada 1957. Ada pula versi Holt-Winters untuk data bermusim, misalnya data bulanan. Data tahunan di modul ini tidak bermusim, jadi cukup memakai Holt."
+        },
+        {
+          "k": "Level dan tren",
+          "t": "Holt menyimpan dua angka. Level adalah taksiran nilai deret saat ini, setelah naik turun acak diratakan. Tren adalah taksiran kenaikan per tahun. Prakiraan tahun depan adalah level ditambah tren. Saat data baru datang, keduanya diperbarui. Level baru = α × aktual + (1 − α) × (level lama + tren lama). Tren baru = β × (level baru − level lama) + (1 − β) × tren lama. Huruf α (alfa) dan β (beta) bernilai antara 0 dan 1."
+        },
+        {
+          "k": "Memilih alfa dan beta",
+          "t": "Alfa mengatur seberapa cepat level mengikuti data baru. Beta mengatur seberapa cepat tren berubah. Nilai mendekati 1 membuat metode cepat tanggap, tetapi mudah terpengaruh satu tahun yang tidak biasa. Nilai mendekati 0 membuat metode tenang, tetapi lambat mengenali perubahan. Perangkat lunak biasanya memilih nilai yang membuat galat satu langkah paling kecil. Dengan data tahunan yang sedikit, pilihan itu tidak selalu stabil. Karena itu, coba dua atau tiga pasang nilai dan lihat apakah kesimpulannya berubah."
+        },
+        {
+          "k": "Prakiraan dan redaman",
+          "t": "Prakiraan Holt untuk h tahun ke depan = level + h × tren. Garisnya lurus, dengan kemiringan sebesar tren terakhir. Untuk cakrawala panjang, garis lurus sering berlebihan. Tren teredam (damped trend) mengatasinya dengan parameter φ (fi) yang bernilai sedikit di bawah 1. Rumusnya: prakiraan = level + (φ + φ² + … + φ^h) × tren. Tambahan tiap tahun makin kecil, sehingga kurva melandai. Versi teredam diperkenalkan Gardner dan McKenzie pada 1985. Pada perangkat lunak, φ juga dipakai di langkah pembaruan, sehingga hasilnya sedikit berbeda dari hitungan sederhana."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah sistem tumbuh cepat lalu melambat setelah sebuah krisis. Tren linear dari seluruh data masih menunjuk terlalu tinggi selama beberapa tahun. Holt menyesuaikan trennya tiap tahun, sehingga lebih cepat mengikuti jalur baru. Namun, saat pertumbuhan pulih, Holt juga sempat tertinggal. Galatnya bertanda sama beberapa tahun berturut-turut. Analis membaca tanda itu sebagai petunjuk bahwa tren sedang berubah, bukan sebagai kegagalan metode."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun",
+          "Aktual (MWh)",
+          "Prakiraan satu langkah",
+          "Galat (MWh)",
+          "Level baru",
+          "Tren baru"
+        ],
+        "rows": [
+          [
+            "2021",
+            "27.900",
+            "27.900",
+            "0",
+            "27.900",
+            "1.000"
+          ],
+          [
+            "2022",
+            "29.200",
+            "28.900",
+            "300",
+            "29.050",
+            "1.075"
+          ],
+          [
+            "2023",
+            "30.900",
+            "30.125",
+            "775",
+            "30.513",
+            "1.269"
+          ],
+          [
+            "2024",
+            "32.800",
+            "31.782",
+            "1.018",
+            "32.291",
+            "1.524"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pakai data contoh sesudah patahan, yaitu 26.900 MWh (2020), 27.900 (2021), 29.200 (2022), 30.900 (2023), dan 32.800 (2024) (angka contoh, bukan data resmi). Jalankan pemulusan Holt dengan α = 0,5 dan β = 0,5, dengan pembulatan ke MWh terdekat. Lalu prakirakan 2025 dan 2030, tanpa redaman dan dengan redaman φ = 0,9.",
+        "langkah": [
+          "Nilai awal: level 2020 = 26.900; tren awal = 27.900 − 26.900 = 1.000.",
+          "2021: prakiraan = 26.900 + 1.000 = 27.900, sama dengan aktual. Level menjadi 27.900 dan tren tetap 1.000.",
+          "2022: prakiraan = 27.900 + 1.000 = 28.900. Level = 0,5 × 29.200 + 0,5 × 28.900 = 29.050. Tren = 0,5 × (29.050 − 27.900) + 0,5 × 1.000 = 1.075.",
+          "2023: prakiraan = 29.050 + 1.075 = 30.125. Level = 0,5 × 30.900 + 0,5 × 30.125 = 30.512,5, dibulatkan 30.513. Tren = 0,5 × (30.513 − 29.050) + 0,5 × 1.075 = 1.269.",
+          "2024: prakiraan = 30.513 + 1.269 = 31.782. Level = 0,5 × 32.800 + 0,5 × 31.782 = 32.291. Tren = 0,5 × (32.291 − 30.513) + 0,5 × 1.269 = 1.523,5, dibulatkan 1.524.",
+          "Tanpa redaman: prakiraan 2025 = 32.291 + 1.524 = 33.815 MWh; prakiraan 2030 = 32.291 + 6 × 1.524 = 41.435 MWh.",
+          "Redaman 0,9 untuk 2030: jumlah faktor = 0,9 + 0,81 + 0,729 + 0,6561 + 0,5905 + 0,5314 = 4,217.",
+          "Prakiraan teredam 2030 = 32.291 + 4,217 × 1.524 = 38.718 MWh; untuk 2025 = 32.291 + 0,9 × 1.524 = 33.663 MWh."
+        ],
+        "hasil": "Level akhir 32.291 MWh dan tren akhir 1.524 MWh per tahun. Prakiraan 2025 sebesar 33.815 MWh dan 2030 sebesar 41.435 MWh. Dengan redaman 0,9, prakiraan 2030 turun menjadi 38.718 MWh. Galat 2022 sampai 2024 semuanya positif, tanda pertumbuhan sedang naik lebih cepat dari tren yang dipegang metode."
+      },
+      "tips": [
+        "Mulai dengan nilai awal yang sederhana: level awal sama dengan data pertama dan tren awal sama dengan selisih dua data pertama. Tulis pilihan ini di catatan, karena dengan data yang pendek nilai awal ikut memengaruhi hasil.",
+        "Lihat tanda galat satu langkah, bukan hanya besarnya. Galat yang positif terus berarti metode tertinggal di bawah data. Galat yang negatif terus berarti metode terlalu tinggi."
+      ],
+      "cek": [
+        {
+          "q": "Level terakhir 30.000 MWh dan tren terakhir 1.200 MWh per tahun. Berapa prakiraan Holt untuk 3 tahun ke depan?",
+          "a": "Prakiraan = 30.000 + 3 × 1.200 = 33.600 MWh."
+        },
+        {
+          "q": "Apa pengaruh nilai alfa yang mendekati 1?",
+          "a": "Level hampir sepenuhnya mengikuti data terbaru. Metode menjadi cepat tanggap terhadap perubahan, tetapi juga mudah terbawa oleh satu tahun yang tidak biasa."
+        },
+        {
+          "q": "Level 32.000 MWh, tren 1.500 MWh, dan redaman 0,9. Berapa prakiraan teredam untuk 2 tahun ke depan?",
+          "a": "Jumlah faktor = 0,9 + 0,81 = 1,71. Prakiraan = 32.000 + 1,71 × 1.500 = 34.565 MWh, lebih rendah dari 35.000 MWh tanpa redaman."
+        }
+      ]
+    },
+    {
+      "h": "4. Kapan tren gagal: patahan struktural, beban baru, dan kejenuhan",
+      "intinya": "Tren hanya meneruskan pola lama. Tren gagal saat pola berubah karena patahan struktural, saat ada beban baru yang belum pernah muncul di data, dan saat pertumbuhan mendekati jenuh. Analis harus mengenali ketiganya sebelum memercayai garis tren.",
+      "istilah": [
+        {
+          "t": "Patahan struktural",
+          "d": "Perubahan pola yang menetap pada deret data, misalnya laju pertumbuhan yang pindah ke jalur lebih rendah."
+        },
+        {
+          "t": "Beban baru (step load)",
+          "d": "Beban besar yang masuk sekaligus pada satu tahun, seperti anak tangga, misalnya pabrik atau kawasan wisata."
+        },
+        {
+          "t": "Kejenuhan",
+          "d": "Keadaan saat sumber pertumbuhan hampir habis, misalnya hampir semua rumah sudah berlistrik."
+        }
+      ],
+      "p": [
+        {
+          "k": "Patahan struktural",
+          "t": "Patahan struktural adalah perubahan pola yang menetap. Pada data contoh, energi tumbuh antara 9% dan 12% per tahun sampai 2019. Pada 2020, pertumbuhan jatuh ke 1,5%. Sesudah itu, pertumbuhan berjalan di kisaran 4% sampai 6%. Tren yang dipasang pada data sebelum patahan akan menunjuk terlalu tinggi. Tren yang dipasang pada seluruh data mencampur dua jalur. Pilihan yang lebih jujur adalah memasang tren pada data sesudah patahan. Risikonya, datanya menjadi sangat pendek."
+        },
+        {
+          "k": "Beban baru",
+          "t": "Tren hanya mengenal beban yang sudah ada di data. Beban baru yang besar tidak muncul sedikit demi sedikit. Beban itu masuk sekaligus pada satu tahun, seperti anak tangga. Contohnya cold storage perikanan, pengolahan garam, atau kawasan wisata. Skenario Dasar kasus contoh memuat cold storage 200 kW pada 2026 dan pengolahan garam 600 kW pada 2027. Tidak ada rumus tren yang bisa menebak kedua beban itu. Beban baru dihitung terpisah, lalu ditambahkan di atas tren. Caranya dibahas di modul end-use."
+        },
+        {
+          "k": "Kejenuhan",
+          "t": "Pertumbuhan cepat sering berasal dari sambungan baru. Saat hampir semua rumah sudah berlistrik, sumber pertumbuhan itu habis. Pertumbuhan lalu bergantung pada rumah tangga baru dan kenaikan pemakaian per pelanggan. Pemakaian per pelanggan juga tidak naik selamanya. Pola seperti ini berbentuk huruf S: lambat, cepat, lalu melandai. Tren linear dan majemuk tidak punya bagian yang melandai. Tren teredam meniru pelandaian itu secara kasar, tanpa menjelaskan penyebabnya."
+        },
+        {
+          "k": "Cara mengenali tanda bahaya",
+          "t": "Ada empat pemeriksaan sederhana. Pertama, hitung pertumbuhan tiap tahun dan cari perubahan yang menetap. Kedua, lihat sisa atau galat, apakah bertanda sama beberapa tahun berturut-turut. Ketiga, periksa rasio elektrifikasi dan kWh per pelanggan untuk melihat sisa ruang tumbuh. Keempat, tanyakan daftar calon pelanggan besar ke bagian niaga dan pemerintah daerah. Bila salah satu tanda muncul, tren tidak boleh dipakai sendirian. Tren tetap berguna sebagai pembanding."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah pulau wisata tumbuh pelan selama bertahun-tahun. Lalu sebuah resor besar dan pabrik es tersambung dalam dua tahun. Penjualan melompat jauh di atas garis tren. Analis yang hanya melihat data mengira tren baru sudah terbentuk. Ia memperpanjang lompatan itu ke depan. Padahal tidak ada resor lain yang direncanakan. Prakiraan itu terlalu tinggi, dan mesin tambahan yang dibeli lama menganggur."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Penyebab",
+          "Tanda di data",
+          "Akibat bila tren dipakai",
+          "Yang dilakukan"
+        ],
+        "rows": [
+          [
+            "Patahan struktural",
+            "Laju pertumbuhan pindah jalur dan menetap",
+            "Tren lama menunjuk terlalu tinggi atau terlalu rendah",
+            "Pasang tren pada data sesudah patahan dan sebut risikonya"
+          ],
+          [
+            "Beban baru",
+            "Lompatan satu kali, atau rencana yang belum ada di data",
+            "Lompatan terlewat atau salah diperpanjang",
+            "Hitung terpisah dan tambahkan di atas tren"
+          ],
+          [
+            "Kejenuhan",
+            "Rasio elektrifikasi mendekati 100% dan kWh per pelanggan mendatar",
+            "Pertumbuhan majemuk berlebihan",
+            "Pakai tren teredam atau metode end-use"
+          ],
+          [
+            "Permintaan tertekan",
+            "Pemadaman bergilir atau daftar tunggu",
+            "Tren mewarisi tekanan pasokan",
+            "Perbaiki data dulu sebelum memasang tren"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Misalkan seorang analis pada akhir 2019 hanya punya data contoh 2015–2019, yaitu 17.800, 19.900, 22.100, 24.300, dan 26.500 MWh. Garis tren linear dari lima data itu adalah energi = 15.580 + 2.180 × t, dengan t = 1 untuk 2015. Aktual 2024 ternyata 32.800 MWh (semua angka contoh, bukan data resmi). Hitung galat prakiraan 2024, lalu hitung energi beban baru 800 kW dengan faktor beban contoh 0,60.",
+        "langkah": [
+          "Tahun 2024 adalah t = 10. Prakiraan linear = 15.580 + 2.180 × 10 = 37.380 MWh.",
+          "Galat linear = 37.380 − 32.800 = 4.580 MWh, atau 4.580 ÷ 32.800 × 100% = 14,0% terlalu tinggi.",
+          "CAGR 2015–2019 = (26.500 ÷ 17.800)^(1 ÷ 4) − 1 = 10,46% per tahun.",
+          "Prakiraan majemuk 2024 = 26.500 × 1,1046^5 = 43.578 MWh.",
+          "Galat majemuk = 43.578 − 32.800 = 10.778 MWh, atau 10.778 ÷ 32.800 × 100% = 32,9% terlalu tinggi.",
+          "Beban baru: 800 kW × 0,60 × 8.760 jam = 4.204.800 kWh, atau sekitar 4.205 MWh per tahun.",
+          "Bandingkan dengan kemiringan tren linear 2015–2024 sebesar 1.568 MWh per tahun: 4.205 ÷ 1.568 = 2,7 tahun pertumbuhan tren."
+        ],
+        "hasil": "Tren dari data sebelum patahan meleset 14,0% untuk linear dan 32,9% untuk majemuk hanya dalam lima tahun. Beban baru 800 kW menambah sekitar 4.205 MWh setahun, setara 2,7 tahun pertumbuhan tren. Keduanya tidak bisa ditangkap oleh rumus tren."
+      },
+      "tips": [
+        "Sebelum memasang tren, buat daftar peristiwa di samping deret data: krisis, mesin rusak, pelanggan besar masuk, perluasan jaringan. Daftar ini sering menjelaskan lebih banyak daripada rumus mana pun.",
+        "Datangi bagian niaga dan kantor perizinan daerah untuk menanyakan calon pelanggan besar. Informasi satu pabrik baru bisa lebih menentukan daripada pilihan antara tren linear dan majemuk."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa tren tidak bisa memuat pengolahan garam 600 kW yang baru masuk pada 2027?",
+          "a": "Karena tren hanya meneruskan pola dari data yang sudah ada. Beban yang belum pernah muncul di data tidak punya jejak dalam pola itu, sehingga harus dihitung terpisah dan ditambahkan di atas tren."
+        },
+        {
+          "q": "Beban baru 500 kW berjalan dengan faktor beban 0,50. Berapa energinya setahun?",
+          "a": "Energi = 500 kW × 0,50 × 8.760 jam = 2.190.000 kWh = 2.190 MWh per tahun."
+        },
+        {
+          "q": "Apa risiko memasang tren hanya pada data sesudah patahan?",
+          "a": "Datanya menjadi pendek, misalnya hanya lima tahun. Garis dari data sependek itu mudah berubah bila satu tahun saja tidak biasa, sehingga hasilnya perlu diuji dan dibandingkan dengan metode lain."
+        }
+      ]
+    },
+    {
+      "h": "5. Cakrawala yang wajar dan uji balik metode tren",
+      "intinya": "Makin jauh cakrawala, makin lebar selisih antar-cara tren. Uji balik menahan beberapa tahun terakhir untuk melihat seberapa tepat tiap cara. Tren murni dipakai untuk jangka pendek dan sebagai pembanding bagi metode lain.",
+      "istilah": [
+        {
+          "t": "Cakrawala prakiraan",
+          "d": "Jarak dari tahun terakhir data ke tahun yang diprakirakan, misalnya satu, lima, atau sepuluh tahun."
+        },
+        {
+          "t": "Uji balik (backtest)",
+          "d": "Menahan beberapa tahun terakhir, memasang metode pada data sisanya, lalu membandingkan prakiraan dengan data yang ditahan."
+        },
+        {
+          "t": "MAPE",
+          "d": "Mean absolute percentage error: rata-rata galat mutlak dalam persen terhadap nilai aktual."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa cakrawala penting",
+          "t": "Cakrawala prakiraan adalah jarak dari tahun terakhir data ke tahun yang diprakirakan. Untuk satu tahun ke depan, semua cara tren memberi angka yang berdekatan. Makin jauh, perbedaan kecil pada laju berubah menjadi selisih besar. Pada data contoh, selisih antar-cara untuk 2025 hanya sekitar 4%. Untuk 2035, selisihnya sekitar 66%. Tidak ada cara tren yang bisa membuktikan dirinya benar untuk sepuluh tahun ke depan. Yang bisa dilakukan adalah menunjukkan rentangnya dengan jujur."
+        },
+        {
+          "k": "Apa itu uji balik",
+          "t": "Uji balik (backtest) meniru keadaan masa lalu. Anda menahan beberapa tahun terakhir, seolah-olah belum terjadi. Metode dipasang pada data sisanya. Lalu metode itu memprakirakan tahun yang ditahan. Hasilnya dibandingkan dengan data aktual. Ukuran yang umum adalah MAPE (mean absolute percentage error). Rumusnya: MAPE = rata-rata dari |prakiraan − aktual| ÷ aktual × 100%. Makin kecil MAPE, makin dekat prakiraan dengan kenyataan pada tahun yang diuji."
+        },
+        {
+          "k": "Batas uji balik",
+          "t": "Uji balik hanya menguji cakrawala sepanjang data yang ditahan. Bila Anda menahan dua tahun, yang teruji adalah prakiraan satu dan dua tahun ke depan. Hasilnya tidak menjamin ketepatan sepuluh tahun ke depan. MAPE juga tidak menunjukkan arah galat. Dua metode bisa punya MAPE mirip, padahal keduanya selalu terlalu tinggi. Karena itu, lihat juga tanda galatnya. Ukuran arah galat, yaitu bias, dibahas lebih lanjut di modul uji balik."
+        },
+        {
+          "k": "Pegangan cakrawala yang wajar",
+          "t": "Sebagai pegangan praktis di modul ini, tren murni dipakai untuk satu sampai tiga tahun ke depan. Untuk lima tahun, tren perlu didampingi metode lain. Untuk sepuluh tahun atau lebih, tren hanya menjadi pembanding. Pegangan kedua adalah jangan memproyeksikan lebih jauh dari panjang data yang dipakai. Lima tahun data sesudah patahan tidak cukup untuk menopang prakiraan sepuluh tahun. Ini bukan aturan baku, melainkan sikap hati-hati. Makin pendek dan makin berubah-ubah datanya, makin pendek cakrawala yang wajar."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang analis menyajikan tiga garis tren untuk rencana sepuluh tahun. Pimpinan meminta satu angka saja. Analis itu menunjukkan hasil uji balik dan rentang 2035 yang sangat lebar. Ia mengusulkan tren dipakai untuk anggaran dua tahun ke depan. Untuk keputusan pembangkit jangka panjang, ia mengusulkan skenario dari metode ekonometrik dan end-use. Di Lab Prakiraan Beban, tren memang hanya satu dari tiga metode yang dibandingkan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Cara tren",
+          "2025 (MWh)",
+          "2030 (MWh)",
+          "2035 (MWh)"
+        ],
+        "rows": [
+          [
+            "Linear 2015–2024",
+            "34.453",
+            "42.293",
+            "50.132"
+          ],
+          [
+            "Majemuk 7,03% (CAGR 2015–2024)",
+            "35.106",
+            "49.307",
+            "69.252"
+          ],
+          [
+            "Majemuk 5,08% (CAGR 2020–2024)",
+            "34.466",
+            "44.156",
+            "56.571"
+          ],
+          [
+            "Holt 2020–2024, alfa dan beta 0,5",
+            "33.815",
+            "41.435",
+            "49.055"
+          ],
+          [
+            "Holt teredam, redaman 0,9",
+            "33.663",
+            "38.718",
+            "41.703"
+          ],
+          [
+            "Tertinggi dibagi terendah",
+            "1,04",
+            "1,27",
+            "1,66"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Tahan data contoh 2023 (30.900 MWh) dan 2024 (32.800 MWh). Dari data 2015–2022, garis tren linear adalah energi = 17.017,9 + 1.623,8 × t, dengan t = 1 untuk 2015. CAGR 2015–2022 adalah 7,33%, dan energi 2022 sebesar 29.200 MWh (semua angka contoh, bukan data resmi). Hitung prakiraan 2023 dan 2024 serta MAPE kedua cara.",
+        "langkah": [
+          "Linear 2023 (t = 9) = 17.017,9 + 1.623,8 × 9 = 31.632 MWh; linear 2024 (t = 10) = 17.017,9 + 1.623,8 × 10 = 33.256 MWh.",
+          "Galat linear: (31.632 − 30.900) ÷ 30.900 = 2,37%; (33.256 − 32.800) ÷ 32.800 = 1,39%.",
+          "MAPE linear = (2,37% + 1,39%) ÷ 2 = 1,88%.",
+          "Majemuk 2023 = 29.200 × 1,0733 = 31.340 MWh; majemuk 2024 = 29.200 × 1,0733² = 33.638 MWh.",
+          "Galat majemuk: (31.340 − 30.900) ÷ 30.900 = 1,42%; (33.638 − 32.800) ÷ 32.800 = 2,55%.",
+          "MAPE majemuk = (1,42% + 2,55%) ÷ 2 = 1,99%.",
+          "Semua galat bertanda positif, artinya kedua cara terlalu tinggi pada dua tahun itu."
+        ],
+        "hasil": "MAPE tren linear 1,88% dan MAPE pertumbuhan majemuk 1,99%. Keduanya hampir sama tepat untuk dua tahun ke depan, dan keduanya terlalu tinggi karena masih terpengaruh pertumbuhan cepat sebelum 2020. Padahal untuk 2035 kedua cara berbeda sekitar 19.000 MWh."
+      },
+      "tips": [
+        "Laporkan uji balik bersama cakrawalanya, misalnya MAPE 1,9% untuk dua tahun ke depan. Tanpa keterangan cakrawala, pembaca bisa mengira angka itu berlaku juga untuk tahun kesepuluh.",
+        "Simpan prakiraan tahun lalu dan bandingkan dengan realisasi tahun ini. Catatan galat dari tahun ke tahun adalah uji balik yang paling jujur, karena dibuat sebelum hasilnya diketahui."
+      ],
+      "cek": [
+        {
+          "q": "Prakiraan 10.500 MWh dan aktual 10.000 MWh pada tahun pertama; prakiraan 11.330 MWh dan aktual 11.000 MWh pada tahun kedua. Berapa MAPE-nya?",
+          "a": "Galat tahun pertama = 500 ÷ 10.000 = 5,0%. Galat tahun kedua = 330 ÷ 11.000 = 3,0%. MAPE = (5,0% + 3,0%) ÷ 2 = 4,0%."
+        },
+        {
+          "q": "Mengapa hasil uji balik dua tahun tidak menjamin ketepatan prakiraan sepuluh tahun?",
+          "a": "Karena uji balik hanya menguji cakrawala sepanjang data yang ditahan. Galat membesar dengan cakrawala, dan dalam sepuluh tahun bisa terjadi patahan, beban baru, atau kejenuhan yang tidak ada pada dua tahun uji."
+        },
+        {
+          "q": "Apa yang tidak ditunjukkan oleh MAPE?",
+          "a": "MAPE tidak menunjukkan arah galat. Prakiraan yang selalu terlalu tinggi dan prakiraan yang kadang tinggi kadang rendah bisa punya MAPE yang sama, sehingga tanda galat perlu dilihat terpisah."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa anggapan dasar metode tren deret waktu dalam prakiraan beban?",
+      "o": [
+        "pemakaian listrik ditentukan sepenuhnya oleh PDRB",
+        "setiap sektor pelanggan dihitung terpisah dari jumlah peralatannya",
+        "beban baru yang besar sudah diketahui tahun masuknya",
+        "pola pertumbuhan masa lalu akan berlanjut ke masa depan"
+      ],
+      "a": 3,
+      "x": "Metode tren hanya memakai riwayat deret itu sendiri dan menganggap polanya berlanjut. Hubungan dengan PDRB adalah dasar metode ekonometrik, bukan tren. Hitungan per sektor dari jumlah pelanggan dan peralatan adalah cara kerja metode end-use. Tren justru tidak mengenal beban baru, sehingga beban baru harus ditambahkan terpisah."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa beda tren linear dan pertumbuhan majemuk dalam cara menambah energi tiap tahun?",
+      "o": [
+        "tren linear menambah jumlah MWh yang tetap, sedangkan pertumbuhan majemuk menambah persentase yang tetap",
+        "tren linear menambah persentase yang tetap, sedangkan pertumbuhan majemuk menambah jumlah MWh yang tetap",
+        "keduanya menambah jumlah MWh yang sama tiap tahun",
+        "tren linear hanya berlaku untuk data bulanan, sedangkan pertumbuhan majemuk untuk data tahunan"
+      ],
+      "a": 0,
+      "x": "Tren linear adalah garis lurus, jadi tambahan MWh tiap tahun tetap dan persen pertumbuhannya mengecil. Pertumbuhan majemuk menambah persentase yang tetap, jadi tambahan MWh-nya makin besar. Pernyataan sebaliknya tertukar. Keduanya tidak memberi tambahan MWh yang sama, dan keduanya bisa dipakai untuk data tahunan maupun bulanan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa peran dua komponen pada pemulusan Holt, yaitu level dan tren?",
+      "o": [
+        "level adalah beban puncak dan tren adalah faktor beban",
+        "level adalah taksiran nilai deret saat ini dan tren adalah taksiran kenaikannya per periode",
+        "level adalah rata-rata seluruh data dan tren adalah simpangan bakunya",
+        "level adalah data tahun pertama dan tren adalah data tahun terakhir"
+      ],
+      "a": 1,
+      "x": "Pada metode Holt, level adalah taksiran nilai deret saat ini dan tren adalah taksiran kenaikan per periode; keduanya diperbarui tiap ada data baru. Beban puncak dan faktor beban adalah besaran beban, bukan komponen Holt. Level bukan rata-rata seluruh data, karena data terbaru diberi bobot lebih besar. Level dan tren juga bukan sekadar data tahun pertama dan terakhir."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dilakukan parameter redaman pada metode Holt teredam?",
+      "o": [
+        "memperbesar tren tiap tahun agar prakiraan mengejar data",
+        "menghapus pengaruh data tahun terakhir",
+        "mengecilkan tambahan tren tiap tahun ke depan sehingga prakiraan makin landai",
+        "mengubah data tahunan menjadi data bulanan"
+      ],
+      "a": 2,
+      "x": "Parameter redaman bernilai sedikit di bawah 1 dan dikalikan berulang pada tren, sehingga tambahan tiap tahun ke depan makin kecil dan kurva prakiraan melandai. Redaman tidak memperbesar tren. Redaman juga tidak menghapus data tahun terakhir, karena level dan tren akhir tetap menjadi titik berangkat. Redaman tidak berhubungan dengan mengubah data tahunan menjadi bulanan."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan patahan struktural pada deret energi terjual?",
+      "o": [
+        "perubahan pola yang menetap, misalnya laju pertumbuhan pindah ke jalur yang lebih rendah",
+        "satu angka salah ketik yang bisa langsung dihapus",
+        "naik turunnya pemakaian antara siang dan malam",
+        "selisih antara energi produksi dan energi terjual"
+      ],
+      "a": 0,
+      "x": "Patahan struktural adalah perubahan pola yang menetap, seperti laju pertumbuhan yang pindah jalur setelah suatu peristiwa. Salah ketik adalah kesalahan data, bukan perubahan pola. Naik turun antara siang dan malam adalah bentuk beban harian. Selisih produksi dan penjualan adalah susut dan pemakaian sendiri, yang tidak berhubungan dengan patahan pada deret."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa CAGR dua titik peka terhadap pemilihan tahun awal dan tahun akhir?",
+      "o": [
+        "karena CAGR memakai semua titik data dengan bobot yang sama",
+        "karena CAGR hanya memakai nilai awal dan nilai akhir, sehingga tahun yang tidak biasa di salah satu ujung menggeser hasilnya",
+        "karena CAGR selalu lebih kecil daripada pertumbuhan tahunan mana pun",
+        "karena CAGR hanya bisa dihitung untuk periode sepuluh tahun"
+      ],
+      "a": 1,
+      "x": "CAGR dihitung hanya dari nilai awal dan nilai akhir, sehingga bila salah satu ujung adalah tahun yang tidak biasa, lajunya ikut bergeser. Cara yang memakai semua titik adalah regresi log, bukan CAGR. CAGR tidak selalu lebih kecil dari pertumbuhan tahunan; nilainya berada di antara pertumbuhan tahunan terendah dan tertinggi. CAGR bisa dihitung untuk periode berapa pun."
+    },
+    {
+      "t": "hitung",
+      "q": "Energi terjual sebuah sistem naik dari 10.000 MWh menjadi 14.641 MWh dalam 4 tahun. Berapa laju pertumbuhan majemuk (CAGR) per tahun?",
+      "o": [
+        "11,6%",
+        "46,4%",
+        "10,0%",
+        "7,9%"
+      ],
+      "a": 2,
+      "x": "CAGR = (14.641 ÷ 10.000)^(1 ÷ 4) − 1 = 1,4641^0,25 − 1 = 1,10 − 1 = 10,0% per tahun. Angka 46,4% adalah kenaikan total selama 4 tahun, bukan laju per tahun. Angka 11,6% muncul bila kenaikan total dibagi 4, yang mengabaikan sifat majemuk. Angka 7,9% muncul bila selang tahunnya salah dihitung 5."
+    },
+    {
+      "t": "hitung",
+      "q": "Garis tren linear sebuah sistem adalah energi = 17.207 + 1.568 × t (MWh), dengan t = 1 untuk tahun 2015 (angka contoh). Berapa prakiraan energi untuk tahun 2027?",
+      "o": [
+        "36.023 MWh",
+        "20.384 MWh",
+        "39.159 MWh",
+        "37.591 MWh"
+      ],
+      "a": 3,
+      "x": "Karena t = 1 untuk 2015, tahun 2027 adalah t = 13. Prakiraan = 17.207 + 1.568 × 13 = 17.207 + 20.384 = 37.591 MWh. Angka 36.023 muncul bila t dihitung 12, yaitu 2027 dikurangi 2015 tanpa menambah satu. Angka 20.384 muncul bila titik potong lupa ditambahkan. Angka 39.159 muncul bila t dihitung 14."
+    },
+    {
+      "t": "hitung",
+      "q": "Pada metode Holt, level terakhir 30.000 MWh dan tren terakhir 1.200 MWh per tahun. Berapa prakiraan untuk 3 tahun ke depan tanpa redaman?",
+      "o": [
+        "33.600 MWh",
+        "31.200 MWh",
+        "36.000 MWh",
+        "93.600 MWh"
+      ],
+      "a": 0,
+      "x": "Prakiraan Holt h tahun ke depan = level + h × tren = 30.000 + 3 × 1.200 = 33.600 MWh. Angka 31.200 adalah prakiraan satu tahun ke depan saja. Angka 36.000 muncul bila level dikali 1,2, padahal tren dalam MWh, bukan persen. Angka 93.600 muncul bila level dan tren dijumlahkan dulu lalu dikali 3."
+    },
+    {
+      "t": "hitung",
+      "q": "Level lama 20.000 MWh, tren lama 1.000 MWh, dan data aktual tahun ini 22.000 MWh. Dengan alfa 0,5, berapa level baru menurut metode Holt?",
+      "o": [
+        "21.000 MWh",
+        "21.500 MWh",
+        "22.000 MWh",
+        "23.000 MWh"
+      ],
+      "a": 1,
+      "x": "Prakiraan satu langkah = level lama + tren lama = 21.000 MWh. Level baru = 0,5 × 22.000 + 0,5 × 21.000 = 21.500 MWh. Angka 21.000 muncul bila tren lama tidak ditambahkan ke level lama, atau bila prakiraan disangka level baru. Angka 22.000 berarti alfa dianggap 1. Angka 23.000 muncul bila tren ditambahkan ke data aktual."
+    },
+    {
+      "t": "hitung",
+      "q": "Uji balik memberi prakiraan 31.632 MWh untuk tahun yang aktualnya 30.900 MWh, dan 33.256 MWh untuk tahun yang aktualnya 32.800 MWh (angka contoh). Berapa MAPE dua tahun itu?",
+      "o": [
+        "3,76%",
+        "2,37%",
+        "1,88%",
+        "594 MWh"
+      ],
+      "a": 2,
+      "x": "Galat tahun pertama = 732 ÷ 30.900 = 2,37%. Galat tahun kedua = 456 ÷ 32.800 = 1,39%. MAPE = (2,37% + 1,39%) ÷ 2 = 1,88%. Angka 3,76% adalah jumlah kedua galat yang belum dirata-rata. Angka 2,37% hanya galat tahun pertama. Angka 594 MWh adalah rata-rata galat mutlak dalam MWh, bukan dalam persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Level terakhir 32.000 MWh, tren terakhir 1.500 MWh, dan parameter redaman 0,9. Berapa prakiraan Holt teredam untuk 2 tahun ke depan?",
+      "o": [
+        "35.000 MWh",
+        "34.700 MWh",
+        "33.350 MWh",
+        "34.565 MWh"
+      ],
+      "a": 3,
+      "x": "Jumlah faktor redaman untuk 2 tahun = 0,9 + 0,81 = 1,71. Prakiraan = 32.000 + 1,71 × 1.500 = 34.565 MWh. Angka 35.000 adalah prakiraan tanpa redaman. Angka 34.700 muncul bila redaman 0,9 hanya dikalikan sekali pada dua tahun tren. Angka 33.350 adalah prakiraan teredam untuk 1 tahun ke depan saja."
+    },
+    {
+      "t": "hitung",
+      "q": "Tren linear memberi kenaikan tetap 1.568 MWh per tahun. Jika energi tahun lalu 48.564 MWh, berapa persen pertumbuhan yang tersirat untuk tahun ini?",
+      "o": [
+        "3,2%",
+        "31,0%",
+        "4,8%",
+        "1,6%"
+      ],
+      "a": 0,
+      "x": "Pertumbuhan tersirat = 1.568 ÷ 48.564 × 100% = 3,2%. Angka 31,0 muncul bila pembagian terbalik. Angka 4,8% adalah pertumbuhan yang sama terhadap energi yang lebih kecil, sekitar 32.900 MWh, pada awal proyeksi. Angka 1,6% muncul bila 1.568 MWh salah dibaca sebagai persen. Contoh ini menunjukkan persen pertumbuhan tren linear mengecil seiring waktu."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis menghitung CAGR dari data 2015–2019 saja, sekitar 10,5% per tahun, lalu memakainya untuk memprakirakan 2030, padahal pertumbuhan sejak 2020 hanya sekitar 5% (angka contoh). Apa masalah utamanya?",
+      "o": [
+        "CAGR tidak boleh dipakai untuk data tahunan",
+        "laju sebelum patahan tidak lagi mewakili jalur pertumbuhan yang sekarang, sehingga prakiraan terlalu tinggi",
+        "prakiraan akan terlalu rendah karena data lama selalu lebih kecil",
+        "tidak ada masalah karena laju dari data lama selalu lebih tepat"
+      ],
+      "a": 1,
+      "x": "Pola pertumbuhan berubah pada 2020, sehingga laju dari masa sebelum patahan tidak mewakili jalur sekarang dan membuat prakiraan terlalu tinggi. CAGR boleh dipakai untuk data tahunan; masalahnya ada pada periode yang dipilih. Prakiraan tidak menjadi terlalu rendah, karena laju lama justru lebih tinggi. Data lama tidak otomatis lebih tepat bila polanya sudah berubah."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah pengolahan garam 600 kW dijadwalkan tersambung dua tahun lagi dan belum pernah ada beban sejenis di sistem itu. Bagaimana metode tren memperlakukan beban itu?",
+      "o": [
+        "tren otomatis memuatnya karena tren mengikuti rencana pemerintah",
+        "tren memuatnya asalkan parameter alfa dinaikkan",
+        "tren memuatnya bila data historis lebih dari sepuluh tahun",
+        "tren tidak memuatnya, sehingga beban baru harus ditambahkan terpisah di luar tren"
+      ],
+      "a": 3,
+      "x": "Tren hanya meneruskan pola dari data yang sudah ada. Beban yang belum pernah muncul tidak punya jejak di data, sehingga harus dihitung terpisah dan ditambahkan di atas tren. Tren tidak membaca rencana pemerintah. Menaikkan alfa hanya membuat metode lebih cepat mengikuti data yang sudah terjadi. Data yang lebih panjang juga tidak memuat beban yang belum ada."
+    },
+    {
+      "t": "kasus",
+      "q": "Prakiraan 2035 dari beberapa cara tren berkisar dari sekitar 41.700 MWh sampai 69.300 MWh, padahal untuk 2025 selisihnya hanya sekitar 4% (angka contoh). Apa pelajaran yang tepat?",
+      "o": [
+        "cara yang memberi angka tertinggi pasti paling aman dipakai",
+        "rata-rata semua angka adalah nilai yang pasti benar",
+        "ketidakpastian tren membesar cepat dengan cakrawala, sehingga tren jangka panjang perlu didampingi metode lain",
+        "tren hanya salah untuk tahun-tahun dekat, bukan tahun jauh"
+      ],
+      "a": 2,
+      "x": "Selisih kecil pada laju membesar menjadi rentang lebar pada cakrawala panjang, sehingga tren murni tidak cukup untuk keputusan jangka panjang dan perlu didampingi metode ekonometrik dan end-use. Angka tertinggi tidak otomatis aman, karena prakiraan yang terlalu tinggi mendorong investasi berlebih. Rata-rata bukan jaminan kebenaran. Tren justru paling bisa diandalkan untuk tahun dekat."
+    },
+    {
+      "t": "kasus",
+      "q": "Rasio elektrifikasi sebuah pulau sudah mendekati 100% dan pertumbuhan pelanggan melambat. Cara tren mana yang paling mungkin berlebihan untuk cakrawala panjang?",
+      "o": [
+        "pertumbuhan majemuk dengan laju tetap dari masa elektrifikasi cepat",
+        "Holt dengan tren teredam",
+        "tren linear yang dihitung dari lima tahun terakhir",
+        "rata-rata beberapa cara yang disajikan bersama rentangnya"
+      ],
+      "a": 0,
+      "x": "Saat elektrifikasi hampir penuh, sumber pertumbuhan dari sambungan baru habis. Pertumbuhan majemuk berlaju tetap dari masa cepat terus berlipat dan paling berlebihan. Holt teredam justru melandai. Tren linear dari lima tahun terakhir sudah memuat perlambatan dan hanya menambah MWh tetap. Menyajikan beberapa cara dengan rentangnya adalah sikap hati-hati, bukan sumber kelebihan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah uji balik sederhana untuk sebuah metode tren?",
+      "o": [
+        "pasang metode pada semua data, lalu bandingkan hasilnya dengan data yang sama",
+        "pilih metode dengan prakiraan tertinggi, lalu hitung MAPE dari tahun pertama saja",
+        "tahan beberapa tahun terakhir, pasang metode pada data sisanya, prakirakan tahun yang ditahan, lalu hitung galatnya",
+        "hapus tahun yang galatnya besar, lalu pasang ulang metode sampai galat nol"
+      ],
+      "a": 2,
+      "x": "Uji balik meniru keadaan saat tahun-tahun terakhir belum diketahui: data itu ditahan, metode dipasang pada sisanya, lalu prakiraannya dibandingkan dengan data yang ditahan. Membandingkan dengan data yang sama hanya mengukur kecocokan, bukan kemampuan memprakirakan. Memilih prakiraan tertinggi tidak ada hubungannya dengan ketepatan. Menghapus tahun bergalat besar berarti menyesuaikan data dengan metode."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa langkah pertama saat menghitung garis tren linear dengan kuadrat terkecil dari data tahunan?",
+      "o": [
+        "menghitung MAPE dari prakiraan tahun depan",
+        "memberi nomor waktu berurutan pada tiap tahun, lalu menghitung jumlah dan rata-rata yang dibutuhkan rumus",
+        "mengurutkan data energi dari terbesar ke terkecil",
+        "mengalikan data tahun terakhir dengan laju pertumbuhan"
+      ],
+      "a": 1,
+      "x": "Kuadrat terkecil butuh nomor waktu untuk tiap tahun, lalu jumlah nomor waktu, jumlah energi, jumlah hasil kali keduanya, dan jumlah kuadrat nomor waktu. MAPE baru dihitung setelah ada prakiraan dan data pembanding. Mengurutkan energi dari besar ke kecil merusak urutan waktu. Mengalikan data terakhir dengan laju adalah cara pertumbuhan majemuk, bukan tren linear."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara yang tepat menyajikan hasil metode tren kepada pengambil keputusan?",
+      "o": [
+        "menyajikan satu angka tanpa menyebut periode data yang dipakai",
+        "menyajikan hanya cara yang hasilnya paling dekat dengan harapan pimpinan",
+        "menyembunyikan tahun patahan agar kurva terlihat mulus",
+        "menyajikan beberapa cara, periode data, hasil uji balik, dan batas cakrawala yang wajar"
+      ],
+      "a": 3,
+      "x": "Hasil tren bergantung pada cara dan periode data, sehingga penyajian yang jujur memuat beberapa cara, periode yang dipakai, hasil uji balik, dan batas cakrawalanya. Satu angka tanpa periode tidak bisa dinilai. Memilih hasil yang sesuai harapan pimpinan adalah bias. Menyembunyikan tahun patahan menghilangkan informasi terpenting tentang perubahan jalur pertumbuhan."
+    }
+  ]
+}

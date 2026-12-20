@@ -1,0 +1,1090 @@
+{
+  "kode": "5R.01",
+  "judul": "Neraca Energi dan Sistem Energi Acuan: dari Sumber Primer sampai Energi Akhir",
+  "acuan": "Energy Statistics Manual (IEA, OECD, Eurostat) · sistem energi acuan",
+  "sumber": "Energy Statistics Manual (IEA, OECD, dan Eurostat) untuk susunan neraca energi, definisi ton setara minyak 41,868 GJ, dan metode kandungan energi fisik; konsep reference energy system sebagaimana dipakai model sistem energi seperti OSeMOSYS dan TIMES. Semua angka kasus adalah angka contoh untuk latihan kasus Rote Ndao, bukan data resmi.",
+  "elemen": [
+    "Membedakan energi primer, energi sekunder, energi akhir, dan energi berguna beserta rugi di antaranya",
+    "Mengubah satuan energi (kWh, GJ, toe, BOE) dan satuan fisik bahan bakar ke satu satuan bersama",
+    "Menyusun dan membaca tabel neraca energi: pasokan, transformasi, konsumsi akhir, dan cek tutup neraca",
+    "Menggambar sistem energi acuan dan menetapkan batas sistem untuk model skenario"
+  ],
+  "bukti": "Paket tahun dasar untuk satu wilayah: tabel konversi satuan dengan sumbernya, tabel neraca energi satu tahun yang tertutup, diagram sistem energi acuan dari sumber daya sampai layanan energi, dan catatan batas sistem serta aturan pencatatan yang dipakai.",
+  "tujuan": [
+    "Menjelaskan empat tingkat energi dan menghitung rugi dari energi primer sampai energi berguna",
+    "Mengubah MWh, GJ, toe, dan liter bahan bakar ke satuan bersama dengan faktor konversi yang benar",
+    "Membaca baris dan kolom neraca energi, menghitung efisiensi transformasi, dan memeriksa tutup neraca",
+    "Menggambar sistem energi acuan dan menuliskan batas sistem sebelum membangun model skenario"
+  ],
+  "konsep": [
+    "Neraca energi adalah pembukuan energi sebuah wilayah selama satu tahun. Pembukuan ini mengikuti energi lewat empat tingkat. Energi primer adalah energi sebagaimana diperoleh dari alam, misalnya minyak mentah, kayu bakar, dan sinar matahari. Energi sekunder adalah hasil transformasi, misalnya listrik dan bensin. Energi akhir adalah energi yang diterima pemakai di meter atau tangki. Energi berguna adalah bagian yang benar-benar menjadi layanan, seperti panas di panci atau cahaya lampu. Di antara tiap tingkat selalu ada rugi.",
+    "Agar bisa dijumlahkan, semua jenis energi diubah ke satu satuan. Satuan dasarnya joule. Konversi listrik bersifat pasti: 1 kWh = 3,6 MJ, sehingga 1 MWh = 3,6 GJ dan 1 GWh = 3,6 TJ. Ton setara minyak (toe) didefinisikan sebesar 41,868 GJ atau 11,63 MWh. Barel setara minyak (BOE) adalah satuan konvensi, kira-kira 6,1 GJ, dan nilainya bisa berbeda antar-publikasi. Bahan bakar yang dicatat dalam liter atau ton diubah ke energi dengan nilai kalor, yang harus dicatat sumbernya.",
+    "Tabel neraca energi punya kolom untuk tiap jenis energi dan baris untuk tiap aliran. Blok atas berisi pasokan: produksi ditambah impor, dikurangi ekspor, dan disesuaikan dengan perubahan stok. Blok tengah berisi transformasi, dengan masukan bertanda negatif dan keluaran bertanda positif. Blok bawah berisi konsumsi akhir per sektor. Pada kasus contoh Rote Ndao, PLTD menerima solar 350,3 TJ dan menghasilkan listrik 129,8 TJ, sehingga efisiensinya sekitar 37%. Neraca disebut tertutup bila pasokan dikurangi rugi sama dengan konsumsi akhir.",
+    "Sistem energi acuan (reference energy system) adalah gambar dari pembukuan yang sama. Diagram ini menampilkan jaringan aliran energi dari sumber daya, lewat teknologi transformasi dan penyaluran, sampai layanan energi. Kotak mewakili teknologi dan garis mewakili pembawa energi. Model seperti OSeMOSYS dan TIMES menulis sistem energi dalam bentuk ini. Sebelum menggambar, Anda harus menetapkan batas sistem: wilayah mana, tahun berapa, jenis energi apa, dan bagaimana energi terbarukan dicatat sebagai energi primer."
+  ],
+  "map": {
+    "c": "Neraca energi dan sistem energi acuan",
+    "b": [
+      {
+        "t": "Tingkat energi",
+        "l": [
+          "Primer: dari alam, belum diubah",
+          "Sekunder dan akhir: setelah transformasi",
+          "Berguna: yang menjadi layanan"
+        ]
+      },
+      {
+        "t": "Satuan dan konversi",
+        "l": [
+          "1 kWh = 3,6 MJ; 1 MWh = 3,6 GJ",
+          "1 toe = 41,868 GJ = 11,63 MWh",
+          "BOE dan nilai kalor: cek sumbernya"
+        ]
+      },
+      {
+        "t": "Tabel neraca energi",
+        "l": [
+          "Pasokan: produksi, impor, stok",
+          "Transformasi: masukan minus, keluaran plus",
+          "Konsumsi akhir per sektor"
+        ]
+      },
+      {
+        "t": "Sistem energi acuan",
+        "l": [
+          "Kotak teknologi, garis pembawa energi",
+          "Dari sumber daya sampai layanan",
+          "Dasar model OSeMOSYS dan TIMES"
+        ]
+      },
+      {
+        "t": "Batas sistem",
+        "l": [
+          "Wilayah, tahun, dan jenis energi",
+          "Cara mencatat energi terbarukan",
+          "Hindari hitungan ganda"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "1 kWh = 3,6 MJ; 1 MWh = 3,6 GJ; 1 GWh = 3,6 TJ (konversi pasti)",
+    "1 toe = 41,868 GJ = 11,63 MWh; 1 GWh = 85,98 toe",
+    "Pasokan energi total = produksi + impor − ekspor ± perubahan stok",
+    "Efisiensi transformasi = energi keluaran ÷ energi masukan; rugi transformasi = masukan − keluaran",
+    "Cek tutup neraca: pasokan total − rugi transformasi − pemakaian sendiri dan susut = konsumsi energi akhir",
+    "Energi akhir = energi berguna ÷ efisiensi alat pemakai"
+  ],
+  "praktik": [
+    "Tulis batas sistem di halaman pertama: wilayah, tahun, jenis energi yang dicakup, dan perlakuan bahan bakar kapal serta pesawat",
+    "Kumpulkan data pasokan dan pemakaian tiap jenis energi dalam satuan aslinya, lengkap dengan sumbernya",
+    "Buat tabel konversi sendiri: faktor satuan yang pasti dan nilai kalor tiap bahan bakar beserta sumbernya",
+    "Isi tabel neraca dari blok pasokan, transformasi, sampai konsumsi akhir, lalu periksa tutup neraca tiap kolom",
+    "Gambar sistem energi acuan mulai dari layanan energi, lalu telusuri mundur sampai sumber daya",
+    "Cocokkan angka pada diagram dengan tabel neraca sebelum dipakai sebagai tahun dasar model"
+  ],
+  "salah": [
+    "Menjumlahkan liter solar, kilogram LPG, dan kWh listrik tanpa mengubahnya dulu ke satu satuan energi",
+    "Menghitung solar yang dibakar PLTD dan listrik hasilnya sama-sama sebagai konsumsi akhir, sehingga terjadi hitungan ganda",
+    "Memakai faktor BOE atau nilai kalor dari satu publikasi untuk membaca angka publikasi lain",
+    "Membandingkan energi primer dua wilayah tanpa memeriksa apakah biomassa dan cara pencatatan energi terbarukannya sama"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Neraca energi mirip buku kas sebuah toko. Ada barang masuk dari pemasok, ada barang yang diolah di dapur dan menyusut, dan ada barang yang sampai ke pembeli. Bila pembukuan benar, barang masuk dikurangi susut harus sama dengan barang terjual. Sistem energi acuan adalah denah tokonya: dari gudang, dapur, sampai etalase.",
+    "angka": [
+      [
+        "3,6",
+        "GJ",
+        "setara 1 MWh listrik, konversi pasti"
+      ],
+      [
+        "41,868",
+        "GJ",
+        "setara 1 ton setara minyak (toe) menurut definisi"
+      ],
+      [
+        "11,63",
+        "MWh",
+        "setara 1 toe"
+      ],
+      [
+        "37",
+        "%",
+        "efisiensi contoh PLTD: 0,27 liter per kWh pada 36 MJ per liter"
+      ]
+    ],
+    "masuk": [
+      "Data pasokan dan pemakaian tiap jenis energi",
+      "Faktor konversi dan nilai kalor bahan bakar",
+      "Batas sistem: wilayah, tahun, jenis energi"
+    ],
+    "keluar": [
+      "Tabel neraca energi yang tertutup",
+      "Diagram sistem energi acuan",
+      "Catatan batas sistem dan aturan pencatatan"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Tetapkan batas sistem dan tahun neraca"
+      ],
+      [
+        "proses",
+        "Kumpulkan data tiap jenis energi",
+        "Pasokan, masukan pembangkit, dan penjualan"
+      ],
+      [
+        "proses",
+        "Ubah semua ke satu satuan energi",
+        "Faktor pasti dan nilai kalor bersumber"
+      ],
+      [
+        "proses",
+        "Isi pasokan, transformasi, dan konsumsi akhir",
+        "Masukan negatif, keluaran positif"
+      ],
+      [
+        "putus",
+        "Neraca tiap kolom tertutup?",
+        "Catat selisih statistik dan telusuri sumber datanya"
+      ],
+      [
+        "proses",
+        "Gambar sistem energi acuan",
+        "Dari layanan energi mundur ke sumber daya"
+      ],
+      [
+        "dok",
+        "Tabel neraca, diagram, dan catatan batas sistem"
+      ],
+      [
+        "selesai",
+        "Pakai sebagai tahun dasar model skenario"
+      ]
+    ],
+    "grafik": {
+      "judul": "Aliran energi tahun dasar, angka contoh kasus Rote Ndao",
+      "satuan": "TJ per tahun",
+      "data": [
+        [
+          "Pasokan energi total",
+          1100.3
+        ],
+        [
+          "Konsumsi akhir total",
+          868.1
+        ],
+        [
+          "Solar masuk PLTD",
+          350.3
+        ],
+        [
+          "Listrik dibangkitkan",
+          129.8
+        ],
+        [
+          "Listrik terjual",
+          118.1
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Dari 350,3 TJ solar yang masuk PLTD, hanya 129,8 TJ menjadi listrik dan 118,1 TJ sampai ke pelanggan. Selisih pasokan dan konsumsi akhir adalah rugi transformasi, pemakaian sendiri, dan susut."
+    },
+    "istilah": [
+      [
+        "Energi primer",
+        "Energi sebagaimana diperoleh dari alam sebelum diubah, misalnya minyak mentah, kayu bakar, dan sinar matahari."
+      ],
+      [
+        "Energi akhir",
+        "Energi yang diterima pemakai di meter atau tangki, misalnya listrik, bensin, dan LPG."
+      ],
+      [
+        "Transformasi",
+        "Proses mengubah satu bentuk energi menjadi bentuk lain, misalnya solar menjadi listrik di PLTD."
+      ],
+      [
+        "toe",
+        "Tonne of oil equivalent, ton setara minyak: satuan energi sebesar 41,868 GJ atau 11,63 MWh."
+      ],
+      [
+        "Sistem energi acuan",
+        "Diagram jaringan aliran energi dari sumber daya, lewat teknologi, sampai layanan energi."
+      ]
+    ],
+    "detail": [
+      "Energi dicatat pada empat tingkat, dan di antara tiap tingkat ada rugi yang harus dihitung.",
+      "Semua jenis energi diubah ke satu satuan dengan faktor pasti dan nilai kalor yang dicatat sumbernya.",
+      "Tabel neraca menyusun pasokan, transformasi, dan konsumsi akhir, lalu diperiksa apakah tertutup.",
+      "Sistem energi acuan menggambarkan struktur yang sama sebagai kotak teknologi dan garis pembawa energi.",
+      "Batas sistem menentukan apa yang dihitung dan mencegah hitungan ganda saat angka dibandingkan."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Empat tingkat energi: primer, sekunder, akhir, dan berguna",
+      "intinya": "Energi mengalir dari alam ke pemakai lewat empat tingkat: primer, sekunder, akhir, dan berguna. Di tiap perpindahan ada rugi, sehingga angka energi hanya bisa dibandingkan bila tingkatnya sama.",
+      "istilah": [
+        {
+          "t": "Energi primer",
+          "d": "Energi sebagaimana diperoleh dari alam sebelum mengalami transformasi, misalnya minyak mentah, batu bara, kayu bakar, dan sinar matahari."
+        },
+        {
+          "t": "Energi sekunder",
+          "d": "Energi hasil transformasi energi primer atau energi sekunder lain, misalnya listrik, bensin, dan solar."
+        },
+        {
+          "t": "Energi akhir",
+          "d": "Energi yang diserahkan kepada pemakai akhir, diukur di meter pelanggan, pompa bensin, atau tabung gas."
+        },
+        {
+          "t": "Energi berguna",
+          "d": "Bagian energi akhir yang benar-benar menjadi layanan setelah melewati alat pemakai, misalnya panas yang masuk ke panci."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa empat tingkat itu",
+          "t": "Energi primer adalah energi sebagaimana diperoleh dari alam, sebelum diubah. Contohnya minyak mentah, batu bara, gas alam, kayu bakar, sinar matahari, dan angin. Energi sekunder adalah hasil pengolahan, seperti listrik, bensin, dan solar. Energi akhir adalah energi yang sampai ke tangan pemakai, diukur di meter atau tangki. Energi berguna adalah bagian yang menjadi layanan, misalnya cahaya, panas masakan, atau putaran pompa. Sebuah pulau kecil biasanya menerima bensin dan solar yang sudah diolah di tempat lain."
+        },
+        {
+          "k": "Transformasi dan ruginya",
+          "t": "Transformasi mengubah satu bentuk energi menjadi bentuk lain. Kilang mengubah minyak mentah menjadi bensin dan solar. PLTD mengubah solar menjadi listrik. Setiap transformasi punya rugi, terutama panas yang terbuang. Pada kasus contoh, PLTD memakai 0,27 liter solar per kWh. Dengan nilai kalor contoh 36 MJ per liter, masukannya 9,72 MJ untuk keluaran 3,6 MJ. Efisiensinya sekitar 37%. Setelah itu masih ada pemakaian sendiri pembangkit dan susut jaringan."
+        },
+        {
+          "k": "Energi akhir bukan energi berguna",
+          "t": "Alat pemakai juga punya efisiensi. Tungku kayu tradisional hanya meneruskan sebagian kecil panas ke panci. Kompor LPG lebih baik, dan kompor induksi lebih baik lagi. Statistik energi umumnya berhenti pada energi akhir, karena energi berguna jarang diukur. Namun, yang dibutuhkan orang adalah layanannya, bukan energinya. Beberapa model permintaan, seperti MAED, menghitung dulu kebutuhan energi berguna untuk pemakaian panas. Kebutuhan itu lalu diubah menjadi energi akhir memakai efisiensi alat."
+        },
+        {
+          "k": "Mengapa pembedaan ini penting",
+          "t": "Angka energi yang berbeda tingkat tidak boleh dibandingkan langsung. Satu kWh listrik di meter pelanggan tidak setara dengan 3,6 MJ solar di tangki PLTD. Untuk menghasilkan listrik itu, PLTD membakar hampir tiga kali lipat energinya. Pembedaan ini juga menentukan hasil kebijakan. Mengganti kompor LPG dengan kompor induksi menurunkan energi akhir rumah tangga. Namun, bila listriknya dari PLTD, energi primer justru bisa naik."
+        },
+        {
+          "k": "Rantai listrik di pulau contoh",
+          "t": "Ikuti satu kWh yang terjual pada kasus contoh. Susut dan pemakaian sendiri 9% dari produksi, sehingga PLTD harus memproduksi 1,099 kWh. Untuk itu dibutuhkan solar sebesar 10,68 MJ. Jadi efisiensi rantai dari tangki solar sampai meter pelanggan hanya 33,7%. Dua pertiga energi hilang sebelum listrik dipakai. Bila lampu atau motor di sisi pelanggan juga boros, energi berguna yang tersisa lebih kecil lagi. Semua angka ini angka contoh untuk latihan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tingkat",
+          "Arti",
+          "Contoh di pulau",
+          "Tempat diukur"
+        ],
+        "rows": [
+          [
+            "Energi primer",
+            "Energi dari alam sebelum diubah",
+            "Sinar matahari, kayu bakar, minyak mentah",
+            "Di sumber atau di pintu masuk sistem"
+          ],
+          [
+            "Energi sekunder",
+            "Hasil transformasi",
+            "Listrik dari PLTD, solar dan bensin dari kilang",
+            "Di keluaran pembangkit atau kilang"
+          ],
+          [
+            "Energi akhir",
+            "Energi yang diterima pemakai",
+            "Listrik di meter pelanggan, LPG di tabung",
+            "Di meter atau titik jual"
+          ],
+          [
+            "Energi berguna",
+            "Energi yang menjadi layanan",
+            "Panas di panci, cahaya lampu, putaran pompa",
+            "Dihitung dari efisiensi alat"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sebuah rumah tangga butuh energi berguna untuk memasak 4 GJ per tahun (angka contoh). Efisiensi contoh: tungku kayu 15%, kompor LPG 55%, dan kompor induksi 85%. Listrik pulau berasal dari PLTD dengan masukan solar 9,72 MJ per kWh produksi dan susut 9% dari produksi. Hitung energi akhir tiap pilihan dan energi solar yang dibutuhkan untuk kompor induksi.",
+        "langkah": [
+          "Tungku kayu: energi akhir = 4 ÷ 0,15 = 26,67 GJ per tahun.",
+          "Kompor LPG: energi akhir = 4 ÷ 0,55 = 7,27 GJ per tahun.",
+          "Kompor induksi: energi akhir = 4 ÷ 0,85 = 4,706 GJ, atau 4.706 MJ ÷ 3,6 = 1.307 kWh per tahun.",
+          "Produksi listrik yang dibutuhkan = 1.307 ÷ 0,91 = 1.436 kWh.",
+          "Solar untuk PLTD = 1.436 kWh × 9,72 MJ = 13.958 MJ, atau 13,96 GJ."
+        ],
+        "hasil": "Untuk layanan memasak yang sama, energi akhir turun dari 26,67 GJ dengan kayu menjadi 7,27 GJ dengan LPG dan 4,71 GJ dengan induksi. Namun, kompor induksi yang dipasok PLTD butuh 13,96 GJ solar, hampir dua kali energi LPG."
+      },
+      "tips": [
+        "Setiap kali menerima angka konsumsi energi, tanyakan dulu tingkatnya: primer, akhir, atau berguna. Banyak salah paham dalam rapat perencanaan berasal dari angka yang tingkatnya berbeda.",
+        "Untuk pulau yang menerima BBM jadi dari luar, catat BBM itu di baris pasokan sebagai energi yang didatangkan. Kilangnya berada di luar batas sistem Anda."
+      ],
+      "cek": [
+        {
+          "q": "Apa beda energi akhir dan energi berguna?",
+          "a": "Energi akhir adalah energi yang diterima pemakai di meter atau tangki. Energi berguna adalah bagian yang menjadi layanan setelah melewati alat pemakai, sehingga nilainya selalu lebih kecil."
+        },
+        {
+          "q": "Kebutuhan energi berguna 2 GJ dipenuhi alat dengan efisiensi 50%. Berapa energi akhirnya?",
+          "a": "Energi akhir = 2 ÷ 0,50 = 4 GJ. Separuh energi yang dibeli pemakai hilang di alat dan tidak menjadi layanan."
+        },
+        {
+          "q": "Mengapa satu kWh di meter pelanggan tidak setara dengan 3,6 MJ solar di tangki PLTD?",
+          "a": "Karena PLTD hanya mengubah sebagian energi solar menjadi listrik, lalu masih ada pemakaian sendiri dan susut jaringan. Pada kasus contoh, satu kWh terjual butuh 10,68 MJ solar."
+        }
+      ]
+    },
+    {
+      "h": "2. Satuan energi dan konversi yang pasti benar",
+      "intinya": "Semua jenis energi harus diubah ke satu satuan sebelum dijumlahkan. Sebagian faktor konversi bersifat pasti, seperti 1 kWh = 3,6 MJ dan 1 toe = 41,868 GJ, sedangkan BOE dan nilai kalor bahan bakar bergantung pada sumbernya.",
+      "istilah": [
+        {
+          "t": "Joule (J)",
+          "d": "Satuan energi dalam Sistem Internasional. Kelipatannya kilojoule, megajoule, gigajoule, terajoule, dan petajoule, masing-masing naik seribu kali."
+        },
+        {
+          "t": "toe",
+          "d": "Tonne of oil equivalent, ton setara minyak. Didefinisikan sebesar 10 gigakalori, yaitu 41,868 GJ atau 11,63 MWh."
+        },
+        {
+          "t": "BOE",
+          "d": "Barrel of oil equivalent, barel setara minyak. Satuan konvensi, kira-kira 6,1 GJ, dengan nilai yang bisa berbeda antar-publikasi."
+        },
+        {
+          "t": "Nilai kalor",
+          "d": "Energi yang dilepas tiap satuan bahan bakar saat dibakar, misalnya MJ per liter atau MJ per kilogram."
+        }
+      ],
+      "p": [
+        {
+          "k": "Joule sebagai satuan dasar",
+          "t": "Satuan energi dalam Sistem Internasional adalah joule. Satu joule sangat kecil, sehingga neraca energi memakai kelipatannya. Urutannya kilojoule, megajoule (MJ), gigajoule (GJ), terajoule (TJ), dan petajoule (PJ). Tiap tingkat seribu kali tingkat sebelumnya. Jadi 1 GJ = 1.000 MJ dan 1 TJ = 1.000 GJ. Neraca sebuah kabupaten biasanya nyaman ditulis dalam TJ. Neraca nasional biasanya ditulis dalam PJ atau juta toe."
+        },
+        {
+          "k": "kWh dan kelipatannya",
+          "t": "Listrik dicatat dalam kWh. Konversinya ke joule bersifat pasti. Satu watt adalah satu joule per detik, dan satu jam berisi 3.600 detik. Jadi 1 kWh = 1.000 W × 3.600 detik = 3.600.000 J, atau 3,6 MJ. Dari situ, 1 MWh = 3,6 GJ dan 1 GWh = 3,6 TJ. Arah sebaliknya, 1 GJ = 277,8 kWh. Tidak ada lembaga yang memakai angka lain untuk konversi ini."
+        },
+        {
+          "k": "Ton setara minyak",
+          "t": "Statistik energi internasional sering memakai ton setara minyak atau toe. Satuan ini didefinisikan sebesar 10 gigakalori, yaitu 41,868 GJ. Dalam satuan listrik, 1 toe = 11,63 MWh. Kelipatannya ribu toe (ktoe) dan juta toe (Mtoe). Jadi 1 ktoe = 41,868 TJ = 11,63 GWh. Arah sebaliknya, 1 GWh = 85,98 toe. Angka ini adalah definisi, bukan hasil ukur minyak tertentu. Minyak mentah yang nyata punya nilai kalor yang sedikit berbeda-beda."
+        },
+        {
+          "k": "Barel setara minyak",
+          "t": "Barel setara minyak atau BOE banyak dipakai di industri minyak dan dalam sebagian statistik energi Indonesia. Berbeda dengan toe, BOE tidak punya satu nilai baku. Konvensi yang sering dipakai adalah 5,8 juta BTU, kira-kira 6,12 GJ per BOE. Publikasi lain bisa memakai nilai yang sedikit berbeda, termasuk faktor khusus untuk tiap bahan bakar. Karena itu, baca angka BOE dengan tabel konversi dari publikasi yang sama. Jangan memakai faktor dari sumber lain."
+        },
+        {
+          "k": "Satuan fisik dan nilai kalor",
+          "t": "Bahan bakar dicatat dalam satuan fisik, seperti liter, ton, atau meter kubik. Untuk mengubahnya ke energi, Anda butuh nilai kalor. Nilai kalor berbeda menurut jenis dan mutu bahan bakar. Ada dua dasar pengukuran, yaitu nilai kalor bersih dan nilai kalor kotor. Statistik energi internasional umumnya memakai nilai kalor bersih. Modul ini memakai nilai contoh 36 MJ per liter untuk solar. Untuk pekerjaan nyata, pakai nilai dari pemasok atau statistik resmi, dan catat sumbernya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Dari",
+          "Ke",
+          "Faktor",
+          "Sifat"
+        ],
+        "rows": [
+          [
+            "1 kWh",
+            "MJ",
+            "3,6",
+            "Pasti"
+          ],
+          [
+            "1 MWh",
+            "GJ",
+            "3,6",
+            "Pasti"
+          ],
+          [
+            "1 GWh",
+            "TJ",
+            "3,6",
+            "Pasti"
+          ],
+          [
+            "1 toe",
+            "GJ",
+            "41,868",
+            "Pasti menurut definisi"
+          ],
+          [
+            "1 toe",
+            "MWh",
+            "11,63",
+            "Pasti menurut definisi"
+          ],
+          [
+            "1 GWh",
+            "toe",
+            "85,98",
+            "Turunan: 3.600 GJ ÷ 41,868"
+          ],
+          [
+            "1 BOE",
+            "GJ",
+            "sekitar 6,12",
+            "Konvensi 5,8 juta BTU; periksa publikasinya"
+          ],
+          [
+            "1 liter solar",
+            "MJ",
+            "36",
+            "Angka contoh; pakai nilai kalor bersumber"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Ubah angka contoh kasus Rote Ndao tahun 2024 ke satuan energi bersama. Listrik terjual 32.800 MWh. Solar yang dipakai PLTD 9.731.880 liter dengan nilai kalor contoh 36 MJ per liter. Nyatakan keduanya dalam GJ dan toe, lalu nyatakan solar dalam BOE dengan konvensi 6,12 GJ per BOE.",
+        "langkah": [
+          "Listrik terjual = 32.800 MWh × 3,6 = 118.080 GJ, atau 118,08 TJ.",
+          "Dalam toe = 118.080 ÷ 41,868 = 2.820 toe.",
+          "Cek dengan jalur lain: 32.800 MWh ÷ 11,63 = 2.820 toe, hasilnya sama.",
+          "Solar PLTD = 9.731.880 liter × 36 MJ = 350.347.680 MJ, atau 350.348 GJ.",
+          "Dalam toe = 350.348 ÷ 41,868 = 8.368 toe.",
+          "Dalam BOE = 350.348 ÷ 6,12 = sekitar 57.246 BOE."
+        ],
+        "hasil": "Listrik terjual setara 118.080 GJ atau 2.820 toe. Solar PLTD setara 350.348 GJ, 8.368 toe, atau sekitar 57.246 BOE. Energi solar yang masuk hampir tiga kali energi listrik yang terjual."
+      },
+      "tips": [
+        "Simpan tabel konversi di lembar tersendiri dan rujuk sel itu di semua rumus. Bila nilai kalor diperbarui, seluruh neraca ikut berubah tanpa perlu mengetik ulang.",
+        "Saat membaca statistik energi nasional atau daerah, buka dulu halaman faktor konversinya. Halaman itu menunjukkan nilai BOE dan nilai kalor yang dipakai penyusunnya."
+      ],
+      "cek": [
+        {
+          "q": "Berapa GJ energi listrik sebesar 500 MWh?",
+          "a": "Energi = 500 MWh × 3,6 = 1.800 GJ. Konversi ini pasti, karena 1 kWh sama dengan 3,6 MJ."
+        },
+        {
+          "q": "Berapa toe energi sebesar 83.736 GJ?",
+          "a": "Energi = 83.736 ÷ 41,868 = 2.000 toe. Faktor 41,868 GJ per toe adalah definisi satuan itu."
+        },
+        {
+          "q": "Mengapa faktor BOE dari satu publikasi tidak boleh dipakai untuk publikasi lain?",
+          "a": "Karena BOE adalah satuan konvensi. Tiap lembaga bisa memakai nilai yang sedikit berbeda, bahkan faktor berbeda untuk tiap bahan bakar, sehingga hasil konversinya ikut berbeda."
+        }
+      ]
+    },
+    {
+      "h": "3. Tabel neraca energi: pasokan, transformasi, konsumsi akhir, dan cek tutup",
+      "intinya": "Tabel neraca energi menyusun semua aliran energi satu wilayah dalam satu tahun. Kolomnya jenis energi dan barisnya aliran, dari pasokan, transformasi, sampai konsumsi akhir. Neraca yang benar harus tertutup.",
+      "istilah": [
+        {
+          "t": "Pasokan energi total",
+          "d": "Produksi ditambah impor, dikurangi ekspor, dan disesuaikan dengan perubahan stok. Ini energi yang tersedia untuk wilayah itu."
+        },
+        {
+          "t": "Rugi transformasi",
+          "d": "Selisih antara energi masukan dan energi keluaran sebuah proses transformasi, misalnya panas buang PLTD."
+        },
+        {
+          "t": "Konsumsi energi akhir",
+          "d": "Energi yang dipakai sektor pemakai, seperti rumah tangga, bisnis, industri, dan transportasi."
+        },
+        {
+          "t": "Selisih statistik",
+          "d": "Selisih antara pasokan dan pemakaian yang tercatat, akibat data yang tidak lengkap atau tidak seragam."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu tabel neraca energi",
+          "t": "Tabel neraca energi adalah pembukuan energi sebuah wilayah untuk satu tahun. Tiap kolom mewakili satu jenis energi, misalnya solar, kayu bakar, dan listrik. Tiap baris mewakili satu aliran, misalnya impor, masukan pembangkit, atau pemakaian rumah tangga. Semua sel memakai satu satuan energi, sehingga bisa dijumlahkan ke kanan dan ke bawah. Dengan satu tabel, Anda melihat dari mana energi datang, diubah menjadi apa, dan dipakai oleh siapa."
+        },
+        {
+          "k": "Tiga blok baris",
+          "t": "Blok atas adalah pasokan. Pasokan energi total = produksi + impor − ekspor ± perubahan stok. Blok tengah adalah transformasi dan sektor energi. Di sini dicatat masukan dan keluaran pembangkit, pemakaian sendiri, dan susut jaringan. Blok bawah adalah konsumsi akhir, dirinci per sektor. Sektor yang umum adalah rumah tangga, bisnis, publik, industri, dan transportasi. Pemakaian bahan bakar sebagai bahan baku, bukan sebagai energi, dicatat terpisah."
+        },
+        {
+          "k": "Aturan tanda",
+          "t": "Pada baris transformasi, masukan ditulis negatif dan keluaran ditulis positif. Contohnya baris PLTD pada kasus contoh. Kolom solar berisi minus 350,3 TJ dan kolom listrik berisi plus 129,8 TJ. Jumlah baris itu minus 220,5 TJ, yaitu rugi transformasi. Pemakaian sendiri dan susut juga ditulis negatif di kolom listrik. Dengan aturan ini, penjumlahan tiap kolom dari atas langsung memberi energi yang tersedia untuk konsumsi akhir."
+        },
+        {
+          "k": "Cek tutup neraca",
+          "t": "Neraca disebut tertutup bila pasokan dan pemakaian cocok di tiap kolom. Untuk seluruh tabel, pasokan total dikurangi rugi transformasi, pemakaian sendiri, dan susut harus sama dengan konsumsi akhir. Pada data nyata, keduanya jarang cocok persis. Selisihnya dicatat di baris selisih statistik. Selisih kecil adalah hal biasa. Selisih besar adalah tanda ada data yang hilang, misalnya stok yang tidak tercatat. Jangan menutup selisih dengan mengubah angka tanpa catatan."
+        },
+        {
+          "k": "Membaca neraca kasus contoh",
+          "t": "Pada kasus contoh, pasokan energi total 1.100,3 TJ. Sebanyak 840,3 TJ didatangkan dari luar pulau dan 260,0 TJ berupa kayu bakar setempat. Hampir sepertiga pasokan, yaitu 350,3 TJ solar, masuk ke PLTD. Namun listrik hanya 118,1 TJ dari konsumsi akhir 868,1 TJ, atau 13,6%. Konsumsi akhir terbesar justru BBM transportasi dan kayu bakar. Pembacaan seperti ini membantu menentukan sektor mana yang perlu dimodelkan lebih rinci."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Aliran (TJ, angka contoh)",
+          "Minyak solar",
+          "Bensin, minyak tanah, LPG",
+          "Kayu bakar",
+          "Listrik",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "Produksi setempat",
+            "0",
+            "0",
+            "260,0",
+            "0",
+            "260,0"
+          ],
+          [
+            "Didatangkan dari luar pulau",
+            "500,3",
+            "340,0",
+            "0",
+            "0",
+            "840,3"
+          ],
+          [
+            "Pasokan energi total",
+            "500,3",
+            "340,0",
+            "260,0",
+            "0",
+            "1.100,3"
+          ],
+          [
+            "Pembangkit listrik (PLTD)",
+            "−350,3",
+            "0",
+            "0",
+            "129,8",
+            "−220,5"
+          ],
+          [
+            "Pemakaian sendiri dan susut",
+            "0",
+            "0",
+            "0",
+            "−11,7",
+            "−11,7"
+          ],
+          [
+            "Konsumsi energi akhir",
+            "150,0",
+            "340,0",
+            "260,0",
+            "118,1",
+            "868,1"
+          ],
+          [
+            "Rumah tangga",
+            "0",
+            "40,0",
+            "260,0",
+            "73,2",
+            "373,2"
+          ],
+          [
+            "Transportasi dan perikanan",
+            "150,0",
+            "300,0",
+            "0",
+            "0",
+            "450,0"
+          ],
+          [
+            "Bisnis, publik, dan industri",
+            "0",
+            "0",
+            "0",
+            "44,9",
+            "44,9"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Neraca energi contoh sebuah pulau (TJ, angka contoh): produksi kayu bakar 260,0 dan energi yang didatangkan 840,3. PLTD menerima solar 350,3 dan menghasilkan listrik 129,8. Pemakaian sendiri dan susut listrik 11,7. Konsumsi akhir: solar 150,0, BBM lain dan LPG 340,0, kayu bakar 260,0. Periksa apakah neraca tertutup, lalu hitung efisiensi PLTD, porsi listrik dalam konsumsi akhir, dan porsi energi yang didatangkan.",
+        "langkah": [
+          "Pasokan energi total = 260,0 + 840,3 = 1.100,3 TJ.",
+          "Rugi transformasi PLTD = 350,3 − 129,8 = 220,5 TJ; efisiensi = 129,8 ÷ 350,3 = sekitar 37%.",
+          "Listrik untuk konsumsi akhir = 129,8 − 11,7 = 118,1 TJ.",
+          "Konsumsi akhir total = 150,0 + 340,0 + 260,0 + 118,1 = 868,1 TJ.",
+          "Cek tutup: 1.100,3 − 220,5 − 11,7 = 868,1 TJ, sama dengan konsumsi akhir total.",
+          "Porsi listrik = 118,1 ÷ 868,1 = 13,6%; porsi energi yang didatangkan = 840,3 ÷ 1.100,3 = 76,4%."
+        ],
+        "hasil": "Neraca tertutup pada 868,1 TJ. Efisiensi PLTD sekitar 37%, listrik hanya 13,6% dari konsumsi akhir, dan 76,4% pasokan energi pulau didatangkan dari luar."
+      },
+      "tips": [
+        "Mulailah dari data yang paling bisa dipercaya, biasanya penjualan listrik dan pemakaian BBM pembangkit. Data kayu bakar dan BBM eceran sering berupa perkiraan survei, jadi beri tanda pada selnya.",
+        "Periksa efisiensi pembangkit yang tersirat dari neraca. Bila efisiensi PLTD keluar di atas 45% atau di bawah 25%, kemungkinan ada kesalahan satuan atau nilai kalor."
+      ],
+      "cek": [
+        {
+          "q": "Bagaimana pasokan energi total dihitung?",
+          "a": "Pasokan energi total sama dengan produksi ditambah impor, dikurangi ekspor, lalu disesuaikan dengan perubahan stok. Angka ini menunjukkan energi yang tersedia untuk wilayah itu."
+        },
+        {
+          "q": "Pembangkit menerima 200 TJ bahan bakar dan menghasilkan 70 TJ listrik. Berapa efisiensi dan ruginya?",
+          "a": "Efisiensi = 70 ÷ 200 = 35%. Rugi transformasi = 200 − 70 = 130 TJ, yang ditulis sebagai jumlah negatif di baris pembangkit."
+        },
+        {
+          "q": "Apa yang sebaiknya dilakukan bila pasokan dan pemakaian satu jenis energi tidak cocok?",
+          "a": "Catat selisihnya di baris selisih statistik, lalu telusuri penyebabnya, misalnya perubahan stok atau penjualan yang tidak tercatat. Jangan mengubah angka agar pas tanpa catatan."
+        }
+      ]
+    },
+    {
+      "h": "4. Sistem energi acuan: peta dari sumber daya sampai layanan energi",
+      "intinya": "Sistem energi acuan adalah diagram jaringan yang menunjukkan jalan energi dari sumber daya sampai layanan. Kotak mewakili teknologi dan garis mewakili pembawa energi. Diagram ini menjadi kerangka model sistem energi.",
+      "istilah": [
+        {
+          "t": "Sistem energi acuan",
+          "d": "Reference energy system: gambaran jaringan semua teknologi dan aliran energi sebuah sistem, dari sumber daya sampai permintaan."
+        },
+        {
+          "t": "Pembawa energi",
+          "d": "Bentuk energi yang mengalir antar-teknologi, misalnya solar, listrik, atau LPG. Dalam model sering disebut komoditas."
+        },
+        {
+          "t": "Teknologi",
+          "d": "Apa pun yang mengubah, menyalurkan, atau memakai energi, misalnya PLTD, jaringan distribusi, dan kompor."
+        },
+        {
+          "t": "Layanan energi",
+          "d": "Manfaat yang dicari pemakai, misalnya penerangan, pendinginan ikan, atau memasak."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu sistem energi acuan",
+          "t": "Sistem energi acuan adalah peta jaringan sebuah sistem energi. Kotak menggambarkan teknologi, yaitu apa pun yang mengubah, menyalurkan, atau memakai energi. Garis menggambarkan pembawa energi yang mengalir di antara kotak. Diagram dibaca dari kiri ke kanan. Di sisi kiri ada sumber daya, dan di sisi kanan ada layanan energi yang dibutuhkan orang. Satu diagram bisa memuat keadaan hari ini sekaligus teknologi yang baru direncanakan."
+        },
+        {
+          "k": "Tingkat-tingkat dalam diagram",
+          "t": "Diagram biasanya disusun bertingkat. Tingkat pertama berisi sumber daya, seperti BBM yang didatangkan, radiasi matahari, dan kayu bakar. Tingkat berikutnya berisi teknologi transformasi, seperti PLTD dan PLTS. Setelah itu ada penyaluran, yaitu jaringan listrik beserta susutnya. Lalu ada energi akhir yang diterima tiap sektor. Tingkat terakhir berisi alat pemakai dan layanan energi. Susunan ini sama dengan urutan baris pada neraca energi."
+        },
+        {
+          "k": "Hubungan dengan neraca energi",
+          "t": "Neraca energi dan sistem energi acuan menggambarkan hal yang sama dengan cara berbeda. Neraca memberi angka untuk satu tahun. Diagram memberi struktur, yaitu teknologi apa terhubung dengan pembawa energi apa. Setiap kotak transformasi dalam diagram punya pasangan di baris transformasi neraca. Setiap garis punya pasangan berupa kolom jenis energi. Bila ada aliran di neraca yang tidak punya garis dalam diagram, salah satunya belum lengkap."
+        },
+        {
+          "k": "Dipakai oleh model apa",
+          "t": "Model optimasi seperti OSeMOSYS dan TIMES menulis sistem energi sebagai daftar teknologi dan komoditas. Daftar itu tidak lain adalah sistem energi acuan dalam bentuk data. Model akuntansi seperti LEAP memakai struktur serupa, berupa pohon permintaan dan modul transformasi. Karena itu, gambarlah diagramnya di kertas sebelum membuka perangkat lunak. Diagram yang jelas mencegah teknologi terlupa. Diagram juga memudahkan orang lain memeriksa model Anda."
+        },
+        {
+          "k": "Cara menggambar",
+          "t": "Mulailah dari kanan, yaitu layanan energi yang ingin dipenuhi. Tanyakan alat apa yang memberi layanan itu dan energi akhir apa yang dipakainya. Lalu telusuri mundur: dari mana energi akhir itu datang, lewat jaringan apa, dan dari pembangkit apa. Teruskan sampai sumber daya. Beri nama tiap garis beserta satuannya. Tulis efisiensi atau susut pada tiap kotak. Terakhir, periksa bahwa tidak ada garis yang buntu atau kotak tanpa masukan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tingkat",
+          "Isi pada kasus contoh",
+          "Data yang ditempelkan"
+        ],
+        "rows": [
+          [
+            "Sumber daya",
+            "Solar yang didatangkan, radiasi matahari, kayu bakar",
+            "Harga, batas pasokan, potensi"
+          ],
+          [
+            "Transformasi",
+            "PLTD yang ada, PLTS dan baterai sebagai kandidat",
+            "Kapasitas, efisiensi, biaya"
+          ],
+          [
+            "Energi sekunder",
+            "Listrik di keluaran pembangkit",
+            "Energi yang dibangkitkan"
+          ],
+          [
+            "Penyaluran",
+            "Jaringan distribusi dan pemakaian sendiri",
+            "Susut 9% dari produksi (angka contoh)"
+          ],
+          [
+            "Energi akhir",
+            "Listrik di meter pelanggan, LPG, bensin",
+            "Penjualan per sektor"
+          ],
+          [
+            "Alat pemakai dan layanan",
+            "Lampu, pendingin, kompor, mesin es",
+            "Efisiensi alat dan permintaan layanan"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada skenario dasar kasus Rote Ndao, pengolahan garam 600 kW masuk tahun 2027 (angka contoh). Anggap faktor bebannya 0,5. Susut dan pemakaian sendiri 9% dari produksi. PLTD butuh 9,72 GJ solar per MWh produksi, atau 0,27 liter per kWh. Telusuri beban baru ini mundur lewat sistem energi acuan sampai kebutuhan solar.",
+        "langkah": [
+          "Energi akhir = 600 kW × 8.760 jam × 0,5 = 2.628 MWh per tahun.",
+          "Produksi yang dibutuhkan = 2.628 ÷ 0,91 = 2.888 MWh per tahun.",
+          "Masukan solar = 2.888 MWh × 9,72 GJ = 28.071 GJ per tahun.",
+          "Volume solar = 2.888.000 kWh × 0,27 liter = 779.760 liter per tahun.",
+          "Dalam toe = 28.071 ÷ 41,868 = sekitar 670 toe.",
+          "Efisiensi rantai = (2.628 × 3,6) ÷ 28.071 = 9.461 ÷ 28.071 = 33,7%."
+        ],
+        "hasil": "Beban garam 2.628 MWh per tahun di meter pelanggan menuntut produksi 2.888 MWh dan solar sekitar 28.071 GJ, yaitu 779.760 liter atau 670 toe. Hanya 33,7% energi solar itu yang sampai ke pelanggan."
+      },
+      "tips": [
+        "Gambar diagram bersama orang yang mengenal sistemnya, misalnya operator PLTD dan petugas dinas setempat. Mereka tahu aliran yang tidak tercatat, seperti genset milik hotel atau pabrik es.",
+        "Pakai nama garis dan kotak yang sama persis dengan nama di lembar data. Nama yang seragam memudahkan pemindahan ke perangkat model dan mengurangi salah sambung."
+      ],
+      "cek": [
+        {
+          "q": "Apa yang diwakili kotak dan garis dalam sistem energi acuan?",
+          "a": "Kotak mewakili teknologi, yaitu apa pun yang mengubah, menyalurkan, atau memakai energi. Garis mewakili pembawa energi yang mengalir di antara teknologi, seperti solar atau listrik."
+        },
+        {
+          "q": "Mengapa diagram sebaiknya digambar mulai dari layanan energi?",
+          "a": "Karena tujuan sistem energi adalah memenuhi layanan. Dengan menelusuri mundur dari layanan, setiap teknologi dan pembawa energi yang dibutuhkan akan muncul, sehingga tidak ada bagian rantai yang terlupa."
+        },
+        {
+          "q": "Beban baru 1.000 MWh per tahun dilayani jaringan dengan susut 9% dari produksi. Berapa produksi yang dibutuhkan?",
+          "a": "Produksi = 1.000 ÷ 0,91 = 1.099 MWh per tahun. Pembaginya 0,91 karena susut dihitung sebagai bagian dari produksi, bukan dari penjualan."
+        }
+      ]
+    },
+    {
+      "h": "5. Batas sistem dan aturan pencatatan",
+      "intinya": "Angka neraca bergantung pada batas sistem dan aturan pencatatan yang dipilih. Wilayah, jenis energi yang dicakup, dan cara mencatat energi terbarukan harus ditulis jelas, agar tidak terjadi hitungan ganda atau perbandingan yang keliru.",
+      "istilah": [
+        {
+          "t": "Batas sistem",
+          "d": "Ketentuan tentang apa yang masuk hitungan: wilayah, tahun, jenis energi, dan kegiatan yang dicakup."
+        },
+        {
+          "t": "Metode kandungan energi fisik",
+          "d": "Aturan pencatatan energi primer yang mencatat listrik dari matahari, angin, dan air sebesar energi listrik yang dihasilkan."
+        },
+        {
+          "t": "Metode substitusi",
+          "d": "Aturan pencatatan yang mencatat listrik terbarukan sebesar bahan bakar yang akan dibutuhkan pembangkit termal untuk menghasilkan listrik yang sama."
+        },
+        {
+          "t": "Hitungan ganda",
+          "d": "Kesalahan mencatat energi yang sama dua kali, misalnya bahan bakar pembangkit dan listrik hasilnya sama-sama dihitung sebagai konsumsi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Batas wilayah dan waktu",
+          "t": "Putuskan dulu wilayah yang dicakup, misalnya satu pulau, satu kabupaten, atau satu sistem kelistrikan. Ketiganya bisa berbeda. Sistem kelistrikan bisa tidak menjangkau semua desa di kabupaten itu. Tetapkan juga tahun neraca, biasanya tahun kalender. Hal yang sering terlupa adalah bahan bakar kapal dan pesawat yang diisi di pulau tetapi dipakai dalam perjalanan keluar. Tulis apakah bahan bakar itu dihitung sebagai pemakaian pulau atau dicatat terpisah."
+        },
+        {
+          "k": "Batas jenis energi",
+          "t": "Tidak semua energi tercatat dalam statistik penjualan. Kayu bakar yang dikumpulkan sendiri hampir tidak pernah tercatat, padahal jumlahnya bisa besar. Genset milik hotel, pabrik es, atau menara telekomunikasi juga sering luput. Putuskan apakah energi seperti itu masuk neraca Anda. Bila masuk, tulis cara memperkirakannya. Bila tidak, tulis bahwa neraca hanya mencakup energi yang diperdagangkan. Dua neraca dengan cakupan berbeda tidak bisa dibandingkan langsung."
+        },
+        {
+          "k": "Mencatat energi terbarukan",
+          "t": "Sinar matahari tidak punya nilai kalor seperti solar. Lalu berapa energi primer sebuah PLTS? Metode kandungan energi fisik, yang dipakai dalam statistik IEA, mencatat PLTS, tenaga angin, dan tenaga air sebesar energi listrik yang dihasilkan. Metode lain, yaitu metode substitusi, mencatatnya sebesar bahan bakar yang digantikan. Hasil keduanya berbeda jauh. Dengan metode pertama, mengganti PLTD dengan PLTS menurunkan energi primer walau listrik yang dilayani tetap."
+        },
+        {
+          "k": "Menghindari hitungan ganda",
+          "t": "Hitungan ganda terjadi bila energi yang sama dicatat dua kali. Contoh paling umum adalah solar PLTD. Solar itu adalah masukan transformasi, bukan konsumsi akhir. Yang masuk konsumsi akhir adalah listrik yang dihasilkannya. Bila keduanya dijumlahkan, konsumsi energi pulau tampak jauh lebih besar. Contoh lain adalah listrik untuk mengisi baterai, yang dicatat lagi saat baterai dikosongkan. Tabel neraca dengan baris transformasi yang rapi mencegah kesalahan ini."
+        },
+        {
+          "k": "Menuliskan pilihan Anda",
+          "t": "Tidak ada satu batas sistem yang benar untuk semua studi. Yang penting, pilihan Anda ditulis dan dipakai secara konsisten. Buat satu halaman catatan yang memuat wilayah, tahun, jenis energi, dasar nilai kalor, dan metode energi primer. Sertakan juga daftar hal yang sengaja tidak dihitung. Catatan ini dibaca lagi saat hasil model dibandingkan dengan statistik resmi. Tanpa catatan, selisih angka sulit dijelaskan dan kepercayaan pada model turun."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Keputusan batas",
+          "Pilihan yang umum",
+          "Akibat bila tidak jelas"
+        ],
+        "rows": [
+          [
+            "Wilayah",
+            "Pulau, kabupaten, atau sistem kelistrikan",
+            "Angka tidak cocok dengan statistik daerah"
+          ],
+          [
+            "Bahan bakar kapal dan pesawat keluar pulau",
+            "Dihitung, atau dicatat terpisah",
+            "Konsumsi transportasi terlalu besar atau terlalu kecil"
+          ],
+          [
+            "Kayu bakar dan biomassa tradisional",
+            "Diperkirakan dari survei, atau tidak dicakup",
+            "Energi rumah tangga tampak sangat kecil"
+          ],
+          [
+            "Pembangkit milik sendiri",
+            "Dimasukkan sebagai transformasi, atau di luar cakupan",
+            "Permintaan listrik sebenarnya tidak terlihat"
+          ],
+          [
+            "Dasar nilai kalor",
+            "Nilai kalor bersih atau kotor",
+            "Selisih beberapa persen pada bahan bakar"
+          ],
+          [
+            "Energi primer PLTS, angin, dan air",
+            "Kandungan energi fisik atau substitusi",
+            "Porsi energi terbarukan tidak bisa dibandingkan"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada kasus contoh Rote Ndao, produksi listrik 36.044 MWh seluruhnya dari PLTD dengan masukan solar 9,72 GJ per MWh. Sebuah kandidat PLTS memasok 8.700 MWh yang terpakai (angka contoh hasil simulasi). Hitung energi primer untuk listrik sebelum dan sesudah PLTS dengan metode kandungan energi fisik, lalu bandingkan dengan metode substitusi.",
+        "langkah": [
+          "Sebelum PLTS: masukan solar = 36.044 MWh × 9,72 GJ = 350.348 GJ, atau 350,3 TJ.",
+          "Sesudah PLTS: produksi PLTD = 36.044 − 8.700 = 27.344 MWh; masukan solar = 27.344 × 9,72 = 265.784 GJ, atau 265,8 TJ.",
+          "Energi primer PLTS dengan metode kandungan energi fisik = 8.700 MWh × 3,6 = 31.320 GJ, atau 31,3 TJ.",
+          "Energi primer untuk listrik sesudah PLTS = 265,8 + 31,3 = 297,1 TJ.",
+          "Penurunan = 350,3 − 297,1 = 53,2 TJ, atau 53,2 ÷ 350,3 = 15,2%.",
+          "Dengan metode substitusi, PLTS dicatat 8.700 × 9,72 = 84.564 GJ, sehingga jumlahnya 265,8 + 84,6 = 350,4 TJ, praktis sama dengan sebelum ada PLTS."
+        ],
+        "hasil": "Dengan metode kandungan energi fisik, energi primer untuk listrik turun 15,2% dari 350,3 menjadi 297,1 TJ, walau listrik yang dilayani sama. Dengan metode substitusi, energi primer hampir tidak berubah. Karena itu, metode yang dipakai harus disebut saat melaporkan energi primer."
+      },
+      "tips": [
+        "Saat membandingkan neraca Anda dengan statistik provinsi atau nasional, samakan dulu tiga hal: cakupan biomassa, dasar nilai kalor, dan metode energi primer. Sebagian besar selisih biasanya berasal dari sini.",
+        "Untuk pulau wisata atau pulau nelayan, tanyakan ke agen BBM berapa bagian yang dijual ke kapal dari luar. Bagian ini bisa cukup besar dan sebaiknya dicatat terpisah."
+      ],
+      "cek": [
+        {
+          "q": "Mengapa solar yang dibakar PLTD tidak boleh dicatat sebagai konsumsi energi akhir?",
+          "a": "Karena solar itu adalah masukan transformasi. Yang sampai ke pemakai adalah listriknya. Bila solar dan listrik sama-sama dihitung sebagai konsumsi akhir, energi yang sama tercatat dua kali."
+        },
+        {
+          "q": "Sebuah PLTS menghasilkan 1.000 MWh. Berapa energi primernya menurut metode kandungan energi fisik?",
+          "a": "Energi primer = 1.000 MWh × 3,6 = 3.600 GJ. Metode ini mencatat listrik dari matahari sebesar energi listrik yang dihasilkan, tanpa faktor efisiensi."
+        },
+        {
+          "q": "Apa saja yang perlu ditulis dalam catatan batas sistem?",
+          "a": "Wilayah dan tahun neraca, jenis energi yang dicakup, perlakuan bahan bakar kapal dan pesawat, dasar nilai kalor, metode energi primer untuk energi terbarukan, dan daftar hal yang sengaja tidak dihitung."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan energi primer dalam sebuah neraca energi?",
+      "o": [
+        "listrik yang tercatat di meter pelanggan",
+        "energi sebagaimana diperoleh dari alam sebelum mengalami transformasi",
+        "panas yang benar-benar sampai ke panci saat memasak",
+        "energi yang dipakai sektor industri saja"
+      ],
+      "a": 1,
+      "x": "Energi primer adalah energi sebagaimana diperoleh dari alam sebelum diubah, misalnya minyak mentah, kayu bakar, dan sinar matahari. Listrik di meter pelanggan adalah energi akhir. Panas yang sampai ke panci adalah energi berguna. Pembagian menurut sektor seperti industri berlaku untuk konsumsi akhir, bukan definisi energi primer."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa perbedaan antara energi akhir dan energi berguna?",
+      "o": [
+        "energi akhir selalu berupa listrik, sedangkan energi berguna selalu berupa bahan bakar",
+        "energi akhir diukur di pembangkit, sedangkan energi berguna diukur di kilang",
+        "keduanya sama, hanya berbeda satuan",
+        "energi akhir diterima pemakai di meter atau tangki, sedangkan energi berguna adalah bagian yang menjadi layanan setelah melewati alat pemakai"
+      ],
+      "a": 3,
+      "x": "Energi akhir adalah energi yang diserahkan kepada pemakai, baik listrik maupun bahan bakar. Energi berguna adalah bagian yang menjadi layanan setelah dikurangi rugi alat pemakai, sehingga nilainya lebih kecil. Energi akhir tidak hanya listrik. Keduanya tidak diukur di pembangkit atau kilang. Perbedaannya bukan soal satuan, karena keduanya bisa ditulis dalam GJ."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa konversi 1 kWh menjadi 3,6 MJ bersifat pasti dan bukan perkiraan?",
+      "o": [
+        "karena 1 watt adalah 1 joule per detik dan 1 jam berisi 3.600 detik",
+        "karena semua pembangkit punya efisiensi yang sama",
+        "karena angka itu hasil kesepakatan yang bisa berubah tiap tahun",
+        "karena nilai kalor solar selalu 3,6 MJ per liter"
+      ],
+      "a": 0,
+      "x": "Satu kWh adalah 1.000 watt selama 3.600 detik, yaitu 3.600.000 joule atau 3,6 MJ. Angka ini mengikuti definisi satuan, sehingga tidak berubah. Efisiensi pembangkit tidak ada hubungannya dengan konversi satuan. Angka ini bukan kesepakatan tahunan. Nilai kalor solar jauh lebih besar dan bukan dasar konversi kWh."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana aturan tanda untuk baris transformasi sebuah neraca energi?",
+      "o": [
+        "masukan dan keluaran sama-sama ditulis positif",
+        "masukan ditulis positif dan keluaran ditulis negatif",
+        "masukan ke proses ditulis negatif dan keluaran ditulis positif, sehingga jumlah barisnya menunjukkan rugi transformasi",
+        "hanya keluaran yang ditulis, sedangkan masukan diabaikan"
+      ],
+      "a": 2,
+      "x": "Pada baris transformasi, bahan bakar yang masuk ditulis negatif dan energi yang keluar ditulis positif. Jumlah baris itu negatif dan besarnya sama dengan rugi transformasi. Bila keduanya positif, energi terhitung dua kali. Tanda yang terbalik membuat kolom tidak bisa dijumlahkan dari atas. Mengabaikan masukan menghilangkan informasi efisiensi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang digambarkan oleh sistem energi acuan (reference energy system)?",
+      "o": [
+        "daftar harga bahan bakar dari tahun ke tahun",
+        "jaringan aliran energi dari sumber daya, lewat teknologi transformasi dan penyaluran, sampai layanan energi",
+        "kurva beban harian sebuah sistem kelistrikan",
+        "susunan organisasi perusahaan listrik"
+      ],
+      "a": 1,
+      "x": "Sistem energi acuan adalah peta jaringan seluruh sistem energi: sumber daya, teknologi transformasi, penyaluran, energi akhir, alat pemakai, dan layanan. Harga bahan bakar hanyalah salah satu data yang ditempelkan pada peta itu. Kurva beban harian menggambarkan daya terhadap waktu, bukan struktur sistem. Susunan organisasi tidak terkait dengan aliran energi."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa satuan BOE perlu dipakai dengan hati-hati saat membandingkan dua publikasi?",
+      "o": [
+        "karena BOE hanya boleh dipakai untuk minyak mentah",
+        "karena BOE adalah satuan daya, bukan satuan energi",
+        "karena BOE selalu sama dengan satu toe",
+        "karena BOE adalah satuan konvensi yang faktor konversinya bisa berbeda antar-lembaga"
+      ],
+      "a": 3,
+      "x": "BOE tidak punya satu nilai baku. Konvensi yang sering dipakai sekitar 6,1 GJ, tetapi lembaga lain bisa memakai nilai berbeda atau faktor khusus tiap bahan bakar. Karena itu, angka BOE dibaca dengan tabel konversi publikasinya sendiri. BOE dipakai untuk semua jenis energi, bukan hanya minyak mentah. BOE adalah satuan energi. Satu toe jauh lebih besar daripada satu BOE."
+    },
+    {
+      "t": "hitung",
+      "q": "Penjualan listrik sebuah pulau 32.800 MWh setahun (angka contoh). Berapa nilainya dalam GJ?",
+      "o": [
+        "9.111 GJ",
+        "32.800 GJ",
+        "118.080 GJ",
+        "1.373.270 GJ"
+      ],
+      "a": 2,
+      "x": "Energi = 32.800 MWh × 3,6 = 118.080 GJ, karena 1 MWh sama dengan 3,6 GJ. Angka 9.111 GJ muncul bila MWh dibagi 3,6, padahal harus dikali. Angka 32.800 GJ berarti satuan tidak dikonversi. Angka 1.373.270 GJ muncul bila MWh dikali 41,868, yaitu faktor untuk toe, bukan untuk MWh."
+    },
+    {
+      "t": "hitung",
+      "q": "Jika 1 toe sama dengan 11,63 MWh, berapa toe energi listrik sebesar 46.520 MWh?",
+      "o": [
+        "4.000 toe",
+        "541.028 toe",
+        "12.922 toe",
+        "1.111 toe"
+      ],
+      "a": 0,
+      "x": "Energi = 46.520 ÷ 11,63 = 4.000 toe. Angka 541.028 muncul bila MWh dikali 11,63, padahal harus dibagi. Angka 12.922 muncul bila MWh dibagi 3,6, yang bukan faktor untuk toe. Angka 1.111 muncul bila MWh langsung dibagi 41,868 tanpa mengubahnya dulu ke GJ."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah PLTD memakai 2.000.000 liter solar dengan nilai kalor contoh 36 MJ per liter. Berapa energi masukan itu dalam TJ?",
+      "o": [
+        "72.000 TJ",
+        "7,2 TJ",
+        "55,6 TJ",
+        "72 TJ"
+      ],
+      "a": 3,
+      "x": "Energi = 2.000.000 liter × 36 MJ = 72.000.000 MJ. Karena 1 TJ sama dengan 1.000.000 MJ, hasilnya 72 TJ. Angka 72.000 TJ muncul bila MJ keliru dianggap GJ. Angka 7,2 TJ muncul karena salah menggeser koma. Angka 55,6 muncul bila liter dibagi nilai kalor, padahal harus dikali."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah PLTD menerima masukan solar 350 TJ dan menghasilkan listrik 126 TJ (angka contoh). Berapa efisiensi transformasinya?",
+      "o": [
+        "64%",
+        "36%",
+        "278%",
+        "26,5%"
+      ],
+      "a": 1,
+      "x": "Efisiensi = keluaran ÷ masukan = 126 ÷ 350 = 36%. Angka 64% adalah bagian yang hilang sebagai rugi transformasi. Angka 278% muncul bila masukan dibagi keluaran, padahal efisiensi tidak bisa melebihi 100%. Angka 26,5% muncul bila keluaran dibagi jumlah masukan dan keluaran, yang bukan rumus efisiensi."
+    },
+    {
+      "t": "hitung",
+      "q": "Pasokan energi total sebuah wilayah 1.000 TJ, rugi transformasi 200 TJ, serta pemakaian sendiri dan susut 30 TJ (angka contoh). Jika neraca tertutup, berapa konsumsi energi akhirnya?",
+      "o": [
+        "770 TJ",
+        "800 TJ",
+        "1.230 TJ",
+        "970 TJ"
+      ],
+      "a": 0,
+      "x": "Konsumsi akhir = pasokan total − rugi transformasi − pemakaian sendiri dan susut = 1.000 − 200 − 30 = 770 TJ. Angka 800 TJ muncul bila pemakaian sendiri dan susut terlupa. Angka 1.230 TJ muncul bila rugi ditambahkan, bukan dikurangkan. Angka 970 TJ muncul bila rugi transformasi terlupa."
+    },
+    {
+      "t": "hitung",
+      "q": "Kebutuhan energi berguna untuk memasak 3 GJ per tahun dipenuhi kompor dengan efisiensi contoh 60%. Berapa energi akhir yang dibutuhkan?",
+      "o": [
+        "1,8 GJ",
+        "4,8 GJ",
+        "5,0 GJ",
+        "3,0 GJ"
+      ],
+      "a": 2,
+      "x": "Energi akhir = energi berguna ÷ efisiensi = 3 ÷ 0,60 = 5,0 GJ per tahun. Angka 1,8 GJ muncul bila energi berguna dikali efisiensi, padahal energi akhir harus lebih besar. Angka 4,8 GJ muncul bila energi berguna dikali 1,6. Angka 3,0 GJ berarti rugi kompor diabaikan."
+    },
+    {
+      "t": "hitung",
+      "q": "Listrik terjual 9.100 MWh, susut dan pemakaian sendiri 9% dari produksi, dan PLTD butuh 9,72 GJ solar per MWh produksi (angka contoh). Berapa masukan solarnya?",
+      "o": [
+        "88.452 GJ",
+        "80.491 GJ",
+        "96.413 GJ",
+        "97.200 GJ"
+      ],
+      "a": 3,
+      "x": "Produksi = 9.100 ÷ 0,91 = 10.000 MWh. Masukan solar = 10.000 × 9,72 = 97.200 GJ. Angka 88.452 GJ muncul bila susut diabaikan dan penjualan langsung dikali 9,72. Angka 80.491 GJ muncul bila penjualan dikali 0,91, padahal harus dibagi. Angka 96.413 GJ muncul bila penjualan dikali 1,09, yang tidak sama dengan membagi 0,91."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah laporan menjumlahkan solar yang dibakar PLTD dan listrik yang dihasilkannya sebagai konsumsi energi akhir. Apa kekeliruan laporan itu?",
+      "o": [
+        "laporan itu memakai satuan yang salah untuk solar",
+        "terjadi hitungan ganda, karena solar PLTD adalah masukan transformasi dan hanya listriknya yang masuk konsumsi akhir",
+        "listrik seharusnya dicatat sebagai energi primer",
+        "solar seharusnya tidak dicatat sama sekali"
+      ],
+      "a": 1,
+      "x": "Solar yang dibakar PLTD dicatat di baris transformasi sebagai masukan. Listrik yang dihasilkannya, setelah dikurangi pemakaian sendiri dan susut, masuk konsumsi akhir. Menjumlahkan keduanya berarti energi yang sama dihitung dua kali. Persoalannya bukan satuan. Listrik dari PLTD adalah energi sekunder. Solar tetap harus dicatat, tetapi di baris pasokan dan transformasi."
+    },
+    {
+      "t": "kasus",
+      "q": "Setelah PLTS menggantikan sebagian PLTD, energi primer wilayah turun padahal listrik yang dilayani tetap. Jika neraca memakai metode kandungan energi fisik, apa penjelasannya?",
+      "o": [
+        "listrik PLTS dicatat sebesar energi listriknya, sedangkan PLTD dicatat sebesar bahan bakarnya yang hampir tiga kali energi listriknya",
+        "PLTS membuat susut jaringan hilang seluruhnya",
+        "data penjualan listrik pasti salah catat",
+        "PLTS tidak dicatat dalam neraca energi"
+      ],
+      "a": 0,
+      "x": "Metode kandungan energi fisik mencatat PLTS sebesar listrik yang dihasilkan. PLTD dicatat sebesar bahan bakarnya, dan dengan efisiensi sekitar 37% bahan bakar itu hampir tiga kali energi listriknya. Jadi tiap MWh yang berpindah dari PLTD ke PLTS menurunkan energi primer. Susut jaringan tidak hilang karena PLTS. Penurunan ini bukan kesalahan data, dan PLTS tetap dicatat."
+    },
+    {
+      "t": "kasus",
+      "q": "Saat menyusun neraca sebuah pulau, jumlah pasokan solar lebih besar 4% daripada jumlah pemakaiannya yang tercatat. Apa langkah yang paling tepat?",
+      "o": [
+        "mengubah angka pemakaian agar pas, tanpa catatan apa pun",
+        "menghapus kolom solar dari neraca",
+        "mencatat selisihnya sebagai selisih statistik, lalu menelusuri stok dan pemakaian yang belum tercatat",
+        "menambahkan selisih itu ke rugi PLTD tanpa bukti"
+      ],
+      "a": 2,
+      "x": "Selisih antara pasokan dan pemakaian dicatat terbuka sebagai selisih statistik. Setelah itu penyebabnya ditelusuri, misalnya perubahan stok, penjualan eceran, atau genset yang tidak tercatat. Mengubah angka tanpa catatan menyembunyikan masalah data. Menghapus solar menghilangkan sumber energi utama pulau. Memindahkan selisih ke rugi PLTD membuat efisiensi pembangkit tampak salah."
+    },
+    {
+      "t": "kasus",
+      "q": "Dua studi menyebut konsumsi energi kabupaten yang sama, tetapi angkanya berbeda jauh karena salah satunya memasukkan kayu bakar rumah tangga. Persoalan apa yang ditunjukkan kasus ini?",
+      "o": [
+        "salah satu studi pasti salah menghitung konversi kWh",
+        "kayu bakar tidak boleh masuk neraca energi mana pun",
+        "tahun dasar kedua studi pasti berbeda",
+        "batas sistem dan jenis energi yang dicakup berbeda, sehingga harus disamakan dulu sebelum dibandingkan"
+      ],
+      "a": 3,
+      "x": "Kedua studi memakai cakupan jenis energi yang berbeda. Kayu bakar yang dikumpulkan sendiri sering tidak tercatat, padahal jumlahnya bisa besar. Angka baru bisa dibandingkan setelah cakupannya disamakan. Persoalannya bukan konversi kWh. Kayu bakar boleh masuk neraca asalkan cara memperkirakannya ditulis. Perbedaan tahun dasar tidak disebut dalam kasus ini."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah yang benar saat menyusun tabel neraca energi satu wilayah?",
+      "o": [
+        "tetapkan batas dan tahun, kumpulkan data tiap jenis energi, ubah ke satu satuan, isi pasokan, transformasi, dan konsumsi akhir, lalu cek tutup neraca",
+        "isi konsumsi akhir dulu, lalu tentukan batas wilayah sesuai data yang ada",
+        "jumlahkan semua data dalam satuan aslinya, lalu ubah jumlahnya ke GJ",
+        "cek tutup neraca dulu, lalu kumpulkan data pasokan"
+      ],
+      "a": 0,
+      "x": "Batas sistem dan tahun ditetapkan dulu agar jelas data apa yang dicari. Data lalu dikumpulkan, diubah ke satu satuan, dan diisikan ke blok pasokan, transformasi, dan konsumsi akhir. Cek tutup dilakukan terakhir. Menentukan batas setelah data terisi membuat cakupan tidak konsisten. Liter, kilogram, dan kWh tidak bisa dijumlahkan sebelum dikonversi. Cek tutup butuh data yang sudah lengkap."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara yang dianjurkan untuk menggambar sistem energi acuan sebuah pulau?",
+      "o": [
+        "mulai dari harga bahan bakar, lalu tambahkan teknologi yang paling murah",
+        "mulai dari layanan energi yang dibutuhkan, lalu telusuri mundur ke alat pemakai, penyaluran, pembangkit, dan sumber daya",
+        "gambar hanya pembangkit listrik, karena bagian lain tidak penting",
+        "salin gambar sistem negara lain tanpa perubahan"
+      ],
+      "a": 1,
+      "x": "Diagram digambar mulai dari layanan energi, lalu ditelusuri mundur sampai sumber daya. Cara ini memastikan setiap teknologi dan pembawa energi yang dibutuhkan ikut tergambar. Harga adalah data yang ditempelkan, bukan titik awal struktur. Menggambar pembangkit saja menghilangkan penyaluran dan sisi permintaan. Sistem negara lain belum tentu punya teknologi dan sumber daya yang sama."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa yang harus dilakukan sebelum menjumlahkan liter solar, kilogram LPG, dan kWh listrik dalam satu neraca?",
+      "o": [
+        "membulatkan semua angka ke ribuan terdekat",
+        "mengurutkan data dari yang terbesar sampai yang terkecil",
+        "mengubah semuanya ke satu satuan energi dengan nilai kalor dan faktor konversi yang dicatat sumbernya",
+        "menghapus data yang satuannya bukan kWh"
+      ],
+      "a": 2,
+      "x": "Satuan fisik yang berbeda tidak bisa dijumlahkan. Semuanya harus diubah dulu ke satu satuan energi, misalnya GJ, memakai nilai kalor bahan bakar dan faktor 3,6 MJ per kWh. Sumber tiap faktor dicatat agar bisa diperiksa. Pembulatan dan pengurutan tidak menyelesaikan beda satuan. Menghapus data selain kWh menghilangkan sebagian besar energi wilayah itu."
+    }
+  ]
+}

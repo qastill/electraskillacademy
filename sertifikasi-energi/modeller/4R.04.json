@@ -1,0 +1,1154 @@
+{
+ "kode": "4R.04",
+ "judul": "Strategi Operasi dan Simulasi per Jam: Dispatch, Cadangan Putar, dan Energi Terbuang",
+ "acuan": "HOMER (ikut beban, isi baterai, cadangan operasi, energi berlebih)",
+ "sumber": "Dokumentasi HOMER (strategi dispatch load following dan cycle charging, cadangan operasi sebagai persen beban dan persen keluaran terbarukan, energi berlebih, porsi terbarukan, dan beban tak terlayani); aturan operasi pembangkit setempat sebagai sumber angka nyata yang harus dicari peserta.",
+ "elemen": [
+  "Menyusun neraca daya per jam dari beban, PLTS, baterai, dan PLTD",
+  "Menerapkan urutan prioritas dispatch serta strategi ikut beban dan isi baterai",
+  "Menghitung kebutuhan cadangan putar dan sumber yang memenuhinya",
+  "Menghitung energi PLTS terbuang dan membaca hasil simulasi 8.760 jam"
+ ],
+ "bukti": "Lembar simulasi operasi satu sistem pulau: aturan dispatch yang tertulis, neraca daya beberapa jam contoh yang dihitung tangan, aturan cadangan putar dan beban minimum, serta ringkasan hasil 8.760 jam yang memuat energi tiap sumber, energi terbuang, porsi terbarukan, bahan bakar, jam operasi, dan jumlah start PLTD.",
+ "tujuan": [
+  "Menyusun neraca daya satu jam dan menghitung beban bersih, surplus, dan defisit",
+  "Menjelaskan urutan prioritas PLTS, baterai, PLTD serta beda strategi ikut beban dan isi baterai",
+  "Menghitung cadangan putar yang dibutuhkan dan pengaruhnya terhadap jumlah unit serta energi terbuang",
+  "Membaca hasil simulasi 8.760 jam: porsi terbarukan, energi terbuang, bahan bakar, dan tanda hasil yang tidak wajar"
+ ],
+ "konsep": [
+  "Simulasi operasi menghitung neraca daya tiap jam selama setahun, yaitu 8.760 langkah. Pada tiap jam, pasokan harus sama dengan beban. Rumusnya: beban + pengisian baterai = PLTS terpakai + pengosongan baterai + PLTD. Besaran pertama yang dihitung adalah beban bersih, yaitu beban dikurangi keluaran PLTS. Beban bersih positif berarti masih ada yang harus dipasok baterai atau PLTD. Beban bersih negatif berarti ada surplus yang harus disimpan atau dibuang.",
+  "Aturan yang menentukan siapa memasok lebih dulu disebut dispatch. Urutan yang umum untuk sistem hibrida adalah PLTS dulu, lalu baterai, lalu PLTD. PLTS didahulukan karena tidak memakai bahan bakar. Ada dua strategi untuk PLTD yang dikenal dari HOMER. Pada strategi ikut beban, PLTD hanya menghasilkan daya secukupnya. Pada strategi isi baterai, PLTD yang menyala bekerja pada daya penuh dan kelebihannya mengisi baterai. Strategi pertama biasanya lebih cocok bila surplus energi surya sering terjadi.",
+  "Sistem pulau harus selalu punya cadangan putar, yaitu daya siap pakai untuk menutup kenaikan beban atau penurunan PLTS yang tiba-tiba. Aturan yang umum menulisnya sebagai persen beban ditambah persen keluaran PLTS. Cadangan bisa berasal dari ruang daya PLTD yang sedang menyala atau dari baterai. Tanpa baterai, cadangan memaksa lebih banyak unit PLTD menyala. Tiap unit membawa beban minimumnya sendiri, sehingga ruang untuk PLTS menyempit dan energi surya terbuang.",
+  "Hasil simulasi 8.760 jam adalah ringkasan energi tiap sumber, energi terbuang, bahan bakar, jam operasi, dan jumlah start mesin. Pada kasus latihan dengan angka contoh, PLTS 5.000 kWp memberi porsi terbarukan 19,5%, tetapi penghematan bahan bakar hanya 18,0%. Selisih itu muncul karena PLTD lebih sering bekerja pada beban rendah. Pemodel harus mampu menjelaskan selisih seperti ini. Pemodel juga harus memeriksa apakah neraca energi tertutup sebelum hasilnya dipakai untuk hitungan biaya."
+ ],
+ "map": {
+  "c": "Strategi operasi dan simulasi per jam",
+  "b": [
+   {
+    "t": "Neraca daya per jam",
+    "l": [
+     "Pasokan sama dengan beban tiap jam",
+     "Beban bersih = beban − PLTS",
+     "8.760 langkah dalam setahun"
+    ]
+   },
+   {
+    "t": "Urutan dan strategi dispatch",
+    "l": [
+     "PLTS, lalu baterai, lalu PLTD",
+     "Ikut beban: PLTD secukupnya",
+     "Isi baterai: PLTD penuh, sisa disimpan"
+    ]
+   },
+   {
+    "t": "Cadangan putar",
+    "l": [
+     "Persen beban + persen PLTS",
+     "Dari ruang daya PLTD atau baterai",
+     "Menentukan jumlah unit menyala"
+    ]
+   },
+   {
+    "t": "Energi terbuang dan diesel-mati",
+    "l": [
+     "Surplus di atas daya serap sistem",
+     "Beban minimum PLTD mempersempit ruang",
+     "Diesel-mati perlu pembentuk jaringan"
+    ]
+   },
+   {
+    "t": "Membaca hasil 8.760 jam",
+    "l": [
+     "Porsi terbarukan dan energi terbuang",
+     "Bahan bakar, jam operasi, start",
+     "Cek neraca energi dan kasus dasar"
+    ]
+   }
+  ]
+ },
+ "kunci": [
+  "Neraca tiap jam: beban + pengisian baterai = PLTS terpakai + pengosongan baterai + PLTD",
+  "Beban bersih = beban − keluaran PLTS; nilai negatif berarti surplus",
+  "PLTS dibatasi = PLTS tersedia + beban minimum PLTD yang menyala − beban − daya serap baterai, bila hasilnya positif",
+  "Cadangan putar yang dibutuhkan = persen beban × beban + persen PLTS × keluaran PLTS",
+  "Porsi terbarukan = 1 − energi PLTD ÷ beban dilayani; persen energi terbuang = PLTS terbuang ÷ PLTS tersedia",
+  "Penghematan bahan bakar = bahan bakar kasus dasar − bahan bakar kasus hibrida, dihitung dari kurva bahan bakar tiap jam"
+ ],
+ "praktik": [
+  "Tulis aturan dispatch dalam kalimat biasa sebelum menjalankan simulasi: urutan prioritas, unit wajib menyala, dan batas baterai",
+  "Hitung tangan neraca daya untuk empat jam contoh: dini hari, pagi, tengah hari, dan puncak malam",
+  "Tetapkan aturan cadangan putar dan beban minimum bersama operator, lalu catat sumber tiap angka",
+  "Jalankan kasus dasar tanpa PLTS di Lab Analisis PLTS + Baterai dan cocokkan bahan bakarnya dengan catatan pembangkit",
+  "Jalankan kasus hibrida dengan profil 8.760 jam dari Lab Prakiraan Beban, lalu baca energi tiap sumber dan energi terbuang",
+  "Periksa jam operasi dan jumlah start PLTD, lalu ulangi dengan strategi lain dan bandingkan bahan bakarnya"
+ ],
+ "salah": [
+  "Menghitung penghematan bahan bakar dari kWh PLTS dikali konsumsi spesifik rata-rata, tanpa simulasi per jam",
+  "Mengabaikan cadangan putar dan beban minimum, sehingga model menyerap seluruh PLTS tanpa energi terbuang",
+  "Memakai strategi isi baterai pada sistem yang hampir tiap siang punya surplus surya, sehingga baterai penuh sebelum matahari terbit",
+  "Menerima hasil simulasi tanpa memeriksa neraca energi, beban tak terlayani, dan jumlah start mesin"
+ ],
+ "video": [],
+ "visual": {
+  "analogi": "Operasi sistem hibrida mirip dapur rumah makan dengan tiga sumber api. Kompor surya gratis tetapi hanya menyala siang. Termos panas menyimpan sisa panas siang untuk malam, namun isinya terbatas. Kompor gas selalu siap, tetapi tiap menit menyala berarti uang. Juru masak memakai yang gratis dulu, lalu termos, baru gas. Ia juga menjaga satu kompor gas tetap menyala kecil untuk berjaga bila pesanan mendadak datang.",
+  "angka": [
+   [
+    "8.760",
+    "jam",
+    "jumlah langkah simulasi dalam satu tahun"
+   ],
+   [
+    "360",
+    "kW",
+    "beban minimum contoh satu unit PLTD 1.200 kW"
+   ],
+   [
+    "1.345",
+    "kW",
+    "cadangan putar contoh: 10% beban ditambah 25% keluaran PLTS"
+   ],
+   [
+    "8,0",
+    "%",
+    "energi PLTS terbuang, angka contoh hasil simulasi"
+   ]
+  ],
+  "masuk": [
+   "Profil beban 8.760 jam dan profil produksi PLTS per jam",
+   "Model PLTD dan baterai: kurva bahan bakar, batas, efisiensi",
+   "Aturan operasi: prioritas, cadangan putar, unit wajib menyala"
+  ],
+  "keluar": [
+   "Energi tiap sumber, energi terbuang, dan porsi terbarukan",
+   "Bahan bakar, jam operasi, dan jumlah start PLTD",
+   "Throughput baterai dan tingkat isi tiap jam"
+  ],
+  "alur": [
+   [
+    "mulai",
+    "Ambil beban dan PLTS tersedia untuk satu jam"
+   ],
+   [
+    "proses",
+    "Hitung beban bersih",
+    "Beban dikurangi keluaran PLTS"
+   ],
+   [
+    "proses",
+    "Tentukan unit PLTD menyala",
+    "Penuhi cadangan putar dan beban minimum"
+   ],
+   [
+    "putus",
+    "Ada surplus setelah beban minimum PLTD?",
+    "Tutup defisit dari baterai, lalu naikkan daya PLTD"
+   ],
+   [
+    "proses",
+    "Isi baterai dengan surplus",
+    "Sampai batas daya dan batas tingkat isi"
+   ],
+   [
+    "proses",
+    "Batasi sisa PLTS",
+    "Catat sebagai energi terbuang"
+   ],
+   [
+    "proses",
+    "Perbarui tingkat isi baterai dan bahan bakar",
+    "Pakai efisiensi dan kurva bahan bakar"
+   ],
+   [
+    "dok",
+    "Catatan hasil jam itu, lalu lanjut ke jam berikutnya"
+   ],
+   [
+    "selesai",
+    "Jumlahkan 8.760 jam menjadi hasil tahunan"
+   ]
+  ],
+  "grafik": {
+   "judul": "Neraca energi setahun, angka contoh hasil simulasi PLTS 5.000 kWp",
+   "satuan": "MWh",
+   "data": [
+    [
+     "PLTD",
+     29004
+    ],
+    [
+     "PLTS sampai ke beban",
+     7040
+    ],
+    [
+     "PLTS terbuang",
+     620
+    ],
+    [
+     "Rugi baterai",
+     90
+    ]
+   ],
+   "catatan": "Angka contoh untuk latihan, bukan data resmi. PLTD ditambah PLTS yang sampai ke beban sama dengan beban dilayani 36.044 MWh. PLTS terbuang dan rugi baterai adalah bagian dari 7.750 MWh PLTS tersedia yang tidak sampai ke beban."
+  },
+  "istilah": [
+   [
+    "Beban bersih",
+    "Beban dikurangi keluaran PLTS pada jam yang sama; bagian yang masih harus dipasok baterai atau PLTD."
+   ],
+   [
+    "Dispatch",
+    "Aturan yang menentukan sumber mana memasok beban, berapa besar, dan dalam urutan apa pada tiap jam."
+   ],
+   [
+    "Cadangan putar",
+    "Daya yang siap dipakai seketika untuk menutup kenaikan beban atau penurunan PLTS yang tiba-tiba."
+   ],
+   [
+    "Energi terbuang",
+    "Energi PLTS yang tersedia tetapi tidak dihasilkan karena sistem tidak mampu menyerapnya."
+   ],
+   [
+    "Porsi terbarukan",
+    "Bagian beban dilayani yang dipasok sumber terbarukan, dihitung sebagai satu dikurangi porsi PLTD."
+   ]
+  ],
+  "detail": [
+   "Tiap jam pasokan harus sama dengan beban; beban bersih menunjukkan surplus atau defisit setelah PLTS.",
+   "Urutan PLTS, baterai, PLTD menghemat bahan bakar; strategi PLTD dipilih sesuai seringnya surplus surya.",
+   "Cadangan putar menjaga sistem saat beban naik atau awan lewat, dan menentukan jumlah unit yang menyala.",
+   "Beban minimum PLTD membuat sebagian PLTS terbuang; operasi diesel-mati menghapusnya bila syarat teknis terpenuhi.",
+   "Hasil 8.760 jam dibaca dari neraca energi, energi terbuang, bahan bakar, jam operasi, dan jumlah start."
+  ]
+ },
+ "pendalaman": [
+  {
+   "h": "1. Neraca daya per jam dan beban bersih",
+   "intinya": "Simulasi operasi menghitung neraca daya tiap jam selama 8.760 jam. Pada tiap jam, pasokan dari PLTS, baterai, dan PLTD harus sama dengan beban. Beban bersih menunjukkan apakah jam itu surplus atau defisit.",
+   "istilah": [
+    {
+     "t": "Neraca daya",
+     "d": "Persamaan yang menyatakan bahwa jumlah daya yang dipasok sama dengan jumlah daya yang dipakai pada saat yang sama."
+    },
+    {
+     "t": "Beban bersih",
+     "d": "Beban dikurangi keluaran PLTS. Dalam literatur disebut net load. Nilai negatif berarti PLTS melebihi beban."
+    },
+    {
+     "t": "Langkah waktu",
+     "d": "Selang waktu satu hitungan simulasi. Simulasi tahunan umumnya memakai langkah satu jam, sehingga ada 8.760 langkah."
+    }
+   ],
+   "p": [
+    {
+     "k": "Apa itu simulasi per jam",
+     "t": "Simulasi per jam meniru operasi sistem selama setahun, satu jam demi satu jam. Setahun berisi 365 hari kali 24 jam, yaitu 8.760 jam. Untuk tiap jam, model mengambil beban dan produksi PLTS yang tersedia. Model lalu memutuskan berapa daya dari baterai dan PLTD. Daya dianggap tetap selama satu jam. Karena itu angka kW pada satu jam sama dengan angka kWh untuk jam itu. Hasil tiap jam dijumlahkan menjadi hasil tahunan."
+    },
+    {
+     "k": "Persamaan neraca",
+     "t": "Listrik tidak bisa menumpuk di jaringan. Pasokan harus sama dengan pemakaian pada tiap saat. Rumus neracanya: beban + pengisian baterai = PLTS terpakai + pengosongan baterai + PLTD. PLTS terpakai adalah PLTS tersedia dikurangi PLTS yang dibatasi. Bila ruas kanan lebih kecil daripada beban, ada beban tak terlayani. Simulasi yang baik untuk sistem contoh ini tidak boleh menghasilkan beban tak terlayani. Bila ada, ukuran pembangkit atau aturannya harus diperiksa."
+    },
+    {
+     "k": "Beban bersih",
+     "t": "Langkah pertama tiap jam adalah menghitung beban bersih. Rumusnya: beban bersih = beban − keluaran PLTS. Pada malam hari, beban bersih sama dengan beban. Pada siang hari, beban bersih turun. Bila PLTS besar, beban bersih bisa negatif. Artinya ada surplus yang harus disimpan atau dibatasi. Bentuk beban bersih sepanjang hari menunjukkan kerja PLTD yang tersisa. Makin besar PLTS, makin dalam lembah siang dan makin curam kenaikan menjelang malam."
+    },
+    {
+     "k": "Mengapa tidak cukup hitungan tahunan",
+     "t": "Hitungan tahunan menjumlahkan energi PLTS dan membandingkannya dengan energi beban. Cara itu tidak melihat kapan energi tersedia. Padahal surplus siang tidak otomatis mengisi defisit malam. Batas beban minimum PLTD, batas daya baterai, dan cadangan putar hanya terlihat pada tiap jam. Karena itu energi terbuang dan penghematan bahan bakar harus dihitung dari simulasi per jam. Hitungan tahunan hanya memberi batas atas penghematan."
+    },
+    {
+     "k": "Masukan dari modul lain",
+     "t": "Simulasi ini memakai hasil modul sebelumnya. Profil beban 8.760 jam berasal dari pekerjaan prakiraan beban, yang dalam jalur ini dilatih di Lab Prakiraan Beban. Profil PLTS per jam berasal dari data iradiasi dan rasio kinerja. Kurva bahan bakar, beban minimum, dan parameter baterai berasal dari model komponen. Pastikan beban dan PLTS memakai zona waktu yang sama. Geser satu jam saja sudah mengubah surplus siang dan kerja baterai."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Jam",
+     "Beban (kW)",
+     "PLTS tersedia (kW)",
+     "PLTD (kW)",
+     "Baterai (kW)",
+     "PLTS dibatasi (kW)"
+    ],
+    "rows": [
+     [
+      "03",
+      "2.900",
+      "0",
+      "2.900",
+      "0",
+      "0"
+     ],
+     [
+      "09",
+      "3.900",
+      "2.600",
+      "1.300",
+      "0",
+      "0"
+     ],
+     [
+      "12",
+      "3.700",
+      "3.900",
+      "360",
+      "mengisi 560",
+      "0"
+     ],
+     [
+      "13",
+      "3.600",
+      "4.000",
+      "360",
+      "mengisi 283",
+      "477"
+     ],
+     [
+      "19",
+      "6.858",
+      "0",
+      "4.858",
+      "mengosongkan 2.000",
+      "0"
+     ],
+     [
+      "22",
+      "5.200",
+      "0",
+      "5.200",
+      "0",
+      "0"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Sistem contoh punya PLTS 5.000 kWp, baterai, dan satu unit PLTD yang wajib menyala dengan beban minimum 360 kW. Hitung beban bersih pada pukul 09 (beban 3.900 kW, PLTS 2.600 kW) dan pukul 12 (beban 3.700 kW, PLTS 3.900 kW). Lalu periksa neraca pukul 12 bila baterai mengisi 560 kW. Semua angka adalah angka contoh.",
+    "langkah": [
+     "Beban bersih pukul 09 = 3.900 − 2.600 = 1.300 kW; PLTD memasok 1.300 kW, atau 1.300 kWh dalam jam itu.",
+     "Beban bersih pukul 12 = 3.700 − 3.900 = −200 kW; ada surplus 200 kW sebelum PLTD dihitung.",
+     "PLTD wajib menyala pada 360 kW, sehingga surplus menjadi 200 + 360 = 560 kW.",
+     "Baterai menyerap 560 kW, sehingga tidak ada PLTS yang dibatasi.",
+     "Periksa neraca pukul 12: pasokan = 3.900 + 360 = 4.260 kW; pemakaian = 3.700 + 560 = 4.260 kW."
+    ],
+    "hasil": "Pukul 09 beban bersih 1.300 kW dan seluruhnya dipasok PLTD. Pukul 12 beban bersih −200 kW, dan setelah beban minimum PLTD surplusnya 560 kW yang masuk ke baterai. Neraca pukul 12 tertutup pada 4.260 kW di kedua sisi."
+   },
+   "tips": [
+    "Sebelum mempercayai simulasi setahun, hitung tangan empat jam contoh: dini hari, pagi, tengah hari, dan puncak malam. Bila hitungan tangan dan hasil model berbeda, berarti ada aturan yang belum Anda pahami.",
+    "Periksa cap waktu data beban dan data PLTS. Data satelit sering memakai waktu universal, sedangkan data beban memakai waktu setempat. Pergeseran beberapa jam membuat puncak PLTS jatuh pada pagi hari dalam model."
+   ],
+   "cek": [
+    {
+     "q": "Beban 4.000 kW dan PLTS 4.500 kW pada satu jam. Berapa beban bersihnya dan apa artinya?",
+     "a": "Beban bersih = 4.000 − 4.500 = −500 kW. Nilai negatif berarti ada surplus 500 kW yang harus disimpan ke baterai atau dibatasi, sebelum beban minimum PLTD diperhitungkan."
+    },
+    {
+     "q": "Mengapa angka kW pada satu jam sama dengan angka kWh untuk jam itu?",
+     "a": "Karena simulasi menganggap daya tetap selama satu jam. Energi adalah daya dikali waktu, sehingga 1.300 kW selama satu jam sama dengan 1.300 kWh."
+    },
+    {
+     "q": "Mengapa hitungan tahunan hanya memberi batas atas penghematan bahan bakar?",
+     "a": "Karena hitungan tahunan menganggap semua energi PLTS terpakai. Kenyataannya sebagian terbuang saat surplus, sebagian hilang di baterai, dan PLTD menjadi lebih boros pada beban rendah."
+    }
+   ]
+  },
+  {
+   "h": "2. Urutan prioritas dispatch: PLTS, baterai, lalu PLTD",
+   "intinya": "Dispatch adalah aturan siapa memasok lebih dulu. Urutan yang umum: PLTS dipakai dulu, surplusnya mengisi baterai, defisit ditutup baterai, dan PLTD menutup sisanya. Tingkat isi baterai diperbarui tiap jam.",
+   "istilah": [
+    {
+     "t": "Dispatch",
+     "d": "Pembagian tugas memasok beban di antara sumber yang tersedia pada tiap jam, mengikuti aturan prioritas tertentu."
+    },
+    {
+     "t": "Surplus",
+     "d": "Kelebihan pasokan setelah beban terpenuhi, biasanya dari PLTS pada siang hari ditambah beban minimum PLTD yang wajib menyala."
+    },
+    {
+     "t": "Defisit",
+     "d": "Kekurangan pasokan setelah PLTS dipakai. Defisit ditutup baterai dan PLTD."
+    }
+   ],
+   "p": [
+    {
+     "k": "Mengapa PLTS didahulukan",
+     "t": "PLTS tidak memakai bahan bakar, sehingga biaya tiap kWh tambahannya hampir nol. Tiap kWh PLTS yang terpakai langsung mengurangi kWh PLTD. Karena itu PLTS diberi prioritas pertama. PLTS yang langsung dipakai beban juga tidak terkena rugi baterai. PLTD berada di urutan terakhir karena tiap kWh memerlukan bahan bakar. Baterai berada di tengah, karena isinya berasal dari PLTS dan jumlahnya terbatas."
+    },
+    {
+     "k": "Aturan saat surplus",
+     "t": "Bila PLTS ditambah beban minimum PLTD melebihi beban, ada surplus. Surplus pertama-tama mengisi baterai. Pengisian dibatasi dua hal: daya inverter baterai dan ruang yang tersisa sampai penuh. Bila surplus masih ada, PLTS dibatasi. Energi yang tidak jadi dihasilkan dicatat sebagai energi terbuang. Sebagian sistem punya beban yang bisa digeser, misalnya pompa air atau pembuat es. Beban seperti itu bisa menyerap surplus sebelum PLTS dibatasi."
+    },
+    {
+     "k": "Aturan saat defisit",
+     "t": "Bila PLTS kurang dari beban, ada defisit. Baterai mengosongkan lebih dulu, sampai batas daya inverter atau batas tingkat isi terendah. PLTD menutup sisanya. Jumlah unit PLTD yang menyala mengikuti aturan cadangan dan beban minimum. Ada pilihan kapan baterai dipakai. Aturan sederhana memakai baterai begitu ada defisit. Aturan lain menahan isi baterai untuk jam puncak, agar satu unit PLTD tidak perlu dinyalakan."
+    },
+    {
+     "k": "Memperbarui tingkat isi baterai",
+     "t": "Tiap jam, model memperbarui energi tersimpan. Saat mengisi: energi tersimpan bertambah sebesar daya pengisian × efisiensi satu arah. Saat mengosongkan: energi tersimpan berkurang sebesar daya pengosongan ÷ efisiensi satu arah. Kasus latihan memakai efisiensi satu arah contoh 0,9487, dari efisiensi pulang-pergi 90%. Energi tersimpan tidak boleh melebihi energi nominal. Energi tersimpan juga tidak boleh turun di bawah batas terendah, yaitu 20% pada kasus contoh."
+    },
+    {
+     "k": "Contoh di lapangan",
+     "t": "Di sebuah sistem pulau, pengendali baterai awalnya diatur mengosongkan begitu matahari meredup. Pukul 17 baterai sudah bekerja, dan pukul 18.30 isinya habis. Saat beban puncak pukul 19, semua unit PLTD tetap harus menyala. Operator lalu mengubah aturannya. Baterai ditahan sampai pukul 18.30 dan dikosongkan pada jam puncak. Hasilnya satu unit PLTD tidak perlu dinyalakan setiap malam. Energi yang dipasok baterai sama, tetapi manfaatnya lebih besar."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Keadaan jam itu",
+     "Langkah pertama",
+     "Langkah kedua",
+     "Langkah terakhir"
+    ],
+    "rows": [
+     [
+      "PLTS kurang dari beban",
+      "Pakai seluruh PLTS",
+      "Kosongkan baterai sampai batas daya dan tingkat isi",
+      "PLTD menutup sisa beban"
+     ],
+     [
+      "PLTS melebihi beban, baterai belum penuh",
+      "Pakai PLTS untuk beban",
+      "Isi baterai dengan surplus",
+      "PLTD di beban minimum atau mati"
+     ],
+     [
+      "PLTS melebihi beban, baterai penuh",
+      "Pakai PLTS untuk beban",
+      "Alihkan ke beban yang bisa digeser bila ada",
+      "Batasi PLTS dan catat energi terbuang"
+     ],
+     [
+      "Malam, baterai kosong",
+      "Tidak ada PLTS",
+      "Baterai tidak bisa membantu",
+      "PLTD memasok seluruh beban"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Baterai contoh 4.000 kWh punya batas tingkat isi terendah 20%, daya 2.000 kW, dan efisiensi satu arah 0,9487. Pada pukul 12 tingkat isinya 80% dan baterai mengisi 560 kW selama satu jam. Pada pukul 13 surplus 760 kW. Hitung tingkat isi setelah pukul 12, daya yang masih bisa diserap pada pukul 13, dan PLTS yang dibatasi.",
+    "langkah": [
+     "Energi tersimpan awal = 80% × 4.000 = 3.200 kWh.",
+     "Tambahan pukul 12 = 560 × 0,9487 = 531,3 kWh; energi tersimpan = 3.200 + 531,3 = 3.731,3 kWh, atau 93,3%.",
+     "Ruang tersisa sampai penuh = 4.000 − 3.731,3 = 268,7 kWh.",
+     "Daya yang masih bisa diserap selama satu jam = 268,7 ÷ 0,9487 = 283 kW.",
+     "PLTS dibatasi pukul 13 = 760 − 283 = 477 kW."
+    ],
+    "hasil": "Setelah pukul 12 tingkat isi baterai 93,3%. Pada pukul 13 baterai hanya bisa menyerap 283 kW sebelum penuh, sehingga 477 kW PLTS harus dibatasi. Batasnya di sini adalah ruang energi, bukan daya inverter 2.000 kW."
+   },
+   "tips": [
+    "Tulis aturan dispatch sebagai daftar bernomor dalam bahasa biasa dan tunjukkan kepada operator pembangkit. Operator sering punya aturan tidak tertulis, misalnya larangan mematikan unit tertentu, yang mengubah hasil model.",
+    "Saat memeriksa hasil per jam, cari jam ketika baterai mengisi dan mengosongkan dalam hari yang sama dengan pola aneh. Pola itu biasanya menandakan aturan prioritas yang keliru."
+   ],
+   "cek": [
+    {
+     "q": "Mengapa PLTS yang langsung dipakai beban lebih bernilai daripada PLTS yang disimpan dulu?",
+     "a": "Karena PLTS yang langsung dipakai tidak terkena rugi baterai. PLTS yang disimpan berkurang oleh efisiensi pulang-pergi, misalnya menjadi 90%, sebelum menggantikan energi PLTD."
+    },
+    {
+     "q": "Baterai 2.000 kWh pada tingkat isi 50% mengosongkan 500 kW selama satu jam dengan efisiensi satu arah 0,95. Berapa tingkat isi akhirnya?",
+     "a": "Energi awal = 1.000 kWh. Pengurangan = 500 ÷ 0,95 = 526,3 kWh. Energi akhir = 1.000 − 526,3 = 473,7 kWh, atau 23,7% dari 2.000 kWh."
+    },
+    {
+     "q": "Apa dua hal yang membatasi pengisian baterai pada satu jam?",
+     "a": "Daya inverter baterai, yang membatasi kW pengisian, dan ruang energi yang tersisa sampai baterai penuh. Yang lebih kecil di antara keduanya menjadi batas pada jam itu."
+    }
+   ]
+  },
+  {
+   "h": "3. Strategi ikut beban dan strategi isi baterai",
+   "intinya": "Pada strategi ikut beban, PLTD menghasilkan daya secukupnya. Pada strategi isi baterai, PLTD bekerja penuh dan kelebihannya disimpan. Pilihan bergantung pada seringnya surplus energi surya.",
+   "istilah": [
+    {
+     "t": "Ikut beban",
+     "d": "Strategi saat PLTD hanya menghasilkan daya untuk menutup beban, dan baterai hanya diisi dari surplus sumber terbarukan. Dalam HOMER disebut load following."
+    },
+    {
+     "t": "Isi baterai",
+     "d": "Strategi saat PLTD yang menyala bekerja pada daya penuh, dan kelebihan dayanya mengisi baterai. Dalam HOMER disebut cycle charging."
+    },
+    {
+     "t": "Titik setel tingkat isi",
+     "d": "Tingkat isi baterai yang dituju sebelum PLTD berhenti mengisi pada strategi isi baterai."
+    }
+   ],
+   "p": [
+    {
+     "k": "Strategi ikut beban",
+     "t": "Pada strategi ikut beban, PLTD mengikuti naik turunnya beban bersih. PLTD tidak pernah sengaja mengisi baterai. Baterai hanya diisi dari surplus PLTS. Kelebihannya, ruang baterai selalu tersedia untuk energi surya yang gratis. Kelemahannya, PLTD sering bekerja pada beban sebagian, sehingga konsumsi spesifiknya lebih tinggi. Strategi ini biasanya cocok untuk sistem dengan porsi energi terbarukan yang besar dan surplus yang sering."
+    },
+    {
+     "k": "Strategi isi baterai",
+     "t": "Pada strategi isi baterai, PLTD yang menyala dipaksa bekerja pada daya penuh. Daya di atas kebutuhan beban dipakai untuk mengisi baterai. Setelah baterai mencapai titik setel, PLTD bisa dimatikan dan baterai memasok beban. Kelebihannya, PLTD bekerja pada titik paling hemat dan jam operasinya berkurang. Kelemahannya, energi dari bahan bakar terkena rugi baterai. Baterai juga lebih sering bekerja, sehingga lebih cepat menua."
+    },
+    {
+     "k": "Menimbang bahan bakarnya",
+     "t": "Mengisi baterai dengan PLTD menambah bahan bakar sebesar kemiringan kurva dikali energi tambahan. Pada kasus contoh, tambahannya 0,235 liter per kWh. Setelah rugi pulang-pergi 10%, tiap kWh yang kembali dari baterai memerlukan sekitar 0,261 liter. Angka itu hanya sedikit di bawah konsumsi spesifik PLTD pada beban tinggi, yaitu sekitar 0,27 liter per kWh. Jadi keuntungannya tipis. Keuntungan baru nyata bila energi itu membuat satu unit bisa dimatikan."
+    },
+    {
+     "k": "Bentrok dengan surplus surya",
+     "t": "Masalah terbesar strategi isi baterai muncul pada sistem dengan banyak PLTS. Bila PLTD mengisi baterai pada dini hari, baterai sudah berisi saat matahari terbit. Surplus PLTS siang hari tidak punya tempat, lalu terbuang. Bahan bakar sudah dibakar untuk mengisi ruang yang seharusnya diisi energi gratis. Karena itu dokumentasi HOMER menyebut strategi ikut beban cenderung lebih baik pada sistem dengan banyak energi terbarukan. Strategi isi baterai cenderung cocok pada sistem dengan sedikit energi terbarukan."
+    },
+    {
+     "k": "Cara memilih dalam studi",
+     "t": "Jangan memilih strategi dengan perkiraan. Jalankan simulasi dua kali dengan ukuran sistem yang sama, satu untuk tiap strategi. Bandingkan bahan bakar setahun, energi terbuang, jam operasi PLTD, jumlah start, dan throughput baterai. Strategi dengan bahan bakar terendah belum tentu yang terbaik. Bila throughput baterainya jauh lebih besar, baterai lebih cepat diganti. Keputusan akhir memakai biaya siklus hidup, bukan bahan bakar saja."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Aspek",
+     "Ikut beban",
+     "Isi baterai"
+    ],
+    "rows": [
+     [
+      "Daya PLTD saat menyala",
+      "Secukupnya untuk beban bersih",
+      "Daya penuh"
+     ],
+     [
+      "Sumber pengisian baterai",
+      "Hanya surplus terbarukan",
+      "Surplus terbarukan dan PLTD"
+     ],
+     [
+      "Konsumsi spesifik PLTD",
+      "Lebih tinggi karena sering beban sebagian",
+      "Lebih rendah karena beban penuh"
+     ],
+     [
+      "Ruang baterai untuk surplus surya",
+      "Selalu tersedia",
+      "Bisa sudah terisi oleh PLTD"
+     ],
+     [
+      "Throughput baterai",
+      "Lebih kecil",
+      "Lebih besar, penuaan lebih cepat"
+     ],
+     [
+      "Cenderung cocok untuk",
+      "Sistem dengan banyak energi terbarukan",
+      "Sistem dengan sedikit energi terbarukan"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Pada pukul 02 beban 2.800 kW dan tiga unit PLTD 1.200 kW menyala. Kurva tiap unit: 36 liter per jam tanpa beban dan 0,235 liter per kWh. Efisiensi pulang-pergi baterai 90% (angka contoh). Bandingkan bahan bakar jam itu pada strategi ikut beban dan strategi isi baterai, lalu hitung bahan bakar per kWh yang kembali dari baterai.",
+    "langkah": [
+     "Ikut beban: konsumsi = 3 × 36 + 0,235 × 2.800 = 108 + 658 = 766 liter per jam.",
+     "Isi baterai: tiga unit bekerja penuh 3.600 kW; daya ke baterai = 3.600 − 2.800 = 800 kW.",
+     "Konsumsi isi baterai = 108 + 0,235 × 3.600 = 108 + 846 = 954 liter per jam.",
+     "Tambahan bahan bakar = 954 − 766 = 188 liter untuk 800 kWh yang masuk baterai.",
+     "Energi yang kembali dari baterai = 800 × 0,90 = 720 kWh.",
+     "Bahan bakar per kWh yang kembali = 188 ÷ 720 = 0,261 liter per kWh."
+    ],
+    "hasil": "Strategi isi baterai memakai 188 liter lebih banyak pada jam itu dan menyimpan energi yang kelak memberi 720 kWh, setara 0,261 liter per kWh. Bila esok siang ruang baterai itu seharusnya diisi surplus PLTS, 188 liter tersebut terbakar sia-sia."
+   },
+   "tips": [
+    "Untuk sistem pulau yang sedang menambah PLTS bertahap, uji ulang strateginya tiap kali kapasitas PLTS naik. Strategi yang hemat saat PLTS masih kecil bisa menjadi boros setelah PLTS diperbesar.",
+    "Bila perangkat simulasi Anda menyediakan titik setel tingkat isi, coba beberapa nilai. Titik setel yang lebih rendah menyisakan ruang untuk surplus siang, tetapi mengurangi manfaat strategi isi baterai."
+   ],
+   "cek": [
+    {
+     "q": "Apa beda utama strategi ikut beban dan strategi isi baterai?",
+     "a": "Pada ikut beban, PLTD hanya menghasilkan daya untuk beban dan baterai diisi dari surplus terbarukan saja. Pada isi baterai, PLTD yang menyala bekerja pada daya penuh dan kelebihannya mengisi baterai."
+    },
+    {
+     "q": "Kemiringan kurva 0,24 liter per kWh dan efisiensi pulang-pergi 85%. Berapa bahan bakar per kWh yang kembali dari baterai bila diisi PLTD?",
+     "a": "Bahan bakar per kWh yang kembali = 0,24 ÷ 0,85 = 0,282 liter per kWh. Bila PLTD bisa memasok langsung dengan konsumsi spesifik di bawah angka itu, mengisi baterai dengan PLTD tidak menghemat bahan bakar."
+    },
+    {
+     "q": "Mengapa strategi isi baterai bisa menambah energi surya yang terbuang?",
+     "a": "Karena baterai sudah terisi oleh PLTD sebelum matahari terbit. Saat surplus PLTS datang pada siang hari, ruang baterai tidak cukup, sehingga PLTS harus dibatasi."
+    }
+   ]
+  },
+  {
+   "h": "4. Cadangan putar",
+   "intinya": "Cadangan putar adalah daya yang siap dipakai seketika. Besarnya sering ditulis sebagai persen beban ditambah persen keluaran PLTS. Cadangan bisa dipenuhi ruang daya PLTD yang menyala atau baterai.",
+   "istilah": [
+    {
+     "t": "Cadangan putar",
+     "d": "Daya cadangan yang sudah tersambung dan siap dipakai dalam hitungan detik. HOMER menyebutnya cadangan operasi."
+    },
+    {
+     "t": "Ruang daya",
+     "d": "Selisih antara daya mampu unit yang sedang menyala dan daya yang sedang dihasilkannya."
+    },
+    {
+     "t": "Inverter pembentuk jaringan",
+     "d": "Inverter yang mampu membentuk tegangan dan frekuensi sendiri, sehingga baterai bisa menjaga sistem tanpa mesin yang berputar."
+    }
+   ],
+   "p": [
+    {
+     "k": "Mengapa perlu cadangan",
+     "t": "Beban dan PLTS berubah lebih cepat daripada langkah simulasi. Beban bisa naik saat sebuah pabrik es dinyalakan. PLTS bisa turun tajam saat awan lewat. Menyalakan mesin diesel memerlukan waktu, dari puluhan detik sampai beberapa menit. Selama waktu itu, harus ada sumber yang langsung menutup kekurangan. Sumber itu adalah cadangan putar. Tanpa cadangan, frekuensi sistem jatuh dan pengaman memutus sebagian atau seluruh pelanggan."
+    },
+    {
+     "k": "Cara menulis kebutuhannya",
+     "t": "Aturan yang umum menulis kebutuhan cadangan sebagai dua bagian. Bagian pertama adalah persen dari beban pada jam itu. Bagian kedua adalah persen dari keluaran PLTS pada jam itu. HOMER memakai bentuk ini. Rumusnya: cadangan yang dibutuhkan = persen beban × beban + persen PLTS × keluaran PLTS. Kasus latihan memakai angka contoh 10% beban dan 25% PLTS. Angka nyata ditetapkan bersama operator, dengan melihat seberapa cepat awan mengubah keluaran PLTS di lokasi itu."
+    },
+    {
+     "k": "Siapa yang menyediakan",
+     "t": "Sumber cadangan pertama adalah ruang daya PLTD yang menyala. Unit 1.200 kW yang bekerja pada 360 kW punya ruang daya 840 kW. Sumber kedua adalah baterai. Baterai dengan inverter yang tepat bisa menambah daya dalam waktu sangat singkat. Syaratnya, tingkat isinya di atas batas terendah dan dayanya belum terpakai penuh. Energi yang diperlukan untuk cadangan kecil, karena hanya menjembatani beberapa menit sampai PLTD menambah daya."
+    },
+    {
+     "k": "Akibat bagi jumlah unit",
+     "t": "Tanpa baterai, seluruh cadangan harus dari PLTD. Bila satu unit tidak cukup, unit kedua harus menyala. Unit kedua membawa beban minimumnya sendiri. Ruang untuk PLTS menyempit, dan sebagian PLTS dibatasi. Jadi aturan cadangan yang ketat menambah energi terbuang. Di sinilah baterai memberi nilai walau energinya kecil. Baterai menyediakan cadangan, sehingga unit PLTD tambahan tidak perlu menyala hanya untuk berjaga."
+    },
+    {
+     "k": "Batas simulasi per jam",
+     "t": "Simulasi per jam hanya memeriksa apakah cadangan cukup pada tiap jam. Simulasi itu tidak meniru perilaku sistem dalam detik. Model per jam tidak bisa menjawab apakah frekuensi tetap aman saat PLTS turun dalam beberapa detik. Pertanyaan itu memerlukan studi dinamik oleh ahli sistem tenaga. Tugas pemodel energi adalah menulis aturan cadangan dengan jelas. Pemodel juga perlu menandai bahwa hasilnya belum diuji secara dinamik."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Keadaan pukul 12",
+     "Cadangan dibutuhkan (kW)",
+     "Cadangan tersedia (kW)",
+     "PLTS dibatasi (kW)"
+    ],
+    "rows": [
+     [
+      "Satu unit PLTD dan baterai 2.000 kW",
+      "1.345",
+      "840 + 2.000 = 2.840",
+      "0"
+     ],
+     [
+      "Satu unit PLTD tanpa baterai",
+      "1.345",
+      "840, tidak cukup",
+      "tidak diizinkan"
+     ],
+     [
+      "Dua unit PLTD tanpa baterai",
+      "1.115",
+      "1.680",
+      "920"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Pada pukul 12 beban 3.700 kW dan PLTS tersedia 3.900 kW. Aturan cadangan contoh: 10% beban ditambah 25% keluaran PLTS. Unit PLTD 1.200 kW punya beban minimum 360 kW. Hitung cadangan yang dibutuhkan, lalu periksa kecukupannya dengan satu unit dan baterai 2.000 kW, serta dengan dua unit tanpa baterai.",
+    "langkah": [
+     "Cadangan dibutuhkan = 10% × 3.700 + 25% × 3.900 = 370 + 975 = 1.345 kW.",
+     "Satu unit pada 360 kW: ruang daya = 1.200 − 360 = 840 kW; ditambah baterai 2.000 kW menjadi 2.840 kW, cukup.",
+     "Tanpa baterai, 840 kW kurang dari 1.345 kW, sehingga dua unit harus menyala.",
+     "Dua unit: beban minimum = 720 kW; PLTS yang bisa diserap = 3.700 − 720 = 2.980 kW; PLTS dibatasi = 3.900 − 2.980 = 920 kW.",
+     "Cadangan dibutuhkan dengan PLTS 2.980 kW = 370 + 25% × 2.980 = 370 + 745 = 1.115 kW.",
+     "Ruang daya dua unit = 2.400 − 720 = 1.680 kW, lebih besar daripada 1.115 kW, cukup."
+    ],
+    "hasil": "Dengan baterai, satu unit PLTD sudah memenuhi cadangan 1.345 kW dan tidak ada PLTS yang terbuang karena cadangan. Tanpa baterai, dua unit harus menyala dan 920 kW PLTS dibatasi pada jam itu. Baterai menghemat bahan bakar di sini lewat cadangan, bukan lewat energi."
+   },
+   "tips": [
+    "Tanyakan kepada operator bagaimana mereka berjaga terhadap lepasnya satu unit. Banyak PLTD pulau memakai aturan sederhana, misalnya selalu ada satu unit lebih. Aturan itu harus masuk ke model walau tidak tertulis di prosedur.",
+    "Laporkan hasil dengan dan tanpa syarat cadangan dari PLTS. Selisih energi terbuang di antara keduanya menunjukkan nilai baterai sebagai penyedia cadangan."
+   ],
+   "cek": [
+    {
+     "q": "Beban 5.000 kW dan keluaran PLTS 2.000 kW. Aturan cadangan 10% beban ditambah 25% PLTS. Berapa cadangan yang dibutuhkan?",
+     "a": "Cadangan = 10% × 5.000 + 25% × 2.000 = 500 + 500 = 1.000 kW. Cadangan ini harus tersedia dari ruang daya PLTD yang menyala atau dari baterai."
+    },
+    {
+     "q": "Mengapa baterai berenergi kecil pun bisa mengurangi energi PLTS yang terbuang?",
+     "a": "Karena baterai menyediakan cadangan putar. Dengan begitu unit PLTD tambahan tidak perlu menyala hanya untuk berjaga, beban minimum gabungan PLTD turun, dan ruang untuk PLTS bertambah."
+    },
+    {
+     "q": "Apa yang tidak bisa dijawab simulasi per jam tentang cadangan?",
+     "a": "Simulasi per jam tidak meniru perilaku sistem dalam hitungan detik. Model itu tidak bisa memastikan frekuensi tetap aman saat PLTS turun tiba-tiba. Hal itu memerlukan studi dinamik."
+    }
+   ]
+  },
+  {
+   "h": "5. Beban minimum PLTD, energi terbuang, dan operasi diesel-mati",
+   "intinya": "PLTS terbuang bila surplus melebihi daya serap sistem. Beban minimum PLTD yang wajib menyala mempersempit daya serap itu. Operasi diesel-mati menghapus batas tersebut, tetapi menuntut baterai dan inverter pembentuk jaringan.",
+   "istilah": [
+    {
+     "t": "Energi terbuang",
+     "d": "Energi PLTS yang tersedia tetapi tidak dihasilkan karena dibatasi. Dalam literatur disebut curtailment; HOMER mencatatnya sebagai energi berlebih."
+    },
+    {
+     "t": "Operasi diesel-mati",
+     "d": "Keadaan saat semua unit PLTD dimatikan dan sistem dijaga oleh baterai dengan inverter pembentuk jaringan."
+    },
+    {
+     "t": "Porsi daya sesaat",
+     "d": "Bagian beban yang dipasok PLTS pada satu saat. Bisa mendekati 100% pada tengah hari walau porsi energi tahunannya jauh lebih kecil."
+    }
+   ],
+   "p": [
+    {
+     "k": "Dari mana energi terbuang berasal",
+     "t": "PLTS dibatasi bila tiga hal terjadi bersamaan. Produksi PLTS tinggi, beban rendah, dan baterai penuh atau tidak ada. Rumusnya: PLTS dibatasi = PLTS tersedia + beban minimum PLTD yang menyala − beban − daya serap baterai. Bila hasilnya negatif, tidak ada yang dibatasi. Energi terbuang biasanya terjadi pada tengah hari, pada hari libur, dan pada musim kemarau. Makin besar PLTS dibanding beban siang, makin banyak energi terbuang."
+    },
+    {
+     "k": "Peran beban minimum PLTD",
+     "t": "Selama ada unit PLTD yang wajib menyala, beban minimumnya mengambil sebagian ruang beban. Pada kasus contoh, satu unit mengambil 360 kW. Dua unit mengambil 720 kW. Energi dari beban minimum itu tetap memakai bahan bakar, padahal pada saat yang sama energi surya dibuang. Ini terasa janggal, tetapi perlu demi keandalan. Karena itu jumlah unit wajib menyala adalah salah satu asumsi paling berpengaruh dalam model hibrida."
+    },
+    {
+     "k": "Energi terbuang tidak selalu buruk",
+     "t": "Energi terbuang nol bukan tujuan. Sistem dengan energi terbuang nol biasanya punya PLTS yang kecil dan porsi terbarukan yang rendah. Menambah PLTS menaikkan energi terbuang, tetapi juga menaikkan energi yang terpakai pada pagi, sore, dan hari berawan. Yang dicari adalah biaya total terendah. Sedikit energi terbuang sering lebih murah daripada menambah baterai untuk menampung semuanya. Hitungan biayanya dibahas pada modul keekonomian."
+    },
+    {
+     "k": "Operasi diesel-mati",
+     "t": "Pada operasi diesel-mati, semua unit PLTD berhenti saat PLTS dan baterai cukup. Tidak ada beban minimum, sehingga surplus dan bahan bakar siang hari turun tajam. Syaratnya berat. Baterai memerlukan inverter pembentuk jaringan yang menjaga tegangan dan frekuensi. Daya baterai harus cukup untuk menutup penurunan PLTS dan kenaikan beban. Energinya harus cukup sampai PLTD menyala kembali. Sistem proteksi dan pengendali juga harus dirancang untuk keadaan ini."
+    },
+    {
+     "k": "Cara memodelkannya",
+     "t": "Dalam model, operasi diesel-mati ditulis sebagai izin: jumlah unit wajib menyala boleh nol bila syarat cadangan dipenuhi baterai. Model lalu memutuskan tiap jam apakah PLTD menyala. Periksa hasilnya dengan teliti. Hitung berapa jam setahun PLTD mati dan berapa kali PLTD dinyalakan. Jumlah start yang terlalu banyak tidak diterima operator. Tambahkan aturan waktu menyala minimum bila perlu. Sebutkan juga di laporan bahwa mode ini menuntut studi teknis lanjutan."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Jam",
+     "Beban (kW)",
+     "PLTS tersedia (kW)",
+     "PLTS bisa diserap, satu unit menyala (kW)",
+     "PLTS dibatasi (kW)",
+     "PLTD (kW)"
+    ],
+    "rows": [
+     [
+      "10",
+      "3.800",
+      "3.400",
+      "3.440",
+      "0",
+      "400"
+     ],
+     [
+      "11",
+      "3.750",
+      "3.800",
+      "3.390",
+      "410",
+      "360"
+     ],
+     [
+      "12",
+      "3.700",
+      "3.900",
+      "3.340",
+      "560",
+      "360"
+     ],
+     [
+      "13",
+      "3.600",
+      "4.000",
+      "3.240",
+      "760",
+      "360"
+     ],
+     [
+      "14",
+      "3.700",
+      "3.600",
+      "3.340",
+      "260",
+      "360"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Pada lima jam siang (pukul 10 sampai 14) beban contoh berturut-turut 3.800, 3.750, 3.700, 3.600, dan 3.700 kW. PLTS tersedia 3.400, 3.800, 3.900, 4.000, dan 3.600 kW. Tanpa baterai, satu unit PLTD wajib menyala dengan beban minimum 360 kW dan kurva 36 liter per jam ditambah 0,235 liter per kWh. Hitung energi terbuang dan bahan bakar lima jam itu. Bandingkan dengan operasi diesel-mati yang memakai baterai.",
+    "langkah": [
+     "PLTS yang bisa diserap tiap jam = beban − 360: 3.440, 3.390, 3.340, 3.240, dan 3.340 kW.",
+     "PLTS dibatasi tiap jam: 0, 410, 560, 760, dan 260 kW; jumlahnya 1.990 kWh.",
+     "PLTS tersedia lima jam = 3.400 + 3.800 + 3.900 + 4.000 + 3.600 = 18.700 kWh; porsi terbuang = 1.990 ÷ 18.700 = 10,6%.",
+     "Energi PLTD = 400 + 4 × 360 = 1.840 kWh; bahan bakar = 5 × 36 + 0,235 × 1.840 = 180 + 432,4 = 612,4 liter.",
+     "Diesel-mati: surplus pukul 11 sampai 13 = 50 + 200 + 400 = 650 kWh masuk baterai; defisit pukul 10 dan 14 = 400 + 100 = 500 kWh dari baterai.",
+     "Pada diesel-mati tidak ada PLTS yang dibatasi dan bahan bakar lima jam itu nol."
+    ],
+    "hasil": "Dengan satu unit wajib menyala, 1.990 kWh PLTS terbuang (10,6% dari yang tersedia) dan PLTD memakai 612,4 liter dalam lima jam. Dengan operasi diesel-mati, tidak ada energi terbuang dan tidak ada bahan bakar pada jam-jam itu, asalkan baterai sanggup memasok 500 kWh dan menjaga sistem."
+   },
+   "tips": [
+    "Tampilkan energi terbuang per bulan dan per jam dalam sehari, bukan hanya total tahunan. Dari situ terlihat apakah masalahnya musim kemarau, hari libur, atau jam tertentu, dan solusi mana yang cocok.",
+    "Sebelum mengusulkan baterai besar untuk menampung energi terbuang, cari beban yang bisa digeser ke siang hari. Pompa air bersih, pembuat es untuk nelayan, dan pengisian kendaraan listrik sering lebih murah daripada baterai."
+   ],
+   "cek": [
+    {
+     "q": "Beban 3.000 kW, PLTS tersedia 3.400 kW, satu unit PLTD wajib menyala pada 400 kW, dan baterai bisa menyerap 500 kW. Berapa PLTS yang dibatasi?",
+     "a": "PLTS dibatasi = 3.400 + 400 − 3.000 − 500 = 300 kW. Tanpa baterai, yang dibatasi 800 kW."
+    },
+    {
+     "q": "Mengapa energi terbuang nol bukan tujuan rancangan?",
+     "a": "Karena energi terbuang nol biasanya berarti PLTS terlalu kecil. Menambah PLTS menaikkan energi terbuang tetapi juga menaikkan energi terpakai. Yang dicari adalah biaya total terendah, bukan energi terbuang terkecil."
+    },
+    {
+     "q": "Apa syarat utama operasi diesel-mati?",
+     "a": "Baterai dengan inverter pembentuk jaringan yang menjaga tegangan dan frekuensi, daya yang cukup untuk cadangan, energi yang cukup sampai PLTD menyala kembali, serta proteksi dan pengendali yang dirancang untuk keadaan itu."
+    }
+   ]
+  },
+  {
+   "h": "6. Membaca hasil simulasi 8.760 jam",
+   "intinya": "Hasil simulasi dibaca dari neraca energi tahunan: energi tiap sumber, energi terbuang, porsi terbarukan, dan bahan bakar. Periksa dulu apakah neraca tertutup dan kasus dasar cocok dengan catatan, baru bandingkan skenario.",
+   "istilah": [
+    {
+     "t": "Porsi terbarukan",
+     "d": "Bagian beban dilayani yang dipasok sumber terbarukan. HOMER menghitungnya sebagai satu dikurangi energi dari sumber tak terbarukan dibagi beban dilayani."
+    },
+    {
+     "t": "Beban tak terlayani",
+     "d": "Energi beban yang tidak terpasok karena pembangkit dan baterai tidak cukup pada jam tertentu."
+    },
+    {
+     "t": "Kasus dasar",
+     "d": "Simulasi sistem seperti keadaan sekarang, tanpa PLTS dan baterai, yang dipakai sebagai pembanding."
+    }
+   ],
+   "p": [
+    {
+     "k": "Periksa neraca lebih dulu",
+     "t": "Sebelum membaca angka lain, periksa apakah neraca energi tertutup. Energi PLTD ditambah PLTS yang sampai ke beban harus sama dengan beban dilayani. PLTS tersedia harus sama dengan PLTS terpakai ditambah PLTS terbuang. Beban tak terlayani harus nol atau sangat kecil. Tingkat isi baterai pada akhir tahun sebaiknya dekat dengan awal tahun. Bila salah satu tidak cocok, ada kesalahan masukan atau aturan. Jangan lanjut ke hitungan biaya sebelum hal itu beres."
+    },
+    {
+     "k": "Cocokkan kasus dasar",
+     "t": "Jalankan dulu kasus dasar tanpa PLTS dan baterai. Bahan bakar hasil model harus dekat dengan catatan pembangkit. Pada kasus latihan, kasus dasar memakai 36.044 MWh kali 0,27 liter per kWh, yaitu sekitar 9,73 juta liter. Bila model memberi angka yang jauh berbeda, periksa kurva bahan bakar dan aturan jumlah unit. Kasus dasar yang cocok membuat penghematan pada kasus hibrida bisa dipercaya. Penghematan selalu dihitung terhadap kasus dasar hasil model yang sama."
+    },
+    {
+     "k": "Besaran utama hasil",
+     "t": "Ada lima besaran yang hampir selalu dibaca. Pertama, energi tiap sumber dalam MWh. Kedua, energi terbuang dan persennya terhadap PLTS tersedia. Ketiga, porsi terbarukan, yaitu satu dikurangi energi PLTD dibagi beban dilayani. Keempat, bahan bakar dan konsumsi spesifik rata-rata PLTD. Kelima, kerja peralatan: jam operasi dan jumlah start PLTD, serta throughput baterai. Besaran kelima sering dilupakan, padahal menentukan biaya pemeliharaan dan umur baterai."
+    },
+    {
+     "k": "Porsi terbarukan dan bahan bakar",
+     "t": "Porsi terbarukan dan penghematan bahan bakar tidak sama. Pada hasil contoh, porsi terbarukan 19,5%, tetapi bahan bakar hanya turun 18,0%. Penyebabnya konsumsi spesifik PLTD naik dari 0,27 menjadi 0,275 liter per kWh. PLTD lebih sering bekerja pada beban rendah dan beban minimum. Makin besar PLTS tanpa perubahan aturan PLTD, makin lebar selisih ini. Laporkan keduanya, karena pemilik sistem membayar bahan bakar, bukan porsi terbarukan."
+    },
+    {
+     "k": "Tanda hasil yang tidak wajar",
+     "t": "Beberapa tanda perlu dicurigai. Energi terbuang nol padahal PLTS besar menandakan beban minimum belum dimasukkan. PLTD yang ratusan kali menyala hanya satu jam menandakan aturan start terlalu longgar. Baterai yang tidak pernah penuh atau tidak pernah kosong menandakan ukurannya tidak sesuai tugas. Konsumsi spesifik yang justru turun setelah PLTS masuk perlu dijelaskan. Porsi daya sesaat mendekati 100% tanpa baterai juga tidak masuk akal secara operasi."
+    }
+   ],
+   "tabel": {
+    "head": [
+     "Besaran hasil",
+     "Nilai contoh",
+     "Cara membaca"
+    ],
+    "rows": [
+     [
+      "Beban dilayani",
+      "36.044 MWh",
+      "Harus sama dengan kebutuhan; beban tak terlayani nol"
+     ],
+     [
+      "PLTS tersedia",
+      "7.750 MWh",
+      "Kapasitas 5.000 kWp dikali yield 1.550 kWh per kWp"
+     ],
+     [
+      "PLTS terbuang",
+      "620 MWh (8,0%)",
+      "Dibagi PLTS tersedia, bukan dibagi beban"
+     ],
+     [
+      "Rugi baterai",
+      "90 MWh",
+      "Selisih energi masuk dan keluar baterai"
+     ],
+     [
+      "PLTS sampai ke beban",
+      "7.040 MWh",
+      "PLTS tersedia dikurangi terbuang dan rugi baterai"
+     ],
+     [
+      "Energi PLTD",
+      "29.004 MWh",
+      "Beban dilayani dikurangi PLTS yang sampai ke beban"
+     ],
+     [
+      "Porsi terbarukan",
+      "19,5%",
+      "Satu dikurangi energi PLTD dibagi beban dilayani"
+     ],
+     [
+      "Bahan bakar",
+      "7,98 juta liter",
+      "Energi PLTD dikali konsumsi spesifik rata-rata 0,275"
+     ],
+     [
+      "Penghematan bahan bakar",
+      "1,76 juta liter (18,0%)",
+      "Terhadap kasus dasar 9,73 juta liter"
+     ]
+    ]
+   },
+   "contoh": {
+    "soal": "Hasil simulasi contoh untuk PLTS 5.000 kWp dan baterai: beban dilayani 36.044 MWh, PLTS tersedia 7.750 MWh, PLTS terbuang 620 MWh, rugi baterai 90 MWh, dan konsumsi spesifik rata-rata PLTD 0,275 liter per kWh. Kasus dasar memakai 0,27 liter per kWh. Hitung energi PLTD, porsi terbarukan, persen energi terbuang, dan penghematan bahan bakar.",
+    "langkah": [
+     "PLTS terpakai = 7.750 − 620 = 7.130 MWh; persen terbuang = 620 ÷ 7.750 = 8,0%.",
+     "PLTS sampai ke beban = 7.130 − 90 = 7.040 MWh.",
+     "Energi PLTD = 36.044 − 7.040 = 29.004 MWh.",
+     "Porsi terbarukan = 1 − 29.004 ÷ 36.044 = 0,195 atau 19,5%.",
+     "Bahan bakar hibrida = 29.004.000 kWh × 0,275 = 7.976.100 liter.",
+     "Bahan bakar kasus dasar = 36.044.000 kWh × 0,27 = 9.731.880 liter.",
+     "Penghematan = 9.731.880 − 7.976.100 = 1.755.780 liter, atau 1.755.780 ÷ 9.731.880 = 18,0%."
+    ],
+    "hasil": "Energi PLTD turun menjadi 29.004 MWh dan porsi terbarukan 19,5%. Energi terbuang 8,0% dari PLTS tersedia. Bahan bakar turun 1.755.780 liter atau 18,0%, lebih kecil daripada porsi terbarukan karena konsumsi spesifik PLTD naik menjadi 0,275 liter per kWh."
+   },
+   "tips": [
+    "Buat satu halaman ringkasan hasil dengan urutan tetap: neraca energi, energi terbuang, porsi terbarukan, bahan bakar, jam operasi, jumlah start, dan throughput baterai. Urutan yang sama memudahkan perbandingan antarskenario.",
+    "Simpan hasil per jam untuk satu minggu kemarau dan satu minggu musim hujan sebagai lampiran. Pembaca teknis biasanya lebih percaya pada hasil tahunan setelah melihat perilaku model pada hari-hari nyata itu."
+   ],
+   "cek": [
+    {
+     "q": "Beban dilayani 20.000 MWh dan energi PLTD 15.000 MWh. Berapa porsi terbarukannya?",
+     "a": "Porsi terbarukan = 1 − 15.000 ÷ 20.000 = 0,25 atau 25%. Sisanya 75% dipasok PLTD."
+    },
+    {
+     "q": "Mengapa penghematan bahan bakar bisa lebih kecil daripada porsi terbarukan?",
+     "a": "Karena setelah PLTS masuk, PLTD lebih sering bekerja pada beban rendah dan beban minimum. Konsumsi spesifiknya naik, sehingga tiap kWh PLTD yang tersisa memakai bahan bakar lebih banyak."
+    },
+    {
+     "q": "Apa dua pemeriksaan pertama sebelum hasil simulasi dipakai untuk hitungan biaya?",
+     "a": "Pertama, neraca energi harus tertutup dan beban tak terlayani nol atau sangat kecil. Kedua, bahan bakar kasus dasar hasil model harus dekat dengan catatan pembangkit."
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "t": "konsep",
+   "q": "Apa yang dimaksud beban bersih dalam simulasi sistem hibrida PLTD, PLTS, dan baterai?",
+   "o": [
+    "beban setelah dikurangi susut jaringan dan pemakaian sendiri",
+    "beban puncak tahunan dikurangi daya mampu PLTD",
+    "beban rata-rata harian yang dipasok baterai",
+    "beban dikurangi keluaran PLTS pada jam yang sama"
+   ],
+   "a": 3,
+   "x": "Beban bersih adalah beban dikurangi keluaran PLTS pada jam yang sama. Nilainya menunjukkan bagian yang masih harus dipasok baterai atau PLTD, dan bila negatif berarti ada surplus. Pengurangan susut jaringan adalah beda antara produksi dan penjualan. Beban puncak dikurangi daya mampu adalah hitungan neraca daya tahunan. Beban yang dipasok baterai adalah hasil dispatch, bukan definisi beban bersih."
+  },
+  {
+   "t": "konsep",
+   "q": "Dalam urutan prioritas PLTS, baterai, lalu PLTD, apa yang dilakukan lebih dulu saat PLTS melebihi beban?",
+   "o": [
+    "PLTS langsung dibatasi sebesar surplusnya tanpa melihat keadaan dan ruang baterai",
+    "surplus dipakai mengisi baterai sampai batas daya dan tingkat isi, lalu sisanya dibatasi",
+    "PLTD dinaikkan ke daya penuh agar baterai cepat terisi sebelum matahari terbenam",
+    "beban pelanggan dipadamkan bergilir agar surplus hilang"
+   ],
+   "a": 1,
+   "x": "Saat surplus, energi gratis disimpan dulu: baterai diisi sampai batas daya inverter atau sampai penuh, dan hanya sisanya yang dibatasi. Membatasi PLTS tanpa melihat baterai membuang energi yang masih bisa disimpan. Menaikkan PLTD saat sudah surplus justru menambah kelebihan pasokan. Memadamkan beban memperbesar surplus, bukan menghilangkannya."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa ciri utama strategi ikut beban (load following) pada sistem hibrida?",
+   "o": [
+    "PLTD hanya menghasilkan daya secukupnya untuk beban, dan baterai hanya diisi dari surplus terbarukan",
+    "PLTD yang menyala selalu bekerja pada daya penuh, dan kelebihan dayanya dipakai mengisi baterai",
+    "PLTS mengikuti beban dengan cara dibatasi setiap jam",
+    "baterai mengikuti seluruh naik turunnya beban, sehingga PLTD tidak pernah perlu dinyalakan"
+   ],
+   "a": 0,
+   "x": "Pada strategi ikut beban, PLTD menghasilkan daya sebesar beban bersih saja, dan baterai tidak pernah sengaja diisi oleh PLTD. PLTD yang selalu bekerja penuh dengan kelebihan mengisi baterai adalah ciri strategi isi baterai. PLTS tidak dibatasi setiap jam, hanya saat surplus tidak tertampung. PLTD tetap dinyalakan saat PLTS dan baterai tidak cukup."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa fungsi cadangan putar pada sistem kelistrikan pulau yang punya PLTS?",
+   "o": [
+    "menyimpan bahan bakar cadangan untuk musim gelombang tinggi saat kapal pengangkut tertunda",
+    "menggantikan seluruh produksi PLTS pada malam hari selama beberapa jam setelah matahari terbenam",
+    "menutup kenaikan beban atau penurunan PLTS yang tiba-tiba tanpa menunggu mesin dinyalakan",
+    "menurunkan konsumsi bahan bakar spesifik PLTD"
+   ],
+   "a": 2,
+   "x": "Cadangan putar adalah daya yang sudah tersambung dan siap dipakai seketika untuk menutup kenaikan beban atau penurunan PLTS, karena menyalakan mesin memerlukan waktu. Persediaan bahan bakar adalah urusan logistik, bukan cadangan putar. Memasok malam hari selama beberapa jam adalah tugas energi, bukan cadangan sesaat. Cadangan putar justru cenderung menaikkan konsumsi spesifik karena PLTD bekerja di bawah daya penuhnya."
+  },
+  {
+   "t": "konsep",
+   "q": "Mengapa sebagian energi PLTS bisa terbuang pada sistem pulau yang masih mengandalkan PLTD?",
+   "o": [
+    "karena PLTS tersedia melebihi yang bisa diserap beban dan baterai setelah PLTD yang wajib menyala memikul beban minimumnya",
+    "karena modul surya cepat rusak bila bekerja lebih dari lima jam sehari, sehingga pengendali sengaja menghentikannya",
+    "karena rasio kinerja PLTS selalu di bawah satu",
+    "karena PLTD menghasilkan listrik dengan frekuensi yang berbeda dari PLTS, sehingga keduanya tidak bisa bekerja bersamaan"
+   ],
+   "a": 0,
+   "x": "PLTS dibatasi bila keluarannya, ditambah beban minimum PLTD yang wajib menyala, melebihi beban dan daya serap baterai. Modul surya tidak rusak karena lama bekerja. Rasio kinerja di bawah satu adalah rugi di dalam PLTS, bukan energi terbuang karena pembatasan. PLTD dan PLTS bekerja pada frekuensi sistem yang sama, jadi itu bukan penyebabnya."
+  },
+  {
+   "t": "konsep",
+   "q": "Apa syarat teknis utama agar semua unit PLTD bisa dimatikan pada siang hari tanpa memadamkan sistem?",
+   "o": [
+    "kapasitas PLTS minimal dua kali beban puncak malam, sehingga awan tebal pun tidak mengurangi pasokan",
+    "harga bahan bakar sampai di pembangkit sudah lebih tinggi daripada biaya produksi PLTS per kWh",
+    "baterai dengan inverter pembentuk jaringan yang daya dan energinya cukup untuk menjaga frekuensi dan cadangan",
+    "seluruh pelanggan memasang meter prabayar"
+   ],
+   "a": 2,
+   "x": "Tanpa mesin yang berputar, tegangan dan frekuensi harus dibentuk oleh inverter pembentuk jaringan pada baterai, dengan daya yang cukup untuk cadangan dan energi yang cukup sampai PLTD menyala lagi. Kapasitas PLTS yang besar saja tidak menjaga frekuensi saat awan lewat. Harga bahan bakar adalah alasan ekonomi, bukan syarat teknis. Jenis meter pelanggan tidak berhubungan dengan kestabilan sistem."
+  },
+  {
+   "t": "hitung",
+   "q": "Pada pukul 09 beban sistem 3.900 kW dan keluaran PLTS 2.600 kW, baterai tidak bekerja. Berapa beban bersih dan energi yang dipasok PLTD dalam jam itu?",
+   "o": [
+    "6.500 kW dan 6.500 kWh",
+    "1.300 kW dan 1.300 kWh",
+    "2.600 kW dan 2.600 kWh",
+    "1.300 kW dan 31.200 kWh"
+   ],
+   "a": 1,
+   "x": "Beban bersih = 3.900 − 2.600 = 1.300 kW. Karena daya dianggap tetap selama satu jam, PLTD memasok 1.300 kWh. Angka 6.500 muncul bila beban dan PLTS dijumlahkan. Angka 2.600 adalah keluaran PLTS, bukan beban bersih. Angka 31.200 kWh muncul bila 1.300 kW dikalikan 24 jam, padahal yang ditanya hanya satu jam."
+  },
+  {
+   "t": "hitung",
+   "q": "Beban 3.600 kW, PLTS tersedia 4.000 kW, satu unit PLTD wajib menyala pada beban minimum 360 kW, dan baterai hanya bisa menyerap 283 kW. Berapa PLTS yang dibatasi?",
+   "o": [
+    "400 kW",
+    "760 kW",
+    "117 kW",
+    "477 kW"
+   ],
+   "a": 3,
+   "x": "Surplus = 4.000 + 360 − 3.600 = 760 kW. Setelah baterai menyerap 283 kW, PLTS yang dibatasi = 760 − 283 = 477 kW. Angka 400 kW melupakan beban minimum PLTD dan baterai. Angka 760 kW melupakan daya serap baterai. Angka 117 kW muncul bila beban minimum PLTD dilupakan, yaitu 400 − 283."
+  },
+  {
+   "t": "hitung",
+   "q": "Baterai 4.000 kWh pada tingkat isi 80% mengisi 560 kW selama satu jam dengan efisiensi satu arah 0,9487. Berapa tingkat isi pada akhir jam itu?",
+   "o": [
+    "94,0%",
+    "94,8%",
+    "93,3%",
+    "66,7%"
+   ],
+   "a": 2,
+   "x": "Energi awal = 80% × 4.000 = 3.200 kWh. Tambahan = 560 × 0,9487 = 531,3 kWh. Energi akhir = 3.731,3 kWh, atau 93,3%. Angka 94,0% muncul bila rugi pengisian diabaikan. Angka 94,8% muncul bila 560 dibagi efisiensi, padahal rugi mengurangi energi yang tersimpan. Angka 66,7% muncul bila energi itu dikurangkan, seolah baterai sedang mengosongkan."
+  },
+  {
+   "t": "hitung",
+   "q": "Aturan cadangan putar contoh adalah 10% beban ditambah 25% keluaran PLTS. Berapa cadangan yang dibutuhkan saat beban 3.700 kW dan keluaran PLTS 3.900 kW?",
+   "o": [
+    "1.345 kW",
+    "370 kW",
+    "975 kW",
+    "760 kW"
+   ],
+   "a": 0,
+   "x": "Cadangan = 10% × 3.700 + 25% × 3.900 = 370 + 975 = 1.345 kW. Angka 370 kW hanya memuat bagian beban. Angka 975 kW hanya memuat bagian PLTS. Angka 760 kW muncul bila 10% dikenakan pada jumlah beban dan PLTS, yang tidak sesuai aturan karena bagian PLTS memakai 25%."
+  },
+  {
+   "t": "hitung",
+   "q": "Beban 2.800 kW dipasok tiga unit 1.200 kW dengan kemiringan kurva 0,235 liter per kWh. Bila strategi isi baterai membuat ketiga unit bekerja penuh 3.600 kW, berapa tambahan bahan bakar pada jam itu?",
+   "o": [
+    "36 liter",
+    "188 liter",
+    "954 liter",
+    "108 liter"
+   ],
+   "a": 1,
+   "x": "Daya tambahan = 3.600 − 2.800 = 800 kW. Jumlah unit tidak berubah, jadi tambahan bahan bakar = 0,235 × 800 = 188 liter. Angka 36 liter adalah konsumsi tanpa beban satu unit, yang tidak bertambah karena tidak ada unit baru. Angka 954 liter adalah konsumsi total pada daya penuh, bukan tambahannya. Angka 108 liter adalah konsumsi tanpa beban tiga unit."
+  },
+  {
+   "t": "hitung",
+   "q": "Hasil simulasi setahun menunjukkan beban dilayani 36.044 MWh dan energi PLTD 29.004 MWh. Berapa porsi terbarukan sistem itu?",
+   "o": [
+    "21,5%",
+    "80,5%",
+    "24,3%",
+    "19,5%"
+   ],
+   "a": 3,
+   "x": "Porsi terbarukan = 1 − 29.004 ÷ 36.044 = 0,195 atau 19,5%. Angka 21,5% adalah PLTS tersedia 7.750 MWh dibagi beban, yang belum dikurangi energi terbuang dan rugi baterai. Angka 80,5% adalah porsi PLTD. Angka 24,3% muncul bila energi terbarukan dibagi energi PLTD, bukan dibagi beban dilayani."
+  },
+  {
+   "t": "hitung",
+   "q": "Dalam setahun PLTS tersedia 7.750 MWh dan PLTS terbuang 620 MWh. Berapa persen energi terbuang dan berapa PLTS yang terpakai?",
+   "o": [
+    "8,7% dan 7.130 MWh",
+    "1,7% dan 7.750 MWh",
+    "8,0% dan 7.130 MWh",
+    "8,0% dan 8.370 MWh"
+   ],
+   "a": 2,
+   "x": "Persen terbuang = 620 ÷ 7.750 = 8,0%, dan PLTS terpakai = 7.750 − 620 = 7.130 MWh. Angka 8,7% muncul bila 620 dibagi PLTS terpakai, bukan PLTS tersedia. Angka 1,7% muncul bila 620 dibagi beban 36.044 MWh. Angka 8.370 MWh muncul bila energi terbuang ditambahkan, padahal seharusnya dikurangkan."
+  },
+  {
+   "t": "kasus",
+   "q": "Sebuah simulasi menunjukkan porsi terbarukan 19,5%, tetapi bahan bakar hanya turun 18,0% dibanding kasus dasar. Apa penjelasan yang paling tepat?",
+   "o": [
+    "konsumsi spesifik PLTD naik karena PLTD lebih sering bekerja pada beban rendah dan beban minimum",
+    "simulasi pasti salah, karena porsi terbarukan dan penghematan bahan bakar harus selalu sama besar",
+    "harga bahan bakar naik selama tahun simulasi",
+    "PLTS menghasilkan energi lebih banyak daripada yield spesifiknya pada tahun simulasi itu"
+   ],
+   "a": 0,
+   "x": "Setelah PLTS masuk, PLTD lebih sering berbeban rendah, sehingga liter per kWh naik, misalnya dari 0,27 menjadi 0,275. Energi PLTD turun 19,5%, tetapi tiap kWh yang tersisa lebih boros, sehingga bahan bakar hanya turun 18,0%. Kedua angka tidak harus sama, jadi ini bukan tanda simulasi salah. Harga bahan bakar tidak memengaruhi jumlah liter. Produksi PLTS di atas yield tidak menjelaskan selisih ini."
+  },
+  {
+   "t": "kasus",
+   "q": "Sebuah sistem yang hampir tiap siang punya surplus PLTS memakai strategi isi baterai pada dini hari. Energi PLTS terbuang ternyata naik. Mengapa hal itu terjadi?",
+   "o": [
+    "karena PLTD menjadi lebih efisien pada dini hari sehingga produksinya melebihi kebutuhan beban",
+    "karena beban siang hari naik akibat baterai penuh",
+    "karena baterai sudah terisi oleh PLTD sehingga tidak ada ruang untuk surplus PLTS siang hari",
+    "karena rasio kinerja PLTS turun bila baterai penuh dan modul menjadi lebih panas dari biasanya"
+   ],
+   "a": 2,
+   "x": "Pada strategi isi baterai, PLTD mengisi baterai pada dini hari. Saat surplus PLTS datang, ruang baterai sudah terpakai, sehingga PLTS dibatasi dan energi gratis terbuang. PLTD yang lebih efisien pada daya penuh memang benar, tetapi tidak menjelaskan naiknya energi terbuang. Baterai penuh tidak menaikkan beban siang. Rasio kinerja PLTS tidak bergantung pada isi baterai."
+  },
+  {
+   "t": "kasus",
+   "q": "Di sebuah sistem tanpa baterai, aturan cadangan memaksa dua unit PLTD 1.200 kW menyala pada tengah hari, masing-masing dengan beban minimum 360 kW. Apa akibatnya bagi PLTS?",
+   "o": [
+    "PLTS bisa memasok seluruh beban karena cadangan sudah terpenuhi",
+    "ruang untuk PLTS berkurang 720 kW, sehingga lebih banyak PLTS yang dibatasi",
+    "PLTS harus dimatikan seluruhnya selama dua unit menyala",
+    "tidak ada akibat, karena beban minimum hanya berlaku malam hari"
+   ],
+   "a": 1,
+   "x": "Dua unit yang wajib menyala memikul beban minimum gabungan 2 × 360 = 720 kW. PLTS yang bisa diserap hanya beban dikurangi 720 kW, sehingga lebih banyak PLTS dibatasi. PLTS tidak bisa memasok seluruh beban karena PLTD tetap mengambil 720 kW. PLTS juga tidak perlu dimatikan seluruhnya, hanya dibatasi sebagian. Beban minimum berlaku kapan pun unit menyala, bukan hanya malam."
+  },
+  {
+   "t": "kasus",
+   "q": "Hasil simulasi menunjukkan PLTD dinyalakan 1.900 kali setahun, dan banyak di antaranya hanya bekerja satu jam. Apa tindakan pemodel yang paling tepat?",
+   "o": [
+    "menerima hasilnya apa adanya, karena skenario itu memberi pemakaian bahan bakar yang paling rendah",
+    "menghapus kolom jumlah start dari laporan",
+    "menaikkan kapasitas PLTS dalam model sampai PLTD makin jarang menyala dan jumlah start turun sendiri",
+    "menambahkan aturan waktu menyala minimum, menjalankan ulang simulasi, dan membahas hasilnya dengan operator"
+   ],
+   "a": 3,
+   "x": "Start yang sangat sering dan operasi satu jam tidak diterima operator karena menambah keausan dan mengabaikan waktu pemanasan. Pemodel menambahkan aturan waktu menyala minimum, menjalankan ulang, dan membahasnya dengan operator. Menerima hasil hanya karena bahan bakar rendah mengabaikan biaya pemeliharaan. Menghapus kolom menyembunyikan masalah. Menambah PLTS tidak memperbaiki aturan start yang terlalu longgar."
+  },
+  {
+   "t": "prosedur",
+   "q": "Urutan mana yang benar untuk menghitung neraca daya satu jam pada strategi ikut beban?",
+   "o": [
+    "tetapkan semua unit PLTD pada daya penuh, isi baterai dengan kelebihannya, batasi PLTS sebesar beban, lalu perbarui tingkat isi baterai pada akhir hari",
+    "hitung beban bersih, tentukan unit PLTD yang menyala dan beban minimumnya, salurkan surplus ke baterai lalu batasi sisanya, tutup defisit dari baterai lalu PLTD, dan perbarui tingkat isi",
+    "kosongkan baterai sampai batas terendah, nyalakan semua unit PLTD pada beban minimum, hitung PLTS yang masih tersisa, lalu batasi seluruhnya",
+    "hitung energi tahunan PLTS, bagi rata ke 8.760 jam, kurangkan dari beban tiap jam, lalu serahkan seluruh sisanya kepada PLTD tanpa melihat baterai"
+   ],
+   "a": 1,
+   "x": "Urutannya: beban bersih, unit PLTD yang menyala beserta beban minimumnya, surplus ke baterai dan sisanya dibatasi, defisit dari baterai lalu PLTD, kemudian tingkat isi diperbarui. PLTD yang bekerja penuh lebih dulu adalah strategi isi baterai, dan membatasi PLTS sebesar beban tidak masuk akal. Mengosongkan baterai lebih dulu lalu menyalakan semua PLTD mengabaikan prioritas PLTS. Membagi rata energi tahunan menghapus bentuk harian PLTS."
+  },
+  {
+   "t": "prosedur",
+   "q": "Apa pemeriksaan pertama yang harus dilakukan setelah simulasi 8.760 jam selesai dijalankan?",
+   "o": [
+    "memastikan neraca energi tertutup, beban tak terlayani nol atau sangat kecil, dan kasus dasar cocok dengan catatan bahan bakar",
+    "langsung menghitung biaya investasi, penghematan bahan bakar, dan waktu balik modal dari angka yang keluar",
+    "memilih skenario dengan porsi terbarukan tertinggi",
+    "mengganti strategi dispatch dan ukuran baterai berulang kali sampai energi terbuang dalam setahun menjadi nol"
+   ],
+   "a": 0,
+   "x": "Hasil baru bisa dipercaya bila neraca energi tertutup, beban tak terlayani nol atau sangat kecil, dan kasus dasar tanpa PLTS menghasilkan bahan bakar yang dekat dengan catatan pembangkit. Menghitung biaya sebelum pemeriksaan itu berisiko memakai hasil yang salah. Porsi terbarukan tertinggi belum tentu termurah. Energi terbuang nol bukan tujuan dan bukan ukuran kebenaran model."
+  },
+  {
+   "t": "prosedur",
+   "q": "Bagaimana cara menilai kecukupan cadangan terhadap penurunan PLTS yang terjadi dalam hitungan detik, yang tidak tampak pada data per jam?",
+   "o": [
+    "menganggapnya sudah tercakup, karena neraca daya tertutup pada setiap jam dan tidak ada beban tak terlayani dalam setahun",
+    "menaikkan rasio kinerja PLTS dalam model, sehingga penurunan daya saat awan lewat tertutup oleh produksi tambahan",
+    "mengubah langkah simulasi menjadi satu hari, agar naik turun PLTS di dalam hari itu saling meniadakan",
+    "menilainya terpisah: bandingkan penurunan PLTS terbesar yang mungkin dengan ruang daya PLTD dan daya baterai, lalu tandai perlunya studi dinamik"
+   ],
+   "a": 3,
+   "x": "Data per jam meratakan kejadian cepat, sehingga kecukupan cadangan harus dinilai terpisah. Caranya membandingkan penurunan PLTS terbesar yang mungkin dengan ruang daya PLTD yang menyala dan daya baterai, lalu menandai perlunya studi dinamik. Neraca per jam yang tertutup tidak menjamin frekuensi aman dalam detik. Rasio kinerja tidak berhubungan dengan cadangan. Langkah simulasi harian justru makin menyembunyikan kejadian cepat."
+  }
+ ]
+}

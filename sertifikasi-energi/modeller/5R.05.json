@@ -1,0 +1,988 @@
+{
+  "kode": "5R.05",
+  "judul": "Menyusun dan Mengomunikasikan Studi Skenario: Asumsi, Ketidakpastian, dan Transparansi Model",
+  "acuan": "Praktik baik pemodelan energi · DeCarolis dkk. (2017) · Pfenninger dkk. (2018)",
+  "sumber": "DeCarolis dkk., Formalizing best practice for energy system optimization modelling, Applied Energy (2017); Pfenninger dkk., Opening the black box of energy modelling: Strategies and lessons learned, Energy Strategy Reviews (2018); Pfenninger dkk., The importance of open data and software: Is energy research lagging behind?, Energy Policy (2017); seluruh angka kasus adalah angka contoh untuk latihan.",
+  "tanpaHitung": true,
+  "elemen": [
+    "Merumuskan pertanyaan studi dan batas sistem, lalu memilih jenis model dan alat yang sesuai",
+    "Mendokumentasikan data dan asumsi dalam buku asumsi, serta mengalibrasi model pada tahun dasar",
+    "Menangani ketidakpastian dengan skenario, uji sensitivitas, dan uji ketahanan keputusan",
+    "Menyajikan hasil kepada pengambil keputusan secara jujur dan terbuka, termasuk batas model"
+  ],
+  "bukti": "Paket studi skenario untuk sistem contoh: rumusan pertanyaan dan batas sistem, alasan pemilihan alat, buku asumsi dengan sumber tiap angka, catatan kalibrasi tahun dasar, tabel hasil tiga skenario dengan uji sensitivitas dan penyesalan, ringkasan satu halaman untuk pengambil keputusan, serta daftar batas model.",
+  "tujuan": [
+    "Merumuskan pertanyaan studi yang terhubung dengan keputusan dan memilih alat yang sesuai",
+    "Menyusun buku asumsi dan mengalibrasi model terhadap data tahun dasar",
+    "Menguji ketahanan pilihan terhadap ketidakpastian dengan skenario, sensitivitas, dan penyesalan",
+    "Menyajikan hasil sebagai rentang beserta asumsi dan batas model, tanpa menjual satu angka sebagai kepastian"
+  ],
+  "konsep": [
+    "Studi skenario yang baik dimulai dari pertanyaan, bukan dari perangkat lunak. Pertanyaan itu harus terhubung dengan keputusan nyata, misalnya berapa PLTS dan baterai yang layak dibangun di sebuah sistem pulau sampai 2035. Dari pertanyaan, pemodel menetapkan batas sistem, cakrawala, dan tingkat rincian. Sesudah itu barulah alat dipilih. Model permintaan, model akuntansi, model optimasi, dan simulasi operasi menjawab pertanyaan yang berbeda. Alat yang salah akan memberi jawaban rapi untuk pertanyaan yang keliru.",
+    "Setiap hasil model bertumpu pada data dan asumsi. Karena itu semua angka masukan dicatat dalam buku asumsi. Tiap baris memuat nilai, satuan, tahun, sumber, dan alasan pemilihannya. Sebelum dipakai memproyeksi, model dikalibrasi pada tahun dasar. Hasil model untuk tahun dasar dibandingkan dengan data nyata, misalnya energi terjual, produksi, dan beban puncak. Bila selisihnya di luar batas yang disepakati, pemodel mencari sebabnya dan memperbaikinya. Setiap penyesuaian ditulis agar bisa ditelusuri.",
+    "Masa depan tidak pasti, dan model tidak menghilangkan ketidakpastian itu. Skenario adalah gambaran jika-maka yang konsisten, bukan ramalan. Uji sensitivitas mengubah satu asumsi untuk melihat seberapa peka hasilnya. Uji ketahanan mencari pilihan yang tetap dapat diterima di berbagai skenario. Salah satu caranya memakai penyesalan, yaitu selisih antara biaya sebuah pilihan dan biaya pilihan terbaik pada skenario yang sama. Pilihan dengan penyesalan terbesar yang paling kecil adalah pilihan yang paling tahan.",
+    "Hasil studi harus sampai ke pengambil keputusan dalam bentuk yang jujur dan mudah dipahami. Sajikan rentang, bukan satu angka. Tulis asumsi kunci dan hal yang bisa mengubah kesimpulan. Sebutkan batas model dengan terbuka. Literatur praktik baik pemodelan energi juga menekankan keterbukaan data dan model, agar pihak lain bisa memeriksa dan mengulang hasilnya. Secara etika, pemodel tidak mengubah asumsi demi hasil yang diinginkan pemesan, dan tidak menjual satu angka sebagai kepastian."
+  ],
+  "map": {
+    "c": "Studi skenario energi",
+    "b": [
+      {
+        "t": "Pertanyaan dan alat",
+        "l": [
+          "Pertanyaan keputusan yang jelas",
+          "Batas sistem dan cakrawala",
+          "Alat mengikuti pertanyaan"
+        ]
+      },
+      {
+        "t": "Asumsi dan data",
+        "l": [
+          "Buku asumsi: nilai, satuan, sumber",
+          "Tahun dasar dan harga konstan",
+          "Catatan perubahan tiap versi"
+        ]
+      },
+      {
+        "t": "Kalibrasi tahun dasar",
+        "l": [
+          "Bandingkan model dengan data",
+          "Cari sebab selisih per sektor",
+          "Catat tiap penyesuaian"
+        ]
+      },
+      {
+        "t": "Ketidakpastian",
+        "l": [
+          "Skenario rendah, dasar, tinggi",
+          "Uji sensitivitas dan titik balik",
+          "Pilihan tahan lewat penyesalan"
+        ]
+      },
+      {
+        "t": "Penyajian dan etika",
+        "l": [
+          "Rentang, bukan satu angka",
+          "Batas model ditulis terbuka",
+          "Data dan model bisa diperiksa"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Pertanyaan studi ditulis lebih dulu; alat dipilih mengikuti pertanyaan, bukan sebaliknya",
+    "Setiap angka masukan punya baris di buku asumsi: nilai, satuan, tahun, sumber, dan alasan",
+    "Selisih kalibrasi (%) = (hasil model − data) ÷ data × 100, dibandingkan dengan batas yang disepakati sebelumnya",
+    "Penyesalan = biaya sebuah pilihan − biaya pilihan terbaik pada skenario yang sama; pilih penyesalan terbesar yang paling kecil",
+    "Skenario adalah gambaran jika-maka, bukan ramalan; hasil disajikan sebagai rentang beserta asumsi kuncinya",
+    "Asumsi tidak diubah demi hasil pesanan; batas model dan sumber data dibuka kepada pembaca"
+  ],
+  "praktik": [
+    "Tulis pertanyaan studi dalam satu kalimat yang menyebut keputusan, pilihan yang dibandingkan, ukuran, dan cakrawala",
+    "Pilih jenis model dan alat untuk pertanyaan itu, lalu tulis alasan pemilihannya dalam dua atau tiga kalimat",
+    "Susun buku asumsi untuk sistem contoh dengan kolom nilai, satuan, tahun, sumber, dan rentang uji",
+    "Bandingkan hasil model tahun dasar dengan data, cari sebab selisih per sektor, dan catat penyesuaiannya",
+    "Hitung penyesalan tiap rencana pada tiga skenario, lalu tentukan rencana yang paling tahan",
+    "Tulis ringkasan satu halaman untuk pengambil keputusan yang memuat rentang hasil, asumsi kunci, dan batas model"
+  ],
+  "salah": [
+    "Memilih perangkat lunak lebih dulu, lalu mencari pertanyaan yang cocok dengan kemampuan perangkat itu",
+    "Memproyeksikan puluhan tahun ke depan padahal model belum cocok dengan data tahun dasar",
+    "Menyajikan satu angka skenario dasar seolah-olah pasti, tanpa rentang dan tanpa asumsi",
+    "Mengubah asumsi secara diam-diam agar hasil sesuai keinginan pemesan studi"
+  ],
+  "video": [
+    {
+      "id": "nXruTCa_pyA",
+      "t": "Mengapa pemodelan energi terbuka penting bagi riset, industri, dan kebijakan (bahasa Inggris)",
+      "ch": "PyPSA meets Earth"
+    },
+    {
+      "id": "4yy41TSAFpI",
+      "t": "Keterbukaan dalam pemodelan energi: model sumber terbuka untuk perencanaan yang transparan (bahasa Inggris)",
+      "ch": "Agora Energiewende"
+    }
+  ],
+  "visual": {
+    "analogi": "Studi skenario seperti peta perjalanan yang dibuat untuk orang lain. Peta yang baik menunjukkan beberapa rute, bukan satu. Peta itu memuat keterangan skala, sumber data, dan tanggal pembuatan. Bagian yang belum disurvei diberi tanda jelas. Pembuat peta tidak menggeser letak jembatan hanya karena pemesan ingin rutenya tampak lebih pendek.",
+    "angka": [
+      [
+        "−3,5",
+        "persen",
+        "selisih model terhadap data tahun dasar sebelum kalibrasi (angka contoh)"
+      ],
+      [
+        "±2",
+        "persen",
+        "batas selisih kalibrasi yang disepakati pada contoh"
+      ],
+      [
+        "3",
+        "skenario",
+        "rendah, dasar, dan tinggi sebagai rentang hasil"
+      ],
+      [
+        "50",
+        "miliar rupiah",
+        "penyesalan terbesar rencana yang paling tahan (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Pertanyaan keputusan dari pengambil keputusan",
+      "Data historis dan data tahun dasar",
+      "Asumsi harga, biaya, dan penggerak per skenario"
+    ],
+    "keluar": [
+      "Rentang hasil per skenario dan pilihan yang tahan",
+      "Buku asumsi dan catatan kalibrasi",
+      "Ringkasan untuk pengambil keputusan dan batas model"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Rumuskan pertanyaan keputusan"
+      ],
+      [
+        "proses",
+        "Tetapkan batas sistem dan pilih alat",
+        "Wilayah, sektor, cakrawala, dan resolusi"
+      ],
+      [
+        "proses",
+        "Kumpulkan data dan tulis buku asumsi",
+        "Nilai, satuan, sumber, dan tahun"
+      ],
+      [
+        "proses",
+        "Kalibrasi tahun dasar",
+        "Bandingkan hasil model dengan data"
+      ],
+      [
+        "putus",
+        "Selisih tahun dasar dalam batas?",
+        "Cari sebab per sektor, perbaiki, dan catat penyesuaiannya"
+      ],
+      [
+        "proses",
+        "Jalankan skenario dan uji sensitivitas",
+        "Rendah, dasar, tinggi, dan asumsi kunci"
+      ],
+      [
+        "proses",
+        "Uji ketahanan pilihan",
+        "Penyesalan tiap rencana pada tiap skenario"
+      ],
+      [
+        "dok",
+        "Laporan, buku asumsi, dan berkas model"
+      ],
+      [
+        "selesai",
+        "Sajikan rentang hasil beserta batas model"
+      ]
+    ],
+    "grafik": {
+      "judul": "Penyesalan terbesar tiap rencana pada tiga skenario",
+      "satuan": "miliar rupiah",
+      "data": [
+        [
+          "Rencana 1: PLTD saja",
+          180
+        ],
+        [
+          "Rencana 2: PLTS 3 MWp",
+          90
+        ],
+        [
+          "Rencana 3: PLTS 6 MWp",
+          50
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan hasil studi nyata. Rencana dengan penyesalan terbesar yang paling kecil adalah rencana yang paling tahan terhadap ketidakpastian beban."
+    },
+    "istilah": [
+      [
+        "Skenario",
+        "Gambaran jika-maka yang konsisten tentang masa depan; bukan ramalan dan tidak punya peluang yang pasti."
+      ],
+      [
+        "Buku asumsi",
+        "Daftar semua data dan asumsi masukan model beserta nilai, satuan, tahun, sumber, dan alasannya."
+      ],
+      [
+        "Kalibrasi tahun dasar",
+        "Penyesuaian model sampai hasilnya untuk tahun dasar cocok dengan data nyata dalam batas yang disepakati."
+      ],
+      [
+        "Penyesalan (regret)",
+        "Selisih antara biaya sebuah pilihan dan biaya pilihan terbaik pada skenario yang sama."
+      ],
+      [
+        "Dapat diulang",
+        "Sifat studi yang hasilnya bisa diperoleh kembali oleh orang lain dengan data dan model yang sama."
+      ]
+    ],
+    "detail": [
+      "Pertanyaan yang jelas menentukan batas sistem dan jenis model; alat dipilih sesudah pertanyaan ditulis.",
+      "Buku asumsi mencatat tiap angka masukan dengan sumbernya, sehingga hasil bisa ditelusuri dan dibandingkan dengan studi lain.",
+      "Kalibrasi memastikan model cocok dengan data tahun dasar sebelum dipakai memproyeksi; sebab selisih dicari per sektor.",
+      "Skenario, sensitivitas, dan penyesalan membantu memilih rencana yang tetap dapat diterima walau masa depan berbeda dari dugaan.",
+      "Hasil disajikan sebagai rentang dengan asumsi dan batas model, dan data serta model dibuka sejauh mungkin untuk diperiksa."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Merumuskan pertanyaan studi dan memilih alat",
+      "intinya": "Studi dimulai dari pertanyaan yang terhubung dengan keputusan nyata. Batas sistem, tingkat rincian, dan alat dipilih mengikuti pertanyaan itu, bukan sebaliknya.",
+      "istilah": [
+        {
+          "t": "Batas sistem",
+          "d": "Garis yang menentukan apa yang masuk ke dalam studi: wilayah, sektor, jenis energi, dan rentang tahunnya."
+        },
+        {
+          "t": "Cakrawala studi",
+          "d": "Rentang waktu yang dimodelkan, dari tahun dasar sampai tahun akhir, misalnya 2024 sampai 2035."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mulai dari keputusan",
+          "t": "Studi skenario dibuat untuk membantu sebuah keputusan. Karena itu langkah pertama adalah bertanya: keputusan apa yang akan diambil, dan oleh siapa. Pertanyaan yang baik menyebut empat hal. Ada keputusan yang dibantu. Ada pilihan yang dibandingkan. Ada ukuran keberhasilan, misalnya biaya atau emisi. Ada cakrawala waktu. Pertanyaan yang lemah berbunyi: bagaimana masa depan energi pulau ini. Pertanyaan yang tajam berbunyi: berapa PLTS dan baterai yang paling murah menurunkan pemakaian solar sampai 2035, pada tiga skenario beban."
+        },
+        {
+          "k": "Batas sistem dan cakrawala",
+          "t": "Setelah pertanyaan jelas, tetapkan batas sistem. Wilayah mana yang dicakup? Sektor apa saja yang masuk? Hanya listrik, atau juga bahan bakar untuk memasak dan transportasi? Tetapkan juga tahun dasar dan tahun akhir. Tahun dasar sebaiknya tahun terakhir yang datanya lengkap. Batas yang terlalu sempit bisa melewatkan hal penting, misalnya kompor induksi yang menambah beban malam. Batas yang terlalu luas menuntut data yang tidak tersedia. Tulis batas itu di awal laporan."
+        },
+        {
+          "k": "Alat mengikuti pertanyaan",
+          "t": "Tiap jenis model menjawab pertanyaan yang berbeda. Model permintaan menjawab berapa kebutuhan energi. Model akuntansi skenario menghitung akibat sebuah rencana pada bauran dan emisi. Model optimasi memilih investasi berbiaya terendah. Simulasi operasi memeriksa jalannya sistem dari jam ke jam. Kesalahan yang sering terjadi adalah memilih perangkat lunak lebih dulu karena sedang populer atau sudah dikuasai. Akibatnya pertanyaan dipaksa mengikuti kemampuan alat. Urutan yang benar adalah pertanyaan dulu, lalu alat."
+        },
+        {
+          "k": "Seberapa rinci model dibuat",
+          "t": "Model yang lebih rinci tidak selalu lebih baik. Setiap rincian tambahan membutuhkan data. Bila datanya lemah, rincian itu hanya menambah sumber kesalahan. Pakai model sesederhana mungkin yang masih menjawab pertanyaan. Untuk sistem pulau kecil, model satu titik tanpa jaringan sering sudah cukup. Bila pertanyaannya tentang energi terbuang, resolusi per jam wajib ada. Tulis penyederhanaan yang Anda pilih, dan jelaskan mengapa penyederhanaan itu tidak mengubah jawaban."
+        },
+        {
+          "k": "Libatkan pengguna hasil",
+          "t": "Pengguna hasil studi perlu dilibatkan sejak awal. Mereka bisa pejabat dinas, pengelola sistem kelistrikan, lembaga pembiayaan, atau pengembang. Tanyakan keputusan apa yang mereka hadapi dan kapan tenggatnya. Tanyakan juga bentuk hasil yang mereka butuhkan. Sebagian butuh angka investasi. Sebagian lain butuh urutan prioritas. Pertemuan singkat di awal mencegah studi yang rapi tetapi tidak terpakai. Catat pertanyaan yang disepakati dan bagikan kepada semua pihak."
+        },
+        {
+          "k": "Contoh pada sistem pulau",
+          "t": "Ambil kasus contoh sistem pulau Rote Ndao. Semua angkanya adalah angka contoh untuk latihan, bukan data resmi. Pertanyaannya tentang ukuran PLTS dan baterai sampai 2035. Batas sistemnya adalah sistem kelistrikan pulau, dari pembangkit sampai penjualan. Prakiraan beban disusun dulu dalam tiga skenario dengan Lab Prakiraan Beban. Profil beban per jam lalu dipakai pada simulasi hibrida, misalnya dengan Lab Analisis PLTS + Baterai. Model neraca energi nasional tidak diperlukan untuk pertanyaan ini."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Pertanyaan studi",
+          "Jenis model",
+          "Alat rujukan cara kerja"
+        ],
+        "rows": [
+          [
+            "Berapa kebutuhan energi tiap sektor sampai tahun akhir?",
+            "Model permintaan dari bawah (end-use)",
+            "MAED, LEAP"
+          ],
+          [
+            "Apa akibat sebuah rencana pada bauran energi dan emisi?",
+            "Akuntansi skenario",
+            "LEAP"
+          ],
+          [
+            "Pembangkit apa yang paling murah dibangun, dan kapan?",
+            "Optimasi perluasan kapasitas",
+            "OSeMOSYS, TIMES"
+          ],
+          [
+            "Bagaimana sistem beroperasi tiap jam dan berapa energi terbuang?",
+            "Simulasi operasi kronologis",
+            "PyPSA, PLEXOS"
+          ],
+          [
+            "Berapa ukuran PLTS dan baterai untuk satu sistem pulau?",
+            "Simulasi hibrida per jam dengan pencarian ukuran",
+            "HOMER"
+          ],
+          [
+            "Bagaimana listrik, panas, dan transportasi saling mengisi tiap jam?",
+            "Simulasi sistem energi terpadu",
+            "EnergyPLAN"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Tulis pertanyaan studi di halaman pertama kerangka acuan kerja dan minta pemesan menyetujuinya. Di banyak proyek daerah, pertanyaan baru muncul di tengah jalan, dan kesepakatan tertulis ini menjadi pegangan untuk menilai apakah lingkup perlu diubah.",
+        "Sebelum memilih alat, periksa dulu data yang benar-benar tersedia. Bila profil beban per jam tidak ada, rencanakan waktu untuk menyusunnya, karena simulasi per jam tidak bisa berjalan tanpa profil itu."
+      ],
+      "cek": [
+        {
+          "q": "Apa empat hal yang sebaiknya disebut dalam pertanyaan studi yang baik?",
+          "a": "Keputusan yang dibantu, pilihan yang dibandingkan, ukuran keberhasilan seperti biaya atau emisi, dan cakrawala waktunya."
+        },
+        {
+          "q": "Mengapa alat sebaiknya dipilih setelah pertanyaan studi ditulis?",
+          "a": "Karena tiap jenis model menjawab pertanyaan yang berbeda. Bila alat dipilih lebih dulu, pertanyaan cenderung dipaksa mengikuti kemampuan alat, dan jawabannya bisa tidak berguna bagi keputusan."
+        },
+        {
+          "q": "Jenis model apa yang cocok untuk memeriksa energi PLTS yang terbuang pada sebuah rencana?",
+          "a": "Simulasi operasi kronologis per jam, karena energi terbuang bergantung pada selisih produksi PLTS dan beban pada tiap jam. Model dengan waktu yang diringkas tidak memperlihatkannya."
+        }
+      ]
+    },
+    {
+      "h": "2. Buku asumsi dan kalibrasi tahun dasar",
+      "intinya": "Semua angka masukan dicatat dalam buku asumsi lengkap dengan sumbernya. Sebelum dipakai memproyeksi, model harus cocok dengan data tahun dasar, dan setiap penyesuaian dicatat.",
+      "istilah": [
+        {
+          "t": "Buku asumsi",
+          "d": "Daftar semua data dan asumsi masukan model. Tiap baris memuat nilai, satuan, tahun, sumber, alasan, dan rentang uji."
+        },
+        {
+          "t": "Tahun dasar",
+          "d": "Tahun awal model yang datanya lengkap, dipakai sebagai titik tolak proyeksi dan sebagai pembanding kalibrasi."
+        },
+        {
+          "t": "Batas selisih kalibrasi",
+          "d": "Selisih terbesar antara hasil model dan data tahun dasar yang masih diterima. Batas ini ditetapkan sebelum kalibrasi dimulai."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu buku asumsi",
+          "t": "Model energi memakai ratusan angka masukan. Ada data historis, ada angka teknis, dan ada dugaan tentang masa depan. Buku asumsi adalah daftar semua angka itu di satu tempat. Bentuknya bisa lembar kerja sederhana. Gunanya ada tiga. Pemodel bisa melacak asal tiap angka. Pemeriksa bisa menilai angka mana yang lemah. Pembaca bisa membandingkan studi ini dengan studi lain. Tanpa buku asumsi, perbedaan hasil antarstudi sulit dijelaskan."
+        },
+        {
+          "k": "Isi tiap baris asumsi",
+          "t": "Tiap baris memuat nama asumsi, nilai, dan satuan. Tulis juga tahun berlakunya dan sumbernya. Sumber bisa berupa data pengelola sistem, statistik resmi, lembar data pabrik, atau pertimbangan ahli. Bila angkanya dugaan, tulis dengan jujur bahwa itu dugaan. Tambahkan alasan pemilihan dan rentang yang akan diuji. Tambahkan pula tanggal dan nama orang yang mengisi. Angka contoh dalam modul ini juga diberi label angka contoh dengan alasan yang sama."
+        },
+        {
+          "k": "Satuan dan tahun harga",
+          "t": "Banyak kesalahan model berasal dari satuan. Energi terjual tercampur dengan energi produksi. Daya dalam kW tercampur dengan kVA. Harga tahun berbeda dijumlahkan begitu saja. Tetapkan satuan baku di awal dan patuhi. Untuk biaya, pakai harga konstan pada satu tahun dasar. Tulis tahun harga itu di buku asumsi. Bila sumber memakai tahun lain, catat cara penyesuaiannya. Langkah kecil ini mencegah selisih besar pada hasil akhir."
+        },
+        {
+          "k": "Mengapa perlu kalibrasi",
+          "t": "Model yang tidak cocok dengan masa kini tidak layak dipercaya untuk masa depan. Kalibrasi menguji hal itu. Jalankan model untuk tahun dasar, lalu bandingkan hasilnya dengan data nyata. Besaran yang dibandingkan antara lain energi terjual per sektor, produksi, beban puncak, dan pemakaian bahan bakar. Selisih (%) = (hasil model − data) ÷ data × 100. Batas selisih yang diterima ditetapkan sebelum kalibrasi, misalnya 2%. Batas yang ditetapkan belakangan mudah disesuaikan dengan hasil."
+        },
+        {
+          "k": "Mencari sebab selisih",
+          "t": "Bila selisih di luar batas, jangan langsung mengalikan hasil dengan faktor koreksi. Cari dulu sebabnya. Pecah selisih per sektor atau per jenis energi. Biasanya satu atau dua bagian menyumbang hampir seluruh selisih. Periksa data dan parameter pada bagian itu. Mungkin jumlah pelanggan keliru. Mungkin intensitas pemakaian diambil dari daerah lain. Perbaiki parameter yang datanya paling lemah, lalu jalankan ulang. Tulis penyesuaian itu di catatan kalibrasi."
+        },
+        {
+          "k": "Bahaya tambalan tanpa sebab",
+          "t": "Faktor koreksi tanpa penjelasan menyembunyikan kesalahan. Tahun dasar tampak cocok, tetapi kesalahan aslinya ikut terbawa ke proyeksi. Misalnya intensitas rumah tangga terlalu rendah. Bila ditambal di tingkat total, sektor lain ikut terangkat tanpa alasan. Proyeksi sektor industri menjadi keliru. Kalibrasi yang baik memperbaiki sebab, bukan gejala. Bila sebab tidak ditemukan, tulis hal itu sebagai batas model dan uji pengaruhnya pada hasil."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Asumsi",
+          "Nilai (angka contoh)",
+          "Sumber",
+          "Rentang uji"
+        ],
+        "rows": [
+          [
+            "Susut jaringan dan pemakaian sendiri",
+            "9% dari produksi",
+            "Angka contoh kasus",
+            "7% sampai 11%"
+          ],
+          [
+            "Faktor beban tahunan",
+            "0,60",
+            "Angka contoh kasus",
+            "0,55 sampai 0,65"
+          ],
+          [
+            "Pertumbuhan PDRB skenario dasar",
+            "4% per tahun",
+            "Angka contoh skenario",
+            "2,5% (rendah) sampai 5,5% (tinggi)"
+          ],
+          [
+            "Biaya bahan bakar PLTD",
+            "Rp 3.500 per kWh",
+            "Angka contoh kasus",
+            "Naik dan turun 20%"
+          ],
+          [
+            "Yield spesifik PLTS",
+            "1.550 kWh per kWp per tahun",
+            "Angka contoh kasus",
+            "Diuji dengan data iradiasi setempat"
+          ],
+          [
+            "Tingkat diskonto",
+            "10% per tahun",
+            "Asumsi studi contoh",
+            "5% sampai 12%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Data tahun dasar 2024 sistem pulau contoh: energi terjual 32.800 MWh dengan bauran rumah tangga 62%, bisnis 17%, publik dan sosial 13%, dan industri 8%. Model end-use awal menghasilkan rumah tangga 19.220 MWh, bisnis 5.600 MWh, publik dan sosial 4.230 MWh, dan industri 2.600 MWh. Batas selisih yang disepakati adalah 2%. Lakukan kalibrasi. Semua angka adalah angka contoh.",
+        "langkah": [
+          "Total model = 19.220 + 5.600 + 4.230 + 2.600 = 31.650 MWh. Selisih total = (31.650 − 32.800) ÷ 32.800 × 100% = −3,5%, di luar batas 2%.",
+          "Data per sektor: rumah tangga 62% × 32.800 = 20.336 MWh; bisnis 5.576 MWh; publik dan sosial 4.264 MWh; industri 2.624 MWh.",
+          "Selisih rumah tangga = (19.220 − 20.336) ÷ 20.336 × 100% = −5,5%. Sektor lain: bisnis +0,4%, publik dan sosial −0,8%, industri −0,9%.",
+          "Sebab selisih ada pada rumah tangga. Penyesuaian intensitas rumah tangga = 20.336 ÷ 19.220 = 1,058, atau naik 5,8%.",
+          "Total setelah penyesuaian = 20.336 + 5.600 + 4.230 + 2.600 = 32.766 MWh. Selisih = (32.766 − 32.800) ÷ 32.800 × 100% = −0,1%.",
+          "Periksa beban puncak: produksi = 32.766 ÷ 0,91 = 36.007 MWh; puncak = 36.007.000 kWh ÷ (8.760 jam × 0,60) = 6.851 kW, dibanding data 6.858 kW (−0,1%)."
+        ],
+        "hasil": "Selisih awal −3,5% berasal hampir seluruhnya dari sektor rumah tangga (−5,5%). Setelah intensitas rumah tangga dinaikkan 5,8% dengan alasan yang dicatat, selisih total menjadi −0,1% dan beban puncak model 6.851 kW mendekati data 6.858 kW. Model siap dipakai untuk proyeksi."
+      },
+      "tips": [
+        "Minta data tahun dasar langsung dari laporan pengusahaan atau laporan penjualan per golongan tarif. Angka dari presentasi atau berita sering sudah dibulatkan dan bisa mencampur energi terjual dengan energi produksi.",
+        "Simpan catatan kalibrasi sebagai lembar tersendiri di buku asumsi. Tulis parameter yang diubah, nilai sebelum dan sesudah, serta alasannya, agar pemeriksa tidak perlu menebak."
+      ],
+      "cek": [
+        {
+          "q": "Model menghasilkan beban puncak tahun dasar 7.064 kW, sedangkan data 6.858 kW. Berapa selisihnya dalam persen?",
+          "a": "Selisih = (7.064 − 6.858) ÷ 6.858 × 100% = 206 ÷ 6.858 × 100% = +3,0%. Angka ini di luar batas 2%, jadi sebabnya perlu dicari."
+        },
+        {
+          "q": "Mengapa batas selisih kalibrasi ditetapkan sebelum kalibrasi dimulai?",
+          "a": "Agar batas itu tidak disesuaikan dengan hasil yang kebetulan diperoleh. Batas yang ditetapkan lebih dulu membuat penilaian cocok atau tidak cocok menjadi jujur dan bisa diperiksa."
+        },
+        {
+          "q": "Mengapa faktor koreksi di tingkat total tanpa penjelasan dianggap berbahaya?",
+          "a": "Karena kesalahan aslinya tetap ada dan terbawa ke proyeksi. Sektor yang sudah benar ikut berubah tanpa alasan, sehingga proyeksi tiap sektor bisa keliru walaupun tahun dasar tampak cocok."
+        }
+      ]
+    },
+    {
+      "h": "3. Ketidakpastian dan uji ketahanan keputusan",
+      "intinya": "Model tidak menghilangkan ketidakpastian. Skenario, uji sensitivitas, dan hitungan penyesalan dipakai untuk mencari pilihan yang tetap dapat diterima walau masa depan berbeda dari dugaan.",
+      "istilah": [
+        {
+          "t": "Titik balik",
+          "d": "Nilai sebuah asumsi tempat kesimpulan berubah, misalnya harga solar terendah yang masih membuat PLTS lebih murah."
+        },
+        {
+          "t": "Penyesalan (regret)",
+          "d": "Selisih antara biaya sebuah pilihan dan biaya pilihan terbaik pada skenario yang sama. Penyesalan nol berarti pilihan itu yang terbaik."
+        },
+        {
+          "t": "Pilihan yang tahan (robust)",
+          "d": "Pilihan yang hasilnya tetap dapat diterima pada banyak skenario, walaupun bukan yang terbaik pada tiap skenario."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tiga sumber ketidakpastian",
+          "t": "Ketidakpastian datang dari tiga arah. Pertama, angka masukan. Harga solar, biaya PLTS, dan pertumbuhan ekonomi tidak diketahui pasti. Kedua, bentuk model. Model menyederhanakan kenyataan, dan penyederhanaan itu bisa meleset. Ketiga, kejadian yang tidak bisa diramal. Pabrik garam tahap dua bisa jadi dibangun, bisa juga batal. Jenis ketiga ini tidak bisa diberi angka peluang yang masuk akal. Karena itu pemodel memakai skenario."
+        },
+        {
+          "k": "Skenario sebagai gambaran jika-maka",
+          "t": "Skenario adalah cerita yang konsisten tentang masa depan. Skenario bukan ramalan. Pada kasus contoh ada tiga skenario beban. Skenario rendah mengandaikan ekonomi tumbuh lambat tanpa beban baru. Skenario dasar memuat penyimpanan dingin perikanan dan pengolahan garam. Skenario tinggi menambah pariwisata, garam tahap dua, serta kompor induksi dan kendaraan listrik. Skenario dasar bukan skenario yang paling mungkin. Skenario itu hanya titik tengah yang disepakati."
+        },
+        {
+          "k": "Uji sensitivitas dan titik balik",
+          "t": "Uji sensitivitas mengubah satu asumsi dan menahan yang lain. Tujuannya melihat seberapa peka hasil terhadap asumsi itu. Hasil yang paling berguna adalah titik balik. Titik balik adalah nilai asumsi tempat kesimpulan berubah. Misalnya PLTS besar tetap paling murah selama harga solar tidak turun lebih dari 20%. Angka itu lebih berguna bagi pengambil keputusan daripada grafik yang rumit. Mereka bisa menilai sendiri apakah penurunan sebesar itu masuk akal."
+        },
+        {
+          "k": "Mencari pilihan yang tahan",
+          "t": "Pilihan terbaik pada skenario dasar belum tentu baik pada skenario lain. Yang dicari adalah pilihan yang tahan. Salah satu ukurannya adalah penyesalan. Penyesalan = biaya sebuah pilihan − biaya pilihan terbaik pada skenario yang sama. Hitung penyesalan tiap pilihan pada tiap skenario. Ambil penyesalan terbesar tiap pilihan. Pilihan dengan penyesalan terbesar yang paling kecil adalah yang paling tahan. Cara ini tidak membutuhkan angka peluang untuk tiap skenario."
+        },
+        {
+          "k": "Rencana bertahap",
+          "t": "Ketahanan juga bisa dibangun lewat tahapan. Jangan mengunci seluruh investasi pada tahun pertama. Bangun bagian yang layak pada semua skenario lebih dulu. Siapkan lahan dan sambungan untuk tahap berikutnya. Tetapkan tanda yang dipantau, misalnya kepastian pabrik garam tahap dua. Bila tanda itu muncul, tahap berikutnya dijalankan. Rencana bertahap sering lebih mahal sedikit di atas kertas. Namun rencana ini mengurangi risiko membangun terlalu besar atau terlalu kecil."
+        },
+        {
+          "k": "Yang perlu dihindari",
+          "t": "Ada tiga kebiasaan yang perlu dihindari. Pertama, memberi angka peluang pada skenario tanpa dasar, lalu menghitung rata-ratanya. Rata-rata tiga skenario bukan sebuah skenario. Kedua, hanya menguji asumsi yang aman dan melewatkan asumsi yang paling menentukan. Ketiga, menyembunyikan skenario yang hasilnya tidak enak. Pengambil keputusan justru paling membutuhkan kabar tentang keadaan yang bisa membuat rencana gagal."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Rencana (angka contoh)",
+          "Biaya pada skenario rendah",
+          "Biaya pada skenario dasar",
+          "Biaya pada skenario tinggi",
+          "Penyesalan terbesar"
+        ],
+        "rows": [
+          [
+            "Rencana 1: PLTD saja",
+            "Rp 980 miliar",
+            "Rp 1.150 miliar",
+            "Rp 1.420 miliar",
+            "Rp 180 miliar"
+          ],
+          [
+            "Rencana 2: PLTS 3 MWp dan baterai kecil",
+            "Rp 940 miliar",
+            "Rp 1.060 miliar",
+            "Rp 1.330 miliar",
+            "Rp 90 miliar"
+          ],
+          [
+            "Rencana 3: PLTS 6 MWp dan baterai besar",
+            "Rp 990 miliar",
+            "Rp 1.040 miliar",
+            "Rp 1.240 miliar",
+            "Rp 50 miliar"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Tiga rencana untuk sistem pulau contoh dihitung nilai kini biayanya sampai 2035 pada skenario rendah, dasar, dan tinggi. Rencana 1 (PLTD saja): 980, 1.150, dan 1.420 miliar rupiah. Rencana 2 (PLTS 3 MWp dan baterai kecil): 940, 1.060, dan 1.330. Rencana 3 (PLTS 6 MWp dan baterai besar): 990, 1.040, dan 1.240. Rencana mana yang paling tahan menurut penyesalan? Semua angka adalah angka contoh.",
+        "langkah": [
+          "Biaya terbaik tiap skenario: rendah 940 (Rencana 2), dasar 1.040 (Rencana 3), tinggi 1.240 (Rencana 3).",
+          "Penyesalan Rencana 1: 980 − 940 = 40; 1.150 − 1.040 = 110; 1.420 − 1.240 = 180. Terbesar 180.",
+          "Penyesalan Rencana 2: 940 − 940 = 0; 1.060 − 1.040 = 20; 1.330 − 1.240 = 90. Terbesar 90.",
+          "Penyesalan Rencana 3: 990 − 940 = 50; 1.040 − 1.040 = 0; 1.240 − 1.240 = 0. Terbesar 50.",
+          "Bandingkan penyesalan terbesar: 180, 90, dan 50. Yang paling kecil adalah Rencana 3."
+        ],
+        "hasil": "Rencana 3 paling tahan: kerugian terburuknya Rp 50 miliar, yaitu bila beban ternyata rendah. Rencana 2 paling murah pada skenario rendah, tetapi bisa menyesal Rp 90 miliar bila beban tinggi. Rencana 1 selalu lebih mahal. Pengambil keputusan menimbang hasil ini bersama pertimbangan lain, misalnya kemampuan pendanaan."
+      },
+      "tips": [
+        "Tanyakan kepada pengambil keputusan keadaan apa yang paling mereka khawatirkan, lalu jadikan keadaan itu salah satu skenario. Di daerah kepulauan, kekhawatiran itu sering berupa pasokan solar yang terlambat atau beban industri baru yang batal masuk.",
+        "Laporkan titik balik dengan kalimat sederhana, misalnya rencana ini tetap terbaik selama harga solar tidak turun lebih dari seperlima. Kalimat seperti itu lebih mudah dipakai dalam rapat daripada tabel sensitivitas yang panjang."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah rencana berbiaya 1.330 miliar rupiah pada skenario tinggi, sedangkan rencana terbaik pada skenario itu berbiaya 1.240 miliar. Berapa penyesalannya?",
+          "a": "Penyesalan = 1.330 − 1.240 = 90 miliar rupiah. Artinya bila skenario tinggi yang terjadi, rencana itu lebih mahal Rp 90 miliar daripada pilihan terbaik."
+        },
+        {
+          "q": "Mengapa rata-rata hasil tiga skenario tidak boleh disajikan sebagai prakiraan?",
+          "a": "Karena skenario tidak punya peluang yang diketahui, dan rata-ratanya bukan gambaran masa depan yang konsisten. Angka rata-rata itu tidak mewakili keadaan mana pun dan menyembunyikan rentang ketidakpastian."
+        },
+        {
+          "q": "Apa yang dimaksud titik balik dalam uji sensitivitas?",
+          "a": "Titik balik adalah nilai sebuah asumsi tempat kesimpulan berubah, misalnya harga solar terendah yang masih membuat rencana PLTS lebih murah daripada rencana PLTD."
+        }
+      ]
+    },
+    {
+      "h": "4. Menyajikan hasil kepada pengambil keputusan",
+      "intinya": "Hasil disajikan mulai dari jawaban atas pertanyaan studi, dalam bentuk rentang, dengan asumsi kunci dan batas model yang ditulis terbuka. Tujuannya memberi wawasan untuk keputusan, bukan sekadar angka.",
+      "istilah": [
+        {
+          "t": "Ringkasan untuk pengambil keputusan",
+          "d": "Satu atau dua halaman di awal laporan yang memuat pertanyaan, temuan utama, rentang hasil, asumsi kunci, dan batas model."
+        },
+        {
+          "t": "Asumsi kunci",
+          "d": "Beberapa asumsi yang paling memengaruhi kesimpulan, biasanya tiga sampai lima, yang ditemukan lewat uji sensitivitas."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mulai dari jawaban",
+          "t": "Pengambil keputusan punya waktu sedikit. Mulailah dari jawaban atas pertanyaan studi, bukan dari uraian metode. Susun ringkasan satu halaman. Isinya pertanyaan yang dijawab, temuan utama, dan rentang hasilnya. Tulis juga asumsi kunci dan hal yang bisa mengubah kesimpulan. Tutup dengan langkah yang disarankan. Uraian metode dan data ditaruh di bagian belakang atau lampiran. Pembaca teknis bisa mencarinya di sana."
+        },
+        {
+          "k": "Rentang, bukan satu angka",
+          "t": "Satu angka memberi kesan pasti yang tidak ada. Sajikan rentang dari skenario rendah sampai tinggi. Beri label yang jelas pada tiap skenario dan asumsinya. Bila pembaca meminta satu angka, berikan angka skenario dasar bersama rentangnya. Jelaskan bahwa angka dasar bukan ramalan. Jelaskan juga apa yang membuat hasil bergeser ke atas atau ke bawah. Dengan begitu pembaca tahu seberapa lebar ruang yang perlu mereka siapkan."
+        },
+        {
+          "k": "Ketelitian angka",
+          "t": "Angka dengan banyak desimal tampak teliti, padahal tidak. Proyeksi beban sepuluh tahun ke depan tidak layak ditulis sampai satuan kW. Bulatkan angka sesuai mutu datanya. Beban puncak 2035 lebih jujur ditulis sekitar 11 MW daripada 11.237,46 kW. Kedua angka itu hanya ilustrasi. Pembulatan bukan kemalasan. Pembulatan memberi tahu pembaca seberapa jauh angka itu bisa dipercaya."
+        },
+        {
+          "k": "Wawasan, bukan sekadar angka",
+          "t": "Ada ungkapan lama di kalangan pemodel energi. Model dibuat untuk memberi wawasan, bukan sekadar angka. Wawasan adalah pemahaman tentang sebab dan akibat. Contohnya, baterai baru bernilai setelah PLTS melewati ukuran tertentu. Contoh lain, kewajiban PLTD menyala pada siang hari adalah penghalang utama. Pernyataan seperti itu tetap berguna walaupun angka rincinya meleset. Tulis dua atau tiga wawasan utama dengan kalimat biasa."
+        },
+        {
+          "k": "Grafik dan bahasa",
+          "t": "Tiap grafik sebaiknya membawa satu pesan. Tulis pesan itu sebagai judul grafik. Cantumkan satuan dan tahun harga. Pakai warna yang sama untuk skenario yang sama di seluruh laporan. Hindari singkatan yang hanya dikenal pemodel. Ganti istilah teknis dengan kata sehari-hari bila bisa. Sebelum laporan dikirim, minta satu orang di luar tim membaca ringkasannya. Bila ia salah paham, perbaiki kalimatnya, bukan pembacanya."
+        },
+        {
+          "k": "Menyebut batas model",
+          "t": "Setiap model punya batas. Tulis batas itu dengan terbuka di dekat hasil, bukan disembunyikan di lampiran. Sebutkan hal yang tidak dimodelkan, misalnya jaringan distribusi atau pendanaan. Sebutkan data yang lemah. Sebutkan juga arah pengaruhnya. Misalnya energi terbuang mungkin lebih besar karena waktu diringkas. Pembaca yang tahu batas model bisa memakai hasilnya dengan tepat. Kepercayaan justru tumbuh bila batas diakui sejak awal."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kebiasaan yang menyesatkan",
+          "Cara yang lebih jujur"
+        ],
+        "rows": [
+          [
+            "Menyajikan satu angka skenario dasar",
+            "Menyajikan rentang rendah sampai tinggi dengan asumsinya"
+          ],
+          [
+            "Menulis proyeksi dengan banyak desimal",
+            "Membulatkan sesuai mutu data"
+          ],
+          [
+            "Menyebut skenario dasar sebagai ramalan",
+            "Menyebutnya gambaran jika-maka yang disepakati"
+          ],
+          [
+            "Menaruh batas model di lampiran",
+            "Menulis batas model di dekat hasil utama"
+          ],
+          [
+            "Membuka laporan dengan uraian metode",
+            "Membuka laporan dengan jawaban atas pertanyaan studi"
+          ],
+          [
+            "Hanya menampilkan skenario yang hasilnya bagus",
+            "Menampilkan juga keadaan yang membuat rencana gagal"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Siapkan satu kalimat jawaban untuk tiap pertanyaan yang mungkin muncul dalam rapat, misalnya tentang tarif, lahan, dan nasib PLTD lama. Pengambil keputusan di daerah sering menilai mutu studi dari kesiapan pemodel menjawab pertanyaan seperti itu.",
+        "Bila hasil akan dikutip media atau dibawa ke rapat dewan, tulis sendiri kalimat ringkasnya beserta rentangnya. Kalimat yang Anda siapkan lebih kecil kemungkinannya dipotong menjadi satu angka tanpa keterangan."
+      ],
+      "cek": [
+        {
+          "q": "Apa saja isi ringkasan satu halaman untuk pengambil keputusan?",
+          "a": "Pertanyaan yang dijawab, temuan utama, rentang hasil per skenario, asumsi kunci, hal yang bisa mengubah kesimpulan, batas model, dan langkah yang disarankan."
+        },
+        {
+          "q": "Mengapa proyeksi jangka panjang sebaiknya dibulatkan?",
+          "a": "Karena banyak desimal memberi kesan ketelitian yang tidak dimiliki data dan model. Pembulatan sesuai mutu data memberi tahu pembaca seberapa jauh angka itu bisa dipercaya."
+        },
+        {
+          "q": "Di mana sebaiknya batas model ditulis dalam laporan?",
+          "a": "Di dekat hasil utama dan di ringkasan, bukan hanya di lampiran. Pembaca perlu tahu batas itu saat membaca hasil, agar tidak memakai angka di luar kegunaannya."
+        }
+      ]
+    },
+    {
+      "h": "5. Keterbukaan data dan model, dan etika pemodel",
+      "intinya": "Studi yang datanya, asumsinya, dan modelnya bisa diperiksa lebih layak dipercaya. Secara etika, pemodel tidak mengubah asumsi demi hasil pesanan dan tidak menjual satu angka sebagai kepastian.",
+      "istilah": [
+        {
+          "t": "Kotak hitam",
+          "d": "Model yang cara kerja dan datanya tidak bisa dilihat pihak luar, sehingga hasilnya hanya bisa diterima atau ditolak, tidak bisa diperiksa."
+        },
+        {
+          "t": "Dapat diulang",
+          "d": "Sifat studi yang hasilnya bisa diperoleh kembali oleh orang lain bila memakai data, asumsi, dan model yang sama."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa keterbukaan penting",
+          "t": "Hasil model energi sering memengaruhi keputusan publik yang besar. Uang negara, tarif listrik, dan lingkungan ikut dipertaruhkan. Bila model berupa kotak hitam, orang lain tidak bisa memeriksanya. Mereka hanya bisa percaya atau menolak. Literatur praktik baik pemodelan energi, antara lain tulisan Pfenninger dan rekan, mendorong keterbukaan data dan model. Alasannya mencakup mutu ilmiah yang lebih baik, kerja sama yang lebih mudah, dan kepercayaan publik."
+        },
+        {
+          "k": "Apa saja yang dibuka",
+          "t": "Ada empat hal yang sebaiknya dibuka. Pertama, data masukan beserta sumbernya. Kedua, asumsi, yaitu isi buku asumsi. Ketiga, rumusan model atau kodenya, agar logika hitungan bisa dibaca. Keempat, hasil dalam bentuk angka, bukan hanya grafik. Sertakan juga catatan versi. Pembaca perlu tahu versi data dan versi model yang menghasilkan sebuah angka. Alat sumber terbuka seperti OSeMOSYS dan PyPSA memudahkan hal ini karena rumusannya bisa dibaca siapa saja."
+        },
+        {
+          "k": "Bila data tidak bisa dibuka",
+          "t": "Tidak semua data boleh dibuka. Data pelanggan besar dan kontrak bahan bakar sering bersifat rahasia. Keterbukaan tetap bisa dijaga dengan tiga cara. Data rahasia digabung sampai pelanggan tidak bisa dikenali. Metode dan asumsi tetap dibuka penuh. Laporan menyebut dengan jelas data apa yang tidak dibuka dan alasannya. Perangkat komersial juga tetap bisa dipakai. Yang penting, data, asumsi, dan batasannya ditulis lengkap."
+        },
+        {
+          "k": "Studi yang dapat diulang",
+          "t": "Studi yang baik bisa diulang. Orang lain yang memakai berkas yang sama harus memperoleh hasil yang sama. Untuk itu simpan berkas data, buku asumsi, berkas model, dan catatan langkah pengolahan. Beri nama versi yang jelas. Hindari mengubah angka langsung di lembar kerja tanpa catatan. Studi perencanaan sering dibuka lagi beberapa tahun kemudian. Tanpa berkas yang rapi, pemodel sendiri pun tidak bisa menjelaskan hasil lamanya."
+        },
+        {
+          "k": "Tidak menjual kepastian",
+          "t": "Pemodel sering diminta memberi satu angka yang pasti. Permintaan itu wajar, tetapi tidak bisa dipenuhi dengan jujur. Tidak ada model yang tahu beban tahun 2035. Tugas pemodel adalah menjelaskan rentang yang masuk akal dan apa yang menggerakkannya. Menyajikan satu angka sebagai kepastian adalah pelanggaran etika. Bila investasi dibangun atas dasar angka itu lalu meleset, yang menanggung adalah pelanggan dan pembayar pajak."
+        },
+        {
+          "k": "Menghadapi tekanan pemesan",
+          "t": "Kadang pemesan studi menginginkan hasil tertentu. Mereka meminta asumsi diubah agar sebuah proyek tampak layak. Pemodel boleh menguji asumsi usulan pemesan. Namun asumsi itu harus diberi label jelas sebagai kasus sensitivitas, lengkap dengan sumbernya. Hasil pada asumsi lain tetap ditampilkan. Sebutkan juga pendana studi dan kepentingan yang terkait. Bila kemudian ditemukan kesalahan, akui dan terbitkan perbaikannya. Nama baik pemodel bertumpu pada kejujuran ini."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Yang dibuka",
+          "Bentuknya",
+          "Manfaat bagi pembaca"
+        ],
+        "rows": [
+          [
+            "Data masukan",
+            "Lembar data dengan sumber dan tahun",
+            "Bisa menilai mutu dan kebaruan data"
+          ],
+          [
+            "Asumsi",
+            "Buku asumsi dengan alasan dan rentang uji",
+            "Bisa membandingkan dengan studi lain"
+          ],
+          [
+            "Rumusan model",
+            "Persamaan atau kode yang bisa dibaca",
+            "Bisa memeriksa logika hitungan"
+          ],
+          [
+            "Hasil",
+            "Tabel angka per skenario, bukan hanya grafik",
+            "Bisa mengolah ulang dan menguji sendiri"
+          ],
+          [
+            "Catatan versi",
+            "Nama versi data dan model untuk tiap hasil",
+            "Bisa mengulang hasil yang sama"
+          ],
+          [
+            "Batas dan data tertutup",
+            "Daftar hal yang tidak dimodelkan atau tidak dibuka",
+            "Tahu sejauh mana hasil bisa dipakai"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Sepakati sejak kontrak ditandatangani bahwa buku asumsi dan ringkasan metode akan menjadi lampiran laporan. Menegosiasikan keterbukaan setelah hasil keluar jauh lebih sulit, terutama bila hasilnya tidak sesuai harapan pemesan.",
+        "Untuk data pelanggan besar yang rahasia, gabungkan menjadi kelompok, misalnya beban industri gabungan. Dengan cara ini bentuk beban tetap terlihat tanpa membuka data satu perusahaan."
+      ],
+      "cek": [
+        {
+          "q": "Apa empat hal yang sebaiknya dibuka dari sebuah studi skenario energi?",
+          "a": "Data masukan beserta sumbernya, asumsi dalam buku asumsi, rumusan model atau kodenya, dan hasil dalam bentuk angka. Catatan versi disertakan agar hasil bisa diulang."
+        },
+        {
+          "q": "Bagaimana menjaga keterbukaan bila sebagian data bersifat rahasia?",
+          "a": "Data rahasia digabung sampai tidak bisa dikenali, metode dan asumsi tetap dibuka, dan laporan menyebut dengan jelas data apa yang tidak dibuka beserta alasannya."
+        },
+        {
+          "q": "Apa sikap yang tepat bila pemesan meminta asumsi diubah agar proyek tampak layak?",
+          "a": "Asumsi usulan pemesan boleh diuji sebagai kasus sensitivitas yang diberi label jelas dan sumbernya. Hasil pada asumsi lain tetap ditampilkan, dan asumsi tidak diganti secara diam-diam."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa langkah pertama yang tepat saat memulai sebuah studi skenario energi?",
+      "o": [
+        "memilih perangkat lunak yang paling banyak dipakai",
+        "mengumpulkan semua data yang tersedia tanpa batas",
+        "menetapkan hasil yang diinginkan pemesan studi",
+        "merumuskan pertanyaan yang terhubung dengan keputusan yang akan diambil"
+      ],
+      "a": 3,
+      "x": "Studi dimulai dari pertanyaan yang terhubung dengan keputusan nyata, karena pertanyaan itulah yang menentukan batas sistem, tingkat rincian, dan alat. Memilih perangkat lunak lebih dulu membuat pertanyaan dipaksa mengikuti alat. Mengumpulkan data tanpa arah membuang waktu. Menetapkan hasil sebelum analisis bertentangan dengan kejujuran studi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa perbedaan antara skenario dan ramalan dalam studi energi?",
+      "o": [
+        "skenario adalah gambaran jika-maka yang konsisten, sedangkan ramalan menyatakan apa yang diperkirakan paling mungkin terjadi",
+        "skenario selalu lebih teliti daripada ramalan",
+        "skenario hanya dipakai untuk masa lalu, sedangkan ramalan untuk masa depan",
+        "skenario dan ramalan adalah dua nama untuk hal yang sama"
+      ],
+      "a": 0,
+      "x": "Skenario menggambarkan apa yang terjadi bila serangkaian asumsi yang konsisten terpenuhi, tanpa mengklaim asumsi itu paling mungkin. Ramalan menyatakan perkiraan yang dianggap paling mungkin. Skenario tidak otomatis lebih teliti. Keduanya berbicara tentang masa depan. Menyamakan keduanya membuat pembaca mengira skenario dasar adalah kepastian."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa fungsi utama buku asumsi dalam sebuah studi pemodelan?",
+      "o": [
+        "menggantikan laporan akhir agar lebih ringkas",
+        "mencatat tiap angka masukan beserta satuan, sumber, dan alasannya agar hasil bisa ditelusuri",
+        "menyimpan hasil model untuk tiap skenario",
+        "membuktikan bahwa hasil model pasti benar"
+      ],
+      "a": 1,
+      "x": "Buku asumsi mencatat semua data dan asumsi masukan dengan nilai, satuan, tahun, sumber, dan alasannya, sehingga asal tiap angka bisa ditelusuri dan studi bisa dibandingkan dengan studi lain. Buku ini melengkapi laporan, bukan menggantikannya. Isinya masukan, bukan hasil. Buku asumsi tidak membuktikan hasil benar, tetapi membuat hasil bisa diperiksa."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa tujuan kalibrasi model pada tahun dasar?",
+      "o": [
+        "membuat hasil proyeksi sesuai dengan target pemerintah",
+        "mempercepat waktu hitung model",
+        "memastikan hasil model untuk tahun dasar cocok dengan data nyata sebelum model dipakai memproyeksi",
+        "mengganti data historis dengan hasil model"
+      ],
+      "a": 2,
+      "x": "Kalibrasi membandingkan hasil model untuk tahun dasar dengan data nyata, misalnya energi terjual dan beban puncak, agar model layak dipakai memproyeksi. Kalibrasi tidak menyangkut target masa depan. Kalibrasi juga tidak mempercepat hitungan. Data historis tetap menjadi acuan; yang disesuaikan adalah parameter model, bukan datanya."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud pilihan yang tahan (robust) terhadap ketidakpastian?",
+      "o": [
+        "pilihan yang hasilnya tetap dapat diterima pada banyak skenario, walaupun bukan yang terbaik pada tiap skenario",
+        "pilihan yang paling murah pada skenario dasar",
+        "pilihan yang memakai teknologi paling baru",
+        "pilihan yang tidak membutuhkan data apa pun"
+      ],
+      "a": 0,
+      "x": "Pilihan yang tahan adalah pilihan yang hasilnya tidak jatuh terlalu buruk pada skenario mana pun, meskipun tidak selalu paling murah. Pilihan termurah pada skenario dasar bisa sangat mahal bila skenario lain yang terjadi. Kebaruan teknologi tidak ada hubungannya dengan ketahanan. Semua pilihan tetap membutuhkan data untuk dinilai."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa keterbukaan data dan model dianggap penting dalam studi energi untuk kebijakan?",
+      "o": [
+        "agar studi tidak perlu lagi diperiksa pihak lain",
+        "agar perangkat lunak komersial tidak boleh dipakai",
+        "agar hasil model selalu sama dengan keinginan publik",
+        "agar pihak lain bisa memeriksa, mengulang, dan memperbaiki hasilnya sehingga hasil lebih layak dipercaya"
+      ],
+      "a": 3,
+      "x": "Keterbukaan memungkinkan pihak lain memeriksa data, mengulang hitungan, dan menemukan kesalahan, sehingga mutu dan kepercayaan terhadap hasil meningkat. Keterbukaan justru mengundang pemeriksaan. Perangkat komersial tetap boleh dipakai asalkan data, asumsi, dan batasnya ditulis lengkap. Keterbukaan tidak menjamin hasil sesuai keinginan siapa pun."
+    },
+    {
+      "t": "hitung",
+      "q": "Model menghasilkan energi terjual tahun dasar 31.650 MWh, sedangkan data menunjukkan 32.800 MWh. Berapa selisih model terhadap data?",
+      "o": [
+        "sekitar +3,5%",
+        "sekitar −3,5%",
+        "sekitar −3,6%",
+        "sekitar −1,15%"
+      ],
+      "a": 1,
+      "x": "Selisih = (31.650 − 32.800) ÷ 32.800 × 100% = −1.150 ÷ 32.800 × 100% = sekitar −3,5%. Tanda positif keliru karena hasil model lebih rendah daripada data. Angka −3,6% muncul bila pembaginya hasil model, padahal pembaginya data. Angka −1,15% keliru membaca selisih 1.150 MWh sebagai persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah rencana berbiaya 990, 1.040, dan 1.240 miliar rupiah pada skenario rendah, dasar, dan tinggi. Biaya terbaik tiap skenario adalah 940, 1.040, dan 1.240 miliar. Berapa penyesalan terbesar rencana itu?",
+      "o": [
+        "0 miliar rupiah",
+        "300 miliar rupiah",
+        "50 miliar rupiah",
+        "250 miliar rupiah"
+      ],
+      "a": 2,
+      "x": "Penyesalan tiap skenario = biaya rencana − biaya terbaik: 990 − 940 = 50, 1.040 − 1.040 = 0, dan 1.240 − 1.240 = 0. Penyesalan terbesar adalah 50 miliar rupiah. Jawaban 0 hanya melihat dua skenario terakhir. Angka 300 dan 250 membandingkan biaya antarskenario, padahal penyesalan dihitung di dalam skenario yang sama."
+    },
+    {
+      "t": "kasus",
+      "q": "Pemesan studi meminta satu angka beban puncak tahun 2035 untuk dipakai dalam rapat. Apa tanggapan pemodel yang paling tepat?",
+      "o": [
+        "memberi angka skenario dasar bersama rentang rendah sampai tinggi dan asumsi yang menggerakkannya",
+        "memberi angka skenario tinggi agar aman, tanpa keterangan",
+        "menolak memberi angka apa pun karena masa depan tidak pasti",
+        "memberi rata-rata tiga skenario sebagai angka pasti"
+      ],
+      "a": 0,
+      "x": "Permintaan satu angka bisa dilayani dengan angka skenario dasar, asalkan disertai rentang dan asumsi yang menggerakkannya, sehingga pemesan tahu angka itu bukan kepastian. Memberi angka tinggi tanpa keterangan mendorong investasi berlebih. Menolak sama sekali tidak membantu keputusan. Rata-rata tiga skenario bukan gambaran masa depan yang konsisten."
+    },
+    {
+      "t": "kasus",
+      "q": "Pemesan meminta harga solar dalam model dinaikkan agar proyek yang ia usulkan tampak layak. Bagaimana sikap pemodel yang tepat?",
+      "o": [
+        "mengganti asumsi harga sesuai permintaan tanpa catatan",
+        "menghentikan studi tanpa penjelasan",
+        "mengganti asumsi lalu menghapus hasil lama dari laporan",
+        "mengujinya sebagai kasus sensitivitas berlabel jelas dengan sumbernya, sambil tetap menampilkan hasil pada asumsi lain"
+      ],
+      "a": 3,
+      "x": "Asumsi usulan pemesan boleh diuji, tetapi harus diberi label sebagai kasus sensitivitas, dilengkapi sumbernya, dan disajikan bersama hasil pada asumsi lain. Mengganti asumsi diam-diam atau menghapus hasil lama menyesatkan pembaca dan melanggar etika pemodel. Menghentikan studi tanpa penjelasan tidak menyelesaikan masalah dan tidak membantu keputusan."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil model untuk tahun dasar meleset 8% dari data penjualan listrik, padahal batas yang disepakati 2%. Apa langkah yang paling tepat?",
+      "o": [
+        "melanjutkan proyeksi karena selisih akan hilang sendiri di masa depan",
+        "memecah selisih per sektor, mencari sebabnya, memperbaiki parameter yang lemah, lalu mencatat penyesuaiannya",
+        "mengalikan semua hasil dengan satu faktor koreksi tanpa penjelasan",
+        "mengubah batas menjadi 10% agar model dinyatakan cocok"
+      ],
+      "a": 1,
+      "x": "Selisih di luar batas ditangani dengan mencari sebabnya per sektor, memperbaiki data atau parameter yang lemah, dan mencatat penyesuaian itu. Melanjutkan proyeksi membawa kesalahan ke masa depan. Faktor koreksi tanpa penjelasan menyembunyikan kesalahan dan mengubah sektor yang sudah benar. Melonggarkan batas setelah melihat hasil membuat kalibrasi tidak bermakna."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah pemerintah daerah ingin tahu berapa ukuran PLTS dan baterai yang paling murah untuk satu sistem pulau yang kini dipasok PLTD. Jenis model apa yang paling sesuai?",
+      "o": [
+        "model neraca energi nasional untuk semua sektor",
+        "model regresi penjualan listrik terhadap PDRB saja",
+        "simulasi hibrida per jam dengan pencarian ukuran, memakai profil beban pulau itu",
+        "model akuntansi emisi tingkat provinsi"
+      ],
+      "a": 2,
+      "x": "Pertanyaan tentang ukuran PLTS dan baterai untuk satu sistem pulau membutuhkan simulasi hibrida per jam dengan pencarian ukuran, karena energi terbuang dan kebutuhan baterai bergantung pada pola per jam. Model neraca energi nasional terlalu luas dan terlalu kasar. Regresi penjualan hanya memberi prakiraan beban. Akuntansi emisi provinsi tidak menghitung ukuran sistem."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil studi Anda berbeda jauh dari studi lembaga lain untuk wilayah yang sama. Apa cara yang tepat untuk menjelaskan perbedaan itu?",
+      "o": [
+        "membandingkan asumsi kunci kedua studi, seperti permintaan, harga, tingkat diskonto, dan batas sistem, lalu menunjukkan sumber bedanya",
+        "menyatakan studi lembaga lain pasti keliru",
+        "mengubah hasil sendiri agar mendekati studi lembaga lain",
+        "tidak menyebut studi lain sama sekali dalam laporan"
+      ],
+      "a": 0,
+      "x": "Perbedaan hasil antarstudi biasanya berasal dari asumsi kunci dan batas sistem yang berbeda, sehingga perbandingan asumsi lewat buku asumsi adalah cara yang tepat untuk menjelaskannya. Menyatakan studi lain keliru tanpa pemeriksaan tidak berdasar. Mengubah hasil agar serupa merusak kejujuran. Mengabaikan studi lain membuat pembaca bingung memilih angka."
+    },
+    {
+      "t": "kasus",
+      "q": "Data beban beberapa pelanggan industri bersifat rahasia, tetapi studi ingin tetap terbuka. Apa yang sebaiknya dilakukan?",
+      "o": [
+        "membuka semua data pelanggan apa adanya demi keterbukaan",
+        "menutup seluruh data dan metode studi",
+        "menghapus sektor industri dari model",
+        "menggabungkan data rahasia sampai tidak bisa dikenali, membuka metode dan asumsi, serta menyebut data apa yang tidak dibuka dan alasannya"
+      ],
+      "a": 3,
+      "x": "Keterbukaan dan kerahasiaan bisa berjalan bersama: data rahasia digabung, metode dan asumsi tetap dibuka, dan laporan menyebut dengan jelas apa yang tidak dibuka. Membuka data pelanggan apa adanya melanggar kerahasiaan. Menutup semuanya membuat studi menjadi kotak hitam. Menghapus sektor industri membuat model tidak lengkap dan hasilnya keliru."
+    },
+    {
+      "t": "kasus",
+      "q": "Uji sensitivitas menunjukkan rencana terbaik berubah bila harga solar turun lebih dari 20%. Bagaimana temuan ini sebaiknya diperlakukan?",
+      "o": [
+        "disembunyikan agar rekomendasi tampak kokoh",
+        "dilaporkan sebagai titik balik kepada pengambil keputusan, dan dipakai untuk menimbang rencana bertahap",
+        "diabaikan karena harga solar tidak mungkin turun",
+        "dijadikan alasan untuk membatalkan seluruh studi"
+      ],
+      "a": 1,
+      "x": "Titik balik adalah informasi yang paling berguna dari uji sensitivitas, karena pengambil keputusan bisa menilai sendiri apakah keadaan itu masuk akal dan menyiapkan rencana bertahap. Menyembunyikannya membuat rekomendasi tampak lebih pasti daripada kenyataan. Menganggap harga tidak mungkin turun adalah dugaan tanpa dasar. Temuan ini memperkaya studi, bukan membatalkannya."
+    },
+    {
+      "t": "kasus",
+      "q": "Draf laporan hanya menampilkan satu garis skenario dasar dengan angka sampai dua desimal untuk tahun 2035. Apa perbaikan yang paling tepat?",
+      "o": [
+        "menambah jumlah desimal agar tampak lebih teliti",
+        "menghapus keterangan asumsi agar laporan lebih singkat",
+        "menampilkan rentang skenario, membulatkan angka sesuai mutu data, dan menulis asumsi kuncinya",
+        "mengganti skenario dasar dengan skenario tinggi saja"
+      ],
+      "a": 2,
+      "x": "Satu garis dengan banyak desimal memberi kesan pasti dan teliti yang tidak dimiliki proyeksi jangka panjang. Perbaikannya adalah menampilkan rentang skenario, membulatkan angka sesuai mutu data, dan menulis asumsi kunci. Menambah desimal memperparah kesan palsu. Menghapus asumsi membuat hasil tidak bisa dinilai. Mengganti dengan satu skenario lain tetap menyajikan satu angka."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah yang benar dalam menyusun studi skenario?",
+      "o": [
+        "pilih alat, jalankan skenario, rumuskan pertanyaan, lalu kalibrasi",
+        "jalankan skenario, tulis buku asumsi, pilih alat, lalu rumuskan pertanyaan",
+        "kalibrasi tahun dasar, sajikan hasil, kumpulkan data, lalu tetapkan batas sistem",
+        "rumuskan pertanyaan, tetapkan batas dan alat, tulis buku asumsi, kalibrasi tahun dasar, jalankan skenario dan sensitivitas, lalu sajikan hasil beserta batasnya"
+      ],
+      "a": 3,
+      "x": "Pertanyaan menentukan batas sistem dan alat, lalu data dan asumsi dicatat, model dikalibrasi pada tahun dasar, skenario dan sensitivitas dijalankan, dan hasil disajikan beserta batas model. Memilih alat atau menjalankan skenario sebelum pertanyaan jelas membalik logika. Kalibrasi tidak bisa dilakukan sebelum data terkumpul dan batas sistem ditetapkan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa urutan langkah kalibrasi tahun dasar yang tepat?",
+      "o": [
+        "kalikan hasil dengan faktor koreksi, lalu tetapkan batas selisih yang sesuai",
+        "tetapkan batas selisih, jalankan model tahun dasar, bandingkan dengan data, cari sebab selisih per sektor, perbaiki, lalu catat",
+        "jalankan proyeksi sampai tahun akhir, lalu bandingkan tahun dasar bila ada waktu",
+        "ubah data historis sampai sama dengan hasil model"
+      ],
+      "a": 1,
+      "x": "Batas selisih ditetapkan lebih dulu, lalu model tahun dasar dijalankan dan dibandingkan dengan data. Bila selisih di luar batas, sebabnya dicari per sektor, parameter diperbaiki, dan penyesuaian dicatat. Menetapkan batas setelah koreksi membuat uji tidak jujur. Proyeksi tidak boleh mendahului kalibrasi. Data historis adalah acuan dan tidak diubah agar cocok dengan model."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana langkah menghitung penyesalan untuk memilih rencana yang paling tahan?",
+      "o": [
+        "pilih rencana termurah pada skenario dasar, lalu abaikan skenario lain",
+        "rata-ratakan biaya tiap rencana, lalu pilih rata-rata terkecil sebagai kepastian",
+        "hitung biaya tiap rencana pada tiap skenario, cari biaya terbaik tiap skenario, hitung selisihnya, lalu pilih rencana dengan penyesalan terbesar yang paling kecil",
+        "jumlahkan biaya semua rencana pada skenario tinggi saja"
+      ],
+      "a": 2,
+      "x": "Penyesalan dihitung dengan membandingkan biaya tiap rencana terhadap biaya terbaik pada skenario yang sama, lalu diambil penyesalan terbesar tiap rencana dan dipilih yang paling kecil. Melihat skenario dasar saja mengabaikan ketidakpastian. Merata-ratakan biaya mengandaikan peluang yang tidak diketahui. Menjumlahkan biaya pada satu skenario tidak membandingkan apa pun."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa saja yang perlu dimuat dalam ringkasan satu halaman untuk pengambil keputusan?",
+      "o": [
+        "pertanyaan studi, temuan utama dengan rentangnya, asumsi kunci, hal yang bisa mengubah kesimpulan, batas model, dan langkah yang disarankan",
+        "uraian lengkap persamaan model dan cara kerja pemecah optimasi",
+        "seluruh data masukan dalam bentuk daftar panjang",
+        "satu angka hasil skenario dasar tanpa keterangan agar mudah diingat"
+      ],
+      "a": 0,
+      "x": "Ringkasan memuat jawaban atas pertanyaan studi: temuan utama dengan rentangnya, asumsi kunci, hal yang bisa mengubah kesimpulan, batas model, dan langkah yang disarankan. Uraian persamaan dan data lengkap ditaruh di bagian belakang atau lampiran untuk pembaca teknis. Satu angka tanpa keterangan memang mudah diingat, tetapi menyesatkan karena tampak pasti."
+    }
+  ]
+}

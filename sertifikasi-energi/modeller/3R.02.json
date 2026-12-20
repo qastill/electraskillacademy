@@ -1,0 +1,1150 @@
+{
+  "kode": "3R.02",
+  "judul": "Data untuk Prakiraan Beban: Penjualan, Produksi, Susut, Pelanggan, dan Data Penggerak",
+  "acuan": "IAEA MAED-2 · Simple-E · RAMP · praktik umum data kelistrikan",
+  "sumber": "IAEA, Model for Analysis of Energy Demand (MAED-2), Computer Manual Series No. 18 (2006), untuk jenis data yang dibutuhkan model permintaan; cara kerja regresi ala Simple-E untuk daftar data penggerak; RAMP (Lombardi, Balderrama, Quoilin, Colombo, 2019) untuk profil beban di daerah tanpa data meter; praktik umum pengolahan data deret waktu; kasus sistem pulau Rote Ndao adalah angka contoh buatan untuk latihan, bukan data resmi",
+  "elemen": [
+    "Mengumpulkan data penjualan per golongan tarif, jumlah pelanggan, produksi, susut, dan pemakaian sendiri",
+    "Mengumpulkan data penggerak: penduduk, rumah tangga, PDRB riil, dan rasio elektrifikasi",
+    "Mengumpulkan langgam beban per jam dan catatan pemadaman untuk menaksir permintaan tertekan",
+    "Membersihkan data: memeriksa pencilan, mengisi data hilang, serta menyelaraskan satuan dan tahun dasar"
+  ],
+  "bukti": "Berkas data prakiraan sistem contoh: tabel tahunan penjualan per sektor, pelanggan, produksi, dan susut; tabel data penggerak dengan tahun dasar yang sama; hasil uji identitas energi dan uji pertumbuhan; taksiran permintaan tertekan di kolom terpisah; serta log pembersihan yang mencatat setiap angka yang ditandai, alasan, dan koreksinya.",
+  "tujuan": [
+    "Menyebutkan data kelistrikan, data penggerak, dan data bentuk beban yang dibutuhkan tiap metode prakiraan",
+    "Menghitung bauran penjualan, kWh per pelanggan, susut jaringan, dan rasio elektrifikasi dengan definisi yang jelas",
+    "Menaksir permintaan tertekan dari catatan pemadaman dan daftar tunggu tanpa mencampurnya dengan data ukur",
+    "Memeriksa pencilan, mengisi data hilang, menyelaraskan satuan dan tahun dasar, serta mencatat semua koreksi di log"
+  ],
+  "konsep": [
+    "Mutu prakiraan tidak bisa melebihi mutu datanya. Sebelum memilih metode, analis menyiapkan tiga kelompok data. Data kelistrikan memuat energi terjual per golongan tarif, jumlah pelanggan, produksi, susut, dan pemakaian sendiri. Data penggerak memuat penduduk, rumah tangga, PDRB riil, dan rasio elektrifikasi. Data bentuk beban memuat catatan beban per jam. Semua data itu harus mencakup batas sistem dan periode yang sama.",
+    "Data kelistrikan diuji dengan hubungan sederhana. Produksi harus sama dengan energi terjual ditambah susut jaringan dan pemakaian sendiri. Energi terjual dibagi jumlah pelanggan memberi kWh per pelanggan, yang deretnya lebih stabil daripada angka totalnya. Pada kasus latihan sistem pulau Rote Ndao (angka contoh, bukan data resmi), penjualan 2024 sebesar 32.800 MWh kepada 38.900 pelanggan memberi sekitar 843 kWh per pelanggan setahun.",
+    "Data tercatat belum tentu sama dengan permintaan. Pemadaman, pemadaman bergilir, dan daftar tunggu sambungan menekan angka penjualan dan beban puncak. Pemakaian yang diinginkan tetapi tidak terlayani ini disebut permintaan tertekan. Analis menaksirnya dari catatan gangguan dan daftar tunggu, lalu menuliskannya di kolom terpisah. Dengan begitu, pembaca tetap bisa membedakan angka yang diukur dari angka yang ditaksir.",
+    "Membersihkan data bukan berarti membuat data terlihat mulus. Angka yang meragukan ditelusuri dulu ke sumbernya. Kesalahan, seperti salah satuan atau tagihan yang bergeser bulan, dikoreksi dan dicatat. Peristiwa nyata, seperti penurunan pertumbuhan pada 2020 di data contoh, ditandai sebagai patahan dan tetap disimpan. Data mentah tidak pernah ditimpa, dan setiap perubahan ditulis di log pembersihan agar pekerjaan bisa diulang orang lain."
+  ],
+  "map": {
+    "c": "Data untuk prakiraan beban",
+    "b": [
+      {
+        "t": "Penjualan dan pelanggan",
+        "l": [
+          "Penjualan per golongan tarif",
+          "Jumlah pelanggan dan daya tersambung",
+          "kWh per pelanggan per tahun"
+        ]
+      },
+      {
+        "t": "Produksi dan susut",
+        "l": [
+          "Produksi bruto dan neto",
+          "Susut jaringan dan pemakaian sendiri",
+          "Uji identitas energi"
+        ]
+      },
+      {
+        "t": "Data penggerak",
+        "l": [
+          "Penduduk dan rumah tangga",
+          "PDRB riil dengan tahun dasar sama",
+          "Rasio elektrifikasi"
+        ]
+      },
+      {
+        "t": "Langgam dan permintaan tertekan",
+        "l": [
+          "Beban per jam dari logsheet atau meter",
+          "Pemadaman menekan beban tercatat",
+          "Daftar tunggu calon pelanggan"
+        ]
+      },
+      {
+        "t": "Pembersihan data",
+        "l": [
+          "Pencilan: periksa dulu, jangan hapus",
+          "Data hilang: isi dan beri tanda",
+          "Log pembersihan tiap perubahan"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Uji identitas energi: produksi = energi terjual + susut jaringan + pemakaian sendiri",
+    "kWh per pelanggan = energi terjual ÷ jumlah pelanggan; pertumbuhan penjualan kira-kira sama dengan pertumbuhan pelanggan ditambah pertumbuhan kWh per pelanggan",
+    "Indeks dengan tahun dasar baru = indeks lama ÷ indeks lama pada tahun dasar baru × 100; pertumbuhan antartahun tidak berubah",
+    "Rasio elektrifikasi = rumah tangga berlistrik ÷ seluruh rumah tangga × 100%",
+    "Energi tak tersalur ≈ beban yang terputus × lama padam; permintaan pada jam puncak = beban tercatat + beban yang dipadamkan",
+    "Setiap koreksi dicatat di log: nama data, periode, nilai asli, nilai baru, alasan, dan sumber keterangan"
+  ],
+  "praktik": [
+    "Tulis batas sistem, periode, satuan, dan sumber tiap data di lembar keterangan sebelum mengisi angka",
+    "Hitung bauran penjualan dan kWh per pelanggan sistem contoh untuk tiap tahun, lalu lihat tahun yang polanya berubah",
+    "Uji identitas energi tiap tahun dan nyatakan susut dengan penyebut yang sama untuk semua tahun",
+    "Ubah indeks PDRB riil ke satu tahun dasar, lalu bandingkan pertumbuhannya dengan pertumbuhan penjualan",
+    "Taksir energi tak tersalur dan potensi daftar tunggu di kolom terpisah, lengkap dengan asumsinya",
+    "Masukkan data tahunan yang sudah bersih ke Lab Prakiraan Beban dan simpan log pembersihannya"
+  ],
+  "salah": [
+    "Memasangkan penjualan satu sistem dengan produksi atau PDRB dari wilayah yang batasnya berbeda",
+    "Menghapus pencilan agar tren mulus tanpa bertanya ke sumber data apakah itu kesalahan atau peristiwa nyata",
+    "Menyambung seri PDRB dari tahun dasar berbeda atau memakai PDRB nominal sebagai data penggerak",
+    "Menganggap beban tercatat saat pemadaman bergilir sebagai permintaan, sehingga prakiraan beban puncak terlalu rendah"
+  ],
+  "video": [],
+  "visual": {
+    "analogi": "Data prakiraan seperti bahan masakan. Resep sebagus apa pun gagal bila bahannya salah takar atau sudah rusak. Koki yang baik memeriksa, mencuci, dan menimbang bahan lebih dulu, lalu mencatat bahan mana yang ia ganti. Analis melakukan hal yang sama pada data sebelum model dijalankan.",
+    "angka": [
+      [
+        "10",
+        "tahun",
+        "panjang data historis contoh, 2015 sampai 2024"
+      ],
+      [
+        "9%",
+        "dari produksi",
+        "susut dan pemakaian sendiri pada kasus contoh"
+      ],
+      [
+        "843",
+        "kWh per pelanggan",
+        "penjualan 2024 dibagi 38.900 pelanggan (angka contoh)"
+      ],
+      [
+        "1,5%",
+        "pertumbuhan 2020",
+        "patahan pada data contoh yang ditandai, bukan dihapus"
+      ]
+    ],
+    "masuk": [
+      "Laporan penjualan, pelanggan, dan produksi",
+      "Statistik penduduk, rumah tangga, dan PDRB",
+      "Logsheet beban per jam dan catatan pemadaman"
+    ],
+    "keluar": [
+      "Tabel data tahunan yang sudah selaras",
+      "Langgam beban dan taksiran permintaan tertekan",
+      "Log pembersihan data"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Tetapkan batas sistem dan periode data"
+      ],
+      [
+        "proses",
+        "Kumpulkan data kelistrikan",
+        "Penjualan per golongan, pelanggan, produksi, susut"
+      ],
+      [
+        "proses",
+        "Kumpulkan data penggerak dan langgam beban",
+        "Penduduk, rumah tangga, PDRB riil, beban per jam"
+      ],
+      [
+        "proses",
+        "Selaraskan satuan, periode, dan tahun dasar",
+        "Satu definisi untuk semua tahun"
+      ],
+      [
+        "putus",
+        "Identitas energi dan pertumbuhan wajar?",
+        "Telusuri ke sumber data, tandai, lalu koreksi dengan catatan"
+      ],
+      [
+        "proses",
+        "Taksir permintaan tertekan",
+        "Catatan pemadaman dan daftar tunggu, di kolom terpisah"
+      ],
+      [
+        "dok",
+        "Tabel data bersih, lembar keterangan, dan log pembersihan"
+      ],
+      [
+        "selesai",
+        "Data siap dipakai metode tren, ekonometrik, dan end-use"
+      ]
+    ],
+    "grafik": {
+      "judul": "Pertumbuhan energi terjual per tahun (angka contoh)",
+      "satuan": "%",
+      "data": [
+        [
+          "2019",
+          9.1
+        ],
+        [
+          "2020",
+          1.5
+        ],
+        [
+          "2021",
+          3.7
+        ],
+        [
+          "2022",
+          4.7
+        ],
+        [
+          "2023",
+          5.8
+        ],
+        [
+          "2024",
+          6.1
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. Pertumbuhan 2020 jatuh ke 1,5% bersamaan dengan turunnya indeks PDRB riil. Ini patahan yang ditandai, bukan pencilan yang dihapus."
+    },
+    "istilah": [
+      [
+        "Golongan tarif",
+        "Pengelompokan pelanggan listrik, misalnya rumah tangga, bisnis, industri, sosial, dan publik, masing-masing dengan laporan penjualannya."
+      ],
+      [
+        "Susut jaringan",
+        "Energi yang hilang di antara pembangkit dan meter pelanggan, baik karena panas di jaringan maupun karena tidak tertagih."
+      ],
+      [
+        "Data penggerak",
+        "Data di luar listrik yang mendorong pemakaian, seperti penduduk, rumah tangga, PDRB riil, dan rasio elektrifikasi."
+      ],
+      [
+        "Permintaan tertekan",
+        "Pemakaian yang diinginkan pelanggan tetapi tidak terlayani karena pemadaman, batas pasokan, atau daftar tunggu."
+      ],
+      [
+        "Pencilan",
+        "Angka yang jauh berbeda dari pola di sekitarnya; bisa berupa kesalahan atau peristiwa nyata."
+      ]
+    ],
+    "detail": [
+      "Penjualan per golongan dan jumlah pelanggan menunjukkan siapa pemakai listrik dan seberapa besar pemakaian tiap pelanggan.",
+      "Produksi, susut, dan pemakaian sendiri diuji dengan identitas energi, dengan penyebut persen susut yang ditulis jelas.",
+      "Data penggerak menjelaskan mengapa pemakaian tumbuh dan harus memakai tahun dasar serta batas wilayah yang sama.",
+      "Langgam beban menunjukkan bentuk beban, sedangkan catatan pemadaman dan daftar tunggu menunjukkan permintaan yang tertekan.",
+      "Angka meragukan ditelusuri ke sumbernya, dikoreksi atau ditandai, dan setiap perubahan dicatat di log pembersihan."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Peta data prakiraan: apa yang dikumpulkan dan dari mana",
+      "intinya": "Prakiraan beban butuh tiga kelompok data: data kelistrikan, data penggerak, dan data bentuk beban. Sebelum mengumpulkan, tetapkan dulu batas sistem dan periode data. Data yang batasnya berbeda tidak bisa langsung digabung.",
+      "tanpaHitung": true,
+      "istilah": [
+        {
+          "t": "Batas sistem",
+          "d": "Wilayah yang dilayani satu sistem kelistrikan. Batas ini sering tidak sama dengan batas kabupaten atau kecamatan."
+        },
+        {
+          "t": "Data penggerak (driver)",
+          "d": "Data di luar listrik yang mendorong pemakaian, misalnya penduduk, rumah tangga, kegiatan ekonomi, dan rasio elektrifikasi."
+        },
+        {
+          "t": "Lembar keterangan data (metadata)",
+          "d": "Catatan tentang tiap data: nama, satuan, sumber, tanggal diambil, dan batas wilayahnya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Tiga kelompok data",
+          "t": "Data prakiraan beban dapat dibagi menjadi tiga kelompok. Kelompok pertama adalah data kelistrikan, yaitu energi terjual, jumlah pelanggan, produksi, dan susut. Kelompok kedua adalah data penggerak (driver), yaitu hal di luar listrik yang mendorong pemakaian. Contohnya penduduk, jumlah rumah tangga, kegiatan ekonomi, dan rasio elektrifikasi. Kelompok ketiga adalah data bentuk beban, yaitu catatan beban per jam. Ketiganya saling melengkapi. Data kelistrikan menunjukkan apa yang sudah terjadi, sedangkan data penggerak membantu menjelaskan mengapa."
+        },
+        {
+          "k": "Mengapa batas sistem ditetapkan dulu",
+          "t": "Batas sistem adalah wilayah yang dilayani satu sistem kelistrikan. Batas ini sering tidak sama dengan batas kabupaten. Satu kabupaten bisa punya beberapa sistem terpisah, misalnya pulau utama dan pulau-pulau kecil. Statistik penduduk dan ekonomi biasanya terbit per kabupaten. Bila data kabupaten dipasangkan begitu saja dengan penjualan satu sistem, hubungan keduanya menjadi kabur. Tulis sejak awal sistem mana yang diprakirakan. Tulis juga data mana yang mencakup wilayah lebih luas."
+        },
+        {
+          "k": "Kebutuhan data tiap metode",
+          "t": "Setiap metode prakiraan butuh data yang berbeda. Metode tren hanya butuh deret energi terjual per tahun. Metode ekonometrik butuh deret energi dan deret penggerak dengan tahun yang sama. Alat regresi ala Simple-E, misalnya, memakai kegiatan ekonomi, jumlah pelanggan, dan harga listrik sebagai penggerak. Metode end-use butuh rincian per sektor, seperti jumlah pelanggan dan pemakaian per pelanggan. Model permintaan seperti MAED-2 dari IAEA bekerja dengan rincian sektor semacam itu. Makin rinci metodenya, makin banyak data yang harus disiapkan."
+        },
+        {
+          "k": "Panjang dan mutu deret data",
+          "t": "Deret yang lebih panjang memberi gambaran tren yang lebih jelas. Namun, data lama belum tentu sebanding dengan data baru. Definisi golongan pelanggan bisa berubah. Wilayah layanan bisa bertambah. Cara mencatat susut juga bisa berganti. Sepuluh tahun data yang definisinya konsisten lebih berguna daripada dua puluh tahun data yang berubah-ubah. Kasus latihan modul ini memakai sepuluh tahun data, yaitu 2015 sampai 2024. Semua angkanya adalah angka contoh, bukan data resmi."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang analis mengumpulkan data penjualan dari unit layanan dan data ekonomi dari kantor statistik. Ia baru sadar belakangan bahwa angka penjualan mencakup dua pulau kecil yang punya PLTD sendiri. Angka produksi yang ia pegang hanya dari PLTD pulau utama. Akibatnya, susut hitungannya tampak sangat rendah. Setelah penjualan dua pulau kecil dipisahkan, angka susut kembali wajar. Sejak itu ia selalu menulis batas sistem di baris pertama lembar datanya."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kelompok data",
+          "Isi",
+          "Sumber yang umum",
+          "Dipakai oleh"
+        ],
+        "rows": [
+          [
+            "Data kelistrikan",
+            "Energi terjual per golongan, pelanggan, daya tersambung, produksi, susut",
+            "Laporan niaga dan laporan operasi pembangkit",
+            "Metode tren, ekonometrik, dan end-use"
+          ],
+          [
+            "Data penggerak",
+            "Penduduk, rumah tangga, PDRB riil, rasio elektrifikasi",
+            "Kantor statistik dan dinas daerah",
+            "Metode ekonometrik dan end-use"
+          ],
+          [
+            "Data bentuk beban",
+            "Beban per jam dan beban puncak bulanan",
+            "Logsheet operator dan meter perekam",
+            "Profil beban dan neraca daya"
+          ],
+          [
+            "Data gangguan",
+            "Jumlah, lama, dan besar beban yang padam",
+            "Catatan gangguan dan pemadaman bergilir",
+            "Taksiran permintaan tertekan"
+          ],
+          [
+            "Rencana beban baru",
+            "Daftar tunggu, calon pelanggan besar, tahun masuk",
+            "Bagian niaga dan pemerintah daerah",
+            "Metode end-use dan penyusunan skenario"
+          ]
+        ]
+      },
+      "tips": [
+        "Buat satu lembar keterangan data di depan berkas. Isinya nama data, satuan, sumber, tanggal diambil, dan batas wilayahnya. Lembar ini menghemat waktu saat ada pertanyaan setahun kemudian.",
+        "Minta data dalam bentuk lembar kerja, bukan hasil pindai. Bila hanya ada berkas pindai, ketik ulang lalu minta orang kedua mencocokkan jumlah tiap kolom dengan dokumen aslinya."
+      ],
+      "cek": [
+        {
+          "q": "Apa tiga kelompok data yang dibutuhkan untuk prakiraan beban?",
+          "a": "Data kelistrikan (penjualan, pelanggan, produksi, susut), data penggerak (penduduk, rumah tangga, PDRB riil, rasio elektrifikasi), dan data bentuk beban (catatan beban per jam)."
+        },
+        {
+          "q": "Mengapa data kabupaten tidak bisa langsung dipasangkan dengan penjualan satu sistem?",
+          "a": "Karena satu kabupaten bisa memuat beberapa sistem kelistrikan terpisah. Bila batas wilayahnya berbeda, hubungan antara data ekonomi dan penjualan listrik menjadi kabur dan bisa menyesatkan."
+        },
+        {
+          "q": "Mengapa sepuluh tahun data yang konsisten lebih berguna daripada dua puluh tahun data yang definisinya berubah?",
+          "a": "Karena perubahan definisi golongan, wilayah layanan, atau cara mencatat membuat angka lama tidak sebanding dengan angka baru. Lompatan yang muncul bukan perubahan pemakaian, melainkan perubahan cara hitung."
+        }
+      ]
+    },
+    {
+      "h": "2. Penjualan per golongan tarif dan jumlah pelanggan",
+      "intinya": "Energi terjual dicatat per golongan tarif, bersama jumlah pelanggan dan daya tersambungnya. Dari data itu dihitung bauran penjualan dan kWh per pelanggan. Kedua angka ini menunjukkan siapa pemakai listrik dan seberapa besar pemakaiannya.",
+      "istilah": [
+        {
+          "t": "Golongan tarif",
+          "d": "Pengelompokan pelanggan listrik. Kelompok besarnya rumah tangga, bisnis, industri, sosial, dan publik."
+        },
+        {
+          "t": "Bauran penjualan",
+          "d": "Porsi tiap golongan atau sektor terhadap total energi terjual, dinyatakan dalam persen."
+        },
+        {
+          "t": "kWh per pelanggan",
+          "d": "Energi terjual dibagi jumlah pelanggan pada periode yang sama. Menunjukkan pemakaian rata-rata tiap pelanggan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu penjualan per golongan",
+          "t": "Perusahaan listrik mengelompokkan pelanggan ke dalam golongan tarif. Kelompok besarnya adalah rumah tangga, bisnis, industri, sosial, dan publik. Golongan publik mencakup kantor pemerintah dan penerangan jalan umum. Tiap golongan punya laporan energi terjual, jumlah pelanggan, dan daya tersambung. Modul ini menggabungkan golongan publik dan sosial menjadi satu sektor agar ringkas. Rincian per golongan penting karena tiap kelompok tumbuh dengan cara yang berbeda."
+        },
+        {
+          "k": "Mengapa rincian itu penting",
+          "t": "Rumah tangga tumbuh mengikuti jumlah rumah tangga baru dan kenaikan taraf hidup. Bisnis tumbuh mengikuti perdagangan dan pariwisata. Industri sering tumbuh melompat saat satu pabrik baru tersambung. Bila hanya angka total yang dipakai, lompatan industri bisa disangka tren umum. Rincian per golongan juga menjadi dasar metode end-use. Selain itu, bauran penjualan memberi petunjuk bentuk beban. Sistem yang didominasi rumah tangga biasanya memuncak malam hari."
+        },
+        {
+          "k": "Bauran dan kWh per pelanggan",
+          "t": "Bauran penjualan adalah porsi tiap golongan terhadap total energi terjual. Rumusnya: porsi golongan = energi terjual golongan ÷ total energi terjual × 100%. Jumlah semua porsi harus 100%. Angka kedua adalah pemakaian rata-rata. Rumusnya: kWh per pelanggan = energi terjual ÷ jumlah pelanggan. Hitung angka ini untuk tiap tahun. Deretnya menunjukkan apakah pelanggan memakai listrik makin banyak atau hanya jumlah pelanggannya yang bertambah."
+        },
+        {
+          "k": "Memisahkan dua sumber pertumbuhan",
+          "t": "Pertumbuhan penjualan berasal dari dua sumber. Sumber pertama adalah pelanggan baru. Sumber kedua adalah kenaikan pemakaian tiap pelanggan. Secara kasar, pertumbuhan penjualan sama dengan jumlah kedua pertumbuhan itu. Pada sistem yang elektrifikasinya masih naik, pelanggan baru menjadi sumber utama. Pelanggan baru di desa biasanya memakai listrik lebih sedikit daripada pelanggan lama. Akibatnya, kWh per pelanggan bisa turun walau penjualan total naik. Itu bukan tanda kesalahan data."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah unit layanan melaporkan penjualan golongan industri naik dua kali lipat dalam setahun. Analis sempat menduga salah ketik. Setelah ditanyakan, ternyata sebuah pabrik es baru tersambung pada awal tahun. Kenaikan itu nyata, tetapi tidak akan berulang tiap tahun. Analis mencatatnya sebagai beban baru satu kali. Ia tidak memasukkannya ke dalam tren pertumbuhan industri."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Sektor",
+          "Porsi penjualan 2024",
+          "Energi terjual (MWh)",
+          "Penggerak utama"
+        ],
+        "rows": [
+          [
+            "Rumah tangga",
+            "62%",
+            "20.336",
+            "Jumlah rumah tangga berlistrik dan pemakaian per rumah"
+          ],
+          [
+            "Bisnis",
+            "17%",
+            "5.576",
+            "Perdagangan, jasa, dan pariwisata"
+          ],
+          [
+            "Publik dan sosial",
+            "13%",
+            "4.264",
+            "Kantor, sekolah, rumah ibadah, dan penerangan jalan"
+          ],
+          [
+            "Industri",
+            "8%",
+            "2.624",
+            "Pabrik dan pengolahan hasil laut"
+          ],
+          [
+            "Jumlah",
+            "100%",
+            "32.800",
+            "Semua angka adalah angka contoh"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem contoh menjual 32.800 MWh pada 2024 kepada 38.900 pelanggan, dengan bauran rumah tangga 62%, bisnis 17%, publik dan sosial 13%, dan industri 8% (angka contoh, bukan data resmi). Pada 2023 penjualannya 30.900 MWh kepada 37.200 pelanggan. Hitung energi tiap sektor, kWh per pelanggan, dan dua sumber pertumbuhannya.",
+        "langkah": [
+          "Rumah tangga = 32.800 × 0,62 = 20.336 MWh; bisnis = 32.800 × 0,17 = 5.576 MWh.",
+          "Publik dan sosial = 32.800 × 0,13 = 4.264 MWh; industri = 32.800 × 0,08 = 2.624 MWh.",
+          "Periksa jumlah: 20.336 + 5.576 + 4.264 + 2.624 = 32.800 MWh.",
+          "kWh per pelanggan 2024 = 32.800.000 ÷ 38.900 = 843,2 kWh; pada 2023 = 30.900.000 ÷ 37.200 = 830,6 kWh.",
+          "Pertumbuhan penjualan = 32.800 ÷ 30.900 − 1 = 6,1%.",
+          "Pertumbuhan pelanggan = 38.900 ÷ 37.200 − 1 = 4,6%; pertumbuhan kWh per pelanggan = 843,2 ÷ 830,6 − 1 = 1,5%.",
+          "Periksa: 4,6% + 1,5% = 6,1%, cocok dengan pertumbuhan penjualan."
+        ],
+        "hasil": "Rumah tangga 20.336 MWh, bisnis 5.576 MWh, publik dan sosial 4.264 MWh, dan industri 2.624 MWh. Pemakaian rata-rata 843 kWh per pelanggan setahun. Dari pertumbuhan 6,1%, sekitar 4,6 poin berasal dari pelanggan baru dan 1,5 poin dari kenaikan pemakaian."
+      },
+      "tips": [
+        "Minta data jumlah pelanggan pada akhir tahun dan tanyakan apakah pelanggan yang diputus sementara ikut dihitung. Beda cara hitung ini bisa menggeser kWh per pelanggan beberapa persen.",
+        "Bila ada golongan yang berganti nama atau digabung di tengah deret, buat daftar padanan lama ke baru. Jumlahkan ke kelompok sektor yang sama untuk semua tahun sebelum menghitung pertumbuhan."
+      ],
+      "cek": [
+        {
+          "q": "Penjualan 24.000 MWh kepada 30.000 pelanggan. Berapa kWh per pelanggan setahun?",
+          "a": "24.000 MWh = 24.000.000 kWh. kWh per pelanggan = 24.000.000 ÷ 30.000 = 800 kWh setahun, atau sekitar 67 kWh sebulan."
+        },
+        {
+          "q": "Mengapa kWh per pelanggan bisa turun walau penjualan total naik?",
+          "a": "Karena pelanggan baru, terutama di desa, biasanya memakai listrik lebih sedikit daripada pelanggan lama. Jumlah pelanggan naik lebih cepat daripada energi, sehingga rata-ratanya turun."
+        },
+        {
+          "q": "Mengapa lonjakan penjualan industri tidak boleh langsung dimasukkan ke tren?",
+          "a": "Karena lonjakan itu sering berasal dari satu pelanggan besar yang baru tersambung. Kejadian itu nyata tetapi tidak berulang tiap tahun, sehingga dicatat sebagai beban baru satu kali."
+        }
+      ]
+    },
+    {
+      "h": "3. Produksi, susut jaringan, dan pemakaian sendiri",
+      "intinya": "Produksi dicatat di pembangkit, sedangkan penjualan dicatat di meter pelanggan. Selisihnya terdiri atas pemakaian sendiri dan susut jaringan. Uji identitas energi memastikan angka-angka itu saling cocok sebelum dipakai.",
+      "istilah": [
+        {
+          "t": "Produksi bruto",
+          "d": "Energi yang diukur di terminal generator, sebelum dikurangi pemakaian alat bantu pembangkit."
+        },
+        {
+          "t": "Produksi neto",
+          "d": "Energi yang dikirim ke jaringan, yaitu produksi bruto dikurangi pemakaian sendiri."
+        },
+        {
+          "t": "Susut teknis",
+          "d": "Energi yang berubah menjadi panas di kabel dan trafo saat listrik dialirkan."
+        },
+        {
+          "t": "Susut nonteknis",
+          "d": "Energi yang terpakai tetapi tidak tertagih, misalnya karena meter rusak, salah baca, atau sambungan tidak resmi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Empat angka di sisi pasokan",
+          "t": "Ada empat angka yang perlu dikumpulkan. Produksi bruto adalah energi di terminal generator. Pemakaian sendiri adalah energi untuk alat bantu pembangkit. Produksi neto adalah energi yang dikirim ke jaringan, yaitu bruto dikurangi pemakaian sendiri. Energi terjual adalah energi di meter pelanggan. Selisih produksi neto dan energi terjual disebut susut jaringan. Tidak semua unit memakai istilah yang sama. Tanyakan titik ukur tiap angka sebelum memakainya."
+        },
+        {
+          "k": "Susut teknis dan nonteknis",
+          "t": "Susut jaringan punya dua bagian. Susut teknis adalah energi yang berubah menjadi panas di kabel dan trafo. Besarnya naik bila jaringan panjang, kabel kecil, atau beban tinggi. Susut nonteknis adalah energi yang terpakai tetapi tidak tertagih. Penyebabnya antara lain meter rusak, salah baca, dan sambungan tidak resmi. Bagi prakiraan, susut nonteknis tetap merupakan pemakaian nyata. Bila penertiban berhasil, penjualan naik tanpa ada tambahan pemakaian."
+        },
+        {
+          "k": "Mengapa penyebut harus jelas",
+          "t": "Persen susut bisa dinyatakan terhadap produksi bruto, produksi neto, atau penjualan. Ketiganya memberi angka yang berbeda untuk energi yang sama. Kasus contoh modul ini memakai gabungan susut dan pemakaian sendiri sebesar 9% dari produksi. Dengan definisi itu, produksi = energi terjual ÷ 0,91. Bila sumber data Anda memakai penyebut lain, ubah dulu ke definisi yang sama. Tulis definisi itu di lembar keterangan data."
+        },
+        {
+          "k": "Uji identitas energi",
+          "t": "Identitas energi adalah persamaan yang harus selalu terpenuhi. Bunyinya: produksi = energi terjual + susut jaringan + pemakaian sendiri. Hitung identitas ini untuk tiap tahun. Bila susut hasil hitungan melompat dari satu tahun ke tahun berikutnya, ada yang perlu diperiksa. Bisa jadi batas wilayah produksi dan penjualan tidak sama. Bisa juga periode tagihan bergeser. Susut yang negatif pasti menandakan kesalahan data."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah sistem kecil melaporkan susut 14% pada satu tahun dan 4% pada tahun berikutnya. Jaringannya tidak berubah. Setelah ditelusuri, pembacaan meter Desember tahun pertama baru ditagihkan pada Januari. Penjualan tahun pertama jadi tampak rendah dan tahun kedua tampak tinggi. Analis menggeser tagihan itu ke bulan pemakaiannya. Susut kedua tahun kembali ke kisaran yang sama. Koreksi itu ia catat di log pembersihan data."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Angka",
+          "Titik ukur",
+          "Nilai contoh 2024 (MWh)",
+          "Keterangan"
+        ],
+        "rows": [
+          [
+            "Produksi bruto",
+            "Terminal generator",
+            "36.044",
+            "Energi terjual dibagi 0,91"
+          ],
+          [
+            "Pemakaian sendiri",
+            "Alat bantu pembangkit",
+            "541",
+            "Misalnya 1,5% dari produksi bruto"
+          ],
+          [
+            "Produksi neto",
+            "Rel keluar pembangkit",
+            "35.503",
+            "Bruto dikurangi pemakaian sendiri"
+          ],
+          [
+            "Susut jaringan",
+            "Antara pembangkit dan meter pelanggan",
+            "2.703",
+            "Neto dikurangi energi terjual"
+          ],
+          [
+            "Energi terjual",
+            "Meter pelanggan",
+            "32.800",
+            "Dasar prakiraan permintaan"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem contoh memproduksi 36.044 MWh bruto dan menjual 32.800 MWh pada 2024. Misalkan pemakaian sendiri 1,5% dari produksi bruto (semua angka contoh, bukan data resmi). Hitung pemakaian sendiri, produksi neto, dan susut jaringan. Lalu nyatakan susut jaringan terhadap produksi bruto dan terhadap produksi neto.",
+        "langkah": [
+          "Pemakaian sendiri = 36.044 × 0,015 = 540,7 MWh, dibulatkan 541 MWh.",
+          "Produksi neto = 36.044 − 541 = 35.503 MWh.",
+          "Susut jaringan = 35.503 − 32.800 = 2.703 MWh.",
+          "Uji identitas: 32.800 + 2.703 + 541 = 36.044 MWh, sama dengan produksi bruto.",
+          "Susut terhadap produksi bruto = 2.703 ÷ 36.044 × 100% = 7,5%.",
+          "Susut terhadap produksi neto = 2.703 ÷ 35.503 × 100% = 7,6%.",
+          "Gabungan susut dan pemakaian sendiri = (2.703 + 541) ÷ 36.044 × 100% = 9,0%."
+        ],
+        "hasil": "Pemakaian sendiri 541 MWh, produksi neto 35.503 MWh, dan susut jaringan 2.703 MWh. Susut yang sama terbaca 7,5% terhadap bruto dan 7,6% terhadap neto. Karena itu, penyebut persen susut harus selalu ditulis."
+      },
+      "tips": [
+        "Buat kolom susut hasil hitungan untuk semua tahun dan lihat polanya. Lompatan beberapa poin persen dalam setahun tanpa perubahan jaringan layak ditelusuri ke sumber data.",
+        "Di sistem PLTD kecil, pemakaian sendiri kadang tidak diukur terpisah. Tanyakan apakah angka produksi yang diberikan diukur di terminal generator atau di rel keluar, lalu catat jawabannya."
+      ],
+      "cek": [
+        {
+          "q": "Produksi neto 20.000 MWh dan energi terjual 18.400 MWh. Berapa susut jaringannya dalam MWh dan dalam persen terhadap produksi neto?",
+          "a": "Susut = 20.000 − 18.400 = 1.600 MWh. Persen susut = 1.600 ÷ 20.000 × 100% = 8%."
+        },
+        {
+          "q": "Apa arti susut hasil hitungan yang bernilai negatif?",
+          "a": "Artinya energi terjual lebih besar dari energi yang dikirim, yang tidak mungkin terjadi. Penyebabnya kesalahan data, misalnya batas wilayah produksi dan penjualan tidak sama, periode tagihan bergeser, atau salah satuan."
+        },
+        {
+          "q": "Mengapa susut nonteknis tetap diperhitungkan sebagai pemakaian dalam prakiraan?",
+          "a": "Karena energinya benar-benar dipakai dan harus dibangkitkan, hanya saja tidak tertagih. Bila penertiban berhasil, energi itu berpindah menjadi penjualan tanpa menambah beban pembangkit."
+        }
+      ]
+    },
+    {
+      "h": "4. Data penggerak: penduduk, rumah tangga, PDRB, dan rasio elektrifikasi",
+      "intinya": "Data penggerak menjelaskan mengapa pemakaian listrik tumbuh. Penduduk dan rumah tangga mendorong jumlah pelanggan, sedangkan PDRB riil mendorong pemakaian sektor usaha dan pemakaian per pelanggan. Semua deret harus memakai tahun dasar dan batas wilayah yang sama.",
+      "istilah": [
+        {
+          "t": "PDRB",
+          "d": "Produk Domestik Regional Bruto: nilai seluruh kegiatan ekonomi suatu daerah dalam satu tahun."
+        },
+        {
+          "t": "PDRB riil",
+          "d": "PDRB yang dihitung dengan harga tahun dasar yang tetap, sehingga tidak ikut naik hanya karena harga naik."
+        },
+        {
+          "t": "Tahun dasar",
+          "d": "Tahun yang harganya dipakai untuk menghitung nilai riil, atau tahun yang indeksnya ditetapkan 100."
+        },
+        {
+          "t": "Rasio elektrifikasi",
+          "d": "Porsi rumah tangga yang sudah berlistrik terhadap seluruh rumah tangga di wilayah itu."
+        }
+      ],
+      "p": [
+        {
+          "k": "Penduduk dan rumah tangga",
+          "t": "Listrik rumah tangga dijual per rumah, bukan per orang. Karena itu, jumlah rumah tangga lebih dekat hubungannya dengan jumlah pelanggan daripada jumlah penduduk. Jumlah rumah tangga didapat dari statistik resmi. Bila hanya ada jumlah penduduk, bagi dengan rata-rata anggota rumah tangga. Rata-rata itu cenderung berubah pelan dari tahun ke tahun. Catat sumber dan tahun angka yang Anda pakai. Kasus contoh menyediakan deret penduduk 2015 sampai 2024."
+        },
+        {
+          "k": "PDRB riil dan tahun dasar",
+          "t": "Produk Domestik Regional Bruto (PDRB) mengukur nilai kegiatan ekonomi suatu daerah. PDRB nominal dihitung dengan harga tahun berjalan, sehingga ikut naik saat harga naik. PDRB riil dihitung dengan harga tahun dasar yang tetap. Untuk prakiraan listrik, pakai PDRB riil agar kenaikan harga tidak dikira kenaikan kegiatan. Deret dari tahun dasar yang berbeda tidak boleh disambung begitu saja. Samakan dulu tahun dasarnya. Kasus contoh memakai indeks PDRB riil dengan nilai 100 pada 2015."
+        },
+        {
+          "k": "Rasio elektrifikasi",
+          "t": "Rasio elektrifikasi adalah porsi rumah tangga yang sudah berlistrik. Rumusnya: rasio elektrifikasi = rumah tangga berlistrik ÷ seluruh rumah tangga × 100%. Angka ini menunjukkan sisa ruang tumbuh dari sambungan baru. Bila rasio masih rendah, pertumbuhan pelanggan bisa cepat. Bila sudah mendekati 100%, pertumbuhan pelanggan mengikuti rumah tangga baru saja. Periksa definisi sumbernya. Sebagian statistik menghitung rumah tangga berlistrik dari semua sumber, termasuk lampu surya dan genset sendiri."
+        },
+        {
+          "k": "Menyelaraskan satuan dan periode",
+          "t": "Sebelum dipakai, semua deret harus selaras dalam empat hal. Pertama, satuan, misalnya MWh untuk energi dan jiwa untuk penduduk. Kedua, periode, yaitu tahun kalender yang sama. Ketiga, tahun dasar untuk data ekonomi. Keempat, batas wilayah. Bila data ekonomi hanya ada per kabupaten, tulis bahwa angka itu mewakili wilayah yang lebih luas dari sistem. Ketidakselarasan kecil sering menjadi sumber hubungan palsu dalam regresi."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Seorang analis menyambung dua seri PDRB riil dari tahun dasar yang berbeda. Di tahun sambungan, PDRB tampak melonjak belasan persen. Model regresinya lalu memberi hubungan yang aneh antara ekonomi dan listrik. Setelah kedua seri disamakan tahun dasarnya, lonjakan itu hilang. Hubungan ekonomi dan listrik menjadi masuk akal lagi. Lonjakan satu tahun pada data ekonomi patut dicurigai sebagai masalah tahun dasar."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun",
+          "Indeks PDRB riil (2015 = 100)",
+          "Indeks PDRB riil (2020 = 100)",
+          "Pertumbuhan"
+        ],
+        "rows": [
+          [
+            "2019",
+            "122,0",
+            "100,5",
+            "5,1%"
+          ],
+          [
+            "2020",
+            "121,4",
+            "100,0",
+            "−0,5%"
+          ],
+          [
+            "2021",
+            "124,4",
+            "102,5",
+            "2,5%"
+          ],
+          [
+            "2022",
+            "128,4",
+            "105,8",
+            "3,2%"
+          ],
+          [
+            "2023",
+            "132,8",
+            "109,4",
+            "3,4%"
+          ],
+          [
+            "2024",
+            "137,1",
+            "112,9",
+            "3,2%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Indeks PDRB riil sistem contoh adalah 121,4 pada 2020, 132,8 pada 2023, dan 137,1 pada 2024, dengan tahun dasar 2015 = 100 (angka contoh, bukan data resmi). Ubah indeks 2023 dan 2024 ke tahun dasar 2020, lalu hitung pertumbuhan 2024 dengan kedua tahun dasar. Hitung juga rasio elektrifikasi sebuah kecamatan contoh dengan 4.000 rumah tangga, 3.400 di antaranya berlistrik.",
+        "langkah": [
+          "Indeks 2024 dengan dasar 2020 = 137,1 ÷ 121,4 × 100 = 112,9.",
+          "Indeks 2023 dengan dasar 2020 = 132,8 ÷ 121,4 × 100 = 109,4.",
+          "Pertumbuhan 2024 dengan dasar 2015 = 137,1 ÷ 132,8 − 1 = 3,2%.",
+          "Pertumbuhan 2024 dengan dasar 2020 = 112,9 ÷ 109,4 − 1 = 3,2%. Mengganti tahun dasar tidak mengubah pertumbuhan.",
+          "Rasio elektrifikasi = 3.400 ÷ 4.000 × 100% = 85%.",
+          "Rumah tangga yang belum berlistrik = 4.000 − 3.400 = 600 rumah tangga."
+        ],
+        "hasil": "Indeks 2024 menjadi 112,9 dengan dasar 2020, dan pertumbuhannya tetap 3,2%. Rasio elektrifikasi kecamatan contoh 85%, dengan 600 rumah tangga yang masih bisa menjadi pelanggan baru."
+      },
+      "tips": [
+        "Unduh PDRB atas dasar harga konstan, bukan harga berlaku. Di publikasi statistik daerah, kedua seri biasanya tersedia berdampingan dan mudah tertukar saat disalin.",
+        "Jangan menghitung rasio elektrifikasi dari jumlah pelanggan dibagi jumlah penduduk. Pelanggan mencakup toko, kantor, dan sekolah, sedangkan satu pelanggan rumah tangga mewakili beberapa orang."
+      ],
+      "cek": [
+        {
+          "q": "Indeks lama bernilai 150 pada suatu tahun dan 120 pada tahun dasar baru. Berapa indeks tahun itu dengan tahun dasar baru?",
+          "a": "Indeks baru = 150 ÷ 120 × 100 = 125. Pertumbuhan antartahun tidak berubah karena semua angka dibagi bilangan yang sama."
+        },
+        {
+          "q": "Mengapa prakiraan listrik memakai PDRB riil, bukan PDRB nominal?",
+          "a": "Karena PDRB nominal ikut naik saat harga naik, walau kegiatan ekonominya tetap. PDRB riil memakai harga tahun dasar yang tetap, sehingga perubahannya mencerminkan perubahan kegiatan ekonomi."
+        },
+        {
+          "q": "Sebuah desa punya 1.200 rumah tangga dan 1.020 di antaranya berlistrik. Berapa rasio elektrifikasinya?",
+          "a": "Rasio elektrifikasi = 1.020 ÷ 1.200 × 100% = 85%. Masih ada 180 rumah tangga yang belum berlistrik."
+        }
+      ]
+    },
+    {
+      "h": "5. Langgam beban per jam, pemadaman, dan permintaan tertekan",
+      "intinya": "Beban yang tercatat belum tentu sama dengan beban yang diminta. Pemadaman, pembatasan sambungan baru, dan daftar tunggu menekan angka yang tercatat. Analis menaksir permintaan tertekan itu dan menuliskannya terpisah dari data ukur.",
+      "istilah": [
+        {
+          "t": "Langgam beban",
+          "d": "Catatan beban sistem dari jam ke jam, yang menunjukkan bentuk beban harian, mingguan, dan musiman."
+        },
+        {
+          "t": "Permintaan tertekan (suppressed demand)",
+          "d": "Pemakaian yang diinginkan pelanggan tetapi tidak terlayani karena pemadaman, batas pasokan, atau belum tersambung."
+        },
+        {
+          "t": "Energi tak tersalur",
+          "d": "Taksiran energi yang seharusnya terpakai selama pemadaman, dihitung dari beban yang terputus dikali lama padam."
+        },
+        {
+          "t": "Daftar tunggu",
+          "d": "Daftar calon pelanggan yang sudah mengajukan sambungan tetapi belum dilayani."
+        }
+      ],
+      "p": [
+        {
+          "k": "Data langgam beban",
+          "t": "Langgam beban adalah catatan beban sistem dari jam ke jam. Sumbernya logsheet operator PLTD, meter penyulang, atau meter pelanggan yang merekam otomatis. Idealnya tersedia satu tahun penuh, yaitu 8.760 angka. Di sistem kecil, sering hanya ada beberapa minggu atau catatan tangan. Kumpulkan apa yang ada dan catat periodenya. Di daerah tanpa data meter sama sekali, profil bisa dirakit dari daftar peralatan dan jam pakainya. Cara itu dipakai model stokastik sumber terbuka seperti RAMP."
+        },
+        {
+          "k": "Apa itu permintaan tertekan",
+          "t": "Permintaan tertekan (suppressed demand) adalah pemakaian yang diinginkan pelanggan tetapi tidak terlayani. Ada tiga bentuk yang umum. Pertama, pemadaman karena gangguan atau pemadaman bergilir saat daya kurang. Kedua, calon pelanggan yang menunggu sambungan, disebut daftar tunggu. Ketiga, pelanggan yang menahan pemakaian karena tegangan buruk atau batas daya. Dua bentuk pertama punya catatan yang bisa dihitung. Bentuk ketiga sulit diukur dan biasanya hanya dicatat sebagai keterangan."
+        },
+        {
+          "k": "Mengapa harus diperhitungkan",
+          "t": "Prakiraan yang dibuat dari data tercatat mewarisi semua tekanan itu. Bila sistem sering padam saat malam, beban puncak tercatat lebih rendah dari permintaan sebenarnya. Pembangkit baru yang diukur dari angka itu akan kekecilan. Begitu pasokan membaik, beban melonjak melebihi prakiraan. Sebaliknya, jangan melebih-lebihkan. Tidak semua calon pelanggan di daftar tunggu langsung memakai listrik sebanyak pelanggan lama."
+        },
+        {
+          "k": "Cara menaksirnya",
+          "t": "Energi tak tersalur ditaksir dari catatan pemadaman. Kalikan beban yang terputus dengan lama padam, lalu jumlahkan semua kejadian. Untuk beban puncak, tambahkan beban yang dipadamkan pada jam puncak ke beban yang tercatat. Untuk daftar tunggu, kalikan jumlah calon pelanggan dengan pemakaian rata-rata yang wajar. Tulis ketiga taksiran itu di kolom terpisah. Data ukur tetap disimpan apa adanya. Dengan begitu, pembaca tahu mana yang diukur dan mana yang ditaksir."
+        },
+        {
+          "k": "Contoh di lapangan",
+          "t": "Sebuah sistem pulau mengalami pemadaman bergilir selama tiga bulan karena satu mesin rusak. Beban puncak tercatat pada bulan-bulan itu rata dan tidak pernah melewati daya mampu yang tersisa. Analis muda mengira beban sudah jenuh. Analis senior melihat catatan pemadaman dan menemukan ratusan kW dipadamkan tiap malam. Setelah beban itu ditambahkan kembali, puncak sebenarnya terlihat masih tumbuh."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bentuk tekanan",
+          "Catatan yang dicari",
+          "Cara menaksir",
+          "Kehati-hatian"
+        ],
+        "rows": [
+          [
+            "Pemadaman karena gangguan",
+            "Waktu, lama, dan beban yang terputus",
+            "Beban terputus dikali lama padam",
+            "Sebagian pemakaian hanya tertunda, bukan hilang"
+          ],
+          [
+            "Pemadaman bergilir",
+            "Jadwal dan besar beban yang dilepas",
+            "Ditambahkan ke beban tercatat pada jam itu",
+            "Catat apakah terjadi pada jam puncak"
+          ],
+          [
+            "Daftar tunggu",
+            "Jumlah calon pelanggan dan daya yang diminta",
+            "Jumlah calon dikali pemakaian rata-rata",
+            "Pelanggan baru sering memakai lebih sedikit"
+          ],
+          [
+            "Tegangan buruk atau batas daya",
+            "Keluhan pelanggan dan hasil ukur tegangan",
+            "Dicatat sebagai keterangan",
+            "Sulit diukur, jangan dipaksakan menjadi angka"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Catatan gangguan sistem contoh pada satu tahun memuat 48 kejadian padam, rata-rata 2 jam, dengan beban terputus rata-rata 900 kW. Daftar tunggu berisi 1.500 calon pelanggan, dan pemakaian rata-rata 843 kWh per pelanggan setahun. Pada satu malam, 300 kW dipadamkan bergilir saat beban tercatat 6.500 kW (semua angka contoh, bukan data resmi). Taksir permintaan tertekannya.",
+        "langkah": [
+          "Energi tak tersalur = 48 kejadian × 2 jam × 900 kW = 86.400 kWh = 86,4 MWh.",
+          "Porsi terhadap penjualan 32.800 MWh = 86,4 ÷ 32.800 × 100% = 0,26%.",
+          "Potensi daftar tunggu = 1.500 × 843 kWh = 1.264.500 kWh = 1.264,5 MWh.",
+          "Porsi terhadap penjualan = 1.264,5 ÷ 32.800 × 100% = 3,9%.",
+          "Permintaan pada malam itu = 6.500 kW tercatat + 300 kW dipadamkan = 6.800 kW."
+        ],
+        "hasil": "Energi tak tersalur sekitar 86 MWh atau 0,26% dari penjualan, sedangkan daftar tunggu berpotensi menambah sampai 1.265 MWh atau 3,9%. Pada malam itu permintaan sebenarnya 6.800 kW, bukan 6.500 kW. Pada contoh ini, daftar tunggu jauh lebih besar pengaruhnya daripada gangguan."
+      },
+      "tips": [
+        "Minta catatan pemadaman bergilir beserta jamnya, bukan hanya jumlah jam padam setahun. Pemadaman pada pukul 19 menekan beban puncak, sedangkan pemadaman dini hari hampir tidak memengaruhinya.",
+        "Tanyakan ke bagian niaga apakah pernah ada masa penghentian sambungan baru karena daya kurang. Masa seperti itu membuat pertumbuhan pelanggan tampak lambat, lalu melonjak saat sambungan dibuka kembali."
+      ],
+      "cek": [
+        {
+          "q": "Sebuah penyulang padam 3 jam saat bebannya 1.400 kW. Berapa energi tak tersalurnya?",
+          "a": "Energi tak tersalur = 1.400 kW × 3 jam = 4.200 kWh, atau 4,2 MWh. Ini taksiran, karena beban selama padam belum tentu tetap 1.400 kW."
+        },
+        {
+          "q": "Mengapa beban puncak tercatat bisa lebih rendah dari permintaan sebenarnya?",
+          "a": "Karena saat daya kurang, sebagian beban dipadamkan bergilir pada jam puncak. Meter hanya mencatat beban yang terlayani, sehingga beban yang dipadamkan harus ditambahkan untuk menaksir permintaan."
+        },
+        {
+          "q": "Mengapa taksiran dari daftar tunggu perlu ditulis dengan hati-hati?",
+          "a": "Karena tidak semua calon pelanggan langsung tersambung, dan pelanggan baru biasanya memakai listrik lebih sedikit daripada rata-rata pelanggan lama. Taksiran itu adalah batas atas, bukan kepastian."
+        }
+      ]
+    },
+    {
+      "h": "6. Membersihkan data: pencilan, data hilang, dan log pembersihan",
+      "intinya": "Membersihkan data berarti memeriksa, menandai, dan memperbaiki angka yang meragukan tanpa menghapus jejaknya. Pencilan diperiksa dulu ke sumbernya. Peristiwa nyata seperti patahan 2020 pada data contoh ditandai, bukan dihapus.",
+      "istilah": [
+        {
+          "t": "Pencilan (outlier)",
+          "d": "Angka yang jauh berbeda dari pola di sekitarnya. Bisa berupa kesalahan atau peristiwa nyata."
+        },
+        {
+          "t": "Interpolasi linear",
+          "d": "Cara mengisi data hilang di tengah deret dengan nilai pada garis lurus antara data sebelum dan sesudahnya."
+        },
+        {
+          "t": "Patahan struktural",
+          "d": "Perubahan pola yang menetap pada deret data, misalnya laju pertumbuhan yang pindah ke jalur lebih rendah setelah suatu peristiwa."
+        },
+        {
+          "t": "Log pembersihan",
+          "d": "Catatan semua perubahan pada data: nama data, periode, nilai asli, nilai baru, alasan, dan sumber keterangan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu pencilan",
+          "t": "Pencilan (outlier) adalah angka yang jauh berbeda dari pola di sekitarnya. Ada dua kemungkinan penyebab. Kemungkinan pertama adalah kesalahan, misalnya salah ketik, salah satuan, atau tagihan yang bergeser bulan. Kemungkinan kedua adalah peristiwa nyata, misalnya pabrik baru tersambung atau ekonomi melemah. Keduanya terlihat sama di lembar kerja. Bedanya baru ketahuan setelah ditanyakan ke sumber data. Karena itu, pencilan tidak boleh langsung dihapus."
+        },
+        {
+          "k": "Menemukan angka yang meragukan",
+          "t": "Ada tiga uji sederhana. Uji pertama adalah pertumbuhan tahunan, yaitu menghitung persen perubahan tiap tahun dan mencari yang melompat. Uji kedua adalah perbandingan antardata, karena penjualan, pelanggan, dan PDRB biasanya bergerak searah. Uji ketiga adalah angka turunan, seperti kWh per pelanggan, persen susut, dan faktor beban. Angka turunan lebih stabil daripada angka aslinya. Lompatan pada angka turunan sering menunjukkan kesalahan pada salah satu data asalnya."
+        },
+        {
+          "k": "Mengisi data hilang",
+          "t": "Data hilang diisi dengan cara yang sederhana dan tercatat. Untuk satu tahun yang hilang di tengah deret, cara paling umum adalah interpolasi linear. Nilainya adalah rata-rata tahun sebelum dan sesudahnya. Untuk bulan yang hilang, bisa dipakai pola bulan yang sama pada tahun lain. Data yang hilang di ujung deret lebih baik dibiarkan kosong daripada dikarang. Setiap angka isian diberi tanda. Dengan begitu, pembaca tahu angka itu bukan hasil ukur."
+        },
+        {
+          "k": "Pencilan nyata dan patahan",
+          "t": "Peristiwa nyata tidak dihapus, tetapi ditandai. Pada kasus contoh, pertumbuhan penjualan jatuh dari sekitar 9% pada 2019 ke 1,5% pada 2020. Indeks PDRB riil juga turun pada tahun yang sama. Dua data yang bergerak searah menunjukkan peristiwa nyata, bukan salah catat. Perubahan seperti ini disebut patahan struktural. Sesudah 2020, pertumbuhan berjalan di jalur yang lebih rendah. Tanda patahan ini penting bagi metode tren di modul berikutnya."
+        },
+        {
+          "k": "Log pembersihan data",
+          "t": "Semua perubahan dicatat di log pembersihan. Isinya nama data, periode, nilai asli, nilai baru, alasan, dan sumber keterangan. Data mentah disimpan di lembar tersendiri dan tidak pernah ditimpa. Lembar kedua memuat data bersih yang dipakai model. Dengan cara ini, orang lain bisa mengulang pekerjaan Anda dan menilai tiap keputusan. Data tahunan yang sudah bersih inilah yang dimasukkan ke Lab Prakiraan Beban."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun",
+          "Energi terjual (MWh)",
+          "Pertumbuhan",
+          "Pelanggan",
+          "kWh per pelanggan"
+        ],
+        "rows": [
+          [
+            "2019",
+            "26.500",
+            "9,1%",
+            "30.600",
+            "866"
+          ],
+          [
+            "2020",
+            "26.900",
+            "1,5%",
+            "32.400",
+            "830"
+          ],
+          [
+            "2021",
+            "27.900",
+            "3,7%",
+            "34.000",
+            "821"
+          ],
+          [
+            "2022",
+            "29.200",
+            "4,7%",
+            "35.600",
+            "820"
+          ],
+          [
+            "2023",
+            "30.900",
+            "5,8%",
+            "37.200",
+            "831"
+          ],
+          [
+            "2024",
+            "32.800",
+            "6,1%",
+            "38.900",
+            "843"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada data contoh, energi terjual 2017 adalah 22.100 MWh dan 2019 adalah 26.500 MWh, sedangkan angka 2018 dimisalkan hilang. Penjualan bulanan 2024 dimisalkan tercatat 1.960 MWh pada Mei dan 3.540 MWh pada Juni, padahal bulan lain sekitar 2.750 MWh (semua angka contoh, bukan data resmi). Isi data 2018 dan periksa dua bulan itu.",
+        "langkah": [
+          "Interpolasi 2018 = (22.100 + 26.500) ÷ 2 = 24.300 MWh.",
+          "Periksa pertumbuhan: 24.300 ÷ 22.100 − 1 = 10,0% dan 26.500 ÷ 24.300 − 1 = 9,1%, keduanya sejalan dengan tahun sekitarnya.",
+          "Jumlah Mei dan Juni = 1.960 + 3.540 = 5.500 MWh.",
+          "Rata-rata dua bulan = 5.500 ÷ 2 = 2.750 MWh, sama dengan bulan lain.",
+          "Dugaan sementara: sebagian tagihan Mei tercatat pada Juni. Selisihnya 2.750 − 1.960 = 790 MWh.",
+          "Tanyakan ke bagian niaga. Bila benar, pindahkan 790 MWh dari Juni ke Mei dan catat di log. Total tahunan tidak berubah."
+        ],
+        "hasil": "Data 2018 diisi 24.300 MWh dan diberi tanda isian. Nilai itu sama dengan angka 2018 pada data kasus, sehingga interpolasi cocok untuk ruas yang tumbuh rata. Penurunan Mei dan lonjakan Juni saling menutup, jadi itu pergeseran tagihan 790 MWh, bukan perubahan pemakaian."
+      },
+      "tips": [
+        "Jangan menimpa data mentah. Simpan berkas asli dari sumbernya dengan nama dan tanggal, lalu bekerja di salinan. Kebiasaan ini menyelamatkan Anda saat ada pertanyaan dari penilai atau auditor.",
+        "Sebelum mengoreksi pencilan, hubungi orang yang membuat datanya. Petugas niaga dan operator biasanya ingat peristiwa di balik angka aneh, seperti mesin rusak, pelanggan besar baru, atau perubahan jadwal baca meter."
+      ],
+      "cek": [
+        {
+          "q": "Data 2021 hilang, sedangkan 2020 sebesar 26.900 MWh dan 2022 sebesar 29.200 MWh. Berapa nilai interpolasi linearnya?",
+          "a": "Interpolasi = (26.900 + 29.200) ÷ 2 = 28.050 MWh. Angka ini harus diberi tanda sebagai isian, bukan hasil ukur."
+        },
+        {
+          "q": "Mengapa penurunan pertumbuhan 2020 pada data contoh tidak dihapus sebagai pencilan?",
+          "a": "Karena indeks PDRB riil juga turun pada tahun yang sama. Dua data dari sumber berbeda yang bergerak searah menunjukkan peristiwa nyata, sehingga tahun itu ditandai sebagai patahan dan tetap disimpan."
+        },
+        {
+          "q": "Apa saja isi log pembersihan data?",
+          "a": "Nama data, periode, nilai asli, nilai baru, alasan perubahan, dan sumber keterangannya. Dengan log itu, orang lain bisa mengulang pekerjaan dan menilai setiap keputusan."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Mengapa prakiraan listrik memakai PDRB riil dan bukan PDRB nominal sebagai data penggerak?",
+      "o": [
+        "karena PDRB riil selalu lebih besar daripada PDRB nominal",
+        "karena PDRB nominal hanya tersedia untuk tingkat nasional",
+        "karena PDRB riil tidak ikut naik saat harga naik, sehingga mencerminkan kegiatan ekonomi",
+        "karena PDRB riil sudah memuat jumlah pelanggan listrik"
+      ],
+      "a": 2,
+      "x": "PDRB riil dihitung dengan harga tahun dasar yang tetap, sehingga perubahannya mencerminkan perubahan kegiatan ekonomi, bukan kenaikan harga. PDRB riil tidak selalu lebih besar dari nominal; itu bergantung pada tahun dasarnya. PDRB nominal juga tersedia untuk daerah. PDRB tidak memuat jumlah pelanggan listrik, yang merupakan data kelistrikan tersendiri."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud dengan permintaan tertekan pada data beban sebuah sistem?",
+      "o": [
+        "beban yang turun karena pelanggan memakai alat hemat energi",
+        "pemakaian yang diinginkan pelanggan tetapi tidak terlayani, misalnya karena pemadaman atau daftar tunggu",
+        "energi yang hilang menjadi panas di kabel dan trafo",
+        "beban puncak yang sudah dikurangi faktor keserempakan"
+      ],
+      "a": 1,
+      "x": "Permintaan tertekan adalah pemakaian yang diinginkan tetapi tidak terlayani, misalnya saat pemadaman bergilir atau ketika calon pelanggan masih menunggu sambungan. Penghematan dari alat hemat energi adalah penurunan permintaan yang nyata, bukan tekanan. Energi yang hilang di kabel dan trafo adalah susut teknis. Faktor keserempakan dipakai untuk menggabungkan puncak, bukan untuk mengukur beban yang tidak terlayani."
+    },
+    {
+      "t": "konsep",
+      "q": "Bagaimana bunyi identitas energi yang dipakai untuk menguji data produksi dan penjualan?",
+      "o": [
+        "produksi = energi terjual × faktor beban",
+        "produksi = energi terjual − susut jaringan − pemakaian sendiri",
+        "energi terjual = produksi + susut jaringan + pemakaian sendiri",
+        "produksi = energi terjual + susut jaringan + pemakaian sendiri"
+      ],
+      "a": 3,
+      "x": "Energi yang dibangkitkan harus sama dengan energi yang terjual ditambah energi yang hilang di jaringan dan energi yang dipakai pembangkit sendiri. Faktor beban menghubungkan energi dengan beban puncak, bukan produksi dengan penjualan. Mengurangkan susut dari penjualan membuat produksi lebih kecil dari penjualan, yang tidak mungkin. Menambahkan susut ke produksi juga terbalik, karena penjualan selalu lebih kecil dari produksi."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa perlakuan yang tepat terhadap pencilan yang ternyata berasal dari peristiwa nyata?",
+      "o": [
+        "ditandai dan diberi keterangan, tetapi tetap disimpan dalam deret data",
+        "dihapus agar tren menjadi mulus",
+        "diganti dengan rata-rata seluruh deret",
+        "dipindahkan ke tahun lain yang pertumbuhannya rendah"
+      ],
+      "a": 0,
+      "x": "Peristiwa nyata adalah bagian dari sejarah sistem, sehingga angkanya disimpan dan diberi tanda serta keterangan. Menghapusnya membuat tren terlihat mulus tetapi menyembunyikan informasi penting, misalnya patahan pertumbuhan. Mengganti dengan rata-rata seluruh deret atau memindahkannya ke tahun lain berarti mengarang data. Koreksi hanya dilakukan pada angka yang terbukti salah catat."
+    },
+    {
+      "t": "konsep",
+      "q": "Data penggerak mana yang paling dekat hubungannya dengan jumlah pelanggan rumah tangga?",
+      "o": [
+        "indeks PDRB riil sektor industri",
+        "panjang jaringan tegangan menengah",
+        "jumlah rumah tangga dan rasio elektrifikasi",
+        "beban puncak tahunan sistem"
+      ],
+      "a": 2,
+      "x": "Listrik rumah tangga dijual per rumah, sehingga jumlah pelanggan rumah tangga mengikuti jumlah rumah tangga dikali porsi yang sudah berlistrik. PDRB sektor industri lebih berhubungan dengan pemakaian industri. Panjang jaringan adalah data aset, bukan penggerak permintaan. Beban puncak adalah akibat dari pemakaian, bukan penyebab bertambahnya pelanggan."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa batas sistem harus ditetapkan sebelum data prakiraan dikumpulkan?",
+      "o": [
+        "agar jumlah data yang dikumpulkan sesedikit mungkin",
+        "agar data ekonomi tidak perlu disesuaikan tahun dasarnya",
+        "agar susut jaringan bisa diabaikan dalam hitungan",
+        "agar penjualan, produksi, dan data penggerak mencakup wilayah yang sama dan bisa dibandingkan"
+      ],
+      "a": 3,
+      "x": "Data hanya bisa dibandingkan bila mencakup wilayah yang sama. Bila penjualan mencakup beberapa pulau sedangkan produksi hanya satu pembangkit, susut hasil hitungan menjadi keliru. Menetapkan batas tidak bertujuan mengurangi jumlah data. Tahun dasar data ekonomi tetap harus diselaraskan, dan susut tetap dihitung. Batas sistem justru membuat uji identitas energi bermakna."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah sistem menjual 24.000 MWh kepada 30.000 pelanggan dalam setahun. Berapa pemakaian rata-rata per pelanggan?",
+      "o": [
+        "0,8 kWh per tahun",
+        "800 kWh per tahun",
+        "1.250 kWh per tahun",
+        "8.000 kWh per tahun"
+      ],
+      "a": 1,
+      "x": "Ubah dulu satuannya: 24.000 MWh = 24.000.000 kWh. Pemakaian rata-rata = 24.000.000 ÷ 30.000 = 800 kWh per pelanggan setahun. Angka 0,8 muncul bila MWh tidak diubah menjadi kWh. Angka 1.250 muncul bila pembagian terbalik, yaitu jumlah pelanggan dibagi energi. Angka 8.000 muncul bila salah menggeser satu angka nol."
+    },
+    {
+      "t": "hitung",
+      "q": "Produksi neto sebuah sistem 20.000 MWh dan energi terjualnya 18.400 MWh. Berapa persen susut jaringan terhadap produksi neto?",
+      "o": [
+        "8,0%",
+        "8,7%",
+        "92,0%",
+        "1,6%"
+      ],
+      "a": 0,
+      "x": "Susut jaringan = 20.000 − 18.400 = 1.600 MWh. Persen susut terhadap produksi neto = 1.600 ÷ 20.000 × 100% = 8,0%. Angka 8,7% muncul bila susut dibagi energi terjual, yaitu penyebut yang berbeda. Angka 92,0% adalah porsi energi yang terjual, bukan susut. Angka 1,6% muncul bila 1.600 MWh salah dibaca sebagai persen."
+    },
+    {
+      "t": "hitung",
+      "q": "Indeks PDRB riil dengan tahun dasar lama bernilai 150 pada suatu tahun dan 120 pada tahun dasar baru. Berapa indeks tahun itu setelah diubah ke tahun dasar baru?",
+      "o": [
+        "80",
+        "130",
+        "180",
+        "125"
+      ],
+      "a": 3,
+      "x": "Indeks baru = indeks lama ÷ indeks lama pada tahun dasar baru × 100 = 150 ÷ 120 × 100 = 125. Angka 80 muncul bila pembagian terbalik. Angka 130 muncul bila selisih 30 ditambahkan ke 100, padahal indeks adalah perbandingan, bukan selisih. Angka 180 muncul bila 150 dikali 1,2, yang justru menjauhkan indeks dari tahun dasar baru."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah desa punya 1.200 rumah tangga dan 1.020 di antaranya sudah berlistrik. Berapa rasio elektrifikasi desa itu?",
+      "o": [
+        "15%",
+        "118%",
+        "85%",
+        "18%"
+      ],
+      "a": 2,
+      "x": "Rasio elektrifikasi = 1.020 ÷ 1.200 × 100% = 85%. Angka 15% adalah porsi rumah tangga yang belum berlistrik, yaitu 180 ÷ 1.200. Angka 118% muncul bila pembagian terbalik, padahal rasio elektrifikasi tidak bisa melebihi 100%. Angka 18% muncul bila rumah tangga yang belum berlistrik dibagi rumah tangga yang sudah berlistrik."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah penyulang padam selama 3 jam ketika bebannya 1.400 kW. Berapa taksiran energi tak tersalur akibat kejadian itu?",
+      "o": [
+        "467 kWh",
+        "4.200 kWh",
+        "1.403 kWh",
+        "4.200 kW"
+      ],
+      "a": 1,
+      "x": "Energi tak tersalur = beban yang terputus × lama padam = 1.400 kW × 3 jam = 4.200 kWh. Angka 467 muncul bila beban dibagi lama padam. Angka 1.403 muncul bila keduanya dijumlahkan. Jawaban 4.200 kW keliru satuannya, karena kW adalah daya, sedangkan yang ditanya adalah energi dalam kWh."
+    },
+    {
+      "t": "hitung",
+      "q": "Data energi terjual 2021 hilang, sedangkan 2020 sebesar 26.900 MWh dan 2022 sebesar 29.200 MWh (angka contoh). Berapa nilai interpolasi linear untuk 2021?",
+      "o": [
+        "28.050 MWh",
+        "56.100 MWh",
+        "29.200 MWh",
+        "26.900 MWh"
+      ],
+      "a": 0,
+      "x": "Interpolasi linear untuk satu tahun di tengah adalah rata-rata tahun sebelum dan sesudahnya: (26.900 + 29.200) ÷ 2 = 28.050 MWh. Angka 56.100 adalah jumlah kedua tahun yang belum dibagi dua. Menyalin 29.200 atau 26.900 berarti menganggap tidak ada pertumbuhan pada salah satu tahun, yang tidak sesuai pola deret."
+    },
+    {
+      "t": "kasus",
+      "q": "Susut hasil hitungan sebuah sistem kecil tercatat 14% pada satu tahun dan 4% pada tahun berikutnya, padahal jaringannya tidak berubah. Apa langkah pertama yang paling tepat?",
+      "o": [
+        "memakai rata-rata 9% untuk kedua tahun tanpa keterangan",
+        "menghapus kedua tahun itu dari deret data",
+        "menganggap susut memang membaik karena penertiban",
+        "memeriksa apakah periode tagihan bergeser atau batas wilayah produksi dan penjualan berbeda"
+      ],
+      "a": 3,
+      "x": "Lompatan susut tanpa perubahan jaringan biasanya berasal dari data, misalnya tagihan akhir tahun yang tercatat di tahun berikutnya atau batas wilayah yang tidak sama. Karena itu langkah pertama adalah menelusuri ke sumber data. Merata-ratakan tanpa keterangan menyembunyikan masalah. Menghapus dua tahun membuang informasi. Menganggap susut membaik tanpa bukti penertiban adalah dugaan, bukan pemeriksaan."
+    },
+    {
+      "t": "kasus",
+      "q": "Penjualan golongan industri naik dua kali lipat dalam setahun karena satu pabrik es baru tersambung. Bagaimana data itu sebaiknya diperlakukan?",
+      "o": [
+        "dihapus karena merupakan pencilan",
+        "dipakai sebagai laju pertumbuhan industri untuk tahun-tahun berikutnya",
+        "disimpan dan ditandai sebagai beban baru satu kali, terpisah dari tren",
+        "dibagi rata ke lima tahun sebelumnya agar deret mulus"
+      ],
+      "a": 2,
+      "x": "Kenaikan itu nyata, jadi datanya disimpan. Namun, penyebabnya satu pelanggan besar, sehingga ditandai sebagai beban baru satu kali dan dipisahkan dari tren. Menghapusnya membuang pemakaian yang benar-benar ada. Memakainya sebagai laju pertumbuhan berarti menganggap pabrik baru muncul tiap tahun. Membagi rata ke tahun-tahun sebelumnya berarti mengubah sejarah data."
+    },
+    {
+      "t": "kasus",
+      "q": "Selama tiga bulan pemadaman bergilir, beban puncak tercatat rata dan tidak melewati daya mampu yang tersisa. Apa tafsiran yang paling tepat?",
+      "o": [
+        "beban tercatat dibatasi pasokan, sehingga beban yang dipadamkan perlu ditambahkan untuk menaksir permintaan",
+        "permintaan sudah jenuh dan tidak akan tumbuh lagi",
+        "faktor beban sistem membaik karena puncak menjadi rata",
+        "data tiga bulan itu salah catat dan harus dihapus"
+      ],
+      "a": 0,
+      "x": "Saat pemadaman bergilir, meter hanya mencatat beban yang terlayani, sehingga puncak tampak rata di batas daya yang tersisa. Permintaan sebenarnya adalah beban tercatat ditambah beban yang dipadamkan. Puncak yang rata karena dibatasi bukan tanda kejenuhan dan bukan perbaikan faktor beban yang sesungguhnya. Datanya tidak salah catat; data itu benar, tetapi mengukur pasokan, bukan permintaan."
+    },
+    {
+      "t": "kasus",
+      "q": "Seorang analis menyambung dua seri PDRB riil dari tahun dasar berbeda, lalu melihat lonjakan belasan persen pada tahun sambungan. Apa yang sebaiknya ia lakukan?",
+      "o": [
+        "memakai lonjakan itu sebagai bukti ekonomi tumbuh pesat",
+        "menyamakan tahun dasar kedua seri lebih dulu, lalu menghitung ulang pertumbuhan",
+        "mengganti PDRB riil dengan PDRB nominal",
+        "menghapus tahun sambungan dari semua deret data"
+      ],
+      "a": 1,
+      "x": "Dua seri dengan tahun dasar berbeda punya tingkat harga yang berbeda, sehingga sambungannya menghasilkan lonjakan palsu. Kedua seri harus disamakan tahun dasarnya lebih dulu. Lonjakan itu bukan bukti pertumbuhan ekonomi. PDRB nominal malah menambah masalah karena ikut naik bersama harga. Menghapus tahun sambungan tidak memperbaiki tahun-tahun lain yang tingkatnya tetap berbeda."
+    },
+    {
+      "t": "kasus",
+      "q": "Pertumbuhan energi terjual pada data contoh jatuh dari sekitar 9% pada 2019 ke 1,5% pada 2020, dan indeks PDRB riil juga turun pada 2020. Apa kesimpulan yang paling masuk akal?",
+      "o": [
+        "angka 2020 adalah salah ketik karena pertumbuhan tidak mungkin serendah itu",
+        "angka 2020 harus diganti dengan interpolasi 2019 dan 2021",
+        "kedua data itu tidak berhubungan sehingga keduanya diabaikan",
+        "itu peristiwa nyata yang ditandai sebagai patahan, karena dua data yang berbeda sumber bergerak searah"
+      ],
+      "a": 3,
+      "x": "Penjualan listrik dan PDRB berasal dari sumber yang berbeda. Bila keduanya melemah pada tahun yang sama, penjelasan paling masuk akal adalah peristiwa nyata, sehingga tahun itu ditandai sebagai patahan. Pertumbuhan rendah bukan hal mustahil, jadi bukan bukti salah ketik. Mengganti dengan interpolasi berarti menghapus peristiwa itu. Mengabaikan kedua data membuang petunjuk terpenting tentang perubahan jalur pertumbuhan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan kerja yang benar saat menyiapkan data prakiraan beban?",
+      "o": [
+        "menjalankan model, memeriksa hasil, lalu mencari data yang cocok dengan hasil itu",
+        "menetapkan batas sistem, mengumpulkan data, menyelaraskan satuan dan tahun dasar, menguji, lalu mencatat koreksi",
+        "menghapus pencilan, mengumpulkan data, lalu menetapkan batas sistem",
+        "mengisi semua data hilang dengan rata-rata, lalu menimpa data mentah"
+      ],
+      "a": 1,
+      "x": "Batas sistem ditetapkan dulu agar semua data mencakup wilayah yang sama. Setelah data terkumpul, satuan dan tahun dasar diselaraskan, lalu data diuji dengan identitas energi dan pertumbuhan, dan setiap koreksi dicatat. Mencari data yang cocok dengan hasil model membalik logika kerja. Pencilan tidak bisa dinilai sebelum data terkumpul. Menimpa data mentah menghilangkan jejak, dan rata-rata bukan cara isian yang tepat untuk semua keadaan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa saja yang harus dicatat di log pembersihan setiap kali sebuah angka dikoreksi?",
+      "o": [
+        "nama data, periode, nilai asli, nilai baru, alasan, dan sumber keterangannya",
+        "hanya nilai baru, agar lembar kerja tetap ringkas",
+        "nama petugas yang salah mencatat beserta sanksinya",
+        "hasil prakiraan sebelum dan sesudah koreksi saja"
+      ],
+      "a": 0,
+      "x": "Log pembersihan memuat nama data, periode, nilai asli, nilai baru, alasan, dan sumber keterangan, sehingga orang lain bisa mengulang dan menilai keputusan itu. Mencatat nilai baru saja menghilangkan jejak nilai asli. Log bukan tempat mencari kesalahan orang. Hasil prakiraan sebelum dan sesudah koreksi berguna sebagai tambahan, tetapi tidak menjelaskan apa yang diubah pada datanya."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana cara menyajikan taksiran permintaan tertekan agar tidak tercampur dengan data ukur?",
+      "o": [
+        "menambahkannya langsung ke kolom energi terjual tanpa keterangan",
+        "mengurangkannya dari energi produksi agar susut terlihat kecil",
+        "menuliskannya di kolom terpisah beserta cara taksir dan asumsinya, sementara data ukur disimpan apa adanya",
+        "tidak mencatatnya karena taksiran bukan data resmi"
+      ],
+      "a": 2,
+      "x": "Taksiran ditulis di kolom terpisah lengkap dengan cara taksir dan asumsinya, sedangkan data ukur tetap disimpan apa adanya. Dengan begitu pembaca tahu mana yang diukur dan mana yang ditaksir. Mencampurnya ke kolom energi terjual membuat data ukur tidak bisa ditelusuri. Mengurangkannya dari produksi tidak punya dasar. Tidak mencatatnya sama sekali membuat prakiraan mewarisi tekanan pasokan."
+    }
+  ]
+}

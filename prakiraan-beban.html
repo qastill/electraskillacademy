@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Prakiraan Beban</title>
+<meta name="description" content="Lab Prakiraan Beban Electra Skill Academy: prakiraan kebutuhan listrik sistem pulau dengan metode tren, ekonometrik, dan end-use untuk tiga skenario, lengkap dengan uji balik, neraca daya, dan profil beban 8.760 jam untuk model PLTS dan baterai.">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: pita atas + tab; di Prakiraan dan Profil per jam, masukan di kolom kiri dan hasil di kanan. */
+:root{
+  --navy-950:#11131f;--navy-900:#1a1d2e;--navy-800:#252940;--navy-700:#2d3148;
+  --gold-500:#c9a96e;--gold-400:#d4af6a;--gold-700:#7a6235;--gold-100:#f3ead6;
+  --paper:#ece7dc;--cream:#faf7f0;--card:#fff;
+  --ink:#1a1d2e;--ink-2:#3d4052;--ink-3:#5a5c6b;--ink-mute:#6b6e7e;
+  --line:rgba(26,29,46,.09);--line-2:rgba(26,29,46,.17);
+  --ok:#05704f;--ok-bg:#e6f4ee;--bad:#b0352a;--bad-bg:#fbeae7;--warn:#8a5a12;--warn-bg:#fbf1dc;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;
+  --r:16px;--r-s:10px;
+  --shadow:0 1px 2px rgba(26,29,46,.06),0 10px 28px rgba(26,29,46,.07);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy-900);color:#fff;padding:8px 12px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{background:linear-gradient(135deg,var(--navy-900),var(--navy-800) 60%,var(--navy-700));color:#fff;border-bottom:1px solid rgba(201,169,110,.35)}
+.top-in{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,169,110,.14);border:1px solid rgba(201,169,110,.45);color:var(--gold-400)}
+.mark svg.i{width:22px;height:22px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.2px}
+.brand p{font-size:12px;color:rgba(255,255,255,.66);margin-top:2px}
+.top-sp{flex:1}
+.nav{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.nav button:hover{color:#fff}
+.nav button[aria-selected="true"]{background:var(--gold-500);color:var(--navy-900)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 44px}
+.kerja{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.kiri,.kanan{min-width:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card>h2{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.15;margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+.card>h2 .no{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold-700);border:1px solid rgba(122,98,53,.35);border-radius:999px;padding:1px 8px;transform:translateY(-3px)}
+h3.sub{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin:16px 0 8px}
+.muted{color:var(--ink-mute)}.small{font-size:12.5px}
+p.ket{color:var(--ink-3);font-size:12.5px;margin-top:6px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.f label .u{font-weight:500;color:var(--ink-mute)}
+.f input,.f select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 9px;font-size:14px;min-height:36px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:rgba(26,29,46,.35);background:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--gold-500);border-color:var(--gold-500);color:var(--navy-900)}
+.btn.pri:hover{background:#d3b57e}
+.btn.dark{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.btn.dark:hover{background:var(--navy-800)}
+.btn.bulat{width:34px;height:34px;padding:0;border-radius:999px}
+.pilih{display:flex;flex-direction:column;gap:6px}
+.pilih label{display:flex;gap:9px;align-items:center;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:500}
+.pilih label:has(input:checked){border-color:var(--navy-900);background:var(--cream);font-weight:600}
+.pilih input{accent-color:var(--navy-900)}
+.cek{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-weight:500}
+.cek input{margin-top:3px;accent-color:var(--navy-900)}
+.status{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.catatan{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.catatan.warn{background:var(--warn-bg);border-color:rgba(138,90,18,.25);color:#5d3d0c}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.gulir{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gulir table{min-width:560px}
+table.rapat th{white-space:normal;vertical-align:bottom;line-height:1.3}
+table.rapat th,table.rapat td{padding-left:7px;padding-right:7px}
+tr.tegas td{font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream);min-width:0}
+.tile .l{font-size:11.5px;color:var(--ink-mute);font-weight:600;line-height:1.35}
+.tile .v{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .k{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.tile.utama{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tile.utama .l,.tile.utama .k{color:rgba(255,255,255,.72)}
+.tile.utama .v{color:var(--gold-400)}
+
+.grafik{position:relative;margin-top:6px}
+.grafik svg{display:block;width:100%;overflow:visible}
+.grafik .sumbu text{font-size:11px;fill:var(--ink-mute);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.grafik .kisi{stroke:rgba(26,29,46,.08);stroke-width:1}
+.grafik .nol{stroke:rgba(26,29,46,.3);stroke-width:1}
+.grafik .garis{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.legenda button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.legenda button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legenda i{width:16px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:150px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.tip span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.tip i{width:10px;height:3px;border-radius:2px;display:block}
+.tip em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.jendela{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.jendela .f{flex:1;min-width:140px}
+.jendela input[type=range]{padding:0;min-height:36px;accent-color:var(--navy-900)}
+
+
+.kosong{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink-3)}
+.kosong b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:4px}
+progress{width:100%;height:8px;accent-color:var(--gold-700);margin-top:10px}
+
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-radius:var(--r);padding:28px 26px;margin-bottom:16px}
+.hero h2{font-family:var(--serif);font-size:38px;line-height:1.05;font-weight:700;max-width:22ch;text-wrap:balance}
+.hero p{color:rgba(255,255,255,.78);max-width:70ch;margin-top:10px}
+.aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.aksi button{text-align:left;border:1px solid rgba(201,169,110,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.aksi button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.aksi strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-400)}
+.aksi span{font-size:13px;color:rgba(255,255,255,.78)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.isi ul,.isi ol{margin:6px 0 6px 20px}.isi li{margin:3px 0}
+.isi p{margin:6px 0;max-width:78ch}.isi h3{font-family:var(--serif);font-size:20px;margin:16px 0 2px}
+.isi code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rumus{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px;overflow-x:auto}
+
+@media (max-width:900px){.kerja{grid-template-columns:1fr}.hero h2{font-size:30px}.wrap{padding:14px 14px 36px}.top-in{padding:12px 14px}.card{padding:15px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top,.kiri,.nav,.btn,.legenda,.jendela,.skip,.tak-cetak{display:none!important}
+  .wrap{padding:0;max-width:none}.kerja{display:block}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  section[data-view="beranda"],section[data-view="metode"],.kosong{display:none!important}
+  .gulir{overflow:visible}.gulir table{min-width:0}
+  h3.sub{break-after:avoid}.grafik,svg{break-inside:avoid}
+  table.rapat{font-size:10px}table.rapat th{font-size:9px}table.rapat td.n{white-space:normal}
+  table.rapat th,table.rapat td{padding-left:4px;padding-right:4px}
+  .cetak-saja{display:block!important}
+}
+.cetak-saja{display:none}
+/* khusus Lab Prakiraan Beban */
+.tabel-isi td{padding:4px 5px}
+.tabel-isi input[type=number],.tabel-isi input[type=text]{width:100%;min-width:74px;border:1px solid var(--line-2);border-radius:7px;padding:5px 7px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;min-height:32px}
+.tabel-isi input.teks{text-align:left}
+.tabel-isi input[readonly]{background:var(--cream);color:var(--ink-3)}
+.tabel-isi input:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(201,169,110,.22)}
+.pilih-baris{flex-direction:row;flex-wrap:wrap}
+.pilih-baris label{flex:1;min-width:88px;justify-content:center}
+.pil{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pil.cukup{background:var(--ok-bg);color:var(--ok)}.pil.siaga{background:var(--warn-bg);color:var(--warn)}.pil.defisit{background:var(--bad-bg);color:var(--bad)}
+.tornado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(90px,1fr) auto;gap:8px 10px;align-items:center;font-size:12.5px}
+.tornado .t-nama{color:var(--ink-2);line-height:1.3}
+.tornado .rel{position:relative;height:16px;background:var(--cream);border-radius:5px}
+.tornado .isi{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--s1)}
+.tornado .tengah{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(26,29,46,.45)}
+.tornado .t-angka{font-size:11.5px;color:var(--ink-3);white-space:nowrap;text-align:right}
+#tabel-skenario input{min-width:54px;padding-left:4px;padding-right:6px}
+#tabel-skenario td:first-child{line-height:1.3}
+.baru{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:8px}
+.baru-atas{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.baru-atas input[type=checkbox]{accent-color:var(--navy-900);width:16px;height:16px;flex:none}
+.baru-atas input[type=text]{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;font-weight:600;font-size:13.5px}
+.baru .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+details.kel{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+details.kel summary{cursor:pointer;font-weight:600;display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+a.btn{text-decoration:none}
+@media (max-width:560px){.tornado{grid-template-columns:1fr}.tornado .t-angka{text-align:left;margin-bottom:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 16l4-5 3 3 4-7 5 6"/><path d="M15 7h1M18 10.5h1" stroke-dasharray="1.5 2"/></svg></div>
+    <div class="brand">
+      <h1>Lab Prakiraan Beban</h1>
+      <p>Prakiraan kebutuhan listrik sistem pulau, dari data penjualan sampai profil 8.760 jam</p>
+    </div>
+    <div class="top-sp"></div>
+    <nav class="nav" role="tablist" aria-label="Bagian lab">
+      <button role="tab" data-buka="beranda" aria-selected="true">Beranda</button>
+      <button role="tab" data-buka="data" aria-selected="false">Data</button>
+      <button role="tab" data-buka="prakiraan" aria-selected="false">Prakiraan</button>
+      <button role="tab" data-buka="profil" aria-selected="false">Profil per jam</button>
+      <button role="tab" data-buka="metode" aria-selected="false">Metode &amp; asumsi</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="utama">
+
+<!-- ───────────── BERANDA ───────────── -->
+<section data-view="beranda">
+  <div class="hero">
+    <h2>Berapa beban yang harus dilayani sepuluh tahun lagi?</h2>
+    <p>Sebelum menentukan ukuran PLTS dan baterai, Anda perlu angka beban yang bisa dipertanggungjawabkan. Lab ini menghitung prakiraan dengan tiga metode, menjalankannya untuk tiga skenario, mengujinya terhadap data lama, lalu mengubah hasilnya menjadi profil per jam yang siap dipakai di Lab Analisis PLTS + Baterai.</p>
+    <div class="aksi">
+      <button type="button" data-buka="data"><strong>1. Periksa data</strong><span>Penjualan, pelanggan, penduduk, PDRB, dan beban puncak sepuluh tahun terakhir.</span></button>
+      <button type="button" data-buka="prakiraan"><strong>2. Buat prakiraan</strong><span>Tren, ekonometrik, dan end-use untuk skenario rendah, dasar, dan tinggi.</span></button>
+      <button type="button" data-buka="profil"><strong>3. Susun profil per jam</strong><span>Profil 8.760 jam tahun target, lalu kirim ke Lab Analisis PLTS + Baterai.</span></button>
+    </div>
+  </div>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Yang bisa Anda kerjakan</h2>
+      <ul>
+        <li><b>Bandingkan tiga metode.</b> Tren deret waktu, regresi ekonometrik, dan hitungan end-use dari bawah memberi angka yang berbeda. Selisihnya memberi tahu seberapa yakin Anda boleh pada hasilnya.</li>
+        <li><b>Jalankan tiga skenario.</b> Rendah, dasar, dan tinggi dengan asumsi pertumbuhan ekonomi, penduduk, elektrifikasi, dan beban baru yang bisa Anda ganti.</li>
+        <li><b>Uji balik.</b> Sembunyikan beberapa tahun terakhir, ramalkan, lalu bandingkan dengan angka sebenarnya (MAPE, bias, RMSE).</li>
+        <li><b>Lihat neraca daya.</b> Kapan beban puncak melewati daya mampu, dan kapan kriteria N−1 mulai tidak terpenuhi.</li>
+        <li><b>Susun profil per jam.</b> Dari bentuk langgam beban, dari berkas langgam Anda sendiri, atau dirakit dari daftar peralatan tiap kelompok pengguna.</li>
+      </ul>
+    </article>
+    <article class="card isi">
+      <h2>Kasus contoh: sistem pulau Rote Ndao</h2>
+      <p>Lab dibuka dengan kasus sebuah sistem kelistrikan pulau berbeban puncak sekitar 6 MW yang dipasok PLTD, dengan rencana menambah PLTS dan baterai. Kasus ini diberi nama Rote Ndao supaya konteksnya nyata.</p>
+      <div class="catatan warn"><b>Semua angka di kasus ini adalah angka contoh untuk latihan</b>, bukan data resmi PLN, BPS, atau pemerintah daerah. Besarannya hanya dikalibrasi ke kisaran sebuah sistem pulau kecil. Untuk studi sungguhan, ganti dengan data Anda di tab Data.</div>
+      <p class="ket">Hasil prakiraan bersifat indikatif. Prakiraan beban tidak pernah tepat; yang bisa diusahakan adalah rentangnya masuk akal dan asumsinya tertulis jelas.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── DATA ───────────── -->
+<section data-view="data" hidden>
+  <div class="card">
+    <h2><span class="no">1</span>Data riwayat tahunan</h2>
+    <p class="ket">Satu baris per tahun, berurutan tanpa lompatan, minimal 5 tahun. Energi terjual dalam MWh, beban puncak dalam kW. PDRB riil boleh berupa indeks (tahun pertama = 100) atau rupiah harga konstan; yang penting satuannya sama di semua tahun.</p>
+    <div class="baris">
+      <button type="button" class="btn dark" id="muat-contoh">Muat contoh Rote Ndao</button>
+      <button type="button" class="btn" id="tambah-tahun">Tambah tahun</button>
+      <button type="button" class="btn" id="hapus-tahun">Hapus tahun terakhir</button>
+      <button type="button" class="btn" id="buka-tempel" aria-expanded="false" aria-controls="kotak-tempel">Tempel dari Excel</button>
+    </div>
+    <div id="kotak-tempel" class="catatan" hidden>
+      <label for="tempel"><b>Tempel tabel.</b> Salin enam kolom dari Excel: tahun, energi terjual (MWh), pelanggan, penduduk, PDRB riil, beban puncak (kW). Kolom beban puncak boleh kosong.</label>
+      <textarea id="tempel" rows="5" style="width:100%;margin-top:8px;border:1px solid var(--line-2);border-radius:9px;padding:8px;font:12.5px/1.5 ui-monospace,Menlo,monospace" placeholder="2015	17800	21500	131400	100	3820"></textarea>
+      <div class="baris"><button type="button" class="btn pri" id="pakai-tempel">Pakai data ini</button></div>
+    </div>
+    <div class="gulir" style="margin-top:12px">
+      <table class="tabel-isi" id="tabel-riwayat" aria-label="Data riwayat tahunan">
+        <thead><tr><th class="n">Tahun</th><th class="n">Energi terjual [MWh]</th><th class="n">Pelanggan</th><th class="n">Penduduk [jiwa]</th><th class="n">PDRB riil</th><th class="n">Beban puncak [kW]</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="status" id="status-data" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="dua">
+    <div class="card">
+      <h2><span class="no">2</span>Sistem</h2>
+      <div class="grid">
+        <div class="f wide"><label for="k-nama">Nama kasus</label><input id="k-nama" type="text" maxlength="80" style="text-align:left"></div>
+        <div class="f"><label for="k-susut">Susut jaringan <span class="u">[%]</span></label><input id="k-susut" type="number" min="0" max="40" step="0.5"></div>
+        <div class="f"><label for="k-orang">Orang per rumah tangga</label><input id="k-orang" type="number" min="1" max="10" step="0.1"></div>
+        <div class="f"><label for="k-porsi">Pelanggan rumah tangga <span class="u">[% pelanggan]</span></label><input id="k-porsi" type="number" min="30" max="100" step="1"></div>
+        <div class="f"><label for="k-mampu">Daya mampu <span class="u">[kW]</span></label><input id="k-mampu" type="number" min="0" step="50"></div>
+        <div class="f"><label for="k-unit">Unit terbesar <span class="u">[kW]</span></label><input id="k-unit" type="number" min="0" step="50"></div>
+      </div>
+      <h3 class="sub">Porsi penjualan per sektor di tahun terakhir</h3>
+      <div class="grid">
+        <div class="f"><label for="s-rt">Rumah tangga <span class="u">[%]</span></label><input id="s-rt" type="number" min="0" max="100" step="1"></div>
+        <div class="f"><label for="s-bisnis">Bisnis <span class="u">[%]</span></label><input id="s-bisnis" type="number" min="0" max="100" step="1"></div>
+        <div class="f"><label for="s-publik">Publik dan sosial <span class="u">[%]</span></label><input id="s-publik" type="number" min="0" max="100" step="1"></div>
+        <div class="f"><label for="s-industri">Industri <span class="u">[%]</span></label><input id="s-industri" type="number" min="0" max="100" step="1"></div>
+      </div>
+      <p class="ket">Susut adalah selisih energi yang dibangkitkan dengan yang terjual. Produksi = penjualan ÷ (1 − susut). Daya mampu dan unit terbesar dipakai di neraca daya.</p>
+    </div>
+    <div class="card">
+      <h2>Ringkasan riwayat</h2>
+      <div class="tiles" id="ubin-riwayat"></div>
+      <div id="g-riwayat"></div>
+      <p class="ket" id="ket-riwayat"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PRAKIRAAN + PROFIL ───────────── -->
+<div class="kerja" id="kerja" hidden>
+<div class="kiri">
+
+  <div class="card">
+    <h2>Skenario yang ditampilkan</h2>
+    <div class="pilih pilih-baris" role="radiogroup" aria-label="Skenario yang ditampilkan">
+      <label><input type="radio" name="pilih" value="rendah"> Rendah</label>
+      <label><input type="radio" name="pilih" value="dasar" checked> Dasar</label>
+      <label><input type="radio" name="pilih" value="tinggi"> Tinggi</label>
+    </div>
+    <p class="ket">Grafik tiga skenario selalu menampilkan ketiganya. Rincian metode, sektor, sensitivitas, dan profil per jam mengikuti pilihan ini.</p>
+  </div>
+
+  <!-- khusus tab Prakiraan -->
+  <div data-sisi="prakiraan">
+  <div class="card">
+    <h2><span class="no">1</span>Metode</h2>
+    <div class="grid">
+      <div class="f"><label for="cakrawala">Prakiraan sampai tahun</label><input id="cakrawala" type="number" step="1" value="2035"></div>
+      <div class="f"><label for="tren">Metode tren</label><select id="tren"><option value="linear">Tren linear</option><option value="eksponensial">Pertumbuhan majemuk</option><option value="holt">Pemulusan Holt</option><option value="holt-redam" selected>Holt teredam</option></select></div>
+    </div>
+    <h3 class="sub">Penggerak regresi ekonometrik</h3>
+    <div class="pilih">
+      <label><input type="checkbox" name="penggerak" value="pdrb" checked> PDRB riil</label>
+      <label><input type="checkbox" name="penggerak" value="pelanggan"> Jumlah pelanggan</label>
+      <label><input type="checkbox" name="penggerak" value="penduduk"> Penduduk</label>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="f"><label for="metode">Angka yang dipakai</label><select id="metode"><option value="gabungan" selected>Gabungan tiga metode</option><option value="tren">Tren</option><option value="ekonometrik">Ekonometrik</option><option value="enduse">End-use</option></select></div>
+      <div class="f"><label for="bobot">Bobot gabungan</label><select id="bobot"><option value="rata" selected>Rata-rata sama</option><option value="galat">Dari hasil uji balik</option></select></div>
+      <div class="f"><label for="tahan">Uji balik: tahun ditahan</label><input id="tahan" type="number" min="1" max="5" step="1" value="3"></div>
+    </div>
+    <p class="ket">Angka yang dipakai menentukan energi yang diteruskan ke produksi, beban puncak, neraca daya, dan profil per jam.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">2</span>Asumsi skenario</h2>
+    <div class="gulir">
+      <table class="tabel-isi" id="tabel-skenario" aria-label="Asumsi tiga skenario" style="min-width:0">
+        <thead><tr><th>Asumsi [% per tahun]</th><th class="n">Rendah</th><th class="n">Dasar</th><th class="n">Tinggi</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="ket">Rasio elektrifikasi dan susut diisi sebagai nilai di tahun terakhir prakiraan (%), bukan pertumbuhan. Elastisitas sektor bisnis, publik, dan industri terhadap PDRB ada di tab Metode &amp; asumsi.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">3</span>Beban baru</h2>
+    <p class="ket" style="margin-top:0">Pelanggan besar yang belum ada di data riwayat, misalnya cold storage atau pabrik. Daftar ini milik skenario <b id="nama-pilih">Dasar</b>.</p>
+    <div id="daftar-baru"></div>
+    <div class="baris"><button type="button" class="btn" id="tambah-baru">Tambah beban baru</button></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">4</span>Rencana tambahan pembangkit</h2>
+    <div class="grid">
+      <div class="f"><label for="tambah-kw">Tambahan daya mampu <span class="u">[kW]</span></label><input id="tambah-kw" type="number" min="0" step="100" value="0"></div>
+      <div class="f"><label for="tambah-tahun-kw">Mulai tahun</label><input id="tambah-tahun-kw" type="number" step="1" value="2027"></div>
+    </div>
+    <p class="ket">Dipakai di neraca daya. PLTS tanpa baterai tidak menambah daya mampu pada puncak malam; isi dengan daya yang benar-benar tersedia saat beban puncak.</p>
+  </div>
+  </div>
+
+  <!-- khusus tab Profil per jam -->
+  <div data-sisi="profil" hidden>
+  <div class="card">
+    <h2><span class="no">1</span>Tahun dan bentuk</h2>
+    <div class="grid">
+      <div class="f"><label for="tahun-target">Tahun target</label><select id="tahun-target"></select></div>
+      <div class="f"><label for="bentuk-sumber">Bentuk harian</label><select id="bentuk-sumber"></select></div>
+      <div class="f"><label for="akhir-pekan">Akhir pekan <span class="u">[% hari kerja]</span></label><input id="akhir-pekan" type="number" min="50" max="130" step="1" value="97"></div>
+      <div class="f"><label for="var-hari">Variasi antarhari <span class="u">[%]</span></label><input id="var-hari" type="number" min="0" max="30" step="0.5" value="3"></div>
+      <div class="f"><label for="var-jam">Variasi antarjam <span class="u">[%]</span></label><input id="var-jam" type="number" min="0" max="30" step="0.5" value="2"></div>
+      <div class="f"><label for="benih">Benih acak</label><input id="benih" type="number" min="1" step="1" value="1"></div>
+    </div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:600;font-size:13px">Faktor bulan (1,00 = rata-rata)</summary>
+      <div class="grid" id="faktor-bulan" style="grid-template-columns:repeat(auto-fill,minmax(76px,1fr));margin-top:8px"></div>
+    </details>
+    <p class="ket">Variasi acak membuat tiap hari berbeda, sehingga beban puncak setahun lebih tinggi daripada puncak hari rata-rata. Benih yang sama selalu menghasilkan profil yang sama.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">2</span>Langgam beban sendiri</h2>
+    <div class="baris" style="margin-top:6px">
+      <button type="button" class="btn" id="pilih-langgam">Unggah langgam (CSV / Excel)</button>
+      <input type="file" id="berkas-langgam" accept=".csv,.txt,.xlsx" hidden>
+      <button type="button" class="btn bulat" id="bantuan-langgam" aria-expanded="false" aria-controls="format-langgam" title="Format berkas">?</button>
+    </div>
+    <div id="format-langgam" class="catatan" hidden>
+      <b>Format berkas.</b> Dua tata letak diterima:
+      <ul style="margin:6px 0 0 18px">
+        <li>Tabel langgam: 24 baris jam (berlabel 01.00 sampai 24.00 atau 0 sampai 23) dan satu kolom per hari. Baris judul boleh ada. Pada berkas Excel, semua lembar dibaca dan dirata-ratakan.</li>
+        <li>Satu kolom beban per jam, panjangnya kelipatan 24 (misalnya 8.760 baris).</li>
+      </ul>
+      Satuannya bebas (kW atau MW) karena yang diambil hanya bentuknya; besarnya mengikuti prakiraan energi.
+    </div>
+    <p class="status" id="status-langgam" role="status" aria-live="polite">Belum ada langgam yang diunggah.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">3</span>Rakit dari peralatan</h2>
+    <p class="ket" style="margin-top:0">Untuk desa atau pulau yang belum punya data langgam. Isi kelompok pengguna dan peralatannya; lab mengacak jam nyala tiap alat di dalam jendela waktunya lalu menjumlahkannya.</p>
+    <div id="kelompok"></div>
+    <div class="baris">
+      <button type="button" class="btn" id="tambah-kelompok">Tambah kelompok</button>
+      <button type="button" class="btn dark" id="rakit">Rakit profil</button>
+    </div>
+    <p class="status" id="status-rakit" role="status" aria-live="polite"></p>
+  </div>
+  </div>
+</div>
+
+<div class="kanan">
+  <!-- ── hasil prakiraan ── -->
+  <section data-view="prakiraan" hidden>
+    <div id="salah-prakiraan" class="card" hidden></div>
+    <div id="isi-prakiraan">
+      <div class="card">
+        <h2>Hasil prakiraan</h2>
+        <p class="ket" id="ket-hasil" style="margin-top:0"></p>
+        <div class="tiles" id="ubin-hasil"></div>
+        <h3 class="sub">Energi terjual, tiga skenario</h3>
+        <div id="g-skenario"></div>
+        <h3 class="sub">Perbandingan metode, skenario <span data-nama-pilih>Dasar</span></h3>
+        <div id="g-metode"></div>
+        <p class="ket" id="ket-metode"></p>
+      </div>
+
+      <div class="card">
+        <h2>Tabel per tahun, skenario <span data-nama-pilih>Dasar</span></h2>
+        <div class="gulir"><table class="rapat" id="tabel-tahun"></table></div>
+      </div>
+
+      <div class="dua">
+        <div class="card">
+          <h2>Model tren dan regresi</h2>
+          <div id="isi-model"></div>
+        </div>
+        <div class="card">
+          <h2>Rincian end-use</h2>
+          <div class="gulir"><table id="tabel-sektor" style="min-width:0"></table></div>
+          <p class="ket" id="ket-sektor"></p>
+        </div>
+      </div>
+
+      <div class="dua">
+        <div class="card">
+          <h2>Uji balik</h2>
+          <div id="isi-ujibalik"></div>
+        </div>
+        <div class="card">
+          <h2>Uji sensitivitas</h2>
+          <p class="ket" id="ket-sensitivitas" style="margin-top:0"></p>
+          <div id="isi-sensitivitas"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Neraca daya</h2>
+        <p class="ket" id="ket-neraca" style="margin-top:0"></p>
+        <div id="g-neraca"></div>
+        <div class="gulir" style="margin-top:8px"><table class="rapat" id="tabel-neraca"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── profil per jam ── -->
+  <section data-view="profil" hidden>
+    <div class="card">
+      <h2>Profil per jam tahun target</h2>
+      <p class="ket" id="ket-profil" style="margin-top:0"></p>
+      <div class="tiles" id="ubin-profil"></div>
+      <div class="baris">
+        <button type="button" class="btn pri" id="kirim">Kirim ke Lab Analisis PLTS + Baterai</button>
+        <a class="btn" id="buka-pvbess" href="pv-bess.html?dari=prakiraan" target="_blank" rel="noopener">Buka Lab Analisis PLTS + Baterai</a>
+        <button type="button" class="btn" id="unduh">Unduh CSV 8.760 jam</button>
+      </div>
+      <p class="status" id="status-kirim" role="status" aria-live="polite"></p>
+    </div>
+    <div class="dua">
+      <div class="card">
+        <h2>Hari rata-rata</h2>
+        <div id="g-hari"></div>
+        <p class="ket">Garis rata-rata, tertinggi, dan terendah tiap jam sepanjang tahun, di sisi pembangkitan (sudah termasuk susut).</p>
+      </div>
+      <div class="card">
+        <h2>Kurva durasi beban</h2>
+        <div id="g-ldc"></div>
+        <p class="ket" id="ket-ldc"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Tujuh hari</h2>
+      <div class="jendela">
+        <div class="f"><label for="minggu-mulai">Mulai hari ke-<span id="lbl-minggu">1</span></label><input id="minggu-mulai" type="range" min="0" max="358" step="1" value="0"></div>
+      </div>
+      <div id="g-minggu"></div>
+    </div>
+    <div class="dua">
+      <div class="card">
+        <h2>Energi per bulan</h2>
+        <div id="g-bulan"></div>
+      </div>
+      <div class="card">
+        <h2>Hasil rakitan peralatan</h2>
+        <div id="isi-rakit"><div class="kosong"><b>Belum dirakit</b>Tekan Rakit profil di kolom kiri untuk melihat profil dari daftar peralatan.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ───────────── METODE ───────────── -->
+<section data-view="metode" hidden>
+  <div class="dua">
+    <article class="card isi">
+      <h2>Tiga metode prakiraan</h2>
+      <h3>1. Tren deret waktu</h3>
+      <p>Hanya melihat pola penjualan masa lalu. Empat pilihan: garis lurus, pertumbuhan majemuk (garis lurus pada logaritma), pemulusan Holt, dan Holt teredam yang trennya melandai.</p>
+      <div class="rumus">Linear: E<sub>t</sub> = a + b·t &nbsp;·&nbsp; Majemuk: E<sub>t</sub> = E<sub>0</sub>·(1 + g)<sup>t</sup><br>Holt: level L<sub>t</sub> = α·E<sub>t</sub> + (1 − α)(L<sub>t−1</sub> + φ·T<sub>t−1</sub>), tren T<sub>t</sub> = β(L<sub>t</sub> − L<sub>t−1</sub>) + (1 − β)·φ·T<sub>t−1</sub></div>
+      <p>Kelebihannya cepat dan tidak butuh data lain. Kelemahannya buta terhadap perubahan struktur: tren tidak tahu bahwa pabrik baru akan masuk atau pertumbuhan ekonomi melambat.</p>
+      <h3>2. Ekonometrik</h3>
+      <p>Menghubungkan penjualan dengan penggeraknya lewat regresi kuadrat terkecil pada logaritma. Koefisiennya langsung dibaca sebagai elastisitas: kenaikan 1% penggerak menaikkan penjualan sekian persen.</p>
+      <div class="rumus">ln E = c + e<sub>1</sub>·ln PDRB + e<sub>2</sub>·ln Pelanggan + …</div>
+      <p>Periksa tiga hal sebelum percaya: tanda elastisitas masuk akal (positif), nilai t di atas kira-kira 2, dan VIF di bawah 10. VIF tinggi berarti penggerak saling meniru, sehingga elastisitas masing-masing tidak bisa dipisahkan walaupun R² tampak bagus.</p>
+      <h3>3. End-use dari bawah</h3>
+      <p>Menyusun kebutuhan per sektor dari jumlah pemakai kali pemakaian tiap pemakai, lalu menambahkan beban baru yang sudah diketahui.</p>
+      <div class="rumus">Rumah tangga = penduduk ÷ orang per rumah tangga × rasio elektrifikasi × kWh per pelanggan<br>Sektor lain<sub>t</sub> = sektor lain<sub>t−1</sub> × (1 + elastisitas × pertumbuhan PDRB)<br>Total = (rumah tangga + bisnis + publik + industri) × (1 − efisiensi)<sup>t</sup> + beban baru</div>
+      <div class="grid" style="margin-top:8px">
+        <div class="f"><label for="el-bisnis">Elastisitas bisnis</label><input id="el-bisnis" type="number" min="0" max="3" step="0.1"></div>
+        <div class="f"><label for="el-publik">Elastisitas publik</label><input id="el-publik" type="number" min="0" max="3" step="0.1"></div>
+        <div class="f"><label for="el-industri">Elastisitas industri</label><input id="el-industri" type="number" min="0" max="3" step="0.1"></div>
+      </div>
+      <p class="ket">Elastisitas sektor berlaku untuk ketiga skenario.</p>
+    </article>
+    <article class="card isi">
+      <h2>Dari energi ke daya</h2>
+      <div class="rumus">Produksi = penjualan ÷ (1 − susut)<br>Faktor beban = produksi ÷ (beban puncak × 8.760 jam)<br>Cadangan = daya mampu − beban puncak &nbsp;·&nbsp; Kriteria N−1: cadangan ≥ unit terbesar</div>
+      <p>Beban puncak tidak diramalkan terpisah. Lab membagi energi setahun ke 8.760 jam memakai bentuk harian, faktor bulan, faktor akhir pekan, dan variasi acak, lalu mengambil jam tertinggi. Beban baru ditambahkan dengan polanya sendiri, sehingga pabrik yang bekerja siang menaikkan faktor beban sistem yang puncaknya malam.</p>
+      <h3>Uji balik</h3>
+      <div class="rumus">MAPE = rata-rata |ramalan − aktual| ÷ aktual &nbsp;·&nbsp; Bias = rata-rata (ramalan − aktual) ÷ aktual</div>
+      <p>MAPE mengukur besar kesalahan; bias menunjukkan arahnya (positif = ramalan ketinggian). Pada uji balik, metode ekonometrik dan end-use memakai penggerak yang sebenarnya terjadi, jadi angkanya menguji bentuk model, bukan kemampuan menebak PDRB.</p>
+      <h3>Rakitan peralatan</h3>
+      <p>Tiap alat punya daya, lama nyala per hari, dan jendela waktu. Lab mengacak jam nyala tiap alat untuk tiap pengguna dan tiap hari, lalu menjumlahkannya. Hasilnya menunjukkan mengapa puncak gabungan lebih kecil daripada jumlah daya semua alat.</p>
+      <h3>Asal metode</h3>
+      <p>Fungsi lab ini meniru cara kerja beberapa alat yang metodenya dipublikasikan: regresi seperti pada Simple-E, permintaan end-use seperti pada MAED (IAEA) dan LEAP (Stockholm Environment Institute), beban sintetis dengan variasi acak seperti pada HOMER, dan rakitan peralatan stokastik seperti pada RAMP (Lombardi dkk., <i>Energy</i>, 2019). Kodenya ditulis sendiri oleh Electra Skill Academy; lab ini tidak berafiliasi dengan pembuat alat-alat tersebut dan angkanya bisa berbeda.</p>
+      <div class="catatan warn"><b>Batasan.</b> Model tahunan dengan data sepuluh tahun punya derajat bebas yang sedikit, jadi statistiknya rapuh. Profil per jam di sini sintetis. Untuk studi kelayakan, pakai langgam terukur dan bahas asumsi dengan pemilik sistem.</div>
+    </article>
+  </div>
+</section>
+</main>
+
+<script src="prakiraan-beban-engine.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const E = window.PRAKIRAAN;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const F = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const salin = (o) => JSON.parse(JSON.stringify(o));
+const nilaiF = (id, d = 0) => E.num(F(id).value, d);
+const KUNCI_KIRIM = 'esa_profil_beban_v1';
+
+const WARNA = { riwayat: '#1a1d2e', tren: '#257de0', ekonometrik: '#f47230', enduse: '#00b894', gabungan: '#6a4ce2', rendah: '#00b894', dasar: '#257de0', tinggi: '#f47230' };
+const NAMA_METODE = { tren: 'Tren', ekonometrik: 'Ekonometrik', enduse: 'End-use', gabungan: 'Gabungan' };
+const SKEN = ['rendah', 'dasar', 'tinggi'];
+const BARIS_SKENARIO = [
+  ['pdrb', 'Pertumbuhan PDRB riil', 0.1], ['penduduk', 'Pertumbuhan penduduk', 0.1], ['intensitasRT', 'Kenaikan kWh per pelanggan rumah tangga', 0.1],
+  ['efisiensi', 'Penghematan dari efisiensi', 0.1], ['re', 'Rasio elektrifikasi di tahun akhir [%]', 0.5], ['susutAkhir', 'Susut di tahun akhir [%]', 0.5]
+];
+const KOLOM = ['tahun', 'jual', 'pelanggan', 'penduduk', 'pdrb', 'puncak'];
+
+const state = { kasus: salin(E.KASUS_ROTE), sk: salin(E.SKENARIO_ROTE), pilih: 'dasar', kelompok: salin(E.KELOMPOK_DESA), bentukSendiri: null, rakit: null, hasil: null, profil: null, bulan: E.BULAN_CONTOH.slice(), tab: 'beranda' };
+
+/* ───────────── format ───────────── */
+const angka = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, '−') : '–';
+const persen = (v, d = 1) => Number.isFinite(v) ? angka(v, d) + '%' : '–';
+const pesan = (id, teks, jenis) => { const el = F(id); el.textContent = teks || ''; el.className = 'status' + (jenis ? ' ' + jenis : ''); };
+const ubin = (l, v, k, utama) => `<div class="tile${utama ? ' utama' : ''}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${k ? `<div class="k">${esc(k)}</div>` : ''}</div>`;
+const tanggal = (hari) => { const h = ((Math.round(hari) % 365) + 365) % 365, b = E.bulanDari(h); let awal = 0; for (let i = 0; i < b; i++) awal += E.HARI_BULAN[i]; return `${h - awal + 1} ${E.NAMA_BULAN[b]}`; };
+const jamTeks = (j) => String(j).padStart(2, '0') + '.00';
+
+/* ───────────── navigasi ───────────── */
+function buka(nama) {
+  state.tab = nama;
+  $$('.nav button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.buka === nama)));
+  const kerja = nama === 'prakiraan' || nama === 'profil';
+  F('kerja').hidden = !kerja;
+  $$('section[data-view]').forEach((s) => { s.hidden = s.dataset.view !== nama; });
+  $$('[data-sisi]').forEach((s) => { s.hidden = s.dataset.sisi !== nama; });
+  if (nama === 'profil') tampilProfil();
+  requestAnimationFrame(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()));
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+/* ───────────── membaca teks tabel ───────────── */
+// Menentukan arti titik dan koma sekali untuk seluruh teks, lalu mengubah tiap sel menjadi angka.
+function bacaTeks(teks) {
+  const baris = String(teks || '').split(/\r?\n/).filter((b) => b.trim());
+  const pemisah = baris.some((b) => b.includes('\t')) ? '\t' : (baris.some((b) => b.includes(';')) ? ';' : ',');
+  const sel = baris.map((b) => b.split(pemisah).map((c) => c.trim().replace(/^"|"$/g, '').replace(/\s/g, '')));
+  const semua = sel.flat().filter((c) => /\d/.test(c));
+  const komaDesimal = pemisah !== ',' && semua.some((c) => /\d,\d/.test(c));
+  const bertitik = semua.filter((c) => c.includes('.'));
+  const titikRibuan = komaDesimal || (pemisah !== ',' && bertitik.length >= 3 && bertitik.every((c) => /^-?\d{1,3}(\.\d{3})+$/.test(c)));
+  const kePecahan = (c) => { let s = c; if (titikRibuan) s = s.replace(/\./g, ''); if (komaDesimal) s = s.replace(',', '.'); const n = s === '' ? NaN : Number(s); return Number.isFinite(n) ? n : NaN; };
+  return sel.map((r) => r.map(kePecahan));
+}
+async function bukaZip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('bukan berkas .xlsx yang sah');
+  const n = dv.getUint16(e + 10, true); let o = dv.getUint32(e + 16, true); const isi = {};
+  for (let i = 0; i < n; i++) {
+    const metode = dv.getUint16(o + 10, true), ukuran = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true), xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lokal = dv.getUint32(o + 42, true);
+    isi[td.decode(u8.subarray(o + 46, o + 46 + nl))] = { metode, ukuran, lokal }; o += 46 + nl + xl + cl;
+  }
+  const ambil = async (nama) => {
+    const f = isi[nama]; if (!f) return null;
+    const mulai = f.lokal + 30 + dv.getUint16(f.lokal + 26, true) + dv.getUint16(f.lokal + 28, true), data = u8.subarray(mulai, mulai + f.ukuran);
+    if (f.metode === 0) return td.decode(data);
+    return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+  return { ambil, nama: Object.keys(isi) };
+}
+// Membaca semua lembar .xlsx menjadi larik baris berisi angka (sel teks menjadi NaN kecuali berupa angka).
+async function bacaXlsx(buf) {
+  const zip = await bukaZip(buf), xml = (t) => new DOMParser().parseFromString(t, 'application/xml');
+  const ss = await zip.ambil('xl/sharedStrings.xml'), teks = ss ? [...xml(ss).getElementsByTagName('si')].map((s) => [...s.getElementsByTagName('t')].map((t) => t.textContent).join('')) : [];
+  const lembar = zip.nama.filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+  const hasil = [];
+  for (const nama of lembar) {
+    const baris = [];
+    for (const r of xml(await zip.ambil(nama)).getElementsByTagName('row')) {
+      const sel = [];
+      for (const c of r.getElementsByTagName('c')) {
+        const huruf = (c.getAttribute('r') || '').replace(/\d+/g, ''); let k = 0; for (const h of huruf) k = k * 26 + (h.charCodeAt(0) - 64);
+        const v = c.getElementsByTagName('v')[0], is = c.getElementsByTagName('is')[0];
+        let isiSel = v ? v.textContent : (is ? is.textContent : '');
+        if (c.getAttribute('t') === 's') isiSel = teks[parseInt(isiSel, 10)] || '';
+        const n = String(isiSel).trim() === '' ? NaN : Number(String(isiSel).trim().replace(',', '.'));
+        sel[Math.max(0, k - 1)] = Number.isFinite(n) ? n : NaN;
+      }
+      baris.push(Array.from(sel, (x) => (x == null ? NaN : x)));
+    }
+    hasil.push(baris);
+  }
+  return hasil;
+}
+
+/* ───────────── tab Data ───────────── */
+function tataRiwayat() {
+  const k = state.kasus;
+  $('#tabel-riwayat tbody').innerHTML = k.tahun.map((t, i) => `<tr>${KOLOM.map((c) => `<td><input type="number" step="any" data-kol="${c}" data-i="${i}" value="${k[c] && k[c][i] != null ? k[c][i] : ''}" aria-label="${c} ${t}"${c === 'tahun' && i > 0 ? ' readonly tabindex="-1"' : ''}></td>`).join('')}</tr>`).join('');
+  F('k-nama').value = k.nama || ''; F('k-susut').value = k.susut; F('k-orang').value = k.orangPerRT; F('k-porsi').value = Math.round(k.porsiPelangganRT * 100);
+  F('k-mampu').value = k.dayaMampu; F('k-unit').value = k.unitTerbesar;
+  ['rt', 'bisnis', 'publik', 'industri'].forEach((s) => { F('s-' + s).value = Math.round(k.sektor[s] * 1000) / 10; });
+}
+function bacaRiwayat() {
+  const k = state.kasus, n = k.tahun.length;
+  $$('#tabel-riwayat input').forEach((inp) => { const c = inp.dataset.kol, i = +inp.dataset.i; if (!k[c]) k[c] = new Array(n).fill(null); k[c][i] = inp.value === '' ? null : E.num(inp.value, NaN); });
+  for (let i = 1; i < n; i++) k.tahun[i] = Math.round(k.tahun[0]) + i;
+  k.nama = F('k-nama').value.trim() || 'Kasus tanpa nama';
+  k.susut = E.clamp(nilaiF('k-susut', 9), 0, 40); k.orangPerRT = E.clamp(nilaiF('k-orang', 4), 1, 10); k.porsiPelangganRT = E.clamp(nilaiF('k-porsi', 92), 30, 100) / 100;
+  k.dayaMampu = Math.max(0, nilaiF('k-mampu', 0)); k.unitTerbesar = Math.max(0, nilaiF('k-unit', 0));
+  ['rt', 'bisnis', 'publik', 'industri'].forEach((s) => { k.sektor[s] = Math.max(0, nilaiF('s-' + s, 0)) / 100; });
+}
+function tampilRiwayat() {
+  const k = state.kasus, n = k.tahun.length, salah = E.periksaKasus(k);
+  if (salah.length) { pesan('status-data', salah.join(' '), 'bad'); F('ubin-riwayat').innerHTML = ''; F('g-riwayat').innerHTML = '<div class="kosong"><b>Data belum lengkap</b>Perbaiki tabel di atas untuk melihat ringkasannya.</div>'; F('ket-riwayat').textContent = ''; return; }
+  const par = E.parameterRiwayat(k), a = E.titikAwal(k), akhir = n - 1;
+  const fbR = k.puncak && k.puncak[akhir] > 0 ? k.jual[akhir] / (1 - k.susut / 100) * 1000 / (k.puncak[akhir] * 8760) : NaN;
+  pesan('status-data', `Terbaca ${n} tahun (${k.tahun[0]}–${k.tahun[akhir]}). Energi terjual ${angka(k.jual[0])}–${angka(k.jual[akhir])} MWh.`, 'ok');
+  F('ubin-riwayat').innerHTML =
+    ubin('Pertumbuhan penjualan', persen(par.pertumbuhanJual) + ' / th', `${k.tahun[0]}–${k.tahun[akhir]}`, true) +
+    ubin('Pertumbuhan pelanggan', persen(par.pertumbuhanPelanggan) + ' / th') +
+    ubin('Pertumbuhan PDRB riil', persen(par.pertumbuhanPDRB) + ' / th') +
+    ubin('kWh per pelanggan rumah tangga', angka(a.kwhRT), `tahun ${k.tahun[akhir]}`) +
+    ubin('Rasio elektrifikasi tersirat', persen(a.re * 100), 'pelanggan rumah tangga ÷ rumah tangga') +
+    ubin('Faktor beban', Number.isFinite(fbR) ? persen(fbR * 100) : '–', Number.isFinite(fbR) ? `tahun ${k.tahun[akhir]}, dari beban puncak` : 'isi beban puncak');
+  grafik(F('g-riwayat'), { judul: 'Energi terjual per tahun', satuan: 'MWh', tinggi: 210, labelX: (i) => String(k.tahun[i]), seri: [{ nama: 'Energi terjual', warna: WARNA.riwayat, data: k.jual.slice() }] });
+  F('ket-riwayat').textContent = `Elastisitas kasar penjualan terhadap PDRB ${angka(par.elastisitas, 2)}: penjualan tumbuh ${angka(par.elastisitas, 2)} kali lebih cepat daripada ekonomi selama masa riwayat.`;
+}
+function pakaiTempel() {
+  const m = bacaTeks(F('tempel').value).map((r) => r.filter((v, i) => i < 6)).filter((r) => r.length >= 5 && r[0] >= 1990 && r[0] <= 2100 && r.slice(1, 5).every((v) => v > 0));
+  if (m.length < 5) return pesan('status-data', `Hanya ${m.length} baris yang terbaca. Butuh minimal 5 tahun dengan kolom tahun, energi, pelanggan, penduduk, dan PDRB.`, 'bad');
+  m.sort((p, q) => p[0] - q[0]);
+  const k = state.kasus; KOLOM.forEach((c, j) => { k[c] = m.map((r) => (Number.isFinite(r[j]) ? r[j] : null)); });
+  k.nama = 'Data tempelan'; tataRiwayat(); F('kotak-tempel').hidden = true; F('buka-tempel').setAttribute('aria-expanded', 'false');
+  semua();
+}
+
+/* ───────────── kolom kiri: skenario dan beban baru ───────────── */
+function tataSkenario() {
+  $('#tabel-skenario tbody').innerHTML = BARIS_SKENARIO.map(([kunci, nama, langkah]) => `<tr><td style="text-align:left;font-size:12.5px">${esc(nama)}</td>${SKEN.map((id) => `<td><input type="number" step="${langkah}" data-sk="${id}" data-kunci="${kunci}" value="${state.sk[id][kunci]}" aria-label="${esc(nama)}, skenario ${id}"></td>`).join('')}</tr>`).join('');
+  const el = state.sk.dasar.elastisitas || {}; F('el-bisnis').value = E.num(el.bisnis, 1); F('el-publik').value = E.num(el.publik, 1); F('el-industri').value = E.num(el.industri, 1);
+}
+function tataBaru() {
+  const sk = state.sk[state.pilih]; F('nama-pilih').textContent = sk.nama;
+  $$('[data-nama-pilih]').forEach((e) => { e.textContent = sk.nama; });
+  F('daftar-baru').innerHTML = (sk.bebanBaru || []).map((b, i) => `<div class="baru">
+    <div class="baru-atas"><input type="checkbox" data-b="${i}" data-f="aktif"${b.aktif === false ? '' : ' checked'} aria-label="Pakai ${esc(b.nama)}"><input type="text" data-b="${i}" data-f="nama" value="${esc(b.nama)}" aria-label="Nama beban baru"><button type="button" class="btn bulat" data-hapus-baru="${i}" title="Hapus" aria-label="Hapus ${esc(b.nama)}">×</button></div>
+    <div class="grid">
+      <div class="f"><label for="bb-tahun-${i}">Tahun masuk</label><input id="bb-tahun-${i}" type="number" step="1" data-b="${i}" data-f="tahun" value="${b.tahun}"></div>
+      <div class="f"><label for="bb-kw-${i}">Daya <span class="u">[kW]</span></label><input id="bb-kw-${i}" type="number" step="50" min="0" data-b="${i}" data-f="kw" value="${b.kw}"></div>
+      <div class="f"><label for="bb-fb-${i}">Faktor beban</label><input id="bb-fb-${i}" type="number" step="0.05" min="0" max="1" data-b="${i}" data-f="fb" value="${b.fb}"></div>
+      <div class="f"><label for="bb-pola-${i}">Pola</label><select id="bb-pola-${i}" data-b="${i}" data-f="bentuk">${Object.keys(E.BENTUK_BARU).map((x) => `<option value="${x}"${x === b.bentuk ? ' selected' : ''}>${esc(E.BENTUK_BARU[x])}</option>`).join('')}</select></div>
+    </div>
+    <p class="small muted" style="margin-top:6px">≈ ${angka(E.num(b.kw) * E.num(b.fb) * 8.76)} MWh per tahun</p></div>`).join('') ||
+    '<p class="muted small" style="margin-top:8px">Skenario ini belum punya beban baru.</p>';
+}
+function bacaSkenario() {
+  $$('#tabel-skenario input').forEach((inp) => { state.sk[inp.dataset.sk][inp.dataset.kunci] = E.num(inp.value, 0); });
+  const el = { bisnis: nilaiF('el-bisnis', 1), publik: nilaiF('el-publik', 1), industri: nilaiF('el-industri', 1) };
+  SKEN.forEach((id) => { state.sk[id].elastisitas = Object.assign({}, el); });
+  const sk = state.sk[state.pilih];
+  $$('#daftar-baru [data-b]').forEach((inp) => { const b = sk.bebanBaru[+inp.dataset.b]; if (!b) return; const f = inp.dataset.f; b[f] = f === 'aktif' ? inp.checked : (f === 'nama' || f === 'bentuk' ? inp.value : E.num(inp.value, 0)); });
+}
+
+/* ───────────── bentuk profil ───────────── */
+function tataBentuk() {
+  const s = F('bentuk-sumber'), kini = s.value || state.kasus.bentuk || 'pulau-malam';
+  s.innerHTML = Object.keys(E.BENTUK).map((id) => `<option value="${id}">${esc(E.BENTUK[id].nama)}</option>`).join('') + (state.bentukSendiri ? `<option value="sendiri">${esc(state.bentukSendiri.asal)}</option>` : '');
+  s.value = [...s.options].some((o) => o.value === kini) ? kini : 'pulau-malam';
+  F('faktor-bulan').innerHTML = E.NAMA_BULAN.map((b, i) => `<div class="f"><label for="fb-${i}">${b}</label><input id="fb-${i}" type="number" min="0.3" max="2" step="0.01" value="${state.bulan[i]}"></div>`).join('');
+}
+function opsiBentuk() {
+  const sumber = F('bentuk-sumber').value, o = { variasiHari: nilaiF('var-hari', 0), variasiJam: nilaiF('var-jam', 0), benih: nilaiF('benih', 1), akhirPekan: nilaiF('akhir-pekan', 97) / 100, bulan: E.NAMA_BULAN.map((_, i) => nilaiF('fb-' + i, 1)) };
+  if (sumber === 'sendiri' && state.bentukSendiri) o.jam = state.bentukSendiri.jam; else o.id = sumber;
+  return o;
+}
+
+/* ───────────── hitung ───────────── */
+function opsi() {
+  const akhir = state.kasus.tahun[state.kasus.tahun.length - 1];
+  return { tahunAkhir: E.clamp(Math.round(nilaiF('cakrawala', akhir + 10)), akhir + 2, akhir + 30), tren: F('tren').value, penggerak: $$('input[name=penggerak]:checked').map((c) => c.value), metode: F('metode').value, bobotMode: F('bobot').value, tahan: nilaiF('tahan', 3) };
+}
+function hitung() {
+  bacaRiwayat(); bacaSkenario();
+  const k = state.kasus, salah = E.periksaKasus(k);
+  if (salah.length) { state.hasil = null; return salah; }
+  const o = opsi(), ub = E.ujiBalik(k, o.tahan, { tren: o.tren, penggerak: o.penggerak });
+  const bobot = o.bobotMode === 'galat' && !ub.galat ? E.bobotDariGalat(ub.galat) : null;
+  const bentuk = opsiBentuk(), tambah = nilaiF('tambah-kw', 0) > 0 ? [{ tahun: nilaiF('tambah-tahun-kw', 0), kw: nilaiF('tambah-kw', 0) }] : [];
+  const h = { o, ub, bobot, sk: {} };
+  SKEN.forEach((id) => {
+    const sk = state.sk[id], r = E.prakira(k, sk, { tahunAkhir: o.tahunAkhir, tren: o.tren, penggerak: o.penggerak, bobot: bobot || {} });
+    const pakai = r.metode[o.metode] ? o.metode : 'gabungan', jual = r.metode[pakai];
+    const d = E.deretTahunan(k, sk, r.tahun, jual, bentuk);
+    h.sk[id] = { r, pakai, jual, d, n: E.neracaDaya(r.tahun, d.puncak, { dayaMampu: k.dayaMampu, unitTerbesar: k.unitTerbesar, tambahan: tambah }) };
+  });
+  state.hasil = h;
+  return [];
+}
+
+/* ───────────── grafik garis (nilai kosong dilewati) ───────────── */
+function tikRapi(lo, hi, n) {
+  const kasar = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(kasar))), f = kasar / p;
+  const langkah = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, o = [];
+  for (let v = Math.floor(lo / langkah) * langkah; v < hi + langkah * 0.999; v += langkah) o.push(Math.abs(v) < langkah * 1e-9 ? 0 : v);
+  return o;
+}
+const ada = (v) => v != null && Number.isFinite(v);
+function grafik(wadah, cfg) {
+  wadah.classList.add('grafik');
+  const mati = wadah._mati || (wadah._mati = new Set());
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 600), H = cfg.tinggi || 230, m = { l: 58, r: 14, t: 14, b: 24 };
+    const seri = cfg.seri.filter((s) => !mati.has(s.nama)), N = cfg.seri[0].data.length;
+    let lo = Infinity, hi = -Infinity; seri.forEach((s) => { for (const v of s.data) if (ada(v)) { if (v < lo) lo = v; if (v > hi) hi = v; } });
+    if (!Number.isFinite(lo)) { lo = 0; hi = 1; }
+    if (cfg.dariNol !== false) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    if (hi - lo < 1e-9) hi = lo + 1;
+    const tik = tikRapi(lo, hi, 4); lo = Math.min(lo, tik[0]); hi = Math.max(hi, tik[tik.length - 1]);
+    const x = (i) => m.l + (W - m.l - m.r) * (N > 1 ? i / (N - 1) : 0.5), y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const fy = cfg.fmtY || ((v) => angka(v, Math.abs(hi - lo) < 5 ? 1 : 0));
+    const nx = Math.max(2, Math.min(N, Math.floor((W - m.l - m.r) / (cfg.lebarLabel || 64)))), langkahX = Math.max(1, Math.ceil((N - 1) / (nx - 1)));
+    const tx = cfg.tikX ? cfg.tikX.filter((i) => i < N) : Array.from({ length: Math.floor((N - 1) / langkahX) + 1 }, (_, i) => i * langkahX);
+    const jalur = (d) => { let p = '', pena = false; for (let i = 0; i < d.length; i++) { if (!ada(d[i])) { pena = false; continue; } p += (pena ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[i]).toFixed(1); pena = true; } return p; };
+    wadah.innerHTML = (cfg.seri.length > 1 ? `<div class="legenda">${cfg.seri.map((s) => `<button type="button" aria-pressed="${!mati.has(s.nama)}" data-seri="${esc(s.nama)}"><i style="background:${s.warna}${s.putus ? ';background:repeating-linear-gradient(90deg,' + s.warna + ' 0 5px,transparent 5px 8px)' : ''}"></i>${esc(s.nama)}</button>`).join('')}</div>` : '') +
+      `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+        <g class="sumbu">${tik.map((v) => `<line class="${v === 0 ? 'nol' : 'kisi'}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(fy(v))}</text>`).join('')}
+        ${tx.map((i, k) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === N - 1 ? 'end' : 'middle'}">${esc(cfg.labelX(i))}</text>`).join('')}
+        ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 4}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+        ${cfg.batasX != null ? `<line class="kisi" x1="${x(cfg.batasX)}" x2="${x(cfg.batasX)}" y1="${m.t}" y2="${H - m.b}" stroke-dasharray="3 3" style="stroke:rgba(26,29,46,.3)"/>` : ''}
+        ${seri.map((s) => `<path class="garis" d="${jalur(s.data)}" stroke="${s.warna}"${s.putus ? ' stroke-dasharray="5 4"' : ''}/>`).join('')}
+        <g class="sorot" hidden><line class="nol" y1="${m.t}" y2="${H - m.b}"/>${seri.map((s) => `<circle r="4" fill="${s.warna}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+        <rect class="tangkap" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>
+      </svg><div class="tip" hidden></div>`;
+    const svg = $('svg', wadah), sorot = $('.sorot', wadah), tip = $('.tip', wadah), tangkap = $('.tangkap', wadah);
+    const gerak = (ev) => {
+      const k = svg.getBoundingClientRect(), px = (ev.clientX - k.left) * W / k.width;
+      const i = Math.max(0, Math.min(N - 1, Math.round((px - m.l) / (W - m.l - m.r) * (N - 1))));
+      sorot.removeAttribute('hidden'); const g = $('line', sorot); g.setAttribute('x1', x(i)); g.setAttribute('x2', x(i));
+      $$('circle', sorot).forEach((c, j) => { const v = seri[j].data[i]; c.style.display = ada(v) ? '' : 'none'; if (ada(v)) { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(v)); } });
+      tip.hidden = false;
+      tip.innerHTML = `<b>${esc((cfg.labelTip || cfg.labelX)(i))}</b>` + seri.filter((s) => ada(s.data[i])).map((s) => `<div><span><i style="background:${s.warna}"></i>${esc(s.nama)}</span><em>${esc((cfg.fmtTip || fy)(s.data[i]))}</em></div>`).join('');
+      const kiri = x(i) * k.width / W; tip.style.left = Math.min(Math.max(4, kiri + 12), wadah.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = (svg.offsetTop + 8) + 'px';
+    };
+    tangkap.addEventListener('pointermove', gerak); tangkap.addEventListener('pointerdown', gerak);
+    tangkap.addEventListener('pointerleave', () => { sorot.setAttribute('hidden', ''); tip.hidden = true; });
+    $$('.legenda button', wadah).forEach((b) => b.addEventListener('click', () => { const n = b.dataset.seri; if (mati.has(n)) mati.delete(n); else if (mati.size < cfg.seri.length - 1) mati.add(n); wadah._gambar(); }));
+  };
+  wadah._gambar();
+}
+// Diagram batang tegak satu seri (dipakai untuk energi per bulan).
+function batang(wadah, cfg) {
+  wadah.classList.add('grafik');
+  wadah._gambar = () => {
+    const W = Math.max(260, wadah.clientWidth || 500), H = cfg.tinggi || 210, m = { l: 58, r: 10, t: 14, b: 24 }, N = cfg.data.length;
+    const tik = tikRapi(0, Math.max.apply(null, cfg.data) || 1, 4), hi = tik[tik.length - 1], lebar = (W - m.l - m.r) / N, y = (v) => m.t + (H - m.t - m.b) * (1 - v / hi), fy = cfg.fmtY || ((v) => angka(v));
+    wadah.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(cfg.judul || '')}">
+      <g class="sumbu">${tik.map((v) => `<line class="${v === 0 ? 'nol' : 'kisi'}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v)}" dy=".32em" text-anchor="end">${esc(fy(v))}</text>`).join('')}
+      ${cfg.data.map((_, i) => `<text x="${m.l + lebar * (i + 0.5)}" y="${H - 6}" text-anchor="middle">${esc(cfg.label[i])}</text>`).join('')}
+      ${cfg.satuan ? `<text x="${m.l}" y="${m.t - 4}" text-anchor="start">${esc(cfg.satuan)}</text>` : ''}</g>
+      ${cfg.data.map((v, i) => { const bw = Math.max(4, lebar - 2), bx = m.l + lebar * i + 1, by = y(v), bh = Math.max(0, y(0) - by), r = Math.min(4, bh); return `<path data-i="${i}" fill="${cfg.warna}" d="M${bx} ${y(0)}V${by + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z"/>`; }).join('')}
+    </svg><div class="tip" hidden></div>`;
+    const tip = $('.tip', wadah), svg = $('svg', wadah);
+    $$('path[data-i]', wadah).forEach((p) => {
+      p.addEventListener('pointerenter', () => { const i = +p.dataset.i, k = svg.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = `<b>${esc(cfg.label[i])}</b><div><span><i style="background:${cfg.warna}"></i>${esc(cfg.nama)}</span><em>${esc(fy(cfg.data[i]))}</em></div>`; const kiri = (m.l + lebar * (i + 0.5)) * k.width / W; tip.style.left = Math.min(Math.max(4, kiri + 10), wadah.clientWidth - tip.offsetWidth - 4) + 'px'; tip.style.top = '8px'; });
+      p.addEventListener('pointerleave', () => { tip.hidden = true; });
+    });
+  };
+  wadah._gambar();
+}
+let tundaUkur; window.addEventListener('resize', () => { clearTimeout(tundaUkur); tundaUkur = setTimeout(() => $$('.grafik').forEach((g) => g.offsetParent && g._gambar && g._gambar()), 150); });
+
+/* ───────────── tampil: prakiraan ───────────── */
+const pil = (s) => `<span class="pil ${s}">${{ cukup: 'Cukup', siaga: 'Tanpa cadangan N−1', defisit: 'Defisit' }[s]}</span>`;
+function tampilPrakiraan(salah) {
+  const kotak = F('salah-prakiraan'), isi = F('isi-prakiraan');
+  if (salah && salah.length) { kotak.hidden = false; isi.hidden = true; kotak.innerHTML = `<div class="kosong"><b>Data riwayat belum sah</b>${esc(salah.join(' '))} Perbaiki di tab Data.</div>`; return; }
+  kotak.hidden = true; isi.hidden = false;
+  const h = state.hasil, k = state.kasus, id = state.pilih, x = h.sk[id], sk = state.sk[id], T = x.r.tahun, akhir = T.length - 1, nR = k.tahun.length;
+  const tumbuh = 100 * E.cagr(k.jual[nR - 1], x.jual[akhir], T.length);
+  const ekoGagal = x.r.model.ekonometrik.galat;
+  F('ket-hasil').textContent = `Skenario ${sk.nama}, angka yang dipakai: ${NAMA_METODE[x.pakai]}${x.pakai !== h.o.metode ? ' (metode ekonometrik tidak bisa dihitung, jadi diganti gabungan)' : ''}. Semua angka kasus bawaan adalah angka contoh.`;
+  F('ubin-hasil').innerHTML =
+    ubin(`Energi terjual ${T[akhir]}`, angka(x.jual[akhir]) + ' MWh', `${angka(x.jual[akhir] / k.jual[nR - 1], 2)} kali tahun ${k.tahun[nR - 1]}`, true) +
+    ubin('Pertumbuhan rata-rata', persen(tumbuh) + ' / th', `${k.tahun[nR - 1]}–${T[akhir]}`) +
+    ubin(`Beban puncak ${T[akhir]}`, angka(x.d.puncak[akhir]) + ' kW', `faktor beban ${persen(x.d.fb[akhir] * 100)}`) +
+    ubin(`Produksi ${T[akhir]}`, angka(x.d.produksi[akhir]) + ' MWh', `susut ${persen(x.d.susut[akhir])}`) +
+    ubin('Rentang skenario', `${angka(h.sk.rendah.jual[akhir])}–${angka(h.sk.tinggi.jual[akhir])}`, `MWh di ${T[akhir]}, rendah sampai tinggi`) +
+    ubin('Daya mampu terlewati', x.n.tahunDefisit ? String(x.n.tahunDefisit) : 'Tidak', x.n.tahunSiaga ? `cadangan N−1 habis mulai ${x.n.tahunSiaga}` : 'cadangan N−1 terjaga');
+
+  // sumbu gabungan: riwayat + prakiraan; seri prakiraan disambung dari titik riwayat terakhir
+  const sumbu = k.tahun.concat(T), kosong = new Array(nR - 1).fill(null), sambung = (a) => kosong.concat([k.jual[nR - 1]], a);
+  const riwayat = { nama: 'Riwayat', warna: WARNA.riwayat, data: k.jual.concat(new Array(T.length).fill(null)) };
+  grafik(F('g-skenario'), { judul: 'Energi terjual tiga skenario', satuan: 'MWh', tinggi: 250, batasX: nR - 1, labelX: (i) => String(sumbu[i]), fmtTip: (v) => angka(v) + ' MWh',
+    seri: [riwayat].concat(SKEN.map((s) => ({ nama: state.sk[s].nama, warna: WARNA[s], data: sambung(h.sk[s].jual) }))) });
+  grafik(F('g-metode'), { judul: 'Perbandingan metode', satuan: 'MWh', tinggi: 250, batasX: nR - 1, labelX: (i) => String(sumbu[i]), fmtTip: (v) => angka(v) + ' MWh',
+    seri: [riwayat].concat(Object.keys(NAMA_METODE).filter((mt) => x.r.metode[mt]).map((mt) => ({ nama: NAMA_METODE[mt], warna: WARNA[mt], data: sambung(x.r.metode[mt]), putus: mt === 'gabungan' }))) });
+  const nilaiAkhir = Object.keys(E.METODE).filter((mt) => x.r.metode[mt]).map((mt) => x.r.metode[mt][akhir]);
+  const sebar = 100 * (Math.max.apply(null, nilaiAkhir) - Math.min.apply(null, nilaiAkhir)) / x.r.metode.gabungan[akhir];
+  F('ket-metode').textContent = `Di ${T[akhir]} ketiga metode terpaut ${persen(sebar, 0)} dari angka gabungan. ${sebar > 30 ? 'Selisih sebesar ini berarti asumsi skenario belum selaras dengan pola riwayat; periksa mana yang lebih dapat dipercaya sebelum memakai angkanya.' : 'Selisih ini masih wajar untuk prakiraan jangka menengah.'}${h.bobot ? ` Bobot gabungan dari uji balik: ${Object.keys(h.bobot).map((mt) => `${NAMA_METODE[mt]} ${persen(h.bobot[mt] * 100, 0)}`).join(', ')}.` : ''}`;
+
+  F('tabel-tahun').innerHTML = `<thead><tr><th class="n">Tahun</th><th class="n">Tren [MWh]</th><th class="n">Ekonometrik [MWh]</th><th class="n">End-use [MWh]</th><th class="n">Gabungan [MWh]</th><th class="n">Beban baru [MWh]</th><th class="n">Produksi [MWh]</th><th class="n">Beban puncak [kW]</th><th class="n">Faktor beban</th></tr></thead><tbody>` +
+    T.map((t, i) => `<tr><td class="n">${t}</td>${['tren', 'ekonometrik', 'enduse', 'gabungan'].map((mt) => `<td class="n"${mt === x.pakai ? ' style="font-weight:700"' : ''}>${x.r.metode[mt] ? angka(x.r.metode[mt][i]) : '–'}</td>`).join('')}<td class="n">${angka(x.r.baru[i])}</td><td class="n">${angka(x.d.produksi[i])}</td><td class="n">${angka(x.d.puncak[i])}</td><td class="n">${persen(x.d.fb[i] * 100)}</td></tr>`).join('') + '</tbody>';
+
+  // model
+  const tr = x.r.model.tren, ek = x.r.model.ekonometrik;
+  let model = `<h3 class="sub" style="margin-top:6px">Tren: ${esc(tr.nama)}</h3><p class="small">R² ${angka(tr.r2, 3)} · ${esc(tr.ket)}</p><h3 class="sub">Regresi log-log</h3>`;
+  if (ekoGagal) model += `<div class="catatan warn">${esc(ekoGagal)}</div>`;
+  else {
+    const peringatan = [];
+    ek.penggerak.forEach((p, i) => {
+      if (ek.elastisitas[p] < 0) peringatan.push(`Elastisitas ${E.PENGGERAK[p]} negatif, tidak masuk akal secara ekonomi.`);
+      if (Math.abs(ek.t[i + 1]) < 2) peringatan.push(`Nilai t ${E.PENGGERAK[p]} di bawah 2: pengaruhnya tidak bisa dibedakan dari kebetulan.`);
+    });
+    if (ek.vif.some((v) => v > 10)) peringatan.push('VIF di atas 10: penggerak saling meniru (multikolinearitas). Pakai satu penggerak saja.');
+    model += `<div class="gulir"><table style="min-width:0"><thead><tr><th>Penggerak</th><th class="n">Elastisitas</th><th class="n">Galat baku</th><th class="n">t</th><th class="n">VIF</th></tr></thead><tbody>${ek.penggerak.map((p, i) => `<tr><td>${esc(E.PENGGERAK[p])}</td><td class="n">${angka(ek.elastisitas[p], 3)}</td><td class="n">${angka(ek.se[i + 1], 3)}</td><td class="n">${angka(ek.t[i + 1], 1)}</td><td class="n">${angka(ek.vif[i], 1)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="small" style="margin-top:6px">R² ${angka(ek.r2, 3)} · R² terkoreksi ${angka(ek.r2adj, 3)} · ${ek.n} tahun, derajat bebas ${ek.db}</p>` +
+      (peringatan.length ? `<div class="catatan warn">${peringatan.map(esc).join('<br>')}</div>` : '<div class="catatan">Tanda, nilai t, dan VIF lolos pemeriksaan dasar.</div>');
+  }
+  F('isi-model').innerHTML = model;
+
+  // sektor end-use
+  const eu = x.r.model.enduse, a = E.titikAwal(k), tengah = Math.floor(akhir / 2);
+  const barisSektor = [['Rumah tangga', a.sektor.rt, eu.rt], ['Bisnis', a.sektor.bisnis, eu.bisnis], ['Publik dan sosial', a.sektor.publik, eu.publik], ['Industri', a.sektor.industri, eu.industri], ['Beban baru', 0, eu.baru]];
+  F('tabel-sektor').innerHTML = `<thead><tr><th>Sektor [MWh]</th><th class="n">${a.tahun}</th><th class="n">${T[tengah]}</th><th class="n">${T[akhir]}</th><th class="n">Porsi ${T[akhir]}</th></tr></thead><tbody>` +
+    barisSektor.map(([n, awal, d]) => `<tr><td>${n}</td><td class="n">${angka(awal)}</td><td class="n">${angka(d[tengah])}</td><td class="n">${angka(d[akhir])}</td><td class="n">${persen(100 * d[akhir] / eu.total[akhir], 0)}</td></tr>`).join('') +
+    `<tr class="tegas"><td>Total end-use</td><td class="n">${angka(a.jual)}</td><td class="n">${angka(eu.total[tengah])}</td><td class="n">${angka(eu.total[akhir])}</td><td class="n">100%</td></tr></tbody>`;
+  F('ket-sektor').textContent = `Pelanggan rumah tangga ${angka(a.pelRT)} → ${angka(x.r.penggerak.pelRT[akhir])}; pemakaian ${angka(a.kwhRT)} → ${angka(eu.kwhRT[akhir])} kWh per pelanggan per tahun; rasio elektrifikasi ${persen(a.re * 100)} → ${persen(x.r.penggerak.re[akhir] * 100)}.`;
+
+  // uji balik
+  const ub = h.ub;
+  if (ub.galat && typeof ub.galat === 'string') F('isi-ujibalik').innerHTML = `<div class="catatan warn">${esc(ub.galat)}</div>`;
+  else {
+    const mts = Object.keys(NAMA_METODE).filter((mt) => ub.hasil[mt]), terbaik = mts.filter((mt) => mt !== 'gabungan').sort((p, q) => ub.galat[p].mape - ub.galat[q].mape)[0];
+    F('isi-ujibalik').innerHTML = `<p class="ket" style="margin-top:0">Model dilatih sampai ${ub.latihSampai}, lalu meramal ${ub.tahun[0]}–${ub.tahun[ub.tahun.length - 1]} yang angka sebenarnya sudah diketahui.</p>
+      <div class="gulir"><table style="min-width:0"><thead><tr><th>Metode</th><th class="n">MAPE</th><th class="n">Bias</th><th class="n">RMSE [MWh]</th></tr></thead><tbody>${mts.map((mt) => `<tr${mt === terbaik ? ' class="tegas"' : ''}><td>${NAMA_METODE[mt]}</td><td class="n">${persen(ub.galat[mt].mape)}</td><td class="n">${(ub.galat[mt].bias > 0 ? '+' : '') + persen(ub.galat[mt].bias)}</td><td class="n">${angka(ub.galat[mt].rmse)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="gulir" style="margin-top:8px"><table class="rapat" style="min-width:0"><thead><tr><th class="n">Tahun</th><th class="n">Aktual</th>${mts.map((mt) => `<th class="n">${NAMA_METODE[mt]}</th>`).join('')}</tr></thead><tbody>${ub.tahun.map((t, i) => `<tr><td class="n">${t}</td><td class="n">${angka(ub.aktual[i])}</td>${mts.map((mt) => `<td class="n">${angka(ub.hasil[mt][i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="ket">Kesalahan terkecil: ${NAMA_METODE[terbaik]}. Ekonometrik dan end-use diuji dengan penggerak yang sebenarnya terjadi, sehingga di prakiraan sungguhan kesalahannya lebih besar.</p>`;
+  }
+
+  // sensitivitas (end-use)
+  const sen = E.sensitivitas(k, sk, T[akhir], T[akhir]), lebarMaks = Math.max.apply(null, sen.baris.map((b) => Math.max(Math.abs(b.rendah - sen.dasar), Math.abs(b.tinggi - sen.dasar)))) || 1;
+  F('ket-sensitivitas').textContent = `Perubahan energi end-use ${T[akhir]} (dasar ${angka(sen.dasar)} MWh) bila satu asumsi digeser dan yang lain tetap.`;
+  F('isi-sensitivitas').innerHTML = `<div class="tornado">${sen.baris.map((b) => {
+    const lo = Math.min(b.rendah, b.tinggi) - sen.dasar, hi = Math.max(b.rendah, b.tinggi) - sen.dasar;
+    const kiri = 50 + 50 * lo / lebarMaks, lebar = 50 * (hi - lo) / lebarMaks;
+    return `<div class="t-nama">${esc(b.nama)}</div><div class="rel" title="${angka(Math.min(b.rendah, b.tinggi))} sampai ${angka(Math.max(b.rendah, b.tinggi))} MWh"><span class="tengah"></span><span class="isi" style="left:${kiri.toFixed(1)}%;width:${Math.max(0.6, lebar).toFixed(1)}%"></span></div><div class="t-angka num">${lo < 0 ? '−' : '+'}${angka(Math.abs(lo))} / +${angka(hi)}</div>`;
+  }).join('')}</div><p class="ket">Batang terpanjang adalah asumsi yang paling menentukan hasil; di situlah data sebaiknya diperkuat.</p>`;
+
+  // neraca daya
+  const firm = x.n.baris.map((b) => b.dayaMampu - k.unitTerbesar);
+  F('ket-neraca').textContent = `Daya mampu ${angka(k.dayaMampu)} kW, unit terbesar ${angka(k.unitTerbesar)} kW. Kriteria N−1: beban puncak masih terlayani walaupun unit terbesar keluar.`;
+  grafik(F('g-neraca'), { judul: 'Beban puncak dan daya mampu', satuan: 'kW', tinggi: 250, labelX: (i) => String(T[i]), fmtTip: (v) => angka(v) + ' kW',
+    seri: SKEN.map((s) => ({ nama: 'Puncak ' + state.sk[s].nama.toLowerCase(), warna: WARNA[s], data: h.sk[s].d.puncak.slice() })).concat([
+      { nama: 'Daya mampu', warna: WARNA.riwayat, data: x.n.baris.map((b) => b.dayaMampu) }, { nama: 'Daya mampu tanpa unit terbesar', warna: WARNA.riwayat, data: firm, putus: true }]) });
+  F('tabel-neraca').innerHTML = `<thead><tr><th class="n">Tahun</th><th class="n">Puncak rendah [kW]</th><th class="n">Puncak dasar [kW]</th><th class="n">Puncak tinggi [kW]</th><th class="n">Daya mampu [kW]</th><th class="n">Cadangan ${esc(sk.nama.toLowerCase())} [kW]</th><th>Status ${esc(sk.nama.toLowerCase())}</th></tr></thead><tbody>` +
+    T.map((t, i) => `<tr><td class="n">${t}</td>${SKEN.map((s) => `<td class="n">${angka(h.sk[s].d.puncak[i])}</td>`).join('')}<td class="n">${angka(x.n.baris[i].dayaMampu)}</td><td class="n ${x.n.baris[i].cadangan < 0 ? 'neg' : ''}">${angka(x.n.baris[i].cadangan)}</td><td>${pil(x.n.baris[i].status)}</td></tr>`).join('') + '</tbody>';
+}
+
+/* ───────────── tampil: profil per jam ───────────── */
+function tataTahunTarget() {
+  const s = F('tahun-target'), h = state.hasil; if (!h) return;
+  const T = h.sk.dasar.r.tahun, kini = parseInt(s.value, 10), bawaan = T.includes(2030) ? 2030 : T[T.length - 1];
+  s.innerHTML = T.map((t) => `<option value="${t}">${t}</option>`).join(''); s.value = String(T.includes(kini) ? kini : bawaan);
+}
+function hitungProfil() {
+  const h = state.hasil; if (!h) { state.profil = null; return; }
+  const id = state.pilih, x = h.sk[id], T = x.r.tahun, t = parseInt(F('tahun-target').value, 10), i = Math.max(0, T.indexOf(t));
+  const p = E.profilTarget(state.kasus, state.sk[id], T[i], x.jual[i], opsiBentuk(), i + 1, T.length);
+  state.profil = { p, st: E.statistik(p), tahun: T[i], skenario: id, metode: x.pakai, jual: x.jual[i] };
+}
+function tampilProfil() {
+  hitungProfil();
+  const pr = state.profil;
+  if (!pr) { F('ubin-profil').innerHTML = ''; F('ket-profil').textContent = 'Perbaiki data riwayat di tab Data untuk menyusun profil.'; return; }
+  const st = pr.st, sk = state.sk[pr.skenario], rj = E.rataJam(pr.p);
+  F('ket-profil').textContent = `Skenario ${sk.nama}, tahun ${pr.tahun}, energi dari metode ${NAMA_METODE[pr.metode]}. Daya di sisi pembangkitan, satu nilai per jam.`;
+  F('ubin-profil').innerHTML =
+    ubin('Beban puncak', angka(st.puncak) + ' kW', `${tanggal(st.hariPuncak)}, pukul ${jamTeks(st.jamPuncak)}`, true) +
+    ubin('Energi dibangkitkan', angka(st.energiMWh) + ' MWh', `terjual ${angka(pr.jual)} MWh`) +
+    ubin('Beban rata-rata', angka(st.rata) + ' kW') +
+    ubin('Beban terendah', angka(st.minimum) + ' kW', `${persen(100 * st.minimum / st.puncak, 0)} dari puncak`) +
+    ubin('Faktor beban', persen(st.fb * 100));
+  const lblJam = (i) => jamTeks(i);
+  grafik(F('g-hari'), { judul: 'Hari rata-rata', satuan: 'kW', tinggi: 230, tikX: [0, 4, 8, 12, 16, 20, 23], labelX: lblJam, fmtTip: (v) => angka(v) + ' kW',
+    seri: [{ nama: 'Rata-rata', warna: WARNA.dasar, data: rj.rata }, { nama: 'Tertinggi', warna: WARNA.tinggi, data: rj.maks }, { nama: 'Terendah', warna: WARNA.rendah, data: rj.min }] });
+  const kurva = E.ldc(pr.p, 200);
+  grafik(F('g-ldc'), { judul: 'Kurva durasi beban', satuan: 'kW', tinggi: 230, tikX: [0, 50, 100, 149, 199], labelX: (i) => angka(Math.round(i / 199 * 8760)) + ' jam', fmtTip: (v) => angka(v) + ' kW', seri: [{ nama: 'Beban', warna: WARNA.gabungan, data: kurva }] });
+  const di = (porsi) => kurva[Math.round(porsi * 199)];
+  F('ket-ldc').textContent = `Beban di atas ${angka(di(0.05))} kW hanya terjadi 5% waktu (438 jam). Beban dasar yang selalu ada sekitar ${angka(st.minimum)} kW.`;
+  gambarMinggu();
+  batang(F('g-bulan'), { judul: 'Energi per bulan', satuan: 'MWh', nama: 'Energi dibangkitkan', warna: WARNA.dasar, data: E.energiBulanan(pr.p), label: E.NAMA_BULAN, fmtY: (v) => angka(v) });
+}
+function gambarMinggu() {
+  const pr = state.profil; if (!pr) return;
+  const mulai = E.clamp(Math.round(nilaiF('minggu-mulai', 0)), 0, 358); F('lbl-minggu').textContent = `${mulai + 1} (${tanggal(mulai)})`;
+  const data = Array.from(pr.p.subarray(mulai * 24, mulai * 24 + 168));
+  grafik(F('g-minggu'), { judul: 'Beban tujuh hari', satuan: 'kW', tinggi: 220, tikX: [0, 24, 48, 72, 96, 120, 144], labelX: (i) => tanggal(mulai + Math.floor(i / 24)), labelTip: (i) => `${tanggal(mulai + Math.floor(i / 24))}, ${jamTeks(i % 24)}`, fmtTip: (v) => angka(v) + ' kW', seri: [{ nama: 'Beban', warna: WARNA.dasar, data }] });
+}
+
+/* ───────────── langgam unggahan ───────────── */
+function pakaiBentuk(hasil, asal, ket) {
+  state.bentukSendiri = { jam: hasil.jam, asal };
+  tataBentuk(); F('bentuk-sumber').value = 'sendiri';
+  pesan('status-langgam', ket, 'ok');
+  semua();
+}
+async function unggahLanggam(file) {
+  try {
+    let hasil, ket;
+    if (/\.xlsx$/i.test(file.name)) {
+      const lembar = (await bacaXlsx(await file.arrayBuffer())).map((b) => E.bentukDariTabel(b)).filter((r) => !r.galat);
+      if (!lembar.length) throw new Error('tidak ada lembar dengan 24 baris jam atau kolom kelipatan 24 nilai');
+      const jam = new Array(24).fill(0); lembar.forEach((r) => r.jam.forEach((v, j) => { jam[j] += v / lembar.length; }));
+      const mx = Math.max.apply(null, jam); hasil = { jam: jam.map((v) => v / mx), fb: E.rata(jam) / mx };
+      ket = `${file.name}: ${lembar.length} lembar terbaca, ${angka(lembar.reduce((s, r) => s + r.hari, 0))} hari. Faktor beban hari rata-rata ${persen(hasil.fb * 100)}.`;
+    } else {
+      hasil = E.bentukDariTabel(bacaTeks(await file.text()));
+      if (hasil.galat) throw new Error(hasil.galat);
+      ket = `${file.name}: ${angka(hasil.hari)} hari terbaca. Faktor beban hari rata-rata ${persen(hasil.fb * 100)}.`;
+    }
+    pakaiBentuk(hasil, 'Langgam unggahan', ket);
+  } catch (err) { pesan('status-langgam', `Berkas tidak bisa dipakai: ${err.message.replace(/\.$/, '')}.`, 'bad'); }
+}
+
+/* ───────────── rakitan peralatan ───────────── */
+const jendelaTeks = (j) => (j && j.length ? j : [[0, 24]]).map((w) => `${String(w[0]).replace('.', ',')}-${String(w[1]).replace('.', ',')}`).join('; ');
+const jendelaDari = (t) => { const o = String(t || '').split(';').map((s) => s.trim().split('-').map((v) => E.num(v, NaN))).filter((w) => w.length === 2 && w.every(Number.isFinite) && w[0] >= 0 && w[0] <= 24 && w[1] >= 0 && w[1] <= 24); return o.length ? o : [[0, 24]]; };
+function tataKelompok() {
+  F('kelompok').innerHTML = state.kelompok.map((g, gi) => `<details class="kel"${gi === 0 && state.bukaKelompok ? ' open' : ''}><summary><span>${esc(g.nama)}</span><span class="muted small">${angka(g.jumlah)} pengguna · ${g.alat.length} alat</span></summary>
+    <div class="grid" style="margin-top:8px"><div class="f"><label for="g-nama-${gi}">Nama kelompok</label><input id="g-nama-${gi}" type="text" data-g="${gi}" data-f="nama" value="${esc(g.nama)}" style="text-align:left"></div><div class="f"><label for="g-jumlah-${gi}">Jumlah pengguna</label><input id="g-jumlah-${gi}" type="number" min="0" step="1" data-g="${gi}" data-f="jumlah" value="${g.jumlah}"></div></div>
+    <div class="gulir" style="margin-top:8px"><table class="tabel-isi" style="min-width:560px"><thead><tr><th>Alat</th><th class="n">Watt</th><th class="n">Unit</th><th class="n">Menit/hari</th><th>Jam nyala</th><th class="n">Peluang</th><th></th></tr></thead><tbody>
+    ${g.alat.map((a, ai) => `<tr><td><input class="teks" type="text" data-g="${gi}" data-a="${ai}" data-f="nama" value="${esc(a.nama)}" aria-label="Nama alat" style="min-width:120px"></td>
+      <td><input type="number" min="0" step="1" data-g="${gi}" data-a="${ai}" data-f="watt" value="${a.watt}" aria-label="Watt"></td>
+      <td><input type="number" min="0" step="1" data-g="${gi}" data-a="${ai}" data-f="n" value="${a.n == null ? 1 : a.n}" aria-label="Jumlah unit" style="min-width:56px"></td>
+      <td><input type="number" min="0" max="1440" step="5" data-g="${gi}" data-a="${ai}" data-f="menit" value="${a.menit}" aria-label="Menit per hari"></td>
+      <td><input class="teks" type="text" data-g="${gi}" data-a="${ai}" data-f="jendela" value="${esc(jendelaTeks(a.jendela))}" aria-label="Jam nyala, contoh 18-23; 4,5-6" style="min-width:110px"></td>
+      <td><input type="number" min="0" max="1" step="0.05" data-g="${gi}" data-a="${ai}" data-f="peluang" value="${a.peluang == null ? 1 : a.peluang}" aria-label="Peluang dipakai" style="min-width:60px"></td>
+      <td><button type="button" class="btn bulat" data-hapus-alat="${gi},${ai}" title="Hapus alat" aria-label="Hapus ${esc(a.nama)}">×</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="baris"><button type="button" class="btn" data-tambah-alat="${gi}">Tambah alat</button><button type="button" class="btn" data-hapus-kelompok="${gi}">Hapus kelompok</button></div></details>`).join('');
+}
+function bacaKelompok() {
+  $$('#kelompok [data-g]').forEach((inp) => {
+    const g = state.kelompok[+inp.dataset.g]; if (!g) return; const f = inp.dataset.f;
+    if (inp.dataset.a == null) { g[f] = f === 'nama' ? inp.value : Math.max(0, E.num(inp.value, 0)); return; }
+    const a = g.alat[+inp.dataset.a]; if (!a) return;
+    a[f] = f === 'nama' ? inp.value : (f === 'jendela' ? jendelaDari(inp.value) : Math.max(0, E.num(inp.value, 0)));
+  });
+}
+function rakit() {
+  bacaKelompok();
+  const r = E.rakitProfil(state.kelompok, { benih: nilaiF('benih', 1), hari: 30, dt: 15 });
+  if (!(r.energiHari > 0)) return pesan('status-rakit', 'Belum ada alat yang menyala. Isi watt, menit per hari, dan jumlah pengguna.', 'bad');
+  state.rakit = r;
+  pesan('status-rakit', `Dirakit: ${angka(r.energiHari)} kWh per hari, puncak rata-rata ${angka(r.puncakRata, 1)} kW. Lihat hasilnya di kolom kanan.`, 'ok');
+  tampilRakit();
+}
+function tampilRakit() {
+  const r = state.rakit; if (!r) return;
+  const terpasang = state.kelompok.reduce((s, g) => s + g.jumlah * g.alat.reduce((t, a) => t + a.watt * (a.n == null ? 1 : a.n), 0), 0) / 1000;
+  F('isi-rakit').innerHTML = `<div class="tiles">${ubin('Energi per hari', angka(r.energiHari) + ' kWh', `${angka(r.energiHari * 365 / 1000, 1)} MWh per tahun`, true)}${ubin('Puncak rata-rata', angka(r.puncakRata, 1) + ' kW', `tertinggi ${angka(r.puncakMaks, 1)} kW dalam ${r.hari} hari`)}${ubin('Faktor beban', persen(r.fb * 100))}${ubin('Daya terpasang', angka(terpasang, 1) + ' kW', `puncak hanya ${persen(100 * r.puncakRata / terpasang, 0)} darinya`)}</div>
+    <div id="g-rakit"></div>
+    <div class="gulir" style="margin-top:8px"><table style="min-width:0"><thead><tr><th>Kelompok</th><th class="n">Pengguna</th><th class="n">kWh per hari</th><th class="n">Porsi</th></tr></thead><tbody>${r.perKelompok.map((g) => `<tr><td>${esc(g.nama)}</td><td class="n">${angka(g.jumlah)}</td><td class="n">${angka(g.energiHari, 1)}</td><td class="n">${persen(100 * g.energiHari / r.energiHari, 0)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="baris"><button type="button" class="btn pri" id="pakai-rakit">Pakai sebagai bentuk harian sistem</button></div>
+    <p class="ket">Yang dipakai hanya bentuknya (24 nilai per jam). Besar energinya tetap mengikuti prakiraan.</p>`;
+  const lbl = (i) => { const menit = i * r.dt; return String(Math.floor(menit / 60)).padStart(2, '0') + '.' + String(menit % 60).padStart(2, '0'); };
+  grafik(F('g-rakit'), { judul: 'Profil rakitan peralatan', satuan: 'kW', tinggi: 220, tikX: [0, 16, 32, 48, 64, 80, 95], labelX: lbl, fmtTip: (v) => angka(v, 1) + ' kW', fmtY: (v) => angka(v, 0),
+    seri: [{ nama: `Rata-rata ${r.hari} hari`, warna: WARNA.dasar, data: r.rata }, { nama: 'Contoh satu hari', warna: WARNA.tinggi, data: r.contoh[0] }] });
+  F('pakai-rakit').addEventListener('click', () => { const mx = Math.max.apply(null, r.jam24); pakaiBentuk({ jam: r.jam24.map((v) => v / mx) }, 'Hasil rakitan peralatan', `Bentuk harian memakai hasil rakitan peralatan (faktor beban ${persen(r.fb * 100)}).`); });
+}
+
+/* ───────────── kirim dan unduh ───────────── */
+function muatanKirim() {
+  const pr = state.profil; if (!pr) return null;
+  return { dari: 'prakiraan-beban', nama: state.kasus.nama, tahun: pr.tahun, skenario: state.sk[pr.skenario].nama, metode: NAMA_METODE[pr.metode], dt: 60,
+    beban: Array.from(pr.p, (v) => Math.round(v * 10) / 10), energiMWh: Math.round(pr.st.energiMWh), puncakKW: Math.round(pr.st.puncak), dibuat: new Date().toISOString() };
+}
+function kirim() {
+  const m = muatanKirim(); if (!m) return pesan('status-kirim', 'Belum ada profil untuk dikirim.', 'bad');
+  try { localStorage.setItem(KUNCI_KIRIM, JSON.stringify(m)); pesan('status-kirim', `Profil ${m.tahun} skenario ${m.skenario} (${angka(m.energiMWh)} MWh, puncak ${angka(m.puncakKW)} kW) tersimpan di peramban ini. Buka Lab Analisis PLTS + Baterai, lalu tekan Pakai profil dari Lab Prakiraan Beban.`, 'ok'); }
+  catch (err) { pesan('status-kirim', 'Peramban menolak menyimpan profil. Unduh CSV-nya, lalu unggah di Lab Analisis PLTS + Baterai.', 'bad'); }
+}
+function unduh() {
+  const pr = state.profil; if (!pr) return;
+  const blob = new Blob([E.csvProfil(pr.p)], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `profil-beban-${pr.tahun}-${pr.skenario}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  pesan('status-kirim', `Berkas profil-beban-${pr.tahun}-${pr.skenario}.csv diunduh: 8.760 baris, kolom jam dan beban_kW.`, 'ok');
+}
+
+/* ───────────── alur utama ───────────── */
+function semua() {
+  const salah = hitung();
+  tampilRiwayat(); tataTahunTarget(); tampilPrakiraan(salah);
+  if (state.tab === 'profil') tampilProfil(); else hitungProfil();
+}
+let tunda; const jadwalkan = () => { clearTimeout(tunda); tunda = setTimeout(semua, 120); };
+function muatKasus() { state.kasus = salin(E.KASUS_ROTE); state.sk = salin(E.SKENARIO_ROTE); state.bulan = E.BULAN_CONTOH.slice(); tataRiwayat(); tataSkenario(); tataBaru(); F('cakrawala').value = state.kasus.tahun[state.kasus.tahun.length - 1] + 11; semua(); }
+
+/* ───────────── pasang ───────────── */
+tataRiwayat(); tataSkenario(); tataBaru(); tataBentuk(); tataKelompok();
+F('cakrawala').value = state.kasus.tahun[state.kasus.tahun.length - 1] + 11;
+document.querySelector('section[data-view="data"]').addEventListener('change', (ev) => { if (ev.target.id !== 'tempel') jadwalkan(); });
+$('.kiri').addEventListener('change', (ev) => {
+  const t = ev.target;
+  if (t.name === 'pilih') { bacaSkenario(); state.pilih = t.value; tataBaru(); }
+  if (t.closest('#kelompok')) { bacaKelompok(); const s = t.closest('details').querySelector('summary'); const g = state.kelompok[+t.dataset.g]; if (g) s.innerHTML = `<span>${esc(g.nama)}</span><span class="muted small">${angka(g.jumlah)} pengguna · ${g.alat.length} alat</span>`; return; }
+  if (t.id === 'berkas-langgam') return;
+  if (t.id === 'bentuk-sumber' && E.BENTUK[t.value]) F('akhir-pekan').value = Math.round(E.BENTUK[t.value].akhirPekan * 100);
+  jadwalkan();
+});
+document.querySelector('section[data-view="metode"]').addEventListener('change', jadwalkan);
+F('muat-contoh').addEventListener('click', muatKasus);
+F('tambah-tahun').addEventListener('click', () => { bacaRiwayat(); const k = state.kasus, n = k.tahun.length; k.tahun.push(k.tahun[n - 1] + 1); ['jual', 'pelanggan', 'penduduk', 'pdrb', 'puncak'].forEach((c) => { if (!k[c]) k[c] = new Array(n).fill(null); k[c].push(null); }); tataRiwayat(); semua(); });
+F('hapus-tahun').addEventListener('click', () => { bacaRiwayat(); const k = state.kasus; if (k.tahun.length <= 5) return pesan('status-data', 'Riwayat minimal 5 tahun.', 'warn'); KOLOM.forEach((c) => k[c] && k[c].pop()); tataRiwayat(); semua(); });
+F('buka-tempel').addEventListener('click', (ev) => { const b = F('kotak-tempel'); b.hidden = !b.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!b.hidden)); if (!b.hidden) F('tempel').focus(); });
+F('pakai-tempel').addEventListener('click', pakaiTempel);
+F('tambah-baru').addEventListener('click', () => { bacaSkenario(); const T = state.kasus.tahun; (state.sk[state.pilih].bebanBaru = state.sk[state.pilih].bebanBaru || []).push({ nama: 'Beban baru', tahun: T[T.length - 1] + 3, kw: 250, fb: 0.5, bentuk: 'rata' }); tataBaru(); semua(); });
+F('daftar-baru').addEventListener('click', (ev) => { const b = ev.target.closest('[data-hapus-baru]'); if (!b) return; bacaSkenario(); state.sk[state.pilih].bebanBaru.splice(+b.dataset.hapusBaru, 1); tataBaru(); semua(); });
+F('kelompok').addEventListener('click', (ev) => {
+  const t = ev.target.closest('button'); if (!t) return;
+  const buka = [...$$('#kelompok details')].map((d) => d.open);
+  bacaKelompok();
+  if (t.dataset.tambahAlat != null) state.kelompok[+t.dataset.tambahAlat].alat.push({ nama: 'Alat baru', watt: 50, n: 1, menit: 60, jendela: [[18, 22]] });
+  else if (t.dataset.hapusAlat != null) { const [g, a] = t.dataset.hapusAlat.split(',').map(Number); state.kelompok[g].alat.splice(a, 1); }
+  else if (t.dataset.hapusKelompok != null) { state.kelompok.splice(+t.dataset.hapusKelompok, 1); buka.splice(+t.dataset.hapusKelompok, 1); }
+  else return;
+  tataKelompok(); $$('#kelompok details').forEach((d, i) => { d.open = !!buka[i]; });
+});
+F('tambah-kelompok').addEventListener('click', () => { bacaKelompok(); state.kelompok.push({ nama: 'Kelompok baru', jumlah: 10, alat: [{ nama: 'Lampu LED', watt: 10, n: 4, menit: 300, jendela: [[18, 23]] }] }); tataKelompok(); const d = $$('#kelompok details'); d[d.length - 1].open = true; });
+F('rakit').addEventListener('click', rakit);
+F('pilih-langgam').addEventListener('click', () => F('berkas-langgam').click());
+F('berkas-langgam').addEventListener('change', (ev) => { if (ev.target.files[0]) unggahLanggam(ev.target.files[0]); ev.target.value = ''; });
+F('bantuan-langgam').addEventListener('click', (ev) => { const b = F('format-langgam'); b.hidden = !b.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!b.hidden)); });
+F('minggu-mulai').addEventListener('input', gambarMinggu);
+F('kirim').addEventListener('click', kirim);
+F('unduh').addEventListener('click', unduh);
+
+semua();
+buka('beranda');
+window.PRAKIRAAN_LAB = { state, buka, semua, hitung, rakit, kirim, muatanKirim, bacaTeks, unggahLanggam, KUNCI_KIRIM };
+})();
+</script>
+</body>
+</html>

@@ -23076,5 +23076,1337 @@ window.QUIZ_BANK = {
    "explain": "Acuan yang berlaku adalah ISO 46001:2019 beserta Amandemen 1:2024 tentang perubahan aksi iklim. Edisi kedua belum terbit; draf komitenya, ISO/CD 46001, baru memasuki konsultasi pada November 2026 dan isinya masih bisa berubah, jadi tidak boleh dipakai sebagai kriteria audit. Tidak ada edisi 2016.",
    "bab": "inti-1"
   }
+ ],
+ "3R.01": [
+  {
+   "type": "theory",
+   "q": "Apa perbedaan antara daya (kW) dan energi (kWh) pada sistem tenaga listrik?",
+   "opts": [
+    "daya adalah jumlah listrik sebulan, sedangkan energi adalah tegangan pada jaringan",
+    "daya adalah laju pemakaian listrik pada satu saat, sedangkan energi adalah jumlah listrik yang terpakai selama selang waktu",
+    "daya dan energi adalah besaran yang sama dengan nama satuan berbeda",
+    "daya hanya berlaku untuk pembangkit, sedangkan energi hanya berlaku untuk pelanggan"
+   ],
+   "a": 1,
+   "explain": "Daya adalah laju pemakaian listrik pada satu saat dan diukur dalam kW. Energi adalah daya dikali lama waktu dan diukur dalam kWh. Tegangan adalah besaran lain dan tidak diukur dalam kWh. Daya dan energi bukan besaran yang sama, karena energi memuat unsur waktu. Keduanya berlaku baik di sisi pembangkit maupun di sisi pelanggan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti faktor beban tahunan sebesar 0,60 bagi sebuah sistem kelistrikan?",
+   "opts": [
+    "beban rata-rata setahun adalah 60% dari beban puncak tahunan",
+    "pembangkit hanya boleh dibebani 60% dari daya mampunya",
+    "sebanyak 60% pelanggan menyalakan listrik pada jam puncak",
+    "susut jaringan dan pemakaian sendiri mencapai 40% dari produksi"
+   ],
+   "a": 0,
+   "explain": "Faktor beban adalah beban rata-rata dibagi beban puncak pada periode yang sama, jadi 0,60 berarti rata-rata setahun sebesar 60% dari puncak tahunan. Angka ini bukan batas pembebanan mesin, karena batas itu ditentukan pabrikan dan operator. Angka ini juga bukan porsi pelanggan yang menyala, dan tidak berhubungan dengan susut jaringan yang diukur dari selisih produksi dan penjualan."
+  },
+  {
+   "type": "theory",
+   "q": "Besaran mana yang membandingkan beban maksimum seorang pelanggan dengan daya tersambungnya?",
+   "opts": [
+    "faktor beban",
+    "faktor diversitas",
+    "faktor kebutuhan",
+    "faktor keserempakan"
+   ],
+   "a": 2,
+   "explain": "Faktor kebutuhan adalah beban maksimum dibagi daya tersambung, dan nilainya biasanya di bawah 1 karena tidak semua alat menyala penuh bersamaan. Faktor beban membandingkan beban rata-rata dengan beban puncak. Faktor keserempakan membandingkan puncak gabungan dengan jumlah puncak tiap bagian, dan faktor diversitas adalah kebalikan faktor keserempakan."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa beban puncak sebuah sistem lebih kecil daripada jumlah beban puncak semua pelanggannya?",
+   "opts": [
+    "karena susut jaringan mengurangi beban pelanggan sebelum sampai ke pembangkit",
+    "karena meter pelanggan selalu mencatat lebih besar daripada meter pembangkit",
+    "karena pembangkit membatasi daya tiap pelanggan pada jam puncak",
+    "karena tiap pelanggan mencapai puncaknya pada jam yang berbeda"
+   ],
+   "a": 3,
+   "explain": "Puncak tiap pelanggan terjadi pada jam yang berbeda, sehingga puncak gabungan lebih kecil dari jumlah puncak masing-masing. Hal ini diukur dengan faktor keserempakan. Susut jaringan justru menambah beban di sisi pembangkit, bukan menguranginya. Meter pelanggan tidak mencatat lebih besar dari meter pembangkit, dan pembangkit tidak membatasi daya pelanggan satu per satu."
+  },
+  {
+   "type": "theory",
+   "q": "Informasi apa yang hilang saat data beban per jam disusun menjadi kurva durasi beban?",
+   "opts": [
+    "besar beban puncak tahunan",
+    "urutan waktu, yaitu kapan tiap tingkat beban terjadi",
+    "jumlah energi setahun",
+    "lama beban berada di atas tingkat tertentu"
+   ],
+   "a": 1,
+   "explain": "Kurva durasi beban mengurutkan beban dari besar ke kecil, sehingga urutan waktunya hilang dan tidak terlihat lagi apakah puncak terjadi siang atau malam. Beban puncak tetap terlihat sebagai titik paling kiri. Energi setahun tetap sama dengan luas di bawah kurva. Lama beban di atas suatu tingkat justru menjadi informasi utama yang dibaca dari kurva ini."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa energi produksi selalu lebih besar daripada energi terjual?",
+   "opts": [
+    "karena pelanggan membayar lebih sedikit dari pemakaian sebenarnya",
+    "karena faktor beban sistem selalu di bawah 1",
+    "karena ada susut jaringan dan pemakaian sendiri pembangkit di antara keduanya",
+    "karena beban puncak terjadi pada malam hari"
+   ],
+   "a": 2,
+   "explain": "Energi produksi diukur di pembangkit, sedangkan energi terjual diukur di meter pelanggan. Di antaranya ada energi yang dipakai pembangkit sendiri dan energi yang hilang di jaringan, sehingga produksi selalu lebih besar. Faktor beban menggambarkan bentuk beban, bukan selisih energi. Waktu terjadinya puncak juga tidak menentukan selisih itu, dan tagihan pelanggan mengikuti angka meter."
+  }
+ ],
+ "3R.02": [
+  {
+   "type": "theory",
+   "q": "Mengapa prakiraan listrik memakai PDRB riil dan bukan PDRB nominal sebagai data penggerak?",
+   "opts": [
+    "karena PDRB riil selalu lebih besar daripada PDRB nominal",
+    "karena PDRB nominal hanya tersedia untuk tingkat nasional",
+    "karena PDRB riil tidak ikut naik saat harga naik, sehingga mencerminkan kegiatan ekonomi",
+    "karena PDRB riil sudah memuat jumlah pelanggan listrik"
+   ],
+   "a": 2,
+   "explain": "PDRB riil dihitung dengan harga tahun dasar yang tetap, sehingga perubahannya mencerminkan perubahan kegiatan ekonomi, bukan kenaikan harga. PDRB riil tidak selalu lebih besar dari nominal; itu bergantung pada tahun dasarnya. PDRB nominal juga tersedia untuk daerah. PDRB tidak memuat jumlah pelanggan listrik, yang merupakan data kelistrikan tersendiri."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan permintaan tertekan pada data beban sebuah sistem?",
+   "opts": [
+    "beban yang turun karena pelanggan memakai alat hemat energi",
+    "pemakaian yang diinginkan pelanggan tetapi tidak terlayani, misalnya karena pemadaman atau daftar tunggu",
+    "energi yang hilang menjadi panas di kabel dan trafo",
+    "beban puncak yang sudah dikurangi faktor keserempakan"
+   ],
+   "a": 1,
+   "explain": "Permintaan tertekan adalah pemakaian yang diinginkan tetapi tidak terlayani, misalnya saat pemadaman bergilir atau ketika calon pelanggan masih menunggu sambungan. Penghematan dari alat hemat energi adalah penurunan permintaan yang nyata, bukan tekanan. Energi yang hilang di kabel dan trafo adalah susut teknis. Faktor keserempakan dipakai untuk menggabungkan puncak, bukan untuk mengukur beban yang tidak terlayani."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana bunyi identitas energi yang dipakai untuk menguji data produksi dan penjualan?",
+   "opts": [
+    "produksi = energi terjual × faktor beban",
+    "produksi = energi terjual − susut jaringan − pemakaian sendiri",
+    "energi terjual = produksi + susut jaringan + pemakaian sendiri",
+    "produksi = energi terjual + susut jaringan + pemakaian sendiri"
+   ],
+   "a": 3,
+   "explain": "Energi yang dibangkitkan harus sama dengan energi yang terjual ditambah energi yang hilang di jaringan dan energi yang dipakai pembangkit sendiri. Faktor beban menghubungkan energi dengan beban puncak, bukan produksi dengan penjualan. Mengurangkan susut dari penjualan membuat produksi lebih kecil dari penjualan, yang tidak mungkin. Menambahkan susut ke produksi juga terbalik, karena penjualan selalu lebih kecil dari produksi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa perlakuan yang tepat terhadap pencilan yang ternyata berasal dari peristiwa nyata?",
+   "opts": [
+    "ditandai dan diberi keterangan, tetapi tetap disimpan dalam deret data",
+    "dihapus agar tren menjadi mulus",
+    "diganti dengan rata-rata seluruh deret",
+    "dipindahkan ke tahun lain yang pertumbuhannya rendah"
+   ],
+   "a": 0,
+   "explain": "Peristiwa nyata adalah bagian dari sejarah sistem, sehingga angkanya disimpan dan diberi tanda serta keterangan. Menghapusnya membuat tren terlihat mulus tetapi menyembunyikan informasi penting, misalnya patahan pertumbuhan. Mengganti dengan rata-rata seluruh deret atau memindahkannya ke tahun lain berarti mengarang data. Koreksi hanya dilakukan pada angka yang terbukti salah catat."
+  },
+  {
+   "type": "theory",
+   "q": "Data penggerak mana yang paling dekat hubungannya dengan jumlah pelanggan rumah tangga?",
+   "opts": [
+    "indeks PDRB riil sektor industri",
+    "panjang jaringan tegangan menengah",
+    "jumlah rumah tangga dan rasio elektrifikasi",
+    "beban puncak tahunan sistem"
+   ],
+   "a": 2,
+   "explain": "Listrik rumah tangga dijual per rumah, sehingga jumlah pelanggan rumah tangga mengikuti jumlah rumah tangga dikali porsi yang sudah berlistrik. PDRB sektor industri lebih berhubungan dengan pemakaian industri. Panjang jaringan adalah data aset, bukan penggerak permintaan. Beban puncak adalah akibat dari pemakaian, bukan penyebab bertambahnya pelanggan."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa batas sistem harus ditetapkan sebelum data prakiraan dikumpulkan?",
+   "opts": [
+    "agar jumlah data yang dikumpulkan sesedikit mungkin",
+    "agar data ekonomi tidak perlu disesuaikan tahun dasarnya",
+    "agar susut jaringan bisa diabaikan dalam hitungan",
+    "agar penjualan, produksi, dan data penggerak mencakup wilayah yang sama dan bisa dibandingkan"
+   ],
+   "a": 3,
+   "explain": "Data hanya bisa dibandingkan bila mencakup wilayah yang sama. Bila penjualan mencakup beberapa pulau sedangkan produksi hanya satu pembangkit, susut hasil hitungan menjadi keliru. Menetapkan batas tidak bertujuan mengurangi jumlah data. Tahun dasar data ekonomi tetap harus diselaraskan, dan susut tetap dihitung. Batas sistem justru membuat uji identitas energi bermakna."
+  }
+ ],
+ "3R.03": [
+  {
+   "type": "theory",
+   "q": "Apa anggapan dasar metode tren deret waktu dalam prakiraan beban?",
+   "opts": [
+    "pemakaian listrik ditentukan sepenuhnya oleh PDRB",
+    "setiap sektor pelanggan dihitung terpisah dari jumlah peralatannya",
+    "beban baru yang besar sudah diketahui tahun masuknya",
+    "pola pertumbuhan masa lalu akan berlanjut ke masa depan"
+   ],
+   "a": 3,
+   "explain": "Metode tren hanya memakai riwayat deret itu sendiri dan menganggap polanya berlanjut. Hubungan dengan PDRB adalah dasar metode ekonometrik, bukan tren. Hitungan per sektor dari jumlah pelanggan dan peralatan adalah cara kerja metode end-use. Tren justru tidak mengenal beban baru, sehingga beban baru harus ditambahkan terpisah."
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda tren linear dan pertumbuhan majemuk dalam cara menambah energi tiap tahun?",
+   "opts": [
+    "tren linear menambah jumlah MWh yang tetap, sedangkan pertumbuhan majemuk menambah persentase yang tetap",
+    "tren linear menambah persentase yang tetap, sedangkan pertumbuhan majemuk menambah jumlah MWh yang tetap",
+    "keduanya menambah jumlah MWh yang sama tiap tahun",
+    "tren linear hanya berlaku untuk data bulanan, sedangkan pertumbuhan majemuk untuk data tahunan"
+   ],
+   "a": 0,
+   "explain": "Tren linear adalah garis lurus, jadi tambahan MWh tiap tahun tetap dan persen pertumbuhannya mengecil. Pertumbuhan majemuk menambah persentase yang tetap, jadi tambahan MWh-nya makin besar. Pernyataan sebaliknya tertukar. Keduanya tidak memberi tambahan MWh yang sama, dan keduanya bisa dipakai untuk data tahunan maupun bulanan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa peran dua komponen pada pemulusan Holt, yaitu level dan tren?",
+   "opts": [
+    "level adalah beban puncak dan tren adalah faktor beban",
+    "level adalah taksiran nilai deret saat ini dan tren adalah taksiran kenaikannya per periode",
+    "level adalah rata-rata seluruh data dan tren adalah simpangan bakunya",
+    "level adalah data tahun pertama dan tren adalah data tahun terakhir"
+   ],
+   "a": 1,
+   "explain": "Pada metode Holt, level adalah taksiran nilai deret saat ini dan tren adalah taksiran kenaikan per periode; keduanya diperbarui tiap ada data baru. Beban puncak dan faktor beban adalah besaran beban, bukan komponen Holt. Level bukan rata-rata seluruh data, karena data terbaru diberi bobot lebih besar. Level dan tren juga bukan sekadar data tahun pertama dan terakhir."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dilakukan parameter redaman pada metode Holt teredam?",
+   "opts": [
+    "memperbesar tren tiap tahun agar prakiraan mengejar data",
+    "menghapus pengaruh data tahun terakhir",
+    "mengecilkan tambahan tren tiap tahun ke depan sehingga prakiraan makin landai",
+    "mengubah data tahunan menjadi data bulanan"
+   ],
+   "a": 2,
+   "explain": "Parameter redaman bernilai sedikit di bawah 1 dan dikalikan berulang pada tren, sehingga tambahan tiap tahun ke depan makin kecil dan kurva prakiraan melandai. Redaman tidak memperbesar tren. Redaman juga tidak menghapus data tahun terakhir, karena level dan tren akhir tetap menjadi titik berangkat. Redaman tidak berhubungan dengan mengubah data tahunan menjadi bulanan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan patahan struktural pada deret energi terjual?",
+   "opts": [
+    "perubahan pola yang menetap, misalnya laju pertumbuhan pindah ke jalur yang lebih rendah",
+    "satu angka salah ketik yang bisa langsung dihapus",
+    "naik turunnya pemakaian antara siang dan malam",
+    "selisih antara energi produksi dan energi terjual"
+   ],
+   "a": 0,
+   "explain": "Patahan struktural adalah perubahan pola yang menetap, seperti laju pertumbuhan yang pindah jalur setelah suatu peristiwa. Salah ketik adalah kesalahan data, bukan perubahan pola. Naik turun antara siang dan malam adalah bentuk beban harian. Selisih produksi dan penjualan adalah susut dan pemakaian sendiri, yang tidak berhubungan dengan patahan pada deret."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa CAGR dua titik peka terhadap pemilihan tahun awal dan tahun akhir?",
+   "opts": [
+    "karena CAGR memakai semua titik data dengan bobot yang sama",
+    "karena CAGR hanya memakai nilai awal dan nilai akhir, sehingga tahun yang tidak biasa di salah satu ujung menggeser hasilnya",
+    "karena CAGR selalu lebih kecil daripada pertumbuhan tahunan mana pun",
+    "karena CAGR hanya bisa dihitung untuk periode sepuluh tahun"
+   ],
+   "a": 1,
+   "explain": "CAGR dihitung hanya dari nilai awal dan nilai akhir, sehingga bila salah satu ujung adalah tahun yang tidak biasa, lajunya ikut bergeser. Cara yang memakai semua titik adalah regresi log, bukan CAGR. CAGR tidak selalu lebih kecil dari pertumbuhan tahunan; nilainya berada di antara pertumbuhan tahunan terendah dan tertinggi. CAGR bisa dihitung untuk periode berapa pun."
+  }
+ ],
+ "3R.04": [
+  {
+   "type": "theory",
+   "q": "Apa ciri utama yang membedakan prakiraan ekonometrik dari prakiraan tren deret waktu?",
+   "opts": [
+    "prakiraan ekonometrik hanya memakai waktu sebagai penjelas beban",
+    "prakiraan ekonometrik menghubungkan beban dengan penggerak seperti PDRB dan jumlah pelanggan",
+    "prakiraan ekonometrik menjumlahkan pemakaian tiap peralatan satu per satu",
+    "prakiraan ekonometrik tidak membutuhkan data historis sama sekali"
+   ],
+   "a": 1,
+   "explain": "Metode ekonometrik mengukur hubungan antara beban dan penggeraknya, lalu memakai proyeksi penggerak untuk meramal. Memakai waktu saja adalah ciri metode tren. Menjumlahkan pemakaian peralatan adalah ciri metode end-use. Data historis justru wajib, karena koefisien dihitung dari data itu."
+  },
+  {
+   "type": "theory",
+   "q": "Pada model linear energi terjual = a + b × indeks PDRB, apa arti koefisien b?",
+   "opts": [
+    "tambahan energi terjual untuk tiap kenaikan satu poin indeks PDRB",
+    "persen kenaikan energi untuk tiap satu persen kenaikan PDRB",
+    "energi terjual saat indeks PDRB bernilai nol",
+    "bagian naik-turun data yang dijelaskan oleh model"
+   ],
+   "a": 0,
+   "explain": "Pada bentuk linear, kemiringan b menunjukkan tambahan variabel terikat dalam satuan aslinya, yaitu MWh per poin indeks. Persen per persen adalah arti koefisien pada bentuk log-log, bukan linear. Energi saat indeks nol adalah konstanta a. Bagian naik-turun yang dijelaskan model adalah R²."
+  },
+  {
+   "type": "theory",
+   "q": "Pada model log-log, apa arti koefisien yang menempel pada ln penggerak?",
+   "opts": [
+    "tambahan MWh untuk tiap satu satuan penggerak",
+    "laju pertumbuhan energi per tahun",
+    "elastisitas, yaitu persen perubahan energi untuk tiap satu persen perubahan penggerak",
+    "korelasi antara energi dan penggerak"
+   ],
+   "a": 2,
+   "explain": "Karena kedua sisi persamaan berbentuk logaritma, koefisiennya terbaca sebagai perbandingan perubahan dalam persen, yaitu elastisitas. Tambahan MWh per satuan adalah arti kemiringan model linear. Laju tumbuh per tahun muncul bila ln energi diregresikan terhadap waktu. Korelasi adalah ukuran lain yang nilainya dibatasi antara −1 dan 1."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang diukur oleh R² pada sebuah model regresi?",
+   "opts": [
+    "besar kesalahan prakiraan dalam MWh",
+    "peluang bahwa prakiraan tahun depan tepat",
+    "tambahan energi untuk tiap satuan penggerak",
+    "bagian naik-turun data energi yang dijelaskan oleh model"
+   ],
+   "a": 3,
+   "explain": "R² adalah satu dikurangi perbandingan jumlah kuadrat sisaan terhadap jumlah kuadrat total, sehingga menunjukkan bagian ragam data yang dijelaskan model. Kesalahan dalam MWh diukur galat baku regresi. R² bukan peluang ketepatan ramalan, karena hanya menilai kecocokan dengan data lama. Tambahan energi per satuan penggerak adalah kemiringan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan multikolinearitas pada regresi berganda?",
+   "opts": [
+    "sisaan model makin besar dari tahun ke tahun",
+    "dua penggerak atau lebih bergerak hampir bersamaan sehingga pengaruhnya sulit dipisahkan",
+    "jumlah data lebih banyak daripada jumlah penggerak",
+    "koefisien harga bernilai negatif"
+   ],
+   "a": 1,
+   "explain": "Multikolinearitas adalah korelasi kuat antar-penggerak, misalnya PDRB dan jumlah pelanggan yang sama-sama naik. Akibatnya koefisien goyah dan galat bakunya membengkak. Sisaan yang makin lebar adalah masalah lain pada ragam sisaan. Data yang lebih banyak daripada penggerak justru keadaan yang diinginkan. Koefisien harga yang negatif adalah tanda yang wajar."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa elastisitas energi terhadap PDRB bisa jauh di atas 1 pada sistem pulau yang masih giat menyambung pelanggan baru?",
+   "opts": [
+    "karena PDRB selalu dihitung dengan harga berlaku",
+    "karena tarif listrik selalu turun tiap tahun",
+    "karena sambungan baru menambah penjualan lebih cepat daripada pertumbuhan ekonomi",
+    "karena susut jaringan ikut dihitung sebagai penjualan"
+   ],
+   "a": 2,
+   "explain": "Saat banyak rumah baru tersambung, penjualan listrik naik karena tambahan pelanggan, bukan hanya karena ekonomi tumbuh. Pengaruh itu ikut terbawa ke koefisien PDRB, sehingga elastisitas tampak tinggi. Cara menghitung PDRB dan arah tarif tidak menjelaskan gejala ini. Susut jaringan adalah energi yang hilang, bukan bagian dari penjualan."
+  }
+ ],
+ "3R.05": [
+  {
+   "type": "theory",
+   "q": "Apa rumus dasar yang dipakai metode end-use untuk menghitung energi satu sektor?",
+   "opts": [
+    "energi tahun lalu ditambah kenaikan rata-rata tiap tahun",
+    "konstanta ditambah koefisien kali PDRB",
+    "aktivitas dikali intensitas energi",
+    "beban puncak dibagi faktor beban"
+   ],
+   "a": 2,
+   "explain": "Metode end-use menghitung energi tiap sektor sebagai aktivitas dikali intensitas, misalnya jumlah pelanggan dikali kWh per pelanggan. Menambah kenaikan rata-rata tiap tahun adalah cara tren. Konstanta ditambah koefisien kali PDRB adalah bentuk regresi. Beban puncak dibagi faktor beban tidak menghasilkan energi dan bukan rumus yang benar."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan intensitas energi pada sektor rumah tangga dalam metode end-use?",
+   "opts": [
+    "pemakaian listrik rata-rata per pelanggan dalam setahun",
+    "jumlah pelanggan rumah tangga pada akhir tahun",
+    "perbandingan rumah berlistrik terhadap seluruh rumah",
+    "daya tersambung tiap pelanggan dalam VA"
+   ],
+   "a": 0,
+   "explain": "Intensitas adalah energi per satu satuan aktivitas, sehingga untuk rumah tangga berarti kWh per pelanggan per tahun. Jumlah pelanggan adalah aktivitas, bukan intensitas. Perbandingan rumah berlistrik terhadap seluruh rumah adalah rasio elektrifikasi. Daya tersambung adalah batas daya sambungan, bukan energi yang dipakai."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana jumlah pelanggan rumah tangga diperoleh dalam metode end-use?",
+   "opts": [
+    "penduduk dikali PDRB per kapita",
+    "energi terjual dikali rasio elektrifikasi",
+    "jumlah pelanggan tahun lalu dikali elastisitas",
+    "jumlah rumah tangga dikali rasio elektrifikasi"
+   ],
+   "a": 3,
+   "explain": "Pelanggan rumah tangga dihitung dari jumlah rumah tangga dikali rasio elektrifikasi, sehingga titik jenuh di dekat 100% ikut terlihat. Penduduk dikali PDRB per kapita menghasilkan PDRB, bukan pelanggan. Energi dikali rasio elektrifikasi tidak punya arti. Elastisitas adalah alat metode ekonometrik, bukan cara menghitung pelanggan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa ciri khas Multi-Tier Framework dalam menilai akses listrik rumah tangga?",
+   "opts": [
+    "akses dinilai hanya dari tersambung atau belum",
+    "akses dinilai bertingkat menurut mutu layanan, bukan hanya tersambung atau belum",
+    "akses dinilai dari besar tagihan bulanan saja",
+    "akses dinilai dari jarak rumah ke gardu"
+   ],
+   "a": 1,
+   "explain": "Multi-Tier Framework dari ESMAP menilai akses secara bertingkat, dari tingkat 0 sampai 5, dengan atribut seperti kapasitas daya, lama layanan, dan keandalan. Penilaian tersambung atau belum adalah cara lama yang justru ingin dilengkapi kerangka ini. Tagihan bulanan dan jarak ke gardu bukan dasar penentuan tingkat akses."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa beban baru yang besar dicatat tersendiri dan tidak dilebur ke dalam laju pertumbuhan rata-rata?",
+   "opts": [
+    "karena beban itu masuk sekaligus pada tahun tertentu dan tidak tercermin di pola masa lalu",
+    "karena beban baru tidak pernah menambah penjualan listrik",
+    "karena beban baru selalu memakai pembangkit sendiri",
+    "karena faktor bebannya selalu sama dengan faktor beban sistem"
+   ],
+   "a": 0,
+   "explain": "Beban baru yang besar membuat beban melompat seperti anak tangga pada tahun masuknya, dan lompatan itu tidak ada di data lama. Karena itu dicatat tersendiri dengan daya, faktor beban, dan tahun masuk. Beban baru yang dilayani jaringan jelas menambah penjualan. Tidak semua memakai pembangkit sendiri, dan faktor bebannya berbeda-beda menurut jam kerjanya."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana LEAP menghitung permintaan energi pada tiap cabang pohon permintaan?",
+   "opts": [
+    "dengan mencari biaya terendah dari semua pilihan pembangkit",
+    "dengan meneruskan garis tren penjualan lima tahun terakhir",
+    "dengan mengalikan tingkat aktivitas dan intensitas energi per skenario dan per tahun",
+    "dengan menyimulasikan aliran daya di jaringan tiap jam"
+   ],
+   "a": 2,
+   "explain": "Di LEAP, permintaan tiap cabang adalah tingkat aktivitas dikali intensitas energi, dihitung untuk tiap skenario dan tiap tahun. Mencari biaya terendah adalah cara kerja model optimasi perluasan kapasitas. Meneruskan garis tren adalah metode deret waktu. Simulasi aliran daya adalah pekerjaan model operasi sistem tenaga, bukan cara menghitung permintaan."
+  }
+ ],
+ "3R.06": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan langgam beban pada sebuah sistem kelistrikan?",
+   "opts": [
+    "jumlah energi yang terjual dalam satu tahun",
+    "bentuk naik-turun beban dari jam ke jam",
+    "daftar pelanggan menurut golongan tarif",
+    "perbandingan susut jaringan terhadap produksi"
+   ],
+   "a": 1,
+   "explain": "Langgam beban adalah bentuk naik-turun beban dari jam ke jam, biasanya untuk 24 jam atau diperpanjang menjadi 8.760 jam setahun. Energi terjual setahun hanya satu angka dan tidak menunjukkan bentuk. Daftar pelanggan per golongan tarif adalah data niaga. Perbandingan susut terhadap produksi adalah ukuran rugi-rugi, bukan bentuk beban."
+  },
+  {
+   "type": "theory",
+   "q": "Apa tujuan menormalisasi profil beban harian terhadap energi sehari?",
+   "opts": [
+    "agar beban puncak selalu bernilai nol",
+    "agar data pemadaman terhapus dengan sendirinya",
+    "agar profil tidak perlu lagi diskalakan",
+    "agar bentuk terpisah dari besar, sehingga profil bisa dipakai untuk tahun dan besar beban yang berbeda"
+   ],
+   "a": 3,
+   "explain": "Normalisasi memisahkan bentuk dari besar: tiap jam menjadi fraksi energi sehari, dan jumlah 24 fraksi sama dengan 1. Bentuk itu lalu bisa dikalikan dengan energi tahun mana pun. Beban puncak tidak menjadi nol. Normalisasi tidak membersihkan data pemadaman. Profil ternormalisasi justru harus diskalakan agar kembali bersatuan kW."
+  },
+  {
+   "type": "theory",
+   "q": "Pada profil sintetis ala HOMER, apa pengaruh variabilitas harian yang diambil sekali untuk tiap hari?",
+   "opts": [
+    "seluruh jam pada hari itu naik atau turun bersama, sehingga besar beban hari itu berubah",
+    "tiap jam berubah sendiri-sendiri, sehingga bentuk di dalam hari berubah",
+    "energi setahun bertambah sebesar persen variabilitas",
+    "jam puncak berpindah dari malam ke siang"
+   ],
+   "a": 0,
+   "explain": "Variabilitas harian diambil sekali per hari dan dikenakan pada semua jam hari itu, sehingga yang berubah adalah besar beban hari tersebut. Perubahan tiap jam sendiri-sendiri adalah akibat variabilitas per langkah waktu. Energi setahun tidak bertambah, karena profil diskalakan kembali ke rata-rata yang diminta. Jam puncak tidak berpindah hanya karena acakan ini."
+  },
+  {
+   "type": "theory",
+   "q": "Data apa yang dibutuhkan untuk merakit profil beban dari bawah seperti pada model RAMP?",
+   "opts": [
+    "PDRB, jumlah pelanggan, dan harga listrik",
+    "energi terjual sepuluh tahun terakhir saja",
+    "kelompok pengguna, peralatan, daya, lama pakai, dan jendela waktu",
+    "harga bahan bakar dan biaya investasi pembangkit"
+   ],
+   "a": 2,
+   "explain": "Rakitan peralatan stokastik membutuhkan kelompok pengguna beserta jumlahnya, lalu untuk tiap peralatan dicatat daya, lama pakai, dan jendela waktunya. PDRB, pelanggan, dan harga adalah penggerak metode ekonometrik. Energi terjual historis adalah masukan metode tren. Harga bahan bakar dan biaya investasi adalah masukan studi keekonomian, bukan profil beban."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa studi PLTS dan baterai membutuhkan profil beban per jam, bukan hanya energi tahunan?",
+   "opts": [
+    "karena energi tahunan tidak bisa dihitung tanpa profil",
+    "karena profil per jam menggantikan data iradiasi matahari",
+    "karena baterai hanya bekerja pada tahun kabisat",
+    "karena PLTS berproduksi siang hari, sehingga perlu diketahui beban pada jam yang sama dan beban malam yang harus dilayani"
+   ],
+   "a": 3,
+   "explain": "PLTS hanya berproduksi saat ada matahari, sedangkan beban ada sepanjang hari. Profil per jam menunjukkan berapa energi surya yang langsung terserap, berapa yang perlu disimpan, dan berapa beban malam yang tersisa. Energi tahunan bisa dihitung tanpa profil. Profil beban tidak menggantikan data iradiasi. Baterai tidak ada hubungannya dengan tahun kabisat."
+  },
+  {
+   "type": "theory",
+   "q": "Apa akibat masuknya beban baru yang hanya bekerja siang hari pada sistem yang puncaknya terjadi malam?",
+   "opts": [
+    "puncak malam naik sebesar daya beban baru dan faktor beban turun",
+    "energi naik, puncak malam tetap, sehingga faktor beban naik",
+    "energi dan puncak sama-sama tidak berubah",
+    "puncak pindah ke dini hari"
+   ],
+   "a": 1,
+   "explain": "Beban siang menambah energi tetapi tidak menyentuh jam puncak malam, sehingga puncak tetap dan faktor beban naik. Puncak malam yang naik sebesar daya beban baru adalah akibat beban malam, bukan beban siang. Energi jelas berubah karena ada pemakaian baru. Tidak ada alasan puncak berpindah ke dini hari, saat beban paling rendah."
+  }
+ ],
+ "3R.07": [
+  {
+   "type": "theory",
+   "q": "Apa beda utama antara prakiraan dan skenario dalam perencanaan beban listrik?",
+   "opts": [
+    "prakiraan dipakai untuk energi, sedangkan skenario hanya dipakai untuk beban puncak",
+    "prakiraan memberi satu angka terbaik, sedangkan skenario menggambarkan masa depan bersyarat dari sekumpulan asumsi",
+    "prakiraan disusun tanpa data historis, sedangkan skenario selalu memakai regresi",
+    "prakiraan selalu lebih tinggi daripada skenario karena memuat cadangan"
+   ],
+   "a": 1,
+   "explain": "Prakiraan adalah perkiraan terbaik berupa satu angka yang bertumpu pada pola masa lalu. Skenario adalah gambaran bersyarat: jika sekumpulan asumsi berlaku, maka hasilnya begini. Keduanya bisa dipakai untuk energi maupun beban puncak. Prakiraan justru bertumpu pada data historis, dan tidak ada aturan bahwa prakiraan lebih tinggi daripada skenario."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa skenario rendah, dasar, dan tinggi umumnya tidak diberi angka peluang?",
+   "opts": [
+    "karena skenario adalah gambaran bersyarat untuk menguji rencana, bukan ramalan tentang masa depan mana yang akan terjadi",
+    "karena peluang ketiga skenario selalu sama besar, yaitu sepertiga",
+    "karena skenario dasar pasti terjadi sehingga peluangnya tidak perlu ditulis",
+    "karena angka peluang hanya boleh dihitung oleh lembaga statistik"
+   ],
+   "a": 0,
+   "explain": "Skenario disusun dari gabungan asumsi yang dipilih penyusunnya untuk melihat akibatnya pada rencana. Skenario tidak mengaku tahu masa depan mana yang terjadi, sehingga tidak diberi peluang. Menganggap peluangnya sama besar atau menganggap skenario dasar pasti terjadi sama-sama keliru. Tidak ada aturan bahwa peluang hanya boleh dihitung lembaga tertentu."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan alur cerita sebuah skenario prakiraan beban?",
+   "opts": [
+    "urutan langkah hitung dari energi terjual sampai beban puncak",
+    "riwayat penjualan listrik sepuluh tahun terakhir",
+    "penjelasan singkat tentang ekonomi, beban baru, dan kebijakan yang melatari angka asumsi skenario itu",
+    "daftar rumus yang dipakai untuk menghitung susut jaringan"
+   ],
+   "a": 2,
+   "explain": "Alur cerita menjelaskan dunia yang digambarkan skenario: bagaimana ekonomi berjalan, beban baru apa yang masuk, dan kebijakan apa yang berlaku. Alur cerita ditulis sebelum angka agar asumsi punya alasan dan saling cocok. Urutan langkah hitung dan daftar rumus adalah metode, bukan alur cerita. Riwayat penjualan adalah data historis yang menjadi masukan."
+  },
+  {
+   "type": "theory",
+   "q": "Pasangan asumsi apa yang tidak konsisten bila ditaruh dalam satu skenario?",
+   "opts": [
+    "PDRB tumbuh sedang dan cold storage perikanan masuk sesuai jadwal",
+    "PDRB tumbuh tinggi dan pariwisata menambah beban baru",
+    "PDRB tumbuh rendah dan tidak ada beban baru yang masuk",
+    "PDRB tumbuh paling rendah, tetapi garam tahap 2 masuk lebih cepat padahal tahap pertama batal"
+   ],
+   "a": 3,
+   "explain": "Asumsi dalam satu skenario harus bisa terjadi bersamaan. Ekonomi yang paling lesu sulit berjalan bersama perluasan industri yang dipercepat, dan tahap 2 tidak mungkin masuk bila tahap pertama batal. Tiga pasangan lain masuk akal: ekonomi sedang dengan proyek sesuai jadwal, ekonomi kuat dengan pariwisata, dan ekonomi lesu tanpa beban baru."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dilakukan pada uji sensitivitas satu-per-satu?",
+   "opts": [
+    "semua asumsi diubah bersamaan ke nilai tertingginya",
+    "satu asumsi diubah ke nilai rendah dan tingginya, sedangkan asumsi lain tetap di nilai dasar",
+    "data historis dibagi menjadi data latih dan data uji",
+    "hasil tiga metode prakiraan dirata-rata menjadi satu angka"
+   ],
+   "a": 1,
+   "explain": "Uji satu-per-satu mengubah satu asumsi saja, lalu mencatat hasil pada nilai rendah dan tingginya, sementara asumsi lain ditahan di nilai dasar. Mengubah semua asumsi bersamaan adalah cara menyusun skenario ekstrem, bukan uji satu-per-satu. Membagi data latih dan data uji adalah uji balik. Merata-rata tiga metode adalah penggabungan prakiraan."
+  },
+  {
+   "type": "theory",
+   "q": "Asumsi apa yang ditempatkan diagram tornado di posisi paling atas?",
+   "opts": [
+    "asumsi yang nilainya paling besar dalam satuan aslinya",
+    "asumsi yang datanya paling mudah diperoleh",
+    "asumsi dengan ayunan hasil terbesar",
+    "asumsi yang paling awal diisi di lembar asumsi"
+   ],
+   "a": 2,
+   "explain": "Diagram tornado mengurutkan batang menurut ayunan, yaitu selisih hasil pada nilai tinggi dan nilai rendah tiap asumsi. Ayunan terbesar berada paling atas sehingga bentuknya menyempit ke bawah. Besar nilai asumsi dalam satuan aslinya tidak menentukan urutan, karena satuannya berbeda-beda. Kemudahan data dan urutan pengisian juga tidak berhubungan dengan pengaruh asumsi pada hasil."
+  }
+ ],
+ "3R.08": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan uji balik pada prakiraan beban?",
+   "opts": [
+    "menghitung ulang prakiraan dengan rumus yang sama oleh orang kedua",
+    "mengubah satu asumsi ke nilai rendah dan tingginya",
+    "menguji metode dengan menahan data tahun terakhir, lalu membandingkan ramalan terhadap data yang ditahan itu",
+    "membandingkan prakiraan dengan target penjualan perusahaan"
+   ],
+   "a": 2,
+   "explain": "Uji balik meniru keadaan saat masa depan belum diketahui: data terakhir ditahan, model disusun dari data sebelumnya, lalu ramalan dibandingkan dengan data yang ditahan. Hitung ulang oleh orang kedua hanya memeriksa kesalahan hitung. Mengubah satu asumsi adalah uji sensitivitas. Target penjualan adalah keinginan manajemen, bukan data nyata untuk mengukur galat."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa data uji pada deret waktu diambil dari ujung akhir, bukan secara acak dari tengah?",
+   "opts": [
+    "karena mengambil acak dari tengah berarti memakai informasi masa depan untuk meramal masa lalu",
+    "karena data tahun-tahun awal selalu salah catat",
+    "karena data terakhir nilainya paling besar sehingga galatnya paling kecil",
+    "karena jumlah data uji harus selalu sama dengan jumlah data latih"
+   ],
+   "a": 0,
+   "explain": "Prakiraan nyata selalu meramal ke depan dari data yang sudah ada. Bila data uji diambil dari tengah, model disusun dengan data sesudahnya, sehingga ia mengintip masa depan dan hasil uji terlalu bagus. Data awal tidak selalu salah catat. Besar nilai data tidak membuat galat kecil. Jumlah data uji juga tidak harus sama dengan data latih."
+  },
+  {
+   "type": "theory",
+   "q": "Jika galat dihitung sebagai prakiraan dikurangi aktual, apa arti bias positif pada hasil uji balik?",
+   "opts": [
+    "metode cenderung meramal terlalu rendah",
+    "metode cenderung meramal terlalu tinggi",
+    "metode tidak punya galat sama sekali",
+    "galat metode berubah-ubah tanda setiap tahun"
+   ],
+   "a": 1,
+   "explain": "Bias adalah rata-rata galat bertanda. Dengan galat = prakiraan − aktual, bias positif berarti prakiraan rata-rata di atas data nyata, yaitu terlalu tinggi. Terlalu rendah ditandai bias negatif. Bias positif justru menunjukkan ada galat. Galat yang berganti tanda cenderung memberi bias dekat nol, bukan bias positif yang besar."
+  },
+  {
+   "type": "theory",
+   "q": "Apa kelebihan RMSE dibandingkan MAPE saat menilai prakiraan untuk penentuan kapasitas?",
+   "opts": [
+    "RMSE tidak terpengaruh oleh galat yang besar",
+    "RMSE selalu lebih kecil daripada MAPE",
+    "RMSE menunjukkan arah galat, ke atas atau ke bawah",
+    "RMSE memberi bobot lebih pada galat besar karena galat dikuadratkan"
+   ],
+   "a": 3,
+   "explain": "Pada RMSE, galat dikuadratkan sebelum dirata-ratakan, sehingga satu galat besar menaikkan nilainya lebih banyak. Ini berguna bila galat besar jauh lebih merugikan, seperti pada penentuan kapasitas. RMSE justru sangat terpengaruh galat besar. RMSE dan MAPE berbeda satuan sehingga tidak bisa dibandingkan besar-kecilnya. Arah galat ditunjukkan oleh bias, bukan RMSE."
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti kriteria unit terbesar pada neraca daya sistem terisolasi?",
+   "opts": [
+    "sistem tetap sanggup memasok beban puncak saat unit pembangkit terbesarnya keluar",
+    "unit terbesar harus selalu beroperasi pada beban penuh",
+    "daya unit terbesar harus sama dengan beban puncak",
+    "unit terbesar harus diganti lebih dulu saat ada penambahan kapasitas"
+   ],
+   "a": 0,
+   "explain": "Sistem terisolasi tidak bisa meminta bantuan sistem lain, jadi ia harus tetap memasok beban puncak walau unit terbesarnya keluar karena gangguan atau pemeliharaan. Syaratnya, daya mampu dikurangi unit terbesar tidak boleh lebih kecil daripada beban puncak. Kriteria ini tidak mengatur beban operasi unit, tidak meminta unit sebesar beban puncak, dan tidak mengatur urutan penggantian mesin."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa model PLTS dan baterai membutuhkan profil beban per jam, bukan hanya energi tahunan?",
+   "opts": [
+    "karena energi tahunan tidak boleh dipakai untuk menghitung bahan bakar",
+    "karena profil per jam selalu lebih teliti daripada data meter",
+    "karena PLTS berproduksi siang hari sedangkan beban berubah tiap jam, sehingga selisih waktunya menentukan ukuran baterai",
+    "karena baterai hanya bisa diisi pada jam yang sama setiap hari"
+   ],
+   "a": 2,
+   "explain": "Ukuran baterai ditentukan oleh selisih waktu antara produksi PLTS dan beban. Energi tahunan tidak memuat informasi waktu, sehingga dua sistem dengan energi sama bisa butuh baterai berbeda. Energi tahunan tetap berguna untuk hitungan kasar bahan bakar. Profil hasil prakiraan tidak lebih teliti daripada data meter. Baterai juga tidak terikat pada jam isi yang sama tiap hari."
+  }
+ ],
+ "4R.01": [
+  {
+   "type": "theory",
+   "q": "Apa peran utama baterai dalam sistem hibrida PLTD, PLTS, dan baterai di sebuah pulau?",
+   "opts": [
+    "menghasilkan energi baru pada malam hari tanpa perlu diisi",
+    "memindahkan energi PLTS siang ke sore dan malam serta menahan perubahan daya yang mendadak",
+    "menaikkan yield spesifik PLTS pada musim hujan",
+    "menggantikan sistem pengendali sehingga operator tidak diperlukan"
+   ],
+   "a": 1,
+   "explain": "Baterai menyimpan kelebihan energi PLTS siang untuk dipakai sore dan malam, dan mengisi kekurangan daya dengan cepat saat awan menutup PLTS. Baterai tidak menghasilkan energi; ia hanya menyimpan energi yang sudah dibangkitkan. Baterai juga tidak mengubah yield PLTS, dan justru membutuhkan sistem pengendali untuk mengatur kapan diisi dan dilepas."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang membedakan inverter pembentuk jaringan dari inverter pengikut jaringan?",
+   "opts": [
+    "inverter pembentuk jaringan hanya bisa dipasang pada PLTD",
+    "inverter pembentuk jaringan tidak bisa menyalurkan daya baterai",
+    "inverter pembentuk jaringan selalu lebih kecil dayanya",
+    "inverter pembentuk jaringan membuat sendiri tegangan dan frekuensi, sehingga sistem bisa berjalan tanpa PLTD"
+   ],
+   "a": 3,
+   "explain": "Inverter pembentuk jaringan membuat tegangan dan frekuensi sendiri, sehingga beban tetap terlayani saat semua mesin diesel mati. Inverter pengikut jaringan hanya mengikuti tegangan dan frekuensi dari sumber lain. Inverter tidak dipasang pada PLTD, karena generator diesel sudah menghasilkan listrik bolak-balik. Inverter pembentuk jaringan justru umum dipasang pada baterai, dan dayanya tidak harus lebih kecil."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan dedieselisasi pada sistem kelistrikan pulau?",
+   "opts": [
+    "upaya bertahap mengurangi jam operasi dan bahan bakar PLTD dengan sumber terbarukan dan baterai",
+    "penggantian mesin diesel lama dengan mesin diesel baru yang lebih besar",
+    "pemadaman bergilir untuk menghemat bahan bakar",
+    "pembongkaran semua PLTD sebelum PLTS dibangun"
+   ],
+   "a": 0,
+   "explain": "Dedieselisasi mengurangi peran PLTD secara bertahap dengan PLTS, baterai, atau sambungan ke jaringan lain. Ukurannya adalah liter bahan bakar yang dihemat, biaya, dan keandalan. Mengganti dengan diesel yang lebih besar justru mempertahankan ketergantungan pada solar. Pemadaman bergilir menurunkan layanan. PLTD juga tidak harus dibongkar; sering kali ia tetap ada sebagai cadangan dan penopang malam."
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda porsi energi terbarukan dan porsi daya sesaat?",
+   "opts": [
+    "keduanya sama, hanya berbeda nama",
+    "porsi energi dihitung pada tengah hari, sedangkan porsi daya sesaat dihitung setahun",
+    "porsi energi dihitung dari energi setahun, sedangkan porsi daya sesaat dihitung dari daya pada satu saat",
+    "porsi energi hanya berlaku untuk baterai, sedangkan porsi daya sesaat hanya untuk PLTD"
+   ],
+   "a": 2,
+   "explain": "Porsi energi terbarukan membandingkan energi terbarukan yang terserap setahun dengan energi total setahun. Porsi daya sesaat membandingkan daya PLTS pada suatu saat dengan beban pada saat itu. Keduanya tidak sama dan nilainya bisa berbeda beberapa kali lipat. Pengecoh kedua menukar periode keduanya. Kedua ukuran berlaku untuk sumber terbarukan, bukan khusus baterai atau PLTD."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa batas beban minimum PLTD menjadi penting saat PLTS memasok sebagian besar beban siang?",
+   "opts": [
+    "karena PLTD di bawah batas itu menghasilkan daya lebih besar dari yang diminta",
+    "karena PLTD yang dipaksa di bawah batas itu bekerja buruk, sehingga daya PLTS harus dibatasi atau diserap baterai",
+    "karena batas itu menentukan yield spesifik PLTS",
+    "karena batas itu hanya berlaku pada malam hari"
+   ],
+   "a": 1,
+   "explain": "Mesin diesel yang berjalan di bawah batas beban minimumnya mengalami pembakaran kurang sempurna dan lebih cepat rusak. Saat PLTS memasok sebagian besar beban, sisa beban untuk PLTD bisa jatuh di bawah batas itu, sehingga PLTS dibatasi atau kelebihannya diserap baterai. Batas ini tidak membuat PLTD menghasilkan daya lebih, tidak menentukan yield PLTS, dan justru paling terasa pada siang hari."
+  },
+  {
+   "type": "theory",
+   "q": "Ciri apa yang menandai sistem hibrida dengan tingkat penetrasi tinggi?",
+   "opts": [
+    "PLTS hanya mengurangi sedikit beban dan tidak butuh peralatan tambahan",
+    "PLTD selalu menyala di beban penuh sepanjang hari",
+    "tidak ada baterai dan tidak ada pengendali",
+    "daya terbarukan bisa melebihi beban, baterai besar menyimpan kelebihannya, dan mesin diesel dapat dimatikan pada jam tertentu"
+   ],
+   "a": 3,
+   "explain": "Pada penetrasi tinggi, porsi daya sesaat bisa di atas 100%. Kelebihan daya disimpan di baterai besar, dan inverter pembentuk jaringan memungkinkan mesin diesel dimatikan pada jam tertentu. PLTS yang hanya mengurangi sedikit beban tanpa peralatan tambahan adalah ciri penetrasi rendah. PLTD di beban penuh sepanjang hari berarti hampir tidak ada energi terbarukan. Penetrasi tinggi justru paling membutuhkan baterai dan pengendali."
+  }
+ ],
+ "4R.02": [
+  {
+   "type": "theory",
+   "q": "Apa yang diukur oleh GHI (global horizontal irradiance) pada sebuah lokasi PLTS?",
+   "opts": [
+    "radiasi langsung saja pada bidang yang tegak lurus arah matahari",
+    "total radiasi matahari, langsung dan baur, yang diterima bidang datar",
+    "radiasi yang dipantulkan tanah ke bagian belakang modul",
+    "daya listrik keluaran modul pada kondisi uji standar"
+   ],
+   "a": 1,
+   "explain": "GHI adalah total radiasi yang diterima bidang datar, yaitu radiasi langsung yang diproyeksikan ke bidang datar ditambah radiasi baur. Radiasi langsung pada bidang tegak lurus matahari adalah DNI, bukan GHI. Radiasi pantulan tanah adalah komponen kecil yang dihitung terpisah. Daya modul pada kondisi uji standar adalah besaran listrik, bukan besaran iradiasi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti pernyataan bahwa sebuah lokasi punya 5,5 jam matahari puncak per hari?",
+   "opts": [
+    "matahari berada di atas cakrawala selama 5,5 jam tiap hari",
+    "modul bekerja pada daya penuh tepat 5,5 jam lalu berhenti",
+    "langit cerah tanpa awan selama 5,5 jam tiap hari",
+    "energi surya sehari setara penyinaran 1.000 W/m² selama 5,5 jam"
+   ],
+   "a": 3,
+   "explain": "Jam matahari puncak adalah iradiasi harian dibagi 1 kW/m². Nilai 5,5 berarti energi sehari sama dengan 5,5 kWh/m², setara penyinaran 1.000 W/m² selama 5,5 jam. Matahari sebenarnya berada di atas cakrawala sekitar dua belas jam, tetapi iradiansi pagi dan sore rendah. Angka ini juga bukan lama langit cerah, dan modul tidak bekerja penuh lalu berhenti."
+  },
+  {
+   "type": "theory",
+   "q": "Yield spesifik sebuah PLTS paling tepat didefinisikan sebagai apa?",
+   "opts": [
+    "energi listrik setahun dibagi kapasitas terpasang dalam kWp",
+    "daya puncak modul dibagi luas permukaannya",
+    "iradiasi tahunan dibagi jumlah hari dalam setahun",
+    "energi listrik setahun dibagi luas lahan PLTS"
+   ],
+   "a": 0,
+   "explain": "Yield spesifik adalah energi yang dihasilkan dalam setahun dibagi kapasitas terpasang, dengan satuan kWh per kWp per tahun. Daya puncak dibagi luas modul adalah ukuran efisiensi modul. Iradiasi tahunan dibagi jumlah hari memberi iradiasi harian rata-rata. Energi dibagi luas lahan adalah kerapatan energi lahan, yang bergantung pada tata letak, bukan yield spesifik."
+  },
+  {
+   "type": "theory",
+   "q": "Rasio kinerja (performance ratio) PLTS membandingkan dua besaran yang mana?",
+   "opts": [
+    "energi PLTS dengan energi PLTD pada bulan yang sama",
+    "daya inverter dengan daya modul terpasang",
+    "yield akhir dengan yield acuan dari iradiasi bidang modul",
+    "iradiasi bidang miring dengan iradiasi bidang datar"
+   ],
+   "a": 2,
+   "explain": "Rasio kinerja adalah yield akhir (energi AC per kWp) dibagi yield acuan (iradiasi bidang modul dibagi 1 kW/m²). Hasilnya menunjukkan bagian energi ideal yang sampai ke sisi AC. Perbandingan energi PLTS dengan PLTD adalah porsi energi. Perbandingan daya inverter dengan daya modul adalah rasio ukuran inverter. Perbandingan iradiasi bidang miring dengan bidang datar adalah faktor kemiringan."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa daya modul silikon turun pada siang yang sangat panas, padahal iradiansinya tinggi?",
+   "opts": [
+    "karena inverter otomatis membatasi daya saat suhu udara naik",
+    "karena tegangan sel turun saat suhu sel naik, sesuai koefisien suhu daya yang negatif",
+    "karena radiasi baur lebih besar daripada radiasi langsung saat panas",
+    "karena kabel DC berhenti menghantar pada suhu di atas 25 °C"
+   ],
+   "a": 1,
+   "explain": "Tegangan sel silikon turun saat suhunya naik, sedangkan arus hanya naik sedikit, sehingga daya turun. Besarnya dinyatakan oleh koefisien suhu daya yang bernilai negatif. Pembatasan oleh inverter adalah hal lain dan tidak dipicu oleh suhu udara semata. Panas tidak membuat radiasi baur lebih besar daripada radiasi langsung. Kabel DC tetap menghantar; ruginya hanya naik sedikit."
+  },
+  {
+   "type": "theory",
+   "q": "Untuk lokasi di belahan bumi selatan seperti Rote, ke arah mana modul tetap umumnya dihadapkan dan apa alasannya?",
+   "opts": [
+    "ke utara, karena pada sebagian besar tahun matahari tengah hari berada di sisi utara langit",
+    "ke selatan, karena lokasi berada di lintang selatan dan modul harus mengikuti arah lintangnya",
+    "ke timur, karena beban puncak sistem terjadi pagi hari dan matahari terbit dari arah itu",
+    "ke atas mendatar sempurna, karena kemiringan selalu merugikan"
+   ],
+   "a": 0,
+   "explain": "Modul tetap dihadapkan ke arah khatulistiwa. Di belahan bumi selatan itu berarti utara, karena pada sebagian besar tahun matahari tengah hari berada di sisi utara langit. Menghadap selatan justru menjauhi matahari. Menghadap timur menggeser produksi ke pagi, padahal puncak beban kasus latihan terjadi malam. Modul yang datar sempurna membuat air menggenang dan debu menumpuk."
+  }
+ ],
+ "4R.03": [
+  {
+   "type": "theory",
+   "q": "Dalam kurva bahan bakar garis lurus sebuah mesin diesel, apa arti konsumsi tanpa beban?",
+   "opts": [
+    "bahan bakar yang menguap dari tangki harian selama mesin dimatikan dan menunggu giliran",
+    "bahan bakar per kWh yang dipakai pada beban penuh",
+    "bahan bakar per jam yang tetap terpakai selama mesin berputar walau daya keluarannya nol",
+    "bahan bakar yang dipakai hanya pada beberapa detik pertama saat mesin dinyalakan"
+   ],
+   "a": 2,
+   "explain": "Konsumsi tanpa beban adalah titik potong kurva pada daya nol: bahan bakar per jam untuk mengatasi gesekan dan memutar peralatan bantu selama mesin berputar. Penguapan dari tangki bukan bagian kurva bahan bakar. Bahan bakar per kWh pada beban penuh adalah konsumsi spesifik, bukan konsumsi tanpa beban. Bahan bakar saat start adalah kejadian sesaat, sedangkan konsumsi tanpa beban berlangsung terus selama mesin menyala."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa konsumsi bahan bakar spesifik sebuah mesin diesel naik saat mesin itu dibebani rendah?",
+   "opts": [
+    "karena konsumsi tanpa beban dibagi ke jumlah kWh yang lebih sedikit",
+    "karena kemiringan kurva bahan bakar berlipat dua pada beban rendah",
+    "karena harga bahan bakar per liter naik saat beban turun",
+    "karena generator menghasilkan tegangan lebih tinggi pada beban rendah"
+   ],
+   "a": 0,
+   "explain": "Konsumsi spesifik = konsumsi tanpa beban ÷ daya + kemiringan. Bagian pertama membesar saat daya mengecil, sehingga liter per kWh naik. Dalam model garis lurus, kemiringan tetap dan tidak berlipat. Harga per liter tidak bergantung pada beban mesin. Tegangan generator dijaga tetap oleh pengatur tegangan dan tidak menjelaskan kenaikan konsumsi spesifik."
+  },
+  {
+   "type": "theory",
+   "q": "Apa alasan utama pabrikan menetapkan batas beban minimum untuk mesin diesel yang beroperasi terus-menerus?",
+   "opts": [
+    "agar tegangan baterai start tetap terjaga selama mesin bekerja dalam waktu yang lama",
+    "agar mesin tidak menghasilkan daya melebihi daya terpasangnya saat beban tiba-tiba naik",
+    "agar meter energi di panel pembangkit tetap bisa membaca daya keluaran dengan teliti",
+    "karena pembakaran kurang sempurna pada beban rendah menimbulkan jelaga dan mempercepat keausan"
+   ],
+   "a": 3,
+   "explain": "Pada beban rendah suhu ruang bakar turun, pembakaran kurang sempurna, jelaga dan sisa bahan bakar menumpuk, dan keausan bertambah. Itulah alasan batas beban minimum. Baterai start tidak berhubungan dengan besar beban saat mesin berjalan. Batas agar daya tidak melebihi daya terpasang adalah batas atas, bukan batas minimum. Meter energi tetap membaca pada daya rendah."
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda kapasitas energi dan kapasitas daya pada sebuah baterai?",
+   "opts": [
+    "keduanya besaran yang sama, hanya ditulis dengan satuan berbeda oleh pemasok yang berbeda, sehingga bisa saling menggantikan",
+    "kapasitas energi (kWh) adalah banyaknya listrik tersimpan, sedangkan kapasitas daya (kW) adalah laju pengisian atau pengosongannya",
+    "kapasitas energi hanya berlaku saat baterai mengisi, sedangkan kapasitas daya hanya berlaku saat baterai mengosongkan",
+    "kapasitas energi dimiliki baterai, sedangkan kapasitas daya hanya dimiliki PLTD"
+   ],
+   "a": 1,
+   "explain": "Kapasitas energi dalam kWh menyatakan banyaknya listrik yang bisa disimpan. Kapasitas daya dalam kW menyatakan laju pengisian atau pengosongan, yang dibatasi inverter dan arus sel. Keduanya besaran berbeda, bukan satu besaran dengan dua satuan. Keduanya berlaku baik saat mengisi maupun mengosongkan. Baterai punya kapasitas daya sendiri, tidak hanya PLTD."
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti efisiensi pulang-pergi 90% pada sebuah sistem baterai?",
+   "opts": [
+    "baterai boleh dikosongkan sampai 90% dari energi nominalnya",
+    "kapasitas baterai tinggal 90% setelah satu tahun dipakai",
+    "inverter baterai bekerja pada 90% daya terpasangnya",
+    "dari tiap 100 kWh yang dimasukkan, sekitar 90 kWh bisa dikeluarkan lagi"
+   ],
+   "a": 3,
+   "explain": "Efisiensi pulang-pergi adalah energi keluar dibagi energi masuk. Nilai 90% berarti dari 100 kWh yang dimasukkan, sekitar 90 kWh keluar lagi dan 10 kWh hilang sebagai panas. Batas pengosongan 90% adalah kedalaman pengosongan. Kapasitas yang tinggal 90% setelah setahun adalah penuaan. Pembebanan inverter 90% adalah keadaan operasi, bukan efisiensi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa beda penuaan kalender dan penuaan siklus pada baterai?",
+   "opts": [
+    "penuaan kalender hanya terjadi pada baterai timbal-asam, sedangkan penuaan siklus hanya terjadi pada baterai litium-ion",
+    "penuaan kalender terjadi seiring waktu walau baterai diam, sedangkan penuaan siklus terjadi karena pengisian dan pengosongan berulang",
+    "penuaan kalender bisa dipulihkan dengan mengisi baterai sampai penuh, sedangkan penuaan siklus tidak bisa dipulihkan sama sekali",
+    "penuaan kalender dihitung per jam, penuaan siklus dihitung per tahun"
+   ],
+   "a": 1,
+   "explain": "Penuaan kalender berjalan seiring waktu walau baterai jarang dipakai, dan dipercepat suhu tinggi serta tingkat isi tinggi. Penuaan siklus terjadi karena pengisian dan pengosongan berulang. Keduanya terjadi pada semua jenis baterai, bukan hanya satu jenis. Keduanya tidak bisa dipulihkan dengan mengisi penuh. Pembedanya adalah penyebab, bukan satuan waktu penghitungannya."
+  }
+ ],
+ "4R.04": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud beban bersih dalam simulasi sistem hibrida PLTD, PLTS, dan baterai?",
+   "opts": [
+    "beban setelah dikurangi susut jaringan dan pemakaian sendiri",
+    "beban puncak tahunan dikurangi daya mampu PLTD",
+    "beban rata-rata harian yang dipasok baterai",
+    "beban dikurangi keluaran PLTS pada jam yang sama"
+   ],
+   "a": 3,
+   "explain": "Beban bersih adalah beban dikurangi keluaran PLTS pada jam yang sama. Nilainya menunjukkan bagian yang masih harus dipasok baterai atau PLTD, dan bila negatif berarti ada surplus. Pengurangan susut jaringan adalah beda antara produksi dan penjualan. Beban puncak dikurangi daya mampu adalah hitungan neraca daya tahunan. Beban yang dipasok baterai adalah hasil dispatch, bukan definisi beban bersih."
+  },
+  {
+   "type": "theory",
+   "q": "Dalam urutan prioritas PLTS, baterai, lalu PLTD, apa yang dilakukan lebih dulu saat PLTS melebihi beban?",
+   "opts": [
+    "PLTS langsung dibatasi sebesar surplusnya tanpa melihat keadaan dan ruang baterai",
+    "surplus dipakai mengisi baterai sampai batas daya dan tingkat isi, lalu sisanya dibatasi",
+    "PLTD dinaikkan ke daya penuh agar baterai cepat terisi sebelum matahari terbenam",
+    "beban pelanggan dipadamkan bergilir agar surplus hilang"
+   ],
+   "a": 1,
+   "explain": "Saat surplus, energi gratis disimpan dulu: baterai diisi sampai batas daya inverter atau sampai penuh, dan hanya sisanya yang dibatasi. Membatasi PLTS tanpa melihat baterai membuang energi yang masih bisa disimpan. Menaikkan PLTD saat sudah surplus justru menambah kelebihan pasokan. Memadamkan beban memperbesar surplus, bukan menghilangkannya."
+  },
+  {
+   "type": "theory",
+   "q": "Apa ciri utama strategi ikut beban (load following) pada sistem hibrida?",
+   "opts": [
+    "PLTD hanya menghasilkan daya secukupnya untuk beban, dan baterai hanya diisi dari surplus terbarukan",
+    "PLTD yang menyala selalu bekerja pada daya penuh, dan kelebihan dayanya dipakai mengisi baterai",
+    "PLTS mengikuti beban dengan cara dibatasi setiap jam",
+    "baterai mengikuti seluruh naik turunnya beban, sehingga PLTD tidak pernah perlu dinyalakan"
+   ],
+   "a": 0,
+   "explain": "Pada strategi ikut beban, PLTD menghasilkan daya sebesar beban bersih saja, dan baterai tidak pernah sengaja diisi oleh PLTD. PLTD yang selalu bekerja penuh dengan kelebihan mengisi baterai adalah ciri strategi isi baterai. PLTS tidak dibatasi setiap jam, hanya saat surplus tidak tertampung. PLTD tetap dinyalakan saat PLTS dan baterai tidak cukup."
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi cadangan putar pada sistem kelistrikan pulau yang punya PLTS?",
+   "opts": [
+    "menyimpan bahan bakar cadangan untuk musim gelombang tinggi saat kapal pengangkut tertunda",
+    "menggantikan seluruh produksi PLTS pada malam hari selama beberapa jam setelah matahari terbenam",
+    "menutup kenaikan beban atau penurunan PLTS yang tiba-tiba tanpa menunggu mesin dinyalakan",
+    "menurunkan konsumsi bahan bakar spesifik PLTD"
+   ],
+   "a": 2,
+   "explain": "Cadangan putar adalah daya yang sudah tersambung dan siap dipakai seketika untuk menutup kenaikan beban atau penurunan PLTS, karena menyalakan mesin memerlukan waktu. Persediaan bahan bakar adalah urusan logistik, bukan cadangan putar. Memasok malam hari selama beberapa jam adalah tugas energi, bukan cadangan sesaat. Cadangan putar justru cenderung menaikkan konsumsi spesifik karena PLTD bekerja di bawah daya penuhnya."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa sebagian energi PLTS bisa terbuang pada sistem pulau yang masih mengandalkan PLTD?",
+   "opts": [
+    "karena PLTS tersedia melebihi yang bisa diserap beban dan baterai setelah PLTD yang wajib menyala memikul beban minimumnya",
+    "karena modul surya cepat rusak bila bekerja lebih dari lima jam sehari, sehingga pengendali sengaja menghentikannya",
+    "karena rasio kinerja PLTS selalu di bawah satu",
+    "karena PLTD menghasilkan listrik dengan frekuensi yang berbeda dari PLTS, sehingga keduanya tidak bisa bekerja bersamaan"
+   ],
+   "a": 0,
+   "explain": "PLTS dibatasi bila keluarannya, ditambah beban minimum PLTD yang wajib menyala, melebihi beban dan daya serap baterai. Modul surya tidak rusak karena lama bekerja. Rasio kinerja di bawah satu adalah rugi di dalam PLTS, bukan energi terbuang karena pembatasan. PLTD dan PLTS bekerja pada frekuensi sistem yang sama, jadi itu bukan penyebabnya."
+  },
+  {
+   "type": "theory",
+   "q": "Apa syarat teknis utama agar semua unit PLTD bisa dimatikan pada siang hari tanpa memadamkan sistem?",
+   "opts": [
+    "kapasitas PLTS minimal dua kali beban puncak malam, sehingga awan tebal pun tidak mengurangi pasokan",
+    "harga bahan bakar sampai di pembangkit sudah lebih tinggi daripada biaya produksi PLTS per kWh",
+    "baterai dengan inverter pembentuk jaringan yang daya dan energinya cukup untuk menjaga frekuensi dan cadangan",
+    "seluruh pelanggan memasang meter prabayar"
+   ],
+   "a": 2,
+   "explain": "Tanpa mesin yang berputar, tegangan dan frekuensi harus dibentuk oleh inverter pembentuk jaringan pada baterai, dengan daya yang cukup untuk cadangan dan energi yang cukup sampai PLTD menyala lagi. Kapasitas PLTS yang besar saja tidak menjaga frekuensi saat awan lewat. Harga bahan bakar adalah alasan ekonomi, bukan syarat teknis. Jenis meter pelanggan tidak berhubungan dengan kestabilan sistem."
+  }
+ ],
+ "4R.05": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan biaya siklus hidup (net present cost) sebuah sistem hibrida?",
+   "opts": [
+    "jumlah investasi awal saja, tanpa biaya operasi dan bahan bakar",
+    "jumlah nilai kini semua biaya selama umur proyek, dikurangi nilai kini nilai sisa",
+    "biaya bahan bakar tahun pertama dikalikan umur proyek",
+    "harga jual listrik dikalikan energi yang terjual selama umur proyek"
+   ],
+   "a": 1,
+   "explain": "Biaya siklus hidup menjumlahkan nilai kini investasi, O&M, bahan bakar, dan penggantian selama umur proyek, lalu dikurangi nilai sisa. Investasi awal saja mengabaikan bahan bakar, padahal itu pos terbesar PLTD. Mengalikan biaya tahun pertama dengan umur proyek berarti tidak mendiskonto. Harga jual dikali energi adalah pendapatan, bukan biaya."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa arus kas masa depan harus didiskonto sebelum dijumlahkan dengan investasi awal?",
+   "opts": [
+    "karena peralatan PLTS selalu rusak sebelum umur proyek berakhir",
+    "karena harga bahan bakar pasti turun setiap tahun",
+    "karena aturan akuntansi melarang penjumlahan biaya lintas tahun",
+    "karena uang hari ini bisa dipakai atau diinvestasikan, sehingga rupiah masa depan bernilai lebih kecil hari ini"
+   ],
+   "a": 3,
+   "explain": "Diskonto mencerminkan nilai waktu uang: rupiah hari ini bisa dipakai atau menghasilkan imbal hasil, sehingga rupiah masa depan bernilai lebih kecil. Alasannya bukan kerusakan peralatan, karena itu ditangani lewat biaya penggantian. Harga bahan bakar tidak pasti turun. Tidak ada larangan menjumlahkan biaya lintas tahun, asalkan sudah dibawa ke nilai kini."
+  },
+  {
+   "type": "theory",
+   "q": "Apa arti LCOE sistem sebesar Rp 3.386 per kWh pada sebuah studi sistem hibrida?",
+   "opts": [
+    "biaya rata-rata tiap kWh yang dilayani sepanjang umur proyek, setelah biaya dan energi didiskonto",
+    "tarif yang wajib dibayar pelanggan rumah tangga",
+    "biaya bahan bakar per kWh pada tahun pertama operasi",
+    "biaya PLTS per kWh tanpa memperhitungkan PLTD dan baterai"
+   ],
+   "a": 0,
+   "explain": "LCOE sistem adalah biaya siklus hidup dibagi nilai kini energi yang dilayani, jadi berupa biaya rata-rata per kWh sepanjang umur proyek. LCOE bukan tarif, karena biaya jaringan, administrasi, dan subsidi tidak dihitung. LCOE juga bukan biaya bahan bakar tahun pertama, karena investasi dan penggantian ikut masuk. LCOE PLTS saja adalah LCOE komponen, bukan LCOE sistem."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa kurva biaya siklus hidup terhadap porsi energi terbarukan biasanya berbentuk huruf U?",
+   "opts": [
+    "karena harga modul PLTS naik setiap kali kapasitas ditambah",
+    "karena PLTD menjadi lebih hemat bahan bakar saat bekerja pada beban rendah",
+    "karena awalnya PLTS menggantikan bahan bakar mahal, lalu pada porsi tinggi energi terbuang dan baterai besar membuat biaya naik",
+    "karena tingkat diskonto berubah mengikuti ukuran PLTS"
+   ],
+   "a": 2,
+   "explain": "Pada porsi rendah, tiap kWh PLTS menggantikan kWh PLTD yang mahal, sehingga biaya turun. Pada porsi tinggi, makin banyak energi PLTS terbuang dan baterai besar dibutuhkan, sehingga tambahan investasi melebihi penghematan. Harga modul per kWp tidak naik karena kapasitas ditambah. PLTD justru lebih boros per kWh pada beban rendah. Tingkat diskonto adalah asumsi tetap, tidak bergantung pada ukuran."
+  },
+  {
+   "type": "theory",
+   "q": "Besaran mana yang dipakai sebagai pembilang saat menghitung porsi energi terbarukan tahunan?",
+   "opts": [
+    "potensi produksi PLTS, termasuk energi yang terbuang",
+    "energi PLTS yang benar-benar terpakai melayani beban",
+    "kapasitas terpasang PLTS dalam kWp",
+    "daya keluaran PLTS tertinggi pada siang hari"
+   ],
+   "a": 1,
+   "explain": "Porsi energi terbarukan adalah energi terbarukan yang terpakai dibagi produksi total setahun. Potensi produksi memuat energi yang terbuang, sehingga porsinya terlalu tinggi bila dipakai. Kapasitas kWp adalah daya, bukan energi. Daya tertinggi pada siang hari menghasilkan porsi daya sesaat, yang berbeda dengan porsi energi setahun."
+  },
+  {
+   "type": "theory",
+   "q": "Apa kelemahan utama masa balik modal sederhana sebagai ukuran kelayakan proyek hibrida?",
+   "opts": [
+    "tidak bisa dihitung tanpa perangkat lunak simulasi",
+    "selalu memberi hasil yang lebih lama daripada kenyataan",
+    "hanya berlaku untuk proyek PLTD",
+    "mengabaikan nilai waktu uang dan arus kas setelah modal kembali, termasuk penggantian baterai"
+   ],
+   "a": 3,
+   "explain": "Masa balik modal sederhana membagi investasi dengan penghematan tahunan tanpa diskonto, dan berhenti menghitung begitu modal kembali. Penggantian baterai di tengah umur proyek tidak tertangkap. Ukuran ini justru mudah dihitung dengan tangan. Hasilnya cenderung lebih cepat, bukan lebih lama, karena tanpa diskonto. Ukuran ini bisa dipakai untuk proyek apa pun, bukan hanya PLTD."
+  }
+ ],
+ "5R.01": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan energi primer dalam sebuah neraca energi?",
+   "opts": [
+    "listrik yang tercatat di meter pelanggan",
+    "energi sebagaimana diperoleh dari alam sebelum mengalami transformasi",
+    "panas yang benar-benar sampai ke panci saat memasak",
+    "energi yang dipakai sektor industri saja"
+   ],
+   "a": 1,
+   "explain": "Energi primer adalah energi sebagaimana diperoleh dari alam sebelum diubah, misalnya minyak mentah, kayu bakar, dan sinar matahari. Listrik di meter pelanggan adalah energi akhir. Panas yang sampai ke panci adalah energi berguna. Pembagian menurut sektor seperti industri berlaku untuk konsumsi akhir, bukan definisi energi primer."
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan antara energi akhir dan energi berguna?",
+   "opts": [
+    "energi akhir selalu berupa listrik, sedangkan energi berguna selalu berupa bahan bakar",
+    "energi akhir diukur di pembangkit, sedangkan energi berguna diukur di kilang",
+    "keduanya sama, hanya berbeda satuan",
+    "energi akhir diterima pemakai di meter atau tangki, sedangkan energi berguna adalah bagian yang menjadi layanan setelah melewati alat pemakai"
+   ],
+   "a": 3,
+   "explain": "Energi akhir adalah energi yang diserahkan kepada pemakai, baik listrik maupun bahan bakar. Energi berguna adalah bagian yang menjadi layanan setelah dikurangi rugi alat pemakai, sehingga nilainya lebih kecil. Energi akhir tidak hanya listrik. Keduanya tidak diukur di pembangkit atau kilang. Perbedaannya bukan soal satuan, karena keduanya bisa ditulis dalam GJ."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa konversi 1 kWh menjadi 3,6 MJ bersifat pasti dan bukan perkiraan?",
+   "opts": [
+    "karena 1 watt adalah 1 joule per detik dan 1 jam berisi 3.600 detik",
+    "karena semua pembangkit punya efisiensi yang sama",
+    "karena angka itu hasil kesepakatan yang bisa berubah tiap tahun",
+    "karena nilai kalor solar selalu 3,6 MJ per liter"
+   ],
+   "a": 0,
+   "explain": "Satu kWh adalah 1.000 watt selama 3.600 detik, yaitu 3.600.000 joule atau 3,6 MJ. Angka ini mengikuti definisi satuan, sehingga tidak berubah. Efisiensi pembangkit tidak ada hubungannya dengan konversi satuan. Angka ini bukan kesepakatan tahunan. Nilai kalor solar jauh lebih besar dan bukan dasar konversi kWh."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana aturan tanda untuk baris transformasi sebuah neraca energi?",
+   "opts": [
+    "masukan dan keluaran sama-sama ditulis positif",
+    "masukan ditulis positif dan keluaran ditulis negatif",
+    "masukan ke proses ditulis negatif dan keluaran ditulis positif, sehingga jumlah barisnya menunjukkan rugi transformasi",
+    "hanya keluaran yang ditulis, sedangkan masukan diabaikan"
+   ],
+   "a": 2,
+   "explain": "Pada baris transformasi, bahan bakar yang masuk ditulis negatif dan energi yang keluar ditulis positif. Jumlah baris itu negatif dan besarnya sama dengan rugi transformasi. Bila keduanya positif, energi terhitung dua kali. Tanda yang terbalik membuat kolom tidak bisa dijumlahkan dari atas. Mengabaikan masukan menghilangkan informasi efisiensi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang digambarkan oleh sistem energi acuan (reference energy system)?",
+   "opts": [
+    "daftar harga bahan bakar dari tahun ke tahun",
+    "jaringan aliran energi dari sumber daya, lewat teknologi transformasi dan penyaluran, sampai layanan energi",
+    "kurva beban harian sebuah sistem kelistrikan",
+    "susunan organisasi perusahaan listrik"
+   ],
+   "a": 1,
+   "explain": "Sistem energi acuan adalah peta jaringan seluruh sistem energi: sumber daya, teknologi transformasi, penyaluran, energi akhir, alat pemakai, dan layanan. Harga bahan bakar hanyalah salah satu data yang ditempelkan pada peta itu. Kurva beban harian menggambarkan daya terhadap waktu, bukan struktur sistem. Susunan organisasi tidak terkait dengan aliran energi."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa satuan BOE perlu dipakai dengan hati-hati saat membandingkan dua publikasi?",
+   "opts": [
+    "karena BOE hanya boleh dipakai untuk minyak mentah",
+    "karena BOE adalah satuan daya, bukan satuan energi",
+    "karena BOE selalu sama dengan satu toe",
+    "karena BOE adalah satuan konvensi yang faktor konversinya bisa berbeda antar-lembaga"
+   ],
+   "a": 3,
+   "explain": "BOE tidak punya satu nilai baku. Konvensi yang sering dipakai sekitar 6,1 GJ, tetapi lembaga lain bisa memakai nilai berbeda atau faktor khusus tiap bahan bakar. Karena itu, angka BOE dibaca dengan tabel konversi publikasinya sendiri. BOE dipakai untuk semua jenis energi, bukan hanya minyak mentah. BOE adalah satuan energi. Satu toe jauh lebih besar daripada satu BOE."
+  }
+ ],
+ "5R.02": [
+  {
+   "type": "theory",
+   "q": "Apa ciri utama model akuntansi skenario seperti LEAP dibanding model optimasi?",
+   "opts": [
+    "model itu mencari sendiri bauran pembangkit yang biayanya paling rendah",
+    "model itu menghitung akibat dari asumsi yang ditetapkan pengguna, tanpa mencari sendiri bauran berbiaya terendah",
+    "model itu hanya bisa dipakai untuk menghitung beban puncak per jam",
+    "model itu tidak membutuhkan data tahun dasar"
+   ],
+   "a": 1,
+   "explain": "Model akuntansi skenario menelusuri akibat dari asumsi pengguna tentang permintaan, bauran, dan efisiensi. Mencari bauran berbiaya terendah adalah tugas model optimasi seperti OSeMOSYS dan TIMES. Model akuntansi bekerja dengan energi tahunan, bukan beban per jam. Data tahun dasar tetap wajib, karena semua skenario berangkat dari sana."
+  },
+  {
+   "type": "theory",
+   "q": "Bagaimana permintaan energi dihitung untuk cabang terbawah sebuah pohon permintaan?",
+   "opts": [
+    "kapasitas pembangkit dikalikan jam operasi",
+    "harga energi dikalikan jumlah penduduk",
+    "emisi dibagi faktor emisi",
+    "tingkat aktivitas dikalikan intensitas energi"
+   ],
+   "a": 3,
+   "explain": "Pada cabang terbawah, permintaan energi sama dengan tingkat aktivitas dikali intensitas energi, misalnya jumlah pelanggan dikali kWh per pelanggan. Kapasitas dikali jam operasi adalah hitungan produksi pembangkit, bukan permintaan. Harga dikali penduduk tidak menghasilkan energi. Emisi dibagi faktor emisi adalah hitungan mundur yang tidak dipakai untuk menyusun permintaan."
+  },
+  {
+   "type": "theory",
+   "q": "Apa peran modul transformasi dalam model akuntansi energi?",
+   "opts": [
+    "mengubah permintaan energi akhir menjadi kebutuhan pembangkitan dan bahan bakar, dengan memperhitungkan susut dan efisiensi",
+    "menetapkan tarif listrik untuk tiap golongan pelanggan",
+    "meramal pertumbuhan penduduk dan PDRB",
+    "menghitung jumlah pelanggan baru tiap tahun"
+   ],
+   "a": 0,
+   "explain": "Modul transformasi menerima permintaan energi akhir, menambahkan susut, membagi produksi ke pembangkit, dan menghitung bahan bakar dari efisiensi tiap pembangkit. Tarif listrik bukan keluaran modul ini. Penduduk dan PDRB adalah masukan dari luar model. Jumlah pelanggan termasuk tingkat aktivitas di sisi permintaan, bukan di sisi transformasi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud dengan faktor emisi dalam perhitungan emisi sektor energi?",
+   "opts": [
+    "persen energi yang hilang di jaringan distribusi",
+    "jumlah bahan bakar yang dipakai per kWh listrik",
+    "massa gas yang dilepas per satuan energi bahan bakar yang dibakar, misalnya kg CO2 per GJ",
+    "batas emisi tertinggi yang diizinkan pemerintah"
+   ],
+   "a": 2,
+   "explain": "Faktor emisi adalah massa gas yang dilepas per satuan energi bahan bakar, misalnya 74,1 kg CO2 per GJ untuk minyak solar. Persen energi yang hilang di jaringan adalah susut. Bahan bakar per kWh adalah konsumsi spesifik atau kebalikan efisiensi. Batas emisi yang diizinkan adalah ketentuan peraturan, bukan sifat bahan bakar."
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi skenario dasar dalam sebuah studi skenario energi?",
+   "opts": [
+    "menjadi ramalan pasti tentang masa depan",
+    "menjadi pembanding yang menggambarkan keadaan tanpa kebijakan baru, sehingga dampak skenario kebijakan bisa diukur",
+    "menjadi skenario dengan emisi paling rendah",
+    "menjadi pengganti data statistik tahun dasar"
+   ],
+   "a": 1,
+   "explain": "Skenario dasar meneruskan kecenderungan dan rencana yang sudah pasti, tanpa kebijakan baru. Dampak kebijakan diukur sebagai selisih terhadapnya pada tahun yang sama. Skenario dasar bukan ramalan pasti. Emisinya biasanya paling tinggi, bukan paling rendah. Statistik tahun dasar tetap dibutuhkan, karena skenario dasar pun berangkat dari sana."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa data tahun dasar perlu dikalibrasi sebelum skenario dijalankan?",
+   "opts": [
+    "agar model berjalan lebih cepat di komputer",
+    "agar emisi skenario kebijakan menjadi lebih rendah",
+    "agar faktor emisi tidak perlu dicatat sumbernya",
+    "agar hasil model untuk tahun dasar cocok dengan statistik, sehingga proyeksi berangkat dari titik yang benar"
+   ],
+   "a": 3,
+   "explain": "Kalibrasi memastikan jumlah permintaan, produksi, dan bahan bakar hasil model pada tahun dasar cocok dengan statistik. Bila titik awalnya salah, semua tahun proyeksi ikut salah. Kalibrasi tidak terkait kecepatan komputer. Kalibrasi tidak boleh dipakai untuk membuat satu skenario tampak lebih baik. Sumber faktor emisi tetap harus dicatat."
+  }
+ ],
+ "5R.03": [
+  {
+   "type": "theory",
+   "q": "Apa yang dicari oleh model optimasi perluasan kapasitas biaya terendah?",
+   "opts": [
+    "prakiraan beban puncak tiap tahun dari data penjualan historis",
+    "rencana penambahan kapasitas dan produksi dengan total biaya terdiskonto terendah yang memenuhi permintaan dan kendala",
+    "tarif listrik yang paling adil untuk tiap golongan pelanggan",
+    "urutan nyala unit pembangkit dari jam ke jam untuk hari esok"
+   ],
+   "a": 1,
+   "explain": "Model perluasan kapasitas memilih teknologi, ukuran, dan tahun pembangunan agar total biaya terdiskonto selama cakrawala paling rendah, dengan syarat permintaan dan semua kendala terpenuhi. Prakiraan beban adalah masukan model, bukan hasilnya. Penetapan tarif adalah urusan lain. Urutan nyala unit dari jam ke jam adalah tugas model operasi, bukan model perluasan kapasitas."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud variabel keputusan dalam model perluasan kapasitas?",
+   "opts": [
+    "besaran yang nilainya dipilih model, misalnya kapasitas baru tiap teknologi dan produksi tiap irisan waktu",
+    "data masukan yang ditetapkan pemodel, misalnya biaya investasi dan umur teknologi",
+    "syarat yang tidak boleh dilanggar, misalnya batas emisi tahunan",
+    "angka persentase untuk menyetarakan biaya masa depan ke tahun dasar"
+   ],
+   "a": 0,
+   "explain": "Variabel keputusan adalah besaran yang dicari model, yaitu kapasitas yang dibangun dan produksi tiap teknologi pada tiap irisan waktu. Biaya investasi dan umur adalah parameter karena ditetapkan pemodel. Batas emisi adalah kendala. Persentase untuk menyetarakan biaya antartahun adalah tingkat diskonto, yang juga sebuah parameter."
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi kendala neraca energi dalam model perluasan kapasitas?",
+   "opts": [
+    "membatasi emisi tahunan agar tidak melampaui angka kebijakan",
+    "menjamin kapasitas andal melebihi beban puncak dengan margin tertentu",
+    "memastikan jumlah produksi semua teknologi tidak kurang dari permintaan pada tiap irisan waktu",
+    "mengubah investasi di depan menjadi biaya tahunan yang rata"
+   ],
+   "a": 2,
+   "explain": "Neraca energi mewajibkan produksi gabungan semua teknologi pada tiap irisan waktu tidak kurang dari permintaan pada irisan itu. Pembatasan emisi adalah kendala kebijakan yang terpisah. Kecukupan kapasitas andal terhadap beban puncak diatur kendala cadangan. Mengubah investasi menjadi biaya tahunan adalah tugas faktor pemulihan modal, bukan sebuah kendala."
+  },
+  {
+   "type": "theory",
+   "q": "Apa pengaruh tingkat diskonto yang lebih tinggi terhadap perbandingan PLTS dan PLTD dalam model biaya terendah?",
+   "opts": [
+    "tidak ada pengaruh karena kedua teknologi didiskonto dengan angka yang sama",
+    "PLTS menjadi lebih menarik karena biaya investasinya mengecil",
+    "keduanya menjadi lebih mahal dengan persentase yang sama",
+    "PLTD menjadi relatif lebih menarik karena nilai kini biaya bahan bakar masa depan mengecil"
+   ],
+   "a": 3,
+   "explain": "Biaya PLTD sebagian besar berupa bahan bakar yang dibayar di masa depan, sehingga tingkat diskonto tinggi mengecilkan nilai kininya dan PLTD tampak lebih murah. Biaya PLTS dibayar di depan dan hampir tidak terdiskonto, jadi PLTS tidak menjadi lebih menarik. Walau angkanya sama untuk semua teknologi, pengaruhnya berbeda karena waktu jatuhnya biaya berbeda."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa model perluasan kapasitas memakai irisan waktu dan bukan 8.760 jam penuh?",
+   "opts": [
+    "karena beban listrik selalu sama pada tiap jam dalam setahun",
+    "agar variasi beban dan pasokan terwakili tanpa membuat masalah puluhan tahun terlalu besar untuk dipecahkan",
+    "karena data beban per jam tidak pernah tersedia di sistem mana pun",
+    "agar tingkat diskonto bisa dihitung tiap jam"
+   ],
+   "a": 1,
+   "explain": "Irisan waktu menggabungkan jam yang mirip sehingga variasi musim, jenis hari, dan jam tetap terwakili, sementara jumlah variabel untuk cakrawala puluhan tahun tetap bisa dipecahkan. Beban jelas berubah dari jam ke jam. Data per jam sering tersedia atau bisa disusun. Tingkat diskonto berlaku antartahun dan tidak ada kaitannya dengan pembagian jam."
+  },
+  {
+   "type": "theory",
+   "q": "Pernyataan mana yang paling tepat tentang hasil model optimasi biaya terendah?",
+   "opts": [
+    "hasilnya adalah ramalan pasti tentang pembangkit yang akan dibangun",
+    "hasilnya tidak bergantung pada asumsi biaya karena dihitung pemecah matematika",
+    "hasilnya adalah jawaban bersyarat atas asumsi yang dimasukkan dan perlu diuji dengan sensitivitas",
+    "hasilnya otomatis memuat hambatan pendanaan, lahan, dan penerimaan warga"
+   ],
+   "a": 2,
+   "explain": "Hasil optimasi hanya berlaku untuk asumsi biaya, permintaan, dan kebijakan yang dimasukkan, sehingga perlu diuji dengan sensitivitas dan beberapa skenario. Hasil itu bukan ramalan. Pemecah matematika hanya mengolah angka yang diberikan, jadi hasil justru sangat peka terhadap asumsi biaya. Hambatan dana, lahan, dan sosial tidak terwakili kecuali ditambahkan sebagai kendala."
+  }
+ ],
+ "5R.04": [
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud biaya marjinal sebuah pembangkit?",
+   "opts": [
+    "biaya investasi pembangkit dibagi kapasitasnya",
+    "total biaya setahun dibagi total produksi setahun",
+    "tambahan biaya untuk memproduksi satu kWh berikutnya, terutama bahan bakar dan biaya variabel",
+    "biaya menyalakan unit dari keadaan mati"
+   ],
+   "a": 2,
+   "explain": "Biaya marjinal adalah tambahan biaya untuk satu kWh berikutnya, yang terutama berisi bahan bakar dan biaya variabel pemeliharaan. Investasi per kapasitas adalah biaya modal, yang tidak berubah dengan produksi. Total biaya dibagi total produksi adalah biaya rata-rata, bukan biaya marjinal. Biaya menyalakan unit adalah biaya start, yang dipakai pada unit commitment."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud urutan merit dalam operasi sistem tenaga?",
+   "opts": [
+    "susunan pembangkit dari kapasitas terbesar ke terkecil",
+    "susunan pembangkit dari biaya marjinal terendah ke tertinggi untuk memenuhi beban",
+    "susunan pembangkit dari yang paling baru dibangun ke yang paling tua",
+    "susunan pembangkit menurut jaraknya dari pusat beban"
+   ],
+   "a": 1,
+   "explain": "Urutan merit menyusun pembangkit dari biaya marjinal terendah ke tertinggi, lalu beban diisi mengikuti urutan itu agar biaya operasi paling rendah. Kapasitas besar belum tentu murah dioperasikan. Umur pembangkit hanya berpengaruh lewat efisiensinya. Jarak dari pusat beban diperhitungkan lewat model jaringan, bukan lewat urutan merit."
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan pokok antara economic dispatch dan unit commitment?",
+   "opts": [
+    "economic dispatch untuk PLTS, sedangkan unit commitment untuk PLTD",
+    "economic dispatch menghitung investasi, sedangkan unit commitment menghitung bahan bakar",
+    "economic dispatch berlaku setahun, sedangkan unit commitment berlaku puluhan tahun",
+    "economic dispatch membagi beban ke unit yang menyala, sedangkan unit commitment memutuskan unit mana yang menyala atau mati"
+   ],
+   "a": 3,
+   "explain": "Economic dispatch membagi beban ke unit yang sudah menyala agar biaya per jam terendah. Unit commitment memutuskan unit mana yang menyala atau mati dengan menimbang biaya start, beban minimum, dan waktu nyala serta mati minimum. Keduanya berlaku untuk semua jenis unit. Keduanya tidak menghitung investasi, dan keduanya bekerja pada skala jam sampai hari, bukan puluhan tahun."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa PLTS ditempatkan paling depan dalam urutan merit?",
+   "opts": [
+    "karena biaya marjinalnya hampir nol sebab tidak memakai bahan bakar",
+    "karena biaya investasinya selalu paling rendah",
+    "karena PLTS selalu tersedia 24 jam",
+    "karena peraturan mewajibkan PLTS dihitung sebagai cadangan putar"
+   ],
+   "a": 0,
+   "explain": "PLTS tidak memakai bahan bakar sehingga biaya marjinalnya hampir nol, dan tiap kWh yang tersedia langsung menggantikan unit yang berbiaya bahan bakar. Urutan merit tidak melihat biaya investasi. PLTS tidak tersedia 24 jam, justru itu sebabnya beban sisa harus dihitung tiap jam. Penempatan dalam urutan merit ditentukan biaya marjinal, bukan oleh aturan tentang cadangan putar."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang terjadi saat sebuah saluran mengalami kemacetan?",
+   "opts": [
+    "seluruh sistem padam sampai saluran diperbaiki",
+    "harga marjinal di semua bus turun menjadi nol",
+    "unit murah di sisi pengirim tertahan dan unit lebih mahal di sisi beban harus berproduksi",
+    "PLTS otomatis menggantikan seluruh unit berbahan bakar"
+   ],
+   "a": 2,
+   "explain": "Kemacetan berarti saluran sudah mencapai batas alirannya. Unit murah di sisi pengirim tidak bisa mengirim lebih banyak, sehingga kekurangan dipasok unit di sisi beban yang lebih mahal dan harga marjinal kedua sisi menjadi berbeda. Kemacetan bukan gangguan yang memadamkan sistem. Harga marjinal tidak menjadi nol, dan PLTS tidak ada hubungannya dengan batas saluran itu."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa penyimpanan energi harus dihitung dengan simulasi yang kronologis?",
+   "opts": [
+    "karena baterai hanya boleh diisi pada malam hari",
+    "karena isi energi pada satu jam bergantung pada isi, pengisian, dan pengosongan jam sebelumnya",
+    "karena efisiensi baterai berubah tiap tahun",
+    "karena baterai tidak punya biaya investasi"
+   ],
+   "a": 1,
+   "explain": "Isi energi baterai pada satu jam ditentukan oleh isi jam sebelumnya ditambah pengisian dan dikurangi pengosongan. Karena jam-jam saling terkait, urutan waktu harus dijaga. Baterai justru paling sering diisi siang hari dari PLTS. Perubahan efisiensi tahunan bukan alasan kronologi per jam. Baterai jelas punya biaya investasi, tetapi itu urusan model perluasan."
+  }
+ ],
+ "5R.05": [
+  {
+   "type": "theory",
+   "q": "Apa langkah pertama yang tepat saat memulai sebuah studi skenario energi?",
+   "opts": [
+    "memilih perangkat lunak yang paling banyak dipakai",
+    "mengumpulkan semua data yang tersedia tanpa batas",
+    "menetapkan hasil yang diinginkan pemesan studi",
+    "merumuskan pertanyaan yang terhubung dengan keputusan yang akan diambil"
+   ],
+   "a": 3,
+   "explain": "Studi dimulai dari pertanyaan yang terhubung dengan keputusan nyata, karena pertanyaan itulah yang menentukan batas sistem, tingkat rincian, dan alat. Memilih perangkat lunak lebih dulu membuat pertanyaan dipaksa mengikuti alat. Mengumpulkan data tanpa arah membuang waktu. Menetapkan hasil sebelum analisis bertentangan dengan kejujuran studi."
+  },
+  {
+   "type": "theory",
+   "q": "Apa perbedaan antara skenario dan ramalan dalam studi energi?",
+   "opts": [
+    "skenario adalah gambaran jika-maka yang konsisten, sedangkan ramalan menyatakan apa yang diperkirakan paling mungkin terjadi",
+    "skenario selalu lebih teliti daripada ramalan",
+    "skenario hanya dipakai untuk masa lalu, sedangkan ramalan untuk masa depan",
+    "skenario dan ramalan adalah dua nama untuk hal yang sama"
+   ],
+   "a": 0,
+   "explain": "Skenario menggambarkan apa yang terjadi bila serangkaian asumsi yang konsisten terpenuhi, tanpa mengklaim asumsi itu paling mungkin. Ramalan menyatakan perkiraan yang dianggap paling mungkin. Skenario tidak otomatis lebih teliti. Keduanya berbicara tentang masa depan. Menyamakan keduanya membuat pembaca mengira skenario dasar adalah kepastian."
+  },
+  {
+   "type": "theory",
+   "q": "Apa fungsi utama buku asumsi dalam sebuah studi pemodelan?",
+   "opts": [
+    "menggantikan laporan akhir agar lebih ringkas",
+    "mencatat tiap angka masukan beserta satuan, sumber, dan alasannya agar hasil bisa ditelusuri",
+    "menyimpan hasil model untuk tiap skenario",
+    "membuktikan bahwa hasil model pasti benar"
+   ],
+   "a": 1,
+   "explain": "Buku asumsi mencatat semua data dan asumsi masukan dengan nilai, satuan, tahun, sumber, dan alasannya, sehingga asal tiap angka bisa ditelusuri dan studi bisa dibandingkan dengan studi lain. Buku ini melengkapi laporan, bukan menggantikannya. Isinya masukan, bukan hasil. Buku asumsi tidak membuktikan hasil benar, tetapi membuat hasil bisa diperiksa."
+  },
+  {
+   "type": "theory",
+   "q": "Apa tujuan kalibrasi model pada tahun dasar?",
+   "opts": [
+    "membuat hasil proyeksi sesuai dengan target pemerintah",
+    "mempercepat waktu hitung model",
+    "memastikan hasil model untuk tahun dasar cocok dengan data nyata sebelum model dipakai memproyeksi",
+    "mengganti data historis dengan hasil model"
+   ],
+   "a": 2,
+   "explain": "Kalibrasi membandingkan hasil model untuk tahun dasar dengan data nyata, misalnya energi terjual dan beban puncak, agar model layak dipakai memproyeksi. Kalibrasi tidak menyangkut target masa depan. Kalibrasi juga tidak mempercepat hitungan. Data historis tetap menjadi acuan; yang disesuaikan adalah parameter model, bukan datanya."
+  },
+  {
+   "type": "theory",
+   "q": "Apa yang dimaksud pilihan yang tahan (robust) terhadap ketidakpastian?",
+   "opts": [
+    "pilihan yang hasilnya tetap dapat diterima pada banyak skenario, walaupun bukan yang terbaik pada tiap skenario",
+    "pilihan yang paling murah pada skenario dasar",
+    "pilihan yang memakai teknologi paling baru",
+    "pilihan yang tidak membutuhkan data apa pun"
+   ],
+   "a": 0,
+   "explain": "Pilihan yang tahan adalah pilihan yang hasilnya tidak jatuh terlalu buruk pada skenario mana pun, meskipun tidak selalu paling murah. Pilihan termurah pada skenario dasar bisa sangat mahal bila skenario lain yang terjadi. Kebaruan teknologi tidak ada hubungannya dengan ketahanan. Semua pilihan tetap membutuhkan data untuk dinilai."
+  },
+  {
+   "type": "theory",
+   "q": "Mengapa keterbukaan data dan model dianggap penting dalam studi energi untuk kebijakan?",
+   "opts": [
+    "agar studi tidak perlu lagi diperiksa pihak lain",
+    "agar perangkat lunak komersial tidak boleh dipakai",
+    "agar hasil model selalu sama dengan keinginan publik",
+    "agar pihak lain bisa memeriksa, mengulang, dan memperbaiki hasilnya sehingga hasil lebih layak dipercaya"
+   ],
+   "a": 3,
+   "explain": "Keterbukaan memungkinkan pihak lain memeriksa data, mengulang hitungan, dan menemukan kesalahan, sehingga mutu dan kepercayaan terhadap hasil meningkat. Keterbukaan justru mengundang pemeriksaan. Perangkat komersial tetap boleh dipakai asalkan data, asumsi, dan batasnya ditulis lengkap. Keterbukaan tidak menjamin hasil sesuai keinginan siapa pun."
+  }
  ]
 };

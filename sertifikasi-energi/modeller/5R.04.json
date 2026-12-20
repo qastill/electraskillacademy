@@ -1,0 +1,998 @@
+{
+  "kode": "5R.04",
+  "judul": "Simulasi Operasi Sistem Tenaga: Urutan Merit, Unit Commitment, dan Model Jaringan ala PyPSA dan PLEXOS",
+  "acuan": "Economic dispatch · unit commitment · aliran daya DC · cara kerja PyPSA dan PLEXOS",
+  "sumber": "Brown, Hörsch, Schlachtberger, PyPSA: Python for Power System Analysis, Journal of Open Research Software (2018); dokumentasi PyPSA; konsep economic dispatch, unit commitment, dan aliran daya DC dari buku ajar operasi sistem tenaga, antara lain Wood, Wollenberg, Sheblé, Power Generation, Operation, and Control; seluruh angka kasus adalah angka contoh untuk latihan.",
+  "elemen": [
+    "Menghitung biaya marjinal pembangkit dan menyusun urutan merit untuk economic dispatch",
+    "Menjelaskan unit commitment: biaya start, beban minimum, waktu nyala dan mati minimum, ramp, dan cadangan putar",
+    "Menjelaskan aliran daya linear (DC), kemacetan saluran, dan cara penyimpanan diwakili dalam model operasi",
+    "Memilih antara model operasi dan model perluasan kapasitas, dengan rujukan cara kerja PyPSA dan PLEXOS"
+  ],
+  "bukti": "Lembar kerja simulasi operasi untuk sistem contoh: tabel biaya marjinal dan urutan merit, dispatch dan biaya per jam untuk dua kondisi beban, keputusan nyala atau mati satu unit dengan biaya start, hitungan biaya kemacetan saluran, neraca isi energi baterai, dan catatan pemilihan jenis model.",
+  "tujuan": [
+    "Menghitung biaya marjinal dan menyusun dispatch menurut urutan merit beserta harga marjinal sistemnya",
+    "Menjelaskan batasan unit commitment dan menghitung titik impas antara tetap menyala dan mematikan unit",
+    "Menjelaskan aliran daya linear, menghitung biaya kemacetan, dan menghitung neraca isi energi penyimpanan",
+    "Menentukan kapan memakai model operasi dan kapan memakai model perluasan kapasitas"
+  ],
+  "konsep": [
+    "Simulasi operasi menjawab pertanyaan berbeda dari model perluasan kapasitas. Kapasitas pembangkit dianggap sudah ada. Yang dicari adalah cara mengoperasikannya dari jam ke jam dengan biaya terendah. Dasar hitungannya adalah biaya marjinal, yaitu tambahan biaya untuk memproduksi satu kWh berikutnya. Untuk PLTD, biaya marjinal adalah harga bahan bakar dikali konsumsi bahan bakar spesifik, ditambah biaya variabel pemeliharaan. Untuk PLTS, biaya marjinalnya hampir nol karena tidak memakai bahan bakar.",
+    "Urutan merit menyusun pembangkit dari biaya marjinal terendah ke tertinggi. Economic dispatch lalu membagi beban ke unit yang menyala mengikuti urutan itu. Unit termurah diisi lebih dulu. Unit termahal yang masih berproduksi dan belum penuh menentukan harga marjinal sistem. Unit commitment menambah satu lapis keputusan, yaitu unit mana yang menyala dan mana yang mati. Keputusan ini memperhitungkan biaya start, beban minimum, waktu nyala dan waktu mati minimum, kemampuan ramp, dan cadangan putar.",
+    "Jaringan membatasi ke mana daya bisa mengalir. Model operasi sering memakai aliran daya linear, yang juga disebut pendekatan DC. Pada pendekatan ini aliran sebuah saluran sebanding dengan selisih sudut tegangan dan berbanding terbalik dengan reaktansinya. Bila sebuah saluran mencapai batasnya, terjadi kemacetan. Unit murah di satu sisi tidak bisa mengirim lebih banyak, sehingga unit yang lebih mahal di sisi beban harus berproduksi. Harga marjinal di kedua sisi saluran menjadi berbeda.",
+    "Penyimpanan membuat jam-jam saling terkait. Isi energi baterai pada satu jam bergantung pada isi jam sebelumnya, daya isi, daya kosong, dan efisiensinya. Karena itu model operasi harus kronologis, biasanya 8.760 jam setahun. PyPSA dan PLEXOS bekerja dengan pola ini. PyPSA adalah pustaka Python sumber terbuka, sedangkan PLEXOS adalah perangkat komersial. Model operasi dipakai untuk menguji rencana dari model perluasan kapasitas. Hasilnya menunjukkan biaya bahan bakar, energi terbuang, jam operasi unit, dan kemacetan yang tidak terlihat pada irisan waktu yang kasar."
+  ],
+  "map": {
+    "c": "Simulasi operasi sistem tenaga",
+    "b": [
+      {
+        "t": "Biaya marjinal dan urutan merit",
+        "l": [
+          "Bahan bakar kali konsumsi spesifik",
+          "Urut dari termurah ke termahal",
+          "Unit terakhir menentukan harga marjinal"
+        ]
+      },
+      {
+        "t": "Economic dispatch",
+        "l": [
+          "Beban sisa setelah PLTS",
+          "Bagi beban ke unit yang menyala",
+          "Biaya operasi per jam terendah"
+        ]
+      },
+      {
+        "t": "Unit commitment",
+        "l": [
+          "Keputusan nyala atau mati tiap unit",
+          "Biaya start dan beban minimum",
+          "Waktu nyala, waktu mati, dan ramp"
+        ]
+      },
+      {
+        "t": "Jaringan dan kemacetan",
+        "l": [
+          "Aliran daya linear (DC)",
+          "Batas saluran memaksa unit mahal",
+          "Harga marjinal berbeda antar-bus"
+        ]
+      },
+      {
+        "t": "Penyimpanan dan pilihan model",
+        "l": [
+          "Isi energi mengikuti urutan jam",
+          "Efisiensi isi dan kosong",
+          "Model operasi vs model perluasan"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Biaya marjinal = harga bahan bakar × konsumsi bahan bakar spesifik + biaya variabel operasi dan pemeliharaan",
+    "Beban sisa = beban − produksi PLTS yang tersedia; beban sisa dibagi ke unit menurut urutan merit",
+    "Harga marjinal sistem = biaya marjinal unit termahal yang masih berproduksi dan belum penuh",
+    "Titik impas mematikan unit = biaya start ÷ (beban minimum × selisih biaya marjinal), dalam jam",
+    "Aliran daya DC: aliran saluran = selisih sudut tegangan ÷ reaktansi; jalur paralel berbagi berbanding terbalik dengan reaktansinya",
+    "Isi energi jam ini = isi jam lalu + daya isi × efisiensi isi − daya kosong ÷ efisiensi kosong"
+  ],
+  "praktik": [
+    "Hitung biaya marjinal tiap kelompok unit dari harga bahan bakar, konsumsi spesifik, dan biaya variabel pemeliharaan",
+    "Susun urutan merit, lalu hitung dispatch, biaya per jam, dan harga marjinal untuk kondisi siang dan puncak malam",
+    "Bandingkan biaya tetap menyala dan biaya mematikan satu unit selama lembah beban, termasuk biaya start",
+    "Hitung aliran antar-bus, periksa batas saluran, lalu hitung tambahan biaya karena kemacetan",
+    "Susun neraca isi energi baterai per jam dan periksa batas isi, batas daya, serta efisiensinya",
+    "Tulis jenis model yang cocok untuk tiap pertanyaan studi: perluasan kapasitas, operasi, atau keduanya"
+  ],
+  "salah": [
+    "Menyusun urutan merit dari biaya investasi atau biaya rata-rata, padahal yang dipakai adalah biaya marjinal",
+    "Membagi beban tanpa memeriksa beban minimum unit, sehingga unit dijadwalkan pada daya yang tidak bisa dijalankan",
+    "Menganggap daya mengalir hanya lewat jalur terpendek, padahal aliran terbagi ke semua jalur menurut reaktansinya",
+    "Menghitung baterai tanpa efisiensi dan tanpa urutan jam, sehingga energi yang keluar tampak sama dengan yang masuk"
+  ],
+  "video": [
+    {
+      "id": "pkmpPT2b96w",
+      "t": "Tutorial economic dispatch: biaya inkremental sama, urutan merit, dan harga marjinal sistem (bahasa Inggris)",
+      "ch": "YanbuCollege"
+    },
+    {
+      "id": "fjM_XMWcsyg",
+      "t": "Economic dispatch dijelaskan: pembangkit mana yang menyala berikutnya, unit commitment, dan kemacetan (bahasa Inggris)",
+      "ch": "Prajwal Paudyal"
+    },
+    {
+      "id": "A9ssJ-ZvVII",
+      "t": "Pengantar ekonomi pembangkitan: masalah economic dispatch, unit commitment, dan batas transmisi (bahasa Inggris)",
+      "ch": "CUSP"
+    }
+  ],
+  "visual": {
+    "analogi": "Simulasi operasi seperti mengatur armada angkutan pada satu hari. Kendaraan paling irit diberangkatkan lebih dulu, dan kendaraan boros hanya keluar saat penumpang ramai. Menyalakan mesin butuh biaya, jadi kendaraan tidak dimatikan untuk jeda yang singkat. Jalan sempit membatasi berapa kendaraan bisa lewat, sehingga kadang kendaraan boros di seberang jembatan terpaksa dipakai.",
+    "angka": [
+      [
+        "3.900",
+        "Rp per kWh",
+        "harga marjinal sistem saat puncak malam (angka contoh)"
+      ],
+      [
+        "23,04",
+        "juta rupiah per jam",
+        "biaya operasi pada beban 6.800 kW (angka contoh)"
+      ],
+      [
+        "6,25",
+        "jam",
+        "titik impas antara tetap menyala dan mematikan unit (angka contoh)"
+      ],
+      [
+        "90,25",
+        "persen",
+        "efisiensi pulang-pergi baterai dari 95% isi dan 95% kosong"
+      ]
+    ],
+    "masuk": [
+      "Beban dan ketersediaan PLTS per jam",
+      "Biaya marjinal dan batasan tiap unit",
+      "Batas saluran dan data penyimpanan"
+    ],
+    "keluar": [
+      "Jadwal nyala dan produksi tiap unit per jam",
+      "Biaya operasi, bahan bakar, dan emisi",
+      "Energi terbuang, kemacetan, dan harga marjinal"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Siapkan data beban dan PLTS per jam"
+      ],
+      [
+        "proses",
+        "Hitung beban sisa",
+        "Beban dikurangi PLTS yang tersedia"
+      ],
+      [
+        "proses",
+        "Tentukan unit yang menyala",
+        "Beban minimum, biaya start, waktu nyala dan mati"
+      ],
+      [
+        "putus",
+        "Cadangan putar cukup?",
+        "Nyalakan unit tambahan atau batasi PLTS"
+      ],
+      [
+        "proses",
+        "Bagi beban menurut urutan merit",
+        "Unit termurah diisi lebih dulu"
+      ],
+      [
+        "putus",
+        "Aliran saluran di bawah batas?",
+        "Geser produksi ke unit di sisi beban"
+      ],
+      [
+        "proses",
+        "Perbarui isi energi penyimpanan",
+        "Daya isi, daya kosong, dan efisiensi"
+      ],
+      [
+        "dok",
+        "Biaya operasi, bahan bakar, dan energi terbuang per jam"
+      ],
+      [
+        "selesai",
+        "Jumlahkan hasil 8.760 jam dan bandingkan skenario"
+      ]
+    ],
+    "grafik": {
+      "judul": "Biaya marjinal kelompok unit PLTD pada sistem contoh",
+      "satuan": "Rp per kWh",
+      "data": [
+        [
+          "Kelompok A (3 × 1.200 kW)",
+          3200
+        ],
+        [
+          "Kelompok B (3 × 800 kW)",
+          3500
+        ],
+        [
+          "Kelompok C (2 × 600 kW)",
+          3900
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan, bukan data resmi. PLTS berada paling depan dalam urutan merit karena biaya marjinalnya hampir nol, lalu kelompok A, B, dan C."
+    },
+    "istilah": [
+      [
+        "Biaya marjinal",
+        "Tambahan biaya untuk memproduksi satu kWh berikutnya, terutama bahan bakar dan biaya variabel pemeliharaan."
+      ],
+      [
+        "Urutan merit",
+        "Susunan pembangkit dari biaya marjinal terendah ke tertinggi yang dipakai untuk memenuhi beban."
+      ],
+      [
+        "Unit commitment",
+        "Keputusan unit mana yang menyala dan mati tiap jam dengan memperhitungkan biaya start dan batasan teknis."
+      ],
+      [
+        "Kemacetan (congestion)",
+        "Keadaan saat saluran mencapai batas alirannya sehingga unit yang lebih mahal di sisi beban harus berproduksi."
+      ],
+      [
+        "Beban sisa (net load)",
+        "Beban dikurangi produksi PLTS dan sumber terbarukan lain yang tersedia; inilah yang harus dipikul unit lain."
+      ]
+    ],
+    "detail": [
+      "Biaya marjinal dihitung dari bahan bakar dan biaya variabel, lalu pembangkit diurutkan dari yang termurah; unit terakhir yang terpakai menentukan harga marjinal.",
+      "Economic dispatch membagi beban sisa ke unit yang sudah menyala agar biaya operasi per jam paling rendah.",
+      "Unit commitment memutuskan nyala atau mati tiap unit dengan menimbang biaya start, beban minimum, waktu nyala dan mati, serta ramp.",
+      "Model jaringan menghitung aliran tiap saluran; saluran yang penuh memaksa unit mahal berproduksi dan membuat harga antar-bus berbeda.",
+      "Penyimpanan mengaitkan jam satu dengan jam berikutnya, sehingga simulasi harus kronologis; model operasi melengkapi model perluasan kapasitas."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Biaya marjinal, urutan merit, dan economic dispatch",
+      "intinya": "Economic dispatch membagi beban ke unit yang menyala mulai dari biaya marjinal terendah. Unit termahal yang masih berproduksi dan belum penuh menentukan harga marjinal sistem pada jam itu.",
+      "istilah": [
+        {
+          "t": "Biaya marjinal",
+          "d": "Tambahan biaya untuk memproduksi satu kWh berikutnya. Biaya investasi dan biaya tetap tidak termasuk karena tidak berubah dengan produksi."
+        },
+        {
+          "t": "Harga marjinal sistem",
+          "d": "Biaya untuk memasok satu kWh tambahan pada jam tertentu, yaitu biaya marjinal unit termahal yang masih berproduksi dan belum penuh."
+        },
+        {
+          "t": "Beban sisa (net load)",
+          "d": "Beban dikurangi produksi PLTS yang tersedia. Beban sisa inilah yang dibagi ke unit berbahan bakar."
+        }
+      ],
+      "p": [
+        {
+          "k": "Biaya tetap dan biaya marjinal",
+          "t": "Biaya pembangkit terbagi dua. Biaya tetap tidak bergantung pada produksi, misalnya cicilan investasi dan gaji operator. Biaya marjinal adalah tambahan biaya untuk satu kWh berikutnya. Isinya terutama bahan bakar dan biaya variabel pemeliharaan. Saat mengatur operasi dari jam ke jam, kapasitas sudah terpasang. Biaya tetap sudah telanjur dikeluarkan. Jadi keputusan operasi hanya melihat biaya marjinal. Inilah beda pokok dengan model perluasan kapasitas, yang juga menimbang investasi."
+        },
+        {
+          "k": "Menghitung biaya marjinal",
+          "t": "Biaya marjinal = harga bahan bakar × konsumsi bahan bakar spesifik + biaya variabel operasi dan pemeliharaan. Ambil sistem pulau contoh dengan tiga kelompok PLTD. Semua angkanya adalah angka contoh untuk latihan. Harga solar contoh Rp 12.500 per liter. Kelompok A memakai 0,25 liter per kWh dengan biaya variabel Rp 75 per kWh. Biaya marjinalnya 12.500 × 0,25 + 75 = Rp 3.200 per kWh. Dengan cara yang sama, kelompok B berbiaya Rp 3.500 dan kelompok C Rp 3.900 per kWh."
+        },
+        {
+          "k": "Urutan merit",
+          "t": "Urutan merit adalah daftar pembangkit dari biaya marjinal terendah ke tertinggi. Dalam bahasa Inggris disebut merit order. PLTS berada paling depan karena tidak memakai bahan bakar. Biaya marjinalnya hampir nol. Sesudah itu kelompok A, lalu B, lalu C. Urutan ini bisa berubah bila harga bahan bakar berubah. Pada sistem yang lebih besar, urutannya memuat PLTU, PLTGU, PLTG, PLTA, dan pembangkit lain. Prinsipnya tetap sama."
+        },
+        {
+          "k": "Economic dispatch",
+          "t": "Economic dispatch membagi beban ke unit yang sedang menyala. Tujuannya biaya operasi terendah pada jam itu. Langkah pertama adalah menghitung beban sisa. Beban sisa = beban − produksi PLTS yang tersedia. Beban sisa lalu diisi menurut urutan merit. Unit termurah diisi sampai penuh. Bila masih kurang, unit berikutnya diisi. Begitu seterusnya sampai beban sisa terpenuhi. Unit yang lebih mahal tidak dipakai selama unit yang lebih murah masih punya ruang."
+        },
+        {
+          "k": "Harga marjinal sistem",
+          "t": "Pada tiap jam ada satu unit yang menjadi penentu. Unit itu adalah unit termahal yang masih berproduksi dan belum penuh. Bila beban naik 1 kWh, unit inilah yang memasoknya. Biaya marjinal unit itu disebut harga marjinal sistem. Pada puncak malam, kelompok C menjadi penentu, sehingga harga marjinalnya Rp 3.900 per kWh. Pada siang hari, cukup kelompok A yang bekerja, sehingga harga marjinalnya Rp 3.200. Harga marjinal menunjukkan nilai penghematan 1 kWh pada jam itu."
+        },
+        {
+          "k": "Pengaruh PLTS pada dispatch",
+          "t": "PLTS menggeser beban sisa ke bawah pada siang hari. Unit mahal tidak perlu menyala, dan unit murah pun berproduksi lebih sedikit. Bahan bakar yang dihemat dihitung dari unit yang tergeser, bukan dari rata-rata semua unit. Pada malam hari PLTS tidak berproduksi. Beban sisa sama dengan beban, dan unit mahal kembali dipakai. Karena itu nilai tiap kWh PLTS bergantung pada jam produksinya. Simulasi per jam diperlukan untuk menghitungnya dengan benar."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kelompok",
+          "Jumlah dan ukuran",
+          "Konsumsi spesifik",
+          "Biaya variabel",
+          "Biaya marjinal"
+        ],
+        "rows": [
+          [
+            "PLTS",
+            "Mengikuti matahari",
+            "Tanpa bahan bakar",
+            "Hampir nol",
+            "Rp 0 per kWh"
+          ],
+          [
+            "PLTD kelompok A",
+            "3 × 1.200 kW",
+            "0,25 liter per kWh",
+            "Rp 75 per kWh",
+            "Rp 3.200 per kWh"
+          ],
+          [
+            "PLTD kelompok B",
+            "3 × 800 kW",
+            "0,27 liter per kWh",
+            "Rp 125 per kWh",
+            "Rp 3.500 per kWh"
+          ],
+          [
+            "PLTD kelompok C",
+            "2 × 600 kW",
+            "0,30 liter per kWh",
+            "Rp 150 per kWh",
+            "Rp 3.900 per kWh"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem pulau contoh punya PLTD kelompok A 3.600 kW (Rp 3.200 per kWh), kelompok B 2.400 kW (Rp 3.500 per kWh), dan kelompok C 1.200 kW (Rp 3.900 per kWh). Hitung dispatch, biaya per jam, dan harga marjinal pada pukul 19 (beban 6.800 kW, PLTS nol) dan pukul 12 (beban 4.000 kW, PLTS 2.400 kW). Semua unit dianggap menyala dan semua angka adalah angka contoh.",
+        "langkah": [
+          "Pukul 19: beban sisa = 6.800 − 0 = 6.800 kW.",
+          "Kelompok A diisi penuh 3.600 kW, sisa 3.200 kW. Kelompok B diisi penuh 2.400 kW, sisa 800 kW untuk kelompok C.",
+          "Biaya per jam = 3.600 × 3.200 + 2.400 × 3.500 + 800 × 3.900 = 11.520.000 + 8.400.000 + 3.120.000 = Rp 23.040.000.",
+          "Harga marjinal pukul 19 = Rp 3.900 per kWh, karena kelompok C masih berproduksi dan belum penuh.",
+          "Pukul 12: beban sisa = 4.000 − 2.400 = 1.600 kW, cukup dipasok kelompok A.",
+          "Biaya per jam = 1.600 × 3.200 = Rp 5.120.000; harga marjinal = Rp 3.200 per kWh."
+        ],
+        "hasil": "Pada pukul 19 biaya operasi Rp 23,04 juta per jam dengan harga marjinal Rp 3.900 per kWh. Pada pukul 12 biaya operasi Rp 5,12 juta per jam dengan harga marjinal Rp 3.200 per kWh. PLTS menurunkan beban sisa dan membuat unit mahal tidak terpakai pada siang hari."
+      },
+      "tips": [
+        "Minta data konsumsi bahan bakar spesifik per unit dari catatan operasi, bukan dari brosur pabrik. Mesin diesel tua di banyak sistem pulau sering lebih boros daripada angka pabriknya, dan urutan merit bisa berubah karenanya.",
+        "Hitung penghematan PLTS dari biaya marjinal unit yang tergeser pada jam itu. Memakai biaya rata-rata semua unit bisa menaksir penghematan terlalu tinggi atau terlalu rendah."
+      ],
+      "cek": [
+        {
+          "q": "Harga solar contoh Rp 12.500 per liter, konsumsi 0,27 liter per kWh, dan biaya variabel Rp 125 per kWh. Berapa biaya marjinalnya?",
+          "a": "Biaya marjinal = 12.500 × 0,27 + 125 = 3.375 + 125 = Rp 3.500 per kWh."
+        },
+        {
+          "q": "Mengapa biaya investasi tidak dipakai saat menyusun urutan merit?",
+          "a": "Karena biaya investasi sudah dikeluarkan dan tidak berubah dengan jumlah produksi. Keputusan operasi dari jam ke jam hanya dipengaruhi tambahan biaya per kWh, yaitu biaya marjinal."
+        },
+        {
+          "q": "Beban 6.000 kW dan PLTS nol pada sistem contoh. Kelompok mana yang menentukan harga marjinal?",
+          "a": "Kelompok A dan B terisi penuh, 3.600 + 2.400 = 6.000 kW. Tambahan 1 kWh harus dipasok kelompok C, jadi harga marjinalnya Rp 3.900 per kWh."
+        }
+      ]
+    },
+    {
+      "h": "2. Unit commitment: biaya start, beban minimum, waktu nyala dan mati, dan ramp",
+      "intinya": "Unit commitment memutuskan unit mana yang menyala dan mati pada tiap jam. Keputusan ini menimbang biaya start, beban minimum, waktu nyala dan mati minimum, kemampuan ramp, dan cadangan putar.",
+      "istilah": [
+        {
+          "t": "Beban minimum unit",
+          "d": "Daya terendah yang boleh dipikul unit saat menyala, misalnya 40% dari kapasitasnya. Di bawah angka itu unit harus dimatikan."
+        },
+        {
+          "t": "Biaya start",
+          "d": "Biaya tiap kali unit dinyalakan, antara lain bahan bakar pemanasan dan tambahan keausan mesin."
+        },
+        {
+          "t": "Ramp",
+          "d": "Laju tercepat sebuah unit menaikkan atau menurunkan dayanya, misalnya dalam kW per menit."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa dispatch saja tidak cukup",
+          "t": "Economic dispatch mengandaikan dua hal. Pertama, semua unit sudah menyala. Kedua, tiap unit bisa menghasilkan daya berapa saja dari nol sampai penuh. Kenyataannya tidak begitu. Unit punya beban minimum. Menyalakan unit butuh waktu dan biaya. Unit yang baru dimatikan tidak boleh langsung dinyalakan lagi. Karena itu ada lapis keputusan sebelum dispatch. Lapis itu disebut unit commitment, yaitu penentuan unit mana yang menyala pada tiap jam."
+        },
+        {
+          "k": "Keputusan nyala dan mati",
+          "t": "Dalam model, tiap unit pada tiap jam punya satu variabel nyala atau mati. Nilainya hanya 0 atau 1. Variabel seperti ini membuat masalahnya bukan lagi program linear biasa. Masalahnya menjadi program bilangan bulat campuran. Hitungannya lebih berat. Untuk sistem kecil, operator sering memakai daftar prioritas. Unit dinyalakan menurut urutan merit sampai kapasitas yang menyala cukup untuk beban ditambah cadangan."
+        },
+        {
+          "k": "Beban minimum",
+          "t": "Mesin diesel tidak baik dijalankan pada beban sangat rendah. Pabrik biasanya menetapkan beban minimum. Pada contoh ini beban minimum adalah 40% dari kapasitas. Unit 1.200 kW tidak boleh di bawah 480 kW. Batasan ini penting saat PLTS besar. Misalnya beban 4.000 kW dan PLTS tersedia 3.700 kW. Beban sisa hanya 300 kW. Satu unit yang wajib menyala tetap harus memikul 480 kW. Akibatnya PLTS dibatasi sebesar 480 − 300 = 180 kW."
+        },
+        {
+          "k": "Biaya start dan waktu minimum",
+          "t": "Tiap kali dinyalakan, unit menimbulkan biaya start. Model menimbang biaya itu terhadap penghematan selama unit mati. Untuk jeda yang singkat, lebih murah membiarkan unit tetap menyala pada beban minimum. Ada juga waktu nyala minimum dan waktu mati minimum. Unit yang baru menyala harus tetap menyala selama beberapa jam. Unit yang baru mati harus tetap mati selama beberapa jam. Batasan ini mencegah unit dinyalakan dan dimatikan terlalu sering."
+        },
+        {
+          "k": "Ramp dan cadangan putar",
+          "t": "Ramp membatasi seberapa cepat unit mengubah dayanya. Batasan ini terasa pada sore hari. Pada sistem contoh, beban naik dari 4.500 kW pukul 17 menjadi 6.800 kW pukul 19. PLTS turun dari 1.500 kW menjadi nol. Beban sisa naik dari 3.000 kW menjadi 6.800 kW, yaitu 3.800 kW dalam dua jam. Unit tambahan harus sudah dinyalakan sebelum dibutuhkan. Model juga menjaga cadangan putar, yaitu ruang daya pada unit yang menyala untuk menutup gangguan atau awan yang lewat."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Batasan",
+          "Arti",
+          "Contoh pada unit PLTD (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Beban minimum",
+            "Daya terendah saat unit menyala",
+            "40% kapasitas: 480 kW untuk unit 1.200 kW"
+          ],
+          [
+            "Biaya start",
+            "Biaya tiap kali unit dinyalakan",
+            "Rp 600.000 per start untuk unit 800 kW"
+          ],
+          [
+            "Waktu nyala minimum",
+            "Lama minimal unit tetap menyala",
+            "2 jam setelah dinyalakan"
+          ],
+          [
+            "Waktu mati minimum",
+            "Lama minimal unit tetap mati",
+            "3 jam setelah dimatikan"
+          ],
+          [
+            "Ramp",
+            "Laju tercepat perubahan daya",
+            "Beban sisa naik 3.800 kW dalam 2 jam pada sore hari"
+          ],
+          [
+            "Cadangan putar",
+            "Ruang daya pada unit yang menyala",
+            "Kapasitas menyala 7.200 kW, beban 6.800 kW, cadangan 400 kW"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Pada sistem pulau contoh, beban sisa turun menjadi 2.000 kW selama 2 jam. Dua unit A (masing-masing 1.200 kW, Rp 3.200 per kWh, beban minimum 480 kW) dan satu unit B (800 kW, Rp 3.500 per kWh, beban minimum 320 kW) sedang menyala. Biaya start unit B Rp 600.000 dan waktu mati minimumnya 3 jam. Lebih murah mana: unit B tetap menyala atau dimatikan lalu dinyalakan lagi? Semua angka adalah angka contoh.",
+        "langkah": [
+          "Tetap menyala: unit B memikul beban minimum 320 kW. Dua unit A memikul 2.000 − 320 = 1.680 kW, yaitu 840 kW per unit, di atas beban minimum 480 kW.",
+          "Biaya per jam = 1.680 × 3.200 + 320 × 3.500 = 5.376.000 + 1.120.000 = Rp 6.496.000; dua jam = Rp 12.992.000.",
+          "Dimatikan: dua unit A memikul 2.000 kW, masih di bawah kapasitas 2.400 kW. Biaya = 2.000 × 3.200 = Rp 6.400.000 per jam; dua jam = Rp 12.800.000.",
+          "Tambah biaya start saat unit B dinyalakan lagi: 12.800.000 + 600.000 = Rp 13.400.000.",
+          "Selisih = 13.400.000 − 12.992.000 = Rp 408.000, jadi tetap menyala lebih murah.",
+          "Titik impas = 600.000 ÷ (320 × (3.500 − 3.200)) = 600.000 ÷ 96.000 = 6,25 jam.",
+          "Waktu mati minimum 3 jam lebih lama daripada lembah 2 jam, jadi mematikan unit B juga tidak diizinkan."
+        ],
+        "hasil": "Unit B sebaiknya tetap menyala pada beban minimum: biayanya Rp 12.992.000, lebih murah Rp 408.000 daripada dimatikan lalu dinyalakan lagi. Mematikan unit B baru menguntungkan bila lembah beban berlangsung lebih dari 6,25 jam."
+      },
+      "tips": [
+        "Tanyakan beban minimum dan jumlah start per hari yang diizinkan kepada operator PLTD setempat. Angka dari lapangan sering lebih ketat daripada buku manual, terutama untuk mesin yang sudah berumur.",
+        "Saat PLTS besar masuk ke sistem pulau, hitung dulu daya minimum PLTD yang wajib menyala pada siang hari. Angka itu menentukan batas PLTS yang bisa diserap tanpa baterai."
+      ],
+      "cek": [
+        {
+          "q": "Beban 4.000 kW, PLTS tersedia 3.700 kW, dan satu unit PLTD wajib menyala dengan beban minimum 480 kW. Berapa PLTS yang dibatasi?",
+          "a": "Beban sisa = 4.000 − 3.700 = 300 kW, di bawah beban minimum 480 kW. PLTD memikul 480 kW, sehingga PLTS hanya terpakai 4.000 − 480 = 3.520 kW dan dibatasi 180 kW."
+        },
+        {
+          "q": "Mengapa unit commitment lebih berat dihitung daripada economic dispatch?",
+          "a": "Karena keputusan nyala atau mati hanya bernilai 0 atau 1 untuk tiap unit tiap jam, dan jam-jam saling terkait lewat waktu nyala, waktu mati, dan biaya start. Masalahnya menjadi program bilangan bulat campuran."
+        },
+        {
+          "q": "Biaya start Rp 480.000, beban minimum 400 kW, dan selisih biaya marjinal Rp 200 per kWh. Berapa jam titik impasnya?",
+          "a": "Tambahan biaya tetap menyala = 400 × 200 = Rp 80.000 per jam. Titik impas = 480.000 ÷ 80.000 = 6 jam."
+        }
+      ]
+    },
+    {
+      "h": "3. Jaringan dalam model: aliran daya linear (DC) dan kemacetan",
+      "intinya": "Pendekatan aliran daya linear menghitung aliran tiap saluran dari selisih sudut tegangan dan reaktansi. Bila saluran mencapai batasnya, unit murah tertahan, unit mahal di sisi beban berproduksi, dan harga marjinal antar-bus menjadi berbeda.",
+      "istilah": [
+        {
+          "t": "Bus",
+          "d": "Titik simpul jaringan tempat pembangkit, beban, dan saluran bertemu, misalnya rel di gardu induk."
+        },
+        {
+          "t": "Aliran daya linear (DC)",
+          "d": "Pendekatan yang menghitung aliran daya aktif saja dengan persamaan linear. Disebut DC karena bentuk persamaannya mirip rangkaian arus searah."
+        },
+        {
+          "t": "Harga marjinal lokasi",
+          "d": "Biaya memasok satu kWh tambahan di bus tertentu. Nilainya berbeda antar-bus bila ada saluran yang macet."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa jaringan perlu dimodelkan",
+          "t": "Urutan merit mengandaikan semua pembangkit dan beban berada di satu titik. Andaian ini sering disebut pelat tembaga. Daya dianggap bisa mengalir bebas ke mana saja. Pada sistem nyata, pembangkit dan beban tersebar. Saluran punya batas aliran. Bila batas itu tercapai, hasil urutan merit tidak bisa dijalankan. Model jaringan memeriksa hal ini. Untuk sistem pulau kecil dengan satu pusat pembangkit, model satu titik sering sudah cukup."
+        },
+        {
+          "k": "Aliran daya linear",
+          "t": "Hitungan aliran daya arus bolak-balik yang lengkap tidak linear dan berat. Model operasi sering memakai penyederhanaan. Tegangan dianggap mendekati nilai nominal. Rugi saluran dan daya reaktif diabaikan. Hasilnya adalah persamaan linear. Aliran saluran = selisih sudut tegangan antara kedua ujungnya ÷ reaktansi saluran. Pendekatan ini disebut aliran daya DC. Nama itu berasal dari bentuk persamaannya yang mirip rangkaian arus searah. Jaringannya sendiri tetap arus bolak-balik."
+        },
+        {
+          "k": "Aliran mengikuti hukum fisika",
+          "t": "Daya tidak memilih jalur terpendek. Daya terbagi ke semua jalur yang tersedia. Pembagiannya berbanding terbalik dengan reaktansi jalur. Misalnya 900 kW dikirim dari bus 1 ke bus 2. Jalur langsung punya reaktansi 0,1. Jalur memutar lewat bus 3 punya reaktansi 0,2. Bagian jalur langsung = 0,2 ÷ (0,1 + 0,2), yaitu dua pertiga. Jalur langsung membawa 600 kW dan jalur memutar 300 kW. Bila jalur langsung dibatasi, seluruh pengiriman ikut terbatas."
+        },
+        {
+          "k": "Kemacetan saluran",
+          "t": "Kemacetan terjadi ketika saluran mencapai batas alirannya. Unit murah di sisi pengirim tidak bisa menambah produksi. Kekurangannya harus dipasok unit di sisi penerima, walaupun lebih mahal. Dispatch menyimpang dari urutan merit. Tambahan biaya karena penyimpangan itu disebut biaya kemacetan. Biaya ini berguna bagi perencana. Bila biaya kemacetan setahun besar, penguatan saluran atau pembangkit di sisi beban layak dikaji."
+        },
+        {
+          "k": "Harga marjinal lokasi",
+          "t": "Tanpa kemacetan, harga marjinal sama di semua bus. Saat saluran macet, tiap sisi punya unit penentu sendiri. Di sisi pengirim, penentunya unit murah yang masih punya ruang. Di sisi penerima, penentunya unit mahal setempat. Harga marjinal kedua bus menjadi berbeda. Selisih harga itu menunjukkan nilai tambahan kapasitas saluran. Model seperti PyPSA melaporkan harga marjinal tiap bus sebagai bagian dari hasil optimasi."
+        },
+        {
+          "k": "Batas pendekatan linear",
+          "t": "Pendekatan linear cocok untuk jaringan transmisi tegangan tinggi. Pada jaringan seperti itu reaktansi saluran jauh lebih besar daripada hambatannya. Untuk jaringan distribusi tegangan rendah, pendekatan ini kurang teliti. Masalah tegangan dan daya reaktif juga tidak terlihat. Bila pertanyaannya menyangkut tegangan, rugi jaringan, atau kestabilan, pakai studi aliran daya arus bolak-balik yang lengkap. Model operasi cukup untuk pertanyaan biaya dan energi."
+        }
+      ],
+      "contoh": {
+        "soal": "Sistem contoh dibagi menjadi dua bus. Bus Barat punya PLTD kelompok A 3.600 kW (Rp 3.200 per kWh) dan kelompok B 2.400 kW (Rp 3.500 per kWh) dengan beban 2.800 kW. Bus Timur punya kelompok C 1.200 kW (Rp 3.900 per kWh) dengan beban 4.000 kW. Batas saluran Barat ke Timur 3.000 kW. Hitung dispatch, tambahan biaya karena kemacetan, dan harga marjinal tiap bus. Semua angka adalah angka contoh.",
+        "langkah": [
+          "Tanpa batas saluran: A 3.600 kW dan B 2.400 kW di Barat, C 800 kW di Timur. Aliran Barat ke Timur = 6.000 − 2.800 = 3.200 kW, melebihi batas 3.000 kW.",
+          "Dengan batas saluran, produksi di Barat paling banyak 2.800 + 3.000 = 5.800 kW: A 3.600 kW dan B 2.200 kW.",
+          "Bus Timur menerima 3.000 kW, sehingga kelompok C harus memasok 4.000 − 3.000 = 1.000 kW.",
+          "Sebanyak 200 kW berpindah dari kelompok B ke kelompok C. Tambahan biaya = 200 × (3.900 − 3.500) = Rp 80.000 per jam.",
+          "Harga marjinal Bus Barat = Rp 3.500 per kWh (B belum penuh); Bus Timur = Rp 3.900 per kWh (C belum penuh).",
+          "Bila kemacetan terjadi 4 jam tiap malam, biaya kemacetan setahun = 80.000 × 4 × 365 = Rp 116.800.000."
+        ],
+        "hasil": "Kemacetan memindahkan 200 kW dari kelompok B ke kelompok C dengan tambahan biaya Rp 80.000 per jam, atau Rp 116,8 juta per tahun bila terjadi 4 jam tiap malam. Harga marjinal menjadi Rp 3.500 di Bus Barat dan Rp 3.900 di Bus Timur."
+      },
+      "tips": [
+        "Untuk sistem pulau dengan beberapa pusat beban yang dihubungkan saluran 20 kV yang panjang, minta data batas hantar saluran dari pengelola jaringan. Batas itu sering lebih rendah daripada dugaan karena penghantar lama atau masalah tegangan.",
+        "Jumlahkan biaya kemacetan selama setahun sebelum mengusulkan penguatan saluran. Angka tahunan itu bisa langsung dibandingkan dengan biaya modal tahunan saluran baru."
+      ],
+      "cek": [
+        {
+          "q": "Pada contoh dua jalur, jalur langsung membawa dua pertiga aliran dan dibatasi 500 kW. Berapa pengiriman terbesar dari bus 1 ke bus 2?",
+          "a": "Jalur langsung membawa dua pertiga dari pengiriman, jadi pengiriman terbesar = 500 ÷ (2 ÷ 3) = 750 kW. Saat itu jalur memutar membawa 250 kW."
+        },
+        {
+          "q": "Mengapa harga marjinal dua bus berbeda saat saluran di antaranya macet?",
+          "a": "Karena tambahan beban di sisi penerima tidak bisa lagi dipasok unit murah lewat saluran yang penuh. Tambahan itu dipasok unit setempat yang lebih mahal, sedangkan sisi pengirim masih dipasok unit murah."
+        },
+        {
+          "q": "Mengapa pendekatan ini disebut DC padahal jaringannya arus bolak-balik?",
+          "a": "Karena setelah disederhanakan, persamaan alirannya linear dan bentuknya mirip rangkaian arus searah: aliran sebanding dengan selisih sudut dibagi reaktansi. Namanya menunjuk bentuk persamaan, bukan jenis jaringan."
+        }
+      ]
+    },
+    {
+      "h": "4. Penyimpanan dalam model operasi: isi energi, efisiensi, dan nilai geser waktu",
+      "intinya": "Penyimpanan mengaitkan satu jam dengan jam berikutnya lewat isi energinya. Model mengisi baterai saat energi murah atau berlebih dan mengosongkannya saat energi mahal, dengan memperhitungkan efisiensi isi dan kosong.",
+      "istilah": [
+        {
+          "t": "Isi energi (state of charge)",
+          "d": "Jumlah energi yang tersimpan pada suatu saat, dalam kWh atau persen dari kapasitas energi baterai."
+        },
+        {
+          "t": "Efisiensi pulang-pergi",
+          "d": "Perbandingan energi yang keluar dengan energi yang masuk dalam satu siklus penuh; hasil kali efisiensi isi dan efisiensi kosong."
+        },
+        {
+          "t": "Geser waktu energi",
+          "d": "Menyimpan energi pada jam murah atau berlebih, lalu memakainya pada jam mahal. Dalam bahasa Inggris sering disebut arbitrage."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa penyimpanan berbeda",
+          "t": "Pembangkit biasa bisa dihitung jam demi jam secara terpisah. Penyimpanan tidak bisa. Energi yang dikeluarkan pada pukul 19 harus sudah dimasukkan pada jam sebelumnya. Jadi keputusan satu jam memengaruhi jam lain. Inilah sebab model operasi harus kronologis. Urutan jam tidak boleh diacak atau dirata-ratakan. Model dengan irisan waktu yang kasar kehilangan urutan itu, sehingga manfaat baterai sulit dihitung dengan benar."
+        },
+        {
+          "k": "Persamaan isi energi",
+          "t": "Model mencatat isi energi baterai pada tiap jam. Isi energi jam ini = isi jam lalu + daya isi × efisiensi isi − daya kosong ÷ efisiensi kosong. Ada tiga batas yang dijaga. Isi energi tidak boleh melebihi kapasitas energi. Isi energi tidak boleh turun di bawah batas bawah yang diizinkan. Daya isi dan daya kosong tidak boleh melebihi daya inverter. Pada contoh ini kapasitas energi 4.000 kWh, batas bawah 800 kWh, dan daya 1.000 kW."
+        },
+        {
+          "k": "Efisiensi isi dan kosong",
+          "t": "Sebagian energi hilang saat mengisi dan saat mengosongkan. Pada contoh ini efisiensi isi 95% dan efisiensi kosong 95%. Efisiensi pulang-pergi = 0,95 × 0,95 = 0,9025, atau 90,25%. Dari 3.000 kWh yang masuk, hanya 2.707,5 kWh yang kembali ke jaringan. Model yang mengabaikan efisiensi akan menaksir manfaat baterai terlalu tinggi. Model itu juga cenderung mengisi dan mengosongkan baterai tanpa perlu."
+        },
+        {
+          "k": "Kapan mengisi dan mengosongkan",
+          "t": "Optimasi mengatur baterai dengan logika sederhana. Baterai diisi saat harga marjinal rendah. Keadaan terbaik adalah saat PLTS berlebih dan akan terbuang. Energi itu berbiaya nol. Baterai dikosongkan saat harga marjinal tinggi, biasanya pada puncak malam. Energi baterai menggantikan unit termahal lebih dulu. Dengan begitu tiap kWh yang tersimpan dipakai pada jam yang paling bernilai."
+        },
+        {
+          "k": "Syarat untung geser waktu",
+          "t": "Geser waktu hanya menguntungkan bila selisih harganya cukup besar. Biaya per kWh keluar = harga saat mengisi ÷ efisiensi pulang-pergi. Angka itu harus lebih rendah dari harga saat mengosongkan. Misalnya baterai diisi dari kelompok A seharga Rp 3.200 per kWh. Biaya per kWh keluar = 3.200 ÷ 0,9025 = Rp 3.546. Menggantikan kelompok C seharga Rp 3.900 menguntungkan. Menggantikan kelompok B seharga Rp 3.500 justru merugi."
+        },
+        {
+          "k": "Peran lain dan batas simulasi",
+          "t": "Baterai tidak hanya menggeser energi. Baterai bisa menyediakan cadangan, sehingga jumlah unit PLTD yang menyala bisa dikurangi. Baterai juga mengurangi jumlah start unit. Ada satu hal teknis pada simulasi. Model cenderung mengosongkan baterai sampai habis pada jam terakhir. Untuk mencegahnya, isi energi di akhir simulasi biasanya diwajibkan sama dengan isi di awal. Penuaan baterai tidak otomatis terhitung dan perlu aturan tambahan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Parameter baterai",
+          "Arti",
+          "Nilai pada contoh (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Kapasitas energi",
+            "Energi terbanyak yang bisa disimpan",
+            "4.000 kWh"
+          ],
+          [
+            "Daya",
+            "Laju isi atau kosong tertinggi",
+            "1.000 kW"
+          ],
+          [
+            "Batas bawah isi energi",
+            "Isi terendah yang diizinkan",
+            "800 kWh (20%)"
+          ],
+          [
+            "Efisiensi isi",
+            "Bagian energi masuk yang tersimpan",
+            "95%"
+          ],
+          [
+            "Efisiensi kosong",
+            "Bagian energi tersimpan yang sampai ke jaringan",
+            "95%"
+          ],
+          [
+            "Efisiensi pulang-pergi",
+            "Hasil kali efisiensi isi dan kosong",
+            "90,25%"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Baterai contoh berkapasitas 4.000 kWh dengan daya 1.000 kW, efisiensi isi 95%, dan efisiensi kosong 95%. Isi awalnya 800 kWh. Pada siang hari baterai diisi 1.000 kW selama 3 jam dari PLTS yang berlebih. Pada puncak malam baterai dikosongkan sampai isinya kembali 800 kWh untuk menggantikan PLTD kelompok C (Rp 3.900 per kWh). Hitung energi yang keluar dan penghematannya. Semua angka adalah angka contoh.",
+        "langkah": [
+          "Energi masuk dari PLTS = 1.000 kW × 3 jam = 3.000 kWh.",
+          "Tambahan isi = 3.000 × 0,95 = 2.850 kWh. Isi energi naik dari 800 menjadi 3.650 kWh, masih di bawah 4.000 kWh.",
+          "Energi keluar ke jaringan saat isi kembali ke 800 kWh = 2.850 × 0,95 = 2.707,5 kWh.",
+          "Efisiensi pulang-pergi = 2.707,5 ÷ 3.000 = 0,9025 atau 90,25%.",
+          "Penghematan bila menggantikan kelompok C = 2.707,5 × 3.900 = Rp 10.559.250 per hari.",
+          "Bila baterai diisi dari kelompok A (Rp 3.200 per kWh): biaya isi = 3.000 × 3.200 = Rp 9.600.000, atau 9.600.000 ÷ 2.707,5 = Rp 3.546 per kWh keluar."
+        ],
+        "hasil": "Baterai mengembalikan 2.707,5 kWh dari 3.000 kWh yang masuk. Bila diisi dari PLTS berlebih dan menggantikan kelompok C, penghematannya Rp 10,56 juta per hari. Bila diisi dari kelompok A, biaya per kWh keluar Rp 3.546: masih untung melawan kelompok C (Rp 3.900), tetapi rugi melawan kelompok B (Rp 3.500)."
+      },
+      "tips": [
+        "Pakai efisiensi yang sudah memuat rugi inverter dan transformator, bukan hanya efisiensi sel baterai. Lembar data pemasok sering hanya mencantumkan angka yang paling bagus.",
+        "Periksa hasil simulasi pada beberapa hari mendung berturut-turut. Pada musim hujan di banyak wilayah Indonesia, baterai bisa tidak terisi penuh selama beberapa hari dan PLTD harus menanggung puncak malam."
+      ],
+      "cek": [
+        {
+          "q": "Baterai diisi 500 kW selama 4 jam dengan efisiensi isi 95%. Berapa tambahan isi energinya?",
+          "a": "Energi masuk = 500 × 4 = 2.000 kWh. Tambahan isi energi = 2.000 × 0,95 = 1.900 kWh."
+        },
+        {
+          "q": "Mengapa model dengan irisan waktu yang kasar sulit menghitung manfaat baterai?",
+          "a": "Karena manfaat baterai bergantung pada urutan jam: energi harus diisi dulu sebelum dikosongkan. Irisan waktu merata-ratakan jam dan menghilangkan urutan itu, sehingga isi energi tidak bisa dilacak dengan benar."
+        },
+        {
+          "q": "Energi isi berharga Rp 3.000 per kWh dan efisiensi pulang-pergi 90%. Berapa biaya per kWh yang keluar dari baterai?",
+          "a": "Biaya per kWh keluar = 3.000 ÷ 0,90 = Rp 3.333. Geser waktu hanya menguntungkan bila energi itu menggantikan pembangkit yang biaya marjinalnya di atas Rp 3.333 per kWh."
+        }
+      ]
+    },
+    {
+      "h": "5. Cara kerja PyPSA dan PLEXOS, dan kapan memakai model operasi",
+      "intinya": "PyPSA dan PLEXOS mensimulasikan operasi sistem secara kronologis dengan optimasi biaya. Model operasi dipakai untuk menguji dan memperhalus rencana dari model perluasan kapasitas, bukan untuk menggantikannya.",
+      "istilah": [
+        {
+          "t": "Simulasi biaya produksi",
+          "d": "Simulasi operasi sistem tenaga dari jam ke jam untuk menghitung biaya bahan bakar, produksi tiap unit, dan emisi selama satu periode."
+        },
+        {
+          "t": "Simulasi kronologis",
+          "d": "Simulasi yang menjaga urutan waktu, sehingga keadaan satu jam menjadi awal bagi jam berikutnya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Cara kerja PyPSA",
+          "t": "PyPSA adalah singkatan dari Python for Power System Analysis. Ini pustaka sumber terbuka yang ditulis dalam bahasa Python. Sistem digambarkan dengan komponen. Ada bus, saluran, pembangkit, beban, dan penyimpanan. Pengguna memberi deret waktu beban dan ketersediaan surya atau angin. PyPSA lalu menyusun masalah optimasi untuk seluruh rentang waktu. Hasilnya berupa produksi tiap pembangkit, aliran tiap saluran, isi energi penyimpanan, dan harga marjinal tiap bus. PyPSA juga bisa mengoptimalkan kapasitas bersama operasinya."
+        },
+        {
+          "k": "Cara kerja PLEXOS",
+          "t": "PLEXOS adalah perangkat lunak komersial untuk simulasi sistem tenaga dan pasar energi. Perangkat ini banyak dirujuk dalam studi biaya produksi. Polanya serupa. Pengguna memasukkan data pembangkit, bahan bakar, jaringan, beban, dan batasan operasi. Perangkat menjalankan unit commitment dan economic dispatch secara kronologis dengan optimasi. Hasilnya mencakup jadwal operasi, biaya, pemakaian bahan bakar, dan emisi. Modul ini hanya merujuk cara kerjanya secara umum, bukan rincian fiturnya."
+        },
+        {
+          "k": "Yang dijawab model operasi",
+          "t": "Model operasi menjawab pertanyaan tentang cara sistem berjalan. Berapa biaya bahan bakar setahun? Berapa jam tiap unit menyala dan berapa kali dinyalakan? Berapa energi PLTS yang terbuang? Apakah cadangan putar cukup pada tiap jam? Saluran mana yang macet dan berapa biayanya? Pertanyaan seperti ini membutuhkan resolusi per jam atau lebih halus. Kapasitas pembangkit menjadi data masukan, bukan hasil."
+        },
+        {
+          "k": "Yang dijawab model perluasan",
+          "t": "Model perluasan kapasitas menjawab pertanyaan investasi. Teknologi apa yang dibangun, berapa besar, dan kapan? Cakrawalanya puluhan tahun. Agar bisa dipecahkan, waktu diringkas menjadi irisan dan operasi unit disederhanakan. Akibatnya model ini kurang teliti soal operasi. Energi terbuang, beban minimum, dan kebutuhan cadangan sering tidak terlihat. Karena itu hasilnya perlu diuji dengan model operasi."
+        },
+        {
+          "k": "Memakai keduanya bersama",
+          "t": "Cara kerja yang baik memakai kedua model berurutan. Model perluasan memilih kapasitas untuk tiap tahun. Model operasi lalu mensimulasikan satu tahun penuh dengan kapasitas itu. Bila ditemukan masalah, hasilnya menjadi umpan balik. Misalnya energi terbuang terlalu besar atau cadangan kurang. Perencana lalu menambah kendala atau memperhalus irisan pada model perluasan, dan menjalankannya lagi. Putaran ini diulang sampai rencana lolos uji operasi."
+        },
+        {
+          "k": "Contoh pada sistem pulau",
+          "t": "Pada modul sebelumnya, model tiga irisan memilih PLTS 6.511 kWp untuk sistem pulau contoh. Angka itu adalah angka contoh. Untuk mengujinya, masukkan kapasitas itu ke simulasi 8.760 jam. Pakai profil beban per jam dari Lab Prakiraan Beban. Lab Analisis PLTS + Baterai dapat dipakai untuk simulasi seperti ini. Simulasi akan menunjukkan berapa energi terbuang di tengah hari. Simulasi juga menunjukkan berapa baterai yang dibutuhkan dan berapa jam PLTD masih harus menyala."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Hal",
+          "Model perluasan kapasitas",
+          "Model operasi"
+        ],
+        "rows": [
+          [
+            "Pertanyaan utama",
+            "Apa yang dibangun, berapa, dan kapan",
+            "Bagaimana sistem dioperasikan tiap jam"
+          ],
+          [
+            "Kapasitas pembangkit",
+            "Hasil model",
+            "Data masukan"
+          ],
+          [
+            "Cakrawala",
+            "Puluhan tahun",
+            "Satu hari sampai satu tahun"
+          ],
+          [
+            "Resolusi waktu",
+            "Irisan waktu yang diringkas",
+            "Per jam atau lebih halus, kronologis"
+          ],
+          [
+            "Batasan unit",
+            "Disederhanakan",
+            "Beban minimum, biaya start, ramp, cadangan"
+          ],
+          [
+            "Jaringan",
+            "Sering satu titik atau antarwilayah",
+            "Per bus dengan batas saluran"
+          ],
+          [
+            "Hasil utama",
+            "Jadwal investasi dan total biaya terdiskonto",
+            "Biaya operasi, bahan bakar, energi terbuang, kemacetan"
+          ],
+          [
+            "Alat rujukan",
+            "OSeMOSYS, TIMES",
+            "PyPSA, PLEXOS"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Tulis pertanyaan studi lebih dulu, baru pilih jenis model. Bila pertanyaannya tentang ukuran investasi, mulai dari model perluasan. Bila pertanyaannya tentang bahan bakar atau energi terbuang tahun depan, model operasi sudah cukup.",
+        "Pakai tahun cuaca dan profil beban yang sama pada kedua model. Perbedaan data masukan sering disangka sebagai perbedaan hasil model, padahal sumbernya hanya data yang tidak selaras."
+      ],
+      "cek": [
+        {
+          "q": "Apa perbedaan perlakuan kapasitas pembangkit pada model perluasan dan model operasi?",
+          "a": "Pada model perluasan kapasitas, kapasitas adalah hasil yang dipilih model. Pada model operasi, kapasitas adalah data masukan yang sudah ditetapkan, dan model hanya mencari cara mengoperasikannya."
+        },
+        {
+          "q": "Mengapa rencana dari model perluasan kapasitas perlu diuji dengan model operasi?",
+          "a": "Karena model perluasan meringkas waktu dan menyederhanakan operasi unit. Model operasi per jam memperlihatkan energi terbuang, kekurangan cadangan, beban minimum, dan kemacetan yang tidak terlihat pada irisan waktu."
+        },
+        {
+          "q": "Komponen apa saja yang dipakai untuk menggambarkan sistem pada alat seperti PyPSA?",
+          "a": "Sistem digambarkan dengan bus, saluran, pembangkit, beban, dan penyimpanan, ditambah deret waktu beban serta ketersediaan surya atau angin untuk tiap langkah waktu."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud biaya marjinal sebuah pembangkit?",
+      "o": [
+        "biaya investasi pembangkit dibagi kapasitasnya",
+        "total biaya setahun dibagi total produksi setahun",
+        "tambahan biaya untuk memproduksi satu kWh berikutnya, terutama bahan bakar dan biaya variabel",
+        "biaya menyalakan unit dari keadaan mati"
+      ],
+      "a": 2,
+      "x": "Biaya marjinal adalah tambahan biaya untuk satu kWh berikutnya, yang terutama berisi bahan bakar dan biaya variabel pemeliharaan. Investasi per kapasitas adalah biaya modal, yang tidak berubah dengan produksi. Total biaya dibagi total produksi adalah biaya rata-rata, bukan biaya marjinal. Biaya menyalakan unit adalah biaya start, yang dipakai pada unit commitment."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud urutan merit dalam operasi sistem tenaga?",
+      "o": [
+        "susunan pembangkit dari kapasitas terbesar ke terkecil",
+        "susunan pembangkit dari biaya marjinal terendah ke tertinggi untuk memenuhi beban",
+        "susunan pembangkit dari yang paling baru dibangun ke yang paling tua",
+        "susunan pembangkit menurut jaraknya dari pusat beban"
+      ],
+      "a": 1,
+      "x": "Urutan merit menyusun pembangkit dari biaya marjinal terendah ke tertinggi, lalu beban diisi mengikuti urutan itu agar biaya operasi paling rendah. Kapasitas besar belum tentu murah dioperasikan. Umur pembangkit hanya berpengaruh lewat efisiensinya. Jarak dari pusat beban diperhitungkan lewat model jaringan, bukan lewat urutan merit."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa perbedaan pokok antara economic dispatch dan unit commitment?",
+      "o": [
+        "economic dispatch untuk PLTS, sedangkan unit commitment untuk PLTD",
+        "economic dispatch menghitung investasi, sedangkan unit commitment menghitung bahan bakar",
+        "economic dispatch berlaku setahun, sedangkan unit commitment berlaku puluhan tahun",
+        "economic dispatch membagi beban ke unit yang menyala, sedangkan unit commitment memutuskan unit mana yang menyala atau mati"
+      ],
+      "a": 3,
+      "x": "Economic dispatch membagi beban ke unit yang sudah menyala agar biaya per jam terendah. Unit commitment memutuskan unit mana yang menyala atau mati dengan menimbang biaya start, beban minimum, dan waktu nyala serta mati minimum. Keduanya berlaku untuk semua jenis unit. Keduanya tidak menghitung investasi, dan keduanya bekerja pada skala jam sampai hari, bukan puluhan tahun."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa PLTS ditempatkan paling depan dalam urutan merit?",
+      "o": [
+        "karena biaya marjinalnya hampir nol sebab tidak memakai bahan bakar",
+        "karena biaya investasinya selalu paling rendah",
+        "karena PLTS selalu tersedia 24 jam",
+        "karena peraturan mewajibkan PLTS dihitung sebagai cadangan putar"
+      ],
+      "a": 0,
+      "x": "PLTS tidak memakai bahan bakar sehingga biaya marjinalnya hampir nol, dan tiap kWh yang tersedia langsung menggantikan unit yang berbiaya bahan bakar. Urutan merit tidak melihat biaya investasi. PLTS tidak tersedia 24 jam, justru itu sebabnya beban sisa harus dihitung tiap jam. Penempatan dalam urutan merit ditentukan biaya marjinal, bukan oleh aturan tentang cadangan putar."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang terjadi saat sebuah saluran mengalami kemacetan?",
+      "o": [
+        "seluruh sistem padam sampai saluran diperbaiki",
+        "harga marjinal di semua bus turun menjadi nol",
+        "unit murah di sisi pengirim tertahan dan unit lebih mahal di sisi beban harus berproduksi",
+        "PLTS otomatis menggantikan seluruh unit berbahan bakar"
+      ],
+      "a": 2,
+      "x": "Kemacetan berarti saluran sudah mencapai batas alirannya. Unit murah di sisi pengirim tidak bisa mengirim lebih banyak, sehingga kekurangan dipasok unit di sisi beban yang lebih mahal dan harga marjinal kedua sisi menjadi berbeda. Kemacetan bukan gangguan yang memadamkan sistem. Harga marjinal tidak menjadi nol, dan PLTS tidak ada hubungannya dengan batas saluran itu."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa penyimpanan energi harus dihitung dengan simulasi yang kronologis?",
+      "o": [
+        "karena baterai hanya boleh diisi pada malam hari",
+        "karena isi energi pada satu jam bergantung pada isi, pengisian, dan pengosongan jam sebelumnya",
+        "karena efisiensi baterai berubah tiap tahun",
+        "karena baterai tidak punya biaya investasi"
+      ],
+      "a": 1,
+      "x": "Isi energi baterai pada satu jam ditentukan oleh isi jam sebelumnya ditambah pengisian dan dikurangi pengosongan. Karena jam-jam saling terkait, urutan waktu harus dijaga. Baterai justru paling sering diisi siang hari dari PLTS. Perubahan efisiensi tahunan bukan alasan kronologi per jam. Baterai jelas punya biaya investasi, tetapi itu urusan model perluasan."
+    },
+    {
+      "t": "hitung",
+      "q": "Harga solar contoh Rp 12.500 per liter, konsumsi unit 0,30 liter per kWh, dan biaya variabel pemeliharaan Rp 150 per kWh. Berapa biaya marjinal unit itu?",
+      "o": [
+        "Rp 3.750 per kWh",
+        "Rp 12.650 per kWh",
+        "sekitar Rp 41.817 per kWh",
+        "Rp 3.900 per kWh"
+      ],
+      "a": 3,
+      "x": "Biaya marjinal = 12.500 × 0,30 + 150 = 3.750 + 150 = Rp 3.900 per kWh. Angka Rp 3.750 lupa menambahkan biaya variabel pemeliharaan. Angka Rp 12.650 menjumlahkan harga per liter dengan biaya variabel tanpa konsumsi spesifik. Angka Rp 41.817 muncul bila harga dibagi konsumsi spesifik, padahal seharusnya dikali."
+    },
+    {
+      "t": "hitung",
+      "q": "Beban sisa 6.000 kW. Kelompok A 3.600 kW berbiaya Rp 3.200 per kWh, kelompok B 2.400 kW berbiaya Rp 3.500, dan kelompok C 1.200 kW berbiaya Rp 3.900. Jika beban diisi menurut urutan merit, berapa biaya operasi per jam?",
+      "o": [
+        "Rp 19.920.000",
+        "Rp 19.200.000",
+        "Rp 21.000.000",
+        "Rp 23.400.000"
+      ],
+      "a": 0,
+      "x": "Kelompok A diisi penuh 3.600 kW dan kelompok B diisi 2.400 kW, jumlahnya 6.000 kW. Biaya = 3.600 × 3.200 + 2.400 × 3.500 = 11.520.000 + 8.400.000 = Rp 19.920.000 per jam. Angka Rp 19.200.000 menganggap seluruh beban dipasok kelompok A, padahal kapasitasnya hanya 3.600 kW. Angka Rp 21.000.000 dan Rp 23.400.000 memakai satu harga untuk seluruh beban."
+    },
+    {
+      "t": "hitung",
+      "q": "Beban 4.000 kW dan PLTS tersedia 3.700 kW. Satu unit PLTD wajib menyala dengan beban minimum 480 kW. Berapa daya PLTS yang harus dibatasi?",
+      "o": [
+        "0 kW",
+        "300 kW",
+        "180 kW",
+        "480 kW"
+      ],
+      "a": 2,
+      "x": "Beban sisa = 4.000 − 3.700 = 300 kW, di bawah beban minimum 480 kW. PLTD tetap memikul 480 kW, jadi PLTS hanya terpakai 4.000 − 480 = 3.520 kW dan dibatasi 3.700 − 3.520 = 180 kW. Jawaban 0 kW mengabaikan beban minimum. Angka 300 kW adalah beban sisa, bukan pembatasan. Angka 480 kW adalah beban minimum unit itu sendiri."
+    },
+    {
+      "t": "hitung",
+      "q": "Sebuah unit punya beban minimum 320 kW dan biaya marjinal Rp 300 per kWh lebih mahal daripada unit lain. Jika biaya start Rp 600.000, berapa lama lembah beban agar mematikan unit itu mulai menguntungkan?",
+      "o": [
+        "lebih dari 0,16 jam",
+        "lebih dari 6,25 jam",
+        "lebih dari 2 jam",
+        "lebih dari 12,5 jam"
+      ],
+      "a": 1,
+      "x": "Tambahan biaya bila tetap menyala = 320 × 300 = Rp 96.000 per jam. Titik impas = 600.000 ÷ 96.000 = 6,25 jam, jadi mematikan unit baru menguntungkan untuk lembah yang lebih lama dari itu. Angka 0,16 jam adalah pembagian yang terbalik. Angka 2 jam muncul bila daya dianggap 1.000 kW. Angka 12,5 jam muncul bila selisih biaya dianggap Rp 150 per kWh."
+    },
+    {
+      "t": "hitung",
+      "q": "Urutan merit membutuhkan aliran 3.200 kW lewat sebuah saluran, tetapi batasnya 3.000 kW. Kekurangan dipasok unit setempat seharga Rp 3.900 per kWh sebagai pengganti unit Rp 3.500 per kWh. Berapa tambahan biaya per jam?",
+      "o": [
+        "Rp 80.000",
+        "Rp 780.000",
+        "Rp 1.200.000",
+        "Rp 1.280.000"
+      ],
+      "a": 0,
+      "x": "Daya yang berpindah = 3.200 − 3.000 = 200 kW. Tambahan biaya = 200 × (3.900 − 3.500) = Rp 80.000 per jam. Angka Rp 780.000 mengalikan 200 kW dengan harga penuh Rp 3.900 tanpa mengurangi biaya unit yang digantikan. Angka Rp 1.200.000 dan Rp 1.280.000 mengalikan selisih harga dengan seluruh aliran, padahal yang berpindah hanya 200 kW."
+    },
+    {
+      "t": "hitung",
+      "q": "Daya 900 kW dikirim dari bus 1 ke bus 2. Jalur langsung punya reaktansi 0,1 dan jalur memutar punya reaktansi 0,2. Menurut aliran daya linear, berapa pembagian alirannya?",
+      "o": [
+        "450 kW lewat jalur langsung dan 450 kW lewat jalur memutar",
+        "300 kW lewat jalur langsung dan 600 kW lewat jalur memutar",
+        "900 kW lewat jalur langsung dan 0 kW lewat jalur memutar",
+        "600 kW lewat jalur langsung dan 300 kW lewat jalur memutar"
+      ],
+      "a": 3,
+      "x": "Aliran terbagi berbanding terbalik dengan reaktansi. Bagian jalur langsung = 0,2 ÷ (0,1 + 0,2) = dua pertiga, yaitu 600 kW, dan jalur memutar membawa 300 kW. Pembagian sama rata mengabaikan beda reaktansi. Pembagian 300 dan 600 terbalik, karena jalur bereaktansi kecil justru membawa lebih banyak. Aliran tidak hanya memilih jalur terpendek, jadi jalur memutar tidak nol."
+    },
+    {
+      "t": "hitung",
+      "q": "Baterai diisi 1.000 kW selama 3 jam. Efisiensi isi 95% dan efisiensi kosong 95%. Berapa energi yang bisa dikembalikan ke jaringan dari pengisian itu?",
+      "o": [
+        "3.000 kWh",
+        "2.707,5 kWh",
+        "2.850 kWh",
+        "sekitar 3.324 kWh"
+      ],
+      "a": 1,
+      "x": "Energi masuk = 1.000 × 3 = 3.000 kWh. Energi tersimpan = 3.000 × 0,95 = 2.850 kWh. Energi keluar = 2.850 × 0,95 = 2.707,5 kWh. Angka 3.000 kWh mengabaikan semua rugi. Angka 2.850 kWh baru menghitung rugi pengisian. Angka 3.324 kWh muncul bila energi dibagi efisiensi pulang-pergi, sehingga energi keluar tampak lebih besar daripada yang masuk."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah model dispatch tanpa unit commitment menjadwalkan unit PLTD 1.200 kW pada daya 300 kW, padahal beban minimumnya 480 kW. Apa kesimpulan yang tepat?",
+      "o": [
+        "jadwal itu tidak bisa dijalankan; model perlu batasan beban minimum sehingga PLTS dibatasi atau energi disimpan",
+        "jadwal itu sah karena model sudah meminimalkan biaya",
+        "unit PLTD harus diganti dengan unit berkapasitas lebih besar",
+        "beban minimum boleh diabaikan selama PLTS tersedia"
+      ],
+      "a": 0,
+      "x": "Unit tidak bisa dijalankan di bawah beban minimumnya, jadi jadwal 300 kW tidak layak walaupun biayanya rendah di atas kertas. Model perlu batasan beban minimum, dan akibatnya sebagian PLTS dibatasi atau disimpan di baterai. Biaya terendah dari model yang salah batasan tidak sah. Unit yang lebih besar justru punya beban minimum lebih tinggi. Beban minimum adalah batas teknis mesin."
+    },
+    {
+      "t": "kasus",
+      "q": "Pada sore hari beban sisa sebuah sistem pulau naik 3.800 kW dalam dua jam karena PLTS turun dan beban malam naik. Apa yang perlu diperiksa dalam simulasi operasi?",
+      "o": [
+        "tingkat diskonto yang dipakai untuk menghitung nilai kini",
+        "biaya investasi PLTS per kWp",
+        "kemampuan ramp unit yang menyala dan waktu start unit tambahan agar siap sebelum dibutuhkan",
+        "porsi energi terbarukan tahunan terhadap target"
+      ],
+      "a": 2,
+      "x": "Kenaikan beban sisa yang cepat menuntut unit yang menyala mampu menaikkan daya, dan unit tambahan sudah dinyalakan tepat waktu. Karena itu ramp dan waktu start perlu diperiksa dalam simulasi operasi. Tingkat diskonto dan biaya investasi adalah urusan model perluasan kapasitas. Porsi energi terbarukan tahunan tidak menjawab apakah sistem sanggup mengikuti kenaikan beban sore."
+    },
+    {
+      "t": "kasus",
+      "q": "Model perluasan kapasitas mengusulkan PLTS 6.511 kWp untuk sistem pulau. Perencana ingin tahu berapa energi PLTS yang terbuang dan berapa jam PLTD masih menyala. Model apa yang tepat dipakai?",
+      "o": [
+        "model regresi penjualan listrik terhadap PDRB",
+        "model perluasan kapasitas yang sama dengan irisan waktu lebih sedikit",
+        "model akuntansi skenario tanpa neraca per jam",
+        "simulasi operasi kronologis 8.760 jam dengan kapasitas itu sebagai data masukan"
+      ],
+      "a": 3,
+      "x": "Energi terbuang dan jam nyala PLTD hanya terlihat pada simulasi operasi per jam yang menjaga urutan waktu, dengan kapasitas dari model perluasan sebagai masukan. Model regresi menjawab prakiraan beban, bukan operasi. Mengurangi irisan waktu justru makin menyembunyikan energi terbuang. Model akuntansi tanpa neraca per jam tidak bisa menghitung kelebihan produksi di tengah hari."
+    },
+    {
+      "t": "kasus",
+      "q": "Saluran antara dua pusat beban macet hampir tiap malam sehingga unit mahal di sisi beban menyala. Apa langkah analisis yang paling tepat bagi perencana?",
+      "o": [
+        "mengabaikannya karena kemacetan tidak memengaruhi biaya",
+        "menjumlahkan biaya kemacetan setahun lalu membandingkannya dengan biaya penguatan saluran, baterai, atau pembangkit di sisi beban",
+        "menghapus batas saluran dari model agar hasilnya lebih murah",
+        "menambah PLTS di sisi pengirim agar aliran saluran bertambah"
+      ],
+      "a": 1,
+      "x": "Biaya kemacetan tahunan adalah ukuran nilai dari tambahan kapasitas saluran atau sumber di sisi beban, sehingga layak dibandingkan dengan biaya penguatan saluran, baterai, atau pembangkit setempat. Kemacetan jelas menambah biaya karena unit mahal terpakai. Menghapus batas saluran membuat model tidak menggambarkan kenyataan. Menambah sumber di sisi pengirim tidak menolong karena salurannya sudah penuh."
+    },
+    {
+      "t": "kasus",
+      "q": "Baterai dengan efisiensi pulang-pergi 90,25% akan diisi dari unit berbiaya Rp 3.200 per kWh, lalu dikosongkan untuk menggantikan unit berbiaya Rp 3.500 per kWh. Apakah geser waktu ini menguntungkan?",
+      "o": [
+        "tidak, karena biaya per kWh keluar sekitar Rp 3.546, lebih tinggi daripada Rp 3.500",
+        "ya, karena Rp 3.200 lebih rendah daripada Rp 3.500",
+        "ya, karena baterai tidak punya rugi energi",
+        "tidak, karena baterai hanya boleh diisi dari PLTS"
+      ],
+      "a": 0,
+      "x": "Biaya per kWh keluar = 3.200 ÷ 0,9025 = sekitar Rp 3.546, lebih tinggi daripada biaya unit yang digantikan, Rp 3.500, sehingga geser waktu ini merugi. Membandingkan Rp 3.200 dengan Rp 3.500 secara langsung mengabaikan rugi baterai. Baterai selalu punya rugi isi dan kosong. Baterai boleh diisi dari sumber apa pun, hanya saja untungnya bergantung pada selisih harga."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan langkah yang benar pada simulasi operasi untuk satu hari?",
+      "o": [
+        "bagi beban ke unit, tentukan unit yang menyala, lalu hitung beban sisa",
+        "periksa batas saluran, siapkan data beban, lalu tentukan biaya marjinal",
+        "siapkan data beban dan PLTS, hitung beban sisa, tentukan unit yang menyala, bagi beban menurut urutan merit, lalu periksa saluran dan penyimpanan",
+        "hitung biaya investasi, pilih kapasitas baru, lalu jumlahkan biaya terdiskonto"
+      ],
+      "a": 2,
+      "x": "Simulasi dimulai dari data beban dan PLTS, lalu beban sisa dihitung. Sesudah itu unit yang menyala ditentukan, beban dibagi menurut urutan merit, dan batas saluran serta isi energi penyimpanan diperiksa. Membagi beban sebelum tahu unit mana yang menyala membalik urutan. Batas saluran tidak bisa diperiksa sebelum ada dispatch. Menghitung investasi adalah langkah model perluasan kapasitas."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa cara yang tepat untuk menggabungkan model perluasan kapasitas dan model operasi dalam satu studi?",
+      "o": [
+        "memakai model operasi untuk memilih kapasitas, lalu model perluasan untuk menghitung dispatch per jam",
+        "memakai hasil model perluasan langsung sebagai rencana akhir tanpa pemeriksaan operasi",
+        "menjalankan keduanya dengan data beban yang berbeda agar hasilnya saling melengkapi",
+        "memilih kapasitas dengan model perluasan, mengujinya dengan simulasi operasi per jam, lalu memperbaiki model perluasan bila ditemukan masalah"
+      ],
+      "a": 3,
+      "x": "Model perluasan memilih kapasitas, simulasi operasi per jam menguji kelayakannya, dan temuan seperti energi terbuang atau cadangan kurang menjadi umpan balik untuk memperbaiki model perluasan. Peran kedua model tidak bisa ditukar begitu saja. Melewatkan uji operasi berisiko meloloskan rencana yang tidak bisa dijalankan. Data beban yang berbeda membuat hasil keduanya tidak bisa dibandingkan."
+    }
+  ]
+}

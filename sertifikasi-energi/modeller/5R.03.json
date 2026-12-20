@@ -1,0 +1,1080 @@
+{
+  "kode": "5R.03",
+  "judul": "Optimasi Perluasan Kapasitas Biaya Terendah ala OSeMOSYS dan TIMES",
+  "acuan": "OSeMOSYS (Howells dkk., 2011) · TIMES (IEA-ETSAP)",
+  "sumber": "Howells dkk., OSeMOSYS: The Open Source Energy Modeling System, Energy Policy (2011); dokumentasi OSeMOSYS; IEA-ETSAP, Documentation for the TIMES Model; rumus nilai kini dan faktor pemulihan modal dari buku ajar ekonomi teknik umum; seluruh angka kasus adalah angka contoh untuk latihan.",
+  "elemen": [
+    "Merumuskan masalah perluasan kapasitas: variabel keputusan, fungsi tujuan biaya total terdiskonto, dan kendala",
+    "Menghitung faktor diskonto, nilai kini, dan biaya modal tahunan dengan tingkat diskonto yang disepakati",
+    "Menyusun irisan waktu dan memeriksa kendala neraca energi, kapasitas, cadangan, batas emisi, dan target terbarukan",
+    "Membaca hasil optimasi beserta batas modelnya, dengan rujukan cara kerja OSeMOSYS dan TIMES"
+  ],
+  "bukti": "Lembar kerja rumusan model perluasan kapasitas untuk sistem contoh: daftar himpunan, parameter, variabel keputusan, dan kendala; hitungan nilai kini dan biaya modal tahunan; pembagian irisan waktu; pemeriksaan kendala cadangan, emisi, dan target terbarukan; hasil contoh optimasi kecil; serta catatan batas model.",
+  "tujuan": [
+    "Menjelaskan variabel keputusan, fungsi tujuan, dan kendala pada model perluasan kapasitas biaya terendah",
+    "Menghitung nilai kini dan biaya modal tahunan, serta menjelaskan pengaruh tingkat diskonto pada pilihan teknologi",
+    "Menyusun irisan waktu dan memeriksa rencana kandidat terhadap kendala cadangan, emisi, dan target terbarukan",
+    "Menjelaskan cara kerja OSeMOSYS dan TIMES secara umum beserta batas model optimasi"
+  ],
+  "konsep": [
+    "Model optimasi perluasan kapasitas menjawab tiga pertanyaan sekaligus: teknologi apa yang dibangun, berapa besar, dan pada tahun berapa. Model mencari rencana dengan total biaya terendah selama cakrawala perencanaan, misalnya 20 tahun, dengan syarat permintaan energi selalu terpenuhi. Pendekatan ini berbeda dari model akuntansi skenario. Pada model akuntansi, Anda menetapkan rencana lalu model menghitung akibatnya. Pada model optimasi, Anda menetapkan tujuan dan batasan, lalu model memilih rencananya.",
+    "Fungsi tujuan menjumlahkan biaya investasi, biaya tetap, dan biaya variabel termasuk bahan bakar, untuk semua teknologi dan semua tahun. Tiap biaya didiskonto ke tahun dasar agar rupiah tahun ini dan rupiah tahun 2040 bisa dijumlahkan. Faktor diskonto tahun ke-t adalah 1 ÷ (1 + r)^t. Tingkat diskonto r sangat menentukan hasil. Angka yang tinggi mengecilkan biaya bahan bakar masa depan, sehingga pembangkit padat modal seperti PLTS tampak kurang menarik. Karena itu tingkat diskonto wajib ditulis dan diuji.",
+    "Kendala menjaga rencana tetap layak. Neraca energi mewajibkan produksi tidak kurang dari permintaan pada tiap irisan waktu. Kendala kapasitas membatasi produksi tiap teknologi sesuai kapasitas dan ketersediaannya. Kendala cadangan mewajibkan kapasitas andal melebihi beban puncak dengan margin tertentu. Kebijakan juga masuk sebagai kendala, misalnya batas emisi tahunan dan target porsi energi terbarukan. Irisan waktu (time slice) meringkas 8.760 jam menjadi beberapa blok, misalnya siang, puncak malam, dan dini hari, agar masalahnya tetap bisa dipecahkan.",
+    "OSeMOSYS dan TIMES bekerja dengan pola ini. OSeMOSYS adalah sistem pemodelan sumber terbuka yang diperkenalkan Howells dan rekan pada 2011. TIMES adalah keluarga model yang dikembangkan dalam program ETSAP di bawah IEA. Keduanya menggambarkan sistem sebagai rantai teknologi dan komoditas, lalu meminimalkan total biaya terdiskonto. Hasilnya bukan ramalan. Hasilnya adalah jawaban bersyarat atas asumsi biaya, permintaan, dan kebijakan yang Anda masukkan. Model juga punya batas: mengandaikan masa depan diketahui, bersifat linear, dan meringkas waktu. Rencana terpilih perlu diuji dengan sensitivitas dan simulasi operasi."
+  ],
+  "map": {
+    "c": "Optimasi perluasan kapasitas",
+    "b": [
+      {
+        "t": "Fungsi tujuan",
+        "l": [
+          "Biaya investasi, tetap, dan variabel",
+          "Didiskonto ke tahun dasar",
+          "Dikurangi nilai sisa aset"
+        ]
+      },
+      {
+        "t": "Variabel keputusan",
+        "l": [
+          "Kapasitas baru per teknologi per tahun",
+          "Produksi per irisan waktu",
+          "Pemakaian bahan bakar dan emisi"
+        ]
+      },
+      {
+        "t": "Kendala",
+        "l": [
+          "Neraca energi tiap irisan waktu",
+          "Kapasitas dan cadangan daya",
+          "Batas emisi dan target terbarukan"
+        ]
+      },
+      {
+        "t": "Irisan waktu dan diskonto",
+        "l": [
+          "Musim, jenis hari, dan blok jam",
+          "Bagian tahun tiap irisan",
+          "Tingkat diskonto menggeser pilihan"
+        ]
+      },
+      {
+        "t": "Alat dan batas model",
+        "l": [
+          "OSeMOSYS: sumber terbuka",
+          "TIMES: keluarga model IEA-ETSAP",
+          "Hasil peka terhadap asumsi biaya"
+        ]
+      }
+    ]
+  },
+  "kunci": [
+    "Faktor diskonto tahun ke-t = 1 ÷ (1 + r)^t; nilai kini = biaya pada tahun ke-t × faktor diskonto",
+    "Faktor pemulihan modal = r × (1 + r)^n ÷ ((1 + r)^n − 1); biaya modal tahunan = investasi × faktor pemulihan modal",
+    "Neraca energi: jumlah produksi semua teknologi pada tiap irisan waktu ≥ permintaan pada irisan itu",
+    "Kendala cadangan: kapasitas andal ≥ beban puncak × (1 + margin cadangan); PLTS tidak andal pada puncak malam",
+    "Energi irisan = daya rata-rata irisan × 8.760 jam × bagian tahun irisan; jumlah bagian tahun semua irisan = 1",
+    "Hasil optimasi adalah jawaban bersyarat atas asumsi, bukan ramalan; selalu uji dengan sensitivitas"
+  ],
+  "praktik": [
+    "Tulis pertanyaan studi, cakrawala, dan tahun dasar, lalu susun daftar teknologi kandidat untuk sistem contoh",
+    "Hitung faktor diskonto dan biaya modal tahunan tiap teknologi dengan tingkat diskonto yang disepakati",
+    "Bagi tahun menjadi irisan waktu, hitung bagian tahun dan energi tiap irisan, lalu periksa jumlahnya",
+    "Periksa rencana kandidat terhadap kendala cadangan, batas emisi, dan target porsi terbarukan",
+    "Selesaikan contoh optimasi kecil di lembar kerja, lalu tandai kendala yang mengikat dan harga bayangannya",
+    "Ulangi hitungan dengan tingkat diskonto dan harga bahan bakar berbeda, lalu catat perubahan pilihan teknologi"
+  ],
+  "salah": [
+    "Menyajikan hasil optimasi sebagai ramalan, padahal hasil itu hanya berlaku untuk asumsi yang dimasukkan",
+    "Memakai irisan waktu yang terlalu kasar sehingga PLTS besar tampak terserap penuh tanpa energi terbuang",
+    "Menghitung PLTS sebagai kapasitas andal padahal beban puncak sistem terjadi pada malam hari",
+    "Tidak menuliskan tingkat diskonto, padahal angka itu bisa membalik urutan pilihan teknologi"
+  ],
+  "video": [
+    {
+      "id": "4Wj-qQPoLLU",
+      "t": "Gambaran singkat OSeMOSYS sebagai model optimasi sistem energi dan kelistrikan (bahasa Inggris)",
+      "ch": "IAM COMPACT"
+    },
+    {
+      "id": "U9Z4GE_l9mQ",
+      "t": "Pengantar dan tujuan kursus daring OSeMOSYS tentang pemodelan energi (bahasa Inggris)",
+      "ch": "Teaching Energy Modelling The OSeMOSYS Teaching Kit"
+    },
+    {
+      "id": "MDSQqm8RMrw",
+      "t": "Tutorial menyusun model OSeMOSYS dasar: himpunan, data masukan, menjalankan kasus, dan membaca hasil (bahasa Inggris)",
+      "ch": "Climate Compatible Growth"
+    }
+  ],
+  "visual": {
+    "analogi": "Model perluasan kapasitas seperti menyusun menu katering untuk 20 tahun pesanan. Anda tahu perkiraan jumlah tamu tiap tahun, harga dapur baru, dan harga bahan makanan. Anda mencari kombinasi dapur dan belanja yang paling murah, asalkan semua tamu tetap makan dan aturan kesehatan dipatuhi. Bila perkiraan harga berubah, menu terbaiknya ikut berubah.",
+    "angka": [
+      [
+        "0,1175",
+        "per tahun",
+        "faktor pemulihan modal pada diskonto 10% dan umur 20 tahun"
+      ],
+      [
+        "38,55",
+        "miliar rupiah",
+        "nilai kini Rp 100 miliar pada tahun ke-10, diskonto 10% (angka contoh)"
+      ],
+      [
+        "8.230",
+        "kW",
+        "kapasitas andal yang dibutuhkan pada margin cadangan 20% (angka contoh)"
+      ],
+      [
+        "28",
+        "persen",
+        "porsi PLTS pada contoh optimasi tiga irisan (angka contoh)"
+      ]
+    ],
+    "masuk": [
+      "Prakiraan permintaan per tahun dan per irisan waktu",
+      "Biaya, efisiensi, dan umur tiap teknologi",
+      "Tingkat diskonto dan kendala kebijakan"
+    ],
+    "keluar": [
+      "Kapasitas baru per teknologi per tahun",
+      "Produksi, bahan bakar, dan emisi per tahun",
+      "Total biaya terdiskonto dan kendala yang mengikat"
+    ],
+    "alur": [
+      [
+        "mulai",
+        "Rumuskan pertanyaan dan cakrawala studi"
+      ],
+      [
+        "proses",
+        "Susun sistem energi acuan",
+        "Teknologi, bahan bakar, dan permintaan"
+      ],
+      [
+        "proses",
+        "Isi parameter",
+        "Biaya, efisiensi, umur, permintaan per irisan waktu"
+      ],
+      [
+        "proses",
+        "Pasang kendala",
+        "Neraca energi, kapasitas, cadangan, emisi, target"
+      ],
+      [
+        "proses",
+        "Jalankan pemecah optimasi",
+        "Cari total biaya terdiskonto terendah"
+      ],
+      [
+        "putus",
+        "Hasil layak dan masuk akal?",
+        "Periksa kendala yang bertentangan atau data yang keliru, lalu jalankan ulang"
+      ],
+      [
+        "proses",
+        "Uji sensitivitas",
+        "Tingkat diskonto, harga bahan bakar, biaya investasi"
+      ],
+      [
+        "dok",
+        "Rencana kapasitas, biaya, emisi, dan daftar asumsi"
+      ],
+      [
+        "selesai",
+        "Uji rencana terpilih dengan simulasi operasi per jam"
+      ]
+    ],
+    "grafik": {
+      "judul": "Nilai kini biaya Rp 100 miliar yang jatuh pada tahun ke-10 menurut tingkat diskonto",
+      "satuan": "miliar rupiah",
+      "data": [
+        [
+          "Diskonto 5%",
+          61.39
+        ],
+        [
+          "Diskonto 8%",
+          46.32
+        ],
+        [
+          "Diskonto 10%",
+          38.55
+        ],
+        [
+          "Diskonto 12%",
+          32.2
+        ]
+      ],
+      "catatan": "Angka contoh untuk latihan. Makin tinggi tingkat diskonto, makin kecil bobot biaya masa depan seperti bahan bakar, sehingga pembangkit padat modal tampak kurang menarik."
+    },
+    "istilah": [
+      [
+        "Variabel keputusan",
+        "Besaran yang nilainya dipilih model, misalnya kapasitas baru tiap teknologi dan produksi tiap irisan waktu."
+      ],
+      [
+        "Fungsi tujuan",
+        "Rumus yang diminimalkan model, yaitu total biaya sistem yang sudah didiskonto ke tahun dasar."
+      ],
+      [
+        "Irisan waktu (time slice)",
+        "Blok waktu yang mewakili sekelompok jam serupa dalam setahun, misalnya siang hari kerja pada musim kemarau."
+      ],
+      [
+        "Tingkat diskonto",
+        "Persentase per tahun untuk menyetarakan biaya masa depan dengan nilai uang pada tahun dasar."
+      ],
+      [
+        "Harga bayangan",
+        "Perubahan total biaya bila sebuah kendala dilonggarkan satu satuan; menunjukkan kendala mana yang paling mahal."
+      ]
+    ],
+    "detail": [
+      "Fungsi tujuan menjumlahkan semua biaya selama cakrawala setelah didiskonto, lalu mengurangi nilai sisa aset yang umurnya melewati tahun akhir.",
+      "Variabel keputusan adalah hal yang dipilih model: kapasitas yang dibangun tiap tahun dan produksi tiap teknologi pada tiap irisan waktu.",
+      "Kendala memastikan permintaan terpenuhi, kapasitas tidak dilampaui, cadangan cukup, dan kebijakan emisi serta porsi terbarukan dipatuhi.",
+      "Irisan waktu meringkas 8.760 jam menjadi beberapa blok, sedangkan tingkat diskonto menentukan bobot biaya masa depan terhadap biaya hari ini.",
+      "OSeMOSYS dan TIMES memakai pola yang sama; hasilnya peka terhadap asumsi dan perlu diuji dengan sensitivitas serta simulasi operasi."
+    ]
+  },
+  "pendalaman": [
+    {
+      "h": "1. Pertanyaan yang dijawab model perluasan kapasitas",
+      "intinya": "Model perluasan kapasitas memilih teknologi, ukuran, dan tahun pembangunan dengan total biaya terendah. Bahannya tiga: variabel keputusan, fungsi tujuan, dan kendala.",
+      "istilah": [
+        {
+          "t": "Perluasan kapasitas (capacity expansion)",
+          "d": "Perencanaan penambahan pembangkit dan sarana energi lain untuk memenuhi permintaan yang tumbuh selama cakrawala beberapa puluh tahun."
+        },
+        {
+          "t": "Program linear",
+          "d": "Masalah optimasi yang fungsi tujuan dan kendalanya berupa penjumlahan variabel yang masing-masing dikali angka tetap."
+        },
+        {
+          "t": "Pemecah (solver)",
+          "d": "Perangkat lunak matematika yang mencari nilai variabel keputusan terbaik untuk sebuah masalah optimasi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Apa itu perluasan kapasitas",
+          "t": "Sistem tenaga harus menambah pembangkit ketika beban tumbuh atau unit lama pensiun. Perencana menghadapi tiga pertanyaan. Teknologi apa yang dibangun? Berapa besar? Kapan dibangun? Model perluasan kapasitas menjawab ketiganya sekaligus. Dalam bahasa Inggris model ini disebut capacity expansion model. Model mencari rencana dengan total biaya terendah selama cakrawala perencanaan. Syaratnya, permintaan energi selalu terpenuhi dan semua batasan dipatuhi. Cakrawala yang umum adalah 20 sampai 30 tahun."
+        },
+        {
+          "k": "Tiga bahan dasar model",
+          "t": "Setiap model optimasi punya tiga bahan. Bahan pertama adalah variabel keputusan, yaitu besaran yang nilainya dipilih model. Contohnya kapasitas baru tiap teknologi tiap tahun dan produksi tiap teknologi pada tiap irisan waktu. Bahan kedua adalah fungsi tujuan, yaitu rumus yang ingin dibuat sekecil mungkin. Pada model ini fungsi tujuannya total biaya sistem. Bahan ketiga adalah kendala, yaitu syarat yang tidak boleh dilanggar. Contohnya permintaan harus terpenuhi dan produksi tidak boleh melebihi kapasitas."
+        },
+        {
+          "k": "Beda dengan model akuntansi",
+          "t": "Pada model akuntansi skenario, Anda yang menetapkan rencana. Misalnya Anda memasukkan PLTS 5.000 kWp pada 2028. Model lalu menghitung akibatnya pada bauran, biaya, dan emisi. Pada model optimasi arahnya dibalik. Anda menetapkan tujuan, data biaya, dan batasan. Model yang memilih rencananya. Kedua pendekatan saling melengkapi. Model akuntansi mudah dijelaskan dan cocok untuk membandingkan kebijakan. Model optimasi berguna saat pilihan terlalu banyak untuk dicoba satu per satu."
+        },
+        {
+          "k": "Mengapa disebut program linear",
+          "t": "Sebagian besar model perluasan kapasitas berbentuk program linear. Artinya biaya dan kendala ditulis sebagai penjumlahan variabel yang dikali angka tetap. Contohnya, biaya bahan bakar adalah produksi dikali biaya per kWh. Bentuk linear membuat masalah besar tetap bisa dipecahkan dengan cepat. Perangkat yang mencari jawabannya disebut pemecah atau solver. Akibatnya, kapasitas boleh bernilai pecahan, misalnya 6.511,4 kWp. Ukuran unit nyata dan penghematan karena skala tidak otomatis terwakili."
+        },
+        {
+          "k": "Contoh pada sistem pulau",
+          "t": "Ambil kasus contoh sistem pulau Rote Ndao. Semua angkanya adalah angka contoh untuk latihan, bukan data resmi. Sistem ini dipasok PLTD dengan daya mampu 7.200 kW. Beban puncak tahun 2024 adalah 6.858 kW dan terus tumbuh. Perencana bisa menambah PLTD, membangun PLTS, memasang baterai, atau menggabungkannya. Tiap pilihan punya biaya investasi, biaya bahan bakar, dan umur yang berbeda. Model perluasan kapasitas menimbang semua pilihan itu untuk tiap tahun sampai akhir cakrawala."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Bagian model",
+          "Arti",
+          "Contoh pada sistem pulau"
+        ],
+        "rows": [
+          [
+            "Himpunan",
+            "Daftar hal yang dimodelkan",
+            "Teknologi (PLTD, PLTS, baterai), bahan bakar, tahun, irisan waktu"
+          ],
+          [
+            "Parameter",
+            "Data masukan yang ditetapkan pemodel",
+            "Biaya investasi, biaya bahan bakar, efisiensi, umur, permintaan"
+          ],
+          [
+            "Variabel keputusan",
+            "Besaran yang dipilih model",
+            "Kapasitas baru tiap tahun, produksi tiap irisan waktu"
+          ],
+          [
+            "Fungsi tujuan",
+            "Rumus yang diminimalkan",
+            "Total biaya investasi, tetap, dan variabel setelah didiskonto"
+          ],
+          [
+            "Kendala",
+            "Syarat yang tidak boleh dilanggar",
+            "Permintaan terpenuhi, cadangan cukup, emisi di bawah batas"
+          ],
+          [
+            "Hasil",
+            "Nilai variabel pada biaya terendah",
+            "Jadwal pembangunan, bauran produksi, biaya, emisi"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Sebelum membuka perangkat lunak, tulis dulu rumusan model di satu halaman: himpunan, parameter, variabel, tujuan, dan kendala. Rumusan satu halaman ini memudahkan rekan dari dinas atau pengelola pembangkit memeriksa logika Anda.",
+        "Mulailah dari model yang sangat kecil, misalnya dua teknologi dan tiga irisan waktu. Tambahkan rincian setelah hasil model kecil itu bisa Anda jelaskan dengan hitungan tangan."
+      ],
+      "cek": [
+        {
+          "q": "Apa tiga pertanyaan yang dijawab sekaligus oleh model perluasan kapasitas?",
+          "a": "Teknologi apa yang dibangun, berapa besar kapasitasnya, dan pada tahun berapa dibangun. Jawabannya dipilih agar total biaya selama cakrawala paling rendah dan semua kendala terpenuhi."
+        },
+        {
+          "q": "Apa beda parameter dan variabel keputusan dalam model optimasi?",
+          "a": "Parameter adalah data masukan yang ditetapkan pemodel, misalnya biaya investasi dan permintaan. Variabel keputusan adalah besaran yang nilainya dicari model, misalnya kapasitas baru dan produksi tiap teknologi."
+        },
+        {
+          "q": "Mengapa hasil program linear bisa berupa kapasitas pecahan seperti 6.511,4 kWp?",
+          "a": "Karena variabel dalam program linear boleh bernilai berapa saja di dalam batasnya. Ukuran unit yang nyata tidak otomatis terwakili, sehingga hasil perlu dibulatkan ke ukuran yang tersedia dan diperiksa lagi."
+        }
+      ]
+    },
+    {
+      "h": "2. Nilai waktu uang: tingkat diskonto, nilai kini, dan biaya modal tahunan",
+      "intinya": "Biaya yang jatuh pada tahun berbeda harus disetarakan dulu ke tahun dasar dengan faktor diskonto. Tingkat diskonto adalah asumsi yang bisa menggeser pilihan antara pembangkit padat modal dan pembangkit boros bahan bakar.",
+      "istilah": [
+        {
+          "t": "Nilai kini (present value)",
+          "d": "Nilai sebuah biaya atau manfaat masa depan setelah disetarakan ke tahun dasar dengan faktor diskonto."
+        },
+        {
+          "t": "Faktor pemulihan modal",
+          "d": "Pengali yang mengubah investasi di depan menjadi biaya tahunan yang rata selama umur aset. Dalam bahasa Inggris disebut capital recovery factor."
+        },
+        {
+          "t": "Nilai sisa (salvage value)",
+          "d": "Bagian nilai investasi yang belum terpakai pada akhir cakrawala model, yang dikreditkan kembali di fungsi tujuan."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa uang punya nilai waktu",
+          "t": "Uang Rp 1 miliar hari ini tidak sama nilainya dengan Rp 1 miliar sepuluh tahun lagi. Uang hari ini bisa ditanam dan memberi hasil. Karena itu biaya yang jatuh di masa depan dihitung lebih ringan. Model perluasan kapasitas menjumlahkan biaya selama puluhan tahun. Biaya investasi tahun ini dan biaya bahan bakar tahun 2040 harus disetarakan dulu. Penyetaraan itu disebut pendiskontoan. Semua biaya dibawa ke tahun dasar, lalu dijumlahkan."
+        },
+        {
+          "k": "Faktor diskonto dan nilai kini",
+          "t": "Tingkat diskonto ditulis r, misalnya 10% per tahun. Faktor diskonto tahun ke-t = 1 ÷ (1 + r)^t. Nilai kini = biaya pada tahun ke-t × faktor diskonto. Tahun dasar punya faktor 1. Makin jauh tahunnya, makin kecil faktornya. Pada tingkat diskonto 10%, faktor tahun ke-10 adalah 0,3855. Artinya biaya Rp 100 miliar pada tahun ke-10 setara dengan Rp 38,55 miliar hari ini. Pada tingkat diskonto 5%, faktornya 0,6139 dan nilai kininya Rp 61,39 miliar."
+        },
+        {
+          "k": "Biaya modal tahunan",
+          "t": "Investasi dibayar di depan, tetapi asetnya dipakai puluhan tahun. Agar bisa dibandingkan dengan biaya bahan bakar tahunan, investasi sering diubah menjadi biaya tahunan yang rata. Pengalinya disebut faktor pemulihan modal. Faktor pemulihan modal = r × (1 + r)^n ÷ ((1 + r)^n − 1), dengan n umur aset dalam tahun. Biaya modal tahunan = investasi × faktor pemulihan modal. Untuk tingkat diskonto 10% dan umur 20 tahun, faktornya 0,1175. Investasi Rp 12 juta per kWp menjadi Rp 1.410.000 per kWp per tahun."
+        },
+        {
+          "k": "Pengaruh pada pilihan teknologi",
+          "t": "PLTS adalah pembangkit padat modal. Hampir semua biayanya dibayar di depan. PLTD kebalikannya. Investasinya rendah, tetapi bahan bakarnya mahal dan dibayar setiap tahun. Tingkat diskonto yang tinggi mengecilkan biaya bahan bakar masa depan. Akibatnya PLTD tampak lebih murah. Tingkat diskonto yang rendah menonjolkan penghematan bahan bakar, sehingga PLTS tampak lebih menarik. Jadi tingkat diskonto bukan sekadar angka teknis. Angka itu adalah asumsi yang harus ditulis jelas dan diuji."
+        },
+        {
+          "k": "Nilai sisa di akhir cakrawala",
+          "t": "Cakrawala model punya tahun akhir, misalnya 2045. Pembangkit yang dibangun pada 2040 masih berumur panjang setelah tahun itu. Bila seluruh investasinya dibebankan ke dalam cakrawala, model akan enggan membangun pada tahun-tahun akhir. Model seperti OSeMOSYS mengatasinya dengan nilai sisa. Bagian investasi yang umurnya melewati tahun akhir dikreditkan kembali di fungsi tujuan. Dengan cara ini, pembangkit baru di akhir cakrawala tidak dirugikan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Tahun ke-",
+          "Faktor diskonto pada 5%",
+          "Faktor diskonto pada 10%",
+          "Nilai kini Rp 100 miliar pada 10%"
+        ],
+        "rows": [
+          [
+            "0 (tahun dasar)",
+            "1,0000",
+            "1,0000",
+            "Rp 100,00 miliar"
+          ],
+          [
+            "5",
+            "0,7835",
+            "0,6209",
+            "Rp 62,09 miliar"
+          ],
+          [
+            "10",
+            "0,6139",
+            "0,3855",
+            "Rp 38,55 miliar"
+          ],
+          [
+            "20",
+            "0,3769",
+            "0,1486",
+            "Rp 14,86 miliar"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Investasi PLTS contoh Rp 12 juta per kWp, umur 20 tahun, dan tingkat diskonto 10% per tahun. Hitung biaya modal tahunan per kWp. Lalu hitung nilai kini biaya bahan bakar Rp 100 miliar yang jatuh pada tahun ke-10, untuk tingkat diskonto 10% dan 5%. Semua angka adalah angka contoh.",
+        "langkah": [
+          "(1 + 0,10)^20 = 6,7275.",
+          "Faktor pemulihan modal = 0,10 × 6,7275 ÷ (6,7275 − 1) = 0,67275 ÷ 5,7275 = 0,1175.",
+          "Biaya modal tahunan = Rp 12.000.000 × 0,1175 = Rp 1.410.000 per kWp per tahun.",
+          "Faktor diskonto tahun ke-10 pada 10% = 1 ÷ (1,10)^10 = 1 ÷ 2,5937 = 0,3855.",
+          "Nilai kini pada 10% = Rp 100 miliar × 0,3855 = Rp 38,55 miliar.",
+          "Faktor diskonto tahun ke-10 pada 5% = 1 ÷ (1,05)^10 = 1 ÷ 1,6289 = 0,6139, sehingga nilai kini = Rp 61,39 miliar."
+        ],
+        "hasil": "Biaya modal tahunan PLTS contoh Rp 1.410.000 per kWp. Biaya bahan bakar Rp 100 miliar pada tahun ke-10 bernilai kini Rp 38,55 miliar pada diskonto 10% dan Rp 61,39 miliar pada diskonto 5%. Makin rendah tingkat diskonto, makin berat bobot biaya bahan bakar masa depan."
+      },
+      "tips": [
+        "Tulis tingkat diskonto di halaman pertama laporan, lengkap dengan alasannya dan apakah angkanya riil atau nominal. Pembaca dari pemerintah daerah dan lembaga pembiayaan sering memakai angka berbeda, jadi siapkan hasil untuk dua atau tiga nilai.",
+        "Pakai harga konstan tahun dasar untuk semua biaya bila tingkat diskontonya riil. Mencampur harga yang sudah memuat inflasi dengan tingkat diskonto riil adalah kekeliruan yang sering lolos dari pemeriksaan."
+      ],
+      "cek": [
+        {
+          "q": "Berapa nilai kini biaya Rp 10 miliar yang jatuh pada tahun ke-5 bila tingkat diskonto 10%?",
+          "a": "(1,10)^5 = 1,6105. Faktor diskonto = 1 ÷ 1,6105 = 0,6209. Nilai kini = Rp 10 miliar × 0,6209 = Rp 6,21 miliar."
+        },
+        {
+          "q": "Mengapa tingkat diskonto yang tinggi cenderung menguntungkan PLTD dibanding PLTS?",
+          "a": "Karena biaya PLTD sebagian besar berupa bahan bakar yang dibayar di masa depan, dan tingkat diskonto tinggi mengecilkan nilai kini biaya itu. Biaya PLTS sebagian besar dibayar di depan sehingga hampir tidak mengecil."
+        },
+        {
+          "q": "Apa guna nilai sisa dalam fungsi tujuan model perluasan kapasitas?",
+          "a": "Nilai sisa mengkreditkan kembali bagian investasi yang umurnya melewati tahun akhir cakrawala. Tanpa itu, model akan enggan membangun pembangkit baru menjelang akhir cakrawala."
+        }
+      ]
+    },
+    {
+      "h": "3. Kendala model: neraca energi, kapasitas, cadangan, emisi, dan target terbarukan",
+      "intinya": "Kendala menjaga rencana berbiaya terendah tetap layak secara fisik dan sesuai kebijakan. Lima kendala utama adalah neraca energi, batas kapasitas, cadangan daya, batas emisi, dan target porsi terbarukan.",
+      "istilah": [
+        {
+          "t": "Kapasitas andal",
+          "d": "Kapasitas yang bisa diandalkan saat beban puncak. PLTS tanpa penyimpanan tidak andal untuk puncak yang terjadi pada malam hari."
+        },
+        {
+          "t": "Margin cadangan",
+          "d": "Kelebihan kapasitas andal di atas beban puncak, dinyatakan dalam persen terhadap beban puncak."
+        },
+        {
+          "t": "Kendala mengikat",
+          "d": "Kendala yang terpenuhi tepat di batasnya pada jawaban terbaik, sehingga melonggarkannya akan menurunkan total biaya."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu kendala",
+          "t": "Tanpa kendala, rencana termurah adalah tidak membangun apa pun dan tidak memproduksi apa pun. Tentu itu bukan jawaban yang berguna. Kendala memaksa rencana tetap layak. Ada kendala fisik, misalnya produksi tidak boleh melebihi kapasitas. Ada kendala keandalan, misalnya cadangan daya harus cukup. Ada juga kendala kebijakan, misalnya batas emisi. Model mencari biaya terendah di antara semua rencana yang memenuhi seluruh kendala itu."
+        },
+        {
+          "k": "Neraca energi",
+          "t": "Neraca energi adalah kendala paling dasar. Pada tiap irisan waktu, jumlah produksi semua teknologi ≥ permintaan pada irisan itu. Permintaan dihitung di sisi produksi, jadi susut jaringan dan pemakaian sendiri sudah termasuk. Pada kasus contoh sistem pulau, energi terjual tahun 2024 adalah 32.800 MWh. Susut dan pemakaian sendiri 9% dari produksi. Produksi yang dibutuhkan = 32.800 ÷ 0,91 = 36.044 MWh. Angka inilah yang harus dipenuhi oleh gabungan PLTD dan PLTS."
+        },
+        {
+          "k": "Kapasitas dan ketersediaan",
+          "t": "Produksi sebuah teknologi dibatasi kapasitasnya. Produksi pada satu irisan ≤ kapasitas × faktor ketersediaan × jam irisan. Faktor ketersediaan memperhitungkan pemeliharaan dan gangguan. Untuk PLTS, batasnya mengikuti matahari. Pada irisan siang PLTS bisa berproduksi. Pada irisan malam produksinya nol, berapa pun kapasitasnya. Model juga bisa diberi batas kapasitas maksimum, misalnya karena lahan terbatas, dan batas laju pembangunan per tahun."
+        },
+        {
+          "k": "Cadangan daya",
+          "t": "Neraca energi saja tidak menjamin sistem aman saat beban puncak. Karena itu ada kendala cadangan. Kapasitas andal ≥ beban puncak × (1 + margin cadangan). Kapasitas andal adalah kapasitas yang benar-benar bisa diandalkan saat puncak. Pada sistem pulau contoh, puncak terjadi sekitar pukul 19. PLTS tanpa baterai tidak berproduksi pada jam itu, sehingga kapasitas andalnya nol. Cara lain yang lazim adalah kriteria unit terbesar. Sistem harus tetap mampu memasok puncak walau unit terbesar keluar."
+        },
+        {
+          "k": "Batas emisi dan target terbarukan",
+          "t": "Kebijakan masuk ke model sebagai kendala. Untuk batas emisi, emisi tahunan = bahan bakar yang dibakar × faktor emisi, dan hasilnya tidak boleh melebihi batas. Untuk target terbarukan, produksi terbarukan ≥ porsi target × produksi total. Kendala kebijakan biasanya menaikkan total biaya dibanding tanpa kendala. Selisih biaya itu adalah biaya kebijakan menurut model. Bila kendala terlalu ketat dan pilihan teknologi kurang, model tidak menemukan jawaban yang layak."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Kendala",
+          "Bentuk singkat",
+          "Contoh pada sistem pulau (angka contoh)"
+        ],
+        "rows": [
+          [
+            "Neraca energi",
+            "Produksi ≥ permintaan tiap irisan waktu",
+            "Produksi setahun 36.044 MWh"
+          ],
+          [
+            "Kapasitas",
+            "Produksi ≤ kapasitas × ketersediaan × jam",
+            "PLTS nol pada irisan malam"
+          ],
+          [
+            "Cadangan daya",
+            "Kapasitas andal ≥ puncak × (1 + margin)",
+            "6.858 kW × 1,20 = 8.230 kW"
+          ],
+          [
+            "Unit terbesar",
+            "Kapasitas andal − unit terbesar ≥ puncak",
+            "7.200 − 1.200 = 6.000 kW, kurang dari 6.858 kW"
+          ],
+          [
+            "Batas emisi",
+            "Bahan bakar × faktor emisi ≤ batas",
+            "Batas contoh 22.000 ton CO2 per tahun"
+          ],
+          [
+            "Target terbarukan",
+            "Produksi terbarukan ≥ porsi × produksi total",
+            "20% × 36.044 MWh = 7.209 MWh"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Sistem pulau contoh tahun 2024 memerlukan produksi 36.044 MWh. Beban puncak 6.858 kW terjadi pada malam hari, dan daya mampu PLTD 7.200 kW. Rencana kandidat menambah PLTS 5.000 kWp dengan yield 1.550 kWh per kWp per tahun. Kebijakan contoh: margin cadangan 20%, porsi terbarukan minimal 20%, dan emisi maksimal 22.000 ton CO2 per tahun. Konsumsi PLTD 0,27 liter per kWh dan faktor emisi contoh 2,68 kg CO2 per liter. Kendala mana yang terpenuhi?",
+        "langkah": [
+          "Kapasitas andal yang dibutuhkan = 6.858 × (1 + 0,20) = 8.229,6 kW, dibulatkan 8.230 kW.",
+          "Kapasitas andal tersedia = 7.200 kW, karena PLTS tidak berproduksi pada puncak malam. Kekurangan = 8.230 − 7.200 = 1.030 kW.",
+          "Produksi PLTS = 5.000 kWp × 1.550 kWh per kWp = 7.750.000 kWh = 7.750 MWh.",
+          "Porsi terbarukan = 7.750 ÷ 36.044 × 100% = 21,5%, di atas target 20%.",
+          "Produksi PLTD = 36.044 − 7.750 = 28.294 MWh.",
+          "Bahan bakar = 28.294.000 kWh × 0,27 liter per kWh = 7.639.380 liter.",
+          "Emisi = 7.639.380 liter × 2,68 kg ÷ 1.000 = 20.474 ton CO2, di bawah batas 22.000 ton."
+        ],
+        "hasil": "Target terbarukan (21,5%) dan batas emisi (20.474 ton) terpenuhi, tetapi kendala cadangan belum: kapasitas andal kurang 1.030 kW. Rencana perlu ditambah kapasitas andal, misalnya PLTD baru atau baterai. Hitungan ini mengandaikan seluruh energi PLTS terserap, yang perlu diuji dengan simulasi per jam."
+      },
+      "tips": [
+        "Periksa kendala cadangan dengan beban puncak yang sebenarnya, bukan dengan daya rata-rata irisan waktu. Di banyak sistem pulau di Indonesia timur, puncak terjadi selepas magrib ketika PLTS sudah tidak berproduksi.",
+        "Bila model melaporkan tidak ada jawaban yang layak, jangan langsung menghapus kendala. Longgarkan satu per satu untuk menemukan kendala yang saling bertentangan, lalu periksa datanya."
+      ],
+      "cek": [
+        {
+          "q": "Beban puncak 5.000 kW dan margin cadangan 15%. Berapa kapasitas andal minimal yang dibutuhkan?",
+          "a": "Kapasitas andal minimal = 5.000 × (1 + 0,15) = 5.750 kW. Kapasitas yang tidak tersedia saat puncak, misalnya PLTS pada malam hari, tidak ikut dihitung."
+        },
+        {
+          "q": "Mengapa PLTS 5.000 kWp tidak membantu kendala cadangan pada kasus contoh?",
+          "a": "Karena beban puncak sistem terjadi sekitar pukul 19, saat PLTS tanpa baterai tidak berproduksi. Kapasitas andalnya pada jam puncak adalah nol, walaupun energinya besar pada siang hari."
+        },
+        {
+          "q": "PLTD memproduksi 20.000 MWh dengan konsumsi 0,27 liter per kWh dan faktor emisi contoh 2,68 kg CO2 per liter. Berapa emisinya?",
+          "a": "Bahan bakar = 20.000.000 kWh × 0,27 = 5.400.000 liter. Emisi = 5.400.000 × 2,68 ÷ 1.000 = 14.472 ton CO2."
+        }
+      ]
+    },
+    {
+      "h": "4. Irisan waktu: mewakili 8.760 jam dengan beberapa blok",
+      "intinya": "Irisan waktu meringkas satu tahun menjadi beberapa blok jam yang mirip agar model puluhan tahun tetap bisa dipecahkan. Ringkasan ini meredam puncak dan menyembunyikan energi terbuang, jadi hasilnya perlu dibaca dengan hati-hati.",
+      "istilah": [
+        {
+          "t": "Irisan waktu (time slice)",
+          "d": "Blok waktu yang mewakili sekelompok jam serupa, misalnya semua jam siang hari kerja pada musim kemarau."
+        },
+        {
+          "t": "Bagian tahun",
+          "d": "Porsi jam sebuah irisan terhadap 8.760 jam setahun. Jumlah bagian tahun semua irisan harus sama dengan 1."
+        },
+        {
+          "t": "Energi terbuang (curtailment)",
+          "d": "Produksi PLTS yang tidak bisa diserap beban atau baterai pada saat itu sehingga harus dibatasi."
+        }
+      ],
+      "p": [
+        {
+          "k": "Mengapa perlu irisan waktu",
+          "t": "Satu tahun punya 8.760 jam. Model perluasan kapasitas mencakup 20 tahun atau lebih dan banyak teknologi. Bila tiap jam dihitung, jumlah variabelnya sangat besar. Waktu hitung menjadi lama. Karena itu tahun diringkas menjadi beberapa blok yang disebut irisan waktu. Jam-jam yang mirip digabung menjadi satu irisan. Model lalu menghitung satu neraca energi untuk tiap irisan, bukan untuk tiap jam."
+        },
+        {
+          "k": "Cara membagi tahun",
+          "t": "Pembagian biasanya memakai tiga tingkat. Tingkat pertama adalah musim, misalnya kemarau dan hujan. Tingkat kedua adalah jenis hari, misalnya hari kerja dan akhir pekan. Tingkat ketiga adalah blok jam dalam sehari, misalnya siang, puncak malam, dan dini hari. Dua musim, dua jenis hari, dan tiga blok jam memberi 2 × 2 × 3 = 12 irisan. Untuk sistem dengan PLTS, blok jam harus memisahkan jam bermatahari dari jam puncak malam."
+        },
+        {
+          "k": "Bagian tahun tiap irisan",
+          "t": "Tiap irisan punya bagian tahun. Bagian tahun = jam irisan ÷ 8.760. Irisan siang selama 10 jam per hari sepanjang tahun punya 3.650 jam. Bagian tahunnya 3.650 ÷ 8.760 = 0,4167. Jumlah bagian tahun semua irisan harus sama dengan 1. Pada OSeMOSYS, parameter ini bernama YearSplit. Permintaan tahunan juga dibagi ke tiap irisan dengan porsi tertentu. Porsi itu diturunkan dari profil beban per jam."
+        },
+        {
+          "k": "Energi dan daya per irisan",
+          "t": "Di dalam satu irisan, model hanya melihat nilai rata-rata. Energi irisan = daya rata-rata × jam irisan. Model tidak melihat puncak sesaat di dalam irisan itu. Pada kasus contoh, irisan puncak malam berdaya rata-rata 5.333 kW. Beban puncak sebenarnya 6.858 kW. Selisihnya 1.525 kW. Karena itu kendala cadangan harus memakai beban puncak sebenarnya. Angka itu dimasukkan sebagai parameter terpisah, bukan diambil dari rata-rata irisan."
+        },
+        {
+          "k": "Apa yang hilang saat diringkas",
+          "t": "Ada tiga hal yang hilang. Pertama, puncak teredam karena dirata-ratakan. Kedua, urutan jam hilang, sehingga pengisian dan pengosongan baterai sulit diwakili. Ketiga, produksi PLTS dirata-ratakan sepanjang irisan siang. Padahal PLTS memuncak di tengah hari dan lemah pada pagi dan sore. Model dengan satu irisan siang bisa mengira PLTS besar terserap penuh. Dalam kenyataan, sebagian energinya terbuang di tengah hari."
+        },
+        {
+          "k": "Memilih jumlah irisan",
+          "t": "Makin banyak irisan, makin teliti hasilnya, tetapi makin berat hitungannya. Pilih irisan yang menjawab pertanyaan studi. Untuk sistem pulau dengan PLTS, pisahkan pagi, tengah hari, sore, puncak malam, dan dini hari. Pisahkan juga musim kemarau dan musim hujan bila iradiasinya jauh berbeda. Setelah model memilih rencana, uji rencana itu dengan simulasi operasi 8.760 jam. Lab Analisis PLTS + Baterai bisa dipakai untuk uji seperti itu."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Irisan",
+          "Jam per hari",
+          "Bagian tahun",
+          "Energi (MWh)",
+          "Daya rata-rata (kW)"
+        ],
+        "rows": [
+          [
+            "Siang (07–17)",
+            "10",
+            "0,4167",
+            "14.418",
+            "3.950"
+          ],
+          [
+            "Puncak malam (17–22)",
+            "5",
+            "0,2083",
+            "9.732",
+            "5.333"
+          ],
+          [
+            "Dini hari (22–07)",
+            "9",
+            "0,3750",
+            "11.894",
+            "3.621"
+          ],
+          [
+            "Jumlah",
+            "24",
+            "1,0000",
+            "36.044",
+            "4.115 (rata-rata setahun)"
+          ]
+        ]
+      },
+      "contoh": {
+        "soal": "Produksi tahunan sistem pulau contoh 36.044 MWh dibagi ke tiga irisan: siang (10 jam per hari, 40% energi), puncak malam (5 jam per hari, 27% energi), dan dini hari (9 jam per hari, sisanya). Hitung bagian tahun dan daya rata-rata tiap irisan. Lalu bandingkan dengan beban puncak sebenarnya 6.858 kW. Semua angka adalah angka contoh.",
+        "langkah": [
+          "Jam siang = 10 × 365 = 3.650 jam; bagian tahun = 3.650 ÷ 8.760 = 0,4167.",
+          "Jam puncak malam = 5 × 365 = 1.825 jam (0,2083); jam dini hari = 9 × 365 = 3.285 jam (0,3750). Jumlah bagian tahun = 1.",
+          "Energi siang = 0,40 × 36.044 = 14.418 MWh; energi puncak malam = 0,27 × 36.044 = 9.732 MWh.",
+          "Energi dini hari = 36.044 − 14.418 − 9.732 = 11.894 MWh.",
+          "Daya rata-rata siang = 14.418.000 kWh ÷ 3.650 jam = 3.950 kW.",
+          "Daya rata-rata puncak malam = 9.732.000 ÷ 1.825 = 5.333 kW; dini hari = 11.894.000 ÷ 3.285 = 3.621 kW.",
+          "Selisih terhadap puncak sebenarnya = 6.858 − 5.333 = 1.525 kW."
+        ],
+        "hasil": "Model tiga irisan hanya melihat 5.333 kW pada irisan puncak malam, yaitu 1.525 kW di bawah beban puncak sebenarnya 6.858 kW. Karena itu kendala cadangan harus memakai beban puncak sebenarnya, bukan daya rata-rata irisan."
+      },
+      "tips": [
+        "Turunkan porsi energi tiap irisan dari profil beban 8.760 jam, misalnya profil keluaran Lab Prakiraan Beban. Jangan menebak porsi siang dan malam, karena porsi itu menentukan berapa PLTS yang tampak layak.",
+        "Catat batas jam tiap irisan di dokumen asumsi. Pergeseran batas sore dari pukul 17 ke pukul 18 saja sudah mengubah energi yang dianggap bisa dipasok PLTS."
+      ],
+      "cek": [
+        {
+          "q": "Irisan siang akhir pekan berlangsung 10 jam pada 104 hari setahun. Berapa bagian tahunnya?",
+          "a": "Jam irisan = 10 × 104 = 1.040 jam. Bagian tahun = 1.040 ÷ 8.760 = 0,1187."
+        },
+        {
+          "q": "Mengapa model dengan satu irisan siang bisa memilih PLTS yang terlalu besar?",
+          "a": "Karena produksi PLTS dan beban dirata-ratakan sepanjang irisan siang. Model tidak melihat bahwa PLTS memuncak di tengah hari dan bisa melebihi beban saat itu, sehingga energi terbuang tidak terhitung."
+        },
+        {
+          "q": "Mengapa beban puncak perlu dimasukkan sebagai parameter terpisah dari irisan waktu?",
+          "a": "Karena irisan waktu hanya menyimpan daya rata-rata, yang lebih rendah daripada puncak sesaat. Kendala cadangan harus diuji terhadap puncak sebenarnya agar kapasitas andal tidak kurang."
+        }
+      ]
+    },
+    {
+      "h": "5. Contoh optimasi kecil: PLTS dan PLTD dengan biaya terendah",
+      "intinya": "Pada program linear, model memakai sumber termurah lebih dulu sampai sebuah kendala menahannya. Kendala yang menahan itu disebut kendala mengikat, dan harga bayangannya menunjukkan berapa mahal kendala itu.",
+      "istilah": [
+        {
+          "t": "Kendala mengikat (binding)",
+          "d": "Kendala yang terpenuhi tepat di batasnya pada jawaban terbaik. Kendala lain yang masih longgar tidak memengaruhi jawaban."
+        },
+        {
+          "t": "Harga bayangan (shadow price)",
+          "d": "Perubahan total biaya bila sebuah kendala dilonggarkan satu satuan. Pemecah optimasi melaporkannya bersama jawaban."
+        }
+      ],
+      "p": [
+        {
+          "k": "Menyusun masalah kecil",
+          "t": "Contoh ini memakai sistem pulau dengan tiga irisan waktu dari bab sebelumnya. Semua angkanya adalah angka contoh. Variabel keputusannya ada dua jenis. Pertama, kapasitas PLTS baru dalam kWp. Kedua, energi PLTD pada tiap irisan. Fungsi tujuannya total biaya per tahun. PLTD lama sudah ada, jadi yang dihitung hanya biaya variabelnya. Kendalanya adalah neraca energi tiap irisan dan satu kendala operasi untuk PLTD pada siang hari."
+        },
+        {
+          "k": "Biaya tiap pilihan",
+          "t": "Biaya PLTS dihitung per kWp per tahun. Biaya modal tahunan Rp 1.410.000 ditambah biaya operasi tetap contoh Rp 150.000. Jumlahnya Rp 1.560.000 per kWp per tahun. Dengan yield 1.550 kWh per kWp, biaya per kWh = Rp 1.560.000 ÷ 1.550 = Rp 1.006. Biaya variabel PLTD contoh adalah Rp 3.500 per kWh. Jadi tiap kWh PLTS yang menggantikan PLTD menghemat Rp 3.500 − Rp 1.006 = Rp 2.494."
+        },
+        {
+          "k": "Logika program linear",
+          "t": "Model selalu memakai sumber termurah lebih dulu. PLTS lebih murah, jadi model ingin memasang sebanyak mungkin. Namun PLTS hanya berproduksi pada irisan siang. Energi siang yang tersedia untuk diganti adalah 14.418 MWh. Pada irisan puncak malam dan dini hari, seluruh energi tetap dari PLTD. Model berhenti menambah PLTS ketika sebuah kendala menahannya. Tanpa kendala lain, PLTS akan mengisi seluruh energi siang."
+        },
+        {
+          "k": "Kendala yang mengikat",
+          "t": "Dalam contoh ini PLTD wajib memasok minimal 30% energi siang. Kendala itu mewakili kebutuhan menjaga kestabilan sistem. Akibatnya PLTS paling banyak memasok 70% × 14.418 = 10.092,6 MWh. Model memasang PLTS tepat sampai batas itu. Kendala yang terpenuhi tepat di batasnya disebut kendala mengikat. Kendala inilah yang menentukan jawaban. Bila batasnya diubah menjadi 20%, kapasitas PLTS terpilih langsung naik."
+        },
+        {
+          "k": "Harga bayangan",
+          "t": "Pemecah optimasi juga melaporkan harga bayangan tiap kendala. Harga bayangan adalah perubahan total biaya bila kendala dilonggarkan satu satuan. Pada contoh ini, melonggarkan kewajiban PLTD sebesar 1 kWh menghemat Rp 2.494. Untuk 1 MWh, penghematannya 1.000 × Rp 2.494 = Rp 2.494.000. Harga bayangan membantu perencana. Kendala dengan harga bayangan besar layak dikaji lebih dulu. Misalnya, apakah baterai atau inverter pembentuk jaringan bisa menurunkan kewajiban PLTD itu."
+        },
+        {
+          "k": "Membaca hasil dengan hati-hati",
+          "t": "Jawaban model adalah PLTS 6.511 kWp. Angka itu benar untuk model tiga irisan. Namun PLTS sebesar itu bisa menghasilkan lebih dari 5.000 kW di tengah hari yang cerah. Daya rata-rata beban siang hanya 3.950 kW. Sebagian energi akan terbuang atau harus disimpan di baterai. Model tiga irisan tidak melihat hal itu. Jadi hasil optimasi kasar adalah titik awal. Ukuran akhirnya ditetapkan setelah simulasi per jam."
+        }
+      ],
+      "contoh": {
+        "soal": "Sistem pulau contoh memerlukan 36.044 MWh per tahun: siang 14.418 MWh, puncak malam 9.732 MWh, dan dini hari 11.894 MWh. PLTD lama cukup untuk semua irisan dan berbiaya variabel Rp 3.500 per kWh. PLTS baru berbiaya Rp 1.560.000 per kWp per tahun dengan yield 1.550 kWh per kWp, dan hanya berproduksi pada irisan siang. PLTD wajib memasok minimal 30% energi siang. Berapa kapasitas PLTS berbiaya terendah dan berapa penghematannya? Semua angka adalah angka contoh.",
+        "langkah": [
+          "Biaya PLTS per kWh = Rp 1.560.000 ÷ 1.550 kWh = Rp 1.006, lebih murah daripada PLTD Rp 3.500 per kWh.",
+          "Karena lebih murah, PLTS ditambah sampai kendala menahan. Energi PLTS maksimum = 70% × 14.418 = 10.092,6 MWh.",
+          "Kapasitas PLTS = 10.092.600 kWh ÷ 1.550 kWh per kWp = 6.511 kWp (dibulatkan).",
+          "Energi PLTD = 36.044 − 10.092,6 = 25.951,4 MWh.",
+          "Biaya PLTS = 6.511 kWp × Rp 1.560.000 = Rp 10,16 miliar per tahun.",
+          "Biaya PLTD = 25.951.400 kWh × Rp 3.500 = Rp 90,83 miliar per tahun.",
+          "Total = 10,16 + 90,83 = Rp 100,99 miliar per tahun. Tanpa PLTS: 36.044.000 kWh × Rp 3.500 = Rp 126,15 miliar.",
+          "Penghematan = 126,15 − 100,99 = Rp 25,16 miliar per tahun. Porsi PLTS = 10.092,6 ÷ 36.044 × 100% = 28,0%."
+        ],
+        "hasil": "Jawaban biaya terendah adalah PLTS 6.511 kWp dengan total biaya Rp 100,99 miliar per tahun, hemat Rp 25,16 miliar dibanding PLTD saja. Kendala yang mengikat adalah kewajiban PLTD 30% pada siang hari, dengan harga bayangan Rp 2.494 per kWh."
+      },
+      "tips": [
+        "Ulangi contoh ini di lembar kerja dengan mengubah satu angka saja, misalnya biaya PLTD menjadi Rp 3.000 per kWh. Latihan kecil seperti ini melatih Anda menebak arah hasil sebelum menjalankan model besar.",
+        "Saat membaca keluaran pemecah optimasi, lihat daftar kendala yang mengikat lebih dulu. Daftar itu menjelaskan mengapa model berhenti di angka tertentu, dan sering mengungkap data masukan yang keliru."
+      ],
+      "cek": [
+        {
+          "q": "PLTS berbiaya Rp 1.240.000 per kWp per tahun dengan yield 1.550 kWh per kWp. Berapa biayanya per kWh?",
+          "a": "Biaya per kWh = Rp 1.240.000 ÷ 1.550 kWh = Rp 800 per kWh."
+        },
+        {
+          "q": "Apa arti harga bayangan Rp 2.494 per kWh pada kendala minimum PLTD di contoh ini?",
+          "a": "Artinya total biaya turun Rp 2.494 untuk tiap kWh kewajiban PLTD siang yang bisa dilonggarkan, karena kWh itu bisa diganti PLTS yang berbiaya Rp 1.006 sebagai pengganti PLTD Rp 3.500."
+        },
+        {
+          "q": "Mengapa kapasitas 6.511 kWp belum boleh langsung dipakai sebagai ukuran akhir?",
+          "a": "Karena model tiga irisan merata-ratakan produksi PLTS dan beban siang. PLTS sebesar itu bisa melebihi beban di tengah hari, sehingga energi terbuang dan kebutuhan baterai harus diuji dengan simulasi per jam."
+        }
+      ]
+    },
+    {
+      "h": "6. Cara kerja OSeMOSYS dan TIMES serta batas model optimasi",
+      "intinya": "OSeMOSYS dan TIMES sama-sama menggambarkan sistem sebagai rantai teknologi dan komoditas, lalu meminimalkan total biaya terdiskonto. Keduanya berguna untuk menyusun arah investasi, tetapi hasilnya peka terhadap asumsi dan penyederhanaan model.",
+      "istilah": [
+        {
+          "t": "Sistem energi acuan",
+          "d": "Bagan rantai energi dari sumber primer, lewat teknologi pengubah, sampai permintaan akhir. Model optimasi dibangun di atas bagan ini."
+        },
+        {
+          "t": "Pandangan sempurna ke depan",
+          "d": "Andaian bahwa model mengetahui seluruh permintaan dan harga sampai akhir cakrawala saat memilih investasi. Dalam bahasa Inggris disebut perfect foresight."
+        }
+      ],
+      "p": [
+        {
+          "k": "Cara kerja OSeMOSYS",
+          "t": "OSeMOSYS adalah sistem pemodelan energi sumber terbuka. Model ini diperkenalkan dalam makalah Howells dan rekan pada 2011. Pengguna mendefinisikan himpunan, yaitu wilayah, teknologi, bahan bakar, tahun, dan irisan waktu. Pengguna lalu mengisi parameter seperti biaya investasi, biaya tetap, biaya variabel, umur, dan permintaan. Model menyusun program linear dari data itu. Pemecah optimasi mencari kapasitas dan produksi dengan total biaya terdiskonto terendah. Rumusan modelnya terbuka sehingga bisa dibaca dan diperiksa siapa saja."
+        },
+        {
+          "k": "Cara kerja TIMES",
+          "t": "TIMES adalah keluarga model yang dikembangkan dalam program ETSAP di bawah IEA. Model ini meneruskan tradisi model MARKAL. TIMES menggambarkan sistem energi secara rinci dari bawah, teknologi demi teknologi. Sistem ditulis sebagai proses dan komoditas yang saling terhubung. Cakrawala dibagi menjadi periode, dan tiap tahun dibagi menjadi irisan waktu. Model mencari bauran teknologi yang memenuhi permintaan jasa energi dengan total biaya sistem terdiskonto terendah. Banyak studi energi nasional dan kawasan memakai kerangka ini."
+        },
+        {
+          "k": "Pola yang sama",
+          "t": "Kedua alat memakai pola yang sudah Anda pelajari. Ada sistem energi acuan sebagai kerangka. Ada parameter biaya dan kinerja tiap teknologi. Ada variabel kapasitas baru dan produksi. Ada kendala neraca energi, kapasitas, cadangan, emisi, dan target. Ada tingkat diskonto untuk menjumlahkan biaya antartahun. Perbedaannya terletak pada rincian rumusan, bahasa pemodelan, dan cara data disiapkan. Bila Anda paham polanya, Anda bisa membaca hasil kedua alat dengan kritis."
+        },
+        {
+          "k": "Batas: masa depan dianggap diketahui",
+          "t": "Dalam bentuk dasarnya, model seperti ini mengandaikan pandangan sempurna ke depan. Model tahu permintaan dan harga sampai tahun terakhir. Perencana nyata tidak punya kemewahan itu. Model juga bertindak sebagai satu perencana yang hanya mengejar biaya terendah. Hambatan pendanaan, pembebasan lahan, penerimaan warga, dan kepentingan lembaga tidak terwakili. Permintaan biasanya dimasukkan dari luar. Bila prakiraan beban keliru, rencana terbaik menurut model ikut keliru."
+        },
+        {
+          "k": "Batas: linear dan waktu diringkas",
+          "t": "Sifat linear membuat model mudah berpindah seluruhnya ke teknologi yang sedikit lebih murah. Gejala ini sering disebut pemenang mengambil semua. Selisih biaya yang kecil bisa menghasilkan rencana yang sangat berbeda. Irisan waktu yang kasar meredam puncak dan menyembunyikan energi terbuang. Batasan operasi seperti beban minimum unit dan waktu nyala tidak terwakili dengan baik. Karena itu model perluasan kapasitas cenderung terlalu optimis terhadap kemudahan menyerap PLTS dan angin."
+        },
+        {
+          "k": "Cara memakai hasilnya",
+          "t": "Perlakukan hasil sebagai jawaban bersyarat, bukan ramalan. Jalankan beberapa skenario permintaan, misalnya rendah, dasar, dan tinggi. Uji tingkat diskonto, harga bahan bakar, dan biaya investasi satu per satu. Cari pilihan yang muncul di hampir semua uji. Pilihan seperti itu lebih tahan terhadap ketidakpastian. Tambahkan batas laju pembangunan agar jadwal masuk akal. Terakhir, uji rencana terpilih dengan simulasi operasi per jam sebelum dibawa ke pengambil keputusan."
+        }
+      ],
+      "tabel": {
+        "head": [
+          "Batas model",
+          "Akibat pada hasil",
+          "Cara menyikapi"
+        ],
+        "rows": [
+          [
+            "Masa depan dianggap diketahui",
+            "Investasi tampak tepat waktu dan tanpa penyesalan",
+            "Jalankan beberapa skenario permintaan dan harga"
+          ],
+          [
+            "Satu perencana berbiaya terendah",
+            "Hambatan dana, lahan, dan sosial tidak terlihat",
+            "Tambahkan batas laju bangun dan batas kapasitas"
+          ],
+          [
+            "Bentuk linear",
+            "Pilihan mudah berpindah total ke satu teknologi",
+            "Uji sensitivitas biaya; baca rentang, bukan satu angka"
+          ],
+          [
+            "Irisan waktu kasar",
+            "Puncak teredam, energi terbuang tersembunyi",
+            "Perhalus irisan dan uji dengan simulasi per jam"
+          ],
+          [
+            "Operasi unit disederhanakan",
+            "Beban minimum dan waktu nyala terabaikan",
+            "Periksa rencana dengan model operasi"
+          ],
+          [
+            "Permintaan dari luar model",
+            "Galat prakiraan beban terbawa ke rencana",
+            "Pakai skenario rendah, dasar, dan tinggi"
+          ]
+        ]
+      },
+      "tanpaHitung": true,
+      "tips": [
+        "Saat menyajikan hasil ke pemerintah daerah atau pengelola sistem, tunjukkan dulu teknologi yang terpilih di semua skenario. Sesudah itu baru tunjukkan pilihan yang hanya muncul pada asumsi tertentu, lengkap dengan asumsinya.",
+        "Simpan berkas data masukan dan catatan versi rumusan model bersama laporan. Studi perencanaan sering ditinjau ulang beberapa tahun kemudian, dan tanpa berkas itu hasil lama tidak bisa diperiksa."
+      ],
+      "cek": [
+        {
+          "q": "Apa kesamaan pola kerja OSeMOSYS dan TIMES?",
+          "a": "Keduanya menggambarkan sistem sebagai rantai teknologi dan komoditas, memakai parameter biaya dan kinerja, lalu memilih kapasitas dan produksi dengan total biaya terdiskonto terendah di bawah kendala neraca energi, kapasitas, dan kebijakan."
+        },
+        {
+          "q": "Apa yang dimaksud gejala pemenang mengambil semua pada model linear?",
+          "a": "Model berpindah hampir seluruhnya ke satu teknologi karena biayanya sedikit lebih murah. Selisih biaya yang kecil dalam asumsi bisa menghasilkan rencana yang sangat berbeda, jadi hasil perlu diuji dengan sensitivitas."
+        },
+        {
+          "q": "Mengapa rencana hasil optimasi perlu diuji dengan simulasi operasi per jam?",
+          "a": "Karena model perluasan kapasitas meringkas waktu dan menyederhanakan operasi unit. Simulasi per jam memperlihatkan energi terbuang, kebutuhan baterai, dan batasan PLTD yang tidak terlihat pada irisan waktu yang kasar."
+        }
+      ]
+    }
+  ],
+  "soal": [
+    {
+      "t": "konsep",
+      "q": "Apa yang dicari oleh model optimasi perluasan kapasitas biaya terendah?",
+      "o": [
+        "prakiraan beban puncak tiap tahun dari data penjualan historis",
+        "rencana penambahan kapasitas dan produksi dengan total biaya terdiskonto terendah yang memenuhi permintaan dan kendala",
+        "tarif listrik yang paling adil untuk tiap golongan pelanggan",
+        "urutan nyala unit pembangkit dari jam ke jam untuk hari esok"
+      ],
+      "a": 1,
+      "x": "Model perluasan kapasitas memilih teknologi, ukuran, dan tahun pembangunan agar total biaya terdiskonto selama cakrawala paling rendah, dengan syarat permintaan dan semua kendala terpenuhi. Prakiraan beban adalah masukan model, bukan hasilnya. Penetapan tarif adalah urusan lain. Urutan nyala unit dari jam ke jam adalah tugas model operasi, bukan model perluasan kapasitas."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa yang dimaksud variabel keputusan dalam model perluasan kapasitas?",
+      "o": [
+        "besaran yang nilainya dipilih model, misalnya kapasitas baru tiap teknologi dan produksi tiap irisan waktu",
+        "data masukan yang ditetapkan pemodel, misalnya biaya investasi dan umur teknologi",
+        "syarat yang tidak boleh dilanggar, misalnya batas emisi tahunan",
+        "angka persentase untuk menyetarakan biaya masa depan ke tahun dasar"
+      ],
+      "a": 0,
+      "x": "Variabel keputusan adalah besaran yang dicari model, yaitu kapasitas yang dibangun dan produksi tiap teknologi pada tiap irisan waktu. Biaya investasi dan umur adalah parameter karena ditetapkan pemodel. Batas emisi adalah kendala. Persentase untuk menyetarakan biaya antartahun adalah tingkat diskonto, yang juga sebuah parameter."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa fungsi kendala neraca energi dalam model perluasan kapasitas?",
+      "o": [
+        "membatasi emisi tahunan agar tidak melampaui angka kebijakan",
+        "menjamin kapasitas andal melebihi beban puncak dengan margin tertentu",
+        "memastikan jumlah produksi semua teknologi tidak kurang dari permintaan pada tiap irisan waktu",
+        "mengubah investasi di depan menjadi biaya tahunan yang rata"
+      ],
+      "a": 2,
+      "x": "Neraca energi mewajibkan produksi gabungan semua teknologi pada tiap irisan waktu tidak kurang dari permintaan pada irisan itu. Pembatasan emisi adalah kendala kebijakan yang terpisah. Kecukupan kapasitas andal terhadap beban puncak diatur kendala cadangan. Mengubah investasi menjadi biaya tahunan adalah tugas faktor pemulihan modal, bukan sebuah kendala."
+    },
+    {
+      "t": "konsep",
+      "q": "Apa pengaruh tingkat diskonto yang lebih tinggi terhadap perbandingan PLTS dan PLTD dalam model biaya terendah?",
+      "o": [
+        "tidak ada pengaruh karena kedua teknologi didiskonto dengan angka yang sama",
+        "PLTS menjadi lebih menarik karena biaya investasinya mengecil",
+        "keduanya menjadi lebih mahal dengan persentase yang sama",
+        "PLTD menjadi relatif lebih menarik karena nilai kini biaya bahan bakar masa depan mengecil"
+      ],
+      "a": 3,
+      "x": "Biaya PLTD sebagian besar berupa bahan bakar yang dibayar di masa depan, sehingga tingkat diskonto tinggi mengecilkan nilai kininya dan PLTD tampak lebih murah. Biaya PLTS dibayar di depan dan hampir tidak terdiskonto, jadi PLTS tidak menjadi lebih menarik. Walau angkanya sama untuk semua teknologi, pengaruhnya berbeda karena waktu jatuhnya biaya berbeda."
+    },
+    {
+      "t": "konsep",
+      "q": "Mengapa model perluasan kapasitas memakai irisan waktu dan bukan 8.760 jam penuh?",
+      "o": [
+        "karena beban listrik selalu sama pada tiap jam dalam setahun",
+        "agar variasi beban dan pasokan terwakili tanpa membuat masalah puluhan tahun terlalu besar untuk dipecahkan",
+        "karena data beban per jam tidak pernah tersedia di sistem mana pun",
+        "agar tingkat diskonto bisa dihitung tiap jam"
+      ],
+      "a": 1,
+      "x": "Irisan waktu menggabungkan jam yang mirip sehingga variasi musim, jenis hari, dan jam tetap terwakili, sementara jumlah variabel untuk cakrawala puluhan tahun tetap bisa dipecahkan. Beban jelas berubah dari jam ke jam. Data per jam sering tersedia atau bisa disusun. Tingkat diskonto berlaku antartahun dan tidak ada kaitannya dengan pembagian jam."
+    },
+    {
+      "t": "konsep",
+      "q": "Pernyataan mana yang paling tepat tentang hasil model optimasi biaya terendah?",
+      "o": [
+        "hasilnya adalah ramalan pasti tentang pembangkit yang akan dibangun",
+        "hasilnya tidak bergantung pada asumsi biaya karena dihitung pemecah matematika",
+        "hasilnya adalah jawaban bersyarat atas asumsi yang dimasukkan dan perlu diuji dengan sensitivitas",
+        "hasilnya otomatis memuat hambatan pendanaan, lahan, dan penerimaan warga"
+      ],
+      "a": 2,
+      "x": "Hasil optimasi hanya berlaku untuk asumsi biaya, permintaan, dan kebijakan yang dimasukkan, sehingga perlu diuji dengan sensitivitas dan beberapa skenario. Hasil itu bukan ramalan. Pemecah matematika hanya mengolah angka yang diberikan, jadi hasil justru sangat peka terhadap asumsi biaya. Hambatan dana, lahan, dan sosial tidak terwakili kecuali ditambahkan sebagai kendala."
+    },
+    {
+      "t": "hitung",
+      "q": "Biaya bahan bakar Rp 10 miliar jatuh pada tahun ke-5. Jika tingkat diskonto 10% per tahun dan (1,10)^5 = 1,6105, berapa nilai kininya?",
+      "o": [
+        "sekitar Rp 6,21 miliar",
+        "Rp 5,00 miliar",
+        "sekitar Rp 9,09 miliar",
+        "sekitar Rp 16,11 miliar"
+      ],
+      "a": 0,
+      "x": "Nilai kini = Rp 10 miliar ÷ 1,6105 = Rp 6,21 miliar. Angka Rp 5,00 miliar muncul bila 10% dikali 5 tahun lalu dikurangkan begitu saja, padahal diskonto bersifat majemuk. Angka Rp 9,09 miliar hanya mendiskonto satu tahun. Angka Rp 16,11 miliar muncul bila biaya dikali 1,6105, yaitu dimajukan ke masa depan dan bukan dibawa ke tahun dasar."
+    },
+    {
+      "t": "hitung",
+      "q": "Investasi pembangkit Rp 10 juta per kW, umur 20 tahun, dan tingkat diskonto 8%. Jika (1,08)^20 = 4,661, berapa biaya modal tahunan per kW?",
+      "o": [
+        "Rp 500.000 per kW per tahun",
+        "Rp 800.000 per kW per tahun",
+        "sekitar Rp 1.300.000 per kW per tahun",
+        "sekitar Rp 1.018.500 per kW per tahun"
+      ],
+      "a": 3,
+      "x": "Faktor pemulihan modal = 0,08 × 4,661 ÷ (4,661 − 1) = 0,37288 ÷ 3,661 = 0,10185. Biaya modal tahunan = Rp 10.000.000 × 0,10185 = sekitar Rp 1.018.500 per kW. Angka Rp 500.000 hanya membagi investasi dengan umur tanpa bunga. Angka Rp 800.000 hanya menghitung bunga 8% tanpa pengembalian pokok. Angka Rp 1.300.000 menjumlahkan keduanya, yang menghitung bunga terlalu besar."
+    },
+    {
+      "t": "hitung",
+      "q": "Irisan puncak malam berlangsung 5 jam per hari sepanjang tahun dengan daya rata-rata 5.300 kW. Berapa energi yang harus dipasok pada irisan itu dalam setahun?",
+      "o": [
+        "26,5 MWh",
+        "9.672,5 MWh",
+        "1.934,5 MWh",
+        "46.428 MWh"
+      ],
+      "a": 1,
+      "x": "Jam irisan = 5 × 365 = 1.825 jam. Energi = 5.300 kW × 1.825 jam = 9.672.500 kWh = 9.672,5 MWh. Angka 26,5 MWh hanya menghitung satu hari. Angka 1.934,5 MWh mengalikan daya dengan 365 tanpa jumlah jam per hari. Angka 46.428 MWh memakai 8.760 jam penuh, padahal irisan ini hanya mencakup 1.825 jam."
+    },
+    {
+      "t": "hitung",
+      "q": "Beban puncak sebuah sistem pulau 6.858 kW dan kapasitas andalnya 7.200 kW. Jika margin cadangan yang diminta 20%, berapa kekurangan kapasitas andalnya?",
+      "o": [
+        "tidak kurang, masih lebih 342 kW",
+        "sekitar 1.372 kW",
+        "sekitar 1.030 kW",
+        "858 kW"
+      ],
+      "a": 2,
+      "x": "Kapasitas andal yang dibutuhkan = 6.858 × 1,20 = 8.229,6 kW. Kekurangan = 8.229,6 − 7.200 = sekitar 1.030 kW. Kelebihan 342 kW muncul bila margin cadangan diabaikan. Angka 1.372 kW adalah besar margin 20% itu sendiri, belum dikurangi kelebihan kapasitas yang sudah ada. Angka 858 kW berasal dari kriteria unit terbesar 1.200 kW, yaitu ukuran lain."
+    },
+    {
+      "t": "hitung",
+      "q": "Produksi tahunan sebuah sistem 36.044 MWh dan target porsi terbarukan 25%. Jika yield PLTS 1.550 kWh per kWp per tahun, berapa kapasitas PLTS minimal yang dibutuhkan?",
+      "o": [
+        "sekitar 4.651 kWp",
+        "sekitar 9.011 kWp",
+        "sekitar 23.254 kWp",
+        "sekitar 5.814 kWp"
+      ],
+      "a": 3,
+      "x": "Energi terbarukan yang dibutuhkan = 25% × 36.044 = 9.011 MWh = 9.011.000 kWh. Kapasitas = 9.011.000 ÷ 1.550 = 5.813,5 kWp, dibulatkan ke atas menjadi sekitar 5.814 kWp. Angka 4.651 kWp adalah kebutuhan untuk target 20%. Angka 9.011 keliru karena energi dalam MWh dianggap kapasitas. Angka 23.254 kWp muncul bila seluruh produksi dibagi yield tanpa dikali 25%."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTD memproduksi 28.294 MWh setahun dengan konsumsi 0,27 liter per kWh. Jika faktor emisi contoh 2,68 kg CO2 per liter, berapa emisi tahunannya?",
+      "o": [
+        "sekitar 20.474 ton CO2",
+        "sekitar 7.639 ton CO2",
+        "sekitar 75.828 ton CO2",
+        "sekitar 204.735 ton CO2"
+      ],
+      "a": 0,
+      "x": "Bahan bakar = 28.294.000 kWh × 0,27 = 7.639.380 liter. Emisi = 7.639.380 × 2,68 kg = 20.473.538 kg, atau sekitar 20.474 ton CO2. Angka 7.639 muncul bila ribuan liter dianggap ton tanpa dikali faktor emisi. Angka 75.828 muncul bila MWh langsung dikali 2,68 tanpa konsumsi bahan bakar. Angka 204.735 keliru letak koma saat mengubah kilogram ke ton."
+    },
+    {
+      "t": "hitung",
+      "q": "PLTS berbiaya Rp 1.006 per kWh dan PLTD Rp 3.500 per kWh. Energi siang 14.418 MWh, dan PLTD wajib memasok minimal 30% energi siang itu. Berapa energi PLTS maksimum dan penghematan per tahunnya?",
+      "o": [
+        "14.418 MWh dengan penghematan sekitar Rp 36,0 miliar",
+        "sekitar 10.093 MWh dengan penghematan sekitar Rp 25,2 miliar",
+        "sekitar 4.325 MWh dengan penghematan sekitar Rp 10,8 miliar",
+        "sekitar 10.093 MWh dengan penghematan sekitar Rp 35,3 miliar"
+      ],
+      "a": 1,
+      "x": "Energi PLTS maksimum = 70% × 14.418 = 10.092,6 MWh. Penghematan per kWh = 3.500 − 1.006 = Rp 2.494, sehingga penghematan = 10.092.600 × 2.494 = sekitar Rp 25,2 miliar. Memakai seluruh 14.418 MWh melanggar kewajiban PLTD 30%. Angka 4.325 MWh tertukar antara porsi PLTD dan porsi PLTS. Angka Rp 35,3 miliar lupa mengurangkan biaya PLTS dari biaya PLTD yang dihindari."
+    },
+    {
+      "t": "kasus",
+      "q": "Sebuah model hanya memakai satu irisan siang dan memilih PLTS sangat besar tanpa energi terbuang sama sekali. Apa penjelasan yang paling tepat?",
+      "o": [
+        "PLTS memang tidak pernah menghasilkan energi terbuang di sistem pulau",
+        "pemecah optimasi keliru menghitung dan hasilnya harus dibuang",
+        "irisan yang kasar merata-ratakan produksi PLTS dan beban, sehingga kelebihan di tengah hari tidak terlihat dan perlu diuji per jam",
+        "tingkat diskonto yang dipakai terlalu tinggi sehingga PLTS membesar"
+      ],
+      "a": 2,
+      "x": "Dengan satu irisan siang, model hanya membandingkan energi rata-rata PLTS dan beban, sehingga kelebihan produksi di tengah hari tidak terlihat. Jalan keluarnya adalah memperhalus irisan dan menguji dengan simulasi per jam. PLTS besar di sistem pulau justru sering menghasilkan energi terbuang. Pemecah tidak keliru; ia menjawab model yang diberikan. Diskonto tinggi malah mengecilkan PLTS."
+    },
+    {
+      "t": "kasus",
+      "q": "Hasil model menunjukkan seluruh penambahan kapasitas jatuh ke satu teknologi, padahal biayanya hanya sedikit lebih murah dari pesaingnya. Bagaimana sikap perencana yang tepat?",
+      "o": [
+        "menguji sensitivitas biaya dan menambahkan batas laju pembangunan, karena model linear mudah berpindah total ke satu teknologi",
+        "langsung mengusulkan rencana itu karena model sudah membuktikan teknologi lain tidak layak",
+        "menaikkan biaya teknologi pemenang sampai hasilnya terlihat seimbang, tanpa mencatatnya",
+        "mengganti tingkat diskonto sampai teknologi kesukaan pemesan studi yang terpilih"
+      ],
+      "a": 0,
+      "x": "Program linear cenderung memilih seluruhnya teknologi yang sedikit lebih murah, sehingga selisih kecil dalam asumsi bisa membalik hasil. Perencana perlu menguji sensitivitas biaya dan menambahkan batas yang realistis seperti laju pembangunan. Selisih biaya kecil tidak membuktikan teknologi lain tidak layak. Mengubah biaya atau tingkat diskonto diam-diam demi hasil tertentu merusak kejujuran studi."
+    },
+    {
+      "t": "kasus",
+      "q": "Perencana menjalankan model dengan tingkat diskonto 5% lalu 12%. Pada 12% porsi PLTS turun dan PLTD bertambah. Apa yang sebaiknya dilaporkan?",
+      "o": [
+        "hanya hasil 5% karena lebih mendukung energi terbarukan",
+        "hanya hasil 12% karena angkanya lebih besar sehingga lebih hati-hati",
+        "rata-rata kapasitas dari kedua hasil sebagai satu rencana tunggal",
+        "kedua hasil beserta penjelasan bahwa tingkat diskonto adalah asumsi yang menggeser pilihan teknologi"
+      ],
+      "a": 3,
+      "x": "Tingkat diskonto adalah asumsi yang sah diperdebatkan, dan pengaruhnya pada pilihan teknologi adalah informasi penting bagi pengambil keputusan. Jadi kedua hasil dilaporkan dengan asumsinya. Memilih satu hasil karena mendukung arah tertentu adalah penyajian yang berat sebelah. Merata-ratakan kapasitas dua hasil menghasilkan rencana yang tidak optimal untuk asumsi mana pun."
+    },
+    {
+      "t": "kasus",
+      "q": "Rencana hasil model memenuhi neraca energi tiap irisan, tetapi sistem akan kekurangan daya bila unit terbesar keluar saat puncak malam. Kendala apa yang kurang dalam model itu?",
+      "o": [
+        "kendala batas emisi tahunan",
+        "kendala cadangan terhadap beban puncak, dengan PLTS tidak dihitung andal pada malam hari",
+        "kendala target porsi energi terbarukan",
+        "kendala batas kapasitas maksimum PLTS karena lahan"
+      ],
+      "a": 1,
+      "x": "Neraca energi hanya menjamin energi rata-rata tiap irisan cukup. Keamanan saat puncak membutuhkan kendala cadangan, misalnya margin cadangan atau kriteria unit terbesar, dengan PLTS tidak dihitung andal pada puncak malam. Batas emisi dan target terbarukan adalah kendala kebijakan yang tidak mengatur kecukupan daya. Batas lahan PLTS membatasi kapasitas, bukan menjamin cadangan."
+    },
+    {
+      "t": "kasus",
+      "q": "Setelah batas emisi tahunan diperketat, model melaporkan tidak ada jawaban yang layak. Apa langkah pertama yang paling tepat?",
+      "o": [
+        "menghapus kendala permintaan agar model bisa berjalan",
+        "menurunkan tingkat diskonto sampai model menemukan jawaban",
+        "memeriksa apakah pilihan teknologi rendah emisi dan batas kapasitasnya cukup untuk memenuhi permintaan di bawah batas emisi itu",
+        "melaporkan bahwa batas emisi itu mustahil dicapai dengan teknologi apa pun"
+      ],
+      "a": 2,
+      "x": "Model tidak layak berarti ada kendala yang saling bertentangan, misalnya batas emisi ketat sementara kapasitas teknologi rendah emisi dibatasi terlalu kecil. Langkah pertama adalah memeriksa pilihan teknologi dan batasnya, lalu melonggarkan kendala satu per satu. Menghapus kendala permintaan membuat model tidak bermakna. Tingkat diskonto hanya mengubah biaya, bukan kelayakan. Kesimpulan mustahil terlalu dini sebelum data diperiksa."
+    },
+    {
+      "t": "prosedur",
+      "q": "Bagaimana urutan yang benar saat menyusun model perluasan kapasitas?",
+      "o": [
+        "jalankan pemecah, isi parameter, rumuskan pertanyaan, lalu pasang kendala",
+        "pasang kendala kebijakan, uji sensitivitas, susun sistem energi acuan, lalu rumuskan pertanyaan",
+        "isi parameter biaya, jalankan pemecah, lalu tentukan teknologi apa saja yang dimodelkan",
+        "rumuskan pertanyaan dan cakrawala, susun sistem energi acuan, isi parameter, pasang kendala, jalankan, lalu uji sensitivitas"
+      ],
+      "a": 3,
+      "x": "Pertanyaan dan cakrawala menentukan apa yang perlu dimodelkan, sehingga harus ditetapkan lebih dulu. Sesudah itu sistem energi acuan disusun, parameter diisi, kendala dipasang, model dijalankan, dan hasilnya diuji dengan sensitivitas. Menjalankan pemecah sebelum data dan kendala lengkap tidak menghasilkan apa-apa. Menentukan teknologi setelah model dijalankan membalik logika penyusunan."
+    },
+    {
+      "t": "prosedur",
+      "q": "Apa langkah pemeriksaan yang tepat sebelum hasil optimasi disajikan kepada pengambil keputusan?",
+      "o": [
+        "memeriksa neraca energi dan cadangan tiap tahun, melihat kendala yang mengikat, membandingkan tahun dasar dengan data, dan menguji asumsi biaya utama",
+        "memastikan total biaya adalah angka terkecil yang pernah dihasilkan model, lalu menyajikannya sebagai kepastian",
+        "menghapus skenario yang hasilnya berbeda agar pesan laporan tidak membingungkan",
+        "mengganti irisan waktu menjadi lebih kasar agar hasil tampak lebih sederhana"
+      ],
+      "a": 0,
+      "x": "Sebelum disajikan, hasil diperiksa kewajarannya: neraca energi dan cadangan terpenuhi, kendala yang mengikat dipahami, tahun dasar cocok dengan data, dan asumsi biaya utama diuji. Biaya terkecil bukan jaminan benar dan tidak boleh disajikan sebagai kepastian. Menghapus skenario yang berbeda menyembunyikan ketidakpastian. Irisan yang lebih kasar justru menambah galat, bukan menyederhanakan pesan."
+    }
+  ]
+}

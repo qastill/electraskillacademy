@@ -23,6 +23,8 @@ node tests/jalur-iso.test.mjs       # tanpa browser: jalur S24 ISO (30 modul, ka
 node tests/audit-gedung.test.mjs    # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji alur kasus di Chromium
 node tests/manajer-energi.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan lima kasus di Chromium
 node tests/pv-bess.test.mjs         # tanpa browser; dengan BASE=http://localhost:8080 ikut menjalankan lab PLTS + baterai di Chromium
+node tests/prakiraan-beban.test.mjs # tanpa browser; dengan BASE ikut membuka Lab Prakiraan Beban dan serah terima ke lab PLTS + baterai
+BASE=http://localhost:8080 node tests/daftar-slide.test.mjs  # daftar modul satu layar: slide per unit kerja, tombol Kembali
 node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhost:8080 ikut mengerjakan tiga kasus di Chromium
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
@@ -394,3 +396,29 @@ Menjaga mesin hitung `pv-bess-engine.js` dan halaman `pv-bess.html`:
   lab peran Perancang PLTS;
 - dengan `BASE`: tiga skenario, multi-tahun, pengoptimal, unggah CSV dan .xlsx,
   dan sizing di lebar 1280 dan 390 px tanpa galat dan tanpa luapan horizontal.
+
+### `prakiraan-beban.test.mjs` — Lab Prakiraan Beban (Energy Modeller)
+
+Menjaga mesin hitung `prakiraan-beban-engine.js` dan halaman `prakiraan-beban.html`:
+
+- kasus contoh Rote Ndao lolos pemeriksaan data dan berlabel angka contoh;
+- tren linear dan eksponensial tepat pada data buatan, Holt teredam lebih
+  landai dari Holt biasa; ekonometrik log-log memulihkan elastisitas yang
+  ditanam dan menandai multikolinearitas lewat VIF;
+- skenario berurutan rendah < dasar < tinggi, beban baru menambah energi;
+- uji balik tidak bocor (tahun yang ditahan tidak ikut melatih), MAPE dihitung
+  tangan, bobot gabungan berjumlah 1;
+- profil 8.760 jam: energi = jual + susut, faktor beban 0–1, kurva durasi
+  menurun; neraca daya defisit dan siaga N-1 dihitung tangan;
+- pendaftaran di Energy Modeller (S17), panduan, peran Analis Prakiraan Beban,
+  dan serah terima profil ke `pv-bess.html?dari=prakiraan`;
+- dengan `BASE`: semua tab di 1366 dan 390 px tanpa luapan, serah terima
+  memilih preset sistem pulau, tanpa galat.
+
+### `daftar-slide.test.mjs` — Daftar modul satu layar
+
+Daftar modul tiap peran dipecah menjadi slide per unit kerja (`daftar-slide.js`)
+dengan tombol "Berikutnya", chip unit, dan tombol panah. Diuji di 1280×720,
+1440×900, dan iPhone 12 untuk tiga Academy: dek muat di layar tanpa gulir,
+tanpa luapan horizontal, navigasi bekerja, kartu membuka modul, dan tombol
+Kembali di kepala halaman modul berwarna navy dengan teks emas.

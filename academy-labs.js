@@ -42,6 +42,8 @@
     S14: { vlab: [], calc: [] },
     S15: { vlab: ['power-elec'], calc: [] },
     S16: { vlab: ['control', 'micro', 'digital'], calc: [] },
+    // Energy Modeller: prakiraan beban dan model PLTS + baterai untuk sistem pulau.
+    S17: { sim: ['prakiraan-beban', 'pv-bess', 'load-forecast', 'regression-trend', 'ed-uc-s5'], vlab: ['power-sys'], calc: [] },
     // Nuclear: sistem kelistrikan PLTN, catu daya keselamatan, dan koordinasi proteksi.
     S18: { vlab: ['power-sys', 'measure'], calc: ['protection-coord'] },
     // Energy Policy: perencanaan sistem tenaga dan estimasi kebutuhan beban.
@@ -211,7 +213,8 @@
     'wlab-inst-1f-pe', 'wlab-gardu-induk', 'wlab-bess-dccoupled',
     'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
     'mrv-gedung', 'manajer-energi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
-    'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'loadflow-s20', 'pv-bess'
+    'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'loadflow-s20', 'pv-bess',
+    'prakiraan-beban'
   ]);
   const berpanduan = (id) => BERPANDUAN.has(id) || /^(wiring|capbank|world-electricity)-/.test(id);
   window.esaLabBerpanduan = berpanduan;

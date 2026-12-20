@@ -404,3 +404,89 @@
   .esa-ops-kepala h4{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.esa-ops summary:after{transition:none}}
+/* Daftar modul sebagai slide (daftar-slide.js): satu unit kerja per layar */
+.esa-deck{margin-top:4px}
+.esa-deck-bar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.esa-deck-prev{flex:none;width:42px;height:42px;border:1px solid #21352d40;border-radius:12px;background:#fff;color:#21352d;font:600 22px/1 var(--sans);cursor:pointer}
+.esa-deck-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}
+.esa-deck-chips::-webkit-scrollbar{display:none}
+.esa-deck-chip{flex:none;min-width:40px;height:36px;padding:0 11px;border:1px solid #21352d33;border-radius:10px;background:#fff;color:#21352d;font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.esa-deck-chip.ops{border-style:dashed;font-weight:600;color:#56635c}
+.esa-deck-chip.lanjut{min-width:28px;padding:0 8px;color:#56635c}
+.esa-deck-chip.lulus{background:#e7f3ea;border-color:#2f7d4f66;color:#1f5f3a}
+.esa-deck-chip.lulus:after{content:' ✓'}
+.esa-deck-chip.aktif{background:#1a1d2e;border-color:#1a1d2e;color:#f3e2b8;border-style:solid}
+.esa-deck-next{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border:0;border-radius:12px;background:#b8944e;color:#1a1206;font:700 14px/1.2 var(--sans);cursor:pointer;box-shadow:0 2px 8px #1a1d2e26;max-width:46%}
+.esa-deck-next-teks{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esa-deck-next:hover:not(:disabled){filter:brightness(1.08)}
+.esa-deck-prev:hover:not(:disabled){background:#f3f0e8}
+.esa-deck-prev:disabled,.esa-deck-next:disabled{opacity:.38;cursor:default;box-shadow:none}
+.esa-deck-prev:focus-visible,.esa-deck-next:focus-visible,.esa-deck-chip:focus-visible,.esa-deck-track:focus-visible{outline:3px solid #b8944e;outline-offset:2px}
+.esa-deck-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .2s ease;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:14px}
+.esa-deck-track::-webkit-scrollbar{display:none}
+.esa-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:2px}
+.esa-deck .esa-kp+.esa-kp,.esa-deck .esa-ops+.esa-ops{margin-top:0}
+.esa-deck .esa-ops{margin:0}
+.esa-deck .esa-kp-head{margin:0 0 12px;padding:10px 16px}
+.esa-deck .esa-kp-no{width:46px;height:46px}
+.esa-deck-on .journey-episodes{margin-bottom:10px}
+.esa-deck .esa-kp-teks p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.esa-deck-bagian{text-transform:none;letter-spacing:0;font-weight:600;color:#ffffffb3}
+.esa-deck .esa-modgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:0}
+.esa-deck .crs-card-cat,.esa-deck .crs-card-track{display:none}
+/* Bagian opsional di slide: daftar ringkas tanpa sampul supaya 13 modul muat satu layar */
+.esa-deck .esa-ops .esa-modgrid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
+.esa-deck .esa-ops .crs-thumb{display:none}
+.esa-deck .esa-ops .crs-card{padding:8px 10px;border:1px solid #21352d26;border-radius:10px;background:#fff}
+.esa-deck .esa-ops .crs-card:hover{border-color:#b8944e}
+.esa-deck .esa-ops .crs-card-title{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.esa-deck .esa-ops .crs-card-meta{margin-top:3px;font-size:11px}
+.esa-deck .esa-ops summary{padding:10px 14px}
+.esa-deck-giz .esa-giz-head{margin-top:0}
+@media(max-width:600px){
+  .esa-deck-bar{gap:6px}
+  .esa-deck-prev{width:38px}
+  .esa-deck-next{padding:0 12px;font-size:13px;max-width:44%}
+  .has-journey .esa-deck .esa-modgrid,.esa-deck .esa-modgrid{display:grid;grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;gap:10px;overflow:visible;padding-bottom:0}
+  .esa-deck .crs-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+  .esa-deck .crs-thumb{border-radius:10px}
+  .esa-deck .crs-hook,.esa-deck .crs-play,.esa-deck .crs-badge-src,.esa-deck .crs-badge-dur{display:none}
+  .esa-deck .crs-card-title{font-size:14px;line-height:1.35;margin:0}
+  .esa-deck .crs-card-body{padding:0;min-width:0}
+  .esa-deck .esa-ops .crs-card{display:block}
+  .esa-deck .esa-kp-head{padding:10px 12px;gap:10px;margin-bottom:10px}
+  .esa-deck .esa-kp-teks h4{font-size:.98rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .esa-deck .esa-kp-teks p{display:none}
+}
+/* HP: rapatkan kepala halaman Teori supaya satu slide muat tanpa scroll */
+@media(max-width:600px){
+  #view-jalur:has(.esa-deck-on) .jalur-levels{padding-top:10px!important}
+  #view-jalur:has(.esa-deck-on) .jalur-title-compact{margin-bottom:8px!important}
+  #view-jalur:has(.esa-deck-on) .jalur-breadcrumb{margin-bottom:0!important}
+  .esa-deck-on.lvlpanel{margin-top:0!important}
+  #level-list:has(.esa-deck-on) .jl-kepala{gap:8px 10px;margin-bottom:8px!important;padding:10px 12px}
+  #level-list:has(.esa-deck-on) .jl-kepala .journey-eyebrow{display:none}
+  #level-list:has(.esa-deck-on) .jl-kepala h2{font-size:18px}
+  #level-list:has(.esa-deck-on) .jl-kembali{padding:4px 10px 4px 7px;font-size:11px}
+  #level-list:has(.esa-deck-on) .jl-sakelar button{padding:6px 8px;font-size:12px}
+  #level-list:has(.esa-deck-on) .jl-sakelar button svg{width:15px;height:15px}
+  .esa-deck-on.lvlpanel{padding:12px}
+  .esa-deck-on .journey-episodes{flex-wrap:nowrap;margin:0 0 10px;gap:8px}
+  .esa-deck-on .journey-episodes h3{font-size:19px;margin:0;white-space:nowrap}
+  .esa-deck-on .jl-episodes-aksi{gap:8px;flex-wrap:nowrap}
+  .has-journey .esa-deck-on .jl-episodes-aksi>span:after{content:none}
+  .esa-deck-on .jl-episodes-aksi>span{font-size:11px;white-space:nowrap}
+  .esa-deck-on .jl-lanjut{padding:7px 10px;font-size:12px;white-space:nowrap}
+  #level-list:has(.esa-deck-on) .jl-kepala h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .esa-deck-on .journey-episodes h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .esa-deck-on .jl-episodes-aksi{width:100%;justify-content:space-between}
+  .esa-deck .esa-kp-head{flex-wrap:nowrap}
+  .esa-deck .esa-kp-no{width:38px;height:38px}
+  .esa-deck .esa-kp-teks{flex-basis:auto}
+  .esa-deck .esa-kp-teks small{font-size:.66rem}
+  .esa-deck .esa-kp-lulus{margin-left:0;padding:4px 8px;font-size:.72rem}
+  .esa-deck-bar{margin-bottom:10px}
+  .esa-deck-chip{height:32px;min-width:34px;padding:0 9px}
+  .esa-deck-prev,.esa-deck-next{min-height:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.esa-deck-chip,.esa-deck-track{transition:none}}
