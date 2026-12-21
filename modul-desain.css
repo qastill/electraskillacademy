@@ -565,3 +565,105 @@
   .esa-kat-item > summary { padding: 12px; gap: 4px 10px; }
   .esa-kat-no { width: 34px; height: 34px; }
 }
+
+/* ---------- Video pendukung dari YouTube (di bawah video utama) ---------- */
+#view-modul .video-terkait {
+  margin: 0 32px 30px;
+  padding: 20px 22px 16px;
+  background: var(--d-cream);
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  border-radius: 12px;
+}
+#view-modul .vt-kepala h3 {
+  font-family: var(--d-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--d-ink);
+  margin: 0 0 4px;
+  text-wrap: balance;
+}
+#view-modul .vt-kepala p {
+  max-width: 68ch;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--d-ink-2);
+}
+#view-modul .vt-daftar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+/* Tiap video satu baris: gambar kecil di kiri, keterangan di kanan. Video
+   yang sedang diputar melebar penuh dengan keterangan di bawahnya. */
+#view-modul .vt-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: start;
+}
+#view-modul .vt-item.is-main { grid-template-columns: minmax(0, 1fr); }
+#view-modul .vt-item + .vt-item { padding-top: 14px; border-top: 1px solid var(--d-line); }
+#view-modul .vt-putar,
+#view-modul .vt-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--d-navy-900);
+}
+#view-modul .vt-putar { padding: 0; border: 0; cursor: pointer; }
+#view-modul .vt-putar[hidden] { display: none; }
+#view-modul .vt-putar img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+#view-modul .vt-putar:hover img { transform: scale(1.03); }
+#view-modul .vt-putar:focus-visible { outline: none; box-shadow: var(--d-ring); }
+#view-modul .vt-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 19, 31, 0.78);
+  color: var(--d-gold-400);
+}
+#view-modul .vt-durasi {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(17, 19, 31, 0.82);
+  color: #fff;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+#view-modul .vt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#view-modul .vt-teks p { margin: 0; }
+#view-modul .vt-ket { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--d-ink); }
+#view-modul .vt-judul { margin-top: 2px !important; font-size: 12.5px; line-height: 1.45; color: var(--d-ink-3); overflow-wrap: anywhere; }
+#view-modul .vt-meta { margin-top: 4px !important; font-size: 12px; color: var(--d-ink-mute); }
+#view-modul .vt-meta a,
+#view-modul .vt-sumber a {
+  color: var(--d-gold-700);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 169, 110, 0.65);
+  text-underline-offset: 3px;
+}
+#view-modul .vt-sumber { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--d-ink-mute); }
+@media (max-width: 640px) {
+  #view-modul .video-terkait { margin: 0 12px 22px; padding: 16px 14px 12px; }
+  #view-modul .vt-item { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-modul .vt-putar img { transition: none; }
+}

@@ -41,6 +41,7 @@ node tests/seo-kurikulum-peran.test.mjs # tanpa browser: halaman SEO, llms.txt, 
 node tests/institusi.test.mjs          # tanpa browser: halaman /institusi/ tanpa harga karangan, dengan disclaimer, WA sebagai teks, masuk sitemap dan footer
 node tests/materi-tambahan.test.mjs   # tanpa browser: modul tambahan (6T.11 pembiayaan hijau) lolos cek format dan terpasang di S19; dengan ESA_URL ikut membuka tab Materi dan kuisnya
 ESA_URL=http://127.0.0.1:8080 node tests/ringkasan-kursus.test.mjs # browser: ringkasan program per peran (Acuan/Metode/Durasi/Sertifikat), halaman Detail program, data program-peran, kolom cari katalog, tombol sebaris "Semua peran" di ponsel
+node tests/video-terkait.test.mjs     # tanpa browser: data video pendukung YouTube per modul (id, kode modul, maks 3, tanpa duplikat/bahasa Persia); dengan ESA_URL ikut membuka modul: bagian di bawah video utama, putar di tempat, ganti modul, HP
 node tests/akses-lintas-perangkat.test.mjs # tanpa browser/jaringan; dengan ESA_URL=http://localhost:8080 ikut menguji login di perangkat baru: akun berbayar tidak diminta bayar lagi
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
 
