@@ -3719,9 +3719,16 @@ html.esa-pop-buka{overflow:hidden}
 <!-- ========================================================== -->
 <!-- SIMULATOR MODAL (dynamic content based on which sim opened)-->
 <!-- ========================================================== -->
-<div class="sim-modal" id="sim-modal" onclick="if(event.target===this) closeSimulator()">
-  <div class="sim-modal-inner">
-    <button class="sim-modal-close" onclick="closeSimulator()" aria-label="Tutup">×</button>
+<!-- Praktik dibuka sebagai HALAMAN satu layar penuh (bukan pop-up): bilah atas
+     berisi Kembali + judul lab, isinya memakai seluruh lebar layar. Tombol
+     Kembali di peramban juga menutupnya (lihat esaSimBuka / closeSimulator). -->
+<div class="sim-modal" id="sim-modal" role="dialog" aria-modal="true" aria-labelledby="sim-page-title">
+  <div class="sim-page-bar">
+    <button type="button" class="sim-page-back" onclick="closeSimulator()" aria-label="Kembali ke halaman sebelumnya"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 8H1m5-5L1 8l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kembali</span></button>
+    <div class="sim-page-head"><span class="sim-page-kicker">Praktik</span><span class="sim-page-title" id="sim-page-title">Lab</span></div>
+    <button type="button" class="sim-page-fs" id="sim-page-fs" onclick="esaSimLayarPenuh()" aria-label="Tampilkan layar penuh" hidden><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Layar penuh</span></button>
+  </div>
+  <div class="sim-modal-inner" id="sim-page-body">
     <div id="sim-modal-content"><!-- injected dynamically --></div>
   </div>
 </div>
@@ -5688,8 +5695,7 @@ function openCalculator(calcId) {
   else if (calcId === 'arc-flash') content.innerHTML = getArcFlashHTML();
   else if (calcId === 'max-demand') content.innerHTML = getMaxDemandHTML();
   else if (calcId === 'protection-coord') content.innerHTML = getProtectionHTML();
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  esaSimBuka(c.name || 'Kalkulator', 'Kalkulator');
 }
 
 const PRAKTIKUM_CLASSES = [
@@ -5907,9 +5913,8 @@ function openVirtualLab(labId) {
   const content = document.getElementById('sim-modal-content');
   const modal = document.getElementById('sim-modal');
   if (!content || !modal) return;
-  content.innerHTML = `<iframe src="vlab-id.html?lab=${encodeURIComponent(labId)}" title="Virtual Labs Ketenagalistrikan" loading="lazy" style="width:100%;height:86vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  content.innerHTML = `<iframe class="sim-page-frame" src="vlab-id.html?lab=${encodeURIComponent(labId)}" title="Virtual Labs Ketenagalistrikan" loading="lazy" style="width:100%;height:86vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
+  esaSimBuka('Virtual Lab Ketenagalistrikan', 'Virtual Lab');
 }
 
 function renderPraktikum() {
@@ -6257,9 +6262,8 @@ function openExternalSim() {
   const content = document.getElementById('sim-modal-content');
   const modal = document.getElementById('sim-modal');
   if (!content || !modal) return;
-  content.innerHTML = `<iframe src="${esaSimUrl()}" title="ElectraSim 3D" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:86vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  content.innerHTML = `<iframe class="sim-page-frame" src="${esaSimUrl()}" title="ElectraSim 3D" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:86vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
+  esaSimBuka('ElectraSim 3D', 'Simulator 3D');
 }
 
 // Bilah di atas papan untuk simulator pihak ketiga (entri SIMULATORS dengan
@@ -6287,10 +6291,8 @@ function openSimulator(simId) {
   // duluan supaya klik terasa langsung merespons, lalu fungsi ini dipanggil
   // ulang begitu berkasnya siap.
   if (!window.SIM_BUILDERS || !window.LAB_PANDUAN) {
-    content.innerHTML = '<div style="padding:64px 24px;text-align:center;color:rgba(245,240,230,0.6);font-size:14px;letter-spacing:0.04em">Menyiapkan lab…</div>';
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    document.body.classList.add('esa-modal-open');
+    content.innerHTML = '<div class="sim-page-loading">Menyiapkan lab…</div>';
+    esaSimBuka(sim.name, 'Praktik', simId);
     esaLoadSimBuilders(function () { openSimulator(simId); });
     return;
   }
@@ -6304,7 +6306,7 @@ function openSimulator(simId) {
   else if (simId === 'inst-lighting') body = getLightingHTML();
   else if (simId === 'inst-vdrop') body = getVoltageDropHTML();
   else if (simId === 'inst-mcb') body = getMCBCoordHTML();
-  else if (sim.embed) body = (sim.eksternal ? _esaEksternalBar(sim) : '') + `<iframe src="${sim.embed}" title="${sim.name}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
+  else if (sim.embed) body = (sim.eksternal ? _esaEksternalBar(sim) : '') + `<iframe class="sim-page-frame" src="${sim.embed}" title="${sim.name}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
   else if (window.SIM_BUILDERS && window.SIM_BUILDERS[simId]) body = window.SIM_BUILDERS[simId].html();
 
   // Banner gambar representatif (bukan emoji) di tiap halaman simulator
@@ -6349,9 +6351,7 @@ function openSimulator(simId) {
   const papan = (typeof window.esaLabBoardHTML === 'function') ? window.esaLabBoardHTML(simId, body) : body;
   content.innerHTML = banner + about + (parts ? parts.atas : '') + papan + (parts ? parts.bawah : '') + tutor;
 
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  document.body.classList.add('esa-modal-open'); // sembunyikan tombol melayang & bilah CTA
+  esaSimBuka(sim.name, 'Praktik', simId);
 
   // Initialize simulator after DOM insertion
   setTimeout(() => {
@@ -6367,17 +6367,122 @@ function openSimulator(simId) {
   }, 50);
 }
 
-function closeSimulator() {
+// ── Halaman praktik satu layar penuh ─────────────────────────────
+// Semua pembuka (simulator, virtual lab, kalkulator, ElectraSim 3D) memanggil
+// esaSimBuka(). Halaman ini menutupi seluruh layar dengan bilah Kembali di
+// atas, dan mendapat entri riwayat sendiri: tombol Kembali di peramban/HP
+// menutup praktik, bukan meninggalkan situs. Simulator juga punya alamat
+// sendiri (#praktik/<id>) sehingga bisa dibuka ulang atau dibagikan.
+var _esaSimFokusAsal = null;
+function esaSimBuka(judul, jenis, simId) {
+  const modal = document.getElementById('sim-modal');
+  if (!modal) return;
+  const t = document.getElementById('sim-page-title');
+  if (t) t.textContent = judul || 'Lab';
+  const k = modal.querySelector('.sim-page-kicker');
+  if (k) k.textContent = jenis || 'Praktik';
+  const fs = document.getElementById('sim-page-fs');
+  if (fs) fs.hidden = !(document.fullscreenEnabled && modal.requestFullscreen);
+  const sudahTerbuka = modal.classList.contains('active');
+  if (!sudahTerbuka) {
+    _esaSimFokusAsal = document.activeElement;
+    modal.classList.add('active');
+    document.documentElement.classList.add('esa-sim-page');
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('esa-modal-open'); // sembunyikan tombol melayang & bilah CTA
+    try {
+      const alamat = simId ? '#praktik/' + encodeURIComponent(simId) : location.pathname + location.search;
+      if (history.state && history.state.esaSim) history.replaceState({ esaSim: 1 }, '', alamat);
+      else history.pushState({ esaSim: 1 }, '', alamat);
+    } catch (e) {}
+    const back = modal.querySelector('.sim-page-back');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  const body = document.getElementById('sim-page-body');
+  if (body) body.scrollTop = 0;
+}
+function _esaSimTutup() {
   const modal = document.getElementById('sim-modal');
   if (modal) modal.classList.remove('active');
+  document.documentElement.classList.remove('esa-sim-page');
   document.body.style.overflow = '';
   document.body.classList.remove('esa-modal-open');
+  if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
   // PENTING: kosongkan isi modal agar iframe simulator 3D (WebGL) benar-benar
   // dibongkar. Tanpa ini, iframe tetap hidup di DOM & loop render WebGL terus
   // jalan di latar (PowerSaveBlocker aktif, memori GPU tertahan) → Chrome crash.
   const content = document.getElementById('sim-modal-content');
   if (content) content.innerHTML = '';
+  if (_esaSimFokusAsal && document.contains(_esaSimFokusAsal)) { try { _esaSimFokusAsal.focus({ preventScroll: true }); } catch (e) {} }
+  _esaSimFokusAsal = null;
 }
+function closeSimulator() {
+  const modal = document.getElementById('sim-modal');
+  const terbuka = modal && modal.classList.contains('active');
+  _esaSimTutup();
+  if (!terbuka) return;
+  // Buang entri riwayat milik halaman praktik supaya Kembali berikutnya tidak
+  // membuka praktik yang sudah ditutup.
+  try {
+    if (history.state && history.state.esaSim) history.back();
+    else if (/^#praktik\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  } catch (e) {}
+}
+function esaSimLayarPenuh() {
+  const modal = document.getElementById('sim-modal');
+  if (!modal || !modal.requestFullscreen) return;
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  modal.requestFullscreen().catch(function () {});
+}
+window.addEventListener('popstate', function (e) {
+  const modal = document.getElementById('sim-modal');
+  if (modal && modal.classList.contains('active') && !(e.state && e.state.esaSim)) _esaSimTutup();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape' || document.fullscreenElement) return;
+  const modal = document.getElementById('sim-modal');
+  if (modal && modal.classList.contains('active')) closeSimulator();
+});
+document.addEventListener('fullscreenchange', function () {
+  const fs = document.getElementById('sim-page-fs');
+  if (!fs) return;
+  const on = !!document.fullscreenElement;
+  const lbl = fs.querySelector('span');
+  if (lbl) lbl.textContent = on ? 'Keluar layar penuh' : 'Layar penuh';
+  fs.setAttribute('aria-label', on ? 'Keluar dari layar penuh' : 'Tampilkan layar penuh');
+});
+// Tautan jangkar (#…) di dalam lab tidak boleh mengganti alamat halaman,
+// karena itu akan dibaca sebagai "Kembali" dan menutup praktik.
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('#sim-modal a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  const el = id && document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+// Alamat #praktik/<id> langsung membuka lab itu (mis. tautan yang dibagikan).
+function esaSimDariAlamat() {
+  const m = /^#praktik\/(.+)$/.exec(location.hash || '');
+  if (!m) return;
+  let id = m[1];
+  try { id = decodeURIComponent(id); } catch (e) {}
+  if (typeof SIMULATORS === 'undefined' || !SIMULATORS.some(function (s) { return s.id === id && s.working; })) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return;
+  }
+  const modal = document.getElementById('sim-modal');
+  if (modal && modal.classList.contains('active')) return;
+  // Entri dasar tanpa hash di bawah entri praktik, supaya Kembali menutupnya.
+  // (Saat maju lagi lewat riwayat, entri praktiknya sudah ada: pakai ulang.)
+  if (!(history.state && history.state.esaSim)) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  openSimulator(id);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', esaSimDariAlamat);
+else setTimeout(esaSimDariAlamat, 0);
+window.addEventListener('hashchange', esaSimDariAlamat);
 
 // Tujuh simulator generasi pertama (Ohm, 3 fasa, kabel, PLTS, penerangan,
 // jatuh tegangan, koordinasi MCB) beserta helper _lab* kini ikut di

@@ -9,6 +9,7 @@ node tests/quiz-integrity.test.mjs   # tanpa browser
 node tests/quiz-coverage.test.mjs    # tanpa browser
 node tests/quiz-kejelasan.test.mjs   # tanpa browser
 node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalur>.js termuat dan hanya berisi modul asli; dengan ESA_URL ikut membuka modul S9 dan S23 dan memastikan hanya berkas Academy asal yang dimuat dan soalnya tampil
+node tests/praktik-halaman.test.mjs   # praktik dibuka sebagai halaman satu layar penuh (bukan pop-up); dengan ESA_URL ikut menguji layar penuh di desktop dan HP, alamat #praktik/<id>, tombol Kembali peramban dan bilah, Esc, dan tautan langsung
 node tests/academy-labs.test.mjs     # tanpa browser
 node tests/lab-handson.test.mjs      # tanpa browser
 node tests/aset-ringan.test.mjs      # tanpa browser
