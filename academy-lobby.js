@@ -227,6 +227,77 @@
       card.append(main, go); choices.append(card);
     });
   });
+  // Kolom cari: menyaring Academy dan peran kerja di semua kategori.
+  // Indeks dibuat saat pertama mengetik; hasil hanya dirakit bila ada kata
+  // kunci, jadi beranda tidak menambah banyak elemen.
+  const search = document.createElement('div'); search.className = 'academy-search';
+  const q = document.createElement('input');
+  q.type = 'search'; q.id = 'academy-q'; q.autocomplete = 'off'; q.enterKeyHint = 'search';
+  q.placeholder = 'Cari Academy atau peran, mis. surya, audit, PLC';
+  q.setAttribute('aria-label', 'Cari Academy atau peran kerja'); q.setAttribute('aria-controls', 'academy-hasil');
+  const hasil = document.createElement('div'); hasil.id = 'academy-hasil'; hasil.className = 'academy-hasil'; hasil.hidden = true;
+  search.append(q); pane.prepend(search); pane.append(hasil);
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  let indeks = null;
+  const buatIndeks = () => {
+    const isi = [];
+    ids.forEach(id => {
+      const c = careers[id], soon = isSoon(id);
+      isi.push({ jenis: 'academy', id, judul: ACADEMY_NAMES[id], label: 'Academy · ' + categoryName(id) + (soon ? ' · segera hadir' : ''), soon,
+        kunci: norm([ACADEMY_NAMES[id], c[0], c[1], categoryName(id)].join(' ')) });
+      if (soon) return;
+      (window.esaPeranJalur?.(id) || []).forEach(p => {
+        const jenjang = (window.ESA_JENJANG || {})[p.jenjang] || '';
+        isi.push({ jenis: 'peran', id, level: p.id, judul: p.name, label: 'Peran' + (jenjang ? ' ' + jenjang : '') + ' · ' + ACADEMY_NAMES[id],
+          kunci: norm([p.name, p.subtitle, ACADEMY_NAMES[id], c[0]].join(' ')) });
+      });
+    });
+    return isi;
+  };
+  const cari = teks => {
+    const kata = norm(teks).split(' ').filter(Boolean);
+    if (!kata.length) return [];
+    indeks = indeks || buatIndeks();
+    return indeks.map(x => {
+      if (!kata.every(k => x.kunci.includes(k))) return null;
+      const judul = norm(x.judul);
+      const skor = (judul.startsWith(kata[0]) ? 3 : 0) + kata.filter(k => judul.includes(k)).length * 2 + (x.jenis === 'academy' ? 1 : 0) - (x.soon ? 2 : 0);
+      return { x, skor };
+    }).filter(Boolean).sort((a, b) => b.skor - a.skor).map(r => r.x);
+  };
+  const tampilkanHasil = () => {
+    const teks = q.value.trim();
+    const aktif = teks.length > 0;
+    picker.classList.toggle('is-searching', aktif);
+    guide.hidden = choices.hidden = aktif; hasil.hidden = !aktif;
+    if (!aktif) { hasil.innerHTML = ''; return; }
+    const r = cari(teks);
+    const nA = r.filter(x => x.jenis === 'academy').length, nP = r.length - nA;
+    hasil.innerHTML = `<p class="academy-hasil-info" role="status">${r.length ? `${nA} Academy dan ${nP} peran cocok dengan “${esc(teks)}”` : `Tidak ada yang cocok dengan “${esc(teks)}”. Coba kata lain, mis. listrik, baterai, karbon.`}</p>`
+      + (r.length ? `<ul class="academy-hasil-list">${r.slice(0, 30).map((x, i) => `<li><button type="button" class="academy-hasil-item${x.jenis === 'peran' ? ' is-peran' : ''}" data-i="${i}" style="--c:${careers[x.id][2]}"><small>${esc(x.label)}</small><span>${esc(x.judul)}</span></button></li>`).join('')}</ul>` : '');
+    hasil._r = r;
+  };
+  hasil.addEventListener('click', e => {
+    const b = e.target.closest('.academy-hasil-item'); if (!b) return;
+    const x = (hasil._r || [])[+b.dataset.i]; if (!x) return;
+    if (x.jenis === 'academy' && x.soon) { q.value = ''; tampilkanHasil(); select(x.id); return; }
+    window.openJalur?.(x.id, x.jenis === 'peran' ? { level: x.level } : {});
+  });
+  q.addEventListener('input', tampilkanHasil);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; tampilkanHasil(); }
+    if (e.key === 'Enter') { e.preventDefault(); hasil.querySelector('.academy-hasil-item')?.click(); }
+    if (e.key === 'ArrowDown') { const b = hasil.querySelector('.academy-hasil-item'); if (b) { e.preventDefault(); b.focus(); } }
+  });
+  hasil.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const bs = [...hasil.querySelectorAll('.academy-hasil-item')], i = bs.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === 'ArrowUp' && i === 0) q.focus(); else bs[Math.min(bs.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
+  tabs.addEventListener('click', () => { if (q.value) { q.value = ''; tampilkanHasil(); } }, true);
+  window.esaLobbyCari = teks => { q.value = teks || ''; tampilkanHasil(); };
   function renderGuide(cat) {
     guide.innerHTML = `<span class="academy-picker-step"><b>2</b> <span class="academy-step-verb">Pilih</span> Academy <span class="academy-guide-cat">· ${esc(cat.name)}</span></span>
       <p class="academy-guide-lead">${cat.learn ? `Untuk kamu yang mau belajar <em>${esc(cat.learn)}</em> dan jadi ahli <em>${esc(cat.expert)}</em>.` : esc(cat.desc || cat.name)}</p>
