@@ -18,8 +18,10 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 const wadah = (html.match(/<div class="sim-modal" id="sim-modal"[\s\S]*?<div id="sim-modal-content">/) || [''])[0];
 cek(wadah, 'wadah #sim-modal ada');
-cek(/class="sim-page-back"[^>]*onclick="closeSimulator\(\)"/.test(wadah), 'bilah atas punya tombol Kembali');
-cek(/id="sim-page-title"/.test(wadah), 'bilah atas menampilkan judul lab');
+// Bilah atas dirakit saat lab pertama dibuka (beranda tidak menanggung nodenya).
+const bilah = (html.match(/const _ESA_SIM_BAR = [\s\S]*?';\n/) || [''])[0];
+cek(/class="sim-page-back"[^>]*onclick="closeSimulator\(\)"/.test(bilah), 'bilah atas punya tombol Kembali');
+cek(/id="sim-page-title"/.test(bilah), 'bilah atas menampilkan judul lab');
 cek(!/event\.target===this/.test(wadah), 'klik di luar isi tidak menutup (bukan pop-up lagi)');
 for (const f of ['openSimulator', 'openVirtualLab', 'openCalculator', 'openExternalSim']) {
   const badan = (html.match(new RegExp('function ' + f + '\\([^)]*\\) \\{[\\s\\S]*?\\n\\}')) || [''])[0];
@@ -66,6 +68,19 @@ if (BASE) {
     await p.click('.sim-page-back'); await p.waitForTimeout(300);
     k = await keadaan();
     cek(!k.buka && k.isi === 0 && k.hash === '', `${nama}: tombol Kembali di bilah menutup praktik dan membersihkan alamat`);
+
+    // Tutup lalu langsung buka lab lain: popstate dari Kembali yang datang
+    // belakangan tidak boleh menutup lab yang baru dibuka.
+    const id2 = await p.evaluate((i) => SIMULATORS.find((s) => s.working && !s.embed && s.id !== i).id, id);
+    await p.evaluate((i) => openSimulator(i), id);
+    await p.waitForFunction(() => document.getElementById('sim-modal').classList.contains('active'));
+    await p.evaluate((i) => { closeSimulator(); openSimulator(i); }, id2);
+    await p.waitForTimeout(600);
+    k = await keadaan();
+    cek(k.buka && k.isi > 0 && k.hash === '#praktik/' + id2, `${nama}: tutup lalu langsung buka lab lain tetap membuka lab baru (${JSON.stringify(k)})`);
+    await p.goBack(); await p.waitForTimeout(300);
+    k = await keadaan();
+    cek(!k.buka && k.hash === '', `${nama}: Kembali sesudahnya menutup lab baru itu`);
 
     await p.evaluate(() => openVirtualLab('ohm'));
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
