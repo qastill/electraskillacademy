@@ -157,7 +157,11 @@
     document.getElementById('academy-jalur').textContent = id.slice(1).padStart(2, '0');
     document.getElementById('academy-panel-name').textContent = ACADEMY_NAMES[id];
     if (panelPhoto) {
-      panelPhoto.src = card?.photo || '';
+      panelPhoto.style.visibility = 'hidden';
+      panelPhoto.onload = () => { panelPhoto.style.visibility = 'visible'; };
+      panelPhoto.onerror = () => { panelPhoto.style.visibility = 'hidden'; };
+      if (card?.photo) panelPhoto.src = card.photo;
+      else panelPhoto.removeAttribute('src');
       panelPhoto.alt = 'Suasana kerja ' + (c ? c[0].toLowerCase() : ACADEMY_NAMES[id]);
     }
     const modules = window.esaTrackModuleCount?.(id) || 0;
@@ -196,7 +200,7 @@
   const intro = lobby.querySelector('.lobby-intro');
   const count = new Set(cats.flatMap(group => group.ids)).size;
   intro.querySelector('.lobby-eyebrow').textContent = 'Electra Skill Academy';
-  intro.querySelector('h1').innerHTML = 'Kamu mau jadi <em>ahli apa?</em>';
+  intro.querySelector('h1').innerHTML = 'Kamu mau jadi <em>ahli&nbsp;apa?</em>';
   intro.querySelector('.lobby-sub').textContent = 'Jelajahi ' + count + ' jalur karier di ' + cats.length + ' bidang energi. Pilih profesi untuk melihat materi belajarnya.';
   const stepText = document.querySelector('.esa-flow-steps li:nth-child(2) p');
   if (stepText) stepText.textContent = stepText.textContent.replace('16 jalur di lobby beranda', count + ' jalur di beranda');
