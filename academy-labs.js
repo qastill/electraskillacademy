@@ -78,6 +78,116 @@
     S24_L6: { sim: ['mrv-gedung'] }
   };
 
+  // Pengayaan per peran: latihan dari Katalog Praktik (Bengkel Listrik,
+  // skenario VoltaSim, simulator ElectraSim, lab Wiring lain) yang relevan
+  // dengan peran itu. Tampil di bawah lab utama dengan label "Pengayaan" dan
+  // TIDAK dihitung untuk sertifikat Kelulusan Pelatihan (esaAcademyPracticeWajib
+  // hanya membaca lab utama), jadi syarat peserta yang sedang berjalan tetap.
+  // Kode memakai format Katalog Praktik (praktik-katalog.js): id SIMULATORS,
+  // 'volta-<id>', 'es-<id>', 'vlab-<id>'. Kunci: jalur_peran. Tampilan tanpa
+  // peran (Praktik bidang) memakai gabungan semua peran di jalur itu.
+  // tests/praktik-peran.test.mjs memastikan setiap kode bisa dibuka.
+  const PENGAYAAN = {
+    // Instalasi Bangunan
+    S1_P1: ['bengkel-motor', 'volta-rumah', 'volta-kwh', 'volta-soket', 'volta-tukar', 'volta-silang', 'volta-mcb1', 'es-pa4'],
+    S1_P2: ['es-pa5', 'es-pa4', 'es-pa2', 'wlab-mdp-sdp', 'wlab-panel-mdp', 'es-t9'],
+    S1_P3: ['wlab-mdp-sdp', 'wlab-panel-mdp', 'volta-rumah', 'es-pa5', 'wlab-tns-3f'],
+    // Industrial
+    S2_P1: ['bengkel-motor', 'wlab-star-delta', 'wlab-fwd-rev', 'volta-motor3', 'volta-dol', 'es-t2'],
+    S2_P2: ['es-t2', 'es-pa5', 'es-t6', 'wlab-power-monitor', 'es-pa2'],
+    S2_P3: ['es-t6', 'wlab-power-monitor', 'harmonics-thd', 'anomaly-zscore', 'es-t8'],
+    S2_P4: ['es-t16', 'bengkel-motor', 'pid-tuning', 'vlab-control', 'vlab-digital'],
+    // Distribusi
+    S3_P1: ['volta-dist-trafo', 'es-t3', 'wlab-ocr-gfr', 'es-t8'],
+    S3_P2: ['es-t3', 'es-t4', 'es-pa2', 'es-t5', 'wlab-gardu-distribusi'],
+    S3_P3: ['es-t3', 'es-t5', 'wlab-smart-metering', 'es-pa2'],
+    // Transmisi
+    S4_P1: ['wlab-diff-87t', 'es-t4', 'wlab-ocr-gfr', 'es-t8'],
+    S4_P2: ['es-t4', 'wlab-ocr-gfr', 'es-pa2', 'manuver-sutet'],
+    S4_P3: ['es-pa2', 'es-pa6', 'aliran-daya'],
+    // Power System Studies
+    S20_P1: ['es-pa2', 'es-pa6', 'loadflow-s3'],
+    S20_P2: ['es-pa2', 'es-pa6', 'es-t4', 'es-pa7', 'es-pa8'],
+    S20_P3: ['es-pa6', 'es-pa8', 'es-pa7', 'es-pa10'],
+    // K3 Listrik
+    S8_P1: ['es-t8', 'wlab-earthing', 'wlab-tns-3f', 'volta-soket'],
+    S8_P2: ['es-t8', 'volta-soket', 'wlab-inst-1f-pe', 'loto-sequence'],
+    S8_P3: ['es-t8', 'wlab-earthing', 'wlab-tns-3f'],
+    // Kendaraan Listrik
+    S12_P1: ['volta-ev-ac', 'es-t12', 'volta-soket'],
+    S12_P2: ['es-t12', 'volta-ev-ac', 'es-pa5', 'wlab-spklu-dc'],
+    S12_P3: ['es-t12', 'es-pa10', 'wlab-spklu-dc'],
+    // Data Center
+    S23_P1: ['wlab-mdp-sdp', 'wlab-ats', 'volta-bess-bms', 'wlab-tns-3f'],
+    S23_P2: ['es-pa5', 'es-pa2', 'wlab-mdp-sdp', 'wlab-bess'],
+    S23_P3: ['wlab-ats', 'wlab-mdp-sdp', 'wlab-tns-3f', 'vlab-measure'],
+    // Solar PV
+    S10_P1: ['volta-plts-string', 'volta-plts-combiner', 'volta-plts-ongrid', 'es-t10', 'pv-string'],
+    S10_P2: ['es-t10', 'es-pa3', 'es-pa1', 'volta-plts-ongrid', 'wlab-pv-gridtie'],
+    S10_P3: ['es-pa3', 'es-pa9', 'es-pa1', 'es-t10', 'pv-bess'],
+    // BESS
+    S15_P1: ['volta-bess-series', 'volta-bess-parallel', 'volta-bess-bms', 'wlab-bess-dccoupled'],
+    S15_P2: ['es-t15', 'volta-bess-bms', 'bess-jaringan', 'pv-bess'],
+    S15_P3: ['es-t15', 'es-pa7', 'pv-bess'],
+    // Pembangkitan
+    S7_P1: ['es-t7', 'dispatch-unit', 'es-t8'],
+    S7_P2: ['es-t7', 'dispatch-unit', 'es-pa7', 'es-pa8'],
+    S7_P3: ['es-pa10', 'es-pa8', 'es-pa1', 'ed-uc-s7'],
+    // Panas Bumi
+    S21_P1: ['gen-sinkron', 'wlab-gen-sync', 'es-t8'],
+    S21_P2: ['gen-sinkron', 'es-t7', 'wlab-gen-sync', 'es-pa2'],
+    S21_P3: ['es-pa10', 'es-pa8', 'ed-uc-s7'],
+    // Waste-to-Energy
+    S13_P1: ['es-t13', 'wlab-gen-sync'],
+    S13_P2: ['es-t13', 'gen-sinkron'],
+    S13_P3: ['es-t13', 'es-pa10'],
+    // Hidrogen
+    S14_P1: ['es-t14', 'h2-pabrik'],
+    S14_P2: ['es-t14', 'es-pa1'],
+    S14_P3: ['es-t14', 'es-pa1'],
+    // Nuklir
+    S18_P1: ['es-t8', 'wlab-ats', 'gen-sinkron'],
+    S18_P2: ['wlab-ats', 'es-t4', 'wlab-diff-87t', 'gen-sinkron'],
+    S18_P3: ['es-pa10', 'es-pa8', 'ed-uc-s7'],
+    // CCUS
+    S22_P1: ['wlab-power-monitor', 'es-t6'],
+    S22_P2: ['es-t11', 'es-t6', 'karbon-aksi'],
+    S22_P3: ['es-t11', 'karbon-aksi'],
+    // Efisiensi Energi (skema)
+    S6_L3: ['es-t6', 'wlab-power-monitor', 'es-t11'],
+    S6_L4: ['es-t6', 'es-pa4', 'capbank-s2', 'harmonics-thd'],
+    S6_L5: ['es-t6', 'regression-trend', 'anomaly-zscore', 'wlab-smart-metering'],
+    // Otomasi
+    S16_P1: ['es-t16', 'bengkel-motor', 'wlab-dol-control', 'vlab-micro'],
+    S16_P2: ['es-t16', 'vlab-digital', 'vlab-micro'],
+    S16_P3: ['es-t16', 'pid-tuning', 'vlab-micro'],
+    // Data & Analitik
+    S5_P1: ['es-t5', 'es-t6'],
+    S5_P2: ['es-t5', 'es-pa7', 'prakiraan-beban'],
+    S5_P3: ['es-pa10', 'es-pa8', 'es-t5'],
+    // Karbon & ESG
+    S11_P1: ['es-t11', 'mrv-gedung'],
+    S11_P2: ['es-t11', 'mrv-gedung', 'es-t6'],
+    S11_P3: ['es-t11', 'es-pa10', 'manajer-energi'],
+    S11_P4: ['es-t11', 'mrv-gedung', 'es-t13'],
+    // Energy Modeller
+    S17_P1: ['es-t5', 'regression-trend'],
+    S17_P2: ['es-pa1', 'es-pa7', 'es-t15', 'es-t10'],
+    S17_P3: ['es-pa1', 'es-pa7', 'es-pa8', 'es-pa10'],
+    // Kebijakan Energi
+    S19_P1: ['es-pa10', 'es-pa9', 'es-pa8', 'world-electricity-s7'],
+    S19_P2: ['es-pa10', 'es-pa8', 'es-t11'],
+    // Sales Engineering
+    S9_P1: ['es-t9', 'es-pa5', 'es-t10'],
+    S9_P2: ['es-t9', 'es-t10', 'es-pa1'],
+    S9_P3: ['es-t9', 'es-pa1'],
+    // ISO Management (paket)
+    S24_L3: ['es-t6', 'es-t11'],
+    S24_L4: ['es-t8', 'es-t11'],
+    S24_L5: ['es-t6', 'es-pa4'],
+    S24_L6: ['es-t11']
+  };
+
   // Batas kartu yang ditampilkan. Tujuannya mengedukasi, bukan memamerkan
   // katalog: satu-dua baris kartu masih terbaca sekilas, sedangkan sepuluh
   // kartu membuat orang berhenti membaca. Sisanya tetap bisa dibuka lewat
@@ -155,6 +265,27 @@
     for (const id of tahap.lab) {
       const lab = cari('sim', id) || cari('vlab', id) || cari('calc', id);
       if (lab && !hasil.some((h) => h.id === lab.id)) hasil.push(lab);
+    }
+    return hasil;
+  }
+
+  // Pengayaan untuk satu peran (atau gabungan semua peran di jalur bila
+  // levelId kosong). Kode yang tidak bisa dibuka atau sudah ada di lab utama
+  // dilewati, jadi tidak pernah ada kartu ganda atau tombol mati.
+  function kumpulkanPengayaan(trackId, levelId, utama) {
+    const P = window.ESA_PRAKTIK;
+    if (!P || typeof P.latihan !== 'function') return [];
+    const kode = levelId
+      ? (PENGAYAAN[trackId + '_' + levelId] || [])
+      : Object.keys(PENGAYAAN).filter((k) => k.split('_')[0] === trackId).flatMap((k) => PENGAYAAN[k]);
+    const ada = new Set((utama || []).map((l) => l.id));
+    const hasil = [];
+    for (const k of kode) {
+      if (ada.has(k) || ada.has(k.replace(/^vlab-/, '')) || hasil.some((h) => h.id === k)) continue;
+      const x = P.latihan(k);
+      if (!x) continue;
+      const topik = (P.indeks()[k] || {}).topik;
+      hasil.push({ jenis: 'pengayaan', id: k, nama: x.nama, desc: ringkas(x.ringkas), label: (P.JENIS || {})[x.jenis] || 'Latihan', tingkat: x.tingkat, category: topik ? topik.judul : '' });
     }
     return hasil;
   }
@@ -245,11 +376,35 @@
   /* HTML bagian "Praktik" untuk satu Academy, atau untuk satu skema/paket bila
      levelId diberikan dan skemanya punya peta sendiri. Dirakit renderLevels()
      sebagai isi langkah Praktik. opsi.judul mengganti judul bawaan. */
+  function kartuPengayaan(lab) {
+    const art = window.esaCatalogArt ? window.esaCatalogArt({ id: lab.id, name: lab.nama, category: lab.category }) : '';
+    return `
+      <button type="button" class="prak-card prak-card-pengayaan" data-lab="${esc(lab.id)}" onclick="esaPraktikBuka('${esc(lab.id)}')">
+        ${art}
+        <span class="prak-kind prak-kind-pengayaan">${esc(lab.label)}</span>
+        <span class="prak-name">${esc(lab.nama)}</span>
+        <span class="prak-desc">${esc(lab.desc)}</span>
+        <span class="prak-go">${labSelesai(lab.id) ? 'Buka lagi →' : 'Buka latihan →'}</span>
+        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : '<span class="prak-tambah">Pengayaan</span>'}
+      </button>`;
+  }
+
   window.esaAcademyPracticeHtml = function (trackId, levelId, opsi = {}) {
     const semua = kumpulkan(trackId, levelId);
-    if (!semua.length) return '';
+    const tambah = kumpulkanPengayaan(trackId, levelId, semua).slice(0, BATAS);
+    if (!semua.length && !tambah.length) return '';
     const labs = semua.slice(0, BATAS);
     const sisa = semua.length - labs.length;
+
+    const utama = semua.length ? `
+        <div class="prak-grid">${labs.map(kartu).join('')}</div>
+        ${sisa > 0 ? `<button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya di halaman Labs →</button>` : ''}` : '';
+    const pengayaan = tambah.length ? `
+        <div class="prak-pengayaan">
+          <h4 class="prak-sub">Pengayaan <span>tidak wajib</span></h4>
+          <p>Latihan tambahan dari Katalog Praktik yang cocok untuk ${levelId ? 'peran ini' : 'bidang ini'}. Tidak dihitung untuk sertifikat penyelesaian.</p>
+          <div class="prak-grid">${tambah.map(kartuPengayaan).join('')}</div>
+        </div>` : '';
 
     return `
       <section class="journey-practice" aria-labelledby="prak-judul">
@@ -259,15 +414,20 @@
             <h3 id="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
             <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Modul dan videonya ada di bagian Teori.</p>
           </div>
-          <span class="prak-count">${semua.length} lab</span>
-        </header>
-        <div class="prak-grid">${labs.map(kartu).join('')}</div>
-        ${sisa > 0 ? `<button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya di halaman Labs →</button>` : ''}
+          <span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span>
+        </header>${utama}${pengayaan}
       </section>`;
   };
 
-  // Jumlah lab untuk kartu pilihan Praktik (tanpa merakit HTML-nya).
-  window.esaAcademyPracticeCount = (trackId, levelId) => kumpulkan(trackId, levelId).length;
+  // Jumlah lab untuk kartu pilihan Praktik (tanpa merakit HTML-nya). Pengayaan
+  // ikut dihitung supaya peran yang belum punya lab utama tetap punya langkah
+  // Praktik; syarat sertifikat tetap dari esaAcademyPracticeWajib.
+  window.esaAcademyPracticeCount = (trackId, levelId) => {
+    const semua = kumpulkan(trackId, levelId);
+    return semua.length + Math.min(BATAS, kumpulkanPengayaan(trackId, levelId, semua).length);
+  };
+  window.esaAcademyPengayaan = (trackId, levelId) => kumpulkanPengayaan(trackId, levelId, kumpulkan(trackId, levelId));
+  window.ESA_PENGAYAAN_PERAN = PENGAYAAN;
 
   // Lab wajib kelulusan: lab berpanduan di antara kartu yang tampil di
   // langkah Praktik (BATAS pertama), lengkap dengan status selesainya.

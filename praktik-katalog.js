@@ -345,7 +345,7 @@
     return true;
   }
 
-  window.ESA_PRAKTIK = { RUMPUN, VOLTA, ES, latihan, semuaItem, itemTopik, indeks };
+  window.ESA_PRAKTIK = { RUMPUN, VOLTA, ES, JENIS, latihan, semuaItem, itemTopik, indeks };
   window.esaPraktikRender = function () { pasang(); render(); };
   window.esaPraktikBuka = buka;
   // Dipakai pembuka alamat #praktik/<kode> di index.html.

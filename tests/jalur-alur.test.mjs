@@ -74,7 +74,9 @@ const keadaan = p => p.evaluate(() => {
     lencana: (list.querySelector('.journey-kicker') || {}).innerText || '',
     bagian: [...list.querySelectorAll('.jl-kartu-bagian')].map(k => k.dataset.bagian),
     tahap: list.querySelectorAll('.jl-kartu-tahap').length,
-    labIds: [...list.querySelectorAll('.prak-card')].map(k => k.dataset.lab),
+    // Lab utama skema/peran saja; kartu pengayaan (tidak wajib) dihitung terpisah.
+    labIds: [...list.querySelectorAll('.prak-card:not(.prak-card-pengayaan)')].map(k => k.dataset.lab),
+    pengayaanIds: [...list.querySelectorAll('.prak-card-pengayaan')].map(k => k.dataset.lab),
     bc: document.getElementById('jalur-breadcrumb').innerText.replace(/\s+/g, ' ').trim()
   };
 });
@@ -133,6 +135,7 @@ for (const [nama, ukuran] of UKURAN) {
   cek('S6: pilih Manajer Energi → Teori, Praktik, dan pie keduanya', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik' && /MANAJER ENERGI/i.test(k.bc) && k.pie.length === 2 && /^Teori: 0%/.test(k.pie[0]) && /^Praktik: 0%/.test(k.pie[1]), JSON.stringify({ bc: k.bc, pie: k.pie }));
   k = await klik('.jl-kartu-bagian[data-bagian="praktik"]');
   cek('S6 Manajer Energi · Praktik: hanya lab skema ini', k.langkah === 'materi' && k.labIds.join() === 'manajer-energi,lighting-retrofit', k.labIds.join());
+  cek('S6 Manajer Energi · Praktik: pengayaan terpisah dan tidak mengulang lab skema', k.pengayaanIds.length > 0 && !k.pengayaanIds.some(x => k.labIds.includes(x)), k.pengayaanIds.join());
   k = await klik('.jl-sakelar button:first-child');
   const modulL3 = await p.evaluate(() => CURRICULUM.S6.filter(m => m.level === 'L3').length);
   cek('S6: sakelar Teori membuka daftar modul skema', k.langkah === 'materi' && k.modul === modulL3 && k.lab === 0, `${k.modul}/${modulL3} modul`);
