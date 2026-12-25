@@ -24,7 +24,7 @@
   // vlab = virtual lab (rangkaian percobaan, dibuka di dalam halaman)
   // calc = kalkulator teknik berbasis standar
   const PETA = {
-    S1:  { sim: ['bengkel-motor'], vlab: ['circuits', 'measure'], calc: ['cs-iec-60364', 'max-demand'] },
+    S1:  { sim: ['bengkel-motor', 'bengkel-proteksi'], vlab: ['circuits', 'measure'], calc: ['cs-iec-60364', 'max-demand'] },
     S2:  { vlab: ['machines', 'power-elec'], calc: ['protection-coord'] },
     S3:  { vlab: ['power-sys'], calc: ['protection-coord'] },
     S4:  { vlab: ['power-sys', 'measure'], calc: ['protection-coord'] },
@@ -89,20 +89,20 @@
   // tests/praktik-peran.test.mjs memastikan setiap kode bisa dibuka.
   const PENGAYAAN = {
     // Instalasi Bangunan
-    S1_P1: ['bengkel-motor', 'volta-rumah', 'volta-kwh', 'volta-soket', 'volta-tukar', 'volta-silang', 'volta-mcb1', 'es-pa4'],
-    S1_P2: ['es-pa5', 'es-pa4', 'es-pa2', 'wlab-mdp-sdp', 'wlab-panel-mdp', 'es-t9'],
-    S1_P3: ['wlab-mdp-sdp', 'wlab-panel-mdp', 'volta-rumah', 'es-pa5', 'wlab-tns-3f'],
+    S1_P1: ['bengkel-motor', 'bengkel-proteksi', 'volta-rumah', 'volta-kwh', 'volta-soket', 'volta-tukar', 'volta-silang', 'volta-mcb1'],
+    S1_P2: ['bengkel-proteksi', 'es-pa5', 'es-pa4', 'es-pa2', 'wlab-mdp-sdp', 'wlab-panel-mdp', 'es-t9'],
+    S1_P3: ['bengkel-proteksi', 'wlab-mdp-sdp', 'wlab-panel-mdp', 'volta-rumah', 'es-pa5', 'wlab-tns-3f'],
     // Industrial
     S2_P1: ['bengkel-motor', 'wlab-star-delta', 'wlab-fwd-rev', 'volta-motor3', 'volta-dol', 'es-t2'],
     S2_P2: ['es-t2', 'es-pa5', 'es-t6', 'wlab-power-monitor', 'es-pa2'],
     S2_P3: ['es-t6', 'wlab-power-monitor', 'harmonics-thd', 'anomaly-zscore', 'es-t8'],
     S2_P4: ['es-t16', 'bengkel-motor', 'pid-tuning', 'vlab-control', 'vlab-digital'],
     // Distribusi
-    S3_P1: ['volta-dist-trafo', 'es-t3', 'wlab-ocr-gfr', 'es-t8'],
+    S3_P1: ['volta-dist-trafo', 'es-t3', 'wlab-ocr-gfr', 'bengkel-proteksi', 'es-t8'],
     S3_P2: ['es-t3', 'es-t4', 'es-pa2', 'es-t5', 'wlab-gardu-distribusi'],
     S3_P3: ['es-t3', 'es-t5', 'wlab-smart-metering', 'es-pa2'],
     // Transmisi
-    S4_P1: ['wlab-diff-87t', 'es-t4', 'wlab-ocr-gfr', 'es-t8'],
+    S4_P1: ['wlab-diff-87t', 'es-t4', 'wlab-ocr-gfr', 'bengkel-proteksi', 'es-t8'],
     S4_P2: ['es-t4', 'wlab-ocr-gfr', 'es-pa2', 'manuver-sutet'],
     S4_P3: ['es-pa2', 'es-pa6', 'aliran-daya'],
     // Power System Studies
@@ -343,7 +343,7 @@
     'wlab-panel-mdp', 'wlab-mcc-plc', 'wlab-gardu-distribusi',
     'wlab-inst-1f-pe', 'wlab-gardu-induk', 'wlab-bess-dccoupled',
     'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
-    'mrv-gedung', 'manajer-energi', 'bengkel-motor', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
+    'mrv-gedung', 'manajer-energi', 'bengkel-motor', 'bengkel-proteksi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
     'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'pv-bess',
     'lcoh-hidrogen', 'bess-jaringan', 'aliran-daya', 'dispatch-unit',
     'prakiraan-beban'
