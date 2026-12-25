@@ -96,4 +96,6 @@
   window.esaCatalogArt = art;
   window.esaCatalogCover = (item) => images[topic(item)[1]];
   window.esaCatalogTopic = (item) => topic(item)[1];
+  // Gambar sampul per kunci topik (dipakai katalog Praktik: tiap materi memilih kuncinya sendiri).
+  window.esaCatalogImage = (key) => images[key];
 })();

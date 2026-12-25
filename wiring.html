@@ -342,7 +342,7 @@ function dot(x,y){return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--txt-d)
 const COMP = {
   source:{terms:[{key:'L',dx:78,dy:26,lbl:'L',side:'r'},{key:'N',dx:78,dy:70,lbl:'N',side:'r'}],
     draw:c=>`<rect class="comp-body" x="${c.x}" y="${c.y}" width="78" height="96" rx="9"/>
-      <text class="comp-lbl" x="${c.x+39}" y="${c.y+34}">SUMBER</text><text class="comp-sub" x="${c.x+39}" y="${c.y+50}">220V AC</text>
+      <text class="comp-lbl" x="${c.x+39}" y="${c.y+34}">SUMBER</text><text class="comp-sub" x="${c.x+39}" y="${c.y+50}">230V AC</text>
       <circle cx="${c.x+30}" cy="${c.y+68}" r="9" fill="none" stroke="var(--gold)" stroke-width="2"/>
       <path d="M${c.x+24} ${c.y+68}h12M${c.x+30} ${c.y+62}v12" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>`},
 
@@ -351,7 +351,7 @@ const COMP = {
       <text class="comp-lbl" x="${c.x+42}" y="${c.y+15}">SUMBER 3φ</text>
       <circle cx="${c.x+18}" cy="${c.y+22}" r="4" fill="var(--R)"/><circle cx="${c.x+18}" cy="${c.y+50}" r="4" fill="var(--S)"/>
       <circle cx="${c.x+18}" cy="${c.y+78}" r="4" fill="var(--T)"/><circle cx="${c.x+18}" cy="${c.y+106}" r="4" fill="var(--txt-d)"/>
-      <text class="comp-sub" x="${c.x+42}" y="${c.y+122}">380V</text>`},
+      <text class="comp-sub" x="${c.x+42}" y="${c.y+122}">400V</text>`},
 
   lamp:{terms:[{key:'a',dx:0,dy:64,side:'bl'},{key:'b',dx:64,dy:64,side:'br'}],
     draw:c=>{const cx=c.x+32,cy=c.y+30;return `<g class="lamp" id="g_${c.id}">
@@ -607,14 +607,14 @@ const EX = [
 
  /* ---- 3 FASA ---- */
  {id:'star',cat:'ph3',lvl:3,title:'Beban 3 Fasa — Hubungan Bintang (Y)',
-  desc:'Di terminal box motor, hubungan <b>BINTANG</b>: ujung U2-V2-W2 disatukan (titik bintang), lalu U1→R, V1→S, W1→T. Tegangan per belitan = 220V.',
+  desc:'Di terminal box motor, hubungan <b>BINTANG</b>: ujung U2-V2-W2 disatukan (titik bintang), lalu U1→R, V1→S, W1→T. Tegangan per belitan = 230V.',
   comps:[{id:'SRC',type:'src3ph',x:60,y:150},{id:'M',type:'motor3box',x:520,y:140}],
   nets:[['SRC.R','M.U1'],['SRC.S','M.V1'],['SRC.T','M.W1'],['M.U2','M.V2','M.W2']],
   loads:[],loads3:[{type:'motor3',comp:'M',feeds:['M.U1','M.V1','M.W1']}],poles:['SRC.R','SRC.S','SRC.T'],switches:[],
   guide:['R Sumber → U1.','S Sumber → V1.','T Sumber → W1.','Satukan U2 + V2 + W2 (titik bintang).','Periksa — motor berputar.']},
 
  {id:'delta',cat:'ph3',lvl:3,title:'Beban 3 Fasa — Hubungan Segitiga (Δ)',
-  desc:'Hubungan <b>SEGITIGA</b>: tiap sudut menyambung ujung satu belitan ke awal belitan lain. U1-W2→R, V1-U2→S, W1-V2→T. Tegangan per belitan = 380V.',
+  desc:'Hubungan <b>SEGITIGA</b>: tiap sudut menyambung ujung satu belitan ke awal belitan lain. U1-W2→R, V1-U2→S, W1-V2→T. Tegangan per belitan = 400V.',
   comps:[{id:'SRC',type:'src3ph',x:60,y:150},{id:'M',type:'motor3box',x:520,y:140}],
   nets:[['SRC.R','M.U1','M.W2'],['SRC.S','M.V1','M.U2'],['SRC.T','M.W1','M.V2']],
   loads:[],loads3:[{type:'motor3',comp:'M',feeds:['M.U1','M.V1','M.W1']}],poles:['SRC.R','SRC.S','SRC.T'],switches:[],
@@ -765,7 +765,7 @@ const ROLE={
 const INFO={
  lampu1:{netRoles:['line','sline','neutral'],
   task:'Nyalakan satu lampu lewat satu saklar.',
-  parts:[['Sumber','menyediakan 220V: terminal L (fasa) dan N (netral)'],['Saklar','memutus/menyambung jalur fasa menuju lampu'],['Lampu','beban yang menyala saat mendapat L dan N']],
+  parts:[['Sumber','menyediakan 230V: terminal L (fasa) dan N (netral)'],['Saklar','memutus/menyambung jalur fasa menuju lampu'],['Lampu','beban yang menyala saat mendapat L dan N']],
   flow:['Fasa keluar dari L sumber menuju saklar.','Saat saklar ON, fasa diteruskan ke lampu (disebut fasa tersaklar).','Setelah melewati lampu, arus kembali ke sumber lewat netral (N).','Saklar selalu dipasang di jalur fasa, bukan netral, demi keamanan saat perbaikan.'],
   steps:[['L Sumber ke IN saklar S1','Mengambil fasa dari sumber agar bisa dikendalikan saklar.'],['OUT S1 ke kiri lampu L1','Fasa hanya sampai lampu jika saklar ON.'],['Kanan L1 ke N Sumber','Menutup rangkaian agar arus mengalir balik.'],['Tekan S1 jadi ON lalu Periksa','Menyambungkan fasa ke lampu.']]},
  seri:{netRoles:['line','sline','sline','neutral'],
@@ -796,12 +796,12 @@ const INFO={
  star:{netRoles:['R','S','T','star'],
   task:'Sambung motor 3 fasa dengan hubungan BINTANG (Y).',
   parts:[['Sumber 3 fasa','tiga fasa R-S-T'],['Terminal box','6 ujung belitan U1-V1-W1 dan U2-V2-W2']],
-  flow:['Ujung awal tiap belitan (U1, V1, W1) disambung ke R, S, T.','Ujung akhir (U2, V2, W2) disatukan menjadi titik bintang.','Tegangan tiap belitan 220V sehingga arus start lebih kecil.'],
+  flow:['Ujung awal tiap belitan (U1, V1, W1) disambung ke R, S, T.','Ujung akhir (U2, V2, W2) disatukan menjadi titik bintang.','Tegangan tiap belitan 230V sehingga arus start lebih kecil.'],
   steps:[['R ke U1, S ke V1, T ke W1','Tiap fasa ke awal belitan.'],['Satukan U2, V2, dan W2','Membentuk titik bintang.'],['Periksa','Motor berputar bila ketiga fasa benar.']]},
  delta:{netRoles:['R','S','T'],
   task:'Sambung motor 3 fasa dengan hubungan SEGITIGA (Delta).',
   parts:[['Terminal box','tiap sudut menyatukan ujung satu belitan dengan awal belitan lain']],
-  flow:['U1-W2 ke R, V1-U2 ke S, W1-V2 ke T.','Tiap belitan menerima tegangan antar-fasa 380V sehingga torsi dan daya penuh.','Umumnya dipakai saat motor sudah berjalan, setelah start bintang.'],
+  flow:['U1-W2 ke R, V1-U2 ke S, W1-V2 ke T.','Tiap belitan menerima tegangan antar-fasa 400V sehingga torsi dan daya penuh.','Umumnya dipakai saat motor sudah berjalan, setelah start bintang.'],
   steps:[['U1 dan W2 ke R','Sudut pertama.'],['V1 dan U2 ke S','Sudut kedua.'],['W1 dan V2 ke T','Sudut ketiga.'],['Periksa','Motor berputar (Delta).']]},
  motor3:{netRoles:['R','S','T','R','S','T'],
   task:'Suplai motor 3 fasa lewat MCB 3 kutub.',
@@ -900,8 +900,13 @@ const SPEC_NAME={S1:'Instalasi Bangunan',S2:'Industri & Manufaktur',S3:'Distribu
 const SPEC=(new URLSearchParams(location.search).get('spec')||'').toUpperCase();
 let SHOWN;
 if(SPEC && SPEC_SCEN[SPEC]) SHOWN=SPEC_SCEN[SPEC].map(id=>EX.findIndex(e=>e.id===id)).filter(i=>i>=0);
+// ?skenario=<id> membuka satu skenario saja (dipakai katalog Praktik per materi).
+const SKENARIO=(new URLSearchParams(location.search).get('skenario')||'').toLowerCase();
+const SKEN_IDX=SKENARIO?EX.findIndex(e=>e.id===SKENARIO):-1;
+if(SKEN_IDX>=0) SHOWN=[SKEN_IDX];
 if(!SHOWN||!SHOWN.length) SHOWN=EX.map((_,i)=>i);
 function applySpecLabel(){
+  if(SKEN_IDX>=0){const p=document.querySelector('.brand p');if(p)p.textContent='Skenario: '+EX[SKEN_IDX].title;document.title='Wiring Trainer — '+EX[SKEN_IDX].title;return;}
   const nm=SPEC_NAME[SPEC];if(!nm)return;
   const p=document.querySelector('.brand p');if(p)p.textContent='Spesialisasi: '+nm;
   document.title='Wiring Trainer — '+nm;

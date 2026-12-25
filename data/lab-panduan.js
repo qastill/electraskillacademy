@@ -1385,6 +1385,30 @@ window.LAB_PANDUAN = {
   ]
 },
 
+/* ───────────── BENGKEL LISTRIK (bengkel.html) ───────────── */
+
+'bengkel-motor': {
+  tujuan: 'Merangkai panel kendali motor di meja kerja virtual, terminal demi terminal dengan warna kabel PUIL 2011, lalu membuktikan rangkaiannya bekerja lewat simulasi: dari lampu dan saklar sampai DOL, bintang-segitiga, maju-mundur, dan panel khas Indonesia.',
+  langkah: [
+    'Buka misi "Kabel pertama". Klik satu terminal lalu terminal tujuannya untuk memasang kabel; terminal yang diminta berkedip oranye di meja.',
+    'Ikuti kartu misi di kanan (di HP: lembar bawah). Setiap langkah menyebut dua terminal, misalnya -F2:1 ke -S1:11; bila ada kabel salah, kartu meminta Anda melepasnya dulu.',
+    'Tekan Simulasikan, lalu tekan tombol START/STOP di kotak tombol. Lihat kontaktor menarik, lampu panel menyala, dan motor berputar.',
+    'Saat simulasi berjalan, pakai Multimeter: klik dua terminal untuk membaca tegangan. Saat padam, multimeter mengukur resistansi.',
+    'Tekan Periksa misi. Pemeriksa menjalankan urutan uji lengkap, termasuk listrik padam lalu kembali dan relai beban lebih trip.',
+    'Selesaikan semua misi satu level, lalu tekan "Kerjakan kuis level" (lulus 4 dari 5 soal).'
+  ],
+  hasil: [
+    'Kontak penahan 13-14 dipasang paralel dengan tombol START, sedangkan tombol STOP (NC) seri di depannya: setelah START dilepas kumparan tetap mendapat arus lewat kontak penahan.',
+    'Relai beban lebih tidak memutus arus motor sendiri. Kontak NC 95-96 memutus kumparan kontaktor, lalu kontaktor yang memutus motor, karena itu 95-96 wajib seri dengan kumparan.',
+    'Starter bintang-segitiga dan maju-mundur memerlukan interlock: kontak NC kontaktor satu di jalur kumparan kontaktor lain, agar dua kontaktor tidak pernah menutup bersamaan dan menghubung-singkat fasa.',
+    'Warna kabel menurut PUIL 2011: L1 coklat, L2 hitam, L3 abu-abu, N biru, PE hijau-kuning.'
+  ],
+  uji: [
+    { q: 'Motor jalan saat START ditekan, tetapi berhenti begitu START dilepas. Penyebab paling mungkin…', o: ['Kontak penahan 13-14 belum dipasang paralel dengan START', 'Setelan relai beban lebih terlalu tinggi', 'Kabel PE motor belum terpasang'], j: 0 },
+    { q: 'Mengapa kontak NC 95-96 relai beban lebih dipasang seri dengan kumparan kontaktor?', o: ['Agar motor berputar lebih cepat', 'Agar saat relai trip, kumparan kehilangan arus dan kontaktor memutus motor', 'Agar lampu panel menyala saat motor jalan'], j: 1 }
+  ]
+},
+
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
 'prakiraan-beban': {

@@ -24,7 +24,7 @@
   // vlab = virtual lab (rangkaian percobaan, dibuka di dalam halaman)
   // calc = kalkulator teknik berbasis standar
   const PETA = {
-    S1:  { vlab: ['circuits', 'measure'], calc: ['cs-iec-60364', 'max-demand'] },
+    S1:  { sim: ['bengkel-motor'], vlab: ['circuits', 'measure'], calc: ['cs-iec-60364', 'max-demand'] },
     S2:  { vlab: ['machines', 'power-elec'], calc: ['protection-coord'] },
     S3:  { vlab: ['power-sys'], calc: ['protection-coord'] },
     S4:  { vlab: ['power-sys', 'measure'], calc: ['protection-coord'] },
@@ -212,7 +212,7 @@
     'wlab-panel-mdp', 'wlab-mcc-plc', 'wlab-gardu-distribusi',
     'wlab-inst-1f-pe', 'wlab-gardu-induk', 'wlab-bess-dccoupled',
     'wlab-tns-3f', 'wlab-vfd-motor', 'wlab-mdp-sdp', 'audit-gedung',
-    'mrv-gedung', 'manajer-energi', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
+    'mrv-gedung', 'manajer-energi', 'bengkel-motor', 'ed-uc-s5', 'loadflow-s3', 'ed-uc-s7',
     'loadflow-s1', 'loadflow-s2', 'loadflow-s4', 'pv-bess',
     'lcoh-hidrogen', 'bess-jaringan', 'aliran-daya', 'dispatch-unit',
     'prakiraan-beban'
