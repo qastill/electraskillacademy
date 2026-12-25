@@ -191,6 +191,24 @@
   choices.insertAdjacentElement('beforebegin', picker);
   pane.append(guide, choices);
   picker.append(rail, pane);
+
+  // Keep the track count consistent with the rendered catalog.
+  const intro = lobby.querySelector('.lobby-intro');
+  const count = new Set(cats.flatMap(group => group.ids)).size;
+  intro.querySelector('.lobby-eyebrow').textContent = 'Electra Skill Academy';
+  intro.querySelector('h1').innerHTML = 'Kamu mau jadi <em>ahli apa?</em>';
+  intro.querySelector('.lobby-sub').textContent = 'Jelajahi ' + count + ' jalur karier di ' + cats.length + ' bidang energi. Pilih profesi untuk melihat materi belajarnya.';
+  const stepText = document.querySelector('.esa-flow-steps li:nth-child(2) p');
+  if (stepText) stepText.textContent = stepText.textContent.replace('16 jalur di lobby beranda', count + ' jalur di beranda');
+  const browse = document.createElement('button');
+  browse.type = 'button';
+  browse.className = 'esa-browse-tracks';
+  browse.textContent = 'Lihat semua jalur ↓';
+  browse.addEventListener('click', () => {
+    picker.scrollIntoView({block:'start', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    picker.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
+  });
+  intro.append(browse);
   let activeCat = null;
   cats.forEach(cat => {
     const tab = document.createElement('button');
