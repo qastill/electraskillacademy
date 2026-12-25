@@ -318,6 +318,7 @@
     if (p.tipe === 'mcb1' || p.tipe === 'mcb3') st.panas = 0;
     if (p.tipe === 'genset') st.jalan = !!p.prop.jalan;
     if (p.tipe === 'pelampung') { st.level = p.prop.level != null ? +p.prop.level : 15; st.tutup = st.level < 90; }
+    if (t.awal) Object.assign(st, t.awal(p));
     return st;
   }
 
@@ -341,7 +342,8 @@
       this.r.parts.forEach((p) => {
         const tp = TIPE[p.tipe]; if (!tp) return;
         tp.elemen(p, this.st[p.id], o).forEach((x) => {
-          const g = (n) => p.id + '.' + n;
+          // Simpul berawalan '@' bersama untuk semua komponen (mis. @BUMI: tanah).
+          const g = (n) => (n[0] === '@' ? n : p.id + '.' + n);
           if (x[0] === 'S') e.push({ k: 'S', a: g(x[1]), b: g(x[2]) });
           else if (x[0] === 'Z') e.push({ k: 'Z', a: g(x[1]), b: g(x[2]), z: x[3], kunci: x[4] ? p.id + '.' + x[4] : null });
           else if (x[0] === 'V') e.push({ k: 'V', a: g(x[1]), v: x[2], dari: g(x[1]) });
@@ -407,8 +409,56 @@
         }
       }
       if (iter <= 16) this.r.parts.forEach((p) => { if (this.st[p.id].getar && !balik[p.id]) this.st[p.id].getar = false; });
+      h = this.waktuPengaman(h, dt);
+      if (this.galat) return;
       this.waktu(h, dt);
       this.t += dt;
+    }
+
+    /* Pengaman berkurva waktu-arus (TIPE[...].trip): MCB, sekring, RCD, MCCB, relai.
+       Tiap pengaman mengumpulkan kemajuan ∫dt / t(I). Langkah dipecah di saat
+       pengaman pertama mencapai 1, rangkaian dihitung ulang, lalu waktu sisa
+       dilanjutkan. Pengaman lain yang mencapai 1 dalam JENDELA detik sesudahnya
+       ikut trip: selisih sekecil itu tidak dapat dibedakan (waktu buka kontak),
+       sehingga dua pengaman seketika yang bertingkat sama-sama trip. */
+    waktuPengaman(h, dt) {
+      const daftarP = this.r.parts.filter((p) => TIPE[p.tipe] && TIPE[p.tipe].trip);
+      const daftarT = this.r.parts.filter((p) => TIPE[p.tipe] && TIPE[p.tipe].tick);
+      if (!daftarP.length && !daftarT.length) return h;
+      const JENDELA = 0.015;
+      let sisa = dt, putaran = 0;
+      while (sisa > 1e-9 && h && h.V && putaran++ < 10) {
+        const calon = [];
+        daftarP.forEach((p) => {
+          const st = this.st[p.id], tp = TIPE[p.tipe];
+          if (!tp.aktif(st)) { st.arus = 0; st.prog = Math.max(0, (st.prog || 0) - sisa / (tp.dingin || 30)); return; }
+          const r = tp.trip(p, st, h, this);
+          st.arus = r.arus || 0;
+          if (r.t > 0 && isFinite(r.t)) calon.push({ p, st, r, sisaT: (1 - (st.prog || 0)) * r.t });
+          else st.prog = Math.max(0, (st.prog || 0) - sisa / (tp.dingin || 30));
+        });
+        const min = calon.length ? Math.min(...calon.map((c) => c.sisaT)) : Infinity;
+        // Komponen berwaktu (kabel, alat uji, sumber) mengikuti tiap potongan waktu.
+        const potong = Math.min(sisa, Math.max(0, min));
+        daftarT.forEach((p) => TIPE[p.tipe].tick(p, this.st[p.id], h, potong, this));
+        if (this.galat) return h;
+        if (min > sisa) { calon.forEach((c) => { c.st.prog = (c.st.prog || 0) + sisa / c.r.t; }); break; }
+        const tTrip = this.t + (dt - sisa) + Math.max(0, min);
+        calon.forEach((c) => {
+          if (c.sisaT <= min + JENDELA) {
+            const tp = TIPE[c.p.tipe];
+            c.st.prog = 0; c.st.trip = true; c.st.tTrip = tTrip; c.st.arusTrip = c.r.arus; c.st.sebab = c.r.sebab;
+            if (tp.saatTrip) tp.saatTrip(c.p, c.st, this); else c.st.on = false;
+            this.catat(tp.pesanTrip ? tp.pesanTrip(c.p, c.r, this) : `${c.p.id} trip (${c.r.sebab}).`, 'peringatan');
+          } else c.st.prog = (c.st.prog || 0) + Math.max(0, min) / c.r.t;
+        });
+        sisa -= Math.max(0, min);
+        h = this.pecahkan();
+        if (h.pendek) break;
+        this.hasil = h;
+        this.perbaruiRelai(h);
+      }
+      return h;
     }
 
     waktu(h, dt) {
@@ -495,6 +545,7 @@
   function kendali(sim, id, aksi, nilai) {
     const p = sim.bagian(id); if (!p) return;
     const st = sim.st[id], tp = TIPE[p.tipe];
+    if (tp.aksi && tp.aksi(sim, p, st, aksi, nilai)) return;
     if (aksi === 'tuas') { st.on = nilai != null ? !!nilai : !st.on; if (st.on) st.trip = false; }
     else if (aksi === 'tekan') st.tekan = true;
     else if (aksi === 'lepas') { if (st.tekan && p.tipe === 'tombol2') st.tunda = 0.15; st.tekan = false; }
@@ -529,8 +580,9 @@
         saklar: [['1', '2']], tukar: [['C', '1'], ['C', '2']], timer: [['15', '16'], ['15', '18']], timerOff: [['15', '16'], ['15', '18']],
         selektor2: [['13', '14'], ['21', '22']], selektor3: [['13', '14'], ['23', '24']], rpf: [['11', '12'], ['11', '14']],
         pelampung: [['C', 'NC']], rel: [['1', '2'], ['2', '3'], ['3', '4'], ['4', '5'], ['5', '6']]
-      }[p.tipe] || [];
+      }[p.tipe] || (TIPE[p.tipe] && TIPE[p.tipe].lewat) || [];
       pasang.forEach(([a, b]) => sambung(g(a), g(b)));
+      if (TIPE[p.tipe] && TIPE[p.tipe].sumber) TIPE[p.tipe].sumber.forEach(([n, f]) => sumber.push([g(n), f]));
       if (p.tipe === 'pln3' || p.tipe === 'genset') ['L1', 'L2', 'L3', 'N', 'PE'].forEach((f) => sumber.push([g(f), f]));
       if (p.tipe === 'pln1') [['L', 'L1'], ['N', 'N'], ['PE', 'PE']].forEach(([n, f]) => sumber.push([g(n), f]));
       if (p.tipe === 'rel') TIPE.rel.t.forEach((t) => sumber.push([g(t.nama), p.prop.jenis === 'PE' ? 'PE' : 'N']));
@@ -643,7 +695,10 @@
               {harap:[kondisi...], pesan:'...'}
      Kondisi: {motor:id, jalan, arah, hubung} {lampu:id, nyala} {kontaktor:id, tarik}
               {trip:id|false} {teg:[a,b], maks|min} {setelan:[id,prop], min, maks} {level:id, min|maks} */
+  // Kondisi tambahan dari modul lain (mis. proteksi.js): KONDISI[nama](sim, k).
+  const KONDISI = {};
   function cekKondisi(sim, k) {
+    for (const nama in KONDISI) if (nama in k) return KONDISI[nama](sim, k);
     const st = k.motor || k.lampu || k.kontaktor ? sim.st[k.motor || k.lampu || k.kontaktor] : null;
     if (k.motor) {
       if (k.jalan != null && !!st.jalan !== k.jalan) return false;
@@ -657,7 +712,7 @@
       if (k.berubah) { const lama = sim._ingat[k.lampu]; sim._ingat[k.lampu] = nyala; return nyala !== lama; }
       return nyala === k.nyala;
     }
-    if (k.sambung) { const uf = new UF(); sim.r.wires.forEach((w) => { if (!w.putus) uf.gabung(w.a, w.b); }); return uf.cari(k.sambung[0]) === uf.cari(k.sambung[1]); }
+    if (k.sambung) { const uf = new UF(); sim.r.wires.forEach((w) => { if (!w.putus) uf.gabung(w.a, w.b); }); sim.r.parts.filter((p) => p.tipe === 'rel').forEach((p) => TIPE.rel.t.forEach((t) => uf.gabung(p.id + '.1', p.id + '.' + t.nama))); return uf.cari(k.sambung[0]) === uf.cari(k.sambung[1]); }
     if (k.kontaktor) return !!st.tarik === k.tarik;
     if ('trip' in k) {
       if (k.trip === false) return !sim.galat && !sim.r.parts.some((p) => sim.st[p.id].trip || sim.st[p.id].terbakar || sim.st[p.id].putus || sim.st[p.id].getar);
@@ -675,7 +730,7 @@
     const r = salin(rangkaian);
     const sim = new Simulasi(r);
     // Kondisi awal uji: semua pengaman ON, relai beban lebih direset, sumber hidup.
-    r.parts.forEach((p) => { const st = sim.st[p.id]; if (p.tipe === 'mcb1' || p.tipe === 'mcb3') st.on = true; if (p.tipe === 'ol') { st.trip = false; st.panas = 0; } });
+    r.parts.forEach((p) => { const st = sim.st[p.id]; if (p.tipe === 'mcb1' || p.tipe === 'mcb3') st.on = true; if (p.tipe === 'ol') { st.trip = false; st.panas = 0; } if (TIPE[p.tipe].pengaman) { st.on = true; st.trip = false; } });
     (misi.awalUji || []).forEach((l) => terapkan(sim, l));
     jalankan(sim, 0.5);
     const langkah = misi.uji || [];
@@ -711,6 +766,7 @@
     if (l.setel) sim.bagian(l.setel[0]).prop[l.setel[1]] = l.setel[2];
     if (l.level) sim.st[l.level[0]].level = l.level[1];
     if (l.lengket) kendali(sim, l.lengket[0], 'lengket', l.lengket[1]);
+    if (l.aksi) kendali(sim, l.aksi[0], l.aksi[1], l.aksi[2]);
     if (l.ingat) { sim._ingat = sim._ingat || {}; sim._ingat[l.ingat] = lampuNyala(sim, l.ingat); }
   }
 
@@ -722,7 +778,7 @@
     return solusi.filter((w) => uf.cari(w.a) !== uf.cari(w.b));
   }
 
-  const API = { TIPE, WARNA, Simulasi, selesaikan, kendali, warnaKabel, daftarKomponen, daftarKabel, jalurArus, parsBagian, parsKabel, validasiKabel, ujiMisi, kabelKurang, identitasTerminal, cabs, polar, VF };
+  const API = { TIPE, WARNA, KONDISI, Simulasi, cekKondisi, NOL, cadd, csub, cmul, cdiv, selesaikan, kendali, warnaKabel, daftarKomponen, daftarKabel, jalurArus, parsBagian, parsKabel, validasiKabel, ujiMisi, kabelKurang, identitasTerminal, cabs, polar, VF };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BengkelMesin = API;
 })(typeof window !== 'undefined' ? window : globalThis);

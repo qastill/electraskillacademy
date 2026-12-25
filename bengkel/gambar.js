@@ -10,9 +10,9 @@
   'use strict';
   const M = root.BengkelMesin || (typeof require === 'function' ? require('./mesin.js') : null);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PANEL = new Set(['mcb1', 'mcb3', 'kontaktor', 'ol', 'timer', 'timerOff', 'rpf', 'rel']);
+  const PANEL = new Set(['mcb1', 'mcb3', 'kontaktor', 'ol', 'timer', 'timerOff', 'rpf', 'rel', 'mcbk1', 'mcbk3', 'sekring', 'rcd', 'rcbo', 'mccb', 'pmt']);
   const PINTU = new Set(['tombolNO', 'tombolNC', 'tombol2', 'darurat', 'selektor2', 'selektor3', 'pilot']);
-  const SUMBER = new Set(['pln3', 'pln1', 'genset']);
+  const SUMBER = new Set(['pln3', 'pln1', 'genset', 'trafoTN', 'trafoTT', 'trafoTN3']);
   const urutTag = (a, b) => a.id.localeCompare(b.id, 'id', { numeric: true });
   const TP = (p) => M.TIPE[p.tipe];
 
@@ -21,6 +21,8 @@
      baris TOR + rel N), kotak tombol di samping kanan, motor di bawah panel. */
   const ROW_A = 200, JARAK_BARIS = 130;
   function tataPanel(parts) {
+    // Misi Lab Proteksi menyusun letak sendiri (sumber, PHB, kabel, beban dari atas ke bawah).
+    if (parts.some((p) => TP(p).manual)) return parts;
     const ambil = (f) => parts.filter(f).sort(urutTag);
     const sumber = ambil((p) => SUMBER.has(p.tipe));
     const urutA = { mcb3: 0, mcb1: 1, rpf: 2, timer: 3, timerOff: 3 };
@@ -258,7 +260,9 @@
     const garis = mono ? '#000' : '#9da19a';
     let g = '';
     const on = st && st.on;
-    switch (p.tipe) {
+    const khusus = badanProteksi(p, st, mono, G, garis);
+    if (khusus != null) return g + khusus;
+    switch (tp.gambarSeperti || p.tipe) {
       case 'pln3': case 'pln1': case 'genset': {
         const gen = p.tipe === 'genset', mati = st && (gen ? !st.jalan : st.padam);
         g += `<rect x="0" y="-14" width="${w}" height="${h + 14}" rx="9" fill="${mono ? '#fff' : (gen ? 'url(#bk-genset)' : 'url(#bk-gelap)')}" stroke="${mono ? '#000' : '#1a1d24'}" stroke-width="1.2"/>`;
@@ -433,6 +437,145 @@
     }
     return g;
   }
+  /* ---------- Komponen Lab Proteksi ---------- */
+  const lbl = (s) => String(s == null ? '' : s).replace(/_/g, ' ');
+  const koma = (v) => String(v).replace('.', ',');
+  // Cincin warna di terminal kabel: kabel 3 inti L1/L2 = ujung awal/akhir inti fasa, kabel 5 inti L1–L3 = fasa.
+  function cincinInti(nama, cincin, tiga) {
+    const n = nama.replace("'", '');
+    if (/^PE/.test(n)) return 'pe';
+    if (/^N/.test(n)) return cincin.N;
+    return tiga ? cincin[n] : cincin.L;
+  }
+  function tuasModul(x, w, on, mono, G) {
+    return `<rect x="${x - 2}" y="39" width="${w + 4}" height="34" rx="2" fill="${mono ? '#fff' : '#2a2e35'}" stroke="${mono ? '#000' : 'none'}"/>`
+      + `<rect x="${x}" y="${on ? 41 : 57}" width="${w}" height="14" rx="2" fill="${G('bk-tuas', '#ddd')}" stroke="${mono ? '#000' : '#101522'}" stroke-width=".8"/>`;
+  }
+  function badanProteksi(p, st, mono, G, garis) {
+    const tp = TP(p), w = tp.w, h = tp.h, pr = p.prop || {}, on = st && st.on, trip = st && st.trip;
+    const tulis = (x, y, s, o) => t(x, y, s, Object.assign({}, o, mono ? { f: '#000' } : {}));
+    const merah = '#c0392b';
+    let g = '';
+    switch (p.tipe) {
+      case 'trafoTN': case 'trafoTT': case 'trafoTN3': {
+        const tiga = p.tipe === 'trafoTN3', tt = p.tipe === 'trafoTT';
+        g += `<rect x="0" y="-14" width="${w}" height="${h + 14}" rx="9" fill="${mono ? '#fff' : 'url(#bk-gelap)'}" stroke="${mono ? '#000' : '#1a1d24'}" stroke-width="1.2"/>`;
+        const lw = tiga ? 104 : 70;
+        g += `<rect x="10" y="-6" width="${lw}" height="26" rx="4" fill="${mono ? '#fff' : '#0d1510'}" stroke="#000"/>`;
+        g += t(10 + lw / 2, 12, tiga ? '230/400 V' : '230 V', { s: 12, f: mono ? '#000' : '#7dff9b', w: 700, m: 1 });
+        g += t(w - 10, 4, tt ? 'TT' : 'TN-C-S', { s: 10, f: mono ? '#000' : '#e9e3cf', w: 700, a: 'end' });
+        g += t(w - 10, 17, '50 Hz', { s: 8.5, f: mono ? '#000' : '#aeb4c0', a: 'end' });
+        g += t(10, 36, `Ze ${koma(+pr.ze || (tiga ? 0.05 : 0.3))} Ω · RB ${pr.rb || 5} Ω`, { s: 8, f: mono ? '#000' : '#aeb4c0', a: 'start' });
+        return g;
+      }
+      case 'sekring': {
+        const putus = st && st.putus;
+        g += `<rect x="0" y="2" width="${w}" height="${h - 4}" rx="4" fill="${G('bk-putih')}" stroke="${garis}"/>`;
+        g += tulis(w / 2, 34, `${pr.rating || 16} A`, { s: 9.5, w: 700, f: '#1d2230' });
+        g += `<rect x="9" y="40" width="${w - 18}" height="40" rx="5" fill="${mono ? '#fff' : '#efe6d2'}" stroke="${mono ? '#000' : '#b8ad93'}"/>`;
+        g += `<circle cx="${w / 2}" cy="60" r="6" fill="${mono ? '#fff' : putus ? '#2a2e35' : '#d8322a'}" stroke="${mono ? '#000' : '#7a1c16'}"/>`;
+        g += tulis(w / 2, 92, 'gG', { s: 8, w: 700, f: '#5b6072' });
+        if (putus) g += t(w / 2, -18, 'PUTUS', { s: 9, f: merah, w: 700 });
+        return g;
+      }
+      case 'rcd': case 'rcbo': {
+        const rcbo = p.tipe === 'rcbo';
+        g += `<rect x="0" y="2" width="${w}" height="${h - 4}" rx="4" fill="${G('bk-putih')}" stroke="${garis}"/>`;
+        if (!mono) g += `<rect x="1" y="3" width="${w - 2}" height="22" rx="3" fill="#e9eae6"/><rect x="1" y="${h - 25}" width="${w - 2}" height="22" rx="3" fill="#e9eae6"/><line x1="${w / 2}" y1="4" x2="${w / 2}" y2="${h - 4}" stroke="#d3d5cf"/>`;
+        g += tulis(w / 2, 34, rcbo ? `${pr.kurva || 'C'}${pr.rating || 16} · ${pr.idn || 30} mA` : `${pr.idn || 30} mA${pr.jenis === 'S' ? ' S' : ''}`, { s: 9, w: 700, f: '#1d2230' });
+        g += tuasModul(10, 24, on, mono, G);
+        g += `<circle cx="58" cy="56" r="9" fill="${mono ? '#fff' : '#f2c230'}" stroke="${mono ? '#000' : '#a57f0f'}"/>` + tulis(58, 59.5, 'T', { s: 9, w: 800, f: '#3d2e00' });
+        if (!mono) g += `<rect x="${w / 2 - 6}" y="77" width="12" height="5" rx="1" fill="${trip ? '#f08a24' : on ? '#d8322a' : '#2f9e44'}"/>`;
+        if (pr.jenis === 'S' && !mono) g += `<rect x="${w - 20}" y="78" width="14" height="12" rx="2" fill="#1d3557"/>` + t(w - 13, 87, 'S', { s: 8, w: 800, f: '#fff' });
+        if (trip) g += t(w / 2, -18, 'TRIP', { s: 9, f: '#d9480f', w: 700 });
+        return g;
+      }
+      case 'mccb': {
+        const In = +pr.in || 100, Ir = Math.round((+pr.ir || 1) * In);
+        g += `<rect x="0" y="2" width="${w}" height="${h - 4}" rx="6" fill="${mono ? '#fff' : '#3b4049'}" stroke="${mono ? '#000' : '#1f2329'}"/>`;
+        if (!mono) g += `<rect x="2" y="3" width="${w - 4}" height="22" rx="4" fill="#4b515b"/><rect x="2" y="${h - 25}" width="${w - 4}" height="22" rx="4" fill="#4b515b"/>`;
+        g += t(w / 2, 38, `MCCB ${In} A`, { s: 10, w: 700, f: mono ? '#000' : '#e9e3cf' });
+        g += `<rect x="${w / 2 - 16}" y="44" width="32" height="38" rx="3" fill="${mono ? '#fff' : '#22262d'}" stroke="${mono ? '#000' : 'none'}"/>`;
+        g += `<rect x="${w / 2 - 10}" y="${on ? 46 : 66}" width="20" height="14" rx="2" fill="${mono ? '#fff' : '#d8d9d4'}" stroke="${mono ? '#000' : '#888'}"/>`;
+        g += `<rect x="8" y="88" width="${w - 16}" height="24" rx="3" fill="${mono ? '#fff' : '#d7dbd3'}" stroke="${mono ? '#000' : 'none'}"/>`;
+        g += tulis(w / 2, 98, `Ir ${Ir} A · Ii ${pr.ii || 10}×In`, { s: 7.5, w: 700, f: '#1d2230' });
+        g += tulis(w / 2, 108, +pr.isd > 0 ? `Isd ${pr.isd}×Ir · tsd ${koma(+pr.tsd || 0.1)} s` : 'tunda singkat mati', { s: 7, f: '#4a4f5c' });
+        if (trip) g += t(w / 2, -18, 'TRIP', { s: 9, f: '#d9480f', w: 700 });
+        return g;
+      }
+      case 'pmt': {
+        g += `<rect x="0" y="2" width="${w}" height="${h - 4}" rx="6" fill="${mono ? '#fff' : '#c9ccc4'}" stroke="${mono ? '#000' : '#8c918a'}"/>`;
+        if (!mono) g += `<rect x="2" y="3" width="${w - 4}" height="22" rx="4" fill="#b5b9b1"/><rect x="2" y="${h - 25}" width="${w - 4}" height="22" rx="4" fill="#b5b9b1"/>`;
+        g += `<rect x="10" y="32" width="100" height="44" rx="3" fill="${mono ? '#fff' : '#0f2a1a'}" stroke="${mono ? '#000' : '#071509'}"/>`;
+        const f = mono ? '#000' : '#7dff9b';
+        g += t(16, 45, `OCR Is ${pr.is || 50} A`, { s: 8, f, a: 'start', m: 1 });
+        g += t(16, 57, `TMS ${koma(+pr.tms || 0.1)} SI`, { s: 8, f, a: 'start', m: 1 });
+        g += t(16, 69, +pr.io > 0 ? `GFR ${pr.io} A ${koma(+pr.to || 0.3)} s` : 'GFR mati', { s: 8, f, a: 'start', m: 1 });
+        g += `<rect x="118" y="34" width="32" height="40" rx="3" fill="${mono ? '#fff' : on ? '#c62f25' : '#2f9e44'}" stroke="${mono ? '#000' : 'none'}"/>` + t(134, 59, on ? 'I' : 'O', { s: 14, w: 800, f: mono ? '#000' : '#fff' });
+        g += tulis(w / 2, 92, `Io terukur ${st && st.io != null ? (st.io >= 1 ? st.io.toFixed(1).replace('.', ',') + ' A' : Math.round(st.io * 1000) + ' mA') : '–'}`, { s: 8, f: '#3b3f4c' });
+        if (trip) g += t(w / 2, -18, 'TRIP', { s: 9, f: '#d9480f', w: 700 });
+        return g;
+      }
+      case 'kabel': case 'kabel3': {
+        const tiga = p.tipe === 'kabel3', S = +pr.luas || (tiga ? 10 : 2.5);
+        g += `<rect x="0" y="0" width="${w}" height="24" rx="5" fill="${mono ? '#fff' : '#e3e5e0'}" stroke="${mono ? '#000' : '#a9ada6'}"/><rect x="0" y="${h - 24}" width="${w}" height="24" rx="5" fill="${mono ? '#fff' : '#e3e5e0'}" stroke="${mono ? '#000' : '#a9ada6'}"/>`;
+        g += `<rect x="12" y="24" width="${w - 24}" height="${h - 48}" fill="${mono ? '#fff' : '#d4d6d2'}" stroke="${mono ? '#000' : '#9b9f99'}"/>`;
+        const panas = st && st.panas ? Math.min(1, st.panas / 2.1) : 0;
+        if (!mono && panas > 0.05) g += `<rect x="12" y="24" width="${w - 24}" height="${h - 48}" fill="#e8590c" opacity="${(panas * 0.6).toFixed(2)}"/>`;
+        g += tulis(w / 2, 38, `${tiga ? 'NYY 5' : 'NYM 3'}×${koma(S)}`, { s: 8.5, w: 700, f: '#1d2230' });
+        g += tulis(w / 2, 50, `${pr.panjang || (tiga ? 40 : 20)} m`, { s: 8, f: '#4a4f5c' });
+        if (st && (st.rusak || st.kepanasan)) g += t(w + 6, h / 2 + 3, st.rusak ? 'ISOLASI RUSAK' : 'KEPANASAN', { s: 8.5, f: merah, w: 700, a: 'start' });
+        return g;
+      }
+      case 'elektroda': {
+        if (!mono) g += `<rect x="-6" y="34" width="${w + 12}" height="${h - 34}" rx="4" fill="#b38b5d" opacity=".55"/>`;
+        g += `<line x1="-6" y1="34" x2="${w + 6}" y2="34" stroke="${mono ? '#000' : '#7a5a35'}" stroke-width="2"/>`;
+        g += `<rect x="${w / 2 - 4}" y="6" width="8" height="${h - 14}" rx="3" fill="${G('bk-tembaga', '#fff')}" stroke="${mono ? '#000' : '#8a6420'}"/>`;
+        g += `<rect x="${w / 2 - 10}" y="12" width="20" height="8" rx="2" fill="${mono ? '#fff' : '#8c939b'}" stroke="${mono ? '#000' : 'none'}"/>`;
+        g += t(w / 2, h + 12, `RA ${pr.ra || 30} Ω`, { s: 9, w: 700, f: mono ? '#000' : '#5a3e1b' });
+        return g;
+      }
+      case 'gangguan': {
+        g += `<rect x="0" y="6" width="${w}" height="${h - 6}" rx="8" fill="${mono ? '#fff' : on ? '#fde2df' : '#f4f5f2'}" stroke="${mono ? '#000' : on ? merah : '#b9bbb5'}" stroke-width="${on ? 2 : 1}"/>`;
+        g += `<path d="M${w / 2 + 4} 20 L${w / 2 - 8} 42 L${w / 2 + 1} 42 L${w / 2 - 4} 60 L${w / 2 + 10} 34 L${w / 2 + 1} 34 Z" fill="${mono ? '#fff' : on ? merah : '#9aa0a6'}" stroke="${mono ? '#000' : 'none'}"/>`;
+        g += t(w / 2, h + 12, on ? 'TERTUTUP' : 'terbuka', { s: 8.5, w: 700, f: mono ? '#000' : on ? merah : '#5b6072' });
+        return g;
+      }
+      case 'alat': case 'beban3': {
+        const nyala = st && st.on && (p.tipe === 'beban3' || (st.tNyala || 0) > 0);
+        g += `<rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${G('bk-abu')}" stroke="${mono ? '#000' : '#8c918a'}"/>`;
+        if (!mono) g += `<rect x="6" y="6" width="${w - 12}" height="${h - 34}" rx="5" fill="#eceee9" stroke="#c9ccc6"/>`;
+        if (p.tipe === 'beban3') {
+          for (let i = 0; i < 3; i++) { const x0 = 18 + i * 42; g += `<path d="M${x0} 14 l6 6 l-12 6 l12 6 l-12 6 l6 6" fill="none" stroke="${mono ? '#000' : nyala ? '#e8590c' : '#9aa0a6'}" stroke-width="2"/>`; }
+          g += tulis(w - 12, 26, `${pr.daya || 27} kW`, { s: 9, w: 700, a: 'end', f: '#1d2230' });
+        } else {
+          g += tulis(14, 26, `${pr.daya || 2000} W`, { s: 10, w: 700, a: 'start', f: '#1d2230' });
+          if (+pr.bocor > 0) g += tulis(14, 40, `bocor ${pr.bocor} mA`, { s: 8, a: 'start', f: '#4a4f5c' });
+          if (+pr.isolasi > 0) g += tulis(14, 40, `isolasi ${koma((pr.isolasi / 1000).toFixed(1))} kΩ`, { s: 8, a: 'start', f: '#4a4f5c' });
+        }
+        if (!mono) g += `<circle cx="${w - 14}" cy="${p.tipe === 'beban3' ? 44 : 16}" r="5" fill="${nyala ? '#3ccf6e' : '#9aa0a6'}" stroke="#4b5059"/>`;
+        if (st && st.gangguan) g += `<path d="M${w / 2 - 12} 30 l8 -8 l4 10 l8 -10 l4 8" fill="none" stroke="${mono ? '#000' : merah}" stroke-width="2.4"/>` + t(w / 2, -18, 'ISOLASI RUSAK', { s: 8.5, f: merah, w: 700 });
+        if (st && st.sentuh) {
+          const v = st.vSentuh || 0, bahaya = v > 50;
+          g += `<g transform="translate(${w + 6} 18)"><rect x="0" y="6" width="22" height="26" rx="8" fill="${mono ? '#fff' : '#f1c9a5'}" stroke="${mono ? '#000' : '#a0704a'}"/><rect x="2" y="-4" width="5" height="14" rx="2.5" fill="${mono ? '#fff' : '#f1c9a5'}" stroke="${mono ? '#000' : '#a0704a'}"/></g>`;
+          g += t(w + 6, 62, `${Math.round(v)} V`, { s: 9, w: 800, a: 'start', f: mono ? '#000' : bahaya ? merah : '#2f6b3a' });
+          g += t(w + 6, 73, `${Math.round((st.iOrang || 0) * 1000)} mA`, { s: 8, a: 'start', f: mono ? '#000' : bahaya ? merah : '#4a4f5c' });
+        }
+        return g;
+      }
+      case 'penguji': {
+        g += `<rect x="0" y="0" width="${w}" height="${h}" rx="10" fill="${mono ? '#fff' : '#f2c230'}" stroke="${mono ? '#000' : '#a57f0f'}"/>`;
+        g += `<rect x="10" y="24" width="${w - 20}" height="34" rx="4" fill="${mono ? '#fff' : '#17251b'}" stroke="${mono ? '#000' : 'none'}"/>`;
+        const ht = st && st.hasil && st.hasil[st.hasil.length - 1], f = mono ? '#000' : '#7dff9b';
+        const baris1 = st && st.uji ? 'menguji…' : ht ? `${koma(ht.kali)}× : ${ht.trip ? ht.ms + ' ms' : 'tidak trip'}` : 'siap';
+        g += t(w / 2, 38, baris1, { s: 9, w: 700, f, m: 1 });
+        g += t(w / 2, 51, `${koma(+pr.kali || 1)} × ${pr.idn || 30} mA`, { s: 8, f, m: 1 });
+        g += tulis(w / 2, 72, 'PENGUJI RCD', { s: 8, w: 800, f: '#3d2e00' });
+        return g;
+      }
+    }
+    return null;
+  }
   function shade(hex) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; const f = (v) => Math.round(v * 0.35 + 40).toString(16).padStart(2, '0'); return '#' + f(r) + f(g) + f(b); }
 
   // Warna cincin di terminal sumber (membantu memilih fasa yang benar)
@@ -504,7 +647,7 @@
     // Badan komponen
     r.parts.forEach((p) => {
       const tp = TP(p), pr = p.prop || {};
-      const label = pr.label && !PINTU.has(p.tipe) ? ` <tspan font-weight="500" fill="${mono ? '#000' : '#5b6072'}">${esc(pr.label)}</tspan>` : '';
+      const label = pr.label && !PINTU.has(p.tipe) ? ` <tspan font-weight="500" fill="${mono ? '#000' : '#5b6072'}">${esc(lbl(pr.label))}</tspan>` : '';
       const ty = SUMBER.has(p.tipe) ? -22 : p.tipe === 'rel' ? -2 : PINTU.has(p.tipe) ? -22 : -14;
       h += `<g transform="translate(${p.x} ${p.y})" data-p="${esc(p.id)}" class="part"${mono ? '' : ' filter="url(#bk-bayang)"'}>${badan(p, st[p.id], mono)}</g>`;
       h += `<text x="${p.x}" y="${p.y + ty}" font-size="12" font-weight="800" fill="${mono ? '#000' : '#1a1d2e'}" font-family="Inter,system-ui,sans-serif" pointer-events="none">-${esc(p.id)}${label}</text>`;
@@ -534,7 +677,7 @@
       const tp = TP(p);
       tp.t.forEach((d) => {
         const id = p.id + '.' + d.nama, x = p.x + d.x, y = p.y + d.y;
-        const ring = SUMBER.has(p.tipe) ? (d.nama === 'PE' ? 'pe' : cincin[d.nama]) : (TP(p).motor && d.nama === 'PE' ? 'pe' : null);
+        const ring = SUMBER.has(p.tipe) ? (d.nama === 'PE' ? 'pe' : cincin[d.nama]) : (p.tipe === 'kabel' || p.tipe === 'kabel3') ? cincinInti(d.nama, cincin, p.tipe === 'kabel3') : (TP(p).motor && d.nama === 'PE' ? 'pe' : null);
         h += sekrup(x, y, ring, mono);
         // Label terminal: di dalam badan, dekat sekrupnya
         const atas = d.y <= 0, bawah = d.y >= tp.h, samping = !atas && !bawah;

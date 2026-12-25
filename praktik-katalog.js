@@ -99,8 +99,8 @@
         item: ['volta-dist-trafo', 'wlab-gardu-distribusi', 'feeder-restore', 'es-t3'] },
       { id: 'transmisi', judul: 'Transmisi & Gardu Induk', ringkas: 'Gardu induk 150/20 kV dan manuver pembebasan tegangan.', art: 'tower',
         item: ['wlab-gardu-induk', 'manuver-sutet'] },
-      { id: 'proteksi', judul: 'Proteksi Sistem Tenaga', ringkas: 'Relai arus lebih, gangguan tanah, dan diferensial trafo.', art: 'arc', bengkel: 'Lab Proteksi & Switchgear',
-        item: ['es-t4', 'wlab-ocr-gfr', 'wlab-diff-87t'] },
+      { id: 'proteksi', judul: 'Proteksi Sistem Tenaga', ringkas: 'MCB, RCD, dan MCCB di PHB, sistem TN/TT, selektivitas, relai arus lebih dan gangguan tanah, serta diferensial trafo.', art: 'arc',
+        item: ['bengkel-proteksi', 'es-t4', 'wlab-ocr-gfr', 'wlab-diff-87t'] },
       { id: 'pembangkitan', judul: 'Pembangkitan & Operasi Sistem', ringkas: 'Sinkronisasi generator, economic dispatch, unit commitment, dan pasar listrik.', art: 'generation',
         item: ['gen-sinkron', 'wlab-gen-sync', 'es-t7', 'dispatch-unit', 'ed-uc-s7', 'es-pa8'] },
       { id: 'studi', judul: 'Studi Sistem Tenaga', ringkas: 'Aliran daya, hubung singkat, dan analisis jaringan.', art: 'tower',
@@ -216,7 +216,7 @@
 
   function kartuLatihan(x, konteks) {
     const art = window.esaCatalogArt ? window.esaCatalogArt({ id: x.kode, name: x.nama, category: (x.topik || konteks || {}).judul }) : '';
-    const baru = x.kode === 'bengkel-motor' ? '<span class="pk-baru">Baru</span>' : '';
+    const baru = /^bengkel-/.test(x.kode) ? '<span class="pk-baru">Baru</span>' : '';
     return `<button type="button" class="lab-tile pk-tile" data-pk="${esc(x.kode)}" aria-label="Buka latihan ${esc(x.nama)}">
       ${art}<span class="lab-tile-shade"></span>${baru}
       <span class="lab-tile-content">
@@ -345,7 +345,7 @@
     return true;
   }
 
-  window.ESA_PRAKTIK = { RUMPUN, VOLTA, ES, latihan, semuaItem, itemTopik, indeks };
+  window.ESA_PRAKTIK = { RUMPUN, VOLTA, ES, JENIS, latihan, semuaItem, itemTopik, indeks };
   window.esaPraktikRender = function () { pasang(); render(); };
   window.esaPraktikBuka = buka;
   // Dipakai pembuka alamat #praktik/<kode> di index.html.

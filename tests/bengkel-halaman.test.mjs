@@ -9,6 +9,11 @@
    - gambar kerja terbuka dengan jalur arus;
    - misi DOL + TOR diselesaikan hanya dengan mengikuti langkah terpandu
      (termasuk langkah "lepas kabel") dan setelan Ir → lulus;
+   - Lab Proteksi: tanpa masuk muncul halaman masuk; setelah masuk ada 25 misi,
+     misi hubung singkat diselesaikan lewat langkah terpandu, gangguan membuat
+     MCB trip, grafik Kurva I–t menampilkan kurva, titik trip, dan tooltip;
+     setelan rating lewat pilihan di kartu; tombol simulasi alat; kuis level
+     tersimpan dengan kunci proteksi:<level>;
    - HP 390 px: tombol Simulasikan terlihat, tanpa geser ke samping, kartu misi
      berupa lembar bawah yang bisa dibuka. */
 import fs from 'node:fs';
@@ -19,13 +24,19 @@ let gagal = 0, lulus = 0;
 const cek = (ok, pesan) => { if (ok) lulus++; else { gagal++; console.error('✗ ' + pesan); } };
 
 const html = fs.readFileSync(path.join(ROOT, 'bengkel.html'), 'utf8');
-const urut = ['mesin.js', 'misi-motor.js', 'gambar.js', 'ui.js'].map((f) => html.indexOf('/bengkel/' + f));
-cek(urut.every((i) => i > 0) && urut.every((v, i) => !i || v > urut[i - 1]), 'skrip mesin → misi → gambar → ui dimuat berurutan');
+const urut = ['mesin.js', 'proteksi.js', 'misi-motor.js', 'misi-proteksi.js', 'gambar.js', 'kurva.js', 'ui.js'].map((f) => html.indexOf('/bengkel/' + f));
+cek(urut.every((i) => i > 0) && urut.every((v, i) => !i || v > urut[i - 1]), 'skrip mesin → proteksi → misi → gambar → kurva → ui dimuat berurutan');
 const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 cek(/\{ id: 'bengkel-motor', jalur: 'S2',[^\n]*embed: 'bengkel\.html\?lab=motor'/.test(idx), 'Bengkel terdaftar di Praktik jalur S2 dengan embed bengkel.html');
 const peta = fs.readFileSync(path.join(ROOT, 'academy-labs.js'), 'utf8');
-cek(/S1:\s*\{ sim: \['bengkel-motor'\]/.test(peta), 'Bengkel juga tampil di Academy S1 (instalasi bangunan)');
-const semua = ['bengkel.html', 'bengkel/ui.js', 'bengkel/gambar.js', 'bengkel/misi-motor.js'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+cek(/S1:\s*\{ sim: \['bengkel-motor', 'bengkel-proteksi'\]/.test(peta), 'Bengkel (Kendali Motor dan Proteksi) tampil di Academy S1 (instalasi bangunan)');
+cek(/\{ id: 'bengkel-proteksi', jalur: 'S1',[^\n]*embed: 'bengkel\.html\?lab=proteksi'/.test(idx), 'Lab Proteksi terdaftar di Praktik dengan embed bengkel.html?lab=proteksi');
+const kat = fs.readFileSync(path.join(ROOT, 'praktik-katalog.js'), 'utf8');
+cek(/id: 'proteksi'[^\n]*\n\s*item: \['bengkel-proteksi'/.test(kat), 'Katalog Praktik: Lab Proteksi di materi Proteksi Sistem Tenaga');
+cek(!/bengkel: 'Lab Proteksi & Switchgear'/.test(kat), 'Katalog Praktik: Lab Proteksi tidak lagi ditulis "sedang disusun"');
+const panduan = fs.readFileSync(path.join(ROOT, 'data/lab-panduan.js'), 'utf8');
+cek(/'bengkel-proteksi': \{/.test(panduan) && peta.includes("'bengkel-proteksi', 'volta-rumah'"), 'Lab Proteksi punya panduan dan masuk pengayaan Teknisi Instalasi Bangunan');
+const semua = ['bengkel.html', 'bengkel/ui.js', 'bengkel/gambar.js', 'bengkel/misi-motor.js', 'bengkel/proteksi.js', 'bengkel/misi-proteksi.js', 'bengkel/kurva.js'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 cek(!/deltav|schneider|siemens|abb\b|chint|omron/i.test(semua), 'tanpa nama merek atau situs lain di Bengkel');
 
 const BASE = process.env.ESA_URL || process.env.BASE;
@@ -54,7 +65,8 @@ if (BASE) {
   await p.click('#s-periksa'); await p.waitForTimeout(200);
   cek(await p.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'DOL: Periksa misi → lulus');
   await p.click('#t-sim'); await p.waitForTimeout(300);
-  const s2 = await p.locator('[data-p="S2"]').boundingBox();
+  let s2 = null;
+  for (let i = 0; i < 30 && !s2; i++) s2 = await p.locator('[data-p="S2"]').boundingBox().catch(() => null);
   await p.mouse.move(s2.x + s2.width / 2, s2.y + s2.height / 2); await p.mouse.down(); await p.waitForTimeout(500); await p.mouse.up();
   await p.waitForTimeout(2500);
   const m1 = await p.evaluate(() => { const m = BengkelUI.keadaan().sim.st.M1; return { jalan: m.jalan, arah: m.arah }; });
@@ -84,6 +96,62 @@ if (BASE) {
   await p.fill('#p-ir', '11'); await p.dispatchEvent('#p-ir', 'change');
   await p.click('#s-periksa'); await p.waitForTimeout(300);
   cek(await p.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'DOL + TOR: mengikuti langkah terpandu sampai habis → lulus');
+
+  // Lab Proteksi: gerbang masuk lalu meja kerja
+  await p.goto(BASE + '/bengkel.html#lab/proteksi'); await p.waitForTimeout(300);
+  cek(/Masuk untuk membuka Lab Proteksi/.test(await p.locator('h1').innerText()), 'Lab Proteksi: tanpa masuk tampil halaman masuk');
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => localStorage.setItem('sb-uji-auth-token', '{}'));
+  const q = await ctx.newPage();
+  q.on('pageerror', (e) => err.push('Proteksi: ' + e.message));
+  const kq = async (id) => {
+    let bb = null;
+    for (let i = 0; i < 30 && !bb; i++) bb = await q.locator(`[data-t="${id}"]`).boundingBox().catch(() => null);
+    await q.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+  };
+  await q.goto(BASE + '/bengkel.html#lab/proteksi'); await q.waitForTimeout(300);
+  cek(await q.locator('.mkartu').count() === 25 && await q.locator('details.level').count() === 5, 'Lab Proteksi: setelah masuk tampil 25 misi dalam 5 level');
+  await q.goto(BASE + '/bengkel.html#misi/p-hubung-singkat'); await q.waitForTimeout(500);
+  let lp = 0;
+  for (let i = 0; i < 20; i++) {
+    if (await q.locator('#s-pilih-lepas').count()) { lp++; await q.click('#s-pilih-lepas'); await q.click('#t-hapus'); continue; }
+    const pas = await q.locator('.pasangan b').allInnerTexts();
+    if (pas.length < 2) break;
+    const ke = (x) => x.replace(/^-/, '').replace(':', '.');
+    await kq(ke(pas[0])); await kq(ke(pas[1]));
+  }
+  cek(lp === 1, `Proteksi hubung singkat: langkah terpandu melepas kabel tanpa pengaman (${lp}×)`);
+  await q.click('#s-periksa'); await q.waitForTimeout(300);
+  cek(await q.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'Proteksi hubung singkat: langkah terpandu → lulus');
+  await q.click('#t-sim'); await q.waitForTimeout(400);
+  { const g1 = await q.locator('[data-p="G1"]').boundingBox(); await q.mouse.click(g1.x + g1.width / 2, g1.y + g1.height * 0.6); } await q.waitForTimeout(800);
+  cek(await q.evaluate(() => BengkelUI.keadaan().sim.st.F1.trip), 'Proteksi: klik titik gangguan saat simulasi → F1 trip');
+  await q.click('#t-kurva'); await q.waitForTimeout(200);
+  cek(await q.locator('#kv-svg path').count() >= 1 && await q.locator('#kv-svg circle').count() >= 1, 'Kurva I–t: kurva MCB dan titik trip tergambar');
+  const kb = await q.locator('#kv-svg').boundingBox();
+  await q.mouse.move(kb.x + kb.width * 0.55, kb.y + kb.height * 0.5); await q.waitForTimeout(100);
+  cek(await q.locator('#kv-tip').isVisible() && /-F1 (\d+ ms|[\d,]+ s|tidak trip)/.test(await q.locator('#kv-tip').innerText()), 'Kurva I–t: tooltip menampilkan waktu trip pada arus di bawah kursor');
+  await q.click('[data-tutup]'); await q.click('#t-sim');
+  await q.goto(BASE + '/bengkel.html#misi/p-beban-lebih'); await q.waitForTimeout(500);
+  await q.locator('[data-p="F1"]').click({ position: { x: 20, y: 60 } });
+  await q.selectOption('#p-rating', '20'); await q.waitForTimeout(100);
+  await q.click('#s-periksa'); await q.waitForTimeout(500);
+  cek(await q.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'Proteksi beban lebih: memilih rating 20 A di kartu → lulus');
+  await q.goto(BASE + '/bengkel.html#misi/p-pe-badan'); await q.waitForTimeout(500);
+  await q.evaluate(() => { const S = BengkelUI.keadaan(); S.r.wires.push({ id: 'x1', a: 'S.PE', b: 'W1.PE1' }, { id: 'x2', a: 'W1.PE2', b: 'E1.PE' }); BengkelUI.render(); });
+  await q.click('#t-sim'); await q.waitForTimeout(500);
+  await q.click('[data-sim="aksi:gangguan"]'); await q.waitForTimeout(600);
+  cek(await q.evaluate(() => BengkelUI.keadaan().sim.st.F1.trip), 'Proteksi: tombol "Buat gangguan isolasi" di kartu → F1 trip');
+  await q.click('#t-sim');
+  await q.goto(BASE + '/bengkel.html#kuis/proteksi/1'); await q.waitForTimeout(300);
+  const kunci = await q.evaluate(() => window.BENGKEL_LAB_PROTEKSI.kuis[1].map((x) => x.b));
+  for (let i = 0; i < kunci.length; i++) await q.check(`input[name=q${i}][value="${kunci[i]}"]`);
+  await q.click('#fkuis button[type=submit]'); await q.waitForTimeout(200);
+  const pk = await q.evaluate(() => JSON.parse(localStorage.getItem('bengkel_progres_v2')).kuis);
+  cek(pk['proteksi:1'] && pk['proteksi:1'].lulus && !pk['1'], 'Kuis Proteksi level 1 tersimpan dengan kunci proteksi:1');
+  await q.goto(BASE + '/bengkel.html#lab/proteksi'); await q.waitForTimeout(200);
+  cek(/Kuis lulus/.test(await q.locator('details.level').first().innerText()), 'Daftar misi Proteksi menandai kuis level 1 lulus');
+  await ctx.close();
 
   const m = await b.newPage({ viewport: { width: 390, height: 844 } });
   m.on('pageerror', (e) => err.push('HP: ' + e.message));

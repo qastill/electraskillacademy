@@ -1409,6 +1409,29 @@ window.LAB_PANDUAN = {
   ]
 },
 
+'bengkel-proteksi': {
+  tujuan: 'Memilih, memasang, dan menguji pengaman instalasi tegangan rendah di meja kerja virtual: MCB, sekring, RCD/RCBO, MCCB, dan relai OCR/GFR, lalu membuktikan lewat simulasi gangguan bahwa pengaman yang tepat memutus dalam waktu yang aman, pada sistem TN maupun TT.',
+  langkah: [
+    'Masuk ke akun Electra, lalu buka misi pertama, MCB untuk sirkit kotak kontak. Klik satu terminal lalu terminal tujuannya untuk memasang kabel; terminal yang diminta berkedip oranye.',
+    'Ikuti kartu misi. Bila misi meminta setelan (rating MCB, IΔn RCD, Is relai), klik komponennya di meja lalu pilih nilainya di kartu.',
+    'Tekan Simulasikan. Klik titik gangguan atau tombol Buat gangguan isolasi di kartu untuk membuat hubung singkat atau arus bocor, lalu tombol Sentuh badan alat untuk melihat tegangan sentuh dan arus yang lewat tubuh.',
+    'Buka Kurva I–t. Garis tiap pengaman menunjukkan waktu trip terhadap arus; titik bulat menandai trip terakhir di simulasi. Arahkan kursor untuk membaca waktu trip semua pengaman pada arus itu.',
+    'Untuk RCD, pakai alat uji RCD: uji pada 1×IΔn harus trip dalam batas waktu, uji ½×IΔn tidak boleh trip.',
+    'Tekan Periksa misi, lalu selesaikan kuis tiap level (lulus 4 dari 5 soal).'
+  ],
+  hasil: [
+    'MCB melindungi kabel, bukan alat: rating MCB tidak boleh melebihi kemampuan hantar arus kabel. Kurva B, C, dan D berbeda pada arus trip magnetiknya (±3–5, 5–10, dan 10–20 kali In), sehingga beban dengan arus awal besar memerlukan kurva C atau D.',
+    'Pada sistem TN, gangguan ke badan alat menjadi hubung singkat lewat PE sehingga MCB sendiri sudah trip cepat bila impedans lingkar Zs cukup kecil. Pada sistem TT, arus gangguan dibatasi tahanan elektroda RA, terlalu kecil untuk MCB, sehingga RCD wajib.',
+    'RCD 30 mA melindungi orang dari sengatan; RCD tipe S di hulu sengaja ditunda agar RCD cabang memutus lebih dulu.',
+    'Selektivitas tercapai bila kurva pengaman induk berada di atas kurva pengaman cabang pada seluruh rentang arus gangguan: hanya pengaman terdekat dengan gangguan yang trip.',
+    'Kurva di lab disederhanakan dari bentuk khas lembar data. Untuk instalasi nyata pakai kurva dari pabrikan perangkat yang dipasang dan ketentuan PUIL 2011.'
+  ],
+  uji: [
+    { q: 'Instalasi rumah memakai sistem TT dengan RA 30 Ω. Mengapa MCB saja tidak cukup untuk gangguan ke badan alat?', o: ['Arus gangguan hanya sekitar 230/(RA+RB) ≈ beberapa ampere, terlalu kecil untuk membuat MCB trip magnetik', 'MCB tidak bekerja pada tegangan 230 V', 'Gangguan ke badan alat tidak menimbulkan arus'], j: 0 },
+    { q: 'MCB induk C32 (ambang seketika 160–320 A) dan MCB cabang B10 (30–50 A). Hubung singkat ±120 A di ujung cabang. Yang terjadi…', o: ['Keduanya trip bersamaan', 'Hanya B10 yang trip: 120 A di atas ambang seketika B10 tetapi di bawah batas bawah ambang C32', 'Hanya C32 yang trip'], j: 1 }
+  ]
+},
+
 /* ───────────── 3 CAPACITOR BANK (capbank.html) ───────────── */
 
 'prakiraan-beban': {
