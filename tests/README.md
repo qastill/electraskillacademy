@@ -12,6 +12,7 @@ node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalu
 node tests/praktik-halaman.test.mjs   # praktik dibuka sebagai halaman satu layar penuh (bukan pop-up); dengan ESA_URL ikut menguji layar penuh di desktop dan HP, alamat #praktik/<id>, tombol Kembali peramban dan bilah, Esc, dan tautan langsung
 node tests/bengkel-mesin.test.mjs     # Bengkel Listrik: solver fasor (arus start DOL, TOR kehilangan fasa, MCB hubung singkat, kumparan terbakar), warna kabel PUIL, 25 misi (solusi lulus, awal gagal, 20 mutasi gagal), mengikuti langkah terpandu sampai habis membuat tiap misi lulus, tata letak panel tanpa tumpukan
 node tests/bengkel-halaman.test.mjs   # Bengkel Listrik: terdaftar di Praktik S2/S1, tanpa merek lain; dengan ESA_URL merangkai DOL dengan klik, Periksa, simulasi START, multimeter 230 V, gambar kerja, langkah terpandu DOL+TOR (lepas kabel + setel Ir), dan tampilan HP 390 px
+node tests/praktik-katalog.test.mjs    # Katalog Praktik per materi: semua skenario VoltaSim, simulator ElectraSim, lab SIMULATORS, dan Virtual Labs masuk katalog tanpa dobel, ElectraSim tanpa nama merek; dengan ESA_URL membuka materi, cari, kartu VoltaSim satu skenario, ElectraSim tertanam tanpa hub/gerbang, #praktik/<kode>, dan tampilan HP
 node tests/academy-labs.test.mjs     # tanpa browser
 node tests/lab-handson.test.mjs      # tanpa browser
 node tests/aset-ringan.test.mjs      # tanpa browser

@@ -94,10 +94,11 @@ for (const id of ['conduit-fill', 'loto-sequence', 'pv-string']) {
 }
 
 await p.evaluate(() => showView('labs')); await t(600);
-// Panel simulator di view Labs berisi markup statis (lab kini tinggal di tiap
-// Academy); yang dirakit lewat JS hanya grid kalkulator dan virtual lab.
-const grid = await p.evaluate(() => ({ panel: document.querySelectorAll('#lab-simulator > *').length, calc: document.querySelectorAll('#calc-grid-cable > *, #calc-grid-additional > *').length, vlab: document.querySelectorAll('#vlab-grid > *').length }));
-cek('view Labs: grid kalkulator & virtual lab dirakit saat dibuka', grid.panel > 0 && grid.calc > 0 && grid.vlab > 0, `panel ${grid.panel}, kalkulator ${grid.calc}, virtual lab ${grid.vlab}`);
+// View Labs: katalog Praktik per materi (praktik-katalog.js) dan grid
+// kalkulator dirakit lewat JS saat view dibuka. Lab virtual kini menjadi
+// bagian katalog Praktik, bukan tab dan grid tersendiri.
+const grid = await p.evaluate(() => ({ topik: document.querySelectorAll('#praktik-katalog .pk-topik').length, calc: document.querySelectorAll('#calc-grid-cable > *, #calc-grid-additional > *').length, vlab: window.ESA_PRAKTIK ? window.ESA_PRAKTIK.semuaItem().filter(x => x.src === 'vlab').length : 0 }));
+cek('view Labs: katalog Praktik & grid kalkulator dirakit saat dibuka', grid.topik > 0 && grid.calc > 0 && grid.vlab > 0, `materi ${grid.topik}, kalkulator ${grid.calc}, virtual lab ${grid.vlab}`);
 cek('view Labs: tanpa overflow horizontal', (await overflow()) <= 0);
 await p.evaluate(() => showView('talent')); await t(500);
 cek('view Talent: grid dirakit saat dibuka', (await p.evaluate(() => document.querySelectorAll('#talent-grid > *').length)) > 0);

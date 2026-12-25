@@ -2872,6 +2872,71 @@ body {
 .lab-open-head { flex: 1; min-width: 200px; border-bottom: none; padding-bottom: 0; }
 @media (max-width: 1100px) { .lab-jalur-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .lab-jalur-grid { grid-template-columns: 1fr; gap: 14px; } .lab-jalur-card { min-height: 92px; } .lab-jalur-thumb { width: 72px; height: 72px; } .lab-jalur-desc { display: none; } .lab-open-head .lab-group-desc { display: none; } }
+/* ===== Katalog Praktik per materi (praktik-katalog.js) ===== */
+.pk-sub { margin: 8px 0 0; max-width: 60ch; font-size: 0.92rem; line-height: 1.55; color: var(--ink-mute, #6b6d7a); }
+.pk-cari { display: flex; flex-direction: column; gap: 5px; min-width: min(100%, 300px); }
+.pk-cari-l { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-dark, #9a7f4f); }
+.pk-cari input {
+  font: inherit; font-size: 0.92rem; padding: 11px 15px; border-radius: 12px; width: 100%;
+  border: 1px solid rgba(26,29,46,0.18); background: #fff; color: var(--ink, #1a1d2e);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pk-cari input:focus { outline: none; border-color: var(--gold, #c9a96e); box-shadow: 0 0 0 3px rgba(201,169,110,0.25); }
+.electrasim-row.pk-unggulan { grid-template-columns: repeat(3, 1fr); margin-bottom: 34px; }
+.pk-dalam .pk-unggulan { display: none; }
+.pk-unggulan .electrasim-feature-media { aspect-ratio: 16 / 7; }
+.pk-katalog { display: flex; flex-direction: column; gap: 34px; }
+.pk-total { margin: 0 0 -14px; font-size: 0.8rem; font-weight: 700; color: var(--ink-mute, #6b6d7a); font-variant-numeric: tabular-nums; }
+.pk-rumpun { display: flex; flex-direction: column; gap: 14px; }
+.pk-rumpun-h { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid rgba(26,29,46,0.1); }
+.pk-rumpun-h h3 { margin: 0; font-family: var(--serif, Georgia, serif); font-size: 1.36rem; font-weight: 600; color: var(--navy-deep, #1a1d2e); text-wrap: balance; }
+.pk-rumpun-h p { margin: 0; font-size: 0.84rem; color: var(--ink-mute, #6b6d7a); }
+.pk-topik-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pk-topik {
+  display: flex; align-items: stretch; gap: 14px; padding: 12px; text-align: left; cursor: pointer; min-width: 0;
+  border-radius: 14px; background: #fff; border: 1px solid rgba(26,29,46,0.1);
+  box-shadow: 0 3px 10px rgba(26,29,46,0.06); font: inherit; color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.pk-topik:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(26,29,46,0.16); border-color: rgba(201,169,110,0.6); }
+.pk-topik:active { transform: translateY(-1px); }
+.pk-topik:focus-visible, .pk-tile:focus-visible { outline: 3px solid var(--gold, #c9a96e); outline-offset: 3px; }
+.pk-topik-thumb { flex-shrink: 0; align-self: flex-start; width: 96px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #1d3a5c, #0f1a2b); }
+.pk-topik-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.pk-topik:hover .pk-topik-thumb img { transform: scale(1.07); }
+.pk-topik-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.pk-topik-judul { font-family: var(--serif, Georgia, serif); font-size: 1.06rem; font-weight: 700; line-height: 1.2; color: var(--ink, #1a1d2e); }
+.pk-topik-ringkas { font-size: 0.78rem; line-height: 1.4; color: var(--ink-mute, #6b6d7a); }
+.pk-topik-chips { font-size: 0.72rem; font-weight: 600; line-height: 1.45; color: #2b4a6b; }
+.pk-topik-n { margin-top: auto; padding-top: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold-dark, #9a7f4f); }
+.pk-topik-n svg { transition: transform 0.18s ease; }
+.pk-topik:hover .pk-topik-n svg { transform: translateX(3px); }
+.pk-topik-kepala { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
+.pk-topik-kepala h3 { margin: 0; font-family: var(--serif, Georgia, serif); font-size: 1.5rem; font-weight: 600; color: var(--navy-deep, #1a1d2e); line-height: 1.15; }
+.pk-topik-kepala p { margin: 0; font-size: 0.86rem; color: var(--ink-mute, #6b6d7a); }
+.pk-kicker { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dark, #9a7f4f); }
+.pk-tingkat { display: flex; flex-direction: column; gap: 12px; }
+.pk-tingkat h4 { margin: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute, #6b6d7a); display: flex; align-items: center; gap: 10px; }
+.pk-tingkat h4::after { content: ''; flex: 1; height: 1px; background: rgba(26,29,46,0.1); }
+.pk-tile .lab-tile-open { opacity: 1; transform: none; }
+.pk-baru { position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; background: #f0d080; color: #1a1d2e; }
+.pk-segera { margin: 0; padding: 12px 16px; border-radius: 12px; font-size: 0.84rem; line-height: 1.5; color: #2b4a6b; background: rgba(29,58,92,0.06); border: 1px dashed rgba(29,58,92,0.25); }
+.pk-kosong { margin: 0; padding: 26px; text-align: center; border-radius: 14px; background: #fff; border: 1px solid rgba(26,29,46,0.1); color: var(--ink-mute, #6b6d7a); }
+.lab-launch-inner > .vlab-credit { margin-top: 30px; }
+.pk-tile .lab-tile-shade { background: linear-gradient(to top, rgba(13,15,28,0.96) 18%, rgba(13,15,28,0.72) 55%, rgba(13,15,28,0.18) 92%); }
+@media (max-width: 1100px) { .electrasim-row.pk-unggulan { grid-template-columns: repeat(2, 1fr); } .pk-topik-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .electrasim-row.pk-unggulan { grid-template-columns: 1fr; }
+  .pk-unggulan .electrasim-feature { flex-direction: row; }
+  .pk-unggulan .electrasim-feature-media { width: 112px; flex-shrink: 0; aspect-ratio: auto; }
+  .pk-unggulan .electrasim-feature-sub { display: none; }
+  .pk-unggulan .electrasim-feature-body { padding: 14px 16px; }
+  .pk-topik-grid { grid-template-columns: 1fr; }
+  .pk-topik-thumb { width: 72px; }
+  .pk-rumpun-h h3 { font-size: 1.2rem; }
+}
+@media (max-width: 680px) { #praktik-katalog .lab-launch-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } #praktik-katalog .lab-tile { aspect-ratio: 16 / 8; } }
+
 /* ElectraSim featured launch cards — layout horizontal (2 kolom sejajar) */
 .electrasim-row {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 8px;
