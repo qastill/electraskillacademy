@@ -12,8 +12,8 @@
 //      atau lab berpanduan terlewat dari transkrip;
 //   2. aturan lulus: semua modul lulus dan rata-rata ≥70, dengan atau tanpa
 //      lab; terbit sekali; lab yang selesai belakangan ditambahkan;
-//   3. penafian "bukan sertifikat kompetensi BNSP" tercetak di selebrasi,
-//      sertifikat, dan halaman verifikasi;
+//   3. penafian "bukan sertifikat kompetensi BNSP" tercetak di selebrasi
+//      dan halaman verifikasi; lembar sertifikatnya sengaja tanpa kalimat itu;
 //   2b. peran kerja (kurikulum per peran): cukup kuis modul unit kerjanya,
 //      tanpa syarat lab, proyek, atau gerbang keselamatan; bagian opsional (bekal dasar, pendalaman, kit)
 //      tidak dihitung dan tidak punya kelulusan; skema asli (S6/S24) tetap;
@@ -155,7 +155,7 @@ function bikinKonteks() {
   // Sertifikat: transkrip Academy diringkas per tahap, skema per modul,
   // penafian tercetak, ID dan QR verifikasi ada.
   const hs = ctx.esaHtmlSertifikatKelulusan(r, 'Rina Kartika');
-  assert.match(hs, /Sertifikat Kelulusan Pelatihan/); assert.match(hs, /bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar/);
+  assert.match(hs, /Sertifikat Kelulusan Pelatihan/); assert.doesNotMatch(hs, /BNSP|auditor terdaftar/, 'lembar sertifikat tanpa kalimat penafian (permintaan pemilik)');
   assert.match(hs, /data-cert-qr-target="ESA-LULUS-S6-L3-/); assert.match(hs, /Konteks/);
   const ha = ctx.esaHtmlSertifikatKelulusan(b2[0], 'Rina Kartika');
   assert.match(ha, /Tahap 1 · Esensial/); assert.match(ha, /Tahap 2 · Profesional/); assert.doesNotMatch(ha, /Fondasi 1/);
@@ -238,7 +238,12 @@ function bikinKonteks() {
   assert.match(h1, /peran kerja <strong>Teknisi Jaringan — Distribution Academy<\/strong>/);
   assert.match(h1, /<strong>Praktik 1 lab terpandu<\/strong>, dan <strong>Proyek akhir<\/strong> yang dinilai mandiri dengan rubrik/);
   assert.match(h1, /Proyek Akhir \(penilaian mandiri dengan rubrik\)/); assert.match(h1, /Paket pemeliharaan satu penyulang/);
-  assert.match(h1, /bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar/);
+  assert.doesNotMatch(h1, /BNSP|auditor terdaftar/);
+  // Halaman kedua: materi yang dipelajari, satu kartu per modul beserta topiknya.
+  const hT = ctx.esaHtmlSertifikatKelulusan(r, 'Rina Kartika', { [r.modul[0].code]: ['Topik <uji>'] });
+  assert.match(hT, /Materi yang Telah Dipelajari/); assert.match(hT, /Topik &lt;uji&gt;/, 'topik tampil dan lolos-HTML');
+  assert.equal((hT.match(/class="ks-kartu"/g) || []).length, r.modul.length);
+  assert.match(hT, /logo-envisor\.svg/); assert.match(hT, /ELECTRA/); assert.match(hT, /Dr\. Qashtalani Haramaini/);
   const h2 = ctx.esaHtmlSertifikatKelulusan(r2, 'Rina Kartika');
   assert.doesNotMatch(h2, /lab terpandu/, 'peran tanpa lab tidak mengaku punya Praktik');
   assert.match(h2, /Transkrip Teori \+ Proyek/); assert.match(h2, /dinilai mandiri dengan rubrik/);
@@ -416,6 +421,36 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   });
   cek(`${label}: sesudah lulus pie Teori & Proyek 100% dan sertifikat bisa dibuka dari panel`, sesudah.pie.length === 3 && /: 100%/.test(sesudah.pie[0]) && /: 100%/.test(sesudah.pie[2]) && sesudah.buka, JSON.stringify(sesudah));
   cek(`${label}: pie Menuju Ahli mencatat 1 dari 3 peran lulus`, /^Menuju Ahli: \d+%, 1 dari 3 peran lulus$/.test(sesudah.ahli) && sesudah.peranLulus === 1, JSON.stringify(sesudah));
+  // Sertifikat setiap pelatihan: topik terisi dari materinya, tanpa teks yang
+  // bertumpuk. Cukup sekali, ukuran halamannya tetap di perangkat apa pun.
+  if (label === 'desktop') {
+    const ser = await p.evaluate(async () => {
+      const w = document.createElement('div'); w.className = 'esa-certificate-container'; document.body.appendChild(w);
+      const masalah = []; let n = 0;
+      const semua = Object.keys(CURRICULUM).flatMap((t) => [...new Set(CURRICULUM[t].map((m) => m.level))].map((lv) => ({ t, lv, st: esaStatusKelulusan(t, lv) }))).filter((x) => x.st && x.st.modul.length);
+      const topikSemua = await Promise.all(semua.map(({ t, st }) => esaTopikSertifikat({ jenis: st.jenis, trackId: t, modul: st.modul })));
+      for (const { t, lv, st } of semua) {
+        const topik = topikSemua[n++];
+        const r = { trackId: t, levelId: lv, jenis: st.jenis, pelatihan: st.pelatihan, akademi: st.akademi, certId: `ESA-LULUS-${t}-${lv}-ABCDEFGH-ABCD`, tanggal: '2026-12-27T00:00:00Z', skor: 89,
+          modul: st.modul.map((m) => ({ code: m.code, title: m.title, tingkat: m.tingkat, skor: 100 })), jp: 88, lab: (st.lab || []).map((l) => ({ id: l.id, nama: l.nama || l.id })), proyek: st.proyek ? { judul: st.proyek.judul, kriteria: 6 } : null };
+        r.modul.forEach((m) => { if (!(topik[m.code] || []).length) masalah.push(`${t} ${lv} ${m.code} tanpa topik`); });
+        w.innerHTML = esaHtmlSertifikatKelulusan(r, 'Muhammad Rizky Ramadhan Kusumawardhana Putra', topik);
+        if (w.querySelectorAll('.ks-kartu').length < r.modul.length) masalah.push(`${t} ${lv} kartu kurang`);
+        const y = (e) => e.getBoundingClientRect();
+        w.querySelectorAll('.ks-page').forEach((h, i) => {
+          const salah = (apa) => masalah.push(`${t} ${lv} hal ${i + 1}: ${apa}`);
+          h.querySelectorAll('.ks-kartu').forEach((k) => { const isi = k.querySelector('ul,p') || k.querySelector('header'); if (y(isi).bottom > y(k.querySelector('footer')).top + 1) salah(`kartu ${k.querySelector('h4').textContent}`); });
+          const dasar = h.querySelector('.ks-pita') || h.querySelector('.ks-grid');
+          if (dasar && y(dasar).bottom > y(h.querySelector('.ks-kaki')).top) salah('kaki halaman tertimpa');
+          if (dasar && [...h.querySelector('.ks-kepala2').children].some((e) => y(e).bottom > y(h.querySelector('.ks-grid')).top + 1)) salah('kepala halaman meluap');
+          if (!dasar && y(h.querySelector('.ks-nilai')).bottom > y(h.querySelector('.ks-ttd')).top) salah('tanda tangan tertimpa');
+        });
+      }
+      w.remove();
+      return { n, masalah };
+    });
+    cek(`${label}: sertifikat ${ser.n} pelatihan memuat topik semua modulnya tanpa teks bertumpuk`, ser.n > 60 && !ser.masalah.length, ser.masalah.slice(0, 5).join(' | '));
+  }
   cek(`${label}: tanpa galat JavaScript`, galat.length === 0, galat.join(' | '));
   await konteks.close();
 }
