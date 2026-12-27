@@ -16636,7 +16636,7 @@ window.QUIZ_BANK = {
     "SALAH"
    ],
    "a": 0,
-   "explain": "BENAR. Energi insiden dari studi dibandingkan dengan tabel ini untuk menentukan pakaian, pelindung wajah, dan sarung tangan. Di atas 40 cal/cm², pekerjaan bertegangan dilarang dan peralatan harus dipadamkan.",
+   "explain": "BENAR. Energi insiden dari studi dibandingkan dengan tabel ini untuk menentukan pakaian, pelindung wajah, dan sarung tangan. Di atas 40 cal/cm², praktik keselamatan yang lazim melarang pekerjaan bertegangan dan meminta peralatan dipadamkan.",
    "hint": "Energi insiden 10 cal/cm² memerlukan APD kategori berapa?"
   }
  ],
