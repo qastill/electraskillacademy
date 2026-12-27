@@ -343,7 +343,7 @@ atau diberi keterangan. Tautan YouTube yang mati dicek terpisah dengan
 ### `kurikulum-peran.test.mjs` — kurikulum per peran kerja
 Enam tingkat L1–L6 diganti peran kerja, tanpa tahap bersama: tiap Academy
 langsung berisi peran (unit kerja, lab, proyek akhir). Bekal dasar, Pendalaman,
-dan Kit profesi (763 modul opsional) disembunyikan lewat `tampilOpsional: false`
+dan Kit profesi (758 modul opsional) disembunyikan lewat `tampilOpsional: false`
 di `data/kurikulum-peran.js`; isinya tetap tersimpan dan tes ini juga menguji
 susunan saat sakelar itu `true`, supaya bisa ditampilkan lagi. `data/app-data.js` tidak diubah; `kurikulum-peran.js`
 menyusun ulang `CURRICULUM` dari `data/kurikulum-peran.js` saat halaman dimuat.
@@ -351,7 +351,8 @@ Tes ini gagal kalau data menyebut kode modul atau lab yang tidak ada, memakai
 satu modul dua kali dalam satu Academy, atau ada peran tanpa jenjang, unit
 kerja, atau proyek akhir; kalau data masih punya tahap bersama (gerbang,
 fondasi bersama, pustaka, tahap kit); kalau modul K3 dasar 1.07–1.11 muncul di
-unit kerja mana pun atau di bekal selain K3 Listrik Academy; kalau modul peran
+luar empat peran yang skema ujinya memerlukannya (S1 P1, S2 P1, S2 P4, S3 P3)
+atau di bekal selain K3 Listrik Academy; kalau modul peran
 tidak persis modul unit kerjanya; kalau bekal atau lanjutan mengulang modul
 unit kerja, atau ada modul pendalaman/kit yang tidak terjangkau dari peran mana
 pun; kalau sesudah disusun ada modul yang hilang, dobel, atau tanpa tingkat

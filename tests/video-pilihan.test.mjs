@@ -102,6 +102,8 @@ await Promise.all([['laptop', { width: 1366, height: 820 }], ['ponsel', { width:
   cek(`${nama}: kolom cari katalog setinggi isinya`, kolom > 30 && kolom < 90, String(kolom));
   const cari = await p.evaluate(() => { esaOpenSearch(); esaRunSearch(''); const t = document.getElementById('esaSearchResults').innerText; esaCloseSearch(); return t; });
   cek(`${nama}: pencarian menghitung ${tampil.length} modul`, cari.includes(`di ${tampil.length} modul`), cari);
+  const s2 = await p.evaluate(() => ({ kartu: esaTrackModuleCount('S2'), unik: new Set(CURRICULUM.S2.map((m) => m.code)).size, semua: CURRICULUM.S2.length }));
+  cek(`${nama}: modul yang dipakai dua peran dihitung sekali di kartu Academy`, s2.kartu === s2.unik && s2.semua > s2.unik, JSON.stringify(s2));
   const jadwal = await p.evaluate(() => getLiveClassSchedule().filter((s) => !esaTempatModul(s.code)).length);
   cek(`${nama}: jadwal kelas hanya modul yang tampil`, jadwal === 0, String(jadwal));
   cek(`${nama}: tanpa galat JavaScript`, !galat.length, galat.slice(0, 2).join(' | '));

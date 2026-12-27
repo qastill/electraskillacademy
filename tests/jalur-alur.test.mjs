@@ -156,7 +156,7 @@ for (const [nama, ukuran] of UKURAN) {
 
   await p.evaluate(() => openJalur('S1')); await p.waitForTimeout(200);
   k = await keadaan(p);
-  const peranS1 = await p.evaluate(() => esaTahapJalur('S1').filter(s => s.jenis === 'peran').map(s => ({ id: s.id, unit: s.unit.length, modul: CURRICULUM.S1.filter(m => m.level === s.id).length })));
+  const peranS1 = await p.evaluate(() => esaTahapJalur('S1').filter(s => s.jenis === 'peran').map(s => ({ id: s.id, unit: s.unit.length, rubrik: s.unit.filter(u => !u.diLuarRubrik).length + 2, modul: CURRICULUM.S1.filter(m => m.level === s.id).length })));
   cek('S1: layar pertama tiga peran kerja saja, dengan pie Menuju Ahli', k.langkah === 'pilih' && k.skema === peranS1.length && peranS1.length === 3 && k.grup.length === 0 && /3 PERAN KERJA/.test(k.lencana) && /^Menuju Ahli: 0%, 0 dari 3 peran lulus$/.test(k.ahli), JSON.stringify({ skema: k.skema, grup: k.grup, lencana: k.lencana, ahli: k.ahli }));
   const P1 = peranS1[0];
   k = await klik(`.jl-kartu-skema[data-level="${P1.id}"]`);
@@ -170,6 +170,12 @@ for (const [nama, ukuran] of UKURAN) {
   await p.evaluate(() => openModul('1.18', 'S1', 'P1')); await p.waitForTimeout(500);
   const pinjam = await p.evaluate(() => ({ tampil: document.getElementById('view-modul').classList.contains('active'), jejak: document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' ') }));
   cek('S1: modul fondasi lama terbuka dan jejaknya menyebut nama peran', pinjam.tampil && /Teknisi Instalasi Bangunan/i.test(pinjam.jejak), JSON.stringify(pinjam));
+  // K3 dasar dipakai dua peran di Industrial Academy: jejaknya ikut peran yang dibuka.
+  for (const [lv, nama] of [['P1', 'Teknisi Listrik Industri'], ['P4', 'Teknisi Listrik Industri Otomasi']]) {
+    await p.evaluate((l) => openModul('1.09', 'S2', l), lv); await p.waitForTimeout(300);
+    const jejak = await p.evaluate(() => document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' ').trim().toUpperCase());
+    cek(`S2 ${lv}: modul K3 1.09 terbuka sebagai modul "${nama}"`, lv === 'P4' ? jejak.includes(nama.toUpperCase()) : jejak.includes(nama.toUpperCase()) && !jejak.includes('OTOMASI'), jejak);
+  }
   await p.evaluate(() => openJalur('S1', { pertahankan: true })); await p.waitForTimeout(200);
   k = await keadaan(p);
   cek('S1: kembali dari modul tetap di Teori peran', k.langkah === 'materi' && k.unit === P1.unit);
@@ -178,7 +184,7 @@ for (const [nama, ukuran] of UKURAN) {
   k = await klik('.jl-kartu-bagian[data-bagian="praktik"]');
   cek('S1: Praktik peran berisi lab peran itu', k.langkah === 'materi' && k.lab > 0 && k.modul === 0, `${k.lab} lab`);
   k = await klik('.jl-sakelar button:nth-child(3)');
-  cek('S1: sakelar Proyek membuka rubrik (satu kriteria per unit kerja + dua umum)', k.langkah === 'materi' && k.rubrik === P1.unit + 2 && k.modul === 0 && k.lab === 0, `${k.rubrik} kriteria`);
+  cek('S1: sakelar Proyek membuka rubrik (satu kriteria per unit kerja bidang + dua umum)', k.langkah === 'materi' && k.rubrik === P1.rubrik && k.modul === 0 && k.lab === 0, `${k.rubrik} kriteria`);
   k = await klik('#jalur-bc-name');
   cek('S1: breadcrumb nama Academy kembali ke layar peran', k.langkah === 'pilih' && k.skema === 3);
 

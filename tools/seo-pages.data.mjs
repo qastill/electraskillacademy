@@ -52,10 +52,10 @@ export const FACTS = {
   // (termasuk kurikulum jalur yang masih "segera hadir"). Teks halaman di bawah
   // mengutip ${FACTS.modul}, jadi cukup ubah angka ini; build-seo-pages.mjs
   // gagal bila angkanya menyimpang >2% dari data nyata.
-  modul: '772',
+  modul: '777',
   // Dari seluruh modul kurikulum, sekian yang videonya sudah tayang. Dipisah
   // supaya halaman bisa jujur: kurikulum lengkap, produksi video berjalan.
-  modulVideo: 374,
+  modulVideo: 379,
   // Kurikulum disusun per peran kerja: tiap jalur langsung berisi peran, dan
   // tiap peran berisi Teori, Praktik, dan Proyek akhir. Tidak ada tahap
   // bersama; susunan enam level L1–L6 sudah tidak dipakai.
