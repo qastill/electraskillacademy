@@ -27,7 +27,8 @@ const DIR = 'sertifikasi-energi/modeller';
 const PAKET = JSON.parse(rd(`${DIR}/paket.json`));
 const J = PAKET.jalur;
 const JENIS = { konsep: 'pg', hitung: 'calc', kasus: 'case', prosedur: 'pg' };
-const QUIZ_SIZE = 20, QUIZ_MINUTES = 30;
+// Kuis tiap modul: maksimal 20 soal terbobot, tanpa batas waktu (bisa dicicil).
+const QUIZ_SIZE = 20;
 const isS17 = c => /^[3-6]R\.\d\d$/.test(c);
 
 const modules = [], materi = {}, bank = {}, bankS17 = {}, hints = {}, yt = {};
@@ -45,7 +46,7 @@ for (const P of PAKET.peran) {
       kicker: `${P.nama} · Modul ${i + 1} dari ${daftar.length}`,
       elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video || [],
       visual: D.visual, pendalaman: (D.pendalaman || []).map(({ tanpaHitung, ...b }) => b), sumber: D.sumber, catatanSumber: J.catatanSumber,
-      jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length), menitUjian: QUIZ_MINUTES
+      jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length)
     };
     const soal = D.soal.map(q => ({ type: JENIS[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
     bank[code] = soal.slice(0, 6).map(q => ({ ...q, type: 'theory' }));
@@ -79,7 +80,7 @@ for (const [code, L] of Object.entries(materi)) {
   const kartu = `  { id: 'S17', num: '17', name: '${q(J.pendek)}', desc: '${q(J.kartu)}', photo: 'track-art/s17.webp' },`;
   const iK = lines.findIndex(l => /^\s*\{ id: 'S17', num:/.test(l));
   if (iK >= 0) lines[iK] = kartu; else lines.splice(ix(/^\s*\{ id: 'S16', num:/) + 1, 0, kartu);
-  const extra = `  'S17': { photo: 'track-art/s17.webp', expertTitle: '${q(J.expertTitle)}', materi: '/data/materi-s17.js', quizSize: ${QUIZ_SIZE}, quizMinutes: ${QUIZ_MINUTES}, quizBank: '/data/quiz-bank-s17.js', quizUrut: true },`;
+  const extra = `  'S17': { photo: 'track-art/s17.webp', expertTitle: '${q(J.expertTitle)}', materi: '/data/materi-s17.js', quizSize: ${QUIZ_SIZE}, quizBank: '/data/quiz-bank-s17.js', quizUrut: true },`;
   const iX = lines.findIndex(l => /^\s*'S17': \{ photo:/.test(l));
   if (iX >= 0) lines[iX] = extra; else lines.splice(ix(/^\s*'S16': \{ photo:/) + 1, 0, extra);
   wr('data/app-data.js', lines.join('\n'));

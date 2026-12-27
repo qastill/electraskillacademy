@@ -9,6 +9,7 @@ node tests/quiz-integrity.test.mjs   # tanpa browser
 node tests/quiz-coverage.test.mjs    # tanpa browser
 node tests/quiz-kejelasan.test.mjs   # tanpa browser
 node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalur>.js termuat dan hanya berisi modul asli; dengan ESA_URL ikut membuka modul S9 dan S23 dan memastikan hanya berkas Academy asal yang dimuat dan soalnya tampil
+node tests/kuis-cicil.test.mjs        # kuis modul maksimal 20 soal terbobot (semua modul), tanpa batas waktu/pemantauan tab; dengan ESA_URL: jawaban tersimpan, kuis dilanjutkan setelah muat ulang, "Mulai dari awal", simpanan hilang saat kuis dinilai, Energy Audit tepat 20 soal bertahap
 node tests/praktik-halaman.test.mjs   # praktik dibuka sebagai halaman satu layar penuh (bukan pop-up); dengan ESA_URL ikut menguji layar penuh di desktop dan HP, alamat #praktik/<id>, tombol Kembali peramban dan bilah, Esc, dan tautan langsung
 node tests/bengkel-mesin.test.mjs     # Bengkel Listrik: solver fasor (arus start DOL, TOR kehilangan fasa, MCB hubung singkat, kumparan terbakar), warna kabel PUIL, 25 misi (solusi lulus, awal gagal, 20 mutasi gagal), mengikuti langkah terpandu sampai habis membuat tiap misi lulus, tata letak panel tanpa tumpukan
 node tests/bengkel-proteksi.test.mjs  # Lab Proteksi & Switchgear: kurva MCB B/C/D, sekring, RCD, MCCB, relai OCR/GFR; gangguan TN dan TT, tegangan sentuh, kabel tanpa pengaman rusak, selektivitas; 25 misi (solusi lulus, awal gagal, 19 mutasi gagal, setelan ada di pilihan)

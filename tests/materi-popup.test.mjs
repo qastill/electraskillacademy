@@ -112,27 +112,31 @@ test('kartu, halaman modul, dan tab Video S6 tampil ringkas', () => {
   assert.match(html, /if \(esaJalurMateri\(trackId\)\) insBlock\.style\.setProperty\('display', 'none', 'important'\)/, 'kartu instruktur disembunyikan untuk S6');
 });
 
-test('kuis S6 bertahap: teori → hitungan → studi kasus, ringkas → kompleks', () => {
+test('kuis S6 bertahap: 20 soal terbobot, teori → hitungan → studi kasus, ringkas → kompleks', () => {
   assert.match(baca('data/app-data.js'), /'S6': \{[^\n]*quizUrut: true/, 'TRACK_EXTRA.S6.quizUrut');
-  const a = html.indexOf('const ESA_TAHAP_KUIS'), b = html.indexOf('function answerQuiz(');
+  assert.match(baca('data/app-data.js'), /'S6': \{[^\n]*quizSize: 20[,\s]/, 'TRACK_EXTRA.S6.quizSize harus 20');
+  assert.ok(!/quizMinutes/.test(baca('data/app-data.js')), 'kuis tidak boleh punya batas waktu (quizMinutes)');
+  const a = html.indexOf('const ESA_TAHAP_KUIS'), b = html.indexOf('// ---- Kuis dicicil');
   assert.ok(a > 0 && b > a, 'fungsi kuis bertahap tidak ditemukan');
   // Sengaja tanpa shuffleArr global: di halaman, shuffleArr hanya ada di dalam renderQuiz.
   const q = vm.createContext({});
   const balik = x => x.slice().reverse();
-  vm.runInContext(html.slice(a, b) + ';this.esaKuisBertahap = esaKuisBertahap; this.esaTahapSoal = esaTahapSoal; this.esaBobotSoal = esaBobotSoal;', q);
+  vm.runInContext(html.slice(a, b) + ';this.pilih = esaPilihSoalBerbobot; this.urut = esaUrutkanBertahap; this.esaTahapSoal = esaTahapSoal; this.esaBobotSoal = esaBobotSoal; this.skor = esaSkorBobot; this.UKURAN = ESA_UKURAN_KUIS;', q);
+  assert.equal(q.UKURAN, 20, 'ukuran kuis per modul');
   vm.runInContext(baca('data/quiz-bank-s6.js').replaceAll('window.QUIZ_BANK_S6', 'this.BANK'), q);
   for (const [kode, bank] of Object.entries(q.BANK)) {
-    for (const ukuran of [50, 25]) {
-      const kuis = q.esaKuisBertahap(bank, ukuran, balik);
-      assert.equal(kuis.length, Math.min(ukuran, bank.length), kode + ' jumlah soal');
-      assert.equal(new Set(kuis).size, kuis.length, kode + ' soal ganda');
-      for (let i = 1; i < kuis.length; i++) {
-        const t0 = q.esaTahapSoal(kuis[i - 1]), t1 = q.esaTahapSoal(kuis[i]);
-        assert.ok(t0 <= t1, `${kode}: tahap mundur di soal ${i + 1}`);
-        if (t0 === t1) assert.ok(q.esaBobotSoal(kuis[i - 1]) <= q.esaBobotSoal(kuis[i]), `${kode}: soal ${i + 1} lebih ringkas dari sebelumnya`);
-      }
-      // Proporsional: tiap tahap yang ada di bank ikut terwakili.
-      for (let t = 0; t < 3; t++) if (bank.some(x => q.esaTahapSoal(x) === t)) assert.ok(kuis.some(x => q.esaTahapSoal(x) === t), `${kode}: tahap ${t + 1} hilang`);
+    const kuis = q.urut(q.pilih(bank, q.UKURAN, balik));
+    assert.equal(kuis.length, Math.min(20, bank.length), kode + ' jumlah soal');
+    assert.equal(new Set(kuis).size, kuis.length, kode + ' soal ganda');
+    for (let i = 1; i < kuis.length; i++) {
+      const t0 = q.esaTahapSoal(kuis[i - 1]), t1 = q.esaTahapSoal(kuis[i]);
+      assert.ok(t0 <= t1, `${kode}: tahap mundur di soal ${i + 1}`);
+      if (t0 === t1) assert.ok(q.esaBobotSoal(kuis[i - 1]) <= q.esaBobotSoal(kuis[i]), `${kode}: soal ${i + 1} lebih ringkas dari sebelumnya`);
+    }
+    // Tiap tahap yang ada di bank tetap terwakili, minimal 4 soal (seperlima kuis).
+    for (let t = 0; t < 3; t++) {
+      const ada = bank.filter(x => q.esaTahapSoal(x) === t).length;
+      if (ada) assert.ok(kuis.filter(x => q.esaTahapSoal(x) === t).length >= Math.min(4, ada), `${kode}: tahap ${t + 1} kurang terwakili`);
     }
   }
 });

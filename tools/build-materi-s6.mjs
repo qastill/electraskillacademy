@@ -36,7 +36,8 @@ try { vm.runInContext(rd('sertifikasi-energi/bank-soal.js'), ctx, { filename: 'b
 const JENIS_KUIS = { hitung: 'calc', kasus: 'case', regulasi: 'pg', prosedur: 'pg' };
 const soalBank = (sk, unit) => (((BANK[sk] || {})[unit] || {}).pg || []).map(q => ({ type: JENIS_KUIS[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
 const pendalamanBank = (sk, unit) => ((BANK[sk] || {})[unit] || {}).pendalaman || [];
-const QUIZ_SIZE = 50, QUIZ_MINUTES = 60;
+// Kuis tiap modul: maksimal 20 soal terbobot, tanpa batas waktu (bisa dicicil).
+const QUIZ_SIZE = 20;
 // Bahan visual per unit (infografis, flow chart, grafik, penjelasan cabang mind
 // map): sertifikasi-energi/visual/<skema>.json, kunci = kode unit.
 const VIS = {};
@@ -110,7 +111,7 @@ function tambahGiz(sk, mulai) {
     materi[code] = { skema: 'giz', skemaNama: 'Praktik Audit Energi · Versi GIZ', skkni: 'Panduan GIZ 2017', unitKode: `${D.bab} · hlm. ${D.halaman}`, urut: D.no, dari: GIZ.length, giz: true, unitNama: D.judul,
       elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video,
       visual: D.visual, pendalaman: D.pendalaman.map(({ tanpaHitung, ...b }) => b), sumber: `${GIZ_SUMBER}, ${D.bab}, hlm. ${D.halaman}`,
-      jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length), menitUjian: QUIZ_MINUTES };
+      jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length) };
     const soal = D.soal.map(q => ({ type: JENIS_GIZ[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
     bank[code] = soal.slice(0, 6).map(q => ({ ...q, type: 'theory' }));
     bankS6[code] = soal.slice(6);
@@ -145,7 +146,7 @@ const modIso = [], materiIso = {}, bankIso = {};
         elemen: D.elemen, bukti: D.bukti, tujuan: D.tujuan, konsep: D.konsep, map: D.map, kunci: D.kunci, praktik: D.praktik, salah: D.salah, video: D.video,
         visual: D.visual, pendalaman: D.pendalaman.map(({ tanpaHitung, ...b }) => b), sumber: `${D.standar}, ${D.klausul}`,
         catatanSumber: 'Isi standar dijelaskan ulang dengan kata-kata sendiri untuk peserta di Indonesia, bukan salinan naskah standar. Sertifikat jalur ini adalah sertifikat penyelesaian pelatihan.',
-        jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length), menitUjian: 45 };
+        jumlahSoal: Math.min(QUIZ_SIZE, D.soal.length) };
       const soal = D.soal.map(q => ({ type: JENIS_GIZ[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
       bank[code] = soal.slice(0, 6).map(q => ({ ...q, type: 'theory' }));
       bankIso[code] = soal.slice(6);
@@ -230,7 +231,7 @@ const isOldS6 = code => /^[3-6][FY]\.\d\d$/.test(code);
     const q = s => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     const J = PAKET.jalur, foto = 'https://images.unsplash.com/photo-1565608087341-404b25492fee?auto=format&fit=crop&w=';
     const kartu = `  { id: 'S24', num: '24', name: '${q(J.pendek)}', desc: '${q(J.kartu)}', photo: '${foto}800&q=80' },`;
-    const extra = `  'S24': { photo: '${foto}2400&q=85', expertTitle: '${q(J.expertTitle)}', skipCommon: true, customStages: true, stageLabel: 'paket', materi: '/data/materi-iso.js', stageIntro: '${q(J.stageIntro)}', quizSize: 30, quizMinutes: 45, quizBank: '/data/quiz-bank-iso.js', quizUrut: true },`;
+    const extra = `  'S24': { photo: '${foto}2400&q=85', expertTitle: '${q(J.expertTitle)}', skipCommon: true, customStages: true, stageLabel: 'paket', materi: '/data/materi-iso.js', stageIntro: '${q(J.stageIntro)}', quizSize: ${QUIZ_SIZE}, quizBank: '/data/quiz-bank-iso.js', quizUrut: true },`;
     const iK24 = lines.findIndex(l => /^\s*\{ id: 'S24', num:/.test(l));
     if (iK24 >= 0) lines[iK24] = kartu; else lines.splice(ix(/^\s*\{ id: 'S23', num:/) + 1, 0, kartu);
     const iX24 = lines.findIndex(l => /^\s*'S24': \{ photo:/.test(l));
@@ -241,9 +242,9 @@ const isOldS6 = code => /^[3-6][FY]\.\d\d$/.test(code);
   lines[iX] = lines[iX].replace(/stageIntro: '[^']*'/, "stageIntro: 'Tiga skema dari LSP Energi. Masing-masing sertifikat berdiri sendiri: pilih yang sesuai pekerjaanmu.'");
   if (!lines[iX].includes('skipCommon')) lines[iX] = lines[iX].replace(/ \},\s*$/, ", skipCommon: true, customStages: true, materi: '/data/materi-s6.js', stageIntro: 'Tiga skema dari LSP Energi. Masing-masing sertifikat berdiri sendiri: pilih yang sesuai pekerjaanmu.' },");
   if (Object.keys(BANK).length) {
-    lines[iX] = lines[iX].replace(/, quizSize: \d+, quizMinutes: \d+(, quizBank: '[^']*')?(, quizUrut: true)?/, '');
+    lines[iX] = lines[iX].replace(/, quizSize: \d+(, quizMinutes: \d+)?(, quizBank: '[^']*')?(, quizUrut: true)?/, '');
     // quizUrut: soal disajikan bertahap dari mudah ke sulit (teori → hitungan → studi kasus).
-    lines[iX] = lines[iX].replace(/ \},\s*$/, `, quizSize: ${QUIZ_SIZE}, quizMinutes: ${QUIZ_MINUTES}, quizBank: '/data/quiz-bank-s6.js', quizUrut: true },`);
+    lines[iX] = lines[iX].replace(/ \},\s*$/, `, quizSize: ${QUIZ_SIZE}, quizBank: '/data/quiz-bank-s6.js', quizUrut: true },`);
   }
   // Katalog pelatihan S24: nama pelatihan di pasar → modul S6/S24 (judul, jalur,
   // tingkat), plus kelompok modul per paket. Dipakai index.html untuk panel
