@@ -489,7 +489,7 @@
           </div>
           <div class="ks-grid">${h.isi.map((k, i) => (h.jenis === 'lab' ? satuLab : satuKartu)(k, h.mulai + i + 1)).join('')}</div>
           ${hi === halaman.length - 1 && pita ? `<div class="ks-pita">${pita}</div>` : ''}
-          <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · Diterbitkan ${esc(tgl)}<br>${esc(PENAFIAN)}</p>
+          <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · Diterbitkan ${esc(tgl)}</p>
         </div>
       </div>`).join('');
     const kelasNama = nama.length > 54 ? ' is-sangat-panjang' : nama.length > 38 ? ' is-panjang' : nama.length > 26 ? ' is-sedang' : '';
@@ -509,7 +509,7 @@
         </div>
         <div class="ks-qr"><div data-cert-qr-target="${esc(r.certId)}"></div><small>Pindai untuk verifikasi</small></div>
         <div class="ks-medali">${medali('ksg')}</div>
-        <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · ${esc(location.host)}/verify.html<br>${esc(PENAFIAN)}</p>
+        <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · ${esc(location.host)}/verify.html</p>
       </div>
       ${halamanMateri}`;
   }

@@ -402,7 +402,8 @@ daftar lab berpanduan di `academy-labs.js` tidak sama dengan `LAB_PANDUAN`
 (ada lab terlewat dari transkrip), kalau sertifikat terbit sebelum semua kuis
 lulus atau terbit dua kali, kalau sertifikat menyebut lab atau proyek yang belum
 dikerjakan, atau kalau penafian "bukan sertifikat kompetensi BNSP" hilang
-dari selebrasi, sertifikat, atau halaman verifikasi. Dengan `ESA_URL`, tes ini
+dari selebrasi atau halaman verifikasi (lembar sertifikatnya sendiri sengaja
+tanpa kalimat itu, atas permintaan pemilik). Dengan `ESA_URL`, tes ini
 mengerjakan alurnya di desktop dan iPhone: kuis terakhir (7 dari 10 benar) memicu selebrasi sekali,
 lencana "Lulus" membukanya lagi tanpa konfeti, dan profil mencantumkan
 sertifikatnya.

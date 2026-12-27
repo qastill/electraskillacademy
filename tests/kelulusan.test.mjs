@@ -12,8 +12,8 @@
 //      atau lab berpanduan terlewat dari transkrip;
 //   2. aturan lulus: semua modul lulus dan rata-rata ≥70, dengan atau tanpa
 //      lab; terbit sekali; lab yang selesai belakangan ditambahkan;
-//   3. penafian "bukan sertifikat kompetensi BNSP" tercetak di selebrasi,
-//      sertifikat, dan halaman verifikasi;
+//   3. penafian "bukan sertifikat kompetensi BNSP" tercetak di selebrasi
+//      dan halaman verifikasi; lembar sertifikatnya sengaja tanpa kalimat itu;
 //   2b. peran kerja (kurikulum per peran): cukup kuis modul unit kerjanya,
 //      tanpa syarat lab, proyek, atau gerbang keselamatan; bagian opsional (bekal dasar, pendalaman, kit)
 //      tidak dihitung dan tidak punya kelulusan; skema asli (S6/S24) tetap;
@@ -155,7 +155,7 @@ function bikinKonteks() {
   // Sertifikat: transkrip Academy diringkas per tahap, skema per modul,
   // penafian tercetak, ID dan QR verifikasi ada.
   const hs = ctx.esaHtmlSertifikatKelulusan(r, 'Rina Kartika');
-  assert.match(hs, /Sertifikat Kelulusan Pelatihan/); assert.match(hs, /bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar/);
+  assert.match(hs, /Sertifikat Kelulusan Pelatihan/); assert.doesNotMatch(hs, /BNSP|auditor terdaftar/, 'lembar sertifikat tanpa kalimat penafian (permintaan pemilik)');
   assert.match(hs, /data-cert-qr-target="ESA-LULUS-S6-L3-/); assert.match(hs, /Konteks/);
   const ha = ctx.esaHtmlSertifikatKelulusan(b2[0], 'Rina Kartika');
   assert.match(ha, /Tahap 1 · Esensial/); assert.match(ha, /Tahap 2 · Profesional/); assert.doesNotMatch(ha, /Fondasi 1/);
@@ -238,7 +238,7 @@ function bikinKonteks() {
   assert.match(h1, /peran kerja <strong>Teknisi Jaringan — Distribution Academy<\/strong>/);
   assert.match(h1, /<strong>Praktik 1 lab terpandu<\/strong>, dan <strong>Proyek akhir<\/strong> yang dinilai mandiri dengan rubrik/);
   assert.match(h1, /Proyek Akhir \(penilaian mandiri dengan rubrik\)/); assert.match(h1, /Paket pemeliharaan satu penyulang/);
-  assert.match(h1, /bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar/);
+  assert.doesNotMatch(h1, /BNSP|auditor terdaftar/);
   // Halaman kedua: materi yang dipelajari, satu kartu per modul beserta topiknya.
   const hT = ctx.esaHtmlSertifikatKelulusan(r, 'Rina Kartika', { [r.modul[0].code]: ['Topik <uji>'] });
   assert.match(hT, /Materi yang Telah Dipelajari/); assert.match(hT, /Topik &lt;uji&gt;/, 'topik tampil dan lolos-HTML');
