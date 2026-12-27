@@ -1000,7 +1000,7 @@
     tambah('esa-a-rangkum', 'Bab 8', TAHAP[7][0], A.cek.length + ' soal cek diri', kick(8, 'Bab terakhir'), 'bintang',
       `<div class="esa-blok">${judulBlok('bintang', 'Rangkuman')}<ul class="esa-aj-rangkum">${A.rangkuman.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="esa-pd-cek">${judulBlok('ceklis', 'Cek diri')}<p class="esa-materi-muted">Jawab dulu dalam hati, lalu buka jawabannya. Soal disusun dari yang mudah ke yang sulit.</p>${A.cek.map((c, j) => `<div class="esa-cek-kartu"><p class="esa-cek-q"><span>${j + 1}</span>${esc(c.q)}</p><button type="button" class="esa-buka-jawab" onclick="esaBukaJawab(this)" aria-expanded="false">Lihat jawaban</button><p class="esa-cek-a" hidden>${esc(c.a)}</p></div>`).join('')}</div>
-      <div class="esa-aj-lanjut"><p>Sudah bisa menjawab semuanya? Uji dirimu dengan kuis${L.jumlahSoal ? ' ' + Math.min(20, L.jumlahSoal) + ' soal' : ''}: dari dasar teori, hitungan, sampai studi kasus.</p><button type="button" class="esa-buka-jawab" onclick="esaPopTutup();if(typeof switchTab==='function')switchTab('quiz')">Kerjakan kuis →</button></div>`, 'bab');
+      <div class="esa-aj-lanjut"><p>Sudah bisa menjawab semuanya? Uji dirimu dengan kuis${L.jumlahSoal ? ' ' + Math.min(10, L.jumlahSoal) + ' soal' : ''}: dari dasar teori, hitungan, sampai studi kasus.</p><button type="button" class="esa-buka-jawab" onclick="esaPopTutup();if(typeof switchTab==='function')switchTab('quiz')">Kerjakan kuis →</button></div>`, 'bab');
     daftar2.push(satu());
 
     return bungkus(code, L, aksen, T, P, T.length, 'Belajar runut dalam 8 bab: kenali tujuannya, pahami kata-katanya, pelajari teorinya, lalu ikuti contoh dan langkah kerjanya.',

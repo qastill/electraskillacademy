@@ -56,8 +56,8 @@ cek(!peran.some((p) => p.lab.some((l) => /^(volta|es)-/.test(l))), 'lab utama pe
 
 // Pemakaian bersama skrip
 const html = baca('index.html');
-cek(/academy-labs\.js\?v=11/.test(html) && /praktik-katalog\.js\?v=2/.test(html) && /academy-labs\.css\?v=3/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
-cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'syarat sertifikat tetap hanya dari lab utama');
+cek(/academy-labs\.js\?v=12/.test(html) && /praktik-katalog\.js\?v=2/.test(html) && /academy-labs\.css\?v=4/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
+cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'lab yang masuk transkrip sertifikat hanya lab utama');
 
 if (process.env.ESA_URL) {
   const BASE = process.env.ESA_URL.replace(/\/$/, '');
@@ -97,13 +97,13 @@ if (process.env.ESA_URL) {
     tambah: [...document.querySelectorAll('.prak-card-pengayaan')].map((x) => x.dataset.lab),
     label: document.querySelector('.prak-sub')?.textContent || '',
     hitung: document.querySelector('.prak-count')?.textContent || '',
-    wajibDiTambah: document.querySelectorAll('.prak-card-pengayaan .prak-wajib').length
+    wajibDiTambah: [...document.querySelectorAll('.journey-practice .prak-card')].filter((x) => /wajib/i.test(x.textContent.replace(x.querySelector('.prak-desc')?.textContent || '', ''))).length
   }));
   cek(isi.utama === 4, `lab utama peran tetap 4 (${isi.utama})`);
   cek(isi.tambah[0] === 'bengkel-motor' && isi.tambah.includes('volta-dol') && isi.tambah.includes('es-t2'), 'kartu pengayaan: Bengkel, VoltaSim, ElectraSim');
-  cek(/Pengayaan/.test(isi.label) && /tidak wajib/i.test(isi.label), 'judul bagian menyebut Pengayaan tidak wajib');
+  cek(/Latihan tambahan/.test(isi.label) && /pengayaan/i.test(isi.label), 'judul bagian menyebut latihan tambahan sebagai pengayaan');
   cek(/4 lab \+ 6 pengayaan/.test(isi.hitung), `penghitung kartu (${isi.hitung})`);
-  cek(isi.wajibDiTambah === 0, 'kartu pengayaan tidak berlabel wajib');
+  cek(isi.wajibDiTambah === 0, 'tidak ada kartu lab berlabel wajib: sertifikat cukup dari kuis');
 
   await p.click('.prak-card-pengayaan[data-lab="volta-dol"]');
   await p.waitForFunction(() => location.hash === '#praktik/volta-dol');

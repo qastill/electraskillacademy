@@ -21,7 +21,11 @@ const kuisCtx = vm.createContext({}); kuisCtx.window = kuisCtx; kuisCtx.globalTh
 for (const f of (fs.existsSync(KUIS_DIR) ? fs.readdirSync(KUIS_DIR) : []).filter(f => /^S\d+\.js$/.test(f))) {
   vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), kuisCtx, { filename: 'data/kuis/' + f });
 }
+for (const f of fs.readdirSync(path.join(ROOT, 'data/kuis-inti')).filter(f => /\.js$/.test(f))) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/kuis-inti', f), 'utf8'), kuisCtx, { filename: 'data/kuis-inti/' + f });
+}
 const BANK = Object.assign({},
+  Object.fromEntries(Object.entries(kuisCtx.window.KUIS_INTI || {}).map(([k, v]) => [k + ' (inti)', v])),
   Object.fromEntries(Object.entries(kuisCtx.window.QUIZ_BANK_KUIS || {}).map(([k, v]) => [k + ' (kuis)', v])),
   ctx.window.QUIZ_BANK || {},
   Object.fromEntries(Object.entries(ctx.window.QUIZ_BANK_S6 || {}).map(([k, v]) => [k + ' (s6)', v])));

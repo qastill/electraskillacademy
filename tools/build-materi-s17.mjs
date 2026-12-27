@@ -27,8 +27,8 @@ const DIR = 'sertifikasi-energi/modeller';
 const PAKET = JSON.parse(rd(`${DIR}/paket.json`));
 const J = PAKET.jalur;
 const JENIS = { konsep: 'pg', hitung: 'calc', kasus: 'case', prosedur: 'pg' };
-// Kuis tiap modul: maksimal 20 soal terbobot, tanpa batas waktu (bisa dicicil).
-const QUIZ_SIZE = 20;
+// Kuis tiap modul: 10 soal, tanpa batas waktu (bisa dicicil).
+const QUIZ_SIZE = 10;
 const isS17 = c => /^[3-6]R\.\d\d$/.test(c);
 
 const modules = [], materi = {}, bank = {}, bankS17 = {}, hints = {}, yt = {};

@@ -178,7 +178,7 @@
     var K = window.ESA_KURIKULUM || {};
     var a = K.academy && K.academy[track];
     var p = a && !a.asli && (a.peran || []).filter(function (x) { return x.id === level; })[0];
-    if (p) return { nama: p.nama, peran: true, proyek: !!p.proyek, lab: (p.lab || []).length };
+    if (p) return { nama: p.nama, peran: true };
     if (TAHAP_BERSAMA[level]) return { nama: TAHAP_BERSAMA[level] };
     var r = /^F2([A-Z])$/.exec(level);
     if (r) return { nama: (K.rumpun && K.rumpun[r[1]] && K.rumpun[r[1]].nama) || 'Fondasi Rumpun' };
@@ -191,10 +191,9 @@
       var skema = level.split('-')[1];
       var t = skema && namaTahap(skema, track);
       if (t && t.peran) {
-        var isi = t.proyek ? (t.lab ? 'Teori + Praktik + Proyek akhir mandiri' : 'Teori + Proyek akhir mandiri') : 'Teori + Praktik';
-        return 'Kelulusan Pelatihan (' + isi + ') — peran kerja ' + esc(t.nama) + ' · ' + esc(namaAkademi(track)) + penafian;
+        return 'Kelulusan Pelatihan — peran kerja ' + esc(t.nama) + ' · ' + esc(namaAkademi(track)) + penafian;
       }
-      return 'Kelulusan Pelatihan (Teori + Praktik) — ' + esc(namaAkademi(track)) + (skema ? ' · skema ' + esc(skema) : '') + penafian;
+      return 'Kelulusan Pelatihan — ' + esc(namaAkademi(track)) + (skema ? ' · skema ' + esc(skema) : '') + penafian;
     }
     var n = namaTahap(level, track);
     if (n) return esc(n.nama) + ' — ' + esc(/^(F0|F1|F2[A-Z]|K1)$/.test(level) ? 'semua jalur' : namaAkademi(track));

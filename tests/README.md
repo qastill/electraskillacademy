@@ -9,7 +9,8 @@ node tests/quiz-integrity.test.mjs   # tanpa browser
 node tests/quiz-coverage.test.mjs    # tanpa browser
 node tests/quiz-kejelasan.test.mjs   # tanpa browser
 node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalur>.js termuat dan hanya berisi modul asli; dengan ESA_URL ikut membuka modul S9 dan S23 dan memastikan hanya berkas Academy asal yang dimuat dan soalnya tampil
-node tests/kuis-cicil.test.mjs        # kuis modul maksimal 20 soal terbobot (semua modul), tanpa batas waktu/pemantauan tab; dengan ESA_URL: jawaban tersimpan, kuis dilanjutkan setelah muat ulang, "Mulai dari awal", simpanan hilang saat kuis dinilai, Energy Audit tepat 20 soal bertahap
+node tests/kuis-cicil.test.mjs        # kuis modul 10 soal terbobot (semua modul), tanpa batas waktu/pemantauan tab; dengan ESA_URL: jawaban tersimpan, kuis dilanjutkan setelah muat ulang, "Mulai dari awal", simpanan hilang saat kuis dinilai, Energy Audit tepat 10 soal bertahap dengan acuan KUK SKKNI
+node tests/kuis-anti-tebak.test.mjs     # setiap modul punya kuis 10 soal; peserta tanpa ilmu (pilih opsi terpanjang, terpendek, atau buang opsi berkata mutlak) tidak lulus di modul mana pun; kuis inti maksimal 40% per trik; daftar ESA_KUIS_INTI = isi data/kuis-inti
 node tests/praktik-halaman.test.mjs   # praktik dibuka sebagai halaman satu layar penuh (bukan pop-up); dengan ESA_URL ikut menguji layar penuh di desktop dan HP, alamat #praktik/<id>, tombol Kembali peramban dan bilah, Esc, dan tautan langsung
 node tests/bengkel-mesin.test.mjs     # Bengkel Listrik: solver fasor (arus start DOL, TOR kehilangan fasa, MCB hubung singkat, kumparan terbakar), warna kabel PUIL, 25 misi (solusi lulus, awal gagal, 20 mutasi gagal), mengikuti langkah terpandu sampai habis membuat tiap misi lulus, tata letak panel tanpa tumpukan
 node tests/bengkel-proteksi.test.mjs  # Lab Proteksi & Switchgear: kurva MCB B/C/D, sekring, RCD, MCCB, relai OCR/GFR; gangguan TN dan TT, tegangan sentuh, kabel tanpa pengaman rusak, selektivitas; 25 misi (solusi lulus, awal gagal, 19 mutasi gagal, setelan ada di pilihan)
@@ -378,24 +379,19 @@ di `ESA_SKEMA.dicek`). Lisensi lembaga punya masa berlaku, jadi data ini perlu
 diperiksa ulang berkala.
 
 ### `kelulusan.test.mjs` — selebrasi dan sertifikat Kelulusan Pelatihan
-Sertifikat level terbit begitu Teori satu tahap lulus. Kelulusan Pelatihan
-adalah tingkat di atasnya: terbit setelah seluruh Teori (semua modul lulus,
-rata-rata ≥70) DAN seluruh lab wajib di daftar Praktik selesai, per skema/paket
-untuk Energy Audit dan ISO, per peran kerja untuk Academy lain. Untuk peran
-kerja, yang dihitung hanya modul unit kerjanya (tanpa gerbang keselamatan)
-dan proyek akhir (penilaian mandiri dengan rubrik) wajib dinyatakan selesai;
-peran tanpa lab berpanduan lulus lewat Teori + Proyek akhir, dan bagian
-opsional (bekal dasar, pendalaman, kit) tidak dihitung dan tidak punya
-kelulusan sendiri. Di browser, tes juga memeriksa pie chart: Teori dan Praktik
-100% dengan Proyek akhir 0% sebelum proyek, ketiganya 100% dan tombol sertifikat
-sesudahnya, serta pie "Menuju Ahli" yang mencatat peran lulus. Lab wajib = lab yang punya panduan + soal bukti paham (bisa
-ditandai "Selesai"). Tes ini gagal kalau
+Kelulusan Pelatihan terbit begitu semua kuis modul satu satuan lulus (≥70):
+per skema/paket untuk Energy Audit dan ISO, per peran kerja untuk Academy lain.
+Untuk peran kerja, yang dihitung hanya modul unit kerjanya; bagian opsional
+(bekal dasar, pendalaman, kit) tidak dihitung dan tidak punya kelulusan sendiri.
+Lab dan proyek akhir adalah pengayaan: tidak menahan sertifikat, dan hanya
+tertulis di sertifikat bila benar-benar selesai (yang selesai belakangan
+ditambahkan ke rekaman yang sama, ID tetap). Tes ini gagal kalau
 daftar lab berpanduan di `academy-labs.js` tidak sama dengan `LAB_PANDUAN`
-(kelulusan bisa mustahil atau ada lab terlewat), kalau sertifikat terbit
-sebelum syaratnya lengkap atau terbit dua kali, kalau satuan tanpa lab wajib
-dianggap lulus, atau kalau penafian "bukan sertifikat kompetensi BNSP" hilang
+(ada lab terlewat dari transkrip), kalau sertifikat terbit sebelum semua kuis
+lulus atau terbit dua kali, kalau sertifikat menyebut lab atau proyek yang belum
+dikerjakan, atau kalau penafian "bukan sertifikat kompetensi BNSP" hilang
 dari selebrasi, sertifikat, atau halaman verifikasi. Dengan `ESA_URL`, tes ini
-mengerjakan alurnya di desktop dan iPhone: lab terakhir memicu selebrasi sekali,
+mengerjakan alurnya di desktop dan iPhone: kuis terakhir (7 dari 10 benar) memicu selebrasi sekali,
 lencana "Lulus" membukanya lagi tanpa konfeti, dan profil mencantumkan
 sertifikatnya.
 

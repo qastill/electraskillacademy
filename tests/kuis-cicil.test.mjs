@@ -1,9 +1,9 @@
-/* Kuis modul: maksimal 20 soal terbobot, tanpa batas waktu, dan bisa dicicil.
+/* Kuis modul: 10 soal, tanpa batas waktu, dan bisa dicicil.
    Jalankan: node tests/kuis-cicil.test.mjs
-   Permintaan yang memicu tes ini: "1 materi quiz 20 soal saja tapi berbobot
-   ... waktunya dihapus saja jadi bisa dicicil kapan mau dikerjakan".
+   Permintaan yang memicu tes ini: "waktunya dihapus saja jadi bisa dicicil
+   kapan mau dikerjakan", lalu "soalnya buat 10 saja tapi sangat relevan".
    Tanpa browser: aturan data (tidak ada quizMinutes/menitUjian, ukuran kuis
-   jalur ≤ 20) dan pemilihan soal terbobot untuk SEMUA modul.
+   jalur 10) dan pemilihan soal terbobot untuk SEMUA modul.
    Dengan ESA_URL=http://127.0.0.1:8080: kuis tanpa timer, jawaban tersimpan,
    kuis dilanjutkan setelah halaman dimuat ulang dengan soal yang sama, tombol
    "Mulai dari awal" menghapus simpanan, dan simpanan hilang begitu kuis selesai. */
@@ -21,12 +21,12 @@ const appData = baca('data/app-data.js');
 const html = baca('index.html');
 cek(!/quizMinutes/.test(appData), 'TRACK_EXTRA tanpa quizMinutes (kuis tanpa batas waktu)');
 const ukuran = [...appData.matchAll(/quizSize: (\d+)/g)].map((m) => Number(m[1]));
-cek(ukuran.length >= 3 && ukuran.every((n) => n === 20), `quizSize jalur semuanya 20 (${ukuran.join(', ')})`);
+cek(ukuran.length >= 3 && ukuran.every((n) => n === 10), `quizSize jalur semuanya 10 (${ukuran.join(', ')})`);
 for (const f of ['data/materi-s6.js', 'data/materi-iso.js', 'data/materi-s17.js']) {
   const s = baca(f);
   cek(!/"menitUjian"/.test(s), `${f}: tanpa menitUjian`);
   const js = [...s.matchAll(/"jumlahSoal":(\d+)/g)].map((m) => Number(m[1]));
-  cek(js.length > 0 && js.every((n) => n <= 20), `${f}: jumlahSoal ≤ 20`);
+  cek(js.length > 0 && js.every((n) => n === 10), `${f}: jumlahSoal 10`);
 }
 cek(!html.includes('id="quiz-timer"'), 'tidak ada elemen timer kuis');
 cek(!/quizTabSwitch|visibilitychange', quiz/.test(html), 'tidak ada pemantauan pindah tab saat kuis');
@@ -38,7 +38,7 @@ const a = html.indexOf('const ESA_TAHAP_KUIS'), b = html.indexOf('// ---- Kuis d
 cek(a > 0 && b > a, 'fungsi pemilihan soal ditemukan');
 const q = vm.createContext({});
 vm.runInContext(html.slice(a, b) + ';this.pilih = esaPilihSoalBerbobot; this.urut = esaUrutkanBertahap; this.tahap = esaTahapSoal; this.skor = esaSkorBobot; this.UKURAN = ESA_UKURAN_KUIS;', q);
-cek(q.UKURAN === 20, 'ESA_UKURAN_KUIS = 20');
+cek(q.UKURAN === 10, 'ESA_UKURAN_KUIS = 10');
 
 const ctx = vm.createContext({}); ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of ['data/app-data.js', 'data/quiz-bank.js', 'data/quiz-bank-ext.js', 'data/quiz-bank-s6.js', 'data/quiz-bank-iso.js', 'data/quiz-bank-s17.js',
@@ -54,22 +54,22 @@ for (const t of Object.keys(CUR)) for (const m of CUR[t]) {
   const bank = bankModul(m.code);
   if (!bank.length) continue;
   modul++;
-  const kuis = q.urut(q.pilih(bank, 20, acak));
-  if (kuis.length !== Math.min(20, bank.length) || new Set(kuis).size !== kuis.length) salahJumlah.push(m.code);
+  const kuis = q.urut(q.pilih(bank, 10, acak));
+  if (kuis.length !== Math.min(10, bank.length) || new Set(kuis).size !== kuis.length) salahJumlah.push(m.code);
   // Di tahap yang sama, soal yang tertinggal tidak boleh lebih berbobot daripada soal yang terpilih.
   const pilih = new Set(kuis);
   for (let th = 0; th < 3; th++) {
     const masuk = kuis.filter((x) => q.tahap(x) === th), keluar = bank.filter((x) => q.tahap(x) === th && !pilih.has(x));
     if (masuk.length && keluar.length && Math.max(...keluar.map(q.skor)) > Math.min(...masuk.map(q.skor))) salahBobot.push(m.code + '/t' + (th + 1));
     const ada = bank.filter((x) => q.tahap(x) === th).length;
-    if (masuk.length < Math.min(4, ada)) salahTahap.push(m.code + '/t' + (th + 1));
+    if (masuk.length < Math.min(2, ada)) salahTahap.push(m.code + '/t' + (th + 1));
   }
   for (let i = 1; i < kuis.length; i++) if (q.tahap(kuis[i - 1]) > q.tahap(kuis[i])) { salahUrut.push(m.code); break; }
 }
 cek(modul > 1400, `semua modul berbank diperiksa (${modul})`);
-cek(!salahJumlah.length, 'jumlah soal = min(20, bank), tanpa soal ganda: ' + salahJumlah.slice(0, 8).join(', '));
+cek(!salahJumlah.length, 'jumlah soal = min(10, bank), tanpa soal ganda: ' + salahJumlah.slice(0, 8).join(', '));
 cek(!salahBobot.length, 'soal yang tertinggal tidak lebih berbobot dari yang terpilih: ' + salahBobot.slice(0, 8).join(', '));
-cek(!salahTahap.length, 'tiap tahap terwakili minimal 4 soal (bila ada di bank): ' + salahTahap.slice(0, 8).join(', '));
+cek(!salahTahap.length, 'tiap tahap terwakili minimal 2 soal (bila ada di bank): ' + salahTahap.slice(0, 8).join(', '));
 cek(!salahUrut.length, 'urutan bertahap teori → hitungan → kasus: ' + salahUrut.slice(0, 8).join(', '));
 // Benar/salah hanya masuk bila soal yang lebih berbobot sudah habis.
 const contohTf = { type: 'tf', q: 'x', opts: ['BENAR', 'SALAH'], a: 0, explain: '' };
@@ -108,12 +108,12 @@ if (BASE) {
     note: (() => { const e = document.getElementById('quiz-cicil-note'); return e && !e.hidden ? e.textContent : ''; })(),
     dipilih: [...document.querySelectorAll('#quiz-list .quiz-item')].map((e) => [...e.querySelectorAll('.quiz-option')].findIndex((o) => o.classList.contains('correct') || o.classList.contains('wrong')) >= 0),
   }));
-  const simpanan = (k) => p.evaluate((k) => { try { return (JSON.parse(localStorage.getItem('esa_kuis_cicil_v1') || '{}'))[k] || null; } catch (e) { return 'rusak'; } }, k);
+  const simpanan = (k) => p.evaluate((k) => { try { return (JSON.parse(localStorage.getItem('esa_kuis_cicil_v2') || '{}'))[k] || null; } catch (e) { return 'rusak'; } }, k);
 
   await siap();
   const kode = await buka('S1', 0);
   let s = await baca();
-  cek(s.n > 0 && s.n <= 20, `${kode}: kuis tampil, maksimal 20 soal (${s.n})`);
+  cek(s.n === 10, `${kode}: kuis tampil 10 soal (${s.n})`);
   cek(s.total === String(s.n), `${kode}: penyebut Terjawab sama dengan jumlah soal`);
   cek(!s.timer && /tanpa batas waktu/.test(s.label), `${kode}: tanpa timer, header menyebut tanpa batas waktu`);
   cek(!s.note && (await simpanan(kode)) === null, `${kode}: belum ada cicilan sebelum menjawab`);
@@ -153,14 +153,16 @@ if (BASE) {
   cek(hasil && hasil.total === s.n && !('lastTabSwitches' in hasil), `${kode}: hasil kuis tercatat (${hasil && hasil.correct}/${hasil && hasil.total}), tanpa data pindah tab`);
   cek((await simpanan(kode)) === null, `${kode}: cicilan dihapus setelah kuis selesai dinilai`);
 
-  // Energy Audit (bank 30–56 soal): tepat 20 soal, bertahap.
+  // Energy Audit: kuis inti tepat 10 soal, bertahap, dengan acuan KUK.
   await p.evaluate(() => { const m = document.getElementById('esa-completion-modal'); if (m) m.remove(); });
   const kodeS6 = await buka('S6', 0);
-  await p.waitForFunction(() => document.querySelectorAll('#quiz-list .quiz-item').length >= 20, null, { timeout: 20000 }).catch(() => {});
+  await p.waitForFunction((k) => window.esaKuisAktif && window.esaKuisAktif.code === k && document.querySelector('#quiz-list .quiz-kuk'), kodeS6, { timeout: 20000 }).catch(() => {});
   s = await baca();
   const tahap = await p.evaluate(() => [...document.querySelectorAll('#quiz-list .quiz-tahap b')].map((e) => e.textContent));
-  cek(s.n === 20 && s.total === '20', `${kodeS6}: Energy Audit tepat 20 soal (${s.n})`);
-  cek(tahap.length === 3, `${kodeS6}: tiga tahap tampil (${tahap.join(' → ')})`);
+  cek(s.n === 10 && s.total === '10', `${kodeS6}: Energy Audit tepat 10 soal (${s.n})`);
+  const kuk = await p.evaluate(() => [...document.querySelectorAll('#quiz-list .quiz-kuk')].map((e) => e.textContent));
+  cek(kuk.length === 10 && kuk.every((x) => /SKKNI.*KUK \d+\.\d+/.test(x)), `${kodeS6}: tiap soal menyebut KUK SKKNI (${kuk[0]})`);
+  cek(tahap.length >= 2, `${kodeS6}: tahap bertingkat tampil (${tahap.join(' → ')})`);
   cek(!errs.length, 'tanpa galat JavaScript: ' + errs.join(' | '));
   await br.close();
 } else console.log('LEWATI browser: setel ESA_URL=http://127.0.0.1:8080');

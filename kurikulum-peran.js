@@ -4,7 +4,7 @@
  * L6 Consultant). Sumbu itu tidak menjawab pertanyaan peserta: "sesudah ini
  * saya bisa mengerjakan apa?". Sekarang semua belajar ada di dalam peran:
  *
- *   Peran = Teori (modul per unit kerja) + Praktik (lab) + Proyek akhir
+ *   Peran = Teori (modul per unit kerja; penentu sertifikat) + Praktik (lab) + Proyek akhir
  *
  * Tidak ada tahap bersama di depan atau di belakang peran. Di dalam Teori
  * tiap peran ada dua bagian opsional yang tidak dihitung untuk sertifikat:
@@ -300,7 +300,7 @@
           ? `<span class="proyek-selesai">✓ Proyek dinyatakan selesai</span><button type="button" class="proyek-ubah" onclick="esaProyekBatal(${a})">Ubah penilaian</button>`
           : `<button type="button" class="proyek-tombol"${st.penuh ? '' : ' disabled'} onclick="esaProyekSelesai(${a})">Nyatakan proyek selesai</button>`}
       </div>
-      <p class="proyek-catatan">Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini menjadi syarat sertifikat Kelulusan Pelatihan, yaitu sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>
+      <p class="proyek-catatan">Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini pengayaan, bukan syarat sertifikat. Kalau kamu nyatakan selesai, ia ikut dicatat di transkrip sertifikat Kelulusan Pelatihan, yaitu sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>
     </section>`;
   };
 })();

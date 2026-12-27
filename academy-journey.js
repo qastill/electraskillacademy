@@ -177,9 +177,10 @@
       <span class="jl-pie-rinci">${esc(o.rinci)}</span>
     </div>`;
   };
-  // Tiga bagian menuju sertifikat pelatihan, dari status kelulusan.js.
+  // Teori menentukan sertifikat pelatihan (semua kuis modul lulus). Praktik dan
+  // Proyek akhir pengayaan: progresnya tampil, tetapi tidak menahan sertifikat.
   const bagianProgres = st => {
-    const b = [{ nama: 'Teori', persen: st.modul.length ? st.modulLulus / st.modul.length * 100 : 0, rinci: `${st.modulLulus}/${st.modul.length} modul` }];
+    const b = [{ nama: 'Teori', persen: st.modul.length ? st.modulLulus / st.modul.length * 100 : 0, rinci: `${st.modulLulus}/${st.modul.length} kuis lulus` }];
     if (st.lab.length) b.push({ nama: 'Praktik', persen: st.labSelesai / st.lab.length * 100, rinci: `${st.labSelesai}/${st.lab.length} lab` });
     else b.push({ nama: 'Praktik', mati: true, rinci: 'Lab disiapkan' });
     if (st.proyek) {
@@ -194,13 +195,12 @@
   // sehingga lajurnya sejajar. Menggantikan kartu Sertifikasi.
   window.esaJalurPanelProgres = st => {
     const b = bagianProgres(st);
-    const wajib = b.filter(x => !x.mati).length;
     const kunci = String(st.kunci).replace(/[^A-Za-z0-9_-]/g, '');
     return `<div class="jl-progres${st.sertifikat ? ' is-lulus' : ''}" data-bagian="progres" role="group" aria-label="Progres menuju sertifikat pelatihan">
       <div class="jl-pies">${b.map(pie).join('')}</div>
       <p class="jl-pg-ket">${st.sertifikat
         ? `<b>Lulus.</b> Sertifikat pelatihanmu sudah terbit. <button type="button" class="jl-pg-buka" onclick="esaBukaKelulusan('${kunci}')">Buka sertifikat</button>`
-        : `<b>Sertifikat pelatihan</b> terbit saat ${wajib > 2 ? 'ketiganya' : wajib === 2 ? 'keduanya' : 'bagian ini'} 100%.`}</p>
+        : `<b>Sertifikat pelatihan</b> terbit saat semua kuis modul lulus (minimal 70)${b.length > 1 ? '; bagian lain pengayaan' : ''}.`}</p>
     </div>`;
   };
   // Menuju Ahli: gabungan semua peran di satu bidang. daftar = [{ nama, st }]
@@ -208,8 +208,8 @@
     const d = (daftar || []).filter(x => x.st && x.st.tersedia);
     if (d.length < 2) return '';
     const hitung = st => ({
-      selesai: st.modulLulus + st.labSelesai + (st.proyek && st.proyek.selesai ? 1 : 0),
-      total: st.modul.length + st.lab.length + (st.proyek ? 1 : 0)
+      selesai: st.modulLulus,
+      total: st.modul.length
     });
     const semua = d.map(x => hitung(x.st));
     const selesai = semua.reduce((n, x) => n + x.selesai, 0), total = semua.reduce((n, x) => n + x.total, 0);
@@ -368,11 +368,10 @@
     const langkah = [
       ['Cek prasyarat', r.prasyarat],
       [`Pelajari ${r.unit ? `${r.unit} unit kerja` : `${r.modul} modul`}`, `${r.modul} modul berisi video, materi baca, dan kuis.${r.tujuan.length ? ' Unit kerjanya: ' + r.tujuan.join('; ') + '.' : ''}`],
-      ['Lulus kuis tiap modul', 'Skor minimal 70 di setiap modul, dan rata-rata semua modul minimal 70.'],
-      r.lab.length ? [`Kerjakan ${r.lab.length} lab`, `Di bagian Praktik: ${r.lab.map(l => l.nama).filter(Boolean).join(', ')}. Centang langkahnya dan jawab dua soal bukti paham di tiap lab.`]
-        : ['Latih di bagian Praktik', 'Pakai lab dan kalkulator bidang ini untuk mencoba angka sendiri.'],
-      r.proyek ? ['Selesaikan proyek akhir', `${r.proyek}. Centang rubriknya sampai penuh, lalu ambil sertifikat penyelesaianmu.`]
-        : ['Ambil sertifikat', 'Setelah teori dan praktik tuntas, sertifikat penyelesaian bisa diunduh dan diverifikasi.']
+      ['Lulus kuis tiap modul', 'Sepuluh soal per modul, skor minimal 70. Begitu semua kuis modul lulus, sertifikat penyelesaian langsung terbit dan bisa diverifikasi.'],
+      r.lab.length ? [`Perdalam dengan ${r.lab.length} lab (pengayaan)`, `Di bagian Praktik: ${r.lab.map(l => l.nama).filter(Boolean).join(', ')}. Centang langkahnya dan jawab dua soal bukti paham di tiap lab.`]
+        : ['Latih di bagian Praktik (pengayaan)', 'Pakai lab dan kalkulator bidang ini untuk mencoba angka sendiri.'],
+      ...(r.proyek ? [['Susun proyek akhir (pengayaan)', `${r.proyek}. Centang rubriknya sampai penuh; hasilnya ikut tercatat di transkrip sertifikat dan bisa kamu pakai sebagai portofolio.`]] : [])
     ];
     const contoh = P.contoh ? `<div class="jl-contoh"><span class="jl-contoh-tanda">Contoh</span>
         <h4>${esc(P.contoh.judul)}</h4><p>${esc(P.contoh.soal)}</p>

@@ -324,9 +324,9 @@
   }
 
   /* Lab berpanduan: punya langkah kerja + 2 soal bukti paham di
-     /data/lab-panduan.js, sehingga bisa ditandai "Selesai". Hanya lab ini yang
-     dihitung untuk sertifikat Kelulusan Pelatihan (kelulusan.js); lab tanpa
-     panduan tetap tampil tetapi tidak wajib. Daftarnya ditulis di sini agar
+     /data/lab-panduan.js, sehingga bisa ditandai "Selesai". Lab yang
+     selesai dicatat di transkrip sertifikat Kelulusan Pelatihan (kelulusan.js),
+     tetapi tidak menjadi syaratnya. Daftarnya ditulis di sini agar
      tidak perlu memuat berkas panduan 108 KB setiap Academy dibuka;
      tests/kelulusan.test.mjs memastikan daftar ini sama dengan isi
      LAB_PANDUAN (termasuk keluarga wiring-, capbank-, world-electricity-). */
@@ -369,7 +369,7 @@
         <span class="prak-name">${esc(lab.nama)}</span>
         <span class="prak-desc">${esc(lab.desc)}</span>
         <span class="prak-go">${labSelesai(lab.id) ? 'Buka lagi →' : 'Buka lab →'}</span>
-        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : (berpanduan(lab.id) ? '<span class="prak-wajib">Wajib kelulusan</span>' : '')}
+        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : (berpanduan(lab.id) ? '<span class="prak-tambah">Pengayaan</span>' : '')}
       </button>`;
   }
 
@@ -401,8 +401,8 @@
         ${sisa > 0 ? `<button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya di halaman Labs →</button>` : ''}` : '';
     const pengayaan = tambah.length ? `
         <div class="prak-pengayaan">
-          <h4 class="prak-sub">Pengayaan <span>tidak wajib</span></h4>
-          <p>Latihan tambahan dari Katalog Praktik yang cocok untuk ${levelId ? 'peran ini' : 'bidang ini'}. Tidak dihitung untuk sertifikat penyelesaian.</p>
+          <h4 class="prak-sub">Latihan tambahan <span>pengayaan</span></h4>
+          <p>Latihan tambahan dari Katalog Praktik yang cocok untuk ${levelId ? 'peran ini' : 'bidang ini'}. Tidak menjadi syarat sertifikat penyelesaian.</p>
           <div class="prak-grid">${tambah.map(kartuPengayaan).join('')}</div>
         </div>` : '';
 
@@ -412,7 +412,7 @@
           <div>
             <span class="prak-eyebrow">Lab &amp; simulator</span>
             <h3 id="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
-            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Modul dan videonya ada di bagian Teori.</p>
+            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Semua lab di sini pengayaan; sertifikat pelatihan terbit dari kuis modul di bagian Teori.</p>
           </div>
           <span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span>
         </header>${utama}${pengayaan}
@@ -421,7 +421,7 @@
 
   // Jumlah lab untuk kartu pilihan Praktik (tanpa merakit HTML-nya). Pengayaan
   // ikut dihitung supaya peran yang belum punya lab utama tetap punya langkah
-  // Praktik; syarat sertifikat tetap dari esaAcademyPracticeWajib.
+  // Praktik; yang dicatat di transkrip hanya esaAcademyPracticeWajib.
   window.esaAcademyPracticeCount = (trackId, levelId) => {
     const semua = kumpulkan(trackId, levelId);
     return semua.length + Math.min(BATAS, kumpulkanPengayaan(trackId, levelId, semua).length);
@@ -429,7 +429,7 @@
   window.esaAcademyPengayaan = (trackId, levelId) => kumpulkanPengayaan(trackId, levelId, kumpulkan(trackId, levelId));
   window.ESA_PENGAYAAN_PERAN = PENGAYAAN;
 
-  // Lab wajib kelulusan: lab berpanduan di antara kartu yang tampil di
+  // Lab yang dicatat di transkrip kelulusan: lab berpanduan di antara kartu yang tampil di
   // langkah Praktik (BATAS pertama), lengkap dengan status selesainya.
   window.esaAcademyPracticeWajib = (trackId, levelId) => kumpulkan(trackId, levelId).slice(0, BATAS)
     .filter((l) => berpanduan(l.id))

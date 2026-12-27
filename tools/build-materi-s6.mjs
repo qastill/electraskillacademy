@@ -36,8 +36,8 @@ try { vm.runInContext(rd('sertifikasi-energi/bank-soal.js'), ctx, { filename: 'b
 const JENIS_KUIS = { hitung: 'calc', kasus: 'case', regulasi: 'pg', prosedur: 'pg' };
 const soalBank = (sk, unit) => (((BANK[sk] || {})[unit] || {}).pg || []).map(q => ({ type: JENIS_KUIS[q.t] || 'pg', q: q.q, opts: q.o, a: q.a, explain: q.x }));
 const pendalamanBank = (sk, unit) => ((BANK[sk] || {})[unit] || {}).pendalaman || [];
-// Kuis tiap modul: maksimal 20 soal terbobot, tanpa batas waktu (bisa dicicil).
-const QUIZ_SIZE = 20;
+// Kuis tiap modul: 10 soal, tanpa batas waktu (bisa dicicil).
+const QUIZ_SIZE = 10;
 // Bahan visual per unit (infografis, flow chart, grafik, penjelasan cabang mind
 // map): sertifikasi-energi/visual/<skema>.json, kunci = kode unit.
 const VIS = {};
