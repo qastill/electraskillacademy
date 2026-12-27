@@ -113,7 +113,10 @@ export function cekModul(D, M, soal) {
   if (!teks(D.sumber, 20, 600)) m.push('sumber 20–600 karakter');
   const isi = semuaTeks(D);
   if (isi.length < 6000) m.push(`isi ${isi.length} karakter, minimal 6.000`);
-  for (const [nama, re] of [['merek terlarang', MEREK], ['sisa catatan kerja', GUMAM], ['menunjuk gambar/tabel', RUJUK], ['menyebut kuis atau huruf opsi', KUIS], ['kalimat klise', KLISE], ['tag HTML', /<\/?[a-z][^>]*>/i], ['karakter bukan Latin', /[\u0400-\u04ff\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]/]]) if (re.test(isi)) m.push(`${nama}: "${re.exec(isi)[0]}"`);
+  // judul mengikuti katalog apa adanya, jadi larangan merek hanya untuk isi
+  const merek = MEREK.exec(semuaTeks({ ...D, judul: '' }));
+  if (merek) m.push(`merek terlarang: "${merek[0]}"`);
+  for (const [nama, re] of [['sisa catatan kerja', GUMAM], ['menunjuk gambar/tabel', RUJUK], ['menyebut kuis atau huruf opsi', KUIS], ['kalimat klise', KLISE], ['tag HTML', /<\/?[a-z][^>]*>/i], ['karakter bukan Latin', /[\u0400-\u04ff\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]/]]) if (re.test(isi)) m.push(`${nama}: "${re.exec(isi)[0]}"`);
   const c = cakupan(D, soal), rata = c.reduce((a, b) => a + b, 0) / (c.length || 1);
   c.forEach((x, i) => { if (x < MIN_CAKUPAN) m.push(`soal ${i + 1} belum dibahas (cakupan ${Math.round(x * 100)}%): "${String(soal[i].q).slice(0, 90)}"`); });
   if (rata < MIN_RATA) m.push(`cakupan kuis rata-rata ${Math.round(rata * 100)}%, minimal ${MIN_RATA * 100}%`);
