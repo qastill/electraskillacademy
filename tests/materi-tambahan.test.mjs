@@ -22,7 +22,7 @@ cek(/OK: 1 modul tambahan/.test(keluaran), 'cek-modeller untuk tambahan: ' + kel
 // 2. Hasil build sejalan dengan sumber.
 const ctx = vm.createContext({}); ctx.window = ctx; ctx.globalThis = ctx;
 ctx.document = { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ style: {} }), head: { appendChild() {} } };
-for (const f of ['data/app-data.js', 'data/materi-tambahan.js', 'data/quiz-bank-tambahan.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+for (const f of ['data/app-data.js', 'data/materi-tambahan.js', 'data/quiz-bank-tambahan.js', 'data/kuis-inti/S19.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'sertifikasi-energi/tambahan/6T.11.json'), 'utf8'));
 const M = ctx.window.MATERI_S6 && ctx.window.MATERI_S6['6T.11'];
 cek(M && M.pendalaman && M.pendalaman.length === src.pendalaman.length, 'MATERI_S6 6T.11 memuat semua bab pendalaman');
@@ -67,7 +67,10 @@ if (BASE) {
   cek(!/undefined|NaN|\[object Object\]/.test(r.teks), 'materi tanpa undefined/NaN');
   await p.waitForFunction(() => document.querySelectorAll('#quiz-list *').length > 5, null, { timeout: 15000 }).catch(() => {});
   const soalTampil = await p.evaluate(() => document.getElementById('quiz-list').textContent);
-  cek(Q.some((q) => soalTampil.includes(q.q.slice(0, 40))), 'kuis 6T.11 memakai bank soal 6T.11');
+  // Kuis inti menggantikan bank lama 6T.11: kesepuluh soalnya harus tampil.
+  const inti = (ctx.window.KUIS_INTI || {})['6T.11'] || [];
+  const rapat = (t) => t.replace(/\s+/g, ' ');
+  cek(inti.length === 10 && inti.every((q) => rapat(soalTampil).includes(rapat(q.q).slice(0, 40))), 'kuis 6T.11 memakai 10 soal inti 6T.11');
   // Modul S19 lain: tidak ada blok materi, jalur tidak berubah jadi ringkas.
   const lain = await p.evaluate(() => window.CURRICULUM.S19.find((m) => m.code !== '6T.11' && !(window.MATERI_S6 || {})[m.code]));
   await p.evaluate((m) => openModul(m.code, 'S19', m.level), lain);
