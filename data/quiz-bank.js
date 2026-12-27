@@ -15655,7 +15655,7 @@ window.QUIZ_BANK = {
   },
   {
    "type": "tf",
-   "q": "Uji tegangan tinggi (hi-pot) pada kubikel 20 kV baru bisa dilewati jika kubikel tampak bersih dan baru.",
+   "q": "Uji tegangan tinggi (hi-pot) pada kubikel 20 kV boleh dilewati jika kubikel baru dan tampak bersih.",
    "opts": [
     "BENAR",
     "SALAH"
@@ -15824,13 +15824,13 @@ window.QUIZ_BANK = {
  "4B.13": [
   {
    "type": "tf",
-   "q": "Hasil studi arc flash IEEE 1584 dituangkan sebagai label pada tiap panel yang menyebut energi insiden, batas busur api, dan kategori APD yang diperlukan.",
+   "q": "Hasil studi arc flash IEEE 1584 dituangkan sebagai label pada tiap panel yang menyebut batas busur api serta energi insiden pada jarak kerjanya.",
    "opts": [
     "BENAR",
     "SALAH"
    ],
    "a": 0,
-   "explain": "BENAR. Label memberi tahu petugas sebelum membuka panel: seberapa besar bahayanya dan APD apa yang harus dipakai. Studi diperbarui setiap ada perubahan sumber atau proteksi, karena energi insiden bergantung pada arus gangguan dan waktu trip.",
+   "explain": "BENAR. Label memberi tahu petugas sebelum membuka panel: seberapa besar bahayanya, sehingga APD dapat dipilih dengan arc rating yang cukup. Label memakai energi insiden atau kategori APD, tidak keduanya, menurut NFPA 70E. Studi diperbarui setiap ada perubahan sumber atau proteksi, karena energi insiden bergantung pada arus gangguan dan waktu trip.",
    "hint": "Apa yang harus dibaca teknisi sebelum membuka pintu panel bertegangan?"
   }
  ],
