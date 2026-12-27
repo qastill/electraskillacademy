@@ -795,7 +795,7 @@ window.ESA_PROGRAM = {
   "acuanDetail": [
    "SKKNI 61/2018: unit penanganan sampah (belum ada SKKNI khusus PLTSa)",
    "SKKNI 307/2019: memuat unit untuk PLT Sampah di bidang pembangkit",
-   "Perpres 35/2018: regulasi PSEL/PLTSa di tingkat nasional",
+   "Perpres 109/2025 (pengganti 35/2018): regulasi PSEL/PLTSa di tingkat nasional",
    "Baku mutu emisi WtE: batas gas buang yang dipantau, termasuk lewat CEMS",
    "AMDAL: kajian dan perizinan lingkungan untuk proyek WtE",
    "Klasifikasi B3: dasar penanganan bottom ash dan fly ash"
