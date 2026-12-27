@@ -599,7 +599,7 @@ window.ESA_PROGRAM = {
    "SKKNI 161/2019 dan 160/2019 (aneka EBT): unit pemeliharaan serta pemeriksaan dan pengujian",
    "IEC 62446-1: dokumentasi, uji komisioning dan inspeksi sistem PV yang terhubung jaringan",
    "PUIL: aturan instalasi listrik untuk wiring DC dan AC pada PLTS",
-   "Permen ESDM 26/2021: ketentuan PLTS atap yang terhubung jaringan PLN"
+   "Permen ESDM 2/2024 (pengganti 26/2021): ketentuan PLTS atap yang terhubung jaringan PLN"
   ],
   "contoh": {
    "judul": "Perkiraan produksi energi tahunan PLTS atap 10 kWp",
@@ -664,7 +664,7 @@ window.ESA_PROGRAM = {
    "SKKNI 293/2025: validasi dan verifikasi aksi mitigasi sektor energi",
    "GHG Protocol dan ISO 14064: batas Scope 1, 2, 3 serta verifikasi inventarisasi GRK",
    "UU 32/2009, PROPER, dan ISO 14001: penaatan dan sistem manajemen lingkungan",
-   "Perpres 98/2021: mekanisme karbon Indonesia dan nilai ekonomi karbon"
+   "Perpres 110/2025 (pengganti 98/2021): mekanisme karbon Indonesia dan nilai ekonomi karbon"
   ],
   "contoh": {
    "judul": "Menghitung emisi Scope 1 dan 2 satu pabrik",

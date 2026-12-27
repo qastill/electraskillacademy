@@ -11327,12 +11327,12 @@ window.QUIZ_BANK = {
    "q": "Bagaimana ketentuan ekspor listrik PV atap ke jaringan PLN?",
    "opts": [
     "Tidak boleh",
-    "Diperbolehkan dengan kWh meter ekspor-impor + registrasi PLN. Tarif export = 65% tarif normal (2025 rule)",
-    "100% harga",
+    "Boleh masuk ke jaringan, tetapi tidak mengurangi tagihan",
+    "Dibeli PLN seharga tarif pemakaian",
     "Gratis"
    ],
    "a": 1,
-   "explain": "Permen ESDM 26/2021 (revisi net metering): pelanggan PLN bisa install PV + sell excess. kWh export dicatat meter bidirectional. Tarif 65% import (revisi dari 100% sebelum). Capacity max 100% daya kontrak."
+   "explain": "Permen ESDM 2/2024 menghapus hitungan ekspor-impor yang dulu berlaku di Permen ESDM 26/2021. Kelebihan energi yang masuk ke jaringan tidak lagi mengurangi tagihan, jadi PLTS sebaiknya diukur dari pemakaian siang. Pemasangan tetap perlu persetujuan PLN dan mengikuti kuota."
   },
   {
    "type": "tf",
@@ -14389,8 +14389,8 @@ window.QUIZ_BANK = {
     "SALAH"
    ],
    "a": 1,
-   "explain": "SALAH. Peraturan PLTS atap membatasi kapasitas inverter maksimum sebesar daya tersambung pelanggan, dan pemasangannya harus didaftarkan ke PLN. Ini menjaga agar jaringan distribusi tidak kelebihan ekspor daya.",
-   "hint": "Pelanggan 2.200 VA ingin memasang inverter 5 kW — apa masalahnya?"
+   "explain": "SALAH. Batas lama sebesar daya tersambung memang sudah dihapus Permen ESDM 2/2024, tetapi kapasitas kini mengikuti kuota pengembangan PLTS atap dan harus disetujui PLN. Kuota menjaga keandalan jaringan.",
+   "hint": "Siapa yang harus menyetujui sambungan PLTS atap ke jaringan, dan dibatasi oleh apa?"
   }
  ],
  "3G.14": [
