@@ -12522,7 +12522,7 @@ window.QUIZ_BANK = {
     "SALAH"
    ],
    "a": 1,
-   "explain": "SALAH. Di area berbahaya berlaku toleransi nol. Satu percikan kecil dapat memicu ledakan dahsyat (seperti kejadian BP Texas City dan Buncefield), dengan tanggung jawab pidana dan asuransi yang menolak klaim.",
+   "explain": "SALAH. Di area berbahaya berlaku toleransi nol. Bila gas atau uap mudah terbakar terlepas, satu sumber penyalaan kecil sudah cukup untuk memicu ledakan, sehingga peralatan yang tidak sesuai zonanya tidak boleh dipakai walau hanya sebentar.",
    "hint": "Peralatan bekerja normal hari ini — tetapi apa yang terjadi saat ada kebocoran gas?"
   }
  ],
