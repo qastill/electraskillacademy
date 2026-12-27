@@ -13318,7 +13318,7 @@ window.QUIZ_BANK = {
     "SALAH"
    ],
    "a": 0,
-   "explain": "BENAR. Pembangkit besar jauh dari kota, sehingga energinya disalurkan pada tegangan tinggi agar rugi kecil. Jawa-Bali terhubung dalam satu sistem 500 kV, sedangkan Sumatra dan pulau lain membangun jaringan sendiri secara bertahap.",
+   "explain": "BENAR. Pembangkit besar jauh dari kota, sehingga energinya disalurkan pada tegangan tinggi agar rugi kecil. Jawa dan Bali bekerja sebagai satu sistem interkoneksi: tulang punggungnya jaringan 500 kV di Jawa, dan Bali tersambung lewat kabel laut 150 kV. Sumatra dan pulau lain membangun jaringan sendiri secara bertahap.",
    "hint": "Mengapa energi dari PLTU di pantai harus dinaikkan tegangannya sebelum dikirim ke kota?"
   },
   {
