@@ -797,7 +797,7 @@
   const daftar = (cls, arr, ol) => `<${ol ? 'ol' : 'ul'} class="${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`;
   const judulBlok = (ik, t) => `<b class="esa-pd-judul">${ikon(ik)}${t}</b>`;
   const blokKonsep = arr => arr.length ? `<div class="esa-blok esa-blok-konsep">${judulBlok('buku', 'Konsep dasar')}<div class="esa-konsep">${arr.map((x, i) => `<div class="esa-konsep-k esa-anim" style="--i:${i}"><span>${i + 1}</span><p>${esc(x)}</p></div>`).join('')}</div></div>` : '';
-  const blokKunci = arr => arr.length ? `<div class="esa-blok esa-kartu-isi">${judulBlok('rumus', 'Rumus dan angka kunci')}${daftar('esa-kunci', arr)}</div>` : '';
+  const blokKunci = (arr, judul) => arr.length ? `<div class="esa-blok esa-kartu-isi">${judulBlok('rumus', judul || 'Rumus dan angka kunci')}${daftar('esa-kunci', arr)}</div>` : '';
   const blokPraktik = arr => arr.length ? `<div class="esa-blok">${judulBlok('ceklis', 'Langkah kerja di lapangan')}${daftar('esa-praktik', arr, true)}</div>` : '';
   const blokSalah = arr => arr.length ? `<div class="esa-blok esa-kartu-isi salah">${judulBlok('risiko', 'Hindari kesalahan ini')}${daftar('esa-salah', arr)}</div>` : '';
   const blokIstilah = arr => arr.length ? `<div class="esa-pd-istilah">${judulBlok('buku', 'Istilah penting')}<dl class="esa-istilah">${arr.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></div>` : '';
@@ -1011,7 +1011,7 @@
     const L = window.MATERI_S6 && window.MATERI_S6[code];
     if (!L) return '';
     if (L.ajar && Array.isArray(L.ajar.inti)) return htmlAjar(code, L);
-    const V = L.visual || {}, aksen = WARNA[L.skema] || '#b7800c';
+    const V = L.visual || {}, aksen = L.aksen || WARNA[L.skema] || '#b7800c';
     const B = Array.isArray(L.pendalaman) ? L.pendalaman : [];
 
     // Flow chart dan grafik dirender sekali lalu ditempatkan di bab yang cocok.
@@ -1021,11 +1021,15 @@
     // Sebar butir umum ke bab.
     const butir = [];
     const catat = (jenis, teks, isi) => butir.push({ jenis, teks, isi });
-    (L.konsep || []).forEach(x => catat('konsep', x, x));
-    (V.istilah || []).forEach(x => catat('istilah', x[0] + ' ' + x[0] + ' ' + x[1], x));
-    (L.kunci || []).forEach(x => catat('kunci', x, x));
-    (L.praktik || []).forEach(x => catat('praktik', x, x));
-    (L.salah || []).forEach(x => catat('salah', x, x));
+    // Materi ringkas (data/materi/<kode>.json) tidak disebar: ringkasannya di bab
+    // pertama, langkah kerja dan rangkumannya utuh di bab penutup.
+    if (!L.ringkas) {
+      (L.konsep || []).forEach(x => catat('konsep', x, x));
+      (V.istilah || []).forEach(x => catat('istilah', x[0] + ' ' + x[0] + ' ' + x[1], x));
+      (L.kunci || []).forEach(x => catat('kunci', x, x));
+      (L.praktik || []).forEach(x => catat('praktik', x, x));
+      (L.salah || []).forEach(x => catat('salah', x, x));
+    }
     if (alurHtml) catat('alur', alurTeks, alurHtml);
     if (grafikHtml) catat('grafik', grafikTeks, grafikHtml);
     const tujuan = B.length ? sebarKeBab(B, butir.map(b => b.teks)) : butir.map(() => -1);
@@ -1034,7 +1038,7 @@
     const sisa = kelompok[0];
 
     const T = [], P = [];
-    const total = 1 + B.length + (L.dit ? 1 : 0);
+    const total = 1 + B.length + (L.dit || L.ringkas ? 1 : 0);
     const kicker = (n, m) => `Bab ${n} dari ${total}` + (m ? ` · ± ${m} menit baca` : '');
     const tambah = (id, n, judul, ket, kick, ik, isi, jenis) => {
       T.push(kartu(id, judul, ket, ik, aksen, 'Bab ' + n));
@@ -1050,14 +1054,15 @@
         <span class="esa-ipo-panah" aria-hidden="true"></span>
         <div class="esa-ipo-k keluar"><h5>Keluaran dan bukti</h5><ul>${V.keluar.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
       <p class="esa-materi-muted"><b>${L.sumber ? 'Hasil kerja yang diharapkan' : 'Bukti yang dicari asesor'}:</b> ${esc(L.bukti)}</p></div>`
-      : `<div class="esa-blok">${judulBlok('alur', 'Elemen kompetensi')}${daftar('', L.elemen, true)}<p class="esa-materi-muted"><b>Bukti yang dicari asesor:</b> ${esc(L.bukti)}</p></div>`;
+      : L.ringkas ? '' : `<div class="esa-blok">${judulBlok('alur', 'Elemen kompetensi')}${daftar('', L.elemen, true)}<p class="esa-materi-muted"><b>Bukti yang dicari asesor:</b> ${esc(L.bukti)}</p></div>`;
     const pembuka = `<div class="esa-sekilas" id="esa-m-sekilas">${V.analogi ? `<div class="esa-analogi esa-anim"><span aria-hidden="true">💡</span><div><b>Bayangkan begini</b><p>${esc(V.analogi)}</p></div></div>` : ''}
         ${Array.isArray(V.angka) ? `<div class="esa-angka esa-anim">${V.angka.map(angka).join('')}</div>` : ''}</div>
-      <div class="esa-blok">${judulBlok('target', 'Setelah unit ini Anda mampu')}${daftar('esa-tujuan', L.tujuan)}</div>
+      <div class="esa-blok">${judulBlok('target', L.ringkas ? 'Setelah modul ini Anda mampu' : 'Setelah unit ini Anda mampu')}${daftar('esa-tujuan', L.tujuan)}</div>
       ${ipo}
+      ${L.ringkas ? `<div class="esa-pd-intinya"><span class="esa-pd-lbl">${ikon('lampu')}Ringkasan</span><p>${esc(L.konsep[0])}</p></div>` : ''}
       <div class="esa-blok" id="esa-m-map"><div class="esa-materi-bar"><h4>${ikon('peta')}Peta konsep: ${esc(L.map.c)}</h4><button type="button" class="esa-materi-mini esa-mind-penuh" onclick="esaMateriPenuh(this)">Layar penuh</button></div>${window.esaMindmap(L.map, V.detail)}</div>
       ${blokKonsep(sisa.konsep)}${blokIstilah(sisa.istilah)}${sisa.alur.join('')}${sisa.grafik.join('')}${blokKunci(sisa.kunci)}${blokPraktik(sisa.praktik)}${blokSalah(sisa.salah)}`;
-    tambah('esa-m-gambaran', 1, 'Gambaran unit', 'Analogi, angka kunci, tujuan, dan peta konsep', kicker(1) + ' · Mulai dari sini', 'lampu', pembuka, 'pembuka');
+    tambah('esa-m-gambaran', 1, L.ringkas ? 'Gambaran modul & mind map' : 'Gambaran unit', L.ringkas ? 'Ringkasan, tujuan, dan peta konsep' : 'Analogi, angka kunci, tujuan, dan peta konsep', kicker(1) + ' · Mulai dari sini', 'lampu', pembuka, 'pembuka');
 
     // Bab topik.
     B.forEach((b, i) => {
@@ -1071,16 +1076,22 @@
         + blokKonsep(k.konsep) + blokIstilah(istilahGab)
         + (P2.length ? `<div class="esa-pd-alur">${judulBlok('alur', 'Penjelasan bertahap')}<ol class="esa-stepper">${langkah}</ol>${P2.length > 1 ? `<div class="esa-step-aksi"><button type="button" class="esa-step-lanjut" onclick="esaLangkahLanjut(this)">Lanjut ke langkah 2 dari ${P2.length} ↓</button><button type="button" class="esa-step-semua" onclick="esaLangkahSemua(this)">Tampilkan semua langkah</button></div>` : ''}</div>` : '')
         + k.alur.join('') + k.grafik.join('') + tabel(b.tabel) + blokKunci(k.kunci)
-        + (b.contoh ? `<div class="esa-pd-contoh">${judulBlok('kalkulator', 'Contoh hitung')}<p class="esa-contoh-soal">${esc(b.contoh.soal)}</p><button type="button" class="esa-buka-jawab" onclick="esaBukaJawab(this)" aria-expanded="false">Coba hitung dulu, lalu lihat penyelesaian</button><div class="esa-contoh-jalan" hidden><ol>${(b.contoh.langkah || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="esa-contoh-hasil"><span>Hasil</span><p>${esc(b.contoh.hasil)}</p></div></div></div>` : '')
+        + (b.contoh ? `<div class="esa-pd-contoh">${judulBlok('kalkulator', b.contoh.kasus ? 'Contoh kasus' : 'Contoh hitung')}<p class="esa-contoh-soal">${esc(b.contoh.soal)}</p><button type="button" class="esa-buka-jawab" onclick="esaBukaJawab(this)" aria-expanded="false">${b.contoh.kasus ? 'Coba jawab dulu' : 'Coba hitung dulu'}, lalu lihat penyelesaian</button><div class="esa-contoh-jalan" hidden><ol>${(b.contoh.langkah || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="esa-contoh-hasil"><span>Hasil</span><p>${esc(b.contoh.hasil)}</p></div></div></div>` : '')
         + blokPraktik(k.praktik)
         + (Array.isArray(b.tips) && b.tips.length ? `<div class="esa-pd-tips">${judulBlok('helm', 'Tips lapangan Indonesia')}<ul>${b.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '')
         + blokSalah(k.salah)
         + (Array.isArray(b.cek) && b.cek.length ? `<div class="esa-pd-cek">${judulBlok('ceklis', 'Cek pemahaman')}<p class="esa-materi-muted">Jawab dulu dalam hati, lalu buka jawabannya.</p>${b.cek.map((c, j) => `<div class="esa-cek-kartu"><p class="esa-cek-q"><span>${j + 1}</span>${esc(c.q)}</p><button type="button" class="esa-buka-jawab" onclick="esaBukaJawab(this)" aria-expanded="false">Lihat jawaban</button><p class="esa-cek-a" hidden>${esc(c.a)}</p></div>`).join('')}</div>` : '')
-        + (L.sumber ? `<p class="esa-materi-muted esa-sumber"><b>Sumber:</b> ${esc(L.sumber)}. ${esc(L.catatanSumber || 'Ditulis ulang dalam bahasa Indonesia untuk auditor di Indonesia; angka acuan Vietnam dalam buku disebut sebagai contoh Vietnam.')}</p>` : '');
+        + (L.sumber && !L.ringkas ? `<p class="esa-materi-muted esa-sumber"><b>Sumber:</b> ${esc(L.sumber)}. ${esc(L.catatanSumber || 'Ditulis ulang dalam bahasa Indonesia untuk auditor di Indonesia; angka acuan Vietnam dalam buku disebut sebagai contoh Vietnam.')}</p>` : '');
       const ket = ['± ' + mnt + ' menit', k.kunci.length ? 'rumus' : '', (k.alur.length || k.grafik.length || b.tabel) ? 'diagram' : '',
-        b.contoh ? 'contoh hitung' : '', Array.isArray(b.cek) && b.cek.length ? b.cek.length + ' soal cek' : ''].filter(Boolean).join(' · ');
+        b.contoh ? (b.contoh.kasus ? 'contoh kasus' : 'contoh hitung') : '', Array.isArray(b.cek) && b.cek.length ? b.cek.length + ' soal cek' : ''].filter(Boolean).join(' · ');
       tambah(id, n, b.h, ket, kicker(n, mnt), ik, isi, 'bab');
     });
+
+    // Bab penutup materi ringkas.
+    if (L.ringkas) tambah('esa-m-rangkum', total, 'Langkah kerja & rangkuman', L.praktik.length + ' langkah kerja · wajib diingat · kesalahan umum', kicker(total) + ' · Bab terakhir', 'ceklis',
+      `${blokPraktik(L.praktik)}${blokKunci(L.kunci, 'Wajib diingat')}${blokSalah(L.salah)}
+      <div class="esa-aj-lanjut"><p>Sudah bisa menjelaskan semuanya dengan kata-kata sendiri? Uji dengan kuis ${L.jumlahSoal} soal modul ini.</p><button type="button" class="esa-buka-jawab" onclick="esaPopTutup();if(typeof switchTab==='function')switchTab('quiz')">Kerjakan kuis →</button></div>
+      <p class="esa-materi-muted esa-sumber"><b>Sumber:</b> ${esc(L.sumber)}. ${esc(L.catatanSumber)}</p>`, 'bab');
 
     // Bab terakhir: tugas DIT (unit SKKNI yang diuji lewat DIT).
     const D = L.dit;

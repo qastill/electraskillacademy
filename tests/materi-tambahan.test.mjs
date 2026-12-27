@@ -3,7 +3,7 @@
    Jalankan: node tests/materi-tambahan.test.mjs
    Dengan ESA_URL=http://127.0.0.1:8080 ikut membuka halaman modul di browser:
    tab Materi 6T.11 terpasang, kuisnya dari bank 6T.11, dan modul S19 lain
-   tetap tanpa materi ringkas (jalur tidak berubah jadi mode "ringkas"). */
+   memakai materinya sendiri dari data/materi/<kode>.json. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -71,11 +71,11 @@ if (BASE) {
   const inti = (ctx.window.KUIS_INTI || {})['6T.11'] || [];
   const rapat = (t) => t.replace(/\s+/g, ' ');
   cek(inti.length === 10 && inti.every((q) => rapat(soalTampil).includes(rapat(q.q).slice(0, 40))), 'kuis 6T.11 memakai 10 soal inti 6T.11');
-  // Modul S19 lain: tidak ada blok materi, jalur tidak berubah jadi ringkas.
-  const lain = await p.evaluate(() => window.CURRICULUM.S19.find((m) => m.code !== '6T.11' && !(window.MATERI_S6 || {})[m.code]));
+  // Modul S19 lain memakai materinya sendiri (data/materi/<kode>.json), jalur tidak berubah jadi ringkas.
+  const lain = await p.evaluate(() => window.CURRICULUM.S19.find((m) => m.code !== '6T.11' && !m.bersama));
   await p.evaluate((m) => openModul(m.code, 'S19', m.level), lain);
-  await p.waitForTimeout(800);
-  cek(await p.evaluate(() => !document.getElementById('esa-materi-block')), `modul S19 lain (${lain.code}) tanpa blok materi`);
+  await p.waitForSelector(`#esa-materi-block[data-kode="${lain.code}"]`, { state: 'attached', timeout: 15000 }).catch(() => {});
+  cek(await p.evaluate((k) => document.getElementById('esa-materi-block')?.dataset.kode === k, lain.code), `modul S19 lain (${lain.code}) memakai materinya sendiri`);
   cek(errs.length === 0, 'tanpa galat JavaScript: ' + errs.join(' | '));
   await b.close();
 } else console.log('LEWATI browser: setel ESA_URL=http://127.0.0.1:8080');
