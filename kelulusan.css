@@ -67,17 +67,6 @@
 .kl-id span { font-family: ui-monospace, monospace; color: rgba(245, 240, 230, .75); word-break: break-all; }
 .kl-catatan { margin: 0 auto; max-width: 46ch; font-size: 11.5px; line-height: 1.55; color: rgba(245, 240, 230, .55); }
 
-/* Kalimat jenis sertifikat di halaman 1 PDF */
-.kl-cert-penafian { margin: 10px auto 0; max-width: 620px; font: italic 400 11px/1.5 var(--serif, Georgia, serif); color: #6b6250; text-align: center; }
-.kl-cert-nilai { margin: 8px auto 0; font: 500 13px/1.5 var(--sans, Inter, sans-serif); color: #1a1d2e; text-align: center; letter-spacing: .01em; }
-.kl-cert-nilai strong { color: #7a6235; }
-/* Baris nilai menambah ±30px; tanpa perapatan ini tanda tangan menimpa
-   baris ID sertifikat di tepi bawah halaman 1. */
-#kl-cert-page-1 .esa-cert-content { padding-top: 56px; }
-#kl-cert-page-1 .esa-cert-logo { margin-bottom: 10px; }
-#kl-cert-page-1 .esa-cert-title-italic { margin-bottom: 20px; }
-#kl-cert-page-1 .esa-cert-body { margin-bottom: 10px; }
-
 /* Lencana di baris atas panggung Academy */
 .journey-kicker:has(.kl-lencana) { align-items: center; }
 .journey-kicker .kl-lencana {
@@ -116,7 +105,68 @@
   .kl-unduh { transition: none; }
 }
 
-/* Transkrip sertifikat kelulusan: 3–5 angka ringkasan (Teori, Nilai, JP,
-   Praktik, Proyek) selalu satu baris, tidak menyisakan satu butir sendirian. */
-.kl-cert-halaman .esa-cert-p2-summary { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 10px; }
-.kl-cert-halaman .esa-cert-p2-summary-label { letter-spacing: 1.2px; }
+/* ---- Sertifikat PDF (A4 lanskap 1123 × 794) ----
+   Halaman 1: sertifikat. Halaman 2 dan seterusnya: materi yang dipelajari.
+   Dicetak lewat html2canvas, jadi tanpa clip-path, filter, dan conic-gradient. */
+.ks-page { position: relative; width: 1123px; height: 794px; overflow: hidden; box-sizing: border-box; background: #fff; color: #2b2a3a; font: 400 14px/1.5 Montserrat, Inter, sans-serif; }
+.ks-page * { box-sizing: border-box; margin: 0; padding: 0; }
+.ks-page .ks-bingkai { position: absolute; left: 0; top: 0; display: block; }
+.ks-page .ks-isi { position: relative; }
+.ks-page .ks-garis { height: 12px; margin: 0 auto; }
+.ks-page .ks-garis svg { display: block; }
+.ks-depan .ks-isi { padding: 56px 130px 0; text-align: center; }
+.ks-page .ks-logo { display: flex; align-items: center; justify-content: center; gap: 22px; height: 60px; }
+.ks-page .ks-logo i { width: 1px; height: 44px; background: #c9c7dc; }
+.ks-page .ks-logo img { display: block; }
+.ks-page .ks-electra { display: flex; align-items: center; gap: 11px; text-align: left; color: #16104a; }
+.ks-page .ks-electra b { display: block; font-size: 23px; line-height: 26px; font-weight: 700; letter-spacing: 2px; }
+.ks-page .ks-electra small { display: block; font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 2.9px; }
+.ks-depan h2 { margin-top: 22px; font-size: 41px; line-height: 48px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #16104a; }
+.ks-depan h2 span { display: block; font-size: 30px; line-height: 38px; font-weight: 400; letter-spacing: 3px; }
+.ks-depan .ks-untuk { margin-top: 18px; font-size: 17px; line-height: 24px; color: #55536b; }
+.ks-depan .ks-nama { margin: 8px 0 8px; font-size: 42px; line-height: 54px; font-weight: 500; color: #14132a; white-space: nowrap; }
+.ks-depan .ks-nama.is-sedang { font-size: 33px; }
+.ks-depan .ks-nama.is-panjang { font-size: 25px; }
+.ks-depan .ks-nama.is-sangat-panjang { font-size: 17px; }
+.ks-depan .ks-badan { width: 760px; margin: 22px auto 0; font-size: 16px; line-height: 27px; }
+.ks-depan .ks-badan strong, .ks-depan .ks-nilai strong { font-weight: 700; color: #16104a; }
+.ks-depan .ks-nilai { margin-top: 12px; font-size: 13.5px; line-height: 20px; color: #55536b; }
+.ks-depan .ks-ttd { position: absolute; left: 0; right: 0; top: 528px; }
+.ks-depan .ks-ttd em { display: block; height: 46px; font: italic 500 38px/46px "Cormorant Garamond", Georgia, serif; color: #1f2a78; }
+.ks-depan .ks-ttd b { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 700; color: #16104a; }
+.ks-depan .ks-ttd span { display: block; font-size: 11.5px; line-height: 16px; color: #004aad; }
+.ks-depan .ks-qr { position: absolute; left: 262px; top: 566px; width: 110px; text-align: center; }
+.ks-depan .ks-qr > div { width: 88px; height: 88px; margin: 0 auto; padding: 4px; border: 1px solid #c9c7dc; background: #fff; }
+.ks-depan .ks-qr img, .ks-depan .ks-qr canvas { width: 78px; height: 78px; }
+.ks-depan .ks-qr small { display: block; margin-top: 4px; font-size: 9px; line-height: 12px; color: #55536b; }
+.ks-depan .ks-medali { position: absolute; left: 856px; top: 540px; }
+.ks-page .ks-kaki { text-align: center; font-size: 9.5px; line-height: 14px; color: #6a687e; }
+.ks-page .ks-kaki strong { font-weight: 700; color: #16104a; letter-spacing: .4px; }
+.ks-depan .ks-kaki { position: absolute; left: 240px; right: 240px; top: 718px; }
+
+.ks-materi .ks-isi { height: 794px; padding: 50px 62px 0; }
+.ks-page .ks-kepala2 { display: flex; justify-content: space-between; align-items: flex-start; height: 84px; padding-right: 66px; }
+.ks-page .ks-kepala2 h3 { font-size: 25px; line-height: 32px; font-weight: 800; color: #16104a; }
+.ks-page .ks-kepala2 p { font-size: 11.5px; line-height: 16px; }
+.ks-page .ks-angka { display: flex; flex: none; }
+.ks-page .ks-angka div { padding: 0 9px; border-left: 1px solid #d5d3e4; text-align: center; }
+.ks-page .ks-angka div:first-child { border-left: 0; }
+.ks-page .ks-angka b { display: block; font-size: 24px; line-height: 30px; font-weight: 700; color: #004aad; }
+.ks-page .ks-angka span { display: block; white-space: nowrap; font-size: 9.5px; line-height: 13px; color: #55536b; }
+.ks-page .ks-grid { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; margin-top: 2px; }
+.ks-page .ks-kartu { position: relative; width: 326px; height: 168px; padding: 10px 13px; border: 1px solid #d5d3e4; background: #fbfbfe; }
+.ks-page .ks-kartu header { display: flex; align-items: flex-start; gap: 9px; }
+.ks-page .ks-kartu header b { flex: 0 0 24px; height: 24px; border-radius: 12px; background: #16104a; color: #fff; font-size: 11px; line-height: 24px; font-weight: 700; text-align: center; }
+.ks-page .ks-kartu h4 { font-size: 12px; line-height: 15px; font-weight: 700; color: #16104a; }
+.ks-page .ks-kartu ul { margin: 6px 0 0 7px; list-style: none; }
+.ks-page .ks-kartu li { position: relative; padding-left: 11px; font-size: 9.6px; line-height: 12px; margin-bottom: 2px; color: #3d3b52; }
+.ks-page .ks-kartu li i { position: absolute; left: 0; top: 4px; width: 5px; height: 5px; border-radius: 3px; background: #55aee6; }
+.ks-page .ks-kartu p { margin: 6px 0 0 7px; font-size: 10px; line-height: 13px; color: #3d3b52; }
+.ks-page .ks-kartu footer { position: absolute; left: 20px; right: 13px; bottom: 7px; display: flex; justify-content: space-between; font-size: 10px; line-height: 14px; color: #6a687e; }
+.ks-page .ks-kartu footer strong { font-weight: 700; color: #004aad; }
+.ks-materi.is-ringkas .ks-kartu { height: 122px; }
+.ks-page .ks-pita { margin-top: 9px; padding: 6px 13px; background: #eef4fc; }
+.ks-page .ks-pita p { font-size: 10.5px; line-height: 15px; color: #3d3b52; }
+.ks-page .ks-pita b { font-weight: 700; color: #16104a; }
+.ks-page .ks-pita b::after { content: ':'; }
+.ks-materi .ks-kaki { position: absolute; left: 150px; right: 150px; top: 730px; }

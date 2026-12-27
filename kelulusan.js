@@ -348,24 +348,48 @@
   // Baris transkrip per halaman A4 mendatar. Kelulusan Academy mencakup
   // 105–145 modul, jadi transkripnya diringkas per tahap; skema/paket
   // (≤32 modul) mencantumkan tiap modul, dipecah ke beberapa halaman.
-  const MUAT_PERTAMA = 11; // baris setinggi 31 px setelah ringkasan angka
-  const MUAT_LANJUT = 15;
-  function barisTranskrip(r) {
+  // Kartu per halaman materi: sampai 9 modul memakai kartu besar (3 × 3) dengan
+  // topik berbutir; lebih dari itu kartu ringkas (3 × 4).
+  const KARTU_BESAR = 9;
+  const KARTU_RINGKAS = 12;
+  const LAB_SEBARIS = 6;
+  // Kartu "materi yang telah dipelajari": satu per modul, dengan topik dari
+  // materinya. Sertifikat Academy lama diringkas per tahap.
+  function kartuMateri(r, topik) {
     if (r.jenis !== 'academy') {
-      return r.modul.map((m, i) => `
-      <tr><td style="width:40px;">${i + 1}</td><td style="width:90px;font-weight:600;color:var(--navy-deep);">${esc(m.code)}</td>
-      <td>${esc(m.title)}</td><td class="score-cell" style="width:70px;text-align:right;">${esc(m.skor)}%</td></tr>`);
+      return r.modul.map((m) => ({ kode: m.code, judul: m.title, skor: m.skor, topik: (topik && topik[m.code]) || [] }));
     }
     const nama = (id) => { const l = typeof LEVELS !== 'undefined' && LEVELS.find((x) => x.id === id); return (l && l.name) || id; };
     const urut = [];
     r.modul.forEach((m) => { const k = m.tingkat || '-'; if (!urut.includes(k)) urut.push(k); });
     return urut.map((k, i) => {
       const ms = r.modul.filter((m) => (m.tingkat || '-') === k);
-      const rata = Math.round(ms.reduce((a, m) => a + (m.skor || 0), 0) / Math.max(ms.length, 1));
-      return `
-      <tr><td style="width:40px;">${i + 1}</td><td style="width:150px;font-weight:600;color:var(--navy-deep);">Tahap ${i + 1} · ${esc(nama(k))}</td>
-      <td>${ms.length} modul lulus</td><td class="score-cell" style="width:70px;text-align:right;">${rata}%</td></tr>`;
+      return { kode: `${ms.length} modul`, judul: `Tahap ${i + 1} · ${nama(k)}`, skor: Math.round(ms.reduce((a, m) => a + (m.skor || 0), 0) / Math.max(ms.length, 1)), topik: [] };
     });
+  }
+
+  /* Topik tiap modul diambil dari judul bahasan teorinya (ajar.teori) atau dari
+     cabang peta materinya (map).
+     Berkas materi dimuat saat sertifikat dibuat; modul yang gagal dimuat tetap
+     tercantum, hanya tanpa daftar topiknya. */
+  function muatTopik(r) {
+    if (r.jenis === 'academy' || typeof window.esaMuatMateri !== 'function') return Promise.resolve({});
+    const hasil = {};
+    const satu = (m) => new Promise((res) => {
+      const batas = setTimeout(res, 8000);
+      const modul = (typeof window.esaModulKode === 'function' && window.esaModulKode(m.code)) || m;
+      try {
+        window.esaMuatMateri(modul, m.code, r.trackId, () => {
+          const L = window.MATERI_S6 && window.MATERI_S6[m.code];
+          const bahasan = ((L && L.ajar && L.ajar.teori) || []).map((t) => t.nama);
+          const cabang = ((L && L.map && L.map.b) || []).map((c) => c.t);
+          // Kartu besar memuat judul bahasan utuh; kartu ringkas memuat cabang peta yang pendek.
+          hasil[m.code] = (r.modul.length <= KARTU_BESAR && bahasan.length ? bahasan : cabang).filter((t) => t && !/modul ini/i.test(t));
+          clearTimeout(batas); res();
+        });
+      } catch (e) { clearTimeout(batas); res(); }
+    });
+    return Promise.all(r.modul.map(satu)).then(() => hasil);
   }
 
   // Kalimat isi di halaman depan: apa saja yang dituntaskan.
@@ -376,105 +400,134 @@
     return b.length > 2 ? `${b.slice(0, -1).join(', ')}, dan ${b[b.length - 1]}` : b.join(' dan ');
   }
 
-  function htmlSertifikat(r, nama) {
+  // ---- Gambar pembentuk sertifikat (SVG sebaris, supaya ikut tercetak) ----
+  const NAVY = '#16104a', BIRU = '#004aad', LANGIT = '#55aee6';
+  const emas = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".28" stop-color="#f3dc93"/><stop offset=".5" stop-color="#b8862f"/><stop offset=".74" stop-color="#f6e3a5"/><stop offset="1" stop-color="#a87424"/></linearGradient>`;
+  // Pita sudut kanan atas; sudut kiri bawah = putaran 180 derajatnya.
+  const PITA = `<path fill="${LANGIT}" d="M1009 0H1123V114Z"/><path fill="${NAVY}" d="M1031 0H1071L1106 35L1086 55Z"/><path fill="${BIRU}" d="M934 0H1009L1123 114V189Z"/><path fill="${NAVY}" d="M1006 72L966 112L1123 269V189Z"/>`;
+  // Ornamen sudut: ikal yang meruncing ke ujungnya dan kelopak di pojok.
+  const SULUR = (() => {
+    const f = (v) => v.toFixed(1);
+    const pita2 = (ttk, tebal) => {
+      const kiri = [], kanan = [];
+      ttk.forEach(([x, y], i) => {
+        const [ax, ay] = ttk[Math.max(i - 1, 0)], [bx, by] = ttk[Math.min(i + 1, ttk.length - 1)];
+        const n = Math.hypot(bx - ax, by - ay) || 1, t = i / (ttk.length - 1), w = tebal * (.25 + .75 * Math.sin(Math.PI * Math.min(1, .12 + t * .88)));
+        kiri.push(`${f(x - (by - ay) / n * w)} ${f(y + (bx - ax) / n * w)}`); kanan.unshift(`${f(x + (by - ay) / n * w)} ${f(y - (bx - ax) / n * w)}`);
+      });
+      return `M${kiri.concat(kanan).join('L')}Z`;
+    };
+    // Ikal: spiral dari jari-jari r menyusut ke pusat (cx, cy).
+    const ikal = (cx, cy, r, mulai, putar, tebal) => {
+      const ttk = Array.from({ length: 34 }, (_, i) => { const t = i / 33, a = mulai + putar * t, q = r * Math.pow(1 - t, .8) + r * .13; return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; });
+      const [ux, uy] = ttk[33];
+      return pita2(ttk, tebal) + `M${f(ux - r * .16)} ${f(uy)}a${f(r * .16)} ${f(r * .16)} 0 1 0 ${f(r * .32)} 0a${f(r * .16)} ${f(r * .16)} 0 1 0 ${f(-r * .32)} 0Z`;
+    };
+    const lengkung = (p0, p1, p2, p3, tebal) => pita2(Array.from({ length: 22 }, (_, i) => { const t = i / 21, u = 1 - t; return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); }), tebal);
+    const kelopak = (x, y, a, p, l) => { const c = Math.cos(a), n = Math.sin(a), q = (d, e) => `${f(x + d * c - e * n)} ${f(y + d * n + e * c)}`; return `M${q(0, 0)}C${q(p * .3, l)} ${q(p * .75, l)} ${q(p, 0)}C${q(p * .75, -l)} ${q(p * .3, -l)} ${q(0, 0)}Z`; };
+    const P = Math.PI;
+    const separuh = lengkung([60, 60], [84, 30], [118, 62], [196, 43], 2.1) + ikal(98, 66, 17, -P * .62, P * 2.9, 1.9) + ikal(131, 62, 11, -P * .7, P * 2.7, 1.5)
+      + ikal(76, 45, 7, P * .55, -P * 2.4, 1.2) + ikal(157, 57, 7, -P * .75, P * 2.4, 1.1) + kelopak(118, 51, -P * .16, 15, 2.8) + kelopak(146, 48, -P * .1, 13, 2.3) + kelopak(112, 80, P * .2, 11, 2.2);
+    const pojok = [-.5, 0, .5].map((d) => kelopak(66, 66, P / 4 + d, d ? 21 : 27, 3.6)).join('') + [-.42, 0, .42].map((d) => kelopak(60, 60, P * 1.25 + d, d ? 15 : 19, 3)).join('');
+    return `<path d="${separuh}${pojok}"/><path transform="matrix(0 1 1 0 0 0)" d="${separuh}"/><circle cx="63" cy="63" r="4"/>`;
+  })();
+  function bingkai(id, depan) {
+    const p = depan ? 1 : .56;
+    const sulur = depan ? `<g fill="url(#${id}s)">${SULUR}<g transform="rotate(180 561.5 397)">${SULUR}</g></g>` : '';
+    const pita = `<g transform="translate(${1123 * (1 - p)} 0) scale(${p})">${PITA}</g>`;
+    return `<svg class="ks-bingkai" width="1123" height="794" viewBox="0 0 1123 794" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${emas(id)}<linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="170" y2="170"><stop offset="0" stop-color="#a87424"/><stop offset=".45" stop-color="#d9ac4a"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><path fill="#fff" d="M0 0H1123V794H0Z"/><g fill="none" stroke="url(#${id})"><path stroke-width="4" d="M20 20H1103V774H20Z"/><path stroke-width="1.4" d="M30 30H1093V764H30Z"/></g>${sulur}${pita}<g transform="rotate(180 561.5 397)">${pita}</g></svg>`;
+  }
+  function medali(id) {
+    const gerigi = Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, j = i % 2 ? 62 : 70; return `${(80 + j * Math.sin(a)).toFixed(1)} ${(80 - j * Math.cos(a)).toFixed(1)}`; }).join('L');
+    const kilau = Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2, b = a + .2; return `<path d="M80 80L${(80 + 46 * Math.sin(a)).toFixed(1)} ${(80 - 46 * Math.cos(a)).toFixed(1)}L${(80 + 46 * Math.sin(b)).toFixed(1)} ${(80 - 46 * Math.cos(b)).toFixed(1)}Z"/>`; }).join('');
+    return `<svg width="132" height="165" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${emas(id)}<radialGradient id="${id}r" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbeeb9"/><stop offset=".55" stop-color="#d9ac4a"/><stop offset="1" stop-color="#a06f1f"/></radialGradient></defs>
+      <path fill="#d9ac4a" d="M46 122L26 188L48 178L62 198L78 134Z"/><path fill="#c08f33" d="M114 122L134 188L112 178L98 198L82 134Z"/>
+      <path fill="url(#${id})" stroke="#a87424" stroke-width="1" d="M${gerigi}Z"/><circle cx="80" cy="80" r="54" fill="none" stroke="#fff6d6" stroke-width="1.6"/><circle cx="80" cy="80" r="48" fill="url(#${id}r)" stroke="#a87424" stroke-width="1.2"/><g fill="#fff" fill-opacity=".16">${kilau}</g>
+      <path fill="none" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round" d="M80 50L95 80L80 110L65 80Z"/><path stroke="${NAVY}" stroke-width="2" d="M52 80H108M80 50V110"/><circle cx="80" cy="80" r="6" fill="${NAVY}"/></svg>`;
+  }
+  const garis = (lebar) => `<div class="ks-garis" style="width:${lebar}px"><svg width="${lebar}" height="12" viewBox="0 0 ${lebar} 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke="${BIRU}" stroke-width="2" d="M6 6H${lebar - 6}"/><path fill="${BIRU}" d="M6 0L12 6L6 12L0 6ZM${lebar - 6} 0L${lebar} 6L${lebar - 6} 12L${lebar - 12} 6Z"/></svg></div>`;
+  const LOGO = `<div class="ks-logo"><div class="ks-electra"><svg width="46" height="46" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="${NAVY}" stroke-width="1.6"/><path d="M22 8L29 22L22 36L15 22Z" stroke="#c0913a" stroke-width="1.8"/><path d="M8 22H36M22 8V36" stroke="#c0913a" stroke-width="1.2"/><circle cx="22" cy="22" r="3" fill="#c0913a"/></svg><div><b>ELECTRA</b><small>SKILL ACADEMY</small></div></div><i></i><img src="/img/logo-envisor.svg" width="158" height="60" alt="Envisor Consulting"></div>`;
+
+  // Topik dalam satu kalimat, berhenti sebelum melebihi ruang kartunya.
+  function topikRingkas(daftar, batas) {
+    const pakai = [];
+    for (const t of daftar) { if (pakai.length && pakai.join(' · ').length + t.length + 3 > batas) break; pakai.push(t); }
+    return pakai.join(' · ');
+  }
+
+  function htmlSertifikat(r, nama, topik) {
     const tgl = tglPanjang(r.tanggal);
     const jenis = JENIS[r.jenis] || 'skema';
     const program = r.jenis === 'academy' ? r.akademi : `${r.pelatihan} — ${r.akademi}`;
-    // Baris teori, lalu subjudul Praktik dan baris lab, dibagi ke halaman
-    // menurut tinggi: halaman transkrip pertama memuat ringkasan angka.
-    const kepalaLab = '<tr><th>No</th><th colspan="2">Lab Praktik (terpandu + bukti paham)</th><th style="text-align:right;">Status</th></tr>';
-    const kepalaProyek = '<tr><th>No</th><th colspan="2">Proyek Akhir (penilaian mandiri dengan rubrik)</th><th style="text-align:right;">Rubrik</th></tr>';
-    const butir = barisTranskrip(r).map((html) => ({ html, berat: 1, bagian: 'teori' }));
-    if (r.lab.length) butir.push({ html: kepalaLab, berat: 1.5, bagian: 'subjudul' });
-    r.lab.forEach((x, i) => butir.push({ berat: 1, bagian: 'lab', html: `
-      <tr><td style="width:40px;">${i + 1}</td><td colspan="2">${esc(x.nama)}</td><td class="score-cell" style="width:70px;text-align:right;">Selesai</td></tr>` }));
-    // Proyek akhir: dinilai peserta sendiri dengan rubrik, dan ditulis begitu.
-    if (r.proyek) {
-      butir.push({ html: kepalaProyek, berat: 1.5, bagian: 'subjudul' });
-      butir.push({ berat: 1.6, bagian: 'proyek', html: `
-      <tr><td style="width:40px;">1</td><td colspan="2">${esc(r.proyek.judul)}</td><td class="score-cell" style="width:120px;text-align:right;">${r.proyek.kriteria}/${r.proyek.kriteria} kriteria</td></tr>` });
-    }
-    const halaman = [[]];
-    let muat = 0;
-    butir.forEach((b, i) => {
-      const batas = halaman.length === 1 ? MUAT_PERTAMA : MUAT_LANJUT;
-      // Subjudul Praktik tidak boleh jadi baris terakhir sebuah halaman.
-      const tambahan = (b.berat > 1 && butir[i + 1]) ? butir[i + 1].berat : 0;
-      if (muat + b.berat + tambahan > batas && halaman[halaman.length - 1].length) { halaman.push([]); muat = 0; }
-      halaman[halaman.length - 1].push(b);
-      muat += b.berat;
-    });
-    const kepala = r.jenis === 'academy'
-      ? '<tr><th>No</th><th>Tahap</th><th>Modul Teori</th><th style="text-align:right;">Rerata</th></tr>'
-      : '<tr><th>No</th><th>Kode</th><th>Modul Teori</th><th style="text-align:right;">Skor</th></tr>';
-    const halamanTranskrip = halaman.map((isi, hi) => `
-      <div class="esa-cert-page esa-cert-page-2 kl-cert-halaman" id="kl-cert-page-${hi + 2}">
-        <div class="esa-cert-bg"></div><div class="esa-cert-border-outer"></div><div class="esa-cert-border-inner"></div>
-        <div class="esa-cert-content">
-          <div class="esa-cert-p2-header">
-            <div class="esa-cert-p2-title">Transkrip ${cakupan(r)}${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</div>
-            <div class="esa-cert-p2-subtitle">${esc(nama)} · ${esc(program)}</div>
+    const jp = jpRekaman(r);
+    const kartu = kartuMateri(r, topik);
+    const besar = kartu.length <= KARTU_BESAR;
+    const isiHalaman = besar ? KARTU_BESAR : KARTU_RINGKAS;
+    const halaman = [];
+    for (let i = 0; i < kartu.length; i += isiHalaman) halaman.push({ jenis: 'teori', mulai: i, isi: kartu.slice(i, i + isiHalaman) });
+    // Lab dan proyek: satu pita di dasar halaman materi terakhir. Bila labnya
+    // banyak, daftarnya mendapat halaman sendiri supaya tidak ada yang terpotong.
+    const labPanjang = r.lab.length > LAB_SEBARIS;
+    if (labPanjang) for (let i = 0; i < r.lab.length; i += KARTU_RINGKAS) halaman.push({ jenis: 'lab', mulai: i, isi: r.lab.slice(i, i + KARTU_RINGKAS) });
+    const pita = (r.lab.length && !labPanjang ? `<p><b>Lab Praktik (terpandu + bukti paham)</b> ${r.lab.map((x) => esc(x.nama)).join(' · ')}</p>` : '')
+      + (r.proyek ? `<p><b>Proyek Akhir (penilaian mandiri dengan rubrik)</b> ${esc(r.proyek.judul)} · ${r.proyek.kriteria}/${r.proyek.kriteria} kriteria</p>` : '');
+    const angka = [
+      [r.modul.length, 'Modul Teori'], [esc(r.skor), `Nilai Akhir · ${esc(predikat(r.skor))}`],
+      jp ? [jp, `JP Teori · ${jamDariJp(jp)} jam`] : null, r.lab.length ? [r.lab.length, 'Lab Praktik'] : null, r.proyek ? [1, 'Proyek Akhir (mandiri)'] : null
+    ].filter(Boolean).map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+    const satuKartu = (k, no) => `<article class="ks-kartu"><header><b>${no}</b><h4>${esc(k.judul)}</h4></header>${k.topik.length ? (besar ? `<ul>${k.topik.slice(0, 5).map((t) => `<li><i></i>${esc(t)}</li>`).join('')}</ul>` : `<p>${esc(topikRingkas(k.topik, 105))}</p>`) : ''}<footer><span>${esc(k.kode)}</span><span>${r.jenis === 'academy' ? 'Rerata' : 'Nilai'} <strong>${esc(k.skor)}</strong></span></footer></article>`;
+    const satuLab = (x, no) => `<article class="ks-kartu"><header><b>${no}</b><h4>${esc(x.nama)}</h4></header><footer><span>Lab terpandu</span><span><strong>Selesai</strong></span></footer></article>`;
+    const halamanMateri = halaman.map((h, hi) => `
+      <div class="ks-page ks-materi kl-cert-halaman${besar ? '' : ' is-ringkas'}" id="kl-cert-page-${hi + 2}">
+        ${bingkai(`ksm${hi}`, false)}
+        <div class="ks-isi">
+          <div class="ks-kepala2">
+            <div><h3>${h.jenis === 'lab' ? 'Lab Praktik yang Telah Diselesaikan' : 'Materi yang Telah Dipelajari'}</h3>
+              <p>${esc(program)}</p>
+              <p><strong>${esc(nama)}</strong> · Transkrip ${cakupan(r)}${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</p></div>
+            ${hi === 0 ? `<div class="ks-angka">${angka}</div>` : ''}
           </div>
-          ${hi === 0 ? `<div class="esa-cert-p2-summary">
-            <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.modul.length}</div><div class="esa-cert-p2-summary-label">Modul Teori</div></div>
-            <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${esc(r.skor)}</div><div class="esa-cert-p2-summary-label">Nilai Akhir · ${esc(predikat(r.skor))}</div></div>
-            ${jpRekaman(r) ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${jpRekaman(r)}</div><div class="esa-cert-p2-summary-label">JP Teori (1 JP = 45 menit)</div></div>` : ''}
-            ${r.lab.length ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>` : ''}
-            ${r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">1</div><div class="esa-cert-p2-summary-label">Proyek Akhir (mandiri)</div></div>` : ''}
-          </div>` : ''}
-          <table class="esa-cert-p2-table">
-            ${isi[0].bagian === 'subjudul' ? '' : `<thead>${isi[0].bagian === 'lab' ? kepalaLab : (isi[0].bagian === 'proyek' ? kepalaProyek : kepala)}</thead>`}
-            <tbody>${isi.map((b) => b.html).join('')}</tbody>
-          </table>
-          <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--ink-mute);text-align:center;font-family:var(--sans);">
-            Sertifikat ID: <strong style="color:var(--navy-deep);letter-spacing:1px;">${esc(r.certId)}</strong> · Diterbitkan: ${esc(tgl)} · ${esc(PENAFIAN)}
-          </div>
+          <div class="ks-grid">${h.isi.map((k, i) => (h.jenis === 'lab' ? satuLab : satuKartu)(k, h.mulai + i + 1)).join('')}</div>
+          ${hi === halaman.length - 1 && pita ? `<div class="ks-pita">${pita}</div>` : ''}
+          <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · Diterbitkan ${esc(tgl)}<br>${esc(PENAFIAN)}</p>
         </div>
       </div>`).join('');
+    const kelasNama = nama.length > 54 ? ' is-sangat-panjang' : nama.length > 38 ? ' is-panjang' : nama.length > 26 ? ' is-sedang' : '';
     return `
-      <div class="esa-cert-page" id="kl-cert-page-1">
-        <div class="esa-cert-bg"></div><div class="esa-cert-border-outer"></div><div class="esa-cert-border-inner"></div>
-        <div class="esa-cert-corner tl"></div><div class="esa-cert-corner tr"></div><div class="esa-cert-corner bl"></div><div class="esa-cert-corner br"></div>
-        <div class="esa-cert-content">
-          <div class="esa-cert-header">
-            <div class="esa-cert-logo"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#1a1d2e" stroke-width="1.5"/><path d="M22 8L29 22L22 36L15 22L22 8Z" stroke="#c9a96e" stroke-width="1.5" fill="none"/><path d="M8 22L36 22M22 8L22 36" stroke="#c9a96e" stroke-width="1"/><circle cx="22" cy="22" r="3" fill="#c9a96e"/></svg></div>
-            <div class="esa-cert-brand">Electra Skill Academy</div>
-            <div class="esa-cert-brand-line2">— premium technical education —</div>
-          </div>
-          <div class="esa-cert-title-block">
-            <div class="esa-cert-eyebrow">Certificate of Training Completion</div>
-            <div class="esa-cert-title">Sertifikat Kelulusan Pelatihan</div>
-            <div class="esa-cert-title-italic">${esc(r.jenis === 'academy' ? r.akademi : r.pelatihan)}</div>
-            <div class="esa-cert-awarded-to">Diberikan kepada</div>
-            <div class="esa-cert-recipient-name">${esc(nama)}</div>
-            <p class="esa-cert-body">
-              Atas penyelesaian ${esc(jenis)} <strong>${esc(program)}</strong>:
-              ${isiSertifikat(r)}. Diterbitkan di Indramayu, <strong>${esc(tgl)}</strong>.
-            </p>
-            <p class="kl-cert-nilai">Nilai akhir <strong>${esc(r.skor)}</strong> · Predikat <strong>${esc(predikat(r.skor))}</strong>${jpRekaman(r) ? ` · <strong>${jpRekaman(r)} JP</strong> (${jamDariJp(jpRekaman(r))} jam pelatihan)` : ''}</p>
-            <p class="kl-cert-penafian">${esc(PENAFIAN)}</p>
-          </div>
-          <div class="esa-cert-footer">
-            <div class="esa-cert-sign">
-              <div class="esa-cert-sign-image">Qashtalani</div><div class="esa-cert-sign-line"></div>
-              <div class="esa-cert-sign-name">Qashtalani Haramaini, Ph.D.</div>
-              <div class="esa-cert-sign-title">Program Director, Electra Skill Academy</div>
-            </div>
-            <div class="esa-cert-seal"><div class="esa-cert-seal-icon">✦</div><div class="esa-cert-seal-text">ESA<br>Verified</div></div>
-            <div class="esa-cert-sign">
-              <div class="esa-cert-sign-image" style="font-size:20px;">${cakupan(r)}</div><div class="esa-cert-sign-line"></div>
-              <div class="esa-cert-sign-name">Training Completion</div>
-              <div class="esa-cert-sign-title">100% kuis modul lulus</div>
-            </div>
-          </div>
+      <div class="ks-page ks-depan" id="kl-cert-page-1">
+        ${bingkai('ksd', true)}
+        <div class="ks-isi">
+          ${LOGO}
+          <h2 aria-label="Sertifikat Kelulusan Pelatihan"><span>Sertifikat</span> Kelulusan Pelatihan</h2>
+          <p class="ks-untuk">Diberikan kepada:</p>
+          <p class="ks-nama${kelasNama}">${esc(nama)}</p>
+          ${garis(700)}
+          <p class="ks-badan">Atas penyelesaian ${esc(jenis)} <strong>${esc(program)}</strong>:
+            ${isiSertifikat(r)}. Diterbitkan di Indramayu, <strong>${esc(tgl)}</strong>.</p>
+          <p class="ks-nilai">Nilai akhir <strong>${esc(r.skor)}</strong> · Predikat <strong>${esc(predikat(r.skor))}</strong>${jp ? ` · <strong>${jp} JP</strong> (${jamDariJp(jp)} jam pelatihan)` : ''} · 100% kuis modul lulus</p>
+          <div class="ks-ttd"><em>Qashtalani</em>${garis(300)}<b>Dr. Qashtalani Haramaini</b><span>CEO, Envisor Consulting</span><span>Program Director, Electra Skill Academy</span></div>
         </div>
-        <div class="esa-cert-meta" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
-          <div>CERTIFICATE ID: <span class="esa-cert-id">${esc(r.certId)}</span><br>
-            <small style="opacity:0.7">Verifikasi di ${esc(location.host)}/verify.html?id=${esc(r.certId)}</small></div>
-          <div data-cert-qr-target="${esc(r.certId)}" style="width:90px;height:90px;background:#fff;padding:6px;border-radius:6px;flex-shrink:0;"></div>
-        </div>
+        <div class="ks-qr"><div data-cert-qr-target="${esc(r.certId)}"></div><small>Pindai untuk verifikasi</small></div>
+        <div class="ks-medali">${medali('ksg')}</div>
+        <p class="ks-kaki">ID Sertifikat <strong>${esc(r.certId)}</strong> · ${esc(location.host)}/verify.html<br>${esc(PENAFIAN)}</p>
       </div>
-      ${halamanTranskrip}`;
+      ${halamanMateri}`;
+  }
+
+  // Huruf sertifikat hanya diunduh saat sertifikat dibuat. Bila gagal, dipakai
+  // Inter yang sudah ada di halaman.
+  function muatHuruf() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    if (!document.getElementById('ks-huruf')) {
+      const l = document.createElement('link');
+      l.id = 'ks-huruf'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(l);
+      l._siap = new Promise((res) => { l.onload = l.onerror = res; });
+    }
+    const siap = document.getElementById('ks-huruf')._siap
+      .then(() => Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px Montserrat`))));
+    return Promise.race([siap, new Promise((res) => setTimeout(res, 5000))]).catch(() => {});
   }
 
   function toast(judul, pesan, ikon) {
@@ -502,20 +555,20 @@
     const tombol = document.querySelector('[data-kl-unduh]');
     if (tombol) { tombol.disabled = true; tombol.textContent = 'Menyiapkan PDF…'; }
     try {
-      await window.esaLoadPDFLibraries();
+      const [topik] = await Promise.all([muatTopik(r), window.esaLoadPDFLibraries(), muatHuruf()]);
       let wadah = document.getElementById('esa-cert-container');
       if (!wadah) { wadah = document.createElement('div'); wadah.id = 'esa-cert-container'; wadah.className = 'esa-cert-container'; document.body.appendChild(wadah); }
-      wadah.innerHTML = htmlSertifikat(r, nama);
+      wadah.innerHTML = htmlSertifikat(r, nama, topik);
       if (typeof window.esaRenderCertQRCodes === 'function') window.esaRenderCertQRCodes(wadah);
       await new Promise((res) => setTimeout(res, 400));
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: 'a4' });
       const w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
-      const h1 = await window.html2canvas(document.getElementById('kl-cert-page-1'), { scale: 2, backgroundColor: '#faf7f0', logging: false });
+      const h1 = await window.html2canvas(document.getElementById('kl-cert-page-1'), { scale: 2, backgroundColor: '#ffffff', logging: false });
       pdf.addImage(h1.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
       for (const hal of wadah.querySelectorAll('.kl-cert-halaman')) {
         pdf.addPage();
-        const k = await window.html2canvas(hal, { scale: 2, backgroundColor: '#faf7f0', logging: false });
+        const k = await window.html2canvas(hal, { scale: 2, backgroundColor: '#ffffff', logging: false });
         pdf.addImage(k.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
       }
       pdf.save(`Sertifikat_Kelulusan_${String(r.pelatihan).replace(/[^\w]+/g, '_')}_${nama.replace(/\s+/g, '_')}.pdf`);
@@ -531,6 +584,7 @@
   }
   window.esaUnduhKelulusan = unduh;
   window.esaHtmlSertifikatKelulusan = htmlSertifikat; // dipakai tes tampilan sertifikat
+  window.esaTopikSertifikat = muatTopik;
 
   /* Daftar untuk modal profil (lihat esaDaftarSertifikat di index.html). */
   window.esaDaftarKelulusan = () => Object.values(baca()).filter(Boolean).map((r) => ({
