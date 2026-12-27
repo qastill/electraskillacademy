@@ -34,12 +34,13 @@ test('17 bab buku menjadi 17 modul di tahap Auditor Energi, sesudah unit SKKNI',
 });
 
 for (const m of giz) {
-  test(`${m.code}: 30 soal, materi per sub-bab, sumber, hint, video`, () => {
+  test(`${m.code}: bank 30 soal (kuis 20), materi per sub-bab, sumber, hint, video`, () => {
     const L = ctx.window.MATERI_S6[m.code];
     const dasar = ctx.window.QUIZ_BANK[m.code] || [], lanjut = ctx.window.QUIZ_BANK_S6[m.code] || [];
     assert.equal(dasar.length, 6, 'enam soal dasar di QUIZ_BANK');
     assert.equal(dasar.length + lanjut.length, 30, 'total 30 soal');
-    assert.equal(L.jumlahSoal, 30);
+    // Bank tetap 30 soal; kuis yang tampil maksimal 20 soal terbobot.
+    assert.equal(L.jumlahSoal, 20, 'kuis tampil 20 soal');
     assert.ok(Array.isArray(L.pendalaman) && L.pendalaman.length >= 2, 'materi per sub-bab');
     assert.match(L.sumber, /Energy Audit Guidebook.*hlm\. \d+/);
     assert.ok(ctx.window.QUIZ_HINTS[m.code], 'hint modul');

@@ -776,7 +776,7 @@ function renderTrackPage(t) {
 
   <section class="block"><div class="wrap">
     <h2>Cara belajarnya</h2>
-    <p>Pola yang sama berlaku untuk seluruh ${FACTS.modul} modul: tonton video, pelajari materi presentasi, lalu kerjakan quiz 25 soal dengan nilai kelulusan 70%. Bila ada yang belum jelas, AI Tutor tersedia 24/7, dan Live Class via Zoom berlangsung setiap 3 hari untuk member aktif.</p>
+    <p>Pola yang sama berlaku untuk seluruh ${FACTS.modul} modul: tonton video, pelajari materi presentasi, lalu kerjakan quiz hingga 20 soal tanpa batas waktu dengan nilai kelulusan 70%. Bila ada yang belum jelas, AI Tutor tersedia 24/7, dan Live Class via Zoom berlangsung setiap 3 hari untuk member aktif.</p>
     <p>Untuk melatih sisi praktik, tersedia lab simulator (<a href="/electrasim3d.html">ElectraSim 3D</a>, <a href="/vlab-id.html">Virtual Labs</a>) dan ${FACTS.calculators} kalkulator desain — cable sizing, maximum demand, arc flash IEEE 1584, voltage drop, cable pulling tension, dan koordinasi proteksi.</p>
     <p>Setelah lulus, sertifikat diterbitkan dengan ID unik dan QR code yang dapat <a href="/verify.html">diverifikasi publik</a>. Perlu dicatat: sertifikat Electra adalah sertifikat penyelesaian pelatihan, bukan sertifikat kompetensi resmi pemerintah.</p>
   </div></section>
@@ -1306,7 +1306,7 @@ function renderLlmsTxt() {
 > Kurikulum disusun per peran kerja: tiap jalur langsung berisi peran kerja, dan tiap peran punya
 > tiga bagian wajib (Teori, Praktik, Proyek akhir). Halaman publik tiap jalur memetakan peran ke
 > skema sertifikasi resmi yang bisa dituju.
-> ${FACTS.modul} modul (video + materi PPT + quiz 25 soal), lab simulator, AI Tutor 24/7, dan
+> ${FACTS.modul} modul (video + materi PPT + quiz hingga 20 soal), lab simulator, AI Tutor 24/7, dan
 > sertifikat ber-QR yang dapat diverifikasi publik.
 > Akses dibuka lewat satu kali pembayaran ${SITE.priceDisplay} via QRIS, berlaku seumur hidup.
 
@@ -1431,7 +1431,7 @@ Kontak admin: WhatsApp ${SITE.waDisplay}
 ## Angka kunci
 
 Jalur karir: ${FACTS.jalur} dipetakan — ${LIVE_TRACKS.length} berkurikulum lengkap per peran kerja, ${SOON_TRACKS.length} segera hadir
-Modul: ${FACTS.modul} (masing-masing berisi video, materi PPT, dan quiz 25 soal)
+Modul: ${FACTS.modul} (masing-masing berisi video, materi PPT, dan quiz hingga 20 soal)
 Susunan kurikulum: per peran kerja; tiap peran berisi ${daftar(WAJIB)}. Susunan ini menggantikan enam level L1 sampai L6
 Modul dasar kelistrikan: ${FACTS.modulFondasi} modul di katalog modul, termasuk ${FACTS.modulK3} modul K3 listrik. Tidak wajib; yang relevan tampil sebagai ${OPSIONAL.dasar} opsional di peran kerja
 Peran kerja pada ${LIVE_TRACKS.length} jalur lengkap: ${PERAN_LIVE} peran, ${SKEMA_LIVE} skema sertifikasi resmi yang bisa dituju

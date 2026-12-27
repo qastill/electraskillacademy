@@ -404,7 +404,7 @@ export const PAGES = [
     title: 'Kursus Listrik Online Bersertifikat — Electra Academy',
     h1: 'Kursus Listrik Online <em>Bersertifikat</em>, Fleksibel untuk Pekerja Shift',
     description:
-      `Kursus listrik online bersertifikat: ${FACTS.modul} modul video, quiz 25 soal per modul, AI Tutor 24/7, dan sertifikat ber-QR yang bisa diverifikasi recruiter.`,
+      `Kursus listrik online bersertifikat: ${FACTS.modul} modul video, quiz hingga 20 soal per modul, AI Tutor 24/7, dan sertifikat ber-QR yang bisa diverifikasi recruiter.`,
     keywords: [
       'kursus listrik online',
       'kursus listrik online bersertifikat',
@@ -418,7 +418,7 @@ export const PAGES = [
     lede:
       'Belajar kelistrikan tidak harus mengorbankan jam kerja. Seluruh materi Electra dapat diakses kapan saja dari laptop, tablet, atau ponsel — progres tersimpan di akun dan lanjut otomatis di perangkat mana pun.',
     answer:
-      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 25 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
+      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz hingga 20 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
     stats: [
       { n: `${FACTS.modul}`, label: 'Modul' },
       { n: '25', label: 'Soal / Quiz' },
@@ -434,7 +434,7 @@ export const PAGES = [
 <ol>
   <li><strong>Tonton video.</strong> Penjelasan konsep oleh praktisi, dapat diputar ulang tanpa batas.</li>
   <li><strong>Pelajari materi (PPT).</strong> Ringkasan visual berisi rumus, tabel, dan diagram untuk diulang cepat sebelum quiz.</li>
-  <li><strong>Kerjakan quiz 25 soal.</strong> Nilai minimum 70% untuk membuka modul berikutnya.</li>
+  <li><strong>Kerjakan quiz hingga 20 soal.</strong> Nilai minimum 70% untuk membuka modul berikutnya.</li>
   <li><strong>Tanya AI Tutor bila ada yang belum jelas.</strong> Asisten modul menjawab pertanyaan teknis kapan pun.</li>
 </ol>
 <p>Panduan langkah demi langkah tersedia di <a href="/manual-book.html">Manual Book</a>, dan alur pendaftaran di <a href="/panduan.html">Panduan Pendaftar Baru</a>.</p>`,
@@ -533,7 +533,7 @@ export const PAGES = [
         rows: [
           ['Penerbit', 'Penyelenggara pelatihan', 'Lembaga sertifikasi berwenang'],
           ['Dasar penilaian', 'Penguasaan materi, skor minimum 70%', 'Uji kompetensi berbasis SKKNI'],
-          ['Bentuk uji', 'Quiz 25 soal per modul', 'Uji tulis + uji praktik / observasi'],
+          ['Bentuk uji', 'Quiz hingga 20 soal per modul', 'Uji tulis + uji praktik / observasi'],
           ['Fungsi utama', 'Bukti belajar, bahan CV & LinkedIn', 'Pemenuhan persyaratan tenaga teknik'],
           ['Verifikasi', '<strong>QR code, real-time, publik</strong>', 'Basis data lembaga penerbit'],
           ['Posisi Electra', '<strong>Menerbitkan</strong>', 'Mempersiapkan, bukan menerbitkan'],
@@ -576,7 +576,7 @@ export const PAGES = [
   <li><strong>Tentukan okupasi target.</strong> Gunakan <a href="/peta-karir.html">Peta Karir</a> untuk menemukan okupasi yang sesuai dengan pengalaman dan minat Anda, beserta unit kompetensi yang dituntut.</li>
   <li><strong>Tutup celah pengetahuan.</strong> Selesaikan modul per unit kerja pada peran yang sesuai okupasi target. Bila dasarnya belum kuat, buka ${BEKAL} di peran itu lebih dulu. Halaman jalur peran itu mencantumkan skema resmi yang bisa dituju dan lembaga pengujinya.</li>
   <li><strong>Latih sisi praktik.</strong> Gunakan <a href="/electrasim3d.html">ElectraSim 3D</a> untuk instalasi 1/3 fasa dan operasi gardu 20 kV, serta kalkulator desain untuk cable sizing, voltage drop, arc flash, dan koordinasi proteksi.</li>
-  <li><strong>Uji diri dengan quiz.</strong> Setiap modul memiliki quiz 25 soal; targetkan konsisten di atas 85% sebelum mendaftar uji resmi.</li>
+  <li><strong>Uji diri dengan quiz.</strong> Setiap modul memiliki quiz hingga 20 soal; targetkan konsisten di atas 85% sebelum mendaftar uji resmi.</li>
   <li><strong>Ikuti Workshop atau Bootcamp.</strong> Untuk komponen uji praktik, sesi hands-on di lokasi mitra training memberi pengalaman menggunakan alat nyata.</li>
   <li><strong>Daftar ke lembaga sertifikasi.</strong> Ajukan uji kompetensi pada skema yang sesuai okupasi target Anda.</li>
 </ol>`,
@@ -608,7 +608,7 @@ export const PAGES = [
       },
       {
         q: 'Berapa nilai minimum untuk lulus dan mendapat sertifikat?',
-        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz 25 soal. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit setelah Teori, Praktik, dan Proyek akhir peran itu mencapai 100%.',
+        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz hingga 20 soal. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit setelah Teori, Praktik, dan Proyek akhir peran itu mencapai 100%.',
       },
       {
         q: 'Apakah ada persiapan uji praktik, bukan hanya teori?',
@@ -1014,7 +1014,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah ada Live Class atau hanya video rekaman?',
-        a: 'Keduanya. Setiap modul memiliki video rekaman, materi PPT, dan quiz 25 soal. Selain itu ada Live Class virtual via Zoom setiap 3 hari sekali, dipandu Founder Dr. Qashtalani Haramaini atau Co-Founder Farda Najih untuk jalur K3, Auditor, dan Renewable. Live Class gratis untuk member aktif dan direkam bila berhalangan hadir.',
+        a: 'Keduanya. Setiap modul memiliki video rekaman, materi PPT, dan quiz hingga 20 soal. Selain itu ada Live Class virtual via Zoom setiap 3 hari sekali, dipandu Founder Dr. Qashtalani Haramaini atau Co-Founder Farda Najih untuk jalur K3, Auditor, dan Renewable. Live Class gratis untuk member aktif dan direkam bila berhalangan hadir.',
       },
       {
         q: 'Saya bekerja shift, bisa belajar fleksibel?',

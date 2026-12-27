@@ -58,12 +58,13 @@ for (const m of S24) {
   assert.ok(L.kicker && L.sumber && L.catatanSumber, `${m.code}: identitas modul ISO`);
   assert.equal(ctx.QUIZ_BANK[m.code].length, 6, `${m.code}: 6 soal latihan`);
   assert.equal(ctx.QUIZ_BANK_S6[m.code].length, 24, `${m.code}: 24 soal di bank jalur`);
-  assert.equal(L.jumlahSoal, 30);
+  // Bank 30 soal, tetapi kuis yang tampil maksimal 20 soal terbobot per modul.
+  assert.equal(L.jumlahSoal, 20, `${m.code}: kuis tampil 20 soal`);
 }
 // Bank S6 dan S24 sama-sama terpasang tanpa saling menimpa.
 assert.ok(ctx.QUIZ_BANK_S6['3F.01'] && ctx.QUIZ_BANK_S6['3Y.01'], 'bank S6 dan S24 berdampingan');
 assert.ok(ctx.MATERI_S6['3F.01'] && ctx.MATERI_S6['4Y.10'], 'materi S6 dan S24 berdampingan');
-console.log('PASS materi : tiap modul punya ajar 8 bab, pendalaman, acuan, dan 30 soal');
+console.log('PASS materi : tiap modul punya ajar 8 bab, pendalaman, acuan, dan bank 30 soal (kuis 20 soal)');
 
 // 3. Katalog pelatihan
 const K = ctx.ESA_PAKET_ISO.katalog;
