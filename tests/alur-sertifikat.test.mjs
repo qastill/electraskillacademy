@@ -13,7 +13,13 @@
 //   2. modal hasil TIDAK lagi mengancam "kuis dikunci 1 jam", karena penguncian
 //      itu memang tidak pernah terjadi (cooldownUntil selalu null);
 //   3. seluruh modul satu level lulus → sertifikat terbit otomatis, tombol
-//      unduh muncul, dan datanya tersimpan.
+//      unduh muncul, dan datanya tersimpan;
+//   4. alur yang dilalui peserta sekarang: semua kuis satu peran kerja lulus →
+//      Sertifikat Kelulusan Pelatihan peran itu terbit.
+//
+// Langkah 1–3 memakai level lama L1. Modulnya sudah tidak ditampilkan, tetapi
+// peserta lama yang sudah mulai harus tetap bisa menuntaskan dan mengunduh
+// sertifikatnya, jadi alur itu tetap dijaga lewat esaModulLengkap.
 
 const BASE = process.env.ESA_BASE || 'http://localhost:8080';
 
@@ -48,10 +54,10 @@ const hasil = await page.evaluate(async () => {
 
   // Kerjakan satu kuis dengan jawaban benar semua, seperti peserta yang paham
   // materinya. Kunci jawaban dibaca dari atribut onclick tombol pilihan.
-  const kerjakanSampaiSelesai = async (code, levelId) => {
-    window.currentModuleData = { levelId, trackId: null };
-    window.esaResetQuizStats(code, levelId, null);
-    window.renderQuiz({ code, level: levelId, levelId, trackId: null });
+  const kerjakanSampaiSelesai = async (code, levelId, trackId = null) => {
+    window.currentModuleData = { levelId, trackId };
+    window.esaResetQuizStats(code, levelId, trackId);
+    window.renderQuiz({ code, level: levelId, levelId, trackId });
     const soal = [...document.querySelectorAll('#quiz-list .quiz-item')];
     for (const item of soal) {
       const opsi = item.querySelectorAll('.quiz-option');
@@ -63,7 +69,7 @@ const hasil = await page.evaluate(async () => {
   };
 
   const out = {};
-  const modulL1 = (window.CURRICULUM.L1 || []).map(m => m.code);
+  const modulL1 = window.esaModulLengkap('L1').map(m => m.code);
   out.jumlahModulL1 = modulL1.length;
 
   // --- Langkah 1: satu kuis selesai, jalur sertifikat harus terlihat ---
@@ -98,6 +104,19 @@ const hasil = await page.evaluate(async () => {
   out.nomorSertifikat = lvl.certId || null;
   out.modulTercatat = lvl.moduleCount || 0;
   out.jumlahSertifikat = (tersimpan.certificates || []).length;
+
+  // --- Langkah 3: satu peran kerja, alur peserta sekarang ---
+  if (typeof window.esaCloseCompletion === 'function') window.esaCloseCompletion();
+  const modulPeran = window.esaModulTahap('S20', 'P1').map(m => m.code);
+  out.jumlahModulPeran = modulPeran.length;
+  out.statusSebelum = window.esaStatusKelulusan('S20', 'P1');
+  for (const code of modulPeran) {
+    await kerjakanSampaiSelesai(code, 'P1', 'S20');
+    if (typeof window.esaCloseCompletion === 'function') window.esaCloseCompletion();
+  }
+  await new Promise(r => setTimeout(r, 400));
+  out.lulusPeran = window.esaDaftarKelulusan();
+  out.statusSesudah = window.esaStatusKelulusan('S20', 'P1');
   return out;
 });
 
@@ -120,6 +139,10 @@ harus(hasil.sertifikatTerbit, 'sertifikat tidak tercatat terbit di penyimpanan')
 harus(!!hasil.nomorSertifikat, 'sertifikat terbit tanpa nomor');
 harus(hasil.modulTercatat === hasil.jumlahModulL1,
   `jumlah modul pada sertifikat (${hasil.modulTercatat}) tidak sama dengan jumlah modul level (${hasil.jumlahModulL1})`);
+harus(hasil.statusSebelum && !hasil.statusSebelum.lengkap && !hasil.statusSebelum.sertifikat, 'peran belum dikerjakan tetapi sudah dianggap lulus');
+harus(hasil.statusSesudah && hasil.statusSesudah.modulLulus === hasil.jumlahModulPeran, 'kuis modul peran tidak semuanya tercatat lulus');
+harus(!!hasil.statusSesudah?.sertifikat?.certId, 'semua kuis satu peran lulus tetapi sertifikat pelatihannya tidak terbit');
+harus(hasil.lulusPeran.length === 1, `seharusnya tepat satu sertifikat peran terbit, dapat: ${hasil.lulusPeran.length}`);
 harus(errorHalaman.length === 0, `ada error JavaScript di halaman: ${errorHalaman.slice(0, 2).join(' | ')}`);
 
 if (gagal.length) {
@@ -132,3 +155,4 @@ console.log('PASS alur kuis → sertifikat:');
 console.log(`  · kuis pertama ${hasil.soalKuisPertama} soal, lulus, jalur sertifikat tampil`);
 console.log(`  · "${hasil.jalurMeta}" — ${hasil.jalurCatatan.slice(0, 60)}…`);
 console.log(`  · ${hasil.jumlahModulL1} modul L1 tuntas → sertifikat ${hasil.nomorSertifikat} terbit dan bisa diunduh`);
+console.log(`  · ${hasil.jumlahModulPeran} modul peran "${hasil.statusSesudah.pelatihan}" tuntas → sertifikat pelatihan terbit`);

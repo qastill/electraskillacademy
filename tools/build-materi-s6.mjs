@@ -14,7 +14,7 @@
  *   - data/materi-s6.js (window.MATERI_S6 + perender mind map),
  *   - QUIZ_BANK dan QUIZ_HINTS untuk kode baru (kode lama 3F–6F dibuang),
  *   - YOUTUBE_MAP untuk kode baru; MODULE_MEDIA dan MODULE_THUMBS lama dibuang,
- *   - CURRICULUM_MINI di peta-karir.html.
+ *   (Rekomendasi modul di peta-karir.html dibangkitkan tools/build-peta-karir-modul.mjs.)
  * Jalankan ulang setiap kali materi sertifikasi berubah.
  */
 import fs from 'node:fs';
@@ -343,21 +343,5 @@ for (const f of ['data/module-media.js', 'data/module-thumbs.js']) {
   }
   wr(f, kept.join('\n'));
 }
-// ---------- peta-karir.html CURRICULUM_MINI ----------
-{
-  const src = rd('peta-karir.html');
-  const m = src.match(/const CURRICULUM_MINI = (\[.*?\]);/s);
-  if (!m) throw new Error('CURRICULUM_MINI tidak ditemukan');
-  const arr = JSON.parse(m[1]);
-  const first = arr.findIndex(x => x.track === 'S6');
-  const rest = arr.filter(x => x.track !== 'S6');
-  const mine = modules.map(x => ({ code: x.code, title: x.title, track: 'S6', level: 'S6' }));
-  const at = first < 0 ? rest.length : Math.min(first, rest.length);
-  rest.splice(at, 0, ...mine);
-  for (let i = rest.length - 1; i >= 0; i--) if (rest[i].track === 'S24') rest.splice(i, 1);
-  rest.push(...modIso.map(x => ({ code: x.code, title: x.title, track: 'S24', level: 'S24' })));
-  wr('peta-karir.html', src.replace(m[0], 'const CURRICULUM_MINI = ' + JSON.stringify(rest) + ';'));
-}
-
 console.log(`S24: ${modIso.length} modul ISO, ${Object.values(bankIso).reduce((n, a) => n + a.length, 0)} soal ujian.`);
 console.log(`S6 + S24 latihan: ${modules.length} + ${modIso.length} modul, ${Object.values(bank).reduce((n, a) => n + a.length, 0)} soal latihan, ${Object.keys(yt).length} video utama.`);

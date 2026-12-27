@@ -48,6 +48,7 @@ node tests/seo-kurikulum-peran.test.mjs # tanpa browser: halaman SEO, llms.txt, 
 node tests/institusi.test.mjs          # tanpa browser: halaman /institusi/ tanpa harga karangan, dengan disclaimer, WA sebagai teks, masuk sitemap dan footer
 node tests/materi-tambahan.test.mjs   # tanpa browser: modul tambahan (6T.11 pembiayaan hijau) lolos cek format dan terpasang di S19; dengan ESA_URL ikut membuka tab Materi dan kuisnya
 ESA_URL=http://127.0.0.1:8080 node tests/ringkasan-kursus.test.mjs # browser: ringkasan program per peran (Acuan/Metode/Durasi/Sertifikat), halaman Detail program, data program-peran, kolom cari katalog, tombol sebaris "Semua peran" di ponsel
+node tests/video-pilihan.test.mjs     # tanpa browser: data video publik per modul; dengan ESA_URL ikut membuka modul, katalog, dan pencarian
 node tests/video-terkait.test.mjs     # tanpa browser: data video pendukung YouTube per modul (id, kode modul, maks 3, tanpa duplikat/bahasa Persia); dengan ESA_URL ikut membuka modul: bagian di bawah video utama, putar di tempat, ganti modul, HP
 node tests/akses-lintas-perangkat.test.mjs # tanpa browser/jaringan; dengan ESA_URL=http://localhost:8080 ikut menguji login di perangkat baru: akun berbayar tidak diminta bayar lagi
 node tests/youtube-map.test.mjs --drive       # + daftar modul yang masih dari Google Drive
@@ -324,17 +325,27 @@ layar, halaman melebar ke samping, kartu modul/lab sudah muncul sebelum
 pengguna memilih, masih ada kartu grup tahap, atau jumlah pie tidak sama
 dengan jumlah kartu bagian. Tes ini juga mengklik alur S6, S1, dan S24 sampai
 materi: Praktik tiap skema hanya berisi lab skema itu, Teori sebuah peran
-dikelompokkan per unit kerja dengan tiga bagian opsional (Bekal dasar tertutup
-di atas, Pendalaman dan Kit profesi di bawah), tanpa modul K3 dasar
-1.07–1.11, modul bekal terbuka dengan tingkatnya sendiri, Proyek akhir
+dikelompokkan per unit kerja tanpa bagian opsional, modul fondasi lama yang
+dipakai sebuah peran terbuka sebagai modul peran itu, Proyek akhir
 menampilkan rubriknya, tombol kembali mengembalikan ke langkah yang sama, dan
 tidak ada galat JavaScript.
+
+### `video-pilihan.test.mjs` — video publik YouTube dan katalog modul peran
+Modul tanpa video Electra memutar video publik dari kanal lain
+(`data/video-pilihan.js`). Tes ini menjaga datanya (hanya modul yang tampil dan
+belum punya video Electra, ID sah, kredit kanal terisi, satu video paling banyak
+untuk tiga modul) dan, dengan `ESA_URL`, tampilannya di laptop dan ponsel: video
+terbuka tanpa akses berbayar dengan kanal disebut, video Electra tetap terkunci,
+katalog dan pencarian tepat sebanyak modul peran, serta tautan lama dialihkan
+atau diberi keterangan. Tautan YouTube yang mati dicek terpisah dengan
+`node tools/cek-video-pilihan.mjs` karena butuh internet.
 
 ### `kurikulum-peran.test.mjs` — kurikulum per peran kerja
 Enam tingkat L1–L6 diganti peran kerja, tanpa tahap bersama: tiap Academy
 langsung berisi peran (unit kerja, lab, proyek akhir). Bekal dasar, Pendalaman,
-dan Kit profesi ada di dalam peran sebagai bagian opsional yang tidak dihitung
-untuk sertifikat. `data/app-data.js` tidak diubah; `kurikulum-peran.js`
+dan Kit profesi (763 modul opsional) disembunyikan lewat `tampilOpsional: false`
+di `data/kurikulum-peran.js`; isinya tetap tersimpan dan tes ini juga menguji
+susunan saat sakelar itu `true`, supaya bisa ditampilkan lagi. `data/app-data.js` tidak diubah; `kurikulum-peran.js`
 menyusun ulang `CURRICULUM` dari `data/kurikulum-peran.js` saat halaman dimuat.
 Tes ini gagal kalau data menyebut kode modul atau lab yang tidak ada, memakai
 satu modul dua kali dalam satu Academy, atau ada peran tanpa jenjang, unit

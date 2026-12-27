@@ -18,15 +18,16 @@
 //      bertahap yang juga sudah diganti: tahap bersama di depan peran, lima
 //      modul K3 sebagai syarat sertifikat, dan bagian Sertifikasi di aplikasi.
 //      Sekarang tiap jalur langsung berisi peran kerja; tiap peran berisi
-//      Teori, Praktik, dan Proyek akhir; Bekal dasar, Pendalaman, dan Kit
-//      profesi opsional;
-//   5. angka: jumlah modul di halaman sama dengan jumlah modul di data.
+//      Teori, Praktik, dan Proyek akhir. Modul opsional disembunyikan dari
+//      situs, jadi halaman publik tidak menawarkannya;
+//   5. angka: jumlah modul di halaman sama dengan jumlah modul yang tampil.
 //
 // Halaman hasil generate tidak boleh diedit tangan. Kalau tes ini gagal
 // setelah data kurikulum berubah, jalankan: node tools/build-seo-pages.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -93,18 +94,14 @@ uji('peran-data membaca data yang sama dengan aplikasi', () => {
   assert.equal(RINGKAS.peran, 74, 'jumlah peran di seluruh kurikulum');
   assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
   assert.deepEqual([...SUSUNAN.bagian], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian tiap peran');
-  assert.equal(SUSUNAN.dasar.nama, 'Bekal dasar');
-  assert.equal(SUSUNAN.pendalaman.nama, 'Pendalaman');
-  assert.equal(SUSUNAN.kit.nama, 'Kit profesi');
-  for (const b of [SUSUNAN.dasar, SUSUNAN.kit]) assert.ok(/^Opsional/.test(b.untuk), 'bagian di luar unit kerja bersifat opsional');
-  assert.ok(/^Opsional/.test(SUSUNAN.pendalaman.untuk), 'Pendalaman bersifat opsional');
+  assert.equal(SUSUNAN.tampilOpsional, false, 'halaman publik ditulis untuk kurikulum yang hanya berisi modul unit kerja');
   // Tidak ada tahap bersama: jalur tidak lagi membawa modul fondasi wajib.
   const s1 = peranJalur('S1');
   assert.ok(!('fondasiModul' in s1) && !('rumpun' in s1), 'peranJalur tidak lagi mengembalikan tahap fondasi');
-  assert.ok(s1.dasarModul > 0, 'jalur per peran punya Bekal dasar opsional');
+  assert.equal(s1.modulJalur, s1.peran.reduce((n, p) => n + p.modul, 0), 'modul jalur = modul semua perannya');
   assert.equal(parseInt(String(FACTS.modul).replace(/\D/g, ''), 10), RINGKAS.modul, 'FACTS.modul = jumlah modul nyata');
   assert.ok(!('tahap' in FACTS), 'FACTS tidak lagi menyebut jumlah tahap');
-  assert.equal(FACTS.modulK3, 5, 'lima modul K3 listrik dasar (1.07–1.11)');
+  assert.ok(!('modulFondasi' in FACTS) && !('modulK3' in FACTS), 'FACTS tidak menyebut modul yang disembunyikan');
 });
 
 /* ---------- 2 & 3. halaman jalur ---------- */
@@ -154,12 +151,6 @@ for (const t of dariTemplat) {
     assert.ok(/Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus \(minimal 70\)/.test(isi), 'syarat sertifikat: semua kuis modul lulus');
     assert.ok(/Praktik dan Proyek akhir adalah pengayaan/.test(isi) && !/ketiganya mencapai 100%/.test(isi), 'Praktik dan Proyek akhir bukan syarat');
     assert.ok(isi.includes('Menuju Ahli'), 'pie Menuju Ahli disebut');
-    for (const b of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(b.nama), `bagian opsional "${b.nama}" disebut`);
-    assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
-    if (j.dasarModul > 0) {
-      assert.ok(isi.includes(`${j.dasarModul} Modul Bekal Dasar (Opsional)`), 'jumlah modul Bekal dasar di kotak angka');
-      assert.ok(isi.includes(`berisi ${j.dasarModul} modul`), 'jumlah modul Bekal dasar di teks');
-    }
     assert.ok(/tidak ada modul prasyarat/i.test(isi), 'tidak ada prasyarat');
     assert.ok(/Peta ini hanya ada di halaman publik/.test(isi), 'peta sertifikasi hanya di halaman publik');
     tanpaTahapLama(`jalur/${t.slug}/index.html`, html);
@@ -234,28 +225,21 @@ uji('tidak ada sisa susunan bertahap (tahap bersama, syarat lima modul K3, bagia
   for (const f of ['platform-belajar-energi/index.html', 'karir-ketenagalistrikan/index.html', 'jalur/index.html', 'manual-book.html']) {
     const isi = teks(baca(f));
     for (const b of SUSUNAN.bagian) assert.ok(isi.includes(b), `${f}: bagian "${b}" disebut`);
-    assert.ok(isi.includes(SUSUNAN.dasar.nama), `${f}: ${SUSUNAN.dasar.nama} disebut`);
   }
-  // Lima modul K3 listrik dasar tetap ada, tetapi bukan syarat sertifikat.
-  for (const f of ['belajar-kelistrikan/index.html', 'pelatihan-k3-listrik/index.html']) {
-    const isi = teks(baca(f));
-    assert.ok(isi.includes(`${FACTS.modulK3} Modul K3 Listrik`), `${f}: kotak angka modul K3 listrik`);
-    assert.ok(isi.includes(SUSUNAN.dasar.nama), `${f}: modul dasar tampil sebagai ${SUSUNAN.dasar.nama}`);
-  }
-  assert.ok(/Tidak wajib untuk sertifikat peran/.test(teks(baca('pelatihan-k3-listrik/index.html'))), 'modul K3 dasar tidak wajib untuk sertifikat');
+  // Halaman pemula dan K3 mengarah ke peran nyata, bukan ke modul tersembunyi.
+  assert.ok(teks(baca('belajar-kelistrikan/index.html')).includes(peranJalur('S1').peran[0].nama), 'pemula diarahkan ke peran pelaksana');
+  assert.ok(teks(baca('pelatihan-k3-listrik/index.html')).includes(`${peranJalur('S8').peran[0].modul} Modul Peran Pertama`), 'angka modul peran pertama K3');
   assert.ok(/bukan tahap wajib/.test(teks(baca('belajar-kelistrikan/index.html'))), 'urutan belajar umum bukan tahap wajib program');
 });
 
 /* ---------- 5. angka dan kalimat kunci ---------- */
 
-uji('llms.txt dan llms-full.txt menyebut tiga bagian peran, bagian opsional, dan batas janji sertifikasi', () => {
+uji('llms.txt dan llms-full.txt menyebut tiga bagian peran dan batas janji sertifikasi', () => {
   const a = baca('llms.txt');
   const b = baca('llms-full.txt');
   for (const isi of [a, b]) {
     for (const bagian of SUSUNAN.bagian) assert.ok(isi.includes(bagian), `bagian "${bagian}"`);
     assert.ok(isi.includes('Peran kerja') && isi.includes('tiga bagian') && !isi.includes('bagian wajib'));
-    for (const o of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(o.nama), `bagian opsional "${o.nama}"`);
-    assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
     assert.ok(/Sertifikat Kelulusan\s+Pelatihan Electra untuk peran itu terbit begitu semua kuis modul/.test(isi), 'sertifikat terbit saat semua kuis modul lulus');
     // Mesin AI diberi tahu terang bahwa susunan bertahap dan syarat lima modul
     // K3 sudah tidak berlaku.
@@ -281,6 +265,25 @@ uji('jumlah modul di beranda dan halaman tulisan tangan sama dengan data', () =>
     const isi = baca(f);
     assert.ok(isi.includes(`${angka} modul`), `${f} menyebut ${angka} modul`);
     assert.ok(!/1\.489 modul/.test(isi), `${f} tidak lagi menyebut angka lama`);
+  }
+});
+
+// Modul opsional disembunyikan dari situs, jadi halaman publik tidak boleh
+// menawarkannya atau memakai angka modul yang lama.
+uji('halaman publik hanya menyebut modul yang benar-benar tampil', () => {
+  const ctx = vm.createContext({ console });
+  ctx.window = ctx;
+  for (const f of ['data/app-data.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js']) vm.runInContext(baca(f), ctx, { filename: f });
+  const tersembunyi = vm.runInContext('Object.keys(CURRICULUM).flatMap((k) => window.esaModulLengkap(k)).filter((m) => !window.esaTempatModul(m.code)).map((m) => m.code)', ctx);
+  assert.ok(tersembunyi.length > 700);
+  const S = new Set(tersembunyi);
+  const kamus = fs.readdirSync(path.join(ROOT, 'kamus'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `kamus/${d.name}/index.html`);
+  for (const f of [...HASIL, 'index.html', ...kamus]) {
+    const isi = f.endsWith('.txt') ? baca(f) : teks(baca(f));
+    assert.ok(!/1\.535|Bekal dasar|modul fondasi/i.test(isi), `${f}: masih menyebut modul yang disembunyikan`);
+    if (f === 'index.html') continue;
+    const salah = [...isi.matchAll(/modul (\d[A-Z]?\.\d{2})\b/gi)].map((m) => m[1]).filter((k) => S.has(k));
+    assert.deepEqual(salah, [], `${f}: menunjuk modul tersembunyi`);
   }
 });
 

@@ -101,7 +101,9 @@ if (BASE) {
     cek(r.ada && r.diPanel && r.diBawah, `${nama}: bagian video pendukung ada di bawah video utama`);
     cek(r.n === 3, `${nama}: 3 kartu untuk 3K.07 (${r.n})`);
     cek(r.judul === 'Video pendukung dari YouTube', `${nama}: judul bagian benar`);
-    cek(/video Electra/.test(r.teks) && /berbahasa Inggris/.test(r.teks) && /Renewable-energy/.test(r.teks), `${nama}: catatan video utama Electra, bahasa, dan sumber tampil`);
+    cek(/berbahasa Inggris/.test(r.teks) && /Renewable-energy/.test(r.teks), `${nama}: catatan bahasa dan sumber tampil`);
+    // Video utama 3K.07 adalah video pilihan dari kanal lain, bukan video Electra.
+    cek(!/video Electra/.test(r.teks), `${nama}: video publik tidak disebut sebagai video Electra`);
     cek(r.tautan.length === 3 && r.tautan.every((h) => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(h)), `${nama}: tiap kartu punya tautan Tonton di YouTube`);
     cek(!/undefined|NaN|\[object/.test(r.teks), `${nama}: teks tanpa undefined/NaN`);
     cek(r.sw <= r.vw, `${nama}: tidak ada geser ke samping (${r.sw} > ${r.vw})`);
@@ -119,6 +121,11 @@ if (BASE) {
     cek(main.main.length === 1 && main.main[0] === 'dvYxgaoF-FU' && main.tombol1, `${nama}: hanya video yang terakhir diklik yang diputar`);
     const sw2 = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     cek(sw2 <= 0, `${nama}: pemutar tidak membuat geser ke samping`);
+
+    // Modul dengan video utama Electra: catatannya menyebut video Electra itu.
+    await buka('3J.02', 'S10');
+    await p.waitForFunction(() => /video Electra di atas/.test(document.getElementById('video-terkait')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+    cek(await p.evaluate(() => /Video utama modul ini tetap video Electra di atas/.test(document.getElementById('video-terkait')?.textContent || '')), `${nama}: catatan video utama Electra tampil untuk 3J.02`);
 
     // Ganti ke modul lain yang dipetakan: bagian lama diganti, tidak menumpuk.
     await buka('5K.01', 'S11');

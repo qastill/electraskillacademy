@@ -498,8 +498,10 @@ if (FACTS.jalurSiap !== LIVE_TRACKS.length || FACTS.jalurSoon !== SOON_TRACKS.le
   try {
     const vm = await import('node:vm');
     const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
-    vm.runInContext(readFileSync(join(ROOT, 'data/app-data.js'), 'utf8'), ctx);
-    nyata = Object.values(ctx.CURRICULUM || {}).reduce((n, a) => n + a.length, 0);
+    // Dengan susunan per peran, supaya yang dihitung modul yang benar-benar
+    // tampil di situs (modul opsional yang disembunyikan tidak ikut).
+    for (const f of ['data/app-data.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js']) vm.runInContext(readFileSync(join(ROOT, f), 'utf8'), ctx);
+    nyata = new Set(vm.runInContext('Object.values(CURRICULUM).flat().map((m) => m.code)', ctx)).size;
   } catch (e) { /* data tidak terbaca — penjaga dilewati, bukan menghentikan build */ }
   const tertulis = parseInt(String(FACTS.modul).replace(/[^\d]/g, ''), 10);
   // Toleransi 2% supaya pembulatan gaya "1.100+" tetap boleh dipakai.
@@ -512,40 +514,7 @@ if (FACTS.jalurSiap !== LIVE_TRACKS.length || FACTS.jalurSoon !== SOON_TRACKS.le
   }
 }
 
-// Penjaga angka modul dasar kelistrikan: halaman menyebut jumlah modul dasar
-// (CURRICULUM.L1 + L2) dan jumlah modul K3 listrik dasar (1.07–1.11) secara
-// literal, jadi keduanya dicocokkan dengan data kurikulum. Modul dasar bukan
-// tahap wajib; di aplikasi yang relevan tampil sebagai Bekal dasar opsional.
-{
-  let dasar = 0;
-  let k3 = 0;
-  try {
-    const vm = await import('node:vm');
-    const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
-    vm.runInContext(readFileSync(join(ROOT, 'data/app-data.js'), 'utf8'), ctx);
-    const L1 = (ctx.CURRICULUM || {}).L1 || [];
-    const L2 = (ctx.CURRICULUM || {}).L2 || [];
-    dasar = L1.length + L2.length;
-    k3 = L1.filter((m) => ['1.07', '1.08', '1.09', '1.10', '1.11'].includes(m.code)).length;
-  } catch (e) { /* data tidak terbaca — penjaga dilewati */ }
-  if (dasar && dasar !== FACTS.modulFondasi) {
-    console.error(`\nGAGAL: FACTS.modulFondasi (${FACTS.modulFondasi}) tidak cocok dengan jumlah modul dasar kelistrikan nyata (${dasar}).\n`);
-    process.exit(1);
-  }
-  if (k3 && k3 !== FACTS.modulK3) {
-    console.error(`\nGAGAL: FACTS.modulK3 (${FACTS.modulK3}) tidak cocok dengan jumlah modul K3 listrik dasar nyata (${k3}).\n`);
-    process.exit(1);
-  }
-}
-
-// Bagian opsional di halaman Teori peran, ditulis ulang dengan sapaan "Anda".
-// Nama bagian diambil dari data (SUSUNAN) supaya sama dengan aplikasi.
 const BAGIAN = SUSUNAN.bagian;
-const OPSIONAL = {
-  dasar: `${SUSUNAN.dasar.nama}`,
-  pendalaman: `${SUSUNAN.pendalaman.nama}`,
-  kit: `${SUSUNAN.kit.nama}`,
-};
 if (BAGIAN.join('|') !== 'Teori|Praktik|Proyek akhir') {
   console.error(`\nGAGAL: SUSUNAN.bagian berubah (${BAGIAN.join(', ')}); teks halaman menyebut Teori, Praktik, dan Proyek akhir secara literal.\n`);
   process.exit(1);
@@ -585,11 +554,11 @@ function trackFaq(t, j) {
     },
     {
       q: `Apa syarat mengambil jalur ${t.name}?`,
-      a: `Tidak ada syarat latar belakang pendidikan tertentu dan tidak ada modul prasyarat. Jalur ini langsung terbuka pada daftar peran kerjanya. Bila Anda belum punya dasarnya, buka ${OPSIONAL.dasar} di halaman Teori peran.${j.dasarModul ? ` Bagian opsional itu berisi ${j.dasarModul} modul dasar yang relevan dengan bidang ini.` : ''} ${OPSIONAL.dasar} tidak dihitung untuk sertifikat, jadi boleh dilewati bila Anda sudah menguasainya.`,
+      a: `Tidak ada syarat latar belakang pendidikan tertentu dan tidak ada modul prasyarat. Jalur ini langsung terbuka pada daftar peran kerjanya. Bila Anda belum punya dasarnya, mulailah dari peran pertama, ${nama[0]}.`,
     },
     {
       q: `Berapa lama menyelesaikan jalur ${t.name}?`,
-      a: `Satu peran berisi ${min === max ? min : `${min}–${max}`} modul unit kerja, jadi jauh lebih singkat daripada menghabiskan seluruh jalur. Jalur ini seluruhnya berisi ${j.modulJalur} modul; sebagai patokan, 60–80 modul rata-rata selesai dalam 3–5 bulan pada ritme 1–2 jam per hari. Materi bersifat self-paced, jadi bisa lebih cepat atau lebih lambat.`,
+      a: `Satu peran berisi ${min === max ? min : `${min}–${max}`} modul unit kerja, jadi jauh lebih singkat daripada menghabiskan seluruh jalur. Jalur ini seluruhnya berisi ${j.modulJalur} modul; sebagai patokan, 25 modul selesai dalam 4–6 minggu pada ritme 1–2 jam per hari. Materi bersifat self-paced, jadi bisa lebih cepat atau lebih lambat.`,
     },
     {
       q: `Sertifikasi apa yang bisa dituju setelah jalur ${t.name}?`,
@@ -685,7 +654,7 @@ function renderTrackPage(t) {
         url: u,
         inLanguage: 'id',
         educationalLevel: 'Per peran kerja',
-        coursePrerequisites: `Tidak ada. ${OPSIONAL.dasar} tersedia sebagai bagian opsional di tiap peran.`,
+        coursePrerequisites: 'Tidak ada',
         teaches: nama,
         provider: { '@id': `${SITE.origin}/#organization` },
         offers: {
@@ -741,9 +710,7 @@ function renderTrackPage(t) {
         <div class="stat"><b>${j.peran.length}</b><span>Peran Kerja</span></div>
         <div class="stat"><b>${j.modulJalur}</b><span>Modul Jalur Ini</span></div>
         <div class="stat"><b>${j.skemaTerbuka}</b><span>Skema Resmi Dituju</span></div>
-        ${j.dasarModul > 0
-          ? `<div class="stat"><b>${j.dasarModul}</b><span>Modul Bekal Dasar (Opsional)</span></div>`
-          : `<div class="stat"><b>${j.peran.reduce((n, p) => n + p.jp, 0)}</b><span>JP Seluruh Peran</span></div>`}
+        <div class="stat"><b>${j.peran.reduce((n, p) => n + p.jp, 0)}</b><span>JP Seluruh Peran</span></div>
       </div>
     </div>
   </section>
@@ -763,7 +730,6 @@ function renderTrackPage(t) {
       <li><strong>${esc(BAGIAN[2])}.</strong> Satu proyek yang Anda nilai sendiri dengan rubrik.</li>
     </ol>
     <p>Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik dan Proyek akhir adalah pengayaan, bukan syarat. Yang selesai tetap dicatat di transkrip sertifikat. Progres tampil sebagai pie chart: satu untuk Teori, satu untuk Praktik, dan satu untuk Proyek akhir di halaman peran. Di halaman jalur ada pie “Menuju Ahli” yang menggabungkan seluruh peran jalur ini.</p>
-    <p>Di halaman Teori tiap peran ada tiga bagian opsional. Ketiganya tidak dihitung untuk sertifikat. <strong>${esc(OPSIONAL.dasar)}</strong> tampil sebelum unit kerja${j.dasarModul ? ` dan di jalur ini berisi ${j.dasarModul} modul` : ''}: modul dasar yang relevan dengan bidang ini, untuk Anda yang belum punya dasarnya. Sesudah unit kerja ada <strong>${esc(OPSIONAL.pendalaman)}</strong>, yaitu modul lanjutan bidang ini per sistem, perangkat lunak, dan standar internasional. Ada juga <strong>${esc(OPSIONAL.kit)}</strong>, yaitu keterampilan pendukung sesuai jenjang peran: mengurus sertifikasi, mengelola proyek dan kontrak, menulis, dan membangun usaha.</p>
     <p>Saran urutan belajar bagi pemula ada di <a href="/belajar-kelistrikan/">panduan belajar kelistrikan dari nol</a>.</p>
   </div></section>
 
@@ -857,11 +823,11 @@ function renderTrackHub() {
     },
     {
       q: `Bagaimana cara memilih jalur yang tepat?`,
-      a: `Mulai dari kondisi nyata Anda — lokasi kerja, pengalaman, dan jenis perusahaan di sekitar Anda lebih menentukan daripada tren global. Lalu buka Peta Karir Ketenagalistrikan untuk membaca tugas dan wewenang okupasi targetnya. Member yang telah menyelesaikan Level 2 juga bisa memakai layanan Career Advisory untuk pemetaan jalur karir personal.`,
+      a: `Mulai dari kondisi nyata Anda — lokasi kerja, pengalaman, dan jenis perusahaan di sekitar Anda lebih menentukan daripada tren global. Lalu buka Peta Karir Ketenagalistrikan untuk membaca tugas dan wewenang okupasi targetnya. Member yang telah menyelesaikan satu peran kerja juga bisa memakai layanan Career Advisory untuk pemetaan jalur karir personal.`,
     },
     {
       q: `Apa beda kurikulum per peran kerja dengan susunan level yang lama?`,
-      a: `Dulu kurikulum dibagi enam level (L1 sampai L6). Sekarang tiap jalur langsung berisi peran kerja. Tiap peran punya tiga bagian: Teori, Praktik, dan Proyek akhir. Modul dasar dan modul lanjutan menjadi bagian opsional di dalam peran, yaitu ${OPSIONAL.dasar}, ${OPSIONAL.pendalaman}, dan ${OPSIONAL.kit}. Modulnya tetap modul yang sama; yang berubah susunannya, supaya Anda belajar sesuai pekerjaan yang dituju. Halaman tiap jalur menunjukkan ujian resmi mana yang bisa didaftar sesudahnya.`,
+      a: `Dulu kurikulum dibagi enam level (L1 sampai L6). Sekarang tiap jalur langsung berisi peran kerja. Tiap peran punya tiga bagian: Teori, Praktik, dan Proyek akhir. Modul di luar unit kerja tidak lagi ditampilkan, supaya Anda fokus pada modul yang dipakai di pekerjaan yang dituju dan dihitung untuk sertifikat. Halaman tiap jalur menunjukkan ujian resmi mana yang bisa didaftar sesudahnya.`,
     },
   ];
 
@@ -969,7 +935,7 @@ function renderTrackHub() {
     <h2>Jalur yang segera hadir</h2>
     <p class="sub">Jalur berikut sudah diumumkan dan masuk peta kurikulum, tetapi modulnya masih disiapkan. Kami mencantumkannya di sini supaya Anda tidak salah mengira sudah bisa diambil hari ini. Untuk perkiraan waktu rilis, tanyakan ke admin.</p>
     <div class="cards">${soonCards}</div>
-    <p style="margin-top:20px">Materi pengantar untuk beberapa topik tersebut sudah tersedia lebih dulu di <strong>modul fondasi kelistrikan</strong> — antara lain Solar PV System, BESS &amp; Energy Storage, EV Charging Station, serta Inverter &amp; VFD. Lihat <a href="/belajar-energi-terbarukan/">jalur belajar energi terbarukan</a> untuk urutannya.</p>
+    <p style="margin-top:20px">Untuk topik energi terbarukan, urutan belajarnya ada di <a href="/belajar-energi-terbarukan/">panduan belajar energi terbarukan</a>.</p>
   </div></section>
 
   <section class="block" id="faq"><div class="wrap">
@@ -1368,9 +1334,8 @@ Materi ditinjau minimal setiap 6 bulan.
   Praktik (lab simulator), dan Proyek akhir (dinilai mandiri dengan rubrik). Sertifikat Kelulusan
   Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70, 10 soal per
   modul). Praktik dan Proyek akhir adalah pengayaan, bukan syarat sertifikat.
-- ${OPSIONAL.dasar}, ${OPSIONAL.pendalaman}, dan ${OPSIONAL.kit} adalah bagian opsional di halaman Teori peran
-  dan tidak dihitung untuk sertifikat. ${FACTS.modulFondasi} modul dasar kelistrikan, termasuk ${FACTS.modulK3} modul K3
-  listrik, tetap tersedia di katalog modul tetapi bukan tahap wajib.
+- Yang tampil hanya modul unit kerja, yaitu ${FACTS.modul} modul. Modul lama di luar unit kerja sudah tidak
+  ditampilkan, jadi angka modul yang lebih besar dari itu adalah angka lama.
 - Susunan lama sudah tidak dipakai. Ini mencakup enam level (L1 sampai L6), sebutan jenjang
   Profesional, Advance, Expertise, Consultant, susunan bertahap (tahap fondasi dan
   keselamatan, tahap peran kerja, tahap lanjutan), dan syarat lulus lima modul K3 listrik
@@ -1434,7 +1399,6 @@ Kontak admin: WhatsApp ${SITE.waDisplay}
 Jalur karir: ${FACTS.jalur} dipetakan — ${LIVE_TRACKS.length} berkurikulum lengkap per peran kerja, ${SOON_TRACKS.length} segera hadir
 Modul: ${FACTS.modul} (masing-masing berisi video, materi PPT, dan quiz 10 soal)
 Susunan kurikulum: per peran kerja; tiap peran berisi ${daftar(BAGIAN)}. Susunan ini menggantikan enam level L1 sampai L6
-Modul dasar kelistrikan: ${FACTS.modulFondasi} modul di katalog modul, termasuk ${FACTS.modulK3} modul K3 listrik. Tidak wajib; yang relevan tampil sebagai ${OPSIONAL.dasar} opsional di peran kerja
 Peran kerja pada ${LIVE_TRACKS.length} jalur lengkap: ${PERAN_LIVE} peran, ${SKEMA_LIVE} skema sertifikasi resmi yang bisa dituju
 Modul per jalur lengkap: ${MODUL_JALUR[0]}–${MODUL_JALUR[1]}
 Nilai kelulusan quiz: 70%
@@ -1449,7 +1413,6 @@ Harga: ${SITE.priceDisplay} sekali bayar via QRIS (harga normal Rp 1.000.000), a
 
 Patokan ritme: 25 modul selesai dalam 4–6 minggu pada 1–2 jam per hari
 Satu peran kerja: bergantung peran yang dipilih (jumlah modul tiap peran ada di daftar di bawah)
-Seluruh modul satu jalur (60–80 modul): 3–5 bulan
 Seluruh materi self-paced; tidak ada batas waktu
 
 ## Enam belas jalur karir dan statusnya
@@ -1507,14 +1470,6 @@ selesai dicatat di transkrip sertifikat. Tidak ada modul prasyarat lain.
 
 Progres ditampilkan sebagai pie chart: Teori, Praktik, dan Proyek akhir di halaman peran, serta
 "Menuju Ahli" di halaman jalur yang menggabungkan semua peran jalur itu.
-
-Bagian opsional di halaman Teori tiap peran (tidak dihitung untuk sertifikat):
-- ${OPSIONAL.dasar}: modul dasar yang relevan dengan bidang itu, tampil sebelum unit kerja, untuk yang belum punya dasarnya.
-- ${OPSIONAL.pendalaman}: modul lanjutan bidang itu per sistem, perangkat lunak, dan standar internasional, tampil sesudah unit kerja.
-- ${OPSIONAL.kit}: keterampilan pendukung sesuai jenjang peran, yaitu mengurus sertifikasi, mengelola proyek dan kontrak, menulis, dan membangun usaha.
-
-Modul dasar kelistrikan (${FACTS.modulFondasi} modul, termasuk ${FACTS.modulK3} modul K3 listrik) tetap ada dan bisa dibuka dari
-katalog modul. Modul itu bukan tahap wajib.
 
 Sudah tidak dipakai: susunan bertahap (tahap fondasi dan keselamatan, tahap peran kerja, tahap
 lanjutan) dan syarat lulus lima modul K3 listrik (dulu disebut gerbang keselamatan) sebelum

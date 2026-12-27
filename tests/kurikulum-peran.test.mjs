@@ -21,7 +21,11 @@
 //      (Energy Audit, ISO) tidak diberi proyek atau unit buatan;
 //   4. cadangan: tanpa berkas data, mesin tidak mengubah apa pun (situs
 //      kembali ke alur lama);
-//   5. pemasangan di index.html dan halaman verifikasi.
+//   5. pemasangan di index.html dan halaman verifikasi;
+//   6. yang dilihat peserta: ESA_KURIKULUM.tampilOpsional bernilai false, jadi
+//      hanya modul unit kerja yang tampil (772), sementara susunan lengkap
+//      tetap tersimpan untuk sertifikat lama. Bagian 2–3 diuji dengan sakelar
+//      menyala, supaya modul opsional bisa ditampilkan lagi kapan saja.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -34,19 +38,23 @@ const sama = (a, b, pesan) => assert.equal(JSON.stringify(a), JSON.stringify(b),
 // app-data.js mendeklarasikan sebagian datanya dengan const; diangkat ke
 // konteks supaya bisa dibaca dari luar vm.
 const ANGKAT = '\n;for (const [k, v] of [["CURRICULUM", typeof CURRICULUM !== "undefined" ? CURRICULUM : undefined], ["LEVELS", typeof LEVELS !== "undefined" ? LEVELS : undefined], ["LEVEL_OVERRIDES", typeof LEVEL_OVERRIDES !== "undefined" ? LEVEL_OVERRIDES : undefined], ["TRACK_EXTRA", typeof TRACK_EXTRA !== "undefined" ? TRACK_EXTRA : undefined]]) if (v) this[k] = v;';
-function muat(berkas) {
+function muat(berkas, opsional) {
   const simpan = {};
   const ctx = vm.createContext({ console });
   ctx.window = ctx;
   ctx.localStorage = { getItem: (k) => (k in simpan ? simpan[k] : null), setItem: (k, v) => { simpan[k] = String(v); } };
   ctx.document = { addEventListener() {}, dispatchEvent() {} };
   ctx.CustomEvent = function (n, o) { this.type = n; Object.assign(this, o); };
-  for (const f of berkas) vm.runInContext(baca(f) + ANGKAT, ctx, { filename: f });
+  for (const f of berkas) {
+    vm.runInContext(baca(f) + ANGKAT, ctx, { filename: f });
+    if (opsional !== undefined && ctx.ESA_KURIKULUM) ctx.ESA_KURIKULUM.tampilOpsional = opsional;
+  }
   return ctx;
 }
 
 const lama = muat(['data/app-data.js']);
-const c = muat(['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js']);
+const BERKAS = ['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js'];
+const c = muat(BERKAS, true);
 const K = c.ESA_KURIKULUM;
 assert(K && K.academy, 'data/kurikulum-peran.js memuat ESA_KURIKULUM');
 
@@ -285,3 +293,46 @@ assert.match(verif, /<script src="\/data\/kurikulum-peran\.js\?v=\d+"><\/script>
   assert.equal(v.labelLevel('L3', 'S6'), 'L3 — Energy Audit Academy', 'sertifikat tingkat lama tetap terbaca');
 }
 console.log('PASS pasang  : urutan skrip, katalog tanpa dobel, verifikasi menyebut nama peran');
+
+// ---------- 6. Yang dilihat peserta: hanya modul unit kerja ----------
+{
+  const v = muat(BERKAS);
+  assert.equal(v.ESA_KURIKULUM.tampilOpsional, false, 'modul opsional disembunyikan');
+  assert.equal(v.esaTampilOpsional(), false);
+  const wajib = new Set();
+  for (const [t, a] of Object.entries(K.academy)) {
+    const kode = a.asli ? lama.CURRICULUM[t].filter((m) => a.peran.some((p) => p.id === m.level)).map((m) => m.code) : a.peran.flatMap((p) => p.unit.flatMap((u) => u.modul));
+    kode.forEach((k) => wajib.add(k));
+    sama(v.esaTahapJalur(t).map((s) => s.id), a.peran.map((p) => p.id), `${t}: halaman Academy hanya berisi peran`);
+    assert(v.esaTahapJalur(t).every((s) => !s.dasar.length && !s.lanjut.length), `${t}: tanpa bagian opsional`);
+    sama(v.CURRICULUM[t].map((m) => m.code).sort(), [...new Set(kode)].sort(), `${t}: hanya modul unit kerja`);
+    for (const id of ['B0', 'D1', 'K1']) assert.equal(v.LEVEL_OVERRIDES[`${t}_${id}`], undefined, `${t}: wadah ${id} tidak tersisa`);
+    // Progres peran sama persis dengan susunan lengkap: menyembunyikan modul
+    // opsional tidak mengubah syarat sertifikat.
+    for (const p of a.peran) sama(v.esaModulTahap(t, p.id).map((m) => m.code), c.esaModulTahap(t, p.id).map((m) => m.code), `${t} ${p.id}: isi peran tidak berubah`);
+  }
+  sama([v.CURRICULUM.L1, v.CURRICULUM.L2], [[], []], 'fondasi lama tidak ditampilkan tersendiri');
+  const tampil = new Set(Object.values(v.CURRICULUM).flat().map((m) => m.code));
+  sama([...tampil].sort(), [...wajib].sort());
+  assert.equal(tampil.size, 772, 'jumlah modul yang tampil (ubah bersama angka di beranda bila susunan peran berubah)');
+  // Tidak ada yang hilang: susunan lengkap masih bisa dibaca.
+  const arsip = new Set(Object.keys(v.CURRICULUM).flatMap((k) => v.esaModulLengkap(k).map((m) => m.code)));
+  assert.equal(arsip.size, semuaKode.size, 'semua modul lama tetap tersimpan');
+  sama(v.esaModulLengkap('L1').map((m) => m.code), lama.CURRICULUM.L1.map((m) => m.code));
+  for (const k of semuaKode) {
+    assert(v.esaModulKode(k), `${k}: data modul tetap terbaca`);
+    const kini = v.esaTempatModul(k);
+    assert.equal(!!kini, tampil.has(k), `${k}: tempat tampil`);
+    if (kini) assert(v.esaModulTahap(kini.track, kini.level).some((m) => m.code === k), `${k}: benar ada di ${kini.track} ${kini.level}`);
+  }
+  sama(v.esaTempatModul('1.18'), { track: 'S1', level: 'P1' }, 'modul fondasi yang dipakai peran dibuka dari perannya');
+  assert.equal(v.esaTempatModul('1.02'), null); assert.equal(v.esaAsalModul('1.02'), 'L1');
+  const s1 = v.esaTahapInfo('S1', 'P1');
+  const grid = v.esaGridUnitPeran('S1', s1, v.esaModulTahap('S1', 'P1'), (isi) => isi.map((m) => m.code).join());
+  assert(grid.includes('esa-unit') && !/data-ops=|Opsional|Lanjut, kalau kamu mau/.test(grid), 'daftar Teori tanpa bagian opsional');
+  // Rekomendasi modul di peta karir hanya menunjuk modul yang tampil.
+  const peta = JSON.parse(baca('peta-karir.html').match(/const CURRICULUM_MINI = (\[.*?\]);/s)[1]);
+  assert(peta.length > 100);
+  sama(peta.filter((m) => !v.esaModulTahap(m.track, m.level).some((x) => x.code === m.code)).map((m) => m.code), [], 'peta karir: jalankan node tools/build-peta-karir-modul.mjs');
+}
+console.log('PASS tampil  : 772 modul unit kerja, 763 modul opsional tersembunyi tetapi tersimpan, isi peran tidak berubah');

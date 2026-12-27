@@ -1,0 +1,112 @@
+// Penjaga video pilihan (data/video-pilihan.js) dan katalog yang hanya berisi
+// modul unit kerja.
+//   node tests/video-pilihan.test.mjs                                # data
+//   ESA_URL=http://127.0.0.1:8080 node tests/video-pilihan.test.mjs  # + browser
+//
+// Video pilihan adalah video publik YouTube dari kanal lain untuk modul yang
+// belum punya video Electra. Yang dijaga:
+//   1. data: hanya untuk modul yang tampil dan belum punya video Electra, ID
+//      sah, judul asli, keterangan Indonesia, dan kredit kanal terisi;
+//   2. tampilan: video itu terbuka tanpa akses berbayar, kanalnya disebut, dan
+//      video Electra tetap terkunci seperti biasa;
+//   3. modul yang disembunyikan: katalog dan pencarian tepat sebanyak modul
+//      peran, tautan lama ke modul fondasi dialihkan ke perannya, dan tautan ke
+//      modul tersembunyi memberi keterangan, bukan halaman kosong.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const c = vm.createContext({ console });
+c.window = c;
+for (const f of ['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js', 'data/youtube-map.js', 'data/video-pilihan.js']) vm.runInContext(baca(f), c, { filename: f });
+if (fs.existsSync(path.join(ROOT, 'data/module-media.js'))) vm.runInContext(baca('data/module-media.js'), c);
+const MEDIA = vm.runInContext('typeof MODULE_MEDIA !== "undefined" ? MODULE_MEDIA : {}', c);
+const P = c.ESA_VIDEO_PILIHAN;
+const tampil = [...new Set(vm.runInContext('Object.values(CURRICULUM).flat().map((m) => m.code)', c))];
+const electra = (k) => !!((MEDIA[k] && MEDIA[k].videoUrl) || (c.YOUTUBE_MAP || {})[k]);
+
+const kode = Object.keys(P);
+assert(kode.length >= 370, `video pilihan terisi (${kode.length})`);
+for (const [k, v] of Object.entries(P)) {
+  assert(tampil.includes(k), `${k}: hanya modul yang tampil`);
+  assert(!electra(k), `${k}: sudah punya video Electra, hapus dari video pilihan`);
+  assert.match(v.id, /^[\w-]{11}$/, `${k}: ID YouTube`);
+  assert(v.t && v.k && v.n, `${k}: judul, keterangan, dan nama kanal`);
+  assert.match(v.u, /^https:\/\/www\.youtube\.com\//, `${k}: alamat kanal`);
+  assert(['Indonesia', 'Inggris'].includes(v.b), `${k}: bahasa`);
+}
+const pakai = {};
+for (const v of Object.values(P)) pakai[v.id] = (pakai[v.id] || 0) + 1;
+assert(Math.max(...Object.values(pakai)) <= 3, 'satu video tidak dipakai lebih dari tiga modul');
+const tanpa = tampil.filter((k) => !electra(k) && !P[k]);
+assert(tanpa.length <= 25, `modul tanpa video sama sekali tidak bertambah (${tanpa.length}): ${tanpa.join(' ')}`);
+console.log(`PASS data   : ${kode.length} video pilihan, ${tampil.filter(electra).length} video Electra, ${tanpa.length} modul belum punya video`);
+
+const URL_ = process.env.ESA_URL;
+if (!URL_) { console.log('LEWATI browser: setel ESA_URL=http://127.0.0.1:8080'); process.exit(0); }
+let chromium;
+try { ({ chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs')); } catch { ({ chromium } = await import('playwright')); }
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+const hasil = [];
+const cek = (nama, ok, info = '') => hasil.push([nama, !!ok, info]);
+const contoh = kode.find((k) => k.startsWith('3Q')) || kode[0];
+const { track, level } = c.esaTempatModul(contoh);
+const berbayar = tampil.find(electra);
+const tB = c.esaTempatModul(berbayar);
+
+await Promise.all([['laptop', { width: 1366, height: 820 }], ['ponsel', { width: 390, height: 844 }]].map(async ([nama, viewport]) => {
+  const ctx = await b.newContext({ viewport });
+  // Masuk tanpa akses berbayar: halaman modul memang meminta masuk dulu.
+  await ctx.addInitScript(() => {
+    try {
+      const nama = 'Uji Video', email = 'uji-video@contoh.id';
+      localStorage.setItem('esa_logged_in_user', JSON.stringify({ name: nama, email, loggedAt: Date.now(), provider: 'manual' }));
+      localStorage.setItem('esa_data_v1', JSON.stringify({ profile: { name: nama, email }, modules: {}, levels: {} }));
+    } catch (e) { /* bingkai YouTube menolak penyimpanan */ }
+  });
+  const p = await ctx.newPage();
+  const galat = [];
+  p.on('pageerror', (e) => galat.push(e.message));
+  // Bingkai YouTube tidak perlu dimuat sungguhan; cukup alamatnya yang benar.
+  await p.route(/youtube(-nocookie)?\.com|ytimg\.com|drive\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
+  await p.goto(URL_, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof window.openModul === 'function' || typeof openModul === 'function');
+  await p.evaluate(() => new Promise((r) => { esaLoadYoutubeMap(r); }));
+  await p.evaluate(([k, t, l]) => openModul(k, t, l), [contoh, track, level]);
+  await p.waitForSelector('.vp-info');
+  const v = await p.evaluate(() => ({ src: document.querySelector('#view-modul iframe[src*="youtube"]')?.src || '', teks: document.querySelector('.vp-info').innerText, kanal: document.querySelector('.vp-sumber a').href, lebar: document.documentElement.scrollWidth - innerWidth }));
+  cek(`${nama}: video pilihan ${contoh} terbuka tanpa akses berbayar`, v.src.includes(P[contoh].id) && v.src.includes('youtube-nocookie'), v.src);
+  cek(`${nama}: kanal pembuat dan statusnya disebut`, v.teks.includes(P[contoh].n) && v.kanal === P[contoh].u && /Bukan video Electra/.test(v.teks), v.teks);
+  cek(`${nama}: halaman tidak melebar`, v.lebar <= 1, String(v.lebar));
+
+  const kunci = await p.evaluate(([k, l]) => esaModuleLocked(k, l), [berbayar, tB.level]);
+  cek(`${nama}: video Electra (${berbayar}) tetap terkunci tanpa akses penuh`, kunci === true);
+
+  await p.evaluate(() => openModul('1.18', 'L1', 'L1'));
+  await p.waitForTimeout(300);
+  const alih = await p.evaluate(() => document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' '));
+  cek(`${nama}: tautan lama ke 1.18 dialihkan ke perannya`, /Teknisi Instalasi Bangunan/i.test(alih), alih);
+  await p.evaluate(() => openModul('1.02', 'L1', 'L1'));
+  await p.waitForTimeout(300);
+  const sembunyi = await p.evaluate(() => ({ jejak: document.getElementById('modul-breadcrumb').innerText, teks: /Modul tidak ditampilkan/i.test(document.body.innerText) }));
+  cek(`${nama}: tautan ke modul tersembunyi diberi keterangan`, sembunyi.teks && /Teknisi/i.test(sembunyi.jejak), JSON.stringify(sembunyi));
+
+  await p.evaluate(() => openCourses());
+  await p.waitForTimeout(500);
+  const kat = await p.evaluate(() => { const i = esaCrsBuildIndex(); return { n: i.length, unik: new Set(i.map((x) => x.code)).size, chip: document.getElementById('view-courses')?.innerText.includes('Fondasi') || false }; });
+  cek(`${nama}: katalog tepat ${tampil.length} modul tanpa kelompok Fondasi`, kat.n === tampil.length && kat.unik === tampil.length && !kat.chip, JSON.stringify(kat));
+  const kolom = await p.evaluate(() => document.querySelector('.crs-search-wrap').getBoundingClientRect().height);
+  cek(`${nama}: kolom cari katalog setinggi isinya`, kolom > 30 && kolom < 90, String(kolom));
+  const cari = await p.evaluate(() => { esaOpenSearch(); esaRunSearch(''); const t = document.getElementById('esaSearchResults').innerText; esaCloseSearch(); return t; });
+  cek(`${nama}: pencarian menghitung ${tampil.length} modul`, cari.includes(`di ${tampil.length} modul`), cari);
+  const jadwal = await p.evaluate(() => getLiveClassSchedule().filter((s) => !esaTempatModul(s.code)).length);
+  cek(`${nama}: jadwal kelas hanya modul yang tampil`, jadwal === 0, String(jadwal));
+  cek(`${nama}: tanpa galat JavaScript`, !galat.length, galat.slice(0, 2).join(' | '));
+}));
+await b.close();
+for (const [nama, ok, info] of hasil) console.log(`${ok ? '✓' : '✗'} ${nama}${ok ? '' : ` (${info})`}`);
+assert(hasil.every((h) => h[1]), 'video pilihan atau katalog bermasalah');
+console.log(`✓ video-pilihan: ${hasil.length} pemeriksaan lulus`);

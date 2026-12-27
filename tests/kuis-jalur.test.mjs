@@ -48,9 +48,14 @@ if (BASE) {
   await p.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof openModul === 'function' && window.CURRICULUM && window.CURRICULUM.S9, null, { timeout: 30000 });
 
+  // Modul yang tampil saja (bank modul tersembunyi tetap ada di berkas), dan
+  // yang belum punya kuis inti: modul ber-kuis inti tidak memakai bank ini.
+  const inti = new Set(['S9', 'S23'].flatMap((t) => { const c = vm.createContext({}); c.window = c; vm.runInContext(fs.readFileSync(path.join(ROOT, `data/kuis-inti/${t}.js`), 'utf8'), c); return Object.keys(c.KUIS_INTI); }));
+  const tampilDi = await p.evaluate(() => Object.fromEntries(['S9', 'S23'].map((t) => [t, window.CURRICULUM[t].map((m) => m.code)])));
+  const kodeBank = (t) => Object.keys(bankPer[t] || {}).filter((k) => tampilDi[t].includes(k) && !inti.has(k));
   // Dua Academy berbeda: modul pertama yang banknya ada di data/kuis.
   for (const t of ['S9', 'S23']) {
-    const kode = Object.keys(bankPer[t] || {})[0];
+    const kode = kodeBank(t)[0];
     cek(!!kode, `${t} punya modul di bank soal`);
     if (!kode) continue;
     const lv = await p.evaluate(([t, k]) => (window.CURRICULUM[t].find((m) => m.code === k) || {}).level, [t, kode]);
@@ -65,7 +70,7 @@ if (BASE) {
     cek(cocok >= 3, `${t}/${kode}: kuis menampilkan soal dari bank modulnya (${cocok} cocok)`);
   }
   // Membuka modul lain di Academy yang sama tidak meminta berkas lagi.
-  const kode2 = Object.keys(bankPer.S9)[1];
+  const kode2 = kodeBank('S9')[1];
   const lv2 = await p.evaluate((k) => (window.CURRICULUM.S9.find((m) => m.code === k) || {}).level, kode2);
   const sebelum2 = diminta.length;
   await p.evaluate(([k, lv]) => openModul(k, 'S9', lv), [kode2, lv2]);

@@ -124,7 +124,9 @@ if (BASE) {
   await q.click('#s-periksa'); await q.waitForTimeout(300);
   cek(await q.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'Proteksi hubung singkat: langkah terpandu → lulus');
   await q.click('#t-sim'); await q.waitForTimeout(400);
-  { const g1 = await q.locator('[data-p="G1"]').boundingBox(); await q.mouse.click(g1.x + g1.width / 2, g1.y + g1.height * 0.6); } await q.waitForTimeout(800);
+  { let g1 = null; // gambar digambar ulang tiap langkah simulasi, jadi kotaknya bisa sesaat kosong (sama seperti kq)
+    for (let i = 0; i < 30 && !g1; i++) g1 = await q.locator('[data-p="G1"]').boundingBox().catch(() => null);
+    await q.mouse.click(g1.x + g1.width / 2, g1.y + g1.height * 0.6); } await q.waitForTimeout(800);
   cek(await q.evaluate(() => BengkelUI.keadaan().sim.st.F1.trip), 'Proteksi: klik titik gangguan saat simulasi → F1 trip');
   await q.click('#t-kurva'); await q.waitForTimeout(200);
   cek(await q.locator('#kv-svg path').count() >= 1 && await q.locator('#kv-svg circle').count() >= 1, 'Kurva I–t: kurva MCB dan titik trip tergambar');

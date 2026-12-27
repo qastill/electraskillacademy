@@ -48,6 +48,9 @@
   // belum menyimpan JP, jadi dihitung ulang dari kurikulum.
   const MENIT_JP = 45;
   const jpModul = (code) => {
+    // Modul yang kini disembunyikan tetap dihitung di sertifikat lama.
+    const simpan = typeof window.esaModulKode === 'function' && window.esaModulKode(code);
+    if (simpan) return +simpan.jp || 0;
     if (typeof CURRICULUM === 'undefined') return 0;
     for (const k of Object.keys(CURRICULUM)) { const m = (CURRICULUM[k] || []).find((x) => x.code === code); if (m) return +m.jp || 0; }
     return 0;
