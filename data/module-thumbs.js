@@ -771,4 +771,36 @@ window.MODULE_THUMBS = {
   '6Y.02': '/img/modul/6Y.02.webp',
   '6Y.03': '/img/modul/6Y.03.webp',
   '6Y.04': '/img/modul/6Y.04.webp',
+  // Sampul kiriman pemilik: Sustainability & Carbon (K) dan Otomasi (Q)
+  '3Q.04': '/img/modul/3Q.04.webp',
+  '3Q.06': '/img/modul/3Q.06.webp',
+  '3Q.07': '/img/modul/3Q.07.webp',
+  '3Q.08': '/img/modul/3Q.08.webp',
+  '3Q.13': '/img/modul/3Q.13.webp',
+  '4K.03': '/img/modul/4K.03.webp',
+  '4K.05': '/img/modul/4K.05.webp',
+  '4K.06': '/img/modul/4K.06.webp',
+  '4K.07': '/img/modul/4K.07.webp',
+  '4K.11': '/img/modul/4K.11.webp',
+  '4K.12': '/img/modul/4K.12.webp',
+  '4K.16': '/img/modul/4K.16.webp',
+  '4Q.05': '/img/modul/4Q.05.webp',
+  '4Q.06': '/img/modul/4Q.06.webp',
+  '5K.01': '/img/modul/5K.01.webp',
+  '5K.04': '/img/modul/5K.04.webp',
+  '5K.06': '/img/modul/5K.06.webp',
+  '5K.11': '/img/modul/5K.11.webp',
+  '6K.02': '/img/modul/6K.02.webp',
+  '6K.03': '/img/modul/6K.03.webp',
+  '6K.04': '/img/modul/6K.04.webp',
 };
+
+// Sampul yang gambarnya sudah memuat kode modul di pojok kiri atas. Label kode
+// dari aplikasi disembunyikan di kartu ini supaya tidak menutupi kode dan judul
+// pada gambar (lihat .crs-badge-kode-gambar di styles.css). Setiap menambah
+// sampul bergaya ini, tambahkan juga kodenya di sini.
+window.MODULE_THUMBS_BERKODE = [
+  '3Q.04', '3Q.06', '3Q.07', '3Q.08', '3Q.13', '4K.03', '4K.05',
+  '4K.06', '4K.11', '4K.12', '4K.16', '4Q.05', '4Q.06', '5K.01',
+  '5K.06',
+];

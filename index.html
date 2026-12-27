@@ -4017,7 +4017,7 @@ html.esa-pop-buka{overflow:hidden}
 
 
 <script src="/data/app-data.js"></script>
-<script src="/data/module-thumbs.js?v=3"></script>
+<script src="/data/module-thumbs.js?v=4"></script>
 <script src="/academy-names.js?v=4"></script>
 <script src="/data/kurikulum-peran.js?v=8"></script>
 <script src="/kurikulum-peran.js?v=6"></script>
@@ -7398,12 +7398,14 @@ function esaCrsCard(d) {
   // Energy Audit Academy (S6) sengaja ringkas: sampulnya sudah memuat skema dan
   // judul, jadi kode, kategori, dan baris jalur/tingkat tidak dicetak lagi.
   var ringkas = esaJalurMateri(it.trackId);
+  // Gambar yang sudah memuat kode modulnya: label kode baru muncul kalau gambar gagal dimuat.
+  var kodeDiGambar = (window.MODULE_THUMBS_BERKODE || []).indexOf(it.code) > -1;
 
   return '<button type="button" class="crs-card" onclick="esaCrsOpen(\'' + it.code + '\',\'' + it.trackId + '\',\'' + it.levelId + '\')">' +
     '<div class="crs-thumb" style="background:' + esaCrsCover(it.category) + '">' +
       cover + esaThumbImg(d.thumb) + hookEl +
       '<div class="crs-play"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></div>' +
-      (ringkas ? '' : '<span class="crs-badge crs-badge-level">' + esaCrsEsc(it.code) + '</span>') +
+      (ringkas ? '' : '<span class="crs-badge crs-badge-level' + (kodeDiGambar ? ' crs-badge-kode-gambar' : '') + '">' + esaCrsEsc(it.code) + '</span>') +
       srcBadge + durBadge + passBadge + progBar +
     '</div>' +
     '<div class="crs-card-body">' +
