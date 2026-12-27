@@ -11660,52 +11660,52 @@ window.QUIZ_BANK = {
  "3A.01": [
   {
    "type": "pg",
-   "q": "Berapa demand factor yang dipakai untuk kamar tidur hotel?",
+   "q": "Mengapa beban terpasang seluruh kamar hotel dikalikan faktor kebutuhan di bawah 1 saat menghitung beban maksimum?",
    "opts": [
-    "1.0",
-    "0.6-0.75",
-    "0.1",
-    "0"
+    "Karena tegangan di kamar lebih rendah daripada tegangan panel utama",
+    "Karena beban semua kamar jarang menyala penuh pada saat yang sama",
+    "Karena rugi daya kabel mengurangi beban sebelum sampai ke trafo",
+    "Karena faktor daya beban kamar selalu lebih kecil daripada satu"
    ],
    "a": 1,
-   "explain": "Tidak semua kamar simultan. IEC 60364 Table 55D: hotel 0.6-0.75. Office 0.8-0.9. Mall 0.9-1.0."
+   "explain": "Faktor kebutuhan mencerminkan bahwa beban terpasang tidak dipakai penuh secara bersamaan. Nilainya diambil dari data ukur bangunan sejenis atau acuan yang dipakai proyek. Rugi kabel, tegangan, dan faktor daya dihitung terpisah."
   },
   {
    "type": "calc",
    "calc": "S = L × A × VA × DF",
-   "q": "Gedung 10 lantai dengan luas 500 m² per lantai berbeban 50 VA/m² dan demand factor 0,8. Berapa daya yang dibutuhkan?",
+   "q": "Gedung 10 lantai dengan luas 500 m² per lantai dirancang dengan kerapatan beban contoh 50 VA/m² dan faktor kebutuhan 0,8. Berapa beban maksimumnya?",
    "opts": [
-    "100",
+    "160 kVA",
     "200 kVA",
-    "250",
-    "500"
+    "250 kVA",
+    "313 kVA"
    ],
    "a": 1,
-   "explain": "S = 10 × 500 × 50 × 0.8 = 200,000 VA = 200 kVA. Add 20% margin → kontrak 250 kVA."
+   "explain": "S = 10 × 500 × 50 × 0,8 = 200.000 VA = 200 kVA. Nilai 250 kVA muncul bila faktor kebutuhan dilupakan, 160 kVA bila faktor itu dikalikan dua kali, dan 313 kVA bila beban justru dibagi 0,8."
   },
   {
    "type": "pg",
-   "q": "Berapa batas ketidakseimbangan beban antar fasa yang masih dapat diterima?",
+   "q": "Rancangan panel lantai membagi beban satu fasa menjadi R 12 kVA, S 8 kVA, dan T 10 kVA. Perbaikan mana yang paling tepat sebelum panel dipesan?",
    "opts": [
-    "100% imbang",
-    "Unbalance max 10% antar fasa",
-    "Acak",
-    "Tidak penting"
+    "Memperbesar penghantar fasa R saja agar kuat memikul beban terbesar",
+    "Memasang kapasitor di fasa S agar arusnya naik menyamai fasa lainnya",
+    "Memindahkan sirkuit sekitar 2 kVA dari fasa R ke fasa S",
+    "Menaikkan rating pemutus utama agar selisih antar fasa tertampung"
    ],
-   "a": 1,
-   "explain": "Unbalance >10%: motor derating, netral overloaded, loss tinggi. Distribute 1-fasa load ke R/S/T."
+   "a": 2,
+   "explain": "Memindahkan 2 kVA dari R ke S membuat ketiga fasa sama-sama 10 kVA, sehingga arus netral dan beban fasa terberat turun. Memperbesar penghantar atau pemutus hanya menampung gejala, dan kapasitor tidak memindahkan beban."
   },
   {
    "type": "pg",
-   "q": "Bagaimana cara menentukan ukuran trafo distribusi untuk sebuah gedung?",
+   "q": "Beban maksimum gedung dihitung 210 kVA dan perencana menyediakan cadangan 20%. Dari kapasitas standar berikut, trafo terkecil mana yang memenuhi?",
    "opts": [
-    "Pas demand",
-    "Load max × 1.2 margin → trafo standard (100/160/250/400/630/1000 kVA)",
-    "Maximum",
-    "Small"
+    "200 kVA",
+    "250 kVA",
+    "315 kVA",
+    "400 kVA"
    ],
-   "a": 1,
-   "explain": "Margin 20%: future expansion, overload tolerance, efficiency sweet spot 50-70% load."
+   "a": 2,
+   "explain": "Kebutuhan = 210 × 1,2 = 252 kVA, sehingga dipilih 315 kVA. Trafo 250 kVA sedikit di bawah kebutuhan, 200 kVA bahkan di bawah beban maksimum, dan 400 kVA memenuhi tetapi bukan yang terkecil."
   },
   {
    "type": "tf",
@@ -11733,16 +11733,16 @@ window.QUIZ_BANK = {
  "3A.02": [
   {
    "type": "calc",
-   "calc": "I_total ÷ ampacity",
-   "q": "LVMDP dengan incoming 1000 A dan 8 penyulang 125 A. Berapa penampang busbar minimumnya?",
+   "calc": "A = I ÷ J",
+   "q": "Busbar tembaga LVMDP harus membawa 1.000 A dan perencana memakai rapat arus contoh 2 A/mm² untuk perkiraan awal. Berapa penampang minimumnya?",
    "opts": [
-    "100",
-    "400-500 mm²",
-    "1000",
-    "Tiny"
+    "250 mm²",
+    "2.000 mm²",
+    "1.000 mm²",
+    "500 mm²"
    ],
-   "a": 1,
-   "explain": "1000A × margin → busbar 1200A rated. Cu 30×40 = 1200 mm² = 1500A ok. Include temperature rise IEC 60890."
+   "a": 3,
+   "explain": "A = 1.000 / 2 = 500 mm². Nilai 2.000 mm² muncul bila arus dikalikan rapat arus, 1.000 mm² bila rapat arus dianggap 1 A/mm², dan 250 mm² bila dianggap 4 A/mm². Ukuran akhir tetap diperiksa dengan tabel pabrikan dan kenaikan suhu panel."
   },
   {
    "type": "tf",
@@ -11773,13 +11773,13 @@ window.QUIZ_BANK = {
    "calc": "W = (E×A)/(η×UF×LLF)",
    "q": "Ruang 100 m² menargetkan 300 lux memakai LED berefikasi 130 lm/W dengan UF 0,7 dan LLF 0,85. Berapa total daya lampu yang dibutuhkan?",
    "opts": [
-    "200",
-    "390 W",
-    "1000",
-    "5000"
+    "231 W",
+    "330 W",
+    "388 W",
+    "271 W"
    ],
-   "a": 1,
-   "explain": "Total lumen = 300×100/(0.7×0.85) = 50,420 lm. Watt = 50420/130 = 388 W."
+   "a": 2,
+   "explain": "Total lumen = 300 × 100 / (0,7 × 0,85) = 50.420 lm, lalu daya = 50.420 / 130 ≈ 388 W. Nilai 231 W muncul bila UF dan LLF dilupakan, 330 W bila LLF dilupakan, dan 271 W bila UF dilupakan."
   },
   {
    "type": "tf",
@@ -11813,7 +11813,7 @@ window.QUIZ_BANK = {
     "SALAH"
    ],
    "a": 0,
-   "explain": "BENAR. Ketidakseimbangan tegangan 10% membuat motor harus diturunkan kemampuannya sekitar 25% (kurva derating NEMA), dan fasa yang lebih berat pada trafo menjadi lebih panas.",
+   "explain": "BENAR. Pada kurva derating NEMA, ketidakseimbangan tegangan 5% sudah menuntut kemampuan motor diturunkan sekitar 25%, dan fasa yang lebih berat pada trafo menjadi lebih panas.",
    "hint": "Apa yang terjadi pada belitan yang menanggung arus lebih besar dari dua belitan lainnya?"
   },
   {
@@ -11855,16 +11855,16 @@ window.QUIZ_BANK = {
  "3A.06": [
   {
    "type": "calc",
-   "calc": "s = k × h",
-   "q": "Berapa jarak pemisah minimum yang diperlukan agar down conductor tidak menimbulkan side-flash?",
+   "calc": "s = ki × kc × l ÷ km",
+   "q": "Jarak pemisah dihitung dengan s = ki × kc × l / km. Bila ki = 0,04 (LPS kelas III), kc = 0,5, km = 1 (udara), dan panjang konduktor turun l = 20 m, berapa s minimum?",
    "opts": [
-    "Any",
-    "Min s: ~1m per 10m down conductor height",
-    "Infinite",
-    "Zero"
+    "0,2 m",
+    "0,8 m",
+    "1,6 m",
+    "0,4 m"
    ],
-   "a": 1,
-   "explain": "s = k_i × k_c × l / k_m. Typically 1m per 10m. Side-flash risk: V difference induce strike ke nearby metal."
+   "a": 3,
+   "explain": "s = 0,04 × 0,5 × 20 / 1 = 0,4 m. Nilai 0,8 m muncul bila kc dilupakan, 0,2 m bila kc dikalikan dua kali, dan 1,6 m bila kc dilupakan sekaligus memakai km = 0,5 untuk bahan padat. Bila jarak ini tidak tercapai, logam terdekat perlu di-bonding."
   },
   {
    "type": "tf",
