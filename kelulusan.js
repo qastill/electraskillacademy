@@ -1,9 +1,9 @@
 /* ==================================================================
-   KELULUSAN PELATIHAN: Teori + Praktik 100% → selebrasi + sertifikat
+   KELULUSAN PELATIHAN: semua kuis modul lulus → selebrasi + sertifikat
    ------------------------------------------------------------------
-   Sertifikat level yang sudah ada terbit begitu TEORI satu tahap lulus.
-   Kelulusan Pelatihan adalah tingkat di atasnya: terbit hanya setelah
-   seluruh Teori DAN seluruh Praktik wajib selesai.
+   Syaratnya satu: seluruh kuis modul satuan itu lulus (≥70). Praktik dan
+   Proyek akhir adalah pengayaan: tidak menahan sertifikat, tetapi yang sudah
+   selesai ikut dicatat di transkripnya.
 
    Satuan kelulusan:
      - jalur skema/paket (Energy Audit S6, ISO S24): per skema/paket,
@@ -16,15 +16,14 @@
    Syarat:
      - Teori: semua modul satuan itu lulus kuis (≥70) dan rata-ratanya ≥70.
        Untuk peran kerja yang dihitung hanya modul unit kerjanya;
-     - Praktik: semua lab BERPANDUAN di daftar Praktik berstatus "Selesai"
-       (langkah dicentang + 2 soal bukti paham benar). Lab tanpa panduan
-       tetap tampil tetapi tidak dihitung;
+   Pengayaan (tidak menentukan kelulusan):
+     - Praktik: lab BERPANDUAN di daftar Praktik yang berstatus "Selesai"
+       (langkah dicentang + 2 soal bukti paham benar);
      - Proyek akhir (hanya peran kerja): rubriknya dicentang penuh lalu
        ditandai selesai oleh peserta. Ini PENILAIAN MANDIRI dan tercetak
        begitu di sertifikat.
-     Skema/paket atau Academy tanpa lab berpanduan belum punya kelulusan
-     (bukan otomatis lulus). Peran kerja tanpa lab berpanduan tetap bisa
-     lulus lewat Teori + Proyek akhir.
+     Yang selesai sesudah sertifikat terbit ditambahkan ke rekaman yang sama
+     (ID sertifikat tidak berubah).
 
    Rekamannya disimpan terpisah di localStorage 'esa_kelulusan_v1' supaya
    tidak bercampur dengan state.levels yang dipakai banyak bagian lain.
@@ -115,14 +114,13 @@
     const labSelesai = lab.filter((x) => x.selesai).length;
     const pr = peran && peran.proyek && typeof window.esaProyekStatus === 'function' ? window.esaProyekStatus(t, l) : null;
     const proyek = pr && pr.ada ? { judul: peran.proyek, kriteria: pr.kriteria, terpenuhi: pr.terpenuhi, selesai: pr.selesai, tanggal: pr.tanggal } : null;
-    const total = modul.length + lab.length + (proyek ? 1 : 0);
-    const tersedia = modul.length > 0 && (lab.length > 0 || !!proyek);
+    const tersedia = modul.length > 0;
     const kunci = kunciDari(t, l);
     return Object.assign({
       kunci, trackId: t, levelId: l, modul, modulLulus: lulus.length, skor, lab, labSelesai, proyek,
-      persen: total ? Math.floor((lulus.length + labSelesai + (proyek && proyek.selesai ? 1 : 0)) / total * 100) : 0,
+      persen: modul.length ? Math.floor(lulus.length / modul.length * 100) : 0,
       tersedia,
-      lengkap: tersedia && lulus.length === modul.length && labSelesai === lab.length && skor >= BATAS_SKOR && (!proyek || proyek.selesai),
+      lengkap: tersedia && lulus.length === modul.length && skor >= BATAS_SKOR,
       sertifikat: baca()[kunci] || null
     }, identitas(t, l));
   }
@@ -138,6 +136,23 @@
       }, profil);
       r.tersinkron = true;
     } catch (e) {}
+  }
+
+  // Pengayaan yang sudah selesai: hanya ini yang boleh disebut di sertifikat.
+  const labTuntas = (st) => st.lab.filter((x) => x.selesai).map((x) => ({ id: x.id, nama: x.nama }));
+  const proyekTuntas = (st) => (st.proyek && st.proyek.selesai
+    ? { judul: st.proyek.judul, kriteria: st.proyek.kriteria.length, tanggal: st.proyek.tanggal } : null);
+  // Lab atau proyek yang selesai SESUDAH sertifikat terbit ditambahkan ke
+  // rekamannya. Tidak pernah mengurangi isi sertifikat yang sudah terbit.
+  function tambahPengayaan(st) {
+    const r = st.sertifikat;
+    if (!r) return;
+    const baru = labTuntas(st).filter((x) => !(r.lab || []).some((y) => y.id === x.id));
+    const proyek = r.proyek ? null : proyekTuntas(st);
+    if (!baru.length && !proyek) return;
+    r.lab = (r.lab || []).concat(baru);
+    if (proyek) r.proyek = proyek;
+    simpanRekaman(r);
   }
 
   function terbitkan(st) {
@@ -156,8 +171,8 @@
       skor: st.skor,
       modul: st.modul.map((m) => ({ code: m.code, title: m.title, tingkat: m.tingkat, skor: (rek[m.code] && rek[m.code].bestScore) || 0 })),
       jp: st.modul.reduce((n, m) => n + (+m.jp || 0), 0),
-      lab: st.lab.map((x) => ({ id: x.id, nama: x.nama })),
-      proyek: st.proyek ? { judul: st.proyek.judul, kriteria: st.proyek.kriteria.length, tanggal: st.proyek.tanggal } : null,
+      lab: labTuntas(st),
+      proyek: proyekTuntas(st),
       nama: profil.name || null,
       dirayakan: false
     };
@@ -188,7 +203,8 @@
     const baru = [];
     satuan(t).forEach(([j, l]) => {
       const st = status(j, l);
-      if (st && st.lengkap && !st.sertifikat) baru.push(terbitkan(st));
+      if (st && st.sertifikat) tambahPengayaan(st);
+      else if (st && st.lengkap) baru.push(terbitkan(st));
     });
     if (opsi.rayakan !== false) jadwalkanSelebrasi(opsi.jeda);
     return baru;
@@ -213,13 +229,8 @@
 
   const IKON_MEDALI = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-4 16H26z" fill="currentColor" opacity=".35"/><circle cx="32" cy="38" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="38" r="12" fill="currentColor" opacity=".18"/><path d="m26 38 4.5 4.5L39 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  // "seluruh Teori dan Praktik", "seluruh Teori, Praktik, dan Proyek akhir", …
-  function cakupan(r) {
-    const b = ['Teori'];
-    if (r.lab.length || !r.proyek) b.push('Praktik');
-    if (r.proyek) b.push('Proyek akhir');
-    return 'seluruh ' + (b.length > 2 ? `${b.slice(0, -1).join(', ')}, dan ${b[b.length - 1]}` : b.join(' dan '));
-  }
+  // "Teori", "Teori + Praktik", "Teori + Praktik + Proyek", … menurut isinya.
+  const cakupan = (r) => ['Teori'].concat(r.lab.length ? ['Praktik'] : [], r.proyek ? ['Proyek'] : []).join(' + ');
   function namaDepan(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
   function tglPanjang(iso) {
     try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
@@ -248,11 +259,11 @@
         <div class="kl-medali">${IKON_MEDALI}</div>
         <p class="kl-kicker">Kelulusan pelatihan · ${esc(r.akademi)}</p>
         <h2 id="kl-judul">${nama ? `Selamat, ${esc(namaDepan(nama))}!` : 'Selamat, kamu lulus!'}</h2>
-        <p class="kl-sub">Kamu menuntaskan ${esc(jenis)} <strong>${esc(r.pelatihan)}</strong>: ${esc(cakupan(r))} selesai 100%.</p>
+        <p class="kl-sub">Kamu menuntaskan ${esc(jenis)} <strong>${esc(r.pelatihan)}</strong>: semua kuis modulnya lulus.</p>
         <dl class="kl-angka">
           <div><dt>Teori</dt><dd>${r.modul.length}/${r.modul.length}</dd><span>modul lulus</span></div>
           <div><dt>Nilai akhir</dt><dd>${esc(r.skor)}</dd><span>predikat ${esc(predikat(r.skor))} · batas lulus ${BATAS_SKOR}</span></div>
-          ${r.lab.length || !r.proyek ? `<div><dt>Praktik</dt><dd>${r.lab.length}/${r.lab.length}</dd><span>lab wajib selesai</span></div>` : ''}
+          ${r.lab.length ? `<div><dt>Praktik</dt><dd>${r.lab.length}</dd><span>lab selesai</span></div>` : ''}
           ${r.proyek ? `<div><dt>Proyek akhir</dt><dd>${r.proyek.kriteria}/${r.proyek.kriteria}</dd><span class="kl-mandiri">dinilai mandiri</span></div>` : ''}
         </dl>
         <div class="kl-aksi">
@@ -357,7 +368,7 @@
   // Kalimat isi di halaman depan: apa saja yang dituntaskan.
   function isiSertifikat(r) {
     const b = [`<strong>Teori ${r.modul.length} modul</strong> (rata-rata kuis <strong>${esc(r.skor)}%</strong>)`];
-    if (r.lab.length || !r.proyek) b.push(`<strong>Praktik ${r.lab.length} lab terpandu</strong>`);
+    if (r.lab.length) b.push(`<strong>Praktik ${r.lab.length} lab terpandu</strong>`);
     if (r.proyek) b.push('<strong>Proyek akhir</strong> yang dinilai mandiri dengan rubrik');
     return b.length > 2 ? `${b.slice(0, -1).join(', ')}, dan ${b[b.length - 1]}` : b.join(' dan ');
   }
@@ -398,14 +409,14 @@
         <div class="esa-cert-bg"></div><div class="esa-cert-border-outer"></div><div class="esa-cert-border-inner"></div>
         <div class="esa-cert-content">
           <div class="esa-cert-p2-header">
-            <div class="esa-cert-p2-title">${r.proyek ? (r.lab.length ? 'Transkrip Teori, Praktik &amp; Proyek' : 'Transkrip Teori &amp; Proyek') : 'Transkrip Teori &amp; Praktik'}${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</div>
+            <div class="esa-cert-p2-title">Transkrip ${cakupan(r)}${halaman.length > 1 ? ` (${hi + 1}/${halaman.length})` : ''}</div>
             <div class="esa-cert-p2-subtitle">${esc(nama)} · ${esc(program)}</div>
           </div>
           ${hi === 0 ? `<div class="esa-cert-p2-summary">
             <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.modul.length}</div><div class="esa-cert-p2-summary-label">Modul Teori</div></div>
             <div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${esc(r.skor)}</div><div class="esa-cert-p2-summary-label">Nilai Akhir · ${esc(predikat(r.skor))}</div></div>
             ${jpRekaman(r) ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${jpRekaman(r)}</div><div class="esa-cert-p2-summary-label">JP Teori (1 JP = 45 menit)</div></div>` : ''}
-            ${r.lab.length || !r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>` : ''}
+            ${r.lab.length ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">${r.lab.length}</div><div class="esa-cert-p2-summary-label">Lab Praktik</div></div>` : ''}
             ${r.proyek ? `<div class="esa-cert-p2-summary-item"><div class="esa-cert-p2-summary-num">1</div><div class="esa-cert-p2-summary-label">Proyek Akhir (mandiri)</div></div>` : ''}
           </div>` : ''}
           <table class="esa-cert-p2-table">
@@ -448,9 +459,9 @@
             </div>
             <div class="esa-cert-seal"><div class="esa-cert-seal-icon">✦</div><div class="esa-cert-seal-text">ESA<br>Verified</div></div>
             <div class="esa-cert-sign">
-              <div class="esa-cert-sign-image" style="font-size:20px;">${r.proyek ? (r.lab.length ? 'Teori + Praktik + Proyek' : 'Teori + Proyek') : 'Teori + Praktik'}</div><div class="esa-cert-sign-line"></div>
+              <div class="esa-cert-sign-image" style="font-size:20px;">${cakupan(r)}</div><div class="esa-cert-sign-line"></div>
               <div class="esa-cert-sign-name">Training Completion</div>
-              <div class="esa-cert-sign-title">${r.proyek ? (r.lab.length ? '100% modul, lab wajib &amp; proyek akhir' : '100% modul &amp; proyek akhir') : '100% modul &amp; lab wajib'}</div>
+              <div class="esa-cert-sign-title">100% kuis modul lulus</div>
             </div>
           </div>
         </div>
@@ -520,7 +531,7 @@
 
   /* Daftar untuk modal profil (lihat esaDaftarSertifikat di index.html). */
   window.esaDaftarKelulusan = () => Object.values(baca()).filter(Boolean).map((r) => ({
-    kunci: r.kunci, jenis: 'lulus', levelId: 'Kelulusan', levelLabel: r.proyek ? (r.lab.length ? 'Teori + Praktik + Proyek' : 'Teori + Proyek') : 'Teori + Praktik',
+    kunci: r.kunci, satuan: r.levelId ? `${r.levelId}_${r.trackId}` : null, jenis: 'lulus', levelId: 'Kelulusan', levelLabel: cakupan(r),
     jalur: r.jenis === 'academy' ? r.akademi : `${r.pelatihan} · ${r.akademi}`,
     certId: r.certId, tanggal: r.tanggal, skor: r.skor, jumlahModul: r.modul.length
   }));
@@ -534,14 +545,10 @@
     if (st.sertifikat) {
       return `<button type="button" class="kl-lencana is-lulus" onclick="esaBukaKelulusan('${esc(st.kunci)}')">🎓 Lulus · sertifikat</button>`;
     }
-    const rinci = [`Teori ${st.modulLulus}/${st.modul.length} modul`];
-    if (st.lab.length || !st.proyek) rinci.push(`Praktik ${st.labSelesai}/${st.lab.length} lab wajib`);
-    if (st.proyek) rinci.push(`Proyek akhir ${st.proyek.selesai ? 'selesai' : 'belum selesai'}`);
-    return `<span class="kl-lencana" title="${esc(rinci.join(' · '))}">Kelulusan ${st.persen}%</span>`;
+    return `<span class="kl-lencana" title="${st.modulLulus}/${st.modul.length} kuis modul lulus">Kelulusan ${st.persen}%</span>`;
   };
 
-  // Lab terakhir bisa diselesaikan di dalam jendela simulator: periksa saat itu juga.
+  // Lab dan proyek yang selesai ikut dicatat di sertifikat yang sudah terbit.
   document.addEventListener('esa:lab-selesai', () => periksa(null, { jeda: 900 }));
-  // Proyek akhir bisa jadi syarat terakhir sebuah peran kerja.
   document.addEventListener('esa:proyek-selesai', (e) => periksa((e.detail && e.detail.track) || null, { jeda: 600 }));
 })();

@@ -233,9 +233,9 @@ export const PAGES = [
         html: `
 <p>Tidak ada modul prasyarat dan tidak butuh latar belakang teknik. Urutan yang kami sarankan:</p>
 <ol>
-  <li><strong>Pilih satu peran kerja.</strong> Pilih peran pada jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur, ${PERAN_SIAP.length} peran). Tiap peran punya tiga bagian wajib: Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir.</li>
+  <li><strong>Pilih satu peran kerja.</strong> Pilih peran pada jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur, ${PERAN_SIAP.length} peran). Tiap peran punya tiga bagian: Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir.</li>
   <li><strong>Buka ${BEKAL} bila perlu.</strong> Di halaman Teori peran ada bagian opsional ${BEKAL}. Isinya modul dasar yang relevan dengan bidang itu, misalnya hukum Ohm, arus bolak-balik, daya, dan membaca diagram. Bagian ini tidak dihitung untuk sertifikat, jadi boleh dilewati bila Anda sudah menguasainya. Di katalog modul juga ada ${FACTS.modulK3} modul K3 listrik dasar (bahaya listrik, APD, LOTO, P3K, dan HIRARC). Kami sarankan Anda mempelajarinya sebelum praktik di lapangan.</li>
-  <li><strong>Tuntaskan Teori, Praktik, dan Proyek akhir.</strong> Bila ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit. Sesudah itu tersedia ${PENDALAMAN} dan ${KIT} sebagai materi lanjutan opsional.</li>
+  <li><strong>Luluskan semua kuis modulnya.</strong> Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik dan Proyek akhir adalah pengayaan, bukan syarat. Sesudah itu tersedia ${PENDALAMAN} dan ${KIT} sebagai materi lanjutan opsional.</li>
 </ol>
 <p>Sebagai patokan, 25 modul selesai dalam 4–6 minggu dengan ritme 1–2 jam per hari, dan seluruh modul satu jalur (60–80 modul) dalam 3–5 bulan; satu peran kerja jauh lebih singkat. Karena seluruh materi <em>self-paced</em>, pekerja shift bisa memperlambat atau mempercepat tanpa kehilangan progres — riwayat belajar tersimpan di akun dan lanjut otomatis di perangkat lain.</p>`,
       },
@@ -404,7 +404,7 @@ export const PAGES = [
     title: 'Kursus Listrik Online Bersertifikat — Electra Academy',
     h1: 'Kursus Listrik Online <em>Bersertifikat</em>, Fleksibel untuk Pekerja Shift',
     description:
-      `Kursus listrik online bersertifikat: ${FACTS.modul} modul video, quiz hingga 20 soal per modul, AI Tutor 24/7, dan sertifikat ber-QR yang bisa diverifikasi recruiter.`,
+      `Kursus listrik online bersertifikat: ${FACTS.modul} modul video, quiz 10 soal per modul, AI Tutor 24/7, dan sertifikat ber-QR yang bisa diverifikasi recruiter.`,
     keywords: [
       'kursus listrik online',
       'kursus listrik online bersertifikat',
@@ -418,7 +418,7 @@ export const PAGES = [
     lede:
       'Belajar kelistrikan tidak harus mengorbankan jam kerja. Seluruh materi Electra dapat diakses kapan saja dari laptop, tablet, atau ponsel — progres tersimpan di akun dan lanjut otomatis di perangkat mana pun.',
     answer:
-      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz hingga 20 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
+      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 10 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
     stats: [
       { n: `${FACTS.modul}`, label: 'Modul' },
       { n: '25', label: 'Soal / Quiz' },
@@ -434,7 +434,7 @@ export const PAGES = [
 <ol>
   <li><strong>Tonton video.</strong> Penjelasan konsep oleh praktisi, dapat diputar ulang tanpa batas.</li>
   <li><strong>Pelajari materi (PPT).</strong> Ringkasan visual berisi rumus, tabel, dan diagram untuk diulang cepat sebelum quiz.</li>
-  <li><strong>Kerjakan quiz hingga 20 soal.</strong> Nilai minimum 70% untuk membuka modul berikutnya.</li>
+  <li><strong>Kerjakan quiz 10 soal.</strong> Nilai minimum 70% untuk membuka modul berikutnya.</li>
   <li><strong>Tanya AI Tutor bila ada yang belum jelas.</strong> Asisten modul menjawab pertanyaan teknis kapan pun.</li>
 </ol>
 <p>Panduan langkah demi langkah tersedia di <a href="/manual-book.html">Manual Book</a>, dan alur pendaftaran di <a href="/panduan.html">Panduan Pendaftar Baru</a>.</p>`,
@@ -533,7 +533,7 @@ export const PAGES = [
         rows: [
           ['Penerbit', 'Penyelenggara pelatihan', 'Lembaga sertifikasi berwenang'],
           ['Dasar penilaian', 'Penguasaan materi, skor minimum 70%', 'Uji kompetensi berbasis SKKNI'],
-          ['Bentuk uji', 'Quiz hingga 20 soal per modul', 'Uji tulis + uji praktik / observasi'],
+          ['Bentuk uji', 'Quiz 10 soal per modul', 'Uji tulis + uji praktik / observasi'],
           ['Fungsi utama', 'Bukti belajar, bahan CV & LinkedIn', 'Pemenuhan persyaratan tenaga teknik'],
           ['Verifikasi', '<strong>QR code, real-time, publik</strong>', 'Basis data lembaga penerbit'],
           ['Posisi Electra', '<strong>Menerbitkan</strong>', 'Mempersiapkan, bukan menerbitkan'],
@@ -558,7 +558,7 @@ export const PAGES = [
   <li><strong>${SIAP.B}</strong> — ${SIAP_ARTI.B}.</li>
   <li><strong>${SIAP.C}</strong> — ${SIAP_ARTI.C}. Yang diperoleh adalah kemampuan kerja dan sertifikat Kelulusan Pelatihan Electra.</li>
 </ul>
-<p>Urutannya: tuntaskan Teori, Praktik, dan Proyek akhir peran; Sertifikat Kelulusan Pelatihan Electra terbit; lalu Anda mendaftar sendiri ke lembaga penguji. Lembaga itulah yang menetapkan syarat, biaya, jadwal, dan keputusan kompeten.</p>
+<p>Urutannya: luluskan semua kuis modul peran; Sertifikat Kelulusan Pelatihan Electra terbit; lalu Anda mendaftar sendiri ke lembaga penguji. Lembaga itulah yang menetapkan syarat, biaya, jadwal, dan keputusan kompeten.</p>
 <p>Electra bukan lembaga sertifikasi dan tidak menjamin kelulusan uji. Kecocokan modul dengan skema dinilai dari judul unit kompetensinya, belum per kriteria unjuk kerja, jadi pakailah sebagai peta belajar. Data lembaga dan unit diambil dari laman BNSP pada ${tgl(RINGKAS.dicek)}; lisensi lembaga bisa berakhir atau diperpanjang, jadi pastikan lagi ke lembaganya sebelum mendaftar.</p>`,
       },
       {
@@ -576,7 +576,7 @@ export const PAGES = [
   <li><strong>Tentukan okupasi target.</strong> Gunakan <a href="/peta-karir.html">Peta Karir</a> untuk menemukan okupasi yang sesuai dengan pengalaman dan minat Anda, beserta unit kompetensi yang dituntut.</li>
   <li><strong>Tutup celah pengetahuan.</strong> Selesaikan modul per unit kerja pada peran yang sesuai okupasi target. Bila dasarnya belum kuat, buka ${BEKAL} di peran itu lebih dulu. Halaman jalur peran itu mencantumkan skema resmi yang bisa dituju dan lembaga pengujinya.</li>
   <li><strong>Latih sisi praktik.</strong> Gunakan <a href="/electrasim3d.html">ElectraSim 3D</a> untuk instalasi 1/3 fasa dan operasi gardu 20 kV, serta kalkulator desain untuk cable sizing, voltage drop, arc flash, dan koordinasi proteksi.</li>
-  <li><strong>Uji diri dengan quiz.</strong> Setiap modul memiliki quiz hingga 20 soal; targetkan konsisten di atas 85% sebelum mendaftar uji resmi.</li>
+  <li><strong>Uji diri dengan quiz.</strong> Setiap modul memiliki quiz 10 soal; targetkan konsisten di atas 85% sebelum mendaftar uji resmi.</li>
   <li><strong>Ikuti Workshop atau Bootcamp.</strong> Untuk komponen uji praktik, sesi hands-on di lokasi mitra training memberi pengalaman menggunakan alat nyata.</li>
   <li><strong>Daftar ke lembaga sertifikasi.</strong> Ajukan uji kompetensi pada skema yang sesuai okupasi target Anda.</li>
 </ol>`,
@@ -608,7 +608,7 @@ export const PAGES = [
       },
       {
         q: 'Berapa nilai minimum untuk lulus dan mendapat sertifikat?',
-        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz hingga 20 soal. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit setelah Teori, Praktik, dan Proyek akhir peran itu mencapai 100%.',
+        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz 10 soal, jadi minimal 7 benar. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit begitu semua kuis modul peran itu lulus. Praktik dan Proyek akhir adalah pengayaan, bukan syarat.',
       },
       {
         q: 'Apakah ada persiapan uji praktik, bukan hanya teori?',
@@ -884,13 +884,13 @@ export const PAGES = [
         type: 'prose',
         h2: 'Isi tiap peran: Teori, Praktik, Proyek akhir',
         html: `
-<p>Susunan yang sama berlaku di seluruh jalur. Tidak ada tahap bersama: tiap jalur langsung berisi peran kerja, dan tiap peran punya tiga bagian wajib.</p>
+<p>Susunan yang sama berlaku di seluruh jalur. Tidak ada tahap bersama: tiap jalur langsung berisi peran kerja, dan tiap peran punya tiga bagian.</p>
 <ol>
   <li><strong>Teori.</strong> Modul per unit kerja.</li>
   <li><strong>Praktik.</strong> Lab simulator.</li>
   <li><strong>Proyek akhir.</strong> Dinilai mandiri dengan rubrik.</li>
 </ol>
-<p>Bila ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit. Progres tampil sebagai pie chart untuk Teori, Praktik, dan Proyek akhir, ditambah pie “Menuju Ahli” yang menggabungkan seluruh peran dalam satu jalur. Peran dalam satu jalur umumnya bergerak dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola.</p>
+<p>Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik dan Proyek akhir adalah pengayaan, bukan syarat. Progres tampil sebagai pie chart untuk Teori, Praktik, dan Proyek akhir, ditambah pie “Menuju Ahli” yang menggabungkan seluruh peran dalam satu jalur. Peran dalam satu jalur umumnya bergerak dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola.</p>
 <p>Di halaman Teori peran ada bagian opsional yang tidak dihitung untuk sertifikat: ${BEKAL} sebelum unit kerja, lalu ${PENDALAMAN} dan ${KIT} sesudahnya.</p>
 <p>Contoh pada jalur <a href="/jalur/instalasi-listrik-bangunan/">Instalasi Bangunan</a>: ${escHtml(contohPeranS1)}. Rincian peran tiap jalur ada di <a href="/jalur/">direktori jalur karir</a>.</p>`,
       },
@@ -1014,7 +1014,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah ada Live Class atau hanya video rekaman?',
-        a: 'Keduanya. Setiap modul memiliki video rekaman, materi PPT, dan quiz hingga 20 soal. Selain itu ada Live Class virtual via Zoom setiap 3 hari sekali, dipandu Founder Dr. Qashtalani Haramaini atau Co-Founder Farda Najih untuk jalur K3, Auditor, dan Renewable. Live Class gratis untuk member aktif dan direkam bila berhalangan hadir.',
+        a: 'Keduanya. Setiap modul memiliki video rekaman, materi PPT, dan quiz 10 soal. Selain itu ada Live Class virtual via Zoom setiap 3 hari sekali, dipandu Founder Dr. Qashtalani Haramaini atau Co-Founder Farda Najih untuk jalur K3, Auditor, dan Renewable. Live Class gratis untuk member aktif dan direkam bila berhalangan hadir.',
       },
       {
         q: 'Saya bekerja shift, bisa belajar fleksibel?',

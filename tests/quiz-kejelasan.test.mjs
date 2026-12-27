@@ -28,7 +28,10 @@ const KUIS_DIR = path.join(ROOT, 'data/kuis');
 for (const f of (fs.existsSync(KUIS_DIR) ? fs.readdirSync(KUIS_DIR) : []).filter(f => /^S\d+\.js$/.test(f))) {
   vm.runInContext(fs.readFileSync(path.join(KUIS_DIR, f), 'utf8'), ctx, { filename: 'data/kuis/' + f });
 }
-const banks = { 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {}, 'quiz-bank-s6': ctx.window.QUIZ_BANK_S6 || {}, 'kuis-academy': ctx.window.QUIZ_BANK_KUIS || {} };
+for (const f of fs.readdirSync(path.join(ROOT, 'data/kuis-inti')).filter(f => /\.js$/.test(f))) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/kuis-inti', f), 'utf8'), ctx, { filename: 'data/kuis-inti/' + f });
+}
+const banks = { 'kuis-inti': ctx.window.KUIS_INTI || {}, 'quiz-bank': ctx.window.QUIZ_BANK || {}, 'quiz-bank-ext': ctx.window.QUIZ_BANK_EXT || {}, 'quiz-bank-s6': ctx.window.QUIZ_BANK_S6 || {}, 'kuis-academy': ctx.window.QUIZ_BANK_KUIS || {} };
 
 // "PF correction", "correction factor" dsb. sah; yang dicari kalimat orang
 // pertama yang sedang meragukan hitungannya sendiri.

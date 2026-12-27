@@ -6,7 +6,7 @@
 // aplikasi, pengunjung dijanjikan sesuatu yang tidak akan mereka temui. Yang
 // dijaga:
 //   1. sumber: tools/peran-data.mjs membaca data yang sama dengan aplikasi
-//      (jumlah peran, status A/B/C, tiga bagian wajib peran, bagian opsional);
+//      (jumlah peran, status A/B/C, tiga bagian peran, bagian opsional);
 //   2. halaman jalur: setiap peran, unit kerja, proyek akhir, dan skema yang
 //      ada di data tertulis di halaman, lengkap dengan catatan bahwa Electra
 //      bukan lembaga sertifikasi;
@@ -92,7 +92,7 @@ console.log('Halaman SEO vs kurikulum per peran');
 uji('peran-data membaca data yang sama dengan aplikasi', () => {
   assert.equal(RINGKAS.peran, 74, 'jumlah peran di seluruh kurikulum');
   assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
-  assert.deepEqual([...SUSUNAN.wajib], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian wajib tiap peran');
+  assert.deepEqual([...SUSUNAN.bagian], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian tiap peran');
   assert.equal(SUSUNAN.dasar.nama, 'Bekal dasar');
   assert.equal(SUSUNAN.pendalaman.nama, 'Pendalaman');
   assert.equal(SUSUNAN.kit.nama, 'Kit profesi');
@@ -149,9 +149,10 @@ for (const t of dariTemplat) {
       isi.includes('sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar'),
       'kalimat jenis sertifikat tetap ada'
     );
-    for (const b of SUSUNAN.wajib) assert.ok(isi.includes(b), `bagian wajib "${b}" disebut`);
-    assert.ok(/tiga bagian wajib/.test(isi), 'peran punya tiga bagian wajib');
-    assert.ok(/ketiganya mencapai 100%, Sertifikat Kelulusan Pelatihan Electra/.test(isi), 'syarat sertifikat: ketiga bagian 100%');
+    for (const b of SUSUNAN.bagian) assert.ok(isi.includes(b), `bagian "${b}" disebut`);
+    assert.ok(/tiga bagian/.test(isi) && !/bagian wajib/.test(isi), 'peran punya tiga bagian; hanya Teori yang menentukan sertifikat');
+    assert.ok(/Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus \(minimal 70\)/.test(isi), 'syarat sertifikat: semua kuis modul lulus');
+    assert.ok(/Praktik dan Proyek akhir adalah pengayaan/.test(isi) && !/ketiganya mencapai 100%/.test(isi), 'Praktik dan Proyek akhir bukan syarat');
     assert.ok(isi.includes('Menuju Ahli'), 'pie Menuju Ahli disebut');
     for (const b of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(b.nama), `bagian opsional "${b.nama}" disebut`);
     assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
@@ -232,7 +233,7 @@ uji('tidak ada sisa susunan bertahap (tahap bersama, syarat lima modul K3, bagia
   // Halaman topik yang menjelaskan susunan kurikulum memakai susunan baru.
   for (const f of ['platform-belajar-energi/index.html', 'karir-ketenagalistrikan/index.html', 'jalur/index.html', 'manual-book.html']) {
     const isi = teks(baca(f));
-    for (const b of SUSUNAN.wajib) assert.ok(isi.includes(b), `${f}: bagian wajib "${b}" disebut`);
+    for (const b of SUSUNAN.bagian) assert.ok(isi.includes(b), `${f}: bagian "${b}" disebut`);
     assert.ok(isi.includes(SUSUNAN.dasar.nama), `${f}: ${SUSUNAN.dasar.nama} disebut`);
   }
   // Lima modul K3 listrik dasar tetap ada, tetapi bukan syarat sertifikat.
@@ -251,11 +252,11 @@ uji('llms.txt dan llms-full.txt menyebut tiga bagian peran, bagian opsional, dan
   const a = baca('llms.txt');
   const b = baca('llms-full.txt');
   for (const isi of [a, b]) {
-    for (const bagian of SUSUNAN.wajib) assert.ok(isi.includes(bagian), `bagian wajib "${bagian}"`);
-    assert.ok(isi.includes('Peran kerja') && isi.includes('tiga bagian wajib'));
+    for (const bagian of SUSUNAN.bagian) assert.ok(isi.includes(bagian), `bagian "${bagian}"`);
+    assert.ok(isi.includes('Peran kerja') && isi.includes('tiga bagian') && !isi.includes('bagian wajib'));
     for (const o of [SUSUNAN.dasar, SUSUNAN.pendalaman, SUSUNAN.kit]) assert.ok(isi.includes(o.nama), `bagian opsional "${o.nama}"`);
     assert.ok(/tidak dihitung untuk sertifikat/.test(isi), 'bagian opsional tidak dihitung untuk sertifikat');
-    assert.ok(/100%,\s+Sertifikat Kelulusan Pelatihan Electra/.test(isi), 'sertifikat terbit saat ketiga bagian 100%');
+    assert.ok(/Sertifikat Kelulusan\s+Pelatihan Electra untuk peran itu terbit begitu semua kuis modul/.test(isi), 'sertifikat terbit saat semua kuis modul lulus');
     // Mesin AI diberi tahu terang bahwa susunan bertahap dan syarat lima modul
     // K3 sudah tidak berlaku.
     assert.ok(/[Ss]udah tidak dipakai[\s\S]{0,400}syarat lulus lima modul K3 listrik/.test(isi), 'catatan: syarat lima modul K3 sudah tidak dipakai');

@@ -74,12 +74,13 @@ const kodeUnit = (unit) => unik((unit || []).flatMap((u) => u.modul || []));
 
 /**
  * Susunan satu peran. Tidak ada tahap bersama: tiap jalur langsung berisi
- * peran kerja. Yang wajib untuk sertifikat pelatihan hanya tiga bagian peran
- * (Teori, Praktik, Proyek akhir). Bekal dasar, Pendalaman, dan Kit profesi
+ * peran kerja, dan tiap peran punya tiga bagian (Teori, Praktik, Proyek akhir).
+ * Sertifikat pelatihan ditentukan Teori saja: semua kuis modul unit kerja lulus.
+ * Praktik dan Proyek akhir pengayaan. Bekal dasar, Pendalaman, dan Kit profesi
  * ada di dalam halaman Teori peran sebagai bagian opsional.
  */
 export const SUSUNAN = {
-  wajib: ['Teori', 'Praktik', 'Proyek akhir'],
+  bagian: ['Teori', 'Praktik', 'Proyek akhir'],
   dasar: { nama: K.dasar.nama, untuk: K.dasar.untuk },
   pendalaman: { nama: K.pendalaman.nama, untuk: K.pendalaman.untuk },
   kit: { nama: K.kit.nama, untuk: K.kit.untuk },

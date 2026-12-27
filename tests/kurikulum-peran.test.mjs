@@ -126,7 +126,7 @@ assert.equal(jumlahPeran, 74, 'jumlah peran kerja (ubah angka ini bila daftar pe
 // Sejak susunan beracuan skema resmi, unit kerja tanpa modul sudah dilebur
 // ke unit lain; daftar ini kosong dan harus tetap kosong.
 sama(kosong.sort(), [], 'daftar unit kerja tanpa modul');
-// Peran tanpa lab berpanduan lulus lewat Teori + Proyek akhir; daftarnya juga dikunci.
+// Daftar peran tanpa lab berpanduan juga dikunci (lab hanya pengayaan).
 sama(tanpaLab.sort(), ['S11 P4', 'S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
 // Sebaran status sertifikasi dikunci supaya label "Ada uji resmi" tidak
 // bertambah tanpa pemeriksaan sumber. Ubah angka ini bila datanya memang diperbarui.
@@ -277,9 +277,9 @@ assert.match(verif, /<script src="\/data\/kurikulum-peran\.js\?v=\d+"><\/script>
   vm.runInContext(skrip, v);
   const p1 = K.academy.S1.peran[0];
   const a = v.labelLevel('LULUS-P1', 'S1');
-  assert(a.includes(`peran kerja ${p1.nama}`) && a.includes('Electrical Installation Academy') && /Proyek akhir mandiri/.test(a) && /bukan sertifikat kompetensi BNSP/.test(a), a);
-  assert.match(v.labelLevel('LULUS-L3', 'S6'), /Kelulusan Pelatihan \(Teori \+ Praktik\) — Energy Audit Academy · skema L3[\s\S]*bukan sertifikat kompetensi BNSP/);
-  assert.match(v.labelLevel('LULUS', 'S3'), /Kelulusan Pelatihan \(Teori \+ Praktik\) — Distribution Academy<br>/);
+  assert(a.includes(`peran kerja ${p1.nama}`) && a.includes('Electrical Installation Academy') && !/Teori \+ Praktik/.test(a) && /bukan sertifikat kompetensi BNSP/.test(a), a);
+  assert.match(v.labelLevel('LULUS-L3', 'S6'), /Kelulusan Pelatihan — Energy Audit Academy · skema L3[\s\S]*bukan sertifikat kompetensi BNSP/);
+  assert.match(v.labelLevel('LULUS', 'S3'), /Kelulusan Pelatihan — Distribution Academy<br>/);
   assert.equal(v.labelLevel('F0', 'S1'), 'Gerbang Keselamatan — semua jalur', 'sertifikat tahap lama tetap terbaca');
   assert.equal(v.labelLevel('P1', 'S1'), `${p1.nama} — Electrical Installation Academy`);
   assert.equal(v.labelLevel('L3', 'S6'), 'L3 — Energy Audit Academy', 'sertifikat tingkat lama tetap terbaca');
