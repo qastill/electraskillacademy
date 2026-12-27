@@ -263,7 +263,7 @@
       tujuan: unit.map(u => u.nama), proyek: t.proyek || '',
       sasaran: (SASARAN[t.jenjang] || SASARAN.E).replace('{peran}', t.name),
       prasyarat: sebelum.length ? `Disarankan sudah menuntaskan peran ${sebelum.map(p => p.name).join(' atau ')}, atau punya pengalaman setara.`
-        : unit.length ? 'Tidak ada. Kalau dasarnya belum kuat, mulai dari Bekal dasar yang tersedia di dalam peran ini (opsional).'
+        : unit.length ? 'Tidak ada. Kalau dasarnya belum kuat, mulai dari peran pertama di Academy ini.'
         : 'Tidak ada syarat formal. Pengalaman kerja di bidang ini membantu.',
       unit: unit.length, modul: (o.modules || []).length, jp, lab, jamTeori, jamLab, jamProyek, jam,
       minggu: Math.max(1, Math.ceil(jam / JAM_PER_MINGGU)),

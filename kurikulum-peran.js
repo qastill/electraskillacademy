@@ -22,6 +22,9 @@
  * Kode modul tidak berubah, sehingga progres lama peserta tetap terhitung.
  * Tingkat lama tiap modul disimpan di `levelAsli`.
  *
+ * Selama ESA_KURIKULUM.tampilOpsional bernilai false, kedua bagian opsional itu
+ * disembunyikan (lihat 1b) dan peserta hanya melihat modul unit kerja.
+ *
  * WAJIB dimuat sesudah data/app-data.js dan data/kurikulum-peran.js, dan
  * sebelum skrip aplikasi di index.html, karena kode aplikasi membaca
  * CURRICULUM, LEVEL_OVERRIDES, dan TRACK_EXTRA yang sudah disusun ulang.
@@ -161,6 +164,46 @@
     TRACK_EXTRA[t] = Object.assign({}, TRACK_EXTRA[t], { customStages: true, skipCommon: true, peran: true, rumpun: A.rumpun });
     TAHAP[t] = daftar;
   }
+
+  // ---------------------------------------------------------------
+  // 1b. Modul opsional disembunyikan (ESA_KURIKULUM.tampilOpsional: false)
+  // ---------------------------------------------------------------
+  // CURRICULUM hanya menyisakan modul unit kerja, jadi katalog, pencarian,
+  // jadwal, dan hitungan modul otomatis sama dengan kurikulum per peran.
+  // Susunan lengkapnya disimpan untuk yang tetap memerlukannya: transkrip dan
+  // sertifikat lama, kuis, serta status gratis modul fondasi.
+  const LENGKAP = {};
+  for (const k of Object.keys(CURRICULUM)) LENGKAP[k] = CURRICULUM[k].slice();
+  const tampilOpsional = K.tampilOpsional !== false;
+  if (!tampilOpsional) {
+    for (const t of Object.keys(TAHAP)) {
+      TAHAP[t].filter((s) => s.jenis === 'opsional').forEach((s) => { delete LEVEL_OVERRIDES[`${t}_${s.id}`]; });
+      TAHAP[t] = TAHAP[t].filter((s) => s.jenis === 'peran');
+      TAHAP[t].forEach((s) => { s.dasar = []; s.lanjut = []; });
+      const peran = new Set(TAHAP[t].map((s) => s.id));
+      CURRICULUM[t] = CURRICULUM[t].filter((m) => peran.has(m.level));
+    }
+    // Fondasi lama: yang dipakai unit kerja sudah tampil di dalam perannya.
+    CURRICULUM.L1 = [];
+    CURRICULUM.L2 = [];
+  }
+  window.esaTampilOpsional = () => tampilOpsional;
+  // Susunan lengkap satu jalur, termasuk modul yang disembunyikan.
+  window.esaModulLengkap = (k) => LENGKAP[k] || [];
+  // Jalur asal dan data modul menurut kodenya, tersembunyi atau tidak.
+  window.esaAsalModul = (code) => (asal.has(code) ? asal.get(code).jalur : null);
+  window.esaModulKode = (code) => (asal.has(code) ? asal.get(code).m : null);
+  // Tempat modul itu tampil sekarang: jalur asalnya dulu, lalu peran lain
+  // yang meminjamnya. null bila modulnya sedang disembunyikan.
+  window.esaTempatModul = (code) => {
+    const a = window.esaAsalModul(code);
+    if (!a) return null;
+    for (const t of [a, ...Object.keys(CURRICULUM).filter((k) => k !== a)]) {
+      const m = (CURRICULUM[t] || []).find((x) => x.code === code);
+      if (m) return { track: t, level: t === 'L1' || t === 'L2' ? t : m.level };
+    }
+    return null;
+  };
 
   // ---------------------------------------------------------------
   // 2. Pembaca struktur

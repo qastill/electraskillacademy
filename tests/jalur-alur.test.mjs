@@ -9,8 +9,8 @@
 //   layar pertama : peran/skema/paket saja + pie "Menuju Ahli"
 //   peran         : Teori / Praktik / Proyek akhir + pie progres → materi
 // Tidak ada tahap bersama (Fondasi & Keselamatan, Lanjutan) dan tidak ada
-// kartu Sertifikasi. Bekal dasar, Pendalaman, dan Kit profesi tampil di
-// halaman Teori peran sebagai bagian opsional.
+// kartu Sertifikasi. Modul opsional (Bekal dasar, Pendalaman, Kit profesi)
+// disembunyikan, jadi halaman Teori hanya berisi modul unit kerja.
 // Yang dijaga:
 //   1. di setiap Academy, SEMUA layar pilihan (layar pertama dan
 //      Teori/Praktik tiap peran) muat di layar desktop, laptop pendek, dan
@@ -164,17 +164,15 @@ for (const [nama, ukuran] of UKURAN) {
   cek('S1: tiga pie progres (Teori, Praktik, Proyek akhir) mulai dari 0%', k.pie.length === 3 && k.pie.map(x => x.split(':')[0]).join() === 'Teori,Praktik,Proyek akhir' && k.pie.every(x => /: 0%/.test(x)), JSON.stringify(k.pie));
   k = await klik('.jl-kartu-bagian[data-bagian="teori"]');
   cek('S1: Teori peran → modul dikelompokkan per unit kerja', k.langkah === 'materi' && k.modul === P1.modul && k.unit === P1.unit && k.lab === 0, `${k.modul}/${P1.modul} modul, ${k.unit}/${P1.unit} unit`);
-  cek('S1: Teori memuat tiga bagian opsional (bekal dasar tertutup, pendalaman, kit)', k.ops.map(o => o.id).join() === 'dasar,pendalaman,kit' && k.ops.every(o => o.n > 0 && o.tanda === 'Opsional') && !k.ops[0].buka, JSON.stringify(k.ops));
-  cek('S1: halaman Teori tanpa modul K3 dasar (1.07–1.11)', !k.kode.some(c => ['1.07', '1.08', '1.09', '1.10', '1.11'].includes(c)) && k.kode.filter(Boolean).length > P1.modul, k.kode.join());
+  cek('S1: Teori hanya berisi modul unit kerja, tanpa bagian opsional', k.ops.length === 0 && k.kode.filter(Boolean).length === P1.modul, JSON.stringify({ ops: k.ops, kode: k.kode.length }));
   cek('S1: sakelar hanya Teori, Praktik, Proyek', k.sakelar.join() === 'Teori,Praktik,Proyek', k.sakelar.join());
-  // Modul bekal dasar dibuka dengan tingkatnya sendiri (B0), lalu kembali ke daftar yang sama.
-  await p.click('.esa-ops[data-ops="dasar"] summary'); await p.waitForTimeout(150);
-  await p.click('.esa-ops[data-ops="dasar"] .crs-card, .esa-ops[data-ops="dasar"] .module-card'); await p.waitForTimeout(500);
-  const bekal = await p.evaluate(() => ({ tampil: document.getElementById('view-modul').classList.contains('active'), jejak: document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' ') }));
-  cek('S1: modul bekal dasar terbuka dan jejaknya menyebut Bekal dasar', bekal.tampil && /Bekal dasar/i.test(bekal.jejak), JSON.stringify(bekal));
+  // Modul dari fondasi lama yang dipakai peran ini dibuka sebagai modul peran.
+  await p.evaluate(() => openModul('1.18', 'S1', 'P1')); await p.waitForTimeout(500);
+  const pinjam = await p.evaluate(() => ({ tampil: document.getElementById('view-modul').classList.contains('active'), jejak: document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' ') }));
+  cek('S1: modul fondasi lama terbuka dan jejaknya menyebut nama peran', pinjam.tampil && /Teknisi Instalasi Bangunan/i.test(pinjam.jejak), JSON.stringify(pinjam));
   await p.evaluate(() => openJalur('S1', { pertahankan: true })); await p.waitForTimeout(200);
   k = await keadaan(p);
-  cek('S1: kembali dari modul bekal tetap di Teori peran', k.langkah === 'materi' && k.unit === P1.unit);
+  cek('S1: kembali dari modul tetap di Teori peran', k.langkah === 'materi' && k.unit === P1.unit);
   k = await klik('.jl-kepala .jl-kembali');
   cek('S1: kembali ke pilihan Teori/Praktik/Proyek', k.langkah === 'bagian');
   k = await klik('.jl-kartu-bagian[data-bagian="praktik"]');

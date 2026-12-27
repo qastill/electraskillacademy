@@ -43,6 +43,11 @@
  * unit kerja tanpa modul, dan modul K3 dasar tidak masuk ke peran.
  */
 window.ESA_KURIKULUM = {
+  // Modul opsional (Bekal dasar, Pendalaman, Kit profesi, dan fondasi lama
+  // L1/L2 yang tidak dipakai unit kerja) disembunyikan dari situs: peserta
+  // hanya melihat modul unit kerja, yaitu modul yang menentukan sertifikat.
+  // Modulnya tidak dihapus. Ubah ke true untuk menampilkannya lagi.
+  tampilOpsional: false,
   // Nama rumpun masih dibaca verify.html untuk sertifikat tahap lama.
   rumpun: {
     L: { nama: 'Teknik Lapangan' },

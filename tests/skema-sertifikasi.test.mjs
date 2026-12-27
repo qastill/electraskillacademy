@@ -70,8 +70,9 @@ const dipakai = new Set(), lspDipakai = new Set();
 const hitung = { baris: 0, ada: 0, sebagian: 0, kosong: 0 };
 for (const [t, a] of Object.entries(K.academy)) {
   // Peta boleh menunjuk modul Academy itu atau modul dasar kelistrikan
-  // (L1/L2) yang ada di katalog: modul dasar tidak lagi ditempel ke tiap jalur.
-  const kodeModul = new Set([...c.CURRICULUM[t], ...c.CURRICULUM.L1, ...c.CURRICULUM.L2].map((m) => m.code));
+  // (L1/L2), termasuk modul opsional yang sedang disembunyikan: peta ini arsip
+  // riset dan tidak ditampilkan ke peserta.
+  const kodeModul = new Set([...c.esaModulLengkap(t), ...c.esaModulLengkap('L1'), ...c.esaModulLengkap('L2')].map((m) => m.code));
   for (const p of a.peran) {
     for (const k of p.sertifikasi.skema) {
       if (k.lsp) { assert(D.lsp[k.lsp], `${t} ${p.id}: lembaga ${k.lsp} ada di daftar`); lspDipakai.add(k.lsp); }

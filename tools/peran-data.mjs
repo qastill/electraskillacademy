@@ -76,15 +76,17 @@ const kodeUnit = (unit) => unik((unit || []).flatMap((u) => u.modul || []));
  * Susunan satu peran. Tidak ada tahap bersama: tiap jalur langsung berisi
  * peran kerja, dan tiap peran punya tiga bagian (Teori, Praktik, Proyek akhir).
  * Sertifikat pelatihan ditentukan Teori saja: semua kuis modul unit kerja lulus.
- * Praktik dan Proyek akhir pengayaan. Bekal dasar, Pendalaman, dan Kit profesi
- * ada di dalam halaman Teori peran sebagai bagian opsional.
+ * Praktik dan Proyek akhir pengayaan. Modul di luar unit kerja (Bekal dasar,
+ * Pendalaman, Kit profesi) disembunyikan selama ESA_KURIKULUM.tampilOpsional
+ * bernilai false, jadi halaman publik tidak menyebutnya.
  */
 export const SUSUNAN = {
   bagian: ['Teori', 'Praktik', 'Proyek akhir'],
-  dasar: { nama: K.dasar.nama, untuk: K.dasar.untuk },
-  pendalaman: { nama: K.pendalaman.nama, untuk: K.pendalaman.untuk },
-  kit: { nama: K.kit.nama, untuk: K.kit.untuk },
+  tampilOpsional: K.tampilOpsional !== false,
 };
+if (SUSUNAN.tampilOpsional) {
+  throw new Error('peran-data: tampilOpsional menyala. Halaman publik ditulis untuk kurikulum yang hanya menampilkan modul unit kerja; tulis ulang dulu teks dan angkanya.');
+}
 
 function skemaPeran(s) {
   return (s.skema || []).map((k) => {
@@ -113,8 +115,9 @@ export function peranJalur(id, namaAsli = {}) {
   const a = K.academy[id];
   if (!a) return null;
   const semua = CUR[id] || [];
+  const kodePeran = (p) => (a.asli ? semua.filter((m) => m.level === p.id).map((m) => m.code) : kodeUnit(p.unit));
   const peran = a.peran.map((p) => {
-    const kode = a.asli ? semua.filter((m) => m.level === p.id).map((m) => m.code) : kodeUnit(p.unit);
+    const kode = kodePeran(p);
     const s = p.sertifikasi || { siap: 'C', cocok: 'tiada', skema: [] };
     const skema = skemaPeran(s);
     return {
@@ -136,17 +139,13 @@ export function peranJalur(id, namaAsli = {}) {
       skemaTerbuka: s.siap === 'C' ? [] : skema.filter((k) => k.pintu !== 'X'),
     };
   });
-  // Bekal dasar opsional jalur ini: modul dasar yang relevan dengan bidangnya
-  // dan belum menjadi modul unit kerja salah satu perannya.
-  const inti = new Set(a.asli ? [] : a.peran.flatMap((p) => kodeUnit(p.unit)));
-  const dasar = unik((a.dasar || []).filter((c) => MODUL.has(c) && !inti.has(c)));
   return {
     id,
     asli: !!a.asli,
     acuan: a.acuan || '',
-    dasarModul: dasar.length,
     lab: peran.reduce((n, p) => n + p.lab, 0),
-    modulJalur: semua.length,
+    // Modul yang tampil di jalur ini: gabungan modul semua perannya.
+    modulJalur: unik(a.peran.flatMap(kodePeran)).length,
     peran,
     skemaResmi: peran.reduce((n, p) => n + p.skemaResmi.length, 0),
     skemaTerbuka: peran.reduce((n, p) => n + p.skemaTerbuka.length, 0),
@@ -157,9 +156,12 @@ export function peranJalur(id, namaAsli = {}) {
 export const RINGKAS = (() => {
   const ids = Object.keys(K.academy);
   let peran = 0;
+  const tampil = new Set();
   const siap = { A: 0, B: 0, C: 0 };
   for (const id of ids) {
     for (const p of K.academy[id].peran) {
+      const kode = K.academy[id].asli ? (CUR[id] || []).filter((m) => m.level === p.id).map((m) => m.code) : kodeUnit(p.unit);
+      kode.forEach((c) => tampil.add(c));
       peran += 1;
       const s = (p.sertifikasi || {}).siap || 'C';
       siap[s] = (siap[s] || 0) + 1;
@@ -172,6 +174,7 @@ export const RINGKAS = (() => {
     skema: Object.keys(SKEMA.skema).length,
     lsp: Object.keys(SKEMA.lsp).length,
     dicek: SKEMA.dicek,
-    modul: Object.values(CUR).reduce((n, a) => n + a.length, 0),
+    // Modul yang benar-benar bisa dibuka: modul unit kerja, tanpa hitung ganda.
+    modul: tampil.size,
   };
 })();
