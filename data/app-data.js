@@ -131,7 +131,7 @@ window.TRACK_EXTRA = {
   'S16': { photo: 'https://images.unsplash.com/photo-1565608087341-404b25492fee?auto=format&fit=crop&w=2400&q=85', expertTitle: 'Control & Automation Engineer' },
   'S17': { photo: 'track-art/s17.webp', expertTitle: 'Energy System Modeller', materi: '/data/materi-s17.js', quizSize: 10, quizBank: '/data/quiz-bank-s17.js', quizUrut: true },
   'S18': { photo: 'track-art/s18.webp', expertTitle: 'Nuclear Engineer' },
-  'S19': { photo: 'track-art/s19.webp', expertTitle: 'Energy Policy Analyst', materiModul: '/data/materi-tambahan.js', quizBank: '/data/quiz-bank-tambahan.js' },
+  'S19': { photo: 'track-art/s19.webp', expertTitle: 'Energy Policy Analyst', materiModul: '/data/materi-tambahan.js', materiModulKode: ['6T.11'], quizBank: '/data/quiz-bank-tambahan.js' },
   'S20': { photo: 'track-art/s20.webp', expertTitle: 'Power System Study Engineer' },
   'S21': { photo: 'track-art/s21.webp', expertTitle: 'Geothermal Engineer' },
   'S22': { photo: 'track-art/s22.webp', expertTitle: 'CCUS Engineer' },
@@ -813,17 +813,3 @@ window.FAQ_DATA = [
     a: 'Buka menu <strong>Library</strong> di footer atau via dashboard. Di atas grid ada <em>filter chip</em> per kategori — klik untuk filter buku per spesialisasi (Fondasi, Instalasi, Industri, Otomasi, Pembangkit, Transmisi, Akademik UI, Pemeliharaan, Telekomunikasi, Karir). Klik judul buku → buka langsung file PDF di tab baru. Semua gratis untuk member aktif.' }
 ];
 
-window.SLIDE_TEMPLATES = [
-  { t: 'Pengantar Materi', d: 'Overview topik, tujuan pembelajaran, dan relevansi di industri kelistrikan Indonesia.' },
-  { t: 'Definisi & Konsep Dasar', d: 'Definisi formal, istilah kunci, dan konsep fundamental yang harus dikuasai sebelum lanjut.' },
-  { t: 'Prinsip Kerja', d: 'Penjelasan detail cara kerja, mekanisme, dan alur proses dengan diagram visual.' },
-  { t: 'Komponen & Parameter', d: 'Rincian komponen penting dan parameter teknis yang perlu dipahami.' },
-  { t: 'Rumus & Perhitungan', d: 'Formula-formula penting dan cara menggunakannya dalam kasus nyata.' },
-  { t: 'Standar & Regulasi', d: 'Standar Indonesia (PUIL, SNI), regulasi Kemnaker, SKKNI, dan best practice industri.' },
-  { t: 'Aplikasi di PLN', d: 'Contoh aplikasi nyata di sistem kelistrikan PLN dengan case study spesifik.' },
-  { t: 'Aplikasi di Industri', d: 'Implementasi di industri non-utility: manufaktur, oil & gas, building, dll.' },
-  { t: 'Studi Kasus', d: 'Studi kasus real-world dengan analisis masalah, solusi, dan lesson learned.' },
-  { t: 'Prosedur Kerja Aman', d: 'K3 terkait pekerjaan, APD wajib, dan prosedur LOTO bila relevan.' },
-  { t: 'Summary & Review', d: 'Ringkasan poin-poin penting dari seluruh materi yang sudah dipelajari.' },
-  { t: 'Next Steps', d: 'Modul lanjutan yang direkomendasikan dan resource tambahan untuk pendalaman.' },
-];

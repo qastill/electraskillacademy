@@ -90,7 +90,7 @@ for (const sk of SKEMA) {
     // data/quiz-bank-s6.js yang hanya dimuat untuk modul jalur S6.
     const soalUjikom = soalBank(sk.k, u.k);
     bank[code] = s.pg.filter(q => q.u === u.k).map(q => ({ type: 'theory', q: q.q, opts: q.o, a: q.a, explain: q.x }));
-    if (soalUjikom.length) { bankS6[code] = soalUjikom; materi[code].pendalaman = pendalamanBank(sk.k, u.k); materi[code].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[code].length); materi[code].menitUjian = QUIZ_MINUTES; }
+    if (soalUjikom.length) { bankS6[code] = soalUjikom; materi[code].pendalaman = pendalamanBank(sk.k, u.k); materi[code].jumlahSoal = Math.min(QUIZ_SIZE, soalUjikom.length + bank[code].length); }
     // Panduan tugas DIT (FR.IA.04A): data per unit digabung dengan data kelompok
     // pekerjaannya supaya perender tidak perlu memuat berkas lain.
     const G = ctx.DIT && ctx.DIT[sk.k], kp = G && les.dit ? G.kp.find(x => x.k === les.dit.kp) : null;

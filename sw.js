@@ -70,11 +70,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // /data/*.js (module-media.js, books.js) → NETWORK-FIRST.
+  // /data/*.js dan /data/materi/*.json → NETWORK-FIRST.
   // Data ini sering di-update (tambah video/PPT modul). Cache-first bikin
   // pengunjung lama dapat data basi → modul baru tampil "belum di-upload".
   // Network-first: selalu ambil versi terbaru, fallback ke cache saat offline.
-  if (url.pathname.startsWith('/data/') && url.pathname.endsWith('.js')) {
+  if (url.pathname.startsWith('/data/') && /\.(js|json)$/.test(url.pathname)) {
     e.respondWith(
       fetch(req).then(res => {
         if (res && res.status === 200 && res.type === 'basic') {

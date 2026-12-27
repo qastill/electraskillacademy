@@ -26,13 +26,13 @@ const PAKET = JSON.parse(rd(`${DIR}/paket.json`));
 const JENIS = { konsep: 'pg', hitung: 'calc', kasus: 'case', prosedur: 'pg' };
 const MATERI = '/data/materi-tambahan.js', BANK = '/data/quiz-bank-tambahan.js';
 
-const materi = {}, bank = {}, jalur = new Set();
+const materi = {}, bank = {}, jalur = new Set(), kodeJalur = {};
 for (const R of PAKET.modul) {
   const f = `${DIR}/${R.kode}.json`;
   if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`${f} belum ada`);
   const D = JSON.parse(rd(f));
   if (D.kode !== R.kode || D.judul !== R.judul) throw new Error(`${f}: kode/judul tidak sama dengan paket.json`);
-  jalur.add(R.jalur);
+  jalur.add(R.jalur); (kodeJalur[R.jalur] = kodeJalur[R.jalur] || []).push(R.kode);
   materi[R.kode] = {
     skema: 'tambahan', skemaNama: R.peran, skkni: D.acuan, unitKode: D.acuan, urut: 1, dari: 1, iso: true, unitNama: D.judul,
     kicker: `${R.peran} · Materi lengkap`,
@@ -64,8 +64,8 @@ window.QUIZ_BANK_S6 = Object.assign(window.QUIZ_BANK_S6 || {}, ${JSON.stringify(
     const i = lines.findIndex((l) => new RegExp(`^\\s*'${j}': \\{`).test(l));
     if (i < 0) throw new Error(`TRACK_EXTRA ${j} tidak ditemukan`);
     if (/materi: '/.test(lines[i]) || (/quizBank: '/.test(lines[i]) && !lines[i].includes(BANK))) throw new Error(`${j} sudah punya materi/quizBank sendiri`);
-    let l = lines[i].replace(/, materiModul: '[^']*'/, '').replace(/, quizBank: '[^']*'/, '');
-    l = l.replace(/ \},\s*$/, `, materiModul: '${MATERI}', quizBank: '${BANK}' },`);
+    let l = lines[i].replace(/, materiModul: '[^']*'/, '').replace(/, materiModulKode: \[[^\]]*\]/, '').replace(/, quizBank: '[^']*'/, '');
+    l = l.replace(/ \},\s*$/, `, materiModul: '${MATERI}', materiModulKode: [${kodeJalur[j].map((k) => `'${k}'`).join(', ')}], quizBank: '${BANK}' },`);
     lines[i] = l;
   }
   wr('data/app-data.js', lines.join('\n'));
