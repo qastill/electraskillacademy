@@ -12,14 +12,17 @@
  *
  * Berkas ini hanya berisi KODE modul yang sudah ada; isi modul tidak diubah.
  *   - academy[ID].dasar: bekal dasar opsional untuk bidang itu. Hanya modul
- *     yang relevan; modul K3 listrik dasar (1.07–1.11) tidak dimasukkan ke
- *     peran mana pun kecuali di Academy K3 Listrik, dan tetap bisa dibuka
- *     lewat katalog modul.
+ *     yang relevan. Modul K3 listrik dasar (1.07–1.11) hanya menjadi bekal di
+ *     Academy K3 Listrik, dan menjadi satu unit kerja di empat peran yang skema
+ *     ujinya memuat unit M.71KKK02.015.1 tanpa modul lain yang mengajarkannya
+ *     (S1 P1, S2 P1, S2 P4, S3 P3).
  *   - academy[ID].peran[].unit[]: unit kerja dan modul yang mengajarkannya.
  *     Modul jalur itu yang tidak disebut di unit mana pun otomatis menjadi
  *     pendalaman opsional, dibagi ke peran menurut jenjangnya (lihat
  *     kurikulum-peran.js). Unit boleh meminjam modul Academy lain (mis. PLC
  *     dan SCADA di Industrial); modulnya tidak disalin, kodenya tetap satu.
+ *     Modul pinjaman boleh dipakai lebih dari satu peran di Academy yang sama.
+ *     diLuarRubrik: unit itu tidak menambah kriteria rubrik Proyek akhir.
  *   - kit: modul kit profesi per jenjang peran (P Pelaksana, E Engineer,
  *     A Ahli). `listrik` hanya untuk rumpun teknik lapangan (L).
  *   - academy[ID].rumpun: kelompok bidang (L teknik lapangan, P energi dan
@@ -39,8 +42,9 @@
  *     id perannya tetap L3–L6 dan modulnya tidak dipindah.
  *   - lab: id lab di bagian Praktik peran itu (lihat academy-labs.js).
  * Aturan yang dijaga tests/kurikulum-peran.test.mjs: semua kode ada, satu kode
- * hanya dipakai sekali per Academy, setiap peran punya proyek akhir, tidak ada
- * unit kerja tanpa modul, dan modul K3 dasar tidak masuk ke peran.
+ * milik Academy hanya dipakai sekali di Academy itu, setiap peran punya proyek
+ * akhir, tidak ada unit kerja tanpa modul, dan modul K3 dasar hanya ada di empat
+ * peran di atas.
  */
 window.ESA_KURIKULUM = {
   // Modul opsional (Bekal dasar, Pendalaman, Kit profesi, dan fondasi lama
@@ -86,7 +90,8 @@ window.ESA_KURIKULUM = {
           { nama: "Merakit dan memasang PHB", modul: ["2.04","2.05"] },
           { nama: "Memasang pembumian dan SPD", modul: ["3A.05","3A.06"] },
           { nama: "Menguji instalasi (isolasi, kontinuitas, RCD, impedansi loop)", modul: ["1.13","1.14","3A.13"] },
-          { nama: "Menyusun as-built dan menyiapkan uji SLO", modul: ["2.22","3A.15"] }
+          { nama: "Menyusun as-built dan menyiapkan uji SLO", modul: ["2.22","3A.15"] },
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Domestik", sid: '33937', unit: 5, lsp: "teknik-listrik" },
@@ -138,7 +143,8 @@ window.ESA_KURIKULUM = {
           { nama: "Mengatur dan mengoperasikan VSD", modul: ["3B.07"] },
           { nama: "Memelihara panel dan MCC secara preventif", modul: ["3B.16"] },
           { nama: "Mencari gangguan rangkaian kontrol motor", modul: ["2.12","3B.20"] },
-          { nama: "Memeriksa panel dengan termografi", modul: ["3B.17"] }
+          { nama: "Memeriksa panel dengan termografi", modul: ["3B.17"] },
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Industri-Non PLC", sid: '33939', unit: 5, lsp: "teknik-listrik" },
@@ -179,7 +185,8 @@ window.ESA_KURIKULUM = {
           { nama: "Mewiring panel PLC", modul: ["3Q.04","3Q.07"] },
           { nama: "Memprogram PLC dasar (ladder)", modul: ["3Q.06","3Q.08"] },
           { nama: "Membuat tampilan HMI dasar", modul: ["3Q.13"] },
-          { nama: "Membangun SCADA dan historian", modul: ["4Q.05","4Q.06"] }
+          { nama: "Membangun SCADA dan historian", modul: ["4Q.05","4Q.06"] },
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Industri Otomasi-PLC", sid: '33940', unit: 5, lsp: "teknik-listrik" },
@@ -226,7 +233,8 @@ window.ESA_KURIKULUM = {
           { nama: "Mengoperasikan SCADA/DMS dan FDIR", modul: ["4C.05","4C.07","4C.08"] },
           { nama: "Merencanakan smart grid dan AMI", modul: ["4C.17","5C.05","5C.06"] },
           { nama: "Menyusun rencana investasi jaringan", modul: ["5C.02","5C.14"] },
-          { nama: "Mengelola kinerja unit layanan", modul: ["3C.26","4C.12"] }
+          { nama: "Mengelola kinerja unit layanan", modul: ["3C.26","4C.12"] },
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
         ],
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK distribusi: pengoperasian SCADA dan telekomunikasi", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." },

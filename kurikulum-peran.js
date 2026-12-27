@@ -97,11 +97,11 @@
       // 1) Modul unit kerja → peran.
       const peta = new Map();
       A.peran.forEach((p) => p.unit.forEach((u, i) => u.modul.forEach((c) => {
-        if (peta.has(c)) return;
-        peta.set(c, { level: p.id, unit: i });
         // Unit kerja boleh memakai modul fondasi lama (mis. PHB untuk teknisi
         // instalasi); modul itu disalin ke peran ini dengan kode yang sama.
-        if (!punya.has(c)) { const x = salin(c, p.id, i, t); if (x) pinjaman.push(x); }
+        // Modul pinjaman boleh dipakai beberapa peran: tiap peran satu salinan.
+        if (!punya.has(c) && !pinjaman.some((m) => m.code === c && m.level === p.id)) { const x = salin(c, p.id, i, t); if (x) pinjaman.push(x); }
+        if (!peta.has(c)) peta.set(c, { level: p.id, unit: i });
       })));
       // 2) Bekal dasar bidang (opsional). Yang sudah jadi modul unit tidak diulang.
       const dasar = unik(A.dasar || []).filter((c) => !peta.has(c) && asal.has(c));
@@ -123,9 +123,9 @@
       // Modul peran diurutkan menurut unit kerjanya (dasar dulu), supaya
       // "Mulai modul 1" membuka unit 1, bukan urutan kode lama.
       const urutan = new Map();
-      A.peran.forEach((p, pi) => p.unit.forEach((u, ui) => u.modul.forEach((c, ci) => { if (!urutan.has(c)) urutan.set(c, pi * 1e4 + ui * 100 + ci); })));
+      A.peran.forEach((p, pi) => p.unit.forEach((u, ui) => u.modul.forEach((c, ci) => { const k = `${p.id}|${c}`; if (!urutan.has(k)) urutan.set(k, pi * 1e4 + ui * 100 + ci); })));
       const inti = [...pinjaman, ...milikAsli.filter((m) => peta.has(m.code))]
-        .map((m, i) => [m, i]).sort((a, b) => (urutan.get(a[0].code) - urutan.get(b[0].code)) || (a[1] - b[1])).map((x) => x[0]);
+        .map((m, i) => [m, i]).sort((a, b) => (urutan.get(`${a[0].level}|${a[0].code}`) - urutan.get(`${b[0].level}|${b[0].code}`)) || (a[1] - b[1])).map((x) => x[0]);
       const urutDasar = (m) => dasar.indexOf(m.code);
       const semuaDasar = [...luarDasar, ...milikAsli.filter((m) => m.level === 'B0')].sort((a, b) => urutDasar(a) - urutDasar(b));
       const dalam = milikAsli.filter((m) => m.level === 'D1');
@@ -144,12 +144,13 @@
 
     const daftar = [
       ...A.peran.map((p) => {
-        const kriteria = p.kriteria || (p.unit || []).map((u) => u.nama);
+        const namaUnit = (p.unit || []).map((u) => u.nama);
+        const kriteria = p.kriteria || (p.unit || []).filter((u) => !u.diLuarRubrik).map((u) => u.nama);
         return Object.assign({}, lama(p.id), {
           id: p.id, jenis: 'peran', jenjang: p.jenjang, proyek: p.proyek, kriteria, lab: p.lab,
           name: (A.asli && lama(p.id).name) || p.nama,
-          subtitle: (A.asli && lama(p.id).subtitle) || `${JENJANG[p.jenjang]} · ${kriteria.length} unit kerja`,
-          untuk: (A.asli && lama(p.id).untuk) || p.untuk || ringkasUnit(kriteria),
+          subtitle: (A.asli && lama(p.id).subtitle) || `${JENJANG[p.jenjang]} · ${namaUnit.length || kriteria.length} unit kerja`,
+          untuk: (A.asli && lama(p.id).untuk) || p.untuk || ringkasUnit(namaUnit.length ? namaUnit : kriteria),
           unit: A.asli ? null : p.unit,
           dasar: dasarPeran[p.id] || [], lanjut: lanjutPeran[p.id] || []
         });

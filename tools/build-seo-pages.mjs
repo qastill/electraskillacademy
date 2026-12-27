@@ -540,6 +540,9 @@ function kalimatSertifikasi(p) {
   return `${p.nama}: ${ringkasSertifikasi(p)}.`;
 }
 
+/** Peran yang memuat unit kerja K3 dasar (modul 1.07–1.11) di data/kurikulum-peran.js. */
+const PERAN_K3 = 'Teknisi Instalasi Bangunan, Teknisi Listrik Industri, Teknisi Listrik Industri Otomasi, dan Ahli Operasi Distribusi';
+
 /** Catatan baku peta sertifikasi. Peta ini hanya tampil di halaman publik. */
 const CATATAN_SERTIFIKASI = `Electra bukan lembaga sertifikasi. Sertifikat yang terbit di sini adalah sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP atau sertifikat auditor terdaftar. Kecocokan modul dengan skema dinilai dari judul unit kompetensinya, belum per kriteria unjuk kerja, jadi pakailah sebagai peta belajar, bukan jaminan lulus. Data lembaga dan unit diambil dari laman BNSP pada ${tgl(RINGKAS.dicek)}; syarat, biaya, jadwal, dan keputusan kompeten ditetapkan lembaga penguji, jadi pastikan lagi ke lembaganya sebelum mendaftar.`;
 
@@ -1340,7 +1343,8 @@ Materi ditinjau minimal setiap 6 bulan.
   Profesional, Advance, Expertise, Consultant, susunan bertahap (tahap fondasi dan
   keselamatan, tahap peran kerja, tahap lanjutan), dan syarat lulus lima modul K3 listrik
   (dulu disebut gerbang keselamatan) sebelum sertifikat peran terbit. Jangan menyebut
-  tahap atau syarat itu sebagai struktur yang berlaku.
+  tahap atau syarat itu sebagai struktur yang berlaku. Lima modul K3 listrik itu kini hanya menjadi satu
+  unit kerja di empat peran: ${PERAN_K3}.
 - Peta sertifikasi hanya tampil di halaman publik (halaman jalur dan halaman sertifikasi),
   bukan di dalam aplikasi. Tiap peran diberi salah satu dari tiga status:
   "${SIAP.A}", "${SIAP.B}", atau "${SIAP.C}". Peta ini petunjuk arah, bukan
@@ -1473,7 +1477,8 @@ Progres ditampilkan sebagai pie chart: Teori, Praktik, dan Proyek akhir di halam
 
 Sudah tidak dipakai: susunan bertahap (tahap fondasi dan keselamatan, tahap peran kerja, tahap
 lanjutan) dan syarat lulus lima modul K3 listrik (dulu disebut gerbang keselamatan) sebelum
-sertifikat peran terbit.
+sertifikat peran terbit. Lima modul K3 listrik itu kini hanya menjadi satu unit kerja di empat peran:
+${PERAN_K3}.
 
 ## Peta sertifikasi resmi
 
