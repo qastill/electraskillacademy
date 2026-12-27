@@ -74,6 +74,8 @@ if (BASE) {
       const ada = await p.waitForSelector(`#esa-materi-block[data-kode="${kode}"]`, { state: 'attached', timeout: 20000 }).then(() => true, () => false);
       cek(ada, `${lebar}px: ${kode} di ${jalur} punya materi`);
       if (!ada) continue;
+      // Seperti peserta: buka tab Materi dulu. Di layar lebar panelnya tersembunyi sebelum itu.
+      await p.evaluate(() => document.getElementById('tab-slides-label').closest('button').click());
       const r = await p.evaluate(async () => {
         const id = document.querySelector('#esa-materi-block .esa-panel svg.esa-mind').closest('.esa-panel').id;
         esaPop(id);

@@ -310,7 +310,8 @@ window.ACUAN_S6_INDEX = window.ACUAN_S6_INDEX || [];
     if (dlgM && dlgM.hasAttribute('data-tutup-dari-back')) dlgM.removeAttribute('data-tutup-dari-back'); else lepasRiwayat();
     if (dlgM) dlgM.querySelector('.esa-pop-bingkai').classList.remove('ai-buka');
     if (!document.querySelector('dialog.esa-pop[open]')) document.documentElement.classList.remove('esa-pop-buka');
-    if (!blok) return;
+    // Peristiwa close datang terlambat: bila jendela sudah dibuka lagi, jangan kosongkan isinya.
+    if (!blok || (dlgM && dlgM.open)) return;
     kembalikan(blok);
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     const t = blok.querySelector('.esa-tile[data-p="' + st.ids[st.i] + '"]');

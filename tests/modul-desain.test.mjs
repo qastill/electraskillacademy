@@ -47,8 +47,10 @@ const kepalaAI = potong('<div class="ai-tutor-header">', '<div class="ai-tutor-m
 for (const [nama, isi] of [['deretan tab', tabs.replace(/<span id="esa-bookmark-icon"[^>]*>.*?<\/span>/, '')], ['navigasi bawah', nav], ['kepala Asisten', kepalaAI]])
   assert.ok(!emoji.test(isi), nama + ' tidak boleh memakai emoji: ' + (isi.match(emoji) || [''])[0]);
 assert.ok(!/data-judul="[^"]*\p{Extended_Pictographic}/u.test(html), 'judul panel (data-judul) tanpa emoji');
-const labelTab = potong('function esaLabelTabMateri', '\n}');
-assert.ok(!emoji.test(labelTab), 'esaLabelTabMateri tidak boleh menulis emoji ke ikon tab');
+// Label dan ikon tab Materi kini tetap (setiap modul punya materi), jadi isinya sudah
+// tercakup pemeriksaan deretan tab di atas. Pastikan tidak ada skrip yang menimpanya.
+assert.match(tabs, /id="tab-slides-label"[^>]*>Materi &amp; Mind Map</, 'tab bernama Materi & Mind Map');
+assert.ok(!/getElementById\('tab-slides-(icon|label)'\)/.test(html), 'skrip tidak boleh menimpa ikon atau label tab Materi');
 
 // 4. Tombol aksi berlabel
 const aksi = tabs.match(/<button[^>]*class="modul-aksi-btn"[\s\S]*?<\/button>/g) || [];
