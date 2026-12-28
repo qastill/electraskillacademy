@@ -94,6 +94,26 @@ if (BASE) {
     cek(terbuka, `${nama}: tautan #praktik/${id} langsung membuka lab`);
     await p2.goBack(); await p2.waitForTimeout(300);
     cek(await p2.evaluate(() => !document.getElementById('sim-modal').classList.contains('active')), `${nama}: Kembali dari tautan langsung menutup lab`);
+
+    // Kembali selagi "Menyiapkan lab…": unduhan kode lab yang selesai belakangan
+    // tidak boleh membuka lagi lab yang sudah ditutup. Unduhannya ditahan supaya
+    // urutannya pasti, bukan bergantung pada kecepatan mesin.
+    const p3 = await b.newPage({ viewport: vp });
+    p3.on('pageerror', (e) => err.push(e.message));
+    let lepas; const tahan = new Promise((r) => { lepas = r; });
+    await p3.route('**/data/sim-builders.js*', async (r) => { await tahan; await r.continue(); });
+    await p3.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await p3.waitForFunction(() => typeof SIMULATORS !== 'undefined' && typeof openSimulator === 'function', null, { timeout: 20000 });
+    const buka3 = () => p3.evaluate(() => document.getElementById('sim-modal').classList.contains('active'));
+    await p3.evaluate((i) => openSimulator(i), id);
+    cek(await buka3() && await p3.locator('.sim-page-loading').count() === 1, `${nama}: lab langsung terbuka dengan tulisan menyiapkan`);
+    await p3.evaluate(() => history.back());
+    await p3.waitForFunction(() => !document.getElementById('sim-modal').classList.contains('active'), null, { timeout: 10000 });
+    lepas();
+    await p3.waitForFunction(() => window.SIM_BUILDERS && window.LAB_PANDUAN && !window.__esaSBloading, null, { timeout: 20000 });
+    await p3.waitForTimeout(200);
+    cek(!(await buka3()) && await p3.evaluate(() => location.hash) === '', `${nama}: lab yang ditutup saat masih disiapkan tidak terbuka lagi sendiri`);
+    await p3.close();
     cek(err.length === 0, `${nama}: tanpa galat JS (${err.join(' | ')})`);
     await p2.close(); await p.close();
   }

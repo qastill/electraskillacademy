@@ -4017,7 +4017,7 @@ html.esa-pop-buka{overflow:hidden}
 
 
 <script src="/data/app-data.js"></script>
-<script src="/data/module-thumbs.js?v=4"></script>
+<script src="/data/module-thumbs.js?v=5"></script>
 <script src="/academy-names.js?v=4"></script>
 <script src="/data/kurikulum-peran.js?v=8"></script>
 <script src="/kurikulum-peran.js?v=6"></script>
@@ -6292,8 +6292,11 @@ function openSimulator(simId) {
   // ulang begitu berkasnya siap.
   if (!window.SIM_BUILDERS || !window.LAB_PANDUAN) {
     content.innerHTML = '<div class="sim-page-loading">Menyiapkan lab…</div>';
+    const tunggu = content.firstElementChild;
     esaSimBuka(sim.name, 'Praktik', simId);
-    esaLoadSimBuilders(function () { openSimulator(simId); });
+    // Kalau peserta sudah menekan Kembali atau membuka lab lain selagi menunggu,
+    // tulisan itu sudah hilang: jangan buka lab ini lagi.
+    esaLoadSimBuilders(function () { if (content.contains(tunggu)) openSimulator(simId); });
     return;
   }
 
