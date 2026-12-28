@@ -42,6 +42,7 @@ node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhos
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
+node tests/unduh-sertifikat.test.mjs # BASE=http://127.0.0.1:8080
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
 node tests/kurikulum-peran.test.mjs  # tanpa browser: kurikulum per peran kerja (data, mesin, cadangan, verifikasi)
 node tests/skema-sertifikasi.test.mjs # tanpa browser: data skema resmi (lembaga, peta unit → modul) dan penjaga bahwa aplikasi tidak lagi memuat panel Sertifikasi
@@ -393,6 +394,14 @@ diperbarui. Kaitan dibuat dari judul unit, belum per kriteria unjuk kerja.
 Data dibangun dari laman skema dan lembaga BNSP (tanggal pemeriksaan tercatat
 di `ESA_SKEMA.dicek`). Lisensi lembaga punya masa berlaku, jadi data ini perlu
 diperiksa ulang berkala.
+
+### `unduh-sertifikat.test.mjs` — sertifikat terunduh sekali klik
+
+PDF dulu dibuat setelah tombol diklik. Di Safari izin klik kedaluwarsa setelah
+kira-kira 5 detik, jadi unduhan yang menyusul ditolak diam-diam. Tes ini
+memastikan PDF sudah jadi sebelum diklik (tombolnya tautan `blob:` biasa),
+sumber luar yang macet tidak menahannya, pustakanya datang dari situs sendiri,
+dan klik yang terlalu cepat tetap berbuah unduhan.
 
 ### `kelulusan.test.mjs` — selebrasi dan sertifikat Kelulusan Pelatihan
 Kelulusan Pelatihan terbit begitu semua kuis modul satu satuan lulus (≥70):

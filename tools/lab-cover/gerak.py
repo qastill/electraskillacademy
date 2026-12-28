@@ -93,6 +93,7 @@ def film(id, keluar, W, H, N, sampel):
     f, bg, az, el, kw = adegan.A[id]; parts.reset(); LAKU.clear(); f()
     os.makedirs(keluar, exist_ok=True); s = bpy.context.scene; s.render.use_persistent_data = True
     parts.render(f'{keluar}/000.png', adegan.BG[bg], az, el, **{**dict(W=W, H=H, samples=sampel), **kw})
+    c = s.cycles; c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 3, 2, 2; c.denoising_prefilter = 'FAST'   # bingkai 0 tetap mutu penuh
     q = [o.matrix_world @ Vector(b) for o in parts.ISI for b in o.bound_box]; mid = Vector([(min(v[i] for v in q)+max(v[i] for v in q))/2 for i in range(3)])
     cam = s.camera; a0, e0 = math.radians(az), math.radians(el)
     arah = lambda a, e: Vector((math.sin(a)*math.cos(e), -math.cos(a)*math.cos(e), math.sin(e)))
@@ -104,7 +105,7 @@ def film(id, keluar, W, H, N, sampel):
 
 if __name__ == '__main__':
     out, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); pilih = sys.argv[4].split(',') if len(sys.argv) > 4 else None
-    W, H, N, sampel = (int(os.environ.get(x, d)) for x, d in (('LEBAR', 480), ('TINGGI', 270 if MODUL else 300), ('BINGKAI', 36), ('SAMPEL', 8)))
+    W, H, N, sampel = (int(os.environ.get(x, d)) for x, d in (('LEBAR', 480), ('TINGGI', 270 if MODUL else 300), ('BINGKAI', 36), ('SAMPEL', 6)))
     for id in [i for i in adegan.A if not pilih or i in pilih][k::n]:
         t = time.time(); d = f'{out}/{id}'
         if os.path.exists(f'{d}/{N-1:03d}.png'): continue
