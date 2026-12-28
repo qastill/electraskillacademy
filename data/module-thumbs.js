@@ -771,7 +771,12 @@ window.MODULE_THUMBS = {
   '6Y.02': '/img/modul/6Y.02.webp',
   '6Y.03': '/img/modul/6Y.03.webp',
   '6Y.04': '/img/modul/6Y.04.webp',
-  // Sampul kiriman pemilik: Sustainability & Carbon (K) dan Otomasi (Q)
+  // Sampul kiriman pemilik
+  '3L.06': '/img/modul/3L.06.webp',
+  '3L.10': '/img/modul/3L.10.webp',
+  '3L.11': '/img/modul/3L.11.webp',
+  '3L.14': '/img/modul/3L.14.webp',
+  '3L.18': '/img/modul/3L.18.webp',
   '3Q.04': '/img/modul/3Q.04.webp',
   '3Q.06': '/img/modul/3Q.06.webp',
   '3Q.07': '/img/modul/3Q.07.webp',
@@ -784,6 +789,7 @@ window.MODULE_THUMBS = {
   '4K.11': '/img/modul/4K.11.webp',
   '4K.12': '/img/modul/4K.12.webp',
   '4K.16': '/img/modul/4K.16.webp',
+  '4L.01': '/img/modul/4L.01.webp',
   '4Q.05': '/img/modul/4Q.05.webp',
   '4Q.06': '/img/modul/4Q.06.webp',
   '5K.01': '/img/modul/5K.01.webp',
