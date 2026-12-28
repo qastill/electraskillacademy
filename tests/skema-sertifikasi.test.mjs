@@ -130,7 +130,7 @@ console.log(`PASS data    : ${Object.keys(D.skema).length} skema, ${Object.keys(
   // Penggantinya: pie chart progres menuju sertifikat pelatihan.
   assert.match(alur, /window\.esaJalurPanelProgres = /); assert.match(alur, /window\.esaJalurPieAhli = /);
   assert.match(html, /window\.esaJalurPanelProgres\(stKl\)/, 'layar peran memasang pie progres');
-  assert.match(alur, /terbit saat semua kuis modul lulus \(minimal 70\)/, 'panel menyebut sertifikat terbit saat semua kuis lulus');
+  assert.match(alur, /[Tt]erbit saat semua kuis modul lulus \(minimal 70\)/, 'penjelasan program menyebut sertifikat terbit saat semua kuis lulus');
 }
 console.log('PASS aplikasi: tanpa kartu/panel Sertifikasi dan tanpa data skema; diganti pie chart progres');
 

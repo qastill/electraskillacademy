@@ -195,6 +195,11 @@ if (BASE) {
   await m.waitForSelector('#praktik-katalog .pk-topik');
   const geser = () => m.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   cek(await geser() <= 0, 'HP: beranda katalog tanpa geser ke samping');
+  // Bidang dipilih lewat tab: hanya topik bidang itu yang tampil.
+  const topikTampil = () => m.evaluate(() => [...document.querySelectorAll('.pk-topik')].filter((x) => x.checkVisibility()).map((x) => x.dataset.pkTopik));
+  cek(!(await topikTampil()).includes('plts'), 'HP: topik bidang lain tersembunyi sampai tabnya dipilih');
+  await m.click('[data-pk-rumpun]:has-text("Energi Terbarukan")');
+  cek((await topikTampil()).includes('plts') && await m.evaluate(() => document.querySelectorAll('[data-pk-rumpun][aria-selected=true]').length) === 1, 'HP: tab bidang menampilkan topiknya');
   await m.click('[data-pk-topik="plts"]');
   cek(await geser() <= 0, 'HP: materi PLTS tanpa geser ke samping');
   const kolom = await m.evaluate(() => getComputedStyle(document.querySelector('#praktik-katalog .lab-launch-grid')).gridTemplateColumns.split(' ').length);

@@ -54,7 +54,10 @@ test('certification tracks show equal schemes, not numbered stages',()=>{
  const c=setup();
  const kartu=c.esaJalurKartuSkema({trackId:'S6',levelId:'L3',kode:'SKKNI 33/2023',nama:'Manajer Energi',untuk:'Penanggung jawab energi',meta:'9 modul',aksi:"esaJalurKe('bagian')"});
  assert(!/TAHAP|berikutnya|lvlflow-arrow|Sebelumnya/.test(kartu),'kartu skema memakai bahasa tahapan');
- assert(kartu.includes('Penanggung jawab energi') && kartu.includes('/img/journey/l3.webp'));
+ // Kartu cukup gambar + nama; keterangannya ada di penjelasan yang dibuka lewat klik.
+ assert(!kartu.includes('Penanggung jawab energi') && kartu.includes('Manajer Energi') && kartu.includes('/img/journey/l3.webp'));
+ const beda=c.esaInfo({label:'Bedanya tiap skema',isi:c.esaJalurDaftarPeran([{nama:'Manajer Energi',untuk:'Penanggung jawab energi'}])});
+ assert(/^<details class="esa-info"><summary>/.test(beda) && beda.includes('Penanggung jawab energi'));
  // S6: tepat tiga skema, tanpa tahap ke-4 "Simulasi Ujikom".
  const skema=Object.keys(c.LEVEL_OVERRIDES).filter(k=>k.startsWith('S6_'));
  assert.deepEqual(skema.sort(),['S6_L3','S6_L4','S6_L5']);

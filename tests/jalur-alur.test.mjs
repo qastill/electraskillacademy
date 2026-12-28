@@ -63,7 +63,7 @@ const keadaan = p => p.evaluate(() => {
     modul: [...list.querySelectorAll('.crs-card, .module-card')].filter(k => !k.closest('.esa-ops')).length,
     ops: [...list.querySelectorAll('.esa-ops')].map(d => ({ id: d.dataset.ops, n: d.querySelectorAll('.crs-card, .module-card').length, buka: d.open, tanda: (d.querySelector('.esa-ops-tanda') || {}).textContent || '' })),
     kode: [...list.querySelectorAll('.crs-card, .module-card')].map(k => (k.textContent.match(/\d[A-Z]?\.\d{2}/) || [''])[0]),
-    pie: [...list.querySelectorAll('.jl-progres .jl-pie')].map(e => e.getAttribute('aria-label')),
+    pie: [...list.querySelectorAll('.jl-kartu-bagian .jl-pie')].map(e => e.getAttribute('aria-label')),
     ahli: (list.querySelector('.jl-ahli .jl-pie') || { getAttribute: () => '' }).getAttribute('aria-label'),
     sakelar: [...list.querySelectorAll('.jl-sakelar button')].map(x => x.textContent.trim()),
     lab: list.querySelectorAll('.prak-card').length,
