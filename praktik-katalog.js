@@ -213,7 +213,7 @@
 
   // ── Tampilan ────────────────────────────────────────────────────
   const PANAH = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h14m-5-5l5 5-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  let _topikBuka = null, _cari = '';
+  let _topikBuka = null, _cari = '', _rumpun = RUMPUN[0].id;
 
   function kartuLatihan(x, konteks) {
     const art = window.esaCatalogArt ? window.esaCatalogArt({ id: x.kode, name: x.nama, category: (x.topik || konteks || {}).judul }) : '';
@@ -229,18 +229,9 @@
     </button>`;
   }
 
-  function ringkasJenis(daftar) {
-    const n = {};
-    daftar.forEach((x) => { n[x.jenis] = (n[x.jenis] || 0) + 1; });
-    return Object.keys(JENIS).filter((j) => n[j]).map((j) => `${n[j]} ${esc(JENIS[j].toLowerCase())}`).join(' · ');
-  }
-
   function htmlBeranda(host) {
-    const total = semuaItem().length;
-    const nTopik = RUMPUN.reduce((a, r) => a + r.topik.length, 0);
-    return `<p class="pk-total">${total} latihan dalam ${nTopik} materi</p>` + RUMPUN.map((r) => `
-      <section class="pk-rumpun" aria-labelledby="pk-r-${r.id}">
-        <div class="pk-rumpun-h"><h3 id="pk-r-${r.id}">${esc(r.judul)}</h3><p>${esc(r.ringkas)}</p></div>
+    return `<div class="pk-rumpun-tab" role="tablist" aria-label="Bidang praktik">${RUMPUN.map((r) => `<button type="button" role="tab" id="pk-r-${r.id}" data-pk-rumpun="${r.id}" aria-controls="pk-p-${r.id}" aria-selected="${r.id === _rumpun}" tabindex="${r.id === _rumpun ? 0 : -1}">${esc(r.judul)}</button>`).join('')}</div>` + RUMPUN.map((r) => `
+      <section class="pk-rumpun" role="tabpanel" id="pk-p-${r.id}" aria-labelledby="pk-r-${r.id}"${r.id === _rumpun ? '' : ' hidden'}>
         <div class="pk-topik-grid">${r.topik.map((t) => {
           const d = itemTopik(t);
           if (!d.length) return '';
@@ -249,8 +240,6 @@
             <span class="pk-topik-thumb">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
             <span class="pk-topik-body">
               <span class="pk-topik-judul">${esc(t.judul)}</span>
-              <span class="pk-topik-ringkas">${esc(t.ringkas)}</span>
-              <span class="pk-topik-chips">${ringkasJenis(d)}</span>
               <span class="pk-topik-n">${d.length} latihan ${PANAH}</span>
             </span>
           </button>`;
@@ -299,13 +288,31 @@
     host.addEventListener('click', (e) => {
       const k = e.target.closest('[data-pk]');
       if (k) { buka(k.getAttribute('data-pk')); return; }
+      const rp = e.target.closest('[data-pk-rumpun]');
+      if (rp) { pilihRumpun(rp.getAttribute('data-pk-rumpun')); return; }
       const tp = e.target.closest('[data-pk-topik]');
       if (tp) { _topikBuka = tp.getAttribute('data-pk-topik'); render(); gulirKeAtas(); return; }
       if (e.target.closest('[data-pk-kembali]')) { _topikBuka = null; render(); gulirKeAtas(); }
     });
+    host.addEventListener('keydown', (e) => {
+      const b = e.target.closest('[data-pk-rumpun]');
+      if (!b || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      const i = RUMPUN.findIndex((r) => r.id === _rumpun), n = RUMPUN.length;
+      pilihRumpun(RUMPUN[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n].id, true);
+    });
     const cari = document.getElementById('praktik-cari');
     if (cari) cari.addEventListener('input', () => { _cari = cari.value.trim(); render(); });
     render();
+  }
+  function pilihRumpun(id, fokus) {
+    _rumpun = id;
+    document.querySelectorAll('[data-pk-rumpun]').forEach((b) => {
+      const on = b.getAttribute('data-pk-rumpun') === id;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      if (on && fokus) b.focus();
+    });
   }
   function gulirKeAtas() {
     const el = document.getElementById('praktik-katalog-atas') || document.getElementById('praktik-katalog');
@@ -333,12 +340,12 @@
           <span class="sim-banner-title">${esc(x.nama)}</span>
         </span>
       </div>
-      <div class="sim-about"><div class="sim-about-h">ℹ️ Tentang latihan ini</div>
+      <details class="sim-about sim-lipat"><summary>Tentang latihan ini</summary>
         <div class="sim-about-grid">
           <div class="sim-about-item"><span class="sim-about-tag">${esc(JENIS[x.jenis])} · ${esc(x.tingkat)}</span><p>${esc(x.ringkas)}</p></div>
           ${percobaan}
         </div>
-      </div>
+      </details>
       <section class="sim-lab-board" id="sim-lab-board" aria-label="Papan lab"><div class="sim-lab-board-h"><span class="sim-lab-board-t">🧪 Papan lab</span></div>
         <iframe class="sim-page-frame" src="${esc(x.url)}" title="${esc(x.nama)}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>
       </section>`;

@@ -390,7 +390,7 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   await p.waitForTimeout(1200);
   const pr = await p.evaluate(() => ({ overlay: !!document.getElementById('kl-overlay'), st: esaStatusKelulusan('S1', window.__peran),
     lencana: document.querySelector('.journey-kicker .kl-lencana')?.textContent || '', kartu: [...document.querySelectorAll('.jl-kartu-bagian')].map((k) => k.dataset.bagian).join(),
-    pie: [...document.querySelectorAll('.jl-progres .jl-pie')].map((e) => e.getAttribute('aria-label')), ket: document.querySelector('.jl-pg-ket')?.textContent || '' }));
+    pie: [...document.querySelectorAll('.jl-kartu-bagian .jl-pie')].map((e) => e.getAttribute('aria-label')), ket: document.querySelector('.jl-pg-ket')?.textContent || '' }));
   cek(`${label}: peran lulus begitu semua kuisnya lulus`, pr.overlay && pr.st.lengkap && pr.st.sertifikat && pr.st.labSelesai < pr.st.lab.length && /Lulus/.test(pr.lencana) && pr.kartu === 'teori,praktik,proyek', JSON.stringify({ lencana: pr.lencana, kartu: pr.kartu }));
   // Pie chart menggantikan kartu Sertifikasi: Teori dan Praktik penuh, Proyek akhir belum.
   cek(`${label}: pie Teori 100%, Praktik & Proyek akhir belum, sertifikat sudah bisa dibuka`, pr.pie.length === 3 && /^Teori: 100%/.test(pr.pie[0]) && !/: 100%/.test(pr.pie[1]) && /^Proyek akhir: 0%/.test(pr.pie[2]) && /sudah terbit/.test(pr.ket), JSON.stringify({ pie: pr.pie, ket: pr.ket }));
@@ -414,7 +414,7 @@ for (const [label, opsi] of [['desktop', { viewport: { width: 1440, height: 900 
   const sesudah = await p.evaluate(async () => {
     esaJalurKe('bagian', { level: window.__peran });
     await new Promise((r) => setTimeout(r, 300));
-    const bagian = { pie: [...document.querySelectorAll('.jl-progres .jl-pie')].map((e) => e.getAttribute('aria-label')), buka: !!document.querySelector('.jl-progres.is-lulus .jl-pg-buka') };
+    const bagian = { pie: [...document.querySelectorAll('.jl-kartu-bagian .jl-pie')].map((e) => e.getAttribute('aria-label')), buka: !!document.querySelector('.jl-progres.is-lulus .jl-pg-buka') };
     esaJalurKe('pilih');
     await new Promise((r) => setTimeout(r, 300));
     return { ...bagian, ahli: document.querySelector('.jl-ahli .jl-pie')?.getAttribute('aria-label') || '', peranLulus: document.querySelectorAll('.jl-ahli-peran li.is-lulus').length };

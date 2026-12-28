@@ -216,8 +216,7 @@
       // Label "Mulai di sini"/"Segera hadir" menempel di pojok kartu supaya tidak
       // menambah tinggi; baris kedua cukup peran (modul ada di panel & tooltip).
       main.innerHTML = `${tag}<span class="academy-card-icon">${icon(c[3])}</span>
-        <span class="academy-card-text"><strong class="academy-card-name">${esc(ACADEMY_NAMES[id])}</strong>
-        <span class="academy-card-sub">Jadi ${esc(roleName(id))}</span></span>`;
+        <span class="academy-card-text"><strong class="academy-card-name">${esc(ACADEMY_NAMES[id])}</strong></span>`;
       main.addEventListener('click', () => select(id));
       const go = document.createElement('button');
       go.type = 'button'; go.className = 'academy-card-go'; go.disabled = soon;
@@ -233,7 +232,7 @@
   const search = document.createElement('div'); search.className = 'academy-search';
   const q = document.createElement('input');
   q.type = 'search'; q.id = 'academy-q'; q.autocomplete = 'off'; q.enterKeyHint = 'search';
-  q.placeholder = 'Cari Academy atau peran, mis. surya, audit, PLC';
+  q.placeholder = 'Cari Academy atau peran';
   q.setAttribute('aria-label', 'Cari Academy atau peran kerja'); q.setAttribute('aria-controls', 'academy-hasil');
   const hasil = document.createElement('div'); hasil.id = 'academy-hasil'; hasil.className = 'academy-hasil'; hasil.hidden = true;
   search.append(q); pane.prepend(search); pane.append(hasil);
@@ -299,9 +298,7 @@
   tabs.addEventListener('click', () => { if (q.value) { q.value = ''; tampilkanHasil(); } }, true);
   window.esaLobbyCari = teks => { q.value = teks || ''; tampilkanHasil(); };
   function renderGuide(cat) {
-    guide.innerHTML = `<span class="academy-picker-step"><b>2</b> <span class="academy-step-verb">Pilih</span> Academy <span class="academy-guide-cat">· ${esc(cat.name)}</span></span>
-      <p class="academy-guide-lead">${cat.learn ? `Untuk kamu yang mau belajar <em>${esc(cat.learn)}</em> dan jadi ahli <em>${esc(cat.expert)}</em>.` : esc(cat.desc || cat.name)}</p>
-      ${cat.fit ? `<p class="academy-guide-fit"><span>Cocok untuk:</span> ${cat.fit.map(esc).join(' · ')}</p>` : ''}`;
+    guide.innerHTML = `<span class="academy-picker-step"><b>2</b> <span class="academy-step-verb">Pilih</span> Academy <span class="academy-guide-cat">· ${esc(cat.name)}</span></span>`;
   }
   function showCategory(catId) {
     if (catId === activeCat) return;

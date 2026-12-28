@@ -324,6 +324,9 @@
   };
   window.esaProyekBatal = (t, id) => { simpanProyek(t, id, (r) => { delete r.selesai; }); segarkan(); };
 
+  // Di layar cukup kemampuannya; awalan "Menunjukkan kamu bisa:" ada di judul daftar.
+  const tampil = (k) => { const x = String(k).replace(/^Menunjukkan kamu bisa: /, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const info = (o) => (window.esaInfo ? window.esaInfo(o) : `<details><summary>${o.label}</summary>${o.isi}</details>`);
   window.esaProyekHtml = (t, id) => {
     const s = window.esaTahapInfo(t, id);
     const st = window.esaProyekStatus(t, id);
@@ -333,18 +336,17 @@
       <header class="proyek-head">
         <span class="proyek-eyebrow">Proyek akhir · ${esc(JENJANG[s.jenjang] || '')}</span>
         <h3 id="proyek-judul">${esc(s.proyek)}</h3>
-        <p>Kerjakan sebagai dokumen kerja yang bisa kamu tunjukkan ke atasan, klien, atau asesor. Pakai lab di bagian Praktik dan lembar kerja di tiap modul. Sesudah jadi, periksa sendiri dengan rubrik di bawah. Centang hanya yang benar-benar terpenuhi.</p>
+        ${info({ label: 'Cara mengerjakan', kelas: 'esa-info-terang', isi: `<p>Buat sebagai dokumen kerja yang bisa kamu tunjukkan ke atasan, klien, atau asesor. Pakai lab di bagian Praktik dan lembar kerja di tiap modul.</p><p>Sesudah jadi, periksa sendiri dengan daftar ini. Centang hanya yang benar-benar terpenuhi.</p><p>Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini pengayaan, bukan syarat sertifikat. Kalau dinyatakan selesai, ia ikut dicatat di transkrip sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>` })}
       </header>
       <ol class="proyek-rubrik">
-        ${st.kriteria.map((k, i) => `<li><label><input type="checkbox" id="proyek-k${i}"${st.centang[i] ? ' checked' : ''}${st.selesai ? ' disabled' : ''} onchange="esaProyekCentang(${a},${i},this.checked)"><span>${esc(k)}</span></label></li>`).join('')}
+        ${st.kriteria.map((k, i) => `<li><label><input type="checkbox" id="proyek-k${i}"${st.centang[i] ? ' checked' : ''}${st.selesai ? ' disabled' : ''} onchange="esaProyekCentang(${a},${i},this.checked)"><span>${esc(tampil(k))}</span></label></li>`).join('')}
       </ol>
       <div class="proyek-aksi">
-        <span class="proyek-hitung">${st.terpenuhi}/${st.kriteria.length} kriteria terpenuhi</span>
+        <span class="proyek-hitung">${st.terpenuhi}/${st.kriteria.length} terpenuhi</span>
         ${st.selesai
           ? `<span class="proyek-selesai">✓ Proyek dinyatakan selesai</span><button type="button" class="proyek-ubah" onclick="esaProyekBatal(${a})">Ubah penilaian</button>`
           : `<button type="button" class="proyek-tombol"${st.penuh ? '' : ' disabled'} onclick="esaProyekSelesai(${a})">Nyatakan proyek selesai</button>`}
       </div>
-      <p class="proyek-catatan">Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini pengayaan, bukan syarat sertifikat. Kalau kamu nyatakan selesai, ia ikut dicatat di transkrip sertifikat Kelulusan Pelatihan, yaitu sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>
     </section>`;
   };
 })();

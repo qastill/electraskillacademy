@@ -81,6 +81,21 @@
   };
   window.ESA_JL_IKON = IKON;
 
+  // Penjelasan yang baru tampil saat diklik. Layar cukup memuat gambar, nama,
+  // dan satu keputusan; keterangan panjang disimpan di sini.
+  // o = { label, isi (HTML aman), kelas }
+  window.esaInfo = o => `<details class="esa-info${o.kelas ? ' ' + o.kelas : ''}"><summary><i aria-hidden="true">i</i>${esc(o.label)}</summary><div class="esa-info-isi">${o.isi}</div></details>`;
+  if (!window._esaInfoSiap && document.addEventListener) {
+    window._esaInfoSiap = true;
+    const tutup = kecuali => document.querySelectorAll('.esa-info[open]').forEach(d => { if (d !== kecuali) d.open = false; });
+    document.addEventListener('click', e => tutup(e.target.closest('.esa-info')));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const d = document.querySelector('.esa-info[open]');
+      if (d) { d.open = false; d.querySelector('summary').focus(); }
+    });
+  }
+
   // Menyiapkan warna Academy pada wadah halaman.
   window.esaJalurTema = trackId => {
     const t = themes[trackId];
@@ -94,7 +109,7 @@
 
   // Panggung satu layar. o = { trackId, langkah, kicker, lencana, lulus (HTML
   // lencana kelulusan dari kelulusan.js), judul, sub,
-  // teks (HTML aman), kembali: {label, aksi}, progres: {passed,total},
+  // teks (HTML aman), info ({label, isi} penjelasan yang dibuka lewat klik), kembali: {label, aksi}, progres: {passed,total},
   // tambahan (HTML aman di bawah teks, mis. pie Menuju Ahli),
   // potret (HTML gambar pengganti seni jalur), pilihan (HTML kartu), n }.
   window.esaJalurPanggung = o => {
@@ -109,36 +124,36 @@
       ${latar}
       <div class="jl-salin">
         ${o.kembali ? `<button type="button" class="jl-kembali" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>` : ''}
-        <div class="journey-kicker"><span class="jl-kicker-utama">${esc(o.kicker || 'ELECTRA ORIGINAL LEARNING PATH')}</span>${o.lencana ? ` <span>● ${esc(o.lencana)}</span>` : ''}${o.lulus || ''}</div>
+        <div class="journey-kicker">${o.kicker ? `<span class="jl-kicker-utama">${esc(o.kicker)}</span>` : ''}${o.lencana ? `<span>${esc(o.lencana)}</span>` : ''}${o.lulus || ''}</div>
         <h1 id="jl-judul" tabindex="-1">${esc(o.judul || name.replace(' Academy', ''))}${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</h1>
         ${o.teks ? `<p class="journey-learn">${o.teks}</p>` : ''}
         ${o.tambahan || ''}
+        ${o.info ? window.esaInfo(o.info) : ''}
         ${p ? `<div class="journey-progress"><span>${p.passed} dari ${p.total} modul lulus</span><span>${Math.round(p.passed / Math.max(p.total, 1) * 100)}%</span><progress aria-label="Progres modul" value="${p.passed}" max="${p.total || 1}"></progress></div>` : ''}
       </div>
       <div class="jl-pilihan" style="--n:${o.n || 1}" data-n="${o.n || 1}">${o.pilihan || ''}</div>
     </section>`;
   };
 
-  // Kartu Teori atau Praktik. k = { bagian, judul, desc, meta, aksi, nonaktif }
+  // Kartu Teori, Praktik, atau Proyek. k = { bagian, judul, meta, aksi, nonaktif,
+  // progres (keluaran esaJalurProgresBagian: pie di kanan kartu) }
   window.esaJalurKartuBagian = k => `
     <button type="button" class="jl-kartu jl-kartu-bagian" data-bagian="${esc(k.bagian)}"${k.nonaktif ? ' disabled' : ` onclick="${k.aksi}"`}>
       <span class="jl-ikon">${IKON[k.bagian] || ''}</span>
       <span class="jl-isi">
         <span class="jl-nama">${esc(k.judul)}</span>
-        <span class="jl-desc">${esc(k.desc)}</span>
         <span class="jl-meta">${k.meta}</span>
       </span>
-      <span class="jl-panah">${IKON.panah}</span>
+      ${k.progres ? pie(k.progres) : `<span class="jl-panah">${IKON.panah}</span>`}
     </button>`;
 
-  // Kartu skema/paket/peran. k = { trackId, levelId, kode, nama, untuk, meta, aksi }
+  // Kartu skema/paket/peran. k = { trackId, levelId, kode, nama, meta, aksi }
   window.esaJalurKartuSkema = k => `
     <button type="button" class="jl-kartu jl-kartu-skema" data-level="${esc(k.levelId)}" onclick="${k.aksi}">
       <span class="jl-foto">${window.esaSkemaCover(k.trackId, k.levelId)}</span>
       <span class="jl-isi">
         <span class="jl-kode">${esc(k.kode)}</span>
         <span class="jl-nama">${esc(k.nama)}</span>
-        ${k.untuk ? `<span class="jl-desc">${esc(k.untuk)}</span>` : ''}
         <span class="jl-meta">${k.meta}</span>
       </span>
     </button>`;
@@ -191,18 +206,23 @@
     }
     return b;
   };
-  // Panel di bawah kartu bagian: satu pie untuk tiap kartu di atasnya,
-  // sehingga lajurnya sejajar. Menggantikan kartu Sertifikasi.
-  window.esaJalurPanelProgres = st => {
-    const b = bagianProgres(st);
-    const kunci = String(st.kunci).replace(/[^A-Za-z0-9_-]/g, '');
-    return `<div class="jl-progres${st.sertifikat ? ' is-lulus' : ''}" data-bagian="progres" role="group" aria-label="Progres menuju sertifikat pelatihan">
-      <div class="jl-pies">${b.map(pie).join('')}</div>
-      <p class="jl-pg-ket">${st.sertifikat
-        ? `<b>Lulus.</b> Sertifikat pelatihanmu sudah terbit. <button type="button" class="jl-pg-buka" onclick="esaBukaKelulusan('${kunci}')">Buka sertifikat</button>`
-        : `<b>Sertifikat pelatihan</b> terbit saat semua kuis modul lulus (minimal 70)${b.length > 1 ? '; bagian lain pengayaan' : ''}.`}</p>
-    </div>`;
+  // Pie untuk tiap kartu bagian: { teori, praktik, proyek }.
+  window.esaJalurProgresBagian = st => {
+    const b = bagianProgres(st), o = {};
+    b.forEach(x => { o[{ Teori: 'teori', Praktik: 'praktik', 'Proyek akhir': 'proyek' }[x.nama]] = x; });
+    return o;
   };
+  // Sesudah semua kuis lulus: satu baris dengan tombol sertifikat.
+  window.esaJalurPanelProgres = st => {
+    if (!st.sertifikat) return '';
+    const kunci = String(st.kunci).replace(/[^A-Za-z0-9_-]/g, '');
+    return `<div class="jl-progres is-lulus" data-bagian="progres"><p class="jl-pg-ket"><b>Lulus.</b> Sertifikat pelatihanmu sudah terbit. <button type="button" class="jl-pg-buka" onclick="esaBukaKelulusan('${kunci}')">Buka sertifikat</button></p></div>`;
+  };
+  // Isi penjelasan layar peran: apa yang dipelajari tiap peran + progresnya.
+  window.esaJalurDaftarPeran = daftar => `<ul class="jl-ahli-peran">${(daftar || []).map(x => {
+    const lulus = x.st && (x.st.sertifikat || x.st.lengkap);
+    return `<li${lulus ? ' class="is-lulus"' : ''}><span><b>${esc(x.nama)}</b>${x.untuk ? esc(x.untuk) : ''}</span>${x.st && x.st.tersedia ? `<em>${lulus ? 'Lulus' : x.st.persen + '%'}</em>` : ''}</li>`;
+  }).join('')}</ul>`;
   // Menuju Ahli: gabungan semua peran di satu bidang. daftar = [{ nama, st }]
   window.esaJalurPieAhli = daftar => {
     const d = (daftar || []).filter(x => x.st && x.st.tersedia);
@@ -215,7 +235,6 @@
     const selesai = semua.reduce((n, x) => n + x.selesai, 0), total = semua.reduce((n, x) => n + x.total, 0);
     const lulus = d.filter(x => x.st.sertifikat || x.st.lengkap).length;
     return `<div class="jl-ahli">${pie({ nama: 'Menuju Ahli', persen: total ? selesai / total * 100 : 0, rinci: `${lulus} dari ${d.length} peran lulus` })}
-      <ol class="jl-ahli-peran">${d.map(x => `<li${x.st.sertifikat || x.st.lengkap ? ' class="is-lulus"' : ''}><span>${esc(x.nama)}</span><b>${x.st.sertifikat || x.st.lengkap ? 'Lulus' : x.st.persen + '%'}</b></li>`).join('')}</ol>
     </div>`;
   };
 
@@ -315,16 +334,16 @@
     ? `Sertifikat penyelesaian pelatihan Electra, mencantumkan nilai akhir, predikat, jumlah JP, dan kode QR untuk verifikasi. Ini bukan sertifikat kompetensi BNSP${r.paket ? ' atau sertifikat auditor terdaftar' : ''}, dan Electra bukan lembaga sertifikasi.`
     : 'Electra, bukan BNSP';
   const keDetail = "esaJalurKe('materi',{bagian:'program'})";
-  // Kotak di layar peran.
-  window.esaRingkasanFakta = r => !r ? '' : `<section class="jl-program" aria-label="Ringkasan program">
+  // Penjelasan peran di layar peran (dibuka lewat klik) + tombol ke halaman detail.
+  window.esaRingkasanFakta = (r, untuk, catatan) => !r ? '' : window.esaInfo({ label: 'Tentang program', kelas: 'jl-program', isi: `
+      ${untuk ? `<p>${esc(untuk)}</p>` : ''}
       <dl class="jl-program-grid">
-        <div title="${esc(acuanSingkat(r))}"><dt>Acuan</dt><dd>${esc(acuanSingkat(r, true))}</dd></div>
+        <div><dt>Acuan</dt><dd>${esc(acuanSingkat(r))}</dd></div>
         <div><dt>Metode</dt><dd>${esc(metodeTeks(r))}</dd></div>
-        <div><dt>Durasi</dt><dd><b>± ${fmtJam(r.jam)} jam</b> · ± ${r.minggu} minggu</dd></div>
-        <div title="Sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP"><dt>Sertifikat</dt><dd>${esc(sertifikatTeks(r))}</dd></div>
+        <div><dt>Durasi</dt><dd>± ${fmtJam(r.jam)} jam · ± ${r.minggu} minggu</dd></div>
+        <div><dt>Sertifikat</dt><dd>Terbit saat semua kuis modul lulus (minimal 70). ${esc(catatan || 'Sertifikat pelatihan Electra, bukan BNSP.')}</dd></div>
       </dl>
-      <button type="button" class="jl-program-buka" onclick="${keDetail}">Detail program <span aria-hidden="true">→</span></button>
-    </section>`;
+      <button type="button" class="jl-program-buka" onclick="${keDetail}">Detail program <span aria-hidden="true">→</span></button>` });
   // Pemanggil lama (dialog rincian) diarahkan ke halaman detail.
   window.esaBukaRingkasan = () => { if (typeof window.esaJalurKe === 'function') window.esaJalurKe('materi', { bagian: 'program' }); };
 
@@ -362,7 +381,7 @@
     }
     const P = window.ESA_PROGRAM[r.trackId] || {};
     const hasil = (P.hasil || {})[r.levelId] || [];
-    const sec = (id, judul, isi, kelas = '') => isi ? `<section class="jl-dsec${kelas ? ' ' + kelas : ''}" aria-labelledby="jl-d-${id}"><h3 id="jl-d-${id}">${judul}</h3>${isi}</section>` : '';
+    const sec = (id, judul, isi, kelas = '') => isi ? `<details class="jl-dsec${kelas ? ' ' + kelas : ''}" name="jl-detail"><summary><h3 id="jl-d-${id}">${judul}</h3></summary><div class="jl-dsec-isi">${isi}</div></details>` : '';
     const ul = xs => xs && xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     // Cara kerja: lima langkah dari angka peran itu sendiri.
     const langkah = [
@@ -380,16 +399,16 @@
         <p class="jl-contoh-catatan">Angka di atas contoh untuk latihan, bukan data proyek nyata.</p></div>` : '';
     const faq = [...(P.faq || []), ...FAQ_UMUM].map(f => `<details class="jl-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
     const terkaitPeran = r.peranLain.map(p => `<button type="button" class="jl-terkait" onclick="esaJalurKe('bagian',{level:'${esc(p.id)}'})"><small>${esc(r.akademi.replace(' Academy', ''))}${p.jenjang ? ' · ' + esc(p.jenjang) : ''}</small><span>${esc(p.nama)}</span></button>`);
-    const terkaitAkademi = (P.terkait || []).filter(id => (window.ACADEMY_NAMES || {})[id]).map(id => `<button type="button" class="jl-terkait" onclick="openJalur('${esc(id)}')"><small>Academy lain</small><span>${esc(window.ACADEMY_NAMES[id])}</span>${(themes[id] || [])[2] ? `<em>${esc(themes[id][2])}</em>` : ''}</button>`);
+    const terkaitAkademi = (P.terkait || []).filter(id => (window.ACADEMY_NAMES || {})[id]).map(id => `<button type="button" class="jl-terkait" onclick="openJalur('${esc(id)}')"><small>Academy lain</small><span>${esc(window.ACADEMY_NAMES[id])}</span></button>`);
     return `<div class="jl-detail">
-      <section class="jl-dsec jl-dringkas" aria-labelledby="jl-d-ringkas"><h3 id="jl-d-ringkas">Ringkasan program</h3>
+      <details class="jl-dsec jl-dringkas" name="jl-detail" open><summary><h3 id="jl-d-ringkas">Ringkasan program</h3></summary><div class="jl-dsec-isi">
         <dl class="jl-program-grid jl-program-grid-terang">
           <div><dt>Acuan</dt><dd>${esc(acuanSingkat(r))}</dd></div>
           <div><dt>Metode</dt><dd>${esc(metodeTeks(r, true))}</dd></div>
           <div><dt>Durasi</dt><dd><b>± ${fmtJam(r.jam)} jam</b>: teori ${r.jp} JP (${fmtJam(r.jamTeori)} jam, 1 JP = ${MENIT_JP} menit)${r.lab.length ? `, lab ${fmtJam(r.jamLab)} jam` : ''}${r.jamProyek ? `, proyek akhir ± ${r.jamProyek} jam (perkiraan)` : ''}. Sekitar ${r.minggu} minggu dengan ${JAM_PER_MINGGU} jam per minggu.</dd></div>
           <div><dt>Sertifikat</dt><dd>${esc(sertifikatTeks(r, true))}</dd></div>
-        </dl>
-      </section>
+        </dl></div>
+      </details>
       ${sec('situasi', 'Berangkat dari situasi kerja', ul(P.situasi))}
       ${sec('jawaban', 'Jawaban singkat', (P.jawaban ? `<p>${esc(P.jawaban)}</p>` : '') + (r.untuk ? `<p class="jl-dperan"><b>${esc(r.judul)}:</b> ${esc(r.untuk)}</p>` : ''))}
       ${sec('hasil', 'Hasil yang bisa dipakai kerja', ul(hasil))}

@@ -49,7 +49,7 @@
   '.eai-dots span{display:inline-block;width:6px;height:6px;margin:0 1px;border-radius:50%;background:#8a93a8;animation:eaiB 1s infinite}' +
   '.eai-dots span:nth-child(2){animation-delay:.15s}.eai-dots span:nth-child(3){animation-delay:.3s}' +
   '@keyframes eaiB{0%,60%,100%{opacity:.3}30%{opacity:1}}' +
-  '@media(max-width:520px){.eai-fab span{display:none}.eai-fab{padding:13px}}';
+  '.eai-fab{padding:14px}.eai-fab span{display:none}@media(hover:hover){.eai-fab:hover span,.eai-fab:focus-visible span{display:inline}}';
 
   function init() {
     var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
