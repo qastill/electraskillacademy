@@ -232,6 +232,8 @@
 
   const IKON_MEDALI = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-4 16H26z" fill="currentColor" opacity=".35"/><circle cx="32" cy="38" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="38" r="12" fill="currentColor" opacity=".18"/><path d="m26 38 4.5 4.5L39 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  const IKON_LINKEDIN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>';
+
   // "Teori", "Teori + Praktik", "Teori + Praktik + Proyek", … menurut isinya.
   const cakupan = (r) => ['Teori'].concat(r.lab.length ? ['Praktik'] : [], r.proyek ? ['Proyek'] : []).join(' + ');
   function namaDepan(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
@@ -272,8 +274,9 @@
         </dl>
         <div class="kl-aksi">
           <button type="button" class="kl-unduh" data-kl-unduh>Unduh sertifikat (PDF)</button>
-          <a class="kl-verif" href="/verify.html?id=${encodeURIComponent(r.certId)}" target="_blank" rel="noopener">Cek verifikasi</a>
+          <button type="button" class="kl-li" data-kl-linkedin="linkedin">${IKON_LINKEDIN}Posting ke LinkedIn</button>
         </div>
+        <p class="kl-lain"><button type="button" data-kl-linkedin="linkedin-profil">Tambahkan ke profil LinkedIn</button> · <a class="kl-verif" href="/verify.html?id=${encodeURIComponent(r.certId)}" target="_blank" rel="noopener">Cek verifikasi</a></p>
         <p class="kl-buka" hidden>Belum terunduh? <a target="_blank">Buka PDF-nya</a></p>
         <p class="kl-id">ID sertifikat <span>${esc(r.certId)}</span> · terbit ${esc(tglPanjang(r.tanggal))}</p>
         <p class="kl-catatan">${esc(PENAFIAN)} Untuk sertifikasi profesi, lanjutkan ke lembaga sertifikasi resmi.</p>
@@ -283,6 +286,7 @@
     const selesai = () => { tutup(); if (sebelum && sebelum.focus) try { sebelum.focus(); } catch (e) {} };
     el.addEventListener('click', (e) => {
       if (e.target === el || e.target.closest('[data-kl-tutup]')) selesai();
+      else if (e.target.closest('[data-kl-linkedin]')) bagikan(kunci, e.target.closest('[data-kl-linkedin]').dataset.klLinkedin);
       else if (e.target.closest('[data-kl-unduh]')) klikUnduh(kunci, e.target.closest('[data-kl-unduh]'));
     });
     el._kunci = (e) => {
@@ -609,6 +613,23 @@
     if (_mintaUnduh === kunci) { _mintaUnduh = null; a.click(); }
   }
 
+  function perluNama(r) {
+    if (r.nama || (dataESA().profile || {}).name) return false;
+    toast('Lengkapi profil', 'Isi nama lengkapmu dulu; nama itu yang tercetak di sertifikat.', '✍️');
+    tutup();
+    if (typeof window.esaShowProfileCompletion === 'function') window.esaShowProfileCompletion();
+    return true;
+  }
+
+  // Unggahan atau profil LinkedIn (sertifikat-share.js). Catatannya dipastikan
+  // terkirim dulu, supaya tautan sertifikatnya bisa dibuka orang lain.
+  function bagikan(kunci, kanal) {
+    const r = baca()[kunci];
+    if (!r || perluNama(r) || typeof window.esaShareCert !== 'function') return;
+    if (!r.tersinkron) { sinkron(r, dataESA().profile); if (r.tersinkron) simpanRekaman(r); }
+    window.esaShareCert(kunci, kanal);
+  }
+
   function klikUnduh(kunci, tombol) {
     if (tombol.href) {
       const p = document.querySelector('#kl-overlay .kl-buka');
@@ -618,12 +639,7 @@
     }
     const r = baca()[kunci];
     if (!r) return;
-    if (!(r.nama || (dataESA().profile || {}).name)) {
-      toast('Lengkapi profil', 'Isi nama lengkapmu dulu; nama itu yang tercetak di sertifikat.', '✍️');
-      tutup();
-      if (typeof window.esaShowProfileCompletion === 'function') window.esaShowProfileCompletion();
-      return;
-    }
+    if (perluNama(r)) return;
     _mintaUnduh = kunci;
     tombol.disabled = true; tombol.textContent = 'Menyiapkan PDF…';
     siapkanPdf(kunci).then((h) => pasangTautan(kunci, h)).catch(() => {
@@ -662,7 +678,8 @@
   window.esaDaftarKelulusan = () => Object.values(baca()).filter(Boolean).map((r) => ({
     kunci: r.kunci, satuan: r.levelId ? `${r.levelId}_${r.trackId}` : null, jenis: 'lulus', levelId: 'Kelulusan', levelLabel: cakupan(r),
     jalur: r.jenis === 'academy' ? r.akademi : `${r.pelatihan} · ${r.akademi}`,
-    certId: r.certId, tanggal: r.tanggal, skor: r.skor, jumlahModul: r.modul.length
+    certId: r.certId, tanggal: r.tanggal, skor: r.skor, jumlahModul: r.modul.length,
+    pelatihan: r.pelatihan, materi: r.jenis === 'academy' ? [] : r.modul.map((m) => m.title)
   }));
 
   /* Potongan untuk halaman Academy: tombol di baris atas panggung. */

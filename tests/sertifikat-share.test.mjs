@@ -4,8 +4,8 @@
 // WhatsApp, Instagram, atau menyalin teksnya — dan siapa pun yang mengklik
 // tautannya harus mendarat di halaman verifikasi PUBLIK, bukan di halaman
 // login. Tes ini memuat sertifikat-share.js di sandbox dan memeriksa:
-//   1. tautan LinkedIn/X/WhatsApp mengarah ke /verify.html?id=<ID> dengan ID
-//      yang di-encode, dan caption menyebut level, Academy, dan skor;
+//   1. tautan X/WhatsApp mengarah ke /verify.html?id=<ID> dan LinkedIn ke
+//      /sertifikat/<ID> (dirakit di server, api/sertifikat.js), dengan ID yang di-encode, dan caption menyebut level, Academy, dan skor;
 //   2. Instagram memakai Web Share API dengan berkas PNG bila tersedia, dan
 //      jatuh ke unduh-PNG + salin-caption bila tidak;
 //   3. HTML tombolnya memuat kelima kanal dan dipasang di ketiga tempat
@@ -25,7 +25,7 @@ const sandbox = {
   location: { origin: 'https://electraacademy.com' },
   localStorage: { getItem: k => k === 'esa_logged_in_user' ? JSON.stringify({ name: 'Rina Wijaya' }) : null },
   navigator: {},
-  document: { createElement: () => ({ style: {}, click() {}, remove() {}, select() {} }), body: { appendChild() {} }, execCommand: () => true },
+  document: { getElementById: () => null, createElement: () => ({ style: {}, click() {}, remove() {}, select() {} }), body: { appendChild() {} }, execCommand: () => true },
   URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} },
   File: class { constructor(parts, name, o) { this.name = name; this.type = o && o.type; } },
   setTimeout: (f) => f(), alert() {}, console,
@@ -42,7 +42,11 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'sertifikat-share.js'), 'utf8'),
 const verify = 'https://electraacademy.com/verify.html?id=ESA-L3-INST-A1B2C3';
 assert.equal(sandbox.esaCertVerifyUrl(sertifikat.certId), verify);
 const li = sandbox.esaShareCertUrl('linkedin', sertifikat);
-assert(li.startsWith('https://www.linkedin.com/sharing/share-offsite/?url=') && li.includes(encodeURIComponent(verify)), 'LinkedIn share-offsite membawa URL verifikasi');
+const publik = 'https://electraacademy.com/sertifikat/ESA-L3-INST-A1B2C3';
+assert(li.startsWith('https://www.linkedin.com/feed/?shareActive=true&text=') && li.includes(encodeURIComponent(publik)), 'LinkedIn di komputer: kotak unggahan terisi teks + tautan sertifikat publik');
+sandbox.navigator = { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148' };
+assert.equal(sandbox.esaShareCertUrl('linkedin', sertifikat), 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(publik), 'LinkedIn di ponsel: share-offsite dengan tautan sertifikat publik');
+sandbox.navigator = {};
 const x = sandbox.esaShareCertUrl('x', sertifikat);
 assert(x.startsWith('https://twitter.com/intent/tweet?text=') && decodeURIComponent(x).includes(verify), 'X intent membawa URL verifikasi');
 const wa = sandbox.esaShareCertUrl('whatsapp', sertifikat);
@@ -76,7 +80,7 @@ assert(html.includes('window.esaRenderCertPNG = renderCertPNG'), 'perender PNG s
 const blokLi = html.slice(html.indexOf('function shareCertToLinkedIn'), html.indexOf('window.esaShareCertLinkedIn'));
 assert(blokLi.includes('/verify.html?id=') && !blokLi.includes('#cert='), '"Tambahkan ke LinkedIn" memakai halaman verifikasi publik');
 
-console.log('PASS tautan  : LinkedIn, X, WhatsApp membawa /verify.html?id=<ID>; caption lengkap');
+console.log('PASS tautan  : X dan WhatsApp membawa /verify.html?id=<ID>, LinkedIn /sertifikat/<ID>; caption lengkap');
 console.log('PASS instagram: Web Share API dengan PNG, fallback unduh + salin caption');
 console.log('PASS pasang  : tombol berbagi ada di modal selesai kuis dan modal profil, skrip dimuat defer');
 console.log('PASS linkedin: "Tambahkan ke profil" menunjuk verifikasi publik');
