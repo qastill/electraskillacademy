@@ -18,7 +18,7 @@ def _():
     alas(8, 3.8, 'daun'); [kepala_sumur((-3.3+i*.9, .9-i*.75, 0), .55) for i in range(3)]; [pipal([(-3.0+i*.9, .9-i*.75, .75), (-.6, .9-i*.75, .75), (-.6, .3, .75)], .07, 'abu') for i in range(3)]; tangki((.2, .3, 0), .5, 1.6, 'besi', 'SEP', kaki=True); tangki((1.7, .3, 0), .38, 1.3, 'putih', None, kaki=True); pipal([(.2, .3, 2.2), (.2, .3, 2.7), (1.7, .3, 2.7), (1.7, .3, 1.9)], .09); pipal([(2.0, .3, 1.0), (3.6, .3, 1.0)], .14, 'putih', 'plastik'); [box(.12, .4, .9, (x, .3, 0), 'abutua') for x in (2.5, 3.3)]
 @s('4V.08', 'navy', -18, 15)
 def _():
-    spin([(.05, 0), (.6, .1), (.85, .4), (.85, 2.6), (.6, 2.95), (.05, 3.05)], (-1.9, .2, .2), 'besi', 'metal', 0, 180, .1); tube([(-1.9+.55*math.cos(a), .1+.35*math.sin(a) if False else -.1+.3*math.sin(a), 2.5-a*.13) for a in [j*.35 for j in range(40)]], .05, '#BFE0F5', 'glow', e=.8); lathe([(.72, .35), (.72, .95)], (-1.9, .2, .1), 'biru', 'kilap'); pipal([(-3.4, .2, 2.5), (-2.7, .2, 2.5)], .15); pipal([(-1.9, .2, 3.2), (-1.9, .2, 3.6), (.6, .2, 3.6)], .15, 'putih', 'plastik')
+    spin([(.05, 0), (.6, .1), (.85, .4), (.85, 2.6), (.6, 2.95), (.05, 3.05)], (-1.9, .2, .2), 'besi', 'metal', 0, 180, .1); tube([(-1.9+.55*math.cos(a), -.1+.3*math.sin(a), 2.5-a*.13) for a in [j*.35 for j in range(40)]], .05, '#BFE0F5', 'glow', e=.8); lathe([(.72, .35), (.72, .95)], (-1.9, .2, .1), 'biru', 'kilap'); pipal([(-3.4, .2, 2.5), (-2.7, .2, 2.5)], .15); pipal([(-1.9, .2, 3.2), (-1.9, .2, 3.6), (.6, .2, 3.6)], .15, 'putih', 'plastik')
     pipal([(.6, .2, 3.6), (.6, .2, 2.7), (3.4, .2, 2.7)], .15, 'putih', 'plastik'); [(dial((.9+i*1.15, -.05, 1.6), .45, a, label='bar'), cyl(.05, .6, (.9+i*1.15, .1, 2.05), 'emas', 'metal')) for i, a in enumerate((60, 20, -25))]; panah((.6, -.3, .55), (3.3, -.3, .55), .08, 'merah'); txt('ΔP', (2.0, -.35, .15), .45, 'putih', ext=.03)
 @s('3V.12', 'krem', -24, 17)
 def _():
@@ -62,7 +62,7 @@ def _():
 @s('5V.08', 'plum', -20, 15)
 def _():
     dial((-2.2, 0, 1.6), 1.25, 55, label='t/MWh', zona=('hijau', .9, .2)); rotor((1.6, .2, 1.75), .95, 6, 'emas', True, 2.6); box(3.4, 1.0, .3, (1.6, .2, 0), 'abutua'); [box(.2, .6, 1.3, (x, .2, .3), 'abutua') for x in (.2, 3.0)]; panahk([(.4, -.9, .55), (1.6, -1.0, .75), (2.9, -.9, 1.2)], .07, 'hijau')
-@s('4V.12', 'tosca' if False else 'teal', -30, 15)
+@s('4V.12', 'teal', -30, 15)
 def _():
     for i, (x, t, c, n) in enumerate(((-1.8, 'SiO₂', '#EDE6D6', .36), (1.8, 'CaCO₃', '#F7F7F2', .55))):
         lathe([(1.35, 0), (1.35, 2.4)], (x, 1.6, 1.5), 'besi', 'metal', r=(90, 0, 0), tutup=False); R = random.Random(i); spin([(1.33, 0), (1.33, 2.4)], (x, 1.6, 1.5), 'besi', 'metal', 0, 360, .12, r=(90, 0, 0)); spin([(1.2, 0), (1.2, 2.35)], (x, 1.6, 1.5), c, 'tanah', 0, 360, n, r=(90, 0, 0)); [sph(R.uniform(.1, .2), (x+math.cos(a)*(1.2-n*.8), -.72, 1.5+math.sin(a)*(1.2-n*.8)), c, 'tanah') for a in [j*.42 for j in range(15)]]
@@ -84,8 +84,8 @@ def _(): dial((-2.4, 0, 1.5), 1.1, 6, label='SYNC', zona=('hijau', 1.35, .1)); r
 @s('5V.09', 'pink', -22, 22)
 def _():
     box(6.6, 3.2, .16, (0, 0, -.16), 'putih'); gunung((-2.4, .6, 0), .6, 'tanah2'); P = [(-1.2, -.6), (.6, .7), (2.4, .6), (1.6, -.9)]; [tube([(*P[a], .1), (*P[b], .1)], .06, c, 'kilap', lurus=True) for a, b, c in ((0, 1, 'hijau'), (1, 2, 'biru'), (2, 3, 'biru'), (0, 3, 'merah'))]; [cyl(.2, .22, (*q, 0), 'gelap') for q in P]
-    menara((.6, .7, .1), 2.4, 'abutua', .8); gedung((2.4, .6, .1), .7, .6, 3, .9, 'biru'); petir((.3, -.95, .85), .8, 'merah'); baterai((1.6, -.9, .1), .001) if False else pabrik((1.7, -.9, .1), .32, 'krem', False)
-@s('3V.04', 'daun' if False else 'mint', -20, 20)
+    menara((.6, .7, .1), 2.4, 'abutua', .8); gedung((2.4, .6, .1), .7, .6, 3, .9, 'biru'); petir((.3, -.95, .85), .8, 'merah'); pabrik((1.7, -.9, .1), .32, 'krem', False)
+@s('3V.04', 'mint', -20, 20)
 def _():
     alas(8.4, 3.2, 'daun'); gunung((3.0, .9, 0), .8, 'hutan2')
     for i, c in enumerate(('kuning', 'oranye', 'merah')): x = -3.1+i*2.2; cyl(.75, .3, (x, -.4, 0), c, 'kilap'); txt(str(i+1), (x, -1.17, .15), .28, 'putih')
@@ -112,7 +112,7 @@ def _():
     m = [(-1.5, -.9), (.2, -1.1), (1.4, -.2), (.9, 1.0), (-1.0, .9)]; poly([(x*1.2, y*1.2) for x, y in m], .2, (-1.6, 0, .1), 'daun', face='z'); tube([(-1.6+x*1.2, y*1.2, .28) for x, y in m]+[(-1.6+m[0][0]*1.2, m[0][1]*1.2, .28)], .05, 'merah', 'plastik', lurus=True); gunung((-1.6, .2, .2), .55, 'tanah2'); cyl(.03, 1.3, (-.4, -.5, .2), 'putih'); box(.7, .03, .4, (-.04, -.5, 1.1), 'merah'); txt('WKP', (-.04, -.53, 1.3), .22, 'putih'); palu((2.2, -.5, 0), .95); kertas((3.0, .8, 0), .8, 'IZIN', 4, warna='tosca')
 @s('5V.11', 'langit', -20, 17)
 def _():
-    alas(8, 3.4, 'daun'); [pohon((x, y, 0), q, c) for x, y, q, c in ((-3.2, .8, 1.3, 'daun'), (-2.3, 1.1, 1.6, 'hijau'), (-1.4, .7, 1.2, 'daun'))]; sph(.2, (-2.6, -.5, .28), 'oranye'); sph(.15, (-2.42, -.62, .5), 'oranye'); kertas((-.1, .5, 0), .85, 'AMDAL', 4, warna='hijau', angka=False); cyl(1.0, .3, (2.2, -.2, 0), 'coklat'); [orang((2.2+1.45*math.cos(a), -.2+1.0*math.sin(a), 0), ('biru', 'merah', 'tosca', 'kuning', 'ungu')[i], .7) for i, a in enumerate((.3, 1.4, 2.6, 3.7, 5.4))]; uap((.0, 1.4, 1.2), .01, 1) if False else None
+    alas(8, 3.4, 'daun'); [pohon((x, y, 0), q, c) for x, y, q, c in ((-3.2, .8, 1.3, 'daun'), (-2.3, 1.1, 1.6, 'hijau'), (-1.4, .7, 1.2, 'daun'))]; sph(.2, (-2.6, -.5, .28), 'oranye'); sph(.15, (-2.42, -.62, .5), 'oranye'); kertas((-.1, .5, 0), .85, 'AMDAL', 4, warna='hijau', angka=False); cyl(1.0, .3, (2.2, -.2, 0), 'coklat'); [orang((2.2+1.45*math.cos(a), -.2+1.0*math.sin(a), 0), ('biru', 'merah', 'tosca', 'kuning', 'ungu')[i], .7) for i, a in enumerate((.3, 1.4, 2.6, 3.7, 5.4))]
 @s('4V.16', 'hutan', -18, 16)
 def _():
     V = [-1.5, -1.0, .35, .55, .75, .85, .95, 1.0]
@@ -124,7 +124,7 @@ def _():
 # ═══ CCUS ═══
 @s('3W.09', 'navy', -16, 14)
 def _():
-    layar(4.4, 2.7, (-.6, .3, 0), lambda w, h: (sumbu(w, h), kurva(lambda x: .12+.10*x+.45*x**2.2 if x < .62 else .12+.062+.45*.62**2.2, w*.0+4.4, h, c='#4FD6FF', R=.0001) if False else None, garis([(-1.9, .3), (-1.2, .55), (-.6, .8), (.1, 1.25), (.6, 1.75)], '#4FD6FF', .035), garis([(-.6-.6, .55), (-1.1, 1.4), (-1.0, 2.4)], '#7CF5B0', .035), box(1.2, .02, .7, (1.3, .02, 1.75), '#FF8F6B', 'glow', .05, e=.7), sph(.1, (.6, -.05, 1.75), '#FFC857', 'glow', e=3), txt('31°C · 73,8 bar', (.95, -.05, 1.35), .2, '#FFFFFF', k='glow', e=1.4)))
+    layar(4.4, 2.7, (-.6, .3, 0), lambda w, h: (sumbu(w, h), None, garis([(-1.9, .3), (-1.2, .55), (-.6, .8), (.1, 1.25), (.6, 1.75)], '#4FD6FF', .035), garis([(-.6-.6, .55), (-1.1, 1.4), (-1.0, 2.4)], '#7CF5B0', .035), box(1.2, .02, .7, (1.3, .02, 1.75), '#FF8F6B', 'glow', .05, e=.7), sph(.1, (.6, -.05, 1.75), '#FFC857', 'glow', e=3), txt('31°C · 73,8 bar', (.95, -.05, 1.35), .2, '#FFFFFF', k='glow', e=1.4)))
     co2((2.9, -.6, .5), .85, 0, 0, True); co2((3.0, -.5, 1.5), .6, 35)
 @s('3W.18', 'bata', -20, 15)
 def _():
@@ -160,7 +160,7 @@ def _():
 @s('5W.02', 'plum', -20, 16)
 def _():
     alas(8, 2.4, 'ungu'); lathe([(0, 0), (.55, .03), (.6, .12), (.2, 1.1), (.18, 1.6), (.24, 1.65)], (-3.0, 0, 0), 'tosca', 'kilap'); [cyl(.075, 2.0, (-1.45+.2*(i % 4), -.3+.2*(i//4), .1), 'putih', 'kilap') for i in range(12)]; cyl(.55, .14, (-1.15, -.1, 0), 'besi', 'metal'); cyl(.55, .14, (-1.15, -.1, 2.05), 'besi', 'metal'); spin([(.65, 0), (.65, 2.0)], (.8, .1, .05), 'besi', 'metal', 0, 180, .08); [sph(.13, (.8-.42+.28*(i % 4), -.18+.0*i, .2+.25*(i//4)), 'oranye' if i % 3 else 'kuning', 'kilap') for i in range(24)]
-    box(1.2, 1.0, 1.9, (2.9, 0, 0), 'birumuda', 'kilap', .1); [box(.7, .05, .07, (2.9, -.52, .95), 'putih', bev=.01, r=(0, a, 0)) for a in (0, 60, 120)]; txt('−', (2.4, -.55, 1.55) if False else (2.9, -.53, .28), .001, 'putih') if False else None
+    box(1.2, 1.0, 1.9, (2.9, 0, 0), 'birumuda', 'kilap', .1); [box(.7, .05, .07, (2.9, -.52, .95), 'putih', bev=.01, r=(0, a, 0)) for a in (0, 60, 120)]
 @s('4W.03', 'mint', -18, 15)
 def _():
     for i, (n, x, t) in enumerate(((5, -2.5, 'gas'), (14, 0, 'superkritis'), (30, 2.5, 'padat'))):
@@ -176,7 +176,7 @@ def _():
     pompa((3.3, .1, 0), .55, 'ungu') ; txt('150 bar', (3.0, -.2, 1.6), .38, 'putih', ext=.03)
 @s('4W.08', 'pasir', -30, 15)
 def _():
-    box(6.6, 2.2, .5, (0, .4, -.5), 'tanah2', 'tanah'); [spin([(r, 0), (r, 4.2)], (x, 2.4, r), c, 'metal', 0, 360, t, r=(90, 0, 0)) for x, r, c, t in ((-2.0, .55, 'besi', .12), (-.3, .8, 'tembaga', .12), (1.9, 1.1, 'besi', .16))]; [cyl(r*.9, 3.8, (x, 2.2, r), '#37A9F0', 'glow', '-y', e=.6) for x, r in ((-2.0, .4), (-.3, .62), (1.9, .88))] if False else None
+    box(6.6, 2.2, .5, (0, .4, -.5), 'tanah2', 'tanah'); [spin([(r, 0), (r, 4.2)], (x, 2.4, r), c, 'metal', 0, 360, t, r=(90, 0, 0)) for x, r, c, t in ((-2.0, .55, 'besi', .12), (-.3, .8, 'tembaga', .12), (1.9, 1.1, 'besi', .16))]
     tube([(.8, -1.95, 0), (.8, -1.95, 2.2)], .025, 'gelap'); tube([(1.9-1.1, -1.95, 2.5), (1.9+1.1, -1.95, 2.5)], .04, 'merah', lurus=True); [box(.05, .05, .3, (1.9+sx*1.1, -1.95, 2.35), 'merah') for sx in (-1, 1)]; txt('D', (1.9, -1.95, 2.8), .45, 'merah', ext=.03); [panah((x, -2.1, r), (x, -2.9, r), .07, 'biru') for x, r in ((-2.0, .55), (-.3, .8), (1.9, 1.1))]
 @s('3W.13', 'langit', -26, 13)
 def _():
@@ -192,7 +192,7 @@ def _():
 @s('4W.12', 'teal', -26, 17)
 def _():
     strata([(.5, 'tanah'), (.6, 'abutua'), (.9, 'pasir')], 6.0, 2.2); truk((-1.6, .1, 0), .45, 'putih', 'box', 'oranye'); [torus(.4+.4*i, .03, (-.6, -1.12, -.15), 'putih', ax='y', bag=.42, mulai=math.pi*1.04) for i in range(4)]; [(cyl(.05, .4, (x, .1, 0), 'kuning'), sph(.1, (x, .1, .42), 'merah', 'glow')) for x in (.4, 1.0, 1.6)]; cyl(.07, 1.7, (2.4, -1.1, -1.8), 'besi', 'metal'); cyl(.12, .7, (2.4, -.6, 0), 'biru', 'kilap'); box(.5, .4, .35, (2.4, -.6, .65), 'kuning'); sph(.42, (.6, -1.05, -1.65), 'hijau', 'glow', (1.9, .25, .7), e=.8)
-    with at(1.0, .3, 2.0): box(.5, .4, .4, (0, 0, 0), 'putih'); [box(.9, .5, .04, (sx*.8, 0, .2), 'biru', 'kilap') for sx in (-1, 1)]; gelombang((0, -.1, -.1), .001) if False else None
+    with at(1.0, .3, 2.0): box(.5, .4, .4, (0, 0, 0), 'putih'); [box(.9, .5, .04, (sx*.8, 0, .2), 'biru', 'kilap') for sx in (-1, 1)]
 @s('3W.15', 'kuning', -20, 17)
 def _():
     co2((0, 0, 1.7), 1.0, 0, 0, True); P = ((-2.8, 2.4, 'urea'), (-2.8, .4, 'metanol'), (2.8, 2.4, 'efuel'), (2.8, .4, 'beton'))
@@ -211,7 +211,7 @@ def _():
 @s('4W.15', 'bata', -18, 16)
 def _():
     co2((-2.4, 0, 2.9), .7); box(1.7, 1.2, 1.5, (-2.4, 0, .8), 'abutua', bev=.12); txt('1 ton', (-2.4, -.63, 1.55), .44, 'putih', ext=.02); box(2.2, 1.4, .3, (-2.4, 0, .45), 'besi', 'metal'); box(1.2, 1.0, .45, (-2.4, 0, 0), 'gelap')
-    [box(1.5, 1.0, h-.03, (.3, 0, z), c, 'kilap') for h, z, c in ((1.5, 0, 'biru'), (1.0, 1.5, 'oranye'))]; txt('CAPEX', (.3, -.53, .75), .32, 'putih'); txt('OPEX', (.3, -.53, 2.0), .32, 'putih'); koin((2.6, .0, 0), 17, 1.15); koin((3.5, -.4, 0), 9, 1.0); txt('=', (-1.0, 0, 1.3), .8, 'putih', ext=.03) if False else None
+    [box(1.5, 1.0, h-.03, (.3, 0, z), c, 'kilap') for h, z, c in ((1.5, 0, 'biru'), (1.0, 1.5, 'oranye'))]; txt('CAPEX', (.3, -.53, .75), .32, 'putih'); txt('OPEX', (.3, -.53, 2.0), .32, 'putih'); koin((2.6, .0, 0), 17, 1.15); koin((3.5, -.4, 0), 9, 1.0)
 @s('5W.11', 'hutan', -18, 15)
 def _():
     n = ((1.7, 'Listrik'), (1.3, 'CAPEX'), (.9, 'Steam'), (.6, 'Bunga'), (.35, 'Tarif'))
@@ -221,10 +221,10 @@ def _():
 def _():
     m = nusantara(.17, 'hutan2', 'kuning'); 
     for lo, la in ((104.5, -2.8), (107.8, -5.8), (117.3, .2), (133.0, -2.4)): x, y, z = m(lo, la); cyl(.09, .9, (x, y, z), 'putih'); sph(.24, (x, y, z+.95), 'hijau', 'kilap')
-    kertas((2.9, 2.2, .1), .75, 'CCS', 4, warna='merah'); [box(.001, .001, .001, (0, 0, 0), 'putih')]
+    kertas((2.9, 2.2, .1), .75, 'CCS', 4, warna='merah')
 @s('4W.14', 'krem', -18, 17)
 def _():
-    laut(8.2, 2.6, (0, 0, .1)); [tiang_bendera((-3.2+i*.0, .9, 0), .01, .01)] if False else None; buku((-2.4, 0, .12), .95, ('biru', 'hijau', 'merah'), ('ISO 27914', 'LONDON', '45Q'), 8); 
+    laut(8.2, 2.6, (0, 0, .1)); buku((-2.4, 0, .12), .95, ('biru', 'hijau', 'merah'), ('ISO 27914', 'LONDON', '45Q'), 8); 
     with at(1.8, .2, .1): [cyl(.13, 1.5, (x, y, -.1), 'kuning') for x in (-1.0, 1.0) for y in (-.5, .5)]; box(2.6, 1.5, .2, (0, 0, 1.4), 'abutua'); box(.9, .9, .7, (-.7, 0, 1.6), 'putih'); menara((.6, 0, 1.6), 1.9, 'merah', .7, 0); cyl(.1, 1.4, (.6, -.2, .0), 'besi', 'metal')
     torus(1.9, .035, (1.8, .2, .16), 'merah')
 @s('5W.05', 'sage', -20, 34)
@@ -235,11 +235,11 @@ def _():
     tube([(.5, -.1, .14), (1.6, -.4, .14), (2.6, -.2, .14)], .14, 'hijau', 'kilap'); cyl(.7, .1, (2.6, -.2, 0), 'biru'); kepala_sumur((2.6, -.2, .1), .6)
 @s('5W.13', 'plum', -18, 16)
 def _():
-    kapal((-1.6, .3, .1), .62, 'biru', 'tangki', 'putih', None, 3); laut(5.0, 1.8, (-1.6, .2, .25)); kertas((2.0, .3, 0), .95, 'SHIP OR PAY', 5, warna='merah', rz=-5); timbangan((3.9, .2, 0), .75, 6) if False else koin((3.6, -.2, 0), 12, .95); orang((1.0, -.7, 0), 'tosca', .8); orang((2.9, -.8, 0), 'oranye', .8)
+    kapal((-1.6, .3, .1), .62, 'biru', 'tangki', 'putih', None, 3); laut(5.0, 1.8, (-1.6, .2, .25)); kertas((2.0, .3, 0), .95, 'SHIP OR PAY', 5, warna='merah', rz=-5); koin((3.6, -.2, 0), 12, .95); orang((1.0, -.7, 0), 'tosca', .8); orang((2.9, -.8, 0), 'oranye', .8)
 @s('6W.06', 'teal', -10, 40)
 def _():
     m = daratan((92, -13, 152, 27), .14, h=.12, c='hutan2', sorot='360', c2='kuning'); H = m(107, -4)
-    for lo, la in ((104, 1.4), (121, 14.5), (101, 14), (114, 22.5), (146, -6) if False else (106.7, 16.5)): x, y, z = m(lo, la); cyl(.13, .12, (x, y, z-.02), 'merah', 'kilap'); d = [(x+(H[0]-x)*t, y+(H[1]-y)*t, z+1.1*4*t*(1-t)*.6+.1) for t in [j/10 for j in range(11)]]; panahk(d, .04, 'oranye')
+    for lo, la in ((104, 1.4), (121, 14.5), (101, 14), (114, 22.5), (106.7, 16.5)): x, y, z = m(lo, la); cyl(.13, .12, (x, y, z-.02), 'merah', 'kilap'); d = [(x+(H[0]-x)*t, y+(H[1]-y)*t, z+1.1*4*t*(1-t)*.6+.1) for t in [j/10 for j in range(11)]]; panahk(d, .04, 'oranye')
     lathe([(0, 0), (.32, .7), (.36, .95), (.25, 1.2), (0, 1.3)], H, 'merah', 'kilap'); cyl(.15, .05, (H[0], H[1]-.34, H[2]+.95), 'putih', ax='-y')
 @s('5W.12', 'navy', -18, 15)
 def _():
