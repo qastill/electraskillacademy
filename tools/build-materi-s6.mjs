@@ -13,7 +13,7 @@
  *   - LEVEL_OVERRIDES S6_L3..L5, TRACKS_META.S6, kartu jalur, TRACK_EXTRA.S6,
  *   - data/materi-s6.js (window.MATERI_S6 + perender mind map),
  *   - QUIZ_BANK dan QUIZ_HINTS untuk kode baru (kode lama 3F–6F dibuang),
- *   - YOUTUBE_MAP untuk kode baru; MODULE_MEDIA dan MODULE_THUMBS lama dibuang,
+ *   - MODULE_MEDIA dan MODULE_THUMBS lama dibuang,
  *   (Rekomendasi modul di peta-karir.html dibangkitkan tools/build-peta-karir-modul.mjs.)
  * Jalankan ulang setiap kali materi sertifikasi berubah.
  */
@@ -322,13 +322,13 @@ window.ACUAN_S6 = ` + JSON.stringify(AC.data) + ';\n');
   lines.splice(end, 0, '  // ===== S6 · Energy Audit Academy (dibangkitkan tools/build-materi-s6.mjs) =====', ...add);
   wr('data/quiz-hints.js', lines.join('\n'));
 }
-// ---------- youtube-map.js ----------
+// ---------- video utama ----------
+// Videonya milik kanal lain, jadi didaftarkan di data/video-pilihan.js (terbuka dan
+// berkredit), bukan di data/youtube-map.js yang khusus video Electra dan terkunci.
 {
-  let lines = rd('data/youtube-map.js').split('\n').filter(l => !/^\s*'[3-6][FY]\.\d\d':/.test(l) && !l.includes('video rujukan per unit (dibangkitkan)'));
-  const i = lines.findIndex(l => /^\s*'6K\.15':/.test(l));
-  const add = Object.entries(yt).map(([k, v]) => `  '${k}': '${v}',`);
-  lines.splice(i + 1, 0, '  // ===== S6 · Energy Audit Academy: video rujukan per unit (dibangkitkan) =====', ...add);
-  wr('data/youtube-map.js', lines.join('\n'));
+  const daftar = rd('data/video-pilihan.js');
+  const belum = Object.entries(yt).filter(([k]) => !daftar.includes(`"${k}":`));
+  if (belum.length) console.warn(`Belum ada di data/video-pilihan.js: ${belum.map((x) => x.join(' = ')).join(', ')}`);
 }
 // ---------- module-media.js & module-thumbs.js: buang kode lama ----------
 // Sampul seragam S6 (tools/build-sampul-s6.mjs -> img/modul/<KODE>.webp) dipasang

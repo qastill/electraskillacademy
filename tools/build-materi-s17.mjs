@@ -12,7 +12,7 @@
  *     dan TRACK_EXTRA.S17 di data/app-data.js,
  *   - data/materi-s17.js (window.MATERI_S6 + perender materi bersama),
  *   - data/quiz-bank-s17.js (soal ke-7 dan seterusnya; enam soal pertama ke QUIZ_BANK),
- *   - entri S17 di data/quiz-hints.js dan data/youtube-map.js.
+ *   - entri S17 di data/quiz-hints.js.
  * Bagian jalur lain tidak disentuh, jadi skrip ini aman dijalankan ulang.
  */
 import fs from 'node:fs';
@@ -119,12 +119,13 @@ window.QUIZ_BANK_S6 = Object.assign(window.QUIZ_BANK_S6 || {}, ` + JSON.stringif
   lines.splice(end, 0, '  // ===== S17 · Energy Modeller Academy (dibangkitkan tools/build-materi-s17.mjs) =====', ...Object.entries(hints).map(([k, v]) => `  '${k}': '${q(v)}',`));
   wr('data/quiz-hints.js', lines.join('\n'));
 }
-// ---------- data/youtube-map.js ----------
+// ---------- video utama ----------
+// Videonya milik kanal lain, jadi didaftarkan di data/video-pilihan.js (terbuka dan
+// berkredit), bukan di data/youtube-map.js yang khusus video Electra dan terkunci.
 {
-  const lines = rd('data/youtube-map.js').split('\n').filter(l => !/^\s*'[3-6]R\.\d\d':/.test(l) && !l.includes('S17 · Energy Modeller Academy: video'));
-  const end = lines.lastIndexOf('};');
-  if (Object.keys(yt).length) lines.splice(end, 0, '  // ===== S17 · Energy Modeller Academy: video rujukan per modul (dibangkitkan tools/build-materi-s17.mjs) =====', ...Object.entries(yt).map(([k, v]) => `  '${k}': '${v}',`));
-  wr('data/youtube-map.js', lines.join('\n'));
+  const daftar = rd('data/video-pilihan.js');
+  const belum = Object.entries(yt).filter(([k]) => !daftar.includes(`"${k}":`));
+  if (belum.length) console.warn(`Belum ada di data/video-pilihan.js: ${belum.map((x) => x.join(' = ')).join(', ')}`);
 }
 
 console.log(`S17: ${modules.length} modul, ${Object.values(bank).reduce((n, a) => n + a.length, 0)} soal latihan + ${Object.values(bankS17).reduce((n, a) => n + a.length, 0)} soal ujian, ${Object.keys(yt).length} modul bervideo.`);

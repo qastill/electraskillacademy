@@ -575,6 +575,7 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="/academy-labs.css?v=5">
 <link rel="stylesheet" href="/kelulusan.css?v=8">
 <link rel="stylesheet" href="/catalog-art.css?v=3">
+<link rel="stylesheet" href="/sampul-gerak.css?v=1">
 <script src="/membership.js?v=1" defer></script>
 <style id="esa-materi-css">
 .esa-materi{margin-top:22px;padding:20px 22px;background:#fff;border:1px solid rgba(154,127,79,.3);border-radius:14px;color:#1a1d2e}
@@ -3927,6 +3928,8 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/academy-labs.js?v=13"></script>
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=2"></script>
+<script src="/data/sampul-gerak.js?v=1" defer></script>
+<script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=9"></script>
 <script src="/sertifikat-share.js?v=2" defer></script>
 <script src="/academy-lobby.js?v=19" defer></script>
@@ -6732,18 +6735,19 @@ function esaVideoTerkait(code) {
 }
 // Video pilihan (publik, kanal lain) di pemutar utama modul yang belum punya
 // video Electra. Kanal pembuatnya disebut, dan tidak ada kunci akses.
-function esaPasangVideoPilihan(wrap, media, module) {
-  var v = media.publik;
-  wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + media.youtubeId + '?rel=0&modestbranding=1" title="' + escapeHtml(v.t) +
+// `sampul`: gambar modul yang menutup pemutar sampai diklik (jalur bermateri).
+function esaPasangVideoPilihan(wrap, media, module, sampul) {
+  var v = media.publik, src = 'https://www.youtube-nocookie.com/embed/' + media.youtubeId + '?rel=0&modestbranding=1';
+  wrap.innerHTML = sampul ? esaSampulVideo(sampul, src, v.t) : '<iframe src="' + src + '" title="' + escapeHtml(v.t) +
     '" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   var acts = document.createElement('div');
   acts.className = 'embed-actions vp-info';
   acts.dataset.embed = 'video';
   acts.innerHTML =
     '<div class="vp-teks"><p class="vp-ket">' + escapeHtml(v.k) + '</p>' +
-      '<p class="vp-judul"' + (v.b === 'Indonesia' ? '' : ' lang="en"') + '>' + escapeHtml(v.t) + '</p>' +
+      '<p class="vp-judul"' + (v.b === 'Indonesia' ? '' : v.b === 'Spanyol' ? ' lang="es"' : ' lang="en"') + '>' + escapeHtml(v.t) + '</p>' +
       '<p class="vp-sumber">Video pilihan dari YouTube, kanal <a href="' + escapeHtml(v.u) + '" target="_blank" rel="noopener">' + escapeHtml(v.n) + '</a>' +
-      ' · Bahasa ' + escapeHtml(v.b) + '. Hak cipta milik pembuatnya. Bukan video Electra dan bukan bagian dari penilaian kuis.</p></div>' +
+      (v.b ? ' · Bahasa ' + escapeHtml(v.b) : '') + '. Hak cipta milik pembuatnya. Bukan video Electra dan bukan bagian dari penilaian kuis.</p></div>' +
     '<span class="vp-tombol"><button type="button" class="embed-btn" onclick="esaFullscreenEmbed(this)" title="Layar penuh">⛶ Layar Penuh</button>' +
       '<a class="embed-btn" href="' + media.videoUrl + '" target="_blank" rel="noopener">Tonton di YouTube ↗</a></span>';
   wrap.parentElement.insertBefore(acts, wrap.nextSibling);
@@ -9165,6 +9169,9 @@ function openModul(code, trackId, levelId) {
     // Bersihkan toolbar dari pembukaan modul sebelumnya
     const oldActs = videoWrap.parentElement.querySelector('.embed-actions[data-embed="video"]');
     if (oldActs) oldActs.remove();
+    // Jalur bermateri: video YouTube ditutup sampul seragam modul; pemutarnya baru
+    // dimuat saat sampul diklik, supaya thumbnail bawaan YouTube tidak tampil.
+    const sampul = esaJalurMateri(trackId) && media.videoSource === 'youtube' && window.MODULE_THUMBS && MODULE_THUMBS[code];
     if (moduleLocked) {
       // Terkunci: thumbnail asli tetap tampil, pemutarnya yang ditahan.
       // Tautan "buka di tab baru" sengaja tidak dirender supaya URL video
@@ -9178,17 +9185,13 @@ function openModul(code, trackId, levelId) {
           : 'Video sedang disiapkan. Materi dan quiz sudah terbuka.'
       });
     } else if (media.publik) {
-      esaPasangVideoPilihan(videoWrap, media, module);
+      esaPasangVideoPilihan(videoWrap, media, module, sampul);
     } else if (parsed) {
       if (parsed.type === 'video') {
         videoWrap.innerHTML = `<video src="${parsed.src}" controls controlsList="nodownload" playsinline></video>`;
       } else {
-        // S6: video YouTube ditutup sampul seragam modul; pemutarnya baru dimuat
-        // saat sampul diklik, supaya thumbnail bawaan YouTube tidak tampil.
-        const sampul = esaJalurMateri(trackId) && media.videoSource === 'youtube' && window.MODULE_THUMBS && MODULE_THUMBS[code];
         videoWrap.innerHTML = sampul
-          ? `<button type="button" class="esa-vid-sampul" data-src="${parsed.src}" onclick="esaPutarSampul(this)" aria-label="Putar video ${escapeHtml(module.title)}">
-               <img src="${sampul}" alt="" decoding="async"><span class="esa-vid-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Putar video</span></button>`
+          ? esaSampulVideo(sampul, parsed.src, module.title)
           : `<iframe src="${parsed.src}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       }
       // Toolbar di bawah video — Fullscreen + Open in Drive (penting di HP).
@@ -9348,6 +9351,10 @@ function esaKeTab(tab, bagian) {
   });
 }
 // Sampul video S6 → ganti dengan pemutar YouTube yang langsung jalan.
+function esaSampulVideo(sampul, src, judul) {
+  return '<button type="button" class="esa-vid-sampul" data-src="' + src + '" onclick="esaPutarSampul(this)" aria-label="Putar video ' + escapeHtml(judul) + '">' +
+    '<img src="' + sampul + '" alt="" decoding="async"><span class="esa-vid-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Putar video</span></button>';
+}
 function esaPutarSampul(btn) {
   const src = btn.dataset.src;
   if (!src) return;

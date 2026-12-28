@@ -16,7 +16,7 @@ const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
 ctx.document = { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };
-for (const f of ['data/app-data.js', 'data/quiz-bank.js', 'data/quiz-bank-s6.js', 'data/materi-s6.js', 'data/quiz-hints.js', 'data/youtube-map.js']) {
+for (const f of ['data/app-data.js', 'data/quiz-bank.js', 'data/quiz-bank-s6.js', 'data/materi-s6.js', 'data/quiz-hints.js', 'data/youtube-map.js', 'data/video-pilihan.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const SRC = fs.readdirSync(path.join(ROOT, 'sertifikasi-energi/giz')).filter(f => /^\d\d\.json$/.test(f)).sort()
@@ -44,7 +44,7 @@ for (const m of giz) {
     assert.ok(Array.isArray(L.pendalaman) && L.pendalaman.length >= 2, 'materi per sub-bab');
     assert.match(L.sumber, /Energy Audit Guidebook.*hlm\. \d+/);
     assert.ok(ctx.window.QUIZ_HINTS[m.code], 'hint modul');
-    assert.ok(ctx.window.YOUTUBE_MAP ? ctx.window.YOUTUBE_MAP[m.code] : true, 'video utama');
+    assert.ok(ctx.window.YOUTUBE_MAP[m.code] || ctx.window.ESA_VIDEO_PILIHAN[m.code], 'video utama');
     const html = ctx.window.esaMateriS6Html(m.code);
     for (const s of ['esa-m-alur', 'esa-m-grafik', 'esa-m-bab', 'Sumber:', 'Hasil kerja yang diharapkan']) assert.ok(html.includes(s), 'renderer tanpa ' + s);
     assert.ok(!/undefined|NaN/.test(html), 'renderer menghasilkan undefined/NaN');
