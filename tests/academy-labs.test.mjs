@@ -174,7 +174,13 @@ for (const [kunci, peta] of Object.entries(SKEMA)) {
   }
   const out = praktik(track, level);
   const ids = [...out.matchAll(/class="prak-card" data-lab="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(ids, harap, `${kunci}: kartu lab harus persis sesuai peta skemanya`);
+  assert.deepEqual([...ids].sort(), [...harap].sort(), `${kunci}: kartu lab harus persis sesuai peta skemanya`);
+  // Kartu dikelompokkan per tingkat (Dasar → Lanjut); di dalam satu tingkat
+  // urutannya tetap mengikuti peta skema.
+  const kelompok = out.split('class="prak-tingkat"').slice(1)
+    .map((k) => [...k.matchAll(/class="prak-card" data-lab="([^"]+)"/g)].map((m) => m[1]));
+  assert.deepEqual(kelompok.flat(), ids, `${kunci}: semua kartu ada di dalam tingkat`);
+  for (const k of kelompok) assert.deepEqual(k, harap.filter((id) => k.includes(id)), `${kunci}: urutan dalam tingkat mengikuti peta skema`);
   assert.equal(ctx.window.esaAcademyPracticeCount(track, level), harap.length);
 }
 // Skema S6 memang dibedakan: lab utama tiap skema tidak bocor ke skema lain.

@@ -7,3 +7,13 @@ Fifteen original portrait illustrations were generated with the built-in image_g
 Images are decorative, lazy-loaded, and decoded asynchronously. Fixed card geometry prevents loading shifts. Book titles are selectable HTML, not generated lettering. Failed images reveal the existing inline vector fallback; books retain all metadata. These are editorial cover illustrations, not wiring instructions.
 
 Validation: `node tests/academy-labs.test.mjs` checks every catalog entry, all 16 Academy practice sections, local asset existence and critical topic mapping. Browser checks verify all 120 cover image decodes, title/metadata containment at 1440/390/320px, fallback visibility and original book destinations.
+
+## Sampul lab (img/lab/)
+
+Tiap simulator, lab virtual, kalkulator, dan latihan di Katalog Praktik punya sampul sendiri: 142 gambar 3D, satu per lab, memperlihatkan alat yang dipakai di lab itu. Tidak ada dua lab dengan sampul yang sama; `tests/praktik-deck.test.mjs` menjaganya.
+
+- Gambar dirender dari model yang dibuat sendiri dengan Blender (`bpy`, Cycles), tanpa foto stok dan tanpa merek. Sumbernya di `tools/lab-cover/`: `parts.py` berisi komponen (MCB, motor, panel, trafo, dan lainnya), `adegan*.py` berisi satu adegan per id lab, `jalan.py` merendernya, `webp.py` mengubahnya ke WebP 720×450.
+- Menambah lab: tulis adegan `@s('<id-lab>', ...)`, render, jalankan `webp.py`, lalu tambahkan id-nya ke daftar `SAMPUL` di `catalog-art.js`.
+- Lab yang belum ada di daftar tetap memakai gambar per topik.
+
+Halaman Praktik di tiap peran disusun oleh `academy-labs.js` (kartu per tingkat) dan `praktik-deck.js` (slide satu layar, Uji tingkat). Soal uji diambil dari `data/lab-panduan.js` dan `data/lab-uji.js`.

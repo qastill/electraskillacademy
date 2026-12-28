@@ -73,63 +73,64 @@
   };
 
   // ── Rumpun → topik → latihan ────────────────────────────────────
+  // sampul: lab yang gambarnya mewakili topik (satu topik satu gambar).
   // Kode latihan: id SIMULATORS apa adanya, 'volta-<id>', 'es-<id>', 'vlab-<id>'.
   // bengkel: lab Bengkel Listrik untuk topik ini yang sedang disusun.
   const RUMPUN = [
     { id: 'bangunan', judul: 'Kelistrikan Bangunan & Industri', ringkas: 'Dari lampu pertama sampai panel motor dan PLC.', topik: [
-      { id: 'dasar', judul: 'Dasar Listrik & Rangkaian', ringkas: 'Seri, paralel, beban 3 fasa, dan teorema rangkaian.', art: 'circuit',
+      { id: 'dasar', judul: 'Dasar Listrik & Rangkaian', ringkas: 'Seri, paralel, beban 3 fasa, dan teorema rangkaian.', sampul: 'vlab-circuits',
         item: ['volta-lampu1', 'volta-seri', 'volta-paralel', 'volta-bel', 'volta-star', 'volta-delta', 'vlab-circuits', 'vlab-analog'] },
-      { id: 'instalasi', judul: 'Instalasi Penerangan & Stop Kontak', ringkas: 'Saklar, stop kontak, kWh meter, MCB, dan instalasi rumah.', art: 'wiring', bengkel: 'Lab Instalasi & Distribusi',
+      { id: 'instalasi', judul: 'Instalasi Penerangan & Stop Kontak', ringkas: 'Saklar, stop kontak, kWh meter, MCB, dan instalasi rumah.', sampul: 'volta-rumah', bengkel: 'Lab Instalasi & Distribusi',
         item: ['volta-mcb1', 'volta-soket', 'volta-seri2', 'volta-kwh', 'wlab-inst-1f-pe', 'volta-tukar', 'volta-silang', 'volta-rumah', 'conduit-fill', 'es-pa4', 'es-pa5'] },
-      { id: 'panel', judul: 'Panel & Distribusi Tegangan Rendah', ringkas: 'PHB, MDP → SDP, keseimbangan fasa, dan ATS PLN–genset.', art: 'wiring', bengkel: 'Lab Instalasi & Distribusi',
+      { id: 'panel', judul: 'Panel & Distribusi Tegangan Rendah', ringkas: 'PHB, MDP → SDP, keseimbangan fasa, dan ATS PLN–genset.', sampul: 'wlab-panel-mdp', bengkel: 'Lab Instalasi & Distribusi',
         item: ['panel-schedule', 'wlab-panel-mdp', 'wlab-mdp-sdp', 'wlab-ats'] },
-      { id: 'motor', judul: 'Kendali Motor', ringkas: 'Kontaktor, DOL, bintang-segitiga, maju-mundur, dan relai beban lebih.', art: 'motor',
+      { id: 'motor', judul: 'Kendali Motor', ringkas: 'Kontaktor, DOL, bintang-segitiga, maju-mundur, dan relai beban lebih.', sampul: 'bengkel-motor',
         item: ['bengkel-motor', 'volta-motor3', 'volta-dol', 'wlab-dol-control', 'wlab-star-delta', 'wlab-fwd-rev', 'es-t2'] },
-      { id: 'mesin', judul: 'Mesin Listrik & Elektronika Daya', ringkas: 'Trafo, motor, generator, inverter, dan VFD.', art: 'motor', bengkel: 'Lab Mesin Listrik · Lab VFD',
+      { id: 'mesin', judul: 'Mesin Listrik & Elektronika Daya', ringkas: 'Trafo, motor, generator, inverter, dan VFD.', sampul: 'vlab-machines', bengkel: 'Lab Mesin Listrik · Lab VFD',
         item: ['vlab-machines', 'vlab-power-elec', 'wlab-vfd-motor'] },
-      { id: 'k3', judul: 'Pembumian & K3 Listrik', ringkas: 'Sistem pembumian, RCD, bonding, dan prosedur LOTO.', art: 'earth',
+      { id: 'k3', judul: 'Pembumian & K3 Listrik', ringkas: 'Sistem pembumian, RCD, bonding, dan prosedur LOTO.', sampul: 'loto-sequence',
         item: ['es-t8', 'loto-sequence', 'wlab-earthing', 'wlab-tns-3f'] },
-      { id: 'plc', judul: 'PLC & Otomasi', ringkas: 'Ladder, I/O PLC, MCC, PID, dan elektronika digital.', art: 'control', bengkel: 'Lab PLC & Otomasi',
+      { id: 'plc', judul: 'PLC & Otomasi', ringkas: 'Ladder, I/O PLC, MCC, PID, dan elektronika digital.', sampul: 'wlab-plc-io', bengkel: 'Lab PLC & Otomasi',
         item: ['es-t16', 'wlab-plc-io', 'wlab-mcc-plc', 'pid-tuning', 'vlab-control', 'vlab-digital', 'vlab-micro'] },
-      { id: 'ukur', judul: 'Pengukuran & Kualitas Daya', ringkas: 'Alat ukur, power meter, harmonik, dan kapasitor bank.', art: 'meter', bengkel: 'Lab Pengukuran',
+      { id: 'ukur', judul: 'Pengukuran & Kualitas Daya', ringkas: 'Alat ukur, power meter, harmonik, dan kapasitor bank.', sampul: 'vlab-measure', bengkel: 'Lab Pengukuran',
         item: ['vlab-measure', 'wlab-power-monitor', 'capbank-s2', 'harmonics-thd'] }
     ] },
     { id: 'tenaga', judul: 'Sistem Tenaga Listrik', ringkas: 'Jaringan 20 kV, gardu induk, proteksi, pembangkitan, dan studi sistem.', topik: [
-      { id: 'distribusi', judul: 'Distribusi 20 kV', ringkas: 'Gardu distribusi, penyulang, isolasi gangguan, dan pemulihan.', art: 'tower',
+      { id: 'distribusi', judul: 'Distribusi 20 kV', ringkas: 'Gardu distribusi, penyulang, isolasi gangguan, dan pemulihan.', sampul: 'volta-dist-trafo',
         item: ['volta-dist-trafo', 'wlab-gardu-distribusi', 'feeder-restore', 'es-t3'] },
-      { id: 'transmisi', judul: 'Transmisi & Gardu Induk', ringkas: 'Gardu induk 150/20 kV dan manuver pembebasan tegangan.', art: 'tower',
+      { id: 'transmisi', judul: 'Transmisi & Gardu Induk', ringkas: 'Gardu induk 150/20 kV dan manuver pembebasan tegangan.', sampul: 'wlab-gardu-induk',
         item: ['wlab-gardu-induk', 'manuver-sutet'] },
-      { id: 'proteksi', judul: 'Proteksi Sistem Tenaga', ringkas: 'MCB, RCD, dan MCCB di PHB, sistem TN/TT, selektivitas, relai arus lebih dan gangguan tanah, serta diferensial trafo.', art: 'arc',
+      { id: 'proteksi', judul: 'Proteksi Sistem Tenaga', ringkas: 'MCB, RCD, dan MCCB di PHB, sistem TN/TT, selektivitas, relai arus lebih dan gangguan tanah, serta diferensial trafo.', sampul: 'bengkel-proteksi',
         item: ['bengkel-proteksi', 'es-t4', 'wlab-ocr-gfr', 'wlab-diff-87t'] },
-      { id: 'pembangkitan', judul: 'Pembangkitan & Operasi Sistem', ringkas: 'Sinkronisasi generator, economic dispatch, unit commitment, dan pasar listrik.', art: 'generation',
+      { id: 'pembangkitan', judul: 'Pembangkitan & Operasi Sistem', ringkas: 'Sinkronisasi generator, economic dispatch, unit commitment, dan pasar listrik.', sampul: 'wlab-gen-sync',
         item: ['gen-sinkron', 'wlab-gen-sync', 'es-t7', 'dispatch-unit', 'ed-uc-s7', 'es-pa8'] },
-      { id: 'studi', judul: 'Studi Sistem Tenaga', ringkas: 'Aliran daya, hubung singkat, dan analisis jaringan.', art: 'tower',
+      { id: 'studi', judul: 'Studi Sistem Tenaga', ringkas: 'Aliran daya, hubung singkat, dan analisis jaringan.', sampul: 'vlab-power-sys',
         item: ['vlab-power-sys', 'aliran-daya', 'loadflow-s3', 'es-pa2', 'es-pa6'] }
     ] },
     { id: 'ebt', judul: 'Energi Terbarukan & Penyimpanan', ringkas: 'PLTS, baterai, kendaraan listrik, hidrogen, dan bioenergi.', topik: [
-      { id: 'plts', judul: 'PLTS', ringkas: 'String, combiner, inverter on-grid, MPPT, yield, dan kelayakan.', art: 'solar',
+      { id: 'plts', judul: 'PLTS', ringkas: 'String, combiner, inverter on-grid, MPPT, yield, dan kelayakan.', sampul: 'volta-plts-ongrid',
         item: ['volta-plts-string', 'es-t10', 'volta-plts-combiner', 'volta-plts-ongrid', 'wlab-pv-gridtie', 'pv-string', 'es-pa3', 'pv-bess'] },
-      { id: 'bess', judul: 'Baterai & BESS', ringkas: 'Seri-paralel modul, BMS, PCS, peak shaving, dan respons frekuensi.', art: 'battery',
+      { id: 'bess', judul: 'Baterai & BESS', ringkas: 'Seri-paralel modul, BMS, PCS, peak shaving, dan respons frekuensi.', sampul: 'wlab-bess',
         item: ['volta-bess-series', 'volta-bess-parallel', 'volta-bess-bms', 'wlab-bess', 'wlab-bess-dccoupled', 'bess-puncak', 'es-t15', 'bess-jaringan'] },
-      { id: 'ev', judul: 'Kendaraan Listrik & SPKLU', ringkas: 'Pengisi daya AC dan DC, sesi pengisian, waktu dan biaya.', art: 'ev',
+      { id: 'ev', judul: 'Kendaraan Listrik & SPKLU', ringkas: 'Pengisi daya AC dan DC, sesi pengisian, waktu dan biaya.', sampul: 'wlab-spklu-dc',
         item: ['es-t12', 'volta-ev-ac', 'ev-sesi', 'wlab-spklu-dc'] },
-      { id: 'hidrogen', judul: 'Hidrogen Hijau', ringkas: 'Elektroliser, catu daya, rancangan pabrik, dan biaya hidrogen.', art: 'hydrogen',
+      { id: 'hidrogen', judul: 'Hidrogen Hijau', ringkas: 'Elektroliser, catu daya, rancangan pabrik, dan biaya hidrogen.', sampul: 'wlab-h2-electrolyzer',
         item: ['es-t14', 'wlab-h2-electrolyzer', 'h2-pabrik', 'lcoh-hidrogen'] },
-      { id: 'wte', judul: 'Sampah & Bioenergi', ringkas: 'Komposisi sampah, nilai kalor, dan evakuasi daya genset biogas.', art: 'biomass',
+      { id: 'wte', judul: 'Sampah & Bioenergi', ringkas: 'Komposisi sampah, nilai kalor, dan evakuasi daya genset biogas.', sampul: 'es-t13',
         item: ['wte-komposisi', 'es-t13', 'wlab-wte-genset'] },
-      { id: 'hibrida', judul: 'Sistem Hibrida & Perencanaan', ringkas: 'PLTS + jaringan, microgrid, dispatch 24 jam, dan prakiraan beban.', art: 'chart',
+      { id: 'hibrida', judul: 'Sistem Hibrida & Perencanaan', ringkas: 'PLTS + jaringan, microgrid, dispatch 24 jam, dan prakiraan beban.', sampul: 'wlab-hybrid-green',
         item: ['wlab-hybrid-green', 'es-pa1', 'es-pa7', 'prakiraan-beban'] }
     ] },
     { id: 'bisnis', judul: 'Energi, Data & Bisnis', ringkas: 'Audit dan manajemen energi, karbon, analitik data, penawaran teknis, dan peta energi.', topik: [
-      { id: 'audit', judul: 'Audit & Manajemen Energi', ringkas: 'Audit gedung dan pabrik, retrofit, dan ISO 50001.', art: 'chart',
+      { id: 'audit', judul: 'Audit & Manajemen Energi', ringkas: 'Audit gedung dan pabrik, retrofit, dan ISO 50001.', sampul: 'audit-gedung',
         item: ['es-t6', 'lighting-retrofit', 'audit-gedung', 'manajer-energi'] },
-      { id: 'karbon', judul: 'Karbon & Keberlanjutan', ringkas: 'Inventarisasi GRK, aksi mitigasi, dan MRV gedung.', art: 'chart',
+      { id: 'karbon', judul: 'Karbon & Keberlanjutan', ringkas: 'Inventarisasi GRK, aksi mitigasi, dan MRV gedung.', sampul: 'karbon-aksi',
         item: ['karbon-aksi', 'es-t11', 'mrv-gedung'] },
-      { id: 'data', judul: 'Data & Analitik Energi', ringkas: 'Regresi, deteksi anomali, smart meter, dan pengolahan sinyal.', art: 'signal',
+      { id: 'data', judul: 'Data & Analitik Energi', ringkas: 'Regresi, deteksi anomali, smart meter, dan pengolahan sinyal.', sampul: 'regression-trend',
         item: ['regression-trend', 'anomaly-zscore', 'wlab-smart-metering', 'es-t5', 'vlab-dsp'] },
-      { id: 'sales', judul: 'Penawaran Teknis & Estimasi', ringkas: 'BoQ panel, pemilihan kabel dan trafo, dan harga penawaran.', art: 'chart',
+      { id: 'sales', judul: 'Penawaran Teknis & Estimasi', ringkas: 'BoQ panel, pemilihan kabel dan trafo, dan harga penawaran.', sampul: 'es-t9',
         item: ['es-t9', 'boq-panel'] },
-      { id: 'peta', judul: 'Peta Energi', ringkas: 'Peta PLTS dan kelistrikan Indonesia serta data kelistrikan dunia.', art: 'tower',
+      { id: 'peta', judul: 'Peta Energi', ringkas: 'Peta PLTS dan kelistrikan Indonesia serta data kelistrikan dunia.', sampul: 'es-pa10',
         item: ['es-pa9', 'es-pa10', 'world-electricity-s7'] }
     ] }
   ];
@@ -243,7 +244,7 @@
         <div class="pk-topik-grid">${r.topik.map((t) => {
           const d = itemTopik(t);
           if (!d.length) return '';
-          const cover = window.esaCatalogImage ? window.esaCatalogImage(t.art) : '';
+          const cover = window.esaCatalogCover ? window.esaCatalogCover({ id: t.sampul }) : '';
           return `<button type="button" class="pk-topik" data-pk-topik="${t.id}" aria-label="Buka materi ${esc(t.judul)}">
             <span class="pk-topik-thumb">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
             <span class="pk-topik-body">
@@ -320,7 +321,7 @@
     if (!content) return false;
     const info = indeks()[kode] || {};
     const t = info.topik, r = info.rumpun;
-    const cover = t && window.esaCatalogImage ? window.esaCatalogImage(t.art) : '';
+    const cover = window.esaCatalogCover ? window.esaCatalogCover({ id: kode, name: x.nama }) : '';
     const percobaan = x.percobaan ? `<div class="sim-about-item"><span class="sim-about-tag">Percobaan</span><p>${x.percobaan.map(esc).join(' · ')}</p></div>` : '';
     content.innerHTML = `
       <div class="sim-banner">

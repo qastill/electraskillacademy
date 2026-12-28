@@ -1,0 +1,11 @@
+import sys, time, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import parts; from parts import *; import adegan
+for n in ('adegan2', 'adegan3'):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), n+'.py')): __import__(n)
+out, mode, k, n = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); pilih = sys.argv[5].split(',') if len(sys.argv) > 5 else None
+ids = [i for i in adegan.A if not pilih or i in pilih][k::n]; ids = [i for i in ids if mode == 'uji' or not os.path.exists(f'{out}/{i}.png')]; os.makedirs(out, exist_ok=True)
+for i in ids:
+    f, bg, az, el, kw = adegan.A[i]; t = time.time(); reset()
+    try:
+        f(); render(f'{out}/{i}.png', adegan.BG[bg], az, el, **{**(dict(W=400, H=250, samples=10) if mode == 'uji' else dict(W=720, H=450, samples=16)), **kw}); print('OK', i, round(time.time()-t, 1), flush=True)
+    except Exception as e: import traceback; print('GAGAL', i, repr(e), traceback.format_exc().splitlines()[-4:], flush=True)
