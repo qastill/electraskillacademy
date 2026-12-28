@@ -147,7 +147,7 @@ if (BASE) {
   cek(await p.evaluate(() => location.hash) === '#praktik/volta-tukar', 'alamat berubah ke #praktik/volta-tukar');
   cek(/wiring\.html\?skenario=tukar$/.test(await p.getAttribute('#sim-modal iframe.sim-page-frame', 'src')), 'iframe memuat wiring.html?skenario=tukar');
   const volta = p.frameLocator('#sim-modal iframe.sim-page-frame');
-  await volta.locator('#totalCount').waitFor();
+  await volta.locator('#totalCount').waitFor({ state: 'attached' });
   cek((await volta.locator('#totalCount').textContent()) === '1', 'VoltaSim hanya menampilkan satu skenario');
   cek(/Saklar Tukar/.test(await volta.locator('.brand p').textContent()), 'VoltaSim menyebut nama skenarionya');
   await p.evaluate(() => closeSimulator());

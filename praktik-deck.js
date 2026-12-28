@@ -74,7 +74,7 @@
   }
   function muatSoal() {
     var p = [];
-    if (typeof window.esaLabPanduan !== 'function') p.push(muatBerkas('/data/lab-panduan.js?v=6'));
+    if (typeof window.esaLabPanduan !== 'function') p.push(muatBerkas('/data/lab-panduan.js?v=7'));
     if (!window.LAB_UJI) p.push(muatBerkas('/data/lab-uji.js?v=1'));
     return Promise.all(p);
   }

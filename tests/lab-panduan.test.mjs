@@ -36,7 +36,7 @@ const win = { matchMedia: () => ({ matches: false }) };
 const ctx = {
   window: win,
   localStorage: { getItem: () => null, setItem() {} },
-  document: { getElementById: () => null, querySelectorAll: () => [] },
+  document: { getElementById: () => null, querySelectorAll: () => [], addEventListener() {} },
 };
 vm.createContext(ctx);
 vm.runInContext(panduanSrc, ctx);
@@ -107,7 +107,7 @@ assert(dominan <= 0.6,
 // --- 4. index.html memakai & memuat panduannya ---
 assert(html.includes("esaLabPanduanParts(simId)") && html.includes("esaLabBoardHTML(simId, body)"),
   'openSimulator() tidak memakai esaLabPanduanParts/esaLabBoardHTML');
-assert(/content\.innerHTML = banner \+ about \+ \(parts \? parts\.atas : ''\) \+ papan \+ \(parts \? parts\.bawah : ''\)/.test(html),
+assert(/content\.innerHTML = \(parts \? parts\.atas : ''\) \+ papan \+ \(parts \? parts\.bawah : ''\)/.test(html),
   'langkah → papan lab → bukti paham tidak disisipkan berurutan ke isi modal lab');
 assert(html.includes('/data/lab-panduan.js'), 'index.html tidak memuat /data/lab-panduan.js');
 assert(/if \(!window\.SIM_BUILDERS \|\| !window\.LAB_PANDUAN\)/.test(html),

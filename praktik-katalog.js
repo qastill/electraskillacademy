@@ -328,28 +328,17 @@
     if (!content) return false;
     const info = indeks()[kode] || {};
     const t = info.topik, r = info.rumpun;
-    const cover = window.esaCatalogCover ? window.esaCatalogCover({ id: kode, name: x.nama }) : '';
-    const percobaan = x.percobaan ? `<div class="sim-about-item"><span class="sim-about-tag">Percobaan</span><p>${x.percobaan.map(esc).join(' · ')}</p></div>` : '';
-    content.innerHTML = `
-      <div class="sim-banner">
-        ${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
-        <span class="sim-banner-grad" style="background:linear-gradient(135deg,#1d3a5c,#0f1a2b)"></span>
-        <span class="sim-banner-shade"></span>
-        <span class="sim-banner-txt">
-          <span class="sim-banner-cat">${esc(r ? r.judul : 'Praktik')}${t ? ' · ' + esc(t.judul) : ''}</span>
-          <span class="sim-banner-title">${esc(x.nama)}</span>
-        </span>
-      </div>
-      <details class="sim-about sim-lipat"><summary>Tentang latihan ini</summary>
-        <div class="sim-about-grid">
-          <div class="sim-about-item"><span class="sim-about-tag">${esc(JENIS[x.jenis])} · ${esc(x.tingkat)}</span><p>${esc(x.ringkas)}</p></div>
-          ${percobaan}
-        </div>
-      </details>
-      <section class="sim-lab-board" id="sim-lab-board" aria-label="Papan lab"><div class="sim-lab-board-h"><span class="sim-lab-board-t">🧪 Papan lab</span></div>
-        <iframe class="sim-page-frame" src="${esc(x.url)}" title="${esc(x.nama)}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>
-      </section>`;
+    const pseudo = { id: kode, name: x.nama, desc: x.ringkas };
+    content.innerHTML = `<section class="sim-lab-board" id="sim-lab-board" aria-label="Papan lab"><h2 class="sim-lab-board-h">Papan lab</h2>
+        <iframe class="sim-page-frame" src="${esc(x.url)}" title="${esc(x.nama)}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;border:0;background:#0b0f17"></iframe>
+      </section>` +
+      _labKetHTML([
+        [esc(JENIS[x.jenis]) + ' · ' + esc(x.tingkat), esc(x.ringkas)],
+        ['Percobaan', x.percobaan && x.percobaan.map(esc).join(' · ')],
+        ['Materi', r && esc(r.judul) + (t ? ' · ' + esc(t.judul) : '')]
+      ]) + _labTutorHTML(pseudo);
     esaSimBuka(x.nama, t ? t.judul : 'Praktik', kode);
+    _labTutorInit(pseudo, r ? { label: r.judul } : null);
     return true;
   }
 

@@ -1,0 +1,155 @@
+/* Isi lab satu layar saat dibingkai halaman Praktik. Semua aturan diawali
+   html.lt (dipasang /lab-tanam.js), jadi halaman yang dibuka langsung tidak
+   berubah. */
+html.lt, html.lt body { height: 100%; }
+html.lt #ea-fab, html.lt #ea-panel, html.lt .foot, html.lt .skip { display: none !important; }
+@media screen { html.lt .lt-sembunyi { display: none !important; } }
+html.lt .lt-ket { display: none !important; }
+
+.lt-btn { font: 600 13px/1.2 inherit; font-family: inherit; min-height: 38px; padding: 8px 13px; border-radius: 10px; border: 1px solid var(--line2, rgba(26,29,46,.2)); background: var(--panel2, #fff); color: var(--txt, #1a1d2e); cursor: pointer; white-space: nowrap; }
+.lt-btn:hover { border-color: var(--gold, #c9a96e); }
+.lt-btn[hidden] { display: none; }
+.lt-i { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 8px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; opacity: .6; font: italic 700 13px/1 Georgia, serif; cursor: pointer; vertical-align: middle; position: relative; }
+.lt-i::after { content: ''; position: absolute; inset: -9px; }
+.lt-i:hover, .lt-i:focus-visible { opacity: 1; }
+
+.lt-pop { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 14px; background: rgba(6, 9, 15, .62); }
+.lt-pop[hidden] { display: none; }
+.lt-pop-k { width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--panel, #fff); color: var(--txt, #1a1d2e); border: 1px solid var(--line2, rgba(26,29,46,.12)); box-shadow: 0 18px 60px rgba(0, 0, 0, .45); }
+.lt-pop-h { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 9px 9px 17px; border-bottom: 1px solid var(--line, rgba(26,29,46,.1)); font-size: 16px; }
+.lt-pop-h button { width: 38px; height: 38px; border: 0; border-radius: 9px; background: none; color: inherit; font-size: 15px; cursor: pointer; }
+.lt-pop-h button:hover { background: rgba(140, 150, 170, .2); }
+.lt-pop-i { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 17px 18px; font-size: 14px; line-height: 1.6; }
+.lt-pop-i > .card { border: 0; padding: 0; background: none; box-shadow: none; margin: 0; }
+.lt-pop-i > .modules { border: 0; padding: 0; max-height: none; background: none; }
+.lt-pop-i #learnBody { padding: 0; }
+
+/* ---------- Papan rangkai: papan mengisi sisa tinggi layar ---------- */
+html.lt .wrap:has(> .lt-rk) { max-width: none; height: 100%; padding: 0; }
+html.lt .wrap:has(> .lt-rk) > :not(.lt-rk) { display: none !important; }
+html.lt:has(.lt-rk) body { overflow: hidden; }
+.lt-rk { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.lt-rk-atas { flex: none; display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.lt-rk-atas #exTitle { font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.lt-rk-atas #exTask { padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 1.35; color: var(--txt-d); min-width: 0; }
+.lt-lkbar { flex: none; display: flex; align-items: center; border-bottom: 1px solid var(--line); background: rgba(232, 179, 57, .1); }
+.lt-lk { flex: 1 1 0; min-width: 40%; min-height: 38px; display: flex; align-items: center; gap: 10px; padding: 7px 12px; border: 0; background: none; color: var(--txt); font: inherit; font-size: 13px; line-height: 1.35; text-align: left; cursor: pointer; }
+.lt-lk[hidden] { display: none; }
+.lt-lk b { flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 8px; border-radius: 7px; background: var(--gold); color: #1a1206; }
+.lt-lk span b { all: unset; font-weight: 700; color: var(--gold-soft); }
+.lt-lk.lt-beres { background: rgba(61, 220, 132, .12); } .lt-lk.lt-beres > b { background: var(--ok); }
+.lt-rk-papan { flex: 1 1 0; min-height: 0; position: relative; display: flex; }
+html.lt .lt-rk-papan .board-wrap { flex: 1; min-width: 0; min-height: 0; border: 0; border-radius: 0; padding: 0; position: absolute; inset: 0; }
+html.lt .lt-rk-papan .board-wrap svg { width: 100% !important; height: 100% !important; max-height: none; display: block; overflow: visible; }
+html.lt .lt-petunjuk { position: absolute; left: 10px; bottom: 8px; margin: 0; padding: 4px 9px; border: 0; border-radius: 8px; background: rgba(8, 11, 17, .72); font-size: 11.5px; color: var(--txt-d); pointer-events: none; max-width: 70%; }
+html.lt .lt-lkbar .phasebar { flex: 0 1 auto; min-width: 0; margin: 0; padding: 4px 12px 4px 0; gap: 6px; }
+html.lt .lt-lkbar .phase { flex: 0 1 auto; min-width: 0; padding: 6px 10px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.lt .lt-umpan { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(620px, calc(100% - 24px)); margin: 0; max-height: 70%; overflow-y: auto; cursor: pointer; border-radius: 11px; box-shadow: 0 12px 36px rgba(0, 0, 0, .5); transition: none; }
+html.lt .lt-umpan:empty, html.lt .lt-umpan.lt-diam { display: none !important; }
+html.lt #feedback.lt-umpan:not(.show) { display: none; } html.lt #feedback.lt-umpan.show { padding: 0; max-height: 70%; }
+html.lt .fb.lt-umpan.ok, html.lt #feedback .fb.ok, html.lt .cbfb.lt-umpan.ok { background: #143322; } html.lt .fb.lt-umpan.err, html.lt .cbfb.lt-umpan.err { background: #3a181c; }
+html.lt .lt-legenda { flex: none; margin: 0; padding: 5px 12px; border-top: 1px solid var(--line); background: var(--panel); gap: 4px 14px; }
+.lt-rk-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+html.lt .lt-rk-bar .controls, html.lt .lt-rk-bar .wbtns { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; gap: 8px; }
+html.lt .lt-rk-bar .btn { min-height: 38px; padding: 8px 13px; }
+html.lt .lt-rk-bar .toggle { margin-left: 4px; }
+.lt-rk-info { display: flex; gap: 8px; margin-left: auto; }
+
+/* ---------- CapBank ---------- */
+html.lt .tabs { margin: 0; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+html.lt .wrap:has(> #paneDesign) { max-width: none; height: 100%; padding: 0; display: flex; flex-direction: column; }
+html.lt .wrap:has(> #paneDesign) > header { display: none; }
+html.lt #paneWiring, html.lt #paneDesign { flex: 1 1 0; min-height: 0; }
+html.lt #paneWiring > .grid2 { display: none; }
+html.lt #paneDesign > .grid2 { padding: 10px 12px; }
+
+/* ---------- Lab virtual ---------- */
+html.lt .wrap:has(> .picker + .layout #stage) { max-width: none; padding: 0; height: 100%; }
+html.lt .wrap:has(#stage) > header, html.lt .wrap:has(#stage) > .picker { display: none; }
+html.lt .layout:has(#stage) { display: block; height: 100%; }
+html.lt .layout:has(#stage) > .card { border: 0; border-radius: 0; padding: 0; height: 100%; display: flex; flex-direction: column; }
+html.lt .layout:has(#stage) > .card.info { display: none; }
+.lt-strip { flex: none; display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+.lt-strip .exp-title { font-size: 15px; margin: 0; white-space: nowrap; } .lt-strip .exp-sub { margin: 0; min-width: 0; } .lt-strip .lt-btn { margin-left: auto; }
+html.lt #stage { flex: 1 1 0; min-height: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+html.lt.lt-lega #stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+html.lt.lt-lega .lt-vk { grid-row: 1 / -1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+html.lt.lt-lega .lt-vk > svg, html.lt.lt-lega .lt-vk > canvas { min-height: 0; max-height: 100%; flex: 0 1 auto; object-fit: contain; }
+html.lt .lt-vn .controls { margin: 0; } html.lt.lt-lega .lt-vn .controls { grid-template-columns: 1fr; }
+html.lt.lt-lega .lt-vn .readout { grid-template-columns: 1fr 1fr; gap: 7px; } html.lt.lt-lega .lt-vn .ro { padding: 7px 10px; }
+
+/* ---------- ElectraSim ---------- */
+html.lt body.es-tanam > .topbar { display: none; }
+html.lt-lega body.es-tanam { overflow: hidden; }
+html.lt #simView { position: relative; z-index: 1; max-width: none; padding: 10px 14px; } html.lt-lega #simView { height: 100%; }
+html.lt-lega #simMount { height: 100%; display: flex; flex-direction: column; }
+html.lt-lega #simMount > .lt-kolom { flex: 1 1 0; height: auto; }
+html.lt .sim-head { margin: 0 0 8px; align-items: center; gap: 0; } html.lt .sim-head p, html.lt .sim-ic { display: none; } html.lt .sim-head h2 { font-size: 18px; }
+
+/* Angka hasil berjajar dan gambar dibatasi tingginya supaya semuanya terlihat sekaligus */
+html.lt-lega .metrics { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+html.lt-lega .metric.big { grid-column: auto; }
+html.lt-lega .sim-output svg { max-height: 38vh; }
+html.lt-lega .sim-output, html.lt-lega .sim-controls { padding: 13px 15px; }
+
+/* ---------- Pembagi halaman ---------- */
+html.lt-lega .lt-hal { min-height: 0; overflow-y: auto; overflow-x: hidden; }
+html.lt-lega .lt-tumpuk { grid-template-columns: minmax(0, 1fr) !important; }
+.lt-bar { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 4px 0; font-size: 13px; }
+.lt-bar[hidden] { display: none; }
+.lt-no { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; opacity: .8; } .lt-no:empty { display: none; }
+.lt-ke { min-width: 44px; min-height: 36px; padding: 6px 13px; border-radius: 10px; border: 1px solid var(--line2, rgba(26,29,46,.2)); background: var(--panel2, #fff); color: var(--txt, #1a1d2e); font: 700 16px/1 inherit; font-family: inherit; cursor: pointer; }
+.lt-ke span { font-size: 13px; }
+.lt-ke:hover:not(:disabled) { border-color: var(--gold, #c9a96e); } .lt-ke:disabled { opacity: .35; cursor: default; }
+html.lt-lega .lt-kolom { height: 100%; min-height: 0; align-items: stretch !important; grid-template-rows: minmax(0, 1fr); margin: 0; }
+html.lt-lega .lt-kol { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+html.lt-lega .lt-kol > .lt-hal { flex: 1 1 0; }
+html.lt-lega .lt-kol > .lt-bar { margin-top: auto; }
+
+/* Aplikasi hitung */
+html.lt-app .mark, html.lt-app .brand, html.lt-app .top-sp { display: none; }
+html.lt-app .top-in { max-width: none; padding: 5px 12px; gap: 10px; }
+html.lt-app .nav button { padding: 7px 13px; }
+html.lt-app.lt-lega body { overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+html.lt-app.lt-lega .top { flex: none; }
+html.lt-app.lt-lega main.wrap { flex: 1 1 0; min-height: 0; max-width: none; width: 100%; padding: 10px 14px; display: flex; flex-direction: column; }
+html.lt-app.lt-lega section[data-view]:not([hidden]) { flex: 1 1 0; min-height: 0; }
+html.lt-app.lt-lega section[data-view].lt-dua-kolom { overflow: hidden; }
+html.lt-app .card { padding: 12px 15px; margin-bottom: 10px; box-shadow: none; border: 1px solid rgba(26, 29, 46, .1); }
+html.lt-app .card h2 { font-size: 20px; }
+html.lt-app .hero { padding: 16px 20px; margin-bottom: 10px; } html.lt-app .hero h2 { font-size: 26px; max-width: none; } html.lt-app .hero p { margin-top: 6px; max-width: none; font-size: 13.5px; } html.lt-app .aksi { margin-top: 12px; }
+html.lt-app .aksi button { padding: 10px 14px; } html.lt-app .aksi strong { font-size: 18px; }
+
+/* Aplikasi berlangkah: daftar langkah jadi satu baris ikon di atas */
+html.lt-langkah .panel:focus { outline: none; }
+html.lt-langkah .shell { padding: 0; gap: 0; }
+html.lt-langkah .ph { margin-bottom: 10px; } html.lt-langkah .ph h2 { font-size: 21px; } html.lt-langkah .ph .no, html.lt-langkah .navbar, html.lt-langkah .steps > h2, html.lt-langkah .steps .grp, html.lt-langkah .st .tag { display: none; }
+html.lt-langkah .steps { position: static; border-radius: 0; box-shadow: none; padding: 5px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(26, 29, 46, .12); }
+html.lt-langkah .steps ol { display: flex; gap: 3px; min-width: 0; margin: 0; overflow-x: auto; scrollbar-width: none; }
+html.lt-langkah .st { width: auto; padding: 5px 8px; min-height: 38px; white-space: nowrap; font-size: 13px; }
+html.lt-langkah .st:not([aria-current]) .lbl { display: none; }
+html.lt-langkah .steps .sesi { margin: 0 0 0 auto; padding: 0; background: none; display: flex; align-items: center; gap: 8px; font-size: 0; white-space: nowrap; } html.lt-langkah .steps .sesi b { font-size: 12.5px; } html.lt-langkah .steps .sesi br { display: none; } html.lt-langkah .steps .sesi button { margin: 0; }
+html.lt-langkah #sesi { margin-left: auto; }
+html.lt-langkah.lt-lega .shell { flex: 1 1 0; min-height: 0; max-width: none; width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+html.lt-langkah.lt-lega .panel { flex: 1 1 0; padding: 10px 14px 0; }
+html.lt-langkah.lt-lega .shell > .lt-bar { padding: 6px 14px 8px; }
+html.lt-langkah .tools .tbtn span { display: none; } html.lt-langkah .tools { margin-left: auto; }
+
+/* Bengkel: daftar misi dan kuis */
+html.lt-lega .hal:has(> .lt-hal) { display: flex; flex-direction: column; overflow: hidden; }
+html.lt-lega .hal > .lt-hal { flex: 1 1 0; padding-block: 12px; } html.lt-lega .hal > .lt-bar { padding-bottom: 10px; }
+
+@media (max-width: 699px) {
+  .lt-rk-atas { gap: 8px; } .lt-rk-atas #exTask { display: none; } .lt-rk-atas #exTitle { white-space: normal; font-size: 14px; }
+  .lt-rk-bar { flex-wrap: wrap; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  html.lt .lt-rk-bar .controls, html.lt .lt-rk-bar .wbtns { flex: 1 1 100%; gap: 6px; }
+  html.lt .lt-rk-bar .btn { flex: 1 1 auto; justify-content: center; padding: 8px 9px; font-size: 12px; }
+  html.lt .lt-rk-bar .toggle { flex: 0 0 auto; font-size: 11px; }
+  .lt-rk-info { margin: 0; flex: 1 1 100%; } .lt-rk-info .lt-btn { flex: 1; padding: 8px 6px; font-size: 12px; }
+  html.lt .lt-legenda { display: none; }
+  html.lt .lt-lkbar { flex-wrap: wrap; } html.lt .lt-lkbar .lt-lk { flex: 1 1 100%; } html.lt .lt-lkbar .phasebar { padding: 0 8px 6px; }
+  html.lt .lt-petunjuk { max-width: calc(100% - 20px); }
+  html.lt .wrap:has(#stage) { height: 100%; } .lt-strip .exp-sub { display: none; }
+  html.lt #paneDesign { overflow: auto; }
+  html.lt-app .top-in { flex-wrap: nowrap; overflow-x: auto; } html.lt-app .nav { flex-wrap: nowrap; } html.lt-app .nav button { white-space: nowrap; }
+}
