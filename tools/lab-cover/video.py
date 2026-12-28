@@ -14,6 +14,8 @@ DETIK = 4
 def rakit(d):
     k = os.path.basename(d); f = [f'{d}/{i:03d}.png' for i in range(N)]
     if not all(map(os.path.exists, f)): return print('LEWATI', k, 'bingkai belum lengkap')
+    jadi = f'{tujuan}/{k}.mp4'
+    if os.path.exists(jadi) and os.path.getsize(jadi) and os.path.getmtime(jadi) > max(map(os.path.getmtime, f)): return  # sudah dirakit
     daftar = f'{d}/daftar.txt'; open(daftar, 'w').write(''.join(f"file '{os.path.abspath(x)}'\nduration {DETIK/N}\n" for x in f*3))
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', daftar, '-vf',
         f'fps={N/DETIK},minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none,trim={DETIK}:{2*DETIK},setpts=PTS-STARTPTS,format=yuv420p',

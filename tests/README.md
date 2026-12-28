@@ -42,6 +42,7 @@ node tests/mrv-gedung.test.mjs      # tanpa browser; dengan BASE=http://localhos
 node tests/handbook-karbon.test.mjs  # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/handbook-me.test.mjs       # tanpa browser; dengan BASE=http://localhost:8080 ikut menguji tampilan 1440/390 px
 node tests/sertifikat-profil.test.mjs # tanpa browser
+node tests/sampul-gerak.test.mjs     # BASE=http://127.0.0.1:8080
 node tests/unduh-sertifikat.test.mjs # BASE=http://127.0.0.1:8080
 node tests/linkedin-sertifikat.test.mjs # BASE=http://127.0.0.1:8080
 node tests/kelulusan.test.mjs        # tanpa browser; dengan ESA_URL=http://localhost:8080 ikut menguji selebrasi di Chromium
@@ -395,6 +396,14 @@ diperbarui. Kaitan dibuat dari judul unit, belum per kriteria unjuk kerja.
 Data dibangun dari laman skema dan lembaga BNSP (tanggal pemeriksaan tercatat
 di `ESA_SKEMA.dicek`). Lisensi lembaga punya masa berlaku, jadi data ini perlu
 diperiksa ulang berkala.
+
+### `sampul-gerak.test.mjs` — sampul Teori dan Praktik yang bergerak
+
+Setiap sampul 3D punya video pendek di `vid/sampul/`. Tes ini mencocokkan daftar
+dengan berkasnya, membatasi ukurannya, dan memastikan hanya kartu yang terlihat
+yang memutar video. Pada mode "kurangi gerakan" dan hemat data tidak ada video
+yang diunduh. `contoh-sampul.webm` menggantikan MP4 karena Chromium Playwright
+tidak punya dekoder H.264.
 
 ### `unduh-sertifikat.test.mjs` — sertifikat terunduh sekali klik
 
