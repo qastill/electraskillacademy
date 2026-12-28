@@ -48,6 +48,15 @@ for (const [kode, src] of Object.entries(THUMBS)) {
   masalah.push(`${kode}: sumber "${src}" tidak sesuai pola (URL Drive uc?id=<ID> atau /img/modul/<KODE>.<ext>)`);
 }
 
+// Sampul yang memuat kode di gambarnya: harus terdaftar sebagai sampul, dan kartu
+// menyembunyikan label kode aplikasi selama gambarnya ada.
+const BERKODE = ctx.window.MODULE_THUMBS_BERKODE || [];
+for (const kode of BERKODE) if (!THUMBS[kode]) masalah.push(`${kode}: ada di MODULE_THUMBS_BERKODE tetapi tidak punya sampul`);
+if (new Set(BERKODE).size !== BERKODE.length) masalah.push('MODULE_THUMBS_BERKODE memuat kode ganda');
+if (!/\.crs-thumb > img ~ \.crs-badge-kode-gambar\s*\{\s*display:\s*none/.test(fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8'))) {
+  masalah.push('styles.css tidak lagi menyembunyikan label kode di atas sampul yang sudah berkode');
+}
+
 // Urutan di esaMediaThumb(): MODULE_THUMBS -> thumbnail YouTube -> null
 // (null = pemanggil merender sampul "segera hadir" berdesain). Frame video
 // Drive tidak boleh kembali dipakai: isinya satu halaman Google Slides.
