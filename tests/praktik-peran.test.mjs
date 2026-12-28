@@ -56,7 +56,7 @@ cek(!peran.some((p) => p.lab.some((l) => /^(volta|es)-/.test(l))), 'lab utama pe
 
 // Pemakaian bersama skrip
 const html = baca('index.html');
-cek(/academy-labs\.js\?v=12/.test(html) && /praktik-katalog\.js\?v=2/.test(html) && /academy-labs\.css\?v=4/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
+cek(/academy-labs\.js\?v=13/.test(html) && /praktik-katalog\.js\?v=3/.test(html) && /academy-labs\.css\?v=5/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
 cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'lab yang masuk transkrip sertifikat hanya lab utama');
 
 if (process.env.ESA_URL) {
@@ -91,27 +91,38 @@ if (process.env.ESA_URL) {
   await p.waitForFunction(() => typeof esaJalurKe === 'function' && document.querySelector('.jl-panggung, .journey, #levelsContainer'));
   await p.waitForTimeout(600);
   await p.evaluate(() => esaJalurKe('materi', { level: 'P1', bagian: 'praktik' }));
-  await p.waitForSelector('.prak-pengayaan');
+  await p.waitForSelector('.prak-deck');
   const isi = await p.evaluate(() => ({
     utama: document.querySelectorAll('.journey-practice .prak-card:not(.prak-card-pengayaan)').length,
     tambah: [...document.querySelectorAll('.prak-card-pengayaan')].map((x) => x.dataset.lab),
-    label: document.querySelector('.prak-sub')?.textContent || '',
+    label: [...document.querySelectorAll('.prak-card-pengayaan')].filter((x) => x.querySelector('.prak-tambah')?.textContent === 'Pengayaan').length,
+    labelUtama: document.querySelectorAll('.prak-card:not(.prak-card-pengayaan) .prak-tambah').length,
+    catatan: document.querySelector('.prak-catatan')?.textContent || '',
     hitung: document.querySelector('.prak-count')?.textContent || '',
     wajibDiTambah: [...document.querySelectorAll('.journey-practice .prak-card')].filter((x) => /wajib/i.test(x.textContent.replace(x.querySelector('.prak-desc')?.textContent || '', ''))).length
   }));
   cek(isi.utama === 4, `lab utama peran tetap 4 (${isi.utama})`);
-  cek(isi.tambah[0] === 'bengkel-motor' && isi.tambah.includes('volta-dol') && isi.tambah.includes('es-t2'), 'kartu pengayaan: Bengkel, VoltaSim, ElectraSim');
-  cek(/Latihan tambahan/.test(isi.label) && /pengayaan/i.test(isi.label), 'judul bagian menyebut latihan tambahan sebagai pengayaan');
+  cek(isi.tambah.includes('bengkel-motor') && isi.tambah.includes('volta-dol') && isi.tambah.includes('es-t2'), 'kartu pengayaan: Bengkel, VoltaSim, ElectraSim');
+  cek(isi.label === isi.tambah.length && isi.labelUtama === 0, `tiap kartu tambahan berlabel Pengayaan, lab utama tidak (${isi.label}/${isi.tambah.length}, ${isi.labelUtama})`);
+  cek(/pengayaan/i.test(isi.catatan) && /sertifikat pelatihan terbit dari kuis/i.test(isi.catatan), 'catatan halaman: praktik pengayaan, sertifikat dari kuis');
   cek(/4 lab \+ 6 pengayaan/.test(isi.hitung), `penghitung kartu (${isi.hitung})`);
   cek(isi.wajibDiTambah === 0, 'tidak ada kartu lab berlabel wajib: sertifikat cukup dari kuis');
 
-  await p.click('.prak-card-pengayaan[data-lab="volta-dol"]');
+  // Kartu ada di slide tingkatnya masing-masing: buka slidenya dulu.
+  const klikLab = async (id) => {
+    for (let i = 0; i < 12 && !(await p.isVisible(`.prak-card[data-lab="${id}"]`)); i++) {
+      if (await p.isDisabled('.prak-bar .esa-deck-next')) { while (!(await p.isDisabled('.prak-bar .esa-deck-prev'))) await p.click('.prak-bar .esa-deck-prev'); }
+      else await p.click('.prak-bar .esa-deck-next');
+    }
+    await p.click(`.prak-card[data-lab="${id}"]`);
+  };
+  await klikLab('volta-dol');
   await p.waitForFunction(() => location.hash === '#praktik/volta-dol');
   cek(/wiring\.html\?skenario=dol/.test(await p.evaluate(() => document.querySelector('#sim-modal-content iframe')?.getAttribute('src') || '')), 'kartu VoltaSim membuka skenarionya');
   await p.evaluate(() => closeSimulator());
   await p.waitForTimeout(300);
-  cek(await p.evaluate(() => !!document.querySelector('.prak-pengayaan')), 'menutup latihan kembali ke Praktik peran');
-  await p.click('.prak-card-pengayaan[data-lab="bengkel-motor"]');
+  cek(await p.evaluate(() => !!document.querySelector('.prak-deck .prak-card[data-lab="volta-dol"]')?.offsetParent), 'menutup latihan kembali ke Praktik peran, di tingkat yang sama');
+  await klikLab('bengkel-motor');
   await p.waitForFunction(() => location.hash === '#praktik/bengkel-motor');
   lulus++;
   await p.evaluate(() => closeSimulator());
@@ -130,7 +141,7 @@ if (process.env.ESA_URL) {
   await m.evaluate(() => openJalur('S10'));
   await m.waitForTimeout(800);
   await m.evaluate(() => esaJalurKe('materi', { level: 'P1', bagian: 'praktik' }));
-  await m.waitForSelector('.prak-pengayaan');
+  await m.waitForSelector('.prak-deck');
   cek(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'HP 390 px: halaman Praktik peran tidak menggeser ke samping');
   await b.close();
 }

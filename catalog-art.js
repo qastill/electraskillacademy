@@ -1,6 +1,11 @@
 /* Original editorial artwork, shared by Academy practice, Labs and Library.
  * Local realistic illustrations with decorative SVG fallbacks.
  * Titles remain HTML; images are lazy-loaded and shared across related titles.
+ *
+ * Lab, simulator, dan kalkulator punya sampul sendiri: /img/lab/<kunci>.webp,
+ * satu gambar 3D per lab yang memperlihatkan alat yang dipakai di lab itu.
+ * Sumber gambarnya di tools/lab-cover/. Buku dan judul lain tetap memakai
+ * gambar per topik.
  */
 (() => {
   const drawings = {
@@ -80,6 +85,14 @@
   const fallbackDrawing = {drafting:'tool', refrigeration:'motor', pneumatic:'hydro', physics:'circuit',
     control:'chip', industrial:'motor', generation:'tower', hydrogen:'battery', biomass:'tower', ev:'battery'};
   const palettes = [['#123e40','#75c9bf','#d9b77b'],['#243b57','#8ab9dc','#edc88a'],['#493729','#ddb383','#9cc8b7'],['#3b3553','#b7a1d8','#e6c590'],['#294535','#a4cf9c','#ebca87'],['#503035','#e2a293','#d8c18a']];
+  // Lab yang punya sampul sendiri (nama berkas di /img/lab/).
+  const SAMPUL = new Set('volta-lampu1 volta-seri volta-paralel volta-bel volta-star volta-delta circuits analog volta-mcb1 volta-soket volta-seri2 volta-tukar volta-silang volta-kwh volta-rumah wlab-inst-1f-pe conduit-fill es-pa4 es-pa5 panel-schedule wlab-panel-mdp wlab-mdp-sdp wlab-ats volta-motor3 volta-dol bengkel-motor wlab-dol-control wlab-star-delta wlab-fwd-rev es-t2 machines power-elec wlab-vfd-motor es-t8 loto-sequence wlab-earthing wlab-tns-3f arc-flash es-t16 wlab-plc-io wlab-mcc-plc pid-tuning control digital micro measure wlab-power-monitor capbank harmonics-thd volta-dist-trafo wlab-gardu-distribusi feeder-restore es-t3 wlab-gardu-induk manuver-sutet power-sys bengkel-proteksi es-t4 wlab-ocr-gfr wlab-diff-87t protection-coord loadflow es-pa2 es-pa6 aliran-daya gen-sinkron wlab-gen-sync es-t7 dispatch-unit ed-uc es-pa8 volta-plts-string volta-plts-combiner volta-plts-ongrid es-t10 wlab-pv-gridtie pv-string es-pa3 pv-bess es-pa9 wlab-hybrid-green es-pa1 es-pa7 volta-bess-series volta-bess-parallel volta-bess-bms wlab-bess wlab-bess-dccoupled bess-puncak es-t15 bess-jaringan es-t12 volta-ev-ac ev-sesi wlab-spklu-dc es-t14 wlab-h2-electrolyzer h2-pabrik lcoh-hidrogen wte-komposisi es-t13 wlab-wte-genset es-t6 lighting-retrofit audit-gedung manajer-energi karbon-aksi es-t11 mrv-gedung max-demand regression-trend anomaly-zscore wlab-smart-metering es-t5 dsp prakiraan-beban world-electricity es-pa10 boq-panel es-t9 cs-iec-60364 cable-pulling cs-asnzs-3008-1-1 cs-bs-7671 cs-asnzs-3008-1-2 cs-nec-70 wiring-s1 wiring-s2 wiring-s3 wiring-s4 wiring-s5 wiring-s6 wiring-s7 wiring-s8 wiring-s9 wiring-s10 wiring-s11 wiring-s12 wiring-s13 wiring-s14 wiring-s15 wiring-s16'.split(' '));
+  // Aplikasi yang sama dipasang di beberapa Academy dengan akhiran jalur, dan
+  // lab virtual muncul dengan maupun tanpa awalan "vlab-": sampulnya sama.
+  function sampul(id) {
+    const k = String(id || '').replace(/^vlab-/, '').replace(/^(world-electricity|capbank|ed-uc|loadflow)-s\d+$/, '$1');
+    return SAMPUL.has(k) ? k : null;
+  }
   function topic(item) {
     const title = String(item.title || item.name || item.nama || '').toLowerCase();
     const context = [item.id || item.lab, item.categoryLabel || item.category].join(' ').toLowerCase();
@@ -88,13 +101,17 @@
   function art(item, variant = 'lab') {
     variant = variant === 'book' ? 'book' : 'lab';
     const [,key,label] = topic(item);
+    const lab = variant === 'lab' ? sampul(item.id || item.lab) : null;
     const seed = [...String(item.id || item.lab || item.title || item.name || '')].reduce((a,c) => a + c.charCodeAt(0), 0);
     const [bg,ink,gold] = palettes[seed % palettes.length];
     const grid = Array.from({length:12},(_,i)=>`<path d="M${i*36} 0v220M0 ${i*24}h360"/>`).join('');
-    return `<span class="catalog-art catalog-art--${variant}" data-art-topic="${key}" style="--art-bg:${bg};--art-ink:${ink};--art-gold:${gold}" aria-hidden="true"><svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width=".5" opacity=".12">${grid}</g><circle cx="180" cy="108" r="88" fill="currentColor" opacity=".045"/><circle cx="180" cy="108" r="94" stroke="currentColor" opacity=".14"/><g transform="translate(0 10)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawings[key] || drawings[fallbackDrawing[key]] || drawings.book}</g><path d="M20 20h24M20 20v24m316 156h-24m24 0v-24" stroke="var(--art-gold)" stroke-width="2"/></svg>${variant === 'lab' ? `<img class="catalog-art-photo" src="${images[key]}" alt="" loading="lazy" decoding="async" width="640" height="960" onerror="this.remove()"><span class="catalog-art-photo-shade"></span>` : ''}<span class="catalog-art-label">${label}</span><span class="catalog-art-mark">E / A</span></span>`;
+    return `<span class="catalog-art catalog-art--${variant}${lab ? ' catalog-art--sampul' : ''}" data-art-topic="${key}"${lab ? ` data-sampul="${lab}"` : ''} style="--art-bg:${bg};--art-ink:${ink};--art-gold:${gold}" aria-hidden="true"><svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width=".5" opacity=".12">${grid}</g><circle cx="180" cy="108" r="88" fill="currentColor" opacity=".045"/><circle cx="180" cy="108" r="94" stroke="currentColor" opacity=".14"/><g transform="translate(0 10)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawings[key] || drawings[fallbackDrawing[key]] || drawings.book}</g><path d="M20 20h24M20 20v24m316 156h-24m24 0v-24" stroke="var(--art-gold)" stroke-width="2"/></svg>${lab ? `<img class="catalog-art-photo" src="/img/lab/${lab}.webp" alt="" loading="lazy" decoding="async" width="720" height="450" onerror="this.remove()"></span>` : `${variant === 'lab' ? `<img class="catalog-art-photo" src="${images[key]}" alt="" loading="lazy" decoding="async" width="640" height="960" onerror="this.remove()"><span class="catalog-art-photo-shade"></span>` : ''}<span class="catalog-art-label">${label}</span><span class="catalog-art-mark">E / A</span></span>`}`;
   }
   window.esaCatalogArt = art;
-  window.esaCatalogCover = (item) => images[topic(item)[1]];
+  window.esaCatalogCover = (item) => {
+    const lab = sampul(item.id || item.lab);
+    return lab ? `/img/lab/${lab}.webp` : images[topic(item)[1]];
+  };
   window.esaCatalogTopic = (item) => topic(item)[1];
   // Gambar sampul per kunci topik (dipakai katalog Praktik: tiap materi memilih kuncinya sendiri).
   window.esaCatalogImage = (key) => images[key];

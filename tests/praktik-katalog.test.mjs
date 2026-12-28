@@ -34,9 +34,11 @@ cek(P && Array.isArray(P.RUMPUN) && P.RUMPUN.length === 4, 'ESA_PRAKTIK berisi 4
 const semuaKode = [];
 for (const r of P.RUMPUN) for (const t of r.topik) {
   cek(t.item.length > 0, `materi ${t.id} punya latihan`);
-  cek(/^[a-z]+$/.test(t.art || '') , `materi ${t.id} punya kunci gambar`);
+  cek(t.item.includes(t.sampul), `materi ${t.id} memakai sampul salah satu latihannya (${t.sampul})`);
   semuaKode.push(...t.item);
 }
+const sampulTopik = P.RUMPUN.flatMap((r) => r.topik.map((t) => t.sampul));
+cek(new Set(sampulTopik).size === sampulTopik.length, 'tidak ada dua materi dengan sampul yang sama');
 const dobel = semuaKode.filter((k, i) => semuaKode.indexOf(k) !== i);
 cek(dobel.length === 0, 'tiap latihan muncul sekali saja: ' + dobel.join(', '));
 

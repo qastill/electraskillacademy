@@ -360,62 +360,58 @@
     catch (e) { return false; }
   }
 
-  function kartu(lab) {
+  /* Tingkat lab: Dasar → Menengah → Lanjut. Sumbernya Katalog Praktik
+     (praktik-katalog.js); kalkulator tidak ada di katalog, jadi ditulis di sini. */
+  const TINGKAT = ['Dasar', 'Menengah', 'Lanjut'];
+  const TINGKAT_KALKULATOR = { 'max-demand': 'Dasar', 'cable-pulling': 'Lanjut', 'protection-coord': 'Lanjut', 'arc-flash': 'Lanjut' };
+  function tingkatLab(lab) {
+    if (TINGKAT.includes(lab.tingkat)) return lab.tingkat;
+    if (lab.jenis === 'calc') return TINGKAT_KALKULATOR[lab.id] || 'Menengah';
+    const P = window.ESA_PRAKTIK;
+    const x = P && typeof P.latihan === 'function' ? P.latihan(lab.jenis === 'vlab' ? 'vlab-' + lab.id : lab.id) : null;
+    return x && TINGKAT.includes(x.tingkat) ? x.tingkat : 'Menengah';
+  }
+
+  function kartu(lab, no) {
+    const tambahan = lab.jenis === 'pengayaan';
     const j = JENIS[lab.jenis];
+    const selesai = labSelesai(lab.id);
+    const art = window.esaCatalogArt ? window.esaCatalogArt({ id: lab.id, name: lab.nama, category: lab.category }) : '';
     return `
-      <button type="button" class="prak-card" data-lab="${esc(lab.id)}" onclick="${j.buka(lab.id)}">
-        ${window.esaCatalogArt ? window.esaCatalogArt(lab) : ''}
-        <span class="prak-kind prak-kind-${lab.jenis}">${esc(j.label)}</span>
-        <span class="prak-name">${esc(lab.nama)}</span>
-        <span class="prak-desc">${esc(lab.desc)}</span>
-        <span class="prak-go">${labSelesai(lab.id) ? 'Buka lagi →' : 'Buka lab →'}</span>
-        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : (berpanduan(lab.id) ? '<span class="prak-tambah">Pengayaan</span>' : '')}
+      <button type="button" class="${tambahan ? 'prak-card prak-card-pengayaan' : 'prak-card'}" data-lab="${esc(lab.id)}" onclick="${tambahan ? `esaPraktikBuka('${esc(lab.id)}')` : j.buka(lab.id)}">
+        ${art}
+        <span class="prak-isi">
+          <span class="prak-kind"><b>${no}</b><span class="prak-jenis">${esc(tambahan ? lab.label : j.label)}</span>${tambahan ? '<span class="prak-tambah">Pengayaan</span>' : ''}</span>
+          <span class="prak-name">${esc(lab.nama)}</span>
+          <span class="prak-desc">${esc(lab.desc)}</span>
+          <span class="prak-go">${selesai ? 'Buka lagi →' : 'Buka lab →'}</span>
+        </span>
+        ${selesai ? '<span class="prak-done">✓ Selesai</span>' : ''}
       </button>`;
   }
 
   /* HTML bagian "Praktik" untuk satu Academy, atau untuk satu skema/paket bila
      levelId diberikan dan skemanya punya peta sendiri. Dirakit renderLevels()
-     sebagai isi langkah Praktik. opsi.judul mengganti judul bawaan. */
-  function kartuPengayaan(lab) {
-    const art = window.esaCatalogArt ? window.esaCatalogArt({ id: lab.id, name: lab.nama, category: lab.category }) : '';
-    return `
-      <button type="button" class="prak-card prak-card-pengayaan" data-lab="${esc(lab.id)}" onclick="esaPraktikBuka('${esc(lab.id)}')">
-        ${art}
-        <span class="prak-kind prak-kind-pengayaan">${esc(lab.label)}</span>
-        <span class="prak-name">${esc(lab.nama)}</span>
-        <span class="prak-desc">${esc(lab.desc)}</span>
-        <span class="prak-go">${labSelesai(lab.id) ? 'Buka lagi →' : 'Buka latihan →'}</span>
-        ${labSelesai(lab.id) ? '<span class="prak-done">✓ Selesai</span>' : '<span class="prak-tambah">Pengayaan</span>'}
-      </button>`;
-  }
-
+     sebagai isi langkah Praktik: lab utama dan pengayaan disatukan lalu
+     dikelompokkan per tingkat, dan praktik-deck.js menatanya jadi satu layar.
+     opsi.judul mengganti judul bawaan. */
   window.esaAcademyPracticeHtml = function (trackId, levelId, opsi = {}) {
     const semua = kumpulkan(trackId, levelId);
     const tambah = kumpulkanPengayaan(trackId, levelId, semua).slice(0, BATAS);
     if (!semua.length && !tambah.length) return '';
     const labs = semua.slice(0, BATAS);
     const sisa = semua.length - labs.length;
-
-    const utama = semua.length ? `
-        <div class="prak-grid">${labs.map(kartu).join('')}</div>
-        ${sisa > 0 ? `<button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya di halaman Labs →</button>` : ''}` : '';
-    const pengayaan = tambah.length ? `
-        <div class="prak-pengayaan">
-          <h4 class="prak-sub">Latihan tambahan <span>pengayaan</span></h4>
-          <p>Latihan tambahan dari Katalog Praktik yang cocok untuk ${levelId ? 'peran ini' : 'bidang ini'}. Tidak menjadi syarat sertifikat penyelesaian.</p>
-          <div class="prak-grid">${tambah.map(kartuPengayaan).join('')}</div>
-        </div>` : '';
+    const isi = [...labs, ...tambah];
+    let no = 0;
+    const tingkat = TINGKAT.map((tg) => [tg, isi.filter((l) => tingkatLab(l) === tg)]).filter(([, a]) => a.length)
+      .map(([tg, a]) => `
+        <div class="prak-tingkat" data-tingkat="${tg}">${a.map((l) => kartu(l, ++no)).join('')}</div>`).join('');
 
     return `
       <section class="journey-practice" aria-labelledby="prak-judul">
-        <header class="prak-head">
-          <div>
-            <span class="prak-eyebrow">Lab &amp; simulator</span>
-            <h3 id="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
-            <p>Coba sendiri: ubah angkanya, rangkai sendiri, lihat akibatnya. Semua lab di sini pengayaan; sertifikat pelatihan terbit dari kuis modul di bagian Teori.</p>
-          </div>
-          <span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span>
-        </header>${utama}${pengayaan}
+        <h3 id="prak-judul" class="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
+        <span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span>${tingkat}
+        <p class="prak-catatan">Kerjakan urut, lalu uji di akhir tiap tingkat. Praktik ini pengayaan; sertifikat pelatihan terbit dari kuis modul di bagian Teori.${sisa > 0 ? ` <button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya →</button>` : ''}</p>
       </section>`;
   };
 
