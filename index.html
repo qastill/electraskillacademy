@@ -573,7 +573,7 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="/academy-journey.css?v=11">
 <link rel="stylesheet" href="/library-covers.css?v=1">
 <link rel="stylesheet" href="/academy-labs.css?v=5">
-<link rel="stylesheet" href="/kelulusan.css?v=6">
+<link rel="stylesheet" href="/kelulusan.css?v=7">
 <link rel="stylesheet" href="/catalog-art.css?v=3">
 <script src="/membership.js?v=1" defer></script>
 <style id="esa-materi-css">
@@ -3927,7 +3927,7 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/academy-labs.js?v=13"></script>
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=2"></script>
-<script src="/kelulusan.js?v=7"></script>
+<script src="/kelulusan.js?v=8"></script>
 <script src="/sertifikat-share.js?v=1" defer></script>
 <script src="/academy-lobby.js?v=19" defer></script>
 <script>
@@ -12550,7 +12550,7 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
   // berisi URL verifikasi /verify.html?id=<cert-id>.
   function renderCertQRCodes(container) {
     const targets = container.querySelectorAll('[data-cert-qr-target]');
-    if (!targets.length) return;
+    if (!targets.length) return Promise.resolve();
     const doRender = () => {
       targets.forEach(target => {
         const certId = target.dataset.certQrTarget;
@@ -12572,12 +12572,10 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         } catch (e) { console.warn('[Cert-QR] gagal render:', e); }
       });
     };
-    if (window.QRCode) { doRender(); return; }
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
-    s.onload = doRender;
-    s.onerror = doRender; // fallback to text
-    document.head.appendChild(s);
+    // Kodenya jadi <img> data-URI; tunggu terbaca supaya tidak tercetak kosong.
+    const siap = () => { doRender(); return Promise.all([...container.querySelectorAll('[data-cert-qr-target] img')].map((i) => (i.decode ? i.decode().catch(() => {}) : null))); };
+    if (window.QRCode) return siap();
+    return loadScriptOnce('/vendor/pdf/qrcodejs-1.0.0.min.js').catch(() => {}).then(siap); // gagal: jatuh ke teks
   }
 
   function buildCertHTML(levelKey) {
@@ -12738,6 +12736,14 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     `;
   }
 
+  // html2canvas menyalin seluruh halaman ke iframe dan menunggu semua gambar dan
+  // video di dalamnya selesai dimuat. Yang disalin cukup wadah sertifikatnya.
+  function gambarSertifikat(el, latar) {
+    return html2canvas(el, { scale: 2, backgroundColor: latar || '#faf7f0', logging: false,
+      ignoreElements: (e) => e.parentNode === document.body && !e.contains(el) && e.tagName !== 'STYLE' && e.tagName !== 'LINK' });
+  }
+  window.esaGambarSertifikat = gambarSertifikat;
+
   async function downloadCertificate(levelKey) {
     const rec = getCertRecord(levelKey);
     if (!rec) {
@@ -12782,20 +12788,19 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         const page1 = document.getElementById('esa-cert-page-1');
         const page2 = document.getElementById('esa-cert-page-2');
 
-        const canvas1 = await html2canvas(page1, { scale: 2, backgroundColor: '#faf7f0', logging: false });
+        const canvas1 = await gambarSertifikat(page1);
         const pageWidth = pdf.internal.pageSize.getWidth();
         const pageHeight = pdf.internal.pageSize.getHeight();
         pdf.addImage(canvas1.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pageWidth, pageHeight);
 
         pdf.addPage();
-        const canvas2 = await html2canvas(page2, { scale: 2, backgroundColor: '#faf7f0', logging: false });
+        const canvas2 = await gambarSertifikat(page2);
         pdf.addImage(canvas2.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pageWidth, pageHeight);
 
         const filename = `Sertifikat_ESA_${rec.levelId}_${state.profile.name.replace(/\s+/g, '_')}.pdf`;
-        pdf.save(filename);
+        window.esaSerahkanBerkas(pdf.output('blob'), filename);
 
         container.innerHTML = '';
-        showToast('PDF Tersimpan', `Sertifikat ${rec.levelId} berhasil diunduh.`, '✅');
       } catch (err) {
         console.error('Cert PDF error:', err);
         alert('Gagal membuat PDF. Coba lagi atau cek console untuk detail.');
@@ -12823,7 +12828,7 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     await new Promise(r => setTimeout(r, 400)); // beri waktu QR tergambar
     try {
       const page1 = document.getElementById('esa-cert-page-1');
-      const canvas = await html2canvas(page1, { scale: 2, backgroundColor: '#faf7f0', logging: false });
+      const canvas = await gambarSertifikat(page1);
       return await new Promise(res => canvas.toBlob(res, 'image/png'));
     } catch (err) {
       console.error('Cert PNG error:', err);
@@ -12867,10 +12872,10 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     _pdfLibsPromise = Promise.all([
       typeof html2canvas !== 'undefined'
         ? Promise.resolve()
-        : loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+        : loadScriptOnce('/vendor/pdf/html2canvas-1.4.1.min.js'),
       typeof window.jspdf !== 'undefined'
         ? Promise.resolve()
-        : loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
+        : loadScriptOnce('/vendor/pdf/jspdf-2.5.1.umd.min.js')
     ]).catch((e) => { _pdfLibsPromise = null; throw e; });
     return _pdfLibsPromise;
   }

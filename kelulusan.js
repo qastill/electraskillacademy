@@ -250,6 +250,7 @@
     const sebelum = document.activeElement;
     const el = document.createElement('div');
     el.id = 'kl-overlay';
+    el.dataset.kunci = kunci;
     el.className = 'kl-overlay';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
@@ -273,6 +274,7 @@
           <button type="button" class="kl-unduh" data-kl-unduh>Unduh sertifikat (PDF)</button>
           <a class="kl-verif" href="/verify.html?id=${encodeURIComponent(r.certId)}" target="_blank" rel="noopener">Cek verifikasi</a>
         </div>
+        <p class="kl-buka" hidden>Belum terunduh? <a target="_blank">Buka PDF-nya</a></p>
         <p class="kl-id">ID sertifikat <span>${esc(r.certId)}</span> · terbit ${esc(tglPanjang(r.tanggal))}</p>
         <p class="kl-catatan">${esc(PENAFIAN)} Untuk sertifikasi profesi, lanjutkan ke lembaga sertifikasi resmi.</p>
       </div>`;
@@ -281,7 +283,7 @@
     const selesai = () => { tutup(); if (sebelum && sebelum.focus) try { sebelum.focus(); } catch (e) {} };
     el.addEventListener('click', (e) => {
       if (e.target === el || e.target.closest('[data-kl-tutup]')) selesai();
-      else if (e.target.closest('[data-kl-unduh]')) unduh(kunci);
+      else if (e.target.closest('[data-kl-unduh]')) klikUnduh(kunci, e.target.closest('[data-kl-unduh]'));
     });
     el._kunci = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); selesai(); return; }
@@ -295,6 +297,8 @@
     const tombol = el.querySelector('[data-kl-unduh]');
     if (tombol) tombol.focus();
     if (opsi.konfeti) konfeti(el.querySelector('.kl-konfeti'));
+    // PDF disiapkan sekarang, bukan saat tombol diklik (lihat siapkanPdf).
+    if (nama) setTimeout(() => { if (el.isConnected) siapkanPdf(kunci).then((b) => pasangTautan(kunci, b)).catch(() => {}); }, 60);
   }
   window.esaBukaKelulusan = buka;
 
@@ -518,70 +522,138 @@
   // Inter yang sudah ada di halaman.
   function muatHuruf() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    if (!document.getElementById('ks-huruf')) {
-      const l = document.createElement('link');
-      l.id = 'ks-huruf'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap';
-      document.head.appendChild(l);
-      l._siap = new Promise((res) => { l.onload = l.onerror = res; });
-    }
-    const siap = document.getElementById('ks-huruf')._siap
-      .then(() => Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px Montserrat`))));
-    return Promise.race([siap, new Promise((res) => setTimeout(res, 5000))]).catch(() => {});
+    const siap = Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px Montserrat`)).concat(document.fonts.load('italic 500 38px "Cormorant Garamond"')));
+    return Promise.race([siap, new Promise((res) => setTimeout(res, 4000))]).catch(() => {});
   }
 
   function toast(judul, pesan, ikon) {
     if (typeof window.esaToast === 'function') window.esaToast(judul, pesan, ikon);
   }
 
-  let _mengunduh = false;
-  async function unduh(kunci) {
-    const semua = baca();
-    const r = semua[kunci];
-    if (!r || _mengunduh) return;
+  /* Unduhan sekali klik.
+     Safari hanya menerima unduhan yang dimulai selagi klik penggunanya masih
+     berlaku (sekitar 5 detik). Membuat PDF bisa lebih lama dari itu, jadi PDF
+     dibuat begitu layar kelulusan dibuka, lalu tombolnya menjadi tautan biasa ke
+     berkas yang sudah jadi. Kliknya langsung mengunduh, tanpa menunggu apa pun. */
+  const _pdf = {};          // kunci → { sidik, janji, hasil }
+  const TEKS_UNDUH = 'Unduh sertifikat (PDF)';
+  let _antre = Promise.resolve(), _mintaUnduh = null;
+
+  function siapkanPdf(kunci) {
+    const r = baca()[kunci];
     const profil = dataESA().profile || {};
-    const nama = r.nama || profil.name;
-    if (!nama) {
+    const nama = r && (r.nama || profil.name);
+    if (!nama || typeof window.esaLoadPDFLibraries !== 'function') return Promise.reject(new Error('belum siap'));
+    if (!r.nama) r.nama = nama;
+    sinkron(r, profil);
+    simpanRekaman(r);
+    const sidik = JSON.stringify([r, nama]);
+    const ada = _pdf[kunci];
+    if (ada && ada.sidik === sidik) return ada.janji;
+    if (ada && ada.hasil) URL.revokeObjectURL(ada.hasil.url);
+    const isi = _pdf[kunci] = { sidik, hasil: null };
+    isi.janji = _antre.then(() => buatPdf(r, nama)).then((hasil) => (isi.hasil = hasil));
+    _antre = isi.janji.catch(() => {});
+    isi.janji.catch((e) => { console.error('[Kelulusan] PDF gagal:', e); if (_pdf[kunci] === isi) delete _pdf[kunci]; });
+    return isi.janji;
+  }
+
+  // Safari salah menghitung ukuran asli SVG di <img>, sehingga html2canvas
+  // memotong logonya. Logo digambar dulu ke PNG tajam (4×).
+  async function jadikanPng(img) {
+    try {
+      const s = new Image(); s.src = img.src; await s.decode();
+      const c = document.createElement('canvas'); c.width = img.width * 4; c.height = img.height * 4;
+      c.getContext('2d').drawImage(s, 0, 0, c.width, c.height);
+      img.src = c.toDataURL('image/png'); await img.decode();
+    } catch (e) {}
+  }
+
+  async function buatPdf(r, nama) {
+    const wadah = document.createElement('div');
+    wadah.className = 'esa-cert-container';
+    wadah.setAttribute('aria-hidden', 'true');
+    try {
+      const [topik] = await Promise.all([muatTopik(r), window.esaLoadPDFLibraries(), muatHuruf()]);
+      wadah.innerHTML = htmlSertifikat(r, nama, topik);
+      document.body.appendChild(wadah);
+      if (typeof window.esaRenderCertQRCodes === 'function') await window.esaRenderCertQRCodes(wadah);
+      await Promise.all([...wadah.querySelectorAll('img[src$=".svg"]')].map(jadikanPng));
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: 'a4' });
+      const w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
+      for (const [i, hal] of [...wadah.querySelectorAll('.ks-page')].entries()) {
+        if (i) pdf.addPage();
+        const k = await window.esaGambarSertifikat(hal, '#ffffff');
+        pdf.addImage(k.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
+      }
+      const berkas = `Sertifikat_Kelulusan_${String(r.pelatihan).replace(/[^\w]+/g, '_')}_${nama.trim().replace(/[\s/\\:*?"<>|]+/g, '_')}.pdf`;
+      return { url: URL.createObjectURL(pdf.output('blob')), berkas };
+    } finally { wadah.remove(); }
+  }
+
+  // Ganti tombol dengan tautan ke PDF yang sudah jadi.
+  function pasangTautan(kunci, hasil) {
+    const lama = document.querySelector('#kl-overlay [data-kl-unduh]');
+    if (!lama || lama.closest('#kl-overlay').dataset.kunci !== kunci) return;
+    const a = document.createElement('a');
+    a.className = 'kl-unduh'; a.setAttribute('data-kl-unduh', '');
+    a.href = hasil.url; a.download = hasil.berkas; a.textContent = TEKS_UNDUH;
+    const fokus = document.activeElement === lama;
+    lama.replaceWith(a);
+    if (fokus) a.focus();
+    const buka2 = document.querySelector('#kl-overlay .kl-buka a');
+    if (buka2) buka2.href = hasil.url;
+    // Sudah diklik sebelum PDF siap: unduh sekarang. Bila peramban menolaknya,
+    // tombol yang sama kini tautan biasa, jadi satu ketukan lagi pasti jalan.
+    if (_mintaUnduh === kunci) { _mintaUnduh = null; a.click(); }
+  }
+
+  function klikUnduh(kunci, tombol) {
+    if (tombol.href) {
+      const p = document.querySelector('#kl-overlay .kl-buka');
+      if (p) p.hidden = false;
+      toast('Unduhan dimulai', 'Sertifikat tersimpan di folder Unduhan.', '✅');
+      return;
+    }
+    const r = baca()[kunci];
+    if (!r) return;
+    if (!(r.nama || (dataESA().profile || {}).name)) {
       toast('Lengkapi profil', 'Isi nama lengkapmu dulu; nama itu yang tercetak di sertifikat.', '✍️');
       tutup();
       if (typeof window.esaShowProfileCompletion === 'function') window.esaShowProfileCompletion();
       return;
     }
-    if (!r.nama) r.nama = nama;
-    sinkron(r, profil);
-    simpanRekaman(r);
-    if (typeof window.esaLoadPDFLibraries !== 'function') return;
-    _mengunduh = true;
-    const tombol = document.querySelector('[data-kl-unduh]');
-    if (tombol) { tombol.disabled = true; tombol.textContent = 'Menyiapkan PDF…'; }
-    try {
-      const [topik] = await Promise.all([muatTopik(r), window.esaLoadPDFLibraries(), muatHuruf()]);
-      let wadah = document.getElementById('esa-cert-container');
-      if (!wadah) { wadah = document.createElement('div'); wadah.id = 'esa-cert-container'; wadah.className = 'esa-cert-container'; document.body.appendChild(wadah); }
-      wadah.innerHTML = htmlSertifikat(r, nama, topik);
-      if (typeof window.esaRenderCertQRCodes === 'function') window.esaRenderCertQRCodes(wadah);
-      await new Promise((res) => setTimeout(res, 400));
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: 'a4' });
-      const w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
-      const h1 = await window.html2canvas(document.getElementById('kl-cert-page-1'), { scale: 2, backgroundColor: '#ffffff', logging: false });
-      pdf.addImage(h1.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
-      for (const hal of wadah.querySelectorAll('.kl-cert-halaman')) {
-        pdf.addPage();
-        const k = await window.html2canvas(hal, { scale: 2, backgroundColor: '#ffffff', logging: false });
-        pdf.addImage(k.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
-      }
-      pdf.save(`Sertifikat_Kelulusan_${String(r.pelatihan).replace(/[^\w]+/g, '_')}_${nama.replace(/\s+/g, '_')}.pdf`);
-      wadah.innerHTML = '';
-      toast('PDF tersimpan', `Sertifikat kelulusan ${r.pelatihan} sudah diunduh.`, '✅');
-    } catch (e) {
-      console.error('[Kelulusan] PDF gagal:', e);
+    _mintaUnduh = kunci;
+    tombol.disabled = true; tombol.textContent = 'Menyiapkan PDF…';
+    siapkanPdf(kunci).then((h) => pasangTautan(kunci, h)).catch(() => {
+      _mintaUnduh = null;
+      if (tombol.isConnected) { tombol.disabled = false; tombol.textContent = TEKS_UNDUH; }
       toast('PDF gagal dibuat', 'Periksa koneksi internet lalu coba lagi.', '⚠️');
-    } finally {
-      _mengunduh = false;
-      if (tombol && tombol.isConnected) { tombol.disabled = false; tombol.textContent = 'Unduh sertifikat (PDF)'; }
-    }
+    });
   }
+
+  // Dari daftar sertifikat di profil: buka layar kelulusannya, unduh di sana.
+  function unduh(kunci) {
+    const el = document.getElementById('kl-overlay');
+    if (!el || el.dataset.kunci !== kunci) buka(kunci);
+    const tombol = document.querySelector('#kl-overlay [data-kl-unduh]');
+    if (!tombol) return;
+    if (tombol.href) tombol.click(); else klikUnduh(kunci, tombol);
+  }
+
+  /* Untuk berkas yang baru jadi setelah kliknya lama berlalu (sertifikat level):
+     coba unduh, dan tampilkan tautannya supaya satu ketukan pasti berhasil. */
+  window.esaSerahkanBerkas = (blob, berkas) => {
+    document.getElementById('kl-siap')?.remove();
+    const url = URL.createObjectURL(blob), el = document.createElement('div');
+    el.id = 'kl-siap'; el.className = 'kl-siap'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span>Sertifikat siap.</span><a class="kl-unduh">Unduh PDF</a><button type="button" aria-label="Tutup">×</button>';
+    const a = el.querySelector('a'); a.href = url; a.download = berkas;
+    el.querySelector('button').onclick = () => el.remove();
+    document.body.appendChild(el);
+    a.click();
+  };
   window.esaUnduhKelulusan = unduh;
   window.esaHtmlSertifikatKelulusan = htmlSertifikat; // dipakai tes tampilan sertifikat
   window.esaTopikSertifikat = muatTopik;
