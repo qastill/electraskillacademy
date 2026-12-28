@@ -16,4 +16,8 @@ Tiap simulator, lab virtual, kalkulator, dan latihan di Katalog Praktik punya sa
 - Menambah lab: tulis adegan `@s('<id-lab>', ...)`, render, jalankan `webp.py`, lalu tambahkan id-nya ke daftar `SAMPUL` di `catalog-art.js`.
 - Lab yang belum ada di daftar tetap memakai gambar per topik.
 
+## Sampul modul Teori (img/modul/)
+
+Semua modul unit kerja yang tampil di kurikulum punya sampul. 206 di antaranya gambar 3D dari sumber yang sama dengan sampul lab (`tools/lab-cover/modul1.py` s.d. `modul4.py`, 800×450). Gambarnya tidak memuat judul, jadi kodenya tidak didaftarkan di `MODULE_THUMBS_BERKODE`. `tests/module-thumbs.test.mjs` menolak modul tampil tanpa sampul dan dua modul dengan gambar lokal yang sama.
+
 Halaman Praktik di tiap peran disusun oleh `academy-labs.js` (kartu per tingkat) dan `praktik-deck.js` (slide satu layar, Uji tingkat). Soal uji diambil dari `data/lab-panduan.js` dan `data/lab-uji.js`.

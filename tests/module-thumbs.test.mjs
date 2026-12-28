@@ -8,8 +8,11 @@
 //   3. ID Drive rusak (salah salin) — gambar tidak termuat dan tak ada galat;
 //   4. urutan di esaMediaThumb() tertukar — sampul folder thumbnail harus
 //      menang atas thumbnail YouTube, dan frame video Drive tidak dipakai.
-// Tes ini gagal untuk keempatnya.
+//   5. modul baru tampil di kurikulum tanpa sampul;
+//   6. dua modul memakai gambar lokal yang sama persis.
+// Tes ini gagal untuk semuanya.
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -48,6 +51,35 @@ for (const [kode, src] of Object.entries(THUMBS)) {
   masalah.push(`${kode}: sumber "${src}" tidak sesuai pola (URL Drive uc?id=<ID> atau /img/modul/<KODE>.<ext>)`);
 }
 
+// Setiap modul yang dilihat peserta (kurikulum per peran, tanpa bagian opsional)
+// punya sampul, dan setiap berkas lokal berbeda satu sama lain.
+const simpan = {};
+const p = vm.createContext({ console });
+p.window = p;
+p.localStorage = { getItem: (k) => simpan[k] ?? null, setItem: (k, v) => { simpan[k] = String(v); } };
+p.document = { addEventListener() {}, dispatchEvent() {} };
+p.CustomEvent = function (n, o) { this.type = n; Object.assign(this, o); };
+for (const f of ['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js']) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), p, { filename: f });
+}
+const tampil = new Set();
+for (const [jalur, daftar] of Object.entries(vm.runInContext('CURRICULUM', p))) {
+  if (/^S\d/.test(jalur)) for (const m of daftar) tampil.add(m.code);
+}
+assert(tampil.size > 700, `modul yang tampil termuat (${tampil.size})`);
+for (const kode of tampil) if (!THUMBS[kode]) masalah.push(`${kode}: modul tampil di kurikulum tetapi belum punya sampul`);
+
+const sidik = new Map();
+for (const [kode, src] of Object.entries(THUMBS)) {
+  const berkas = path.join(ROOT, src.replace(/^\//, ''));
+  if (!src.startsWith('/img/') || src.endsWith('.svg') || !fs.existsSync(berkas)) continue;
+  const isi = fs.readFileSync(berkas);
+  const h = crypto.createHash('sha1').update(isi).digest('hex');
+  if (sidik.has(h)) masalah.push(`${kode}: gambarnya sama persis dengan ${sidik.get(h)}`);
+  sidik.set(h, kode);
+  if (isi.length > 150 * 1024) masalah.push(`${kode}: sampul ${Math.round(isi.length / 1024)} KB, batasnya 150 KB`);
+}
+
 // Sampul yang memuat kode di gambarnya: harus terdaftar sebagai sampul, dan kartu
 // menyembunyikan label kode aplikasi selama gambarnya ada.
 const BERKODE = ctx.window.MODULE_THUMBS_BERKODE || [];
@@ -81,4 +113,5 @@ if (masalah.length) {
 }
 
 console.log(`PASS sampul: ${Object.keys(THUMBS).length} modul punya sampul (${hitung.drive} Drive, ${hitung.lokal} lokal), semua kode valid`);
+console.log(`PASS kelengkapan: ${tampil.size} modul yang tampil semuanya bersampul, ${sidik.size} berkas lokal berbeda`);
 console.log('PASS urutan: MODULE_THUMBS → YouTube → sampul "segera hadir"; sampul Drive dikecilkan lewat lh3');

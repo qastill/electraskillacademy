@@ -146,7 +146,9 @@ ada di kurikulum, berkas lokal yang hilang, dan URL yang bentuknya tidak dikenal
 Ia juga memeriksa urutan cabang di `esaMediaThumb()` — MODULE_THUMBS → YouTube →
 sampul "segera hadir" (frame video Drive tidak dipakai) — dan bahwa sampul Drive
 dikecilkan lewat lh3, karena urutan yang tertukar tidak memunculkan galat apa pun,
-hanya gambar yang diam-diam salah.
+hanya gambar yang diam-diam salah. Selain itu, setiap modul yang tampil di
+kurikulum per peran wajib punya sampul, dan tidak boleh ada dua modul dengan
+berkas lokal yang isinya sama atau lebih dari 150 KB.
 
 ### `youtube-map.test.mjs` — peta video tidak salah tunjuk
 `data/youtube-map.js` adalah cadangan untuk modul yang belum punya `videoUrl`
