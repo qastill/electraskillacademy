@@ -912,7 +912,7 @@ window.LAB_PANDUAN = {
     'Kerjakan "Saklar Tukar": COM S1 ke sumber, dua traveler P1-P1 dan P2-P2, COM S2 ke lampu. Coba nyalakan dari dua saklar.',
     'Kerjakan "Proteksi 1 Fasa" dan "Stop Kontak + Pembumian (Arde)": L lewat MCB, N langsung, PE ke arde.',
     'Tutup dengan "Instalasi Rumah Sederhana": PLN → kWh (1 L masuk, 2 N masuk, 3 L keluar, 4 N keluar) → MCB → grup lampu dan grup stop kontak.',
-    'Setiap skenario: tekan "Periksa" sampai hijau, lalu baca panduan dan tutorial di panel kanan.'
+    'Setiap skenario: tekan "Periksa" sampai hijau, lalu buka "Penjelasan" di bawah papan.'
   ],
   hasil: [
     'Saklar selalu memutus fasa, netral langsung ke beban, dan PE ke bodi logam; tiga aturan dasar instalasi rumah.',
@@ -951,7 +951,7 @@ window.LAB_PANDUAN = {
     'Skenario "Gardu Distribusi": sumber 20 kV R/S/T → LBS → trafo primer; sekunder r/s/t → beban U/V/W. ON-kan LBS, "Periksa".',
     'Skenario "kWh Meter 1 Fasa": L → terminal 1, N → terminal 2, terminal 3 → beban, terminal 4 → beban.',
     'Skenario "Proteksi 1 Fasa": L → MCB → beban, N langsung.',
-    'Pada tiap skenario baca tutorial di panel kanan tentang fungsi komponen.'
+    'Pada tiap skenario buka "Penjelasan" di bawah papan untuk membaca fungsi komponennya.'
   ],
   hasil: [
     'Rantai distribusi: jaringan menengah 20 kV → trafo → 400/230 V pelanggan.',
@@ -1706,20 +1706,18 @@ window.LAB_PANDUAN = {
   /* Sudah selesai? Dipakai kartu praktik di Academy (academy-labs.js). */
   window.esaLabSelesai = function (id) { var s = baca()[id]; return !!(s && s.selesai); };
 
-  /* Panduan dipecah tiga supaya urutannya sama dengan cara orang bekerja:
-       langkah  → di ATAS papan lab (apa yang harus dilakukan)
-       papan    → disisipkan index.html di antaranya, diberi judul "Papan lab"
-       sesudah  → di BAWAH papan lab (pemahaman + soal bukti paham + tanda selesai)
-     Dulu ketiganya satu blok setinggi ±900 px di atas papan, sehingga peserta
-     membaca "kerjakan langkah 1–5" tanpa melihat tempat mengerjakannya. */
+  /* Panduan dipecah dua, mengikuti rangka satu layar (/lab-rangka.js):
+       atas   → panel samping berisi langkah yang dicentang
+       bawah  → pop-up "Uji paham": poin pemahaman, dua soal, tanda selesai
+     Papan lab berada di antaranya dan mengisi layar. */
   window.esaLabPanduanParts = function (id) {
     var p = cari(id); if (!p) return null;
     var s = stateLab(id);
-    var kecil = false; try { kecil = window.matchMedia('(max-width: 640px)').matches; } catch (e) {}
     var n = p.langkah.length, nOk = p.langkah.filter(function (_, i) { return s.langkah[i]; }).length;
     var selesai = !!s.selesai;
+    var kini = p.langkah.findIndex(function (_, i) { return !s.langkah[i]; }); // langkah yang terbuka penuh
     var langkah = p.langkah.map(function (t, i) {
-      return '<li' + (s.langkah[i] ? ' class="lp-ok"' : '') + '><label><input type="checkbox" ' + (s.langkah[i] ? 'checked ' : '') +
+      return '<li class="' + (s.langkah[i] ? 'lp-ok' : '') + (i === kini ? ' lp-kini' : '') + '"><label><input type="checkbox" ' + (s.langkah[i] ? 'checked ' : '') +
         'onchange="_lpLangkah(\'' + esc(id) + '\',' + i + ',this.checked)"><span class="lp-no">' + (i + 1) + '</span><span class="lp-txt">' + esc(t) + '</span></label></li>';
     }).join('');
     var hasil = p.hasil.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
@@ -1732,36 +1730,25 @@ window.LAB_PANDUAN = {
         }).join('') + '</div><div class="lp-fb">' + (sudah ? '✓ Benar.' : '') + '</div></div>';
     }).join('');
     var progTxt = selesai ? '✓ Selesai' : nOk + '/' + n + ' langkah';
-    var atas = '<details class="sim-panduan" id="sim-panduan"' + (kecil && !selesai ? '' : ' open') + '>' +
-      '<summary><span class="sim-panduan-h">📋 Langkah yang harus kamu kerjakan</span>' +
-      '<span class="sim-panduan-ketuk">Ketuk untuk buka</span>' +
-      '<span class="sim-panduan-prog lp-prog" id="lp-prog">' + progTxt + '</span></summary>' +
-      '<div class="sim-panduan-body">' +
-      '<p class="lp-tujuan"><b>Untuk apa lab ini?</b> ' + esc(p.tujuan) + '</p>' +
-      '<div class="lp-sec"><b>Kerjakan urut di <u>papan lab di bawah</u>, lalu centang tiap langkah yang sudah kamu lakukan:</b><ol class="lp-steps">' + langkah + '</ol></div>' +
-      '<div class="lp-ke-papan"><button type="button" class="lp-jump" onclick="_lpKe(\'sim-lab-board\')">🧪 Buka papan lab untuk mengerjakan ↓</button></div>' +
-      '</div></details>';
-    var bawah = '<section class="sim-panduan sim-panduan-sesudah" id="sim-panduan-sesudah">' +
-      '<div class="sim-panduan-body">' +
-      '<div class="lp-sec lp-hasil"><b>Setelah berhasil, kamu paham bahwa:</b><ul>' + hasil + '</ul></div>' +
+    var atas = '<aside class="sim-panduan lab-sisi" id="sim-panduan" aria-label="Langkah praktik">' +
+      '<div class="lab-sisi-h"><b>Langkah</b><span class="lp-prog">' + progTxt + '</span>' +
+      '<button type="button" class="lab-sisi-x" onclick="esaLabSisi(false)" aria-label="Sembunyikan langkah"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>' +
+      '<ol class="lp-steps">' + langkah + '</ol>' +
+      '<div class="lab-sisi-f"><button type="button" onclick="esaLabPop(\'sim-panduan-sesudah\')">Uji paham</button></div>' +
+      '</aside>';
+    var isiUji = '<details class="lp-hasil"><summary>Poin yang perlu dipahami</summary><ul>' + hasil + '</ul></details>' +
       '<div class="lp-sec lp-uji"><b>Buktikan pemahamanmu (2 soal singkat):</b>' + uji + '</div>' +
       '<div class="lp-foot"><button type="button" class="lp-done' + (selesai ? ' lp-done-ok' : '') + '" id="lp-done" onclick="_lpSelesai(\'' + esc(id) + '\')">' +
-      (selesai ? '✓ Lab selesai · pemahaman terbukti' : '✓ Tandai lab ini selesai') + '</button><span class="lp-msg" id="lp-msg"></span></div>' +
-      '</div></section>';
-    return { atas: atas, bawah: bawah, prog: progTxt, langkah: n };
+      (selesai ? '✓ Lab selesai · pemahaman terbukti' : '✓ Tandai lab ini selesai') + '</button><span class="lp-msg" id="lp-msg"></span></div>';
+    var bawah = window.esaLabPopHTML ? window.esaLabPopHTML('sim-panduan-sesudah', 'Uji paham', isiUji)
+      : '<section id="sim-panduan-sesudah">' + isiUji + '</section>';
+    return { atas: atas, bawah: bawah, prog: progTxt, langkah: n, tujuan: p.tujuan };
   };
 
-  /* Pembungkus papan lab: judul yang menamai tempat mengerjakan, plus progres
-     langkah & tombol kembali ke daftar langkah. Header-nya lengket (sticky)
-     supaya selama peserta menggulir papan, ia tahu sedang di langkah ke berapa. */
+  /* Pembungkus papan lab. Judulnya hanya untuk pembaca layar: nama lab sudah
+     ada di bilah atas, dan papan memakai seluruh tinggi layar. */
   window.esaLabBoardHTML = function (id, body) {
-    var P = window.esaLabPanduanParts && window.esaLabPanduanParts(id);
-    var kepala = P
-      ? '<div class="sim-lab-board-h"><span class="sim-lab-board-t">🧪 Papan lab <small>— kerjakan langkah di sini</small></span>' +
-        '<span class="sim-lab-board-r"><span class="sim-panduan-prog lp-prog">' + P.prog + '</span>' +
-        '<button type="button" class="lp-jump lp-jump-kecil" onclick="_lpKe(\'sim-panduan\')">↑ Lihat langkah</button></span></div>'
-      : '<div class="sim-lab-board-h"><span class="sim-lab-board-t">🧪 Papan lab</span></div>';
-    return '<section class="sim-lab-board" id="sim-lab-board" aria-label="Papan lab">' + kepala + body + '</section>';
+    return '<section class="sim-lab-board" id="sim-lab-board" aria-label="Papan lab"><h2 class="sim-lab-board-h">Papan lab</h2>' + body + '</section>';
   };
 
   /* Kompatibilitas: bentuk lama = satu blok utuh. */
@@ -1770,22 +1757,44 @@ window.LAB_PANDUAN = {
     return P ? P.atas + P.bawah : '';
   };
 
-  window._lpKe = function (elId) {
-    var el = document.getElementById(elId); if (!el) return;
-    if (el.tagName === 'DETAILS') el.open = true;
-    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
-  };
-
   function prog(id) {
     var p = cari(id), s = stateLab(id); if (!p) return;
     var t = s.selesai ? '✓ Selesai' : p.langkah.filter(function (_, i) { return s.langkah[i]; }).length + '/' + p.langkah.length + ' langkah';
     document.querySelectorAll('.lp-prog').forEach(function (el) { el.textContent = t; });
+    window._lpAngka();
   }
+  /* Angka kecil di tombol "Langkah" pada bilah atas. */
+  window._lpAngka = function () {
+    var a = document.querySelector('.lp-prog-angka'), p = document.querySelector('#sim-panduan .lp-prog');
+    if (a && p) a.textContent = p.textContent.replace(/ langkah$/, '').replace(/^✓ Selesai$/, '✓');
+  };
+
+  /* Panel samping hanya membuka satu langkah; yang lain diringkas satu baris.
+     Mengetuk langkah yang diringkas membukanya, mengetuk nomornya mencentang. */
+  function bukaLangkah(i) {
+    document.querySelectorAll('#sim-panduan .lp-steps > li').forEach(function (li, k) { li.classList.toggle('lp-kini', k === i); });
+  }
+  function urutan(el) { var li = el.closest('.lp-steps > li'); return li ? [].indexOf.call(li.parentNode.children, li) : -1; }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('#sim-panduan .lp-steps > li:not(.lp-kini) label');
+    if (!l || e.target.tagName === 'INPUT' || e.target.closest('.lp-no')) return;
+    e.preventDefault(); bukaLangkah(urutan(l));
+  });
+  document.addEventListener('focusin', function (e) {
+    if (e.target.matches && e.target.matches('#sim-panduan .lp-steps input:focus-visible')) bukaLangkah(urutan(e.target));
+  });
 
   window._lpLangkah = function (id, i, on) {
     var s = stateLab(id); s.langkah[i] = !!on; simpanLab(id, s);
     var li = document.querySelectorAll('#sim-panduan .lp-steps > li')[i]; if (li) li.classList.toggle('lp-ok', !!on);
     prog(id);
+    var p = cari(id);
+    bukaLangkah(on && p ? p.langkah.findIndex(function (_, k) { return !s.langkah[k]; }) : i);
+    // Semua langkah tercentang: tunjukkan bahwa giliran berikutnya Uji paham.
+    var b = document.querySelector('.sim-page-tb[data-pop="sim-panduan-sesudah"]');
+    if (on && b && p && !s.selesai && p.langkah.every(function (_, k) { return s.langkah[k]; })) {
+      b.classList.remove('lab-ajak'); void b.offsetWidth; b.classList.add('lab-ajak');
+    }
   };
 
   window._lpJawab = function (id, qi, oi, btn) {
@@ -1799,7 +1808,7 @@ window.LAB_PANDUAN = {
       if (fb) fb.textContent = '✓ Benar.';
     } else {
       btn.classList.add('lp-salah'); btn.disabled = true;
-      if (fb) fb.textContent = 'Belum tepat. Baca lagi bagian "Setelah berhasil, kamu paham", lalu coba pilihan lain.';
+      if (fb) fb.textContent = 'Belum tepat. Baca lagi "Poin yang perlu dipahami" di atas, lalu coba pilihan lain.';
     }
   };
 

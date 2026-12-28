@@ -227,7 +227,7 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=2">
 <!-- html2canvas & jsPDF TIDAK di-load di sini: berat (~250KB) & cuma dipakai
      saat generate sertifikat. Dimuat on-demand via loadPDFLibraries(). Ini
      menghapus 2 request render-blocking dari setiap page-load → buka lebih cepat. -->
@@ -1063,6 +1063,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
 <link rel="stylesheet" href="/modul-desain.css?v=4">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=1">
+<link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
 <body>
 
@@ -3922,9 +3923,10 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/daftar-slide.js?v=1"></script>
 <script src="/academy-journey.js?v=14"></script>
 <script src="/catalog-art.js?v=4"></script>
+<script src="/lab-rangka.js?v=1"></script>
 <script src="/academy-labs.js?v=13"></script>
-<script src="/praktik-katalog.js?v=4"></script>
-<script src="/praktik-deck.js?v=1"></script>
+<script src="/praktik-katalog.js?v=5"></script>
+<script src="/praktik-deck.js?v=2"></script>
 <script src="/kelulusan.js?v=7"></script>
 <script src="/sertifikat-share.js?v=1" defer></script>
 <script src="/academy-lobby.js?v=19" defer></script>
@@ -6065,19 +6067,16 @@ const _TUTOR_ENDPOINT = 'https://osjdzroehpquegtvktvt.supabase.co/functions/v1/s
 let _tutorCtx = null, _tutorHistory = [];
 function _tutorEsc(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function _labTutorHTML(sim) {
-  return `
+  const isi = `
   <div class="sim-tutor">
-    <div class="sim-tutor-head">
-      <b>🤖 AI Tutor</b>
-      <span>Tanya apa saja soal lab <strong>${_tutorEsc(sim.name)}</strong> — konsep, cara pakai, sampai aplikasinya di lapangan.</span>
-    </div>
     <div class="sim-tutor-body" id="sim-tutor-body"></div>
     <div class="sim-tutor-chips" id="sim-tutor-chips"></div>
     <div class="sim-tutor-foot">
       <textarea id="sim-tutor-in" rows="1" placeholder="Ketik pertanyaan untuk AI Tutor…"></textarea>
-      <button type="button" id="sim-tutor-send" onclick="_tutorSend()">➤</button>
+      <button type="button" id="sim-tutor-send" onclick="_tutorSend()" aria-label="Kirim pertanyaan">➤</button>
     </div>
   </div>`;
+  return window.esaLabPopHTML ? window.esaLabPopHTML('lab-pop-tanya', 'Tanya AI', isi, 'lab-pop-tanya') : isi;
 }
 function _tutorAddMsg(text, who) {
   const body = document.getElementById('sim-tutor-body');
@@ -6165,14 +6164,17 @@ function openExternalSim() {
   esaSimBuka('ElectraSim 3D', 'Simulator 3D');
 }
 
-// Bilah di atas papan untuk simulator pihak ketiga (entri SIMULATORS dengan
+// Keterangan untuk simulator pihak ketiga (entri SIMULATORS dengan
 // `eksternal: true`): menyebut sumbernya dan memberi jalan keluar kalau situs
 // itu menolak dibingkai (X-Frame-Options / CSP) sehingga papannya kosong.
-function _esaEksternalBar(sim) {
+function _esaEksternalKet(sim) {
   const host = String(sim.embed).replace(/^https?:\/\//, '').split('/')[0];
-  return `<div class="sim-ext-bar" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;padding:9px 14px;border:1px solid rgba(212,175,106,0.35);border-radius:10px;background:rgba(212,175,106,0.08);font-size:0.82rem;color:rgba(245,240,230,0.82)">` +
-    `<span>Simulator pihak ketiga dari <b>${host}</b>, dimuat apa adanya.</span>` +
-    `<a href="${sim.embed}" target="_blank" rel="noopener" style="color:#d4af6a;font-weight:600;text-decoration:none">Kalau papan di bawah kosong, buka di tab baru ↗</a></div>`;
+  return `Simulator pihak ketiga dari <b>${host}</b>, dimuat apa adanya. <a href="${sim.embed}" target="_blank" rel="noopener">Kalau papannya kosong, buka di tab baru ↗</a>`;
+}
+// Isi pop-up "Keterangan": pasangan [judul, HTML]; yang kosong dilewati.
+function _labKetHTML(baris) {
+  const isi = baris.filter(b => b[1]).map(b => `<div><dt>${b[0]}</dt><dd>${b[1]}</dd></div>`).join('');
+  return isi && window.esaLabPopHTML ? window.esaLabPopHTML('lab-pop-ket', 'Keterangan', `<dl class="lab-ket">${isi}</dl>`) : '';
 }
 
 function openSimulator(simId) {
@@ -6208,50 +6210,26 @@ function openSimulator(simId) {
   else if (simId === 'inst-lighting') body = getLightingHTML();
   else if (simId === 'inst-vdrop') body = getVoltageDropHTML();
   else if (simId === 'inst-mcb') body = getMCBCoordHTML();
-  else if (sim.embed) body = (sim.eksternal ? _esaEksternalBar(sim) : '') + `<iframe class="sim-page-frame" src="${sim.embed}" title="${sim.name}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px;background:#0b0f17;display:block"></iframe>`;
+  else if (sim.embed) body = `<iframe class="sim-page-frame" src="${sim.embed}" title="${sim.name}" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;border:0;background:#0b0f17"></iframe>`;
   else if (window.SIM_BUILDERS && window.SIM_BUILDERS[simId]) body = window.SIM_BUILDERS[simId].html();
 
-  // Banner gambar representatif (bukan emoji) di tiap halaman simulator
+  // Rangka satu layar (/lab-rangka.js): langkah di panel samping, papan lab
+  // mengisi layar, dan penjelasan sebagai pop-up. Tidak ada yang digulir.
   const g = _simGroup(sim);
-  const banner = `
-    <div class="sim-banner">
-      <img src="${g.photo}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
-      <span class="sim-banner-grad" style="background:${g.grad}"></span>
-      <span class="sim-banner-shade"></span>
-      <span class="sim-banner-txt">
-        <span class="sim-banner-cat">${g.num} · ${g.label}</span>
-        <span class="sim-banner-title">${sim.name}</span>
-      </span>
-    </div>`;
-
-  // Panel penjelasan detail: Fungsi / Tujuan / Kegunaan dunia nyata
   const WIRING_INFO = { w: 'Papan rangkai virtual: sambungkan terminal antar komponen (sumber, saklar, MCB, lampu, motor, stop kontak, kWh meter) untuk membentuk instalasi yang benar, lalu jalankan simulasi.', g: 'Melatih membaca diagram dan merangkai instalasi 1 fasa, 3 fasa, serta instalasi rumah dengan benar dan aman — dipandu langkah demi langkah.', r: 'Bekal praktik wiring sebelum memegang panel/instalasi nyata: teknisi instalasi, panel builder, dan pemeliharaan listrik.' };
   // Teks papan rangkai hanya untuk lab wiring; lab tanam lain memakai deskripsinya sendiri.
   const info = (window.SIM_INFO || {})[simId] || (/^(wiring|wlab)\.html/.test(sim.embed || '') ? WIRING_INFO : null);
-  const about = info
-    ? `<details class="sim-about sim-lipat">
-        <summary>Tentang lab ini</summary>
-        <div class="sim-about-grid">
-          <div class="sim-about-item"><span class="sim-about-tag">Fungsi</span><p>${info.w}</p></div>
-          <div class="sim-about-item"><span class="sim-about-tag">Tujuan belajar</span><p>${info.g}</p></div>
-          <div class="sim-about-item"><span class="sim-about-tag">Kegunaan dunia nyata</span><p>${info.r}</p></div>
-        </div>
-      </details>`
-    : `<details class="sim-about sim-lipat"><summary>Tentang lab ini</summary><div class="sim-about-item"><p>${sim.desc || ''}</p></div></details>`;
-
-  // AI Tutor hanya untuk lab non-iframe; lab wiring (iframe) sudah punya
-  // widget "Tanya AI" sendiri (sim-assistant.js) di dalam halamannya.
-  const tutor = sim.embed ? '' : _labTutorHTML(sim);
-  // Panduan langkah demi langkah: untuk apa lab ini, langkah yang dicentang,
-  // pemahaman yang didapat, dua soal bukti paham, dan tanda selesai.
-  // Data & logikanya di /data/lab-panduan.js (dimuat bersama sim-builders).
-  // Urutan di layar: spanduk → tentang → LANGKAH → PAPAN LAB (berjudul, tempat
-  // mengerjakan langkah) → pemahaman + soal bukti paham → tutor. Dulu seluruh
-  // panduan (±900 px) menumpuk di atas papan, jadi peserta disuruh "kerjakan
-  // langkah 1–5" tanpa melihat tempat mengerjakannya.
+  // Langkah, soal bukti paham, dan tanda selesai ada di /data/lab-panduan.js.
   const parts = (typeof window.esaLabPanduanParts === 'function') ? window.esaLabPanduanParts(simId) : null;
   const papan = (typeof window.esaLabBoardHTML === 'function') ? window.esaLabBoardHTML(simId, body) : body;
-  content.innerHTML = banner + about + (parts ? parts.atas : '') + papan + (parts ? parts.bawah : '') + tutor;
+  const keterangan = _labKetHTML([
+    ['Untuk apa lab ini', parts && _tutorEsc(parts.tujuan)],
+    ['Fungsi', info ? info.w : (sim.desc || '')],
+    ['Tujuan belajar', info && info.g],
+    ['Kegunaan di pekerjaan', info && info.r],
+    ['Sumber', sim.eksternal && _esaEksternalKet(sim)]
+  ]);
+  content.innerHTML = (parts ? parts.atas : '') + papan + (parts ? parts.bawah : '') + keterangan + _labTutorHTML(sim);
 
   esaSimBuka(sim.name, 'Praktik', simId);
 
@@ -6265,7 +6243,7 @@ function openSimulator(simId) {
     else if (simId === 'inst-vdrop') initVoltageDrop();
     else if (simId === 'inst-mcb') initMCBCoord();
     else if (window.SIM_BUILDERS && window.SIM_BUILDERS[simId]) window.SIM_BUILDERS[simId].init();
-    if (!sim.embed) _labTutorInit(sim, g);
+    _labTutorInit(sim, g);
   }, 50);
 }
 
@@ -6284,6 +6262,7 @@ var _esaSimKembali = false, _esaSimTunda = null, _esaSimKembaliTimer = 0;
 const _ESA_SIM_BAR = '<div class="sim-page-bar">' +
   '<button type="button" class="sim-page-back" onclick="closeSimulator()" aria-label="Kembali ke halaman sebelumnya"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 8H1m5-5L1 8l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kembali</span></button>' +
   '<div class="sim-page-head"><span class="sim-page-kicker">Praktik</span><span class="sim-page-title" id="sim-page-title">Lab</span></div>' +
+  '<div class="sim-page-alat" id="sim-page-alat"></div>' +
   '<button type="button" class="sim-page-fs" id="sim-page-fs" onclick="esaSimLayarPenuh()" aria-label="Tampilkan layar penuh" hidden><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Layar penuh</span></button>' +
   '</div>';
 function _esaSimSelesaiKembali() {
@@ -6322,6 +6301,7 @@ function esaSimBuka(judul, jenis, simId) {
   }
   const body = document.getElementById('sim-page-body');
   if (body) body.scrollTop = 0;
+  if (typeof window.esaLabLayar === 'function') window.esaLabLayar();
 }
 function _esaSimTutup() {
   const modal = document.getElementById('sim-modal');
@@ -6335,6 +6315,7 @@ function _esaSimTutup() {
   // jalan di latar (PowerSaveBlocker aktif, memori GPU tertahan) → Chrome crash.
   const content = document.getElementById('sim-modal-content');
   if (content) content.innerHTML = '';
+  if (typeof window.esaLabLayarTutup === 'function') window.esaLabLayarTutup();
   if (_esaSimFokusAsal && document.contains(_esaSimFokusAsal)) { try { _esaSimFokusAsal.focus({ preventScroll: true }); } catch (e) {} }
   _esaSimFokusAsal = null;
 }
@@ -6369,7 +6350,9 @@ window.addEventListener('popstate', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape' || document.fullscreenElement) return;
   const modal = document.getElementById('sim-modal');
-  if (modal && modal.classList.contains('active')) closeSimulator();
+  if (!modal || !modal.classList.contains('active')) return;
+  if (typeof window.esaLabTutupAtas === 'function' && window.esaLabTutupAtas()) return; // pop-up dulu
+  closeSimulator();
 });
 document.addEventListener('fullscreenchange', function () {
   const fs = document.getElementById('sim-page-fs');
@@ -6440,7 +6423,7 @@ function esaLoadSimBuilders(cb) {
     var cbs = window.__esaSBcbs || []; window.__esaSBcbs = [];
     cbs.forEach(function (f) { try { f(); } catch (e) {} });
   }
-  ['/data/sim-builders.js', '/data/lab-panduan.js?v=6'].forEach(function (src) {
+  ['/data/sim-builders.js', '/data/lab-panduan.js?v=7'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src; s.onload = s.onerror = siap;
     document.head.appendChild(s);
@@ -10539,9 +10522,9 @@ function renderSuccessScreen(txId, time) {
   if (ul) ul.innerHTML = items.map(i => `<li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${i}</li>`).join('');
 }
 
-// Close modal on ESC key
+// Close modal on ESC key (lab punya penanganannya sendiri: pop-up dulu, baru lab)
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closePurchaseModal(); closeSimulator(); }
+  if (e.key === 'Escape') closePurchaseModal();
 });
 
 // ================================================

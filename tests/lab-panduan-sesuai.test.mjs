@@ -7,7 +7,8 @@
 //
 // Tes ini membuka SETIAP lab di Chromium dan memeriksa:
 //   1. papan lab ada, berjudul, dan berada SEBELUM bagian bukti paham;
-//   2. langkah muncul di atas papan, bukan menumpuk 900 px sebelum papan;
+//   2. langkah berada di panel samping papan, muat tanpa digulir, dan papannya
+//      tetap terlihat penuh;
 //   3. setiap istilah bertanda kutip "…" di langkah ada di layar lab
 //      (tombol, menu, label, atau teks hasil) — tidak boleh menyebut yang tak ada.
 //
@@ -50,7 +51,9 @@ for (const id of ids) {
       ada: !!(langkah && papan && sesudah),
       urut: kids.indexOf(langkah) < kids.indexOf(papan) && kids.indexOf(papan) < kids.indexOf(sesudah),
       judul: !!q('.sim-lab-board-h'),
-      tinggiLangkah: langkah ? langkah.offsetHeight : 0,
+      samping: !!(langkah && papan) && langkah.getBoundingClientRect().right <= papan.getBoundingClientRect().left + 1,
+      gulirLangkah: langkah ? langkah.querySelector('.lp-steps').scrollHeight - langkah.querySelector('.lp-steps').clientHeight : 0,
+      papanTinggi: papan ? papan.offsetHeight : 0,
       langkahTeks: langkah ? [...langkah.querySelectorAll('.lp-txt')].map((e) => e.textContent) : [],
       teks,
     };
@@ -58,7 +61,9 @@ for (const id of ids) {
   if (!r.ada) { masalah.push(`${id}: langkah/papan/bukti-paham tidak lengkap`); continue; }
   if (!r.urut) masalah.push(`${id}: urutan langkah → papan → bukti paham salah`);
   if (!r.judul) masalah.push(`${id}: papan lab tanpa judul`);
-  if (r.tinggiLangkah > 700) masalah.push(`${id}: blok langkah ${r.tinggiLangkah}px menutupi papan lab`);
+  if (!r.samping) masalah.push(`${id}: panel langkah menutupi papan lab`);
+  if (r.gulirLangkah > 2) masalah.push(`${id}: panel langkah masih harus digulir ${r.gulirLangkah}px`);
+  if (r.papanTinggi < 700) masalah.push(`${id}: papan lab hanya ${r.papanTinggi}px, tidak memenuhi layar`);
   const hay = norm(r.teks);
   for (const s of r.langkahTeks) {
     for (const m of s.matchAll(/"([^"]+)"/g)) {
