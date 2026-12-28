@@ -42,7 +42,7 @@ const pakai = {};
 for (const v of Object.values(P)) pakai[v.id] = (pakai[v.id] || 0) + 1;
 assert(Math.max(...Object.values(pakai)) <= 3, 'satu video tidak dipakai lebih dari tiga modul');
 const tanpa = tampil.filter((k) => !electra(k) && !P[k]);
-assert(tanpa.length <= 25, `modul tanpa video sama sekali tidak bertambah (${tanpa.length}): ${tanpa.join(' ')}`);
+assert(tanpa.length === 0, `semua modul yang tampil punya video (${tanpa.length}): ${tanpa.join(' ')}`);
 console.log(`PASS data   : ${kode.length} video pilihan, ${tampil.filter(electra).length} video Electra, ${tanpa.length} modul belum punya video`);
 
 const URL_ = process.env.ESA_URL;
