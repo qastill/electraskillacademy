@@ -151,15 +151,15 @@
       ? 'Kurikulum sedang disusun'
       : (jumlahPeran(id) ? 'Pilih dari ' + jumlahPeran(id) + ' peran kerja' : 'Kurikulum siap');
     const enter = document.getElementById('academy-enter');
-    enter.innerHTML = soon ? 'Segera hadir <span aria-hidden="true">🚧</span>' : 'Masuk Academy <span aria-hidden="true">↗</span>';
+    enter.innerHTML = soon ? 'Segera hadir <span aria-hidden="true">🚧</span>' : '<b>Masuk ' + esc(ACADEMY_NAMES[id]) + '</b> <span aria-hidden="true">→</span>';
     enter.classList.toggle('is-soon', soon);
     enter.setAttribute('aria-label', soon ? ACADEMY_NAMES[id] + ' — segera hadir' : 'Masuk ' + ACADEMY_NAMES[id]);
     fillPanel(id, c, soon);
     save('esa-lobby-academy', id);
     window.esaSuaraLobi?.ganti(id, c);
   }
-  // Panel di sebelah panggung: foto jalur, jumlah modul, dan tombol yang
-  // langsung membuka kurikulum Academy yang sedang tampil.
+  // Panel di sebelah panggung: foto jalur dan jumlah modul. Tombol masuknya
+  // selebar halaman, tepat di bawah panggung.
   function fillPanel(id, c, soon) {
     const card = (window.PRACTICE_CARDS || []).find(item => item.id === id);
     document.getElementById('academy-jalur').textContent = id.slice(1).padStart(2, '0');

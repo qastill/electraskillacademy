@@ -115,7 +115,7 @@ export function peranJalur(id, namaAsli = {}) {
   const a = K.academy[id];
   if (!a) return null;
   const semua = CUR[id] || [];
-  const kodePeran = (p) => (a.asli ? semua.filter((m) => m.level === p.id).map((m) => m.code) : kodeUnit(p.unit));
+  const kodePeran = (p) => (a.asli ? semua.filter((m) => m.level === p.id && !m.giz).map((m) => m.code) : kodeUnit(p.unit));
   const peran = a.peran.map((p) => {
     const kode = kodePeran(p);
     const s = p.sertifikasi || { siap: 'C', cocok: 'tiada', skema: [] };

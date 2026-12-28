@@ -227,7 +227,7 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <!-- html2canvas & jsPDF TIDAK di-load di sini: berat (~250KB) & cuma dipakai
      saat generate sertifikat. Dimuat on-demand via loadPDFLibraries(). Ini
      menghapus 2 request render-blocking dari setiap page-load → buka lebih cepat. -->
@@ -568,11 +568,11 @@ if ('serviceWorker' in navigator) {
 }
 
 </style>
-<link rel="stylesheet" href="/academy-lobby.css?v=19">
+<link rel="stylesheet" href="/academy-lobby.css?v=20">
 <link rel="stylesheet" href="/membership.css?v=1">
-<link rel="stylesheet" href="/academy-journey.css?v=12">
+<link rel="stylesheet" href="/academy-journey.css?v=14">
 <link rel="stylesheet" href="/library-covers.css?v=1">
-<link rel="stylesheet" href="/academy-labs.css?v=6">
+<link rel="stylesheet" href="/academy-labs.css?v=7">
 <link rel="stylesheet" href="/kelulusan.css?v=8">
 <link rel="stylesheet" href="/catalog-art.css?v=3">
 <link rel="stylesheet" href="/sampul-gerak.css?v=1">
@@ -1135,16 +1135,16 @@ html.esa-pop-buka{overflow:hidden}
       <aside class="career-panel" aria-label="Academy terpilih">
         <div class="career-panel-photo"><img id="academy-photo" src="" alt="" decoding="async"><span class="career-panel-badge">Jalur <strong id="academy-jalur">04</strong></span></div>
         <div class="career-panel-body">
-          <span class="career-panel-eyebrow">Masuk langsung ke</span>
+          <span class="career-panel-eyebrow">Academy pilihan</span>
           <span class="career-panel-cat" id="academy-category"></span>
           <h3 id="academy-panel-name">Transmission Academy</h3>
           <span class="career-panel-count" id="academy-modules">57 modul</span>
           <a class="career-panel-fasttrack" id="academy-fasttrack" href="https://plnakademi.vercel.app/" target="_blank" rel="noopener" hidden><span class="fasttrack-tag">S · Special</span> Fast Track PLN Akademi <span aria-hidden="true">↗</span></a>
-          <button type="button" id="academy-enter" class="academy-enter">Masuk Academy <span aria-hidden="true">↗</span></button>
           <span id="academy-status">Kurikulum siap</span>
         </div>
       </aside>
       </div>
+      <button type="button" id="academy-enter" class="academy-enter">Masuk Academy <span aria-hidden="true">→</span></button>
       <noscript><p>Aktifkan JavaScript untuk memilih Academy dan membuka kurikulumnya.</p></noscript>
       <div id="academy-choices" class="academy-choices" role="group" aria-label="Pilih jalur karir Academy"></div>
     </div>
@@ -3921,19 +3921,19 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/academy-names.js?v=4"></script>
 <script src="/data/kurikulum-peran.js?v=8"></script>
 <script src="/kurikulum-peran.js?v=7"></script>
-<script src="/daftar-slide.js?v=2"></script>
+<script src="/daftar-slide.js?v=3"></script>
 <script src="/academy-journey.js?v=15"></script>
 <script src="/catalog-art.js?v=4"></script>
 <script src="/lab-rangka.js?v=1"></script>
-<script src="/academy-labs.js?v=14"></script>
+<script src="/academy-labs.js?v=15"></script>
 <script src="/praktik-katalog.js?v=5"></script>
-<script src="/praktik-deck.js?v=3"></script>
+<script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=1"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
-<script src="/kelulusan.js?v=9"></script>
+<script src="/kelulusan.js?v=10"></script>
 <script src="/sertifikat-share.js?v=2" defer></script>
-<script src="/academy-lobby.js?v=20" defer></script>
+<script src="/academy-lobby.js?v=21" defer></script>
 <script>
 // Data aplikasi (CURRICULUM, TRACKS_META, LEVELS, FAQ_DATA, dll) dipindah
 // ke /data/app-data.js — dimuat oleh tag <script> tepat di atas blok ini.
@@ -7592,7 +7592,7 @@ function renderJalurProgress(trackId) {
     let mods = [];
     if (lvl.id === 'L1') mods = CURRICULUM['L1'] || [];
     else if (lvl.id === 'L2') mods = CURRICULUM['L2'] || [];
-    else mods = (CURRICULUM[trackId] || []).filter(m => m.level === lvl.id);
+    else mods = (CURRICULUM[trackId] || []).filter(m => m.level === lvl.id && !m.giz);
 
     const passed = mods.filter(m => isPassed(m.code)).length;
     const total = mods.length;
@@ -7812,6 +7812,9 @@ function renderLevels(trackId) {
     if (lvl.id === 'L1') modules = CURRICULUM['L1'] || [];
     else if (lvl.id === 'L2') modules = CURRICULUM['L2'] || [];
     else modules = (CURRICULUM[trackId] || []).filter(m => m.level === lvl.id);
+    // Modul versi GIZ opsional: tampil di daftar, tidak dihitung untuk sertifikat.
+    const opsional = modules.filter(m => m.giz);
+    modules = modules.filter(m => !m.giz);
 
     const passed = modules.filter(m => isPassed(m.code)).length;
     const total = modules.length;
@@ -7831,7 +7834,7 @@ function renderLevels(trackId) {
     }
 
     return {
-      lvl, idx, modules, passed, total, complete, avg, lastDate, tahap: baseLvl.tahap || null,
+      lvl, idx, modules, opsional, passed, total, complete, avg, lastDate, tahap: baseLvl.tahap || null,
       num: idx + 1,
       locked: !lvl.isFree && !memberActive,
       status: complete ? 'done' : (passed > 0 ? 'progress' : 'todo')
@@ -7862,15 +7865,20 @@ function renderLevels(trackId) {
           </button>`;
         }
       }).join('');
-  // Modul versi GIZ (pendalaman praktik) ditaruh di bawah unit kompetensi BNSP.
-  const modUnit = a.modules.filter(m => !m.giz), modGiz = a.modules.filter(m => m.giz);
+  // Modul versi GIZ (pendalaman praktik) opsional: bagian tertutup sesudah unit kompetensi BNSP.
+  const modGiz = a.opsional, gizLulus = modGiz.filter(m => isPassed(m.code)).length;
   const grid = a.total && a.tahap && a.tahap.unit && typeof window.esaGridUnitPeran === 'function'
     ? window.esaGridUnitPeran(trackId, a.tahap, a.modules, kartuModul)
     : a.total
-    ? esaGridUnitDit(modUnit, trackId, a.lvl.id, kartuModul) + (modGiz.length ? `
-      <div class="esa-giz-head"><span>Versi GIZ · ${modGiz.length} modul pendalaman</span><h4>Panduan Praktik Audit Energi (MOIT/GIZ 2017)</h4>
-        <p>Bukan unit sertifikat BNSP. Dipakai sesudah unit 1–${modUnit.length} untuk memperdalam audit per sistem: alat ukur, listrik, motor, pompa, fan, udara tekan, tata udara, boiler, dan lainnya.</p></div>
-      <div class="crs-grid esa-modgrid">${kartuModul(modGiz)}</div>` : '')
+    ? esaGridUnitDit(a.modules, trackId, a.lvl.id, kartuModul) + (modGiz.length ? `
+      <details class="esa-ops" data-ops="giz">
+        <summary>
+          <span class="esa-ops-tanda">Opsional</span>
+          <span class="esa-ops-teks"><b>Praktik audit versi GIZ</b><small>Pendalaman per sistem dari panduan MOIT/GIZ 2017. Tidak dihitung untuk sertifikat.</small></span>
+          <span class="esa-ops-hitung">${modGiz.length} modul${gizLulus ? ` · ${gizLulus} lulus` : ''}</span>
+        </summary>
+        <div class="crs-grid esa-modgrid">${kartuModul(modGiz)}</div>
+      </details>` : '')
     : `<div class="crs-empty"><h4>Modul tingkat ini sedang disiapkan</h4>
         <p>Kurikulumnya sudah dirancang, videonya menyusul. Sementara itu, tingkat di bawahnya bisa kamu selesaikan dulu.</p></div>`;
 
@@ -8148,7 +8156,7 @@ function startLevel(levelId, trackId) {
   let modules = [];
   if (levelId === 'L1') modules = CURRICULUM['L1'] || [];
   else if (levelId === 'L2') modules = CURRICULUM['L2'] || [];
-  else modules = (CURRICULUM[trackId] || []).filter(m => m.level === levelId);
+  else modules = (CURRICULUM[trackId] || []).filter(m => m.level === levelId && !m.giz);
 
   if (modules.length === 0) {
     console.warn('No modules found for level', levelId);
@@ -9319,10 +9327,10 @@ function esaIsiMetaRingkas(module, trackId, levelId) {
   const wadah = document.getElementById('modul-meta');
   if (!wadah) return;
   const ikon = d => '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  const daftar = ((typeof CURRICULUM !== 'undefined' && CURRICULUM[trackId]) || []).filter(m => m.level === levelId);
+  const daftar = ((typeof CURRICULUM !== 'undefined' && CURRICULUM[trackId]) || []).filter(m => m.level === levelId && !m.giz === !module.giz);
   const urut = daftar.findIndex(m => m.code === module.code);
   const chip = [];
-  if (urut >= 0) chip.push('<span class="modul-meta-item">' + ikon('<path d="M4 6h16M4 12h16M4 18h10"/>') + '<span>' + (module.iso ? 'Modul' : 'Unit') + ' <strong>' + (urut + 1) + '</strong> dari ' + daftar.length + '</span></span>');
+  if (urut >= 0) chip.push('<span class="modul-meta-item">' + ikon('<path d="M4 6h16M4 12h16M4 18h10"/>') + '<span>' + (module.giz ? 'Opsional · Modul' : module.iso ? 'Modul' : 'Unit') + ' <strong>' + (urut + 1) + '</strong> dari ' + daftar.length + '</span></span>');
   const kel = (typeof ESA_KELOMPOK_DIT !== 'undefined' && ESA_KELOMPOK_DIT[trackId + '_' + levelId]) || [];
   const kp = kel.find(k => k.kode.indexOf(module.code) >= 0);
   if (kp) chip.push('<span class="modul-meta-item">' + ikon('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>') + '<span>' + (kp.satuan ? 'Kelompok ' : '') + escapeHtml(kp.kp) + ' · ' + escapeHtml(kp.judul) + '</span></span>');
@@ -10258,7 +10266,9 @@ function setupModulNavigation(trackId, levelId, currentCode) {
   else if (levelId === 'L2') allModules = CURRICULUM['L2'] || [];
   else {
     const track = CURRICULUM[trackId] || [];
-    allModules = track.filter(m => m.level === levelId);
+    // Modul opsional versi GIZ punya urutan sendiri, terpisah dari unit kompetensi.
+    const giz = track.some(m => m.code === currentCode && m.giz);
+    allModules = track.filter(m => m.level === levelId && !m.giz === !giz);
   }
 
   const currentIdx = allModules.findIndex(m => m.code === currentCode);
@@ -12069,14 +12079,16 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     state.streak.lastActive = today;
   }
 
-  function getModulesForLevel(levelId, trackId) {
+  // Modul opsional versi GIZ (Auditor Energi) tidak dihitung, kecuali diminta.
+  const modulGiz = code => { const m = typeof window.esaModulKode === 'function' && window.esaModulKode(code); return !!(m && m.giz); };
+  function getModulesForLevel(levelId, trackId, denganOpsional) {
     if (typeof CURRICULUM === 'undefined') return [];
     // Susunan lengkap, supaya sertifikat dan transkrip tingkat lama tetap utuh
     // walau sebagian modulnya kini disembunyikan.
     const isi = k => (typeof window.esaModulLengkap === 'function' ? window.esaModulLengkap(k) : CURRICULUM[k]) || [];
     if (levelId === 'L1' || levelId === 'L2') return isi(levelId);
     const jalur = isi(trackId);
-    const kini = jalur.filter(m => m.level === levelId);
+    const kini = jalur.filter(m => m.level === levelId && (denganOpsional || !m.giz));
     if (kini.length || !/^L[3-6]$/.test(levelId)) return kini;
     // Sertifikat tingkat lama (mis. L3_S1) di jalur yang kini berbasis peran:
     // modulnya dicari lewat tingkat aslinya, supaya transkripnya tetap utuh.
@@ -12314,7 +12326,13 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     const kl = klS && klS.levelId === currentQuizModule.levelId && klS.sertifikat ? klS : null;
 
     let jalurSertifikatHTML = '';
-    if (tahapOpsional(currentQuizModule.levelId, currentQuizModule.trackId)) {
+    if (modulGiz(currentQuizModule.code)) {
+      jalurSertifikatHTML = `
+        <div class="esa-cert-path">
+          <div class="esa-cert-path-head">Modul opsional: versi GIZ</div>
+          <p class="esa-cert-path-note">Modul ini menambah bekal praktikmu, tetapi tidak dihitung untuk sertifikat. Sertifikat pelatihan ${escapeHtml(levelLabel)} terbit saat ${levelProgress.total} kuis unit kompetensinya lulus.</p>
+        </div>`;
+    } else if (tahapOpsional(currentQuizModule.levelId, currentQuizModule.trackId)) {
       jalurSertifikatHTML = `
         <div class="esa-cert-path">
           <div class="esa-cert-path-head">Modul opsional: ${escapeHtml(levelLabel)}</div>
@@ -12490,7 +12508,8 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
 
   function nextModule() {
     if (!currentQuizModule) return closeCompletion();
-    const mods = getModulesForLevel(currentQuizModule.levelId, currentQuizModule.trackId);
+    const giz = modulGiz(currentQuizModule.code);
+    const mods = getModulesForLevel(currentQuizModule.levelId, currentQuizModule.trackId, giz).filter(m => !m.giz === !giz);
     const idx = mods.findIndex(m => m.code === currentQuizModule.code);
     closeCompletion();
     if (idx >= 0 && idx < mods.length - 1) {
@@ -12599,7 +12618,9 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
     const trackId = rec.trackId;
     const tier = tierUntuk(levelId, trackId);
     const dateStr = new Date(rec.completedDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    const mods = getModulesForLevel(levelId, trackId);
+    // Sertifikat yang terbit saat modul GIZ masih dihitung tetap memuat daftar lengkapnya.
+    const inti = getModulesForLevel(levelId, trackId);
+    const mods = rec.moduleCount > inti.length ? getModulesForLevel(levelId, trackId, true) : inti;
 
     let trackName = '';
     if (typeof TRACKS_META !== 'undefined' && trackId && TRACKS_META[trackId]) {

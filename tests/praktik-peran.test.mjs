@@ -56,7 +56,7 @@ cek(!peran.some((p) => p.lab.some((l) => /^(volta|es)-/.test(l))), 'lab utama pe
 
 // Pemakaian bersama skrip
 const html = baca('index.html');
-cek(/academy-labs\.js\?v=14/.test(html) && /praktik-katalog\.js\?v=5/.test(html) && /academy-labs\.css\?v=6/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
+cek(/academy-labs\.js\?v=15/.test(html) && /praktik-katalog\.js\?v=5/.test(html) && /academy-labs\.css\?v=7/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
 cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'lab yang masuk transkrip sertifikat hanya lab utama');
 
 if (process.env.ESA_URL) {
@@ -97,14 +97,15 @@ if (process.env.ESA_URL) {
     tambah: [...document.querySelectorAll('.prak-card-pengayaan')].map((x) => x.dataset.lab),
     label: [...document.querySelectorAll('.prak-card-pengayaan')].filter((x) => x.querySelector('.prak-tambah')?.textContent === 'Pengayaan').length,
     labelUtama: document.querySelectorAll('.prak-card:not(.prak-card-pengayaan) .prak-tambah').length,
-    catatan: document.querySelector('.prak-catatan')?.textContent || '',
+    catatan: /Kerjakan urut|sertifikat pelatihan terbit/i.test(document.querySelector('.journey-practice').textContent),
+    hint: document.querySelector('.prak-hint-tombol')?.textContent || '',
     hitung: document.querySelector('.prak-count')?.textContent || '',
     wajibDiTambah: [...document.querySelectorAll('.journey-practice .prak-card')].filter((x) => /wajib/i.test(x.textContent.replace(x.querySelector('.prak-desc')?.textContent || '', ''))).length
   }));
   cek(isi.utama === 4, `lab utama peran tetap 4 (${isi.utama})`);
   cek(isi.tambah.includes('bengkel-motor') && isi.tambah.includes('volta-dol') && isi.tambah.includes('es-t2'), 'kartu pengayaan: Bengkel, VoltaSim, ElectraSim');
   cek(isi.label === isi.tambah.length && isi.labelUtama === 0, `tiap kartu tambahan berlabel Pengayaan, lab utama tidak (${isi.label}/${isi.tambah.length}, ${isi.labelUtama})`);
-  cek(/pengayaan/i.test(isi.catatan) && /sertifikat pelatihan terbit dari kuis/i.test(isi.catatan), 'catatan halaman: praktik pengayaan, sertifikat dari kuis');
+  cek(!isi.catatan && /Materi apa ini\?/.test(isi.hint), 'catatan bawah diganti tombol "Materi apa ini?"');
   cek(/4 lab \+ 6 pengayaan/.test(isi.hitung), `penghitung kartu (${isi.hitung})`);
   cek(isi.wajibDiTambah === 0, 'tidak ada kartu lab berlabel wajib: sertifikat cukup dari kuis');
 

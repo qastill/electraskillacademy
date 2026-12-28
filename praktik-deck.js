@@ -13,7 +13,9 @@
  *   - "Uji tingkat" mengambil 2 soal dari tiap lab di tingkat itu
  *     (data/lab-panduan.js untuk lab berpanduan, data/lab-uji.js untuk lainnya).
  *     Lulus bila 70% benar. Hasilnya tersimpan di localStorage
- *     'esa_uji_praktik' dan tidak menjadi syarat sertifikat.
+ *     'esa_uji_praktik' dan tidak menjadi syarat sertifikat;
+ *   - tombol "Materi apa ini?" membuka penjelasan tiap lab yang sedang tampil,
+ *     tepat di bawah kartunya (isi: data/lab-tujuan.js, dimuat saat diklik).
  *
  * Baris tombolnya memakai kelas .esa-deck yang sama dengan daftar modul Teori,
  * jadi panah kiri/kanan di keyboard juga sama.
@@ -155,7 +157,7 @@
 
     function ukuran() {
       var atas = panggung.getBoundingClientRect().top + window.scrollY, hp = window.innerWidth < 700;
-      var catatan = sek.querySelector('.prak-catatan'), gaya = getComputedStyle(sek);
+      var catatan = sek.querySelector('.prak-hint'), gaya = getComputedStyle(sek);
       var bawah = (catatan ? catatan.offsetHeight + (parseFloat(getComputedStyle(catatan).marginTop) || 0) : 0) + parseFloat(gaya.paddingBottom) + parseFloat(gaya.borderBottomWidth) + (hp ? 6 : 14);
       if (hp) bawah = Math.max(76, bawah); // di HP sisakan ruang tombol melayang
       tingkat.some(function (t) { if (t.kepala.offsetHeight) { tinggiKepala = t.kepala.offsetHeight + (parseFloat(getComputedStyle(t.kepala).marginBottom) || 0); return true; } return false; });
@@ -246,6 +248,7 @@
         t.ujiEl.style.setProperty('--h', Math.floor(Math.min(H + tinggiKepala, 420)) + 'px');
         if (!t.uji) ujiAwal(t);
       }
+      isiHint();
       prev.disabled = kini === 0;
       next.disabled = kini === slides.length - 1;
       nextTeks.textContent = sebut(slides[kini + 1]);
@@ -257,6 +260,39 @@
       var i = slides.findIndex(function (s) { return s.t === p.t && s.j === p.j && (s.j === 'uji' || s.hal === (p.hal || 0)); });
       return i >= 0 ? i : slides.findIndex(function (s) { return s.t === p.t; });
     }
+
+    // ── Materi apa ini? ──
+    var hint = sek.querySelector('.prak-hint-tombol'), hintIsi = sek.querySelector('.prak-hint-isi'), hintBuka = false;
+    function isiHint() {
+      var s = slides[kini], lab = s && s.j === 'lab', t = lab && tingkat[s.t];
+      sek.querySelector('.prak-hint').hidden = !lab;
+      hintIsi.hidden = !(hintBuka && lab);
+      hint.setAttribute('aria-expanded', String(!hintIsi.hidden));
+      if (hintIsi.hidden || !window.esaLabTujuan) return;
+      hintIsi.style.setProperty('--kol', t.bagi.tata.kol);
+      hintIsi.innerHTML = t.kartu.filter(function (k) { return !k.hidden; }).map(function (k) {
+        var x = window.esaLabTujuan(k.dataset.lab), nama = (k.querySelector('.prak-name') || {}).textContent || '';
+        var buka = '<button type="button" data-lab="' + esc(k.dataset.lab) + '">pelajari ini</button>.';
+        return '<div class="prak-hint-lab"><b>' + esc(nama) + '</b><p>' + (x
+          ? 'Kalau kamu mau belajar tentang <strong>' + esc(x[0]) + '</strong> dan menguasai <strong>' + esc(x[1]) + '</strong>, ' + buka
+          : esc((k.querySelector('.prak-desc') || {}).textContent || '') + ' Kalau ini yang kamu cari, ' + buka) + '</p></div>';
+      }).join('');
+    }
+    hint.addEventListener('click', function () {
+      hintBuka = !hintBuka;
+      if (!hintBuka) { isiHint(); return; }
+      (window.esaLabTujuan ? Promise.resolve() : muatBerkas('/data/lab-tujuan.js?v=1')).catch(function () {
+        window.esaLabTujuan = function () { return null; }; // tanpa berkasnya, pakai deskripsi lab
+      }).then(function () {
+        isiHint();
+        if (!hintIsi.hidden) hintIsi.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    hintIsi.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lab]');
+      var k = b && tingkat[slides[kini].t].kartu.find(function (x) { return x.dataset.lab === b.dataset.lab; });
+      if (k) k.click();
+    });
 
     // ── Uji tingkat ──
     function ujiAwal(t) {

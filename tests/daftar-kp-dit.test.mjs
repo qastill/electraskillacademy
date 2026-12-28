@@ -40,7 +40,7 @@ test('setiap unit Manajer Energi masuk tepat satu kelompok, urutan unit tetap', 
 });
 
 test('daftar modul memakai pengelompokan DIT', () => {
-  assert.match(html, /esaGridUnitDit\(modUnit, trackId, a\.lvl\.id, kartuModul\)/);
+  assert.match(html, /esaGridUnitDit\(a\.modules, trackId, a\.lvl\.id, kartuModul\)/);
   assert.match(html, /class="esa-kp-head"/);
 });
 

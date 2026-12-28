@@ -99,7 +99,7 @@ if (process.env.ESA_URL) {
   // Muat satu layar: semua slide, termasuk soal, tidak lewat batas bawah.
   const muat = (hal) => hal.evaluate(async () => {
     const d = document.querySelector('.prak-deck'), next = d.querySelector('.prak-bar .esa-deck-next'), out = [];
-    const ukur = (nama) => out.push({ nama, sisa: Math.round(innerHeight - scrollY - Math.max(d.querySelector('.prak-panggung').getBoundingClientRect().bottom, d.querySelector('.prak-catatan').getBoundingClientRect().bottom)), samping: document.documentElement.scrollWidth - innerWidth,
+    const ukur = (nama) => out.push({ nama, sisa: Math.round(innerHeight - scrollY - Math.max(d.querySelector('.prak-panggung').getBoundingClientRect().bottom, d.querySelector('.prak-hint').getBoundingClientRect().bottom)), samping: document.documentElement.scrollWidth - innerWidth,
       potong: [...d.querySelectorAll('.prak-card')].filter((x) => x.offsetParent && x.querySelector('.prak-isi').scrollHeight > x.querySelector('.prak-isi').clientHeight + 1).map((x) => x.dataset.lab) });
     const jeda = () => new Promise((r) => setTimeout(r, 60));
     // Berkas soal dimuat saat uji dimulai; tunggu sampai soalnya tampil (maks. 8 detik).
@@ -123,6 +123,25 @@ if (process.env.ESA_URL) {
 
   const kecil = await buka({ width: 360, height: 740 });
   await ke(kecil, 'S1', 'P1'); await periksa(kecil, '360×740 S1 P1');
+  // Soalnya diacak, jadi periksa SEMUA soal peran ini, bukan yang kebetulan muncul.
+  const lewat = await kecil.evaluate(async () => {
+    const jeda = () => new Promise((r) => setTimeout(r, 20)), sisa = {};
+    await esaPraktikMuatSoal();
+    for (const c of document.querySelectorAll('.prak-chip-uji')) {
+      c.click();
+      for (let u = 0; u < 14; u++) {
+        const q = (s) => document.querySelector('.prak-uji:not([hidden]) ' + s);
+        q('.prak-uji-mulai')?.click(); await jeda(); // uji yang sedang berjalan diteruskan
+        for (let i = 0; i < 12 && q('.prak-uji-opsi'); i++) {
+          const t = q('h4').textContent; q('.prak-uji-opsi button').click();
+          sisa[t] = Math.min(sisa[t] ?? 999, Math.round(innerHeight - scrollY - document.querySelector('.prak-panggung').getBoundingClientRect().bottom));
+          q('.prak-uji-lanjut').click(); await jeda();
+        }
+      }
+    }
+    return { n: Object.keys(sisa).length, lewat: Object.entries(sisa).filter((x) => x[1] < 0) };
+  });
+  cek(lewat.n >= 20 && !lewat.lewat.length, `360×740: semua ${lewat.n} soal uji muat satu layar ${JSON.stringify(lewat.lewat)}`);
 
   // Uji tingkat: semua benar → lulus, tersimpan, dan tetap ada sesudah dimuat ulang.
   await ke(m, 'S9', 'P1');

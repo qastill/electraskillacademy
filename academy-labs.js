@@ -409,7 +409,10 @@
       <section class="journey-practice" aria-labelledby="prak-judul">
         <div class="journey-episodes prak-kepala"><h3 id="prak-judul">Daftar praktik</h3>
           <div class="jl-episodes-aksi"><span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span></div></div>${tingkat}
-        <p class="prak-catatan">Kerjakan urut, lalu uji di akhir tiap tingkat. Praktik ini pengayaan; sertifikat pelatihan terbit dari kuis modul di bagian Teori.${sisa > 0 ? ` <button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya →</button>` : ''}</p>
+        <div class="prak-hint">
+          <button type="button" class="prak-hint-tombol" aria-expanded="false" aria-controls="prak-hint-isi"><i aria-hidden="true">?</i>Materi apa ini?</button>${sisa > 0 ? `<button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya →</button>` : ''}
+        </div>
+        <div class="prak-hint-isi" id="prak-hint-isi" hidden></div>
       </section>`;
   };
 

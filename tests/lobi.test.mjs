@@ -53,6 +53,9 @@ for (const [nama, w, h] of [['desktop', 1440, 860], ['layar lebar', 1920, 970], 
       potong: [...document.querySelectorAll('.academy-card-name')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().bottom > e.closest('.academy-card').getBoundingClientRect().bottom + 1).map(e => e.textContent) };
   });
   cek(r.n === r.nama && r.n === 24 && r.atas > 0 && r.bawah <= r.batas + 1, `${nama}: ${r.n} Academy dan panggung muat satu layar (${Math.round(r.bawah)}/${Math.round(r.batas)} px)`);
+  const m = await p.evaluate(() => { const k = s => document.querySelector(s).getBoundingClientRect(), t = k('#academy-enter'), l = k('.career-layout'), g = k('.career-stage'), u = k('.academy-picker');
+    return { teks: document.getElementById('academy-enter').textContent, nama: ACADEMY_NAMES[esaLobbyCurrent()], penuh: document.getElementById('academy-enter').offsetWidth === document.querySelector('.career-layout').offsetWidth && Math.abs(t.left + t.width / 2 - l.left - l.width / 2) <= 1, urut: t.top >= g.bottom && t.bottom <= u.top + 4, tinggi: t.height }; });
+  cek(m.teks.includes('Masuk ' + m.nama) && m.penuh && m.urut && m.tinggi >= 48, `${nama}: tombol "Masuk ${m.nama}" selebar halaman, di bawah panggung (${Math.round(m.tinggi)} px)`);
   cek(r.panggung >= 125 && r.lebar <= 0 && !r.potong.length, `${nama}: panggung ${Math.round(r.panggung)} px, nama utuh, tidak melebar${r.potong.length ? ' — ' + r.potong : ''}`);
   if (p.galat.length) cek(false, nama + ': ' + p.galat[0]);
   await p.context().close();
