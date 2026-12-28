@@ -8,8 +8,16 @@
 // langsung melihat sertifikat yang sudah diverifikasi — bukan halaman login.
 //
 // CATATAN PLATFORM
-//   • LinkedIn "share-offsite" dan X "intent/tweet" menerima URL + teks lewat
-//     query string; keduanya dibuka di tab baru.
+//   • LinkedIn: di komputer dibuka kotak unggahan yang teksnya sudah terisi,
+//     peserta tinggal menekan "Post". Parameter teksnya tidak terdokumentasi
+//     resmi, jadi teks yang sama SELALU ikut disalin ke papan klip. Di ponsel
+//     dipakai "share-offsite" yang membuka aplikasi LinkedIn dengan kartu
+//     tautannya. Situs tidak bisa menekan "Post" atas nama peserta: itu perlu
+//     aplikasi LinkedIn terdaftar dan izin (OAuth) dari tiap peserta.
+//   • Tautan LinkedIn mengarah ke /sertifikat/<ID> (api/sertifikat.js), karena
+//     perayap LinkedIn tidak menjalankan JavaScript: halaman itu dirakit di
+//     server sehingga kartunya memuat nama peserta dan nama pelatihannya.
+//   • X "intent/tweet" menerima URL + teks lewat query string.
 //   • Instagram TIDAK menyediakan tautan berbagi dari web. Jalannya lewat
 //     Web Share API (navigator.share dengan berkas PNG) yang di Android/iOS
 //     memunculkan lembar berbagi berisi Instagram. Di desktop, gambar PNG
@@ -42,8 +50,24 @@
   function urlVerifikasi(certId) {
     return location.origin + '/verify.html?id=' + encodeURIComponent(certId);
   }
+  function urlSertifikat(certId) { return location.origin + '/sertifikat/' + encodeURIComponent(certId); }
+  function tagarNama(n) { return '#' + String(n).replace(/\([^)]*\)/g, '').replace(/&/g, ' ').split(/[^A-Za-z0-9]+/).filter(Boolean).map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1); }).join(''); }
+  // Teks unggahan LinkedIn: ditulis dari sudut pandang peserta.
+  function captionLinkedIn(d) {
+    var program = d.jenis === 'lulus' ? d.pelatihan : d.levelLabel + ' ' + d.jalur;
+    var materi = (d.materi || []).slice(0, 4);
+    return 'Saya baru saja lulus pelatihan ' + program + ' di ' + ORG + (d.skor ? ' dengan nilai akhir ' + d.skor : '') + '. 🎓\n\n'
+      + (materi.length ? 'Yang saya pelajari antara lain:\n' + materi.map(function (m) { return '• ' + m; }).join('\n') + '\n\n' : '')
+      + 'Sertifikat pelatihan saya bisa dicek di sini: ' + urlSertifikat(d.certId) + '\n\n'
+      + (d.jenis === 'lulus' ? tagarNama(d.pelatihan) + ' ' : '') + TAGAR;
+  }
+  function diPonsel() { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''); }
   function caption(d) {
     var nama = namaPeserta();
+    if (d.jenis === 'lulus') {
+      return (nama ? nama + ' baru saja' : 'Saya baru saja') + ' lulus pelatihan ' + d.pelatihan + ' di ' + ORG
+        + (d.skor ? ' dengan nilai akhir ' + d.skor : '') + ' 🎓\nSertifikat terverifikasi: ' + urlVerifikasi(d.certId) + '\n' + TAGAR;
+    }
     return (nama ? nama + ' baru saja' : 'Saya baru saja') + ' menyelesaikan ' + d.levelId + ' ' + d.levelLabel
       + ' — ' + d.jalur + ' di ' + ORG
       + (d.skor ? ' dengan skor rata-rata ' + d.skor + '%' : '') + ' 🎓\n'
@@ -70,10 +94,39 @@
 
   // Pembangun URL dipisah supaya bisa diuji tanpa browser.
   var url = {
-    linkedin: function (d) { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(urlVerifikasi(d.certId)); },
+    linkedin: function (d) {
+      return diPonsel()
+        ? 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(urlSertifikat(d.certId))
+        : 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(captionLinkedIn(d));
+    },
     x: function (d) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(caption(d)); },
     whatsapp: function (d) { return 'https://wa.me/?text=' + encodeURIComponent(caption(d)); }
   };
+
+  // Salin tanpa menunggu: harus selesai sebelum tab LinkedIn mengambil fokus.
+  function salinSegera(teks) {
+    var ta = document.createElement('textarea'), aktif = document.activeElement, ok = false;
+    ta.value = teks; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    (document.getElementById('kl-overlay') || document.body).appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (aktif && aktif.focus) try { aktif.focus(); } catch (e) {}
+    if (!ok) salin(teks).catch(function () {});
+  }
+  function linkedin(d) {
+    salinSegera(captionLinkedIn(d));
+    buka(url.linkedin(d));
+    toast('Tinggal tekan Post di LinkedIn', diPonsel() ? 'Teksnya sudah disalin. Tempel di unggahan, lalu tekan Post.' : 'Teksnya sudah terisi. Kalau kosong, tempel saja: teksnya sudah disalin.', '💼');
+  }
+  // Formulir "Licenses & certifications" di profil LinkedIn, sudah terisi.
+  function linkedinProfil(d) {
+    var t = new Date(d.tanggal);
+    buka('https://www.linkedin.com/profile/add?' + new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME', name: 'Pelatihan ' + d.pelatihan, organizationName: ORG,
+      issueYear: String(t.getFullYear()), issueMonth: String(t.getMonth() + 1), certUrl: urlSertifikat(d.certId), certId: d.certId
+    }).toString());
+    toast('Buka LinkedIn', 'Formulir sertifikatnya sudah terisi. Periksa, lalu tekan Save.', '🔗');
+  }
 
   async function instagram(d) {
     if (typeof window.esaRenderCertPNG !== 'function') { toast('Belum siap', 'Komponen gambar sertifikat belum termuat. Coba lagi sebentar.', '⏳'); return; }
@@ -94,7 +147,9 @@
   window.esaShareCert = async function (kunci, kanal) {
     var d = data(kunci);
     if (!d) { toast('Sertifikat tidak ditemukan', 'Muat ulang halaman lalu coba lagi.', '⚠️'); return; }
+    if (kanal === 'linkedin') return linkedin(d);
     if (kanal === 'linkedin-profil') {
+      if (d.jenis === 'lulus') return linkedinProfil(d);
       if (typeof window.esaShareCertLinkedIn === 'function') window.esaShareCertLinkedIn(kunci);
       return;
     }
@@ -108,7 +163,9 @@
   };
   window.esaShareCertUrl = function (kanal, d) { return url[kanal] ? url[kanal](d) : ''; };
   window.esaShareCertCaption = caption;
+  window.esaShareCertCaptionLinkedIn = captionLinkedIn;
   window.esaCertVerifyUrl = urlVerifikasi;
+  window.esaCertPublicUrl = urlSertifikat;
 
   // Baris tombol berbagi. `gelap` untuk latar gelap (modal profil), selain itu
   // untuk kartu terang (modal selesai kuis). Ikon SVG inline agar tidak ada
@@ -129,13 +186,18 @@
       : dasar + 'rgba(26,29,46,0.16);background:rgba(26,29,46,0.04);color:#1a1d2e;';
     var tombol = [
       ['linkedin', 'LinkedIn', dasar + '#0a66c2;background:#0a66c2;color:#fff;'],
+      ['linkedin-profil', 'Tambah ke profil', dasar + '#0a66c2;background:transparent;color:' + (gelap ? '#8fc3ff' : '#0a66c2') + ';'],
       ['x', 'X', dasar + '#111;background:#111;color:#fff;'],
       ['instagram', 'Instagram', dasar + '#d62976;background:linear-gradient(135deg,#f9a03f,#d62976,#962fbf);color:#fff;'],
       ['whatsapp', 'WhatsApp', dasar + '#25d366;background:#25d366;color:#0b3d1f;'],
       ['salin', 'Salin teks', netral]
-    ].map(function (t) {
+    ].filter(function (t) {
+      // Gambar PNG untuk Instagram baru tersedia bagi sertifikat level; tombol
+      // profil LinkedIn sertifikat level sudah punya tempatnya sendiri.
+      return t[0] !== (opsi.lulus ? 'instagram' : 'linkedin-profil');
+    }).map(function (t) {
       return '<button type="button" onclick="esaShareCert(\'' + kunci.replace(/'/g, '\\\'') + '\',\'' + t[0] + '\')" style="' + t[2] + '" aria-label="Bagikan sertifikat ke ' + t[1] + '">'
-        + IKON[t[0]] + '<span>' + t[1] + '</span></button>';
+        + IKON[t[0] === 'linkedin-profil' ? 'linkedin' : t[0]] + '<span>' + t[1] + '</span></button>';
     }).join('');
     return '<div class="esa-cert-share" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px;">'
       + '<span style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;color:' + (gelap ? 'rgba(245,240,230,0.5)' : 'rgba(26,29,46,0.55)') + ';margin-right:2px;">Bagikan</span>'
