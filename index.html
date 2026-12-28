@@ -6292,8 +6292,11 @@ function openSimulator(simId) {
   // ulang begitu berkasnya siap.
   if (!window.SIM_BUILDERS || !window.LAB_PANDUAN) {
     content.innerHTML = '<div class="sim-page-loading">Menyiapkan lab…</div>';
+    const tunggu = content.firstElementChild;
     esaSimBuka(sim.name, 'Praktik', simId);
-    esaLoadSimBuilders(function () { openSimulator(simId); });
+    // Kalau peserta sudah menekan Kembali atau membuka lab lain selagi menunggu,
+    // tulisan itu sudah hilang: jangan buka lab ini lagi.
+    esaLoadSimBuilders(function () { if (content.contains(tunggu)) openSimulator(simId); });
     return;
   }
 
