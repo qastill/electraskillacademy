@@ -176,6 +176,7 @@
       });
       prev.disabled = n === 0;
       next.disabled = n === info.length - 1;
+      next.classList.toggle('esa-denyut', info[n].selesai && !next.disabled);
       var b = info[n + 1];
       nextTeks.textContent = b ? (b.opsional ? 'Berikutnya: ' + b.nama : 'Berikutnya') : 'Selesai';
       var c = info[n].chip;

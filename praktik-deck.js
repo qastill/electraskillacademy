@@ -5,8 +5,11 @@
  *
  *   1 Dasar → Uji → 2 Menengah → Uji → 3 Lanjut → Uji
  *
- *   - ukuran dan jumlah kolom kartu dihitung dari sisa layar, jadi halaman
- *     tidak perlu digulir; tingkat yang kartunya terlalu banyak dipecah dua;
+ *   - bentuknya sama dengan daftar modul Teori: panel putih, kepala tingkat,
+ *     lalu kartu. Ukuran kartu tetap (gambar 16:10 utuh, tidak terpotong) dan
+ *     sama di semua tingkat, jadi satu lab pun tampil sebesar kartu biasa;
+ *   - yang kartunya lebih banyak dari muatan satu layar dipecah per bagian;
+ *   - satu tanda "Mulai di sini" yang berdenyut menunjuk langkah berikutnya;
  *   - "Uji tingkat" mengambil 2 soal dari tiap lab di tingkat itu
  *     (data/lab-panduan.js untuk lab berpanduan, data/lab-uji.js untuk lainnya).
  *     Lulus bila 70% benar. Hasilnya tersimpan di localStorage
@@ -19,48 +22,41 @@
   'use strict';
 
   var LULUS = 70, MAKS_SOAL = 10, KEY = 'esa_uji_praktik';
+  var DIBUKA = 'esa_lab_dibuka';
   var POSISI = {}; // kunci -> { tingkat, uji }
+  var ISI = { Dasar: 'Kenali alat dan prinsipnya', Menengah: 'Terapkan pada rangkaian dan data nyata', Lanjut: 'Selesaikan kasus kerja utuh' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function baca() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
   function simpan(k, v) { var a = baca(); if (!a[k] || v.nilai >= a[k].nilai) a[k] = v; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  // Lab yang pernah dibuka. Hanya untuk petunjuk "Mulai di sini", bukan nilai.
+  function dibuka() { try { return JSON.parse(localStorage.getItem(DIBUKA) || '{}') || {}; } catch (e) { return {}; } }
+  function catatBuka(id) { var a = dibuka(); a[id] = 1; try { localStorage.setItem(DIBUKA, JSON.stringify(a)); } catch (e) {} }
   function acak(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   // ── Tata letak ──────────────────────────────────────────────────
-  // Luas gambar yang benar-benar terlihat: gambar aslinya 16:10, jadi kotak
-  // yang terlalu pipih atau terlalu sempit memotong isinya.
-  function luas(w, h) { var r = w / h / 1.6; return w * h * Math.min(r, 1 / r); }
-
-  function tata(n, W, H) {
-    var hp = W < 600, gap = hp ? 10 : 14, best = null;
-    for (var kol = 1; kol <= Math.min(n, 5); kol++) {
-      var baris = Math.ceil(n / kol);
-      var w = (W - gap * (kol - 1)) / kol, h = (H - gap * (baris - 1)) / baris;
-      var isi = Math.sqrt(n / (kol * baris));
-      // Kartu tegak: gambar di atas, teks di bawah.
-      var dasar = 104, ht = Math.min(h, w * 0.68 + 165), g = Math.min(ht - dasar, w * 0.68);
-      if (ht - g - dasar < 38 && ht - dasar - 38 >= w * 0.5) g = ht - dasar - 38; // muat dua baris keterangan
-      if (w >= 210 && g >= 90 && g >= w * 0.4) {
-        var a = luas(w, g) * isi;
-        if (!best || a > best.a) best = { a: a, kol: kol, baris: baris, h: ht, bentuk: 'tegak', gambar: g, desc: Math.max(0, Math.floor((ht - g - dasar) / 19)), gap: gap };
-      }
-      // Kartu datar: gambar di kiri, teks di kanan.
-      if (w >= 300 && h >= (hp ? 84 : 140)) {
-        var hd = Math.min(h, hp ? 132 : w * 0.45), lg = Math.min(hd * 1.6, w * (hp ? 0.4 : 0.56));
-        var b = luas(lg, hd) * isi;
-        if (!best || b > best.a) best = { a: b, kol: kol, baris: baris, h: hd, bentuk: 'datar', gambar: lg, desc: Math.max(0, Math.floor((hd - 104) / 19)), gap: gap };
-      }
+  // Ukuran kartu ditentukan layar, bukan jumlah lab. Di layar lebar kolomnya
+  // sama dengan Teori (minimal 250 px); bila layarnya pendek, kolomnya ditambah
+  // supaya kartunya mengecil secara proporsional, bukan gambarnya yang dipotong.
+  var RASIO = 1.6, TEKS = 78;
+  function tata(W, H) {
+    if (W < 600) {
+      var g = 10, tinggi = 70;
+      return { bentuk: 'datar', kol: 1, baris: Math.max(2, Math.min(6, Math.floor((H + g) / (tinggi + g)))), h: tinggi, gambar: Math.round(tinggi * RASIO), gap: g };
     }
-    return best;
+    var gap = 18, dasar = Math.max(2, Math.min(5, Math.floor((W + gap) / (250 + gap)))), t;
+    for (var kol = dasar; kol <= dasar + 2; kol++) {
+      var w = (W - gap * (kol - 1)) / kol, h = w / RASIO + TEKS;
+      t = { bentuk: 'tegak', kol: kol, baris: Math.max(1, Math.floor((H + gap) / (h + gap))), h: Math.floor(h), gambar: Math.floor(w / RASIO), gap: gap };
+      if (h <= H) return t;
+    }
+    t.h = Math.max(150, Math.floor(H)); t.gambar = t.h - TEKS;
+    return t;
   }
-
   // Pakai halaman sesedikit mungkin; kartu dibagi rata antar halaman.
   function bagi(n, W, H) {
-    for (var hal = 1; hal <= n; hal++) {
-      var per = Math.ceil(n / hal), t = tata(per, W, H);
-      if (t) return { hal: hal, per: per, tata: t };
-    }
-    return { hal: n, per: 1, tata: { kol: 1, baris: 1, h: H, bentuk: 'tegak', gambar: Math.max(90, H - 104), desc: 0, gap: 10 } };
+    var t = tata(W, H), hal = Math.max(1, Math.ceil(n / (t.kol * t.baris)));
+    return { hal: hal, per: Math.ceil(n / hal), tata: t };
   }
   window.esaPraktikTata = bagi; // dipakai tes
 
@@ -119,19 +115,28 @@
     var panggung = document.createElement('div');
     panggung.className = 'prak-panggung';
     var chips = bar.querySelector('.esa-deck-chips'), prev = bar.querySelector('.esa-deck-prev'), next = bar.querySelector('.esa-deck-next'), nextTeks = bar.querySelector('.esa-deck-next-teks');
-    var hitung = sek.querySelector('.prak-count');
-    if (hitung) bar.insertBefore(hitung, next);
+    var lanjut = document.createElement('button');
+    lanjut.type = 'button';
+    lanjut.className = 'jl-lanjut';
+    sek.querySelector('.jl-episodes-aksi').appendChild(lanjut);
     sek.insertBefore(bar, sek.querySelector('.prak-tingkat'));
     sek.insertBefore(panggung, bar.nextSibling);
 
     tingkat.forEach(function (t, i) {
-      panggung.appendChild(t.el);
+      t.kotak = document.createElement('div');
+      t.kotak.className = 'prak-slide';
+      t.kepala = document.createElement('div');
+      t.kepala.className = 'esa-kp-head';
+      t.kepala.innerHTML = '<span class="esa-kp-no">' + (i + 1) + '</span><div class="esa-kp-teks"><small>Tingkat ' + (i + 1) + ' dari ' + tingkat.length + '<span class="esa-deck-bagian"></span></small><h4>' + esc(t.nama) + '</h4><p>' + esc(ISI[t.nama] || '') + '</p></div><span class="esa-kp-lulus"></span>';
+      t.kotak.appendChild(t.kepala);
+      t.kotak.appendChild(t.el);
+      panggung.appendChild(t.kotak);
       t.ujiEl = document.createElement('div');
       t.ujiEl.className = 'prak-uji';
       t.ujiEl.setAttribute('role', 'tabpanel');
       t.ujiEl.setAttribute('aria-label', 'Uji tingkat ' + t.nama);
-      t.el.setAttribute('role', 'tabpanel');
-      t.el.setAttribute('aria-label', 'Tingkat ' + t.nama);
+      t.kotak.setAttribute('role', 'tabpanel');
+      t.kotak.setAttribute('aria-label', 'Tingkat ' + t.nama);
       panggung.appendChild(t.ujiEl);
       ['lab', 'uji'].forEach(function (j) {
         var b = document.createElement('button');
@@ -146,16 +151,16 @@
       });
     });
 
-    var slides = [], kini = 0, W = 0, H = 0;
+    var slides = [], kini = 0, W = 0, H = 0, tinggiKepala = 78;
 
     function ukuran() {
-      var kotak = panggung.getBoundingClientRect(), hp = window.innerWidth < 700;
-      var catatan = sek.querySelector('.prak-catatan');
-      var bawah = hp ? Math.max(76, catatan ? catatan.offsetHeight + 12 : 0) : (catatan ? catatan.offsetHeight + 20 : 16); // di HP sisakan ruang tombol melayang
-      // Kaki situs mulai di bawah layar, jadi yang terlihat hanya isi tingkat ini.
-      sek.style.minHeight = Math.max(0, window.innerHeight - (sek.getBoundingClientRect().top + window.scrollY)) + 'px';
+      var atas = panggung.getBoundingClientRect().top + window.scrollY, hp = window.innerWidth < 700;
+      var catatan = sek.querySelector('.prak-catatan'), gaya = getComputedStyle(sek);
+      var bawah = (catatan ? catatan.offsetHeight + (parseFloat(getComputedStyle(catatan).marginTop) || 0) : 0) + parseFloat(gaya.paddingBottom) + parseFloat(gaya.borderBottomWidth) + (hp ? 6 : 14);
+      if (hp) bawah = Math.max(76, bawah); // di HP sisakan ruang tombol melayang
+      tingkat.some(function (t) { if (t.kepala.offsetHeight) { tinggiKepala = t.kepala.offsetHeight + (parseFloat(getComputedStyle(t.kepala).marginBottom) || 0); return true; } return false; });
       W = panggung.clientWidth;
-      H = Math.max(hp ? 270 : 230, window.innerHeight - (kotak.top + window.scrollY) - bawah);
+      H = Math.max(hp ? 150 : 170, window.innerHeight - atas - bawah - tinggiKepala);
     }
     function susun() {
       ukuran();
@@ -174,7 +179,42 @@
         t.chipUji.classList.toggle('lulus', ok);
         t.chipUji.title = 'Uji tingkat ' + t.nama + (s ? ' · nilai ' + s.nilai : '');
         t.chip.classList.toggle('lulus', t.kartu.every(function (k) { return k.querySelector('.prak-done'); }));
+        t.ujiLulus = ok;
       });
+      petunjuk();
+    }
+    // Tepat satu petunjuk berdenyut per layar: lab berikutnya, atau tombol
+    // berikutnya bila semua lab di tingkat ini sudah dicoba.
+    function petunjuk() {
+      var pernah = dibuka(), s = slides[kini];
+      function sudah(k) { return !!(pernah[k.dataset.lab] || k.querySelector('.prak-done')); }
+      Array.prototype.forEach.call(sek.querySelectorAll('.esa-tanda'), function (x) { x.remove(); });
+      Array.prototype.forEach.call(sek.querySelectorAll('.esa-denyut'), function (x) { x.classList.remove('esa-denyut'); });
+      var tuju = null, mulai = true;
+      tingkat.forEach(function (t, i) {
+        var n = t.kartu.filter(sudah).length;
+        if (n) mulai = false;
+        t.kepala.querySelector('.esa-kp-lulus').textContent = n + '/' + t.kartu.length + ' dicoba';
+        var k = t.kartu.find(function (x) { return !sudah(x); });
+        if (!tuju && k) tuju = { t: i, j: 'lab', hal: Math.floor(t.kartu.indexOf(k) / t.bagi.per), kartu: k };
+        if (!tuju && !t.ujiLulus) tuju = { t: i, j: 'uji' };
+      });
+      lanjut.hidden = !tuju;
+      lanjut._tuju = tuju;
+      if (tuju) lanjut.textContent = tuju.kartu ? (mulai ? 'Mulai lab 1' : 'Lanjut lab ' + tuju.kartu.querySelector('.prak-kind b').textContent) : 'Uji ' + tingkat[tuju.t].nama;
+      if (!s) return;
+      var t = tingkat[s.t];
+      if (s.j === 'lab') {
+        var k = t.kartu.find(function (x) { return !x.hidden && !sudah(x); });
+        if (k) {
+          var b = document.createElement('span');
+          b.className = 'esa-tanda esa-denyut'; b.textContent = mulai ? 'Mulai di sini' : 'Lanjut di sini';
+          (k.querySelector('.catalog-art') || k).appendChild(b);
+        } else if (!next.disabled) next.classList.add('esa-denyut');
+      } else {
+        var m = t.ujiEl.querySelector('.prak-uji-terus') || (t.ujiLulus ? null : t.ujiEl.querySelector('.prak-uji-mulai'));
+        if (m) m.classList.add('esa-denyut'); else if (t.ujiLulus && !next.disabled && t.uji && t.uji.fase === 'awal') next.classList.add('esa-denyut');
+      }
     }
     function sebut(s) {
       if (!s) return 'Selesai';
@@ -187,7 +227,7 @@
       sek.dataset.kini = s.j;
       POSISI[kunci] = { t: s.t, j: s.j, hal: s.hal || 0 };
       tingkat.forEach(function (x, i) {
-        x.el.hidden = !(i === s.t && s.j === 'lab');
+        x.kotak.hidden = !(i === s.t && s.j === 'lab');
         x.ujiEl.hidden = !(i === s.t && s.j === 'uji');
         x.chip.classList.toggle('aktif', i === s.t && s.j === 'lab');
         x.chipUji.classList.toggle('aktif', i === s.t && s.j === 'uji');
@@ -197,15 +237,13 @@
       if (s.j === 'lab') {
         t.kartu.forEach(function (k, i) { k.hidden = Math.floor(i / t.bagi.per) !== s.hal; });
         t.el.dataset.bentuk = T.bentuk;
-        t.el.dataset.n = t.kartu.length;
-        t.el.dataset.desc = T.desc > 0 ? '1' : '0';
+        t.kepala.querySelector('.esa-deck-bagian').textContent = t.bagi.hal > 1 ? ' · bagian ' + (s.hal + 1) + ' dari ' + t.bagi.hal : '';
         t.el.style.setProperty('--kol', T.kol);
         t.el.style.setProperty('--h', Math.floor(T.h) + 'px');
         t.el.style.setProperty('--gambar', Math.floor(T.gambar) + 'px');
-        t.el.style.setProperty('--baris', Math.min(5, T.desc) || 1);
         t.el.style.setProperty('--gap', T.gap + 'px');
       } else {
-        t.ujiEl.style.setProperty('--h', Math.floor(Math.min(H, 560)) + 'px');
+        t.ujiEl.style.setProperty('--h', Math.floor(Math.min(H + tinggiKepala, 420)) + 'px');
         if (!t.uji) ujiAwal(t);
       }
       prev.disabled = kini === 0;
@@ -213,6 +251,7 @@
       nextTeks.textContent = sebut(slides[kini + 1]);
       var c = s.j === 'uji' ? t.chipUji : t.chip;
       if (chips.scrollWidth > chips.clientWidth) chips.scrollLeft = c.offsetLeft - chips.offsetLeft - chips.clientWidth / 2 + c.offsetWidth / 2;
+      petunjuk();
     }
     function cariSlide(p) {
       var i = slides.findIndex(function (s) { return s.t === p.t && s.j === p.j && (s.j === 'uji' || s.hal === (p.hal || 0)); });
@@ -288,7 +327,15 @@
       var b = e.target.closest('.esa-deck-chip');
       if (b) tampil(cariSlide({ t: +b.dataset.t, j: b.dataset.j }));
     });
+    lanjut.addEventListener('click', function () {
+      var x = lanjut._tuju;
+      if (!x) return;
+      tampil(cariSlide(x));
+      if (x.kartu) x.kartu.click(); else ujiMulai(tingkat[x.t]);
+    });
     panggung.addEventListener('click', function (e) {
+      var k = e.target.closest('.prak-card');
+      if (k) { catatBuka(k.dataset.lab); setTimeout(petunjuk, 400); return; }
       var kotak = e.target.closest('.prak-uji');
       if (!kotak) return;
       var t = tingkat.find(function (x) { return x.ujiEl === kotak; }), b = e.target.closest('button');

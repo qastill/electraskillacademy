@@ -5,11 +5,9 @@
  * --gambar) dihitung praktik-deck.js dari sisa tinggi layar; tanpa skrip itu
  * kartunya tetap tampil sebagai grid biasa.
  */
-.journey-practice { margin: 0; }
-.prak-judul {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
+.journey-practice { margin: 0; padding: 26px; background: #fff; border: 1px solid var(--line, #21352d1f); border-radius: 18px; }
+.prak-kepala.journey-episodes { margin-bottom: 10px; }
+.prak-kepala .jl-lanjut[hidden] { display: none; }
 
 /* ── Baris tingkat ── */
 .prak-bar { margin: 0 0 12px; }
@@ -25,70 +23,65 @@
 .prak-chip-uji.esa-deck-chip.aktif { color: #f3e2b8; }
 .prak-chip-uji.esa-deck-chip.lulus:not(.aktif) { color: #1f5f3a; }
 .prak-count {
-  flex: none; font: 500 12px/1.4 var(--sans); color: #57645d; white-space: nowrap;
+  flex: none; white-space: nowrap;
 }
 
-/* ── Kartu ── */
-.prak-tingkat {
+/* ── Kartu: sama dengan kartu modul Teori (gambar, judul, lalu keterangan) ── */
+.prak-deck .prak-tingkat {
   display: grid;
-  grid-template-columns: repeat(var(--kol, auto-fill), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--kol, 4), minmax(0, 1fr));
   grid-auto-rows: var(--h, auto);
-  gap: var(--gap, 14px);
+  gap: var(--gap, 18px);
 }
-.journey-practice:not(.prak-deck) .prak-tingkat { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 14px; }
-.prak-tingkat[hidden], .prak-card[hidden], .prak-uji[hidden] { display: none; }
+.journey-practice:not(.prak-deck) .prak-tingkat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin-bottom: 14px; }
+.prak-slide[hidden], .prak-card[hidden], .prak-uji[hidden] { display: none; }
 .prak-card {
   position: relative; display: flex; flex-direction: column; min-width: 0;
-  width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left;
-  background: #fff; border: 1px solid #21352d1f; border-radius: 16px;
+  width: 100%; height: 100%; padding: 0; text-align: left;
+  background: none; border: 0; border-radius: 14px;
   font-family: var(--sans); cursor: pointer;
-  transition: border-color .18s, box-shadow .18s, transform .18s;
 }
-.prak-card:hover { border-color: var(--journey-dark, #164447); box-shadow: 0 12px 28px #1644471f; transform: translateY(-2px); }
-.prak-card:focus-visible { outline: 3px solid #b78d49; outline-offset: 3px; }
+.prak-card:focus-visible { outline: 3px solid #b78d49; outline-offset: 4px; }
 .prak-card > .catalog-art {
-  flex: none; width: 100%; max-width: none; height: var(--gambar, auto); margin: 0; border-radius: 0;
+  flex: none; width: 100%; max-width: none; height: var(--gambar, auto); margin: 0; border-radius: 14px;
+  box-shadow: 0 1px 2px #1a1d2e14; transition: box-shadow .25s ease, transform .25s ease;
 }
 .prak-deck .prak-card > .catalog-art { aspect-ratio: auto; }
-.prak-card > .catalog-art .catalog-art-photo { transition: transform .35s ease; }
-.prak-card:hover > .catalog-art .catalog-art-photo { transform: scale(1.035); }
-.prak-isi { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 3px; padding: 10px 14px 11px; }
-.prak-kind {
-  display: flex; align-items: center; gap: 7px; flex: none;
-  font: 500 11.5px/18px var(--sans); color: #57645d; white-space: nowrap;
-}
-.prak-kind b {
-  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 6px;
-  background: var(--journey-dark, #164447); color: #fff; font: 700 11px/1 var(--sans);
-}
-.prak-jenis { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.prak-tambah { flex: none; margin-left: auto; font: 500 11px/18px var(--sans); color: #6b5a2e; }
+.prak-card:hover > .catalog-art { transform: translateY(-3px); box-shadow: 0 14px 26px -8px #1a1d2e4d; }
+.prak-card:active > .catalog-art { transform: translateY(0); }
+.prak-isi { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 2px 0; }
 .prak-name {
-  font: 600 14.5px/19px var(--sans); color: #1c2c26;
+  font: 600 14.5px/20px var(--sans); color: #1c2c26;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.prak-desc {
-  font: 400 12.5px/19px var(--sans); color: #515d57;
-  display: -webkit-box; -webkit-line-clamp: var(--baris, 2); -webkit-box-orient: vertical; overflow: hidden;
+.prak-card:hover .prak-name { color: var(--gold-dark, #8a6d2f); }
+.prak-kind { display: flex; align-items: center; gap: 6px; flex: none; font: 500 12px/18px var(--sans); color: #57645d; white-space: nowrap; }
+.prak-kind b { font-weight: 700; color: #8a6410; }
+.prak-kind b::before { content: 'Lab '; }
+.prak-jenis { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.prak-jenis::before, .prak-tambah::before { content: '·'; margin-right: 6px; }
+.prak-tambah { flex: none; }
+/* Penjelasan singkat baru muncul di atas gambar saat kartunya ditunjuk. */
+.prak-desc { display: none; }
+@media (hover: hover) and (min-width: 701px) {
+  .prak-deck .prak-desc {
+    position: absolute; z-index: 4; inset: 0 0 auto; height: var(--gambar); box-sizing: border-box; padding: 14px 16px;
+    display: flex; align-items: flex-end; border-radius: 14px; pointer-events: none;
+    background: linear-gradient(0deg, #11162aeb 20%, #11162a8c 70%, #11162a40); color: #f7f1e4;
+    font: 500 12.5px/1.5 var(--sans); opacity: 0; transform: translateY(0); transition: opacity .22s ease, transform .25s ease;
+  }
+  .prak-deck .prak-card:is(:hover, :focus-visible) .prak-desc { opacity: 1; transform: translateY(-3px); }
 }
-.prak-tingkat[data-desc="0"] .prak-desc { display: none; }
-.prak-go { margin-top: auto; font: 600 12.5px/19px var(--sans); color: var(--journey-dark, #164447); }
-.prak-card:hover .prak-go { text-decoration: underline; text-underline-offset: 3px; }
-.prak-tingkat[data-bentuk="datar"] .prak-card { flex-direction: row; }
-.prak-tingkat[data-bentuk="datar"] .prak-card > .catalog-art { width: var(--gambar); height: 100%; }
-/* Tingkat yang labnya hanya satu: kartunya jadi satu sorotan besar. */
-.prak-tingkat[data-n="1"][data-bentuk="datar"] .prak-isi { justify-content: center; gap: 12px; padding: 24px 36px; }
-.prak-tingkat[data-n="1"][data-bentuk="datar"] .prak-kind { font-size: 13px; }
-.prak-tingkat[data-n="1"][data-bentuk="datar"] .prak-name { font-size: 24px; line-height: 1.3; text-wrap: balance; -webkit-line-clamp: 3; }
-.prak-tingkat[data-n="1"][data-bentuk="datar"] .prak-desc { font-size: 15px; line-height: 1.6; -webkit-line-clamp: 4; }
-.prak-tingkat[data-n="1"][data-bentuk="datar"] .prak-go { margin-top: 8px; align-self: flex-start; padding: 12px 20px; border-radius: 12px; background: var(--journey-dark, #164447); color: #fff; font-size: 14px; }
+.prak-tingkat[data-bentuk="datar"] .prak-card { flex-direction: row; gap: 12px; align-items: center; }
+.prak-tingkat[data-bentuk="datar"] .prak-card > .catalog-art { width: var(--gambar); height: 100%; border-radius: 10px; }
+.prak-tingkat[data-bentuk="datar"] .prak-isi { padding: 0; justify-content: center; }
 /* Lab yang sudah tuntas; ditulis data/lab-panduan.js, dibaca kartu(). */
 .prak-done {
-  position: absolute; top: 10px; left: 10px; z-index: 2;
+  position: absolute; top: 10px; left: 10px; z-index: 5;
   font: 700 11px/1 var(--sans); color: #0f3d2e; background: #bff2d4;
   border-radius: 999px; padding: 5px 9px; pointer-events: none;
 }
-.prak-catatan { margin: 10px 0 0; font: 400 12.5px/1.5 var(--sans); color: #57645d; }
+.prak-catatan { margin: 14px 0 0; font: 400 12.5px/1.5 var(--sans); color: #57645d; }
 .prak-more {
   background: none; border: 0; padding: 0; cursor: pointer; font: 600 12.5px/1.5 var(--sans);
   color: var(--journey-dark, #164447); text-decoration: underline; text-underline-offset: 3px;
@@ -96,15 +89,15 @@
 
 /* ── Uji tingkat ── */
 .prak-uji {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: var(--h, 320px);
-  background: #fff; border: 1px solid #21352d1f; border-radius: 16px; overflow: hidden; font-family: var(--sans);
+  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); min-height: var(--h, 320px);
+  background: #faf8f2; border: 1px solid #21352d1a; border-radius: 16px; overflow: hidden; font-family: var(--sans);
 }
-.prak-uji-gambar { display: grid; gap: 2px; background: #21352d14; min-height: 0; position: relative; contain: size; }
+.prak-uji-gambar { display: grid; gap: 12px; padding: 18px; box-sizing: border-box; background: #21352d0d; min-height: 0; contain: size; place-items: center; }
 .prak-uji-gambar[data-n="2"] { grid-template-rows: 1fr 1fr; }
 .prak-uji-gambar[data-n="3"], .prak-uji-gambar[data-n="4"] { grid-template: 1fr 1fr / 1fr 1fr; }
 .prak-uji-gambar[data-n="3"] img:first-child { grid-column: 1 / -1; }
-.prak-uji-gambar img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
-.prak-uji-gambar[data-n="1"] img { position: absolute; inset: 0; }
+/* Gambar utuh 16:10, tidak pernah lebih besar dari kartunya. */
+.prak-uji-gambar img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; aspect-ratio: 1.6; object-fit: cover; display: block; border-radius: 12px; }
 .prak-uji-isi { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px 28px; min-width: 0; }
 .prak-uji-isi h4 { margin: 0; font: 600 19px/1.4 var(--sans); color: #1c2c26; text-wrap: balance; outline: 0; }
 .prak-uji-isi p { margin: 0; font: 400 14px/1.6 var(--sans); color: #515d57; max-width: 52ch; }
@@ -147,10 +140,20 @@
 /* Kepala halaman dirapatkan supaya sisanya untuk kartu. Tombol Tanya AI jadi
    bulat di halaman ini agar tidak menutupi kartu paling kiri. */
 #view-jalur:has(.prak-deck) .jalur-levels { padding-top: 20px !important; padding-bottom: 0 !important; }
-#level-list:has(.prak-deck) .jl-kepala { margin-bottom: 12px; }
+#level-list:has(.prak-deck) { min-height: calc(100dvh - 90px); }
+#level-list:has(.prak-deck) .jl-kepala { margin-bottom: 14px; }
 body:has(#view-jalur.active .prak-deck) .eai-fab { font-size: 0; gap: 0; padding: 14px; }
 
 @media (min-width: 701px) and (max-height: 740px) {
+  /* Laptop pendek: judul, tab tingkat, dan tombol mulai jadi satu baris. */
+  .journey-practice.prak-deck { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; padding-block: 14px; }
+  .prak-deck > .prak-bar { order: 1; flex: 1 1 0; min-width: 0; margin: 0 0 10px; }
+  .prak-deck > .prak-kepala { order: 2; margin: 0 0 10px; }
+  .prak-kepala h3, .prak-kepala .prak-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prak-deck > .prak-panggung { order: 3; flex: 0 0 100%; min-width: 0; }
+  .prak-deck > .prak-catatan { order: 4; flex: 0 0 100%; margin-top: 8px; font-size: 12px; }
+  .prak-deck .esa-kp-head { padding-block: 7px; margin-bottom: 10px; }
+  .prak-deck .esa-kp-head p { display: none; }
   .prak-uji-isi { padding: 12px 24px; gap: 9px; }
   .prak-uji-isi h4 { font-size: 17px; line-height: 1.35; }
   .prak-uji-opsi { gap: 6px; }
@@ -161,16 +164,20 @@ body:has(#view-jalur.active .prak-deck) .eai-fab { font-size: 0; gap: 0; padding
 @media (max-width: 700px) {
   #view-jalur:has(.prak-deck) .jalur-levels { padding-top: 14px !important; }
   .prak-bar { gap: 6px; margin-bottom: 8px; }
-  .prak-count, .prak-chip small { display: none; }
+  .prak-chip small { display: none; }
   .prak-chip.esa-deck-chip { height: 38px; padding: 0 11px 0 6px; font-size: 13px; gap: 6px; }
   .prak-chip-uji.esa-deck-chip { padding: 0 10px; }
-  .prak-isi { padding: 8px 11px; gap: 2px; }
-  .prak-name { font-size: 13.5px; line-height: 18px; }
-  .prak-tingkat[data-bentuk="datar"][data-desc="0"] .prak-go { display: none; }
+  .journey-practice { padding: 12px; border-radius: 16px; }
+  .prak-kepala.journey-episodes { flex-wrap: nowrap; margin: 0 0 8px; }
+  .prak-kepala h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .prak-kepala .jl-episodes-aksi { width: 100%; justify-content: space-between; flex-wrap: nowrap; }
+  .prak-name { font-size: 14px; line-height: 18px; }
   .prak-catatan { font-size: 11.5px; line-height: 1.4; padding: 0 58px; text-align: center; margin-top: 6px; }
   .prak-deck[data-kini="uji"] .prak-catatan { display: none; }
   #view-jalur :has(> .jl-kepala):has(.prak-deck) { gap: 8px; }
-  .prak-uji { grid-template-columns: 1fr; grid-template-rows: minmax(70px, 1fr) auto; }
+  .prak-uji { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; min-height: 0; }
+  .prak-uji .prak-uji-gambar { contain: none; grid-template: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 150px); justify-content: center; gap: 8px; padding: 12px; }
+  .prak-uji .prak-uji-gambar img:first-child { grid-column: auto; }
   /* Saat menjawab, seluruh kotak dipakai soal dan pilihannya. */
   .prak-uji[data-fase="soal"] { grid-template-rows: auto; }
   .prak-uji[data-fase="soal"] .prak-uji-gambar { display: none; }
@@ -193,5 +200,5 @@ body:has(#view-jalur.active .prak-deck) .eai-fab { font-size: 0; gap: 0; padding
   #view-jalur:has(.prak-deck) .jalur-breadcrumb, #view-jalur:has(.prak-deck) .jalur-title-compact { margin-bottom: 6px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prak-card, .prak-card:hover, .prak-card > .catalog-art .catalog-art-photo { transition: none; transform: none; }
+  .prak-card > .catalog-art, .prak-card:hover > .catalog-art, .prak-deck .prak-desc { transition: none; transform: none; }
 }

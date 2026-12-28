@@ -380,11 +380,10 @@
     return `
       <button type="button" class="${tambahan ? 'prak-card prak-card-pengayaan' : 'prak-card'}" data-lab="${esc(lab.id)}" onclick="${tambahan ? `esaPraktikBuka('${esc(lab.id)}')` : j.buka(lab.id)}">
         ${art}
+        <span class="prak-desc">${esc(lab.desc)}</span>
         <span class="prak-isi">
-          <span class="prak-kind"><b>${no}</b><span class="prak-jenis">${esc(tambahan ? lab.label : j.label)}</span>${tambahan ? '<span class="prak-tambah">Pengayaan</span>' : ''}</span>
           <span class="prak-name">${esc(lab.nama)}</span>
-          <span class="prak-desc">${esc(lab.desc)}</span>
-          <span class="prak-go">${selesai ? 'Buka lagi →' : 'Buka lab →'}</span>
+          <span class="prak-kind"><b>${no}</b><span class="prak-jenis">${esc(tambahan ? lab.label : j.label)}</span>${tambahan ? '<span class="prak-tambah">Pengayaan</span>' : ''}</span>
         </span>
         ${selesai ? '<span class="prak-done">✓ Selesai</span>' : ''}
       </button>`;
@@ -393,9 +392,8 @@
   /* HTML bagian "Praktik" untuk satu Academy, atau untuk satu skema/paket bila
      levelId diberikan dan skemanya punya peta sendiri. Dirakit renderLevels()
      sebagai isi langkah Praktik: lab utama dan pengayaan disatukan lalu
-     dikelompokkan per tingkat, dan praktik-deck.js menatanya jadi satu layar.
-     opsi.judul mengganti judul bawaan. */
-  window.esaAcademyPracticeHtml = function (trackId, levelId, opsi = {}) {
+     dikelompokkan per tingkat, dan praktik-deck.js menatanya jadi satu layar. */
+  window.esaAcademyPracticeHtml = function (trackId, levelId) {
     const semua = kumpulkan(trackId, levelId);
     const tambah = kumpulkanPengayaan(trackId, levelId, semua).slice(0, BATAS);
     if (!semua.length && !tambah.length) return '';
@@ -409,8 +407,8 @@
 
     return `
       <section class="journey-practice" aria-labelledby="prak-judul">
-        <h3 id="prak-judul" class="prak-judul">${esc(opsi.judul || 'Praktik bidang ini')}</h3>
-        <span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span>${tingkat}
+        <div class="journey-episodes prak-kepala"><h3 id="prak-judul">Daftar praktik</h3>
+          <div class="jl-episodes-aksi"><span class="prak-count">${semua.length ? semua.length + ' lab' : ''}${semua.length && tambah.length ? ' + ' : ''}${tambah.length ? tambah.length + ' pengayaan' : ''}</span></div></div>${tingkat}
         <p class="prak-catatan">Kerjakan urut, lalu uji di akhir tiap tingkat. Praktik ini pengayaan; sertifikat pelatihan terbit dari kuis modul di bagian Teori.${sisa > 0 ? ` <button type="button" class="prak-more" onclick="showView('labs')">Lihat ${sisa} lab lainnya →</button>` : ''}</p>
       </section>`;
   };
