@@ -17,3 +17,10 @@ Adegan modul ada di `modul1.py` s.d. `modul4.py` (satu adegan per kode modul), d
     python webp.py hasil-modul ../../img/modul 800 450
 
 Sesudahnya tambahkan `'<KODE>': '/img/modul/<KODE>.webp'` ke `data/module-thumbs.js` dan naikkan `?v=` berkas itu di `index.html`.
+
+## Buku Library
+
+Satu adegan tegak per id buku di `buku.py` (id = `data/books.js`). Pakai `SET=buku`:
+
+    SET=buku python jalan.py hasil-buku final 0 1
+    python webp.py hasil-buku ../../img/library 480 720

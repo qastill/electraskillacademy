@@ -89,33 +89,15 @@
 .career-panel-cat{display:inline-block;margin:2px 0 8px;padding:3px 10px;border-radius:999px;border:1px solid var(--accent,#d9e9a1);color:var(--accent,#d9e9a1);font:600 10.5px/1.4 sans-serif;letter-spacing:.04em}
 .career-panel-cat:empty{display:none}
 
-/* ---- Pemilih Academy: satu panel, muat satu layar ---------------------------
-   Kiri: daftar bidang vertikal. Kanan: kalimat arahan + baris Academy ringkas.
-   Aturan ponsel ada di media query paling bawah blok ini. */
-.academy-picker{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;max-width:1180px;margin:4px auto 0;border:1px solid #ffffff12;border-radius:20px;background:linear-gradient(150deg,#172622,#111b18);overflow:hidden}
-.academy-picker-step{display:flex;align-items:center;gap:8px;font:700 11px/1.3 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8ea897}
-.academy-picker-step b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#172b20;font-size:11px;letter-spacing:0}
-.academy-rail{display:flex;flex-direction:column;gap:10px;padding:16px 12px 16px 16px;border-right:1px solid #ffffff10;background:#0f1916}
-.academy-cats{display:flex;flex-direction:column;gap:4px;max-height:330px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
-.academy-cat{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px 6px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b3c4b8;font:600 13.5px/1.25 sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.academy-cat:hover{background:#ffffff08;color:#e6f0d9}
-.academy-cat[aria-selected=true]{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:#f2f7ea}
-.academy-cat-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:#ffffff0b;color:#9fb5a6}
-.academy-cat-icon svg{width:19px;height:19px}
-.academy-cat-icon svg *{animation:none}
-.academy-cat[aria-selected=true] .academy-cat-icon{background:var(--accent);color:#172b20}
-.academy-cat[aria-selected=true] .academy-cat-icon svg{animation:prop-float 2.6s ease-in-out infinite}
-.academy-cat[aria-selected=true] .academy-cat-icon svg [fill^="#"]{fill:transparent}
-.academy-cat-name{flex:1;min-width:0}
-.academy-cat-count{flex:none;min-width:22px;padding:3px 6px;border-radius:999px;background:#ffffff10;color:#cddbcc;font:700 11px/1 sans-serif;text-align:center;font-variant-numeric:tabular-nums}
-
-.academy-pane{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px 18px 18px}
-.academy-guide{display:flex;flex-direction:column;gap:5px}
-.academy-guide-cat{color:var(--accent);letter-spacing:.06em}
-.academy-guide-lead{margin:2px 0 0;font:500 15.5px/1.45 sans-serif;color:#e7efe0}
-.academy-guide-lead em{font-style:normal;font-weight:700;color:var(--accent)}
-.academy-guide-fit{margin:0;font:12.5px/1.45 sans-serif;color:#93a99b}
-.academy-guide-fit span{font-weight:700;color:#b8cabb}
+/* ---- Pemilih Academy: 24 ubin kecil, muat satu layar bersama panggung ------ */
+.academy-picker{max-width:1180px;margin:4px auto 0;border:1px solid #ffffff12;border-radius:20px;background:linear-gradient(150deg,#172622,#111b18);overflow:hidden}
+.academy-pane{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px 14px 14px}
+.academy-kepala{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.academy-kepala .academy-search{flex:0 1 300px}
+.academy-guide{display:flex;align-items:center;gap:12px;margin:0;font:600 14.5px/1.35 sans-serif;color:#dfe9d6}
+.academy-guide b{color:var(--accent);font-weight:700}
+.academy-guide i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);animation:lobi-denyut 1.8s ease-out infinite}
+@keyframes lobi-denyut{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 65%,transparent)}75%,100%{box-shadow:0 0 0 12px transparent}}
 
 /* Kolom cari Academy + peran */
 .academy-search{position:relative}
@@ -130,75 +112,56 @@
 .academy-hasil-item:focus-visible{outline:2px solid #efd899;outline-offset:-2px}
 .academy-hasil-item small{font:700 10px/1.35 sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#93a99b}
 .academy-hasil-item span{font:700 14px/1.3 sans-serif}
-@media(max-width:760px){.academy-hasil-list{grid-template-columns:1fr}}
 
-.academy-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
-.academy-card{position:relative;display:flex;align-items:center;min-width:0;border:1px solid #ffffff12;border-radius:14px;background:#ffffff04;transition:border-color .2s,background .2s}
+.academy-choices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.academy-card{position:relative;min-width:0;border:1px solid #ffffff12;border-radius:12px;background:#ffffff05;transition:border-color .25s,background .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
 .academy-card[hidden]{display:none}
-.academy-card:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);background:#ffffff07}
-.academy-card.is-selected{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
-.academy-card-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:9px 10px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
-.academy-card-icon{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
-.academy-card-icon svg{width:26px;height:26px;overflow:visible}
+.academy-card:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent);transform:translateY(-2px)}
+.academy-card.is-selected{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 6px 22px -10px var(--c)}
+.academy-card.is-soon{border-style:dashed;opacity:.7}
+.academy-card-main{display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:46px;padding:5px 7px;border:0;border-radius:inherit;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.academy-card-main:active{transform:scale(.97)}
+.academy-card-icon{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.academy-card-icon svg{width:21px;height:21px;overflow:visible}
 .academy-card-icon svg *{animation-play-state:paused}
 .academy-card:hover .academy-card-icon svg *,.academy-card.is-selected .academy-card-icon svg *{animation-play-state:running}
-.academy-card-text{display:flex;flex-direction:column;gap:3px;min-width:0}
-.academy-card-name{font:700 14px/1.25 sans-serif;color:#eef4e6}
-.academy-card-sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font:12px/1.3 sans-serif;color:#94aa9c}
-.academy-card-badge{flex:none;padding:3px 7px;border-radius:999px;background:var(--c);color:#172b20;font:800 9px/1 sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.academy-card-badge.is-soon{background:transparent;border:1px dashed var(--c);color:var(--c)}
-.academy-card-go{display:none;flex:none;align-items:center;gap:6px;margin-right:10px;padding:9px 14px;border:0;border-radius:999px;background:var(--c);color:#172b20;font:700 12.5px/1 sans-serif;cursor:pointer;transition:filter .2s}
-.academy-card-go:hover{filter:brightness(1.08)}
-.academy-card-go:disabled{background:transparent;border:1px dashed var(--c);color:var(--c);cursor:default}
-.academy-card.is-selected .academy-card-go{display:inline-flex}
-.academy-lobby .academy-card-main:focus-visible,.academy-lobby .academy-card-go:focus-visible,.academy-lobby .academy-cat:focus-visible{outline:2px solid #efd899;outline-offset:-2px}
-
-.academy-choices.is-switching .academy-card{animation:cards-in .28s ease both}
-@keyframes cards-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.academy-card-name{min-width:0;font:600 12.5px/1.2 sans-serif;color:#e6eedd;overflow-wrap:break-word}
+.academy-card.is-selected .academy-card-name{color:#fff}
+.academy-lobby .academy-card-main:focus-visible{outline:2px solid #efd899;outline-offset:-2px}
 .academy-lobby.motion-paused .academy-picker *{animation-play-state:paused!important}
-
-@media(max-width:1000px){.academy-picker{grid-template-columns:200px minmax(0,1fr)}}
-@media(max-width:760px){.academy-choices{grid-template-columns:1fr}}
-/* Ponsel: daftar bidang jadi rel ikon sempit di kiri (tetap digeser ke bawah),
-   baris Academy di kanan. Kalimat "Cocok untuk" disembunyikan agar muat. */
+@media(max-width:1200px){.academy-choices{grid-template-columns:repeat(6,minmax(0,1fr))}.academy-card-main{gap:6px;padding:4px 5px}.academy-card-icon{width:24px;height:24px}.academy-card-name{font-size:11.5px;letter-spacing:-.01em}}
+@media(max-width:1000px){.academy-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.academy-hasil-list{grid-template-columns:1fr}}
+/* Ponsel: ikon di atas nama, 4 kolom x 6 baris. */
 @media(max-width:600px){
-  .academy-picker{grid-template-columns:88px minmax(0,1fr);border-radius:16px;margin:0 -4px}
-  .academy-rail{padding:10px 5px;gap:8px}
-  .academy-step-verb{display:none}
-  .academy-rail>.academy-picker-step{justify-content:center;font-size:9.5px;letter-spacing:.08em;gap:5px}
-  .academy-rail>.academy-picker-step b{width:16px;height:16px;font-size:9px}
-  .academy-cats{max-height:none}
-  .academy-cat{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:62px;padding:7px 2px;text-align:center;font-size:9.5px;line-height:1.15;letter-spacing:-.01em}
-  .academy-cat-name{flex:none;width:100%;overflow-wrap:anywhere}
-  .academy-cat-icon{width:30px;height:30px}
-  .academy-cat-count{position:absolute;top:4px;right:4px;min-width:16px;padding:2px 4px;font-size:9px}
-  .academy-pane{padding:10px 10px 12px;gap:9px}
-  .academy-guide-lead{font-size:13px;line-height:1.4}
-  .academy-guide-fit{display:none}
-  .academy-picker-step{font-size:10px}
-  .academy-guide-cat{display:none}
-  .academy-choices{gap:6px}
-  .academy-card{flex-wrap:wrap}
-  .academy-card-main{gap:9px;padding:8px}
-  .academy-card-icon{width:34px;height:34px;border-radius:9px}
-  .academy-card-icon svg{width:22px;height:22px}
-  .academy-card-name{font-size:13px}
-  .academy-card-sub{font-size:11px}
-  .academy-card-go{width:calc(100% - 16px);justify-content:center;margin:0 8px 8px;padding:9px}
+  .academy-picker{border-radius:16px;margin:0 -6px}
+  .academy-pane{padding:7px 6px 8px;gap:6px}
+  /* Tombol melayang menutupi ubin: sembunyi selama pemilih terlihat. */
+  body.esa-lobi-tampak :is(.eai-fab,.esa-fab-wa){opacity:0!important;visibility:hidden!important;pointer-events:none}
+  .academy-kepala{gap:10px}
+  .academy-kepala .academy-search{flex:1 1 50%}
+  .academy-guide{gap:9px;font-size:12.5px;padding-left:6px}
+  .academy-choices{gap:4px}
+  .academy-card{border-radius:10px}
+  .academy-card-main{flex-direction:column;justify-content:center;gap:1px;min-height:46px;padding:3px 1px;text-align:center}
+  .academy-card-icon{width:18px;height:18px;border-radius:7px;background:none}
+  .academy-card-icon svg{width:18px;height:18px}
+  .academy-card-name{font-size:10.5px;line-height:1.08;letter-spacing:-.015em;max-width:100%}
 }
 
 /* ---- Lobi padat: intro, panggung, dan pemilih spesialisasi muat satu layar.
    Tinggi panggung mengikuti tinggi layar (vh) sehingga sisa ruang selalu
-   cukup untuk pemilih di bawahnya, termasuk bidang dengan 8 Academy. */
+   cukup untuk 24 ubin di bawahnya. */
 @media(min-width:1001px){
-  .academy-lobby{padding:2px 40px 12px}
+  .academy-lobby{padding:2px 78px 12px}
   .lobby-intro{margin:0 0 10px}
   .lobby-eyebrow{display:none}
   .lobby-intro h1{font-size:clamp(22px,2vw,30px);margin:0}
   .lobby-sub{max-width:none;margin-top:3px;font-size:13px}
   .career-layout{grid-template-columns:minmax(0,1fr) 270px;gap:14px;margin-bottom:12px}
   .career-stage{min-height:0;border-radius:20px}
-  .career-world{height:clamp(140px,calc(100vh - 556px),480px)}
+  .career-world{height:clamp(150px,calc(100vh - 512px),520px)}
+  .academy-picker{max-width:none}
   .stage-wordmark{top:14px;font-size:clamp(48px,8vw,118px)}
   .stage-corner{top:16px}.motion-toggle{top:10px}
   .career-caption{margin-top:-6px;padding:0 20px 12px}
@@ -209,42 +172,9 @@
   .career-panel-eyebrow{display:none}
   .career-panel-body h3{font-size:17px}
   .career-panel .academy-enter{padding:11px 20px}
-  .academy-rail{padding:12px 10px 12px 12px;gap:8px}
-  .academy-cats{gap:3px}
-  .academy-cat{min-height:40px;padding:4px 8px 4px 5px}
-  .academy-pane{padding:12px 14px 14px;gap:10px}
-  .academy-guide{gap:3px}
-  .academy-guide-lead{font-size:14.5px;line-height:1.4}
-  .academy-card-main{padding:7px 9px;gap:10px}
-  .academy-card-icon{width:36px;height:36px;border-radius:10px}
-  .academy-card-icon svg{width:23px;height:23px}
-  .academy-card-name{font-size:13.5px}
-  .academy-picker{max-width:none}
-  /* Tombol Masuk di baris terpilih jadi ikon bulat agar nama tetap satu baris. */
-  .academy-card-go{width:34px;height:34px;padding:0;margin-right:9px;justify-content:center;font-size:0}
-  .academy-card-go span{font-size:16px}
-  .academy-card-go:disabled{width:auto;padding:0 10px;font-size:11px}
 }
-@media(min-width:1200px){.academy-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Pemilih dipadatkan ke atas: bidang 2 kolom (jumlah Academy jadi lencana di
-   pojok ikon) dan Academy 4 kolom di layar lebar. Tinggi kiri dan kanan jadi
-   seimbang sehingga tidak ada ruang kosong di bawah, dan sisa ruangnya dipakai
-   panggung engineer. */
-@media(min-width:1001px){
-  .academy-picker{grid-template-columns:340px minmax(0,1fr)}
-  .academy-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none;overflow:visible}
-  .academy-cat{position:relative;min-height:42px;padding:5px 8px 5px 5px;font-size:13px;line-height:1.2}
-  .academy-cat-count{position:absolute;top:1px;left:27px;min-width:16px;padding:2px 4px;font-size:9.5px;background:#2a3b35;border:1px solid #0f1916}
-  .academy-cat[aria-selected=true] .academy-cat-count{background:#f2f7ea;color:#172b20}
-}
-@media(min-width:1200px){.academy-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.academy-card-badge{position:absolute;top:-7px;right:10px;z-index:1;box-shadow:0 0 0 3px #131f1c}
-.academy-card-badge.is-soon{background:#131f1c}
-.academy-card-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Desktop: tombol "Masuk Academy" besar sudah ada di panel samping panggung. */
-@media(min-width:1001px){.academy-card.is-selected .academy-card-go{display:none}.academy-card-main:has(.academy-card-badge){padding-top:12px}}
-/* Laptop pendek: foto panel disembunyikan supaya panggung tidak terlalu kecil. */
-@media(min-width:1001px) and (max-height:820px){.career-world{height:clamp(130px,calc(100vh - 526px),480px)}#academy-status,.career-caption p,.academy-guide-fit{display:none}.career-caption{padding-bottom:8px}.academy-cat{min-height:37px}}
+/* Laptop pendek: deskripsi panel disembunyikan supaya panggung tidak terlalu kecil. */
+@media(min-width:1001px) and (max-height:820px){#academy-status,.career-caption p{display:none}.career-caption{padding-bottom:8px}}
 @media(max-width:600px){
   .lobby-intro{margin-bottom:10px}
   .lobby-eyebrow{display:none}
@@ -257,3 +187,73 @@
   .career-panel-photo,.career-panel-eyebrow{display:none}
   .career-panel-body{padding:12px 14px 14px;gap:6px}
 }
+
+/* ---- "Masuk Academy" mengajak masuk: denyut cahaya, kilau lewat, panah maju */
+.academy-enter:not(.is-soon){position:relative;overflow:hidden;background:linear-gradient(120deg,#e9f5bd,#cfe38c);animation:masuk-denyut 1.9s ease-in-out infinite}
+.academy-enter:not(.is-soon):before{content:'';position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(100deg,transparent,#ffffffb8,transparent);transform:translateX(-130%) skewX(-18deg);animation:masuk-kilau 3.2s ease-in-out infinite;pointer-events:none}
+.academy-enter:not(.is-soon) span{animation:masuk-panah 1.2s ease-in-out infinite}
+.academy-enter:not(.is-soon):hover{animation-play-state:paused;background:#eef8c6}
+@keyframes masuk-denyut{0%,100%{box-shadow:0 0 0 0 #d9e9a1a6,0 0 18px -4px #d9e9a166;transform:scale(1)}50%{box-shadow:0 0 0 9px #d9e9a100,0 0 34px 2px #d9e9a180;transform:scale(1.025)}}
+@keyframes masuk-kilau{0%,45%{transform:translateX(-130%) skewX(-18deg)}85%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes masuk-panah{50%{transform:translate(4px,-4px)}}
+
+/* ---- Panggung hidup ------------------------------------------------------- */
+.career-world{cursor:pointer}
+.career-world>svg{transform:perspective(900px) rotateY(calc(var(--px,0)*7deg)) rotateX(calc(var(--py,0)*-4deg));transition:transform .35s ease-out}
+.stage-wordmark{transform:translate(calc(var(--px,0)*-46px),calc(var(--py,0)*-12px));transition:transform .5s ease-out;color:#d5e9da0b}
+.career-stage:after{content:'';position:absolute;inset:-20% -60%;z-index:-1;background:linear-gradient(105deg,transparent 44%,color-mix(in srgb,var(--accent) 9%,transparent) 50%,transparent 56%);animation:panggung-sapu 7s ease-in-out infinite;pointer-events:none}
+@keyframes panggung-sapu{0%{transform:translateX(-45%)}60%,100%{transform:translateX(45%)}}
+.scene-enter{animation:scene-in .55s cubic-bezier(.2,.8,.2,1) both}
+.engineer{transform-box:fill-box;transform-origin:50% 100%;animation:engineer-masuk .7s cubic-bezier(.2,1.3,.4,1) both}
+.engineer.is-lompat{animation:engineer-lompat .75s cubic-bezier(.3,.7,.3,1)}
+.engineer-upper{animation:engineer-idle 2.6s ease-in-out infinite}
+.engineer-head{animation:engineer-look 5s ease-in-out infinite}
+.engineer-arm{animation:engineer-work 2.2s ease-in-out infinite}
+.engineer-lambai{transform-origin:424px 138px;animation:engineer-lambai 7s ease-in-out .5s infinite}
+.prop-float{animation:prop-hidup 3.4s ease-in-out infinite}.prop-float-delayed{animation:prop-hidup 3.9s -1.6s ease-in-out infinite}
+.prop-float,.prop-float-delayed{transform-box:fill-box;transform-origin:50% 100%}
+.career-world .machine-turn{animation-duration:3.6s}
+.career-world .machine-arm{animation-duration:2.2s}
+.career-world .energy-flow{animation-duration:2.4s}
+.career-world .energy-glow{animation-duration:1.7s}
+.energy-kirim path{stroke-dasharray:9 200;animation:energy-kirim 2.2s linear infinite;filter:drop-shadow(0 0 4px currentColor)}
+.energy-kirim path:nth-child(2n){animation-delay:-1.1s}
+.orbit-putar{transform-origin:450px 174px;animation:machine-turn 26s linear infinite}
+.orbit-ping{transform-box:fill-box;transform-origin:center;animation:orbit-ping 2.6s ease-out infinite}
+.partikel{opacity:0;animation:partikel-naik var(--t,6s) linear var(--d,0s) infinite}
+@keyframes engineer-idle{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
+@keyframes engineer-look{0%,100%{transform:rotate(-4deg)}35%{transform:rotate(5deg) translateY(-1px)}60%{transform:rotate(3deg)}80%{transform:rotate(-2deg) translateY(1px)}}
+@keyframes engineer-lambai{0%,6%,46%,100%{transform:rotate(0)}13%{transform:rotate(138deg)}19%{transform:rotate(114deg)}25%{transform:rotate(140deg)}31%{transform:rotate(114deg)}37%{transform:rotate(136deg)}}
+@keyframes engineer-masuk{from{opacity:0;transform:translateY(26px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes engineer-lompat{0%,100%{transform:none}18%{transform:scale(1.05,.93)}48%{transform:translateY(-24px) scale(.97,1.04)}78%{transform:scale(1.03,.96)}}
+@keyframes prop-hidup{0%,100%{transform:translateY(0) rotate(-2.2deg)}50%{transform:translateY(-12px) rotate(2.6deg)}}
+@keyframes energy-kirim{from{stroke-dashoffset:9}to{stroke-dashoffset:-104}}
+@keyframes orbit-ping{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.45);opacity:0}}
+@keyframes partikel-naik{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}80%{opacity:.35}100%{opacity:0;transform:translate(var(--g,8px),-230px)}}
+
+/* Tombol suara di pojok kiri bawah panggung */
+.suara-toggle{position:absolute;left:18px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px 6px 10px;border:1px solid #d4e4b133;border-radius:999px;background:#17261ed9;color:#dbe8c6;font:600 12px/1 sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.suara-toggle:hover{background:#2b4133}
+.suara-toggle svg{width:20px;height:20px}
+.suara-toggle .suara-gelombang{display:none}
+.suara-toggle.is-nyala{background:var(--accent);color:#172b20;border-color:transparent}
+.suara-toggle.is-nyala .suara-gelombang{display:block;animation:energy-glow 1.1s ease-in-out infinite}.suara-toggle.is-nyala .suara-silang{display:none}
+@media(min-width:601px) and (max-width:1000px){.career-stage{min-height:0}.career-world{height:clamp(200px,calc(100svh - 930px),480px)}}
+@media(max-width:600px){
+  .academy-lobby .lobby-intro h1{font-size:clamp(14px,4.2vw,21px);margin:0 0 8px;white-space:nowrap}
+  .academy-lobby .lobby-intro h1 em{display:inline}
+  .motion-toggle{width:44px;height:44px;border-radius:50%}
+  .career-stage .stage-corner,.career-caption p{display:none}
+  .career-world{height:clamp(140px,calc(100svh - 700px),280px)}
+  .career-caption{margin-top:-4px;padding-bottom:9px}
+  .career-caption h2{font-size:19px;margin:2px 0 0}
+  .career-layout{gap:8px;margin-bottom:8px}
+  .suara-toggle{left:auto;right:10px;bottom:10px;width:44px;height:44px;padding:0;justify-content:center}
+  .suara-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* Nama Academy sudah tertulis di panggung: panel cukup jadi tombol masuk. */
+  .career-panel{border:0;background:none;overflow:visible}
+  .career-panel-body{padding:0;gap:6px}
+  .career-panel-body h3,.career-panel-cat,.career-panel-count,.career-panel #academy-status{display:none}
+  .career-panel .academy-enter{min-height:50px;justify-content:center;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.career-stage:after,.partikel,.orbit-ping,.energy-kirim{display:none}.career-world>svg,.stage-wordmark{transform:none}.academy-enter:not(.is-soon){box-shadow:0 0 0 4px #d9e9a14d}}

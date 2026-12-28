@@ -77,12 +77,14 @@
   if (rest.length) cats.push({ id: 'lainnya', name: 'Lainnya', desc: '', ids: rest });
   const ids = cats.flatMap(c => c.ids);
   const categoryName = id => (cats.find(c => c.ids.includes(id)) || {}).name || '';
-  const academyCategoryId = id => (cats.find(c => c.ids.includes(id)) || {}).id || null;
   const read = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
   let selected = Object.hasOwn(careers, read('esa-lobby-academy')) ? read('esa-lobby-academy') : 'S12';
   let paused = read('esa-lobby-paused') === 'true';
   function icon(kind) { return `<svg viewBox="-8 0 112 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[kind]}</svg>`; }
+  // Titik-titik energi yang naik pelan di belakang karakter. Posisi dan
+  // temponya tetap (bukan acak) supaya panggung selalu sama.
+  const PARTIKEL = Array.from({ length: 16 }, (_, i) => `<circle class="partikel" style="--t:${(5 + (i * 7) % 5).toFixed(1)}s;--d:${-(i * 1.7 % 9).toFixed(1)}s;--g:${(i % 2 ? 1 : -1) * (8 + i % 5 * 4)}px" cx="${215 + (i * 97) % 480}" cy="${318 - (i * 41) % 90}" r="${(1.4 + (i % 3) * .7).toFixed(1)}"/>`).join('');
   function scene(c) {
     const helmet = c[5] === 'helmet';
     // viewBox dipotong ke area engineer + dua peralatannya (x 195–705) supaya
@@ -91,9 +93,11 @@
     return `<svg viewBox="195 28 510 308" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs><linearGradient id="suit" x1="393" y1="140" x2="499" y2="243" gradientUnits="userSpaceOnUse"><stop stop-color="#57766d"/><stop offset="1" stop-color="#243a34"/></linearGradient><linearGradient id="skin" x1="425" y1="70" x2="474" y2="121" gradientUnits="userSpaceOnUse"><stop stop-color="#ebbf96"/><stop offset="1" stop-color="#b77e5c"/></linearGradient><radialGradient id="aura"><stop stop-color="${c[2]}" stop-opacity=".14"/><stop offset="1" stop-color="${c[2]}" stop-opacity="0"/></radialGradient></defs>
       <ellipse cx="450" cy="180" rx="245" ry="147" fill="url(#aura)"/>
-      <g stroke="${c[2]}" stroke-width="1" opacity=".17"><path d="M90 260h120l40-40h90M810 260H690l-40-40h-90M160 130h95l33 33h42M740 130h-95l-33 33h-42"/><circle cx="450" cy="174" r="126" stroke-dasharray="2 10"/><path d="M340 103a126 126 0 0 1 220 0"/></g>
+      <g stroke="${c[2]}" stroke-width="1" opacity=".17"><path d="M90 260h120l40-40h90M810 260H690l-40-40h-90M160 130h95l33 33h42M740 130h-95l-33 33h-42"/><circle class="orbit-putar" cx="450" cy="174" r="126" stroke-width="2" stroke-dasharray="2 10"/><path d="M340 103a126 126 0 0 1 220 0"/></g>
       <g class="energy-flow" stroke="${c[2]}" stroke-width="1.5" opacity=".6"><path d="M90 260h120l40-40h90M810 260H690l-40-40h-90"/></g>
-      <ellipse cx="450" cy="309" rx="127" ry="17" fill="#080f0b" opacity=".55"/><ellipse class="orbit-ring" cx="450" cy="309" rx="145" ry="22" stroke="${c[2]}" stroke-opacity=".32"/><ellipse cx="450" cy="309" rx="107" ry="12" stroke="${c[2]}" stroke-opacity=".12"/>
+      <g class="energy-kirim" stroke="${c[2]}" stroke-width="3.4" stroke-linecap="round"><path pathLength="100" d="M320 262q36 40 84 34"/><path pathLength="100" d="M600 226q-34 74-104 70"/><path pathLength="100" d="M90 260h120l40-40h60"/><path pathLength="100" d="M810 260H690l-40-40h-50"/></g>
+      <g fill="${c[2]}">${PARTIKEL}</g>
+      <ellipse cx="450" cy="309" rx="127" ry="17" fill="#080f0b" opacity=".55"/><ellipse class="orbit-ring" cx="450" cy="309" rx="145" ry="22" stroke="${c[2]}" stroke-opacity=".32"/><ellipse class="orbit-ping" cx="450" cy="309" rx="145" ry="22" stroke="${c[2]}" stroke-width="2"/><ellipse cx="450" cy="309" rx="107" ry="12" stroke="${c[2]}" stroke-opacity=".12"/>
       <g class="scene-enter">
         <g transform="translate(224 146) scale(1.25)" stroke="${c[2]}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g class="prop-float">${art[c[3]]}</g></g>
         <g transform="translate(581 115) scale(1.12)" stroke="${c[2]}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g class="prop-float-delayed">${art[c[4]]}</g></g>
@@ -101,8 +105,8 @@
           <path d="M417 222l-2 71 25 2 11-59 9 59 24-2-3-73z" fill="#24342e" stroke="#60786a" stroke-width="1"/>
           <path d="M414 288l-7 17q0 6 33 1v-17zM459 289v17q36 5 32-2l-9-16z" fill="#101c17" stroke="#6b8272" stroke-width="1"/>
           <g class="engineer-upper">
-            <path d="M427 132l-24 14-11 59 18 5 13-37M471 132l24 13 15 44-18 6-18-28" fill="url(#suit)" stroke="#7d9988"/>
-            <path d="M395 199l-1 17q4 16 14 8l4-22" fill="url(#skin)"/>
+            <path d="M471 132l24 13 15 44-18 6-18-28" fill="url(#suit)" stroke="#7d9988"/>
+            <g class="engineer-lambai"><path d="M427 132l-24 14-11 59 18 5 13-37" fill="url(#suit)" stroke="#7d9988"/><path d="M395 199l-1 17q4 16 14 8l4-22" fill="url(#skin)"/></g>
             <path d="M421 135l13-10h31l16 11 5 91q-33 12-72 0z" fill="url(#suit)" stroke="#8aa190"/>
             <path d="M439 125v-15h23v17l-11 13z" fill="url(#skin)"/>
             ${helmet ? `<path d="M425 139l10-9 6 92h-15zM465 131l12 7-5 84h-12z" fill="${c[2]}" opacity=".7"/><path d="M417 194h66v7h-66z" fill="${c[2]}" opacity=".7"/>` : '<path d="M431 130l19 22-11 15-17-29M467 130l-17 22 13 15 16-29" fill="#91a99a" opacity=".5"/><path d="M450 152v75" stroke="#8ba294"/>'}
@@ -128,8 +132,11 @@
     selected = id;
     const c = careers[id];
     choices.querySelectorAll('.academy-card').forEach(card => card.classList.toggle('is-selected', card.dataset.card === id));
-    choices.querySelectorAll('.academy-card-main').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.academy === id)));
-    showCategory(academyCategoryId(id));
+    choices.querySelectorAll('.academy-card-main').forEach(button => {
+      const pilih = button.dataset.academy === id;
+      button.setAttribute('aria-pressed', String(pilih));
+      button.title = namaPendek(button.dataset.academy) + ' · ' + careers[button.dataset.academy][1] + (pilih && !isSoon(id) ? ' · klik lagi untuk masuk' : '');
+    });
     lobby.style.setProperty('--accent', c[2]);
     world.innerHTML = scene(c);
     world.setAttribute('aria-label', c[0] + ' — ' + c[1]);
@@ -142,13 +149,14 @@
     document.getElementById('academy-selected-description').textContent = c[1];
     document.getElementById('academy-status').textContent = soon
       ? 'Kurikulum sedang disusun'
-      : (Number(id.slice(1)) > 8 ? 'Kurikulum siap · Video bertahap' : 'Perjalanan Level 1–6');
+      : (jumlahPeran(id) ? 'Pilih dari ' + jumlahPeran(id) + ' peran kerja' : 'Kurikulum siap');
     const enter = document.getElementById('academy-enter');
     enter.innerHTML = soon ? 'Segera hadir <span aria-hidden="true">🚧</span>' : 'Masuk Academy <span aria-hidden="true">↗</span>';
     enter.classList.toggle('is-soon', soon);
     enter.setAttribute('aria-label', soon ? ACADEMY_NAMES[id] + ' — segera hadir' : 'Masuk ' + ACADEMY_NAMES[id]);
     fillPanel(id, c, soon);
     save('esa-lobby-academy', id);
+    window.esaSuaraLobi?.ganti(id, c);
   }
   // Panel di sebelah panggung: foto jalur, jumlah modul, dan tombol yang
   // langsung membuka kurikulum Academy yang sedang tampil.
@@ -167,65 +175,39 @@
   }
   window.esaLobbySelect = select;
   window.esaLobbyCurrent = () => selected;
-  // Pemilih Academy di bawah panggung: SATU panel yang muat satu layar.
-  //   Kiri  = "1 · Pilih bidang": daftar kategori vertikal (bisa digeser ke bawah).
-  //   Kanan = "2 · Pilih Academy": satu kalimat arahan + baris Academy ringkas;
-  //           baris terpilih memunculkan tombol Masuk (langkah 3).
-  // Kategori aktif selalu mengikuti Academy di panggung, jadi panah ← → dan
-  // keyboard otomatis memindahkan kategori bila perlu.
-  const catIcon = { fondasi: 'shield', pembangkitan: 'turbine', jaringan: 'tower', pemanfaatan: 'charger', digital: 'data', bisnis: 'leaf', lainnya: 'panel' };
-  const keepUpper = new Set(['EV', 'BESS', 'CCUS']);
-  const keepLower = new Set(['TO', 'DAN']);
-  const roleName = id => careers[id][0].split(' ').map(w => keepUpper.has(w) || w === '&' ? w : keepLower.has(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
-  const isSoon = id => !!(window.TRACKS_META && TRACKS_META[id] && TRACKS_META[id].comingSoon
-    && !(window.CURRICULUM && CURRICULUM[id] && CURRICULUM[id].length));
+  // Pemilih di bawah panggung: 24 Academy langsung tampil sebagai ubin kecil,
+  // dirapatkan supaya panggung dan semua ubin muat satu layar. Urutannya tetap
+  // per bidang, jadi Academy serumpun bersebelahan. Klik ubin menampilkan
+  // Academy di panggung; klik ubin yang sudah terpilih langsung masuk.
+  function namaPendek(id) { return ACADEMY_NAMES[id].replace(/\s+Academy$/i, ''); }
+  function isSoon(id) { return !!(window.TRACKS_META && TRACKS_META[id] && TRACKS_META[id].comingSoon
+    && !(window.CURRICULUM && CURRICULUM[id] && CURRICULUM[id].length)); }
+  function jumlahPeran(id) { return (window.esaPeranJalur?.(id) || []).length; }
   const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const picker = document.createElement('div'); picker.className = 'academy-picker';
-  const rail = document.createElement('div'); rail.className = 'academy-rail';
-  rail.innerHTML = '<span class="academy-picker-step"><b>1</b> <span class="academy-step-verb">Pilih</span> bidang</span>';
-  const tabs = document.createElement('div');
-  tabs.className = 'academy-cats'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Kategori Academy'); tabs.setAttribute('aria-orientation', 'vertical');
-  rail.append(tabs);
   const pane = document.createElement('div'); pane.className = 'academy-pane';
-  const guide = document.createElement('div'); guide.className = 'academy-guide'; guide.setAttribute('aria-live', 'polite');
+  const guide = document.createElement('p'); guide.className = 'academy-guide';
+  guide.innerHTML = `<i aria-hidden="true"></i><span>Pilih satu dari <b>${ids.length} Academy</b></span>`;
+  const kepala = document.createElement('div'); kepala.className = 'academy-kepala';
   choices.insertAdjacentElement('beforebegin', picker);
-  pane.append(guide, choices);
-  picker.append(rail, pane);
-  let activeCat = null;
-  cats.forEach(cat => {
-    const tab = document.createElement('button');
-    tab.type = 'button'; tab.className = 'academy-cat'; tab.dataset.category = cat.id;
-    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', 'false'); tab.tabIndex = -1;
-    tab.id = 'academy-cat-' + cat.id; tab.setAttribute('aria-controls', 'academy-choices');
-    tab.title = cat.name + (cat.desc ? ' · ' + cat.desc : '');
-    tab.setAttribute('aria-label', cat.name + ' · ' + cat.ids.length + ' Academy');
-    tab.innerHTML = `<span class="academy-cat-icon">${icon(catIcon[cat.id] || 'panel')}</span><span class="academy-cat-name">${esc(cat.short || cat.name)}</span><span class="academy-cat-count">${cat.ids.length}</span>`;
-    // Klik kategori: bila Academy di panggung bukan anggotanya, pindah ke
-    // Academy rekomendasi kategori itu supaya panggung ikut berubah.
-    tab.addEventListener('click', () => { cat.ids.includes(selected) ? showCategory(cat.id) : select(cat.ids.includes(cat.start) ? cat.start : cat.ids[0]); });
-    tabs.append(tab);
-    cat.ids.forEach(id => {
-      const c = careers[id], soon = isSoon(id), modules = window.esaTrackModuleCount?.(id) || 0;
-      const card = document.createElement('article');
-      card.className = 'academy-card'; card.dataset.card = id; card.dataset.category = cat.id;
-      card.style.setProperty('--c', c[2]);
-      const main = document.createElement('button');
-      main.type = 'button'; main.className = 'academy-card-main'; main.dataset.academy = id; main.setAttribute('aria-pressed', 'false');
-      main.title = ACADEMY_NAMES[id] + ' · ' + c[1] + (soon ? ' · kurikulum disusun' : modules ? ' · ' + modules + ' modul' : '');
-      const tag = id === cat.start ? '<span class="academy-card-badge">Mulai di sini</span>' : soon ? '<span class="academy-card-badge is-soon">Segera hadir</span>' : '';
-      // Label "Mulai di sini"/"Segera hadir" menempel di pojok kartu supaya tidak
-      // menambah tinggi; baris kedua cukup peran (modul ada di panel & tooltip).
-      main.innerHTML = `${tag}<span class="academy-card-icon">${icon(c[3])}</span>
-        <span class="academy-card-text"><strong class="academy-card-name">${esc(ACADEMY_NAMES[id])}</strong></span>`;
-      main.addEventListener('click', () => select(id));
-      const go = document.createElement('button');
-      go.type = 'button'; go.className = 'academy-card-go'; go.disabled = soon;
-      go.innerHTML = soon ? 'Segera' : 'Masuk <span aria-hidden="true">↗</span>';
-      go.setAttribute('aria-label', soon ? ACADEMY_NAMES[id] + ' segera hadir' : 'Masuk ' + ACADEMY_NAMES[id]);
-      go.addEventListener('click', () => { if (!soon) window.openJalur?.(id); });
-      card.append(main, go); choices.append(card);
+  kepala.append(guide); pane.append(kepala, choices); picker.append(pane);
+  choices.setAttribute('aria-label', 'Pilih Academy');
+  cats.forEach(cat => cat.ids.forEach(id => {
+    const c = careers[id], soon = isSoon(id);
+    const card = document.createElement('article');
+    card.className = 'academy-card' + (soon ? ' is-soon' : ''); card.dataset.card = id; card.dataset.category = cat.id;
+    card.style.setProperty('--c', c[2]);
+    const main = document.createElement('button');
+    main.type = 'button'; main.className = 'academy-card-main'; main.dataset.academy = id; main.setAttribute('aria-pressed', 'false');
+    main.setAttribute('aria-label', ACADEMY_NAMES[id] + (soon ? ', segera hadir' : ''));
+    main.innerHTML = `<span class="academy-card-icon">${icon(c[3])}</span><strong class="academy-card-name">${esc(namaPendek(id))}</strong>`;
+    main.addEventListener('click', () => {
+      if (selected === id && !soon && card.dataset.sentuh) { window.openJalur?.(id); return; }
+      choices.querySelectorAll('[data-sentuh]').forEach(k => delete k.dataset.sentuh);
+      card.dataset.sentuh = '1'; select(id);
     });
-  });
+    card.append(main); choices.append(card);
+  }));
   // Kolom cari: menyaring Academy dan peran kerja di semua kategori.
   // Indeks dibuat saat pertama mengetik; hasil hanya dirakit bila ada kata
   // kunci, jadi beranda tidak menambah banyak elemen.
@@ -235,7 +217,7 @@
   q.placeholder = 'Cari Academy atau peran';
   q.setAttribute('aria-label', 'Cari Academy atau peran kerja'); q.setAttribute('aria-controls', 'academy-hasil');
   const hasil = document.createElement('div'); hasil.id = 'academy-hasil'; hasil.className = 'academy-hasil'; hasil.hidden = true;
-  search.append(q); pane.prepend(search); pane.append(hasil);
+  search.append(q); kepala.append(search); pane.append(hasil);
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   let indeks = null;
   const buatIndeks = () => {
@@ -295,37 +277,7 @@
     e.preventDefault(); e.stopPropagation();
     if (e.key === 'ArrowUp' && i === 0) q.focus(); else bs[Math.min(bs.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
   });
-  tabs.addEventListener('click', () => { if (q.value) { q.value = ''; tampilkanHasil(); } }, true);
   window.esaLobbyCari = teks => { q.value = teks || ''; tampilkanHasil(); };
-  function renderGuide(cat) {
-    guide.innerHTML = `<span class="academy-picker-step"><b>2</b> <span class="academy-step-verb">Pilih</span> Academy <span class="academy-guide-cat">· ${esc(cat.name)}</span></span>`;
-  }
-  function showCategory(catId) {
-    if (catId === activeCat) return;
-    activeCat = catId;
-    const cat = cats.find(c => c.id === catId) || cats[0];
-    tabs.querySelectorAll('.academy-cat').forEach(tab => {
-      const on = tab.dataset.category === catId;
-      tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
-      // Geser kategori aktif ke tampilan hanya di dalam daftarnya (bukan halaman).
-      if (on && tabs.scrollHeight > tabs.clientHeight + 1) tabs.scrollTo({ top: tab.offsetTop - (tabs.clientHeight - tab.offsetHeight) / 2, behavior: 'smooth' });
-      if (on && tabs.scrollWidth > tabs.clientWidth + 1) tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
-    });
-    choices.querySelectorAll('.academy-card').forEach(card => { card.hidden = card.dataset.category !== catId; });
-    choices.setAttribute('aria-label', 'Pilih Academy · ' + cat.name);
-    renderGuide(cat);
-    choices.classList.remove('is-switching'); void choices.offsetWidth; choices.classList.add('is-switching');
-  }
-  // Panah atas/bawah (dan kiri/kanan) di daftar kategori berpindah kategori.
-  tabs.addEventListener('keydown', e => {
-    const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!dir) return;
-    e.preventDefault();
-    const i = cats.findIndex(c => c.id === activeCat);
-    const next = cats[(i + dir + cats.length) % cats.length];
-    tabs.querySelector(`[data-category="${next.id}"]`)?.click();
-    tabs.querySelector(`[data-category="${next.id}"]`)?.focus({ preventScroll: true });
-  });
   document.getElementById('academy-prev').addEventListener('click', () => select(ids[(ids.indexOf(selected) + ids.length - 1) % ids.length]));
   document.getElementById('academy-next').addEventListener('click', () => select(ids[(ids.indexOf(selected) + 1) % ids.length]));
   // "Masuk Academy" opens the curriculum of the Academy currently on stage.
@@ -334,16 +286,53 @@
   function updateMotion() {
     stage.classList.toggle('is-paused', paused || !visible || document.hidden || reduced.matches);
     lobby.classList.toggle('motion-paused', paused || document.hidden || reduced.matches);
+    window.esaSuaraLobi?.jeda(!visible || document.hidden);
     motion.setAttribute('aria-pressed', String(paused));
     motion.setAttribute('aria-label', paused ? 'Lanjutkan animasi' : 'Jeda animasi');
     motion.textContent = paused ? '▷' : 'Ⅱ';
   }
+  // Karakter ikut melirik arah penunjuk, dan melompat kecil saat diklik.
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let jadwal = 0;
+    stage.addEventListener('pointermove', e => {
+      if (jadwal || reduced.matches || paused) return;
+      jadwal = requestAnimationFrame(() => {
+        jadwal = 0; const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        stage.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+    });
+    stage.addEventListener('pointerleave', () => { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
+  }
+  world.addEventListener('click', () => {
+    const e = world.querySelector('.engineer'); if (!e) return;
+    e.classList.remove('is-lompat'); void e.getBoundingClientRect(); e.classList.add('is-lompat');
+    window.esaSuaraLobi?.nada(careers[selected]);
+  });
+  // Suara panggung. Peramban hanya mengizinkan bunyi setelah pengguna mengklik,
+  // jadi suara mati sampai tombolnya ditekan; berkasnya baru diunduh saat itu.
+  const suara = document.getElementById('suara-toggle');
+  function tandaiSuara(nyala) {
+    suara.setAttribute('aria-pressed', String(nyala)); suara.classList.toggle('is-nyala', nyala);
+    suara.querySelector('span').textContent = nyala ? 'Suara nyala' : 'Nyalakan suara';
+  }
+  const muatSuara = () => window.esaSuaraLobi ? Promise.resolve() : new Promise((ok, gagal) => {
+    const s = document.createElement('script'); s.src = '/lobby-suara.js?v=1'; s.onload = ok; s.onerror = gagal; document.head.append(s);
+  });
+  let suaraNyala = false;
+  suara.addEventListener('click', () => {
+    suaraNyala = !suaraNyala; tandaiSuara(suaraNyala);
+    muatSuara().then(() => { if (suaraNyala) window.esaSuaraLobi.nyala(selected, careers[selected]); else window.esaSuaraLobi.mati(); updateMotion(); })
+      .catch(() => { suaraNyala = false; tandaiSuara(false); });
+  });
   motion.addEventListener('click', () => { paused = !paused; save('esa-lobby-paused', String(paused)); updateMotion(); });
   // Stop all offscreen motion, including decorative equipment, to avoid idle work.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting; updateMotion();
     }, { threshold: 0 }).observe(stage);
+    // Tombol melayang menyingkir di ponsel selama 24 ubin terlihat (CSS).
+    new IntersectionObserver(entries => document.body.classList.toggle('esa-lobi-tampak', entries[0].isIntersecting)).observe(picker);
   }
   document.addEventListener('visibilitychange', updateMotion);
   reduced.addEventListener?.('change', updateMotion);

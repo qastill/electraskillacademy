@@ -745,7 +745,7 @@ window.FAQ_DATA = [
   { cat: 'Akun', q: 'Saya lupa cara akses akun Google/LinkedIn lama, gimana?',
     a: 'Pakai opsi <strong>Magic Link</strong>: di modal login, scroll ke bawah, klik <em>"Kirim Magic Link ke Email"</em>. Cek inbox, klik link, otomatis login dengan email yang sama. Progress + sertifikat lama tetap kebawa selama email-nya sama.' },
   { cat: 'Akun', q: 'Kalau ganti device, progress saya hilang?',
-    a: 'Tidak. Progress (modul lulus, sertifikat, XP) tersimpan di akun Anda di server Supabase. Login dengan email yang sama di device manapun, progress otomatis ter-load.' },
+    a: 'Tidak. Progress (modul lulus dan sertifikat) tersimpan di akun Anda di server Supabase. Login dengan email yang sama di device manapun, progress otomatis ter-load.' },
   { cat: 'Akun', q: 'Logout = data hilang?',
     a: 'Tidak. Saat logout, hanya token autentikasi yang dihapus. Progress lokal + data di server tetap aman. Login lagi nanti, semua kembali utuh.' },
 

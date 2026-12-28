@@ -424,10 +424,16 @@
   // Kepala langkah materi: tombol kembali, judul, dan sakelar Teori/Praktik
   // supaya peserta bisa berpindah tanpa kembali ke layar pilihan.
   // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?} (aksi) }
+  // Bagian ("· Teori") tetap terbaca pembaca layar, tetapi di layar cukup sakelarnya.
+  const judulKepala = o => {
+    const i = o.sakelar && o.bagian !== 'program' ? o.judul.lastIndexOf(' · ') : -1;
+    return i < 0 ? esc(o.judul) : `${esc(o.judul.slice(0, i))}<span class="jl-kepala-bagian">${esc(o.judul.slice(i))}</span>`;
+  };
   window.esaJalurKepalaMateri = o => `
     <header class="jl-kepala">
+      ${o.trackId ? `<img class="jl-kepala-seni" src="/track-art/${o.trackId.toLowerCase()}.webp" alt="" aria-hidden="true">` : ''}
       <button type="button" class="jl-kembali jl-kembali-terang" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>
-      <div class="jl-kepala-teks"><span class="journey-eyebrow">${esc(o.eyebrow || '')}</span><h2 id="jl-judul" tabindex="-1">${esc(o.judul)}</h2></div>
+      <div class="jl-kepala-teks"><span class="journey-eyebrow">${esc(o.eyebrow || '')}</span><h2 id="jl-judul" tabindex="-1">${judulKepala(o)}</h2></div>
       ${o.sakelar ? `<div class="jl-sakelar" role="group" aria-label="Pindah bagian">
         ${['teori', 'praktik', ...(o.sakelar.proyek ? ['proyek'] : [])].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik', proyek: 'Proyek' }[b]}</span></button>`).join('')}
       </div>` : ''}

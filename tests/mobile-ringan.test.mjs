@@ -46,25 +46,20 @@ const nodeBeranda = await nodes();
 // kembalinya perakitan grid di beranda langsung ketahuan.
 cek('beranda: DOM < 10.000 node (grid Labs/Talent tidak dirakit)', nodeBeranda < 10000, `${nodeBeranda} node`);
 cek('beranda: tanpa overflow horizontal', (await overflow()) <= 0);
-// Lobby kini berupa rel kategori + daftar kartu (bukan lagi grid ikon 4 kolom).
-// Yang dijaga tetap sama: setiap Academy terjangkau di ponsel, dan setiap
-// target sentuh yang tampil minimal 44 px (pedoman Apple/WCAG 2.5.5).
+// Lobby menampilkan semua Academy sekaligus sebagai ubin kecil, tanpa langkah
+// "pilih bidang". Yang dijaga tetap sama: setiap Academy terjangkau di ponsel,
+// dan setiap target sentuh minimal 44 px (pedoman Apple/WCAG 2.5.5).
 const jumlahAcademy = await p.evaluate(() => Object.keys(window.ACADEMY_NAMES).length);
 const lobby = await p.evaluate(async () => {
   const ukur = el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; };
   const tampil = el => el.offsetParent !== null;
   const terjangkau = new Set(), target = [];
-  for (const tab of document.querySelectorAll('.academy-cats .academy-cat')) {
-    target.push(ukur(tab));
-    tab.click();
-    await new Promise(r => setTimeout(r, 450));
-    for (const k of document.querySelectorAll('.academy-choices .academy-card')) if (tampil(k)) terjangkau.add(k.dataset.card);
-    for (const b of document.querySelectorAll('.academy-choices button')) if (tampil(b)) target.push(ukur(b));
-  }
+  for (const k of document.querySelectorAll('.academy-choices .academy-card')) if (tampil(k)) terjangkau.add(k.dataset.card);
+  for (const b of document.querySelectorAll('.academy-choices button, .academy-enter, .suara-toggle, .motion-toggle, .career-stage .stage-nav')) if (tampil(b)) target.push(ukur(b));
   return { kartu: document.querySelectorAll('.academy-choices .academy-card').length, terjangkau: terjangkau.size, target };
 });
 const kecil = lobby.target.filter(([w, h]) => w < 44 || h < 44);
-cek(`lobby: ${jumlahAcademy} Academy punya kartu dan semuanya terjangkau lewat kategori`, lobby.kartu === jumlahAcademy && lobby.terjangkau === jumlahAcademy, `${lobby.kartu} kartu, ${lobby.terjangkau} terjangkau`);
+cek(`lobby: ${jumlahAcademy} Academy punya kartu dan semuanya langsung terlihat`, lobby.kartu === jumlahAcademy && lobby.terjangkau === jumlahAcademy, `${lobby.kartu} kartu, ${lobby.terjangkau} terjangkau`);
 cek('lobby: semua tombol yang tampil ≥ 44 × 44 px', lobby.target.length > 0 && kecil.length === 0, `${lobby.target.length} target, terkecil ${Math.min(...lobby.target.map(t => Math.min(...t)))} px`);
 
 unduhan.length = 0;
