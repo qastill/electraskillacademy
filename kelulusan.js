@@ -7,7 +7,8 @@
 
    Satuan kelulusan:
      - jalur skema/paket (Energy Audit S6, ISO S24): per skema/paket,
-       mis. "S6_L3" = Manajer Energi;
+       mis. "S6_L3" = Manajer Energi. Modul versi GIZ di Auditor Energi
+       (m.giz) opsional dan tidak dihitung;
      - Academy lain (kurikulum per peran, kurikulum-peran.js): per PERAN
        KERJA, mis. "S1_P1" = Teknisi Instalasi Bangunan. Bekal dasar,
        pendalaman, dan kit profesi di dalam peran bersifat opsional dan
@@ -80,7 +81,8 @@
   function modulTingkat(t, l) {
     if (typeof CURRICULUM === 'undefined') return [];
     if (l === 'L1' || l === 'L2') return CURRICULUM[l] || [];
-    return (CURRICULUM[t] || []).filter((m) => m.level === l);
+    // Modul versi GIZ di Auditor Energi opsional: tidak menahan sertifikat.
+    return (CURRICULUM[t] || []).filter((m) => m.level === l && !m.giz);
   }
   // Peran kerja dari kurikulum per peran. Skema/paket asli (S6, S24) juga
   // bertipe 'peran' di sana tetapi tanpa unit kerja: itu tetap diperlakukan

@@ -40,7 +40,7 @@
     if (kartu.length <= k || el.matches('details.esa-ops')) return [el];
     var hasil = [el];
     var total = Math.ceil(kartu.length / k);
-    var kepala = el.querySelector('.esa-kp-head, .esa-giz-head');
+    var kepala = el.querySelector('.esa-kp-head');
     var tandai = function (node, i) {
       var kecil = node.querySelector('.esa-kp-teks small');
       if (kecil) {
@@ -75,12 +75,11 @@
   function label(el) {
     if (el.matches('details.esa-ops')) {
       var id = el.dataset.ops;
-      return { teks: id === 'dasar' ? 'Bekal' : id === 'kit' ? 'Kit' : 'Lanjut', nama: (el.querySelector('.esa-ops-teks b') || {}).textContent || 'Opsional', opsional: true };
+      return { teks: id === 'dasar' ? 'Bekal' : id === 'kit' ? 'Kit' : id === 'giz' ? 'GIZ' : 'Lanjut', nama: (el.querySelector('.esa-ops-teks b') || {}).textContent || 'Opsional', opsional: true };
     }
     var no = el.querySelector('.esa-kp-no');
-    var judul = el.querySelector('.esa-kp-teks h4, .esa-giz-head h4');
+    var judul = el.querySelector('.esa-kp-teks h4');
     if (no) return { teks: no.textContent.trim(), nama: judul ? judul.textContent.trim() : '' };
-    if (el.querySelector('.esa-giz-head')) return { teks: 'GIZ', nama: judul ? judul.textContent.trim() : 'Versi GIZ' };
     return { teks: '', nama: 'Modul' };
   }
 
@@ -96,17 +95,6 @@
     for (var i = 0; i < anak.length; i++) {
       var el = anak[i];
       if (el === kepalaPanel || el.matches('.lvlpanel-foot, .crs-empty, .esa-ops-kepala')) continue;
-      if (el.matches('.esa-giz-head')) {
-        // Kepala GIZ + grid sesudahnya jadi satu kelompok.
-        var bungkus = document.createElement('div');
-        bungkus.className = 'esa-deck-giz';
-        panel.insertBefore(bungkus, el);
-        bungkus.appendChild(el);
-        var grid = anak[i + 1];
-        if (grid && grid.matches('.crs-grid')) { bungkus.appendChild(grid); i++; }
-        kelompok.push(bungkus);
-        continue;
-      }
       if (el.matches('details.esa-ops, section.esa-kp, .crs-grid')) kelompok.push(el);
     }
     var semuaKartu = kelompok.reduce(function (n, g) { return n + kartuDi(g).length; }, 0);
@@ -120,6 +108,7 @@
 
     var deck = document.createElement('div');
     deck.className = 'esa-deck';
+    deck.style.setProperty('--kol', k);
     deck.innerHTML = '<div class="esa-deck-bar">'
       + '<button type="button" class="esa-deck-prev" aria-label="Slide sebelumnya">‹</button>'
       + '<div class="esa-deck-chips" role="tablist" aria-label="Pilih unit"></div>'
