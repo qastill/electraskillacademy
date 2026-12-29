@@ -194,7 +194,7 @@
     unit.forEach(function (u) { u.classList.add('hal-sembunyi'); });
     unit.forEach(function (u) {
       isiHal.push(u); u.classList.remove('hal-sembunyi'); kosongkan(isi);
-      if (isi.offsetHeight <= batas + 1 || isiHal.length < 2) return;
+      if (isi.offsetHeight <= batas - 1 || isiHal.length < 2) return;
       // Tidak muat: halaman ditutup; judul di ujung halaman ikut pindah.
       var pindah = [isiHal.pop()];
       while (isiHal.length > 1 && isiHal[isiHal.length - 1].matches(JUDUL)) pindah.unshift(isiHal.pop());
@@ -230,7 +230,7 @@
     // Blok utuh yang sedikit lebih tinggi dari layar dikecilkan seperlunya.
     baca.isi.style.zoom = '';
     var lebih = baca.isi.offsetHeight / baca.batas;
-    if (lebih > 1.002) baca.isi.style.zoom = Math.max(0.78, 0.985 / lebih).toFixed(3);
+    if (lebih > 1) baca.isi.style.zoom = Math.max(0.78, 0.985 / lebih).toFixed(3);
     baca.tempat.scrollTop = 0;
     bilah();
   }

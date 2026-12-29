@@ -81,7 +81,10 @@ if (BASE) {
         esaPop(id);
         await new Promise((s) => setTimeout(s, 250));
         const d = document.querySelector('dialog.esa-pop[open]');
-        const peta = d && [...d.querySelectorAll('.esa-mindwrap svg, .esa-mindtree')].some((e) => e.getBoundingClientRect().height > 80);
+        // Isi bab dibagi per halaman di layar lebar: balik halamannya sampai mind map tampak.
+        const tampak = () => !!d && [...d.querySelectorAll('.esa-mindwrap svg, .esa-mindtree')].some((e) => e.getBoundingClientRect().height > 80);
+        for (let i = 0; i < 20 && d && !tampak() && d.querySelector('.esa-pop-nav.sesudah span').textContent.startsWith('Lanjut'); i++) esaPopGeser(1);
+        const peta = tampak();
         const geser = d ? d.scrollWidth - d.clientWidth : 99;
         esaPopTutup();
         await new Promise((s) => setTimeout(s, 60));
