@@ -1,7 +1,7 @@
 // Penjaga peta video YouTube. Dijalankan: node tests/youtube-map.test.mjs
 //
 // data/youtube-map.js menentukan modul mana yang videonya diambil dari YouTube.
-// Isinya MENANG atas videoUrl Google Drive di data/module-media.js (lihat
+// Isinya cadangan bila modul tidak punya berkas Google Drive yang hidup (lihat
 // esaResolveModuleMedia() di index.html), jadi satu baris yang salah di sini
 // langsung membuat sebuah modul memutar video yang keliru — atau tidak memutar
 // apa pun.

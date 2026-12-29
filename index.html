@@ -1063,7 +1063,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(max-width:640px){.esa-aj-grup small{display:none}.esa-materi ol.esa-aj-rute{grid-template-columns:1fr}.esa-aj-tk{padding:14px 14px 2px}}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
-<link rel="stylesheet" href="/modul-desain.css?v=4">
+<link rel="stylesheet" href="/modul-desain.css?v=5">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -6755,6 +6755,71 @@ function esaPasangVideoPilihan(wrap, media, module, sampul) {
       '<a class="embed-btn" href="' + media.videoUrl + '" target="_blank" rel="noopener">Tonton di YouTube ↗</a></span>';
   wrap.parentElement.insertBefore(acts, wrap.nextSibling);
 }
+// Pemutar video utama halaman modul; mengembalikan media yang dipakai.
+function esaPasangVideoModul(module, code, trackId, levelId) {
+  const media = esaResolveModuleMedia(code);
+  const videoWrap = document.getElementById('video-player-wrap');
+  const moduleLocked = !media.publik && esaModuleLocked(code, levelId); // video publik kanal lain tidak dikunci
+  window.currentModuleLocked = moduleLocked;
+  if (videoWrap) {
+    const parsed = parseVideoEmbed(media.videoUrl);
+    // Bersihkan toolbar dari pembukaan modul sebelumnya
+    const oldActs = videoWrap.parentElement.querySelector('.embed-actions[data-embed="video"]');
+    if (oldActs) oldActs.remove();
+    // Jalur bermateri: video YouTube ditutup sampul seragam modul; pemutarnya baru
+    // dimuat saat sampul diklik, supaya thumbnail bawaan YouTube tidak tampil.
+    const sampul = esaJalurMateri(trackId) && media.videoSource === 'youtube' && window.MODULE_THUMBS && MODULE_THUMBS[code];
+    if (moduleLocked) {
+      // Terkunci: thumbnail asli tetap tampil, pemutarnya yang ditahan.
+      // Tautan "buka di tab baru" sengaja tidak dirender supaya URL video
+      // tidak bocor lewat markup.
+      videoWrap.innerHTML = esaLockedPanel({
+        thumb: esaMediaThumb(media, 'besar'),
+        badge: 'Video terkunci',
+        title: 'Aktifkan akses penuh untuk menonton',
+        desc: media.videoSource
+          ? 'Materi dan quiz tetap terbuka. Sekali bayar untuk semua video.'
+          : 'Video sedang disiapkan. Materi dan quiz sudah terbuka.'
+      });
+    } else if (media.publik) {
+      esaPasangVideoPilihan(videoWrap, media, module, sampul);
+    } else if (parsed) {
+      if (parsed.type === 'video') {
+        videoWrap.innerHTML = `<video src="${parsed.src}" controls controlsList="nodownload" playsinline></video>`;
+      } else {
+        videoWrap.innerHTML = sampul
+          ? esaSampulVideo(sampul, parsed.src, module.title)
+          : `<iframe src="${parsed.src}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      // Toolbar di bawah video — Fullscreen + Open in Drive (penting di HP).
+      const acts = document.createElement('div');
+      acts.className = 'embed-actions';
+      acts.dataset.embed = 'video';
+      acts.innerHTML = `
+        <span>Video · ${(module && module.title) ? module.title : 'Modul'}</span>
+        <span style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="embed-btn" onclick="esaFullscreenEmbed(this)" title="Layar penuh">⛶ Layar Penuh</button>
+          <a class="embed-btn" href="${media.videoUrl}" target="_blank" rel="noopener">${media.videoSource === 'youtube' ? 'Tonton di YouTube ↗' : 'Buka di Tab Baru ↗'}</a>
+        </span>`;
+      videoWrap.parentElement.insertBefore(acts, videoWrap.nextSibling);
+    } else {
+      // Video belum ada: sampul modul (kalau sudah ada) tetap dipasang, dengan
+      // label "segera hadir" di atasnya.
+      const soonThumb = esaMediaThumb(media, 'besar');
+      videoWrap.innerHTML = `
+        <div class="video-player video-placeholder" style="position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy-deep),var(--navy));display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          ${soonThumb ? esaThumbImg(soonThumb, 'video-soon-img') : ''}
+          <div class="video-soon-badge">Video segera hadir</div>
+        </div>
+      `;
+    }
+  }
+  if (!moduleLocked) esaPeriksaVideoDrive(code, media, function () {
+    esaPasangVideoModul(module, code, trackId, levelId);
+    esaVideoTerkait(code);
+  });
+  return media;
+}
 function esaPutarVideoTerkait(btn) {
   var li = btn.closest('.vt-item'), sec = btn.closest('.video-terkait');
   if (!li || !sec) return;
@@ -6803,6 +6868,8 @@ function esaResolveModuleMedia(code) {
   out.code = code;
   var entry = (typeof window.YOUTUBE_MAP !== 'undefined') ? window.YOUTUBE_MAP[code] : null;
   var id = esaYtId(entry);
+  // Berkas Drive yang ternyata hilang (esaPeriksaVideoDrive) dilewati.
+  if (out.videoUrl && (window.__esaDriveMati || {})[out.videoUrl]) delete out.videoUrl;
   if (out.videoUrl) {
     out.videoSource = /youtu\.?be/.test(out.videoUrl) ? 'youtube'
       : (/drive\.google\.com/.test(out.videoUrl) ? 'drive' : 'lain');
@@ -6829,6 +6896,22 @@ function esaResolveModuleMedia(code) {
   return out;
 }
 window.esaResolveModuleMedia = esaResolveModuleMedia;
+
+// Berkas Drive bisa dihapus atau dikunci pemiliknya kapan saja, dan pemutarnya
+// lalu berisi halaman galat Google. Gambar pratinjau berkas dimuat diam-diam:
+// bila gagal dan modul punya video YouTube, `ganti` dipanggil untuk memutar itu.
+function esaPeriksaVideoDrive(code, media, ganti) {
+  var m = media.videoSource === 'drive' && /\/d\/([\w-]+)/.exec(media.videoUrl);
+  if (!m || !(esaYtId((window.YOUTUBE_MAP || {})[code]) || (window.ESA_VIDEO_PILIHAN || {})[code])) return;
+  var uji = new Image();
+  uji.referrerPolicy = 'no-referrer';
+  uji.onerror = function () {
+    if (navigator.onLine === false) return;
+    (window.__esaDriveMati = window.__esaDriveMati || {})[media.videoUrl] = true;
+    if (currentModuleCode === code) ganti();
+  };
+  uji.src = 'https://lh3.googleusercontent.com/d/' + m[1] + '=w64';
+}
 
 // Modul yang ditandai gratis di YOUTUBE_MAP ({ id, gratis: true }) boleh
 // ditonton tanpa bayar — untuk video yang memang sudah publik di channel,
@@ -9062,8 +9145,8 @@ function openModul(code, trackId, levelId) {
     esaLoadModuleMedia(function () { openModul(code, trackId, levelId); });
     return;
   }
-  // Peta YouTube per modul — menimpa videoUrl Drive kalau modulnya sudah naik
-  // ke channel. Dimuat sekali, lalu render ulang.
+  // Peta YouTube per modul: cadangan bila modul tidak punya berkas di Drive.
+  // Dimuat sekali, lalu render ulang.
   if (typeof window.YOUTUBE_MAP === 'undefined') {
     esaLoadYoutubeMap(function () { openModul(code, trackId, levelId); });
     return;
@@ -9177,63 +9260,7 @@ function openModul(code, trackId, levelId) {
   renderLiveClassPanel(module, levelId, trackId, instructor);
 
   // === Inject VIDEO dari MODULE_MEDIA (Drive); YOUTUBE_MAP hanya cadangan ===
-  const media = esaResolveModuleMedia(code);
-  const videoWrap = document.getElementById('video-player-wrap');
-  const moduleLocked = !media.publik && esaModuleLocked(code, levelId); // video publik kanal lain tidak dikunci
-  window.currentModuleLocked = moduleLocked;
-  if (videoWrap) {
-    const parsed = parseVideoEmbed(media.videoUrl);
-    // Bersihkan toolbar dari pembukaan modul sebelumnya
-    const oldActs = videoWrap.parentElement.querySelector('.embed-actions[data-embed="video"]');
-    if (oldActs) oldActs.remove();
-    // Jalur bermateri: video YouTube ditutup sampul seragam modul; pemutarnya baru
-    // dimuat saat sampul diklik, supaya thumbnail bawaan YouTube tidak tampil.
-    const sampul = esaJalurMateri(trackId) && media.videoSource === 'youtube' && window.MODULE_THUMBS && MODULE_THUMBS[code];
-    if (moduleLocked) {
-      // Terkunci: thumbnail asli tetap tampil, pemutarnya yang ditahan.
-      // Tautan "buka di tab baru" sengaja tidak dirender supaya URL video
-      // tidak bocor lewat markup.
-      videoWrap.innerHTML = esaLockedPanel({
-        thumb: esaMediaThumb(media, 'besar'),
-        badge: 'Video terkunci',
-        title: 'Aktifkan akses penuh untuk menonton',
-        desc: media.videoSource
-          ? 'Materi dan quiz tetap terbuka. Sekali bayar untuk semua video.'
-          : 'Video sedang disiapkan. Materi dan quiz sudah terbuka.'
-      });
-    } else if (media.publik) {
-      esaPasangVideoPilihan(videoWrap, media, module, sampul);
-    } else if (parsed) {
-      if (parsed.type === 'video') {
-        videoWrap.innerHTML = `<video src="${parsed.src}" controls controlsList="nodownload" playsinline></video>`;
-      } else {
-        videoWrap.innerHTML = sampul
-          ? esaSampulVideo(sampul, parsed.src, module.title)
-          : `<iframe src="${parsed.src}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      }
-      // Toolbar di bawah video — Fullscreen + Open in Drive (penting di HP).
-      const acts = document.createElement('div');
-      acts.className = 'embed-actions';
-      acts.dataset.embed = 'video';
-      acts.innerHTML = `
-        <span>Video · ${(module && module.title) ? module.title : 'Modul'}</span>
-        <span style="display:inline-flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="embed-btn" onclick="esaFullscreenEmbed(this)" title="Layar penuh">⛶ Layar Penuh</button>
-          <a class="embed-btn" href="${media.videoUrl}" target="_blank" rel="noopener">${media.videoSource === 'youtube' ? 'Tonton di YouTube ↗' : 'Buka di Tab Baru ↗'}</a>
-        </span>`;
-      videoWrap.parentElement.insertBefore(acts, videoWrap.nextSibling);
-    } else {
-      // Video belum ada: sampul modul (kalau sudah ada) tetap dipasang, dengan
-      // label "segera hadir" di atasnya.
-      const soonThumb = esaMediaThumb(media, 'besar');
-      videoWrap.innerHTML = `
-        <div class="video-player video-placeholder" style="position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy-deep),var(--navy));display:flex;align-items:center;justify-content:center;overflow:hidden;">
-          ${soonThumb ? esaThumbImg(soonThumb, 'video-soon-img') : ''}
-          <div class="video-soon-badge">Video segera hadir</div>
-        </div>
-      `;
-    }
-  }
+  const media = esaPasangVideoModul(module, code, trackId, levelId);
   // Video pendukung YouTube di bawah video utama (publik, tanpa kunci).
   esaVideoTerkait(code);
 
