@@ -29,7 +29,7 @@ const tampil = [...new Set(vm.runInContext('Object.values(CURRICULUM).flat().map
 const electra = (k) => !!((MEDIA[k] && MEDIA[k].videoUrl) || (c.YOUTUBE_MAP || {})[k]);
 
 // Tidak ada sumber yang memastikan bahasanya, jadi tidak ditebak di halaman.
-const BAHASA_BELUM_PASTI = new Set(['4F.07', '4F.10', '4F.13', '4F.18', '4F.20', '4F.21', '4F.22']);
+const BAHASA_BELUM_PASTI = new Set(['3G.18', '3G.20', '4F.07', '4F.10', '4F.13', '4F.18', '4F.20', '4F.21', '4F.22']);
 const kode = Object.keys(P);
 assert(kode.length >= 460, `video pilihan terisi (${kode.length})`);
 for (const [k, v] of Object.entries(P)) {
