@@ -682,3 +682,251 @@
 #view-modul .embed-actions { background: #fff; color: var(--d-ink-3); }
 #view-modul .embed-btn { color: #7a5c1e; border-color: #b8934a; }
 #view-modul .embed-btn:hover { background: #f7efdc; color: #5c4312; border-color: #7a5c1e; }
+
+/* ---------- 13. Satu layar: kuis, materi, pembaca bab (modul-layar.js) --- */
+/* Kuis: satu soal per layar, di semua ukuran layar. */
+#view-modul .quiz-list { max-height: none; }
+#view-modul .quiz-list > .quiz-item:not(.kini),
+#view-modul .quiz-list > .quiz-tahap:not(.kini) { display: none; }
+#view-modul .quiz-item { outline: none; margin-bottom: 0; }
+#view-modul .quiz-nomor { display: flex; flex-wrap: wrap; gap: 6px; }
+#view-modul .quiz-nomor button {
+  width: 34px; height: 34px; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(26, 29, 46, 0.18); background: #fff; color: var(--d-ink-2);
+  font: 600 13.5px/1 var(--d-sans); font-variant-numeric: tabular-nums; transition: background 0.15s, border-color 0.15s;
+}
+#view-modul .quiz-nomor button:hover { border-color: var(--d-gold-600); background: var(--d-cream); }
+#view-modul .quiz-nomor .is-benar { background: #e3f4ec; border-color: #5bb58c; color: #06603f; }
+#view-modul .quiz-nomor .is-salah { background: #fbe9e6; border-color: #d98a7f; color: #8f2418; }
+#view-modul .quiz-nomor .is-kini { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--d-navy-900); }
+#view-modul .quiz-nomor .is-kini:not(.is-benar):not(.is-salah) { background: var(--d-navy-900); border-color: var(--d-navy-900); color: #f3e2b8; }
+#view-modul .quiz-langkah { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 28px 22px; }
+#view-modul .quiz-posisi { font: 600 13.5px/1.3 var(--d-sans); color: var(--d-ink-3); font-variant-numeric: tabular-nums; }
+#view-modul .quiz-geser {
+  min-height: 44px; padding: 0 20px; border-radius: 10px; cursor: pointer; border: 1px solid rgba(26, 29, 46, 0.18);
+  background: #fff; color: var(--d-ink); font: 600 14.5px/1.2 var(--d-sans);
+}
+#view-modul .quiz-geser:hover:not([disabled]) { background: var(--d-cream); }
+#view-modul .quiz-geser.utama { background: var(--d-navy-900); border-color: var(--d-navy-900); color: #f3e2b8; }
+#view-modul .quiz-geser.utama:hover { background: var(--d-navy-700); }
+#view-modul .quiz-geser[disabled] { opacity: 0.4; cursor: default; }
+#view-modul :is(.quiz-nomor button, .quiz-geser, .esa-lihat button):focus-visible { outline: 3px solid var(--d-gold-500); outline-offset: 2px; }
+/* Lingkar denyut terpotong tepi bilah tab, jadi tab berdenyut lewat warnanya. */
+@keyframes esa-denyut-tab { 50% { background-color: #f6e6c4; } }
+#view-modul .modul-tab.esa-denyut { animation: esa-denyut-tab 1.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #view-modul .modul-tab.esa-denyut { animation: none; background-color: #f6e6c4; } }
+/* Mind map di tab Materi hanya untuk layar lebar; di HP ada di Bab 1. */
+.esa-lihat { display: none; }
+.hal-sembunyi { display: none !important; }
+.esa-hal-titik { display: none; }
+
+@media (max-width: 640px) {
+  #view-modul .quiz-list { padding: 14px 12px 6px; }
+  #view-modul .quiz-item { padding: 16px 14px; }
+  /* Kepala kuis ringkas supaya soal dan tombolnya muat selayar. */
+  #view-modul .quiz-header { padding: 0 14px 12px; gap: 10px; }
+  #view-modul :is(.quiz-header-info h3, .quiz-cicil-status) { display: none; }
+  #view-modul .quiz-header-info p { font-size: 13px; }
+  #view-modul .quiz-progress { padding: 6px 12px; }
+  #view-modul .quiz-nomor { width: 100%; flex-wrap: nowrap; gap: 5px; }
+  #view-modul .quiz-nomor button { flex: 1 1 0; min-width: 0; width: auto; height: 40px; }
+  #view-modul .quiz-langkah { padding: 8px 12px 16px; }
+  #view-modul .quiz-geser { flex: 1 1 0; padding: 0 8px; font-size: 14px; white-space: nowrap; }
+  #view-modul .quiz-posisi { display: none; }
+}
+
+@media (min-width: 901px) and (min-height: 560px) {
+  /* Halaman modul setinggi layar: kepala tipis, isi, bilah bawah. */
+  #view-modul.active {
+    --bilah: 62px; --kepala: 60px;
+    position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+  }
+  #view-modul > .footer { display: none; }
+  #view-modul .detail-nav { flex: none; height: var(--kepala); padding: 0 20px; box-sizing: border-box; }
+  #view-modul .detail-nav-center { display: none; }
+  #view-modul .detail-nav-right { gap: 16px; }
+  #view-modul .detail-nav-back { letter-spacing: 0.02em; text-transform: none; font-size: 13.5px; }
+  /* Judul modul naik ke kepala halaman, di antara logo dan tombol Kembali. */
+  #view-modul .modul-hero {
+    position: absolute; z-index: 101; top: 0; left: 268px; right: 360px; height: var(--kepala);
+    display: flex; align-items: center; padding: 0 !important; background: none !important; border: 0 !important; pointer-events: none;
+  }
+  #view-modul .modul-hero::after { content: none; }
+  #view-modul .modul-hero-inner { width: 100%; max-width: none !important; min-width: 0; margin: 0 !important; padding: 0 0 0 20px !important; border-left: 1px solid rgba(26, 29, 46, 0.14); }
+  #view-modul .modul-breadcrumb { display: block; margin: 0 0 3px !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--d-gold-700) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: auto; }
+  #view-modul .modul-breadcrumb a:hover { color: var(--d-ink) !important; }
+  #view-modul .modul-title { margin: 0 !important; font-size: 21px !important; line-height: 1.2 !important; color: var(--d-ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #view-modul .modul-main { position: relative; flex: 1 1 0; min-height: 0; padding: 0 0 var(--bilah) !important; }
+  #view-modul .modul-main .modul-main-inner {
+    height: 100%; box-sizing: border-box; max-width: none !important; padding: 14px 16px !important; gap: 14px !important;
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 24vw, 420px) !important; grid-template-rows: minmax(0, 1fr); align-items: stretch !important;
+  }
+  #view-modul .modul-main-inner > div:first-child { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  #view-modul .modul-tabs { flex: none; min-height: 50px; }
+  #view-modul .modul-tab { padding: 15px 14px 13px !important; }
+  #view-modul .modul-panel.active { flex: 1 1 0; min-height: 0; overflow: auto; }
+  #view-modul .modul-main .modul-main-inner .modul-side { display: block; min-width: 0; }
+  #view-modul .modul-side { position: static; min-height: 0; max-height: none; height: 100%; }
+  #view-modul .modul-side .ai-tutor-sidebar { position: static !important; height: 100%; min-height: 0; max-height: none !important; }
+  #view-modul .ai-tutor-header { padding: 10px 16px !important; }
+  #view-modul .ai-tutor-suggestions { flex-wrap: nowrap !important; overflow-x: auto; padding: 10px 14px !important; }
+
+  /* Bilah bawah selebar layar: pindah modul, atau pindah soal di tab Quiz.
+     Tombol mengambang duduk di ujungnya, jadi tidak menutupi isi. */
+  #view-modul :is(.modul-footer-nav, .quiz-langkah) {
+    position: absolute !important; left: 0; right: 0; bottom: 0; z-index: 2; height: var(--bilah); box-sizing: border-box;
+    display: flex; flex-wrap: nowrap !important; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 0 88px 0 150px !important; border-top: 1px solid var(--d-line) !important; background: #fcfbf8 !important;
+  }
+  #view-modul .quiz-langkah { justify-content: center; }
+  #view-modul .quiz-posisi { min-width: 130px; text-align: center; }
+  #view-modul .quiz-geser { min-width: 150px; }
+  #view-modul:has(#panel-quiz.active) .modul-footer-nav { display: none !important; }
+  #view-modul .modul-nav-hint { order: 1; flex: 1 1 0; text-align: right; }
+  #view-modul #modul-nav-next { order: 2; }
+  body:has(#view-modul.active) .esa-fab-wa { right: 16px; bottom: 8px; width: 46px; height: 46px; animation: none; }
+  body:has(#view-modul.active) .eai-fab { left: 16px; bottom: 8px; }
+  body:has(#view-modul.active) > .pmd-dok { left: 80px; bottom: 4px; }
+  body:has(#view-modul.active) > .pmd-dok .pmd-orang, body:has(#view-modul.active) > .pmd-dok .pmd-orang svg { width: 52px; height: 52px; }
+  body:has(#view-modul.active) > .pmd-dok .pmd-suara { left: 36px; top: -8px; }
+  body:has(#view-modul.active) > .pmd-dok .pmd-balon { position: absolute; left: -62px; bottom: 66px; width: max-content; max-width: 260px; transform-origin: 78px 100%; }
+  body:has(#view-modul.active) > .pmd-dok .pmd-balon:before { left: 80px; bottom: -11px; border-width: 12px 9px 0 5px; border-color: #fffdf7 transparent transparent; }
+  body:has(#view-modul.active) #esa-fab-admin { right: 72px !important; bottom: 10px !important; }
+
+  /* Video mengisi kartu; keterangan di bawahnya digulir di dalam kartu. */
+  #view-modul #panel-video .video-player-wrap { aspect-ratio: auto; height: calc(100% - 74px); min-height: 240px; padding: 0; }
+
+  /* Kelas langsung: ikon hiasan dilepas supaya tombol daftarnya langsung terlihat. */
+  #view-modul #liveclass-content div[style*="width:72px;height:72px"] { display: none !important; }
+
+  /* Kuis: soal di kiri, pilihan di kanan, pembahasan selebar kartu. */
+  #view-modul #panel-quiz.active { display: flex !important; flex-direction: column; overflow: hidden; }
+  #view-modul .quiz-header { flex: none; padding: 10px 20px; gap: 8px 18px; }
+  #view-modul .quiz-header-info { display: contents; }
+  #view-modul .quiz-header-info h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #view-modul .quiz-header-info > p:not(.quiz-source-note):not(.quiz-cicil-note) { order: 3; margin: 0; }
+  #view-modul .quiz-nomor { order: 1; }
+  #view-modul .quiz-progress { order: 2; margin-left: auto; }
+  #view-modul .quiz-header :is(.quiz-source-note, .quiz-cicil-note) { order: 4; flex: 1 0 100%; max-width: none; margin: 0; padding: 6px 12px; }
+  #view-modul .quiz-list { flex: 1 1 0; min-height: 0; overflow: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; }
+  #view-modul .quiz-tahap { flex: none; display: flex; gap: 12px; margin: 0; padding: 7px 12px; border-radius: 10px; }
+  #view-modul .quiz-item {
+    --u: 1; flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto;
+    align-content: center; gap: calc(18px * var(--u)) clamp(20px, 3vw, 52px); padding: 0; border: 0; background: none;
+  }
+  #view-modul .quiz-item[data-rapat="1"] { --u: 0.92; }
+  #view-modul .quiz-item[data-rapat="2"] { --u: 0.85; }
+  #view-modul .quiz-item[data-rapat="3"] { --u: 0.78; }
+  #view-modul .quiz-item[data-rapat="4"] { --u: 0.72; }
+  #view-modul .quiz-tanya { align-self: center; min-width: 0; }
+  #view-modul .quiz-q-num { margin-bottom: calc(10px * var(--u)); font-size: 12px; }
+  #view-modul .quiz-q-text { font-size: max(14px, calc(clamp(17px, 1.35vw, 23px) * var(--u))); line-height: 1.45; margin-bottom: calc(16px * var(--u)); text-wrap: pretty; }
+  #view-modul .quiz-case-box, #view-modul .quiz-calc-box { margin: 0 0 calc(14px * var(--u)); padding: calc(13px * var(--u)) 16px; font-size: max(13px, calc(clamp(15px, 1.1vw, 18px) * var(--u))); line-height: 1.55; font-style: normal; }
+  #view-modul .quiz-svg-wrap { margin: 0 0 calc(12px * var(--u)); padding: 10px; }
+  #view-modul .quiz-svg-wrap svg { width: 100%; max-height: calc(34vh * var(--u)); }
+  #view-modul .quiz-options { align-self: center; margin: 0; gap: calc(10px * var(--u)); }
+  #view-modul .quiz-option { align-items: center; padding: calc(14px * var(--u)) 16px; border-radius: 12px; font-size: max(13px, calc(clamp(15px, 1.1vw, 19px) * var(--u))); line-height: 1.4; }
+  /* Tinggi soal diukur langsung sesudah berubah, jadi ukuran tidak dianimasikan. */
+  #view-modul :is(.quiz-item, .quiz-option, .quiz-explain, .quiz-hint-box) { transition-property: color, background-color, border-color, box-shadow; }
+  #view-modul .quiz-option-letter { margin-top: 0; }
+  #view-modul .quiz-explain { grid-column: 1 / -1; margin: 0; padding: calc(12px * var(--u)) 18px; background: var(--d-cream); font-size: max(13px, calc(clamp(14.5px, 1.05vw, 17px) * var(--u))); line-height: 1.5; }
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) .quiz-explain { display: none; }
+  /* Petunjuk terbuka selebar kartu, di bawah soal dan pilihan. */
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) { row-gap: 0; }
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) :is(.quiz-tanya, .quiz-hint-wrap) { display: contents; }
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) .quiz-tanya > * { grid-column: 1; }
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) .quiz-hint-btn { grid-column: 1; justify-self: start; }
+  #view-modul .quiz-item:has(.quiz-hint-box:not([hidden])) .quiz-options { grid-column: 2; grid-row: 1 / span 6; }
+  #view-modul .quiz-hint-box:not([hidden]) {
+    grid-column: 1 / -1; grid-row: 7; position: relative; min-height: 64px; box-sizing: border-box;
+    margin-top: calc(14px * var(--u)); padding: calc(10px * var(--u)) 16px; font-size: max(13.5px, calc(15px * var(--u))); line-height: 1.45;
+  }
+  #view-modul .quiz-hint-box:has(.quiz-hint-materi:not(:empty)) { padding-right: 300px; }
+  #view-modul .quiz-hint-box .quiz-hint-materi { position: absolute; top: 50%; right: 10px; width: 276px; margin: 0; transform: translateY(-50%); }
+  #view-modul .quiz-hint-box .quiz-hint-materi > :not(button, a) { display: none; }
+  #view-modul .quiz-hint-box:has(button + button) { min-height: 124px; }
+  #view-modul .quiz-item[data-rapat="4"] { row-gap: 6px; }
+  #view-modul .quiz-kuk { margin-top: 4px; }
+
+  /* Materi: deretan bab di atas, mind map / slide / acuan mengisi sisanya. */
+  #view-modul #panel-slides.active { overflow: hidden; }
+  #view-modul #slides-wrap { height: 100%; display: flex; flex-direction: column; min-height: 0; aspect-ratio: auto; background: #fff; }
+  #view-modul #slides-wrap > .esa-materi { flex: 1 1 0; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px 18px; }
+  #view-modul .esa-materi > .esa-mh { flex: none; padding: 0; background: none; border-radius: 0; overflow: visible; }
+  #view-modul .esa-mh::after, #view-modul .esa-mh-teks, #view-modul #esa-m-bab { display: none; }
+  #view-modul .esa-mh-prog { flex: 1; display: flex; align-items: center; gap: 14px; }
+  #view-modul .esa-mh-prog span { margin: 0; white-space: nowrap; font-size: 13px; color: var(--d-ink-3); }
+  #view-modul .esa-mh-prog b { color: var(--d-ink); }
+  #view-modul .esa-mh-prog i { flex: 1; height: 6px; background: rgba(26, 29, 46, 0.1); }
+  #view-modul .esa-materi > .esa-tiles { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 8px; }
+  #view-modul .esa-materi > .esa-tiles .esa-tile { min-height: 58px; margin: 0; padding: 7px 24px 7px 10px; gap: 9px; border-radius: 11px; }
+  #view-modul .esa-materi > .esa-tiles .esa-tile-no { position: static; order: -1; flex: none; min-width: 28px; box-sizing: border-box; padding: 5px 6px; border-radius: 8px; font-size: 11.5px; letter-spacing: 0; text-align: center; text-transform: none; }
+  #view-modul .esa-materi > .esa-tiles :is(.esa-tile-ikon, .esa-tile-teks small) { display: none; }
+  #view-modul .esa-materi > .esa-tiles .esa-tile-teks b { font-size: 13.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #view-modul .esa-materi > .esa-tiles .esa-tile-buka { right: 9px; }
+  #view-modul .esa-tile-cek { top: -5px; right: -5px; width: 18px; height: 18px; font-size: 10.5px; }
+  /* Rute 8 bab (belasan bagian): judul kelompok dilebur, kartu lebih rendah. */
+  #view-modul .esa-materi > .esa-aj-daftar { gap: 7px; }
+  #view-modul .esa-aj-daftar .esa-aj-grup { display: none; }
+  #view-modul .esa-aj-daftar .esa-aj-satu { grid-column: auto; }
+  #view-modul .esa-materi > .esa-aj-daftar .esa-tile { min-height: 46px; padding-top: 4px; padding-bottom: 4px; }
+  #view-modul .esa-materi > .esa-aj-daftar .esa-tile-teks b { font-size: 13px; line-height: 1.25; }
+  #view-modul .esa-lihat { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  #view-modul .esa-lihat-bar { flex: none; display: flex; align-items: center; gap: 14px; font: 600 14px/1.3 var(--d-sans); color: var(--d-ink); }
+  #view-modul .esa-lihat-saran { flex: 1; font-weight: 400; font-size: 13px; color: var(--d-ink-mute); }
+  #view-modul .esa-lihat-tab { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(26, 29, 46, 0.06); }
+  #view-modul .esa-lihat-tab button { min-height: 32px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--d-ink-3); font: 600 13px/1 var(--d-sans); cursor: pointer; }
+  #view-modul .esa-lihat-tab button[aria-pressed="true"] { background: #fff; color: var(--d-ink); box-shadow: 0 1px 3px rgba(26, 29, 46, 0.16); }
+  #view-modul .esa-lihat-isi { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  #view-modul .esa-lihat .esa-mindwrap { display: block; flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0; padding: 10px; overflow: hidden; }
+  #view-modul .esa-lihat .esa-mind { min-width: 0 !important; max-width: none !important; width: 100%; height: 100%; }
+  #view-modul .esa-lihat .esa-mindtree { display: none; }
+  #view-modul .esa-lihat .mm-b { cursor: pointer; }
+  #view-modul .esa-lihat-ket { position: relative; flex: none; padding: 11px 48px 12px 18px; border-radius: 12px; background: var(--d-navy-900); color: #f3efe6; }
+  #view-modul .esa-lihat-ket[hidden] { display: none; }
+  #view-modul .esa-lihat-ket b { font-size: 14.5px; color: #e6c785; }
+  #view-modul .esa-lihat-ket p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; color: #f3efe6; }
+  #view-modul .esa-lihat-ket button { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #f3efe6; font-size: 22px; line-height: 1; cursor: pointer; }
+  /* Pilihan tampilan: mind map, slide, atau standar terkait. */
+  #view-modul #slides-wrap[data-lihat] > :is(iframe, .embed-actions) { display: none; }
+  #view-modul #slides-wrap[data-lihat] #esa-m-acuan { display: none; }
+  #view-modul #slides-wrap[data-lihat="slide"] > .esa-materi { flex: none; }
+  #view-modul #slides-wrap[data-lihat="slide"] .esa-lihat, #view-modul #slides-wrap[data-lihat="acuan"] .esa-lihat { flex: none; }
+  #view-modul #slides-wrap:is([data-lihat="slide"], [data-lihat="acuan"]) :is(.esa-lihat-isi, .esa-lihat-saran) { display: none; }
+  #view-modul #slides-wrap:is([data-lihat="slide"], [data-lihat="acuan"]) .esa-materi-mini { margin-left: auto; }
+  #view-modul #slides-wrap[data-lihat="acuan"] .esa-materi-mini { display: none; }
+  #view-modul #slides-wrap[data-lihat="slide"] > iframe { display: block; flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; }
+  #view-modul #slides-wrap[data-lihat="acuan"] #esa-m-acuan { display: block; flex: 1 1 0; min-height: 0; overflow: auto; margin: 0; }
+
+  /* Pembaca bab: kepala tipis, isi per halaman, dua kolom bila cukup lebar. */
+  .esa-baca .esa-pop-tempat { padding: 14px 18px !important; }
+  .esa-baca .esa-pop-tempat > .esa-panel { max-width: none; min-height: 100%; border-radius: 16px; }
+  .esa-baca .esa-pop-hero { padding: 10px 20px !important; gap: 14px; }
+  .esa-baca .esa-pop-ikon { width: 40px; height: 40px; }
+  .esa-baca .esa-pop-ikon .esa-ik { width: 22px; height: 22px; }
+  .esa-baca .esa-pop-kicker { letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+  .esa-baca .esa-pop-hero h3 { margin: 0; font-size: 1.35rem !important; }
+  .esa-baca .esa-baca-cta { display: none; }
+  .esa-baca .esa-pop-isi.esa-hal { padding: 20px 24px; }
+  /* Halaman sudah membagi penjelasan, jadi langkahnya tampil semua. */
+  .esa-materi .esa-hal .esa-stepper > li.tunda { display: grid; }
+  .esa-hal .esa-step-aksi { display: none; }
+  .esa-hal svg.esa-mind, .esa-hal .esa-grafik svg { max-height: calc(var(--ruang) - 76px); }
+  .esa-baca .esa-hal-titik { display: flex; align-items: center; gap: 6px; font: 600 13px/1 var(--d-sans); color: var(--d-ink-3); }
+  .esa-hal-titik span { margin-right: 6px; }
+  .esa-hal-titik i { width: 8px; height: 8px; border-radius: 50%; background: rgba(26, 29, 46, 0.18); }
+  .esa-hal-titik i.kini { width: 20px; border-radius: 99px; background: var(--d-gold-500); }
+  .esa-baca .esa-baca-prog { flex-basis: 150px; }
+  @container (min-width: 1080px) {
+    .esa-hal { column-count: 2; column-gap: 32px; }
+    .esa-hal > * { break-inside: avoid; }
+  }
+}
+/* Jendela sempit: kolom asisten disembunyikan supaya soal dan mind map lega;
+   tombol tanya mengambang di kiri bawah menggantikannya. */
+@media (min-width: 901px) and (max-width: 1119px) and (min-height: 560px) {
+  #view-modul .modul-main .modul-main-inner { grid-template-columns: minmax(0, 1fr) !important; }
+  #view-modul .modul-main .modul-main-inner .modul-side { display: none; }
+  #view-modul .modul-nav-hint { display: none; }
+}
