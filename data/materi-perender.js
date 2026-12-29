@@ -298,10 +298,12 @@ window.ACUAN_S6_INDEX = window.ACUAN_S6_INDEX || [];
     document.documentElement.classList.add('esa-pop-buka');
     const x = dlg.querySelector('.esa-pop-x');
     if (x) x.focus({ preventScroll: true });
+    // Layar lebar: isi bab dibagi menjadi halaman yang pas selayar (modul-layar.js).
+    if (typeof window.esaBacaSiap === 'function') window.esaBacaSiap(dlg, panelEl);
     hidupkan(panelEl);
     tandaiBaca(blok, id);
   };
-  window.esaPopGeser = function (arah) { const id = st.ids[st.i + arah]; if (id) window.esaPop(id); };
+  window.esaPopGeser = function (arah) { if (typeof window.esaBacaGeser === 'function' && window.esaBacaGeser(arah)) return; const id = st.ids[st.i + arah]; if (id) window.esaPop(id); };
   window.esaPopTutup = function () { const blok = blokMateri(), dlg = blok && blok.querySelector('dialog.esa-pop'); if (dlg && dlg.open) dlg.close(); };
   window.esaPopSelesai = function () {
     const blok = blokMateri();
@@ -363,7 +365,7 @@ window.ACUAN_S6_INDEX = window.ACUAN_S6_INDEX || [];
     const el = document.getElementById(id);
     if (!el) return;
     const pnl = el.closest('.esa-panel');
-    if (pnl) { window.esaPop(pnl.id); if (pnl !== el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }
+    if (pnl) { window.esaPop(pnl.id); if (pnl !== el) { if (typeof window.esaBacaKe === 'function') window.esaBacaKe(el); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); } return; }
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   // Dipanggil index.html sesudah blok materi dipasang: tanda "sudah dibuka".

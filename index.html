@@ -1063,7 +1063,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(max-width:640px){.esa-aj-grup small{display:none}.esa-materi ol.esa-aj-rute{grid-template-columns:1fr}.esa-aj-tk{padding:14px 14px 2px}}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
-<link rel="stylesheet" href="/modul-desain.css?v=5">
+<link rel="stylesheet" href="/modul-desain.css?v=6">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -2073,9 +2073,16 @@ html.esa-pop-buka{overflow:hidden}
               Terjawab: <strong id="quiz-answered">0</strong>/<span id="quiz-total">20</span>
               <span class="quiz-cicil-status" id="quiz-cicil-status">Jawaban tersimpan otomatis, bisa dicicil</span>
             </div>
+            <div class="quiz-nomor" id="quiz-nomor" role="group" aria-label="Pilih nomor soal"></div>
           </div>
           <div class="quiz-list" id="quiz-list">
             <!-- Filled by JS -->
+          </div>
+          <!-- Satu soal per layar: pindah soal lewat bilah ini atau nomor di atas (modul-layar.js) -->
+          <div class="quiz-langkah" id="quiz-langkah">
+            <button type="button" class="quiz-geser" id="quiz-sebelum" onclick="esaSoalGeser(-1)">‹ Sebelumnya</button>
+            <span class="quiz-posisi" id="quiz-posisi" aria-live="polite"></span>
+            <button type="button" class="quiz-geser utama" id="quiz-sesudah" onclick="esaSoalGeser(1)">Berikutnya ›</button>
           </div>
         </div>
 
@@ -3930,6 +3937,7 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=2"></script>
+<script src="/modul-layar.js?v=1"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
@@ -9429,6 +9437,7 @@ function esaPasangMateri(code, slidesWrap, outcomesList) {
   if (adaSlide) slidesWrap.insertAdjacentHTML('afterbegin', html);
   else slidesWrap.innerHTML = html;
   if (window.esaMateriHidup) esaMateriHidup();
+  if (window.esaSusunMateri) esaSusunMateri(code); // bab + mind map dalam satu layar (modul-layar.js)
   if (outcomesList && Array.isArray(L.tujuan)) outcomesList.innerHTML = L.tujuan.map(o => `<li>${escapeHtml(o)}</li>`).join('');
 
   // Tab Video S6 sengaja polos (video, judul, tujuan): kartu petunjuk materi
@@ -9749,10 +9758,12 @@ function renderQuiz(module) {
 
     return `${tahapHTML}
       <div class="quiz-item" id="quiz-${i}">
-        <div class="quiz-q-num">SOAL ${String(i+1).padStart(2, '0')}<span class="quiz-tag ${tag.cls}">${tag.label}</span></div>
-        ${contextHTML}
-        <div class="quiz-q-text">${q.q}</div>
-        ${hintHTML}
+        <div class="quiz-tanya">
+          <div class="quiz-q-num">SOAL ${String(i+1).padStart(2, '0')}<span class="quiz-tag ${tag.cls}">${tag.label}</span></div>
+          ${contextHTML}
+          <div class="quiz-q-text">${q.q}</div>
+          ${hintHTML}
+        </div>
         <div class="${optsClass}">
           ${q.opts.map((opt, oi) => `
             <button class="quiz-option" onclick="answerQuiz(${i}, ${oi}, ${q.a})">
@@ -9801,6 +9812,8 @@ function renderQuiz(module) {
       if (quiz[i]) window.answerQuiz(i, cicilan.jawab[k], quiz[i].a);
     });
   }
+  // Soal tampil satu per satu, mulai dari soal pertama yang belum dijawab.
+  if (window.esaSoalPasang) window.esaSoalPasang();
 }
 
 let answeredCount = 0;
@@ -9902,6 +9915,7 @@ function esaKembaliKeSoal() {
   window.esaSoalAsal = null;
   if (idx == null) return;
   switchTab('quiz');
+  if (window.esaSoalKe) window.esaSoalKe(idx);
   const soal = document.getElementById('quiz-' + idx);
   if (soal) {
     soal.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -10073,6 +10087,7 @@ function answerQuiz(qIdx, selected, correct) {
     const ansEl = document.getElementById('quiz-answered');
     if (ansEl) ansEl.textContent = answeredCount;
   }
+  if (window.esaSoalTandai) window.esaSoalTandai(qIdx);
 }
 
 // ================================================

@@ -118,8 +118,10 @@ if (BASE) {
   cek(!s.timer && /tanpa batas waktu/.test(s.label), `${kode}: tanpa timer, header menyebut tanpa batas waktu`);
   cek(!s.note && (await simpanan(kode)) === null, `${kode}: belum ada cicilan sebelum menjawab`);
 
+  // Soal tampil satu per satu: pindah lewat nomornya dulu, baru menjawab.
+  const jawab = async (i) => { await p.click(`#quiz-nomor button >> nth=${i}`); await p.click(`#quiz-${i} .quiz-option >> nth=0`); };
   // Jawab 3 soal, lalu tinggalkan halaman.
-  for (const i of [0, 2, 4]) await p.click(`#quiz-${i} .quiz-option >> nth=0`);
+  for (const i of [0, 2, 4]) await jawab(i);
   const r = await simpanan(kode);
   cek(r && Array.isArray(r.soal) && r.soal.length === s.n && Object.keys(r.jawab).length === 3, `${kode}: 3 jawaban tersimpan di perangkat`);
   const sebelum = await baca();
@@ -147,7 +149,7 @@ if (BASE) {
   cek(s.terjawab === '0' && !s.note && (await simpanan(kode)) === null, '"Mulai dari awal" menghapus cicilan dan mengosongkan jawaban');
 
   // Selesaikan semua soal: nilai tercatat dan cicilan dihapus.
-  for (let i = 0; i < s.n; i++) await p.click(`#quiz-${i} .quiz-option >> nth=0`);
+  for (let i = 0; i < s.n; i++) await jawab(i);
   await p.waitForFunction((k) => { try { const d = JSON.parse(localStorage.getItem('esa_data_v1') || '{}'); return d.modules && d.modules[k]; } catch (e) { return false; } }, kode, { timeout: 8000 }).catch(() => {});
   const hasil = await p.evaluate((k) => { try { return JSON.parse(localStorage.getItem('esa_data_v1') || '{}').modules[k]; } catch (e) { return null; } }, kode);
   cek(hasil && hasil.total === s.n && !('lastTabSwitches' in hasil), `${kode}: hasil kuis tercatat (${hasil && hasil.correct}/${hasil && hasil.total}), tanpa data pindah tab`);
