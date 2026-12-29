@@ -1063,7 +1063,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(max-width:640px){.esa-aj-grup small{display:none}.esa-materi ol.esa-aj-rute{grid-template-columns:1fr}.esa-aj-tk{padding:14px 14px 2px}}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
-<link rel="stylesheet" href="/modul-desain.css?v=6">
+<link rel="stylesheet" href="/modul-desain.css?v=7">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -3937,7 +3937,7 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=2"></script>
-<script src="/modul-layar.js?v=1"></script>
+<script src="/modul-layar.js?v=2"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
@@ -9279,9 +9279,9 @@ function openModul(code, trackId, levelId) {
     if (parsedSlide) {
       const downloadHref = media.slideUrl;
       slidesWrap.innerHTML = `
-        <iframe src="${parsedSlide.src}" allowfullscreen></iframe>
+        <iframe src="${parsedSlide.src}" title="PPT materi" allowfullscreen></iframe>
         <div class="embed-actions" data-embed="slides">
-          <span>Slide tambahan · ${module.title}</span>
+          <span>PPT materi · ${module.title}</span>
           <span style="display:inline-flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="embed-btn" onclick="esaFullscreenEmbed(this)" title="Layar penuh">⛶ Layar Penuh</button>
             <a class="embed-btn" href="${downloadHref}" target="_blank" rel="noopener">Buka di Tab Baru ↗</a>
@@ -9294,7 +9294,7 @@ function openModul(code, trackId, levelId) {
     }
   }
 
-  // Isi tab Materi dengan bahan belajar + mind map; slide (kalau ada) tetap di bawahnya.
+  // Isi tab Materi dengan bahan belajar + mind map; PPT (kalau ada) tetap tampil pertama.
   const pasangMateri = function () {
     esaMuatMateri(module, code, trackId, function (siap) {
       if (currentModuleCode !== code) return;
@@ -9424,8 +9424,8 @@ function esaBukaMateri(bagian) {
   esaKeTab('slides', bagian);
 }
 
-// Pasang bahan belajar unit ke tab Materi. Slide (kalau modulnya punya) tetap
-// ditampilkan di bawah materi; placeholder "belum di-upload" dibuang.
+// Pasang bahan belajar unit ke tab Materi. PPT (kalau modulnya punya) adalah
+// tampilan utama, bab dan mind map menyusul sesudahnya; placeholder "belum di-upload" dibuang.
 function esaPasangMateri(code, slidesWrap, outcomesList) {
   if (currentModuleCode !== code) return;
   const html = window.esaMateriS6Html ? esaMateriS6Html(code) : '';
@@ -9434,7 +9434,7 @@ function esaPasangMateri(code, slidesWrap, outcomesList) {
   const stale = document.getElementById('esa-materi-block');
   if (stale) stale.remove();
   const adaSlide = !!slidesWrap.querySelector('iframe');
-  if (adaSlide) slidesWrap.insertAdjacentHTML('afterbegin', html);
+  if (adaSlide) slidesWrap.insertAdjacentHTML('beforeend', html);
   else slidesWrap.innerHTML = html;
   if (window.esaMateriHidup) esaMateriHidup();
   if (window.esaSusunMateri) esaSusunMateri(code); // bab + mind map dalam satu layar (modul-layar.js)

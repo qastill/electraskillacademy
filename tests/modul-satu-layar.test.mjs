@@ -72,8 +72,8 @@ if (BASE) {
       cek(!k.lebih.length, `${nama}: tiap soal muat tanpa gulir: ${k.lebih.slice(0, 5).join('; ')}`);
       cek(k.tanda === k.n - 1, `${nama}: nomor soal menandai yang sudah dijawab`);
 
-      // Materi: bab dan mind map terlihat utuh bersama-sama.
-      await p.evaluate(() => switchTab('slides'));
+      // Materi: bab dan mind map terlihat utuh bersama-sama (modul ber-PPT: lewat tombol Mind map).
+      await p.evaluate(() => { switchTab('slides'); const t = document.querySelector('.esa-lihat-tab [data-lihat="peta"]'); if (t) t.click(); });
       const m = await p.evaluate(() => {
         const kotak = document.getElementById('panel-slides').getBoundingClientRect(), dalam = (e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= kotak.top - 1 && r.bottom <= kotak.bottom + 1 && r.right <= kotak.right + 1; };
         const peta = document.querySelector('.esa-lihat .esa-mind');
@@ -131,7 +131,32 @@ if (BASE) {
   cek(await kini() === 'quiz-1', 'tombolnya membuka soal itu');
 
   // Mind map: cabang yang diklik menampilkan penjelasannya.
+  // PPT adalah tampilan bawaan; mind map menyusul, dan jadi bawaan hanya bila modul tidak punya PPT.
   await p.evaluate(() => switchTab('slides'));
+  const lihat = (q) => q.evaluate(() => {
+    const w = document.getElementById('slides-wrap'), f = w.querySelector(':scope > iframe'), r = f && f.getBoundingClientRect(), k = document.getElementById('panel-slides').getBoundingClientRect(), m = document.querySelector('.esa-lihat .esa-mind');
+    return { mode: w.dataset.lihat, src: f && f.src, tinggi: r ? Math.round(r.height) : 0, lebar: r ? Math.round(r.width) : 0, dalam: !!r && r.top >= k.top && r.bottom <= k.bottom + 1, porsi: r ? r.height / k.height : 0, peta: m ? m.getBoundingClientRect().height : 0, tombol: [...document.querySelectorAll('.esa-lihat-tab button')].map((b) => b.dataset.lihat).join() };
+  });
+  for (const kode of ['1.20', '3E.02', '5C.02']) {
+    await p.modul(kode);
+    await p.evaluate(() => switchTab('slides'));
+    const s = await lihat(p);
+    cek(s.mode === 'slide' && s.src && s.lebar > 800 && s.dalam && s.porsi > 0.78, `${kode}: PPT langsung tampil besar dan utuh (${JSON.stringify(s)})`);
+    cek(s.tombol.startsWith('slide,peta') && s.peta === 0, `${kode}: tombol PPT lebih dulu, mind map di belakangnya`);
+    cek(await gulir(p) <= 0, `${kode}: PPT tanpa gulir halaman`);
+    await p.click('.esa-lihat-tab [data-lihat="peta"]');
+    const g = await lihat(p);
+    cek(g.mode === 'peta' && g.peta > 200 && g.tinggi === 0, `${kode}: satu klik ke mind map (${JSON.stringify(g)})`);
+    await p.click('.esa-lihat-tab [data-lihat="slide"]');
+    cek((await lihat(p)).tinggi > 400, `${kode}: kembali ke PPT`);
+  }
+  await p.modul('3F.08');
+  await p.evaluate(() => switchTab('slides'));
+  const tanpa = await lihat(p);
+  cek(!tanpa.src && tanpa.mode === 'peta' && tanpa.peta > 200, `modul tanpa PPT dibuka dengan mind map (${JSON.stringify(tanpa)})`);
+
+  await p.modul('5C.02');
+  await p.evaluate(() => { switchTab('slides'); document.querySelector('.esa-lihat-tab [data-lihat="peta"]').click(); });
   await p.click('.esa-lihat .mm-b >> nth=0');
   cek((await p.textContent('.esa-lihat-ket')).length > 30 && await p.isVisible('.esa-lihat-ket'), 'klik cabang mind map memunculkan penjelasan');
   await p.keyboard.press('Escape');
@@ -145,6 +170,8 @@ if (BASE) {
   cek(h.ada && h.tampak === 1, 'HP: satu soal tampil');
   cek(h.samping <= 0, 'HP: tidak bergeser ke samping');
   cek(h.tinggi <= 844, `HP: kepala kuis + soal + tombol muat selayar (${Math.round(h.tinggi)} px)`);
+  const urut = await hp.evaluate(() => { const f = document.querySelector('#slides-wrap > iframe').getBoundingClientRect(), b = document.getElementById('esa-materi-block').getBoundingClientRect(); return { tinggi: f.height, dulu: f.bottom <= b.top }; });
+  cek(urut.tinggi > 200 && urut.dulu, `HP: PPT tampil sebelum daftar bab (${JSON.stringify(urut)})`);
   cek(h.lihat === 0, 'HP: mind map ganda tidak ditampilkan (ada di Bab 1)');
 
   cek(!errs.length, 'tanpa galat JavaScript: ' + errs.join(' | '));
