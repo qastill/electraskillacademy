@@ -33,7 +33,8 @@
 
   function segarkan() {
     var d = soal(), n = d.length, nomor = el('quiz-nomor'), seb = el('quiz-sebelum'), ses = el('quiz-sesudah'), pos = el('quiz-posisi');
-    if (!n || !nomor) return;
+    // Jawaban cicilan diputar ulang sebelum esaSoalPasang(): nomornya masih milik modul sebelumnya.
+    if (!n || !nomor || nomor.children.length !== n) return;
     semua('button', nomor).forEach(function (b, i) {
       var k = keadaan(d[i]);
       b.className = (k ? 'is-' + k : '') + (i === kini ? ' is-kini' : '');
@@ -102,7 +103,7 @@
     keSoal(mulai < 0 ? 0 : mulai, false);
   };
 
-  // ── 2. Materi: bab di atas, mind map (atau slide / acuan) di bawahnya ──
+  // ── 2. Materi: bab di atas, lalu PPT; mind map tampil pertama hanya bila modul tidak punya PPT ──
   function amankan(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   window.esaSusunMateri = function (code) {
     var blok = el('esa-materi-block'), wrap = el('slides-wrap');
@@ -110,14 +111,15 @@
     if (!blok || !wrap || !L || !L.map || !window.esaMindmap || blok.querySelector('.esa-lihat')) return;
     var tiles = blok.querySelector('.esa-tiles');
     if (!tiles) return;
-    var pilihan = [['peta', 'Mind map']];
-    if (wrap.querySelector(':scope > iframe')) pilihan.push(['slide', 'Slide tambahan']);
+    var ppt = wrap.querySelector(':scope > iframe'), tautan = wrap.querySelector(':scope > .embed-actions a[href]');
+    var pilihan = (ppt ? [['slide', 'PPT materi']] : []).concat([['peta', 'Mind map']]);
     if (el('esa-m-acuan')) pilihan.push(['acuan', 'Standar & regulasi']);
     var detail = (L.visual && L.visual.detail) || [];
     tiles.insertAdjacentHTML('afterend',
-      '<section class="esa-lihat" aria-label="Mind map modul"><div class="esa-lihat-bar">' +
+      '<section class="esa-lihat" aria-label="PPT dan mind map modul"><div class="esa-lihat-bar">' +
       (pilihan.length > 1 ? '<div class="esa-lihat-tab" role="group" aria-label="Tampilan">' + pilihan.map(function (x) { return '<button type="button" data-lihat="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' : '<b>Mind map</b>') +
       '<span class="esa-lihat-saran">' + (detail.length ? 'Klik sebuah cabang untuk membaca penjelasannya' : '') + '</span>' +
+      (tautan ? '<a class="esa-materi-mini esa-lihat-tautan" target="_blank" rel="noopener" href="' + amankan(tautan.getAttribute('href')) + '">Buka di tab baru</a>' : '') +
       '<button type="button" class="esa-materi-mini" data-penuh>Layar penuh</button></div>' +
       '<div class="esa-lihat-isi">' + window.esaMindmap(L.map) + '<div class="esa-lihat-ket" role="status" hidden></div></div></section>');
     var lihat = blok.querySelector('.esa-lihat'), ket = lihat.querySelector('.esa-lihat-ket'), peta = lihat.querySelector('.esa-mindwrap');
@@ -126,7 +128,7 @@
       wrap.setAttribute('data-lihat', apa);
       semua('[data-lihat]', lihat).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lihat === apa)); });
     };
-    tampil('peta');
+    tampil(ppt ? 'slide' : 'peta');
     lihat.addEventListener('click', function (e) {
       var t = e.target.closest('button[data-lihat]'), g = e.target.closest('.mm-b');
       if (t) { tampil(t.dataset.lihat); return; }
