@@ -117,7 +117,7 @@
               <path d="M425 86q1-30 24-29 28 0 27 28l-9-14q-19 12-39 5z" fill="#25322b"/>
               <path d="M433 91h7m19 0h7" stroke="#4d3a2c" stroke-width="2" stroke-linecap="round"/>
               <g class="engineer-eyes" fill="#28362d"><ellipse cx="437" cy="97" rx="2" ry="2.5"/><ellipse cx="461" cy="97" rx="2" ry="2.5"/></g>
-              <path d="M448 99l-2 9h5m-10 7q8 5 16-1" stroke="#956344" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M448 99l-2 9h5" stroke="#956344" stroke-width="1.5" stroke-linecap="round"/><path class="engineer-senyum" d="M441 115q8 5 16-1" stroke="#956344" stroke-width="1.5" stroke-linecap="round"/><ellipse class="engineer-mulut" cx="449" cy="116" rx="6" ry="4.4" fill="#7a3b2c"/>
               ${helmet ? `<path d="M418 82q-2-31 31-33 33 2 32 33z" fill="${c[2]}"/><path d="M415 82h70M446 53v23M430 59l-3 17M468 59l3 17" stroke="#627863" stroke-width="2"/><path d="M414 81q35 7 72 0v6q-36 7-72 0z" fill="${c[2]}"/>` : '<path d="M426 96h17v9h-17zM455 96h17v9h-17zM443 99h12" stroke="#263b30" stroke-width="1.5"/>'}
             </g>
             <g class="engineer-arm"><path d="M484 156q12 10 15 31l-29 19-8-11 23-17-10-14" fill="url(#suit)" stroke="#819987"/><path d="M469 190l-12 4q-10 10 0 13l15-8" fill="url(#skin)"/><g transform="rotate(-16 461 190)"><rect x="432" y="170" width="39" height="52" rx="4" fill="#12291f" stroke="#90b5a0"/><rect x="437" y="176" width="29" height="35" rx="2" fill="#294b3e"/><path class="energy-glow" d="M441 195l7-7 5 4 9-10M441 204h20" stroke="${c[2]}" stroke-width="1.4"/></g></g>
@@ -127,6 +127,24 @@
       <g fill="${c[2]}" opacity=".5"><circle class="energy-glow" cx="360" cy="107" r="2"/><circle class="energy-glow" cx="554" cy="147" r="2"/><circle cx="314" cy="283" r="1.5"/><circle cx="611" cy="265" r="1.5"/></g>
     </svg>`;
   }
+  // Karakter yang sama dipakai pemandu di halaman lain (pemandu.js). Id gradasi
+  // diberi akhiran supaya tidak merujuk ke svg panggung yang sedang tersembunyi.
+  let salinan = 0;
+  const potongan = (id, viewBox) => {
+    const n = '-p' + (++salinan), t = document.createElement('template');
+    t.innerHTML = scene(careers[id]).replace(/id="([\w-]+)"/g, `id="$1${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1${n})`);
+    const svg = t.content.querySelector('svg');
+    if (viewBox) {
+      const orang = svg.querySelector('.engineer'), defs = svg.querySelector('defs');
+      svg.replaceChildren(defs, orang); svg.setAttribute('viewBox', viewBox);
+    }
+    return svg.outerHTML;
+  };
+  window.esaKarakter = {
+    adegan: id => potongan(id),
+    badan: id => potongan(id, '378 44 142 268'),
+    wajah: id => potongan(id, '397 44 106 106')
+  };
   function select(id) {
     if (!Object.hasOwn(careers, id)) return;
     selected = id;
@@ -179,6 +197,12 @@
   // dirapatkan supaya panggung dan semua ubin muat satu layar. Urutannya tetap
   // per bidang, jadi Academy serumpun bersebelahan. Klik ubin menampilkan
   // Academy di panggung; klik ubin yang sudah terpilih langsung masuk.
+  // Masuk Academy: halamannya dibuka, slide sambutan (pemandu.js) tampil di atasnya.
+  function masuk(id, asal, level) {
+    window.openJalur?.(id, level ? { level } : {});
+    if (isSoon(id)) return;
+    if (level) window.esaSambut?.peran(id, level, asal); else window.esaSambut?.academy(id, asal);
+  }
   function namaPendek(id) { return ACADEMY_NAMES[id].replace(/\s+Academy$/i, ''); }
   function isSoon(id) { return !!(window.TRACKS_META && TRACKS_META[id] && TRACKS_META[id].comingSoon
     && !(window.CURRICULUM && CURRICULUM[id] && CURRICULUM[id].length)); }
@@ -202,7 +226,7 @@
     main.setAttribute('aria-label', ACADEMY_NAMES[id] + (soon ? ', segera hadir' : ''));
     main.innerHTML = `<span class="academy-card-icon">${icon(c[3])}</span><strong class="academy-card-name">${esc(namaPendek(id))}</strong>`;
     main.addEventListener('click', () => {
-      if (selected === id && !soon && card.dataset.sentuh) { window.openJalur?.(id); return; }
+      if (selected === id && !soon && card.dataset.sentuh) { masuk(id, main); return; }
       choices.querySelectorAll('[data-sentuh]').forEach(k => delete k.dataset.sentuh);
       card.dataset.sentuh = '1'; select(id);
     });
@@ -262,7 +286,7 @@
     const b = e.target.closest('.academy-hasil-item'); if (!b) return;
     const x = (hasil._r || [])[+b.dataset.i]; if (!x) return;
     if (x.jenis === 'academy' && x.soon) { q.value = ''; tampilkanHasil(); select(x.id); return; }
-    window.openJalur?.(x.id, x.jenis === 'peran' ? { level: x.level } : {});
+    masuk(x.id, b, x.jenis === 'peran' ? x.level : null);
   });
   q.addEventListener('input', tampilkanHasil);
   q.addEventListener('keydown', e => {
@@ -281,7 +305,7 @@
   document.getElementById('academy-prev').addEventListener('click', () => select(ids[(ids.indexOf(selected) + ids.length - 1) % ids.length]));
   document.getElementById('academy-next').addEventListener('click', () => select(ids[(ids.indexOf(selected) + 1) % ids.length]));
   // "Masuk Academy" opens the curriculum of the Academy currently on stage.
-  document.getElementById('academy-enter').addEventListener('click', () => window.openJalur?.(selected));
+  document.getElementById('academy-enter').addEventListener('click', e => masuk(selected, e.currentTarget));
   const motion = document.getElementById('motion-toggle');
   function updateMotion() {
     stage.classList.toggle('is-paused', paused || !visible || document.hidden || reduced.matches);

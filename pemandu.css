@@ -1,0 +1,132 @@
+/* Slide sambutan (.smb) dan pemandu di halaman (.pmd). Lihat pemandu.js.
+   Gerak karakternya memakai animasi .engineer* di academy-lobby.css. */
+html.smb-buka{overflow:hidden}
+.smb{position:fixed;inset:0;z-index:2147483100;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:var(--gelap,#16202c);color:#fff;cursor:pointer;font-family:var(--sans,Inter,system-ui,sans-serif);animation:smb-masuk .22s ease-out}
+.smb-latar{position:absolute;inset:0;z-index:0}
+.smb-latar img{width:100%;height:100%;object-fit:cover;opacity:.42;animation:smb-dekat 16s ease-out both}
+.smb-latar:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 30% 60%,transparent,color-mix(in srgb,var(--gelap) 88%,#000) 100%),linear-gradient(0deg,color-mix(in srgb,var(--gelap) 90%,#000),transparent 45%)}
+.smb-riak{position:absolute;z-index:1;left:var(--x);top:var(--y);width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--accent);animation:smb-riak .8s cubic-bezier(.2,.6,.3,1) both}
+.smb-isi{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:12px;width:min(1180px,100%);margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 28px 0;min-height:0}
+.smb-tokoh{align-self:end;min-width:0;animation:smb-tokoh .8s cubic-bezier(.2,1.2,.4,1) both}
+.smb-tokoh svg{display:block;width:100%;height:auto;max-height:min(70dvh,560px);overflow:visible}
+.smb .engineer-lambai{animation-duration:4.2s;animation-delay:.35s}
+.smb-balon{min-height:250px;display:flex;align-items:center;min-width:0}
+.smb-kalimat{position:relative;width:100%;padding:30px 34px;border-radius:28px;background:#fffdf7;color:#1a1d2e;box-shadow:0 26px 70px -24px #000a;transform-origin:0 60%;animation:smb-pop .5s cubic-bezier(.2,1.35,.4,1) both}
+.smb-kalimat:before{content:"";position:absolute;left:-17px;top:calc(50% - 4px);border:solid transparent;border-width:9px 20px 17px 0;border-right-color:#fffdf7}
+.smb-kalimat p{margin:0;font-size:clamp(19px,1.75vw,25px);line-height:1.42;font-weight:500;text-wrap:pretty}
+.smb-kalimat.is-besar p{font-size:clamp(23px,2.5vw,36px);line-height:1.25}
+.smb-kalimat b{font-weight:750;color:color-mix(in srgb,var(--gelap) 82%,#000)}
+.smb-kalimat ul{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0;padding:0;list-style:none}
+.smb-kalimat li{padding:9px 15px;border-radius:999px;background:var(--gelap);color:#fff;font-size:15px;font-weight:600;line-height:1.3;animation:smb-pop .45s cubic-bezier(.2,1.5,.4,1) calc(.35s + var(--i)*.26s) both}
+.smb-foto{position:relative;display:block;height:clamp(110px,22dvh,190px);margin:0 0 18px;border-radius:18px;overflow:hidden;background:var(--gelap)}
+.smb-foto .journey-stage-world{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.smb-foto .journey-stage-person{position:absolute;left:50%;top:6%;height:190%;width:auto;max-width:none;transform:translateX(-50%);animation:smb-foto .8s cubic-bezier(.2,.8,.2,1) both}
+.smb-foto .journey-stage-shade{display:none}
+.smb-kaki{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:min(1180px,100%);margin:0 auto;padding:18px 28px calc(24px + env(safe-area-inset-bottom,0px))}
+.smb-kaki button{white-space:nowrap;min-height:46px;padding:0 22px;border-radius:999px;font:650 15px/1 var(--sans,Inter,sans-serif);cursor:pointer}
+.smb-lewati{justify-self:start;border:1px solid #ffffff59;background:#0003;color:#fff}
+.smb-lanjut{justify-self:end;border:0;background:var(--accent);color:#14202a}
+.smb-kaki button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.smb-titik{display:flex;gap:8px}
+.smb-titik i{position:relative;width:34px;height:5px;border-radius:9px;background:#ffffff40;overflow:hidden}
+.smb-titik .is-lewat{background:var(--accent)}
+.smb-titik .is-kini:after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;animation:smb-isi var(--lama,3s) linear both}
+.smb.is-pergi{pointer-events:none}
+
+/* Kata muncul bergantian; mulut bergerak selama bicara. */
+.pmd-kata{animation:pmd-kata .22s ease-out calc(.12s + var(--i)*110ms) both}
+.engineer-mulut{opacity:0;transform-box:fill-box;transform-origin:center}
+.is-bicara .engineer-mulut{opacity:1;animation:pmd-mulut .26s ease-in-out infinite alternate}
+.is-bicara .engineer-senyum{opacity:0}
+
+/* Tombol suara: hanya ada bila perangkat punya suara Indonesia. */
+.pmd-suara{display:none;flex:none;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff59;border-radius:50%;background:#0b131ccc;color:#fff;cursor:pointer}
+.pmd-ada-suara .pmd-suara{display:grid}
+.pmd-suara:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pmd-suara[aria-pressed=true] .pmd-bisu,.pmd-suara[aria-pressed=false] .pmd-bunyi{display:none}
+.smb>.pmd-suara{position:absolute;z-index:3;right:28px;top:calc(22px + env(safe-area-inset-top,0px))}
+.smb.is-suara .pmd-kata{animation-delay:calc(.15s + var(--i)*230ms)}
+.smb.is-suara .smb-kalimat li{animation-delay:calc(var(--n)*.3s + .3s + var(--i)*.75s)}
+
+/* Pemandu di halaman Academy: berdiri di atas kartu pilihan. */
+.pmd{display:flex;align-items:center;gap:16px}
+.pmd-orang{flex:none;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.pmd-orang svg{display:block;overflow:visible}
+.pmd-orang:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+.pmd-balon{position:relative;margin:0;padding:12px 18px;border-radius:18px;background:#fffdf7;color:#1a1d2e;font:500 15px/1.45 var(--sans,Inter,sans-serif);box-shadow:0 12px 30px -14px #000a;text-wrap:balance;opacity:0;transform:scale(.7);transform-origin:0 70%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.pmd-balon:before{content:"";position:absolute;left:-10px;bottom:16px;border:solid transparent;border-width:5px 12px 9px 0;border-right-color:#fffdf7}
+.pmd.is-buka .pmd-balon{opacity:1;transform:none}
+/* Di luar alur, bertumpu pada baris kartu (baris 2 grid .jl-panggung), supaya
+   tidak mendorong kartunya keluar layar. */
+.pmd-panggung{position:absolute;grid-area:2/1/3/2;left:0;bottom:calc(100% - 2px);width:max-content;max-width:100%}
+.pmd-panggung .pmd-orang svg{height:clamp(104px,17dvh,190px);width:auto}
+@media(max-width:1099px) and (min-height:801px){.pmd-panggung{position:relative;grid-area:auto;left:auto;bottom:auto;margin-bottom:-22px;align-self:end}}
+.jl-panggung:is([data-langkah="pilih"],[data-langkah="tahap"]) .pmd-panggung{left:auto;right:0;justify-self:end}
+@media(min-width:641px) and (max-height:800px){
+  .pmd-panggung{gap:12px}
+  .pmd-panggung .pmd-orang svg{height:104px}
+}
+/* Pojok kiri bawah, di atas tombol tanya: HP, daftar modul, halaman modul. */
+.pmd-dok{position:fixed;left:17px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:900;align-items:flex-end;gap:12px;pointer-events:none}
+.pmd-dok .pmd-orang{pointer-events:auto;width:60px;height:60px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4c6b60,#1d2f2a);box-shadow:0 0 0 2px var(--accent),0 8px 22px -6px #0009}
+.pmd-dok .pmd-orang svg{width:60px;height:60px}
+.pmd-dok .pmd-balon{max-width:186px;padding:11px 15px;border:1px solid #1a1d2e1f;font-size:14.5px;visibility:hidden}
+.pmd-dok.is-buka .pmd-balon{visibility:visible}
+.pmd .pmd-suara{position:relative;width:28px;height:28px;min-width:0;min-height:0!important;margin-left:-22px;margin-right:-6px;align-self:flex-end}
+.pmd .pmd-suara:after{content:"";position:absolute;inset:-8px}
+.pmd-panggung .pmd-suara{margin-bottom:12px}
+.pmd-dok .pmd-suara{position:absolute;left:42px;top:-10px;margin:0;pointer-events:auto}
+@media(max-width:640px){
+  /* Sebaris dengan tombol tanya dan WhatsApp; balonnya di atas pemandu. */
+  .pmd-dok{left:68px;bottom:calc(var(--pmd-dasar,8px) + env(safe-area-inset-bottom,0px))}
+  .pmd-dok .pmd-orang,.pmd-dok .pmd-orang svg{width:52px;height:52px}
+  .pmd-dok .pmd-suara{left:35px;top:-9px}
+  .pmd-dok .pmd-balon{position:absolute;left:-52px;bottom:66px;width:max-content;max-width:calc(100vw - 32px);transform-origin:78px 100%}
+  .pmd-dok .pmd-balon:before{left:70px;bottom:-11px;border-width:12px 9px 0 5px;border-color:#fffdf7 transparent transparent}
+}
+@media(max-width:560px){
+  /* Bilah "Daftar" tidak tampil di halaman Academy (academy-journey.css), jadi
+     tombol melayang tidak perlu naik di atasnya. */
+  html body.esa-cta-on:has(#view-jalur.active) :is(.eai-fab,.esa-fab-wa){bottom:12px!important}
+}
+@media(max-width:640px){body.esa-cta-on:not(:has(#view-jalur.active)){--pmd-dasar:78px}}
+body:has(.esa-info[open])>.pmd-dok,body:not(:has(#view-jalur.active,#view-modul.active))>.pmd-dok{display:none}
+
+@media(min-width:761px) and (min-height:800px){.smb-tokoh svg{transform:scale(1.22);transform-origin:46% 100%}}
+@media(max-width:760px){
+  .smb-isi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:center;gap:26px;padding:max(26px,env(safe-area-inset-top)) 18px 0}
+  .smb-balon{order:-1;min-height:min(46dvh,340px);align-items:flex-end}
+  .smb-kalimat{padding:22px;border-radius:22px;transform-origin:50% 100%}
+  .smb-kalimat:before{left:calc(50% - 13px);top:auto;bottom:-19px;border-width:20px 17px 0 9px;border-color:#fffdf7 transparent transparent}
+  .smb-kalimat li{font-size:13.5px;padding:8px 12px}
+  .smb-tokoh{height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .smb-tokoh svg{width:auto;max-width:100%;height:100%;max-height:none}
+  .smb-kaki{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+  .smb>.pmd-suara{right:18px;top:calc(12px + env(safe-area-inset-top,0px))}
+  .pmd-ada-suara .smb-isi{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+  .smb-kaki button{padding:0 18px}
+  .smb-titik{gap:6px}
+  .smb-titik i{width:20px}
+}
+@media(max-height:560px){
+  .smb .smb-isi{padding-top:12px}
+  .smb>.pmd-suara{right:auto;left:20px;top:12px}
+  .smb-foto{display:none}
+  .smb-balon{min-height:0}
+  .smb-kalimat{padding:16px 20px;border-radius:20px}
+  .smb-kalimat.is-besar p,.smb-kalimat p{font-size:18px}
+  .smb-kalimat ul{gap:5px;margin-top:10px}
+  .smb-kalimat li{padding:5px 11px;font-size:12.5px;line-height:1.2}
+  .smb-kaki{padding-block:8px 12px}
+}
+
+@keyframes smb-masuk{from{opacity:0}}
+@keyframes smb-dekat{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes smb-riak{from{transform:scale(0);opacity:.9}to{transform:scale(70);opacity:0}}
+@keyframes smb-tokoh{from{opacity:0;transform:translateY(60px) scale(.8)}}
+@keyframes smb-pop{from{opacity:0;transform:translateY(12px) scale(.82)}}
+@keyframes smb-foto{from{transform:translateX(-50%) translateY(40px);opacity:0}}
+@keyframes smb-isi{from{transform:scaleX(0)}}
+@keyframes pmd-kata{from{opacity:0}}
+@keyframes pmd-mulut{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+@media(prefers-reduced-motion:reduce){.smb,.smb *,.pmd *{animation:none!important;transition:none!important}.smb-riak{display:none}.smb-titik .is-kini{background:var(--accent)}}
