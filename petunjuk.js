@@ -2,7 +2,7 @@
  * supaya peserta selalu tahu apa yang harus diklik.
  *
  *   - layar Teori/Praktik/Proyek : kartu Teori, atau tombol sertifikat bila tuntas;
- *   - layar pilih peran          : peran yang sedang berjalan, atau ajakan memilih;
+ *   - layar pilih peran          : peran yang sedang berjalan;
  *   - daftar modul Teori         : modul wajib pertama yang belum lulus;
  *   - halaman modul              : Video → Materi → Quiz → Modul Berikutnya.
  * Halaman Praktik mengatur petunjuknya sendiri (praktik-deck.js).
@@ -31,21 +31,15 @@
       var kartu = Array.prototype.slice.call(list.querySelectorAll('.jl-kartu'));
       tujuan = kartu.find(function (k) { return Array.prototype.some.call(k.querySelectorAll('.jl-meta b'), function (b) { return /^\d+ lulus$/.test(b.textContent.trim()); }) && !/🎓/.test(k.textContent) && !k.classList.contains('is-done'); });
       if (tujuan) (tujuan.querySelector('.jl-foto') || tujuan).appendChild(tanda('Lanjutkan'));
-      else {
-        var p = list.querySelector('.jl-pilihan');
-        if (p && kartu.length > 1) {
-          var a = document.createElement('p');
-          a.className = 'jl-ajakan';
-          a.innerHTML = '<i class="esa-denyut" aria-hidden="true"></i>Klik satu ' + (o.langkah === 'tahap' ? 'tahap' : 'kartu') + ' untuk mulai belajar';
-          p.parentNode.insertBefore(a, p);
-        }
-      }
+      if (tujuan) o.lanjut = (tujuan.querySelector('.jl-nama') || tujuan).textContent.trim();
     } else if (o.langkah === 'materi' && o.bagian === 'teori') {
       var m = Array.prototype.find.call(list.querySelectorAll('#esa-level-panel .crs-card'), function (k) {
         return !k.closest('.esa-ops') && !k.querySelector('.crs-badge-pass');
       });
       if (m) (m.querySelector('.crs-thumb') || m).appendChild(tanda(o.mulai ? 'Mulai di sini' : 'Lanjut di sini'));
     }
+    // Karakter pemandu mengucapkan langkah berikutnya (pemandu.js).
+    if (window.esaPemandu) window.esaPemandu.halaman(list, o);
   };
 
   // ── Halaman modul: tab berikutnya yang belum dibuka ──
@@ -61,6 +55,7 @@
     var tuju = lulus ? null : URUT.find(function (t) { return !pernah[t]; });
     Array.prototype.forEach.call(tabs.querySelectorAll('.modul-tab'), function (t) { t.classList.toggle('esa-denyut', t.dataset.tab === tuju); });
     lanjut.classList.toggle('esa-denyut', lulus && !lanjut.disabled);
+    if (window.esaPemandu && aktif && document.querySelector('#view-modul.active')) window.esaPemandu.modul(aktif.dataset.tab, lulus, !lanjut.disabled);
   }
   function pasang() {
     var tabs = document.querySelector('.modul-tabs'), meta = document.getElementById('modul-meta');
