@@ -1,6 +1,6 @@
 # Sampul 3D
 
-Sumber 142 gambar lab di `img/lab/` dan 206 gambar modul Teori di `img/modul/`. Perlu Python dengan `bpy`, `shapely`, dan `pillow`.
+Sumber 142 gambar lab di `img/lab/` dan 223 gambar modul Teori di `img/modul/`. Perlu Python dengan `bpy`, `shapely`, dan `pillow`.
 
     python jalan.py hasil final 0 1            # semua adegan (yang sudah ada dilewati)
     python jalan.py hasil final 0 1 loto-sequence,wlab-bess
@@ -11,7 +11,7 @@ Adegan peta dunia membaca `countries-*.json` dari paket npm `world-atlas`; arahk
 
 ## Modul Teori
 
-Adegan modul ada di `modul1.py` s.d. `modul4.py` (satu adegan per kode modul), dengan komponen tambahan di `parts2.py`. Pakai `SET=modul`:
+Adegan modul ada di `modul1.py` s.d. `modul5.py` (satu adegan per kode modul), dengan komponen tambahan di `parts2.py`. Pakai `SET=modul`:
 
     SET=modul python jalan.py hasil-modul final 0 1
     python webp.py hasil-modul ../../img/modul 800 450

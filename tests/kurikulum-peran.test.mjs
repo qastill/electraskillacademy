@@ -23,7 +23,7 @@
 //      kembali ke alur lama);
 //   5. pemasangan di index.html dan halaman verifikasi;
 //   6. yang dilihat peserta: ESA_KURIKULUM.tampilOpsional bernilai false, jadi
-//      hanya modul unit kerja yang tampil (777), sementara susunan lengkap
+//      hanya modul unit kerja yang tampil (794), sementara susunan lengkap
 //      tetap tersimpan untuk sertifikat lama. Bagian 2–3 diuji dengan sakelar
 //      menyala, supaya modul opsional bisa ditampilkan lagi kapan saja.
 import assert from 'node:assert/strict';
@@ -134,7 +134,7 @@ for (const [t, a] of Object.entries(K.academy)) {
   // K3 dasar hanya jadi bekal di K3 Listrik Academy, karena itu memang bidangnya.
   sama(a.dasar.filter((k) => K3_DASAR.includes(k)), t === 'S8' ? K3_DASAR : [], `${t}: modul K3 dasar di bekal`);
 }
-assert.equal(jumlahPeran, 74, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
+assert.equal(jumlahPeran, 75, 'jumlah peran kerja (ubah angka ini bila daftar peran memang diubah)');
 // Unit yang materinya belum ada tampil sebagai "Sedang ditulis". Daftarnya
 // dikunci supaya unit kosong baru tidak masuk tanpa disadari; kurangi daftar
 // ini begitu materinya ditulis.
@@ -145,7 +145,7 @@ sama(kosong.sort(), [], 'daftar unit kerja tanpa modul');
 sama(tanpaLab.sort(), ['S11 P4', 'S18 P3', 'S19 P2', 'S2 P3', 'S21 P3', 'S22 P3', 'S23 P3', 'S9 P3'], 'daftar peran tanpa lab');
 // Sebaran status sertifikasi dikunci supaya label "Ada uji resmi" tidak
 // bertambah tanpa pemeriksaan sumber. Ubah angka ini bila datanya memang diperbarui.
-sama(Object.entries(kombinasi).sort(), Object.entries({ 'A/selaras': 20, 'A/sebagian': 20, 'B/sebagian': 2, 'B/tiada': 1, 'C/sebagian': 5, 'C/tiada': 26 }).sort(), 'sebaran status sertifikasi');
+sama(Object.entries(kombinasi).sort(), Object.entries({ 'A/selaras': 20, 'A/sebagian': 20, 'B/sebagian': 2, 'B/tiada': 1, 'C/sebagian': 5, 'C/tiada': 27 }).sort(), 'sebaran status sertifikasi');
 console.log(`PASS data    : ${Object.keys(K.academy).length} Academy, ${jumlahPeran} peran, kode modul sah dan tidak dobel, ${kosong.length} unit sedang ditulis`);
 
 // ---------- 2. Mesin ----------
@@ -323,7 +323,7 @@ console.log('PASS pasang  : urutan skrip, katalog tanpa dobel, verifikasi menyeb
   sama([v.CURRICULUM.L1, v.CURRICULUM.L2], [[], []], 'fondasi lama tidak ditampilkan tersendiri');
   const tampil = new Set(Object.values(v.CURRICULUM).flat().map((m) => m.code));
   sama([...tampil].sort(), [...wajib].sort());
-  assert.equal(tampil.size, 777, 'jumlah modul yang tampil (ubah bersama angka di beranda bila susunan peran berubah)');
+  assert.equal(tampil.size, 794, 'jumlah modul yang tampil (ubah bersama angka di beranda bila susunan peran berubah)');
   // Tidak ada yang hilang: susunan lengkap masih bisa dibaca.
   const arsip = new Set(Object.keys(v.CURRICULUM).flatMap((k) => v.esaModulLengkap(k).map((m) => m.code)));
   assert.equal(arsip.size, semuaKode.size, 'semua modul lama tetap tersimpan');
@@ -344,4 +344,4 @@ console.log('PASS pasang  : urutan skrip, katalog tanpa dobel, verifikasi menyeb
   assert(peta.length > 100);
   sama(peta.filter((m) => !v.esaModulTahap(m.track, m.level).some((x) => x.code === m.code)).map((m) => m.code), [], 'peta karir: jalankan node tools/build-peta-karir-modul.mjs');
 }
-console.log('PASS tampil  : 777 modul unit kerja, 758 modul opsional tersembunyi tetapi tersimpan, isi peran tidak berubah');
+console.log('PASS tampil  : 794 modul unit kerja, 758 modul opsional tersembunyi tetapi tersimpan, isi peran tidak berubah');

@@ -3,7 +3,7 @@ import parts; from parts import *; import adegan
 MODUL = os.environ.get('SET') == 'modul'          # SET=modul: sampul modul Teori (800x450); tanpa itu: sampul lab
 BUKU = os.environ.get('SET') == 'buku'            # SET=buku: sampul buku Library (tegak 480x720)
 if MODUL or BUKU: adegan.A.clear()
-for n in (('buku',) if BUKU else ('modul1', 'modul2', 'modul3', 'modul4') if MODUL else ('adegan2', 'adegan3')):
+for n in (('buku',) if BUKU else ('modul1', 'modul2', 'modul3', 'modul4', 'modul5') if MODUL else ('adegan2', 'adegan3')):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), n+'.py')): __import__(n)
 out, mode, k, n = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); pilih = sys.argv[5].split(',') if len(sys.argv) > 5 else None
 ids = [i for i in adegan.A if not pilih or i in pilih][k::n]; ids = [i for i in ids if mode == 'uji' or not os.path.exists(f'{out}/{i}.png')]; os.makedirs(out, exist_ok=True)
