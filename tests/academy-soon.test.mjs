@@ -88,20 +88,23 @@ const BARU = {
   S22: { nama: /CCUS/i, peran: 'CCUS ENGINEER', kata: ['CO2', 'penyimpanan', 'Perpres 14/2024'], prefix: 'W' },
   S23: { nama: /Data Center/i, peran: 'DATA CENTER POWER ENGINEER', kata: ['UPS', 'redundansi', 'PUE'], prefix: 'X' }
 };
+// S20 ditambah 12 modul integrasi EBT dan BESS (peran P4), jadi 76 modul.
+const SEBARAN = { S20: { L3: 18, L4: 19, L5: 21, L6: 18 } };
 for (const [id, j] of Object.entries(BARU)) {
   const meta = TRACKS_META[id];
   assert(meta, `jalur ${id} tidak ada di TRACKS_META`);
   assert(!meta.comingSoon, `${id} sudah punya kurikulum — penanda comingSoon harus dicabut`);
   assert(!/coming soon/i.test(meta.desc), `deskripsi ${id} masih menyebut coming soon`);
-  assert.equal(modul(id), 64, `${id} harus punya 64 modul seperti S13–S16`);
+  const sebaran = SEBARAN[id] || { L3: 18, L4: 16, L5: 15, L6: 15 }, jumlah = Object.values(sebaran).reduce((a, b) => a + b, 0);
+  assert.equal(modul(id), jumlah, `${id} harus punya ${jumlah} modul`);
   const perLevel = {};
   for (const m of CURRICULUM[id]) perLevel[m.level] = (perLevel[m.level] || 0) + 1;
-  assert.deepEqual(perLevel, { L3: 18, L4: 16, L5: 15, L6: 15 }, `sebaran tingkat ${id} tidak sama dengan S16`);
+  assert.deepEqual(perLevel, sebaran, `sebaran tingkat ${id} menyimpang`);
   for (const m of CURRICULUM[id]) {
     assert(new RegExp('^' + m.level.slice(1) + j.prefix + '\\.\\d{2}$').test(m.code), `kode modul ${m.code} tidak sesuai prefix ${id}`);
     assert(m.title && m.category && [4, 6, 8].includes(m.jp) && ['T', 'T+P'].includes(m.mode), `modul ${m.code} tidak lengkap`);
   }
-  assert.equal(new Set(CURRICULUM[id].map(m => m.code)).size, 64, `ada kode modul kembar di ${id}`);
+  assert.equal(new Set(CURRICULUM[id].map(m => m.code)).size, jumlah, `ada kode modul kembar di ${id}`);
   assert(j.nama.test(ACADEMY_NAMES[id] || ''), `nama Academy ${id} belum terdaftar`);
   for (const kata of j.kata) {
     assert((meta.desc + ' ' + meta.tagline).toLowerCase().includes(kata.toLowerCase()),

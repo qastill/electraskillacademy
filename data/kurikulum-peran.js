@@ -326,6 +326,22 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Studi interkoneksi dan grid code: belum ada skema nasional" },
           { pintu: 'E', nama: "Terdekat: SKTTK operasi sistem tenaga listrik", ket: "SKKNI 220/2019, 90 unit" }
+        ] } },
+      { id: 'P4', nama: "Ahli Integrasi EBT dan BESS", jenjang: 'A', proyek: "Paket studi integrasi pembangkit hibrida PLTS, PLTB, dan BESS",
+        lab: ["aliran-daya","dispatch-unit","power-sys"],
+        unit: [
+          { nama: "Merancang kelistrikan PLTS dan PLTB", modul: ["4U.17","4U.18"] },
+          { nama: "Merancang BESS untuk jaringan", modul: ["4P.04","4P.08","4U.19"] },
+          { nama: "Menilai jaringan lemah dan ride-through", modul: ["5U.16","5U.17"] },
+          { nama: "Menyusun studi hibrida dan memenuhi grid code", modul: ["6U.06","5U.18","6U.05"] },
+          { nama: "Membangun dan memvalidasi model dinamik", modul: ["5U.19","6U.16"] },
+          { nama: "Menilai risiko integrasi dan energisasi", modul: ["6U.17","5U.20","5U.07"] },
+          { nama: "Menjaga stabilitas sistem rendah inersia", modul: ["5U.03","6U.18"] },
+          { nama: "Merancang pabrik hidrogen dan microgrid industri", modul: ["5U.21","6U.08","4P.13"] }
+        ],
+        sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
+          { pintu: 'X', nama: "Integrasi EBT dan BESS ke jaringan: belum ada skema nasional" },
+          { pintu: 'E', nama: "Terdekat: SKTTK operasi sistem tenaga listrik", ket: "SKKNI 220/2019, 90 unit" }
         ] } }
     ] },
     // Electrical Safety Academy

@@ -109,6 +109,7 @@
     S20_P1: ['es-pa2', 'es-pa6', 'loadflow-s3'],
     S20_P2: ['es-pa2', 'es-pa6', 'es-t4', 'es-pa7', 'es-pa8'],
     S20_P3: ['es-pa6', 'es-pa8', 'es-pa7', 'es-pa10'],
+    S20_P4: ['bess-jaringan', 'pv-bess', 'es-pa6', 'es-pa8', 'es-pa10'],
     // K3 Listrik
     S8_P1: ['es-t8', 'wlab-earthing', 'wlab-tns-3f', 'volta-soket'],
     S8_P2: ['es-t8', 'volta-soket', 'wlab-inst-1f-pe', 'loto-sequence'],

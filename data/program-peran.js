@@ -1289,6 +1289,12 @@ window.ESA_PROGRAM = {
     "Matriks kepatuhan grid code per persyaratan teknis",
     "Ringkasan analisis dinamika pembangkit berbasis inverter",
     "Rencana kasus simulasi EMT dasar untuk fenomena switching"
+   ],
+   "P4": [
+    "Rancangan kolektor PLTS dan PLTB beserta diagram P-Q di titik sambung",
+    "Perhitungan BESS untuk ramp-rate, peak shaving dan koordinasi pumped storage",
+    "Matriks kasus LVRT, HVRT dan osilasi subsinkron pada SCR minimum",
+    "Laporan benchmarking model RMS dan EMT serta program energisasi pertama"
    ]
   }
  },
