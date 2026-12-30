@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PPT materi · Electra Academy</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #101524; color: #f3efe6; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bidang { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y pinch-zoom; }
+  .bidang img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .bilah { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); background: #1a2136; }
+  .bilah button { flex: none; min-width: 44px; height: 36px; padding: 0 12px; border: 1px solid rgba(230, 199, 133, .45); border-radius: 8px; background: none; color: #f3efe6; font: inherit; font-weight: 600; cursor: pointer; }
+  .bilah button:hover:not(:disabled) { background: rgba(230, 199, 133, .16); }
+  .bilah button:focus-visible { outline: 2px solid #e6c785; outline-offset: 2px; }
+  .bilah button:disabled { opacity: .35; cursor: default; }
+  .nomor { flex: none; min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ket { flex: 1 1 0; min-width: 0; }
+  .ket b, .ket span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ket span { font-size: 12px; color: #b9bfd0; }
+  .kosong { padding: 24px; text-align: center; }
+  /* HP: keterangan slide di baris sendiri supaya judul dan penyusun terbaca utuh. */
+  @media (max-width: 560px) { .bilah { flex-wrap: wrap; padding-top: 5px; } .ket { order: -1; flex-basis: 100%; } .ket b { font-size: 13px; white-space: normal; } .bilah #semua { margin-left: auto; } }
+</style>
+</head>
+<body>
+<main class="bidang" id="bidang"><img id="gambar" alt="" width="1920" height="1080"></main>
+<div class="bilah" id="bilah">
+  <button type="button" id="mundur" aria-label="Slide sebelumnya">‹</button>
+  <span class="nomor" id="nomor" aria-live="polite"></span>
+  <button type="button" id="maju" aria-label="Slide berikutnya">›</button>
+  <div class="ket"><b id="judul"></b><span id="kredit"></span></div>
+  <button type="button" id="semua"></button>
+</div>
+<script src="/data/slide-dek.js"></script>
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var kode = new URLSearchParams(location.search).get('m') || '';
+  var S = window.ESA_SLIDE || { dek: {}, modul: {} };
+  var peta = Object.prototype.hasOwnProperty.call(S.modul, kode) ? S.modul[kode] : null;
+  var dek = peta && S.dek[peta[0]];
+  if (!dek) {
+    el('bidang').innerHTML = '<p class="kosong">Slide modul ini belum tersedia.</p>';
+    el('bilah').hidden = true; el('bilah').style.display = 'none';
+    return;
+  }
+  var semuaHal = Object.keys(dek.halaman).map(Number).sort(function (a, b) { return a - b; });
+  var urut = peta[1], i = 0, lengkap = false;
+  var alamat = function (n) { return '/img/slide/' + peta[0] + '/' + (n < 10 ? '0' : '') + n + '.webp'; };
+  function tampil() {
+    var n = urut[i];
+    el('gambar').src = alamat(n);
+    el('gambar').alt = 'Slide: ' + dek.halaman[n];
+    el('nomor').textContent = (i + 1) + ' / ' + urut.length;
+    el('judul').textContent = dek.halaman[n];
+    el('mundur').disabled = i === 0;
+    el('maju').disabled = i === urut.length - 1;
+    el('semua').textContent = lengkap ? 'Slide modul ini' : 'Semua ' + semuaHal.length + ' slide';
+    if (i + 1 < urut.length) new Image().src = alamat(urut[i + 1]);
+  }
+  function ke(j) { if (j >= 0 && j < urut.length && j !== i) { i = j; tampil(); } }
+  el('kredit').textContent = 'Penyusun: ' + dek.penyusun;
+  el('kredit').title = dek.judul + ' · ' + dek.penyusun;
+  el('mundur').onclick = function () { ke(i - 1); };
+  el('maju').onclick = function () { ke(i + 1); };
+  el('semua').onclick = function () {
+    var kini = urut[i];
+    lengkap = !lengkap;
+    urut = lengkap ? semuaHal : peta[1];
+    i = Math.max(0, urut.indexOf(kini));
+    tampil();
+  };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') ke(i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') ke(i - 1);
+    else if (e.key === 'Home') ke(0);
+    else if (e.key === 'End') ke(urut.length - 1);
+  });
+  // Geser di layar sentuh, kecuali saat gambar sedang diperbesar.
+  var x0 = null;
+  el('bidang').addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  el('bidang').addEventListener('touchend', function (e) {
+    if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 45) ke(i + (d < 0 ? 1 : -1));
+  }, { passive: true });
+  tampil();
+})();
+</script>
+</body>
+</html>
