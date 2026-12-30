@@ -681,3 +681,10 @@ window.MODULE_MEDIA = {
     }
   });
 })();
+
+// PPT yang disimpan di situs sendiri: halamannya per modul ada di
+// data/slide-dek.js dan ditampilkan oleh /slide.html. PPT modul sendiri menang.
+['3J.01', '3J.02', '3J.05', '3J.08', '3J.15', '4J.03', '4J.04', '3P.13', '3P.14', '4U.14', '4U.19', '4R.01', '4R.02', '3K.02', '3K.11', '3T.14'].forEach(code => {
+  if (!MODULE_MEDIA[code]) MODULE_MEDIA[code] = {};
+  if (!MODULE_MEDIA[code].slideUrl) MODULE_MEDIA[code].slideUrl = '/slide.html?m=' + code;
+});
