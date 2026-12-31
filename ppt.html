@@ -23,6 +23,24 @@
   @keyframes kedip { 50% { opacity: .2; } }
   .muncul { animation: naik .55s cubic-bezier(.2, .8, .3, 1) both; }
   .kedip { animation: kedip 1.4s infinite; }
+  /* Gerak gambar (ppt-gambar.js) dan adegan (ppt-rangkai.js). */
+  .pt, .kd, .dn, .ay, .na, .jt, .goyang, .ayun, .tumbuh { transform-box: fill-box; transform-origin: center; }
+  .pt { animation: pt 5s linear infinite; } @keyframes pt { to { transform: rotate(360deg); } }
+  .kd { animation: kedip 1.8s ease-in-out infinite; }
+  .dn { animation: dn 2.2s ease-in-out infinite; } @keyframes dn { 50% { transform: scale(1.09); } }
+  .ay, .goyang { animation: ay 3.4s ease-in-out infinite; } @keyframes ay { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  .goyang { transform-box: view-box; transform-origin: 0 0; animation-name: goyang; } @keyframes goyang { 0% { transform: rotate(-26deg); } 22%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(2deg); } }
+  .ayun { animation: ayun 4s ease-in-out infinite; } @keyframes ayun { 50% { transform: translateY(8px); } }
+  .na { animation: na 3s linear infinite; } @keyframes na { from { transform: translateY(12px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+  .jt { animation: jt 1.8s linear infinite; } @keyframes jt { from { transform: translateY(-12px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+  .al { stroke-dasharray: 16 14; animation: al 1.1s linear infinite; } @keyframes al { from { stroke-dashoffset: 30; } }
+  .tumbuh { transform-origin: 50% 100%; animation: tumbuh .9s cubic-bezier(.2, .8, .3, 1) both; } @keyframes tumbuh { from { transform: scaleY(0); } }
+  .lukis { stroke-dasharray: 1; animation: lukis 1.8s ease-out both; } @keyframes lukis { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .lari { animation: lari 3s linear infinite; } @keyframes lari { from { transform: translateX(-260px); } to { transform: none; } }
+  .hanyut { animation: hanyut 16s ease-in-out infinite alternate; } @keyframes hanyut { to { transform: translateX(150px); } }
+  .kabur { animation: kabur .7s both; } @keyframes kabur { from { opacity: 0; } }
+  .ukurpas, .ukurpas * { animation: none !important; }
+  .simpul { cursor: pointer; transition: opacity .3s; }
   .judul { font-size: calc(var(--u) * 50); line-height: 1.04; }
 
   /* Adegan: gambar besar di kiri, teks pendek di kanan. */
@@ -40,10 +58,9 @@
 
   /* Sampul */
   .sampul { background: var(--navy); color: #fff; grid-template-columns: 1fr 1.5fr; grid-template-rows: minmax(0, 1fr); }
-  .sampul .foto { overflow: hidden; order: 2; position: relative; }
-  .sampul .foto img { width: 100%; height: 100%; object-fit: cover; animation: dekat 16s ease-in-out infinite alternate; }
-  .sampul .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), transparent 34%); }
-  @keyframes dekat { to { transform: scale(1.08); } }
+  .sampul .foto { order: 2; position: relative; display: grid; place-items: center; padding: calc(var(--u) * 36) calc(var(--u) * 48) calc(var(--u) * 36) 0; background: radial-gradient(circle at 55% 50%, #33406a, transparent 68%); }
+  .sampul .foto img, .sampul .foto > div { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--u) * 22); box-shadow: 0 calc(var(--u) * 20) calc(var(--u) * 50) rgba(0, 0, 0, .45); animation: apung 6s ease-in-out infinite alternate; }
+  @keyframes apung { from { transform: translateY(1.2%) rotate(-.5deg); } to { transform: translateY(-1.2%) rotate(.5deg); } }
   .sampul .teks { gap: calc(var(--u) * 20); padding-left: calc(var(--u) * 56); }
   .sampul .judul { font-size: calc(var(--u) * 70); line-height: 1; }
   .sampul p { margin: 0; font-size: calc(var(--u) * 28); color: #ccd2e2; }
@@ -61,18 +78,20 @@
   .ubin { display: flex; align-items: center; gap: calc(var(--u) * 20); padding: calc(var(--u) * 20) calc(var(--u) * 22); border-radius: calc(var(--u) * 18); background: #fff; box-shadow: 0 2px 10px rgba(26, 29, 46, .07); }
   .ubin b { display: block; font-size: calc(var(--u) * 33); line-height: 1.2; }
   .ubin div > span { display: block; font-size: calc(var(--u) * 27); line-height: 1.3; color: var(--tinta2); }
-  .ubin > div:last-child { flex: 1; }
+  .ubin > div:last-child { flex: 1; min-width: 0; }
   .ikon { flex: none; width: calc(var(--u) * 92); height: calc(var(--u) * 92); padding: calc(var(--u) * 18); border-radius: calc(var(--u) * 24); background: var(--navy2); color: #e6c785; }
   .ikon svg { overflow: visible; }
+  .lukisikon { flex: none; width: calc(var(--u) * 128); height: calc(var(--u) * 128); padding: calc(var(--u) * 14); border-radius: calc(var(--u) * 22); background: radial-gradient(circle at 50% 40%, #2c375c, var(--navy2)); position: relative; }
+  .silang .lukisikon::after { content: "×"; position: absolute; right: calc(var(--u) * -8); bottom: calc(var(--u) * -8); width: calc(var(--u) * 42); height: calc(var(--u) * 42); border-radius: 50%; background: var(--merah); color: #fff; display: grid; place-items: center; font-size: calc(var(--u) * 34); font-weight: 800; line-height: 1; }
   .lebar { background: radial-gradient(circle at 50% 45%, #26304f, var(--navy) 75%); color: #fff; }
   .lebar .judul { color: #fff; }
   .lebar { grid-template-rows: auto minmax(0, 1fr) auto; }
   .lebar p { margin: 0; text-align: center; font-size: calc(var(--u) * 26); color: #ccd2e2; }
 
   /* Tanya jawab */
-  .cek { background: var(--navy); color: #fff; place-content: center; justify-items: center; text-align: center; gap: calc(var(--u) * 28); padding: calc(var(--u) * 50) calc(var(--u) * 100); }
+  .cek { background: radial-gradient(circle at 50% 30%, #26304f, var(--navy) 70%); color: #fff; place-content: center; justify-items: center; text-align: center; gap: calc(var(--u) * 22); padding: calc(var(--u) * 50) calc(var(--u) * 100); }
   .cek small { font-size: calc(var(--u) * 26); font-weight: 700; color: #e6c785; }
-  .cek h2 { font-size: calc(var(--u) * 54); line-height: 1.08; max-width: 22em; }
+  .cek h2 { font-size: calc(var(--u) * 46); line-height: 1.08; max-width: 22em; }
   .cek .utama { align-self: auto; }
   .cek p { margin: 0; max-width: 34em; font-size: calc(var(--u) * 30); line-height: 1.4; color: #bfeee6; }
 
@@ -102,6 +121,18 @@
   .nomor { position: absolute; left: calc(var(--u) * -14); top: calc(var(--u) * -14); display: grid; place-items: center; color: var(--tinta); font-style: normal; width: calc(var(--u) * 42); height: calc(var(--u) * 42); border-radius: 50%; background: var(--emas); font-size: calc(var(--u) * 25); font-weight: 800; }
   .silang .ikon { background: #f7dfda; color: var(--merah); }
 
+  .tabel { width: 100%; border-collapse: separate; border-spacing: 0 calc(var(--u) * 8); font-size: calc(var(--u) * 25); align-self: center; }
+  .tabel th { text-align: left; padding: calc(var(--u) * 12) calc(var(--u) * 18); background: var(--navy2); color: #fff; font-size: calc(var(--u) * 24); }
+  .tabel td { padding: calc(var(--u) * 13) calc(var(--u) * 18); background: #fff; color: var(--tinta2); line-height: 1.28; } .tabel td:first-child { font-weight: 700; color: var(--tinta); }
+  .tabel :is(th, td):first-child { border-radius: calc(var(--u) * 12) 0 0 calc(var(--u) * 12); } .tabel :is(th, td):last-child { border-radius: 0 calc(var(--u) * 12) calc(var(--u) * 12) 0; }
+  .soalkiri { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--u) * 18); color: #fff; padding: calc(var(--u) * 34); }
+  .soalkiri .lukisan { height: calc(var(--u) * 260); width: calc(var(--u) * 260); } .soalkiri p { margin: 0; font-size: calc(var(--u) * 27); line-height: 1.4; }
+  .adegan.imbang { grid-template-columns: 1fr 1.12fr; }
+  .langkah1 { display: flex; gap: calc(var(--u) * 14); margin: 0; padding: calc(var(--u) * 13) calc(var(--u) * 18); border-radius: calc(var(--u) * 14); background: #fff; font-size: calc(var(--u) * 26); line-height: 1.34; font-weight: 600; }
+  .langkah1 i { flex: none; font-style: normal; color: var(--emasTua); font-weight: 800; } .langkah1.akhir { background: var(--navy2); color: #fff; }
+  .cek .lukisan { width: calc(var(--u) * 190); height: calc(var(--u) * 190); }
+  .judul small { display: block; margin-bottom: calc(var(--u) * 6); font: 700 calc(var(--u) * 21)/1.2 Inter, system-ui, sans-serif; color: var(--emasTua); } .lebar .judul small { color: #e6c785; }
+
   /* Penjelasan lengkap */
   #catatan { position: absolute; inset: auto 0 0 0; max-height: 82%; overflow: auto; z-index: 5; padding: 22px max(22px, calc(var(--u) * 60)) 26px; background: #fff; border-top: 5px solid var(--emas); box-shadow: 0 -18px 50px rgba(0, 0, 0, .3); animation: naik .3s both; }
   #catatan[hidden] { display: none; }
@@ -126,14 +157,17 @@
   .tegak .teks { justify-content: flex-start; padding: calc(var(--u) * 28); }
   .tegak .judul { font-size: calc(var(--u) * 48); }
   .tegak .sampul { grid-template-columns: 1fr; grid-template-rows: calc(var(--u) * 380) 1fr; }
-  .tegak .sampul .foto { order: -1; } .tegak .sampul .foto::after { background: linear-gradient(0deg, var(--navy), transparent 40%); }
+  .tegak .sampul .foto { order: -1; padding: calc(var(--u) * 24) calc(var(--u) * 34) 0; }
   .tegak .sampul .teks { padding: calc(var(--u) * 20) calc(var(--u) * 34); } .tegak .sampul .judul { font-size: calc(var(--u) * 62); }
   .tegak .satu { padding: calc(var(--u) * 32) calc(var(--u) * 26); align-content: start; }
   .tegak .tubuh { align-content: start; grid-auto-rows: auto; } .tegak .tubuh { gap: calc(var(--u) * 14); } .tegak .ubin { padding: calc(var(--u) * 15) calc(var(--u) * 20); } .tegak .ikon { width: calc(var(--u) * 70); height: calc(var(--u) * 70); padding: calc(var(--u) * 14); }
   .tegak :is(.dua, .tiga, .lima) { grid-template-columns: 1fr; } .tegak .lima > :nth-child(n) { grid-column: auto; }
   .tegak .cek { padding: calc(var(--u) * 40) calc(var(--u) * 34); }
-  .tegak .lebar { align-content: start; grid-template-rows: auto; } .tegak .lebar .lukisan svg { height: auto; max-height: 60vh; }
+  .tegak .lebar { align-content: start; grid-template-rows: auto; } .tegak .lebar .lukisan svg { height: auto; max-height: 68vh; }
   .tegak .banding { font-size: calc(var(--u) * 24); } .tegak .banding td { padding: calc(var(--u) * 14) calc(var(--u) * 10); } .tegak .tanda { display: grid; margin: 0 0 calc(var(--u) * 6); }
+  .tegak .lukisikon { width: calc(var(--u) * 104); height: calc(var(--u) * 104); padding: calc(var(--u) * 10); }
+  .tegak .baru .gambar { height: calc(var(--u) * 560); } .tegak .soalkiri { height: auto !important; padding: calc(var(--u) * 26); } .tegak .soalkiri .lukisan { height: calc(var(--u) * 190); width: calc(var(--u) * 190); }
+  .tegak .tabel { display: block; overflow-x: auto; font-size: calc(var(--u) * 24); } .tegak .tabel :is(th, td) { min-width: calc(var(--u) * 170); }
   .tegak #titik { display: none; } .tegak #hal { flex: 1; text-align: center; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -147,27 +181,25 @@
   <button type="button" id="jelas" aria-expanded="false">Penjelasan</button>
   <button type="button" id="maju">Lanjut ›</button>
 </div>
+<script src="/ppt-gambar.js?v=1"></script>
 <script src="/ppt-adegan.js?v=1"></script>
+<script src="/ppt-rangkai.js?v=1"></script>
 <script>
 (function () {
   'use strict';
   var el = function (id) { return document.getElementById(id); }, P = el('panggung'), D, i = 0, hidup = null;
   var aman = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var garis = function (d) { return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
-  var IK = {
-    arah: '<path d="M6 16h32m-9-9l9 9-9 9M42 34H10m9-9l-9 9 9 9"/>', lapis: '<path d="M8 6v36M40 6v36M24 6v6m0 8v8m0 8v6"/><circle cx="16" cy="24" r="2"/><circle cx="32" cy="24" r="2"/>',
-    hitung: '<rect x="9" y="4" width="30" height="40" rx="5"/><path d="M16 13h16M17 24h.1M24 24h.1M31 24h.1M17 33h.1M24 33h.1M31 33h.1"/>', sama: '<rect x="5" y="14" width="10" height="26" rx="3"/><rect x="19" y="14" width="10" height="26" rx="3"/><rect x="33" y="14" width="10" height="26" rx="3"/><path d="M4 7h40"/>',
-    label: '<path d="M6 8h20l16 16-18 18L6 26z"/><circle cx="16" cy="17" r="3"/>', susunan: '<rect x="5" y="6" width="15" height="15" rx="3"/><rect x="28" y="6" width="15" height="15" rx="3"/><rect x="5" y="28" width="15" height="15" rx="3"/><rect x="28" y="28" width="15" height="15" rx="3"/>',
-    apd: '<path d="M8 31v-3a16 16 0 0 1 32 0v3M4 31h40v5H4zM19 14v11M29 14v11"/>', ukur: '<path d="M6 34a18 18 0 1 1 36 0M24 34l9-13"/><circle cx="24" cy="34" r="3"/>', lapor: '<path d="M10 5h20l9 9v29H10zM29 5v10h10M17 25h15M17 33h15"/>',
-    volt: '<path d="M8 10l10 28L28 10M36 18v14M29 25h14"/>', ah: '<rect x="6" y="14" width="32" height="22" rx="4"/><path d="M42 21v8M13 20v10M20 20v10M27 20v10"/>', petir: '<path d="M27 4L10 27h13l-3 17 18-24H25z"/>', silang: '<path d="M12 12l24 24M36 12L12 36"/>'
-  };
-  var ikon = function (n) { return '<div class="ikon">' + garis(IK[n] || IK.arah) + '</div>'; };
+  // Gambar objek berwarna (ppt-gambar.js) dalam kotak gelap.
+  var ikon = function (n, isi) { return '<div class="lukisikon">' + (isi || '') + '<svg viewBox="0 0 200 200" aria-hidden="true">' + (esaGambar(n) || esaGambar('tanya')) + '</svg></div>'; };
   var tunda = function (n) { return ' style="animation-delay:' + (n * .16 + .15).toFixed(2) + 's"'; };
   var judul = function (s) { return '<h2 class="judul">' + aman(s.h) + '</h2>'; };
+  var TETAP = ['donat', 'ukur', 'segitiga', 'matriks', 'zona'];
+  // Kanvas adegan: tegak di HP supaya tulisannya tetap besar.
+  var gambar = function (w, g, lebar, pilih) { var tegak = document.body.classList.contains('tegak'), o = Object.assign({ pilih: pilih }, g); if (lebar && !tegak) { o.W = 1240; o.H = 410; } else if (tegak && TETAP.indexOf(g.g) < 0) { o.W = 620; o.H = lebar ? 740 : 560; } return ADEGAN[g.g](w, o); };
   var angka = window.ESA_ANGKA;
 
   var JENIS = {
-    sampul: function (s) { return ['sampul', '<div class="teks"><small>' + aman(D.academy) + ' · Modul ' + aman(D.kode) + '</small><h1 class="judul">' + aman(s.h) + '</h1><p>' + aman(s.sub) + '</p><button type="button" class="utama" data-maju>Mulai</button></div><div class="foto"><img src="' + aman(D.gambar) + '" alt=""></div>']; },
+    sampul: function (s) { return ['sampul', '<div class="teks"><small>' + aman(D.academy) + ' · Modul ' + aman(D.kode) + '</small><h1 class="judul">' + aman(s.h) + '</h1><p>' + aman(s.sub) + '</p><button type="button" class="utama" data-maju>Mulai</button></div><div class="foto"><img src="' + aman(D.gambar) + '" alt=""></div>', function (r) { r.querySelector('img').onerror = function () { var w = document.createElement('div'); w.style.height = '100%'; this.replaceWith(w); gambar(w, { g: 'pandang', latar: 'siang', i: [[D.lambang || 'lampu', D.academy]] }); }; }]; },
     adegan: function (s) {
       return ['adegan', '<div class="gambar"><div class="lukisan" style="height:100%"></div>' + (s.petunjuk ? '<span class="petunjuk">' + aman(s.petunjuk) + '</span>' : '') + '</div><div class="teks">' + judul(s) +
         (s.pilihan ? '<div class="pilih">' + s.pilihan.map(function (p) { return '<button type="button" data-v="' + aman(p.v) + '">' + aman(p.l) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div>' : (s.poin || []).map(function (p, k) { return '<div class="isi muncul"' + tunda(k + 1) + '><b>' + aman(p[0]) + '</b><p>' + aman(p[1]) + '</p></div>'; }).join('')) + '</div>', function (r) {
@@ -179,12 +211,33 @@
         return a;
       }];
     },
+    // Slide bergambar: adegan di kiri, dua atau tiga butir pendek di kanan.
+    // Bila ada `ket`, tiap bagian gambar dapat diklik untuk membaca artinya.
+    gambar: function (s) {
+      if (s.lebar) return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + aman((s.p || [])[0] ? s.p[0][1] : '') + '</p>', function (r) { return gambar(r.querySelector('.lukisan'), s.g, true); }];
+      var lb = s.ket ? esaLabelSimpul(s.g) : [];
+      return ['adegan baru', '<div class="gambar"><div class="lukisan" style="height:100%"></div>' + (s.ket ? '<span class="petunjuk">Klik gambarnya</span>' : '') + '</div><div class="teks">' + judul(s) + (s.ket ? '<div class="pilih">' + lb.map(function (x, i) { return '<button type="button" data-v="' + i + '">' + aman(x) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div>' : (s.p || []).map(function (p, k) { return '<div class="isi muncul"' + tunda(k + 1) + '><b>' + aman(p[0]) + '</b><p>' + aman(p[1]) + '</p></div>'; }).join('')) + '</div>', function (r) {
+        var pilih = s.ket ? function (i) { a.set(i); r.querySelectorAll('.pilih button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); r.querySelector('.isi').innerHTML = '<b>' + aman(lb[i]) + '</b><p>' + aman(s.ket[i]) + '</p>'; } : null;
+        var a = gambar(r.querySelector('.lukisan'), s.g, false, pilih);
+        if (pilih) { r.querySelectorAll('.pilih button').forEach(function (b, k) { b.onclick = function () { pilih(k); }; }); pilih(0); a.set(null); }
+        return a;
+      }];
+    },
+    // Beberapa keadaan yang gambarnya berganti lewat tombol.
+    varian: function (s) {
+      return ['adegan baru', '<div class="gambar"><div class="lukisan" style="height:100%"></div></div><div class="teks">' + judul(s) + '<div class="pilih">' + s.v.map(function (x, i) { return '<button type="button" data-v="' + i + '">' + aman(x[0]) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div></div>', function (r) {
+        var pilih = function (i) { r.querySelectorAll('.pilih button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); r.querySelector('.isi').innerHTML = '<b>' + aman(s.v[i][1]) + '</b><p>' + aman(s.v[i][2]) + '</p>'; gambar(r.querySelector('.lukisan'), s.v[i][3]); };
+        r.querySelectorAll('.pilih button').forEach(function (b, k) { b.onclick = function () { pilih(k); }; }); pilih(0); return null;
+      }];
+    },
+    tabel: function (s) { return ['satu', judul(s) + '<table class="tabel"><thead><tr>' + s.head.map(function (x) { return '<th>' + aman(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.rows.map(function (b, k) { return '<tr class="muncul"' + tunda(k) + '>' + b.map(function (x) { return '<td>' + aman(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>']; },
+    soal: function (s) { return ['adegan imbang', '<div class="gambar soalkiri"><div class="lukisan"><svg viewBox="0 0 200 200" aria-hidden="true">' + (esaGambar(s.o) || esaGambar('kalkulator')) + '</svg></div><p>' + aman(s.soal) + '</p></div><div class="teks" style="gap:calc(var(--u)*13)">' + judul(s) + s.langkah.map(function (x, k) { return '<p class="langkah1 muncul" style="animation-delay:' + (k * .8 + .4) + 's"><i>' + (k + 1) + '</i><span>' + aman(x) + '</span></p>'; }).join('') + (s.hasil ? '<p class="langkah1 akhir muncul" style="animation-delay:' + (s.langkah.length * .8 + .4) + 's"><i>=</i><span>' + aman(s.hasil) + '</span></p>' : '') + '</div>']; },
     lebar: function (s) { return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + aman(s.ket) + '</p>', function (r) { return ADEGAN[s.adegan](r.querySelector('.lukisan'), { tegak: document.body.classList.contains('tegak') }); }]; },
     tujuan: function (s) { return ['satu', judul(s) + '<div class="tubuh dua">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k) + '>' + ikon(x[0]) + '<div><b>' + aman(x[1]) + '</b></div></div>'; }).join('') + '</div>']; },
-    langkah: function (s) { return ['satu', judul(s) + '<div class="tubuh tiga">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k * 1.6) + '>' + ikon(x[0]).replace('<div class="ikon">', '<div class="ikon"><i class="nomor">' + (k + 1) + '</i>') + '<div><b>' + aman(x[1]) + '</b><span>' + aman(x[2]) + '</span></div></div>'; }).join('') + '</div>']; },
-    salah: function (s) { return ['satu silang', judul(s) + '<div class="tubuh dua">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k * 1.6) + '>' + ikon('silang') + '<div><b>' + aman(x[0]) + '</b><span>' + aman(x[1]) + '</span></div></div>'; }).join('') + '</div>']; },
+    langkah: function (s) { return ['satu', judul(s) + '<div class="tubuh tiga">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k * 1.6) + '>' + ikon(x[0], '<i class="nomor">' + (k + 1) + '</i>') + '<div><b>' + aman(x[1]) + '</b><span>' + aman(x[2]) + '</span></div></div>'; }).join('') + '</div>']; },
+    salah: function (s) { return ['satu silang', judul(s) + '<div class="tubuh dua">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k * 1.6) + '>' + ikon(x[0]) + '<div><b>' + aman(x[1]) + '</b><span>' + aman(x[2]) + '</span></div></div>'; }).join('') + '</div>']; },
     rangkum: function (s) { return ['satu', judul(s) + '<div class="tubuh lima">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k) + '>' + ikon(x[0]) + '<div><b>' + aman(x[1]) + '</b><span>' + aman(x[2]) + '</span></div></div>'; }).join('') + '</div>']; },
-    cek: function (s) { return ['cek', '<small>' + aman(s.h) + '</small><h2>' + aman(s.q) + '</h2><button type="button" class="utama">Lihat jawaban</button>', function (r) { r.querySelector('.utama').onclick = function () { var p = document.createElement('p'); p.className = 'muncul'; p.textContent = s.a; this.replaceWith(p); }; }]; },
+    cek: function (s) { return ['cek', '<div class="lukisan"><svg viewBox="0 0 200 200" aria-hidden="true">' + esaGambar(s.o || 'tanya') + '</svg></div><small>' + aman(s.h) + '</small><h2>' + aman(s.q) + '</h2><button type="button" class="utama">Lihat jawaban</button>', function (r) { r.querySelector('.utama').onclick = function () { var p = document.createElement('p'); p.className = 'muncul'; p.textContent = s.a; this.replaceWith(p); pas(r); }; }]; },
     banding: function (s) {
       var T = { naik: '+', turun: '−', tetap: '=', bagi: '÷' }, sel = function (t, x) { return '<td><i class="tanda t-' + t + '" style="font-style:normal">' + T[t] + '</i>' + aman(x) + '</td>'; };
       return ['satu', judul(s) + '<div class="tubuh"><table class="banding"><thead><tr><th></th><th>' + aman(s.kiri) + '</th><th>' + aman(s.kanan) + '</th></tr></thead><tbody>' + s.baris.map(function (b, k) { return '<tr class="muncul"' + tunda(k * 1.6) + '><td>' + aman(b[0]) + '</td>' + sel(b[1], b[2]) + sel(b[3], b[4]) + '</tr>'; }).join('') + '</tbody></table></div>'];
@@ -206,12 +259,27 @@
     document.body.classList.toggle('tegak', tegak);
     document.documentElement.style.setProperty('--u', (tegak ? Math.min(w / 600, 1.4) : Math.min(w / 1340, h / 620)).toFixed(4) + 'px');
   }
+  // Teks panjang mengecil sendiri sampai muat; di HP slide boleh digulir.
+  function pas(r) {
+    r.style.removeProperty('--u'); var gb = r.querySelector('.gambar:not(.soalkiri)'); if (gb) gb.style.height = '';
+    if (document.body.classList.contains('tegak')) {
+      // HP: gambarnya dulu yang mengalah, baru slidenya digulir.
+      if (gb && r.classList.contains('baru')) { var t = gb.offsetHeight, m = t * .64; while (r.scrollHeight > r.clientHeight + 1 && t > m) { t -= 8; gb.style.height = t + 'px'; } }
+      return;
+    }
+    var u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')), k = 1;
+    var lebih = function () { return r.scrollHeight > r.clientHeight + 1 || [].some.call(r.querySelectorAll('.teks, .tubuh, .ubin, .soalkiri, .tabel, .isi'), function (e) { return (!/tabel|isi/.test(e.className) && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)) || e.getBoundingClientRect().bottom > r.getBoundingClientRect().bottom + 1; }); };
+    r.classList.add('ukurpas');
+    while (lebih() && k > .5) { k -= .04; r.style.setProperty('--u', (u * k).toFixed(4) + 'px'); }
+    r.classList.remove('ukurpas');
+  }
   function tampil(arah) {
     if (hidup && hidup.henti) hidup.henti(); hidup = null;
     var s = D.slide[i], j = JENIS[s.t](s), r = document.createElement('section');
     r.className = 'slide ' + j[0]; r.style.setProperty('--arah', arah || 1); r.innerHTML = j[1]; r.setAttribute('aria-label', s.h);
     P.innerHTML = ''; P.appendChild(r);
     if (j[2]) hidup = j[2](r) || null;
+    pas(r);
     var m = r.querySelector('[data-maju]'); if (m) m.onclick = function () { ke(i + 1); };
     var akhir = i === D.slide.length - 1;
     el('hal').textContent = (i + 1) + ' / ' + D.slide.length;
@@ -243,7 +311,8 @@
   var x0 = null, y0 = 0;
   P.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && !e.target.closest('input, .lebar .lukisan') ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
   P.addEventListener('touchend', function (e) { if (x0 === null || !D) return; var t = e.changedTouches[0], d = t.clientX - x0; x0 = null; if (Math.abs(d) > 60 && Math.abs(d) > 2 * Math.abs(t.clientY - y0) && i + (d < 0 ? 1 : -1) < D.slide.length) ke(i + (d < 0 ? 1 : -1)); }, { passive: true });
-  addEventListener('resize', ukur);
+  var ubah = 0; addEventListener('resize', function () { var t0 = document.body.classList.contains('tegak'); ukur(); clearTimeout(ubah); ubah = setTimeout(function () { if (D) { if (t0 !== document.body.classList.contains('tegak')) tampil(); else pas(P.querySelector('.slide')); } }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var r = P.querySelector('.slide'); if (D && r) pas(r); });
 
   var kode = new URLSearchParams(location.search).get('m') || '';
   var gagal = function () { P.innerHTML = '<p class="kosong">Slide modul ini belum tersedia.</p>'; };

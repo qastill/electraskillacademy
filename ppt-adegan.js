@@ -182,6 +182,6 @@
     return { set: function () {}, henti: henti };
   }
 
-  g.ADEGAN = { sel: sel, ember: ember, hierarki: hierarki, pack: pack, lemah: lemah, lingkaran: lingkaran };
+  g.ADEGAN = Object.assign(g.ADEGAN || {}, { sel: sel, ember: ember, hierarki: hierarki, pack: pack, lemah: lemah, lingkaran: lingkaran });
   g.ESA_ANGKA = angka;
 })(window);
