@@ -690,7 +690,7 @@ window.MODULE_MEDIA = {
 });
 
 // PPT bergerak buatan sendiri: isinya data/ppt/<kode>.json, ditampilkan /ppt.html.
-['3P.02'].forEach(code => {
+'3P.02 3V.02'.split(' ').forEach(code => {
   if (!MODULE_MEDIA[code]) MODULE_MEDIA[code] = {};
   if (!MODULE_MEDIA[code].slideUrl) MODULE_MEDIA[code].slideUrl = '/ppt.html?m=' + code;
 });
