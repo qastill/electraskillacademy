@@ -5,8 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3F.08": { id: "SDdbQ_mcQvw", t: "Understanding ISO 50001 - Energy Management Systems", k: "Memahami sistem manajemen energi ISO 50001", n: "The Runway Report", u: "https://www.youtube.com/@the_runway_report-i3u", b: "Inggris" },
-  "3F.09": { id: "-0TGhi--A1s", t: "Capacity Building Manajemen Energi Bangunan Gedung", k: "Peningkatan kapasitas manajemen energi bangunan gedung", n: "IREEM", u: "https://www.youtube.com/@IREEM_Indonesia", b: "Indonesia" },
   "3G.02": { id: "ZzIhQqM2QKc", t: "Thermodynamic cycles - Part 1", k: "Siklus termodinamika dasar Rankine dan Brayton", n: "nptelhrd", u: "https://www.youtube.com/@iit", b: "Inggris" },
   "3G.03": { id: "9sghIeAMH8k", t: "Komponen Utama suatu Pembangkit Listrik Tenaga Uap #PLTU - Main Components of a Steam Power Plant", k: "Komponen utama pembangkit listrik tenaga uap", n: "Siloba Engineering", u: "https://www.youtube.com/@Powerplant02", b: "Indonesia" },
   "3G.04": { id: "N-V_uGeCFNg", t: "Gas Turbines and Combined Cycle Power Plants Explained (Combustion Turbines)", k: "Penjelasan turbin gas dan pembangkit combined cycle", n: "saVRee", u: "https://www.youtube.com/@savree-3d", b: "Inggris" },
@@ -19,7 +17,6 @@ window.ESA_VIDEO_PILIHAN = {
   "3G.18": { id: "Xb__gGq78-8", t: "Power Plant Safety Video. Safety Management in a Power Plant.", k: "Webinar pengelolaan keselamatan kerja di pembangkit listrik", n: "Qodarsafety TV", u: "https://www.youtube.com/@SafetyWorld", b: "" },
   "3G.19": { id: "ID2WOyPx60A", t: "Lock Out Tag Out (LOTO)", k: "Penjelasan lockout tagout untuk isolasi energi", n: "Adhitomo Wirawan", u: "https://www.youtube.com/@adhitomowirawan122", b: "Inggris" },
   "3G.20": { id: "NUr6hlsDV5o", t: "STEAM TURBINE EMERGENCY TRIP! 5 Critical Conditions Every Operator Must Know ⚠️", k: "Lima kondisi kritis yang mengharuskan trip darurat turbin uap", n: "NP Online Television", u: "https://www.youtube.com/@nponlinetelevision4354", b: "" },
-  "3H.13": { id: "FAxNWVOCLLQ", t: "Flame Resistant (FR) Clothing Arc Ratings - ATPV vs EBT", k: "Peringkat busur pakaian tahan api, ATPV dibandingkan EBT", n: "Tyndale Company, Inc.", u: "https://www.youtube.com/@TyndaleFRC", b: "Inggris" },
   "3K.03": { id: "sqtBxLdt02c", t: "GHG Emissions Protocol Scopes 1, 2, & 3 Explained", k: "Penjelasan cakupan emisi Scope 1, 2 dan 3 GHG Protocol", n: "Aither", u: "https://www.youtube.com/@aithergroup", b: "Inggris" },
   "3K.04": { id: "wbK3qrBBmzA", t: "Steps to Calculating a GHG Inventory", k: "Langkah-langkah menghitung inventarisasi emisi gas rumah kaca", n: "Sustainable Business Consulting", u: "https://www.youtube.com/@sustainablebusinessconsult5921", b: "Inggris" },
   "3K.05": { id: "44Jbsw_vEEY", t: "Memahami UU No. 32 Tahun 2009: Perlindungan dan Pengelolaan Lingkungan Hidup", k: "Memahami UU 32/2009 tentang perlindungan dan pengelolaan lingkungan hidup", n: "Creative-Cinema", u: "https://www.youtube.com/@CreativeCinema-INDO", b: "Indonesia" },
@@ -90,7 +87,6 @@ window.ESA_VIDEO_PILIHAN = {
   "3Q.15": { id: "n_lZCIA25aI", t: "Sensor Calibration Explained, As Found Check and Trim", k: "Kalibrasi sensor: pemeriksaan kondisi awal dan penyetelan trim", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3Q.16": { id: "j4EOTerfyTY", t: "How to Read a P&ID? (Piping & Instrumentation Diagram)", k: "Cara membaca diagram pipa dan instrumentasi (P&ID)", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3Q.17": { id: "GndLYKhqnp4", t: "Safety Talk 2026: Episode 3 - Bahaya Serta Pengendalian Risiko Kelistrikan di tempat kerja", k: "Bahaya kelistrikan di tempat kerja dan pengendalian risikonya", n: "Balai K3 Samarinda", u: "https://www.youtube.com/@balaik3samarinda786", b: "Indonesia" },
-  "3R.01": { id: "vsanoA6RfE0", t: "Module 1.3, Load Curve and Load Factor", k: "Kurva beban dan faktor beban", n: "Always Secured Automation", u: "https://www.youtube.com/@AlwaysSecuredAutomaton", b: "Inggris" },
   "3R.02": { id: "o3Ae-iZiFVI", t: "Load Forecasting", k: "Pembahasan prakiraan beban listrik", n: "NARUC", u: "https://www.youtube.com/@NARUCMedia", b: "Inggris" },
   "3R.03": { id: "lYLCSHk4guc", t: "Forecasting Techniques: Trend-Corrected Exponential Smoothing Method (Holt's Method)", k: "Metode Holt: pemulusan eksponensial dengan koreksi tren", n: "Supply Chain Tutorials", u: "https://www.youtube.com/@supplychaintutorials5359", b: "Inggris" },
   "3R.04": { id: "aXBFKKh54Es", t: "Interpreting regression coefficients in log models part 1", k: "Menafsirkan koefisien regresi pada model logaritma, bagian 1", n: "Ben Lambert", u: "https://www.youtube.com/@SpartacanUsuals", b: "Inggris" },
