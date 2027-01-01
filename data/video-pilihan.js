@@ -5,13 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3K.03": { id: "sqtBxLdt02c", t: "GHG Emissions Protocol Scopes 1, 2, & 3 Explained", k: "Penjelasan cakupan emisi Scope 1, 2 dan 3 GHG Protocol", n: "Aither", u: "https://www.youtube.com/@aithergroup", b: "Inggris" },
-  "3K.04": { id: "wbK3qrBBmzA", t: "Steps to Calculating a GHG Inventory", k: "Langkah-langkah menghitung inventarisasi emisi gas rumah kaca", n: "Sustainable Business Consulting", u: "https://www.youtube.com/@sustainablebusinessconsult5921", b: "Inggris" },
-  "3K.05": { id: "44Jbsw_vEEY", t: "Memahami UU No. 32 Tahun 2009: Perlindungan dan Pengelolaan Lingkungan Hidup", k: "Memahami UU 32/2009 tentang perlindungan dan pengelolaan lingkungan hidup", n: "Creative-Cinema", u: "https://www.youtube.com/@CreativeCinema-INDO", b: "Indonesia" },
-  "3K.09": { id: "N-DHeEzLQ74", t: "Steps to Implement ISO 14001 (EMS)", k: "Tahapan implementasi sistem manajemen lingkungan ISO 14001", n: "TNV Akademi", u: "https://www.youtube.com/@TNVAkademi", b: "Inggris" },
-  "3K.10": { id: "Dg8nTJ0cHVI", t: "What is Environmental, Social, and Governance (ESG)?", k: "Pengantar konsep lingkungan, sosial, dan tata kelola (ESG)", n: "Eye on Tech", u: "https://www.youtube.com/@EyeonTech", b: "Inggris" },
-  "3K.11": { id: "F2DdCyW73VA", t: "Levelized Cost of Energy (LCOE): An Overview", k: "Gambaran umum levelized cost of energy", n: "NLR Learning", u: "https://www.youtube.com/@NLRLearn", b: "Inggris" },
-  "3K.13": { id: "PpIk0Bfgpic", t: "Bimtek Inovasi Pengelolaan Limbah B3 dan NonB3, Menuju Zero Waste Zero Emission", k: "Bimbingan teknis KLHK tentang inovasi pengelolaan limbah B3 dan non-B3", n: "DITJEN PSLB3 KLHK", u: "https://www.youtube.com/@ditjenpslb3klhk", b: "Indonesia" },
   "3K.14": { id: "BOjmSMaaAqU", t: "SISPEK (Sistem Informasi Pemantauan Emisi Industri Kontinyu)", k: "Sistem pemantauan emisi cerobong industri secara kontinu (SISPEK)", n: "SIMPEL PPU KLHK", u: "https://www.youtube.com/@simpelppuklhk1834", b: "Indonesia" },
   "3K.15": { id: "NwKk8yimiyA", t: "How to Calculate Your COMPANY'S Carbon Footprint (Step-by-Step Guide!)", k: "Panduan bertahap menghitung jejak karbon perusahaan", n: "Sustainability with Jack", u: "https://www.youtube.com/@SustainabilityWithJack", b: "Inggris" },
   "3K.17": { id: "8v_JRos2P64", t: "Introduction to the Global Reporting Initiative (GRI)", k: "Pengantar standar pelaporan keberlanjutan Global Reporting Initiative", n: "UN Global Compact Norge", u: "https://www.youtube.com/@unglobalcompactnorge9620", b: "Inggris" },
