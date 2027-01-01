@@ -66,12 +66,13 @@ const uji = async (nama, viewport, daftar) => {
     const salah = await p.evaluate(({ slide, hp }) => {
       const q = s => document.querySelector(s), salah = [], n = slide.length;
       const muat = ket => {
-        const r = q('.slide'), b = r.getBoundingClientRect();
+        const r = q('.slide'), b = r.getBoundingClientRect(); r.classList.add('ukurpas'); // ukur pada keadaan akhir, bukan di tengah gerak masuk
         const lewat = [...r.querySelectorAll('.teks,.ubin,.baris,.soalkiri')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2);
         const lg = r.querySelector('.lukisan svg');
         if (r.scrollWidth > r.clientWidth + 1 || lewat.length || (!hp && r.scrollHeight > r.clientHeight + 1)) salah.push(`${ket}: tidak muat (${r.scrollHeight - r.clientHeight}, ${lewat.map(e => e.className)})`);
         if (lg && lg.getBoundingClientRect().height < b.height * (hp ? .14 : .22)) salah.push(`${ket}: gambarnya terlalu kecil (${Math.round(lg.getBoundingClientRect().height)})`);
         const u = parseFloat(r.style.getPropertyValue('--u')); if (u && u < parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) * .56) salah.push(`${ket}: teksnya mengecil terlalu jauh`);
+        r.classList.remove('ukurpas');
       };
       slide.forEach((s, i) => {
         const ket = `slide ${i + 1} ${s.t}`; if (q('#hal').textContent !== `${i + 1} / ${n}`) salah.push(ket + ': nomor');
