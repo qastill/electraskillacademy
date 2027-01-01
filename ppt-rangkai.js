@@ -113,7 +113,7 @@
     },
     donat: function (w, o) {
       var W = o.W || 800, H = o.H || 520, tot = o.i.reduce(function (a, x) { return a + +x[1]; }, 0), q = 128, kl = 2 * Math.PI * q, cx = 200, cy = H / 2, jl = 0, h = '';
-      o.i.forEach(function (x, i) { var f = x[1] / tot; h += '<g class="simpul" data-i="' + i + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + q + '" fill="none" stroke="' + SERI[i % 6] + '" stroke-width="62" stroke-dasharray="' + (kl * f - 4).toFixed(1) + ' ' + (kl * (1 - f) + 4).toFixed(1) + '" transform="rotate(' + (jl * 360 - 90).toFixed(2) + ' ' + cx + ' ' + cy + ')" class="kabur" style="animation-delay:' + i * .3 + 's"/></g>'; jl += f; });
+      o.i.forEach(function (x, i) { var f = x[1] / tot; if (!f) return; h += '<g class="simpul" data-i="' + i + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + q + '" fill="none" stroke="' + SERI[i % 6] + '" stroke-width="62" stroke-dasharray="' + (kl * f - 4).toFixed(1) + ' ' + (kl * (1 - f) + 4).toFixed(1) + '" transform="rotate(' + (jl * 360 - 90).toFixed(2) + ' ' + cx + ' ' + cy + ')" class="kabur" style="animation-delay:' + i * .3 + 's"/></g>'; jl += f; });
       if (o.c) h += tl(cx, cy, o.c, { u: 27, l: 150, b: 3, w: 800 });
       var jr = Math.min(84, (H - 30) / o.i.length), y0 = H / 2 - jr * (o.i.length - 1) / 2;
       o.i.forEach(function (x, i) { h += simpul(i, kotak(398, y0 + i * jr - 14, 28, 28, SERI[i % 6], '', 8) + tl(442, y0 + i * jr, x[0], { a: 'start', u: 25, l: 226, b: 2, w: 600 }) + tl(W - 14, y0 + i * jr, g.ESA_ANGKA(+x[1], 2) + (o.sat ? ' ' + o.sat : ''), { a: 'end', u: 28, w: 800, l: 120, b: 1, f: E })); });
@@ -156,7 +156,7 @@
     },
     gelombang: function (w, o) {
       var W = o.W || 800, H = o.H || 520, m = o.m || 'satu', cy = H / 2, am = H * .3, id = 'k' + Math.random().toString(36).slice(2, 8), pj = 260, h = '', L = W + pj * 2;
-      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut === undefined ? 60 : o.sudut, o.sama ? 1 : .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, S]], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
+      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut === undefined ? 60 : o.sudut, o.sama ? 1 : .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, '#9fb0d6']], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
       var lk = function (z) { var d = '', a = am * z[1]; for (var x = 0; x <= L; x += 4) { var t = x / pj * 2 * Math.PI, y; if (z[0] === 'h') y = Math.sin(t) + .3 * Math.sin(5 * t) + .16 * Math.sin(7 * t); else if (z[0] === 'd') y = .6; else if (z[0] === 'p') y = (Math.sin(t) > (((x / 26) % 1) * 2 - 1) ? 1 : -1); else y = Math.sin(t - (typeof z[0] === 'number' ? z[0] * Math.PI / 180 : 0)); d += (x ? 'L' : 'M') + x + ' ' + r1(cy - y * a); } return d; };
       if (/^(kedip|naik|putus)$/.test(m)) { var dd = '', sk = m === 'kedip' ? .4 : m === 'naik' ? 1.38 : 0; for (var x = 0; x <= W; x += 3) { var di = x > W * .36 && x < W * .66; dd += (x ? 'L' : 'M') + x + ' ' + r1(cy - Math.sin(x / 100 * 2 * Math.PI) * am * .72 * (di ? sk : 1)); } h += kotak(W * .36, 40, W * .3, H - 110, 'rgba(255,107,87,.14)', '', 8) + garis('M0 ' + cy + 'H' + W, S, 3) + garis(dd, K, 6, 'pathLength="1" class="lukis"') + '<circle r="10" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="' + dd + '" calcMode="linear"/></circle>'; }
       else { h += '<clipPath id="' + id + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#' + id + ')">' + garis('M0 ' + cy + 'H' + W, S, 3); f.forEach(function (z) { h += '<g class="lari">' + garis(lk(z), z[2], 7) + '</g>'; }); h += '</g>'; }
@@ -165,7 +165,7 @@
       return pasang(w, o, h, 'Gelombang: ' + lb.join(', '));
     },
     pohon: function (w, o) {
-      var W = o.W || 800, H = o.H || 520, h = '', c2 = [[W * .25, 'Ya', o.ya, T], [W * .75, 'Tidak', o.tidak, M]];
+      var W = o.W || 800, H = o.H || 520, h = '', c2 = [[W * .25, 'Ya', o.ya, o.netral ? B : T], [W * .75, 'Tidak', o.tidak, o.netral ? E : M]];
       c2.forEach(function (c) { h += arus('M' + W / 2 + ' 120V168H' + c[0] + 'V250', c[3], 3, 2.6, 7); });
       h += kotak(W * .12, 18, W * .76, 112, D, E, 56) + tl(W / 2, 74, o.q, { u: 28, l: W * .66, b: 2, w: 800 });
       c2.forEach(function (c, i) { h += '<circle cx="' + c[0] + '" cy="204" r="0"/>' + kotak(c[0] - 46, 186, 92, 38, c[3], '', 19) + tl(c[0], 205, c[1], { u: 23, w: 800, f: N }) + simpul(i, kotak(c[0] - W * .225, 252, W * .45, H - 266, D, c[3]) + gb(c[2][0], c[0], 330, 128) + tl(c[0], H - 72, c[2][1], { u: 25, l: W * .4, b: 3 })); });
@@ -173,10 +173,10 @@
     },
     matriks: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = 5, x0 = 84, y0 = 16, cw = (W - x0 - 20) / n, ch = (H - y0 - 62) / n, h = '';
-      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) { var sk = (i + 1) * (n - j); h += kotak(x0 + i * cw + 3, y0 + j * ch + 3, cw - 6, ch - 6, sk >= 15 ? '#8f3227' : sk >= 8 ? '#9a6b1f' : sk >= 4 ? '#5f6b2a' : '#1f5e4a', '', 8); }
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) { var sk = (i + 1) * (n - j); if (o.baik) sk = 26 - sk; h += kotak(x0 + i * cw + 3, y0 + j * ch + 3, cw - 6, ch - 6, sk >= 15 ? '#8f3227' : sk >= 8 ? '#9a6b1f' : sk >= 4 ? '#5f6b2a' : '#1f5e4a', '', 8); }
       o.i.forEach(function (x, i) { var cx = x0 + (x[1] - .5) * cw, cy = y0 + (n - x[2] + .5) * ch; h += simpul(i, '<g class="dn"><circle cx="' + cx + '" cy="' + cy + '" r="' + (ch * .36) + '" fill="' + P + '"/></g>' + tl(cx, cy, String.fromCharCode(65 + i), { u: 28, f: N, w: 800 })); });
       h += tl(x0 + (W - x0) / 2, H - 24, o.x + ' →', { u: 24, l: 500, b: 1 }) + '<g transform="translate(40 ' + (y0 + ch * 2.5) + ') rotate(-90)">' + tl(0, 0, o.y + ' →', { u: 24, l: 400, b: 1 }) + '</g>';
-      return pasang(w, o, h, 'Matriks risiko: ' + nama(o, 0));
+      return pasang(w, o, h, (o.baik ? 'Matriks pilihan: ' : 'Matriks risiko: ') + nama(o, 0));
     },
     waktu: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, h = '';
@@ -250,7 +250,7 @@
     corong: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, jr = (H - 20) / n, h = '', at = W * .94, bw = W * .4;
       o.i.forEach(function (x, i) { var a = at - (at - bw) * i / n, b = at - (at - bw) * (i + 1) / n, y = 10 + jr * i; h += simpul(i, '<path d="M' + (W - a) / 2 + ' ' + (y + 3) + 'h' + a + 'L' + (W + b) / 2 + ' ' + (y + jr - 3) + 'h' + -b + 'z" fill="' + D + '" stroke="' + SERI[i % 6] + '" stroke-width="4" stroke-linejoin="round"/>' + tl(W / 2, y + jr / 2 - (x[1] ? 15 : 0), x[0], { u: 27, l: b - 50, b: 1, w: 800 }) + (x[1] ? tl(W / 2, y + jr / 2 + 18, x[1], { u: 21, l: b - 50, b: 1, w: 500, f: R }) : '')); });
-      return pasang(w, o, h + arus('M' + W / 2 + ' 4V' + (H - 4), E, 4, 4, 5, true), 'Penyaringan: ' + nama(o, 0));
+      return pasang(w, o, h + arus('M' + ((W - at) / 2 + 26) + ' 14L' + ((W - bw) / 2 + 26) + ' ' + (H - 14), E, 4, 4, 5, true), 'Penyaringan: ' + nama(o, 0));
     },
     piramida: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, jr = (H - 24) / n, h = '', lb = function (k) { return 90 + (W * .56 - 90) * k / n; }, cx = W * .3;
@@ -259,7 +259,7 @@
     },
     daftar: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, jr = (H - 60) / n, h = gb(o.o || 'teknisi', 128, H / 2, 236) + kotak(272, 14, W - 290, H - 28, P, '', 16) + kotak(272 + (W - 290) / 2 - 60, 0, 120, 34, '#7d89a3', '', 9);
-      o.i.forEach(function (x, i) { x = [].concat(x); var y = 48 + jr * (i + .5); h += simpul(i, kotak(294, y - 19, 38, 38, '#e3dccb', '', 9) + garis('M' + 303 + ' ' + y + 'l8 9 15-18', T, 7, 'pathLength="1" class="lukis" style="animation-delay:' + (i * .7 + .4) + 's"') + tl(350, y, x[0], { a: 'start', u: 26, l: W - 390, b: 2, w: 600, f: '#1a1d2e' })); });
+      o.i.forEach(function (x, i) { x = [].concat(x); var y = 48 + jr * (i + .5); h += simpul(i, kotak(294, y - 19, 38, 38, '#e3dccb', '', 9) + garis(o.tanda === 'x' ? 'M304 ' + (y - 9) + 'l18 18M322 ' + (y - 9) + 'l-18 18' : 'M303 ' + y + 'l8 9 15-18', o.tanda === 'x' ? '#c8432f' : T, 7, 'pathLength="1" class="lukis" style="animation-delay:' + (i * .7 + .4) + 's"') + tl(350, y, x[0], { a: 'start', u: 26, l: W - 390, b: 2, w: 600, f: '#1a1d2e' })); });
       return pasang(w, o, h, 'Daftar periksa: ' + o.i.join(', '));
     },
     rumus: function (w, o) {
