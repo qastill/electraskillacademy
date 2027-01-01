@@ -2,7 +2,7 @@
 // ketebalan sehingga menjadi benda 3D; satu kanvas dipakai bergantian.
 import * as T from 'three';
 import { SVGLoader } from '/pustaka/SVGLoader.js';
-import { W, H, jepit, halus, keluar, pegas, campur, acak, aman, angka, buat, muat } from '/video-mesin.js?v=1';
+import { W, H, jepit, halus, keluar, pegas, campur, acak, aman, angka, buat, muat } from '/video-mesin.js?v=2';
 
 const TEMA = { navy: ['#0b1020', '#1a2444', '#4fb8ff'], teal: ['#07201f', '#124541', '#2fe0b8'], ungu: ['#150d2e', '#33245e', '#c98bff'], hangat: ['#21100a', '#4a2a1c', '#ffb066'] };
 const ringan = matchMedia('(max-width: 820px)').matches;

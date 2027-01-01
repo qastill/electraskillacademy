@@ -7,6 +7,8 @@ Alur kerja: `node tools/video/bahan.mjs <kode>` → tulis JSON → `node tools/v
 ## Cerita, bukan PPT yang dibacakan
 Modul ini sudah punya PPT. Video harus memberi sesuatu yang lain: satu kejadian nyata yang membuat penasaran, lalu penjelasan sebab akibatnya sampai peserta bisa memutuskan sendiri di lapangan. Jangan memakai urutan, judul, atau contoh angka yang sama dengan PPT.
 
+Modul yang intinya konsep dan rumus memakai gaya lain: lihat `PEDOMAN-TEORI.md`.
+
 4–6 bab, 11–17 adegan, sekitar 500–580 kata:
 1. **Kasus** – kejadian di tempat kerja, diakhiri pertanyaan (pakai `tempat`).
 2. **Tebak dulu** – satu `tebak`, jawabannya agak mengejutkan, lalu alasan singkat.
