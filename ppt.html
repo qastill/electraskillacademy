@@ -146,6 +146,8 @@
   #bilah button:hover:not(:disabled) { background: rgba(230, 199, 133, .16); }
   #bilah button:disabled { opacity: .35; cursor: default; }
   #bilah #maju { background: #e6c785; color: #1a1d2e; }
+  #suara { display: inline-flex; align-items: center; justify-content: center; gap: 7px; } #suara svg { width: 19px; height: 19px; flex: none; }
+  #suara[aria-pressed="true"] { background: #12806f; border-color: #12806f; } #suara[aria-pressed="true"] .gel { animation: kedip 1.1s infinite; } #suara[aria-pressed="true"] .gel + .gel { animation-delay: .25s; }
   #titik { flex: 1; display: flex; gap: 4px; }
   #titik i { flex: 1; height: 5px; border-radius: 3px; background: #39435f; transition: background .3s; } #titik i.lewat { background: #e6c785; }
   #hal { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -173,6 +175,8 @@
   /* Tabel berkolom banyak di HP: tiap baris menjadi satu kartu. */
   .tegak .tabel.kartu, .tegak .tabel.kartu tbody, .tegak .tabel.kartu tr { display: block; } .tegak .tabel.kartu thead { display: none; } .tegak .tabel.kartu tr { background: #fff; border-radius: calc(var(--u) * 14); margin-bottom: calc(var(--u) * 14); padding: calc(var(--u) * 8) 0; }
   .tegak .tabel.kartu td { display: grid; grid-template-columns: 42% 1fr; gap: calc(var(--u) * 14); padding: calc(var(--u) * 7) calc(var(--u) * 20); } .tegak .tabel.kartu td::before { content: attr(data-h); color: var(--tinta2); font-weight: 500; opacity: .75; } .tegak .tabel.kartu td:first-child { display: block; font-size: 1.08em; } .tegak .tabel.kartu td:first-child::before { content: none; }
+  .tegak #bilah { gap: 6px; padding-inline: 8px; } .tegak #bilah button { padding: 0 9px; font-size: 13px; white-space: nowrap; } .tegak #hal { font-size: 13px; }
+  .tegak #suara { padding: 0; } .tegak #suara span { display: none; }
   .tegak #titik { display: none; } .tegak #hal { flex: 1; text-align: center; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -183,13 +187,15 @@
   <button type="button" id="mundur" aria-label="Slide sebelumnya">‹</button>
   <span id="hal" aria-live="polite"></span>
   <div id="titik" aria-hidden="true"></div>
-  <button type="button" id="unduh" hidden>Unduh PPT</button>
+  <button type="button" id="suara" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="gel" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="gel" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Dengarkan</span></button>
+  <button type="button" id="unduh" aria-label="Unduh PPT" hidden>Unduh PPT</button>
   <button type="button" id="jelas" aria-expanded="false">Penjelasan</button>
   <button type="button" id="maju">Lanjut ›</button>
 </div>
 <script src="/ppt-gambar.js?v=2"></script>
 <script src="/ppt-adegan.js?v=2"></script>
 <script src="/ppt-rangkai.js?v=1"></script>
+<script src="/ppt-suara.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -265,6 +271,7 @@
   function ukur() {
     var w = P.clientWidth, h = P.clientHeight, tegak = w < 620 || w / h < 1.15;
     document.body.classList.toggle('tegak', tegak);
+    if (!proses) el('unduh').textContent = tegak ? '↓ PPT' : 'Unduh PPT';
     document.documentElement.style.setProperty('--u', (tegak ? Math.min(w / 600, 1.4) : Math.min(w / 1340, h / 620)).toFixed(4) + 'px');
   }
   function isian(a) { return a.map(function (x) { return '<b>' + aman(x[0]) + '</b><p>' + aman(x[1]) + '</p>'; }); }
@@ -307,6 +314,7 @@
     el('maju').textContent = akhir ? 'Kerjakan kuis' : 'Lanjut ›';
     el('maju').disabled = akhir && !bisaKuis();
     el('jelas').hidden = !s.catatan && !akhir; el('jelas').textContent = akhir ? 'Sumber' : 'Penjelasan'; el('jelas').setAttribute('aria-expanded', 'false');
+    narator.ganti();
     el('titik').innerHTML = D.slide.map(function (_, k) { return '<i' + (k <= i ? ' class="lewat"' : '') + '></i>'; }).join('');
   }
   function bisaKuis() { try { return parent !== window && typeof parent.switchTab === 'function'; } catch (e) { return false; } }
@@ -314,11 +322,23 @@
   function jelas() {
     var c = el('catatan'), s = D.slide[i];
     if (c) { c.remove(); el('jelas').setAttribute('aria-expanded', 'false'); return; }
-    var isi = s.catatan || (i === D.slide.length - 1 ? [D.sumber] : null); if (!isi) return;
-    c = document.createElement('div'); c.id = 'catatan'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Penjelasan');
+    var isi = s.catatan || (i === D.slide.length - 1 ? [D.sumber] : null); if (isi) kotak(isi);
+  }
+  function kotak(isi) {
+    var c = document.createElement('div'); c.id = 'catatan'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Penjelasan');
     c.innerHTML = '<button type="button" aria-label="Tutup penjelasan">×</button>' + isi.map(function (p) { return '<p>' + aman(p) + '</p>'; }).join('');
     P.appendChild(c); c.querySelector('button').onclick = jelas; c.querySelector('button').focus({ preventScroll: true }); el('jelas').setAttribute('aria-expanded', 'true');
   }
+  // Narasi suara (ppt-suara.js).
+  var narator = esaSuara({
+    nomor: function () { return i; }, slide: function () { return D.slide[i]; }, label: function (s) { return esaLabelSimpul(s.g); },
+    lanjut: function () { if (i >= D.slide.length - 1) return false; ke(i + 1); return true; },
+    jawab: function () { var b = P.querySelector('.cek .utama'); if (b) b.click(); },
+    sorot: function (k) { var b = P.querySelectorAll('.pilih button')[k]; if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); },
+    tampak: function (ya) { var b = el('suara'); b.setAttribute('aria-pressed', ya); b.setAttribute('aria-label', ya ? 'Hentikan suara' : 'Dengarkan penjelasan'); b.lastChild.textContent = ya ? 'Hentikan' : 'Dengarkan'; },
+    pesan: function (x) { if (!el('catatan')) kotak(x === 'kosong' ? ['Perangkat ini belum punya suara bahasa Indonesia.', 'Di HP Android, buka Setelan, cari "Text-to-speech", lalu unduh bahasa Indonesia. Di komputer, buka halaman ini dengan Microsoft Edge atau Google Chrome.', 'Semua yang dibacakan juga bisa dibaca lewat tombol Penjelasan.'] : ['Suaranya tidak keluar. Coba tekan Dengarkan sekali lagi, atau buka dengan Google Chrome.']); }
+  });
+  el('suara').onclick = function () { narator.saklar(); }; el('suara').setAttribute('aria-label', 'Dengarkan penjelasan');
   // Unduh sebagai .pptx. Pustakanya baru dimuat saat tombol ditekan.
   var muat1 = function (u) { return new Promise(function (ya, tidak) { var s = document.createElement('script'); s.src = u; s.onload = ya; s.onerror = function () { s.remove(); tidak(new Error(u)); }; document.head.appendChild(s); }); };
   var proses = null;
