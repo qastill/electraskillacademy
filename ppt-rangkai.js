@@ -69,7 +69,7 @@
       var d = 'M' + W / 2 + ' ' + (H / 2 - ry) + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + 2 * ry + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + -2 * ry;
       h += arus(d, z, 10, 9, 8);
       if (o.c) h += gb(o.c[0], W / 2, H / 2 - 18, 120) + tl(W / 2, H / 2 + 62, o.c[1], { u: 25, l: 250, f: E });
-      o.i.forEach(function (x, i) { var a = i / n * Math.PI * 2 - Math.PI / 2, cx = W / 2 + rx * Math.cos(a), cy = H / 2 + ry * Math.sin(a); h += simpul(i, '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + u * .62 + '" fill="' + D + '" stroke="' + S + '" stroke-width="3"/>' + gb(x[0], cx, cy - 13, u * .68) + kotak(cx - 96, cy + u * .32, 192, 46, N, S, 12) + tl(cx, cy + u * .32 + 23, x[1], { u: 23, l: 180, b: 2 })); });
+      o.i.forEach(function (x, i) { var a = i / n * Math.PI * 2 - Math.PI / 2, cx = W / 2 + rx * Math.cos(a), cy = H / 2 + ry * Math.sin(a); h += simpul(i, '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + u * .62 + '" fill="' + D + '" stroke="' + S + '" stroke-width="3"/>' + gb(x[0], cx, cy - 13, u * .68) + kotak(cx - 96, cy + u * .32, 192, x[1].length > 13 ? 58 : 42, N, S, 12) + tl(cx, cy + u * .32 + (x[1].length > 13 ? 29 : 21), x[1], { u: 22, l: 180, b: 2 })); });
       return pasang(w, o, h, 'Siklus: ' + nama(o, 1));
     },
     pusat: function (w, o) {
@@ -112,7 +112,7 @@
       if (o.tanda) { var tx = x0 + (x1 - x0) * o.tanda[0]; h += garis('M' + tx + ' ' + y1 + 'V' + y0, M, 3, 'stroke-dasharray="8 9"') + tl(tx, y1 - 20, o.tanda[1], { u: 21, l: 240, b: 1, f: '#ffb4a8', a: o.tanda[0] > .75 ? 'end' : o.tanda[0] < .2 ? 'start' : 'middle' }); }
       o.s.forEach(function (s, i) {
         var n = s[1].length, t = s[1].map(function (v, k) { return [x0 + 8 + (x1 - x0 - 26) * k / (n - 1), y0 - 14 - (v - mn) / (mx - mn) * (y0 - y1 - 34)]; }), d = 'M' + r1(t[0][0]) + ' ' + r1(t[0][1]);
-        for (var k = 0; k < n - 1; k++) { var a = t[Math.max(0, k - 1)], b = t[k], c = t[k + 1], e = t[Math.min(n - 1, k + 2)], jp = function (y) { return Math.min(Math.max(y, Math.min(b[1], c[1])), Math.max(b[1], c[1])); }; if (o.patah) d += 'L' + r1(c[0]) + ' ' + r1(c[1]); else d += 'C' + r1(b[0] + (c[0] - a[0]) / 6) + ' ' + r1(jp(b[1] + (c[1] - a[1]) / 6)) + ' ' + r1(c[0] - (e[0] - b[0]) / 6) + ' ' + r1(jp(c[1] - (e[1] - b[1]) / 6)) + ' ' + r1(c[0]) + ' ' + r1(c[1]); }
+        for (var k = 0; k < n - 1; k++) { var a = t[Math.max(0, k - 1)], b = t[k], c = t[k + 1], e = t[Math.min(n - 1, k + 2)], jp = function (y) { return Math.min(Math.max(y, Math.min(b[1], c[1])), Math.max(b[1], c[1])); }; if (o.patah === 2) d += 'H' + r1(c[0]) + 'V' + r1(c[1]); else if (o.patah) d += 'L' + r1(c[0]) + ' ' + r1(c[1]); else d += 'C' + r1(b[0] + (c[0] - a[0]) / 6) + ' ' + r1(jp(b[1] + (c[1] - a[1]) / 6)) + ' ' + r1(c[0] - (e[0] - b[0]) / 6) + ' ' + r1(jp(c[1] - (e[1] - b[1]) / 6)) + ' ' + r1(c[0]) + ' ' + r1(c[1]); }
         h += '<g class="simpul" data-i="' + i + '">' + garis(d, SERI[i % 6], 7, 'pathLength="1" class="lukis" style="animation-delay:' + i * .5 + 's"') + '<circle r="11" fill="' + SERI[i % 6] + '" stroke="#fff" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite" path="' + d + '" calcMode="linear"/></circle></g>';
       });
       var lx = x0 + 4; if (o.s.length > 1 || o.s[0][0]) { h += '<g>'; var lb = (x1 - x0) / o.s.length; o.s.forEach(function (s, i) { h += kotak(lx + i * lb, 8, 24, 10, SERI[i % 6], '', 5) + tl(lx + i * lb + 34, 13, s[0], { a: 'start', u: 21, l: lb - 42, b: 1, w: 600 }); }); h += '</g>'; }
@@ -127,7 +127,7 @@
     },
     tingkat: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, cw = (W - 30) / n, h = '', titik = [];
-      o.i.forEach(function (x, i) { var t = 118 + (H - 260) * i / Math.max(1, n - 1), X0 = 15 + i * cw; titik.push([X0 + cw / 2, H - 14 - t - 26]); h += simpul(i, kotak(X0 + 4, H - 14 - t, cw - 8, t, D, SERI[i % 6], 12) + '<circle cx="' + (X0 + cw / 2) + '" cy="' + (H - 14 - t + 26) + '" r="19" fill="' + SERI[i % 6] + '"/>' + tl(X0 + cw / 2, H - 14 - t + 26, i + 1, { u: 22, w: 800, f: N }) + tl(X0 + cw / 2, H - 14 - t + 50, x[0], { u: 24, l: cw - 20, b: 2, atas: 1, w: 800 }) + (x[1] && t > 150 ? tl(X0 + cw / 2, H - 14 - t + 108, x[1], { u: 20, l: cw - 20, b: Math.max(1, Math.floor((t - 110) / 24)), atas: 1, w: 500, f: R }) : '')); });
+      o.i.forEach(function (x, i) { var t = 156 + (H - 298) * i / Math.max(1, n - 1), X0 = 15 + i * cw; titik.push([X0 + cw / 2, H - 14 - t - 26]); h += simpul(i, kotak(X0 + 4, H - 14 - t, cw - 8, t, D, SERI[i % 6], 12) + '<circle cx="' + (X0 + cw / 2) + '" cy="' + (H - 14 - t + 26) + '" r="19" fill="' + SERI[i % 6] + '"/>' + tl(X0 + cw / 2, H - 14 - t + 26, i + 1, { u: 22, w: 800, f: N }) + tl(X0 + cw / 2, H - 14 - t + 50, x[0], { u: 24, l: cw - 20, b: 2, atas: 1, w: 800 }) + (x[1] && t > 150 ? tl(X0 + cw / 2, H - 14 - t + 108, x[1], { u: 20, l: cw - 20, b: Math.max(1, Math.floor((t - 110) / 24)), atas: 1, w: 500, f: R }) : '')); });
       var d = 'M' + titik.map(function (q) { return r1(q[0]) + ' ' + r1(q[1]); }).join('L');
       h += garis(d, E, 4, 'stroke-dasharray="3 11"') + '<g><g transform="translate(-42 -84)"><g transform="scale(.42)">' + g.esaGambar(o.o || 'teknisi') + '</g></g><animateMotion dur="' + n * 1.6 + 's" repeatCount="indefinite" path="' + d + '" calcMode="linear"/></g>';
       return pasang(w, o, h, 'Tahapan: ' + nama(o, 0));
