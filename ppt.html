@@ -238,7 +238,7 @@
       }];
     },
     tabel: function (s) { return ['satu', judul(s) + '<table class="tabel' + (s.head.length > 3 ? ' kartu' : '') + '"><thead><tr>' + s.head.map(function (x) { return '<th>' + aman(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.rows.map(function (b, k) { return '<tr class="muncul"' + tunda(k) + '>' + b.map(function (x, j) { return '<td data-h="' + aman(s.head[j] || '') + '">' + aman(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>']; },
-    soal: function (s) { return ['adegan imbang', '<div class="gambar soalkiri"><div class="lukisan"><svg viewBox="0 0 200 200" aria-hidden="true">' + (esaGambar(s.o) || esaGambar('kalkulator')) + '</svg></div><p>' + aman(s.soal) + '</p></div><div class="teks" style="gap:calc(var(--u)*13)">' + judul(s) + s.langkah.map(function (x, k) { return '<p class="langkah1 muncul" style="animation-delay:' + (k * .8 + .4) + 's"><i>' + (k + 1) + '</i><span>' + aman(x) + '</span></p>'; }).join('') + (s.hasil ? '<p class="langkah1 akhir muncul" style="animation-delay:' + (s.langkah.length * .8 + .4) + 's"><i>=</i><span>' + aman(s.hasil) + '</span></p>' : '') + '</div>']; },
+    soal: function (s) { return ['adegan imbang', '<div class="gambar soalkiri"><div class="lukisan"><svg viewBox="0 0 200 200" aria-hidden="true">' + (esaGambar(s.o) || esaGambar('kalkulator')) + '</svg></div><p>' + aman(s.soal) + '</p></div><div class="teks" style="gap:calc(var(--u)*13)">' + judul(s) + s.langkah.map(function (x, k) { return '<p class="langkah1 muncul" style="animation-delay:' + (k * .8 + .4) + 's"><i>' + (k + 1 + (s.mulai || 0)) + '</i><span>' + aman(x) + '</span></p>'; }).join('') + (s.hasil ? '<p class="langkah1 akhir muncul" style="animation-delay:' + (s.langkah.length * .8 + .4) + 's"><i>=</i><span>' + aman(s.hasil) + '</span></p>' : '') + '</div>']; },
     lebar: function (s) { return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + aman(s.ket) + '</p>', function (r) { return ADEGAN[s.adegan](r.querySelector('.lukisan'), { tegak: document.body.classList.contains('tegak') }); }]; },
     tujuan: function (s) { return ['satu', judul(s) + '<div class="tubuh dua">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k) + '>' + ikon(x[0]) + '<div><b>' + aman(x[1]) + '</b></div></div>'; }).join('') + '</div>']; },
     langkah: function (s) { return ['satu', judul(s) + '<div class="tubuh ' + (s.isi.length === 5 ? 'lima' : 'tiga') + '">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k * 1.6) + '>' + ikon(x[0], '<i class="nomor">' + (k + 1) + '</i>') + '<div><b>' + aman(x[1]) + '</b><span>' + aman(x[2]) + '</span></div></div>'; }).join('') + '</div>']; },
@@ -269,13 +269,14 @@
   function isian(a) { return a.map(function (x) { return '<b>' + aman(x[0]) + '</b><p>' + aman(x[1]) + '</p>'; }); }
   // Teks panjang mengecil sendiri sampai muat; di HP slide boleh digulir.
   function pas(r) {
-    // Ukur dengan penjelasan tertinggi supaya ukuran huruf tidak berubah saat pilihan diganti.
-    var isi = r.querySelector('.isi'), lama = isi && r.isiSemua ? isi.innerHTML : null;
-    if (lama !== null) { var tt = 0, pj = ''; r.isiSemua.forEach(function (x) { isi.innerHTML = x; var t = isi.scrollHeight; if (t > tt) { tt = t; pj = x; } }); isi.innerHTML = pj; }
-    pasUkur(r);
-    if (lama !== null) isi.innerHTML = lama;
+    // Ukur semua penjelasan sekaligus supaya ukuran huruf tidak berubah saat pilihan diganti.
+    var isi = r.querySelector('.isi'), lama = isi && r.isiSemua ? isi.innerHTML : null, ms = lama === null ? [null] : r.isiSemua, tt = 0, pj = lama;
+    if (lama !== null) ms.forEach(function (x) { isi.innerHTML = x; var t = isi.lastChild.getBoundingClientRect().bottom - isi.firstChild.getBoundingClientRect().top; if (t > tt) { tt = t; pj = x; } });
+    var isikan = function (x) { if (x !== null && isi) isi.innerHTML = x; };
+    isikan(pj); pasUkur(r, function (lebih) { return ms.some(function (x) { isikan(x); return lebih(); }); });
+    isikan(lama);
   }
-  function pasUkur(r) {
+  function pasUkur(r, tiap) {
     r.style.removeProperty('--u'); var gb = r.querySelector('.gambar:not(.soalkiri)'); if (gb) gb.style.height = '';
     if (document.body.classList.contains('tegak')) {
       // HP: gambarnya dulu yang mengalah, baru slidenya digulir.
@@ -285,7 +286,7 @@
     var u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')), k = 1;
     var lebih = function () { return r.scrollHeight > r.clientHeight + 1 || [].some.call(r.querySelectorAll('.teks, .tubuh, .ubin, .soalkiri, .tabel, .isi'), function (e) { return (!/tabel|isi/.test(e.className) && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)) || e.getBoundingClientRect().bottom > r.getBoundingClientRect().bottom + 1; }); };
     r.classList.add('ukurpas');
-    while (lebih() && k > .5) { k -= .04; r.style.setProperty('--u', (u * k).toFixed(4) + 'px'); }
+    while (tiap(lebih) && k > .5) { k -= .04; r.style.setProperty('--u', (u * k).toFixed(4) + 'px'); }
     r.classList.remove('ukurpas');
   }
   function tampil(arah) {

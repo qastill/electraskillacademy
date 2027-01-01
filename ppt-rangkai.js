@@ -120,8 +120,8 @@
     // Diagram tornado: ayunan hasil tiap asumsi, terbesar di atas.
     tornado: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, mx = o.i[0][1], jr = (H - 70) / n, tb = Math.min(jr * .46, 50), cx = W / 2, mk = W * .44, h = '';
-      o.i.forEach(function (x, i) { var y = 14 + jr * i, s = Math.max(7, mk * x[1] / mx); h += simpul(i, tl(cx, y + 15, x[0] + ': ' + g.ESA_ANGKA(+x[1], 2) + (o.sat ? ' ' + o.sat : ''), { u: 24, l: W - 60, b: 1, w: 700 }) + '<g class="muncul" style="animation-delay:' + i * .25 + 's">' + kotak(cx - s, y + 34, s, tb, B, '', 6) + kotak(cx, y + 34, s, tb, O, '', 6) + '</g>'); });
-      h += garis('M' + cx + ' 46V' + (H - 48), P, 3, 'stroke-dasharray="8 7"') + tl(W * .06, H - 24, '◂ nilai asumsi rendah', { a: 'start', u: 20, l: W * .42, b: 1, f: '#9dbcff' }) + tl(W * .94, H - 24, 'nilai asumsi tinggi ▸', { a: 'end', u: 20, l: W * .42, b: 1, f: '#ffc08a' });
+      o.i.forEach(function (x, i) { var y = 14 + jr * i, s = Math.max(7, mk * x[1] / mx); h += simpul(i, tl(cx, y + 15, x[0] + ': ' + g.ESA_ANGKA(+x[1], 2) + (o.sat ? ' ' + o.sat : ''), { u: 24, l: W - 60, b: 1, w: 700 }) + '<g class="muncul" style="animation-delay:' + i * .25 + 's">' + kotak(cx - s, y + 34, s, tb, B, '', 6) + kotak(cx, y + 34, s, tb, O, '', 6) + '</g>' + garis('M' + cx + ' ' + (y + 28) + 'v' + (tb + 12), P, 4)); });
+      h += tl(W * .06, H - 24, '◂ hasil turun', { a: 'start', u: 20, l: W * .42, b: 1, f: '#9dbcff' }) + tl(W * .94, H - 24, 'hasil naik ▸', { a: 'end', u: 20, l: W * .42, b: 1, f: '#ffc08a' });
       return pasang(w, o, h, 'Diagram tornado: ' + nama(o, 0));
     },
     batang: function (w, o) {
