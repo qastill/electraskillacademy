@@ -5,7 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3K.14": { id: "BOjmSMaaAqU", t: "SISPEK (Sistem Informasi Pemantauan Emisi Industri Kontinyu)", k: "Sistem pemantauan emisi cerobong industri secara kontinu (SISPEK)", n: "SIMPEL PPU KLHK", u: "https://www.youtube.com/@simpelppuklhk1834", b: "Indonesia" },
   "3K.15": { id: "NwKk8yimiyA", t: "How to Calculate Your COMPANY'S Carbon Footprint (Step-by-Step Guide!)", k: "Panduan bertahap menghitung jejak karbon perusahaan", n: "Sustainability with Jack", u: "https://www.youtube.com/@SustainabilityWithJack", b: "Inggris" },
   "3K.17": { id: "8v_JRos2P64", t: "Introduction to the Global Reporting Initiative (GRI)", k: "Pengantar standar pelaporan keberlanjutan Global Reporting Initiative", n: "UN Global Compact Norge", u: "https://www.youtube.com/@unglobalcompactnorge9620", b: "Inggris" },
   "3K.18": { id: "xLknCqxzNk8", t: "Compile your Corporate GHG Inventory to Prepare for Reporting Regulations", k: "Menyusun inventarisasi emisi korporat untuk persiapan pelaporan", n: "SCS Global Services", u: "https://www.youtube.com/@Scsglobalservices", b: "Inggris" },
