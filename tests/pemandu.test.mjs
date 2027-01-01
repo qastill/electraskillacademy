@@ -2,11 +2,12 @@
 //
 //   ESA_URL=http://127.0.0.1:8080 node tests/pemandu.test.mjs
 //
-//   1. Klik "Masuk Academy" memutar slide sambutan: halo, yang dipelajari,
-//      disiapkan untuk apa, lalu berhenti di pilihan peran dan menunggu.
+//   1. Klik "Masuk Academy" memutar slide sambutan: halo dan pengantar, isi tiap
+//      peran (prospek kerja, modul Teori, lab Praktik, nanti bisa apa; menunggu peserta), lalu
+//      kemampuan yang diharapkan dan pilihan peran. Juga untuk yang belum bayar.
 //   2. Klik peran memutar slide peran; klik Teori satu kalimat.
 //   3. Bisa dimajukan, dilewati, ditutup Esc; tidak diulang dalam satu kunjungan,
-//      dan jadi satu kalimat pada kunjungan berikutnya.
+//      dan langsung ke slide isi pada kunjungan berikutnya.
 //   4. Pemandu berbalon kata ada di tiap langkah dan mengulang saat diklik.
 //   5. Balonnya dibacakan hanya dengan suara Indonesia, slide menunggu ucapannya
 //      selesai, dan tombol suara mematikannya untuk seterusnya.
@@ -33,7 +34,7 @@ const kalimat = (p) => p.evaluate(() => (document.querySelector('.smb-kalimat') 
 const balon = (p) => p.evaluate(() => (document.querySelector('.pmd .pmd-balon') || { textContent: '' }).textContent.trim());
 const tutup = (p) => p.waitForFunction(() => !document.querySelector('.smb'));
 const masukAcademy = async (p, id) => { await p.evaluate((i) => { esaLobbySelect(i); document.getElementById('academy-enter').click(); }, id); };
-const klikKartu = (p, sel) => p.evaluate((s) => document.querySelector('#level-list .jl-kartu' + s).click(), sel);
+const klikKartu = async (p, sel) => { await p.waitForSelector('#level-list .jl-kartu' + sel, { state: 'attached' }); return p.evaluate((s) => document.querySelector('#level-list .jl-kartu' + s).click(), sel); };
 
 async function alurLengkap() {
   const p = await halaman({ viewport: { width: 1366, height: 768 } }, true);
@@ -41,13 +42,31 @@ async function alurLengkap() {
   await masukAcademy(p, 'S4');
   await p.waitForSelector('.smb');
   assert.equal(await p.evaluate(() => document.querySelector('.smb').getAttribute('aria-modal')), 'true');
-  const terbaca = [];
-  for (let i = 0; i < 160 && await p.$('.smb:not(.is-pergi)'); i++) { const k = await kalimat(p); if (k && terbaca.at(-1) !== k) terbaca.push(k); await p.waitForTimeout(150); }
-  assert.equal(terbaca.length, 4, 'empat adegan: ' + terbaca.join(' | '));
-  assert.match(terbaca[0], /^Halo! Selamat datang di Transmission Academy\.$/);
-  assert.match(terbaca[1], /^Di sini kamu akan belajar:.+/);
-  assert.match(terbaca[2], /^Kamu disiapkan untuk .+\.$/);
-  assert.match(terbaca[3], /pilih peran kerja yang kamu tuju/);
+  assert.match(await kalimat(p), /^Halo, selamat datang di Transmission Academy! ?Kita masuk ke tegangan tinggi/);
+  await p.waitForSelector('.smb.is-rinci', { timeout: 25000 }); // maju sendiri
+  assert.match(await kalimat(p), /^Ada 3 peran kerja di sini/);
+  await p.waitForTimeout(1500);
+  assert.ok(await p.$('.smb.is-rinci'), 'slide isi menunggu peserta membaca');
+  assert.match(await p.textContent('.rnc-bebas'), /belum perlu bayar/);
+  // Ganti peran, buka Praktik dan kemampuannya, lalu tujuan satu modul.
+  await p.click('[data-peran="P2"]');
+  assert.equal(await p.locator('.rnc-modul').count(), await p.evaluate(() => CURRICULUM.S4.filter((m) => m.level === 'P2' && !m.giz).length));
+  // Prospek kerja terbuka lebih dulu: orang, empat tempat kerja, jabatan, kebutuhan.
+  assert.equal(await p.getAttribute('[data-tab="prospek"]', 'aria-pressed'), 'true');
+  assert.match(await p.textContent('[data-isi="prospek"]'), /Engineer proteksi.*Yang perlu kamu siapkan.*terpisah dari sertifikat pelatihan Electra/);
+  await p.waitForFunction(() => document.querySelectorAll('.rnc-adegan .rnc-gb svg > *').length >= 5 && !document.querySelector('.rnc-gb:empty'));
+  await p.click('[data-tab="praktik"]');
+  assert.match(await p.textContent('[data-isi="praktik"]'), /Proteksi Diferensial Trafo 87T \(pengawatan\).*Proyek akhir/);
+  await p.click('[data-tab="bisa"]');
+  assert.ok(await p.locator('[data-isi="bisa"] li').count() >= 4);
+  await p.click('[data-tab="teori"]');
+  await p.click('.rnc-modul >> nth=0');
+  await p.waitForSelector('.rnc-tujuan[data-siap] li');
+  assert.match(await p.textContent('.rnc-tujuan[data-siap]'), /^Setelah modul ini, kamu bisa:.{40,}/);
+  assert.ok(await p.$('.smb.is-rinci'), 'klik di panel tidak memajukan slide');
+  await p.click('.smb-lanjut');
+  assert.match(await kalimat(p), /^Kalau sudah selesai, kamu diharapkan bisa memahami cara kerja gardu induk.*pilih dulu peran kerja/);
+  assert.match(await p.textContent('.smb-lanjut'), /Pilih peran/);
   await tutup(p);
   assert.equal(await p.evaluate(() => _esaJl.langkah), 'pilih', 'menunggu peserta memilih');
   assert.match(await balon(p), /pilih satu peran kerja/);
@@ -57,14 +76,13 @@ async function alurLengkap() {
   // 2. Peran.
   await klikKartu(p, '[data-level="P1"]');
   await p.waitForSelector('.smb');
-  assert.match(await kalimat(p), /Kamu memilih Teknisi Gardu Induk dan Transmisi/);
+  assert.match(await kalimat(p), /kamu memilih Teknisi Gardu Induk dan Transmisi\. ?Isinya 13 modul teori dan 2 lab praktik/);
   assert.ok(await p.$('.smb-foto img'), 'potret peran tampil');
   await p.click('.smb-lanjut');
-  assert.match(await kalimat(p), /Di sini kamu akan belajar:.*lagi$/);
+  assert.equal(await p.locator('.rnc-modul').count(), 13);
+  assert.equal(await p.locator('[data-peran]').count(), 0);
   await p.keyboard.press('ArrowRight');
-  assert.match(await kalimat(p), /menuntaskan proyek: Laporan pemeliharaan satu bay GI/);
-  await p.click('.smb-latar', { position: { x: 20, y: 20 }, force: true });
-  assert.match(await kalimat(p), /mulai dari Teori\. Luluskan 13 kuis/);
+  assert.match(await kalimat(p), /satu proyek: Laporan pemeliharaan satu bay GI.*Setelah 13 kuis modulnya lulus/);
   await p.click('.smb-lewati'); await tutup(p);
   assert.equal(await p.evaluate(() => _esaJl.langkah), 'bagian');
   assert.match(await balon(p), /Teori/);
@@ -72,7 +90,7 @@ async function alurLengkap() {
   // Teori: satu kalimat, Esc menutup.
   await klikKartu(p, '[data-bagian="teori"]');
   await p.waitForSelector('.smb');
-  assert.match(await kalimat(p), /Di Teori, klik satu modul/);
+  assert.match(await kalimat(p), /Di Teori ada 13 modul, dari .+ sampai .+tonton videonya/);
   assert.equal(await p.locator('.smb-titik i').count(), 0);
   await p.keyboard.press('Escape'); await tutup(p);
   assert.ok(await p.$('body > .pmd-dok'), 'pemandu di pojok pada daftar modul');
@@ -83,8 +101,8 @@ async function alurLengkap() {
   assert.equal(await p.$('.smb'), null, 'slide yang sama tidak diulang');
   // Klik pemandu memutar lagi yang lengkap.
   await p.evaluate(() => document.querySelector('.pmd-orang').click());
-  assert.match(await kalimat(p), /Kamu memilih/);
-  assert.equal(await p.locator('.smb-titik i').count(), 4);
+  assert.match(await kalimat(p), /kamu memilih/);
+  assert.equal(await p.locator('.smb-titik i').count(), 3);
   await p.keyboard.press('Escape'); await tutup(p);
 
   // 4. Halaman modul: pemandu mengikuti tab.
@@ -96,13 +114,14 @@ async function alurLengkap() {
   await p.evaluate(() => showView('home'));
   assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.pmd')).display), 'none', 'pemandu tidak ikut ke beranda');
 
-  // 3b. Kunjungan berikutnya: satu kalimat.
+  // 3b. Kunjungan berikutnya: langsung ke isi peran.
   await siap(p); await masukAcademy(p, 'S4'); await p.waitForSelector('.smb');
-  assert.match(await kalimat(p), /^Selamat datang kembali di Transmission Academy!/);
+  assert.match(await kalimat(p), /^Hai, ketemu lagi di Transmission Academy\./);
+  assert.ok(await p.locator('.rnc-modul').count() > 5, 'isi peran langsung terlihat');
   assert.equal(await p.locator('.smb-titik i').count(), 0);
   await p.keyboard.press('Escape'); await tutup(p);
   await klikKartu(p, '[data-level="P1"]');
-  assert.match(await kalimat(p), /Mulai dari Teori/);
+  assert.match(await kalimat(p), /13 modul teori/);
   await p.context().close();
 }
 
@@ -122,16 +141,17 @@ async function bersuara() {
   const p = await halaman({ viewport: { width: 1366, height: 768 } }, true, { bahasa: ['en-US', 'id-ID'], lama: 350 });
   await masukAcademy(p, 'S24'); await p.waitForSelector('.smb.is-suara');
   assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.smb .pmd-suara')).display), 'grid');
-  const t0 = Date.now(); await tutup(p); assert.ok(Date.now() - t0 < 9000, 'adegan maju begitu ucapannya selesai');
+  const t0 = Date.now(); await p.waitForSelector('.smb.is-rinci'); assert.ok(Date.now() - t0 < 4000, 'adegan maju begitu ucapannya selesai');
+  await p.waitForFunction(() => __ucap.length === 2); await p.waitForTimeout(700); await p.click('.smb-lanjut'); await tutup(p);
   let u = await p.evaluate(() => __ucap);
-  assert.equal(u.length, 4, JSON.stringify(u));
+  assert.equal(u.length, 3, JSON.stringify(u));
   assert.ok(u.every((x) => x.suara === 'id-ID' && x.lang === 'id-ID'), 'selalu suara Indonesia');
-  assert.match(u[0].teks, /^Halo! Selamat datang di ISO Management Academy\.$/); assert.match(u[1].teks, /ISO 50001, ISO 55001/);
+  assert.match(u[0].teks, /^Halo, selamat datang di ISO Management Academy! .*beberapa sistem ISO/); assert.match(u[1].teks, /ISO 50001 Lanjutan, 6 modul teori dan 3 lab praktik/);
   // Matikan di halaman peran: tidak ada ucapan baru, juga setelah dimuat ulang.
   await klikKartu(p, '[data-level="L3"]'); await p.waitForSelector('.smb');
   await p.click('.smb > .pmd-suara');
   assert.equal(await p.evaluate(() => document.querySelector('.smb > .pmd-suara').getAttribute('aria-pressed')), 'false');
-  assert.ok(await p.$('.smb'), 'tombol suara tidak memajukan slide'); assert.match(await kalimat(p), /Kamu memilih/);
+  assert.ok(await p.$('.smb'), 'tombol suara tidak memajukan slide'); assert.match(await kalimat(p), /kamu memilih/);
   const n = await p.evaluate(() => __ucap.length);
   await p.keyboard.press('ArrowRight'); await p.keyboard.press('Escape'); await tutup(p);
   await p.evaluate(() => document.querySelector('.pmd-orang').click()); await p.keyboard.press('Escape');
@@ -147,7 +167,7 @@ async function bersuara() {
   const q = await halaman({ viewport: { width: 390, height: 844 } }, true, { bahasa: ['en-US', 'ms-MY'], lama: 300 });
   await masukAcademy(q, 'S4'); await q.waitForSelector('.smb');
   assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('.smb .pmd-suara')).display), 'none');
-  await tutup(q); assert.equal(await q.evaluate(() => __ucap.length), 0);
+  await q.waitForSelector('.smb.is-rinci', { timeout: 25000 }); await q.click('.smb-lanjut'); await tutup(q); assert.equal(await q.evaluate(() => __ucap.length), 0);
   await q.context().close();
 }
 
@@ -161,13 +181,25 @@ async function semuaTeks(w, h) {
       for (let i = 0; i < 6 && esaSambut.aktif(); i++) {
         const k = document.querySelector('.smb-kalimat'), t = k.textContent.replace(/\s+/g, ' ').trim(), r = k.getBoundingClientRect(), kaki = document.querySelector('.smb-kaki').getBoundingClientRect();
         teks.push(t);
-        if (/undefined|null|NaN|\*\*|\.\.|: ?\.|untuk \./.test(t) || t.length < 12) out.push(nama + ': ' + t);
+        if (k.matches('.is-rinci')) {
+          const g = k.querySelector('.rnc-gulir'), tab = [...k.querySelectorAll('[data-tab]')];
+          for (const e of [...k.querySelectorAll('[data-peran]')].concat(tab)) { if (e.offsetHeight < 44) out.push(nama + ': tombol kecil ' + e.textContent); }
+          const pr = k.querySelector('[data-isi="prospek"]');
+          if (!pr || pr.querySelectorAll('.rnc-adegan li').length !== 4 || pr.querySelectorAll('.rnc-jadi li').length !== 3 || pr.querySelectorAll('.rnc-siap li').length !== 3) out.push(nama + ': prospek kerja tidak lengkap');
+          else if (/undefined|null|NaN|Rp|[—→]/.test(pr.textContent)) out.push(nama + ': teks prospek ' + pr.textContent.slice(0, 80));
+          for (const e of pr ? pr.querySelectorAll('li') : []) { const q = e.getBoundingClientRect(); if (e.offsetParent && (q.right > r.right || e.scrollWidth > e.clientWidth + 1)) out.push(nama + ': prospek keluar ' + e.textContent); }
+          if (tab.length < 4 || tab.at(-1).getBoundingClientRect().right > r.right - 8) out.push(nama + ': tab isi tidak muat');
+          if (g.clientHeight < 90 || g.scrollWidth > g.clientWidth + 1) out.push(nama + ': daftar modul sempit ' + g.clientHeight);
+          const l = nama.split(' ')[1];
+          if (l && k.querySelectorAll('.rnc-modul').length !== CURRICULUM[nama.split(' ')[0]].filter((m) => m.level === l && !m.giz).length) out.push(nama + ': modul tidak lengkap');
+        }
+        if (/undefined|null|NaN|\*\*|\.\.|: ?\.|untuk \.|bisa \.|, \./.test(t) || /[↔→φ—]/.test(k.matches('.is-rinci') ? k.querySelector('p').textContent + k.querySelector('[data-isi="praktik"]').textContent : t) || t.length < 12) out.push(nama + ': ' + t.slice(0, 200));
         const s = document.querySelector('.smb > .pmd-suara').getBoundingClientRect();
         if (s.left < r.right && s.right > r.left && s.top < r.bottom && s.bottom > r.top) out.push(nama + ': balon menindih tombol suara ' + t.slice(0, 40));
         if (r.top < 0 || r.bottom > kaki.top + 2 || r.right > innerWidth) out.push(nama + ': keluar layar ' + [r.top, r.bottom, kaki.top].map(Math.round) + ' ' + t.slice(0, 60));
         document.querySelector('.smb-lanjut').click();
       }
-      if (teks.length !== 4) out.push(nama + ': ' + teks.length + ' adegan');
+      if (teks.length !== 3) out.push(nama + ': ' + teks.length + ' adegan');
       if (document.querySelector('.smb')) out.push(nama + ': tidak tertutup');
     };
     let n = 0;
@@ -183,8 +215,38 @@ async function semuaTeks(w, h) {
   // Gerak dikurangi: slide tidak maju sendiri.
   await p.evaluate(() => esaSambut.academy('S1', null, 1));
   await p.waitForTimeout(2500);
-  assert.match(await kalimat(p), /^Halo!/);
+  assert.match(await kalimat(p), /^Halo, selamat/);
   await p.context().close();
+}
+
+// Belum daftar maupun belum bayar: sambutan, isi peran, dan daftar modul tetap terbuka.
+async function belumBayar(masuk) {
+  const p = await halaman({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }, masuk);
+  assert.equal(await p.evaluate(() => esaContentUnlocked()), false);
+  await masukAcademy(p, 'S10'); await p.waitForSelector('.smb');
+  await p.click('.smb-lanjut'); await p.click('[data-tab="teori"]'); await p.click('.rnc-modul >> nth=0'); await p.waitForSelector('.rnc-tujuan[data-siap] li');
+  await p.click('.smb-lewati'); await tutup(p);
+  await klikKartu(p, '[data-level="P1"]'); await p.waitForSelector('.smb'); await p.click('.smb-lewati'); await tutup(p);
+  await klikKartu(p, '[data-bagian="teori"]'); await p.waitForSelector('.smb'); await p.click('.smb-lewati'); await tutup(p);
+  assert.equal(await p.evaluate(() => _esaJl.langkah), 'materi', 'daftar modul terbuka');
+  assert.equal(await p.$('#esa-auth-modal'), null);
+  await p.context().close();
+}
+
+// Pemberitahuan versi baru: muncul hanya bila index.html yang tayang berganti.
+async function versiBaru() {
+  const c = await br.newContext(); let tanda = '"a"';
+  await c.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
+  await c.addInitScript(() => { const asli = Date.now; window.__geser = 0; Date.now = () => asli() + window.__geser; });
+  const p = await c.newPage(); let n = 0;
+  await p.route(BASE + '/', (r) => (r.request().method() === 'HEAD' ? (n++, r.fulfill({ status: 200, headers: { etag: tanda }, body: '' })) : r.continue()));
+  await p.goto(BASE + '/'); while (!n) await p.waitForTimeout(50); await p.waitForTimeout(100);
+  const kembali = async () => { const a = n; await p.evaluate(() => { __geser += 120000; document.dispatchEvent(new Event('visibilitychange')); }); while (n === a) await p.waitForTimeout(50); await p.waitForTimeout(150); };
+  await kembali(); assert.equal(await p.$('.versi-baru'), null, 'versi sama: diam');
+  tanda = '"b"'; await kembali();
+  assert.match(await p.textContent('.versi-baru'), /sudah diperbarui/);
+  await p.click('.versi-baru [data-nanti]'); assert.equal(await p.$('.versi-baru'), null);
+  await c.close();
 }
 
 async function ukuran(w, h) {
@@ -214,6 +276,7 @@ async function ukuran(w, h) {
 
 try {
   await Promise.all([alurLengkap(), bersuara(), semuaTeks(1366, 650), ukuran(390, 844), ukuran(360, 740)]);
+  await Promise.all([belumBayar(false), belumBayar(true), versiBaru()]);
   await Promise.all([semuaTeks(360, 740), semuaTeks(844, 390), semuaTeks(820, 1180)]);
   await Promise.all([ukuran(1366, 650), ukuran(1500, 980), ukuran(820, 1180)]);
   assert.deepEqual(salah, [], 'tanpa galat halaman');

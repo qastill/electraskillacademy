@@ -210,7 +210,7 @@ const facts = {
   standar: [
     'PUIL 2011 (SNI 0225)',
     'SKKNI ketenagalistrikan',
-    'Permen ESDM 26/2021',
+    'Permen ESDM 2/2024',
     'IEEE 1584',
     'NFPA 70E',
     'UU 30/2009',

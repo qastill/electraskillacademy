@@ -202,7 +202,7 @@ export const PAGES = [
           ['Lab / simulator', 'Tidak', 'Ya, di lokasi', 'Tidak', '<strong>Simulator 3D + 9 kalkulator</strong>'],
           ['Fleksibel untuk pekerja shift', 'Ya', 'Tidak', 'Ya', '<strong>Ya, 100% self-paced</strong>'],
           ['Sertifikat terverifikasi QR', 'Bervariasi', 'Ya', 'Tidak ada', '<strong>Ya, verifikasi publik</strong>'],
-          ['Pendampingan tanya-jawab', 'Forum', 'Selama kelas', 'Kolom komentar', '<strong>AI Tutor 24/7 + Live Class</strong>'],
+          ['Pendampingan tanya-jawab', 'Forum', 'Selama kelas', 'Kolom komentar', '<strong>AI Tutor 24/7 + video pilihan</strong>'],
           ['Akses ke lowongan', 'Tidak', 'Kadang', 'Tidak', '<strong>Talent Pool + job posting member</strong>'],
           ['Biaya', 'Per kelas', 'Jutaan per batch', 'Gratis', '<strong>Sekali bayar, akses seumur hidup</strong>'],
         ],
@@ -215,7 +215,7 @@ export const PAGES = [
           { tag: 'Kedalaman', h: '8 jalur lengkap, per peran kerja', p: 'Tiap jalur langsung berisi peran kerja, dan tiap peran berisi Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir. Halaman tiap jalur mencantumkan skema sertifikasi resmi yang bisa dituju. Satu langganan membuka seluruh jalur yang tersedia, bukan satu kelas. Delapan jalur lain sudah dipetakan dan berstatus segera hadir — <a href="/jalur/">lihat status tiap jalur</a>.' },
           { tag: 'Praktik', h: 'Lab simulator & kalkulator', p: 'ElectraSim 3D, Virtual Labs, Wiring Lab, CapBankSim, dan 9 kalkulator desain (cable sizing, arc flash IEEE 1584, voltage drop, koordinasi proteksi).' },
           { tag: 'Data', h: 'Peta energi interaktif', p: 'Peta Ketenagalistrikan Indonesia 8 region, Peta 3D, World Electricity Maps 34.900+ pembangkit di 167 negara, dan simulator transisi energi.' },
-          { tag: 'Pendampingan', h: 'AI Tutor + Live Class', p: 'Asisten AI yang memahami konteks kelistrikan Indonesia, ditambah Live Class Zoom bersama founder dan co-founder.' },
+          { tag: 'Pendampingan', h: 'AI Tutor + video pilihan', p: 'Asisten AI yang memahami konteks kelistrikan Indonesia, ditambah 3 rekomendasi video YouTube di tiap modul.' },
           { tag: 'Bukti', h: 'Sertifikat ber-QR', p: 'Tiap sertifikat punya ID unik. Recruiter memindai QR dan langsung melihat nama, level, jalur, dan skor dari database resmi.' },
           { tag: 'Karir', h: 'Talent Pool & Career Advisory', p: 'Pemetaan jalur karir personal, review CV, mock interview teknis, dan job posting yang hanya dibuka untuk member aktif.' },
         ],
@@ -237,7 +237,7 @@ export const PAGES = [
         h2: 'Siapa yang menyusun materinya',
         html: `
 <p>Kurikulum disusun oleh praktisi aktif sektor ketenagalistrikan, dipimpin <strong>${'Dr. Qashtalani Haramaini, S.T., M.T.'}</strong> selaku Founder &amp; CEO, bersama <strong>Farda Najih</strong> selaku Co-Founder yang menangani jalur K3, Energy Auditor, dan Renewable.</p>
-<p>Acuan penyusunan materi: <strong>PUIL 2011 (SNI 0225)</strong>, <strong>SKKNI ketenagalistrikan</strong>, regulasi <strong>ESDM &amp; Kemnaker</strong> terkini, <strong>Permen ESDM 26/2021</strong> untuk pembangkit terbarukan, <strong>IEEE 1584</strong> untuk analisis arc flash, dan <strong>NFPA 70E</strong> untuk keselamatan kerja kelistrikan. Materi ditinjau minimal setiap 6 bulan mengikuti perubahan regulasi dan teknologi.</p>`,
+<p>Acuan penyusunan materi: <strong>PUIL 2011 (SNI 0225)</strong>, <strong>SKKNI ketenagalistrikan</strong>, regulasi <strong>ESDM &amp; Kemnaker</strong> terkini, <strong>Permen ESDM 2/2024</strong> untuk PLTS atap, <strong>IEEE 1584</strong> untuk analisis arc flash, dan <strong>NFPA 70E</strong> untuk keselamatan kerja kelistrikan. Materi ditinjau minimal setiap 6 bulan mengikuti perubahan regulasi dan teknologi.</p>`,
       },
     ],
     faq: [
@@ -380,7 +380,7 @@ export const PAGES = [
       },
       {
         q: 'Standar apa yang dipakai dalam materi kelistrikan Electra?',
-        a: 'PUIL 2011 (SNI 0225), SKKNI ketenagalistrikan, regulasi ESDM dan Kemnaker terkini, Permen ESDM 26/2021 untuk pembangkit terbarukan, IEEE 1584 untuk arc flash, dan NFPA 70E untuk keselamatan kerja kelistrikan.',
+        a: 'PUIL 2011 (SNI 0225), SKKNI ketenagalistrikan, regulasi ESDM dan Kemnaker terkini, Permen ESDM 2/2024 untuk PLTS atap, IEEE 1584 untuk arc flash, dan NFPA 70E untuk keselamatan kerja kelistrikan.',
       },
       {
         q: 'Apakah belajar kelistrikan online cukup, atau harus praktik langsung?',
@@ -411,7 +411,7 @@ export const PAGES = [
     lede:
       'Belajar kelistrikan tidak harus mengorbankan jam kerja. Seluruh materi Electra dapat diakses kapan saja dari laptop, tablet, atau ponsel — progres tersimpan di akun dan lanjut otomatis di perangkat mana pun.',
     answer:
-      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 10 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, Live Class Zoom, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
+      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 10 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, 3 rekomendasi video YouTube di tiap modul, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
     stats: [
       { n: `${FACTS.modul}`, label: 'Modul' },
       { n: '25', label: 'Soal / Quiz' },
@@ -438,7 +438,7 @@ export const PAGES = [
         cards: [
           { tag: 'Materi', h: `${FACTS.modul} modul, 8 jalur lengkap`, p: 'Seluruh jalur yang tersedia beserta semua peran kerjanya terbuka. Tidak ada paywall per kelas atau per jalur. Delapan jalur lain berstatus segera hadir — <a href="/jalur/">lihat statusnya</a>.' },
           { tag: 'Pendampingan', h: 'AI Tutor 24/7', p: 'Asisten modul berbasis AI yang memahami konteks kelistrikan Indonesia, dengan kuota 50 pertanyaan per akun.' },
-          { tag: 'Tatap muka', h: 'Live Class Zoom', p: 'Kelas langsung setiap 3 hari bersama Founder dan Co-Founder. Gratis untuk member aktif dan direkam bila berhalangan hadir.' },
+          { tag: 'Video tambahan', h: 'Rekomendasi YouTube', p: 'Tiap modul punya 3 video YouTube pilihan yang bisa langsung diputar di halaman modul, lengkap dengan nama kanalnya.' },
           { tag: 'Praktik', h: 'Lab & simulator', p: 'ElectraSim 3D, Virtual Labs, Wiring Lab, CapBankSim, dan 9 kalkulator desain kelistrikan.' },
           { tag: 'Pustaka', h: 'Electra Library 80+ judul', p: 'Perpustakaan digital terklasifikasi: PUIL 2011, instalasi, motor, otomasi, sensor, dan referensi SMK/universitas.' },
           { tag: 'Bonus', h: 'E-book "Kang Listrik 5.0"', p: `Panduan karir ketenagalistrikan karya ${'Dr. Qashtalani Haramaini, S.T., M.T.'} — harga retail Rp 325.000, gratis untuk member.` },
@@ -471,7 +471,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah kursusnya berjadwal atau bisa kapan saja?',
-        a: 'Seluruh materi 100% self-paced dan dapat diakses 24/7 dari laptop, tablet, maupun ponsel. Progres tersimpan di akun sehingga login di perangkat lain langsung melanjutkan dari modul terakhir. Live Class berjadwal, tetapi selalu direkam bila Anda berhalangan hadir.',
+        a: 'Seluruh materi 100% self-paced dan dapat diakses 24/7 dari laptop, tablet, maupun ponsel. Progres tersimpan di akun sehingga login di perangkat lain langsung melanjutkan dari modul terakhir. Tidak ada kelas berjadwal yang harus diikuti.',
       },
       {
         q: 'Apakah dapat sertifikat setelah selesai?',
@@ -633,7 +633,7 @@ export const PAGES = [
     lede:
       'Transisi energi menciptakan okupasi yang belum ada di kurikulum lama: solar engineer, battery specialist, carbon analyst, hydrogen engineer. Halaman ini memetakan apa yang perlu dipelajari, dalam urutan apa, dan dengan data apa.',
     answer:
-      '<p><strong>Belajar energi terbarukan di Indonesia</strong> paling efektif dimulai dari fondasi kelistrikan (arus, tegangan, daya, elektronika daya) sebelum masuk teknologi spesifik, karena PLTS, BESS, dan EV charging semuanya bertumpu pada konversi dan kualitas daya. Di Electra Skill Academy, jalur transisi energi yang <strong>kurikulumnya sudah lengkap hari ini</strong> ada dua: <strong>Pembangkitan &amp; Renewable Energy</strong> (PLTU, PLTG, PLTA, PLTS, BESS, sampai green hydrogen) dan <strong>Energy Auditor</strong> (ISO 50001, audit industri &amp; gedung). Lima jalur bertema energi lainnya — PV &amp; Solar Engineer, Baterai &amp; BESS, EV &amp; EV Charging, Waste to Energy, Hydrogen Energy, dan Sustainability &amp; Carbon Engineer — sudah dipetakan tetapi <strong>berstatus segera hadir</strong>. Materi mengacu <strong>Permen ESDM 26/2021</strong> dan didukung data pembangkit nyata lewat peta energi interaktif.</p>',
+      '<p><strong>Belajar energi terbarukan di Indonesia</strong> paling efektif dimulai dari fondasi kelistrikan (arus, tegangan, daya, elektronika daya) sebelum masuk teknologi spesifik, karena PLTS, BESS, dan EV charging semuanya bertumpu pada konversi dan kualitas daya. Di Electra Skill Academy, jalur transisi energi yang <strong>kurikulumnya sudah lengkap hari ini</strong> ada dua: <strong>Pembangkitan &amp; Renewable Energy</strong> (PLTU, PLTG, PLTA, PLTS, BESS, sampai green hydrogen) dan <strong>Energy Auditor</strong> (ISO 50001, audit industri &amp; gedung). Lima jalur bertema energi lainnya — PV &amp; Solar Engineer, Baterai &amp; BESS, EV &amp; EV Charging, Waste to Energy, Hydrogen Energy, dan Sustainability &amp; Carbon Engineer — sudah dipetakan tetapi <strong>berstatus segera hadir</strong>. Materi PLTS atap mengacu <strong>Permen ESDM 2/2024</strong>, dan didukung data pembangkit nyata lewat peta energi interaktif.</p>',
     stats: [
       { n: '2', label: 'Jalur Energi Siap' },
       { n: '34.900+', label: 'Pembangkit Dunia' },
@@ -691,7 +691,7 @@ export const PAGES = [
         type: 'prose',
         h2: 'Regulasi dan standar yang dipakai',
         html: `
-<p>Materi jalur energi terbarukan mengacu pada <strong>Permen ESDM 26/2021</strong> untuk pembangkit listrik tenaga surya atap dan ketentuan pembangkit terbarukan, <strong>PUIL 2011 (SNI 0225)</strong> untuk sisi instalasi, serta SKKNI ketenagalistrikan untuk pemetaan kompetensi. Untuk aspek keselamatan pada sistem DC tegangan tinggi PLTS dan BESS, materi merujuk <strong>NFPA 70E</strong> dan <strong>IEEE 1584</strong>.</p>
+<p>Materi jalur energi terbarukan mengacu pada <strong>Permen ESDM 2/2024</strong> untuk pembangkit listrik tenaga surya atap, <strong>PUIL 2011 (SNI 0225)</strong> untuk sisi instalasi, serta SKKNI ketenagalistrikan untuk pemetaan kompetensi. Untuk aspek keselamatan pada sistem DC tegangan tinggi PLTS dan BESS, materi merujuk <strong>NFPA 70E</strong> dan <strong>IEEE 1584</strong>.</p>
 <p>Karena regulasi sektor ini berubah cepat, materi ditinjau minimal setiap 6 bulan.</p>`,
       },
     ],
@@ -706,7 +706,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah materi energi terbarukan mengikuti regulasi Indonesia?',
-        a: 'Ya. Materi mengacu Permen ESDM 26/2021 untuk pembangkit terbarukan, PUIL 2011 (SNI 0225) untuk instalasi, serta SKKNI ketenagalistrikan. Untuk keselamatan sistem DC tegangan tinggi, materi merujuk NFPA 70E dan IEEE 1584.',
+        a: 'Ya. Materi mengacu Permen ESDM 2/2024 untuk PLTS atap, PUIL 2011 (SNI 0225) untuk instalasi, serta SKKNI ketenagalistrikan. Untuk keselamatan sistem DC tegangan tinggi, materi merujuk NFPA 70E dan IEEE 1584.',
       },
       {
         q: 'Apakah ada data pembangkit yang bisa dipakai untuk riset atau skripsi?',
@@ -790,7 +790,7 @@ export const PAGES = [
         type: 'prose',
         h2: 'Siapa pengajar jalur K3',
         html: `
-<p>Jalur K3 Listrik, Energy Auditor, dan Renewable dipandu oleh <strong>${'Farda Najih'}</strong> selaku Co-Founder Electra Skill Academy, termasuk pada sesi Live Class Zoom untuk member aktif. Materi ditinjau minimal setiap 6 bulan mengikuti perubahan regulasi.</p>
+<p>Jalur K3 Listrik, Energy Auditor, dan Renewable dipandu oleh <strong>${'Farda Najih'}</strong> selaku Co-Founder Electra Skill Academy. Materi ditinjau minimal setiap 6 bulan mengikuti perubahan regulasi.</p>
 <p>Untuk komponen praktik keselamatan yang memerlukan alat nyata — pengujian sarung tangan isolasi, simulasi LOTO pada panel sungguhan, penggunaan AED — Electra menyelenggarakan Workshop 1–2 hari dan Bootcamp 3–5 hari di lokasi mitra training. Informasi jadwal melalui admin di WhatsApp ${'+62 851-2153-2407'}.</p>`,
       },
     ],
@@ -941,7 +941,7 @@ export const PAGES = [
     title: 'Tanya Jawab Electra Skill Academy — FAQ Lengkap',
     h1: 'Tanya Jawab <em>Electra Skill Academy</em>',
     description:
-      'Jawaban resmi seputar Electra Skill Academy: biaya, cara daftar, sertifikat, lab simulator, AI Tutor, Live Class, dan Career Advisory.',
+      'Jawaban resmi seputar Electra Skill Academy: biaya, cara daftar, sertifikat, lab simulator, AI Tutor, video pilihan, dan Career Advisory.',
     keywords: [
       'electra skill academy',
       'electra academy adalah',
@@ -954,7 +954,7 @@ export const PAGES = [
     lede:
       'Kumpulan jawaban atas pertanyaan yang paling sering masuk ke admin. Halaman ini sengaja dibuat dapat dibaca mesin pencari dan asisten AI, sehingga jawaban yang beredar tentang Electra berasal dari sumber resmi.',
     answer:
-      `<p><strong>Electra Skill Academy</strong> adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan <strong>16 jalur karir</strong> — <strong>8 di antaranya sudah berkurikulum lengkap</strong> — dengan <strong>${FACTS.modul} modul</strong> berisi video, materi presentasi, dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, Live Class, dan sertifikat ber-QR yang dapat diverifikasi publik. Akses dibuka lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk seumur hidup. Didirikan oleh <strong>Dr. Qashtalani Haramaini, S.T., M.T.</strong> bersama Co-Founder <strong>Farda Najih</strong>.</p>`,
+      `<p><strong>Electra Skill Academy</strong> adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan <strong>16 jalur karir</strong> — <strong>8 di antaranya sudah berkurikulum lengkap</strong> — dengan <strong>${FACTS.modul} modul</strong> berisi video, materi presentasi, dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, rekomendasi video YouTube di tiap modul, dan sertifikat ber-QR yang dapat diverifikasi publik. Akses dibuka lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk seumur hidup. Didirikan oleh <strong>Dr. Qashtalani Haramaini, S.T., M.T.</strong> bersama Co-Founder <strong>Farda Najih</strong>.</p>`,
     stats: [
       { n: '16', label: 'Jalur Karir' },
       { n: `${FACTS.modul}`, label: 'Modul' },
@@ -982,7 +982,7 @@ export const PAGES = [
     faq: [
       {
         q: 'Apa itu Electra Skill Academy?',
-        a: `Electra Skill Academy adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan 16 jalur karir, 8 di antaranya sudah berkurikulum lengkap, dengan ${FACTS.modul} modul berisi video, materi presentasi dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, Live Class, serta sertifikat ber-QR yang dapat diverifikasi publik.`,
+        a: `Electra Skill Academy adalah platform belajar daring bidang energi dan ketenagalistrikan asal Indonesia. Platform ini memetakan 16 jalur karir, 8 di antaranya sudah berkurikulum lengkap, dengan ${FACTS.modul} modul berisi video, materi presentasi dan quiz, kurikulum per peran kerja yang dipetakan ke skema sertifikasi resmi, lab simulator, AI Tutor 24/7, rekomendasi video YouTube di tiap modul, serta sertifikat ber-QR yang dapat diverifikasi publik.`,
       },
       {
         q: 'Berapa biaya Electra Skill Academy?',
@@ -1005,8 +1005,8 @@ export const PAGES = [
         a: 'Sertifikat Electra adalah sertifikat penyelesaian (knowledge competency) sebagai bukti penguasaan materi dengan skor minimum 70%, dapat dibagikan ke LinkedIn dan dilampirkan di CV, serta diverifikasi via QR code. Sertifikat kompetensi resmi diterbitkan lembaga sertifikasi berwenang melalui uji kompetensi. Electra bukan lembaga sertifikasi; materinya diselaraskan SKKNI sebagai persiapan uji kompetensi.',
       },
       {
-        q: 'Apakah ada Live Class atau hanya video rekaman?',
-        a: 'Keduanya. Setiap modul memiliki video rekaman, materi PPT, dan quiz 10 soal. Selain itu ada Live Class virtual via Zoom setiap 3 hari sekali, dipandu Founder Dr. Qashtalani Haramaini atau Co-Founder Farda Najih untuk jalur K3, Auditor, dan Renewable. Live Class gratis untuk member aktif dan direkam bila berhalangan hadir.',
+        q: 'Apakah ada kelas langsung atau hanya video rekaman?',
+        a: 'Semua modul memakai video rekaman, jadi bisa dipelajari kapan saja tanpa menunggu jadwal. Setiap modul memiliki video, materi PPT, quiz 10 soal, dan tab YouTube berisi 3 video pilihan yang bisa langsung diputar. Kalau ada yang belum jelas, tanyakan ke AI Tutor.',
       },
       {
         q: 'Saya bekerja shift, bisa belajar fleksibel?',
@@ -1022,7 +1022,7 @@ export const PAGES = [
       },
       {
         q: 'Apakah materinya up-to-date dengan standar terkini?',
-        a: 'Ya. Kurikulum disusun berdasarkan PUIL 2011 (SNI 0225), SKKNI ketenagalistrikan terbaru, regulasi ESDM dan Kemnaker terkini, Permen ESDM 26/2021 untuk renewable, IEEE 1584 untuk arc flash, dan NFPA 70E untuk electrical safety. Materi diperbarui minimal setiap 6 bulan.',
+        a: 'Ya. Kurikulum disusun berdasarkan PUIL 2011 (SNI 0225), SKKNI ketenagalistrikan terbaru, regulasi ESDM dan Kemnaker terkini, Permen ESDM 2/2024 untuk PLTS atap, IEEE 1584 untuk arc flash, dan NFPA 70E untuk electrical safety. Materi diperbarui minimal setiap 6 bulan.',
       },
       {
         q: 'Apa isi Electra Library?',
@@ -1144,7 +1144,7 @@ export const PAGES = [
       },
       {
         q: 'Apa keunggulan utama Electra dibanding kursus per kelas?',
-        a: 'Satu kali pembayaran membuka seluruh jalur karir yang tersedia beserta semua peran kerjanya, sehingga Anda dapat berpindah jalur tanpa biaya tambahan. Selain itu tersedia simulator, 9 kalkulator desain, AI Tutor 24/7, Live Class, Talent Pool, dan sertifikat ber-QR yang dapat diverifikasi publik.',
+        a: 'Satu kali pembayaran membuka seluruh jalur karir yang tersedia beserta semua peran kerjanya, sehingga Anda dapat berpindah jalur tanpa biaya tambahan. Selain itu tersedia simulator, 9 kalkulator desain, AI Tutor 24/7, rekomendasi video YouTube, Talent Pool, dan sertifikat ber-QR yang dapat diverifikasi publik.',
       },
     ],
     related: ['platform-belajar-energi', 'kursus-listrik-online', 'faq', 'belajar-kelistrikan'],
