@@ -150,6 +150,8 @@ if (BASE) {
     await p.click('.esa-lihat-tab [data-lihat="slide"]');
     cek((await lihat(p)).tinggi > 400, `${kode}: kembali ke PPT`);
   }
+  // Semua modul sudah punya PPT, jadi tautannya dilepas dulu untuk menguji cadangannya.
+  await p.evaluate(() => { delete MODULE_MEDIA['3F.08'].slideUrl; });
   await p.modul('3F.08');
   await p.evaluate(() => switchTab('slides'));
   const tanpa = await lihat(p);
