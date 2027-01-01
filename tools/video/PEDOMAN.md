@@ -17,13 +17,27 @@ Modul ini sudah punya PPT. Video harus memberi sesuatu yang lain: satu kejadian 
 
 Judul bab bebas dan pendek (maks 34 huruf), boleh khas modulnya.
 
-## Kalimat narasi (`kata`)
-- Bahasa lisan yang hangat dan jelas, menyapa "Anda". Kalimat pendek, 6–18 kata, maks 30. Satu gagasan per kalimat.
+## Kalimat narasi (`kata`): ngobrol, bukan membaca buku
+Bayangkan Anda teknisi senior yang menjelaskan ke teman kerja baru sambil ngopi. Santai, hangat, gampang dicerna, tetapi tetap sopan dan isinya benar. Bacakan pelan dalam hati: kalau terdengar seperti laporan, modul, atau terjemahan, tulis ulang.
+
+- Sapa dengan "kamu", ajak dengan "kita". Jangan "Anda", "peserta", "pembaca".
+- Kata sehari-hari: pakai, bikin, cari, lihat, cek, kasih, naik, habis, soalnya, makanya, jadi, kalau, cuma, nggak, biar, gimana, kenapa. Hindari: melakukan, dilakukan, merupakan, adalah (bila bisa hilang), terhadap, sehingga, sebagaimana, guna, apabila, oleh karena itu, tersebut, yakni, dalam rangka, mengimplementasikan, mengidentifikasi, memastikan bahwa.
+- Kata sambung obrolan secukupnya, tidak di setiap kalimat dan jangan diulang-ulang: "Nah,", "Jadi begini.", "Coba bayangkan", "Terus,", "Ternyata", "Kok bisa?", "Gampangnya begini". Maksimal empat "Nah" dalam satu video.
+- Kalimat pendek, 5–16 kata, maksimal 25. Satu gagasan per kalimat. Selingi pertanyaan singkat yang langsung dijawab.
+- Setiap istilah teknis diberi perumpamaan dari kehidupan sehari-hari saat pertama muncul. Contoh: faktor daya seperti gelas kopi, isinya kopi dan busanya; tekanan udara seperti meniup balon; proteksi berjenjang seperti satpam kompleks dan satpam rumah. Perumpamaannya harus benar secara teknik. Minimal dua perumpamaan per video.
+- Sebut angka seperti orang bicara: "hampir dua kali lipat", "seperempatnya", "kira-kira sejuta setengah sebulan", lalu angka tepatnya bila perlu.
+- Jangan bahasa gaul berlebihan (gue, lo, banget di mana-mana, cuy, guys) dan jangan bercanda soal kecelakaan.
+- Teks di layar (label, judul, baris) ikut ringkas dan mudah, tetapi boleh memakai istilah bakunya supaya peserta mengenalinya di kuis dan uji kompetensi.
 - Tulis wajar dengan angka dan satuan (`7,5 kW`, `25 persen`, `Rp 108 juta`); mesin mengubahnya menjadi ucapan. Simbol rumus jangan dibacakan: ucapkan "dibagi", "dikali", "akar tiga". Di teks layar simbol boleh.
 - Ejaan angka Indonesia: koma untuk desimal, titik untuk ribuan. Nilai di kolom angka JSON tetap angka biasa (`2.08`).
-- Jelaskan istilah asing atau singkatan sekali saat pertama muncul.
+- Singkatan dijelaskan sekali saat pertama muncul.
 - Tanpa tanda "—" dan ";", tanpa emoji, tanpa kalimat promosi, tanpa "di video ini kita akan", tanpa "bukan X, melainkan Y" berulang-ulang, tanpa "Selamat datang".
-- Tokoh tidak perlu nama orang; cukup peran (operator, teknisi, auditor). Jangan memakai sapaan Pak/Bu.
+- Tokoh cukup peran (operator, teknisi, auditor), tanpa nama orang dan tanpa Pak/Bu. Ucapan tokoh seperti orang lapangan bicara.
+
+Kaku → alami:
+- "Kebocoran udara mengakibatkan peningkatan konsumsi energi kompresor." → "Kalau pipanya bocor, kompresornya kerja terus. Listriknya ikut jalan terus."
+- "Auditor harus melakukan verifikasi terhadap data pengukuran." → "Datanya jangan langsung dipercaya. Cek dulu, alat ukurnya dipasang benar nggak?"
+- "Faktor beban merupakan rasio antara beban rata-rata dan beban puncak." → "Faktor beban itu gampangnya begini: seberapa rata listrik dipakai sepanjang hari."
 
 ## Fakta
 - Angka, standar, pasal, dan batas hanya dari bahan modul. Bila bahan tidak menyebut, jangan dikarang; buat contoh hitungan yang jelas disebut "misalnya" atau "contohnya".

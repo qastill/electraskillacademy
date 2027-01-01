@@ -4,7 +4,8 @@
 //   ESA_URL=http://127.0.0.1:8080 node tests/video-pilihan.test.mjs  # + browser
 //
 // Video pilihan adalah video publik YouTube dari kanal lain untuk modul yang
-// belum punya video Electra. Yang dijaga:
+// belum punya video Electra (MODULE_MEDIA, YOUTUBE_MAP, atau video bersuara di
+// data/video-electra.js). Yang dijaga:
 //   1. data: hanya untuk modul yang tampil dan belum punya video Electra, ID
 //      sah, judul asli, keterangan Indonesia, dan kredit kanal terisi;
 //   2. tampilan: video itu terbuka tanpa akses berbayar, kanalnya disebut, dan
@@ -21,17 +22,18 @@ const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const baca = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const c = vm.createContext({ console });
 c.window = c;
-for (const f of ['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js', 'data/youtube-map.js', 'data/video-pilihan.js']) vm.runInContext(baca(f), c, { filename: f });
+for (const f of ['data/app-data.js', 'academy-names.js', 'data/kurikulum-peran.js', 'kurikulum-peran.js', 'data/youtube-map.js', 'data/video-electra.js', 'data/video-pilihan.js']) vm.runInContext(baca(f), c, { filename: f });
 if (fs.existsSync(path.join(ROOT, 'data/module-media.js'))) vm.runInContext(baca('data/module-media.js'), c);
 const MEDIA = vm.runInContext('typeof MODULE_MEDIA !== "undefined" ? MODULE_MEDIA : {}', c);
 const P = c.ESA_VIDEO_PILIHAN;
 const tampil = [...new Set(vm.runInContext('Object.values(CURRICULUM).flat().map((m) => m.code)', c))];
-const electra = (k) => !!((MEDIA[k] && MEDIA[k].videoUrl) || (c.YOUTUBE_MAP || {})[k]);
+const electra = (k) => !!((MEDIA[k] && MEDIA[k].videoUrl) || (c.YOUTUBE_MAP || {})[k] || c.ESA_VIDEO_ELECTRA[k]);
 
 // Tidak ada sumber yang memastikan bahasanya, jadi tidak ditebak di halaman.
 const BAHASA_BELUM_PASTI = new Set(['3G.18', '3G.20', '4F.07', '4F.10', '4F.13', '4F.18', '4F.20', '4F.21', '4F.22']);
 const kode = Object.keys(P);
-assert(kode.length >= 460, `video pilihan terisi (${kode.length})`);
+const asli = Object.keys(c.ESA_VIDEO_ELECTRA);
+assert(kode.length + asli.length >= 460, `video pilihan dan video bersuara Electra terisi (${kode.length} + ${asli.length})`);
 for (const [k, v] of Object.entries(P)) {
   assert(tampil.includes(k), `${k}: hanya modul yang tampil`);
   assert(!electra(k), `${k}: sudah punya video Electra, hapus dari video pilihan`);
@@ -43,7 +45,7 @@ for (const [k, v] of Object.entries(P)) {
 // Energy Audit, ISO Management, dan Energy Modeller: videonya milik kanal lain,
 // pernah tercatat sebagai video Electra sehingga terkunci dan tanpa kredit.
 const kanalLain = tampil.filter((k) => /^[3-6][FY]\./.test(k));
-assert(kanalLain.length === 79 && kanalLain.every((k) => P[k]), 'semua video Energy Audit dan ISO Management terbuka dan berkredit');
+assert(kanalLain.length === 79 && kanalLain.every((k) => P[k] || c.ESA_VIDEO_ELECTRA[k]), 'semua video Energy Audit dan ISO Management terbuka dan berkredit');
 assert(!Object.keys(c.YOUTUBE_MAP).some((k) => /^[3-6][FYR]\./.test(k)), 'video kanal lain tidak tercatat sebagai video Electra');
 const pakai = {};
 for (const v of Object.values(P)) pakai[v.id] = (pakai[v.id] || 0) + 1;

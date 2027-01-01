@@ -186,7 +186,7 @@ async function utama() {
   const ukur = () => { const l = $('#layar'), s = REKAM ? +(Q.get('rekam') || 1) : Math.min(l.clientWidth / W, l.clientHeight / H); panggung.style.transform = `scale(${s}) translate(-50%,-50%)`; window.__skala = s; }; ukur(); addEventListener('resize', () => { ukur(); if (!jalan) gambar(au.currentTime); });
   const au = new Audio(`/suara-video/${encodeURIComponent(kode)}.mp3?v=${D.v || 1}`); au.preload = 'metadata'; let jalan = false, tAkhir = 0, tJam = 0;
   const isi = $('#isi'), geser = $('#geser'), wk = $('#waktu'); geser.max = DUR; $('#batas').innerHTML = V.A.filter(q => q.awalBab && q.bab).map(q => `<i style="left:${q.a / DUR * 100}%"></i>`).join('');
-  const bilah = t => { isi.style.width = t / DUR * 100 + '%'; if (document.activeElement !== geser || jalan) geser.value = t; geser.setAttribute('aria-valuetext', menit(t)); wk.textContent = menit(t) + ' / ' + menit(DUR); };
+  const bilah = t => { document.body.classList.toggle('awal', t < .05); isi.style.width = t / DUR * 100 + '%'; if (document.activeElement !== geser || jalan) geser.value = t; geser.setAttribute('aria-valuetext', menit(t)); wk.textContent = menit(t) + ' / ' + menit(DUR); };
   // currentTime sebagian peramban meloncat-loncat; dihaluskan dengan jam layar.
   const loop = jam => { if (!jalan) return; const a = au.currentTime; if (Math.abs(a - tAkhir) > .25 || a < tAkhir - .25) tAkhir = a; else tAkhir = Math.max(tAkhir, tAkhir + Math.min(.1, (jam - tJam) / 1000) * au.playbackRate * (a < tAkhir ? .8 : 1.1)); if (Math.abs(a - tAkhir) < .02) tAkhir = a; tJam = jam; gambar(tAkhir); bilah(tAkhir); requestAnimationFrame(loop); };
   const atur = y => { jalan = y; document.body.classList.toggle('jalan', y); $('#putar').setAttribute('aria-label', y ? 'Jeda' : 'Putar'); if (y) { tJam = performance.now(); tAkhir = au.currentTime; requestAnimationFrame(loop); } }, pesan = x => { const e = $('#pesan'); e.textContent = x; e.hidden = !x; };
@@ -197,6 +197,7 @@ async function utama() {
   $('#penuh').onclick = () => document.fullscreenElement ? document.exitFullscreen() : (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || (() => {})).call(document.documentElement); if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) $('#penuh').hidden = true;
   addEventListener('keydown', e => { if (e.target === geser) return; if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); ganti(); } if (e.key === 'ArrowRight') ke(au.currentTime + 5); if (e.key === 'ArrowLeft') ke(au.currentTime - 5); }); document.addEventListener('visibilitychange', () => { if (document.hidden) au.pause(); }); addEventListener('message', e => { if (e.source === parent && e.data === 'esa-jeda') au.pause(); });
   if (REKAM) document.body.classList.add('rekam'); gambar(1); bilah(0); if (!REKAM) setTimeout(() => !jalan && !au.currentTime && gambar(1), 300);
+  if (Q.get('autoplay') === '1') ganti();
   Object.assign(window, { V, DUR, gambar, tungguAdegan: async t => { const i = indeks(t); await siapkan(V.A[i]); }, siap: true });
 }
 utama().catch(e => { console.error(e); const p = $('#pesan'); p.textContent = 'Video belum bisa dimuat. Periksa koneksi internet, lalu muat ulang halaman.'; p.hidden = false; });
