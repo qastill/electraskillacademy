@@ -5,14 +5,12 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3G.03": { id: "9sghIeAMH8k", t: "Komponen Utama suatu Pembangkit Listrik Tenaga Uap #PLTU - Main Components of a Steam Power Plant", k: "Komponen utama pembangkit listrik tenaga uap", n: "Siloba Engineering", u: "https://www.youtube.com/@Powerplant02", b: "Indonesia" },
   "3G.04": { id: "N-V_uGeCFNg", t: "Gas Turbines and Combined Cycle Power Plants Explained (Combustion Turbines)", k: "Penjelasan turbin gas dan pembangkit combined cycle", n: "saVRee", u: "https://www.youtube.com/@savree-3d", b: "Inggris" },
   "3G.05": { id: "zvy4Z2Qmb4M", t: "Cara Kerja PLTA: Bagaimana Air Jatuh Menyalakan Kota? | Animasi", k: "Animasi cara kerja PLTA dari air jatuh hingga listrik", n: "Pamungkas ClipPro", u: "https://www.youtube.com/@PamungkasClipPro", b: "Indonesia" },
   "3G.07": { id: "LZq9H5jEdug", t: "Synchronous Generators (Full Lecture)", k: "Kuliah lengkap tentang generator sinkron", n: "Jim Pytel", u: "https://www.youtube.com/@bigbadtech", b: "Inggris" },
   "3G.08": { id: "RrqyIZvXmMg", t: "How To Start A Supercritical Thermal Power Plant!", k: "Cara start-up pembangkit termal superkritikal", n: "POWER PLANT SCRIPT", u: "https://www.youtube.com/@powerplantscript", b: "Inggris" },
   "3G.09": { id: "jXRksET5vNo", t: "What is DCS? (Distributed Control System)", k: "Pengenalan DCS, sistem kendali yang dipakai operator pembangkit", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3G.10": { id: "mnuB5M3x1l4", t: "Instrumentation & Control System of a Power Plant Explained | Complete I&C Guide", k: "Sistem instrumentasi dan kontrol pada pembangkit listrik", n: "Maintenance Knowledge Hub", u: "https://www.youtube.com/@MaintenanceKnowledgehub", b: "Inggris" },
-  "3G.11": { id: "_Xe0R9Y_2es", t: "Basics of Generator Frequency Stability", k: "Dasar stabilitas frekuensi pada generator", n: "Directly Current", u: "https://www.youtube.com/@directlycurrent2299", b: "Inggris" },
   "3G.18": { id: "Xb__gGq78-8", t: "Power Plant Safety Video. Safety Management in a Power Plant.", k: "Webinar pengelolaan keselamatan kerja di pembangkit listrik", n: "Qodarsafety TV", u: "https://www.youtube.com/@SafetyWorld", b: "" },
   "3G.19": { id: "ID2WOyPx60A", t: "Lock Out Tag Out (LOTO)", k: "Penjelasan lockout tagout untuk isolasi energi", n: "Adhitomo Wirawan", u: "https://www.youtube.com/@adhitomowirawan122", b: "Inggris" },
   "3G.20": { id: "NUr6hlsDV5o", t: "STEAM TURBINE EMERGENCY TRIP! 5 Critical Conditions Every Operator Must Know ⚠️", k: "Lima kondisi kritis yang mengharuskan trip darurat turbin uap", n: "NP Online Television", u: "https://www.youtube.com/@nponlinetelevision4354", b: "" },
