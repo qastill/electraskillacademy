@@ -173,7 +173,7 @@
     },
     matriks: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = 5, x0 = 84, y0 = 16, cw = (W - x0 - 20) / n, ch = (H - y0 - 62) / n, h = '';
-      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) { var sk = (i + 1) * (n - j); if (o.baik) sk = 26 - sk; h += kotak(x0 + i * cw + 3, y0 + j * ch + 3, cw - 6, ch - 6, sk >= 15 ? '#8f3227' : sk >= 8 ? '#9a6b1f' : sk >= 4 ? '#5f6b2a' : '#1f5e4a', '', 8); }
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) { var sk = (i + 1) * (n - j); if (o.baik) sk = (n - i) * (j + 1); h += kotak(x0 + i * cw + 3, y0 + j * ch + 3, cw - 6, ch - 6, sk >= 15 ? '#8f3227' : sk >= 8 ? '#9a6b1f' : sk >= 4 ? '#5f6b2a' : '#1f5e4a', '', 8); }
       o.i.forEach(function (x, i) { var cx = x0 + (x[1] - .5) * cw, cy = y0 + (n - x[2] + .5) * ch; h += simpul(i, '<g class="dn"><circle cx="' + cx + '" cy="' + cy + '" r="' + (ch * .36) + '" fill="' + P + '"/></g>' + tl(cx, cy, String.fromCharCode(65 + i), { u: 28, f: N, w: 800 })); });
       h += tl(x0 + (W - x0) / 2, H - 24, o.x + ' →', { u: 24, l: 500, b: 1 }) + '<g transform="translate(40 ' + (y0 + ch * 2.5) + ') rotate(-90)">' + tl(0, 0, o.y + ' →', { u: 24, l: 400, b: 1 }) + '</g>';
       return pasang(w, o, h, (o.baik ? 'Matriks pilihan: ' : 'Matriks risiko: ') + nama(o, 0));
