@@ -35,6 +35,6 @@ Nomor kalimat dihitung dari 0; unsur muncul tepat saat kalimatnya diucapkan.
 | `gelombang` | rotor berputar dan gelombangnya: `kutub` (2, 4, 6, 8), `tiga` (kalimat saat tiga fase muncul), `tanda` [[teks ≤62, kalimat]] |
 | `vektor` | `judul`, `panah` [{nama, dari:[x,y], ke:[x,y], ket ≤62, warna (emas, biru, jingga, hijau, ungu), s, sisi:"kiri" bila label di sisi lain}] 2–4, opsional `ubah` [{panah, dari, ke, s}], `siku` [x,y], `sudut` [panah, nama, kalimat], `hasil` [rumus, kalimat] |
 
-Penulisan rumus: `{a|b}` pecahan, `√{a}` akar, `x_{s}` indeks bawah, `x^{2}` pangkat. Contoh: `I = {S|√{3} × V}`. Huruf tunggal menjadi lambang miring, kata biasa tetap tegak.
+Penulisan rumus: `{a|b}` pecahan, `√{a}` akar, `x_{s}` indeks bawah, `x^{2}` pangkat. Contoh: `I = {S|√{3} × V}`. Rumus kimia dan satuan ditulis di antara petik tunggal supaya tegak dan tidak dianggap lambang: `'H_{2} + ½O_{2} → H_{2}O'`. `Σ` dibaca sebagai operator. Huruf tunggal menjadi lambang miring, kata biasa tetap tegak.
 
 Wajib: dibuka `tujuan`; minimal satu `definisi`; ada `rumus`, `turunan`, atau `definisi` kedua; tepat satu `tebak`; minimal satu adegan 3D; minimal satu dari `hitung`/`grafik`/`batang3d`; ditutup `rangkum`; minimal 7 jenis; jenis sama tidak berurutan.
