@@ -183,11 +183,12 @@
   <button type="button" id="mundur" aria-label="Slide sebelumnya">‹</button>
   <span id="hal" aria-live="polite"></span>
   <div id="titik" aria-hidden="true"></div>
+  <button type="button" id="unduh" hidden>Unduh PPT</button>
   <button type="button" id="jelas" aria-expanded="false">Penjelasan</button>
   <button type="button" id="maju">Lanjut ›</button>
 </div>
-<script src="/ppt-gambar.js?v=1"></script>
-<script src="/ppt-adegan.js?v=1"></script>
+<script src="/ppt-gambar.js?v=2"></script>
+<script src="/ppt-adegan.js?v=2"></script>
 <script src="/ppt-rangkai.js?v=1"></script>
 <script>
 (function () {
@@ -318,6 +319,21 @@
     c.innerHTML = '<button type="button" aria-label="Tutup penjelasan">×</button>' + isi.map(function (p) { return '<p>' + aman(p) + '</p>'; }).join('');
     P.appendChild(c); c.querySelector('button').onclick = jelas; c.querySelector('button').focus({ preventScroll: true }); el('jelas').setAttribute('aria-expanded', 'true');
   }
+  // Unduh sebagai .pptx. Pustakanya baru dimuat saat tombol ditekan.
+  var muat1 = function (u) { return new Promise(function (ya, tidak) { var s = document.createElement('script'); s.src = u; s.onload = ya; s.onerror = function () { s.remove(); tidak(new Error(u)); }; document.head.appendChild(s); }); };
+  var proses = null;
+  window.esaUnduhPPT = function (b) {
+    if (proses || !D) return proses || Promise.resolve(false);
+    var semula = b.textContent; b.disabled = true; b.textContent = 'Menyiapkan…';
+    var siap = window.esaBuatPptx ? Promise.resolve() : muat1('/vendor/pptxgen-4.0.1.bundle.js').then(function () { return muat1('/ppt-unduh.js?v=1'); });
+    proses = siap.then(function () { return window.esaBuatPptx(D, function (x) { b.textContent = 'Menyiapkan ' + Math.round(x * 100) + '%'; }); }).then(function (isi) {
+      var a = document.createElement('a'), u = URL.createObjectURL(isi); a.href = u; a.download = 'Electra Academy - ' + D.kode + ' ' + D.judul.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) + '.pptx';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); b.textContent = semula; return true;
+    }).catch(function () { b.textContent = 'Gagal, coba lagi'; setTimeout(function () { b.textContent = semula; }, 4000); return false; }).then(function (ok) { b.disabled = false; proses = null; return ok; });
+    return proses;
+  };
+  if (parent === window) el('unduh').hidden = false;
+  el('unduh').onclick = function () { esaUnduhPPT(this); };
   el('mundur').onclick = function () { ke(i - 1); };
   el('maju').onclick = function () { ke(i + 1); };
   el('jelas').onclick = jelas;

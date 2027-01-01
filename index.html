@@ -1065,7 +1065,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(max-width:640px){.esa-aj-grup small{display:none}.esa-materi ol.esa-aj-rute{grid-template-columns:1fr}.esa-aj-tk{padding:14px 14px 2px}}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
-<link rel="stylesheet" href="/modul-desain.css?v=7">
+<link rel="stylesheet" href="/modul-desain.css?v=8">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -3939,7 +3939,7 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=2"></script>
-<script src="/modul-layar.js?v=2"></script>
+<script src="/modul-layar.js?v=3"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
@@ -4048,6 +4048,20 @@ function parseVideoEmbed(url) {
   if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) return { type: 'video', src: url };
   // Fallback: anggap sudah embed URL
   return { type: 'iframe', src: url };
+}
+
+// Tombol unduh PPT: PPT bergerak dibuat jadi .pptx di peramban, Google Slides
+// diekspor ke .pptx, dan berkas Drive diunduh apa adanya.
+function esaTombolUnduhPPT(url) {
+  const u = String(url || '');
+  if (/^\/ppt\.html/.test(u)) return '<button type="button" class="embed-btn" data-unduh onclick="esaUnduhSlide(this)">⬇ Unduh PPT</button>';
+  const gs = u.match(/docs\.google\.com\/presentation\/d\/(?!e\/)([\w-]+)/), gd = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  const href = gs ? `https://docs.google.com/presentation/d/${gs[1]}/export/pptx` : gd ? `https://drive.google.com/uc?export=download&id=${gd[1]}` : '';
+  return href ? `<a class="embed-btn" data-unduh href="${href}" target="_blank" rel="noopener">⬇ Unduh PPT</a>` : '';
+}
+function esaUnduhSlide(b) {
+  const f = document.querySelector('#slides-wrap iframe');
+  if (f && f.contentWindow && f.contentWindow.esaUnduhPPT) f.contentWindow.esaUnduhPPT(b);
 }
 
 function parseSlideEmbed(url) {
@@ -9286,6 +9300,7 @@ function openModul(code, trackId, levelId) {
           <span>PPT materi · ${module.title}</span>
           <span style="display:inline-flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="embed-btn" onclick="esaFullscreenEmbed(this)" title="Layar penuh">⛶ Layar Penuh</button>
+            ${esaTombolUnduhPPT(media.slideUrl)}
             <a class="embed-btn" href="${downloadHref}" target="_blank" rel="noopener">Buka di Tab Baru ↗</a>
           </span>
         </div>

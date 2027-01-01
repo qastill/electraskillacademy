@@ -111,7 +111,7 @@
     if (!blok || !wrap || !L || !L.map || !window.esaMindmap || blok.querySelector('.esa-lihat')) return;
     var tiles = blok.querySelector('.esa-tiles');
     if (!tiles) return;
-    var ppt = wrap.querySelector(':scope > iframe'), tautan = wrap.querySelector(':scope > .embed-actions a[href]');
+    var ppt = wrap.querySelector(':scope > iframe'), tautan = wrap.querySelector(':scope > .embed-actions a[href]:not([data-unduh])'), unduh = ppt && wrap.querySelector(':scope > .embed-actions [data-unduh]');
     var pilihan = (ppt ? [['slide', 'PPT materi']] : []).concat([['peta', 'Mind map']]);
     if (el('esa-m-acuan')) pilihan.push(['acuan', 'Standar & regulasi']);
     var detail = (L.visual && L.visual.detail) || [];
@@ -119,6 +119,7 @@
       '<section class="esa-lihat" aria-label="PPT dan mind map modul"><div class="esa-lihat-bar">' +
       (pilihan.length > 1 ? '<div class="esa-lihat-tab" role="group" aria-label="Tampilan">' + pilihan.map(function (x) { return '<button type="button" data-lihat="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' : '<b>Mind map</b>') +
       '<span class="esa-lihat-saran">' + (detail.length ? 'Klik sebuah cabang untuk membaca penjelasannya' : '') + '</span>' +
+      (unduh ? unduh.outerHTML.replace('embed-btn', 'esa-materi-mini esa-lihat-tautan') : '') +
       (tautan ? '<a class="esa-materi-mini esa-lihat-tautan" target="_blank" rel="noopener" href="' + amankan(tautan.getAttribute('href')) + '">Buka di tab baru</a>' : '') +
       '<button type="button" class="esa-materi-mini" data-penuh>Layar penuh</button></div>' +
       '<div class="esa-lihat-isi">' + window.esaMindmap(L.map) + '<div class="esa-lihat-ket" role="status" hidden></div></div></section>');

@@ -15,7 +15,7 @@
   // Putar fungsi gambar(t detik) sampai dihentikan.
   function putar(gambar) {
     var id = 0, t0 = null;
-    if (diam) { gambar(2.4); return function () {}; }
+    if (diam || g.ESA_DIAM) { gambar(2.4); return function () {}; }
     (function f(t) { if (t0 === null && t) t0 = t; gambar(t ? (t - t0) / 1000 : 0); id = requestAnimationFrame(f); })();
     return function () { cancelAnimationFrame(id); };
   }
