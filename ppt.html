@@ -161,7 +161,7 @@
   .tegak .sampul { grid-template-columns: 1fr; grid-template-rows: calc(var(--u) * 380) 1fr; }
   .tegak .sampul .foto { order: -1; padding: calc(var(--u) * 24) calc(var(--u) * 34) 0; }
   .tegak .sampul .teks { padding: calc(var(--u) * 20) calc(var(--u) * 34); } .tegak .sampul .judul { font-size: calc(var(--u) * 62); }
-  .tegak .satu { padding: calc(var(--u) * 32) calc(var(--u) * 26); align-content: start; }
+  .tegak .satu { grid-template-rows: auto auto; padding: calc(var(--u) * 32) calc(var(--u) * 26); align-content: start; }
   .tegak .tubuh { align-content: start; grid-auto-rows: auto; } .tegak .tubuh { gap: calc(var(--u) * 14); } .tegak .ubin { padding: calc(var(--u) * 15) calc(var(--u) * 20); } .tegak .ikon { width: calc(var(--u) * 70); height: calc(var(--u) * 70); padding: calc(var(--u) * 14); }
   .tegak :is(.dua, .tiga, .lima) { grid-template-columns: 1fr; } .tegak .lima > :nth-child(n) { grid-column: auto; }
   .tegak .cek { padding: calc(var(--u) * 40) calc(var(--u) * 34); }
@@ -169,7 +169,10 @@
   .tegak .banding { font-size: calc(var(--u) * 24); } .tegak .banding td { padding: calc(var(--u) * 14) calc(var(--u) * 10); } .tegak .tanda { display: grid; margin: 0 0 calc(var(--u) * 6); }
   .tegak .lukisikon { width: calc(var(--u) * 104); height: calc(var(--u) * 104); padding: calc(var(--u) * 10); }
   .tegak .baru .gambar { height: calc(var(--u) * 560); } .tegak .soalkiri { height: auto !important; padding: calc(var(--u) * 26); } .tegak .soalkiri .lukisan { height: calc(var(--u) * 190); width: calc(var(--u) * 190); }
-  .tegak .tabel { display: block; overflow-x: auto; font-size: calc(var(--u) * 24); } .tegak .tabel :is(th, td) { min-width: calc(var(--u) * 170); }
+  .tegak .tabel { align-self: start; display: block; overflow-x: auto; font-size: calc(var(--u) * 24); } .tegak .tabel :is(th, td) { min-width: calc(var(--u) * 170); }
+  /* Tabel berkolom banyak di HP: tiap baris menjadi satu kartu. */
+  .tegak .tabel.kartu, .tegak .tabel.kartu tbody, .tegak .tabel.kartu tr { display: block; } .tegak .tabel.kartu thead { display: none; } .tegak .tabel.kartu tr { background: #fff; border-radius: calc(var(--u) * 14); margin-bottom: calc(var(--u) * 14); padding: calc(var(--u) * 8) 0; }
+  .tegak .tabel.kartu td { display: grid; grid-template-columns: 42% 1fr; gap: calc(var(--u) * 14); padding: calc(var(--u) * 7) calc(var(--u) * 20); } .tegak .tabel.kartu td::before { content: attr(data-h); color: var(--tinta2); font-weight: 500; opacity: .75; } .tegak .tabel.kartu td:first-child { display: block; font-size: 1.08em; } .tegak .tabel.kartu td:first-child::before { content: none; }
   .tegak #titik { display: none; } .tegak #hal { flex: 1; text-align: center; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -234,7 +237,7 @@
         r.querySelectorAll('.pilih button').forEach(function (b, k) { b.onclick = function () { pilih(k); }; }); pilih(0); return null;
       }];
     },
-    tabel: function (s) { return ['satu', judul(s) + '<table class="tabel"><thead><tr>' + s.head.map(function (x) { return '<th>' + aman(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.rows.map(function (b, k) { return '<tr class="muncul"' + tunda(k) + '>' + b.map(function (x) { return '<td>' + aman(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>']; },
+    tabel: function (s) { return ['satu', judul(s) + '<table class="tabel' + (s.head.length > 3 ? ' kartu' : '') + '"><thead><tr>' + s.head.map(function (x) { return '<th>' + aman(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.rows.map(function (b, k) { return '<tr class="muncul"' + tunda(k) + '>' + b.map(function (x, j) { return '<td data-h="' + aman(s.head[j] || '') + '">' + aman(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>']; },
     soal: function (s) { return ['adegan imbang', '<div class="gambar soalkiri"><div class="lukisan"><svg viewBox="0 0 200 200" aria-hidden="true">' + (esaGambar(s.o) || esaGambar('kalkulator')) + '</svg></div><p>' + aman(s.soal) + '</p></div><div class="teks" style="gap:calc(var(--u)*13)">' + judul(s) + s.langkah.map(function (x, k) { return '<p class="langkah1 muncul" style="animation-delay:' + (k * .8 + .4) + 's"><i>' + (k + 1) + '</i><span>' + aman(x) + '</span></p>'; }).join('') + (s.hasil ? '<p class="langkah1 akhir muncul" style="animation-delay:' + (s.langkah.length * .8 + .4) + 's"><i>=</i><span>' + aman(s.hasil) + '</span></p>' : '') + '</div>']; },
     lebar: function (s) { return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + aman(s.ket) + '</p>', function (r) { return ADEGAN[s.adegan](r.querySelector('.lukisan'), { tegak: document.body.classList.contains('tegak') }); }]; },
     tujuan: function (s) { return ['satu', judul(s) + '<div class="tubuh dua">' + s.isi.map(function (x, k) { return '<div class="ubin muncul"' + tunda(k) + '>' + ikon(x[0]) + '<div><b>' + aman(x[1]) + '</b></div></div>'; }).join('') + '</div>']; },

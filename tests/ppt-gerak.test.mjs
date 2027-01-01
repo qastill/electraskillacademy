@@ -73,6 +73,7 @@ const uji = async (nama, viewport, daftar) => {
         const lg = r.querySelector('.lukisan svg');
         if (r.scrollWidth > r.clientWidth + 1 || lewat.length || (!hp && r.scrollHeight > r.clientHeight + 1)) salah.push(`${ket}: tidak muat (${r.scrollHeight - r.clientHeight}, ${lewat.map(e => e.className)})`);
         if (lg && lg.getBoundingClientRect().height < b.height * (hp ? .14 : .22)) salah.push(`${ket}: gambarnya terlalu kecil (${Math.round(lg.getBoundingClientRect().height)})`);
+        const jd = r.querySelector('h2'), tb = r.querySelector('.tabel'); if (jd && tb && tb.getBoundingClientRect().top < jd.getBoundingClientRect().bottom - 1) salah.push(`${ket}: tabel menimpa judul`);
         const u = parseFloat(r.style.getPropertyValue('--u')); if (u && u < parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) * .56) salah.push(`${ket}: teksnya mengecil terlalu jauh`);
         r.classList.remove('ukurpas');
       };
