@@ -5,7 +5,7 @@
 // daftar dan siapa pengujinya". Electra bukan lembaga sertifikasi, jadi yang
 // dijaga terutama kejujuran datanya.
 //
-// Sejak halaman peran berisi Teori, Praktik, Proyek akhir, dan pie chart
+// Sejak halaman peran berisi Teori, Praktik, dan pie chart
 // progres, bagian Sertifikasi tidak lagi tampil di dalam aplikasi. Tes untuk
 // panel itu (angka cakupan, kalimat panel, muat belakangan, tampilan) ikut
 // dihapus bersama panelnya. Nama skema dan lembaga pengujinya sekarang hanya

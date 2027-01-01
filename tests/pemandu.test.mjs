@@ -5,7 +5,9 @@
 //   1. Klik "Masuk Academy" memutar slide sambutan: halo dan pengantar, isi tiap
 //      peran (prospek kerja, modul Teori, lab Praktik, nanti bisa apa; menunggu peserta), lalu
 //      kemampuan yang diharapkan dan pilihan peran. Juga untuk yang belum bayar.
-//   2. Klik peran memutar slide peran; klik Teori satu kalimat.
+//   2. Klik peran memutar slide peran. Klik Teori atau Praktik memutar tiga slide:
+//      apa bagian ini, semua modul atau labnya beserta tujuannya, lalu caranya.
+//      Kunjungan berikutnya cukup satu kalimat tentang posisi terakhir peserta.
 //   3. Bisa dimajukan, dilewati, ditutup Esc; tidak diulang dalam satu kunjungan,
 //      dan langsung ke slide isi pada kunjungan berikutnya.
 //   4. Pemandu berbalon kata ada di tiap langkah dan mengulang saat diklik.
@@ -56,7 +58,8 @@ async function alurLengkap() {
   assert.match(await p.textContent('[data-isi="prospek"]'), /Engineer proteksi.*Yang perlu kamu siapkan.*terpisah dari sertifikat pelatihan Electra/);
   await p.waitForFunction(() => document.querySelectorAll('.rnc-adegan .rnc-gb svg > *').length >= 5 && !document.querySelector('.rnc-gb:empty'));
   await p.click('[data-tab="praktik"]');
-  assert.match(await p.textContent('[data-isi="praktik"]'), /Proteksi Diferensial Trafo 87T \(pengawatan\).*Proyek akhir/);
+  assert.match(await p.textContent('[data-isi="praktik"]'), /Proteksi Diferensial Trafo 87T \(pengawatan\).*Kamu belajar tentang .+ sampai menguasai /);
+  assert.doesNotMatch(await p.textContent('.smb-kalimat'), /proyek akhir/i);
   await p.click('[data-tab="bisa"]');
   assert.ok(await p.locator('[data-isi="bisa"] li').count() >= 4);
   await p.click('[data-tab="teori"]');
@@ -76,25 +79,47 @@ async function alurLengkap() {
   // 2. Peran.
   await klikKartu(p, '[data-level="P1"]');
   await p.waitForSelector('.smb');
-  assert.match(await kalimat(p), /kamu memilih Teknisi Gardu Induk dan Transmisi\. ?Isinya 13 modul teori dan 2 lab praktik/);
+  assert.match(await kalimat(p), /kamu memilih Teknisi Gardu Induk dan Transmisi\. ?Isinya 13 modul teori dan \d+ lab praktik/);
   assert.ok(await p.$('.smb-foto img'), 'potret peran tampil');
   await p.click('.smb-lanjut');
   assert.equal(await p.locator('.rnc-modul').count(), 13);
   assert.equal(await p.locator('[data-peran]').count(), 0);
   await p.keyboard.press('ArrowRight');
-  assert.match(await kalimat(p), /satu proyek: Laporan pemeliharaan satu bay GI.*Setelah 13 kuis modulnya lulus/);
+  assert.match(await kalimat(p), /^Kalau sudah selesai, kamu diharapkan bisa .*Setelah 13 kuis modulnya lulus/);
   await p.click('.smb-lewati'); await tutup(p);
   assert.equal(await p.evaluate(() => _esaJl.langkah), 'bagian');
   assert.match(await balon(p), /Teori/);
 
-  // Teori: satu kalimat, Esc menutup.
+  // Teori: apa ini, semua modulnya, lalu caranya.
   await klikKartu(p, '[data-bagian="teori"]');
   await p.waitForSelector('.smb');
-  assert.match(await kalimat(p), /Di Teori ada 13 modul, dari .+ sampai .+tonton videonya/);
-  assert.equal(await p.locator('.smb-titik i').count(), 0);
+  assert.match(await kalimat(p), /^Ini bagian Teori untuk Teknisi Gardu Induk dan Transmisi\. ?Ada 13 modul/);
+  assert.ok(await p.$('.smb-kalimat .jl-adegan .adg-balik'), 'adegan buku bergerak');
+  assert.equal(await p.locator('.smb-titik i').count(), 3);
+  await p.click('.smb-lanjut');
+  assert.equal(await p.locator('.rnc-modul').count(), 13); assert.equal(await p.locator('.smb [data-tab]').count(), 0);
+  await p.click('.rnc-modul >> nth=1'); await p.waitForSelector('.rnc-tujuan[data-siap] li');
+  await p.click('.smb-lanjut');
+  assert.match(await kalimat(p), /Tonton videonya.*Baca materinya.*Kerjakan kuisnya.*lulus mulai nilai 70.*sertifikat pelatihanmu terbit/);
   await p.keyboard.press('Escape'); await tutup(p);
   assert.ok(await p.$('body > .pmd-dok'), 'pemandu di pojok pada daftar modul');
   assert.match(await balon(p), /Mulai di sini/);
+
+  // Praktik lewat sakelar di atas daftar: sambutannya sama lengkap dengan Teori.
+  await p.click('.jl-sakelar [data-bagian="praktik"]');
+  await p.waitForSelector('.smb');
+  const nLab = await p.evaluate(() => esaAcademyPracticeDaftar('S4', 'P1').length);
+  assert.ok(nLab > 0);
+  assert.match(await kalimat(p), new RegExp('^Ini bagian Praktik untuk Teknisi Gardu Induk dan Transmisi\\. ?Ada ' + nLab + ' lab simulasi.*salah pun aman'));
+  assert.ok(await p.$('.smb-kalimat .jl-adegan .adg-jarum'), 'adegan alat ukur bergerak');
+  await p.click('.smb-lanjut');
+  await p.waitForFunction((n) => document.querySelectorAll('.rnc-lab li').length === n && !document.querySelector('[data-lab]:empty'), nLab);
+  assert.ok(await p.$('.smb.is-rinci'), 'daftar lab menunggu peserta membaca');
+  await p.click('.smb-lanjut');
+  assert.match(await kalimat(p), /Pilih satu lab.*Coba dan ubah angkanya.*Uji pemahamanmu.*tidak menahan sertifikatmu/);
+  assert.match(await p.textContent('.smb-lanjut'), /Pilih lab/);
+  await p.click('.smb-lanjut'); await tutup(p);
+  assert.deepEqual(await p.evaluate(() => [_esaJl.langkah, document.querySelector('.jl-sakelar .is-active').dataset.bagian]), ['materi', 'praktik']);
 
   // 3. Tidak diulang dalam kunjungan yang sama.
   await p.evaluate(() => esaJalurKe('pilih')); await klikKartu(p, '[data-level="P1"]'); await p.waitForTimeout(250);
@@ -122,6 +147,10 @@ async function alurLengkap() {
   await p.keyboard.press('Escape'); await tutup(p);
   await klikKartu(p, '[data-level="P1"]');
   assert.match(await kalimat(p), /13 modul teori/);
+  await p.keyboard.press('Escape'); await tutup(p);
+  await klikKartu(p, '[data-bagian="praktik"]');
+  assert.match(await kalimat(p), /^Ada \d+ lab yang bisa kamu coba/);
+  assert.equal(await p.locator('.smb-titik i').count(), 0);
   await p.context().close();
 }
 
@@ -146,7 +175,7 @@ async function bersuara() {
   let u = await p.evaluate(() => __ucap);
   assert.equal(u.length, 3, JSON.stringify(u));
   assert.ok(u.every((x) => x.suara === 'id-ID' && x.lang === 'id-ID'), 'selalu suara Indonesia');
-  assert.match(u[0].teks, /^Halo, selamat datang di ISO Management Academy! .*beberapa sistem ISO/); assert.match(u[1].teks, /ISO 50001 Lanjutan, 6 modul teori dan 3 lab praktik/);
+  assert.match(u[0].teks, /^Halo, selamat datang di ISO Management Academy! .*beberapa sistem ISO/); assert.match(u[1].teks, /ISO 50001 Lanjutan, 6 modul teori dan \d+ lab praktik/);
   // Matikan di halaman peran: tidak ada ucapan baru, juga setelah dimuat ulang.
   await klikKartu(p, '[data-level="L3"]'); await p.waitForSelector('.smb');
   await p.click('.smb > .pmd-suara');
@@ -173,9 +202,10 @@ async function bersuara() {
 
 async function semuaTeks(w, h) {
   const p = await halaman({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }, false, { bahasa: ['id-ID'], lama: 50 });
-  const cacat = await p.evaluate(() => {
+  const cacat = await p.evaluate(async () => {
+    await new Promise((ok, tak) => { const x = document.createElement('script'); x.src = '/data/lab-tujuan.js?v=1'; x.onload = ok; x.onerror = tak; document.head.appendChild(x); });
     const out = [];
-    const isi = (nama, jalan) => {
+    const isi = (nama, jalan, bagian) => {
       if (!jalan()) { out.push(nama + ': tidak tampil'); return; }
       const teks = [];
       for (let i = 0; i < 6 && esaSambut.aktif(); i++) {
@@ -185,15 +215,19 @@ async function semuaTeks(w, h) {
           const g = k.querySelector('.rnc-gulir'), tab = [...k.querySelectorAll('[data-tab]')];
           for (const e of [...k.querySelectorAll('[data-peran]')].concat(tab)) { if (e.offsetHeight < 44) out.push(nama + ': tombol kecil ' + e.textContent); }
           const pr = k.querySelector('[data-isi="prospek"]');
-          if (!pr || pr.querySelectorAll('.rnc-adegan li').length !== 4 || pr.querySelectorAll('.rnc-jadi li').length !== 3 || pr.querySelectorAll('.rnc-siap li').length !== 3) out.push(nama + ': prospek kerja tidak lengkap');
+          if (bagian === 'praktik') {
+            const d = [...k.querySelectorAll('.rnc-lab li')], harap = esaAcademyPracticeDaftar(...nama.split(' '));
+            if (d.length !== harap.length || d.some((e) => e.querySelector('p').textContent.length < 30)) out.push(nama + ': lab tidak lengkap ' + d.length + '/' + harap.length);
+            if (/[↔→φ—]/.test(d.map((e) => e.querySelector('strong').textContent).join())) out.push(nama + ': huruf khusus di nama lab');
+          } else if (bagian) { /* daftar modul diperiksa di bawah */ } else if (!pr || pr.querySelectorAll('.rnc-adegan li').length !== 4 || pr.querySelectorAll('.rnc-jadi li').length !== 3 || pr.querySelectorAll('.rnc-siap li').length !== 3) out.push(nama + ': prospek kerja tidak lengkap');
           else if (/undefined|null|NaN|Rp|[—→]/.test(pr.textContent)) out.push(nama + ': teks prospek ' + pr.textContent.slice(0, 80));
           for (const e of pr ? pr.querySelectorAll('li') : []) { const q = e.getBoundingClientRect(); if (e.offsetParent && (q.right > r.right || e.scrollWidth > e.clientWidth + 1)) out.push(nama + ': prospek keluar ' + e.textContent); }
-          if (tab.length < 4 || tab.at(-1).getBoundingClientRect().right > r.right - 8) out.push(nama + ': tab isi tidak muat');
+          if (bagian ? tab.length : tab.length < 4 || tab.at(-1).getBoundingClientRect().right > r.right - 8) out.push(nama + ': tab isi tidak muat');
           if (g.clientHeight < 90 || g.scrollWidth > g.clientWidth + 1) out.push(nama + ': daftar modul sempit ' + g.clientHeight);
           const l = nama.split(' ')[1];
-          if (l && k.querySelectorAll('.rnc-modul').length !== CURRICULUM[nama.split(' ')[0]].filter((m) => m.level === l && !m.giz).length) out.push(nama + ': modul tidak lengkap');
+          if (l && bagian !== 'praktik' && k.querySelectorAll('.rnc-modul').length !== CURRICULUM[nama.split(' ')[0]].filter((m) => m.level === l && !m.giz).length) out.push(nama + ': modul tidak lengkap');
         }
-        if (/undefined|null|NaN|\*\*|\.\.|: ?\.|untuk \.|bisa \.|, \./.test(t) || /[↔→φ—]/.test(k.matches('.is-rinci') ? k.querySelector('p').textContent + k.querySelector('[data-isi="praktik"]').textContent : t) || t.length < 12) out.push(nama + ': ' + t.slice(0, 200));
+        if (/undefined|null|NaN|\*\*|\.\.|: ?\.|untuk \.|bisa \.|, \./.test(t) || /[↔→φ—]/.test(k.matches('.is-rinci') ? k.querySelector('p').textContent : t) || t.length < 12) out.push(nama + ': ' + t.slice(0, 200));
         const s = document.querySelector('.smb > .pmd-suara').getBoundingClientRect();
         if (s.left < r.right && s.right > r.left && s.top < r.bottom && s.bottom > r.top) out.push(nama + ': balon menindih tombol suara ' + t.slice(0, 40));
         if (r.top < 0 || r.bottom > kaki.top + 2 || r.right > innerWidth) out.push(nama + ': keluar layar ' + [r.top, r.bottom, kaki.top].map(Math.round) + ' ' + t.slice(0, 60));
@@ -206,11 +240,13 @@ async function semuaTeks(w, h) {
     for (const id of Object.keys(ACADEMY_NAMES)) {
       if (!esaPeranJalur(id).length) continue;
       isi(id, () => esaSambut.academy(id, null, 1)); n++;
-      for (const x of esaPeranJalur(id)) { isi(id + ' ' + x.id, () => esaSambut.peran(id, x.id, null, 1)); n++; }
+      for (const x of esaPeranJalur(id)) { isi(id + ' ' + x.id, () => esaSambut.peran(id, x.id, null, 1)); n++;
+        isi(id + ' ' + x.id, () => esaSambut.bagian(id, x.id, 'teori', null, 1), 'teori'); n++;
+        if (esaAcademyPracticeDaftar(id, x.id).length) { isi(id + ' ' + x.id, () => esaSambut.bagian(id, x.id, 'praktik', null, 1), 'praktik'); n++; } }
     }
     return { n, out };
   });
-  assert.ok(cacat.n > 80, 'semua Academy dan peran diperiksa: ' + cacat.n);
+  assert.ok(cacat.n > 230, 'semua Academy dan peran diperiksa: ' + cacat.n);
   assert.deepEqual(cacat.out, [], `${w}x${h}`);
   // Gerak dikurangi: slide tidak maju sendiri.
   await p.evaluate(() => esaSambut.academy('S1', null, 1));

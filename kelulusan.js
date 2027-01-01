@@ -1,9 +1,9 @@
 /* ==================================================================
    KELULUSAN PELATIHAN: semua kuis modul lulus → selebrasi + sertifikat
    ------------------------------------------------------------------
-   Syaratnya satu: seluruh kuis modul satuan itu lulus (≥70). Praktik dan
-   Proyek akhir adalah pengayaan: tidak menahan sertifikat, tetapi yang sudah
-   selesai ikut dicatat di transkripnya.
+   Syaratnya satu: seluruh kuis modul satuan itu lulus (≥70). Praktik adalah
+   pengayaan: tidak menahan sertifikat, tetapi lab yang sudah selesai ikut
+   dicatat di transkripnya.
 
    Satuan kelulusan:
      - jalur skema/paket (Energy Audit S6, ISO S24): per skema/paket,
@@ -19,10 +19,9 @@
        Untuk peran kerja yang dihitung hanya modul unit kerjanya;
    Pengayaan (tidak menentukan kelulusan):
      - Praktik: lab BERPANDUAN di daftar Praktik yang berstatus "Selesai"
-       (langkah dicentang + 2 soal bukti paham benar);
-     - Proyek akhir (hanya peran kerja): rubriknya dicentang penuh lalu
-       ditandai selesai oleh peserta. Ini PENILAIAN MANDIRI dan tercetak
-       begitu di sertifikat.
+       (langkah dicentang + 2 soal bukti paham benar).
+     Proyek akhir sudah dihapus. Sertifikat lama yang mencatatnya (r.proyek)
+     tetap ditampilkan apa adanya.
      Yang selesai sesudah sertifikat terbit ditambahkan ke rekaman yang sama
      (ID sertifikat tidak berubah).
 
@@ -117,12 +116,10 @@
     const skor = lulus.length ? Math.round(lulus.reduce((a, m) => a + (rek[m.code].bestScore || 0), 0) / lulus.length) : 0;
     const lab = typeof window.esaAcademyPracticeWajib === 'function' ? window.esaAcademyPracticeWajib(t, l) : [];
     const labSelesai = lab.filter((x) => x.selesai).length;
-    const pr = peran && peran.proyek && typeof window.esaProyekStatus === 'function' ? window.esaProyekStatus(t, l) : null;
-    const proyek = pr && pr.ada ? { judul: peran.proyek, kriteria: pr.kriteria, terpenuhi: pr.terpenuhi, selesai: pr.selesai, tanggal: pr.tanggal } : null;
     const tersedia = modul.length > 0;
     const kunci = kunciDari(t, l);
     return Object.assign({
-      kunci, trackId: t, levelId: l, modul, modulLulus: lulus.length, skor, lab, labSelesai, proyek,
+      kunci, trackId: t, levelId: l, modul, modulLulus: lulus.length, skor, lab, labSelesai,
       persen: modul.length ? Math.floor(lulus.length / modul.length * 100) : 0,
       tersedia,
       lengkap: tersedia && lulus.length === modul.length && skor >= BATAS_SKOR,
@@ -145,18 +142,14 @@
 
   // Pengayaan yang sudah selesai: hanya ini yang boleh disebut di sertifikat.
   const labTuntas = (st) => st.lab.filter((x) => x.selesai).map((x) => ({ id: x.id, nama: x.nama }));
-  const proyekTuntas = (st) => (st.proyek && st.proyek.selesai
-    ? { judul: st.proyek.judul, kriteria: st.proyek.kriteria.length, tanggal: st.proyek.tanggal } : null);
-  // Lab atau proyek yang selesai SESUDAH sertifikat terbit ditambahkan ke
+  // Lab yang selesai SESUDAH sertifikat terbit ditambahkan ke
   // rekamannya. Tidak pernah mengurangi isi sertifikat yang sudah terbit.
   function tambahPengayaan(st) {
     const r = st.sertifikat;
     if (!r) return;
     const baru = labTuntas(st).filter((x) => !(r.lab || []).some((y) => y.id === x.id));
-    const proyek = r.proyek ? null : proyekTuntas(st);
-    if (!baru.length && !proyek) return;
+    if (!baru.length) return;
     r.lab = (r.lab || []).concat(baru);
-    if (proyek) r.proyek = proyek;
     simpanRekaman(r);
   }
 
@@ -177,7 +170,6 @@
       modul: st.modul.map((m) => ({ code: m.code, title: m.title, tingkat: m.tingkat, skor: (rek[m.code] && rek[m.code].bestScore) || 0 })),
       jp: st.modul.reduce((n, m) => n + (+m.jp || 0), 0),
       lab: labTuntas(st),
-      proyek: proyekTuntas(st),
       nama: profil.name || null,
       dirayakan: false
     };
@@ -696,7 +688,6 @@
     return `<span class="kl-lencana" title="${st.modulLulus}/${st.modul.length} kuis modul lulus">Kelulusan ${st.persen}%</span>`;
   };
 
-  // Lab dan proyek yang selesai ikut dicatat di sertifikat yang sudah terbit.
+  // Lab yang selesai ikut dicatat di sertifikat yang sudah terbit.
   document.addEventListener('esa:lab-selesai', () => periksa(null, { jeda: 900 }));
-  document.addEventListener('esa:proyek-selesai', (e) => periksa((e.detail && e.detail.track) || null, { jeda: 600 }));
 })();

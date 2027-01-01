@@ -28,6 +28,8 @@ async function bukaTeori(ukuran, track) {
   await p.evaluate(lv => esaJalurKe('bagian', { level: lv }), lv);
   await p.waitForTimeout(120);
   await p.click('.jl-kartu-bagian[data-bagian="teori"]');
+  // Sambutan bagian ini dijaga tests/pemandu.test.mjs; di sini dilewati seperti menekan Lewati.
+  await p.click('.smb-lewati'); await p.waitForFunction(() => !document.querySelector('.smb'));
   await p.waitForTimeout(500);
   return { p, ctx, galat };
 }

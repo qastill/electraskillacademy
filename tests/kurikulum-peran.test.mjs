@@ -3,13 +3,13 @@
 //
 // Halaman Academy tidak lagi enam tingkat L1–L6, dan tidak punya tahap
 // bersama (Fondasi & Keselamatan, Lanjutan). Tiap Academy langsung berisi
-// peran kerja: unit kerja (Teori), lab (Praktik), dan proyek akhir. Bekal
+// peran kerja: unit kerja (Teori) dan lab (Praktik). Bekal
 // dasar, Pendalaman, dan Kit profesi ada DI DALAM peran sebagai bagian
 // opsional yang tidak dihitung untuk sertifikat. data/app-data.js tidak
 // diubah; mesin menyusun ulang CURRICULUM saat halaman dimuat. Yang dijaga:
 //   1. data: setiap kode modul ada di kurikulum, satu modul hanya dipakai
-//      sekali per Academy, setiap peran punya jenjang, unit kerja, dan proyek
-//      akhir, setiap lab yang disebut memang ada; setiap peran (termasuk
+//      sekali per Academy, setiap peran punya jenjang dan unit kerja,
+//      tidak ada lagi Proyek akhir, setiap lab yang disebut memang ada; setiap peran (termasuk
 //      skema asli) punya target sertifikasi dengan status yang sah;
 //   2. mesin: tidak ada modul yang hilang atau dobel, setiap modul punya
 //      tahap, modul milik sebuah Academy tetap tercatat sekali (katalog),
@@ -17,8 +17,7 @@
 //      modul K3 dasar (1.07–1.11) hanya menjadi unit kerja di empat peran
 //      yang skema ujinya memerlukannya, dan bekal opsional K3 Listrik Academy;
 //   3. kejujuran: unit tanpa modul disebut "Sedang ditulis" dan daftarnya
-//      disengaja; proyek akhir disebut penilaian mandiri; skema/paket asli
-//      (Energy Audit, ISO) tidak diberi proyek atau unit buatan;
+//      disengaja; skema/paket asli (Energy Audit, ISO) tidak diberi unit buatan;
 //   4. cadangan: tanpa berkas data, mesin tidak mengubah apa pun (situs
 //      kembali ke alur lama);
 //   5. pemasangan di index.html dan halaman verifikasi;
@@ -103,13 +102,13 @@ for (const [t, a] of Object.entries(K.academy)) {
     if (st.cocok === 'selaras') assert(st.skema.some((k) => k.sid), `${t} ${p.id}: selaras harus menunjuk skema resmi`);
     kombinasi[`${st.siap}/${st.cocok}`] = (kombinasi[`${st.siap}/${st.cocok}`] || 0) + 1;
     if (a.asli) {
-      // Skema BNSP dan paket ISO memakai tahap aslinya: tanpa unit atau proyek buatan.
+      // Skema BNSP dan paket ISO memakai tahap aslinya: tanpa unit buatan.
       assert.match(p.id, /^L[3-6]$/, `${t} ${p.id}: skema asli memakai tahap lama`);
-      assert(!p.unit && !p.proyek, `${t} ${p.id}: skema asli tidak diberi unit kerja atau proyek`);
+      assert(!p.unit && !p.proyek, `${t} ${p.id}: skema asli tidak diberi unit kerja`);
       continue;
     }
     assert.match(p.id, /^P[1-4]$/); assert(p.nama && p.nama.length >= 6, `${t} ${p.id}: punya nama`);
-    assert(p.proyek && p.proyek.length >= 15, `${t} ${p.id}: punya proyek akhir`);
+    assert(!('proyek' in p), `${t} ${p.id}: Proyek akhir sudah dihapus`);
     assert(p.unit.length >= 2 && p.unit.length <= 8, `${t} ${p.id}: 2–8 unit kerja (ada ${p.unit.length})`);
     p.unit.forEach((u, i) => {
       assert(u.nama && Array.isArray(u.modul), `${t} ${p.id} unit ${i + 1}: nama dan daftar modul`);
@@ -120,10 +119,9 @@ for (const [t, a] of Object.entries(K.academy)) {
     for (const l of p.lab || []) assert(teksLab.includes(`'${l}'`) || teksLab.includes(`"${l}"`), `${t} ${p.id}: lab ${l} tidak dikenal`);
     if (!(p.lab || []).length) tanpaLab.push(`${t} ${p.id}`);
     // Modul K3 dasar hanya ada di peran yang ujiannya memerlukannya, sebagai satu
-    // unit kerja penuh yang tidak mengubah rubrik Proyek akhir.
+    // unit kerja penuh.
     const k3 = p.unit.filter((u) => u.modul.some((k) => K3_DASAR.includes(k)));
     sama(k3.map((u) => u.modul), (PERAN_K3[t] || []).includes(p.id) ? [K3_DASAR] : [], `${t} ${p.id}: unit kerja K3 dasar`);
-    assert(k3.every((u) => u.diLuarRubrik), `${t} ${p.id}: unit K3 tidak menambah kriteria rubrik`);
   }
   if (a.asli) { assert.equal(a.dasar, undefined, `${t}: skema asli tanpa bekal dasar buatan`); continue; }
   unik(a.peran.flatMap((p) => p.unit.flatMap((u) => u.modul)).filter((k) => !K3_DASAR.includes(k)), `${t} antar-peran`);
@@ -185,7 +183,7 @@ for (const [t, a] of Object.entries(K.academy)) {
     const s = c.esaTahapInfo(t, p.id);
     const isi = c.esaModulTahap(t, p.id);
     assert(isi.length > 0, `${t} ${p.id}: peran berisi modul`);
-    if (a.asli) { assert.equal(s.unit, null, `${t} ${p.id}: skema asli tanpa unit kerja`); assert.equal(c.esaProyekStatus(t, p.id).ada, false); sama([s.dasar, s.lanjut], [[], []]); continue; }
+    if (a.asli) { assert.equal(s.unit, null, `${t} ${p.id}: skema asli tanpa unit kerja`); sama([s.dasar, s.lanjut], [[], []]); continue; }
     // Modul peran = persis modul unit kerjanya: bekal dan lanjutan tidak ikut dihitung.
     sama(isi.map((m) => m.code).sort(), [...new Set(p.unit.flatMap((u) => u.modul))].sort(), `${t} ${p.id}: modul peran hanya modul unit kerja`);
     // Bekal dasar: dari daftar Academy, tanpa mengulang modul unit kerja.
@@ -204,9 +202,6 @@ for (const [t, a] of Object.entries(K.academy)) {
     const urut = p.unit.flatMap((u) => u.modul).filter((k) => isi.some((m) => m.code === k));
     sama(isi.map((m) => m.code), urut, `${t} ${p.id}: modul berurutan per unit kerja`);
     assert.equal(c.LEVEL_OVERRIDES[`${t}_${p.id}`].name, p.nama);
-    const pr = c.esaProyekStatus(t, p.id);
-    assert.equal(pr.ada, true); assert.equal(pr.kriteria.length, p.unit.filter((u) => !u.diLuarRubrik).length + 2, `${t} ${p.id}: satu kriteria per unit kerja bidang + dua umum`);
-    assert.equal(pr.selesai, false);
   }
   if (!a.asli) {
     // Setiap modul pendalaman muncul di tepat satu jenjang peran, jadi tidak
@@ -225,25 +220,8 @@ assert.equal(c.esaKelompokTahap('S1', 'K1'), 'kit'); assert.equal(c.esaKelompokT
 console.log('PASS mesin   : peran saja tanpa tahap bersama, bekal & lanjutan opsional di dalam peran, K3 dasar hanya di empat peran, tidak ada modul hilang/dobel, L1/L2 utuh');
 
 // ---------- 3. Kejujuran ----------
-// Proyek: centang penuh dulu, baru boleh dinyatakan selesai; mencabut centang membatalkan.
-{
-  const [t, p] = ['S1', K.academy.S1.peran[0]];
-  c.esaProyekSelesai(t, p.id);
-  assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'tidak bisa selesai sebelum rubrik penuh');
-  const n = c.esaProyekStatus(t, p.id).kriteria.length;
-  for (let i = 0; i < n; i++) c.esaProyekCentang(t, p.id, i, true);
-  assert.equal(c.esaProyekStatus(t, p.id).penuh, true); assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'centang penuh belum berarti selesai');
-  c.esaProyekSelesai(t, p.id);
-  assert.equal(c.esaProyekStatus(t, p.id).selesai, true);
-  c.esaProyekCentang(t, p.id, 0, false);
-  assert.equal(c.esaProyekStatus(t, p.id).selesai, false, 'mencabut satu centang membatalkan status selesai');
-  const html = c.esaProyekHtml(t, p.id);
-  assert.match(html, /Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa\./);
-  assert.match(html, /bukan sertifikat kompetensi BNSP/);
-  assert.equal(c.esaProyekHtml('S6', 'L3'), '', 'skema asli tanpa proyek akhir');
-}
-// Gerbang keselamatan dan mesin Sertifikasi sudah dihapus dari aplikasi.
-for (const f of ['esaGerbang', 'esaTahapBersama', 'esaSertifikasiHtml', 'esaSertifikasiRingkas', 'esaSertifikasiCakupan']) assert.equal(typeof c[f], 'undefined', `${f} sudah dihapus`);
+// Proyek akhir, gerbang keselamatan, dan mesin Sertifikasi sudah dihapus dari aplikasi.
+for (const f of ['esaProyekStatus', 'esaProyekHtml', 'esaProyekCentang', 'esaProyekSelesai', 'esaGerbang', 'esaTahapBersama', 'esaSertifikasiHtml', 'esaSertifikasiRingkas', 'esaSertifikasiCakupan']) assert.equal(typeof c[f], 'undefined', `${f} sudah dihapus`);
 const mesin = baca('kurikulum-peran.js');
 assert.match(mesin, /'Sedang ditulis'/); assert.match(mesin, /Materi unit ini sedang ditulis\. Unit lain di peran ini sudah bisa dipelajari\./);
 assert(!/Gerbang Keselamatan|skema-sertifikasi/.test(mesin), 'mesin tidak lagi menyebut gerbang atau memuat data skema');
@@ -260,7 +238,7 @@ assert(!/Gerbang Keselamatan|skema-sertifikasi/.test(mesin), 'mesin tidak lagi m
   assert(K3_DASAR.every((k) => grid.includes(`data-kode="${k}" data-level="P1"`)), 'halaman Teori S1 P1 memuat kelima modul K3 dasar sebagai modul peran');
   assert(!K3_DASAR.some((k) => c.esaModulTahap('S1', 'P2').some((m) => m.code === k)), 'Perancang Instalasi (S1 P2) tanpa modul K3 dasar');
 }
-console.log('PASS jujur   : rubrik penuh dulu baru selesai, proyek disebut penilaian mandiri, bagian opsional diberi tanda, unit kosong disebut apa adanya');
+console.log('PASS jujur   : Proyek akhir tidak tersisa, bagian opsional diberi tanda, unit kosong disebut apa adanya');
 
 // ---------- 4. Cadangan: tanpa berkas data, tidak ada yang berubah ----------
 {

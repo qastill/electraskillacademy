@@ -4,7 +4,7 @@
  * L6 Consultant). Sumbu itu tidak menjawab pertanyaan peserta: "sesudah ini
  * saya bisa mengerjakan apa?". Sekarang semua belajar ada di dalam peran:
  *
- *   Peran = Teori (modul per unit kerja; penentu sertifikat) + Praktik (lab) + Proyek akhir
+ *   Peran = Teori (modul per unit kerja; penentu sertifikat) + Praktik (lab, pengayaan)
  *
  * Tidak ada tahap bersama di depan atau di belakang peran. Di dalam Teori
  * tiap peran ada dua bagian opsional yang tidak dihitung untuk sertifikat:
@@ -36,7 +36,6 @@
   const JENJANG = { P: 'Pelaksana', E: 'Engineer', A: 'Ahli' };
   const esc = (t) => String(t == null ? '' : t)
     .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const bacaJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
 
   // ---------------------------------------------------------------
   // 1. Susun ulang CURRICULUM
@@ -145,12 +144,11 @@
     const daftar = [
       ...A.peran.map((p) => {
         const namaUnit = (p.unit || []).map((u) => u.nama);
-        const kriteria = p.kriteria || (p.unit || []).filter((u) => !u.diLuarRubrik).map((u) => u.nama);
         return Object.assign({}, lama(p.id), {
-          id: p.id, jenis: 'peran', jenjang: p.jenjang, proyek: p.proyek, kriteria, lab: p.lab,
+          id: p.id, jenis: 'peran', jenjang: p.jenjang, lab: p.lab,
           name: (A.asli && lama(p.id).name) || p.nama,
-          subtitle: (A.asli && lama(p.id).subtitle) || `${JENJANG[p.jenjang]} · ${namaUnit.length || kriteria.length} unit kerja`,
-          untuk: (A.asli && lama(p.id).untuk) || p.untuk || ringkasUnit(namaUnit.length ? namaUnit : kriteria),
+          subtitle: (A.asli && lama(p.id).subtitle) || `${JENJANG[p.jenjang]} · ${namaUnit.length} unit kerja`,
+          untuk: (A.asli && lama(p.id).untuk) || p.untuk || ringkasUnit(namaUnit),
           unit: A.asli ? null : p.unit,
           dasar: dasarPeran[p.id] || [], lanjut: lanjutPeran[p.id] || []
         });
@@ -281,72 +279,5 @@
     })).join('');
     return dasar + bagian + (sisa.length ? `<div class="crs-grid esa-modgrid">${kartuModul(sisa)}</div>` : '')
       + (lanjut ? `<div class="esa-ops-kepala"><span>Sesudah unit kerja</span><h4>Lanjut, kalau kamu mau</h4></div>${lanjut}` : '');
-  };
-
-  // ---------------------------------------------------------------
-  // 4. Proyek akhir (rubrik penilaian mandiri)
-  // ---------------------------------------------------------------
-  const SIMPAN_PROYEK = 'esa_proyek_v1';
-  const UMUM = [
-    'Memakai data atau kasus nyata, dan asumsinya ditulis',
-    'Rapi, bisa dipahami orang lain, dan mencantumkan standar atau acuan yang dipakai'
-  ];
-  const kunci = (t, id) => `${t}_${id}`;
-  const kriteria = (t, id) => {
-    const s = window.esaTahapInfo(t, id);
-    if (!s || s.jenis !== 'peran' || !s.proyek) return [];
-    return [...(s.kriteria || []).map((k) => `Menunjukkan kamu bisa: ${k.charAt(0).toLowerCase()}${k.slice(1)}`), ...UMUM];
-  };
-  window.esaProyekStatus = (t, id) => {
-    const k = kriteria(t, id);
-    const r = bacaJson(SIMPAN_PROYEK)[kunci(t, id)] || {};
-    const centang = k.map((_, i) => !!(r.centang && r.centang[i]));
-    const penuh = k.length > 0 && centang.every(Boolean);
-    return { ada: k.length > 0, kriteria: k, centang, terpenuhi: centang.filter(Boolean).length, penuh, selesai: penuh && !!r.selesai, tanggal: r.selesai || null };
-  };
-  const simpanProyek = (t, id, ubah) => {
-    const d = bacaJson(SIMPAN_PROYEK);
-    const r = d[kunci(t, id)] || { centang: [] };
-    ubah(r);
-    d[kunci(t, id)] = r;
-    try { localStorage.setItem(SIMPAN_PROYEK, JSON.stringify(d)); } catch (e) {}
-  };
-  const segarkan = () => { if (typeof renderLevels === 'function' && typeof currentTrackId !== 'undefined' && currentTrackId) renderLevels(currentTrackId); };
-  window.esaProyekCentang = (t, id, i, nilai) => {
-    simpanProyek(t, id, (r) => { r.centang = r.centang || []; r.centang[i] = !!nilai; if (!nilai) delete r.selesai; });
-    segarkan();
-  };
-  window.esaProyekSelesai = (t, id) => {
-    if (!window.esaProyekStatus(t, id).penuh) return;
-    simpanProyek(t, id, (r) => { r.selesai = new Date().toISOString(); });
-    try { document.dispatchEvent(new CustomEvent('esa:proyek-selesai', { detail: { track: t, level: id } })); } catch (e) {}
-    segarkan();
-  };
-  window.esaProyekBatal = (t, id) => { simpanProyek(t, id, (r) => { delete r.selesai; }); segarkan(); };
-
-  // Di layar cukup kemampuannya; awalan "Menunjukkan kamu bisa:" ada di judul daftar.
-  const tampil = (k) => { const x = String(k).replace(/^Menunjukkan kamu bisa: /, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const info = (o) => (window.esaInfo ? window.esaInfo(o) : `<details><summary>${o.label}</summary>${o.isi}</details>`);
-  window.esaProyekHtml = (t, id) => {
-    const s = window.esaTahapInfo(t, id);
-    const st = window.esaProyekStatus(t, id);
-    if (!s || !st.ada) return '';
-    const a = `'${t}','${id}'`;
-    return `<section class="proyek" aria-labelledby="proyek-judul">
-      <header class="proyek-head">
-        <span class="proyek-eyebrow">Proyek akhir · ${esc(JENJANG[s.jenjang] || '')}</span>
-        <h3 id="proyek-judul">${esc(s.proyek)}</h3>
-        ${info({ label: 'Cara mengerjakan', kelas: 'esa-info-terang', isi: `<p>Buat sebagai dokumen kerja yang bisa kamu tunjukkan ke atasan, klien, atau asesor. Pakai lab di bagian Praktik dan lembar kerja di tiap modul.</p><p>Sesudah jadi, periksa sendiri dengan daftar ini. Centang hanya yang benar-benar terpenuhi.</p><p>Penilaian mandiri: tidak ada berkas yang diunggah dan tidak ada penilai yang memeriksa. Proyek ini pengayaan, bukan syarat sertifikat. Kalau dinyatakan selesai, ia ikut dicatat di transkrip sertifikat penyelesaian pelatihan Electra, bukan sertifikat kompetensi BNSP.</p>` })}
-      </header>
-      <ol class="proyek-rubrik">
-        ${st.kriteria.map((k, i) => `<li><label><input type="checkbox" id="proyek-k${i}"${st.centang[i] ? ' checked' : ''}${st.selesai ? ' disabled' : ''} onchange="esaProyekCentang(${a},${i},this.checked)"><span>${esc(tampil(k))}</span></label></li>`).join('')}
-      </ol>
-      <div class="proyek-aksi">
-        <span class="proyek-hitung">${st.terpenuhi}/${st.kriteria.length} terpenuhi</span>
-        ${st.selesai
-          ? `<span class="proyek-selesai">✓ Proyek dinyatakan selesai</span><button type="button" class="proyek-ubah" onclick="esaProyekBatal(${a})">Ubah penilaian</button>`
-          : `<button type="button" class="proyek-tombol"${st.penuh ? '' : ' disabled'} onclick="esaProyekSelesai(${a})">Nyatakan proyek selesai</button>`}
-      </div>
-    </section>`;
   };
 })();

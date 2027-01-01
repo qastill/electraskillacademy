@@ -57,7 +57,7 @@ export const FACTS = {
   // supaya halaman bisa jujur: kurikulum lengkap, produksi video berjalan.
   modulVideo: 379,
   // Kurikulum disusun per peran kerja: tiap jalur langsung berisi peran, dan
-  // tiap peran berisi Teori, Praktik, dan Proyek akhir. Tidak ada tahap
+  // tiap peran berisi Teori dan Praktik. Tidak ada tahap
   // bersama; susunan enam level L1–L6 sudah tidak dipakai.
   library: '80+',
   okupasi: 380,
@@ -212,7 +212,7 @@ export const PAGES = [
         h2: 'Yang membuat Electra berbeda',
         sub: 'Bukan klaim umum — ini fitur yang bisa Anda cek sendiri di situs sebelum membayar.',
         cards: [
-          { tag: 'Kedalaman', h: '8 jalur lengkap, per peran kerja', p: 'Tiap jalur langsung berisi peran kerja, dan tiap peran berisi Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir. Halaman tiap jalur mencantumkan skema sertifikasi resmi yang bisa dituju. Satu langganan membuka seluruh jalur yang tersedia, bukan satu kelas. Delapan jalur lain sudah dipetakan dan berstatus segera hadir — <a href="/jalur/">lihat status tiap jalur</a>.' },
+          { tag: 'Kedalaman', h: '8 jalur lengkap, per peran kerja', p: 'Tiap jalur langsung berisi peran kerja, dan tiap peran berisi Teori per unit kerja dan Praktik di lab simulator. Halaman tiap jalur mencantumkan skema sertifikasi resmi yang bisa dituju. Satu langganan membuka seluruh jalur yang tersedia, bukan satu kelas. Delapan jalur lain sudah dipetakan dan berstatus segera hadir — <a href="/jalur/">lihat status tiap jalur</a>.' },
           { tag: 'Praktik', h: 'Lab simulator & kalkulator', p: 'ElectraSim 3D, Virtual Labs, Wiring Lab, CapBankSim, dan 9 kalkulator desain (cable sizing, arc flash IEEE 1584, voltage drop, koordinasi proteksi).' },
           { tag: 'Data', h: 'Peta energi interaktif', p: 'Peta Ketenagalistrikan Indonesia 8 region, Peta 3D, World Electricity Maps 34.900+ pembangkit di 167 negara, dan simulator transisi energi.' },
           { tag: 'Pendampingan', h: 'AI Tutor + video pilihan', p: 'Asisten AI yang memahami konteks kelistrikan Indonesia, ditambah 3 rekomendasi video YouTube di tiap modul.' },
@@ -226,9 +226,9 @@ export const PAGES = [
         html: `
 <p>Tidak ada modul prasyarat dan tidak butuh latar belakang teknik. Urutan yang kami sarankan:</p>
 <ol>
-  <li><strong>Pilih satu peran kerja.</strong> Pilih peran pada jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur, ${PERAN_SIAP.length} peran). Tiap peran punya tiga bagian: Teori per unit kerja, Praktik di lab simulator, dan Proyek akhir.</li>
+  <li><strong>Pilih satu peran kerja.</strong> Pilih peran pada jalur yang kurikulumnya sudah lengkap (saat ini 8 jalur, ${PERAN_SIAP.length} peran). Tiap peran punya dua bagian: Teori per unit kerja dan Praktik di lab simulator.</li>
   <li><strong>Mulai dari peran pelaksana.</strong> Di tiap jalur, peran pertama adalah pekerjaan lapangan yang paling dasar. Contohnya ${escHtml(PELAKSANA.nama)} di jalur Instalasi Bangunan: ${PELAKSANA.modul} modul, termasuk simbol gambar listrik, denah instalasi, jenis kabel, panel, megger, dan earth tester. Bila konsep arus, tegangan, dan daya masih asing, ikuti dulu urutan di <a href="/belajar-kelistrikan/">panduan belajar kelistrikan dari nol</a>.</li>
-  <li><strong>Luluskan semua kuis modulnya.</strong> Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik dan Proyek akhir adalah pengayaan, bukan syarat.</li>
+  <li><strong>Luluskan semua kuis modulnya.</strong> Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik adalah pengayaan, bukan syarat.</li>
 </ol>
 <p>Sebagai patokan, 25 modul selesai dalam 4–6 minggu dengan ritme 1–2 jam per hari. Satu peran kerja berisi ${PERAN_MODUL[0]}–${PERAN_MODUL[1]} modul. Karena seluruh materi <em>self-paced</em>, pekerja shift bisa memperlambat atau mempercepat tanpa kehilangan progres — riwayat belajar tersimpan di akun dan lanjut otomatis di perangkat lain.</p>`,
       },
@@ -411,7 +411,7 @@ export const PAGES = [
     lede:
       'Belajar kelistrikan tidak harus mengorbankan jam kerja. Seluruh materi Electra dapat diakses kapan saja dari laptop, tablet, atau ponsel — progres tersimpan di akun dan lanjut otomatis di perangkat mana pun.',
     answer:
-      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 10 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori, Praktik, dan Proyek akhir), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, 3 rekomendasi video YouTube di tiap modul, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
+      `<p><strong>Kursus listrik online Electra Skill Academy</strong> berisi ${FACTS.modul} modul yang masing-masing terdiri dari video, materi presentasi, dan quiz 10 soal dengan nilai kelulusan minimum 70%. Materi mencakup 8 jalur karir berkurikulum lengkap (dari 16 jalur yang dipetakan) yang disusun per peran kerja (tiap peran berisi Teori dan Praktik), dibuka seluruhnya lewat <strong>satu kali pembayaran Rp 299.000 via QRIS</strong> untuk akses seumur hidup. Peserta mendapat AI Tutor 24/7, 3 rekomendasi video YouTube di tiap modul, akses lab simulator, e-book "Kang Listrik 5.0", dan sertifikat ber-QR yang dapat diverifikasi publik di electraacademy.com/verify.html.</p>`,
     stats: [
       { n: `${FACTS.modul}`, label: 'Modul' },
       { n: '25', label: 'Soal / Quiz' },
@@ -544,7 +544,7 @@ export const PAGES = [
         type: 'prose',
         h2: 'Peta sertifikasi per peran kerja',
         html: `
-<p>Kurikulum Electra disusun per peran kerja. Untuk tiap peran, <a href="/jalur/">halaman jalurnya</a> mencantumkan dua hal: ujian resmi mana yang bisa dituju dan lembaga mana yang mengujinya. Tabel di bawah merangkum skemanya. Peta ini hanya ada di halaman publik. Di aplikasi, halaman peran berisi Teori, Praktik, dan Proyek akhir.</p>
+<p>Kurikulum Electra disusun per peran kerja. Untuk tiap peran, <a href="/jalur/">halaman jalurnya</a> mencantumkan dua hal: ujian resmi mana yang bisa dituju dan lembaga mana yang mengujinya. Tabel di bawah merangkum skemanya. Peta ini hanya ada di halaman publik. Di aplikasi, halaman peran berisi Teori dan Praktik.</p>
 <p>Tiap peran diberi salah satu dari tiga status:</p>
 <ul>
   <li><strong>${SIAP.A}</strong> — ${SIAP_ARTI.A}.</li>
@@ -601,7 +601,7 @@ export const PAGES = [
       },
       {
         q: 'Berapa nilai minimum untuk lulus dan mendapat sertifikat?',
-        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz 10 soal, jadi minimal 7 benar. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit begitu semua kuis modul peran itu lulus. Praktik dan Proyek akhir adalah pengayaan, bukan syarat.',
+        a: 'Nilai minimum 70% pada quiz modul. Setiap modul memiliki quiz 10 soal, jadi minimal 7 benar. Sertifikat Kelulusan Pelatihan Electra untuk satu peran terbit begitu semua kuis modul peran itu lulus. Praktik adalah pengayaan, bukan syarat.',
       },
       {
         q: 'Apakah ada persiapan uji praktik, bukan hanya teori?',
@@ -766,7 +766,7 @@ export const PAGES = [
       {
         type: 'table',
         h2: 'Peran kerja di jalur karir K3 Listrik',
-        sub: 'Jalur 8 dari 16 jalur Electra. Tiap peran berisi Teori per unit kerja, Praktik, dan Proyek akhir. Kolom kanan menunjukkan skema sertifikasi resmi yang bisa dituju. Electra bukan lembaga sertifikasi; ujian dan keputusan kompeten ada di lembaga penguji.',
+        sub: 'Jalur 8 dari 16 jalur Electra. Tiap peran berisi Teori per unit kerja dan Praktik di lab simulator. Kolom kanan menunjukkan skema sertifikasi resmi yang bisa dituju. Electra bukan lembaga sertifikasi; ujian dan keputusan kompeten ada di lembaga penguji.',
         head: ['Peran kerja', 'Unit kerja', 'Sertifikasi yang dituju'],
         rows: K3.peran.map((p) => [
           `<strong>${escHtml(p.nama)}</strong><br>${p.modul} modul`,
@@ -875,15 +875,14 @@ export const PAGES = [
       },
       {
         type: 'prose',
-        h2: 'Isi tiap peran: Teori, Praktik, Proyek akhir',
+        h2: 'Isi tiap peran: Teori dan Praktik',
         html: `
-<p>Susunan yang sama berlaku di seluruh jalur. Tidak ada tahap bersama: tiap jalur langsung berisi peran kerja, dan tiap peran punya tiga bagian.</p>
+<p>Susunan yang sama berlaku di seluruh jalur. Tidak ada tahap bersama: tiap jalur langsung berisi peran kerja, dan tiap peran punya dua bagian.</p>
 <ol>
   <li><strong>Teori.</strong> Modul per unit kerja.</li>
   <li><strong>Praktik.</strong> Lab simulator.</li>
-  <li><strong>Proyek akhir.</strong> Dinilai mandiri dengan rubrik.</li>
 </ol>
-<p>Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik dan Proyek akhir adalah pengayaan, bukan syarat. Progres tampil sebagai pie chart untuk Teori, Praktik, dan Proyek akhir, ditambah pie “Menuju Ahli” yang menggabungkan seluruh peran dalam satu jalur. Peran dalam satu jalur umumnya bergerak dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola.</p>
+<p>Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus (minimal 70). Praktik adalah pengayaan, bukan syarat. Progres tampil sebagai pie chart untuk Teori dan Praktik, ditambah pie “Menuju Ahli” yang menggabungkan seluruh peran dalam satu jalur. Peran dalam satu jalur umumnya bergerak dari pelaksana lapangan, ke perancang atau engineer, lalu ke ahli atau pengelola.</p>
 <p>Contoh pada jalur <a href="/jalur/instalasi-listrik-bangunan/">Instalasi Bangunan</a>: ${escHtml(contohPeranS1)}. Rincian peran tiap jalur ada di <a href="/jalur/">direktori jalur karir</a>.</p>`,
       },
       {
@@ -894,7 +893,7 @@ export const PAGES = [
   <li><strong>Mulai dari kondisi nyata Anda.</strong> Lokasi kerja, pengalaman, dan jenis perusahaan di sekitar Anda lebih menentukan daripada tren global. Jalur distribusi masuk akal bila banyak kontraktor utilitas di kota Anda; jalur MEP masuk akal bila pembangunan gedung sedang aktif.</li>
   <li><strong>Cek okupasi targetnya.</strong> Buka <a href="/peta-karir.html">Peta Karir</a>, cari okupasi yang menarik, dan baca tugas serta wewenangnya. Bila deskripsi pekerjaannya tidak menarik, jalurnya juga tidak akan menarik.</li>
   <li><strong>Gunakan Career Advisory.</strong> Member aktif yang telah menyelesaikan satu peran kerja mendapat pemetaan jalur karir personal, review CV dan portofolio, mock interview teknis (simulasi AI plus satu sesi live bulanan dengan engineer senior), serta mentoring 30 menit per bulan.</li>
-  <li><strong>Bangun portofolio sejak awal.</strong> Setiap peran ditutup proyek akhir berupa studi kasus dan dokumen kerja, yang bisa Anda pakai sebagai bahan portofolio saat interview maupun tender.</li>
+  <li><strong>Bangun portofolio sejak awal.</strong> Simpan hasil lab di bagian Praktik dan lembar kerja modul Anda. Keduanya bisa dipakai sebagai bahan portofolio saat interview maupun tender.</li>
 </ol>`,
       },
       {
@@ -1112,7 +1111,7 @@ export const PAGES = [
 <ul>
   <li><strong>Anda belum yakin jalur mana yang cocok.</strong> Delapan jalur berkurikulum lengkap terbuka sekaligus, sehingga Anda bisa mencoba beberapa tanpa biaya tambahan sebelum memutuskan.</li>
   <li><strong>Anda bekerja shift atau jauh dari kota besar.</strong> Seluruh materi self-paced dan berjalan di browser, termasuk simulator.</li>
-  <li><strong>Anda butuh kurikulum berurutan, bukan potongan topik.</strong> Tiap peran kerja punya urutan yang jelas: Teori per unit kerja, Praktik di lab simulator, lalu Proyek akhir. Pemula mulai dari peran pelaksana.</li>
+  <li><strong>Anda butuh kurikulum berurutan, bukan potongan topik.</strong> Tiap peran kerja punya urutan yang jelas: Teori per unit kerja, lalu Praktik di lab simulator. Pemula mulai dari peran pelaksana.</li>
   <li><strong>Anda menyiapkan uji kompetensi.</strong> Materi dipetakan ke SKKNI, PUIL 2011, IEEE 1584, dan NFPA 70E, dan tersedia kalkulator serta simulator untuk melatih sisi perhitungan.</li>
   <li><strong>Anda ingin sertifikat yang bisa dibuktikan recruiter.</strong> Verifikasi QR publik menghilangkan keraguan tanpa perlu menghubungi admin.</li>
 </ul>`,
@@ -1172,7 +1171,7 @@ export const PAGES = [
     eyebrow: 'Untuk sekolah, kampus, BLK dan perusahaan',
     lede:
       'Satu platform untuk banyak peserta: kurikulum per peran kerja, lab simulator berpanduan, aturan lulus yang tertulis, dan sertifikat penyelesaian yang bisa diverifikasi lewat QR.',
-    answer: `<p><strong>Electra untuk Institusi</strong> adalah kerja sama pelatihan untuk lembaga yang melatih banyak orang sekaligus: <strong>SMK dan politeknik</strong>, <strong>BLK dan lembaga pelatihan vokasi</strong>, <strong>perusahaan energi dan anak usahanya</strong>, serta <strong>sponsor beasiswa atau program CSR</strong>. Peserta belajar ${PERAN_SIAP.length} peran kerja dari ${FACTS.jalurSiap} jalur berkurikulum lengkap dengan urutan Teori, Praktik di lab simulator, lalu Proyek akhir. Penawaran dibuat tertulis sesuai jumlah peserta dan jalur yang dipilih.</p>`,
+    answer: `<p><strong>Electra untuk Institusi</strong> adalah kerja sama pelatihan untuk lembaga yang melatih banyak orang sekaligus: <strong>SMK dan politeknik</strong>, <strong>BLK dan lembaga pelatihan vokasi</strong>, <strong>perusahaan energi dan anak usahanya</strong>, serta <strong>sponsor beasiswa atau program CSR</strong>. Peserta belajar ${PERAN_SIAP.length} peran kerja dari ${FACTS.jalurSiap} jalur berkurikulum lengkap dengan urutan Teori, lalu Praktik di lab simulator. Penawaran dibuat tertulis sesuai jumlah peserta dan jalur yang dipilih.</p>`,
     stats: [
       { n: String(PERAN_SIAP.length), label: 'Peran Kerja' },
       { n: String(FACTS.jalurSiap), label: 'Jalur Lengkap' },
@@ -1199,7 +1198,7 @@ export const PAGES = [
           {
             tag: 'Pendidikan',
             h: 'SMK dan politeknik',
-            p: 'Pelengkap mata pelajaran kejuruan dan mata kuliah praktik. Siswa atau mahasiswa mengerjakan Teori dan lab simulator di luar jam bengkel, lalu guru atau dosen memakai Proyek akhir sebagai bahan penilaian.',
+            p: 'Pelengkap mata pelajaran kejuruan dan mata kuliah praktik. Siswa atau mahasiswa mengerjakan Teori dan lab simulator di luar jam bengkel, lalu guru atau dosen memakai hasil kuis dan labnya sebagai bahan penilaian.',
           },
           {
             tag: 'Vokasi',
@@ -1225,7 +1224,7 @@ export const PAGES = [
         head: ['Komponen', 'Peserta', 'Guru, dosen, atau pembina', 'Lembaga atau sponsor'],
         rows: [
           ['Ringkasan kursus per peran', 'Tahu jumlah unit, modul, lab, dan perkiraan jam belajar sebelum mulai', 'Bahan menyusun jadwal dan silabus', 'Dasar memilih peran yang akan dibiayai'],
-          ['Kurikulum Teori, Praktik, Proyek', 'Urutan belajar yang jelas per peran kerja', 'Proyek akhir bisa dipakai sebagai tugas penilaian', 'Hasil belajar yang bisa dibandingkan antar peserta'],
+          ['Kurikulum Teori dan Praktik', 'Urutan belajar yang jelas per peran kerja', 'Kuis dan lab bisa dipakai sebagai bahan penilaian', 'Hasil belajar yang bisa dibandingkan antar peserta'],
           ['Lab simulator berpanduan', 'Latihan perhitungan dan pengambilan keputusan di browser', 'Panduan langkah dan soal uji siap pakai', 'Tidak perlu alat tambahan untuk bagian ini'],
           ['Aturan lulus tertulis', 'Setiap modul lulus kuis dengan nilai minimal 70, dan rata-ratanya minimal 70', 'Kriteria yang sama untuk semua peserta', 'Standar yang bisa dijelaskan ke pemangku kepentingan'],
           ['Sertifikat penyelesaian ber-QR', 'Bukti selesai pelatihan dengan nilai akhir, predikat, dan jam pelajaran', 'Tidak perlu membuat sertifikat sendiri', 'Verifikasi publik tanpa menghubungi admin'],
@@ -1239,7 +1238,7 @@ export const PAGES = [
 <ul>
   <li><strong>Pengajar ikut jalur yang sama dengan peserta</strong> lebih dulu, sehingga tahu letak bagian yang sulit dan berapa lama tiap lab dikerjakan.</li>
   <li><strong>Lab simulator dipakai sebagai bahan diskusi kelas</strong>: pengajar mengubah satu angka masukan, peserta menebak arah perubahan hasilnya, lalu dicek bersama.</li>
-  <li><strong>Proyek akhir menjadi tugas terstruktur</strong> dengan kriteria yang sudah tertulis di platform.</li>
+  <li><strong>Lab berpanduan menjadi tugas terstruktur</strong>: langkah kerja dan soal bukti pahamnya sudah tertulis di platform.</li>
 </ul>
 <p>Format sesi pengajar (daring atau tatap muka, jumlah sesi) dibahas saat penawaran.</p>`,
       },
