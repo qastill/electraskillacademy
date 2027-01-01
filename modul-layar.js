@@ -26,8 +26,18 @@
   function paskan() {
     var list = el('quiz-list'), s = soal()[kini];
     if (!list || !s) return;
+    // HP: gambarnya mengecil (tidak pernah dilepas) supaya kepala kuis, soal, dan tombolnya
+    // muat selayar; soal yang teksnya memang panjang tetap digulir.
+    // Setelah dijawab ukurannya dibiarkan, supaya pilihan tidak bergeser di bawah jari.
+    if (!layarPenuh()) {
+      if (terjawab(s) || !list.offsetHeight) return;
+      var atas = document.querySelector('.quiz-header'), bawah = el('quiz-langkah');
+      s.removeAttribute('data-rapat'); s.removeAttribute('data-gbr');
+      for (var h = 1; h <= 2 && atas && bawah && bawah.getBoundingClientRect().bottom - atas.getBoundingClientRect().top > innerHeight; h++) s.setAttribute('data-gbr', h);
+      return;
+    }
     s.removeAttribute('data-rapat'); s.removeAttribute('data-gbr');
-    if (!layarPenuh() || !list.clientHeight) return;
+    if (!list.clientHeight) return;
     var lebih = function () { return list.scrollHeight > list.clientHeight + 1; };
     // Gambar soal (quiz-hidup.js) mengecil lebih dulu, baru hurufnya; gambarnya
     // baru dilepas bila teksnya jadi terlalu kecil.
