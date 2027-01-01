@@ -5,7 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3G.02": { id: "ZzIhQqM2QKc", t: "Thermodynamic cycles - Part 1", k: "Siklus termodinamika dasar Rankine dan Brayton", n: "nptelhrd", u: "https://www.youtube.com/@iit", b: "Inggris" },
   "3G.03": { id: "9sghIeAMH8k", t: "Komponen Utama suatu Pembangkit Listrik Tenaga Uap #PLTU - Main Components of a Steam Power Plant", k: "Komponen utama pembangkit listrik tenaga uap", n: "Siloba Engineering", u: "https://www.youtube.com/@Powerplant02", b: "Indonesia" },
   "3G.04": { id: "N-V_uGeCFNg", t: "Gas Turbines and Combined Cycle Power Plants Explained (Combustion Turbines)", k: "Penjelasan turbin gas dan pembangkit combined cycle", n: "saVRee", u: "https://www.youtube.com/@savree-3d", b: "Inggris" },
   "3G.05": { id: "zvy4Z2Qmb4M", t: "Cara Kerja PLTA: Bagaimana Air Jatuh Menyalakan Kota? | Animasi", k: "Animasi cara kerja PLTA dari air jatuh hingga listrik", n: "Pamungkas ClipPro", u: "https://www.youtube.com/@PamungkasClipPro", b: "Indonesia" },
@@ -87,9 +86,7 @@ window.ESA_VIDEO_PILIHAN = {
   "3Q.15": { id: "n_lZCIA25aI", t: "Sensor Calibration Explained, As Found Check and Trim", k: "Kalibrasi sensor: pemeriksaan kondisi awal dan penyetelan trim", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3Q.16": { id: "j4EOTerfyTY", t: "How to Read a P&ID? (Piping & Instrumentation Diagram)", k: "Cara membaca diagram pipa dan instrumentasi (P&ID)", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3Q.17": { id: "GndLYKhqnp4", t: "Safety Talk 2026: Episode 3 - Bahaya Serta Pengendalian Risiko Kelistrikan di tempat kerja", k: "Bahaya kelistrikan di tempat kerja dan pengendalian risikonya", n: "Balai K3 Samarinda", u: "https://www.youtube.com/@balaik3samarinda786", b: "Indonesia" },
-  "3R.02": { id: "o3Ae-iZiFVI", t: "Load Forecasting", k: "Pembahasan prakiraan beban listrik", n: "NARUC", u: "https://www.youtube.com/@NARUCMedia", b: "Inggris" },
   "3R.03": { id: "lYLCSHk4guc", t: "Forecasting Techniques: Trend-Corrected Exponential Smoothing Method (Holt's Method)", k: "Metode Holt: pemulusan eksponensial dengan koreksi tren", n: "Supply Chain Tutorials", u: "https://www.youtube.com/@supplychaintutorials5359", b: "Inggris" },
-  "3R.04": { id: "aXBFKKh54Es", t: "Interpreting regression coefficients in log models part 1", k: "Menafsirkan koefisien regresi pada model logaritma, bagian 1", n: "Ben Lambert", u: "https://www.youtube.com/@SpartacanUsuals", b: "Inggris" },
   "3R.05": { id: "b5GqMxej4gQ", t: "LEAP Software Tutorial–Part 9", k: "Tutorial LEAP bagian 9: model pertama, permintaan listrik penerangan rumah tangga dari jumlah rumah tangga dan intensitas", n: "Renewable-energy", u: "https://www.youtube.com/@Renewable-energy-s3r", b: "Inggris" },
   "3R.06": { id: "eGiaVWkbwqs", t: "HOMER Renewable Energy Software Training - Electric Loads", k: "Pelatihan HOMER: membuat beban listrik dan profil hariannya", n: "UL Solutions HOMER Software", u: "https://www.youtube.com/@ULSolutionsHOMERSoftware", b: "Inggris" },
   "3R.07": { id: "6UkXYF0tKDA", t: "Sensitivity Analysis and Tornado Plots", k: "Analisis sensitivitas dan diagram tornado pada contoh nilai kini bersih", n: "LearnChemE", u: "https://www.youtube.com/@LearnChemE", b: "Inggris" },
