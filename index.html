@@ -227,7 +227,7 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 <!-- html2canvas & jsPDF TIDAK di-load di sini: berat (~250KB) & cuma dipakai
      saat generate sertifikat. Dimuat on-demand via loadPDFLibraries(). Ini
      menghapus 2 request render-blocking dari setiap page-load → buka lebih cepat. -->
@@ -1066,6 +1066,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
 <link rel="stylesheet" href="/modul-desain.css?v=8">
+<link rel="stylesheet" href="/quiz-hidup.css?v=1">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -2076,7 +2077,12 @@ html.esa-pop-buka{overflow:hidden}
               <span class="quiz-cicil-status" id="quiz-cicil-status">Jawaban tersimpan otomatis, bisa dicicil</span>
             </div>
             <div class="quiz-nomor" id="quiz-nomor" role="group" aria-label="Pilih nomor soal"></div>
+            <div class="quiz-kemajuan">
+              <div class="quiz-baterai" id="quiz-baterai" role="img" aria-label="Jawaban benar"><div class="qb-isi"></div></div>
+              <button type="button" id="quiz-suara" aria-pressed="true" aria-label="Matikan bunyi kuis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="gel" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="coret" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+            </div>
           </div>
+          <div id="quiz-kabar" role="status"></div>
           <div class="quiz-list" id="quiz-list">
             <!-- Filled by JS -->
           </div>
@@ -3939,7 +3945,8 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=2"></script>
-<script src="/modul-layar.js?v=3"></script>
+<script src="/modul-layar.js?v=4"></script>
+<script src="/quiz-hidup.js?v=1"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
@@ -6673,21 +6680,23 @@ function esaLoadYoutubeMap(cb) {
   if (cb) window.__esaYTcbs.push(cb);
   if (window.__esaYTloading) return;
   window.__esaYTloading = true;
-  // Dua berkas, satu penantian: YOUTUBE_MAP (kanal Electra) dan
-  // ESA_VIDEO_PILIHAN (video publik kanal lain untuk modul tanpa video).
-  // YOUTUBE_MAP baru dipasang setelah keduanya selesai, karena pemanggil
+  // Tiga berkas, satu penantian: YOUTUBE_MAP (kanal Electra), ESA_VIDEO_ELECTRA
+  // (video bersuara buatan Electra di /video.html), dan ESA_VIDEO_PILIHAN
+  // (video publik kanal lain untuk modul tanpa video).
+  // YOUTUBE_MAP baru dipasang setelah semuanya selesai, karena pemanggil
   // memakai keberadaannya sebagai tanda "data video siap".
-  var sisa = 2, peta = null;
+  var sisa = 3, peta = null;
   var selesai = function () {
     if (window.YOUTUBE_MAP) { peta = window.YOUTUBE_MAP; if (sisa > 1) window.YOUTUBE_MAP = undefined; }
     if (--sisa) return;
     window.YOUTUBE_MAP = peta || {}; // fail-soft
     if (!window.ESA_VIDEO_PILIHAN) window.ESA_VIDEO_PILIHAN = {};
+    if (!window.ESA_VIDEO_ELECTRA) window.ESA_VIDEO_ELECTRA = {};
     window.__esaYTloading = false;
     var cbs = window.__esaYTcbs || []; window.__esaYTcbs = [];
     cbs.forEach(function (f) { try { f(); } catch (e) {} });
   };
-  ['/data/youtube-map.js', '/data/video-pilihan.js'].forEach(function (src) {
+  ['/data/youtube-map.js', '/data/video-electra.js', '/data/video-pilihan.js'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src;
     s.onload = s.onerror = selesai;
@@ -6902,6 +6911,11 @@ function esaResolveModuleMedia(code) {
     out.videoUrl = 'https://www.youtube.com/watch?v=' + id;
     out.videoSource = 'youtube';
     out.youtubeId = id;
+  } else if ((window.ESA_VIDEO_ELECTRA || {})[code]) {
+    // Video bersuara buatan Electra, digambar di peramban (/video.html).
+    out.videoUrl = '/video.html?kode=' + encodeURIComponent(code);
+    out.videoSource = 'electra';
+    out.duration = out.duration || window.ESA_VIDEO_ELECTRA[code];
   } else {
     // Terakhir: video publik dari kanal lain (data/video-pilihan.js). Ditandai
     // `publik`: selalu terbuka tanpa akses berbayar dan kanalnya disebut.
@@ -6923,10 +6937,10 @@ window.esaResolveModuleMedia = esaResolveModuleMedia;
 
 // Berkas Drive bisa dihapus atau dikunci pemiliknya kapan saja, dan pemutarnya
 // lalu berisi halaman galat Google. Gambar pratinjau berkas dimuat diam-diam:
-// bila gagal dan modul punya video YouTube, `ganti` dipanggil untuk memutar itu.
+// bila gagal dan modul punya video lain, `ganti` dipanggil untuk memutar itu.
 function esaPeriksaVideoDrive(code, media, ganti) {
   var m = media.videoSource === 'drive' && /\/d\/([\w-]+)/.exec(media.videoUrl);
-  if (!m || !(esaYtId((window.YOUTUBE_MAP || {})[code]) || (window.ESA_VIDEO_PILIHAN || {})[code])) return;
+  if (!m || !(esaYtId((window.YOUTUBE_MAP || {})[code]) || (window.ESA_VIDEO_ELECTRA || {})[code] || (window.ESA_VIDEO_PILIHAN || {})[code])) return;
   var uji = new Image();
   uji.referrerPolicy = 'no-referrer';
   uji.onerror = function () {
@@ -7217,7 +7231,7 @@ function esaCrsFiltered() {
     if (s.cats.length && s.cats.indexOf(it.category) === -1) return false;
     if (s.statuses.length && s.statuses.indexOf(d.status) === -1) return false;
     if (s.sources.length) {
-      var src = d.source === 'youtube' ? 'youtube' : (d.source === 'drive' ? 'drive' : 'kosong');
+      var src = /^(youtube|drive|electra)$/.test(d.source || '') ? d.source : 'kosong';
       if (s.sources.indexOf(src) === -1) return false;
     }
     if (q) {
@@ -7231,7 +7245,7 @@ function esaCrsFiltered() {
   else if (s.sort === 'durasi-desc') out.sort(function (a, b) { return (b.item.jp - a.item.jp) || (a.item.order - b.item.order); });
   else if (s.sort === 'durasi-asc') out.sort(function (a, b) { return (a.item.jp - b.item.jp) || (a.item.order - b.item.order); });
   else if (s.sort === 'video') out.sort(function (a, b) {
-    var av = a.source === 'youtube' ? 0 : 1, bv = b.source === 'youtube' ? 0 : 1;
+    var ada = /^(youtube|electra)$/, av = ada.test(a.source || '') ? 0 : 1, bv = ada.test(b.source || '') ? 0 : 1;
     return (av - bv) || (a.item.order - b.item.order);
   });
   else out.sort(function (a, b) { return a.item.order - b.item.order; });
@@ -7298,16 +7312,18 @@ function esaCrsSidebar() {
   }
 
   // --- Sumber video ---
-  var srcCount = { youtube: 0, drive: 0, kosong: 0 };
+  var srcCount = { electra: 0, youtube: 0, drive: 0, kosong: 0 };
   idx.forEach(function (it) {
     var m = esaResolveModuleMedia(it.code);
     if (m.videoSource === 'youtube') srcCount.youtube++;
+    else if (m.videoSource === 'electra') srcCount.electra++;
     else if (m.videoSource === 'drive') srcCount.drive++;
     else srcCount.kosong++;
   });
   var srcEl = document.getElementById('crs-f-source');
   if (srcEl) {
     var srcDefs = [
+      { id: 'electra', label: 'Video Electra' },
       { id: 'youtube', label: '▶ YouTube' },
       { id: 'drive', label: 'Google Drive' },
       { id: 'kosong', label: 'Belum ada video' }
@@ -7381,6 +7397,7 @@ function esaCrsCard(d) {
 
   var srcBadge = d.source === 'youtube'
     ? '<span class="crs-badge crs-badge-src yt">▶ YouTube</span>'
+    : d.source === 'electra' ? '<span class="crs-badge crs-badge-src el">Video Electra</span>'
     : (d.source === 'drive' ? '<span class="crs-badge crs-badge-src gd">Drive</span>'
       : '<span class="crs-badge crs-badge-src soon">Segera hadir</span>');
 
@@ -9829,6 +9846,8 @@ function renderQuiz(module) {
       if (quiz[i]) window.answerQuiz(i, cicilan.jawab[k], quiz[i].a);
     });
   }
+  // Gambar tiap soal dan baterai kemajuan (quiz-hidup.js).
+  if (window.esaKuisHidup) window.esaKuisHidup(quiz, module.title);
   // Soal tampil satu per satu, mulai dari soal pertama yang belum dijawab.
   if (window.esaSoalPasang) window.esaSoalPasang();
 }

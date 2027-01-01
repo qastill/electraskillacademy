@@ -14,6 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
+const LUAR = JSON.parse(fs.readFileSync(new URL('./contoh-video-luar.json', import.meta.url), 'utf8'));
+
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let gagal = 0, lulus = 0;
 const cek = (ok, pesan) => { if (ok) lulus++; else { gagal++; console.error('✗ ' + pesan); } };
@@ -82,7 +84,17 @@ if (BASE) {
       const lv = await p.evaluate(([cd, t]) => (window.CURRICULUM[t].find((m) => m.code === cd) || {}).level, [code, track]);
       await p.evaluate(([cd, t, l]) => { showView && showView('modul'); openModul(cd, t, l); }, [code, track, lv]);
     };
+    // Video utama 3K.07 dibuat dari kanal lain dulu (contohnya di contoh-video-luar.json), bukan video Electra.
+    await p.evaluate(() => new Promise((ok) => { esaLoadYoutubeMap(ok); }));
+    const asli = await p.evaluate((v) => { const a = ESA_VIDEO_ELECTRA['3K.07']; delete ESA_VIDEO_ELECTRA['3K.07']; ESA_VIDEO_PILIHAN['3K.07'] = v; return a; }, LUAR['3K.07']);
     await buka('3K.07', 'S11');
+    await p.waitForSelector('#video-terkait .vt-item', { timeout: 15000 }).catch(() => {});
+    const publik = await p.evaluate(() => document.getElementById('video-terkait')?.textContent || '');
+    cek(publik.length > 20 && !/video Electra/.test(publik), `${nama}: video publik tidak disebut sebagai video Electra`);
+    await p.evaluate((a) => { delete ESA_VIDEO_PILIHAN['3K.07']; ESA_VIDEO_ELECTRA['3K.07'] = a || '4:30'; }, asli);
+    await buka('3K.07', 'S11');
+    await p.waitForFunction(() => /tetap video Electra di atas/.test(document.getElementById('video-terkait')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+    cek(await p.evaluate(() => /tetap video Electra di atas/.test(document.getElementById('video-terkait')?.textContent || '')), `${nama}: video bersuara Electra disebut sebagai video Electra`);
     await p.waitForSelector('#video-terkait .vt-item', { timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => {
       const sec = document.getElementById('video-terkait');
@@ -102,8 +114,6 @@ if (BASE) {
     cek(r.n === 3, `${nama}: 3 kartu untuk 3K.07 (${r.n})`);
     cek(r.judul === 'Video pendukung dari YouTube', `${nama}: judul bagian benar`);
     cek(/berbahasa Inggris/.test(r.teks) && /Renewable-energy/.test(r.teks), `${nama}: catatan bahasa dan sumber tampil`);
-    // Video utama 3K.07 adalah video pilihan dari kanal lain, bukan video Electra.
-    cek(!/video Electra/.test(r.teks), `${nama}: video publik tidak disebut sebagai video Electra`);
     cek(r.tautan.length === 3 && r.tautan.every((h) => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(h)), `${nama}: tiap kartu punya tautan Tonton di YouTube`);
     cek(!/undefined|NaN|\[object/.test(r.teks), `${nama}: teks tanpa undefined/NaN`);
     cek(r.sw <= r.vw, `${nama}: tidak ada geser ke samping (${r.sw} > ${r.vw})`);
