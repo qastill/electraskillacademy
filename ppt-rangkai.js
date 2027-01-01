@@ -216,13 +216,14 @@
         pms: function (x, y) { return kotak(x - 8, y - 20, 16, 40, '#141a2c', '', 0) + '<circle cx="' + x + '" cy="' + (y + 18) + '" r="5" fill="' + A + '"/>' + garis('M' + x + ' ' + (y + 18) + 'l-20-34', A, 5); },
         trafo: function (x, y) { return '<circle cx="' + x + '" cy="' + (y - 12) + '" r="19" fill="' + N + '" stroke="' + T + '" stroke-width="4"/><circle cx="' + x + '" cy="' + (y + 13) + '" r="19" fill="none" stroke="' + T + '" stroke-width="4"/>'; },
         ct: function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="' + O + '" stroke-width="4"/>'; },
-        relai: function (x, y) { return kotak(x + 34, y - 20, 58, 40, N, O, 6) + tl(x + 63, y, '50/51', { u: 16 }) + garis('M' + x + ' ' + y + 'h34', O, 3, 'stroke-dasharray="5 6"'); },
+        bat: function (x, y) { return kotak(x - 30, y - 22, 60, 44, N, T, 4) + garis('M' + (x - 14) + ' ' + (y - 12) + 'v24M' + (x + 12) + ' ' + (y - 12) + 'v24', T, 4) + garis('M' + (x - 3) + ' ' + (y - 6) + 'v12M' + (x + 22) + ' ' + (y - 6) + 'v12', T, 8); },
+        relai: function (x, y, lb) { return kotak(x + 34, y - 20, 58, 40, N, O, 6) + tl(x + 63, y, (String(lb).match(/\b\d{2}[A-Z]?(\/\d{2}[A-Z]?)?\b/) || ['RELAI'])[0], { u: 16 }) + garis('M' + x + ' ' + y + 'h34', O, 3, 'stroke-dasharray="5 6"'); },
         bus: function (x, y) { return garis('M' + (bb.length ? 40 : x - 180) + ' ' + y + 'H' + (bb.length ? W - 40 : x + 180), E, 10); },
         ups: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'UPS', { u: 18 }); }, sts: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'STS', { u: 18 }); }, ats: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'ATS', { u: 18 }); }, inv: function (x, y) { return kotak(x - 26, y - 22, 52, 44, N, T, 4) + garis('M' + (x - 26) + ' ' + (y + 22) + 'L' + (x + 26) + ' ' + (y - 22), T, 3); }, kabel: function (x, y) { return garis('M' + x + ' ' + (y - 20) + 'v40', E, 12); }
       };
       var aks = '';
       bb.forEach(function (x, i) { var bx = 40 + (W - 80) * (i + .5) / bb.length, yb = 10 + jr * (n - .5); h += arus('M' + bx + ' ' + yb + 'V' + (H - 90), K, 2, 1.8, 6); aks += simpul(n + i, gb(x[0], bx, H - 76, 84) + tl(bx, H - 17, x[1], { u: 22, l: (W - 90) / bb.length, b: 1 })); });
-      o.i.forEach(function (x, i) { y = 10 + jr * (i + .5); aks += simpul(i, (SB[x[0]] || SB.cb)(cx, y) + tl(cx + (x[0] === 'relai' ? 106 : 52), x[0] === 'bus' ? y - 24 : y, x[1], { a: 'start', u: 24, l: W - cx - 60, b: 1 }) + (o.ggn === i ? '<g class="kd">' + gb('petir', cx - 74, y, 62) + '</g>' : '')); });
+      o.i.forEach(function (x, i) { y = 10 + jr * (i + .5); aks += simpul(i, (SB[x[0]] || SB.cb)(cx, y, x[1]) + tl(cx + (x[0] === 'relai' ? 106 : 52), x[0] === 'bus' ? y - 24 : y, x[1], { a: 'start', u: 24, l: W - cx - 60, b: 1 }) + (o.ggn === i ? '<g class="kd">' + gb('petir', cx - 74, y, 62) + '</g>' : '')); });
       return pasang(w, o, h + aks, 'Diagram satu garis: ' + nama(o, 1));
     },
     timbang: function (w, o) {
