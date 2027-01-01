@@ -17,7 +17,7 @@ const svg = (induk, isi = '') => { const e = document.createElementNS('http://ww
 export const muat = (e, tinggi, min = 18) => { let u = parseFloat(getComputedStyle(e).fontSize); while (u > min && (e.scrollHeight > tinggi || e.scrollWidth > e.clientWidth + 1)) e.style.fontSize = (u -= 2) + 'px'; return e; };
 const skrip = u => new Promise((y, n) => { const s = document.createElement('script'); s.src = u; s.onload = y; s.onerror = n; document.head.append(s); });
 const pustaka = {}, perlu = (k, f) => pustaka[k] ||= f().catch(e => { delete pustaka[k]; throw e; });
-const muatRough = () => window.rough ? Promise.resolve() : perlu('rough', () => skrip('/pustaka/rough.js')), muatD3 = () => window.d3 ? Promise.resolve() : perlu('d3', () => skrip('/pustaka/d3.min.js')), muat3D = () => perlu('3d', () => import('/video-3d.js?v=3'));
+const muatRough = () => window.rough ? Promise.resolve() : perlu('rough', () => skrip('/pustaka/rough.js')), muatD3 = () => window.d3 ? Promise.resolve() : perlu('d3', () => skrip('/pustaka/d3.min.js')), muat3D = () => perlu('3d', () => import('/video-3d.js?v=4'));
 
 // ── Kertas guntingan ────────────────────────────────────────────────────
 const tepi = (w, h, b) => { const p = [], j = (a, n) => (acak(a + b, n) - .5) * 9; for (let x = 0; x <= w; x += 26) p.push([x, 5 + j(x, 1)]); for (let y = 20; y <= h; y += 22) p.push([w - 5 + j(y, 2), y]); for (let x = w; x >= 0; x -= 26) p.push([x, h - 5 + j(x, 3)]); for (let y = h - 20; y > 0; y -= 22) p.push([5 + j(y, 4), y]); return `polygon(${p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',')})`; };
@@ -154,7 +154,7 @@ let tanpaGL = Q.has('datar');
 for (const k of Object.keys(PENGGANTI)) ADEGAN[k] = async (a, d, K) => { if (!tanpaGL) try { return await (await muat3D()).adegan[k](a, d, K); } catch (e) { tanpaGL = true; a.textContent = ''; console.warn('3D tidak tersedia:', e.message); } const g = PENGGANTI[k](d); return ADEGAN[g.t](a, g, K); };
 
 // ── Teori: capaian, definisi, rumus, penurunan, gelombang, vektor ───────
-for (const k of ['tujuan', 'definisi', 'rumus', 'turunan', 'gelombang', 'vektor']) ADEGAN[k] = async (a, d, K) => (await perlu('teori', () => import('/video-teori.js?v=2'))).adegan[k](a, d, K);
+for (const k of ['tujuan', 'definisi', 'rumus', 'turunan', 'gelombang', 'vektor']) ADEGAN[k] = async (a, d, K) => (await perlu('teori', () => import('/video-teori.js?v=3'))).adegan[k](a, d, K);
 
 // ── Pembuka dan penutup ─────────────────────────────────────────────────
 ADEGAN.pembuka = async (a, d, K) => {
