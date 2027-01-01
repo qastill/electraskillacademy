@@ -5,10 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3L.04": { id: "dnWtsp566j0", t: "RI Dorong Ekosistem Kendaraan Listrik dari Hulu hingga Hilir | IDX CHANNEL", k: "Dorongan ekosistem kendaraan listrik Indonesia dari hulu ke hilir", n: "IDX CHANNEL", u: "https://www.youtube.com/@IDXChannel", b: "Indonesia" },
-  "3L.07": { id: "l0CThzSnoq0", t: "EV Charging Connectors Explained: Type 2 vs CCS vs CHAdeMO", k: "Perbandingan konektor pengisian Type 2, CCS, dan CHAdeMO", n: "Primetime EV", u: "https://www.youtube.com/@Primetimeev", b: "Inggris" },
-  "3L.08": { id: "mg6y_g7-FOg", t: "Meet ISO 15118 - Open Communication Protocols for Electric Vehicles Smart Charging", k: "Pengenalan protokol komunikasi ISO 15118 untuk pengisian cerdas", n: "Switch", u: "https://www.youtube.com/@switchEVLondon", b: "Inggris" },
-  "3L.09": { id: "maIjnPkVeNw", t: "How Demand Charges Impact Electric Vehicle Fast Charging Infrastructure", k: "Pengaruh biaya beban puncak terhadap biaya operasional pengisian cepat", n: "Great Plains Institute", u: "https://www.youtube.com/@GreatPlainsInstitute", b: "Inggris" },
   "3L.10": { id: "_egwLA7GRsA", t: "ICS 22 kW 3 phase EV charger install - SWA stripping and termination", k: "Pemasangan charger 22 kW tiga fasa dan terminasi kabel", n: "Mark The Sparky Allison", u: "https://www.youtube.com/@electrician247", b: "Inggris" },
   "3L.11": { id: "un3KZ8rWy-s", t: "Don't Make This Mistake When Installing an EV Charger - RCD & RCBO selection.", k: "Pemilihan RCD dan RCBO pada instalasi charger kendaraan listrik", n: "eFIXX", u: "https://www.youtube.com/@efixx", b: "Inggris" },
   "3L.12": { id: "uMaYnb0TJqU", t: "Permitting and Site Selection Strategies for EV Charging Infrastructure", k: "Strategi pemilihan lokasi dan perizinan infrastruktur pengisian kendaraan listrik", n: "Joint Office of Energy and Transportation", u: "https://www.youtube.com/@jointoffice", b: "Inggris" },
