@@ -5,10 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "4S.12": { id: "KhAX1ULaV8E", t: "The Principles of Operating a Nuclear Power Plant", k: "Prinsip pengoperasian pembangkit listrik tenaga nuklir", n: "Energy Encyclopedia", u: "https://www.youtube.com/@energyencyclopedia", b: "Inggris" },
-  "4S.14": { id: "3gatR4mdJ2I", t: "Nuclear Power Plants Long Term Operation (LTO) in United States of America", k: "Operasi jangka panjang PLTN di Amerika Serikat", n: "Sfen - Société française d'énergie nucléaire", u: "https://www.youtube.com/@SFENorg", b: "Inggris" },
-  "4T.02": { id: "lasOYH2sRxU", t: "The GenX Electricity Capacity Expansion Planning Model", k: "Model perencanaan ekspansi kapasitas pembangkit berbiaya minimum (GenX)", n: "GenX Model", u: "https://www.youtube.com/@genxmodel1874", b: "Inggris" },
-  "4T.05": { id: "18NoZzLCXfc", t: "From single buyer to electricity market – the value of traders", k: "Peralihan dari model pembeli tunggal ke pasar listrik", n: "EE Publishers", u: "https://www.youtube.com/@EEPublishers", b: "Inggris" },
   "4T.06": { id: "_0PKC_nKQ94", t: "Power Purchase Agreements: how electricity PPAs work", k: "Penjelasan cara kerja perjanjian jual beli listrik (PPA)", n: "Modo Energy", u: "https://www.youtube.com/@modoenergy", b: "Inggris" },
   "4T.07": { id: "SQFWSrB7YVY", t: "Basic Auction Design for Low-cost Renewable Energy Procurement", k: "Dasar desain lelang untuk pengadaan energi terbarukan berbiaya rendah", n: "Solutions Center", u: "https://www.youtube.com/@cem.solutions.center", b: "Inggris" },
   "4T.12": { id: "wqTKhnBWAMI", t: "Mengenal JETP, Dana Transisi Energi yang Disepakati di KTT G20 | Katadata Indonesia", k: "Pengenalan JETP sebagai dana transisi energi Indonesia", n: "Katadata Indonesia", u: "https://www.youtube.com/@KatadataIndonesia", b: "Indonesia" },
