@@ -53,6 +53,20 @@
   }
   var kartu = function (x, y, w, h, x1, f) { var u = Math.min(w * .72, h - 70); return kotak(x - w / 2, y - h / 2, w, h, D, f || S) + gb(x1[0], x, y - h / 2 + 12 + u / 2, u) + tl(x, y + h / 2 - 31, x1[1], { u: 25, l: w - 16, b: 2 }); };
 
+  function simbolSatuGaris(W, bb) {
+    return {
+      grid: function (x, y) { return kotak(x - 32, y - 22, 64, 44, N, A, 3) + garis('M' + (x - 32) + ' ' + (y + 22) + 'L' + (x + 32) + ' ' + (y - 22) + 'M' + (x - 32) + ' ' + (y - 22) + 'L' + (x + 32) + ' ' + (y + 22), A, 3); },
+      gen: function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + N + '" stroke="' + A + '" stroke-width="4"/>' + tl(x, y, 'G', { u: 24, w: 800 }); },
+      cb: function (x, y) { return kotak(x - 17, y - 17, 34, 34, N, E, 3); },
+      pms: function (x, y) { return kotak(x - 8, y - 20, 16, 40, '#141a2c', '', 0) + '<circle cx="' + x + '" cy="' + (y + 18) + '" r="5" fill="' + A + '"/>' + garis('M' + x + ' ' + (y + 18) + 'l-20-34', A, 5); },
+      trafo: function (x, y) { return '<circle cx="' + x + '" cy="' + (y - 12) + '" r="19" fill="' + N + '" stroke="' + T + '" stroke-width="4"/><circle cx="' + x + '" cy="' + (y + 13) + '" r="19" fill="none" stroke="' + T + '" stroke-width="4"/>'; },
+      ct: function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="' + O + '" stroke-width="4"/>'; },
+      bat: function (x, y) { return kotak(x - 30, y - 22, 60, 44, N, T, 4) + garis('M' + (x - 14) + ' ' + (y - 12) + 'v24M' + (x + 12) + ' ' + (y - 12) + 'v24', T, 4) + garis('M' + (x - 3) + ' ' + (y - 6) + 'v12M' + (x + 22) + ' ' + (y - 6) + 'v12', T, 8); },
+      relai: function (x, y, lb) { return kotak(x + 34, y - 20, 58, 40, N, O, 6) + tl(x + 63, y, (String(lb).match(/\b\d{2}[A-Z]?(\/\d{2}[A-Z]?)?\b/) || ['RELAI'])[0], { u: 16 }) + garis('M' + x + ' ' + y + 'h34', O, 3, 'stroke-dasharray="5 6"'); },
+      bus: function (x, y) { return bb ? garis('M' + (bb.length ? 40 : x - 180) + ' ' + y + 'H' + (bb.length ? W - 40 : x + 180), E, 10) : garis('M' + (x - 34) + ' ' + y + 'h68', E, 10); },
+      ups: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'UPS', { u: 18 }); }, sts: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'STS', { u: 18 }); }, ats: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'ATS', { u: 18 }); }, inv: function (x, y) { return kotak(x - 26, y - 22, 52, 44, N, T, 4) + garis('M' + (x - 26) + ' ' + (y + 22) + 'L' + (x + 26) + ' ' + (y - 22), T, 3); }, kabel: function (x, y) { return garis('M' + x + ' ' + (y - 20) + 'v40', E, 12); }
+    };
+  }
   var X = {
     alir: function (w, o) {
       var W = o.W || 800, H = o.H || 520, q = letak(o.i.length, W, H), cw = Math.min(q.cw - 54, 250), ch = Math.min(q.ch - 44, 250), z = ZAT[o.z] || K, h = '';
@@ -86,8 +100,8 @@
       var W = o.W || 800, H = o.H || 520, h = '', n = o.i.length, tegak = W / H < 1, cw = tegak ? W - 30 : (W - 24 * (n + 1)) / n, ch = tegak ? (H - 20 * (n + 1)) / n : H - 24;
       o.i.forEach(function (x, i) {
         var X0 = tegak ? 15 : 24 + i * (cw + 24), Y0 = tegak ? 20 + i * (ch + 20) : 12, pn = x[2] || [], u = Math.min(cw * .62, ch - 100 - pn.length * 58, 230), s = kotak(X0, Y0, cw, ch, D, o.baik === undefined ? S : i === o.baik ? T : M, 18);
-        s += gb(x[0], X0 + cw / 2, Y0 + 14 + u / 2, u) + tl(X0 + cw / 2, Y0 + u + 44, x[1], { u: 30, l: cw - 24, b: 2, w: 800 });
-        pn.forEach(function (q, k) { var tanda = /^[+\-]/.test(q) ? q[0] : '', y = Y0 + u + 100 + k * ((ch - u - 112) / Math.max(1, pn.length)); s += (tanda ? '<circle cx="' + (X0 + 34) + '" cy="' + y + '" r="14" fill="' + (tanda === '+' ? T : M) + '"/>' + garis(tanda === '+' ? 'M' + (X0 + 27) + ' ' + y + 'l5 6 9-11' : 'M' + (X0 + 28) + ' ' + (y - 6) + 'l12 12M' + (X0 + 40) + ' ' + (y - 6) + 'l-12 12', '#fff', 4) : '<circle cx="' + (X0 + 34) + '" cy="' + y + '" r="7" fill="' + E + '"/>') + tl(X0 + 58, y, q.replace(/^[+\-]\s*/, ''), { a: 'start', u: 23, w: 500, l: cw - 74, b: 2 }); });
+        s += gb(x[0], X0 + cw / 2, Y0 + 14 + u / 2, u) + tl(X0 + cw / 2, Y0 + u + 44, x[1], { u: n > 2 && !tegak ? 25 : 30, l: cw - 24, b: 2, w: 800 });
+        pn.forEach(function (q, k) { var tanda = /^[+\-]/.test(q) ? q[0] : '', y = Y0 + u + 104 + k * ((ch - u - 116) / Math.max(1, pn.length)); s += (tanda ? '<circle cx="' + (X0 + 34) + '" cy="' + y + '" r="14" fill="' + (tanda === '+' ? T : M) + '"/>' + garis(tanda === '+' ? 'M' + (X0 + 27) + ' ' + y + 'l5 6 9-11' : 'M' + (X0 + 28) + ' ' + (y - 6) + 'l12 12M' + (X0 + 40) + ' ' + (y - 6) + 'l-12 12', '#fff', 4) : '<circle cx="' + (X0 + 34) + '" cy="' + y + '" r="7" fill="' + E + '"/>') + tl(X0 + 58, y, q.replace(/^[+\-]\s*/, ''), { a: 'start', u: 23, w: 500, l: cw - 74, b: 2 }); });
         h += simpul(i, s);
       });
       return pasang(w, o, h, 'Perbandingan ' + nama(o, 1));
@@ -135,13 +149,13 @@
     ukur: function (w, o) {
       var W = o.W || 800, H = o.H || 520, cx = W / 2, cy = H - 120, q = 262, mn = o.min || 0, sd = function (v) { return -180 + 180 * (v - mn) / (o.maks - mn); }, tt = function (a, s) { return [cx + s * Math.cos(a * Math.PI / 180), cy + s * Math.sin(a * Math.PI / 180)]; }, h = '', lalu = mn, WR = { h: '#4fb477', k: K, m: M };
       o.zona.forEach(function (z) { var a = tt(sd(lalu) + 1, q), b = tt(sd(z[0]) - 1, q), mid = tt((sd(lalu) + sd(z[0])) / 2, q + 56); h += garis('M' + r1(a[0]) + ' ' + r1(a[1]) + 'A' + q + ' ' + q + ' 0 0 1 ' + r1(b[0]) + ' ' + r1(b[1]), WR[z[2]] || T, 44, 'style="stroke-linecap:butt"'); var md = tt((sd(lalu) + sd(z[0])) / 2, q - 62); h += tl(md[0], md[1], z[1], { u: 22, l: 150, b: 2, w: 600 }); lalu = z[0]; });
-      var ak = sd(o.nilai); h += '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + ak + ')"><g class="goyang"><circle r="230" fill="none"/>' + garis('M0 0H214', P, 10) + '</g></g><circle cx="' + cx + '" cy="' + cy + '" r="24" fill="' + E + '"/>';
+      var ak = sd(o.nilai); h += '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + ak + ')"><g class="goyang"><circle r="230" fill="none"/>' + garis('M0 0H128', P, 10) + '</g></g><circle cx="' + cx + '" cy="' + cy + '" r="24" fill="' + E + '"/>';
       h += tl(cx, cy + 64, (typeof o.nilai === 'number' ? g.ESA_ANGKA(o.nilai, 2) : o.nilai) + ' ' + (o.sat || ''), { u: 44, w: 800, l: 420, b: 1, f: E }) + tl(cx - q, cy + 34, g.ESA_ANGKA(mn, 2), { u: 22, f: R }) + tl(cx + q, cy + 34, g.ESA_ANGKA(o.maks, 2), { u: 22, f: R }) + (o.c ? tl(cx, cy + 100, o.c, { u: 22, w: 500, l: 560, b: 1, f: R }) : '');
       return pasang(w, o, h, 'Penunjuk ' + o.nilai + ' ' + (o.sat || ''));
     },
     gelombang: function (w, o) {
       var W = o.W || 800, H = o.H || 520, m = o.m || 'satu', cy = H / 2, am = H * .3, id = 'k' + Math.random().toString(36).slice(2, 8), pj = 260, h = '', L = W + pj * 2;
-      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut || 60, o.sama ? 1 : .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, S]], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
+      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut === undefined ? 60 : o.sudut, o.sama ? 1 : .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, S]], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
       var lk = function (z) { var d = '', a = am * z[1]; for (var x = 0; x <= L; x += 4) { var t = x / pj * 2 * Math.PI, y; if (z[0] === 'h') y = Math.sin(t) + .3 * Math.sin(5 * t) + .16 * Math.sin(7 * t); else if (z[0] === 'd') y = .6; else if (z[0] === 'p') y = (Math.sin(t) > (((x / 26) % 1) * 2 - 1) ? 1 : -1); else y = Math.sin(t - (typeof z[0] === 'number' ? z[0] * Math.PI / 180 : 0)); d += (x ? 'L' : 'M') + x + ' ' + r1(cy - y * a); } return d; };
       if (/^(kedip|naik|putus)$/.test(m)) { var dd = '', sk = m === 'kedip' ? .4 : m === 'naik' ? 1.38 : 0; for (var x = 0; x <= W; x += 3) { var di = x > W * .36 && x < W * .66; dd += (x ? 'L' : 'M') + x + ' ' + r1(cy - Math.sin(x / 100 * 2 * Math.PI) * am * .72 * (di ? sk : 1)); } h += kotak(W * .36, 40, W * .3, H - 110, 'rgba(255,107,87,.14)', '', 8) + garis('M0 ' + cy + 'H' + W, S, 3) + garis(dd, K, 6, 'pathLength="1" class="lukis"') + '<circle r="10" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="' + dd + '" calcMode="linear"/></circle>'; }
       else { h += '<clipPath id="' + id + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#' + id + ')">' + garis('M0 ' + cy + 'H' + W, S, 3); f.forEach(function (z) { h += '<g class="lari">' + garis(lk(z), z[2], 7) + '</g>'; }); h += '</g>'; }
@@ -196,7 +210,7 @@
       var W = o.W || 800, H = o.H || 520, tot = o.i.reduce(function (a, x) { return a + +x[1]; }, 0), tg = Math.min(300, H - 190), h = '', y = H / 2 - tg / 2, sela = (H - 40 - tg) / Math.max(1, o.i.length - 1), yk = 20;
       h += kotak(12, y - 4, 150, tg + 8, D, E) + gb(o.masuk[0], 87, H / 2 - 38, 116) + tl(87, H / 2 + 54, o.masuk[1], { u: 24, l: 134, b: 3 });
       if (o.i.length === 1) sela = 0;
-      o.i.forEach(function (x, i) { var t = Math.max(8, tg * x[1] / tot), f = x[2] === 'rugi' ? '#a8503f' : T, xa = 164, xb = W - 262, d = 'M' + xa + ' ' + r1(y) + 'C' + (xa + 150) + ' ' + r1(y) + ' ' + (xb - 150) + ' ' + r1(yk) + ' ' + xb + ' ' + r1(yk) + 'V' + r1(yk + t) + 'C' + (xb - 150) + ' ' + r1(yk + t) + ' ' + (xa + 150) + ' ' + r1(y + t) + ' ' + xa + ' ' + r1(y + t) + 'z', m = 'M' + xa + ' ' + r1(y + t / 2) + 'C' + (xa + 150) + ' ' + r1(y + t / 2) + ' ' + (xb - 150) + ' ' + r1(yk + t / 2) + ' ' + xb + ' ' + r1(yk + t / 2); h += simpul(i, '<path d="' + d + '" fill="' + f + '" opacity=".8"/>' + arus(m, x[2] === 'rugi' ? O : K, 3, 3, Math.min(7, t / 2 + 2), true) + tl(W - 248, yk + t / 2 - 15, x[0], { a: 'start', u: 25, l: 236, b: 1, w: 700 }) + tl(W - 248, yk + t / 2 + 18, g.ESA_ANGKA(+x[1], 2) + ' ' + (o.sat || '%'), { a: 'start', u: 27, l: 236, b: 1, w: 800, f: E })); y += t; yk += t + Math.max(sela * (o.i.length > 1 ? 1 : 0), 0); });
+      o.i.forEach(function (x, i) { yk = Math.min(Math.max(yk, 24), H - 44); var t = Math.max(8, tg * x[1] / tot), f = x[2] === 'rugi' ? '#a8503f' : T, xa = 164, xb = W - 262, d = 'M' + xa + ' ' + r1(y) + 'C' + (xa + 150) + ' ' + r1(y) + ' ' + (xb - 150) + ' ' + r1(yk) + ' ' + xb + ' ' + r1(yk) + 'V' + r1(yk + t) + 'C' + (xb - 150) + ' ' + r1(yk + t) + ' ' + (xa + 150) + ' ' + r1(y + t) + ' ' + xa + ' ' + r1(y + t) + 'z', m = 'M' + xa + ' ' + r1(y + t / 2) + 'C' + (xa + 150) + ' ' + r1(y + t / 2) + ' ' + (xb - 150) + ' ' + r1(yk + t / 2) + ' ' + xb + ' ' + r1(yk + t / 2); h += simpul(i, '<path d="' + d + '" fill="' + f + '" opacity=".8"/>' + arus(m, x[2] === 'rugi' ? O : K, 3, 3, Math.min(7, t / 2 + 2), true) + tl(W - 248, yk + t / 2 - 15, x[0], { a: 'start', u: 25, l: 236, b: 1, w: 700 }) + tl(W - 248, yk + t / 2 + 18, g.ESA_ANGKA(+x[1], 2) + ' ' + (o.sat || '%'), { a: 'start', u: 27, l: 236, b: 1, w: 800, f: E })); y += t; yk += t + Math.max(sela * (o.i.length > 1 ? 1 : 0), 0); });
       return pasang(w, o, h, 'Aliran energi: ' + nama(o, 0));
     },
     rangkai: function (w, o) {
@@ -206,21 +220,22 @@
       else { var cw = (W - 220) / n; d = 'M100 ' + H / 2 + 'V60H' + (W - 24) + 'V' + (H - 50) + 'H100V' + H / 2; h += arus(d, K, 12, 9, 8); h = h.replace('V60H', 'V' + H * .32 + 'H').split('V60H').join('V' + H * .32 + 'H'); o.i.forEach(function (x, i) { var cx = 210 + cw * (i + .5), t = Math.min(230, H * .5); h += simpul(i, kotak(cx - cw / 2 + 8, H * .32 - t / 2 + 20, cw - 16, t, D, S) + gb(x[0], cx, H * .32 - 14, Math.min(cw - 34, t - 76)) + tl(cx, H * .32 + t / 2 - 10, x[1], { u: 24, l: cw - 28, b: 2 })); }); }
       return pasang(w, o, h + sb, 'Rangkaian ' + (o.m || 'seri') + ': ' + nama(o, 1));
     },
+    duajalur: function (w, o) {
+      var W = o.W || 800, H = o.H || 520, SB = simbolSatuGaris(W, null), h = '', aks = '', atas = 62, bawah = o.beban ? 128 : 20, sempit = W < 700;
+      o.i.forEach(function (x, i) {
+        var cx = W * (i ? .6 : .12), lis = x[1], jr = (H - atas - bawah) / lis.length, wr = i ? B : K, isi = '';
+        h += arus(o.beban ? 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah + 20) + 'H' + (i ? W / 2 + 52 : W / 2 - 52) : 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah), wr, 5, 4, 6);
+        isi += kotak(cx - 44, 8, W * .4, 42, N, wr, 21) + tl(cx - 44 + W * .2, 29, x[0], { u: 23, l: W * .36, b: 1, w: 800 });
+        lis.forEach(function (q, k) { var y = atas + jr * (k + .5); isi += (SB[q[0]] || SB.cb)(cx, y, q[1]) + tl(cx + (q[0] === 'relai' ? 104 : 46), y, q[1], { a: 'start', u: 22, l: W * .4 - (q[0] === 'relai' ? 106 : 50), b: sempit ? 2 : 1 }); });
+        aks += simpul(i, isi);
+      });
+      if (o.beban) aks += kotak(W / 2 - 52, H - bawah - 2, 104, 92, N, E, 12) + gb(o.beban[0], W / 2, H - bawah + 44, 82) + tl(W / 2, H - 18, o.beban[1], { u: 22, l: W * .5, b: 1, f: E });
+      return pasang(w, o, h + aks, 'Dua jalur: ' + nama(o, 0));
+    },
     sld: function (w, o) {
       var W = o.W || 800, H = o.H || 520, bb = o.beban || [], n = o.i.length, bawah = bb.length ? 132 : 24, jr = (H - bawah - 10) / n, cx = bb.length ? W * .32 : W / 2, h = '', y;
       h += arus('M' + cx + ' 10V' + (10 + jr * (n - (bb.length ? .5 : 0))), K, 5, 4, 6);
-      var SB = {
-        grid: function (x, y) { return kotak(x - 32, y - 22, 64, 44, N, A, 3) + garis('M' + (x - 32) + ' ' + (y + 22) + 'L' + (x + 32) + ' ' + (y - 22) + 'M' + (x - 32) + ' ' + (y - 22) + 'L' + (x + 32) + ' ' + (y + 22), A, 3); },
-        gen: function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + N + '" stroke="' + A + '" stroke-width="4"/>' + tl(x, y, 'G', { u: 24, w: 800 }); },
-        cb: function (x, y) { return kotak(x - 17, y - 17, 34, 34, N, E, 3); },
-        pms: function (x, y) { return kotak(x - 8, y - 20, 16, 40, '#141a2c', '', 0) + '<circle cx="' + x + '" cy="' + (y + 18) + '" r="5" fill="' + A + '"/>' + garis('M' + x + ' ' + (y + 18) + 'l-20-34', A, 5); },
-        trafo: function (x, y) { return '<circle cx="' + x + '" cy="' + (y - 12) + '" r="19" fill="' + N + '" stroke="' + T + '" stroke-width="4"/><circle cx="' + x + '" cy="' + (y + 13) + '" r="19" fill="none" stroke="' + T + '" stroke-width="4"/>'; },
-        ct: function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="' + O + '" stroke-width="4"/>'; },
-        bat: function (x, y) { return kotak(x - 30, y - 22, 60, 44, N, T, 4) + garis('M' + (x - 14) + ' ' + (y - 12) + 'v24M' + (x + 12) + ' ' + (y - 12) + 'v24', T, 4) + garis('M' + (x - 3) + ' ' + (y - 6) + 'v12M' + (x + 22) + ' ' + (y - 6) + 'v12', T, 8); },
-        relai: function (x, y, lb) { return kotak(x + 34, y - 20, 58, 40, N, O, 6) + tl(x + 63, y, (String(lb).match(/\b\d{2}[A-Z]?(\/\d{2}[A-Z]?)?\b/) || ['RELAI'])[0], { u: 16 }) + garis('M' + x + ' ' + y + 'h34', O, 3, 'stroke-dasharray="5 6"'); },
-        bus: function (x, y) { return garis('M' + (bb.length ? 40 : x - 180) + ' ' + y + 'H' + (bb.length ? W - 40 : x + 180), E, 10); },
-        ups: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'UPS', { u: 18 }); }, sts: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'STS', { u: 18 }); }, ats: function (x, y) { return kotak(x - 30, y - 20, 60, 40, N, T, 4) + tl(x, y, 'ATS', { u: 18 }); }, inv: function (x, y) { return kotak(x - 26, y - 22, 52, 44, N, T, 4) + garis('M' + (x - 26) + ' ' + (y + 22) + 'L' + (x + 26) + ' ' + (y - 22), T, 3); }, kabel: function (x, y) { return garis('M' + x + ' ' + (y - 20) + 'v40', E, 12); }
-      };
+      var SB = simbolSatuGaris(W, bb);
       var aks = '';
       bb.forEach(function (x, i) { var bx = 40 + (W - 80) * (i + .5) / bb.length, yb = 10 + jr * (n - .5); h += arus('M' + bx + ' ' + yb + 'V' + (H - 90), K, 2, 1.8, 6); aks += simpul(n + i, gb(x[0], bx, H - 76, 84) + tl(bx, H - 17, x[1], { u: 22, l: (W - 90) / bb.length, b: 1 })); });
       o.i.forEach(function (x, i) { y = 10 + jr * (i + .5); aks += simpul(i, (SB[x[0]] || SB.cb)(cx, y, x[1]) + tl(cx + (x[0] === 'relai' ? 106 : 52), x[0] === 'bus' ? y - 24 : y, x[1], { a: 'start', u: 24, l: W - cx - 60, b: 1 }) + (o.ggn === i ? '<g class="kd">' + gb('petir', cx - 74, y, 62) + '</g>' : '')); });
@@ -273,7 +288,7 @@
     }
   };
   // Label simpul tiap adegan (untuk tombol pilihan).
-  var BERNAMA0 = ['batang', 'donat', 'garis', 'lapis', 'tingkat', 'matriks', 'waktu', 'corong', 'piramida', 'zona', 'bumi', 'daftar'];
+  var BERNAMA0 = ['batang', 'donat', 'garis', 'lapis', 'tingkat', 'matriks', 'waktu', 'corong', 'piramida', 'zona', 'bumi', 'daftar', 'duajalur'];
   g.esaLabelSimpul = function (o) { if (o.g === 'garis') return (o.s || []).map(function (x) { return x[0]; }); return (o.i || []).map(function (x) { return typeof x === 'string' ? x : BERNAMA0.indexOf(o.g) >= 0 ? x[0] : x[1]; }); };
   g.ADEGAN = Object.assign(g.ADEGAN || {}, X);
   g.ESA_ADEGAN_UMUM = Object.keys(X);

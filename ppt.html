@@ -216,7 +216,7 @@
     // Slide bergambar: adegan di kiri, dua atau tiga butir pendek di kanan.
     // Bila ada `ket`, tiap bagian gambar dapat diklik untuk membaca artinya.
     gambar: function (s) {
-      if (s.lebar) return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + aman((s.p || [])[0] ? s.p[0][1] : '') + '</p>', function (r) { return gambar(r.querySelector('.lukisan'), s.g, true); }];
+      if (s.lebar) return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + ((s.p || [])[0] ? (s.p[0][0].length > 3 ? '<b>' + aman(s.p[0][0]) + '.</b> ' : '') + aman(s.p[0][1]) : '') + '</p>', function (r) { return gambar(r.querySelector('.lukisan'), s.g, true); }];
       var lb = s.ket ? esaLabelSimpul(s.g) : [];
       return ['adegan baru', '<div class="gambar"><div class="lukisan" style="height:100%"></div>' + '</div><div class="teks">' + judul(s) + (s.ket ? '<p class="ajak">Klik bagian gambar atau tombolnya</p><div class="pilih">' + lb.map(function (x, i) { return '<button type="button" data-v="' + i + '">' + aman(x) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div>' : (s.p || []).map(function (p, k) { return '<div class="isi muncul"' + tunda(k + 1) + '><b>' + aman(p[0]) + '</b><p>' + aman(p[1]) + '</p></div>'; }).join('')) + '</div>', function (r) {
         var pilih = s.ket ? function (i) { a.set(i); r.querySelectorAll('.pilih button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); r.querySelector('.isi').innerHTML = '<b>' + aman(lb[i]) + '</b><p>' + aman(s.ket[i]) + '</p>'; } : null;
