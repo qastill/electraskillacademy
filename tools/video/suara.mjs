@@ -13,7 +13,7 @@ const berkas = k => `${ROOT}/data/video/${k}.json`, tugas = [];
 for (const k of process.argv.slice(2)) {
   const D = JSON.parse(fs.readFileSync(berkas(k), 'utf8')), g = cekVideo(k, D); if (g.length) { console.log(g.join('\n')); continue; }
   const kalimat = []; D.bab.forEach((b, i) => b.adegan.forEach((a, j) => a.kata.forEach((x, q) => { const akhir = q === a.kata.length - 1; kalimat.push([ucapkan(typeof x === 'string' ? x : x.teks), (x.jeda || 0) + (!akhir ? .32 : j === b.adegan.length - 1 ? i === D.bab.length - 1 ? .1 : .95 : .6)]); })));
-  tugas.push({ kode: k, kalimat, sidik: sidikNaskah(D), sid: +k.split('.')[0].charCodeAt(1) % 2 ? 3 : 8, laju: 1, keluar: `${T}/hasil/${k}` });
+  tugas.push({ kode: k, kalimat, sidik: sidikNaskah(D), sid: +k.split('.')[0].charCodeAt(1) % 2 ? 3 : 8, laju: +k.split('.')[0].charCodeAt(1) % 2 ? .94 : 1, keluar: `${T}/hasil/${k}` });
 }
 const N = Math.min(+(process.env.PEKERJA || 2), tugas.length);
 await Promise.all(Array.from({ length: N }, async (_, i) => { const b = tugas.filter((_, j) => j % N === i), f = `${T}/tugas${process.pid}-${i}.json`; fs.writeFileSync(f, JSON.stringify(b)); await new Promise((y, n) => { const p = spawn(PY, ['-I', `${ROOT}/tools/video/narasi.py`, M, f, T + '/kalimat', LANGKAH], { stdio: ['ignore', 'inherit', 'inherit'] }); p.on('exit', c => c ? n(new Error('mesin suara gagal')) : y()); }); }));
