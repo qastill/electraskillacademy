@@ -1,7 +1,8 @@
 // PPT bergerak (data/ppt/<kode>.json + /ppt.html + ppt-gambar.js, ppt-adegan.js, ppt-rangkai.js).
 // Jalankan dengan server statis: BASE=http://127.0.0.1:8080 node tests/ppt-gerak.test.mjs
 // Isi semua dek diperiksa di Node; peramban menelusuri satu dek per Academy.
-// SEMUA=1 menelusuri semua dek (beberapa menit), mis. setelah mengubah tampilan.
+// SEMUA=1 menelusuri semua dek (beberapa menit), mis. setelah mengubah tampilan;
+// BAGIAN=0/3 mengambil sepertiganya supaya bisa dijalankan berdampingan.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -55,7 +56,8 @@ for (const k of kode) {
 }
 
 const perAcademy = Object.values(Object.groupBy(kode, k => dek[k].academy)).map(a => a[new Date().getDate() % a.length]);
-const telusur = process.env.SEMUA ? kode : [...new Set(['3P.02', '3V.02', ...perAcademy])].filter(k => dek[k]);
+const [bag, dari] = (process.env.BAGIAN || '0/1').split('/').map(Number);
+const telusur = process.env.SEMUA ? kode.filter((_, i) => i % dari === bag) : [...new Set(['3P.02', '3V.02', ...perAcademy])].filter(k => dek[k]);
 const br = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const uji = async (nama, viewport, daftar) => {
   const c = await br.newContext({ viewport }); await c.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());

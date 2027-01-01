@@ -124,6 +124,7 @@
       if (o.min !== undefined) mn = Math.min(mn, o.min); if (o.maks !== undefined) mx = Math.max(mx, o.maks);
       if (mx === mn) mx = mn + 1;
       [0, 1, 2].forEach(function (i) { h += garis('M' + (x0 + 6) + ' ' + (y1 + (y0 - y1) * i / 3) + 'H' + x1, S, 2, 'stroke-dasharray="4 10"'); });
+      if (mn < 0 && mx > 0) { var ny = y0 - 14 + mn / (mx - mn) * (y0 - y1 - 34); h += garis('M' + (x0 + 2) + ' ' + r1(ny) + 'H' + x1, P, 3) + tl(x0 - 8, ny, '0', { u: 20, a: 'end' }); }
       if (o.tanda) { var tx = x0 + (x1 - x0) * o.tanda[0]; h += garis('M' + tx + ' ' + y1 + 'V' + y0, M, 3, 'stroke-dasharray="8 9"') + tl(tx, y1 - 20, o.tanda[1], { u: 21, l: 240, b: 1, f: '#ffb4a8', a: o.tanda[0] > .75 ? 'end' : o.tanda[0] < .2 ? 'start' : 'middle' }); }
       o.s.forEach(function (s, i) {
         var n = s[1].length, t = s[1].map(function (v, k) { return [x0 + 8 + (x1 - x0 - 26) * k / (n - 1), y0 - 14 - (v - mn) / (mx - mn) * (y0 - y1 - 34)]; }), d = 'M' + r1(t[0][0]) + ' ' + r1(t[0][1]);
@@ -225,7 +226,8 @@
       var W = o.W || 800, H = o.H || 520, SB = simbolSatuGaris(W, null), h = '', aks = '', atas = 62, bawah = o.beban ? 128 : 20, sempit = W < 700;
       o.i.forEach(function (x, i) {
         var cx = W * (i ? .6 : .12), lis = x[1], jr = (H - atas - bawah) / lis.length, wr = i ? B : K, isi = '';
-        h += arus(o.beban ? 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah + 20) + 'H' + (i ? W / 2 + 52 : W / 2 - 52) : 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah), wr, 5, 4, 6);
+        var jalan = o.beban ? 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah + 20) + 'H' + (i ? W / 2 + 52 : W / 2 - 52) : 'M' + cx + ' ' + (atas - 8) + 'V' + (H - bawah), mati = o.putus === i;
+        h += mati ? garis(jalan, S, 5, 'stroke-dasharray="10 12"') + garis('M' + (cx - 20) + ' ' + (atas - 2) + 'l40 40m0-40l-40 40', M, 9) : arus(jalan, wr, 5, 4, 6);
         isi += kotak(cx - 44, 8, W * .4, 42, N, wr, 21) + tl(cx - 44 + W * .2, 29, x[0], { u: 23, l: W * .36, b: 1, w: 800 });
         lis.forEach(function (q, k) { var y = atas + jr * (k + .5); isi += (SB[q[0]] || SB.cb)(cx, y, q[1]) + tl(cx + (q[0] === 'relai' ? 104 : 46), y, q[1], { a: 'start', u: 22, l: W * .4 - (q[0] === 'relai' ? 106 : 50), b: sempit ? 2 : 1 }); });
         aks += simpul(i, isi);

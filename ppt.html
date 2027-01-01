@@ -219,7 +219,7 @@
       if (s.lebar) return ['satu lebar', judul(s) + '<div class="lukisan"></div><p>' + ((s.p || [])[0] ? (s.p[0][0].length > 3 ? '<b>' + aman(s.p[0][0]) + '.</b> ' : '') + aman(s.p[0][1]) : '') + '</p>', function (r) { return gambar(r.querySelector('.lukisan'), s.g, true); }];
       var lb = s.ket ? esaLabelSimpul(s.g) : [];
       return ['adegan baru', '<div class="gambar"><div class="lukisan" style="height:100%"></div>' + '</div><div class="teks">' + judul(s) + (s.ket ? '<p class="ajak">Klik bagian gambar atau tombolnya</p><div class="pilih">' + lb.map(function (x, i) { return '<button type="button" data-v="' + i + '">' + aman(x) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div>' : (s.p || []).map(function (p, k) { return '<div class="isi muncul"' + tunda(k + 1) + '><b>' + aman(p[0]) + '</b><p>' + aman(p[1]) + '</p></div>'; }).join('')) + '</div>', function (r) {
-        if (s.ket) r.isiTerpanjang = terpanjang(lb.map(function (x, i) { return [x, s.ket[i]]; }));
+        if (s.ket) r.isiSemua = isian(lb.map(function (x, i) { return [x, s.ket[i]]; }));
         var pilih = s.ket ? function (i) { a.set(i); r.querySelectorAll('.pilih button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); r.querySelector('.isi').innerHTML = '<b>' + aman(lb[i]) + '</b><p>' + aman(s.ket[i]) + '</p>'; } : null;
         var a = gambar(r.querySelector('.lukisan'), s.g, false, pilih);
         if (pilih) { r.querySelectorAll('.pilih button').forEach(function (b, k) { b.onclick = function () { pilih(k); }; }); pilih(0); a.set(null); }
@@ -229,7 +229,7 @@
     // Beberapa keadaan yang gambarnya berganti lewat tombol.
     varian: function (s) {
       return ['adegan baru', '<div class="gambar"><div class="lukisan" style="height:100%"></div></div><div class="teks">' + judul(s) + '<div class="pilih">' + s.v.map(function (x, i) { return '<button type="button" data-v="' + i + '">' + aman(x[0]) + '</button>'; }).join('') + '</div><div class="isi" aria-live="polite"></div></div>', function (r) {
-        r.isiTerpanjang = terpanjang(s.v.map(function (x) { return [x[1], x[2]]; }));
+        r.isiSemua = isian(s.v.map(function (x) { return [x[1], x[2]]; }));
         var pilih = function (i) { r.querySelectorAll('.pilih button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); r.querySelector('.isi').innerHTML = '<b>' + aman(s.v[i][1]) + '</b><p>' + aman(s.v[i][2]) + '</p>'; gambar(r.querySelector('.lukisan'), s.v[i][3]); };
         r.querySelectorAll('.pilih button').forEach(function (b, k) { b.onclick = function () { pilih(k); }; }); pilih(0); return null;
       }];
@@ -263,12 +263,12 @@
     document.body.classList.toggle('tegak', tegak);
     document.documentElement.style.setProperty('--u', (tegak ? Math.min(w / 600, 1.4) : Math.min(w / 1340, h / 620)).toFixed(4) + 'px');
   }
-  function terpanjang(a) { return a.map(function (x) { return '<b>' + aman(x[0]) + '</b><p>' + aman(x[1]) + '</p>'; }).sort(function (x, y) { return y.length - x.length; })[0]; }
+  function isian(a) { return a.map(function (x) { return '<b>' + aman(x[0]) + '</b><p>' + aman(x[1]) + '</p>'; }); }
   // Teks panjang mengecil sendiri sampai muat; di HP slide boleh digulir.
   function pas(r) {
-    // Ukur dengan penjelasan terpanjang supaya ukuran huruf tidak berubah saat pilihan diganti.
-    var isi = r.querySelector('.isi'), lama = isi && r.isiTerpanjang ? isi.innerHTML : null;
-    if (lama !== null) isi.innerHTML = r.isiTerpanjang;
+    // Ukur dengan penjelasan tertinggi supaya ukuran huruf tidak berubah saat pilihan diganti.
+    var isi = r.querySelector('.isi'), lama = isi && r.isiSemua ? isi.innerHTML : null;
+    if (lama !== null) { var tt = 0, pj = ''; r.isiSemua.forEach(function (x) { isi.innerHTML = x; var t = isi.scrollHeight; if (t > tt) { tt = t; pj = x; } }); isi.innerHTML = pj; }
     pasUkur(r);
     if (lama !== null) isi.innerHTML = lama;
   }
