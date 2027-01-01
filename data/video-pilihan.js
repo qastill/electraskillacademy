@@ -5,10 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3K.15": { id: "NwKk8yimiyA", t: "How to Calculate Your COMPANY'S Carbon Footprint (Step-by-Step Guide!)", k: "Panduan bertahap menghitung jejak karbon perusahaan", n: "Sustainability with Jack", u: "https://www.youtube.com/@SustainabilityWithJack", b: "Inggris" },
-  "3K.17": { id: "8v_JRos2P64", t: "Introduction to the Global Reporting Initiative (GRI)", k: "Pengantar standar pelaporan keberlanjutan Global Reporting Initiative", n: "UN Global Compact Norge", u: "https://www.youtube.com/@unglobalcompactnorge9620", b: "Inggris" },
-  "3K.18": { id: "xLknCqxzNk8", t: "Compile your Corporate GHG Inventory to Prepare for Reporting Regulations", k: "Menyusun inventarisasi emisi korporat untuk persiapan pelaporan", n: "SCS Global Services", u: "https://www.youtube.com/@Scsglobalservices", b: "Inggris" },
-  "3L.03": { id: "4v892XDMjUs", t: "LFP or NCM? The EV Battery Choice That Changes Everything", k: "Perbandingan pilihan baterai kendaraan listrik LFP dan NCM", n: "The Future is Electric", u: "https://www.youtube.com/@TheFutureisElectric", b: "Inggris" },
   "3L.04": { id: "dnWtsp566j0", t: "RI Dorong Ekosistem Kendaraan Listrik dari Hulu hingga Hilir | IDX CHANNEL", k: "Dorongan ekosistem kendaraan listrik Indonesia dari hulu ke hilir", n: "IDX CHANNEL", u: "https://www.youtube.com/@IDXChannel", b: "Indonesia" },
   "3L.07": { id: "l0CThzSnoq0", t: "EV Charging Connectors Explained: Type 2 vs CCS vs CHAdeMO", k: "Perbandingan konektor pengisian Type 2, CCS, dan CHAdeMO", n: "Primetime EV", u: "https://www.youtube.com/@Primetimeev", b: "Inggris" },
   "3L.08": { id: "mg6y_g7-FOg", t: "Meet ISO 15118 - Open Communication Protocols for Electric Vehicles Smart Charging", k: "Pengenalan protokol komunikasi ISO 15118 untuk pengisian cerdas", n: "Switch", u: "https://www.youtube.com/@switchEVLondon", b: "Inggris" },
