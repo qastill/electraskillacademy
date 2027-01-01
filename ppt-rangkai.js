@@ -65,11 +65,11 @@
       return pasang(w, o, h, 'Alur: ' + nama(o, 1));
     },
     siklus: function (w, o) {
-      var W = o.W || 800, H = o.H || 520, n = o.i.length, rx = W * .36, ry = H * .34, h = '', u = n > 4 ? 104 : 126, z = ZAT[o.z] || E;
-      var d = 'M' + W / 2 + ' ' + (H / 2 - ry) + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + 2 * ry + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + -2 * ry;
+      var W = o.W || 800, H = o.H || 520, n = o.i.length, rx = W * .36, ry = H * .32, tg = H / 2 - 11, h = '', u = n > 4 ? 104 : 126, z = ZAT[o.z] || E;
+      var d = 'M' + W / 2 + ' ' + (tg - ry) + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + 2 * ry + 'a' + rx + ' ' + ry + ' 0 0 1 0 ' + -2 * ry;
       h += arus(d, z, 10, 9, 8);
-      if (o.c) h += gb(o.c[0], W / 2, H / 2 - 18, 120) + tl(W / 2, H / 2 + 62, o.c[1], { u: 25, l: 250, f: E });
-      o.i.forEach(function (x, i) { var a = i / n * Math.PI * 2 - Math.PI / 2, cx = W / 2 + rx * Math.cos(a), cy = H / 2 + ry * Math.sin(a); h += simpul(i, '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + u * .62 + '" fill="' + D + '" stroke="' + S + '" stroke-width="3"/>' + gb(x[0], cx, cy - 13, u * .68) + kotak(cx - 96, cy + u * .32, 192, x[1].length > 13 ? 58 : 42, N, S, 12) + tl(cx, cy + u * .32 + (x[1].length > 13 ? 29 : 21), x[1], { u: 22, l: 180, b: 2 })); });
+      if (o.c) h += gb(o.c[0], W / 2, tg - 18, 120) + tl(W / 2, tg + 62, o.c[1], { u: 25, l: 250, f: E });
+      o.i.forEach(function (x, i) { var a = i / n * Math.PI * 2 - Math.PI / 2, cx = W / 2 + rx * Math.cos(a), cy = tg + ry * Math.sin(a); h += simpul(i, '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + u * .62 + '" fill="' + D + '" stroke="' + S + '" stroke-width="3"/>' + gb(x[0], cx, cy - 13, u * .68) + kotak(cx - 96, cy + u * .32, 192, x[1].length > 13 ? 58 : 42, N, S, 12) + tl(cx, cy + u * .32 + (x[1].length > 13 ? 29 : 21), x[1], { u: 22, l: 180, b: 2 })); });
       return pasang(w, o, h, 'Siklus: ' + nama(o, 1));
     },
     pusat: function (w, o) {
@@ -141,7 +141,7 @@
     },
     gelombang: function (w, o) {
       var W = o.W || 800, H = o.H || 520, m = o.m || 'satu', cy = H / 2, am = H * .3, id = 'k' + Math.random().toString(36).slice(2, 8), pj = 260, h = '', L = W + pj * 2;
-      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut || 60, .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, S]], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
+      var f = { satu: [[0, 1, K]], tiga: [[0, 1, M], [120, 1, K], [240, 1, B]], geser: [[0, 1, K], [o.sudut || 60, o.sama ? 1 : .72, B]], harmonik: [[0, 1, '#8f9bb8'], ['h', 1, K]], kedip: [['s', 1, K]], naik: [['n', 1, K]], dc: [['d', 1, K], [0, .6, S]], pwm: [['p', 1, T], [0, .9, K]], putus: [['0', 1, K]] }[m] || [[0, 1, K]];
       var lk = function (z) { var d = '', a = am * z[1]; for (var x = 0; x <= L; x += 4) { var t = x / pj * 2 * Math.PI, y; if (z[0] === 'h') y = Math.sin(t) + .3 * Math.sin(5 * t) + .16 * Math.sin(7 * t); else if (z[0] === 'd') y = .6; else if (z[0] === 'p') y = (Math.sin(t) > (((x / 26) % 1) * 2 - 1) ? 1 : -1); else y = Math.sin(t - (typeof z[0] === 'number' ? z[0] * Math.PI / 180 : 0)); d += (x ? 'L' : 'M') + x + ' ' + r1(cy - y * a); } return d; };
       if (/^(kedip|naik|putus)$/.test(m)) { var dd = '', sk = m === 'kedip' ? .4 : m === 'naik' ? 1.38 : 0; for (var x = 0; x <= W; x += 3) { var di = x > W * .36 && x < W * .66; dd += (x ? 'L' : 'M') + x + ' ' + r1(cy - Math.sin(x / 100 * 2 * Math.PI) * am * .72 * (di ? sk : 1)); } h += kotak(W * .36, 40, W * .3, H - 110, 'rgba(255,107,87,.14)', '', 8) + garis('M0 ' + cy + 'H' + W, S, 3) + garis(dd, K, 6, 'pathLength="1" class="lukis"') + '<circle r="10" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="' + dd + '" calcMode="linear"/></circle>'; }
       else { h += '<clipPath id="' + id + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#' + id + ')">' + garis('M0 ' + cy + 'H' + W, S, 3); f.forEach(function (z) { h += '<g class="lari">' + garis(lk(z), z[2], 7) + '</g>'; }); h += '</g>'; }
@@ -188,8 +188,8 @@
     bumi: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, y0 = 176, jr = (H - y0) / n, wn = { tanah: '#6e5136', kedap: '#5a6280', pori: '#c08a52', panas: '#c9563a', air: '#2f6ea8', garam: '#8a93a8', batu: '#4b4238' }, z = ZAT[o.z] || B, h = kotak(0, 0, W, y0, '#23406b', '', 14) + kotak(0, y0 - 8, W, 14, '#4fb477', '', 0), xs = o.arah === 'dua' ? [W * .4, W * .6] : [W * .5];
       o.i.forEach(function (x, i) { h += simpul(i, kotak(0, y0 + i * jr, W, jr + 1, wn[x[2]] || ['#6e5136', '#5a6280', '#c08a52', '#c9563a'][i % 4], '', 0) + (x[2] === 'pori' || x[2] === 'panas' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return '<circle class="kd" style="animation-delay:-' + k * .3 + 's" cx="' + (40 + k * 78) + '" cy="' + (y0 + i * jr + jr * (k % 2 ? .3 : .75)) + '" r="6" fill="' + z + '" opacity=".6"/>'; }).join('') : '') + kotak(12, y0 + (i + .5) * jr - 32, W * .3, 64, 'rgba(13,18,34,.78)', '', 12) + tl(12 + W * .15, y0 + (i + .5) * jr, x[0], { u: 24, l: W * .28, b: 2 }) + (x[1] ? kotak(W * .7 - 12, y0 + (i + .5) * jr - 32, W * .3, 64, 'rgba(13,18,34,.78)', '', 12) + tl(W * .85 - 12, y0 + (i + .5) * jr, x[1], { u: 21, l: W * .28, b: 2, w: 500, f: '#dfe4f0' }) : '')); });
-      xs.forEach(function (x, k) { var turun = o.arah === 'turun' || (o.arah === 'dua' && k === 1), a = y0 - 26, b = H - jr * .42; h += kotak(x - 13, a, 26, b - a, A, '', 5) + kotak(x - 7, a, 14, b - a, N, '', 3) + arus(turun ? 'M' + x + ' ' + a + 'V' + b : 'M' + x + ' ' + b + 'V' + a, o.arah === 'dua' && k === 1 ? B : z, 5, 3, 6, true); });
-      var at = o.atas || [['sumur', 'Kepala sumur']], aw = W / at.length; at.forEach(function (x, i) { var cx = aw * (i + .5); h += gb(x[0], cx, 76, 128) + tl(cx + 72, 40, x[1], { a: 'start', u: 23, l: aw / 2 - 74, b: 3 }); });
+      if (o.arah) xs.forEach(function (x, k) { var turun = o.arah === 'turun' || (o.arah === 'dua' && k === 1), a = y0 - 26, b = H - jr * .42; h += kotak(x - 13, a, 26, b - a, A, '', 5) + kotak(x - 7, a, 14, b - a, N, '', 3) + arus(turun ? 'M' + x + ' ' + a + 'V' + b : 'M' + x + ' ' + b + 'V' + a, o.arah === 'dua' && k === 1 ? B : z, 5, 3, 6, true); });
+      var at = o.atas || (o.arah ? [['sumur', 'Kepala sumur']] : []), aw = W / at.length; at.forEach(function (x, i) { var cx = aw * (i + .5); h += gb(x[0], cx, 76, 128) + tl(cx + 72, 40, x[1], { a: 'start', u: 23, l: aw / 2 - 74, b: 3 }); });
       return pasang(w, o, h, 'Penampang bawah tanah: ' + nama(o, 0));
     },
     energi: function (w, o) {
@@ -246,7 +246,7 @@
       return pasang(w, o, h, 'Daftar periksa: ' + o.i.join(', '));
     },
     rumus: function (w, o) {
-      var W = o.W || 800, H = o.H || 520, it = [o.hasil, '='].concat(o.i), blok = it.filter(function (x) { return typeof x !== 'string'; }).length, op = it.length - blok, baris2 = blok > 3 && W / H < 2.2, h = '', bw = Math.min(200, (W - 30 - (baris2 ? 92 : op * 46)) / (baris2 ? 3 : blok));
+      var W = o.W || 800, H = o.H || 520, it = [o.hasil, '='].concat(o.i), blok = it.filter(function (x) { return typeof x !== 'string'; }).length, op = it.length - blok, baris2 = blok > 3 && W / H < 2.2, h = '', bw = Math.min(200, (W - 30 - (baris2 ? op - 1 : op) * 46) / (baris2 ? blok - 1 : blok));
       var gambar = function (a, y, i0) { var l = a.reduce(function (s, x) { return s + (typeof x === 'string' ? 46 : bw); }, 0), x0 = (W - l) / 2; a.forEach(function (x, k) { if (typeof x === 'string') { h += muncul(i0 + k, tl(x0 + 23, y, x, { u: 52, w: 800, f: E })); x0 += 46; } else { var utama = i0 + k === 0; h += muncul((i0 + k) * 1.4, kotak(x0 + 5, y - 104, bw - 10, 208, utama ? '#17352f' : D, utama ? T : S, 20) + (x[2] ? gb(x[2], x0 + bw / 2, y - 46, 86) : '') + tl(x0 + bw / 2, x[2] ? y + 24 : y - 24, x[0], { u: x[2] ? 36 : 48, l: bw - 22, b: 1, w: 800, f: utama ? K : P }) + tl(x0 + bw / 2, y + 70, x[1], { u: 21, l: bw - 22, b: 2, w: 500, f: R })); x0 += bw; } }); };
       if (baris2) { gambar(it.slice(0, 2), H * .24, 0); gambar(it.slice(2), H * .74, 2); } else gambar(it, H / 2 - (o.c ? 24 : 0), 0);
       if (o.c && !baris2) h += tl(W / 2, H - 60, o.c, { u: 26, l: W - 60, b: 2, w: 600, f: E });

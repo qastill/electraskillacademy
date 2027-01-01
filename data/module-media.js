@@ -690,7 +690,7 @@ window.MODULE_MEDIA = {
 });
 
 // PPT bergerak buatan sendiri: isinya data/ppt/<kode>.json, ditampilkan /ppt.html.
-'3P.02 3Q.04 3Q.05 3Q.06 3Q.07 3Q.08 3Q.09 3Q.10 3Q.11 3Q.13 3Q.15 3Q.17 3V.02 4Q.01 4Q.02 4Q.03 4Q.04 4Q.05 4Q.06 4Q.13'.split(' ').forEach(code => {
+'3D.01 3D.03 3D.04 3D.05 3D.06 3D.07 3D.08 3D.09 3D.10 3D.12 3D.16 3P.02 3Q.04 3Q.05 3Q.06 3Q.07 3Q.08 3Q.09 3Q.10 3Q.11 3Q.13 3Q.15 3Q.17 3V.02 4D.01 4D.02 4D.04 4D.07 4D.08 4D.09 4D.11 4Q.01 4Q.02 4Q.03 4Q.04 4Q.05 4Q.06 4Q.13 5D.06 5D.07 5D.13 5D.14'.split(' ').forEach(code => {
   if (!MODULE_MEDIA[code]) MODULE_MEDIA[code] = {};
   if (!MODULE_MEDIA[code].slideUrl) MODULE_MEDIA[code].slideUrl = '/ppt.html?m=' + code;
 });
