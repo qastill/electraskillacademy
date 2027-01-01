@@ -61,9 +61,13 @@ try { ({ chromium } = await import('/opt/node22/lib/node_modules/playwright/inde
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const hasil = [];
 const cek = (nama, ok, info = '') => hasil.push([nama, !!ok, info]);
-const contoh = kode.find((k) => k.startsWith('3Q')) || kode[0];
+// Video Electra menggantikan video kanal lain satu per satu, jadi contohnya disimpan
+// di tests/contoh-video-luar.json dan dipasang ke halaman. Cara menampilkannya tetap
+// diuji karena modul baru mulai dengan video kanal lain.
+const LUAR = JSON.parse(baca('tests/contoh-video-luar.json'));
+const contoh = '3Q.04';
 const { track, level } = c.esaTempatModul(contoh);
-const berbayar = tampil.find(electra);
+const berbayar = tampil.find((k) => electra(k) && !LUAR[k]);
 const tB = c.esaTempatModul(berbayar);
 
 await Promise.all([['laptop', { width: 1366, height: 820 }], ['ponsel', { width: 390, height: 844 }]].map(async ([nama, viewport]) => {
@@ -84,21 +88,22 @@ await Promise.all([['laptop', { width: 1366, height: 820 }], ['ponsel', { width:
   await p.goto(URL_, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof window.openModul === 'function' || typeof openModul === 'function');
   await p.evaluate(() => new Promise((r) => { esaLoadYoutubeMap(r); }));
+  await p.evaluate((l) => { for (const k in l) { delete ESA_VIDEO_ELECTRA[k]; ESA_VIDEO_PILIHAN[k] = l[k]; } }, LUAR);
   await p.evaluate(([k, t, l]) => openModul(k, t, l), [contoh, track, level]);
   await p.waitForSelector('.vp-info');
   const v = await p.evaluate(() => ({ src: document.querySelector('#view-modul iframe[src*="youtube"]')?.src || '', teks: document.querySelector('.vp-info').innerText, kanal: document.querySelector('.vp-sumber a').href, lebar: document.documentElement.scrollWidth - innerWidth }));
-  cek(`${nama}: video pilihan ${contoh} terbuka tanpa akses berbayar`, v.src.includes(P[contoh].id) && v.src.includes('youtube-nocookie'), v.src);
-  cek(`${nama}: kanal pembuat dan statusnya disebut`, v.teks.includes(P[contoh].n) && v.kanal === P[contoh].u && /Bukan video Electra/.test(v.teks), v.teks);
+  cek(`${nama}: video pilihan ${contoh} terbuka tanpa akses berbayar`, v.src.includes(LUAR[contoh].id) && v.src.includes('youtube-nocookie'), v.src);
+  cek(`${nama}: kanal pembuat dan statusnya disebut`, v.teks.includes(LUAR[contoh].n) && v.kanal === LUAR[contoh].u && /Bukan video Electra/.test(v.teks), v.teks);
   cek(`${nama}: halaman tidak melebar`, v.lebar <= 1, String(v.lebar));
 
   // Jalur bermateri: sampul modul menutup pemutar, satu klik langsung memutar.
   for (const k of ['4F.32', '4Y.04', '3R.07', '4F.20']) {
     const t = c.esaTempatModul(k);
     await p.evaluate(([x, a, l]) => openModul(x, a, l), [k, t.track, t.level]);
-    await p.waitForFunction((n) => document.querySelector('.vp-sumber a')?.innerText === n, P[k].n);
+    await p.waitForFunction((n) => document.querySelector('.vp-sumber a')?.innerText === n, LUAR[k].n);
     if (await p.locator('#video-player-wrap .esa-vid-sampul').count()) await p.click('#video-player-wrap .esa-vid-sampul');
     const m = await p.evaluate(() => ({ src: document.querySelector('#video-player-wrap iframe')?.src || '', teks: document.querySelector('.vp-sumber').innerText }));
-    cek(`${nama}: ${k} terbuka tanpa akses berbayar dan menyebut kanalnya`, m.src.includes(P[k].id) && m.teks.includes(P[k].n) && !/undefined/.test(m.teks) && /Bahasa/.test(m.teks) === !!P[k].b, JSON.stringify(m));
+    cek(`${nama}: ${k} terbuka tanpa akses berbayar dan menyebut kanalnya`, m.src.includes(LUAR[k].id) && m.teks.includes(LUAR[k].n) && !/undefined/.test(m.teks) && /Bahasa/.test(m.teks) === !!LUAR[k].b, JSON.stringify(m));
   }
 
   const kunci = await p.evaluate(([k, l]) => esaModuleLocked(k, l), [berbayar, tB.level]);
