@@ -56,7 +56,7 @@ cek(!peran.some((p) => p.lab.some((l) => /^(volta|es)-/.test(l))), 'lab utama pe
 
 // Pemakaian bersama skrip
 const html = baca('index.html');
-cek(/academy-labs\.js\?v=16/.test(html) && /praktik-katalog\.js\?v=5/.test(html) && /academy-labs\.css\?v=7/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
+cek(/academy-labs\.js\?v=17/.test(html) && /praktik-katalog\.js\?v=5/.test(html) && /academy-labs\.css\?v=7/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
 cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'lab yang masuk transkrip sertifikat hanya lab utama');
 
 if (process.env.ESA_URL) {

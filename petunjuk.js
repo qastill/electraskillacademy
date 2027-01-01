@@ -1,7 +1,7 @@
 /* Petunjuk langkah berikutnya: tepat satu tanda yang berdenyut pelan per layar,
  * supaya peserta selalu tahu apa yang harus diklik.
  *
- *   - layar Teori/Praktik/Proyek : kartu Teori, atau tombol sertifikat bila tuntas;
+ *   - layar Teori/Praktik        : kartu Teori, atau tombol sertifikat bila tuntas;
  *   - layar pilih peran          : peran yang sedang berjalan;
  *   - daftar modul Teori         : modul wajib pertama yang belum lulus;
  *   - halaman modul              : Video → Materi → Quiz → Modul Berikutnya.
@@ -25,6 +25,7 @@
       tujuan = list.querySelector('.jl-kartu-bagian[data-bagian="teori"]');
       if (o.langkah === 'bagian' && o.selesai) {
         var s = list.querySelector('.jl-pg-buka');
+        if (s && !s.offsetWidth) s = list.querySelector('.kl-lencana.is-lulus'); // di HP hanya lencananya yang tampil
         if (s) s.classList.add('esa-denyut');
       } else if (tujuan) (tujuan.querySelector('.jl-nama') || tujuan).appendChild(tanda(o.mulai ? 'Mulai di sini' : 'Lanjutkan'));
     } else if (o.langkah === 'pilih' || o.langkah === 'tahap') {

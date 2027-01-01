@@ -55,6 +55,8 @@ async function buka(opsi, bagian, siapkan) {
   await p.evaluate((l) => esaJalurKe('bagian', { level: l }), lv);
   await p.waitForTimeout(150);
   await p.click(`.jl-kartu-bagian[data-bagian="${bagian}"]`);
+  // Sambutan bagian ini dijaga tests/pemandu.test.mjs; di sini dilewati seperti menekan Lewati.
+  await p.click('.smb-lewati'); await p.waitForFunction(() => !document.querySelector('.smb'));
   await p.waitForTimeout(300);
   await p.locator('.crs-thumb:visible, .catalog-art--sampul:visible').first().scrollIntoViewIfNeeded().catch(() => {});
   await p.waitForTimeout(1800);

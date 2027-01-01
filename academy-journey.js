@@ -75,7 +75,6 @@
   const IKON = {
     teori: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A1.5 1.5 0 0 1 3 16.5v-11Z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-11Z"/></svg>',
     praktik: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>',
-    proyek: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v12A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 5H16"/><path d="m9 13 2.2 2.2L15.5 11"/></svg>',
     panah: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     kembali: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
   };
@@ -135,13 +134,14 @@
     </section>`;
   };
 
-  // Kartu Teori, Praktik, atau Proyek. k = { bagian, judul, meta, aksi, nonaktif,
+  // Kartu Teori atau Praktik (adegannya: halaman-peran.js). k = { trackId, bagian, judul, desc, meta, aksi, nonaktif,
   // progres (keluaran esaJalurProgresBagian: pie di kanan kartu) }
   window.esaJalurKartuBagian = k => `
     <button type="button" class="jl-kartu jl-kartu-bagian" data-bagian="${esc(k.bagian)}"${k.nonaktif ? ' disabled' : ` onclick="${k.aksi}"`}>
-      <span class="jl-ikon">${IKON[k.bagian] || ''}</span>
+      ${window.esaAdeganBagian ? window.esaAdeganBagian(k.bagian, k.trackId) : ''}
       <span class="jl-isi">
         <span class="jl-nama">${esc(k.judul)}</span>
+        ${k.desc ? `<span class="jl-desc">${esc(k.desc)}</span>` : ''}
         <span class="jl-meta">${k.meta}</span>
       </span>
       ${k.progres ? pie(k.progres) : `<span class="jl-panah">${IKON.panah}</span>`}
@@ -192,24 +192,18 @@
       <span class="jl-pie-rinci">${esc(o.rinci)}</span>
     </div>`;
   };
-  // Teori menentukan sertifikat pelatihan (semua kuis modul lulus). Praktik dan
-  // Proyek akhir pengayaan: progresnya tampil, tetapi tidak menahan sertifikat.
+  // Teori menentukan sertifikat pelatihan (semua kuis modul lulus). Praktik
+  // pengayaan: progresnya tampil, tetapi tidak menahan sertifikat.
   const bagianProgres = st => {
     const b = [{ nama: 'Teori', persen: st.modul.length ? st.modulLulus / st.modul.length * 100 : 0, rinci: `${st.modulLulus}/${st.modul.length} kuis lulus` }];
     if (st.lab.length) b.push({ nama: 'Praktik', persen: st.labSelesai / st.lab.length * 100, rinci: `${st.labSelesai}/${st.lab.length} lab` });
     else b.push({ nama: 'Praktik', mati: true, rinci: 'Lab disiapkan' });
-    if (st.proyek) {
-      const k = st.proyek.kriteria.length;
-      // Rubrik penuh belum berarti selesai: peserta masih harus menyatakannya.
-      b.push({ nama: 'Proyek akhir', persen: st.proyek.selesai ? 100 : Math.min(99, k ? st.proyek.terpenuhi / k * 100 : 0),
-        rinci: st.proyek.selesai ? 'Selesai' : st.proyek.terpenuhi === k && k ? 'Nyatakan selesai' : `${st.proyek.terpenuhi}/${k} kriteria` });
-    }
     return b;
   };
-  // Pie untuk tiap kartu bagian: { teori, praktik, proyek }.
+  // Pie untuk tiap kartu bagian: { teori, praktik }.
   window.esaJalurProgresBagian = st => {
     const b = bagianProgres(st), o = {};
-    b.forEach(x => { o[{ Teori: 'teori', Praktik: 'praktik', 'Proyek akhir': 'proyek' }[x.nama]] = x; });
+    b.forEach(x => { o[{ Teori: 'teori', Praktik: 'praktik' }[x.nama]] = x; });
     return o;
   };
   // Sesudah semua kuis lulus: satu baris dengan tombol sertifikat.
@@ -245,11 +239,10 @@
   // Format baku halaman kursus: tujuan, untuk siapa, prasyarat, isi, jam
   // belajar, cara lulus, sertifikat. Di layar peran tampil sebagai satu baris
   // fakta singkat (supaya tetap satu layar); rinciannya dibuka di dialog.
-  // Jam belajar: 1 JP = 45 menit. Lab memakai durasi di daftar lab; proyek
-  // akhir memakai perkiraan per jenjang dan ditulis sebagai perkiraan.
+  // Jam belajar: 1 JP = 45 menit. Lab memakai durasi di
+  // daftar lab.
   // ------------------------------------------------------------------
   const MENIT_JP = 45;
-  const JAM_PROYEK = { P: 6, E: 10, A: 16 };
   const JAM_PER_MINGGU = 5;
   const SASARAN = {
     P: 'Teknisi, lulusan SMK/D3, atau pekerja lapangan yang ingin bekerja sebagai {peran}.',
@@ -272,19 +265,18 @@
     const lab = (o.labs || []).map(l => ({ id: l.id, nama: l.nama, menit: menitLab(l.id) }));
     const jamTeori = jp * MENIT_JP / 60;
     const jamLab = lab.reduce((n, l) => n + l.menit, 0) / 60;
-    const jamProyek = t.proyek ? (JAM_PROYEK[t.jenjang] || 8) : 0;
-    const jam = jamTeori + jamLab + jamProyek;
+    const jam = jamTeori + jamLab;
     const urut = ['P', 'E', 'A'];
     const sebelum = (o.peran || []).filter(p => p.id !== t.id && urut.indexOf(p.jenjang) === urut.indexOf(t.jenjang) - 1);
     const r = {
       kunci: `${o.trackId}_${o.levelId}`, trackId: o.trackId, levelId: o.levelId, judul: t.name, akademi: o.akademi || '',
       jenjang: (window.ESA_JENJANG || {})[t.jenjang] || '', untuk: o.untuk || t.untuk || '',
-      tujuan: unit.map(u => u.nama), proyek: t.proyek || '',
+      tujuan: unit.map(u => u.nama),
       sasaran: (SASARAN[t.jenjang] || SASARAN.E).replace('{peran}', t.name),
       prasyarat: sebelum.length ? `Disarankan sudah menuntaskan peran ${sebelum.map(p => p.name).join(' atau ')}, atau punya pengalaman setara.`
         : unit.length ? 'Tidak ada. Kalau dasarnya belum kuat, mulai dari peran pertama di Academy ini.'
         : 'Tidak ada syarat formal. Pengalaman kerja di bidang ini membantu.',
-      unit: unit.length, modul: (o.modules || []).length, jp, lab, jamTeori, jamLab, jamProyek, jam,
+      unit: unit.length, modul: (o.modules || []).length, jp, lab, jamTeori, jamLab, jam,
       minggu: Math.max(1, Math.ceil(jam / JAM_PER_MINGGU)),
       paket: !!o.paket,
       peranLain: (o.peran || []).filter(p => p.id !== t.id).map(p => ({ id: p.id, nama: p.name, jenjang: (window.ESA_JENJANG || {})[p.jenjang] || '' }))
@@ -299,7 +291,7 @@
   // situasi → jawaban singkat → hasil kerja → cara kerja → untuk siapa →
   // acuan → contoh hitung → FAQ → pelatihan terkait. Teks per Academy ada di
   // /data/program-peran.js (dimuat saat halaman detail dibuka); angka jam,
-  // unit, lab, dan proyek dihitung dari kurikulum di atas.
+  // unit, dan lab dihitung dari kurikulum di atas.
   const _acuanAkademi = t => ((window.ESA_KURIKULUM || {}).academy || {})[t]?.acuan || '';
   // Acuan singkat dari teks acuan kurikulum: dua nomor pertama beserta
   // jenisnya (SKKNI, PP, Permenaker). Bila teks diawali "Tidak ada", kotak
@@ -326,9 +318,8 @@
   const metodeTeks = (r, panjang) => {
     const bagian = ['video', 'materi baca', 'kuis per modul'];
     if (r.lab.length) bagian.push(`${r.lab.length} lab simulasi`);
-    if (r.proyek) bagian.push('proyek akhir');
     return panjang ? `Belajar mandiri daring: ${bagian.join(', ')}. Lab berjalan langsung di peramban.`
-      : ['Mandiri daring', r.lab.length ? `${r.lab.length} lab` : '', r.proyek ? 'proyek' : ''].filter(Boolean).join(' · ');
+      : ['Mandiri daring', r.lab.length ? `${r.lab.length} lab` : ''].filter(Boolean).join(' · ');
   };
   const sertifikatTeks = (r, panjang) => panjang
     ? `Sertifikat penyelesaian pelatihan Electra, mencantumkan nilai akhir, predikat, jumlah JP, dan kode QR untuk verifikasi. Ini bukan sertifikat kompetensi BNSP${r.paket ? ' atau sertifikat auditor terdaftar' : ''}, dan Electra bukan lembaga sertifikasi.`
@@ -389,8 +380,7 @@
       [`Pelajari ${r.unit ? `${r.unit} unit kerja` : `${r.modul} modul`}`, `${r.modul} modul berisi video, materi baca, dan kuis.${r.tujuan.length ? ' Unit kerjanya: ' + r.tujuan.join('; ') + '.' : ''}`],
       ['Lulus kuis tiap modul', 'Sepuluh soal per modul, skor minimal 70. Begitu semua kuis modul lulus, sertifikat penyelesaian langsung terbit dan bisa diverifikasi.'],
       r.lab.length ? [`Perdalam dengan ${r.lab.length} lab (pengayaan)`, `Di bagian Praktik: ${r.lab.map(l => l.nama).filter(Boolean).join(', ')}. Centang langkahnya dan jawab dua soal bukti paham di tiap lab.`]
-        : ['Latih di bagian Praktik (pengayaan)', 'Pakai lab dan kalkulator bidang ini untuk mencoba angka sendiri.'],
-      ...(r.proyek ? [['Susun proyek akhir (pengayaan)', `${r.proyek}. Centang rubriknya sampai penuh; hasilnya ikut tercatat di transkrip sertifikat dan bisa kamu pakai sebagai portofolio.`]] : [])
+        : ['Latih di bagian Praktik (pengayaan)', 'Pakai lab dan kalkulator bidang ini untuk mencoba angka sendiri.']
     ];
     const contoh = P.contoh ? `<div class="jl-contoh"><span class="jl-contoh-tanda">Contoh</span>
         <h4>${esc(P.contoh.judul)}</h4><p>${esc(P.contoh.soal)}</p>
@@ -405,7 +395,7 @@
         <dl class="jl-program-grid jl-program-grid-terang">
           <div><dt>Acuan</dt><dd>${esc(acuanSingkat(r))}</dd></div>
           <div><dt>Metode</dt><dd>${esc(metodeTeks(r, true))}</dd></div>
-          <div><dt>Durasi</dt><dd><b>± ${fmtJam(r.jam)} jam</b>: teori ${r.jp} JP (${fmtJam(r.jamTeori)} jam, 1 JP = ${MENIT_JP} menit)${r.lab.length ? `, lab ${fmtJam(r.jamLab)} jam` : ''}${r.jamProyek ? `, proyek akhir ± ${r.jamProyek} jam (perkiraan)` : ''}. Sekitar ${r.minggu} minggu dengan ${JAM_PER_MINGGU} jam per minggu.</dd></div>
+          <div><dt>Durasi</dt><dd><b>± ${fmtJam(r.jam)} jam</b>: teori ${r.jp} JP (${fmtJam(r.jamTeori)} jam, 1 JP = ${MENIT_JP} menit)${r.lab.length ? `, lab ${fmtJam(r.jamLab)} jam` : ''}. Sekitar ${r.minggu} minggu dengan ${JAM_PER_MINGGU} jam per minggu.</dd></div>
           <div><dt>Sertifikat</dt><dd>${esc(sertifikatTeks(r, true))}</dd></div>
         </dl></div>
       </details>
@@ -423,7 +413,7 @@
 
   // Kepala langkah materi: tombol kembali, judul, dan sakelar Teori/Praktik
   // supaya peserta bisa berpindah tanpa kembali ke layar pilihan.
-  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik, proyek?} (aksi) }
+  // o = { judul, eyebrow, kembali: {label, aksi}, bagian, sakelar: {teori, praktik} (aksi) }
   // Bagian ("· Teori") tetap terbaca pembaca layar, tetapi di layar cukup sakelarnya.
   const judulKepala = o => {
     const i = o.sakelar && o.bagian !== 'program' ? o.judul.lastIndexOf(' · ') : -1;
@@ -435,7 +425,7 @@
       <button type="button" class="jl-kembali jl-kembali-terang" onclick="${o.kembali.aksi}">${IKON.kembali}<span>${esc(o.kembali.label)}</span></button>
       <div class="jl-kepala-teks"><span class="journey-eyebrow">${esc(o.eyebrow || '')}</span><h2 id="jl-judul" tabindex="-1">${judulKepala(o)}</h2></div>
       ${o.sakelar ? `<div class="jl-sakelar" role="group" aria-label="Pindah bagian">
-        ${['teori', 'praktik', ...(o.sakelar.proyek ? ['proyek'] : [])].map(b => `<button type="button" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik', proyek: 'Proyek' }[b]}</span></button>`).join('')}
+        ${['teori', 'praktik'].map(b => `<button type="button" data-bagian="${b}" class="${o.bagian === b ? 'is-active' : ''}" aria-pressed="${o.bagian === b}"${o.sakelar[b] ? ` onclick="${o.sakelar[b]}"` : ' disabled'}>${IKON[b]}<span>${{ teori: 'Teori', praktik: 'Praktik' }[b]}</span></button>`).join('')}
       </div>` : ''}
     </header>`;
 })();

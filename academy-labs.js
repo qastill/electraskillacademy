@@ -424,6 +424,14 @@
     const semua = kumpulkan(trackId, levelId);
     return semua.length + Math.min(BATAS, kumpulkanPengayaan(trackId, levelId, semua).length);
   };
+  // Lab yang tampil di halaman Praktik, urut dari tingkat Dasar; dipakai
+  // pemandu.js untuk menjelaskan isinya sebelum peserta memilih.
+  window.esaAcademyPracticeDaftar = (trackId, levelId) => {
+    const semua = kumpulkan(trackId, levelId);
+    return [...semua.slice(0, BATAS), ...kumpulkanPengayaan(trackId, levelId, semua).slice(0, BATAS)]
+      .map((l) => ({ id: l.id, nama: l.nama, tingkat: tingkatLab(l), selesai: labSelesai(l.id) }))
+      .sort((a, b) => TINGKAT.indexOf(a.tingkat) - TINGKAT.indexOf(b.tingkat));
+  };
   window.esaAcademyPengayaan = (trackId, levelId) => kumpulkanPengayaan(trackId, levelId, kumpulkan(trackId, levelId));
   window.ESA_PENGAYAAN_PERAN = PENGAYAAN;
 

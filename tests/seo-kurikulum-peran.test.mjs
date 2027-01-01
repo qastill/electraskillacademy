@@ -6,8 +6,8 @@
 // aplikasi, pengunjung dijanjikan sesuatu yang tidak akan mereka temui. Yang
 // dijaga:
 //   1. sumber: tools/peran-data.mjs membaca data yang sama dengan aplikasi
-//      (jumlah peran, status A/B/C, tiga bagian peran, bagian opsional);
-//   2. halaman jalur: setiap peran, unit kerja, proyek akhir, dan skema yang
+//      (jumlah peran, status A/B/C, dua bagian peran, bagian opsional);
+//   2. halaman jalur: setiap peran, unit kerja, dan skema yang
 //      ada di data tertulis di halaman, lengkap dengan catatan bahwa Electra
 //      bukan lembaga sertifikasi;
 //   3. kejujuran status: peran yang belum ada uji terbukanya tidak ditulis
@@ -18,7 +18,7 @@
 //      bertahap yang juga sudah diganti: tahap bersama di depan peran, lima
 //      modul K3 sebagai syarat sertifikat, dan bagian Sertifikasi di aplikasi.
 //      Sekarang tiap jalur langsung berisi peran kerja; tiap peran berisi
-//      Teori, Praktik, dan Proyek akhir. Modul opsional disembunyikan dari
+//      Teori dan Praktik. Modul opsional disembunyikan dari
 //      situs, jadi halaman publik tidak menawarkannya;
 //   5. angka: jumlah modul di halaman sama dengan jumlah modul yang tampil.
 //
@@ -93,7 +93,7 @@ console.log('Halaman SEO vs kurikulum per peran');
 uji('peran-data membaca data yang sama dengan aplikasi', () => {
   assert.equal(RINGKAS.peran, 75, 'jumlah peran di seluruh kurikulum');
   assert.equal(RINGKAS.siap.A + RINGKAS.siap.B + RINGKAS.siap.C, RINGKAS.peran, 'setiap peran punya status');
-  assert.deepEqual([...SUSUNAN.bagian], ['Teori', 'Praktik', 'Proyek akhir'], 'tiga bagian tiap peran');
+  assert.deepEqual([...SUSUNAN.bagian], ['Teori', 'Praktik'], 'dua bagian tiap peran');
   assert.equal(SUSUNAN.tampilOpsional, false, 'halaman publik ditulis untuk kurikulum yang hanya berisi modul unit kerja');
   // Tidak ada tahap bersama: jalur tidak lagi membawa modul fondasi wajib.
   const s1 = peranJalur('S1');
@@ -111,7 +111,7 @@ const dariTemplat = siap.filter((t) => t.levels.length === 4);
 assert.ok(dariTemplat.length >= 7, 'minimal 7 jalur dibangun dari templat');
 
 for (const t of dariTemplat) {
-  uji(`jalur/${t.slug}: peran, unit kerja, proyek, dan skema dari data`, () => {
+  uji(`jalur/${t.slug}: peran, unit kerja, dan skema dari data`, () => {
     const html = baca(`jalur/${t.slug}/index.html`);
     const isi = teks(html);
     const j = peranJalur(t.id);
@@ -120,7 +120,6 @@ for (const t of dariTemplat) {
       assert.ok(isi.includes(p.nama), `nama peran "${p.nama}" tertulis`);
       assert.ok(isi.includes(`${p.modul} modul · ${p.jp} JP`), `jumlah modul dan JP peran "${p.nama}"`);
       for (const u of p.unit) assert.ok(isi.includes(u.nama), `unit kerja "${u.nama}" tertulis`);
-      if (p.proyek) assert.ok(isi.includes(p.proyek), `proyek akhir "${p.nama}" tertulis`);
       assert.ok(isi.includes(`Sertifikasi · ${p.siapLabel}`), `status sertifikasi "${p.nama}"`);
       for (const k of p.skemaResmi) assert.ok(isi.includes(k.nama), `skema "${k.nama}" tertulis`);
     }
@@ -147,9 +146,9 @@ for (const t of dariTemplat) {
       'kalimat jenis sertifikat tetap ada'
     );
     for (const b of SUSUNAN.bagian) assert.ok(isi.includes(b), `bagian "${b}" disebut`);
-    assert.ok(/tiga bagian/.test(isi) && !/bagian wajib/.test(isi), 'peran punya tiga bagian; hanya Teori yang menentukan sertifikat');
+    assert.ok(/dua bagian/.test(isi) && !/bagian wajib|proyek akhir/i.test(isi), 'peran punya dua bagian; hanya Teori yang menentukan sertifikat');
     assert.ok(/Sertifikat Kelulusan Pelatihan Electra untuk peran itu terbit begitu semua kuis modulnya lulus \(minimal 70\)/.test(isi), 'syarat sertifikat: semua kuis modul lulus');
-    assert.ok(/Praktik dan Proyek akhir adalah pengayaan/.test(isi) && !/ketiganya mencapai 100%/.test(isi), 'Praktik dan Proyek akhir bukan syarat');
+    assert.ok(/Praktik adalah pengayaan/.test(isi) && !/ketiganya mencapai 100%/.test(isi), 'Praktik bukan syarat');
     assert.ok(isi.includes('Menuju Ahli'), 'pie Menuju Ahli disebut');
     assert.ok(/tidak ada modul prasyarat/i.test(isi), 'tidak ada prasyarat');
     assert.ok(/Peta ini hanya ada di halaman publik/.test(isi), 'peta sertifikasi hanya di halaman publik');
@@ -234,12 +233,12 @@ uji('tidak ada sisa susunan bertahap (tahap bersama, syarat lima modul K3, bagia
 
 /* ---------- 5. angka dan kalimat kunci ---------- */
 
-uji('llms.txt dan llms-full.txt menyebut tiga bagian peran dan batas janji sertifikasi', () => {
+uji('llms.txt dan llms-full.txt menyebut dua bagian peran dan batas janji sertifikasi', () => {
   const a = baca('llms.txt');
   const b = baca('llms-full.txt');
   for (const isi of [a, b]) {
     for (const bagian of SUSUNAN.bagian) assert.ok(isi.includes(bagian), `bagian "${bagian}"`);
-    assert.ok(isi.includes('Peran kerja') && isi.includes('tiga bagian') && !isi.includes('bagian wajib'));
+    assert.ok(isi.includes('Peran kerja') && isi.includes('dua bagian') && !/proyek akhir/i.test(isi) && !isi.includes('bagian wajib'));
     assert.ok(/Sertifikat Kelulusan\s+Pelatihan Electra untuk peran itu terbit begitu semua kuis modul/.test(isi), 'sertifikat terbit saat semua kuis modul lulus');
     // Mesin AI diberi tahu terang bahwa susunan bertahap dan syarat lima modul
     // K3 sudah tidak berlaku.

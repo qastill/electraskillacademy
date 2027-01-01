@@ -1,14 +1,14 @@
 /* Ringkasan program per peran, halaman Detail program, dan kolom cari katalog.
    Jalankan: node tests/ringkasan-kursus.test.mjs  (perlu ESA_URL, mis. http://127.0.0.1:8080)
    Spesifikasi baru (menggantikan baris fakta + dialog rincian):
-   - Angka jam = teori (JP × 45 menit) + lab + proyek; minggu = ceil(jam / 5).
+   - Angka jam = teori (JP × 45 menit) + lab; minggu = ceil(jam / 5).
    - Layar peran hanya memuat tombol "Tentang program". Setelah diklik baru
      tampil Acuan, Metode, Durasi, Sertifikat + tombol "Detail program".
      Label sertifikat jujur: bukan BNSP. Esc atau klik di luar menutupnya.
    - Ponsel: penjelasan muncul sebagai lembar dari bawah, tidak keluar layar.
    - Halaman detail berupa akordeon: satu bagian terbuka, sisanya judul.
    - Halaman detail: situasi → jawaban singkat → hasil kerja → cara kerja
-     5 langkah → untuk siapa → acuan → contoh hitung (bertanda Contoh) → FAQ
+     4 langkah → untuk siapa → acuan → contoh hitung (bertanda Contoh) → FAQ
      → pelatihan terkait. Peran tanpa unit (S6, S24) juga punya halaman ini.
    - Data /data/program-peran.js: semua Academy dan peran terisi, rumus
      contoh cocok dengan hasilnya, tanpa harga.
@@ -39,10 +39,10 @@ const keDetail = async (p) => { await bukaInfo(p); await p.click('.jl-program-bu
   const { ctx, p, errs } = await buka({ viewport: { width: 1280, height: 800 } });
   const r = await p.evaluate(() => esaRingkasanPeran({
     trackId: 'X', levelId: 'P9', akademi: 'Uji', modules: [{ jp: 6 }, { jp: 4 }], labs: [],
-    tahap: { id: 'P9', name: 'Peran Uji', jenjang: 'E', proyek: 'Proyek uji.', unit: [{ nama: 'Unit A' }] }, peran: [],
+    tahap: { id: 'P9', name: 'Peran Uji', jenjang: 'E', unit: [{ nama: 'Unit A' }] }, peran: [],
   }));
-  // 10 JP × 45 menit = 7,5 jam; proyek jenjang E = 10 jam; total 17,5 jam → 4 minggu (5 jam/minggu).
-  cek(r && r.jp === 10 && r.jamTeori === 7.5 && r.jamProyek === 10 && r.jam === 17.5 && r.minggu === 4, 'hitungan jam dan minggu: ' + JSON.stringify(r && { jp: r.jp, jam: r.jam, minggu: r.minggu }));
+  // 10 JP × 45 menit = 7,5 jam → 2 minggu (5 jam/minggu).
+  cek(r && r.jp === 10 && r.jamTeori === 7.5 && r.jam === 7.5 && r.minggu === 2, 'hitungan jam dan minggu: ' + JSON.stringify(r && { jp: r.jp, jam: r.jam, minggu: r.minggu }));
   cek((await p.evaluate(() => esaRingkasanPeran({ tahap: null }))) === null, 'tanpa tahap → null');
 
   await p.evaluate(() => new Promise((ok) => esaMuatProgram(ok)));
@@ -81,7 +81,7 @@ const keDetail = async (p) => { await bukaInfo(p); await p.click('.jl-program-bu
   // 3. Halaman detail: urutan bagian.
   await keDetail(p);
   const urut = await p.evaluate(() => [...document.querySelectorAll('.jl-dsec h3')].map((h) => h.textContent));
-  const harap = ['Ringkasan program', 'Berangkat dari situasi kerja', 'Jawaban singkat', 'Hasil yang bisa dipakai kerja', 'Cara kerja dalam 5 langkah', 'Untuk siapa', 'Acuan yang dipakai', 'Contoh hitung', 'Pertanyaan yang sering muncul', 'Pelatihan terkait'];
+  const harap = ['Ringkasan program', 'Berangkat dari situasi kerja', 'Jawaban singkat', 'Hasil yang bisa dipakai kerja', 'Cara kerja dalam 4 langkah', 'Untuk siapa', 'Acuan yang dipakai', 'Contoh hitung', 'Pertanyaan yang sering muncul', 'Pelatihan terkait'];
   cek(JSON.stringify(urut) === JSON.stringify(harap), 'urutan bagian detail: ' + urut.join(' → '));
   cek(await p.evaluate(() => document.querySelectorAll('.jl-dsec[open]').length) === 1, 'hanya satu bagian detail terbuka di awal');
   await p.click('.jl-dsec:nth-of-type(3) > summary');
@@ -96,7 +96,7 @@ const keDetail = async (p) => { await bukaInfo(p); await p.click('.jl-program-bu
     terkait: document.querySelectorAll('.jl-terkait').length,
     hash: location.hash,
   }), teksDetail);
-  cek(d.langkah === 5, 'cara kerja 5 langkah: ' + d.langkah);
+  cek(d.langkah === 4, 'cara kerja 4 langkah: ' + d.langkah);
   cek(/contoh/i.test(d.contohTanda) && d.teks.includes('bukan data proyek nyata'), 'contoh hitung bertanda Contoh dan catatan');
   cek(d.teks.includes('bukan sertifikat kompetensi BNSP') && d.teks.includes('bukan lembaga sertifikasi'), 'penafian sertifikat di detail');
   cek(d.faq.length >= 5 && d.faq.some((q) => /BNSP/.test(q)) && d.faq.some((q) => /70/.test(q)), 'FAQ memuat BNSP dan nilai 70: ' + d.faq.length);

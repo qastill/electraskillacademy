@@ -3,8 +3,8 @@
 
    1. Slide sambutan satu layar (esaSambut) saat peserta mengklik masuk:
         academy : halo + pengantar → isi tiap peran → diharapkan bisa apa, pilih peran
-        peran   : peran yang dipilih → isi peran itu → proyek akhir, mulai dari Teori
-        bagian  : satu kalimat untuk Teori, Praktik, atau Proyek akhir
+        peran   : peran yang dipilih → isi peran itu → diharapkan bisa apa, mulai dari Teori
+        bagian  : Teori atau Praktik peran itu → isinya satu per satu → cara mengerjakannya
       Berjalan sendiri; ketuk untuk maju, "Lewati" atau Esc untuk menutup.
       Halaman tujuannya sudah dibuka di belakang slide, jadi tidak ada waktu
       tunggu tambahan. Kunjungan berikutnya langsung ke slide isinya, dan
@@ -107,12 +107,14 @@
   // Nama lab di katalog memakai singkatan gambar kerja; di sini dibuat terbaca.
   var namaLab = function (n) { return String(n).replace(/\s*—\s*Wiring\b/, ' (pengawatan)').replace(/\s*—\s*/g, ': ').replace(/(\d)\s*φ/g, '$1 fasa').replace(/\s*↔\s*/g, ' dan ').replace(/\s*→\s*/g, ' ke '); };
   function rangkai(d) { return d.length < 2 ? d.join('') : d.slice(0, -1).join(', ') + (d.length > 2 ? ',' : '') + ' dan ' + d[d.length - 1]; }
-  var proyek = function (p) { return tanpaTitik(p.proyek).replace(/\s\+\s/g, ' dan '); };
   function bisaPeran(t, l) {
     var p = peran(t, l) || {};
     return p.unit && p.unit.length ? p.unit.map(function (u) { return u.nama; }) : (naskah('peran')[t + '_' + l] || []);
   }
-  function labPeran(t, l) { var st = status(t, l); return st ? st.lab.map(function (x) { return namaLab(x.nama); }) : []; }
+  // Semua lab yang tampil di halaman Praktik peran itu (sama dengan jumlah di kartunya).
+  function labPeran(t, l) { return typeof window.esaAcademyPracticeDaftar === 'function' ? window.esaAcademyPracticeDaftar(t, l).map(function (x) { return { id: x.id, tingkat: x.tingkat, selesai: x.selesai, nama: namaLab(x.nama) }; }) : []; }
+  var namaSaja = function (d) { return d.map(function (x) { return x.nama; }); };
+  var dicoba = function () { try { return JSON.parse(localStorage.getItem('esa_lab_dibuka')) || {}; } catch (e) { return {}; } };
   // "21 modul teori dan 3 lab praktik"
   function takaran(t, l) {
     var n = labPeran(t, l).length;
@@ -137,7 +139,7 @@
     var m = modulPeran(t, l), foto = window.esaSkemaCover ? window.esaSkemaCover(t, l) : '', st = status(t, l), bisa = bisaPeran(t, l), lab = labPeran(t, l);
     var isi = { rinci: [l], lanjut: 'Mulai belajar', teks: 'Ini prospek kerjanya. Isi belajarnya ada di tab **Teori** dan **Praktik**.' };
     isi.ucap = ucapProspek(t, l) + 'Di teori ada ' + m.length + ' modul, mulai dari ' + depan(m[0].title) + '. '
-      + (lab.length ? 'Di praktik ada ' + lab.length + ' lab: ' + rangkai(lab) + '. ' : '')
+      + (lab.length ? 'Di praktik ada ' + lab.length + ' lab, misalnya ' + rangkai(namaSaja(lab).slice(0, 3)) + '. ' : '')
       + (bisa.length ? 'Nanti kamu diharapkan bisa ' + rangkai(bisa.slice(0, 3).map(kecil)) + '.' : '');
     if (singkat) {
       if (st && st.lengkap) return [{ foto: foto, teks: 'Semua kuis **' + p.name + '** sudah lulus. Sertifikatmu tinggal dibuka.' }];
@@ -147,24 +149,62 @@
     }
     isi.lanjut = '';
     return [
-      { teks: 'Oke, kamu memilih **' + p.name + '**.', sambung: 'Isinya ' + takaran(t, l) + (p.proyek ? ', lalu satu proyek di akhir' : '') + '. Kita lihat satu per satu, ya.', foto: foto },
+      { teks: 'Oke, kamu memilih **' + p.name + '**.', sambung: 'Isinya ' + takaran(t, l) + '. Kita lihat satu per satu, ya.', foto: foto },
       isi,
-      { teks: p.proyek ? 'Di akhir nanti kamu mengerjakan satu proyek: **' + proyek(p) + '**.' : 'Kalau sudah selesai, kamu diharapkan bisa ' + rangkai(bisa.map(function (x) { return '**' + kecil(x) + '**'; })) + '.',
+      { teks: 'Kalau sudah selesai, kamu diharapkan bisa ' + rangkai(bisa.slice(0, 3).map(function (x) { return '**' + kecil(x) + '**'; })) + '.',
         sambung: 'Mulainya dari Teori dulu. Setelah ' + m.length + ' kuis modulnya lulus, sertifikat pelatihanmu terbit.', lanjut: 'Mulai belajar' }
     ];
   }
-  function isiBagian(t, l, b) {
-    var p = peran(t, l), m = modulPeran(t, l), lab = labPeran(t, l);
-    if (b === 'teori') {
-      return [{ teks: m.length ? 'Di **Teori** ada ' + m.length + ' modul, dari **' + depan(m[0].title) + '** sampai **' + depan(m[m.length - 1].title) + '**.' : 'Di **Teori**, pilih satu modul untuk mulai.',
-        sambung: 'Untuk tiap modul, tonton videonya, baca materinya, lalu kerjakan kuisnya. Boleh dicicil.' }];
+  // Teori dan Praktik sebuah peran: apa ini → isinya satu per satu → caranya.
+  // Kunjungan berikutnya cukup satu kalimat tentang posisi terakhir peserta.
+  function isiBagian(t, l, b, singkat) {
+    var p = peran(t, l), m = modulPeran(t, l), lab = labPeran(t, l), st = status(t, l), unit = p && p.unit ? p.unit.length : 0;
+    if (!p) return null;
+    if (b === 'teori' && m.length) {
+      if (singkat) {
+        var n = st ? st.modulLulus : 0;
+        return [{ teks: st && st.lengkap ? 'Semua modul **Teori** sudah lulus. Boleh dibaca ulang, atau lanjut ke **Praktik**.'
+          : n ? 'Kamu sudah lulus **' + n + ' dari ' + m.length + ' modul**. Lanjut dari yang bertanda, ya.' : 'Kita mulai dari modul pertama, **' + depan(m[0].title) + '**.' }];
+      }
+      return [
+        { adegan: 'teori', teks: 'Ini bagian **Teori** untuk **' + p.name + '**.', sambung: 'Ada ' + m.length + ' modul' + (unit ? ' yang dibagi ke dalam ' + unit + ' unit kerja' : '') + '. Di sini kamu belajar dasarnya dulu, supaya paham alasannya sebelum mencoba sendiri.' },
+        { rinci: [l], hanya: 'teori', teks: 'Ini semua modulnya. Ketuk satu modul untuk melihat **apa yang akan kamu bisa**.',
+          ucap: 'Ini semua modulnya, mulai dari ' + depan(m[0].title) + ', sampai ' + depan(m[m.length - 1].title) + '. Ketuk satu modul untuk melihat apa yang akan kamu bisa.' },
+        { teks: 'Caranya sama untuk **tiap modul**:', langkah: [['televisi', 'Tonton videonya', 'Bisa dijeda dan diulang'], ['buku', 'Baca materinya', 'Ada slide bergambar dan peta pikiran'], ['benar', 'Kerjakan kuisnya', '10 soal, lulus mulai nilai 70']],
+          sambung: 'Boleh dicicil kapan saja. Begitu ' + m.length + ' kuisnya lulus, sertifikat pelatihanmu terbit.', lanjut: 'Mulai belajar' }
+      ];
     }
-    if (b === 'praktik') {
-      return [{ teks: lab.length ? 'Di **Praktik** ada ' + lab.length + ' lab yang bisa kamu coba sendiri: **' + rangkai(lab) + '**.' : 'Di **Praktik**, kamu mencoba sendiri lewat simulasi.',
-        sambung: 'Semuanya simulasi, jadi salah pun tidak apa-apa. Pilih satu untuk mulai.' }];
+    if (b === 'praktik' && lab.length) {
+      var sudah = dicoba(), coba = lab.filter(function (x) { return x.selesai || sudah[x.id]; }).length;
+      if (singkat) return [{ teks: coba >= lab.length ? 'Semua lab sudah pernah kamu coba. Ulangi yang mana saja, angkanya boleh kamu ubah.' : coba ? 'Kamu sudah mencoba **' + coba + ' dari ' + lab.length + ' lab**. Mau coba yang mana sekarang?' : 'Ada **' + lab.length + ' lab** yang bisa kamu coba. Mulai dari yang Dasar, ya.' }];
+      var per = TINGKAT.map(function (x) { return [x[0], lab.filter(function (y) { return y.tingkat === x[0]; })]; }).filter(function (x) { return x[1].length; });
+      return [
+        { adegan: 'praktik', teks: 'Ini bagian **Praktik** untuk **' + p.name + '**.', sambung: 'Ada ' + lab.length + ' lab simulasi yang bisa kamu coba sendiri. Alatnya tidak sungguhan, jadi salah pun aman. Kamu bisa mengulang sesukamu.' },
+        { rinci: [l], hanya: 'praktik', teks: 'Ini semua labnya, dan **apa yang kamu kuasai** di tiap lab.',
+          ucap: 'Ini semua labnya. ' + per.map(function (x) { return 'Di tingkat ' + x[0].toLowerCase() + ' ada ' + x[1].length + ' lab, misalnya ' + x[1][0].nama; }).join('. ') + '.' },
+        { teks: 'Caranya **gampang**:', langkah: [['target', 'Pilih satu lab', per.length > 1 ? 'Mulai dari tingkat ' + per[0][0] : 'Mulai dari nomor satu'], ['saklar', 'Coba dan ubah angkanya', 'Lihat sendiri apa yang terjadi'], ['benar', 'Uji pemahamanmu', 'Ada soal singkat di akhir tingkat']],
+          sambung: 'Praktik ini pengayaan, jadi tidak menahan sertifikatmu. Kalau bingung di halaman labnya, tekan tombol Materi apa ini.', lanjut: 'Pilih lab' }
+      ];
     }
-    if (b === 'proyek' && p && p.proyek) return [{ teks: 'Di **Proyek akhir**, semua yang sudah kamu pelajari dipakai sekaligus: **' + proyek(p) + '**.' }];
     return null;
+  }
+  var TINGKAT = [['Dasar', 'kenali alat dan prinsipnya'], ['Menengah', 'terapkan pada rangkaian dan data nyata'], ['Lanjut', 'selesaikan kasus kerja utuh']];
+  // Semua lab per tingkat; tujuannya menyusul dari data/lab-tujuan.js.
+  function daftarLab(t, l) {
+    var lab = labPeran(t, l), sudah = dicoba(), no = 0;
+    return TINGKAT.map(function (x) {
+      var d = lab.filter(function (y) { return y.tingkat === x[0]; });
+      return d.length ? '<h4><b>' + x[0] + '</b>, ' + x[1] + '</h4><ul class="rnc-lab">' + d.map(function (y) {
+        return '<li><i>' + (++no) + '</i><div><strong>' + esc(y.nama) + '</strong>' + (y.selesai || sudah[y.id] ? ' <em>sudah dicoba</em>' : '') + '<p data-lab="' + esc(y.id) + '">' + tujuanLab(y.id) + '</p></div></li>';
+      }).join('') + '</ul>' : '';
+    }).join('');
+  }
+  var tujuanLab = function (id) { var d = window.esaLabTujuan && window.esaLabTujuan(id); return d ? 'Kamu belajar tentang ' + esc(d[0]) + ', sampai menguasai ' + esc(d[1]) + '.' : ''; };
+  function pasangTujuan(wadah) {
+    if (!wadah.querySelector('[data-lab]:empty')) return;
+    var isi = function () { wadah.querySelectorAll('[data-lab]:empty').forEach(function (x) { x.innerHTML = tujuanLab(x.dataset.lab); }); };
+    if (window.esaLabTujuan) { isi(); return; }
+    var s = document.createElement('script'); s.src = '/data/lab-tujuan.js?v=1'; s.onload = isi; document.head.appendChild(s);
   }
 
   /* ---------- Isi peran: modul Teori, lab Praktik, kemampuan ---------- */
@@ -179,7 +219,6 @@
     if (sisa.length) kelompok.push([kelompok.length ? 'Modul lain' : '', sisa]);
     return kelompok.filter(function (k) { return k[1].length; }).map(function (k) { return (k[0] ? '<h4>' + esc(k[0]) + '</h4>' : '') + '<ul>' + k[1].map(baris).join('') + '</ul>'; }).join('');
   }
-  // Tiga bagian: Teori, Praktik (lab dan proyek akhir), dan kemampuannya.
   // Prospek kerja (data/prospek.js): bekerja sebagai apa, di mana, dan apa yang perlu disiapkan.
   function prospek(t, l) {
     var A = (window.ESA_PROSPEK || {})[t], d = A && A[l];
@@ -191,7 +230,7 @@
   }
   // Orang berjalan menuju empat tempat kerja; gambarnya menyusul dari ppt-gambar.js.
   function isiProspek(t, l) {
-    var d = prospek(t, l), p = peran(t, l) || {}, orang = { A: 'manajer', E: 'insinyur' }[p.jenjang] || 'teknisi', gb = function (n) { return '<span class="rnc-gb" data-gb="' + n + '">' + (window.esaGambar ? lukisGambar(n) : '') + '</span>'; };
+    var d = prospek(t, l), p = peran(t, l) || {}, orang = { A: 'manajer', E: 'insinyur' }[p.jenjang] || 'teknisi', gb = gambar;
     return '<div class="rnc-adegan quiz-adegan"><div class="rnc-orang" aria-hidden="true">' + gb(orang) + '</div><svg class="rnc-arus" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path class="al" d="M0 5H100"/></svg><ul aria-label="Tempat kerja">'
       + d.tempat.map(function (x, i) { return '<li style="--i:' + i + '">' + gb(x[0]) + '<span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul></div>'
       + '<p class="rnc-butuh">' + esc(d.butuh) + '</p>'
@@ -199,30 +238,28 @@
       + '<div><h4>Yang perlu kamu siapkan</h4><ul class="rnc-siap">' + d.siap.map(function (x, i) { return '<li style="--i:' + i + '">' + esc(x) + '</li>'; }).join('') + '</ul></div></div>'
       + '<p class="rnc-catat">Syarat tiap perusahaan bisa berbeda. Kalau lowongannya meminta sertifikat kompetensi, ujiannya ada di lembaga sertifikasi dan terpisah dari sertifikat pelatihan Electra.</p>';
   }
+  var gambar = function (n) { return '<span class="rnc-gb" data-gb="' + n + '">' + (window.esaGambar ? lukisGambar(n) : '') + '</span>'; };
   var lukisGambar = function (n) { return '<svg viewBox="0 0 200 200">' + window.esaGambar(n) + '</svg>'; };
   function pasangGambar(wadah) {
     if (!wadah.querySelector('.rnc-gb:empty') || !window.esaPustakaGambar) return;
     window.esaPustakaGambar().then(function () { wadah.querySelectorAll('.rnc-gb:empty').forEach(function (x) { x.innerHTML = lukisGambar(x.dataset.gb); }); }, function () {});
   }
   function isiPanel(t, l, tab) {
-    var p = peran(t, l) || {}, lab = labPeran(t, l), bisa = bisaPeran(t, l), titik = function (d) { return '<ul class="rnc-titik">' + d.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    var lab = labPeran(t, l), bisa = bisaPeran(t, l), titik = function (d) { return '<ul class="rnc-titik">' + d.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
     var bagian = prospek(t, l) ? [['prospek', 'Prospek<span> kerja</span>', '', isiProspek(t, l)]] : [];
     bagian.push(['teori', 'Teori', modulPeran(t, l).length + '<span> modul</span>', daftarModul(t, l)]);
-    if (lab.length || p.proyek) {
-      bagian.push(['praktik', 'Praktik', lab.length ? lab.length + '<span> lab</span>' : '<span>proyek akhir</span>', (lab.length ? '<h4>Lab yang bisa kamu coba sendiri</h4>' + titik(lab) : '')
-        + (p.proyek ? '<h4>Proyek akhir</h4>' + titik([proyek(p)]) : '')]);
-    }
+    if (lab.length) bagian.push(['praktik', 'Praktik', lab.length + '<span> lab</span>', daftarLab(t, l)]);
     if (bisa.length) bagian.push(['bisa', 'Nanti bisa<span> apa</span>', '', '<h4>Kalau semuanya sudah kamu selesaikan, kamu diharapkan bisa:</h4>' + titik(bisa.map(kecil))]);
     var buka = bagian.some(function (x) { return x[0] === tab; }) ? tab : bagian[0][0];
     return '<div class="rnc-tab">' + bagian.map(function (x) { return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === buka) + '">' + x[1] + (x[2] ? ' <small>' + x[2] + '</small>' : '') + '</button>'; }).join('') + '</div>'
       + '<div class="rnc-gulir">' + bagian.map(function (x) { return '<section data-isi="' + x[0] + '"' + (x[0] !== buka ? ' hidden' : '') + '>' + x[3] + '</section>'; }).join('') + '</div>';
   }
-  function panelRinci(t, daftar, buka) {
+  function panelRinci(t, daftar, buka, hanya) {
     var tab = daftar.length > 1 ? '<div class="rnc-peran">' + daftar.map(function (l, i) {
       return '<button type="button" data-peran="' + esc(l) + '" aria-pressed="' + !i + '">' + esc((peran(t, l) || {}).name) + '</button>';
     }).join('') + '</div>' : '';
     var bebas = typeof window.esaContentUnlocked === 'function' && window.esaContentUnlocked() ? '' : '<p class="rnc-bebas">Daftar ini bebas dilihat siapa saja, belum perlu bayar.</p>';
-    return tab + '<div class="rnc-isi">' + isiPanel(t, daftar[0], buka) + '</div>' + bebas;
+    return tab + '<div class="rnc-isi">' + (hanya ? '<div class="rnc-gulir" tabindex="0">' + (hanya === 'teori' ? daftarModul : daftarLab)(t, daftar[0]) + '</div>' : isiPanel(t, daftar[0], buka)) + '</div>' + bebas;
   }
   // Klik di dalam panel: ganti peran, atau buka tujuan satu modul.
   function klikPanel(t, e) {
@@ -232,7 +269,7 @@
       wadah.querySelectorAll('[data-peran]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var l = b.dataset.peran;
       b.scrollIntoView({ block: 'nearest', inline: 'center' });
-      wadah.querySelector('.rnc-isi').innerHTML = isiPanel(t, l); pasangGambar(wadah);
+      wadah.querySelector('.rnc-isi').innerHTML = isiPanel(t, l); pasangGambar(wadah); pasangTujuan(wadah);
       suarakan(peran(t, l).name + '. ' + ucapProspek(t, l) + 'Yang dipelajari ada ' + takaran(t, l) + '. Nanti kamu diharapkan bisa ' + rangkai(bisaPeran(t, l).slice(0, 3).map(kecil)) + '.');
       return;
     }
@@ -282,14 +319,16 @@
     }
     function tampilkan() {
       clearTimeout(jam);
-      var a = adegan[ke], n = jumlahKata(a.teks + ' ' + (a.sambung || '')), berhenti = diam || !!a.rinci;
+      var a = adegan[ke], langkah = (a.langkah || []).map(function (x) { return x[1] + ', ' + x[2].charAt(0).toLowerCase() + x[2].slice(1); }).join('. '), n = jumlahKata(a.teks + ' ' + langkah + ' ' + (a.sambung || '')), berhenti = diam || !!a.rinci;
       balon.innerHTML = '<div class="smb-kalimat' + (a.rinci ? ' is-rinci' : '') + '">'
+        + (a.adegan && window.esaAdeganBagian ? window.esaAdeganBagian(a.adegan, t) : '')
         + (a.foto ? '<span class="smb-foto" aria-hidden="true">' + a.foto + '</span>' : '')
         + (a.rinci ? '<span class="smb-wajah" aria-hidden="true">' + window.esaKarakter.wajah(t) + '</span>' : '')
         + '<p>' + ucapkan(a.teks) + '</p>'
+        + (a.langkah ? '<ol class="smb-langkah quiz-adegan">' + a.langkah.map(function (x, i) { return '<li style="--i:' + i + '"><span class="smb-lk" aria-hidden="true">' + gambar(x[0]) + '</span><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></li>'; }).join('') + '</ol>' : '')
         + (a.sambung ? '<p class="smb-sambung">' + ucapkan(a.sambung, jumlahKata(a.teks)) + '</p>' : '')
-        + (a.rinci ? panelRinci(t, a.rinci, a.tab) : '') + '</div>';
-      el.classList.toggle('is-rinci', !!a.rinci);  if (a.rinci) pasangGambar(balon);
+        + (a.rinci ? panelRinci(t, a.rinci, a.tab, a.hanya) : '') + '</div>';
+      el.classList.toggle('is-rinci', !!a.rinci); pasangGambar(balon); if (a.rinci) pasangTujuan(balon);
       lanjut.firstChild.nodeValue = (a.lanjut || 'Lanjut') + ' ';
       titik.forEach(function (x, i) { x.className = i < ke ? 'is-lewat' : i === ke ? 'is-kini' : ''; });
       tokoh.classList.add('is-bicara');
@@ -304,7 +343,7 @@
       };
       sesi.tanpaSuara = tanpaSuara;
       // Dengan suara, adegan berganti setelah kalimatnya selesai dibacakan.
-      var ucap = a.ucap || a.teks + ' ' + (a.sambung || ''), kira = 900 + jumlahKata(ucap) * 430;
+      var ucap = a.ucap || a.teks + ' ' + (langkah ? langkah + '. ' : '') + (a.sambung || ''), kira = 900 + jumlahKata(ucap) * 430;
       if (suarakan(ucap, null, function (hasil) {
         if (hasil !== 'ya') { tanpaSuara(); return; }
         if (!masih()) return;
@@ -359,15 +398,15 @@
   window.esaSambut = {
     academy: function (t, asal, ulang) { return sekali(t, function () { return isiAcademy(t); }, function () { return isiAcademy(t, 1); }, t, asal, ulang); },
     peran: function (t, l, asal, ulang) { return sekali(t + '_' + l, function () { return isiPeran(t, l); }, function () { return isiPeran(t, l, 1); }, t, asal, ulang); },
-    bagian: function (t, l, b, asal, ulang) { return sekali(b, function () { return isiBagian(t, l, b); }, null, t, asal, ulang); },
+    bagian: function (t, l, b, asal, ulang) { return sekali(t + '_' + l + '_' + b, function () { return isiBagian(t, l, b); }, function () { return isiBagian(t, l, b, 1); }, t, asal, ulang); },
     tutup: function () { if (kini) kini.tutup(); },
     aktif: function () { return !!kini; }
   };
 
-  // Kartu peran dan kartu Teori/Praktik/Proyek. Aksi kartunya (onclick) tetap
+  // Kartu peran, kartu Teori/Praktik, dan sakelar Teori/Praktik. Aksi kartunya (onclick) tetap
   // berjalan; slide hanya tampil di atas halaman yang sedang berganti.
   document.addEventListener('click', function (e) {
-    var k = e.target.closest && e.target.closest('#level-list .jl-kartu');
+    var k = e.target.closest && e.target.closest('#level-list .jl-kartu, #level-list .jl-sakelar button:not(.is-active)');
     var t = window._esaJl && window._esaJl.track;
     if (!k || k.disabled || !t) return;
     if (k.dataset.bagian) window.esaSambut.bagian(t, levelKini(), k.dataset.bagian, k);
@@ -418,11 +457,11 @@
         teks = o.lanjut ? 'Lanjutkan **' + o.lanjut + '**, atau pilih yang lain.' : 'Sekarang, pilih **satu ' + sebutan(t) + '** yang kamu tuju.';
         ulangi = function (el) { return window.esaSambut.academy(t, el, 1); };
       } else if (o.langkah === 'bagian') {
-        teks = o.selesai ? 'Semua kuis lulus! **Buka sertifikatmu** di bawah.' : (o.mulai ? 'Mulai dari **Teori** dulu, ya.' : 'Lanjutkan **Teori** kamu.');
+        teks = o.selesai ? 'Semua kuis lulus! **Buka sertifikatmu**, ya.' : (o.mulai ? 'Mulai dari **Teori** dulu, ya.' : 'Lanjutkan **Teori** kamu.');
         ulangi = function (el) { return window.esaSambut.peran(t, l, el, 1); };
       } else {
         teks = { teori: o.selesai ? 'Semua modul lulus. Kamu bisa mencoba **Praktik**.' : 'Klik modul bertanda **' + (o.mulai ? 'Mulai' : 'Lanjut') + ' di sini**.',
-          praktik: 'Pilih satu lab untuk mulai mencoba.', proyek: 'Kerjakan proyeknya, lalu centang kriteria yang sudah terpenuhi.' }[o.bagian];
+          praktik: 'Pilih satu lab untuk mulai mencoba.' }[o.bagian];
         ulangi = function (el) { return window.esaSambut.bagian(t, l, o.bagian, el, 1); };
       }
       terakhir = '';

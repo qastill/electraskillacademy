@@ -228,3 +228,39 @@ body:has(.esa-info[open])>.pmd-dok,body:not(:has(#view-jalur.active,#view-modul.
 .versi-baru [data-muat]{margin-left:8px;padding:0 16px;background:#e6c785;color:#1a1d2e;white-space:nowrap}
 .versi-baru [data-nanti]{width:44px;font-size:22px}
 .versi-baru button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+
+/* Sambutan Teori dan Praktik: gambar pembuka, tiga langkah, dan daftar lab. */
+.smb-kalimat>.jl-adegan{--journey-accent:var(--accent);--journey-dark:var(--gelap);height:clamp(120px,27dvh,230px);aspect-ratio:auto;max-height:none;margin:0 0 18px;border-radius:18px}
+.smb-kalimat>.jl-adegan:has(.adg-jarum){background:radial-gradient(circle at 70% 44%,#3d6f93,#17243d 78%)}
+.smb-langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 4px;padding:0;list-style:none}
+.smb-langkah li{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;animation:rnc-muncul .5s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.5s + var(--i)*.55s)}
+.smb-langkah li+li:before{content:"";position:absolute;left:calc(-50% + 44px);right:calc(50% + 44px);top:36px;border-top:3px dotted color-mix(in srgb,var(--gelap) 45%,#fff)}
+.smb-lk{display:block;width:74px;height:74px;box-sizing:border-box;margin-bottom:7px;padding:15px;border-radius:50%;background:var(--gelap);box-shadow:0 0 0 3px var(--accent)}
+.smb-langkah strong{font-size:16px;font-weight:650;line-height:1.3}
+.smb-langkah li>span:last-child{font-size:14.5px;line-height:1.4;color:#4a4e60}
+.is-rinci .rnc-lab+h4,.is-rinci h4:has(+.rnc-lab){margin-top:16px}
+.is-rinci h4 b{color:#1a1d2e}
+.rnc-lab li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 4px;border-bottom:1px solid #e6e4dc}
+.rnc-lab i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gelap);color:#fff;font:600 13px/1 var(--sans,Inter,sans-serif);font-variant-numeric:tabular-nums}
+.rnc-lab strong{font-size:15.5px;font-weight:650;line-height:1.35}
+.rnc-lab em{margin-left:6px;font-size:13px;font-style:normal;font-weight:600;color:#1f6a3a}
+.is-rinci .rnc-lab p{min-height:1.5em;margin:2px 0 0;font-size:14.5px;line-height:1.5;font-weight:450;color:#3c4052}
+@media(max-width:640px){
+  .smb-langkah{grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .smb-langkah li{grid-template-columns:52px minmax(0,1fr);justify-items:start;align-content:center;gap:0 14px;text-align:left}
+  .smb-langkah li+li:before{display:none}
+  .smb-lk{grid-row:1/3;width:52px;height:52px;margin:0;padding:10px}
+  .smb-langkah strong{align-self:end}
+  .smb-langkah li>span:last-child{font-size:14px}
+  .smb-kalimat>.jl-adegan{height:clamp(96px,18dvh,150px);margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.smb-langkah li{animation:none}}
+@media(max-height:560px){
+  .smb-kalimat>.jl-adegan{height:clamp(56px,20dvh,90px);margin-bottom:8px}
+  .smb-langkah{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0}
+  .smb-langkah li{display:grid;grid-template-columns:none;justify-items:center;text-align:center;gap:1px}
+  .smb-lk{grid-row:auto;width:44px;height:44px;margin-bottom:4px;padding:9px}
+  .smb-langkah li+li:before{display:block;left:calc(-50% + 30px);right:calc(50% + 30px);top:21px}
+  .smb-langkah strong{font-size:14px;line-height:1.2}
+  .smb-langkah li>span:last-child{font-size:12.5px;line-height:1.3}
+}

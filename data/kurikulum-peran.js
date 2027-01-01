@@ -4,8 +4,8 @@
  * dari enam tingkatan (L1–L6) menjadi peran kerja. Tidak ada tahap bersama:
  * semua yang dipelajari ada di dalam peran.
  *
- *   Peran = Teori (modul per unit kerja) + Praktik (lab) + Proyek akhir.
- *   Ketiganya 100% → sertifikat Kelulusan Pelatihan Electra untuk peran itu.
+ *   Peran = Teori (modul per unit kerja) + Praktik (lab, pengayaan).
+ *   Semua kuis Teori lulus → sertifikat Kelulusan Pelatihan Electra peran itu.
  *   Di dalam Teori tiap peran ada dua bagian opsional yang tidak dihitung:
  *     - Bekal dasar   : modul dasar yang relevan dengan bidang itu saja.
  *     - Lanjut        : pendalaman bidang dan kit profesi sesuai jenjang.
@@ -22,7 +22,6 @@
  *     kurikulum-peran.js). Unit boleh meminjam modul Academy lain (mis. PLC
  *     dan SCADA di Industrial); modulnya tidak disalin, kodenya tetap satu.
  *     Modul pinjaman boleh dipakai lebih dari satu peran di Academy yang sama.
- *     diLuarRubrik: unit itu tidak menambah kriteria rubrik Proyek akhir.
  *   - kit: modul kit profesi per jenjang peran (P Pelaksana, E Engineer,
  *     A Ahli). `listrik` hanya untuk rumpun teknik lapangan (L).
  *   - academy[ID].rumpun: kelompok bidang (L teknik lapangan, P energi dan
@@ -42,8 +41,8 @@
  *     id perannya tetap L3–L6 dan modulnya tidak dipindah.
  *   - lab: id lab di bagian Praktik peran itu (lihat academy-labs.js).
  * Aturan yang dijaga tests/kurikulum-peran.test.mjs: semua kode ada, satu kode
- * milik Academy hanya dipakai sekali di Academy itu, setiap peran punya proyek
- * akhir, tidak ada unit kerja tanpa modul, dan modul K3 dasar hanya ada di empat
+ * milik Academy hanya dipakai sekali di Academy itu, tidak ada
+ * unit kerja tanpa modul, dan modul K3 dasar hanya ada di empat
  * peran di atas.
  */
 window.ESA_KURIKULUM = {
@@ -81,7 +80,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.12', '1.16', '1.17', '1.21', '2.01', '2.07', '1.23'],
       acuan: "SKKNI 304/2019 Instalasi Pemanfaatan Tenaga Listrik (292 unit)",
       peran: [
-      { id: 'P1', nama: "Teknisi Instalasi Bangunan", jenjang: 'P', proyek: "Instalasi rumah 2 lantai: rancang, pasang, uji + lembar uji",
+      { id: 'P1', nama: "Teknisi Instalasi Bangunan", jenjang: 'P',
         lab: ["wlab-inst-1f-pe","wiring-s1","conduit-fill","measure"],
         unit: [
           { nama: "Membaca gambar instalasi dan SLD", modul: ["1.20","1.22"] },
@@ -91,7 +90,7 @@ window.ESA_KURIKULUM = {
           { nama: "Memasang pembumian dan SPD", modul: ["3A.05","3A.06"] },
           { nama: "Menguji instalasi (isolasi, kontinuitas, RCD, impedansi loop)", modul: ["1.13","1.14","3A.13"] },
           { nama: "Menyusun as-built dan menyiapkan uji SLO", modul: ["2.22","3A.15"] },
-          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"] }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Domestik", sid: '33937', unit: 5, lsp: "teknik-listrik" },
@@ -99,7 +98,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Klaster Pemasangan Instalasi Listrik Bangunan Sederhana", unit: 7, ket: "Tercatat di LSP BBPVP Bekasi (pihak kedua). Belum kami periksa langsung di laman BNSP." },
           { pintu: 'E', nama: "SKTTK instalasi pemanfaatan tegangan rendah: pembangunan dan pemasangan, tenaga teknik level 2", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Perancang Instalasi Listrik", jenjang: 'E', proyek: "Paket desain listrik gedung kantor 5 lantai",
+      { id: 'P2', nama: "Perancang Instalasi Listrik", jenjang: 'E',
         lab: ["max-demand","cs-iec-60364","panel-schedule","loadflow-s1"],
         unit: [
           { nama: "Menyusun perhitungan beban dan faktor kebutuhan", modul: ["3A.01"] },
@@ -115,7 +114,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "SKTTK instalasi pemanfaatan: konsultansi perencanaan (tenaga teknik level 4, penanggung jawab teknik level 6)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." },
           { pintu: 'B', nama: "Ahli Muda Elektrikal Konstruksi Bangunan Gedung", ket: "Jalur jasa konstruksi (LSP Mekatronik Konstruksi Nusantara). Daftar unitnya belum kami periksa." }
         ] } },
-      { id: 'P3', nama: "Pengawas dan Komisioning MEP", jenjang: 'A', proyek: "Dossier komisioning: ITP, checklist, punch list, berita acara",
+      { id: 'P3', nama: "Pengawas dan Komisioning MEP", jenjang: 'A',
         lab: ["wlab-ats","measure"],
         unit: [
           { nama: "Meninjau dan menyetujui desain", modul: ["6A.01"] },
@@ -135,7 +134,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.12', '1.16', '1.21', '2.10', '2.14', '2.16', '2.17'],
       acuan: "SKKNI 304/2019 (motor dan kontrol motor); SKKNI 259/2025 Teknik Listrik Migas untuk switchboard dan trafo",
       peran: [
-      { id: 'P1', nama: "Teknisi Listrik Industri", jenjang: 'P', proyek: "Diagnosis dan dokumentasi 5 gangguan MCC",
+      { id: 'P1', nama: "Teknisi Listrik Industri", jenjang: 'P',
         lab: ["wiring-s2","wlab-dol-control","wlab-vfd-motor","machines"],
         unit: [
           { nama: "Membaca diagram kontrol dan wiring panel", modul: ["3B.13"] },
@@ -144,7 +143,7 @@ window.ESA_KURIKULUM = {
           { nama: "Memelihara panel dan MCC secara preventif", modul: ["3B.16"] },
           { nama: "Mencari gangguan rangkaian kontrol motor", modul: ["2.12","3B.20"] },
           { nama: "Memeriksa panel dengan termografi", modul: ["3B.17"] },
-          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"] }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Industri-Non PLC", sid: '33939', unit: 5, lsp: "teknik-listrik" },
@@ -152,7 +151,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pengoperasian switchboard dan Transformator", sid: '68202', unit: 5, lsp: "teknik-listrik" },
           { pintu: 'E', nama: "SKTTK instalasi pemanfaatan: pengoperasian dan pemeliharaan, tenaga teknik level 2", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Engineer Kelistrikan Pabrik", jenjang: 'E', proyek: "Kajian power quality dan proteksi satu lini produksi",
+      { id: 'P2', nama: "Engineer Kelistrikan Pabrik", jenjang: 'E',
         lab: ["capbank-s2","harmonics-thd","loadflow-s2","protection-coord"],
         unit: [
           { nama: "Menyusun neraca daya pabrik", modul: ["3B.02","5B.05"] },
@@ -167,7 +166,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "SKTTK instalasi pemanfaatan tegangan menengah dan tinggi (jenjang analis)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." },
           { pintu: 'B', nama: "Teknisi / Supervisor Sistem Listrik Migas", ket: "Hanya di LSP pihak kedua milik industri (Pertamina, PPSDM Migas); tidak terbuka untuk umum." }
         ] } },
-      { id: 'P3', nama: "Lead Keandalan Listrik", jenjang: 'A', proyek: "Rencana keandalan listrik tahunan",
+      { id: 'P3', nama: "Lead Keandalan Listrik", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Menyusun strategi pemeliharaan prediktif", modul: ["3B.19","5B.04","5B.11"] },
@@ -179,14 +178,14 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Keandalan dan manajemen aset listrik: belum ada skema nasional" },
           { pintu: 'I', nama: "ISO 55001 manajemen aset (auditor): lewat badan sertifikasi personel internasional", ket: "Lihat ISO Management Academy." }
         ] } },
-      { id: 'P4', nama: "Teknisi Listrik Industri Otomasi (PLC dan SCADA)", jenjang: 'P', proyek: "Panel kontrol motor berbasis PLC dengan tampilan SCADA sederhana",
+      { id: 'P4', nama: "Teknisi Listrik Industri Otomasi (PLC dan SCADA)", jenjang: 'P',
         lab: ["wlab-plc-io","wlab-mcc-plc"],
         unit: [
           { nama: "Mewiring panel PLC", modul: ["3Q.04","3Q.07"] },
           { nama: "Memprogram PLC dasar (ladder)", modul: ["3Q.06","3Q.08"] },
           { nama: "Membuat tampilan HMI dasar", modul: ["3Q.13"] },
           { nama: "Membangun SCADA dan historian", modul: ["4Q.05","4Q.06"] },
-          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"] }
         ],
         sertifikasi: { siap: 'A', cocok: 'selaras', skema: [
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Industri Otomasi-PLC", sid: '33940', unit: 5, lsp: "teknik-listrik" },
@@ -199,7 +198,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.07', '2.15', '1.23'],
       acuan: "SKKNI 306/2019 Distribusi Tenaga Listrik (260 unit); SKKNI 178/2019 pekerjaan dalam keadaan bertegangan tegangan menengah",
       peran: [
-      { id: 'P1', nama: "Teknisi Jaringan Distribusi", jenjang: 'P', proyek: "Rencana pemeliharaan satu penyulang + laporan gangguan",
+      { id: 'P1', nama: "Teknisi Jaringan Distribusi", jenjang: 'P',
         lab: ["wlab-gardu-distribusi","wiring-s3","feeder-restore","power-sys"],
         unit: [
           { nama: "Membaca peta dan SLD jaringan TM/TR", modul: ["3C.03","4C.10"] },
@@ -212,7 +211,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK distribusi: pembangunan dan pemasangan, pengoperasian, pemeliharaan (tenaga teknik level 3)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Engineer Perencanaan Distribusi", jenjang: 'E', proyek: "Studi penurunan susut dan peningkatan keandalan penyulang 20 kV",
+      { id: 'P2', nama: "Engineer Perencanaan Distribusi", jenjang: 'E',
         lab: ["loadflow-s3","protection-coord","wlab-ocr-gfr","power-sys"],
         unit: [
           { nama: "Memprakirakan beban dan merencanakan penyulang", modul: ["5C.01"] },
@@ -227,14 +226,14 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "SKTTK distribusi: konsultansi perencanaan (tenaga teknik level 4, penanggung jawab teknik level 6)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." },
           { pintu: 'B', nama: "Asisten Manajer Pembangunan dan Pemasangan Distribusi Tenaga Listrik Tegangan Menengah", unit: 3, ket: "LSP Politeknik Negeri Jakarta (pihak kesatu, untuk mahasiswanya)" }
         ] } },
-      { id: 'P3', nama: "Ahli Operasi Distribusi", jenjang: 'A', proyek: "Rencana investasi jaringan 5 tahun",
+      { id: 'P3', nama: "Ahli Operasi Distribusi", jenjang: 'A',
         lab: ["feeder-restore","loadflow-s3"],
         unit: [
           { nama: "Mengoperasikan SCADA/DMS dan FDIR", modul: ["4C.05","4C.07","4C.08"] },
           { nama: "Merencanakan smart grid dan AMI", modul: ["4C.17","5C.05","5C.06"] },
           { nama: "Menyusun rencana investasi jaringan", modul: ["5C.02","5C.14"] },
           { nama: "Mengelola kinerja unit layanan", modul: ["3C.26","4C.12"] },
-          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"], diLuarRubrik: true }
+          { nama: "Menerapkan K3 pada pekerjaan instalasi listrik", modul: ["1.07","1.08","1.09","1.10","1.11"] }
         ],
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK distribusi: pengoperasian SCADA dan telekomunikasi", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." },
@@ -246,7 +245,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.07', '2.09'],
       acuan: "SKKNI 305/2019 Transmisi Tenaga Listrik (411 unit); SKKNI 226/2019 pekerjaan bertegangan tegangan tinggi dan ekstra tinggi",
       peran: [
-      { id: 'P1', nama: "Teknisi Gardu Induk dan Transmisi", jenjang: 'P', proyek: "Laporan pemeliharaan satu bay GI",
+      { id: 'P1', nama: "Teknisi Gardu Induk dan Transmisi", jenjang: 'P',
         lab: ["manuver-sutet","wlab-gardu-induk","power-sys","measure"],
         unit: [
           { nama: "Mengenali peralatan GI (PMT, PMS, CT, PT, LA)", modul: ["3D.06","3D.07","3D.08"] },
@@ -259,7 +258,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK transmisi dan gardu induk: pengoperasian dan pemeliharaan (tenaga teknik level 3)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Engineer Proteksi dan Transmisi", jenjang: 'E', proyek: "Analisis gangguan dari rekaman DFR + usulan setting",
+      { id: 'P2', nama: "Engineer Proteksi dan Transmisi", jenjang: 'E',
         lab: ["wlab-diff-87t","protection-coord","power-sys"],
         unit: [
           { nama: "Menerapkan skema proteksi (distance, differential, busbar)", modul: ["3D.09","3D.10","3D.12"] },
@@ -272,7 +271,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK transmisi: perencanaan proteksi, pemeriksaan dan pengujian gardu induk (jenjang analis)", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P3', nama: "Ahli Aset Transmisi", jenjang: 'A', proyek: "Rencana penggantian aset GI",
+      { id: 'P3', nama: "Ahli Aset Transmisi", jenjang: 'A',
         lab: ["loadflow-s4"],
         unit: [
           { nama: "Menilai kondisi trafo (DGA) dan memperpanjang umur", modul: ["4D.08","5D.08","5D.05"] },
@@ -289,7 +288,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.13', '2.14', '2.09', '2.16'],
       acuan: "Tidak ada unit tersendiri. Aliran daya dan hubung singkat hanya muncul sebagai pengetahuan pendukung di SKKNI 220/2019, 305/2019 dan 307/2019; kata arc flash tidak muncul sama sekali",
       peran: [
-      { id: 'P1', nama: "Teknisi Pemodelan Jaringan", jenjang: 'P', proyek: "Model jaringan pabrik yang tervalidasi",
+      { id: 'P1', nama: "Teknisi Pemodelan Jaringan", jenjang: 'P',
         lab: ["aliran-daya","power-sys","measure"],
         unit: [
           { nama: "Mengumpulkan data nameplate dan SLD", modul: ["3U.01","3U.03"] },
@@ -299,7 +298,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Pemodelan jaringan: belum ada skema nasional" }
         ] } },
-      { id: 'P2', nama: "Analis Studi Sistem Tenaga", jenjang: 'E', proyek: "Laporan studi lengkap fasilitas industri",
+      { id: 'P2', nama: "Analis Studi Sistem Tenaga", jenjang: 'E',
         lab: ["aliran-daya","dispatch-unit","power-sys","protection-coord","arc-flash"],
         unit: [
           { nama: "Memodelkan jaringan di perangkat lunak studi", modul: ["3U.02","3U.04"] },
@@ -315,7 +314,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Studi aliran daya, hubung singkat, koordinasi proteksi, arc flash: belum ada skema nasional" },
           { pintu: 'E', nama: "Terdekat: SKTTK konsultansi perencanaan (tenaga teknik level 4, penanggung jawab teknik level 6)", ket: "Hanya beririsan; bukan skema studi sistem tenaga." }
         ] } },
-      { id: 'P3', nama: "Ahli Interkoneksi dan Grid Code", jenjang: 'A', proyek: "Studi interkoneksi PLTS 50 MW",
+      { id: 'P3', nama: "Ahli Interkoneksi dan Grid Code", jenjang: 'A',
         lab: ["aliran-daya","dispatch-unit","power-sys"],
         unit: [
           { nama: "Menyusun studi interkoneksi pembangkit", modul: ["4U.14","5U.04"] },
@@ -327,7 +326,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Studi interkoneksi dan grid code: belum ada skema nasional" },
           { pintu: 'E', nama: "Terdekat: SKTTK operasi sistem tenaga listrik", ket: "SKKNI 220/2019, 90 unit" }
         ] } },
-      { id: 'P4', nama: "Ahli Integrasi EBT dan BESS", jenjang: 'A', proyek: "Paket studi integrasi pembangkit hibrida PLTS, PLTB, dan BESS",
+      { id: 'P4', nama: "Ahli Integrasi EBT dan BESS", jenjang: 'A',
         lab: ["aliran-daya","dispatch-unit","power-sys"],
         unit: [
           { nama: "Merancang kelistrikan PLTS dan PLTB", modul: ["4U.17","4U.18"] },
@@ -349,7 +348,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.07', '1.08', '1.09', '1.10', '1.11', '1.02', '1.03', '1.12', '1.15', '1.16', '1.17', '2.07', '1.23'],
       acuan: "SKKNI 131/2018 K3 Ketenagalistrikan (24 unit); SKKNI 38/2019 Personil K3; Permenaker 12/2015 K3 Listrik di Tempat Kerja",
       peran: [
-      { id: 'P1', nama: "Pekerja Kompeten K3 Listrik", jenjang: 'P', proyek: "Paket izin kerja + JSA untuk pemeliharaan panel",
+      { id: 'P1', nama: "Pekerja Kompeten K3 Listrik", jenjang: 'P',
         lab: ["loto-sequence","measure","arc-flash"],
         unit: [
           { nama: "Mengenali bahaya sengatan dan arc flash", modul: ["3H.06","3H.07"] },
@@ -365,7 +364,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Menerapkan Keselamatan dan Kesehatan Kerja (K3) Listrik", sid: '75190', unit: 8, lsp: "teknik-listrik" },
           { pintu: 'K', nama: "Teknisi K3 Listrik berlisensi Menteri Ketenagakerjaan", ket: "Permenaker 12/2015; pembinaan resmi wajib diikuti di luar Electra" }
         ] } },
-      { id: 'P2', nama: "Ahli K3 Listrik", jenjang: 'E', proyek: "Laporan inspeksi K3 listrik pabrik + rekomendasi",
+      { id: 'P2', nama: "Ahli K3 Listrik", jenjang: 'E',
         lab: ["arc-flash","wlab-earthing","wlab-tns-3f","measure"],
         unit: [
           { nama: "Menyusun HIRARC dan JSA pekerjaan listrik", modul: ["4H.01","4H.02"] },
@@ -380,7 +379,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Ahli Keselamatan dan Kesehatan Kerja Bidang Ketenagalistrikan", sid: '76845', unit: 24, lsp: "k3-mandiri" },
           { pintu: 'K', nama: "Ahli K3 bidang Listrik yang ditunjuk Menteri Ketenagakerjaan", ket: "Permenaker 12/2015; penunjukan lewat pembinaan resmi, tidak bisa langsung uji dari Electra" }
         ] } },
-      { id: 'P3', nama: "Manajer Keselamatan Listrik", jenjang: 'A', proyek: "Rencana program keselamatan listrik setahun",
+      { id: 'P3', nama: "Manajer Keselamatan Listrik", jenjang: 'A',
         lab: ["arc-flash","loto-sequence"],
         unit: [
           { nama: "Memadukan K3 listrik ke SMK3 dan ISO 45001", modul: ["5H.01","5H.02","5H.03"] },
@@ -401,7 +400,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.12', '1.17', '1.21', '2.07', '2.18'],
       acuan: "SKKNI 8/2024 Electrified Vehicles (21 unit); SKKNI 163/2021. Untuk SPKLU: SKKNI dan skema BNSP tidak ditemukan",
       peran: [
-      { id: 'P1', nama: "Teknisi Infrastruktur Pengisian", jenjang: 'P', proyek: "Pemasangan dan uji satu SPKLU (berkas komisioning)",
+      { id: 'P1', nama: "Teknisi Infrastruktur Pengisian", jenjang: 'P',
         lab: ["wiring-s12","wlab-spklu-dc","ev-sesi","power-elec"],
         unit: [
           { nama: "Menerapkan K3 tegangan tinggi kendaraan listrik", modul: ["3L.14"] },
@@ -415,7 +414,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Pemasangan dan pemeliharaan SPKLU: belum ada skema nasional yang ditemukan" },
           { pintu: 'E', nama: "Terdekat: SKTTK instalasi pemanfaatan tegangan rendah", ket: "Penempatan SPKLU di bidang ini simpulan kami, belum terverifikasi ke lembaganya." }
         ] } },
-      { id: 'P2', nama: "Engineer Elektrifikasi Kendaraan", jenjang: 'E', proyek: "Rencana 10 titik SPKLU: lokasi, daya, model bisnis",
+      { id: 'P2', nama: "Engineer Elektrifikasi Kendaraan", jenjang: 'E',
         lab: ["ev-sesi","max-demand","power-elec"],
         unit: [
           { nama: "Memahami arsitektur powertrain EV", modul: ["3L.01","3L.02"] },
@@ -429,7 +428,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Periodical Maintenance Electrified Vehicles", sid: '81991', unit: 16, lsp: "praktisi-otomotif-indonesia", ket: "Skema ini menguji sisi kendaraan; modul di sini lebih kuat di sisi pengisian." },
           { pintu: 'B', nama: "Servis Sepeda Motor Listrik", sid: '81995', unit: 10, lsp: "praktisi-otomotif-indonesia" }
         ] } },
-      { id: 'P3', nama: "Ahli Ekosistem EV", jenjang: 'A', proyek: "Kajian kebijakan armada listrik perusahaan",
+      { id: 'P3', nama: "Ahli Ekosistem EV", jenjang: 'A',
         lab: ["ev-sesi"],
         unit: [
           { nama: "Memetakan regulasi dan insentif", modul: ["3L.04","3L.05","5L.10"] },
@@ -445,7 +444,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.04', '2.07', '2.09', '2.16'],
       acuan: "SKKNI 45/2015 Pengelolaan Pusat Data (17 unit, berorientasi manajemen, tanpa unit UPS atau genset)",
       peran: [
-      { id: 'P1', nama: "Teknisi Fasilitas Data Center", jenjang: 'P', proyek: "Uji beban genset + laporan MOP",
+      { id: 'P1', nama: "Teknisi Fasilitas Data Center", jenjang: 'P',
         lab: ["power-elec","power-sys"],
         unit: [
           { nama: "Menelusuri rantai daya (utilitas, UPS, PDU, rak)", modul: ["3X.01","3X.06"] },
@@ -459,7 +458,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Teknisi fasilitas data center: belum ada LSP aktif untuk umum" },
           { pintu: 'E', nama: "Terdekat untuk sisi listrik: SKTTK instalasi pemanfaatan", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Engineer Daya Data Center", jenjang: 'E', proyek: "Desain daya data center 1 MW",
+      { id: 'P2', nama: "Engineer Daya Data Center", jenjang: 'E',
         lab: ["max-demand","cs-iec-60364","power-sys"],
         unit: [
           { nama: "Merancang redundansi (N, N+1, 2N)", modul: ["3X.08","4X.02","4X.03"] },
@@ -473,7 +472,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Perancang daya data center: belum ada skema nasional" },
           { pintu: 'I', nama: "Sertifikat internasional data center (CDCP dan sejenisnya)", ket: "Belum kami verifikasi; biasanya wajib ikut kursus dari penyedianya." }
         ] } },
-      { id: 'P3', nama: "Ahli Komisioning Data Center", jenjang: 'A', proyek: "Rencana IST lengkap",
+      { id: 'P3', nama: "Ahli Komisioning Data Center", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Memimpin integrated systems test level 1–5", modul: ["4X.16","5X.11"] },
@@ -489,7 +488,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.12', '1.21', '2.03', '2.07', '2.08', '2.18'],
       acuan: "SKKNI aneka EBT: 231/2022 perencanaan, 166/2019 pemasangan, 138/2019 operasi, 161/2019 pemeliharaan, 160/2019 pemeriksaan dan pengujian",
       peran: [
-      { id: 'P1', nama: "Teknisi Pemasangan PLTS", jenjang: 'P', proyek: "Komisioning PLTS atap + laporan uji",
+      { id: 'P1', nama: "Teknisi Pemasangan PLTS", jenjang: 'P',
         lab: ["wiring-s10","wlab-pv-gridtie","power-elec","cs-iec-60364"],
         unit: [
           { nama: "Menerapkan K3 kerja di atap dan sisi DC", modul: ["3J.16"] },
@@ -507,7 +506,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pelaksanaan Instalasi Listrik Sel Surya", sid: '65526', unit: 5, lsp: "teknik-listrik" },
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang PLTS: pembangunan dan pemasangan", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Perancang PLTS", jenjang: 'E', proyek: "Proposal PLTS atap 500 kWp pabrik",
+      { id: 'P2', nama: "Perancang PLTS", jenjang: 'E',
         lab: ["pv-string","pv-bess","cs-iec-60364","world-electricity-s10"],
         unit: [
           { nama: "Menyurvei lokasi dan bayangan", modul: ["3J.04"] },
@@ -523,7 +522,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Engineer Perencanaan PLTS Off-grid", sid: '73305', unit: 7, lsp: "energi-terbarukan" },
           { pintu: 'B', nama: "Senior Engineer Perencanaan PLTS", sid: '73317', unit: 8, lsp: "energi-terbarukan" }
         ] } },
-      { id: 'P3', nama: "Manajer Proyek dan Aset PLTS", jenjang: 'A', proyek: "Rencana O&M dan KPI portofolio PLTS",
+      { id: 'P3', nama: "Manajer Proyek dan Aset PLTS", jenjang: 'A',
         lab: ["world-electricity-s10"],
         unit: [
           { nama: "Mengelola EPC dan pengadaan", modul: ["4J.07","4J.14","4J.15"] },
@@ -544,7 +543,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.07', '2.09', '2.13', '2.18'],
       acuan: "SKKNI 242/2022 Pak Baterai (8 unit, sisi produksi). Untuk BESS skala jaringan: tidak ditemukan",
       peran: [
-      { id: 'P1', nama: "Teknisi BESS", jenjang: 'P', proyek: "Checklist komisioning BESS kontainer",
+      { id: 'P1', nama: "Teknisi BESS", jenjang: 'P',
         lab: ["wlab-bess","wiring-s15","power-elec"],
         unit: [
           { nama: "Mengenali kimia baterai dan bahaya thermal runaway", modul: ["3P.02","3P.04","3P.16"] },
@@ -557,7 +556,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang BESS", ket: "subbidangnya tercantum di Lampiran Permen ESDM 12/2021; daftar okupasinya belum kami peroleh" },
           { pintu: 'B', nama: "Skema berbasis SKKNI Pak Baterai", ket: "Tercatat di LSP Global Otomotif (belum kami periksa langsung); hanya beririsan kecil dengan modul di sini." }
         ] } },
-      { id: 'P2', nama: "Engineer Sistem Penyimpanan", jenjang: 'E', proyek: "Studi kelayakan BESS peak shaving pabrik",
+      { id: 'P2', nama: "Engineer Sistem Penyimpanan", jenjang: 'E',
         lab: ["bess-puncak","wlab-bess-dccoupled","power-elec"],
         unit: [
           { nama: "Menghitung kapasitas energi, daya dan C-rate", modul: ["3P.06","4P.04","4P.07"] },
@@ -570,7 +569,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Perancang sistem penyimpanan energi: belum ada skema nasional" }
         ] } },
-      { id: 'P3', nama: "Ahli BESS Skala Utilitas", jenjang: 'A', proyek: "Spesifikasi teknis tender BESS",
+      { id: 'P3', nama: "Ahli BESS Skala Utilitas", jenjang: 'A',
         lab: ["bess-puncak","bess-jaringan"],
         unit: [
           { nama: "Merancang layanan ancillary", modul: ["4P.13","5P.09","6P.02"] },
@@ -586,7 +585,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.04', '1.21', '2.10', '2.13', '2.14', '3G.02'],
       acuan: "SKKNI 307/2019 Pembangkit Tenaga Listrik (658 unit, berjenjang Pelaksana, Analis, Ahli)",
       peran: [
-      { id: 'P1', nama: "Operator Pembangkit", jenjang: 'P', proyek: "Prosedur start-up unit + analisis satu kejadian trip",
+      { id: 'P1', nama: "Operator Pembangkit", jenjang: 'P',
         lab: ["gen-sinkron","wlab-gen-sync","machines","power-sys"],
         unit: [
           { nama: "Memahami konversi energi PLTU, PLTG, PLTA dan PLTD", modul: ["3G.03","3G.04","3G.05"] },
@@ -602,7 +601,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Operator Senior Pengoperasian PLTB", sid: '73370', unit: 3, lsp: "energi-terbarukan" },
           { pintu: 'B', nama: "Operator Senior Pengoperasian PLTMH", sid: '73371', unit: 2, lsp: "energi-terbarukan" }
         ] } },
-      { id: 'P2', nama: "Engineer Kinerja Pembangkit", jenjang: 'E', proyek: "Analisis heat rate unit 100 MW + rekomendasi",
+      { id: 'P2', nama: "Engineer Kinerja Pembangkit", jenjang: 'E',
         lab: ["ed-uc-s7","power-sys"],
         unit: [
           { nama: "Menghitung heat rate dan efisiensi", modul: ["3G.02","4G.02","4G.03"] },
@@ -615,7 +614,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'A', cocok: 'sebagian', skema: [
           { pintu: 'E', nama: "SKTTK pembangkitan: pengoperasian dan pemeliharaan, jenjang analis", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P3', nama: "Ahli Pengembangan Pembangkit", jenjang: 'A', proyek: "Pra-studi kelayakan pembangkit",
+      { id: 'P3', nama: "Ahli Pengembangan Pembangkit", jenjang: 'A',
         lab: ["world-electricity-s7"],
         unit: [
           { nama: "Menyusun studi kelayakan dan LCOE", modul: ["5G.05","6G.02","6G.07"] },
@@ -633,7 +632,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.10', '2.13', '2.14', '3G.02'],
       acuan: "SKKNI 206/2023 steam field; 74/2017 geologi, 126/2017 geokimia, 93/2018 geofisika panas bumi; unit PLTP ada di SKKNI 307/2019",
       peran: [
-      { id: 'P1', nama: "Operator PLTP", jenjang: 'P', proyek: "Prosedur operasi harian unit PLTP",
+      { id: 'P1', nama: "Operator PLTP", jenjang: 'P',
         lab: ["machines"],
         unit: [
           { nama: "Memahami sistem panas bumi dan sumur", modul: ["3V.02","3V.07","3V.08"] },
@@ -647,7 +646,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pengawas Operasional Pertama (POP) Panas Bumi", sid: '12782', unit: 9, lsp: "geologi-pertambangan-panas-bumi-gppb" },
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang PLTP: pengoperasian", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P2', nama: "Engineer Pembangkit Panas Bumi", jenjang: 'E', proyek: "Analisis kinerja unit + rekomendasi",
+      { id: 'P2', nama: "Engineer Pembangkit Panas Bumi", jenjang: 'E',
         lab: ["machines","power-sys"],
         unit: [
           { nama: "Membandingkan siklus flash dan binary", modul: ["3V.11","5V.07"] },
@@ -661,7 +660,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pengawas Operasional Madya (POM) Panas Bumi", sid: '12783', unit: 5, lsp: "geologi-pertambangan-panas-bumi-gppb" },
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang PLTP: jenjang analis", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P3', nama: "Ahli Pengembangan Panas Bumi", jenjang: 'A', proyek: "Pra-studi kelayakan PLTP 20 MW",
+      { id: 'P3', nama: "Ahli Pengembangan Panas Bumi", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Menilai risiko eksplorasi", modul: ["3V.04","5V.01","5V.02"] },
@@ -678,7 +677,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.10', '2.13', '3G.02', '4N.02'],
       acuan: "Tidak ada SKKNI khusus PLTSa. Unit terkait ada di SKKNI 61/2018 penanganan sampah dan 307/2019 (PLT Sampah)",
       peran: [
-      { id: 'P1', nama: "Operator Pembangkit WtE", jenjang: 'P', proyek: "Log operasi + laporan emisi satu bulan",
+      { id: 'P1', nama: "Operator Pembangkit WtE", jenjang: 'P',
         lab: ["wte-komposisi","wiring-s13","wlab-wte-genset"],
         unit: [
           { nama: "Mengenali karakteristik sampah dan biomassa", modul: ["3N.02","3N.05","3N.06"] },
@@ -693,7 +692,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pengoperasian Instalasi Pengolahan Sampah/Limbah Padat Non B3", ket: "Dibuka di LSP LALINSA dan LSP Lingkungan Hidup INKALINDO." },
           { pintu: 'B', nama: "Penanggung Jawab Operasional Instalasi Pengendalian Pencemaran Udara", sid: '79746', unit: 5, lsp: "lingkungan-hidup-indonesia" }
         ] } },
-      { id: 'P2', nama: "Engineer Proses WtE", jenjang: 'E', proyek: "Pra-studi biogas POME 1 MW",
+      { id: 'P2', nama: "Engineer Proses WtE", jenjang: 'E',
         lab: ["wte-komposisi","wlab-wte-genset"],
         unit: [
           { nama: "Menyusun neraca massa dan energi", modul: ["4N.02","4N.03"] },
@@ -707,7 +706,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Penanggung Jawab Pengendalian Pencemaran Udara", sid: '79747', unit: 10, lsp: "lingkungan-hidup-indonesia" },
           { pintu: 'E', nama: "SKTTK pembangkitan subbidang PLTSa, biogas, biomassa", ket: "Diuji Lembaga Sertifikasi Kompetensi (LSK) terakreditasi ESDM. Permen ESDM 12/2021; berlaku 3 tahun." }
         ] } },
-      { id: 'P3', nama: "Ahli Pengembang WtE", jenjang: 'A', proyek: "Rencana bisnis PLTSa",
+      { id: 'P3', nama: "Ahli Pengembang WtE", jenjang: 'A',
         lab: ["wte-komposisi"],
         unit: [
           { nama: "Menyusun skema kerja sama dengan pemda", modul: ["5N.15","6N.01","6N.05"] },
@@ -723,7 +722,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.04', '2.13', '2.18', '4E.10'],
       acuan: "Tidak ada SKKNI atau skema nasional hidrogen. Unit \"Mengoperasikan Hidrogen Plant\" di SKKNI 307/2019 adalah alat bantu pembangkit, bukan hidrogen sebagai energi",
       peran: [
-      { id: 'P1', nama: "Teknisi Sistem Hidrogen", jenjang: 'P', proyek: "Prosedur operasi aman stasiun hidrogen kecil",
+      { id: 'P1', nama: "Teknisi Sistem Hidrogen", jenjang: 'P',
         lab: ["wlab-h2-electrolyzer","wiring-s14"],
         unit: [
           { nama: "Mengenali sifat dan bahaya hidrogen", modul: ["3O.02","3O.14"] },
@@ -734,7 +733,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Teknisi sistem hidrogen: belum ada skema nasional" }
         ] } },
-      { id: 'P2', nama: "Engineer Hidrogen", jenjang: 'E', proyek: "Studi konsep hidrogen hijau dari PLTS 10 MW",
+      { id: 'P2', nama: "Engineer Hidrogen", jenjang: 'E',
         lab: ["h2-pabrik","lcoh-hidrogen","wlab-h2-electrolyzer"],
         unit: [
           { nama: "Membandingkan elektrolisis PEM, alkaline dan SMR+CCS", modul: ["3O.04","3O.05","4O.01"] },
@@ -747,7 +746,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Engineer hidrogen: belum ada skema nasional" }
         ] } },
-      { id: 'P3', nama: "Ahli Ekonomi Hidrogen", jenjang: 'A', proyek: "Peta jalan hidrogen untuk kawasan industri",
+      { id: 'P3', nama: "Ahli Ekonomi Hidrogen", jenjang: 'A',
         lab: ["h2-pabrik","lcoh-hidrogen"],
         unit: [
           { nama: "Memetakan offtaker dan pasar", modul: ["3O.13","6O.10","6O.11"] },
@@ -762,7 +761,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.03', '1.04', '2.13', '2.14', '3G.02'],
       acuan: "PP 45/2023 Pasal 116: petugas tertentu wajib punya izin bekerja dari BAPETEN. Satu-satunya SKKNI ketenaganukliran adalah 149/2025 (radioisotop)",
       peran: [
-      { id: 'P1', nama: "Teknisi Kelistrikan Fasilitas Nuklir", jenjang: 'P', proyek: "Rencana uji catu daya darurat",
+      { id: 'P1', nama: "Teknisi Kelistrikan Fasilitas Nuklir", jenjang: 'P',
         lab: ["measure","power-sys"],
         unit: [
           { nama: "Memahami fisika reaktor dan radiasi dasar", modul: ["3S.02","3S.03"] },
@@ -775,7 +774,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'N', nama: "Izin bekerja Petugas Proteksi Radiasi (PPR) dari BAPETEN", ket: "Bukan sertifikat BNSP; pelatihan dan ujiannya diatur BAPETEN, di luar Electra." },
           { pintu: 'E', nama: "Sisi listrik: SKTTK pembangkitan subbidang PLTN", ket: "Subbidangnya tercantum di Permen ESDM 12/2021." }
         ] } },
-      { id: 'P2', nama: "Engineer Sistem Daya dan Keselamatan PLTN", jenjang: 'E', proyek: "Kajian catu daya keselamatan SMR",
+      { id: 'P2', nama: "Engineer Sistem Daya dan Keselamatan PLTN", jenjang: 'E',
         lab: ["power-sys","protection-coord"],
         unit: [
           { nama: "Membandingkan teknologi reaktor (PWR, SMR)", modul: ["3S.06","3S.07","5S.05"] },
@@ -788,7 +787,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'B', cocok: 'tiada', skema: [
           { pintu: 'N', nama: "Izin bekerja operator dan supervisor reaktor dari BAPETEN", ket: "Ada syarat magang; modul di sini tidak menyiapkan izin ini." }
         ] } },
-      { id: 'P3', nama: "Analis Kelayakan PLTN", jenjang: 'A', proyek: "Kajian kelayakan pendahuluan SMR",
+      { id: 'P3', nama: "Analis Kelayakan PLTN", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Mengkaji tapak dan penerimaan publik", modul: ["5S.04","5S.13","6S.10"] },
@@ -804,7 +803,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.13', '3G.02', '3K.01', '4E.10'],
       acuan: "Tidak ada SKKNI operasi CCS. Terdekat: SKKNI 293/2025 validasi dan verifikasi aksi mitigasi sektor energi (26 unit, ada unit penyimpanan karbon)",
       peran: [
-      { id: 'P1', nama: "Teknisi Proses Penangkapan Karbon", jenjang: 'P', proyek: "Log operasi + neraca CO2 harian",
+      { id: 'P1', nama: "Teknisi Proses Penangkapan Karbon", jenjang: 'P',
         lab: ["measure"],
         unit: [
           { nama: "Mengenali sifat dan bahaya CO2", modul: ["3W.09","3W.18"] },
@@ -815,7 +814,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Operator penangkapan karbon: belum ada skema nasional" }
         ] } },
-      { id: 'P2', nama: "Engineer CCUS", jenjang: 'E', proyek: "Konsep CCS untuk satu sumber emisi industri",
+      { id: 'P2', nama: "Engineer CCUS", jenjang: 'E',
         lab: ["measure"],
         unit: [
           { nama: "Membandingkan teknologi penangkapan", modul: ["3W.06","5W.02"] },
@@ -828,7 +827,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'sebagian', skema: [
           { pintu: 'B', nama: "Validator dan verifikator aksi mitigasi sektor energi", ket: "SKKNI-nya sudah ada (293/2025); LSP yang membuka skemanya belum kami temukan." }
         ] } },
-      { id: 'P3', nama: "Ahli Regulasi dan Bisnis CCUS", jenjang: 'A', proyek: "Kajian bisnis hub CCS",
+      { id: 'P3', nama: "Ahli Regulasi dan Bisnis CCUS", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Memahami regulasi CCS/CCUS nasional", modul: ["3W.17","4W.14"] },
@@ -863,7 +862,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.03', '1.06', '2.17', '2.18', '2.19', '3Q.01', '3Q.03'],
       acuan: "SKKNI 631/2016 Otomasi Industri (45 unit); SKKNI 142/2018 Teknik Mekatronika (PLC, HMI, DCS)",
       peran: [
-      { id: 'P1', nama: "Teknisi Otomasi", jenjang: 'P', proyek: "Program PLC + HMI konveyor sederhana",
+      { id: 'P1', nama: "Teknisi Otomasi", jenjang: 'P',
         lab: ["wiring-s16","wlab-plc-io","wlab-mcc-plc","digital"],
         unit: [
           { nama: "Memasang sensor dan aktuator", modul: ["3Q.09","3Q.10","3Q.11"] },
@@ -880,7 +879,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "KKNI Level 2 Bidang Otomasi Industri", sid: '79668', unit: 13, lsp: "otomasi-industri-indonesia" },
           { pintu: 'B', nama: "KKNI Level 3 Bidang Otomasi Industri", sid: '79669', unit: 14, lsp: "otomasi-industri-indonesia" }
         ] } },
-      { id: 'P2', nama: "Engineer Kontrol dan Otomasi", jenjang: 'E', proyek: "Sistem kontrol stasiun pompa: PLC, HMI, SAT",
+      { id: 'P2', nama: "Engineer Kontrol dan Otomasi", jenjang: 'E',
         lab: ["pid-tuning","control"],
         unit: [
           { nama: "Menyusun program PLC terstruktur (FBD, ST)", modul: ["3Q.05","4Q.01","4Q.03"] },
@@ -898,7 +897,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Komisioning Sistem Otomasi", sid: '79660', unit: 4, lsp: "otomasi-industri-indonesia" },
           { pintu: 'B', nama: "Teknisi Otomasi Industri (Jenjang Kualifikasi 4)", sid: '72916', unit: 11, lsp: "lsp-elektroteknika" }
         ] } },
-      { id: 'P3', nama: "Ahli Sistem Kontrol", jenjang: 'A', proyek: "Kajian SIL satu fungsi keselamatan",
+      { id: 'P3', nama: "Ahli Sistem Kontrol", jenjang: 'A',
         lab: ["control"],
         unit: [
           { nama: "Merancang arsitektur DCS", modul: ["5Q.01","5Q.02","5Q.03"] },
@@ -917,7 +916,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.13', '2.15', '2.16', '3T.03', '3E.02', '3E.03', '3E.04'],
       acuan: "SKKNI 299/2020 Kecerdasan Artifisial subbidang Data Science (21 unit); SKKNI 200/2021 Data Analitik (14 unit)",
       peran: [
-      { id: 'P1', nama: "Analis Data Energi", jenjang: 'E', proyek: "Model prakiraan beban harian + dashboard",
+      { id: 'P1', nama: "Analis Data Energi", jenjang: 'E',
         lab: ["regression-trend","anomaly-zscore","wlab-smart-metering","dsp"],
         unit: [
           { nama: "Mengolah data energi dengan Python dan pandas", modul: ["3E.02","4E.01"] },
@@ -930,7 +929,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'sebagian', skema: [
           { pintu: 'B', nama: "Skema analis data berbasis SKKNI Data Analitik", ket: "SKKNI-nya ada (200/2021); LSP terbuka yang menguji skema ini belum kami temukan." }
         ] } },
-      { id: 'P2', nama: "Data Scientist Energi", jenjang: 'E', proyek: "Model prakiraan PLTS + evaluasi akurasi",
+      { id: 'P2', nama: "Data Scientist Energi", jenjang: 'E',
         lab: ["ed-uc-s5","regression-trend"],
         unit: [
           { nama: "Memprakirakan beban dan produksi PLTS dengan ML", modul: ["4E.09","5E.02","5E.03"] },
@@ -942,7 +941,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'sebagian', skema: [
           { pintu: 'B', nama: "Ilmuwan Data Madya (Associate Data Scientist)", ket: "Tercatat di LSP kampus (untuk mahasiswanya). LSP Sains Data dan Kecerdasan Buatan Indonesia berlisensi aktif, tetapi daftar skemanya kosong di laman BNSP saat kami cek." }
         ] } },
-      { id: 'P3', nama: "Lead Analitik Energi", jenjang: 'A', proyek: "Rencana program analitik",
+      { id: 'P3', nama: "Lead Analitik Energi", jenjang: 'A',
         lab: ["world-electricity-s5"],
         unit: [
           { nama: "Menyusun strategi data utilitas", modul: ["6E.05","6E.07"] },
@@ -958,7 +957,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '3T.03', '3T.02', '4E.10', '3K.01'],
       acuan: "SKKNI 178/2024 Penilaian Daur Hidup (12 unit); 166/2016 Auditor Lingkungan Hidup; 293/2025 validasi dan verifikasi mitigasi sektor energi. Tidak ditemukan SKKNI inventarisasi GRK umum, perdagangan karbon, atau laporan keberlanjutan",
       peran: [
-      { id: 'P1', nama: "Analis Emisi GRK", jenjang: 'E', proyek: "Inventarisasi GRK satu pabrik",
+      { id: 'P1', nama: "Analis Emisi GRK", jenjang: 'E',
         lab: ["karbon-aksi","world-electricity-s11"],
         unit: [
           { nama: "Menerapkan prinsip GHG Protocol", modul: ["3K.02","3K.03"] },
@@ -971,7 +970,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Inventarisasi GRK organisasi: belum ada skema perorangan nasional" },
           { pintu: 'I', nama: "ISO 14064: verifikasi dilakukan lembaga validasi dan verifikasi terakreditasi KAN, bukan sertifikat perorangan BNSP", ket: "Dari sumber sekunder, belum kami verifikasi." }
         ] } },
-      { id: 'P2', nama: "Spesialis Karbon dan ESG", jenjang: 'E', proyek: "Rencana dekarbonisasi + estimasi kredit",
+      { id: 'P2', nama: "Spesialis Karbon dan ESG", jenjang: 'E',
         lab: ["karbon-aksi"],
         unit: [
           { nama: "Menetapkan target dan jalur dekarbonisasi", modul: ["3K.11","4K.06","4K.12"] },
@@ -984,7 +983,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Klaster Penilaian Daur Hidup (LCA)", sid: '53473', unit: 9, lsp: "lingkungan-hidup-inkalindo", ket: "Modul LCA di sini baru dua; pembekalannya belum penuh." },
           { pintu: 'B', nama: "Validator dan verifikator aksi mitigasi sektor energi", ket: "SKKNI-nya sudah ada (293/2025); LSP yang membuka skemanya belum kami temukan." }
         ] } },
-      { id: 'P3', nama: "Manajer Keberlanjutan", jenjang: 'A', proyek: "Strategi net zero 2030–2050",
+      { id: 'P3', nama: "Manajer Keberlanjutan", jenjang: 'A',
         lab: ["karbon-aksi"],
         unit: [
           { nama: "Menyusun strategi net zero perusahaan", modul: ["4K.16","5K.04","6K.02"] },
@@ -995,7 +994,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'X', nama: "Laporan keberlanjutan dan strategi net zero: belum ada skema nasional" },
           { pintu: 'I', nama: "Sertifikat non-BNSP (misalnya CSRS dari NCCR)", ket: "Dari sumber sekunder, belum kami verifikasi." }
         ] } },
-      { id: 'P4', nama: "Auditor dan Pengendali Lingkungan", jenjang: 'E', proyek: "Laporan audit lingkungan satu fasilitas dengan rencana pemantauan emisi",
+      { id: 'P4', nama: "Auditor dan Pengendali Lingkungan", jenjang: 'E',
         lab: [],
         unit: [
           { nama: "Memetakan regulasi lingkungan dan PROPER", modul: ["3K.05"] },
@@ -1014,7 +1013,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.13', '3E.04', '4E.02', '4E.03', '4E.10', '3T.09', '3T.10', '3T.07'],
       acuan: "Tidak ada SKKNI pemodelan sistem energi yang kami temukan. Metode mengacu pada praktik umum perencanaan (tren, ekonometrik, end-use, model akuntansi dan optimasi)",
       peran: [
-      { id: 'P1', nama: "Analis Prakiraan Beban", jenjang: 'P', proyek: "Prakiraan beban 10 tahun tiga skenario untuk satu sistem pulau, lengkap dengan uji balik, neraca daya, dan profil per jam",
+      { id: 'P1', nama: "Analis Prakiraan Beban", jenjang: 'P',
         lab: ["prakiraan-beban"],
         unit: [
           { nama: "Membaca besaran beban dan menyiapkan data", modul: ["3R.01","3R.02"] },
@@ -1025,7 +1024,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Analis prakiraan beban: belum ada skema nasional" }
         ] } },
-      { id: 'P2', nama: "Pemodel Sistem Hibrida Pulau", jenjang: 'E', proyek: "Studi dedieselisasi pulau: ukuran PLTS dan baterai dengan LCOE, porsi energi terbarukan, dan uji sensitivitas",
+      { id: 'P2', nama: "Pemodel Sistem Hibrida Pulau", jenjang: 'E',
         lab: ["pv-bess"],
         unit: [
           { nama: "Memetakan sistem hibrida dan sumber daya surya", modul: ["4R.01","4R.02"] },
@@ -1036,7 +1035,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Pemodel sistem hibrida: belum ada skema nasional" }
         ] } },
-      { id: 'P3', nama: "Perencana Sistem Energi", jenjang: 'A', proyek: "Studi skenario energi jangka panjang satu wilayah: neraca energi, skenario permintaan-pasokan, dan laporan asumsi yang transparan",
+      { id: 'P3', nama: "Perencana Sistem Energi", jenjang: 'A',
         lab: ["ed-uc-s5"],
         unit: [
           { nama: "Menyusun neraca energi dan model akuntansi skenario", modul: ["5R.01","5R.02"] },
@@ -1052,7 +1051,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.04', '2.13', '1.23', '3I.01', '3T.03', '3T.02', '4E.10'],
       acuan: "SKKNI 106/2018 Analis Kebijakan Publik (9 unit, pembina LAN). Skema BNSP untuk non-ASN tidak ditemukan",
       peran: [
-      { id: 'P1', nama: "Analis Kebijakan Energi", jenjang: 'E', proyek: "Policy brief + model dampak tarif",
+      { id: 'P1', nama: "Analis Kebijakan Energi", jenjang: 'E',
         lab: ["power-sys"],
         unit: [
           { nama: "Memetakan kerangka hukum dan kelembagaan energi", modul: ["3T.05","3T.08"] },
@@ -1065,7 +1064,7 @@ window.ESA_KURIKULUM = {
         sertifikasi: { siap: 'C', cocok: 'tiada', skema: [
           { pintu: 'X', nama: "Analis kebijakan energi: belum ada jalur sertifikasi terbuka" }
         ] } },
-      { id: 'P2', nama: "Ahli Kebijakan dan Regulasi", jenjang: 'A', proyek: "Evaluasi satu program energi daerah",
+      { id: 'P2', nama: "Ahli Kebijakan dan Regulasi", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Merancang desain pasar dan skema pengadaan", modul: ["4T.05","4T.07","5T.05"] },
@@ -1083,7 +1082,7 @@ window.ESA_KURIKULUM = {
       dasar: ['1.02', '1.04', '1.16', '1.18', '2.04', '2.10', '2.14', '3I.01'],
       acuan: "SKKNI 124/2022 Bidang Pemasaran (50 unit; penjualan unit 031 sampai 050); SKKNI 70/2016 Pengadaan Barang/Jasa",
       peran: [
-      { id: 'P1', nama: "Sales Engineer", jenjang: 'P', proyek: "Paket penawaran untuk satu proyek panel atau PLTS",
+      { id: 'P1', nama: "Sales Engineer", jenjang: 'P',
         lab: ["boq-panel","wlab-panel-mdp","cs-iec-60364","cable-pulling"],
         unit: [
           { nama: "Memahami produk dan aplikasinya", modul: ["3I.02","3I.09"] },
@@ -1098,7 +1097,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Penata Penjualan (Sales Executive)", sid: '75115', unit: 7, lsp: "pemasaran" },
           { pintu: 'B', nama: "Tenaga Pemasar Operasional Penjualan", sid: '58125', unit: 6, lsp: "manajemen-bisnis-pemasaran" }
         ] } },
-      { id: 'P2', nama: "Key Account dan Bid Manager", jenjang: 'E', proyek: "Dokumen tender lengkap (teknis, komersial, TKDN)",
+      { id: 'P2', nama: "Key Account dan Bid Manager", jenjang: 'E',
         lab: ["boq-panel"],
         unit: [
           { nama: "Mengikuti tender dan e-procurement", modul: ["3I.04","4I.04","4I.16"] },
@@ -1112,7 +1111,7 @@ window.ESA_KURIKULUM = {
           { pintu: 'B', nama: "Pelaksanaan Dasar Pengadaan Barang/Jasa (Certified Procurement Officer)", sid: '28702', unit: 6, lsp: "pengadaan-indonesia", ket: "Skema ini dari sisi pembeli; modul tender di sini dari sisi penyedia, jadi hanya beririsan." },
           { pintu: 'B', nama: "Pelaksanaan Manajemen Kontrak (Certified Contract Management Specialist)", sid: '28695', unit: 15, lsp: "pengadaan-indonesia" }
         ] } },
-      { id: 'P3', nama: "Kepala Penjualan Teknis", jenjang: 'A', proyek: "Rencana penjualan tahunan",
+      { id: 'P3', nama: "Kepala Penjualan Teknis", jenjang: 'A',
         lab: [],
         unit: [
           { nama: "Menyusun strategi channel", modul: ["3I.13","4I.08","5I.03"] },

@@ -7,7 +7,7 @@
 // hanya berisi satu keputusan dan muat satu layar. Sejak kurikulum per peran
 // (kurikulum-peran.js) semua Academy memakai alur yang sama:
 //   layar pertama : peran/skema/paket saja + pie "Menuju Ahli"
-//   peran         : Teori / Praktik / Proyek akhir + pie progres → materi
+//   peran         : Teori / Praktik + pie progres → materi
 // Tidak ada tahap bersama (Fondasi & Keselamatan, Lanjutan) dan tidak ada
 // kartu Sertifikasi. Modul opsional (Bekal dasar, Pendalaman, Kit profesi)
 // disembunyikan, jadi halaman Teori hanya berisi modul unit kerja.
@@ -19,7 +19,7 @@
 //   2. alur S6 lewat klik: skema → Teori/Praktik → lab khusus skema itu,
 //      sakelar ke Teori, tombol kembali, dan breadcrumb;
 //   3. alur peran kerja (S1): peran → Teori per unit kerja dengan bagian
-//      opsional, Praktik, Proyek akhir berubrik; kembali;
+//      opsional, Praktik; kembali;
 //   4. kembali dari modul melanjutkan langkah terakhir, membuka Academy
 //      dari luar selalu mulai dari layar pertama;
 //   5. tidak ada galat JavaScript.
@@ -70,7 +70,6 @@ const keadaan = p => p.evaluate(() => {
     skema: list.querySelectorAll('.jl-kartu-skema:not([data-grup])').length,
     grup: [...list.querySelectorAll('.jl-kartu-skema[data-grup]')].map(k => k.dataset.grup),
     unit: list.querySelectorAll('.esa-unit').length,
-    rubrik: list.querySelectorAll('.proyek-rubrik input').length,
     lencana: (list.querySelector('.journey-kicker') || {}).innerText || '',
     bagian: [...list.querySelectorAll('.jl-kartu-bagian')].map(k => k.dataset.bagian),
     tahap: list.querySelectorAll('.jl-kartu-tahap').length,
@@ -157,16 +156,16 @@ for (const [nama, ukuran] of UKURAN) {
 
   await p.evaluate(() => openJalur('S1')); await p.waitForTimeout(200);
   k = await keadaan(p);
-  const peranS1 = await p.evaluate(() => esaTahapJalur('S1').filter(s => s.jenis === 'peran').map(s => ({ id: s.id, unit: s.unit.length, rubrik: s.unit.filter(u => !u.diLuarRubrik).length + 2, modul: CURRICULUM.S1.filter(m => m.level === s.id).length })));
+  const peranS1 = await p.evaluate(() => esaTahapJalur('S1').filter(s => s.jenis === 'peran').map(s => ({ id: s.id, unit: s.unit.length, modul: CURRICULUM.S1.filter(m => m.level === s.id).length })));
   cek('S1: layar pertama tiga peran kerja saja, dengan pie Menuju Ahli', k.langkah === 'pilih' && k.skema === peranS1.length && peranS1.length === 3 && k.grup.length === 0 && /3 PERAN KERJA/.test(k.lencana) && /^Menuju Ahli: 0%, 0 dari 3 peran lulus$/.test(k.ahli), JSON.stringify({ skema: k.skema, grup: k.grup, lencana: k.lencana, ahli: k.ahli }));
   const P1 = peranS1[0];
   k = await klik(`.jl-kartu-skema[data-level="${P1.id}"]`);
-  cek('S1: pilih peran → Teori, Praktik, Proyek akhir, tanpa kartu Sertifikasi', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik,proyek', k.bagian.join());
-  cek('S1: tiga pie progres (Teori, Praktik, Proyek akhir) mulai dari 0%', k.pie.length === 3 && k.pie.map(x => x.split(':')[0]).join() === 'Teori,Praktik,Proyek akhir' && k.pie.every(x => /: 0%/.test(x)), JSON.stringify(k.pie));
+  cek('S1: pilih peran → Teori dan Praktik saja', k.langkah === 'bagian' && k.bagian.join() === 'teori,praktik', k.bagian.join());
+  cek('S1: dua pie progres (Teori, Praktik) mulai dari 0%', k.pie.length === 2 && k.pie.map(x => x.split(':')[0]).join() === 'Teori,Praktik' && k.pie.every(x => /: 0%/.test(x)), JSON.stringify(k.pie));
   k = await klik('.jl-kartu-bagian[data-bagian="teori"]');
   cek('S1: Teori peran → modul dikelompokkan per unit kerja', k.langkah === 'materi' && k.modul === P1.modul && k.unit === P1.unit && k.lab === 0, `${k.modul}/${P1.modul} modul, ${k.unit}/${P1.unit} unit`);
   cek('S1: Teori hanya berisi modul unit kerja, tanpa bagian opsional', k.ops.length === 0 && k.kode.filter(Boolean).length === P1.modul, JSON.stringify({ ops: k.ops, kode: k.kode.length }));
-  cek('S1: sakelar hanya Teori, Praktik, Proyek', k.sakelar.join() === 'Teori,Praktik,Proyek', k.sakelar.join());
+  cek('S1: sakelar hanya Teori dan Praktik', k.sakelar.join() === 'Teori,Praktik', k.sakelar.join());
   // Modul dari fondasi lama yang dipakai peran ini dibuka sebagai modul peran.
   await p.evaluate(() => openModul('1.18', 'S1', 'P1')); await p.waitForTimeout(500);
   const pinjam = await p.evaluate(() => ({ tampil: document.getElementById('view-modul').classList.contains('active'), jejak: document.getElementById('modul-breadcrumb').innerText.replace(/\s+/g, ' ') }));
@@ -181,11 +180,9 @@ for (const [nama, ukuran] of UKURAN) {
   k = await keadaan(p);
   cek('S1: kembali dari modul tetap di Teori peran', k.langkah === 'materi' && k.unit === P1.unit);
   k = await klik('.jl-kepala .jl-kembali');
-  cek('S1: kembali ke pilihan Teori/Praktik/Proyek', k.langkah === 'bagian');
+  cek('S1: kembali ke pilihan Teori/Praktik', k.langkah === 'bagian');
   k = await klik('.jl-kartu-bagian[data-bagian="praktik"]');
   cek('S1: Praktik peran berisi lab peran itu', k.langkah === 'materi' && k.lab > 0 && k.modul === 0, `${k.lab} lab`);
-  k = await klik('.jl-sakelar button:nth-child(3)');
-  cek('S1: sakelar Proyek membuka rubrik (satu kriteria per unit kerja bidang + dua umum)', k.langkah === 'materi' && k.rubrik === P1.rubrik && k.modul === 0 && k.lab === 0, `${k.rubrik} kriteria`);
   k = await klik('#jalur-bc-name');
   cek('S1: breadcrumb nama Academy kembali ke layar peran', k.langkah === 'pilih' && k.skema === 3);
 

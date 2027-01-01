@@ -765,7 +765,7 @@ window.FAQ_DATA = [
   { cat: 'Modul & Belajar', q: 'Berapa lama satu modul?',
     a: 'Rata-rata: <strong>video 25-40 menit</strong> + <strong>materi PPT 10-15 menit</strong> + <strong>quiz 10 soal</strong> (tanpa batas waktu dan boleh dicicil). Total ~1-1.5 jam per modul. Level 1 berisi 25 modul (~30 jam) dan Level 2 berisi 23 modul (~28 jam).' },
   { cat: 'Modul & Belajar', q: 'Quiz harus lulus berapa kali untuk dapat sertifikat?',
-    a: 'Minimum skor <strong>70%</strong> (7 dari 10 soal). Tidak ada batas attempt — Anda bisa coba berkali-kali. Sertifikat pelatihan terbit otomatis begitu semua kuis modul di peran atau skema itu lulus. Lab praktik dan proyek akhir adalah pengayaan, bukan syarat.' },
+    a: 'Minimum skor <strong>70%</strong> (7 dari 10 soal). Tidak ada batas attempt — Anda bisa coba berkali-kali. Sertifikat pelatihan terbit otomatis begitu semua kuis modul di peran atau skema itu lulus. Lab praktik adalah pengayaan, bukan syarat.' },
   { cat: 'Modul & Belajar', q: 'Soal-soal sama setiap kali quiz?',
     a: 'Tiap quiz berisi 10 soal yang khusus membahas modul itu. Di sebagian modul 10 soalnya tetap, dengan urutan soal dan urutan opsi yang diacak; di modul yang bank soalnya lebih besar, 10 soal dipilih dari yang paling berbobot. Panjang dan gaya opsi jawabannya dibuat setara, jadi menghafal posisi atau memilih jawaban yang paling panjang tidak menolong.' },
 

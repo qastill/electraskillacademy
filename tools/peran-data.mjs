@@ -14,7 +14,7 @@
  * ulang build-seo-pages.mjs setelah data berubah.
  *
  * Peta sertifikasi resmi hanya tampil di halaman publik; di dalam aplikasi
- * halaman peran berisi Teori, Praktik, Proyek akhir, dan pie chart progres.
+ * halaman peran berisi Teori dan Praktik, dan pie chart progres.
  * Electra bukan lembaga sertifikasi; label status di bawah petunjuk arah,
  * bukan janji lulus.
  */
@@ -74,14 +74,14 @@ const kodeUnit = (unit) => unik((unit || []).flatMap((u) => u.modul || []));
 
 /**
  * Susunan satu peran. Tidak ada tahap bersama: tiap jalur langsung berisi
- * peran kerja, dan tiap peran punya tiga bagian (Teori, Praktik, Proyek akhir).
+ * peran kerja, dan tiap peran punya dua bagian (Teori dan Praktik).
  * Sertifikat pelatihan ditentukan Teori saja: semua kuis modul unit kerja lulus.
- * Praktik dan Proyek akhir pengayaan. Modul di luar unit kerja (Bekal dasar,
+ * Praktik pengayaan. Modul di luar unit kerja (Bekal dasar,
  * Pendalaman, Kit profesi) disembunyikan selama ESA_KURIKULUM.tampilOpsional
  * bernilai false, jadi halaman publik tidak menyebutnya.
  */
 export const SUSUNAN = {
-  bagian: ['Teori', 'Praktik', 'Proyek akhir'],
+  bagian: ['Teori', 'Praktik'],
   tampilOpsional: K.tampilOpsional !== false,
 };
 if (SUSUNAN.tampilOpsional) {
@@ -123,7 +123,6 @@ export function peranJalur(id, namaAsli = {}) {
     return {
       id: p.id,
       nama: p.nama || namaAsli[p.id] || p.id,
-      proyek: p.proyek || '',
       lab: (p.lab || []).length,
       unit: (p.unit || []).map((u) => ({ nama: u.nama, modul: (u.modul || []).length })),
       modul: kode.length,
