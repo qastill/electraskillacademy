@@ -267,7 +267,7 @@
     rumus: function (w, o) {
       var W = o.W || 800, H = o.H || 520, it = [o.hasil, '='].concat(o.i), blok = it.filter(function (x) { return typeof x !== 'string'; }).length, op = it.length - blok, baris2 = blok > 3 && W / H < 2.2, h = '', bw = Math.min(200, (W - 30 - (baris2 ? op - 1 : op) * 46) / (baris2 ? blok - 1 : blok));
       var gambar = function (a, y, i0) { var l = a.reduce(function (s, x) { return s + (typeof x === 'string' ? 46 : bw); }, 0), x0 = (W - l) / 2; a.forEach(function (x, k) { if (typeof x === 'string') { h += muncul(i0 + k, tl(x0 + 23, y, x, { u: 52, w: 800, f: E })); x0 += 46; } else { var utama = i0 + k === 0; h += muncul((i0 + k) * 1.4, kotak(x0 + 5, y - 104, bw - 10, 208, utama ? '#17352f' : D, utama ? T : S, 20) + (x[2] ? gb(x[2], x0 + bw / 2, y - 46, 86) : '') + tl(x0 + bw / 2, x[2] ? y + 24 : y - 24, x[0], { u: x[2] ? 36 : 48, l: bw - 22, b: 1, w: 800, f: utama ? K : P }) + tl(x0 + bw / 2, y + 70, x[1], { u: 21, l: bw - 22, b: 2, w: 500, f: R })); x0 += bw; } }); };
-      if (baris2) { gambar(it.slice(0, 2), H * .24, 0); gambar(it.slice(2), H * .74, 2); } else gambar(it, H / 2 - (o.c ? 24 : 0), 0);
+      var muatC = o.c && baris2 && H >= 505; if (baris2) { gambar(it.slice(0, 2), muatC ? 114 : H * .24, 0); gambar(it.slice(2), muatC ? 334 : H * .74, 2); if (muatC) h += tl(W / 2, 334 + (H - 230) / 2, o.c, { u: 24, l: W - 60, b: 1, w: 600, f: E }); } else gambar(it, H / 2 - (o.c ? 24 : 0), 0);
       if (o.c && !baris2) h += tl(W / 2, H - 60, o.c, { u: 26, l: W - 60, b: 2, w: 600, f: E });
       return pasang(w, o, h, it.map(function (x) { return typeof x === 'string' ? x : x[1]; }).join(' '));
     },
