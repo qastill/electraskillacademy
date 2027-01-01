@@ -1,0 +1,51 @@
+/* Tab YouTube di halaman modul (modul-youtube.js). */
+#view-modul .yt-meja { display: grid; gap: 18px; padding: 16px 20px; }
+#view-modul .yt-utama, #view-modul .yt-samping { min-width: 0; }
+#view-modul .yt-layar { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #11131f; }
+#view-modul .yt-layar iframe, #view-modul .yt-besar, #view-modul .yt-besar img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#view-modul .yt-besar { padding: 0; cursor: pointer; background: none; }
+#view-modul .yt-besar img { object-fit: contain; transition: transform .4s ease; }
+#view-modul .yt-besar:hover img { transform: scale(1.03); }
+#view-modul .yt-tombol { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; display: grid; place-items: center; background: #c9a96e; color: #11131f; animation: yt-denyut 2.2s ease-out infinite; }
+#view-modul .yt-tombol svg { width: 36px; height: 36px; }
+@keyframes yt-denyut { from { box-shadow: 0 0 0 0 rgba(201, 169, 110, .7); } 70%, to { box-shadow: 0 0 0 26px rgba(201, 169, 110, 0); } }
+#view-modul .yt-info { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; }
+#view-modul .yt-info > div { min-width: 0; }
+#view-modul .yt-info p { margin: 0; overflow-wrap: anywhere; }
+#view-modul .yt-ket { font-size: 16px; font-weight: 650; line-height: 1.35; color: var(--d-ink); }
+#view-modul .yt-judul { margin-top: 3px !important; font-size: 13px; line-height: 1.4; color: var(--d-ink-3); }
+#view-modul .yt-buka { flex: none; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--d-gold-700); border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--d-gold-700); text-decoration: none; }
+#view-modul .yt-buka:hover { background: rgba(201, 169, 110, .14); }
+#view-modul .yt-samping h3 { margin: 0 0 10px; font-family: var(--d-serif); font-size: 21px; font-weight: 600; color: var(--d-ink); }
+#view-modul .yt-samping ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+#view-modul .yt-item { width: 100%; display: grid; grid-template-columns: minmax(112px, 42%) minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border: 1px solid transparent; border-radius: 12px; background: none; text-align: left; cursor: pointer; font-family: inherit; }
+#view-modul .yt-item:hover { background: var(--d-cream); }
+#view-modul .yt-item.kini { background: var(--d-cream); border-color: rgba(201, 169, 110, .6); }
+#view-modul .yt-kecil { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #11131f; }
+#view-modul .yt-kecil img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#view-modul .yt-tanda { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(17, 19, 31, .8); color: #e6cc97; }
+#view-modul .yt-tanda svg { width: 15px; height: 15px; }
+#view-modul .yt-item.main .yt-tanda { background: #c9a96e; color: #11131f; }
+#view-modul .yt-teks { min-width: 0; }
+#view-modul .yt-teks b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--d-ink); }
+#view-modul .yt-teks small { display: block; margin-top: 4px; font-size: 12px; color: var(--d-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-modul .yt-sumber { margin: 12px 8px 0; font-size: 12px; line-height: 1.5; color: var(--d-ink-3); }
+#view-modul :is(.yt-besar, .yt-item, .yt-buka):focus-visible { outline: none; box-shadow: var(--d-ring); }
+#view-modul .yt-muat, #view-modul .yt-kosong { padding: 40px 20px; text-align: center; color: var(--d-ink-2); }
+
+/* Laptop: pemutar di kiri setinggi layar, daftar di kanan, tanpa gulir halaman. */
+@media (min-width: 901px) and (min-height: 560px) {
+  #view-modul #youtube-content { height: 100%; }
+  #view-modul .yt-meja { box-sizing: border-box; height: 100%; grid-template-columns: minmax(0, 1fr) clamp(260px, 30%, 400px); grid-template-rows: minmax(0, 1fr); gap: 22px; }
+  #view-modul .yt-utama { display: flex; flex-direction: column; min-height: 0; }
+  #view-modul .yt-layar { flex: 0 1 auto; min-height: 0; }
+  #view-modul .yt-samping { min-height: 0; overflow: auto; }
+}
+/* HP: panel sudah berjudul "Rekomendasi YouTube" di atasnya. */
+@media (max-width: 900px) { #view-modul .yt-samping h3 { display: none; } }
+@media (max-width: 640px) {
+  #view-modul .yt-meja { padding: 4px 12px 18px; }
+  #view-modul .yt-info { flex-direction: column; align-items: stretch; gap: 10px; }
+  #view-modul .yt-buka { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { #view-modul .yt-tombol { animation: none; } #view-modul .yt-besar img { transition: none; } }

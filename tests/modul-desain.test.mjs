@@ -62,7 +62,7 @@ for (const b of aksi) {
 assert.match(html, /btn\.classList\.toggle\('tersimpan', bookmarked\)/, 'status tersimpan ditandai kelas pada tombol');
 
 // 5. Tab → esaTabKlik
-for (const t of ['video', 'slides', 'quiz', 'liveclass'])
+for (const t of ['video', 'slides', 'quiz', 'youtube'])
   assert.ok(tabs.includes(`data-tab="${t}" onclick="esaTabKlik('${t}')"`), 'tab ' + t + ' harus memanggil esaTabKlik');
 assert.match(html, /function esaPanelDitumpuk\(\)/, 'esaPanelDitumpuk harus ada');
 assert.match(html, /esaPanelDitumpuk\(\) \? document\.getElementById\('panel-' \+ tab\) : tabs/, 'esaKeTab menggulir ke panel saat bertumpuk');

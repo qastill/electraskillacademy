@@ -42,7 +42,7 @@ if (BASE) {
     for (const kode of daftar) {
       const nama = `${uk} ${kode}`;
       await p.modul(kode);
-      for (const tab of ['video', 'slides', 'quiz', 'liveclass']) {
+      for (const tab of ['video', 'slides', 'quiz', 'youtube']) {
         await p.evaluate((t) => switchTab(t), tab);
         cek(await gulir(p) <= 0, `${nama}: tab ${tab} tanpa gulir halaman`);
       }
