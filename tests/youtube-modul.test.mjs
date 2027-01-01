@@ -41,6 +41,8 @@ const br = await chromium.launch(process.env.CHROMIUM ? { executablePath: proces
 for (const [w, h] of [[1366, 768], [390, 844]]) {
   const uk = `${w}×${h}`, minta = [];
   const p = await br.newPage({ viewport: { width: w, height: h } });
+  // Halaman modul butuh login; tanpa ini hasilnya bergantung pada kapan gerbang login terpasang.
+  await p.addInitScript(() => { try { localStorage.esa_logged_in_user = JSON.stringify({ name: 'Peserta Uji', email: 'uji@contoh.id', loggedAt: Date.now(), provider: 'manual' }); } catch (e) {} });
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => {
     const u = r.request().url(); minta.push(u);
     if (/youtube/.test(u)) return r.fulfill({ contentType: 'text/html', body: '<body style="background:#345">video</body>' });
