@@ -42,6 +42,9 @@ async function bukaLab(c, id) {
   p.on('pageerror', (e) => p.galat.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && /lab-tanam/.test(m.text())) p.galat.push(m.text()); });
   await p.goto(`${URLNYA}/index.html#praktik/${id}`, { waitUntil: 'domcontentloaded' });
+  // Kunjungan pertama dibuka dengan penjelasan; pendampingnya tetap di bilah atas dan ikut diukur.
+  await p.waitForSelector('.pmd-lab');
+  if (await p.$('.smb')) { await p.click('.smb-lewati'); await p.waitForFunction(() => !document.querySelector('.smb')); }
   await p.waitForSelector('#sim-modal.lab-penuh #sim-lab-board', { timeout: 30000 });
   if (await p.$('iframe.sim-page-frame')) {
     await p.waitForFunction(() => { const f = document.querySelector('iframe.sim-page-frame'); try { return f.contentDocument.documentElement.classList.contains('lt-siap'); } catch (e) { return false; } }, null, { timeout: 30000 });

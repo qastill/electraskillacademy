@@ -16,7 +16,13 @@
       lebar; di HP, daftar modul, dan halaman modul ia di pojok kiri bawah dan
       balonnya menutup sendiri. Klik pemandu untuk memutar sambutannya lagi.
 
-   3. Balonnya juga dibacakan dalam bahasa Indonesia (speechSynthesis bawaan
+   3. Pemandu praktik (esaPemandu.praktik): dipanggil esaSimBuka() untuk semua lab.
+      Slide pertama menjelaskan labnya untuk apa, slide kedua menyebut apa saja
+      yang dikerjakan. Sesudah itu tokohnya pindah ke bilah atas lab dan
+      membacakan langkah yang sedang dikerjakan satu per satu. Tujuannya dari
+      data/lab-tujuan.js, langkahnya dari panel langkah lab itu, dari urutan kabel
+      di papan rangkai, atau dari data/lab-pemandu.js.
+   4. Balonnya juga dibacakan dalam bahasa Indonesia (speechSynthesis bawaan
       peramban, tanpa layanan luar dari kami). Tanpa suara Indonesia di perangkat,
       pemandu tetap tampil dengan teks saja: tidak pernah dibaca dengan suara
       bahasa lain. Tombol pengeras suara mematikannya dan pilihannya diingat.
@@ -63,7 +69,7 @@
   // Tulisan yang janggal bila dibaca apa adanya.
   function lafal(teks) {
     return polos(teks).replace(/\+(\d+) lagi/g, 'dan $1 lainnya').replace(/&/g, ' dan ').replace(/(\d)\s*[–-]\s*(\d)/g, '$1 sampai $2')
-      .replace(/[–—]/g, ', ').replace(/([A-Z\d])\/(?=[A-Z])/g, '$1 ').replace(/\s*\/\s*/g, ' atau ').replace(/\s+\+\s+/g, ' dan ').replace(/[()]/g, ', ').replace(/%/g, ' persen')
+      .replace(/[–—]/g, ', ').replace(/\s*→\s*/g, ' ke ').replace(/["“”]/g, '').replace(/mm²/g, 'milimeter persegi').replace(/\((?:−|-)\)/g, ' minus').replace(/\(\+\)/g, ' plus').replace(/([A-Z\d])\/(?=[A-Z])/g, '$1 ').replace(/\s*\/\s*/g, ' atau ').replace(/\s+\+\s+/g, ' dan ').replace(/[()]/g, ', ').replace(/%/g, ' persen')
       .replace(/\bkWp\b/g, 'kilowatt peak').replace(/\bkV\b/g, 'kilovolt').replace(/\bMW\b/g, 'megawatt').replace(/\bCO[2₂]/g, 'C O dua')
       .replace(/\s+,/g, ',').replace(/,\s*([.,])/g, '$1').replace(/\s+/g, ' ').trim();
   }
@@ -88,12 +94,17 @@
     senyap = !senyap;
     try { localStorage.setItem(KUNCI_SUARA, senyap ? 'mati' : 'nyala'); } catch (e) {}
     document.querySelectorAll('.pmd-suara').forEach(function (b) { b.setAttribute('aria-pressed', String(!senyap)); });
-    if (senyap) { diamkan(); if (kini) kini.tanpaSuara(); } else if (kini) kini.ulangi(); else { var d = document.querySelector('.pmd'); if (d) bicara(d, 1); }
+    if (senyap) { diamkan(); if (kini) kini.tanpaSuara(); } else if (kini) kini.ulangi(); else { var d = pemanduKini(); if (d) bicara(d, 1); }
   }
   // Berhenti bicara saat tab ditinggal, video diputar, atau halaman lain dibuka.
   document.addEventListener('visibilitychange', function () { if (document.hidden) { diamkan(); if (kini) kini.tanpaSuara(); } });
   window.addEventListener('pagehide', diamkan);
-  window.addEventListener('blur', function () { if (!kini) diamkan(); });
+  // (Mengklik papan lab di dalam bingkai juga memicu blur; pemandunya tetap bicara.)
+  window.addEventListener('blur', function () { if (lab) singkir(); else if (!kini) diamkan(); });
+  // Begitu peserta mulai bekerja di papan, balonnya menyingkir supaya tidak menutupi angka.
+  function singkir() { if (lab && lab.kotak && !kini) lab.kotak.classList.remove('is-buka'); }
+  document.addEventListener('pointerdown', function (e) { if (lab && e.target.closest && e.target.closest('#sim-lab-board')) singkir(); }, true);
+  var pemanduKini = function () { return document.querySelector('.pmd-lab') || document.querySelector('.pmd'); };
 
   /* ---------- Isi sambutan ---------- */
   var tema = function (t) { return (window.ESA_ACADEMY_THEMES || {})[t]; };
@@ -319,13 +330,14 @@
     }
     function tampilkan() {
       clearTimeout(jam);
-      var a = adegan[ke], langkah = (a.langkah || []).map(function (x) { return x[1] + ', ' + x[2].charAt(0).toLowerCase() + x[2].slice(1); }).join('. '), n = jumlahKata(a.teks + ' ' + langkah + ' ' + (a.sambung || '')), berhenti = diam || !!a.rinci;
+      var a = adegan[ke], langkah = (a.langkah || []).map(function (x) { return x[1] + ', ' + x[2].charAt(0).toLowerCase() + x[2].slice(1); }).join('. '), n = jumlahKata(a.teks + ' ' + langkah + ' ' + (a.sambung || '')), berhenti = diam || !!a.rinci || !!a.daftar;
       balon.innerHTML = '<div class="smb-kalimat' + (a.rinci ? ' is-rinci' : '') + '">'
         + (a.adegan && window.esaAdeganBagian ? window.esaAdeganBagian(a.adegan, t) : '')
         + (a.foto ? '<span class="smb-foto" aria-hidden="true">' + a.foto + '</span>' : '')
         + (a.rinci ? '<span class="smb-wajah" aria-hidden="true">' + window.esaKarakter.wajah(t) + '</span>' : '')
         + '<p>' + ucapkan(a.teks) + '</p>'
         + (a.langkah ? '<ol class="smb-langkah quiz-adegan">' + a.langkah.map(function (x, i) { return '<li style="--i:' + i + '"><span class="smb-lk" aria-hidden="true">' + gambar(x[0]) + '</span><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></li>'; }).join('') + '</ol>' : '')
+        + (a.daftar ? '<ol class="smb-kerja" tabindex="0">' + a.daftar.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '')
         + (a.sambung ? '<p class="smb-sambung">' + ucapkan(a.sambung, jumlahKata(a.teks)) + '</p>' : '')
         + (a.rinci ? panelRinci(t, a.rinci, a.tab, a.hanya) : '') + '</div>';
       el.classList.toggle('is-rinci', !!a.rinci); pasangGambar(balon); if (a.rinci) pasangTujuan(balon);
@@ -361,10 +373,10 @@
       document.removeEventListener('keydown', tombol, true);
       document.documentElement.classList.remove('smb-buka');
       var h = document.getElementById('jl-judul');
-      if (h && h.offsetParent) h.focus({ preventScroll: true }); else if (fokusLama && fokusLama.focus) fokusLama.focus({ preventScroll: true });
+      if (h && h.offsetParent && !lab) h.focus({ preventScroll: true }); else if (fokusLama && fokusLama.focus) fokusLama.focus({ preventScroll: true });
       if (langsung || diam || !el.animate) { el.remove(); bicaraLagi(); return; }
       // Slide menciut ke arah pemandu di halaman, seolah tokohnya pindah ke sana.
-      var o = titikTengah(document.querySelector('.pmd .pmd-orang')), R = Math.hypot(innerWidth, innerHeight), di = ' at ' + o[0] + 'px ' + o[1] + 'px)';
+      var o = titikTengah((pemanduKini() || document).querySelector('.pmd-orang')), R = Math.hypot(innerWidth, innerHeight), di = ' at ' + o[0] + 'px ' + o[1] + 'px)';
       el.classList.add('is-pergi');
       var g = el.animate([{ clipPath: 'circle(' + R + 'px' + di }, { clipPath: 'circle(0px' + di }], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
       g.onfinish = g.oncancel = function () { el.remove(); };
@@ -378,7 +390,7 @@
       e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
     }
     var sesi = kini = { tutup: tutup, ulangi: tampilkan };
-    el.addEventListener('click', function (e) { if (e.target.closest('.pmd-suara')) saklar(); else if (e.target.closest('.smb-kalimat.is-rinci')) klikPanel(t, e); else if (e.target.closest('.smb-lewati')) tutup(); else maju(); });
+    el.addEventListener('click', function (e) { if (e.target.closest('.pmd-suara')) saklar(); else if (e.target.closest('.smb-kalimat.is-rinci')) klikPanel(t, e); else if (e.target.closest('.smb-lewati')) tutup(); else if (!e.target.closest('.smb-kerja')) maju(); });
     document.addEventListener('keydown', tombol, true);
     document.documentElement.classList.add('smb-buka');
     document.body.appendChild(el);
@@ -437,17 +449,118 @@
     if (suara === undefined) suara = !sudahBunyi[d._teks];
     if (suara && bersuara()) sudahBunyi[d._teks] = 1;
     if (!(suara && suarakan(d._teks, null, berhenti))) { if (!suara) diamkan(); d._diam = setTimeout(berhenti, n * 190); }
-    if (d.classList.contains('pmd-dok')) jamTutup = setTimeout(function () { d.classList.remove('is-buka'); }, 3500 + n * 260);
+    if (d.classList.contains('pmd-lab')) jamTutup = setTimeout(function () { d.classList.remove('is-buka'); }, 6000 + n * 430);
+    else if (d.classList.contains('pmd-dok')) jamTutup = setTimeout(function () { d.classList.remove('is-buka'); }, 3500 + n * 260);
   }
   // Selama slide sambutan tampil, pemandu menunggu gilirannya.
   // Isinya baru saja disampaikan di slide, jadi cukup teksnya.
-  function bicaraLagi() { document.querySelectorAll('.pmd').forEach(function (d) { bicara(d, 0); }); }
+  function bicaraLagi() { if (lab) { segarLab(1); return; } document.querySelectorAll('.pmd').forEach(function (d) { bicara(d, 0); }); }
   function pasang(d, wadah, sebelum) {
-    document.querySelectorAll('.pmd').forEach(function (x) { x.remove(); });
+    document.querySelectorAll('.pmd:not(.pmd-lab)').forEach(function (x) { x.remove(); });
     wadah.insertBefore(d, sebelum || null);
-    if (!kini) bicara(d);
+    if (!kini && !lab) bicara(d);
+  }
+
+  /* ---------- Pemandu praktik ---------- */
+  var lab = null; // { id, nama, t, kotak, ke, jam, teks }
+  function muat(src) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); }); }
+  // Academy pemilik lab: yang sedang dibuka lebih dulu, lalu Academy pertama yang memakainya.
+  function academyLab(id) {
+    var j = window._esaJl && window._esaJl.track, punya = function (t) { return (window.esaPeranJalur ? window.esaPeranJalur(t) : []).some(function (p) { return labPeran(t, p.id).some(function (x) { return x.id === id || 'vlab-' + x.id === id; }); }); };
+    return tema(j) ? j : Object.keys(window.ESA_ACADEMY_THEMES || {}).find(punya) || 'S2';
+  }
+  var kalimatAwal = function (t) { var m = /^.{20,}?[.!?](?=\s|$)/.exec(t); return m ? m[0] : t; };
+  function langkahLab() {
+    var d = window.esaLabPanduan && window.esaLabPanduan(lab.id);
+    return d ? d.langkah : (window.esaLabPetunjuk && window.esaLabPetunjuk(lab.id)) || [];
+  }
+  function isiLab() {
+    var d = window.esaLabPanduan && window.esaLabPanduan(lab.id), x = window.esaLabTujuan && window.esaLabTujuan(lab.id), L = langkahLab();
+    var info = window.ESA_PRAKTIK && window.ESA_PRAKTIK.latihan(lab.id);
+    var tujuan = x ? 'Di sini kamu belajar tentang ' + x[0] + ', sampai menguasai ' + x[1] + '.' : (d && d.tujuan) || (info && info.ringkas) || '';
+    var gb = window.esaCatalogCover && window.esaCatalogCover({ id: lab.id, name: lab.nama });
+    var isi = [{ foto: gb ? '<img class="smb-sampul" src="' + esc(gb) + '" alt="">' : '', teks: 'Ini lab **' + namaLab(lab.nama) + '**.', sambung: tujuan + ' Ini simulasi, jadi salah pun aman.' }];
+    if (L.length) isi.push({ teks: 'Ini yang **kamu kerjakan**:', daftar: L.map(kalimatAwal), lanjut: 'Mulai praktik',
+      sambung: 'Tidak perlu dihafal. Aku bacakan satu per satu sambil kamu mengerjakan.' + (d ? ' Di akhir, jawab ' + d.uji.length + ' soal di Uji paham.' : ''),
+      ucap: 'Ada ' + L.length + ' langkah. Kamu mulai dari sini. ' + kalimatAwal(L[0]) + ' Sisanya tidak perlu dihafal. Aku bacakan satu per satu sambil kamu mengerjakan.' + (d ? ' Di akhir, jawab ' + d.uji.length + ' soal di Uji paham.' : '') });
+    else isi[0].lanjut = 'Mulai praktik';
+    return isi;
+  }
+  // "L Sumber ke COM S1" di papan menjadi kalimat perintah.
+  function kalimatKabel(t) {
+    t = t.trim().replace(/\s*→\s*/g, ' ke ').replace(/^ON-kan /, 'Nyalakan ').replace(/^Periksa$/, 'Tekan Periksa');
+    return / ke /.test(t) && !/^(Tekan|Nyalakan|Satukan|Sambung|Hubung|Pasang)/.test(t) ? 'Sambungkan ' + t.replace(/^(Kanan|Kiri)/, function (x) { return x.toLowerCase(); }) : t;
+  }
+  // Apa yang harus dikatakan sekarang: [teks, tulisan tombol, aksi tombol].
+  function posisiLab() {
+    var li = document.querySelectorAll('#sim-panduan .lp-steps > li');
+    if (li.length) {
+      var k = Array.prototype.findIndex.call(li, function (x) { return x.classList.contains('lp-kini'); });
+      if (k >= 0 && !li[k].classList.contains('lp-ok')) return ['**Langkah ' + (k + 1) + '.** ' + li[k].querySelector('.lp-txt').textContent, 'Sudah, lanjut', function () { li[k].querySelector('input').click(); }];
+      if (k >= 0) return ['**Langkah ' + (k + 1) + '** sudah kamu kerjakan. ' + li[k].querySelector('.lp-txt').textContent];
+      if (window.esaLabSelesai && window.esaLabSelesai(lab.id)) return ['Lab ini **sudah selesai**. Mau mencoba lagi? Ubah angkanya dan lihat apa yang berbeda.'];
+      return ['Semua langkah beres. Sekarang buka **Uji paham** dan jawab soalnya, lalu tandai lab ini selesai.', 'Buka Uji paham', function () { lab.kotak.classList.remove('is-buka'); window.esaLabPop('sim-panduan-sesudah'); }];
+    }
+    if (/^volta-/.test(lab.id)) { // urutan kabel yang sedang ditunjuk papan rangkai
+      var f = document.querySelector('#sim-modal iframe.sim-page-frame'), b = null;
+      try { b = f.contentDocument.querySelector('.lt-lk'); } catch (e) {}
+      if (!b) return ['Papan rangkainya sedang disiapkan.'];
+      if (b.classList.contains('lt-beres')) return ['Semua kabel sudah terpasang. Sekarang tekan **Periksa Rangkaian**.'];
+      return ['**Langkah ' + b.firstChild.textContent.replace('/', ' dari ') + '.** ' + kalimatKabel(b.lastChild.textContent) + '.'];
+    }
+    var L = langkahLab();
+    if (lab.ke < L.length) return ['**Langkah ' + (lab.ke + 1) + '.** ' + L[lab.ke], 'Sudah, lanjut', function () { lab.ke++; segarLab(); }];
+    return ['Selesai. Coba ubah angka lain sesukamu. Kalau sudah cukup, tekan **Kembali**.'];
+  }
+  // Dipanggil berkala selama lab terbuka; hanya bicara bila langkahnya berganti.
+  function segarLab(paksa) {
+    if (!lab || !lab.kotak || kini) return;
+    if (!lab.kotak.isConnected) { window.esaPemandu.praktikTutup(); return; }
+    var p = posisiLab(), d = lab.kotak, b = d.querySelector('[data-a="lanjut"]');
+    if (p[0] === lab.teks && !paksa) return;
+    lab.teks = d._teks = p[0]; lab.aksi = p[2] || null;
+    b.hidden = !p[1]; b.textContent = p[1] || '';
+    // Tanpa panel langkah, posisinya ditulis di samping tokohnya.
+    var ke = document.querySelector('#sim-panduan') ? null : /^\*\*(Langkah \d+(?: dari \d+)?)/.exec(p[0]);
+    d.querySelector('.pmd-lab-ke').textContent = ke ? ke[1].replace(/^(Langkah \d+)$/, '$1 dari ' + langkahLab().length) : '';
+    bicara(d, paksa === 2 ? 1 : undefined);
+  }
+  function kotakLab() {
+    var d = document.createElement('div');
+    d.className = 'pmd pmd-lab'; d.style.setProperty('--accent', (tema(lab.t) || ['#e6c785'])[0]);
+    d.innerHTML = '<button type="button" class="pmd-orang" aria-label="Pemandu praktik: bacakan langkah sekarang" title="Klik untuk mendengar langkah sekarang">' + window.esaKarakter.wajah(lab.t) + '<span class="pmd-lab-ke"></span></button>' + tombolSuara()
+      + '<div class="pmd-lab-kotak"><p class="pmd-balon" role="status"></p><div class="pmd-lab-aksi"><button type="button" data-a="ulang">Jelaskan dari awal</button><button type="button" data-a="lanjut" hidden></button></div></div>';
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !lab) return;
+      if (b.classList.contains('pmd-suara')) saklar();
+      else if (b.dataset.a === 'ulang') putar(lab.t, isiLab(), b);
+      else if (b.dataset.a === 'lanjut') { if (lab.aksi) lab.aksi(); segarLab(); }
+      else if (d.classList.contains('is-buka')) { d.classList.remove('is-buka'); diamkan(); }
+      else segarLab(2);
+    });
+    return d;
   }
   window.esaPemandu = {
+    // Dipanggil esaSimBuka() begitu isi lab siap.
+    praktik: function (id, namaNya) {
+      this.praktikTutup();
+      if (!id || !window.esaKarakter) return;
+      var L = lab = { id: id, nama: namaNya || id, ke: 0 };
+      Promise.all([window.esaLabTujuan ? 0 : muat('/data/lab-tujuan.js?v=1'), window.esaLabPetunjuk ? 0 : muat('/data/lab-pemandu.js?v=1')]).then(function () {
+        var bar = document.querySelector('#sim-modal.active .sim-page-bar');
+        if (lab !== L || !bar) return;
+        var x = window.ESA_PRAKTIK && window.ESA_PRAKTIK.latihan(id); if (x && x.nama) L.nama = x.nama;
+        L.t = academyLab(id); L.kotak = kotakLab();
+        bar.insertBefore(L.kotak, bar.querySelector('.sim-page-alat'));
+        L.jam = setInterval(segarLab, 500);
+        if (!sekali('lab_' + id, isiLab, null, L.t, null)) segarLab();
+      });
+    },
+    praktikTutup: function () {
+      if (!lab) return;
+      var L = lab; lab = null; clearInterval(L.jam); clearTimeout(jamTutup); diamkan();
+      if (L.kotak) { L.kotak.remove(); if (kini) kini.tutup(true); }
+    },
     // Dipanggil esaPetunjuk() tiap kali halaman Academy digambar.
     halaman: function (list, o) {
       if (!window.esaKarakter) return;
