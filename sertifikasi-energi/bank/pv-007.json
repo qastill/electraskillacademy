@@ -27,7 +27,7 @@
    "t": "hitung"
   },
   {
-   "q": "ASHRAE Guideline 14 memberi pendekatan ketidakpastian fraksional penghematan untuk data bulanan tanpa autokorelasi: U = t × 1,26 × CV(RMSE) × √[(n/m)(1 + 2/n)(1/m)] / F, dengan n jumlah titik baseline, m jumlah titik pelaporan, dan F fraksi penghematan terhadap baseline. Untuk CV(RMSE) = 15%, n = 12, m = 12, F = 0,20 dan t = 1,3, nilai U adalah sekitar …",
+   "q": "ASHRAE Guideline 14 memberi pendekatan ketidakpastian fraksional penghematan untuk data bulanan: U = t × 1,26 × CV(RMSE) × √[(n/n′)(1 + 2/n′)(1/m)] / F, dengan n jumlah titik baseline, n′ jumlah titik efektif (sama dengan n bila tanpa autokorelasi, seperti di sini), m jumlah titik pelaporan, dan F fraksi penghematan terhadap baseline. Untuk CV(RMSE) = 15%, n = 12, m = 12, F = 0,20 dan t = 1,3, nilai U adalah sekitar …",
    "o": [
     "≈ 5,9%",
     "≈ 7,7%",
@@ -35,7 +35,7 @@
     "≈ 38%"
    ],
    "a": 3,
-   "x": "Hitung suku akar: (n/m) = 1; (1 + 2/n) = 1,1667; (1/m) = 0,0833; hasil kali = 0,0972; akarnya = 0,312. Kemudian 1,26 × 0,15 × 0,312 = 0,0589. Dibagi fraksi penghematan F = 0,20 menjadi 0,295. Dikalikan t = 1,3 memberi 0,383 → ketidakpastian fraksional sekitar 38% dari penghematan pada tingkat keyakinan sekitar 80%. Nilai ≈ 29% adalah hasil sebelum dikalikan t, sehingga belum menyatakan tingkat keyakinan. Nilai ≈ 7,7% diperoleh bila pembagian dengan F dilupakan (0,0589 × 1,3), yaitu ketidakpastian relatif terhadap konsumsi baseline, bukan terhadap penghematan. Nilai ≈ 5,9% mengabaikan t dan F sekaligus. Pelajaran kaji ulang: makin kecil fraksi penghematan F, makin besar ketidakpastian relatifnya; penghematan 20% dengan CV 15% sudah menghasilkan ketidakpastian hampir 40%, sehingga untuk penghematan kecil Opsi IPMVP C sering tidak memadai. Elemen yang diuji: mengkaji ketidakpastian; asesor mencari kemampuan menerapkan rumus acuan dan menafsirkan hasilnya terhadap kelayakan metode.",
+   "x": "Hitung suku akar: (n/n′) = 1; (1 + 2/n′) = 1,1667; (1/m) = 0,0833; hasil kali = 0,0972; akarnya = 0,312. Kemudian 1,26 × 0,15 × 0,312 = 0,0589. Dibagi fraksi penghematan F = 0,20 menjadi 0,295. Dikalikan t = 1,3 memberi 0,383 → ketidakpastian fraksional sekitar 38% dari penghematan pada tingkat keyakinan sekitar 80%. Nilai ≈ 29% adalah hasil sebelum dikalikan t, sehingga belum menyatakan tingkat keyakinan. Nilai ≈ 7,7% diperoleh bila pembagian dengan F dilupakan (0,0589 × 1,3), yaitu ketidakpastian relatif terhadap konsumsi baseline, bukan terhadap penghematan. Nilai ≈ 5,9% mengabaikan t dan F sekaligus. Pelajaran kaji ulang: makin kecil fraksi penghematan F, makin besar ketidakpastian relatifnya; penghematan 20% dengan CV 15% sudah menghasilkan ketidakpastian hampir 40%, sehingga untuk penghematan kecil Opsi IPMVP C sering tidak memadai. Elemen yang diuji: mengkaji ketidakpastian; asesor mencari kemampuan menerapkan rumus acuan dan menafsirkan hasilnya terhadap kelayakan metode.",
    "t": "hitung"
   },
   {
@@ -759,7 +759,7 @@
      "Bulan ke-3 (−5) dan ke-5 (−12) memutus pola sekitar 30 MWh/bulan.",
      "Bila keduanya normal 30 MWh: (101 + 35 + 42) ÷ 180 = 178 ÷ 180 ≈ 99%."
     ],
-    "hasil": "Capaian 56% dari target pro-rata. Dua bulan penyimpang terdeteksi dari patahan CUSUM. Tanpa kedua bulan itu capaian hampir 99%, jadi investigasi difokuskan pada bulan ke-3 dan ke-5."
+    "hasil": "Capaian 56% dari target pro-rata. Dua bulan penyimpang terdeteksi dari patahan CUSUM. Bila kedua bulan itu normal, capaiannya sekitar 99%, jadi investigasi difokuskan pada bulan ke-3 dan ke-5."
    },
    "tips": [
     "Gedung di Indonesia punya pola musim hujan dan kemarau yang memengaruhi beban AC. Bila target diprorata, pakai bobot baseline bulanan, bukan sekadar membagi rata dua belas.",
@@ -922,7 +922,7 @@
     },
     {
      "k": "Rumus sampling dan ASHRAE",
-     "t": "Galat baku rata-rata sampel = s ÷ √n. Ukuran sampel awal n₀ = (z × CV ÷ e)². ASHRAE Guideline 14 untuk data bulanan memberi U = t × 1,26 × CV(RMSE) × √[(n/m)(1 + 2/n)(1/m)] ÷ F. Rumus ini menunjukkan ketidakpastian relatif membesar cepat bila fraksi penghematan F kecil. Opsi C sebaiknya dipakai bila penghematan lebih dari sekitar 10% konsumsi meter."
+     "t": "Galat baku rata-rata sampel = s ÷ √n. Ukuran sampel awal n₀ = (z × CV ÷ e)². ASHRAE Guideline 14 untuk data bulanan memberi U = t × 1,26 × CV(RMSE) × √[(n/n′)(1 + 2/n′)(1/m)] ÷ F. Di sini n jumlah data baseline, m jumlah data pelaporan, dan n′ jumlah data efektif; tanpa autokorelasi n′ = n. Rumus ini menunjukkan ketidakpastian relatif membesar cepat bila fraksi penghematan F kecil. Opsi C sebaiknya dipakai bila penghematan lebih dari sekitar 10% konsumsi meter."
     },
     {
      "k": "Kriteria penerimaan",

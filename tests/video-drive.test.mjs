@@ -21,7 +21,7 @@ try {
     const galat = [], mati = new Set(); let diperiksa = 0;
     p.on('pageerror', (e) => galat.push(e.message));
     await p.route((u) => !u.href.startsWith(BASE), (r) => {
-      const m = /lh3\.googleusercontent\.com\/d\/([\w-]+)=w64/.exec(r.request().url());
+      const m = /lh3\.googleusercontent\.com\/d\/([\w-]+)=w64$/.exec(r.request().url());
       if (m) { diperiksa++; return mati.has(m[1]) ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ status: 200, contentType: 'image/png', body: PNG }); }
       if (r.request().resourceType() === 'document') return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' });
       return r.abort();

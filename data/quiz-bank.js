@@ -18720,7 +18720,7 @@ window.QUIZ_BANK = {
     "Kualitas udara dalam ruang"
    ],
    "a": 1,
-   "explain": "OTTV mengukur beban panas yang masuk lewat selubung; nilai besar berarti beban AC besar. SNI 6389:2011 menetapkan batas 35 W/m².",
+   "explain": "OTTV mengukur beban panas yang masuk lewat selubung; nilai besar berarti beban AC besar. SNI 6389:2020 menetapkan batas 35 W/m².",
    "bab": "inti-2"
   },
   {
