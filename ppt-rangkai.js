@@ -128,7 +128,7 @@
       o.s.forEach(function (s, i) {
         var n = s[1].length, t = s[1].map(function (v, k) { return [x0 + 8 + (x1 - x0 - 26) * k / (n - 1), y0 - 14 - (v - mn) / (mx - mn) * (y0 - y1 - 34)]; }), d = 'M' + r1(t[0][0]) + ' ' + r1(t[0][1]);
         for (var k = 0; k < n - 1; k++) { var a = t[Math.max(0, k - 1)], b = t[k], c = t[k + 1], e = t[Math.min(n - 1, k + 2)], jp = function (y) { return Math.min(Math.max(y, Math.min(b[1], c[1])), Math.max(b[1], c[1])); }; if (o.patah === 2) d += 'H' + r1(c[0]) + 'V' + r1(c[1]); else if (o.patah) d += 'L' + r1(c[0]) + ' ' + r1(c[1]); else d += 'C' + r1(b[0] + (c[0] - a[0]) / 6) + ' ' + r1(jp(b[1] + (c[1] - a[1]) / 6)) + ' ' + r1(c[0] - (e[0] - b[0]) / 6) + ' ' + r1(jp(c[1] - (e[1] - b[1]) / 6)) + ' ' + r1(c[0]) + ' ' + r1(c[1]); }
-        h += '<g class="simpul" data-i="' + i + '">' + garis(d, SERI[i % 6], 7, 'pathLength="1" class="lukis" style="animation-delay:' + i * .5 + 's"') + '<circle r="11" fill="' + SERI[i % 6] + '" stroke="#fff" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite" path="' + d + '" calcMode="linear"/></circle></g>';
+        h += '<g class="simpul" data-i="' + i + '">' + (o.isi ? '<path d="' + d + 'V' + y0 + 'H' + (x0 + 8) + 'z" fill="' + SERI[i % 6] + '" opacity=".22"/>' : '') + garis(d, SERI[i % 6], 7, 'pathLength="1" class="lukis" style="animation-delay:' + i * .5 + 's"') + '<circle r="11" fill="' + SERI[i % 6] + '" stroke="#fff" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite" path="' + d + '" calcMode="linear"/></circle></g>';
       });
       var lx = x0 + 4; if (o.s.length > 1 || o.s[0][0]) { h += '<g>'; var lb = (x1 - x0) / o.s.length; o.s.forEach(function (s, i) { h += kotak(lx + i * lb, 8, 24, 10, SERI[i % 6], '', 5) + tl(lx + i * lb + 34, 13, s[0], { a: 'start', u: 21, l: lb - 42, b: 1, w: 600 }); }); h += '</g>'; }
       if (o.xl) o.xl.forEach(function (q, i) { h += tl(x0 + 8 + (x1 - x0 - 26) * i / (o.xl.length - 1), y0 + 24, q, { u: 20, w: 500, l: (x1 - x0) / o.xl.length, b: 1, f: R, a: i === 0 ? 'start' : i === o.xl.length - 1 ? 'end' : 'middle' }); });
@@ -235,7 +235,7 @@
     },
     sld: function (w, o) {
       var W = o.W || 800, H = o.H || 520, bb = o.beban || [], n = o.i.length, bawah = bb.length ? 132 : 24, jr = (H - bawah - 10) / n, cx = bb.length ? W * .32 : W / 2, h = '', y;
-      h += arus('M' + cx + ' 10V' + (10 + jr * (n - (bb.length ? .5 : 0))), K, 5, 4, 6);
+      var yp = o.putus === undefined ? 10 : 10 + jr * (o.putus + .5); if (yp > 10) h += garis('M' + cx + ' 10V' + yp, '#3a4668', 7); h += arus('M' + cx + ' ' + yp + 'V' + (10 + jr * (n - (bb.length ? .5 : 0))), K, 5, 4, 6);
       var SB = simbolSatuGaris(W, bb);
       var aks = '';
       bb.forEach(function (x, i) { var bx = 40 + (W - 80) * (i + .5) / bb.length, yb = 10 + jr * (n - .5); h += arus('M' + bx + ' ' + yb + 'V' + (H - 90), K, 2, 1.8, 6); aks += simpul(n + i, gb(x[0], bx, H - 76, 84) + tl(bx, H - 17, x[1], { u: 22, l: (W - 90) / bb.length, b: 1 })); });

@@ -21,6 +21,13 @@
   var baris = function (y, n) { return ulang(n || 4, function (i) { return r(64, y + i * 20, i % 2 ? 58 : 76, 7, '#b9bfcd', 3); }); };
   var layar = function (isi, f) { return r(18, 30, 164, 112, A, 10) + r(27, 39, 146, 94, f || N, 5) + isi + p('M84 142h32l6 28H78z', S) + r(62, 168, 76, 10, A); };
   var tandon = function (f, s) { return r(56, 34, 88, 146, A, 40) + r(66, 90, 68, 80, f, 26) + r(78, 44, 10, 120, '#fff', 5, 'opacity=".3"') + t(103, 140, s || '', 26, N); };
+  var muka = function (x, y, q) { return c(x, y, q, D, 'stroke="' + A + '" stroke-width="8"'); };
+  var mukaT2 = function (x, y, q) { var h = q * .56, w = q * .83; return p('M' + (x - w) + ' ' + (y - h) + 'H' + (x + w) + 'A' + q + ' ' + q + ' 0 1 1 ' + (x - w) + ' ' + (y - h) + 'z', D, 'stroke="' + A + '" stroke-width="8" stroke-linejoin="round"'); };
+  var pin = function (x, y, q) { return c(x, y, q, E) + c(x, y, q * .55, N); };
+  var t2 = function (x, y, s) { return pin(x - 22 * s, y - 22 * s, 8 * s) + pin(x + 22 * s, y - 22 * s, 8 * s) + pin(x - 42 * s, y + 8 * s, 13 * s) + pin(x, y + 8 * s, 13 * s) + pin(x + 42 * s, y + 8 * s, 13 * s) + pin(x - 21 * s, y + 42 * s, 13 * s) + pin(x + 21 * s, y + 42 * s, 13 * s); };
+  var dc2 = function () { return r(40, 124, 120, 62, D, 30, 'stroke="' + A + '" stroke-width="8"') + pin(72, 155, 19) + pin(128, 155, 19); };
+  var kotakBusur = function () { return r(28, 8, 144, 184, D, 8, 'stroke="' + A + '" stroke-width="6"'); };
+  var busur = function (x, y) { return k('dn', c(x, y, 34, O, 'opacity=".45"') + c(x, y, 21, K) + c(x, y, 10, '#fff')) + l('M' + (x - 42) + ' ' + y + 'h10M' + (x + 32) + ' ' + y + 'h10M' + x + ' ' + (y + 32) + 'v10', K, 5); };
   var segi = function (f, tanda) { return p('M100 22l86 152H14z', f, 'stroke="' + f + '" stroke-width="14" stroke-linejoin="round"') + p('M100 46l64 114H36z', N) + tanda; };
   var piring = function (jarum, zona) { return c(100, 104, 78, A) + c(100, 104, 68, N) + (zona || l('M52 138a56 56 0 0 1 14-80', H, 11) + l('M74 53a56 56 0 0 1 52 0', K, 11) + l('M134 58a56 56 0 0 1 14 80', M, 11)) + k('ay', '<circle cx="100" cy="104" r="46" fill="none"/>' + l('M100 104L' + (jarum || '128 70'), P, 6)) + c(100, 104, 9, E); };
 
@@ -151,6 +158,22 @@
     bus: function () { return r(14, 52, 172, 104, H, 14) + ulang(4, function (i) { return r(26 + i * 36, 66, 28, 36, '#cfeefb', 4); }) + r(168, 66, 14, 52, '#cfeefb', 3) + c(54, 158, 19, N) + c(54, 158, 9, A) + c(146, 158, 19, N) + c(146, 158, 9, A) + petir(100, 130, .9); },
     motorlistrik: function () { return l('M52 144l28-52h52l18 52M132 92l-10-34h20', M, 10) + r(60, 78, 54, 14, N, 7) + r(82, 104, 38, 30, T) + petir(101, 118, .6) + c(48, 148, 26, N) + c(48, 148, 13, A) + c(154, 148, 26, N) + c(154, 148, 13, A); },
     spklu: function () { return r(46, 16, 82, 168, P, 12) + r(58, 30, 58, 40, N) + petir(87, 50, .8) + r(60, 82, 54, 8, T, 4, 'class="kd"') + r(38, 182, 98, 8, S) + l('M128 70q44 0 36 48t-18 30', G, 8) + l('M128 70q44 0 36 48t-18 30', K, 3, 'class="al"') + r(132, 138, 24, 30, T, 6); },
+    vcb: function () { return kotakBusur() + ulang(3, function (i) { return r(62 + i * 32, 18, 12, 96, U, 3); }) + busur(100, 136); },
+    vcbb: function () { return kotakBusur() + ulang(3, function (i) { return r(62 + i * 32, 18, 12, 104, U, 3); }) + r(44, 124, 112, 16, P, 2) + k('dn', p('M74 118l10-16 8 12 8-18 8 18 8-12 10 16z', O)); },
+    hcb: function () { return kotakBusur() + ulang(3, function (i) { return r(20, 62 + i * 32, 92, 12, U, 3); }) + busur(134, 100); },
+    voa: function () { return ulang(3, function (i) { return r(62 + i * 32, 12, 12, 104, U, 3); }) + busur(100, 140) + l('M20 60h16M20 90h16M164 60h16M164 90h16', L, 5, 'class="al"'); },
+    hoa: function () { return ulang(3, function (i) { return r(10, 62 + i * 32, 104, 12, U, 3); }) + busur(140, 100) + l('M60 24v16M90 24v16M60 160v16M90 160v16', L, 5, 'class="al"'); },
+    ampere: function () { return piring(l('M100 104L136 76', M, 6)) + t(100, 150, 'A', 30, P); },
+    volt: function () { return piring(l('M100 104L128 66', M, 6)) + t(100, 150, 'V', 30, P); },
+    type1: function () { return muka(100, 100, 74) + pin(72, 78, 15) + pin(128, 78, 15) + pin(100, 138, 15) + pin(58, 118, 9) + pin(142, 118, 9); },
+    type2: function () { return mukaT2(100, 100, 74) + t2(100, 100, 1); },
+    ccs1: function () { return muka(100, 62, 54) + dc2() + pin(80, 46, 11) + pin(120, 46, 11) + pin(100, 90, 11) + pin(70, 74, 7) + pin(130, 74, 7); },
+    ccs2: function () { return mukaT2(100, 62, 54) + dc2() + t2(100, 62, .73); },
+    chademo: function () { return muka(100, 100, 78) + pin(54, 100, 21) + pin(146, 100, 21) + [56, 144].map(function (y) { return c(100, y, 25, N, 'stroke="' + S + '" stroke-width="3"') + pin(90, y - 9, 6) + pin(110, y - 9, 6) + pin(90, y + 9, 6) + pin(110, y + 9, 6); }).join(''); },
+    gbt: function () { return muka(100, 100, 78) + pin(62, 96, 20) + pin(138, 96, 20) + pin(100, 146, 15) + pin(76, 52, 7) + pin(100, 46, 7) + pin(124, 52, 7) + pin(100, 72, 7) + pin(68, 138, 8) + pin(132, 138, 8); },
+    mobilbbm: function () { return p('M18 118l20-34q6-12 20-12h62q12 0 20 10l20 22 22 6q8 3 8 12v24H14v-16q0-8 4-12z', M) + p('M54 82h32v24H40zM94 82h24q6 0 10 5l16 19H94z', L) + c(58, 146, 19, D) + c(58, 146, 8, A) + c(146, 146, 19, D) + c(146, 146, 8, A) + asap(8, 128); },
+    spbu: function () { return r(44, 24, 84, 148, M, 8) + r(56, 38, 60, 38, '#cfe8ff', 4) + t(86, 64, '12,5 L', 17, N) + p('M86 92c14 18 20 26 20 36a20 20 0 0 1-40 0c0-10 6-18 20-36z', N) + l('M128 70h18v66q0 14 12 14t12-14V74l-18-18', A, 8) + r(34, 172, 104, 12, S, 3); },
+    banjir: function () { return r(56, 50, 88, 92, P, 3) + p('M44 54l56-36 56 36z', M) + r(88, 92, 24, 50, D, 2) + k('ayun', p('M0 126q16-14 33 0t33 0 34 0 33 0 34 0 33 0v74H0z', B, 'opacity=".92"')) + l('M8 156q14-10 28 0t28 0 28 0 28 0 28 0 28 0', '#bcd6ff', 5, 'class="al"'); },
     konektor: function () { return c(100, 92, 68, D, 'stroke="' + A + '" stroke-width="8"') + ulang(7, function (i) { var q = [[74, 68], [100, 60], [126, 68], [68, 100], [132, 100], [86, 126], [114, 126]][i]; return c(q[0], q[1], i > 4 ? 13 : 9, E) + c(q[0], q[1], i > 4 ? 7 : 4, N); }) + r(80, 156, 40, 34, G); },
     truk: function () { return r(8, 62, 120, 82, A, 6) + r(132, 86, 56, 58, B, 8) + r(150, 96, 32, 24, '#cfeefb', 3) + ulang(3, function (i) { var x = [40, 84, 158][i]; return c(x, 150, 18, N) + c(x, 150, 8, A); }) + r(20, 76, 96, 8, S, 3); },
     truktabung: function () { return ulang(3, function (i) { return r(6, 56 + i * 28, 122, 23, [L, T, L][i], 11); }) + r(132, 86, 56, 58, B, 8) + r(150, 96, 32, 24, '#cfeefb', 3) + r(6, 138, 126, 8, S) + ulang(3, function (i) { var x = [40, 84, 158][i]; return c(x, 154, 17, N) + c(x, 154, 7, A); }); },
