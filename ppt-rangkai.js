@@ -121,6 +121,7 @@
     },
     garis: function (w, o) {
       var W = o.W || 800, H = o.H || 520, x0 = 74, x1 = W - 30, y0 = H - 92, y1 = 62, semua = [].concat.apply([], o.s.map(function (s) { return s[1]; })), mn = Math.min.apply(0, semua), mx = Math.max.apply(0, semua), h = garis('M' + x0 + ' ' + (y1 - 14) + 'V' + y0 + 'H' + x1, R, 5);
+      if (o.min !== undefined) mn = Math.min(mn, o.min); if (o.maks !== undefined) mx = Math.max(mx, o.maks);
       if (mx === mn) mx = mn + 1;
       [0, 1, 2].forEach(function (i) { h += garis('M' + (x0 + 6) + ' ' + (y1 + (y0 - y1) * i / 3) + 'H' + x1, S, 2, 'stroke-dasharray="4 10"'); });
       if (o.tanda) { var tx = x0 + (x1 - x0) * o.tanda[0]; h += garis('M' + tx + ' ' + y1 + 'V' + y0, M, 3, 'stroke-dasharray="8 9"') + tl(tx, y1 - 20, o.tanda[1], { u: 21, l: 240, b: 1, f: '#ffb4a8', a: o.tanda[0] > .75 ? 'end' : o.tanda[0] < .2 ? 'start' : 'middle' }); }
