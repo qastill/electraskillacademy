@@ -128,8 +128,13 @@ await Promise.all([['laptop', { width: 1366, height: 820 }], ['ponsel', { width:
   cek(`${nama}: pencarian menghitung ${tampil.length} modul`, cari.includes(`di ${tampil.length} modul`), cari);
   const s2 = await p.evaluate(() => ({ kartu: esaTrackModuleCount('S2'), unik: new Set(CURRICULUM.S2.map((m) => m.code)).size, semua: CURRICULUM.S2.length }));
   cek(`${nama}: modul yang dipakai dua peran dihitung sekali di kartu Academy`, s2.kartu === s2.unik && s2.semua > s2.unik, JSON.stringify(s2));
-  const jadwal = await p.evaluate(() => getLiveClassSchedule().filter((s) => !esaTempatModul(s.code)).length);
-  cek(`${nama}: jadwal kelas hanya modul yang tampil`, jadwal === 0, String(jadwal));
+  const live = await p.evaluate(() => {
+    const b = document.body.cloneNode(true);
+    b.querySelectorAll('script,style,#view-expert-workshop').forEach((x) => x.remove()); // Expert Workshop = acara terpisah
+    return !!document.getElementById('view-liveclass-schedule') || typeof getLiveClassSchedule === 'function'
+      || /live ?class/i.test(b.innerHTML.replace(/<!--[\s\S]*?-->/g, '')) || /live ?class/i.test(JSON.stringify(window.FAQ_DATA));
+  });
+  cek(`${nama}: halaman jadwal Live Class sudah tidak ada`, !live, String(live));
   cek(`${nama}: tanpa galat JavaScript`, !galat.length, galat.slice(0, 2).join(' | '));
 }));
 await b.close();

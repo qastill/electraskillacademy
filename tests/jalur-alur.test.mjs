@@ -126,7 +126,8 @@ for (const [nama, ukuran] of UKURAN) {
 // --- 2–4. alur lewat klik ---
 {
   const { p, ctx, galat } = await halaman({ viewport: { width: 1440, height: 900 } });
-  const klik = async sel => { await p.click(sel); await p.waitForTimeout(250); return keadaan(p); };
+  // Klik peran/skema memutar slide sambutan yang menunggu dibaca; peserta menekan Lewati.
+  const klik = async sel => { await p.click(sel); await p.waitForTimeout(250); await p.evaluate(() => document.querySelector('.smb-lewati')?.click()); await p.waitForFunction(() => !document.querySelector('.smb')); return keadaan(p); };
 
   await p.evaluate(() => openJalur('S6')); await p.waitForTimeout(200);
   let k = await keadaan(p);

@@ -18733,7 +18733,7 @@ window.QUIZ_BANK = {
     "5 lux"
    ],
    "a": 1,
-   "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum sekitar 12 W/m². Lux meter dipakai pada bidang kerja (±0,8 m dari lantai).",
+   "explain": "Ruang kerja kantor direkomendasikan sekitar 350 lux dengan daya pencahayaan maksimum 7,53 W/m² (SNI 6197:2020). Lux meter dipakai pada bidang kerja (±0,8 m dari lantai).",
    "bab": "inti-2"
   },
   {
@@ -18916,7 +18916,7 @@ window.QUIZ_BANK = {
     "0,6 kW/TR"
    ],
    "a": 1,
-   "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,6–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial.",
+   "explain": "180 / 150 = 1,2 kW/TR, tergolong boros untuk chiller sentrifugal atau screw berpendingin air yang baik (sekitar 0,55–0,75 kW/TR). Periksa fouling kondensor, suhu air kondensor, dan beban parsial.",
    "bab": "inti-5"
   },
   {
@@ -22345,15 +22345,15 @@ window.QUIZ_BANK = {
   },
   {
    "type": "theory",
-   "q": "Apa yang diminta ISO 50001:2018 klausul 8.3 saat organisasi membeli peralatan yang berdampak signifikan pada kinerja energi?",
+   "q": "Mengapa LCC cocok dipakai untuk memenuhi klausul 8.3 ISO 50001:2018 sekaligus kerangka keputusan di klausul 4.5 ISO 55001:2024?",
    "opts": [
-    "kriteria penilaian kinerja energi sepanjang umur operasi yang direncanakan, dan pemasok diberi tahu bahwa kinerja energi menjadi kriteria evaluasi",
-    "pembelian wajib dari pemasok yang memiliki sertifikat ISO 50001",
-    "harga terendah selalu menjadi satu-satunya kriteria agar pengadaan transparan",
-    "semua peralatan wajib memiliki kelas efisiensi tertinggi yang tersedia di pasar"
+    "karena LCC menilai kinerja energi dan biaya sepanjang umur operasi dengan kriteria yang terukur",
+    "karena kedua standar mewajibkan rumus LCC yang sama pada setiap pembelian peralatan",
+    "karena laporan LCC dapat menggantikan audit internal di kedua sistem manajemen itu",
+    "karena LCC membuktikan alternatif termurah saat dibeli juga paling hemat seumur pakai"
    ],
    "a": 0,
-   "explain": "Klausul 8.3 meminta kriteria penilaian kinerja energi sepanjang umur operasi untuk pembelian yang berdampak signifikan. Pemasok juga harus diberi tahu bahwa kinerja energi menjadi salah satu kriteria evaluasi. Standar tidak mewajibkan pemasok bersertifikat ISO 50001. Harga terendah sebagai satu-satunya kriteria justru bertentangan dengan klausul ini. Standar juga tidak mewajibkan kelas tertinggi, karena keputusan tetap memakai pertimbangan biaya.",
+   "explain": "Klausul 8.3 ISO 50001 meminta kinerja energi dinilai sepanjang umur operasi, dan klausul 4.5 ISO 55001 meminta keputusan aset memakai kriteria yang jelas. LCC menjawab keduanya dalam satu perhitungan. Kedua standar tidak menetapkan rumus LCC tertentu. Laporan LCC juga tidak menggantikan audit internal. Alternatif termurah saat dibeli belum tentu paling hemat, dan LCC justru dipakai untuk mengujinya.",
    "bab": "inti-8"
   }
  ],

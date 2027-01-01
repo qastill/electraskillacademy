@@ -4918,7 +4918,7 @@ window.QUIZ_BANK_EXT = {
   },
   {
    "type": "pg",
-   "q": "Pipa mengalirkan CO2 fase padat dengan densitas 800 kg/m³ pada laju massa 100 kg/s. Berapa laju volumetriknya?",
+   "q": "Pipa mengalirkan CO2 fase rapat dengan densitas 800 kg/m³ pada laju massa 100 kg/s. Berapa laju volumetriknya?",
    "opts": [
     "0,125 m³/s",
     "0,80 m³/s",
@@ -4944,7 +4944,7 @@ window.QUIZ_BANK_EXT = {
   },
   {
    "type": "pg",
-   "q": "Bagaimana impuritas nonkondensabel seperti N2 dan H2 memengaruhi aliran CO2 fase padat dalam pipa?",
+   "q": "Bagaimana impuritas nonkondensabel seperti N2 dan H2 memengaruhi aliran CO2 fase rapat dalam pipa?",
    "opts": [
     "Menaikkan densitas dan menurunkan tekanan minimum aliran pada suhu sama",
     "Menurunkan densitas dan menaikkan tekanan minimum satu fase",

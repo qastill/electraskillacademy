@@ -54,6 +54,7 @@
   function pustaka() {
     return siap || (siap = g.esaGambar ? Promise.resolve() : new Promise(function (ya, tidak) { var s = document.createElement('script'); s.src = '/ppt-gambar.js?v=2'; s.onload = ya; s.onerror = function () { siap = null; s.remove(); tidak(); }; document.head.appendChild(s); }));
   }
+  g.esaPustakaGambar = pustaka; // dipakai juga pemandu.js
   // Dipanggil renderQuiz() sebelum soal pertama ditampilkan. Tempatnya dipesan
   // dulu, gambarnya menyusul, jadi susunan halaman tidak melompat.
   g.esaKuisHidup = function (soal, judul) {

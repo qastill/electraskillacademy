@@ -255,15 +255,15 @@
    "t": "kasus"
   },
   {
-   "q": "Model EnB baru (regresi dengan konstanta dan satu variabel, jadi dua parameter) dibangun dari 12 data bulanan. Jumlah kuadrat residu 2.880 MWh² dan rata-rata konsumsi bulanan 120 MWh. Nilai CV(RMSE) dan penilaiannya menurut ASHRAE Guideline 14 untuk data bulanan adalah …",
+   "q": "Model EnB baru (regresi dengan konstanta dan satu variabel, jadi dua parameter) dibangun dari 12 data bulanan. Jumlah kuadrat residu 2.880 MWh² dan rata-rata konsumsi bulanan 120 MWh. Nilai CV(RMSE) dan penilaiannya terhadap acuan model regresi data bulanan adalah …",
    "o": [
-    "12,9 %; memenuhi karena di bawah batas 15 %",
-    "17,0 %; tidak memenuhi karena melampaui batas 15 %",
-    "14,1 %; memenuhi karena di bawah batas 15 %",
+    "12,9 %; memenuhi karena di bawah batas 20 %",
+    "17,0 %; memenuhi karena di bawah batas 20 %",
+    "14,1 %; memenuhi karena di bawah batas 20 %",
     "14,1 %; tidak memenuhi karena batas bulanan 10 %"
    ],
    "a": 2,
-   "x": "ASHRAE Guideline 14 menghitung RMSE dengan derajat kebebasan n − p: RMSE = √(2.880 / (12 − 2)) = √288 = 16,97 MWh. CV(RMSE) = 16,97 / 120 = 14,1 %. Batas untuk kalibrasi model dengan data bulanan adalah CV(RMSE) ≤ 15 % (data jam ≤ 30 %), sehingga model memenuhi. Angka 12,9 % muncul bila dibagi n = 12 (√240 = 15,49), mengabaikan parameter model sehingga terlalu optimistis. Angka 17,0 % adalah RMSE dalam MWh yang keliru dibaca sebagai persen tanpa dibagi rata-rata. Batas 10 % untuk data bulanan tidak tepat; angka 10 % pada pedoman itu terkait NMBE data jam, sedangkan NMBE bulanan ±5 %. Revisi EnB yang baik harus disertai uji statistik ini agar layak dipakai menilai peningkatan. Elemen yang diuji: memperbarui EnB dengan model yang valid; asesor memeriksa rumus dan kriteria uji model.",
+   "x": "RMSE dihitung dengan derajat kebebasan n − p: RMSE = √(2.880 / (12 − 2)) = √288 = 16,97 MWh. CV(RMSE) = 16,97 / 120 = 14,1 %. Acuan model regresi dengan data bulanan adalah CV(RMSE) ≤ 20 % (data jam ≤ 30 %), sehingga model memenuhi. Angka 12,9 % muncul bila dibagi n = 12 (√240 = 15,49), mengabaikan parameter model sehingga terlalu optimistis. Angka 17,0 % adalah RMSE dalam MWh yang keliru dibaca sebagai persen tanpa dibagi rata-rata. Batas 10 % untuk data bulanan tidak tepat; angka 10 % di ASHRAE Guideline 14 terkait NMBE data jam untuk kalibrasi simulasi. Kalibrasi simulasi memang lebih ketat, yaitu CV(RMSE) 15 % dan NMBE ±5 % untuk data bulanan. Revisi EnB yang baik harus disertai uji statistik ini agar layak dipakai menilai peningkatan. Elemen yang diuji: memperbarui EnB dengan model yang valid; asesor memeriksa rumus dan kriteria uji model.",
    "t": "hitung"
   },
   {
@@ -748,7 +748,7 @@
     },
     {
      "k": "CUSUM dan kualitas model",
-     "t": "CUSUM menjumlahkan selisih aktual dikurangi prediksi dari bulan ke bulan. Kemiringan turun berarti penghematan berlangsung. Mendatar berarti kinerja kembali ke tingkat EnB. Naik berarti pemborosan. Kualitas model diuji dengan CV(RMSE) memakai derajat kebebasan n − p. ASHRAE Guideline 14 memberi acuan CV(RMSE) maksimal 15% dan NMBE ±5% untuk data bulanan. Untuk data per jam, acuannya maksimal 30% dan ±10%."
+     "t": "CUSUM menjumlahkan selisih aktual dikurangi prediksi dari bulan ke bulan. Kemiringan turun berarti penghematan berlangsung. Mendatar berarti kinerja kembali ke tingkat EnB. Naik berarti pemborosan. Kualitas model diuji dengan CV(RMSE) memakai derajat kebebasan n − p. Acuan model regresi adalah CV(RMSE) maksimal 20% untuk data bulanan dan 30% untuk data per jam. Batas 15% dan NMBE ±5% di ASHRAE Guideline 14 dipakai untuk kalibrasi model simulasi."
     },
     {
      "k": "Bila perbaikan kecil",
@@ -778,7 +778,7 @@
     },
     {
      "q": "Model 2 parameter dari 12 data bulanan punya jumlah kuadrat residu 2.880 MWh² dan rata-rata 120 MWh. Apakah CV(RMSE) memenuhi?",
-     "a": "RMSE = akar(2.880 ÷ 10) ≈ 16,97 MWh. CV(RMSE) = 16,97 ÷ 120 ≈ 14,1%. Di bawah 15%, jadi memenuhi untuk data bulanan."
+     "a": "RMSE = akar(2.880 ÷ 10) ≈ 16,97 MWh. CV(RMSE) = 16,97 ÷ 120 ≈ 14,1%. Di bawah 20%, jadi memenuhi acuan model regresi data bulanan."
     },
     {
      "q": "Produksi turun 20% dan konsumsi hanya turun 12%. Direktur menyimpulkan efisiensi memburuk. Apa langkah yang tepat?",

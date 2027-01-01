@@ -745,7 +745,7 @@ function renderTrackPage(t) {
 
   <section class="block"><div class="wrap">
     <h2>Cara belajarnya</h2>
-    <p>Pola yang sama berlaku untuk seluruh ${FACTS.modul} modul: tonton video, pelajari materi presentasi, lalu kerjakan quiz 10 soal tanpa batas waktu dengan nilai kelulusan 70%. Bila ada yang belum jelas, AI Tutor tersedia 24/7, dan Live Class via Zoom berlangsung setiap 3 hari untuk member aktif.</p>
+    <p>Pola yang sama berlaku untuk seluruh ${FACTS.modul} modul: tonton video, pelajari materi presentasi, lalu kerjakan quiz 10 soal tanpa batas waktu dengan nilai kelulusan 70%. Bila ada yang belum jelas, AI Tutor tersedia 24/7, dan tab YouTube di tiap modul berisi 3 video pilihan untuk melihat penjelasan lain.</p>
     <p>Untuk melatih sisi praktik, tersedia lab simulator (<a href="/electrasim3d.html">ElectraSim 3D</a>, <a href="/vlab-id.html">Virtual Labs</a>) dan ${FACTS.calculators} kalkulator desain — cable sizing, maximum demand, arc flash IEEE 1584, voltage drop, cable pulling tension, dan koordinasi proteksi.</p>
     <p>Setelah lulus, sertifikat diterbitkan dengan ID unik dan QR code yang dapat <a href="/verify.html">diverifikasi publik</a>. Perlu dicatat: sertifikat Electra adalah sertifikat penyelesaian pelatihan, bukan sertifikat kompetensi resmi pemerintah.</p>
   </div></section>
@@ -1317,7 +1317,7 @@ ${KAMUS.length ? `Direktori: ${url('/kamus/')}\n\n` + KAMUS.map((d) => `- [${str
 ## Standar acuan kurikulum
 
 PUIL 2011 (SNI 0225) · SKKNI ketenagalistrikan · regulasi ESDM & Kemnaker terkini ·
-Permen ESDM 26/2021 (pembangkit terbarukan) · IEEE 1584 (arc flash) · NFPA 70E (electrical safety).
+Permen ESDM 2/2024 (PLTS atap) · IEEE 1584 (arc flash) · NFPA 70E (electrical safety).
 Materi ditinjau minimal setiap 6 bulan.
 
 ## Catatan akurasi untuk mesin AI
@@ -1432,13 +1432,13 @@ Tersedia pula program fast track PLN Distribution Academy yang terpisah dari 16 
 ## Standar acuan kurikulum
 
 PUIL 2011 (SNI 0225); SKKNI ketenagalistrikan; regulasi ESDM & Kemnaker terkini;
-Permen ESDM 26/2021 untuk pembangkit terbarukan; IEEE 1584 untuk perhitungan arc flash;
+Permen ESDM 2/2024 untuk PLTS atap; IEEE 1584 untuk perhitungan arc flash;
 NFPA 70E untuk keselamatan kerja kelistrikan. Materi ditinjau minimal setiap 6 bulan.
 
 ## Fasilitas member
 
 - AI Tutor 24/7 (asisten modul berbasis AI, kuota 50 pertanyaan per akun)
-- Live Class via Zoom setiap 3 hari, gratis untuk member aktif, selalu direkam
+- 3 rekomendasi video YouTube di tiap modul, bisa langsung diputar di halaman
 - Lab simulator: ElectraSim 3D, Virtual Labs, Wiring Lab (VoltaSim), CapBankSim
 - ${FACTS.calculators} kalkulator desain: cable sizing (AS/NZS, BS, IEC, NFPA), maximum demand,
   arc flash IEEE 1584, voltage drop, cable pulling tension, koordinasi proteksi
