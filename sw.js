@@ -70,6 +70,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Rekaman suara video: biarkan peramban memintanya sendiri per potongan
+  // (Range), supaya bisa digeser dan tidak memenuhi cache.
+  if (url.pathname.endsWith('.mp3')) return;
+
   // /data/*.js dan /data/materi/*.json → NETWORK-FIRST.
   // Data ini sering di-update (tambah video/PPT modul). Cache-first bikin
   // pengunjung lama dapat data basi → modul baru tampil "belum di-upload".

@@ -1,0 +1,50 @@
+/* Pemutar video materi (video.html). Panggung 1600×900 yang diskalakan. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; background: #070a14; color: #f3efe6; font: 500 15px/1.4 Inter, system-ui, sans-serif; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:is(button, input):focus-visible { outline: 3px solid #e6c785; outline-offset: 2px; }
+#layar { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; cursor: pointer; }
+#panggung { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; overflow: hidden; background: #0b1020; transform-origin: 0 0; font-family: Inter, system-ui, sans-serif; user-select: none; }
+#mulai { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: #e6c785; color: #10152a; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); animation: denyut 2s infinite; z-index: 5; }
+#mulai svg { width: 42px; margin: 4px 0 0 6px; } @keyframes denyut { 50% { transform: scale(1.08); } }
+body.jalan #mulai { display: none; }
+#pesan { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 10px 18px; border-radius: 10px; background: #1b2440; z-index: 6; }
+#bilah { flex: none; display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 12px; background: #0d1222; }
+#bilah button { min-width: 40px; height: 38px; border-radius: 8px; font-weight: 700; display: grid; place-items: center; } #bilah button:hover { background: #1f2844; }
+#bilah svg { width: 21px; } .i-jeda, body.jalan .i-putar { display: none; } body.jalan .i-jeda { display: inline; }
+#teks { border: 1px solid #55607f !important; height: 30px !important; } #teks[aria-pressed="true"] { background: #e6c785 !important; color: #10152a; border-color: #e6c785 !important; }
+#waktu { font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; color: #cfd6ea; }
+#jalur { position: relative; flex: 1; min-width: 60px; height: 30px; }
+#jalur::before, #isi { content: ""; position: absolute; left: 0; top: 12px; height: 6px; border-radius: 3px; background: #2b3557; } #jalur::before { right: 0; } #isi { background: #e6c785; width: 0; }
+#batas i { position: absolute; top: 12px; width: 3px; height: 6px; margin-left: -1px; background: #0d1222; }
+#geser { position: absolute; inset: 0; width: 100%; height: 30px; margin: 0; appearance: none; background: none; cursor: pointer; }
+#geser::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #000; } #geser::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; }
+@media (max-width: 520px) { #bilah { gap: 4px; padding: 0 6px; } #waktu { font-size: 11px; } #bilah button { min-width: 34px; } }
+
+/* ── Panggung ── */
+.ad { position: absolute; inset: 0; overflow: hidden; }
+.ad > svg, .ad > canvas, .lp { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; display: block; }
+.b { position: absolute; } .ik { display: block; width: 100%; height: 100%; overflow: visible; }
+.arc { font-family: Archivo, Inter, sans-serif; font-stretch: 108%; }
+#takarir { position: absolute; left: 0; right: 0; bottom: 26px; z-index: 40; text-align: center; pointer-events: none; }
+#takarir span { display: inline-block; max-width: 1240px; padding: 9px 26px; border-radius: 12px; background: rgba(8, 11, 22, .84); color: #fff; font: 600 34px/1.32 Inter, sans-serif; text-wrap: balance; }
+#merek { position: absolute; right: 40px; top: 30px; z-index: 30; font: 700 17px Inter; letter-spacing: .2em; color: #fff; opacity: .8; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+#babnya { position: absolute; left: 40px; top: 24px; z-index: 30; padding: 8px 20px; border-radius: 99px; background: rgba(8, 11, 22, .72); color: #f3e2b8; font: 700 21px Inter; }
+body:not(.jalan, .rekam) #panggung * { animation-play-state: paused !important; }
+
+.pt, .kd, .dn, .ay, .na, .jt { transform-box: fill-box; transform-origin: center; }
+.pt { animation: pt 4s linear infinite; } @keyframes pt { to { transform: rotate(360deg); } }
+.kd { animation: kd 1.8s ease-in-out infinite; } @keyframes kd { 50% { opacity: .2; } }
+.dn { animation: dn 2.2s ease-in-out infinite; } @keyframes dn { 50% { transform: scale(1.09); } }
+.ay { animation: ay 3.2s ease-in-out infinite; } @keyframes ay { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.na { animation: na 3s linear infinite; } @keyframes na { from { transform: translateY(12px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+.jt { animation: jt 1.8s linear infinite; } @keyframes jt { from { transform: translateY(-12px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+.al { stroke-dasharray: 16 14; animation: al 1.1s linear infinite; } @keyframes al { from { stroke-dashoffset: 30; } }
+
+.sobek { position: absolute; display: grid; place-items: center; text-align: center; padding: 12px 26px; color: #1b1712; font: 800 34px/1.12 Archivo, Inter, sans-serif; }
+.sobek::before { content: ""; position: absolute; inset: 0; background: var(--k, #f6ecd6); clip-path: var(--tepi); z-index: -1; } .lempar { position: absolute; filter: drop-shadow(5px 8px 5px rgba(40, 20, 0, .42)); will-change: transform; } .lempar .sobek { position: relative; z-index: 0; }
+.kartu { position: absolute; border-radius: 22px; background: #fff; color: #1a1d2e; }
+.lab3 { position: absolute; transform: translate(-50%, 0); width: 300px; text-align: center; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .85); font: 800 30px/1.14 Archivo, Inter, sans-serif; } .lab3 small { display: block; margin-top: 5px; font: 600 22px/1.25 Inter, sans-serif; color: #cfe0ff; } .lab3 b { display: block; font-size: 50px; font-variant-numeric: tabular-nums; }
+.jud { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); width: 1300px; text-align: center; font: 850 52px/1.1 Archivo, Inter, sans-serif; text-wrap: balance; }
+.tulis { font-family: "Patrick Hand", "Comic Sans MS", cursive; }
