@@ -279,6 +279,9 @@
   function pasUkur(r, tiap) {
     r.style.removeProperty('--u'); var gb = r.querySelector('.gambar:not(.soalkiri)'); if (gb) gb.style.height = '';
     if (document.body.classList.contains('tegak')) {
+      // Kata yang lebih lebar dari layar: judulnya mengecil sampai muat.
+      var jd = r.querySelector('.judul');
+      if (jd) { jd.style.fontSize = ''; for (var z = parseFloat(getComputedStyle(jd).fontSize), n = 0; n < 12 && jd.scrollWidth > jd.clientWidth + 1; n++) jd.style.fontSize = (z *= .95) + 'px'; }
       // HP: gambarnya dulu yang mengalah, baru slidenya digulir.
       if (gb && r.classList.contains('baru')) { var t = gb.offsetHeight, m = t * .64; while (r.scrollHeight > r.clientHeight + 1 && t > m) { t -= 8; gb.style.height = t + 'px'; } }
       return;
