@@ -82,7 +82,10 @@ if (BASE) {
     k = await keadaan();
     cek(!k.buka && k.hash === '', `${nama}: Kembali sesudahnya menutup lab baru itu`);
 
-    await p.evaluate(() => openVirtualLab('ohm'));
+    // Lab yang baru pertama dibuka dijelaskan dulu: Esc pertama menutup penjelasannya, Esc kedua menutup lab.
+    await p.evaluate(() => openVirtualLab('ohm')); await p.waitForSelector('.smb');
+    await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.smb'));
+    cek((await keadaan()).buka, `${nama}: Esc pertama hanya menutup penjelasan`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     k = await keadaan();
     cek(!k.buka && k.isi === 0, `${nama}: Esc menutup Virtual Lab`);

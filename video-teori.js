@@ -1,7 +1,7 @@
 // Adegan video teori: capaian belajar, definisi, rumus, penurunan rumus,
 // gelombang dari rotor berputar, dan diagram vektor. Dimuat video-mesin.js
 // saat naskah memakainya. Formatnya di tools/video/PEDOMAN-TEORI.md.
-import { jepit, halus, keluar, pegas, campur, aman, buat, muat, ikon } from '/video-mesin.js?v=2';
+import { jepit, halus, keluar, pegas, campur, aman, buat, muat, ikon } from '/video-mesin.js?v=3';
 import { rumusHtml } from '/video-rumus.js?v=1';
 const NS = 'http://www.w3.org/2000/svg', PI2 = Math.PI * 2;
 const svg = (a, isi = '') => { const e = document.createElementNS(NS, 'svg'); e.setAttribute('viewBox', '0 0 1600 900'); e.innerHTML = isi; a.append(e); return e; };
