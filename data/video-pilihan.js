@@ -5,12 +5,9 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "3G.09": { id: "jXRksET5vNo", t: "What is DCS? (Distributed Control System)", k: "Pengenalan DCS, sistem kendali yang dipakai operator pembangkit", n: "RealPars", u: "https://www.youtube.com/@realpars", b: "Inggris" },
   "3K.03": { id: "sqtBxLdt02c", t: "GHG Emissions Protocol Scopes 1, 2, & 3 Explained", k: "Penjelasan cakupan emisi Scope 1, 2 dan 3 GHG Protocol", n: "Aither", u: "https://www.youtube.com/@aithergroup", b: "Inggris" },
   "3K.04": { id: "wbK3qrBBmzA", t: "Steps to Calculating a GHG Inventory", k: "Langkah-langkah menghitung inventarisasi emisi gas rumah kaca", n: "Sustainable Business Consulting", u: "https://www.youtube.com/@sustainablebusinessconsult5921", b: "Inggris" },
   "3K.05": { id: "44Jbsw_vEEY", t: "Memahami UU No. 32 Tahun 2009: Perlindungan dan Pengelolaan Lingkungan Hidup", k: "Memahami UU 32/2009 tentang perlindungan dan pengelolaan lingkungan hidup", n: "Creative-Cinema", u: "https://www.youtube.com/@CreativeCinema-INDO", b: "Indonesia" },
-  "3K.07": { id: "YDkQJm8722s", t: "Introduction to life cycle assessment (LCA)", k: "Pengantar life cycle assessment", n: "SimaPro", u: "https://www.youtube.com/@SimaPro-software", b: "Inggris" },
-  "3K.08": { id: "t7skiOMlguI", t: "Internal Audits for ISO 14001", k: "Audit internal sistem manajemen lingkungan ISO 14001", n: "TNV Akademi", u: "https://www.youtube.com/@TNVAkademi", b: "Inggris" },
   "3K.09": { id: "N-DHeEzLQ74", t: "Steps to Implement ISO 14001 (EMS)", k: "Tahapan implementasi sistem manajemen lingkungan ISO 14001", n: "TNV Akademi", u: "https://www.youtube.com/@TNVAkademi", b: "Inggris" },
   "3K.10": { id: "Dg8nTJ0cHVI", t: "What is Environmental, Social, and Governance (ESG)?", k: "Pengantar konsep lingkungan, sosial, dan tata kelola (ESG)", n: "Eye on Tech", u: "https://www.youtube.com/@EyeonTech", b: "Inggris" },
   "3K.11": { id: "F2DdCyW73VA", t: "Levelized Cost of Energy (LCOE): An Overview", k: "Gambaran umum levelized cost of energy", n: "NLR Learning", u: "https://www.youtube.com/@NLRLearn", b: "Inggris" },
@@ -30,11 +27,6 @@ window.ESA_VIDEO_PILIHAN = {
   "3L.14": { id: "2LBPuFbmoJk", t: "UPDATED EV SAFETY FOR EMERGENCY RESPONDERS! How to ISOLATE EV HV systems", k: "Cara petugas darurat mengisolasi sistem tegangan tinggi kendaraan listrik", n: "EV FireSafe", u: "https://www.youtube.com/@evfiresafe", b: "Inggris" },
   "3L.17": { id: "4lYMmfqZOXI", t: "OCPP Tutorial Part 2: Message format", k: "Format pesan OCPP antara charger dan sistem pusat", n: "Full Stack Energy", u: "https://www.youtube.com/@FullStackEnergy", b: "Inggris" },
   "3L.18": { id: "uUlyAMmGl5Y", t: "How to test an EV charger installation to BS7671 using the Metrel 3152 & A1532 EVSE adaptor", k: "Pengujian instalasi charger kendaraan listrik dengan alat uji", n: "eFIXX", u: "https://www.youtube.com/@efixx", b: "Inggris" },
-  "3O.02": { id: "dl4Sqb1gR60", t: "The Science of the Hydrogen Color Spectrum | Phillips 66", k: "Sains di balik spektrum warna hidrogen", n: "Phillips66Co", u: "https://www.youtube.com/@Phillips66Co", b: "Inggris" },
-  "3O.04": { id: "nbl1d4u7TrI", t: "CO2 Capture for Hydrogen Production Fundamentals", k: "Dasar penangkapan CO2 pada produksi hidrogen", n: "PetroSkills", u: "https://www.youtube.com/@petroskills", b: "Inggris" },
-  "3O.05": { id: "qQkINhKUDb8", t: "Choosing the Best Electrolyzer - Your Guide to Green Hydrogen Tech", k: "Panduan memilih jenis elektroliser untuk hidrogen hijau", n: "ReneEnergy", u: "https://www.youtube.com/@renewables2050", b: "Inggris" },
-  "3O.08": { id: "ZK5DWNBk14U", t: "Hydrogen Storage and Transporation", k: "Pembahasan penyimpanan dan pengangkutan hidrogen", n: "Arveng Training & Engineering", u: "https://www.youtube.com/@ArvengTraining", b: "Inggris" },
-  "3O.09": { id: "xU0w57UR-RA", t: "Lecture 4.2: Transporting hydrogen, part 1", k: "Kuliah tentang pengangkutan hidrogen bagian pertama", n: "Hugh Daigle", u: "https://www.youtube.com/@hughdaigle7597", b: "Inggris" },
   "3O.10": { id: "hRaa4vkIMgc", t: "Tech Talk - Hydrogen Refueling Station - Hydrogen Fuel Cell Technology Explained - Hyfindr Mariacher", k: "Penjelasan teknologi stasiun pengisian hidrogen", n: "Hyfindr - Hydrogen & Fuel Cell Technology", u: "https://www.youtube.com/@hyfindr", b: "Inggris" },
   "3O.11": { id: "vnbvkZnD9Ys", t: "Types of Fuel Cell | Different fuel cell types with applications", k: "Jenis-jenis fuel cell beserta penerapannya", n: "Owl WiS", u: "https://www.youtube.com/@Owl_WiS", b: "Inggris" },
   "3O.13": { id: "sgNw4xMLCyU", t: "Hydrogen DRI in Steelmaking", k: "Pemakaian hidrogen untuk DRI dalam pembuatan baja", n: "AIST Association for Iron & Steel Technology", u: "https://www.youtube.com/@AIST186", b: "Inggris" },
