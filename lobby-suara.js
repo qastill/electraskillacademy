@@ -63,6 +63,6 @@
     nada() { if (hidup) { const r = akar(kini); titik(r * 2, .14, .18, 'sine'); titik(r * 4, .12, .3, 'triangle', .09); } },
     jeda(ya) { if (!ac || !hidup || ya === senyap) return; senyap = ya; volume(ya ? 0 : KERAS); if (ya) setTimeout(() => { if (senyap) ac.suspend(); }, 600); else ac.resume(); },
     mati() { hidup = false; latar?.(); latar = null; if (ac) { volume(0); setTimeout(() => { if (!hidup) ac.suspend(); }, 900); } },
-    get status() { return { hidup, senyap, keadaan: ac ? ac.state : 'belum', id: kini }; },
+    get status() { return { hidup, senyap, keadaan: ac ? ac.state : 'belum', id: kini, akar: akar(kini) }; },
   };
 })();

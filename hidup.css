@@ -1,0 +1,33 @@
+/* Sentuhan gerak di seluruh situs (pasangan hidup.js) dan tombol musik (musik.js). */
+.hd-percik{position:fixed;z-index:100001;pointer-events:none}
+.hd-bintang{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+/* Kilau tipis mengelilingi ubin Academy yang terpilih (Magic UI, shine border). */
+.academy-card.is-selected:before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:radial-gradient(transparent,transparent,#fff,var(--c),transparent,transparent) 0 0/300% 300%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:hd-kilau 7s linear infinite}
+.motion-paused .academy-card.is-selected:before{animation-play-state:paused}
+@keyframes hd-kilau{0%,100%{background-position:0 0}50%{background-position:100% 100%}}
+
+/* Cahaya di titik penunjuk (React Bits, spotlight card). */
+@media(hover:hover) and (pointer:fine){
+  .hd-cahaya:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(170px circle at var(--mx) var(--my),var(--hd-c,#ffffff1f),transparent 75%)}
+  .hd-cahaya:hover:after{opacity:1}
+  .jl-kartu{--hd-c:#e0c58a33}
+}
+
+/* Garis tab yang bergeser (Animate UI, highlight). */
+.rnc-tab{position:relative}
+.rnc-tab.hd-gerak [aria-pressed=true]{border-bottom-color:transparent}
+.hd-geser{position:absolute;bottom:-1px;height:3px;border-radius:3px;background:var(--gelap);pointer-events:none}
+
+/* Tombol musik */
+.musik-tombol{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:2px;flex:none;width:44px;height:44px;margin-block:-6px;padding:0;border:1px solid #c9a96e80;border-radius:50%;background:transparent;color:#9a7f4f;cursor:pointer;transition:background .2s,color .2s}
+.musik-tombol:hover{background:#c9a96e1f}
+.musik-tombol:focus-visible{outline:3px solid #c9a96e;outline-offset:2px}
+.musik-tombol i{display:none;width:3px;height:16px;border-radius:2px;background:currentColor;transform-origin:bottom;animation:hd-musik 1s ease-in-out infinite alternate}
+.musik-tombol i:nth-of-type(2){animation-delay:-.45s;animation-duration:.8s}.musik-tombol i:nth-of-type(3){animation-delay:-.7s;animation-duration:1.15s}
+.musik-tombol[aria-pressed=true]{background:#1a1d2e;color:#e6c785;border-color:transparent}
+.musik-tombol[aria-pressed=true] svg{display:none}.musik-tombol[aria-pressed=true] i{display:block}
+@keyframes hd-musik{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.academy-card.is-selected:before,.musik-tombol i{animation:none}}

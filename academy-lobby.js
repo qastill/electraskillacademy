@@ -188,6 +188,7 @@
     }
     const modules = window.esaTrackModuleCount?.(id) || 0;
     document.getElementById('academy-modules').textContent = soon ? 'Segera hadir' : (modules ? modules + ' modul' : 'Kurikulum disiapkan');
+    if (modules && !soon) window.esaAngka?.(document.getElementById('academy-modules'), modules, ' modul');
     // Program fast track PLN adalah bagian dari Distribution Academy.
     document.getElementById('academy-fasttrack').hidden = id !== 'S3';
   }
@@ -341,14 +342,18 @@
     suara.querySelector('span').textContent = nyala ? 'Suara nyala' : 'Nyalakan suara';
   }
   const muatSuara = () => window.esaSuaraLobi ? Promise.resolve() : new Promise((ok, gagal) => {
-    const s = document.createElement('script'); s.src = '/lobby-suara.js?v=1'; s.onload = ok; s.onerror = gagal; document.head.append(s);
+    const s = document.createElement('script'); s.src = '/lobby-suara.js?v=2'; s.onload = ok; s.onerror = gagal; document.head.append(s);
   });
   let suaraNyala = false;
-  suara.addEventListener('click', () => {
-    suaraNyala = !suaraNyala; tandaiSuara(suaraNyala);
+  // Satu tombol untuk suara panggung dan musik latar (musik.js). Tombol musik di
+  // halaman lain menyiarkan "esa-musik", jadi keduanya selalu sama.
+  suara.addEventListener('click', () => { aturSuara(!suaraNyala); window.esaMusik?.atur(suaraNyala); });
+  document.addEventListener('esa-musik', e => { if (e.detail.nyala !== suaraNyala) aturSuara(e.detail.nyala); });
+  function aturSuara(ya) {
+    suaraNyala = ya; tandaiSuara(suaraNyala);
     muatSuara().then(() => { if (suaraNyala) window.esaSuaraLobi.nyala(selected, careers[selected]); else window.esaSuaraLobi.mati(); updateMotion(); })
       .catch(() => { suaraNyala = false; tandaiSuara(false); });
-  });
+  }
   motion.addEventListener('click', () => { paused = !paused; save('esa-lobby-paused', String(paused)); updateMotion(); });
   // Stop all offscreen motion, including decorative equipment, to avoid idle work.
   if ('IntersectionObserver' in window) {

@@ -1070,6 +1070,8 @@ html.esa-pop-buka{overflow:hidden}
 <link rel="stylesheet" href="/modul-youtube.css?v=1">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
+<link rel="stylesheet" href="/hidup.css?v=1">
+<link rel="stylesheet" href="/akun.css?v=1">
 </head>
 <body>
 
@@ -3878,10 +3880,13 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
 <script src="/sertifikat-share.js?v=2" defer></script>
-<script src="/academy-lobby.js?v=22" defer></script>
+<script src="/academy-lobby.js?v=23" defer></script>
 <script src="/data/sambutan.js?v=1" defer></script>
 <script src="/data/prospek.js?v=1" defer></script>
 <script src="/pemandu.js?v=2" defer></script>
+<script src="/musik.js?v=1" defer></script>
+<script src="/hidup.js?v=1" defer></script>
+<script src="/akun.js?v=1" defer></script>
 <script src="/versi-baru.js?v=1" defer></script>
 <script>
 // Data aplikasi (CURRICULUM, TRACKS_META, LEVELS, FAQ_DATA, dll) dipindah
@@ -14082,14 +14087,9 @@ function showProfileModal(){
     return '<label class="pf-kolom" for="'+id+'"><span>'+label+'</span><input id="'+id+'" type="'+tipe+'" value="'+escapeHtmlEsa(nilai||'')+'" '+(atribut||'')+'></label>';
   }
   overlay.innerHTML='<div class="pf" role="dialog" aria-modal="true" aria-label="Profil peserta" onclick="event.stopPropagation()">'+
-    '<div class="pf-kepala">'+
-      avatarHTML+
-      '<div class="pf-siapa">'+
-        '<h2>'+escapeHtmlEsa(u.name||p.name||'-')+adminBadge+'</h2>'+
-        '<p>'+escapeHtmlEsa(u.email||p.email||'-')+'</p>'+
-        statusBadge+
-      '</div>'+
-      '<button type="button" id="esa-profile-close" class="pf-tutup" aria-label="Tutup profil">×</button>'+
+    '<div class="pf-kepala"><div style="flex:1;min-width:0">'+
+      window.esaAkun.atas({nama:u.name||p.name||'-',email:u.email||p.email||'-',avatar:avatarHTML,status:statusBadge,admin:adminBadge,sertifikat:daftarSertifikat.length})+
+      '</div><button type="button" id="esa-profile-close" class="pf-tutup" aria-label="Tutup profil">×</button>'+
     '</div>'+
     sertifikatHTML+
     '<details class="pf-bagian pf-akun"><summary>Ubah data akun</summary>'+
@@ -14111,6 +14111,7 @@ function showProfileModal(){
 
   // Expose close untuk dipanggil dari onclick inline (mis. badge "Belum Aktif")
   window.esaCloseProfileModal = function(){ if(overlay&&overlay.parentNode) overlay.remove(); };
+  window.esaAkun.hidupkan(overlay.firstElementChild, window.esaCloseProfileModal);
   document.getElementById("esa-profile-close").onclick=function(){overlay.remove();};
   document.getElementById("esa-profile-cancel").onclick=function(){overlay.remove();};
   document.getElementById("esa-profile-logout").onclick=function(){overlay.remove();doLogout();};
