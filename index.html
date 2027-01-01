@@ -1066,6 +1066,7 @@ html.esa-pop-buka{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.esa-pop[open],.esa-stepper>li.muncul{animation:none}.esa-tile{transition:none}}
 @media(max-width:600px){.esa-materi{padding:14px}.esa-dit{padding:12px}.esa-materi .esa-dit-langkah li{grid-template-columns:52px 1fr}</style>
 <link rel="stylesheet" href="/modul-desain.css?v=8">
+<link rel="stylesheet" href="/quiz-hidup.css?v=1">
 <link rel="stylesheet" href="/tampilan-ringkas.css?v=2">
 <link rel="stylesheet" href="/lab-rangka.css?v=1">
 </head>
@@ -2076,7 +2077,12 @@ html.esa-pop-buka{overflow:hidden}
               <span class="quiz-cicil-status" id="quiz-cicil-status">Jawaban tersimpan otomatis, bisa dicicil</span>
             </div>
             <div class="quiz-nomor" id="quiz-nomor" role="group" aria-label="Pilih nomor soal"></div>
+            <div class="quiz-kemajuan">
+              <div class="quiz-baterai" id="quiz-baterai" role="img" aria-label="Jawaban benar"><div class="qb-isi"></div></div>
+              <button type="button" id="quiz-suara" aria-pressed="true" aria-label="Matikan bunyi kuis"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="gel" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="coret" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+            </div>
           </div>
+          <div id="quiz-kabar" role="status"></div>
           <div class="quiz-list" id="quiz-list">
             <!-- Filled by JS -->
           </div>
@@ -3939,7 +3945,8 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/praktik-katalog.js?v=5"></script>
 <script src="/praktik-deck.js?v=4"></script>
 <script src="/petunjuk.js?v=2"></script>
-<script src="/modul-layar.js?v=3"></script>
+<script src="/modul-layar.js?v=4"></script>
+<script src="/quiz-hidup.js?v=1"></script>
 <script src="/data/sampul-gerak.js?v=1" defer></script>
 <script src="/sampul-gerak.js?v=1" defer></script>
 <script src="/kelulusan.js?v=10"></script>
@@ -9829,6 +9836,8 @@ function renderQuiz(module) {
       if (quiz[i]) window.answerQuiz(i, cicilan.jawab[k], quiz[i].a);
     });
   }
+  // Gambar tiap soal dan baterai kemajuan (quiz-hidup.js).
+  if (window.esaKuisHidup) window.esaKuisHidup(quiz, module.title);
   // Soal tampil satu per satu, mulai dari soal pertama yang belum dijawab.
   if (window.esaSoalPasang) window.esaSoalPasang();
 }

@@ -26,9 +26,15 @@
   function paskan() {
     var list = el('quiz-list'), s = soal()[kini];
     if (!list || !s) return;
-    s.removeAttribute('data-rapat');
+    s.removeAttribute('data-rapat'); s.removeAttribute('data-gbr');
     if (!layarPenuh() || !list.clientHeight) return;
-    for (var r = 1; r <= 4 && list.scrollHeight > list.clientHeight + 1; r++) s.setAttribute('data-rapat', r);
+    var lebih = function () { return list.scrollHeight > list.clientHeight + 1; };
+    // Gambar soal (quiz-hidup.js) mengecil lebih dulu, baru hurufnya; gambarnya
+    // baru dilepas bila teksnya jadi terlalu kecil.
+    for (var g = 1; g <= 2 && lebih(); g++) s.setAttribute('data-gbr', g);
+    for (var k = 1; k <= 2 && lebih(); k++) s.setAttribute('data-rapat', k);
+    if (lebih()) { s.setAttribute('data-gbr', 3); s.removeAttribute('data-rapat'); }
+    for (var r = 1; r <= 4 && lebih(); r++) s.setAttribute('data-rapat', r);
   }
 
   function segarkan() {
@@ -80,6 +86,7 @@
     if (!layarPenuh()) el('panel-quiz').scrollIntoView({ block: 'start' });
   }
 
+  window.esaSoalPaskan = paskan;
   window.esaSoalKe = function (i) { keSoal(i, false); };
   window.esaSoalGeser = function (arah) {
     var d = soal();
