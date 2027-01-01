@@ -5,10 +5,6 @@
  * id: ID YouTube. t: judul asli. k: keterangan Indonesia. n/u: nama dan alamat
  * kanal. b: bahasa; dikosongkan bila belum dipastikan. Periksa berkala: node tools/cek-video-pilihan.mjs */
 window.ESA_VIDEO_PILIHAN = {
-  "4T.06": { id: "_0PKC_nKQ94", t: "Power Purchase Agreements: how electricity PPAs work", k: "Penjelasan cara kerja perjanjian jual beli listrik (PPA)", n: "Modo Energy", u: "https://www.youtube.com/@modoenergy", b: "Inggris" },
-  "4T.07": { id: "SQFWSrB7YVY", t: "Basic Auction Design for Low-cost Renewable Energy Procurement", k: "Dasar desain lelang untuk pengadaan energi terbarukan berbiaya rendah", n: "Solutions Center", u: "https://www.youtube.com/@cem.solutions.center", b: "Inggris" },
-  "4T.12": { id: "wqTKhnBWAMI", t: "Mengenal JETP, Dana Transisi Energi yang Disepakati di KTT G20 | Katadata Indonesia", k: "Pengenalan JETP sebagai dana transisi energi Indonesia", n: "Katadata Indonesia", u: "https://www.youtube.com/@KatadataIndonesia", b: "Indonesia" },
-  "4T.13": { id: "IugQNyoLNPw", t: "Calculate NPV, BCR and IRR for Cost/Benefit Analysis", k: "Cara menghitung NPV, BCR, dan IRR dalam analisis biaya-manfaat", n: "Data Advantage", u: "https://www.youtube.com/@dataadvantageco", b: "Inggris" },
   "4U.02": { id: "BbosNOEDcHk", t: "Load Flow Analysis on ETAP", k: "Analisis load flow ETAP dengan beberapa skenario dan peringatan batas", n: "Electrical World", u: "https://www.youtube.com/@electricalworld817", b: "Inggris" },
   "4U.06": { id: "8Z8JIViF-Ww", t: "IEEE 1584 - 2018: Impact of Changes", k: "Dampak perubahan IEEE 1584-2018 pada perhitungan arc flash", n: "Bentley EasyPower Software", u: "https://www.youtube.com/@EasyPowerSoftware", b: "Inggris" },
   "4U.08": { id: "OGrttAabK8o", t: "Lec-21: Coordination of Overcurrent Relays for Distribution Network-I", k: "Kuliah koordinasi relay arus lebih pada jaringan distribusi", n: "IIT Roorkee July 2018", u: "https://www.youtube.com/@IITRoorkeeJuly", b: "Inggris" },
