@@ -106,6 +106,24 @@
       });
       return pasang(w, o, h, 'Perbandingan ' + nama(o, 1));
     },
+    // Kurva biaya penurunan emisi: lebar balok = potensi, tinggi = biaya per ton.
+    macc: function (w, o) {
+      var W = o.W || 800, H = o.H || 520, x0 = 30, lb = W - 60, tot = o.i.reduce(function (s, x) { return s + x[2]; }, 0), mx = Math.max.apply(0, o.i.map(function (x) { return x[1]; }).concat(0)), mn = Math.min.apply(0, o.i.map(function (x) { return x[1]; }).concat(0)), y1 = 24, bawah = H - 74, sk = (bawah - y1) / (mx - Math.min(mn, -mx * .16)), nol = y1 + mx * sk, x = x0, h = '';
+      o.i.forEach(function (b, i) {
+        var bw = lb * b[2] / tot, t = Math.max(8, Math.abs(b[1]) * sk), f = b[1] < 0 ? T : SERI[(i % 5) + 1] || E, yl = 30 + i * 33;
+        h += simpul(i, '<g class="muncul" style="animation-delay:' + i * .3 + 's">' + kotak(x + 1.5, b[1] < 0 ? nol : nol - t, bw - 3, t, f, '', 3) + tl(x + bw / 2, b[1] < 0 ? nol + t + 16 : nol - t - 15, i + 1, { u: 22, w: 800, f: f }) + '</g>' + '<circle cx="' + (x0 + 14) + '" cy="' + yl + '" r="13" fill="' + f + '"/>' + tl(x0 + 14, yl, i + 1, { u: 17, w: 800, f: N }) + tl(x0 + 36, yl, b[0], { a: 'start', u: 20, l: W * .42 - 40, b: 1, w: 600 }));
+        x += bw;
+      });
+      h += garis('M' + x0 + ' ' + nol + 'H' + (W - 24), P, 4) + tl(W - 30, nol + 20, o.nol || '0', { a: 'end', u: 19, w: 700, f: R }) + tl(W / 2, H - 42, '↔ ' + o.x, { u: 21, l: W - 40, b: 1, f: E }) + tl(W / 2, H - 16, '↕ ' + o.y, { u: 21, l: W - 40, b: 1, f: E });
+      return pasang(w, o, h, 'Kurva biaya penurunan emisi: ' + nama(o, 0));
+    },
+    // Diagram tornado: ayunan hasil tiap asumsi, terbesar di atas.
+    tornado: function (w, o) {
+      var W = o.W || 800, H = o.H || 520, n = o.i.length, mx = o.i[0][1], jr = (H - 70) / n, tb = Math.min(jr * .46, 50), cx = W / 2, mk = W * .44, h = '';
+      o.i.forEach(function (x, i) { var y = 14 + jr * i, s = Math.max(7, mk * x[1] / mx); h += simpul(i, tl(cx, y + 15, x[0] + ': ' + g.ESA_ANGKA(+x[1], 2) + (o.sat ? ' ' + o.sat : ''), { u: 24, l: W - 60, b: 1, w: 700 }) + '<g class="muncul" style="animation-delay:' + i * .25 + 's">' + kotak(cx - s, y + 34, s, tb, B, '', 6) + kotak(cx, y + 34, s, tb, O, '', 6) + '</g>'); });
+      h += garis('M' + cx + ' 46V' + (H - 48), P, 3, 'stroke-dasharray="8 7"') + tl(W * .06, H - 24, '◂ nilai asumsi rendah', { a: 'start', u: 20, l: W * .42, b: 1, f: '#9dbcff' }) + tl(W * .94, H - 24, 'nilai asumsi tinggi ▸', { a: 'end', u: 20, l: W * .42, b: 1, f: '#ffc08a' });
+      return pasang(w, o, h, 'Diagram tornado: ' + nama(o, 0));
+    },
     batang: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, mx = Math.max.apply(0, o.i.map(function (x) { return +x[1]; })), cw = Math.min((W - 40) / n, 190), x0 = (W - cw * n) / 2, dasar = H - 92, tg = dasar - 70, h = garis('M20 ' + dasar + 'H' + (W - 20), R, 4);
       o.i.forEach(function (x, i) { var t = Math.max(6, x[1] / mx * tg), cx = x0 + cw * (i + .5), bw = Math.min(cw * .58, 96), f = x[2] === 'baik' ? T : x[2] === 'buruk' ? M : SERI[0]; h += simpul(i, '<g class="tumbuh" style="animation-delay:' + i * .18 + 's">' + kotak(cx - bw / 2, dasar - t, bw, t, f, '', 8) + '</g>' + tl(cx, dasar - t - 24, g.ESA_ANGKA(+x[1], 2) + (o.sat ? ' ' + o.sat : ''), { u: 28, l: cw - 4, b: 1, w: 800 }) + tl(cx, dasar + 44, x[0], { u: 23, l: cw - 10, b: 3, w: 600, f: P })); });
