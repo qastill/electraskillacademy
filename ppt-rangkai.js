@@ -121,7 +121,7 @@
     tornado: function (w, o) {
       var W = o.W || 800, H = o.H || 520, n = o.i.length, mx = o.i[0][1], jr = (H - 70) / n, tb = Math.min(jr * .46, 50), cx = W / 2, mk = W * .44, h = '';
       o.i.forEach(function (x, i) { var y = 14 + jr * i, s = Math.max(7, mk * x[1] / mx); h += simpul(i, tl(cx, y + 15, x[0] + ': ' + g.ESA_ANGKA(+x[1], 3) + (o.sat ? ' ' + o.sat : ''), { u: 24, l: W - 60, b: 1, w: 700 }) + '<g class="muncul" style="animation-delay:' + i * .25 + 's">' + kotak(cx - s, y + 34, s, tb, B, '', 6) + kotak(cx, y + 34, s, tb, O, '', 6) + '</g>' + garis('M' + cx + ' ' + (y + 28) + 'v' + (tb + 12), P, 4)); });
-      h += tl(W * .06, H - 24, '◂ hasil turun', { a: 'start', u: 20, l: W * .42, b: 1, f: '#9dbcff' }) + tl(W * .94, H - 24, 'hasil naik ▸', { a: 'end', u: 20, l: W * .42, b: 1, f: '#ffc08a' });
+      h += tl(W * .06, H - 24, '◂ ' + (o.ujung || ['hasil turun'])[0], { a: 'start', u: 20, l: W * .42, b: 1, f: '#9dbcff' }) + tl(W * .94, H - 24, (o.ujung || ['', 'hasil naik'])[1] + ' ▸', { a: 'end', u: 20, l: W * .42, b: 1, f: '#ffc08a' });
       return pasang(w, o, h, 'Diagram tornado: ' + nama(o, 0));
     },
     batang: function (w, o) {
@@ -144,6 +144,10 @@
       [0, 1, 2].forEach(function (i) { h += garis('M' + (x0 + 6) + ' ' + (y1 + (y0 - y1) * i / 3) + 'H' + x1, S, 2, 'stroke-dasharray="4 10"'); });
       if (mn < 0 && mx > 0) { var ny = y0 - 14 + mn / (mx - mn) * (y0 - y1 - 34); h += garis('M' + (x0 + 2) + ' ' + r1(ny) + 'H' + x1, P, 3) + tl(x0 - 8, ny, '0', { u: 20, a: 'end' }); }
       if (o.tanda) { var tx = x0 + (x1 - x0) * o.tanda[0]; h += garis('M' + tx + ' ' + y1 + 'V' + y0, M, 3, 'stroke-dasharray="8 9"') + tl(tx, y1 - 20, o.tanda[1], { u: 21, l: 240, b: 1, f: '#ffb4a8', a: o.tanda[0] > .75 ? 'end' : o.tanda[0] < .2 ? 'start' : 'middle' }); }
+      var py = function (v) { return y0 - 14 - (v - mn) / (mx - mn) * (y0 - y1 - 34); }, px = function (k, n) { return x0 + 8 + (x1 - x0 - 26) * k / (n - 1); };
+      // celah: arsiran di antara dua kurva (penghematan); sebar: titik data di sekitar garis pertama (regresi).
+      if (o.celah && o.s.length > 1) { var ca = o.s[0][1], cb = o.s[1][1]; h += '<path class="muncul" style="animation-delay:1.2s" d="M' + ca.map(function (v, k) { return r1(px(k, ca.length)) + ' ' + r1(py(v)); }).concat(cb.map(function (v, k) { return r1(px(k, cb.length)) + ' ' + r1(py(v)); }).reverse()).join('L') + 'z" fill="#4fb477" opacity=".38"/>'; }
+      if (o.sebar) { var sa = o.s[0][1], ns = 12; for (var q = 0; q < ns; q++) { var u = q / (ns - 1) * (sa.length - 1), f0 = Math.floor(Math.min(u, sa.length - 2)), v = sa[f0] + (sa[f0 + 1] - sa[f0]) * (u - f0) + [1, -1.4, .6, 1.5, -.9, -.3, 1.2, -1.3, .4, -.8, 1.1, -.6][q] * (mx - mn) * .06; h += '<circle class="muncul" style="animation-delay:' + q * .08 + 's" cx="' + r1(px(u, sa.length)) + '" cy="' + r1(Math.min(y0 - 8, py(v))) + '" r="9" fill="' + K + '"/>'; } }
       o.s.forEach(function (s, i) {
         var n = s[1].length, t = s[1].map(function (v, k) { return [x0 + 8 + (x1 - x0 - 26) * k / (n - 1), y0 - 14 - (v - mn) / (mx - mn) * (y0 - y1 - 34)]; }), d = 'M' + r1(t[0][0]) + ' ' + r1(t[0][1]);
         for (var k = 0; k < n - 1; k++) { var a = t[Math.max(0, k - 1)], b = t[k], c = t[k + 1], e = t[Math.min(n - 1, k + 2)], jp = function (y) { return Math.min(Math.max(y, Math.min(b[1], c[1])), Math.max(b[1], c[1])); }; if (o.patah === 2) d += 'H' + r1(c[0]) + 'V' + r1(c[1]); else if (o.patah) d += 'L' + r1(c[0]) + ' ' + r1(c[1]); else d += 'C' + r1(b[0] + (c[0] - a[0]) / 6) + ' ' + r1(jp(b[1] + (c[1] - a[1]) / 6)) + ' ' + r1(c[0] - (e[0] - b[0]) / 6) + ' ' + r1(jp(c[1] - (e[1] - b[1]) / 6)) + ' ' + r1(c[0]) + ' ' + r1(c[1]); }
