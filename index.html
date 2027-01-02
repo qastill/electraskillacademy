@@ -227,7 +227,7 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/styles.css?v=8">
 <!-- html2canvas & jsPDF TIDAK di-load di sini: berat (~250KB) & cuma dipakai
      saat generate sertifikat. Dimuat on-demand via loadPDFLibraries(). Ini
      menghapus 2 request render-blocking dari setiap page-load → buka lebih cepat. -->
@@ -1171,6 +1171,9 @@ html.esa-pop-buka{overflow:hidden}
        PETA KELISTRIKAN INDONESIA · FEATURE BANNER
   ================================================ -->
 
+<!-- Strip tipis ke halaman poster engineer + 100 beasiswa (/beasiswa/). -->
+<a class="esa-strip-beasiswa" href="/beasiswa/"><span>Engineer apa kamu? Buat postermu dan ikut 100 beasiswa akses penuh.</span><b>Cari tahu</b></a>
+
 <!-- ================================================
      ALUR BELAJAR — daftar sampai sertifikat terbit.
      Ditambahkan karena pertanyaan "cara dapat sertifikatnya gimana?"
@@ -1460,6 +1463,7 @@ html.esa-pop-buka{overflow:hidden}
           <a onclick="showView('faq')">FAQ</a>
           <a href="/verify.html">Verifikasi Sertifikat</a>
           <a href="https://wa.me/6285121532407" target="_blank" rel="noopener">WA Admin</a>
+          <a href="/beasiswa/">Beasiswa</a>
           <a href="/institusi/">Untuk Institusi</a>
         </nav>
         <!-- Panduan topik: halaman statis ber-URL sendiri supaya bisa di-crawl
@@ -10919,6 +10923,7 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         if (!state.profile.phone) state.profile.phone = '-';
         state.profile.activationMethod = data.activation_method || 'server';
         if (data.expires_at) state.profile.subscriptionExpiresAt = data.expires_at;
+        else delete state.profile.subscriptionExpiresAt; // tanpa batas waktu: tanggal lama (mis. dari voucher) tidak berlaku lagi
         // `paid` = server menemukan pembayaran lunas untuk akun aktif ini,
         // walau activation_method-nya bukan 'payment' (mis. diaktifkan manual).
         const sebelumnya = state.profile.isPaid === true;
@@ -14353,6 +14358,16 @@ window.esaSubmitActivation=submitActivation;
 // access_token di URL hash (detectSessionInUrl:true), simpan session, lalu
 // fire event 'SIGNED_IN'. Kita process di sini: convert ke profile lokal +
 // sync participants (mirror handleCred yang Google).
+// Peserta yang masuk dari halaman /beasiswa/ diantar balik ke sana. Alamat
+// tujuan dikunci di sini supaya isi localStorage tidak bisa mengarahkan ke luar.
+function esaAntarBalik(){
+  try{
+    var k=JSON.parse(localStorage.getItem('esa_kembali')||'null');
+    if(!k) return;
+    localStorage.removeItem('esa_kembali');
+    if(k.ke==='/beasiswa/' && Date.now()-k.pada<3600000) location.replace('/beasiswa/');
+  }catch(e){}
+}
 function handleSupabaseAuthEvent(event, session){
   // Handle SIGNED_OUT — Supabase JWT expired / user logout di tab lain
   if(event==='SIGNED_OUT'){
@@ -14493,6 +14508,7 @@ function setupSupabaseAuthListener(){
       if(r.data&&r.data.session&&!getUser()){
         handleSupabaseAuthEvent('SIGNED_IN',r.data.session);
       }
+      if(r.data&&r.data.session) esaAntarBalik();
     });
   }catch(e){console.warn('[ESA-Auth] listener setup gagal:',e);}
 }

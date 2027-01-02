@@ -6,6 +6,7 @@ Semuanya lahir dari keluhan peserta yang nyata.
 
 ```bash
 node tests/quiz-integrity.test.mjs   # tanpa browser
+node tests/beasiswa.test.mjs          # Poster engineer + 100 beasiswa: pencocokan bidang, identitas dan tiket bertanda tangan, tautan post, foto tidak dikirim; dengan ESA_URL alur kuis → poster → klaim di peramban. Aturan kuota dan syarat diuji di Postgres buangan lewat tests/beasiswa.sql
 node tests/quiz-coverage.test.mjs    # tanpa browser
 node tests/quiz-kejelasan.test.mjs   # tanpa browser
 node tests/kuis-jalur.test.mjs        # tanpa browser: bank soal data/kuis/<jalur>.js termuat dan hanya berisi modul asli; dengan ESA_URL ikut membuka modul S9 dan S23 dan memastikan hanya berkas Academy asal yang dimuat dan soalnya tampil

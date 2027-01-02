@@ -150,6 +150,7 @@
       <button class="tab-btn" data-tab="exams">Hasil Ujian</button>
       <button class="tab-btn" data-tab="certs">Sertifikat</button>
       <button class="tab-btn" data-tab="promos">Promo Code</button>
+      <button class="tab-btn" data-tab="beasiswa">Beasiswa</button>
       <button class="tab-btn" data-tab="auth_log">Audit Login</button>
     </div>
 
@@ -160,6 +161,7 @@
     <div class="tab-panel" id="panel-exams"><div class="empty">Memuat...</div></div>
     <div class="tab-panel" id="panel-certs"><div class="empty">Memuat...</div></div>
     <div class="tab-panel" id="panel-promos"><div class="empty">Memuat...</div></div>
+    <div class="tab-panel" id="panel-beasiswa"><div class="empty">Memuat...</div></div>
     <div class="tab-panel" id="panel-auth_log"><div class="empty">Memuat...</div></div>
     <div class="tab-panel" id="panel-payments"><div class="empty">Memuat...</div></div>
   </div>
@@ -323,6 +325,7 @@
       exams: window.esaLoadTabExams,
       certs: window.esaLoadTabCerts,
       promos: window.esaLoadTabPromos,
+      beasiswa: window.esaLoadTabBeasiswa,
       auth_log: window.esaLoadTabAuthLog
     };
     window.__esaLoadedTabs = window.__esaLoadedTabs || {};
@@ -504,7 +507,7 @@
       if(!confirm('Verifikasi pembayaran QRIS & AKTIFKAN akses penuh untuk '+email+'?\n\nLakukan HANYA setelah dana QRIS benar-benar masuk.')) return;
       const sb = window.__esaAdminSb;
       const { data, error } = await sb.from('participants')
-        .update({ is_active: true, activation_method: 'payment', activated_at: new Date().toISOString() })
+        .update({ is_active: true, activation_method: 'payment', activated_at: new Date().toISOString(), subscription_expires_at: null })
         .eq('email', email)
         .select('email');
       if (error) { alert('Gagal: ' + error.message); return; }
@@ -826,7 +829,7 @@
       const nowIso = new Date().toISOString();
       // 1) Buka akses penuh peserta.
       const up1 = await sb.from('participants')
-        .update({ is_active: true, activation_method: 'payment', activated_at: nowIso })
+        .update({ is_active: true, activation_method: 'payment', activated_at: nowIso, subscription_expires_at: null })
         .eq('email', email)
         .select('email');
       if (up1.error) { alert('Gagal aktifkan akses: ' + up1.error.message); return; }
@@ -1178,6 +1181,44 @@
         }).join('') + '</tbody></table></div>';
     } catch (e) {
       panel.innerHTML = emptyMsg('Gagal: ' + e.message);
+    }
+  };
+
+  // ===== Tab: BEASISWA (migration-016) =====
+  window.esaLoadTabBeasiswa = async function () {
+    const sb = window.__esaAdminSb, panel = document.getElementById('panel-beasiswa');
+    panel.innerHTML = '<div class="empty">Memuat...</div>';
+    try {
+      const [k, a] = await Promise.all([
+        sb.from('beasiswa_kartu').select('*').order('dibuat', { ascending: false }).limit(2000),
+        sb.from('beasiswa_atur').select('kuota,dibuka').maybeSingle()
+      ]);
+      if (k.error) throw k.error;
+      const data = k.data || [], aktif = data.filter(r => r.mulai && !r.dicabut_pada).length;
+      if (!data.length) { panel.innerHTML = emptyMsg('Belum ada kartu karier.'); return; }
+      const teman = {};
+      data.forEach(r => { if (r.diajak_oleh && !r.dicabut_pada) (teman[r.diajak_oleh] = teman[r.diajak_oleh] || []).push(r); });
+      const taut = (u, t) => /^https:\/\/(www\.instagram\.com|www\.linkedin\.com|lnkd\.in)\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : '–';
+      panel.innerHTML =
+        '<div class="toolbar"><span class="count">' + aktif + ' dari ' + ((a.data && a.data.kuota) || 100) + ' beasiswa terpakai, ' + data.length + ' kartu</span></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Dibuat</th><th>Nama</th><th>Email</th><th>Bidang</th><th>Kode</th><th>Post</th><th>Teman</th><th>Status</th><th></th></tr></thead><tbody>' +
+        data.map(r => {
+          const t = teman[r.id] || [], cek = t.some(x => x.perlu_cek);
+          const status = r.dicabut_pada ? '<span class="pill fail">Dicabut</span>' : r.mulai ? '<span class="pill ok">Aktif</span>' : '<span class="pill warn">Belum lengkap</span>';
+          return '<tr><td>' + fmtDate(r.dibuat) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.email) + '</td><td>' + esc(r.academy) + '</td><td class="mono">' + esc(r.kode) + '</td>' +
+            '<td>' + taut(r.post_ig, 'Instagram') + ' ' + taut(r.post_li, 'LinkedIn') + '</td>' +
+            '<td>' + (t.map(x => esc(x.nama)).join(', ') || '–') + (cek ? ' <span class="pill warn" title="Dibuat dari jaringan internet yang sama. Bisa jadi serumah atau sekelas, bisa juga akun sendiri.">Jaringan sama</span>' : '') + '</td>' +
+            '<td>' + status + '</td><td>' + (r.dicabut_pada ? esc(r.alasan_cabut || '') : '<button type="button" data-cabut="' + esc(r.id) + '">Cabut</button>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      panel.querySelectorAll('[data-cabut]').forEach(b => b.onclick = async () => {
+        const r = data.find(x => x.id === b.dataset.cabut);
+        const alasan = prompt('Cabut beasiswa ' + r.nama + '? Tulis alasannya:');
+        if (!alasan) return;
+        const h = await sb.rpc('beasiswa_cabut', { p_id: r.id, p_alasan: alasan });
+        if (h.error) alert('Gagal: ' + h.error.message); else window.esaLoadTabBeasiswa();
+      });
+    } catch (e) {
+      panel.innerHTML = emptyMsg('Belum bisa dimuat. Jalankan migration-016-beasiswa.sql di Supabase. (' + e.message + ')');
     }
   };
 

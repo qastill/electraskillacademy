@@ -144,7 +144,8 @@ export default async function handler(req, res) {
     // manual lewat Dashboard) tetap dihitung berbayar kalau ada catatan
     // pembayaran lunas. Tanpa ini akun seperti itu aktif di server tetapi
     // terkunci di setiap perangkat baru. Gagal baca = dianggap tidak ada.
-    let paid = p.activation_method === 'payment';
+    // Penerima beasiswa (migration-016) mendapat akses penuh tanpa batas waktu.
+    let paid = p.activation_method === 'payment' || p.activation_method === 'beasiswa';
     if (!paid) {
       try {
         const pr = await fetch(`${SUPABASE_URL}/rest/v1/payments?${filterEmail('participant_email', email)}&status=eq.paid&select=participant_email,verified&limit=20`, {
