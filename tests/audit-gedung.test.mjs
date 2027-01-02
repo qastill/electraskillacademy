@@ -20,6 +20,7 @@
 //   5. bila BASE diberikan (server lokal), alur kasus di peramban berjalan
 //      tanpa galat dan tanpa luapan horizontal di 390 px.
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -183,7 +184,7 @@ if (BASE) {
   try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
   const b = await chromium.launch();
   for (const w of [1280, 390]) {
-    const pg = await b.newPage({ viewport: { width: w, height: 860 } });
+    const pg = await sebagaiMember(await b.newPage({ viewport: { width: w, height: 860 } }));
     const errs = [];
     pg.on('pageerror', e => errs.push(e.message));
     await pg.goto(BASE + '/audit-gedung.html');

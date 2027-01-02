@@ -7,6 +7,7 @@
    berubah ke #praktik/<id>, tombol Kembali peramban dan tombol Kembali di
    bilah sama-sama menutup praktik dan membongkar isinya, Esc menutup, dan
    tautan #praktik/<id> langsung membuka lab itu. */
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -38,7 +39,7 @@ if (BASE) {
   const { chromium } = await import(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright/index.mjs');
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   for (const [nama, vp] of [['desktop', { width: 1366, height: 820 }], ['HP', { width: 390, height: 800 }]]) {
-    const p = await b.newPage({ viewport: vp });
+    const p = await sebagaiMember(await b.newPage({ viewport: vp }));
     const err = []; p.on('pageerror', (e) => err.push(e.message));
     const keadaan = () => p.evaluate(() => ({
       buka: document.getElementById('sim-modal').classList.contains('active'),
@@ -90,7 +91,7 @@ if (BASE) {
     k = await keadaan();
     cek(!k.buka && k.isi === 0, `${nama}: Esc menutup Virtual Lab`);
 
-    const p2 = await b.newPage({ viewport: vp });
+    const p2 = await sebagaiMember(await b.newPage({ viewport: vp }));
     p2.on('pageerror', (e) => err.push(e.message));
     await p2.goto(BASE + '/#praktik/' + id, { waitUntil: 'domcontentloaded' });
     const terbuka = await p2.waitForFunction(() => document.getElementById('sim-modal').classList.contains('active'), null, { timeout: 20000 }).then(() => true, () => false);
@@ -101,7 +102,7 @@ if (BASE) {
     // Kembali selagi "Menyiapkan lab…": unduhan kode lab yang selesai belakangan
     // tidak boleh membuka lagi lab yang sudah ditutup. Unduhannya ditahan supaya
     // urutannya pasti, bukan bergantung pada kecepatan mesin.
-    const p3 = await b.newPage({ viewport: vp });
+    const p3 = await sebagaiMember(await b.newPage({ viewport: vp }));
     p3.on('pageerror', (e) => err.push(e.message));
     let lepas; const tahan = new Promise((r) => { lepas = r; });
     await p3.route('**/data/sim-builders.js*', async (r) => { await tahan; await r.continue(); });

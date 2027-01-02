@@ -1,7 +1,7 @@
 /* Bengkel Listrik Electra — antarmuka.
  * Halaman: #beranda (daftar lab) → #lab/<lab> (level dan misi) → #misi/<id>
  * (meja kerja) → #kuis/<level> (Lab Kendali Motor) atau #kuis/<lab>/<level>.
- * #bebas = lab bebas. Lab selain Kendali Motor dan lab bebas perlu masuk.
+ * #bebas = lab bebas. Aksesnya dikunci /kunci-akses.js di bengkel.html.
  * Mesin simulasi: bengkel/mesin.js (+ proteksi.js). Gambar: bengkel/gambar.js,
  * grafik I–t: bengkel/kurva.js. Misi: bengkel/misi-motor.js, bengkel/misi-proteksi.js.
  */
@@ -24,7 +24,6 @@
   const prog = Object.assign({ selesai: {}, kuis: {}, kabel: {}, setel: {} }, baca());
   prog.setel = Object.assign({ skema: 'puil', bentuk: 'siku' }, prog.setel);
   const simpan = () => tulis(prog);
-  function sudahMasuk() { try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); } catch (e) { return false; } }
   const misiKe = (m) => LAB.misi.indexOf(m) + 1;
   // Kunci progres kuis: Lab Kendali Motor memakai nomor level saja (data lama tetap terbaca).
   const kunciKuis = (no) => (LAB.id === 'motor' ? String(no) : LAB.id + ':' + no);
@@ -56,13 +55,13 @@
     const [a, b, c] = h.split('/');
     LAB = DATA.motor;
     document.querySelectorAll('.lapis').forEach((x) => x.remove());   // dialog (gambar, kurva) tidak ikut ke halaman lain
-    // Lab berbayar (gratis: false) terbuka setelah masuk ke akun Electra.
-    const buka = (d, f) => { LAB = d; return d.gratis === false && !sudahMasuk() ? halMasuk(d) : f(); };
+    // Seluruh Bengkel dikunci /kunci-akses.js (masuk + akses penuh).
+    const buka = (d, f) => { LAB = d; return f(); };
     if (a === 'lab' && DATA[b || 'motor']) return buka(DATA[b || 'motor'], halLab);
     if (a === 'misi' && labDariMisi(b)) { const d = labDariMisi(b); return buka(d, () => halMeja(d.misi.find((m) => m.id === b))); }
     if (a === 'kuis' && c && DATA[b] && DATA[b].kuis[c]) return buka(DATA[b], () => halKuis(+c));
     if (a === 'kuis' && LAB.kuis[b]) return halKuis(+b);
-    if (a === 'bebas') return sudahMasuk() ? halMeja(null) : halMasuk(null);
+    if (a === 'bebas') return halMeja(null);
     return halBeranda();
   }
   window.addEventListener('hashchange', rute);
@@ -82,7 +81,7 @@
           <h1>Rangkai panelnya. Tekan simulasi. <em>Lihat motornya berputar.</em></h1>
           <p>Pasang kabel terminal demi terminal di meja kerja, lalu uji: kontaktor menarik, MCB trip, relai beban lebih memanas. Warna kabel mengikuti PUIL 2011, tegangan 230/400 V 50 Hz.</p>
           <div class="aksi"><button class="btn emas besar" data-ke="misi/${lanjut.id}" type="button">${n ? 'Lanjutkan misi →' : 'Mulai misi pertama →'}</button><button class="btn hantu besar" data-ke="lab/motor" type="button">Lihat semua misi</button></div>
-          <p class="kecil">Lab Kendali Motor terbuka tanpa masuk. Lab Proteksi &amp; Switchgear terbuka setelah masuk. Lab lain menyusul bertahap.</p>
+          <p class="kecil">Lab Kendali Motor serta Lab Proteksi &amp; Switchgear sudah bisa dikerjakan. Lab lain menyusul bertahap.</p>
           <dl class="angka"><div><dt>${nMisi}</dt><dd>misi terpandu</dd></div><div><dt>${nLevel}</dt><dd>level</dd></div><div><dt>${nSoal}</dt><dd>soal kuis</dd></div><div><dt>${Object.keys(M.TIPE).length}</dt><dd>jenis komponen</dd></div></dl>
         </div>
         <figure class="hero-meja"><svg id="hero-svg" aria-label="Contoh panel starter DOL yang sedang disimulasikan"></svg>
@@ -92,9 +91,9 @@
       <h2 class="judul-bagian">Pilih lab</h2>
       <div class="labs">
         ${LABS.map((l) => l.buka
-          ? (() => { const d = DATA[l.id], sel = d.misi.filter((m) => prog.selesai[m.id]).length; return `<button type="button" class="lab buka" data-ke="lab/${l.id}"><span class="chip ${d.gratis === false ? 'gold' : 'ok'}">${d.gratis === false ? 'Perlu masuk' : 'Terbuka tanpa masuk'}</span><h3>${esc(l.judul)}</h3><p>${esc(l.ringkas)}</p><span class="meta"><span>${d.misi.length} misi · ${d.level.length} level · kuis</span><span>${sel}/${d.misi.length} selesai</span></span></button>`; })()
+          ? (() => { const d = DATA[l.id], sel = d.misi.filter((m) => prog.selesai[m.id]).length; return `<button type="button" class="lab buka" data-ke="lab/${l.id}"><span class="chip ok">Siap dikerjakan</span><h3>${esc(l.judul)}</h3><p>${esc(l.ringkas)}</p><span class="meta"><span>${d.misi.length} misi · ${d.level.length} level · kuis</span><span>${sel}/${d.misi.length} selesai</span></span></button>`; })()
           : `<div class="lab"><span class="chip">Sedang disusun</span><h3>${esc(l.judul)}</h3><p>${esc(l.ringkas)}</p><span class="meta">Sambil menunggu, latihan terkait ada di halaman Praktik Electra.</span></div>`).join('')}
-        <button type="button" class="lab buka" data-ke="bebas"><span class="chip gold">Perlu masuk</span><h3>Lab bebas</h3><p>Meja kosong dengan semua komponen. Rangkai apa saja, simulasikan, dan buat gambar kerjanya.</p><span class="meta">Progres tersimpan di peramban ini.</span></button>
+        <button type="button" class="lab buka" data-ke="bebas"><span class="chip ok">Siap dikerjakan</span><h3>Lab bebas</h3><p>Meja kosong dengan semua komponen. Rangkai apa saja, simulasikan, dan buat gambar kerjanya.</p><span class="meta">Progres tersimpan di peramban ini.</span></button>
       </div>
       <p class="catatan">Komponen digambar untuk Electra dengan nilai khas lembar data (contoh). Untuk belajar saja: bukan untuk desain instalasi, setelan proteksi, atau komisioning. Latihan ini tidak menggantikan praktik langsung di bawah pengawasan instruktur, dan hasil kuis bukan sertifikat kompetensi.</p>
     </div></div>`;
@@ -129,14 +128,6 @@
       putarHero = requestAnimationFrame(loop);
     };
     putarHero = requestAnimationFrame(loop);
-  }
-
-  function halMasuk(d) {
-    const nama = d ? d.judul : 'Lab bebas';
-    jejak([{ t: 'Bengkel Listrik', h: 'beranda' }, { t: nama }]);
-    app.innerHTML = `<div class="hal"><div class="isi sempit"><h1>Masuk untuk membuka ${esc(nama)}</h1>
-      <p class="lead">${d ? `${esc(d.ringkas)} ` : ''}Lab Kendali Motor bisa dipakai tanpa masuk. Lab bebas dan lab berikutnya terbuka setelah Anda masuk ke akun Electra.</p>
-      <div class="aksi"><a class="btn utama" href="/" target="_top">Masuk ke Electra</a><button class="btn" data-ke="lab/motor" type="button">Buka Lab Kendali Motor</button></div></div></div>`;
   }
 
   function halLab() {

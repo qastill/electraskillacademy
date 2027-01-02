@@ -10,6 +10,7 @@
 //   4. Di papan rangkai, langkahnya mengikuti urutan kabel di papan itu.
 //   5. Kunjungan berikutnya langsung mulai; Esc hanya menutup slidenya; menutup lab
 //      membersihkan pemandu dan suaranya. Di HP balonnya terlihat dan tidak meluber.
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 
 const BASE = process.env.ESA_URL || process.env.BASE;
@@ -17,7 +18,7 @@ if (!BASE) { console.log('LEWATI pemandu-praktik: setel ESA_URL'); process.exit(
 const { chromium } = await import(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright/index.mjs');
 const br = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), salah = [];
 async function halaman(opsi, alamat = '/') {
-  const c = await br.newContext({ serviceWorkers: 'block', ...opsi });
+  const c = await sebagaiMember(await br.newContext({ serviceWorkers: 'block', ...opsi }));
   await c.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
   const p = await c.newPage(); p.setDefaultTimeout(20000); p.on('pageerror', (e) => salah.push(e.message));
   await p.goto(BASE + alamat, { waitUntil: 'domcontentloaded' });

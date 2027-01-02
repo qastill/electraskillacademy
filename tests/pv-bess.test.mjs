@@ -29,6 +29,7 @@
 //      1280 dan 390 px: tiga skenario, multi-tahun, pengoptimal, sizing, unggah
 //      CSV dan .xlsx, tanpa galat dan tanpa luapan horizontal.
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -335,7 +336,7 @@ if (BASE) {
 
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   for (const w of [1280, 390]) {
-    const pg = await b.newPage({ viewport: { width: w, height: 860 } });
+    const pg = await sebagaiMember(await b.newPage({ viewport: { width: w, height: 860 } }));
     const errs = [];
     pg.on('pageerror', (e) => errs.push(e.message));
     pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });

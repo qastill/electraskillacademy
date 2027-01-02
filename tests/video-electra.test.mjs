@@ -5,6 +5,7 @@
 // cocok dengan rekamannya, daftar modul sinkron; lalu di peramban: terkunci
 // seperti video Electra lain, bisa diputar, digeser, tanpa galat, dan tetap
 // tampil di perangkat tanpa WebGL.
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -37,7 +38,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefi
 // Server uji sederhana tidak melayani potongan (Range), padahal Vercel melayani:
 // rekaman disajikan dari sini supaya geser posisi teruji seperti di situs.
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, 'suara-video', path.basename(new URL(q.url, 'http://x').pathname)), z = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || 'bytes=0-'), a = +m[1], e = m[2] ? +m[2] : z - 1; r.writeHead(206, { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${e}/${z}`, 'content-length': e - a + 1, 'access-control-allow-origin': '*' }); fs.createReadStream(f, { start: a, end: e }).pipe(r); }).listen(0); await new Promise((r) => srv.on('listening', r));
-const buka = async (o) => { const x = await b.newContext({ serviceWorkers: 'block', ...o }), p = await x.newPage(), g = []; p.on('pageerror', (e) => g.push(e.message)); p.on('console', (m) => m.type() === 'error' && /adegan gagal/.test(m.text()) && g.push(m.text())); await p.route('**/suara-video/*', (r) => r.fulfill({ status: 302, headers: { location: `http://127.0.0.1:${srv.address().port}/${path.basename(new URL(r.request().url()).pathname)}` } })); await p.route(/fonts\.g(oogleapis|static)\.com|youtube(-nocookie)?\.com|drive\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); return { x, p, g }; };
+const buka = async (o) => { const x = await sebagaiMember(await b.newContext({ serviceWorkers: 'block', ...o })), p = await x.newPage(), g = []; p.on('pageerror', (e) => g.push(e.message)); p.on('console', (m) => m.type() === 'error' && /adegan gagal/.test(m.text()) && g.push(m.text())); await p.route('**/suara-video/*', (r) => r.fulfill({ status: 302, headers: { location: `http://127.0.0.1:${srv.address().port}/${path.basename(new URL(r.request().url()).pathname)}` } })); await p.route(/fonts\.g(oogleapis|static)\.com|youtube(-nocookie)?\.com|drive\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); return { x, p, g }; };
 const k = berkas.includes('4F.29') ? '4F.29' : berkas[0], D = JSON.parse(baca(`data/video/${k}.json`));
 await Promise.all([
   ...[['laptop', { viewport: { width: 1280, height: 770 } }, ''], ['ponsel', { ...devices['Pixel 7'] }, ''], ['tanpa 3D', { viewport: { width: 1280, height: 770 } }, '&datar=1']].map(async ([nama, o, q]) => {

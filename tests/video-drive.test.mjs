@@ -42,7 +42,8 @@ try {
     let v = await lihat();
     assert(v.kunci && !v.src && diperiksa === 0, `${nama}: tanpa akses penuh tetap terkunci ${JSON.stringify(v)}`);
 
-    await p.evaluate(() => { window.esaIsMemberActive = () => true; });
+    // Akses penuh berarti sudah masuk akun DAN sudah bayar.
+    await p.evaluate(() => { localStorage.setItem('esa_logged_in_user', JSON.stringify({ name: 'Uji', email: 'uji@contoh.id', loggedAt: 1, provider: 'manual' })); window.esaIsMemberActive = () => true; });
     const yt306 = await p.evaluate(() => esaYtId(YOUTUBE_MAP['3D.06']));
     await buka('3D.06');
     v = await lihat();

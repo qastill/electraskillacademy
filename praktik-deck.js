@@ -371,7 +371,7 @@
     });
     panggung.addEventListener('click', function (e) {
       var k = e.target.closest('.prak-card');
-      if (k) { catatBuka(k.dataset.lab); setTimeout(petunjuk, 400); return; }
+      if (k) { if (window.esaContentUnlocked && !window.esaContentUnlocked()) return; catatBuka(k.dataset.lab); setTimeout(petunjuk, 400); return; }
       var kotak = e.target.closest('.prak-uji');
       if (!kotak) return;
       var t = tingkat.find(function (x) { return x.ujiEl === kotak; }), b = e.target.closest('button');

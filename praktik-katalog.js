@@ -324,6 +324,7 @@
     const x = latihan(kode);
     if (!x) return false;
     if (x.src === 'sim') { openSimulator(x.sim.id); return true; }
+    if (!window.esaRequireAccess()) return false; // sama seperti video teori
     const content = document.getElementById('sim-modal-content');
     if (!content) return false;
     const info = indeks()[kode] || {};

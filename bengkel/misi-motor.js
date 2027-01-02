@@ -557,7 +557,7 @@
 
   root.BENGKEL_LAB_MOTOR = {
     id: 'motor', judul: 'Lab Kendali Motor', ringkas: 'Rangkai starter motor dari lampu pertama sampai bintang-segitiga, panel pompa, PLN–genset, dan mencari gangguan.',
-    gratis: true, level: LEVEL, misi: MISI, kuis: KUIS
+    level: LEVEL, misi: MISI, kuis: KUIS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BENGKEL_LAB_MOTOR;
 })(typeof window !== 'undefined' ? window : globalThis);

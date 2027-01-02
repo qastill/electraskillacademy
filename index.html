@@ -573,7 +573,7 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="/academy-journey.css?v=16">
 <link rel="stylesheet" href="/pemandu.css?v=4">
 <link rel="stylesheet" href="/library-covers.css?v=1">
-<link rel="stylesheet" href="/academy-labs.css?v=7">
+<link rel="stylesheet" href="/academy-labs.css?v=8">
 <link rel="stylesheet" href="/kelulusan.css?v=8">
 <link rel="stylesheet" href="/catalog-art.css?v=3">
 <link rel="stylesheet" href="/sampul-gerak.css?v=1">
@@ -1183,7 +1183,7 @@ html.esa-pop-buka{overflow:hidden}
     <ol class="esa-flow-steps">
       <li><details name="alur"><summary><span class="esa-flow-num">1</span><span class="esa-flow-nama">Daftar akun</span></summary><p>Gratis, pakai email atau Google.</p></details></li>
       <li><details name="alur"><summary><span class="esa-flow-num">2</span><span class="esa-flow-nama">Pilih Academy</span></summary><p>Lalu pilih peran kerja yang ingin kamu kuasai.</p></details></li>
-      <li><details name="alur"><summary><span class="esa-flow-num">3</span><span class="esa-flow-nama">Pelajari modul</span></summary><p>Video, materi, mind map, dan AI tutor. Hanya video yang butuh akses penuh.</p></details></li>
+      <li><details name="alur"><summary><span class="esa-flow-num">3</span><span class="esa-flow-nama">Pelajari modul</span></summary><p>Video, materi, mind map, dan AI tutor. Video dan praktik butuh akses penuh.</p></details></li>
       <li><details name="alur"><summary><span class="esa-flow-num">4</span><span class="esa-flow-nama">Kerjakan kuis</span></summary><p>10 soal per modul. Lulus dengan skor minimal 70, boleh diulang.</p></details></li>
       <li><details name="alur"><summary><span class="esa-flow-num">5</span><span class="esa-flow-nama">Terima sertifikat</span></summary><p>Terbit otomatis saat semua kuis modul peranmu lulus. Ada QR untuk verifikasi.</p></details></li>
     </ol>
@@ -1277,7 +1277,7 @@ html.esa-pop-buka{overflow:hidden}
 
     <details class="esa-pack-question">
     <summary>Bagaimana akses lab dan simulator?<span aria-hidden="true">+</span></summary>
-<div class="esa-pack-answer"><p>Buka menu Labs melalui akun member untuk menggunakan simulator dan kalkulator teknik yang tersedia. Latihan virtual membantu memahami konsep sebelum praktik langsung.</p></div></details>
+<div class="esa-pack-answer"><p>Daftar latihannya bebas dilihat. Untuk menjalankan simulator dan kalkulator teknik, masuk ke akun lalu aktifkan akses penuh, sama seperti video teori. Latihan virtual membantu memahami konsep sebelum praktik langsung.</p></div></details>
 
     <details class="esa-pack-question">
     <summary>Apakah workshop dan bootcamp termasuk?<span aria-hidden="true">+</span></summary>
@@ -2361,7 +2361,8 @@ html.esa-pop-buka{overflow:hidden}
        ElectraSim per simulator, Virtual Labs, dan aplikasi analisis. Tiap
        latihan dibuka sebagai halaman praktik (#praktik/<kode>). ElectraSim 3D
        tetap aplikasi eksternal (https://electrasim.vercel.app/) dengan tingkat
-       akses via ?access=full|trial (lihat esaSimUrl()). -->
+       akses via ?access=full (lihat esaSimUrl()). Menjalankan latihan butuh
+       akses penuh, sama seperti video teori. -->
   <section class="simulator-section lab-launch labs-panel show" id="lab-simulator">
     <div class="lab-launch-inner">
       <div class="lab-launch-head" id="praktik-katalog-atas">
@@ -2385,7 +2386,7 @@ html.esa-pop-buka{overflow:hidden}
             <span class="electrasim-feature-media-shade"></span>
           </span>
           <span class="electrasim-feature-body">
-            <span class="electrasim-feature-eyebrow">Lab 3D · Level 1 Gratis</span>
+            <span class="electrasim-feature-eyebrow">Lab 3D</span>
             <span class="electrasim-feature-title">ElectraSim 3D</span>
             <span class="electrasim-feature-cta">Buka simulator 3D →</span>
           </span>
@@ -3872,8 +3873,8 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/catalog-art.js?v=4"></script>
 <script src="/lab-rangka.js?v=1"></script>
 <script src="/academy-labs.js?v=17"></script>
-<script src="/praktik-katalog.js?v=5"></script>
-<script src="/praktik-deck.js?v=4"></script>
+<script src="/praktik-katalog.js?v=6"></script>
+<script src="/praktik-deck.js?v=5"></script>
 <script src="/petunjuk.js?v=3"></script>
 <script src="/modul-layar.js?v=4"></script>
 <script src="/quiz-hidup.js?v=2"></script>
@@ -3887,7 +3888,7 @@ html.esa-pop-buka{overflow:hidden}
 <script src="/data/prospek.js?v=1" defer></script>
 <script src="/pemandu.js?v=4" defer></script>
 <script src="/musik.js?v=1" defer></script>
-<script src="/hidup.js?v=1" defer></script>
+<script src="/hidup.js?v=2" defer></script>
 <script src="/akun.js?v=1" defer></script>
 <script src="/versi-baru.js?v=1" defer></script>
 <script>
@@ -5512,6 +5513,7 @@ function calcProtection() {
 
 // Open calculator → reuse sim-modal infrastructure
 function openCalculator(calcId) {
+  if (!esaRequireAccess()) return;
   const content = document.getElementById('sim-modal-content');
   const modal = document.getElementById('sim-modal');
   if (!content || !modal) return;
@@ -5572,7 +5574,7 @@ function _labKind(s) {
   return '🖱️ Latihan Interaktif';
 }
 function _labTile(s, g) {
-  const _locked = !esaIsFreeLab(s) && !esaContentUnlocked();
+  const _locked = !esaContentUnlocked();
   return `
     <button type="button" class="lab-tile${_locked ? ' locked' : ''}" onclick="openSimulator('${s.id}')" aria-label="Buka simulator ${s.name}">
       ${window.esaCatalogArt(s)}
@@ -5745,6 +5747,7 @@ function renderVirtualLabs() {
 // luar. Halaman vlab-id.html berisi simulasi interaktif berbahasa Indonesia
 // yang dibangun sendiri oleh Electra Skill Academy.
 function openVirtualLab(labId) {
+  if (!esaRequireAccess()) return;
   const content = document.getElementById('sim-modal-content');
   const modal = document.getElementById('sim-modal');
   if (!content || !modal) return;
@@ -5804,7 +5807,18 @@ function labsScrollTo(section) { labsShowSection(section); }
 // video/PPT modul, membuka isi Library) butuh: (1) sudah DAFTAR/login, lalu
 // (2) sudah BAYAR/akses penuh.
 // esaContentUnlocked() → true bila member aktif (sudah bayar / akses penuh).
+// Harus sedang login: status bayar tetap tersimpan di peramban setelah keluar
+// akun (supaya progres tidak hilang), jadi tanpa cek ini komputer bersama tetap
+// terbuka untuk siapa pun. Aturan yang sama ada di /kunci-akses.js, yang dipasang
+// di tiap berkas lab dan /video.html.
 function esaContentUnlocked() {
+  if (!esaIsLoggedIn()) return false;
+  try {
+    var surel = function (x) { return String((x && x.email) || '').trim().toLowerCase(); };
+    var u = surel(JSON.parse(localStorage.getItem('esa_logged_in_user') || 'null'));
+    var p = surel((JSON.parse(localStorage.getItem('esa_data_v1') || '{}')).profile);
+    if (u && p && u !== p) return false; // status bayar milik akun lain
+  } catch (e) {}
   if (typeof window.esaIsMemberActive === 'function') return !!window.esaIsMemberActive();
   return false;
 }
@@ -5822,24 +5836,43 @@ window.esaIsLoggedIn = esaIsLoggedIn;
 function esaRequireAccess() {
   if (esaContentUnlocked()) return true;
   if (!esaIsLoggedIn() && typeof window.esaShowAuthModal === 'function') {
-    window._esaAuthNote = 'Konten ini khusus member. Daftar / masuk dulu, lalu aktifkan akses penuh (bayar) untuk membuka modul, simulator, buku & e-book.';
+    window._esaAuthNote = 'Konten ini khusus member. Daftar atau masuk dulu, lalu aktifkan akses penuh (sekali bayar) untuk membuka video, praktik, buku, dan e-book.';
     window.esaShowAuthModal();
     return false;
   }
+  // Sudah masuk tetapi perangkat ini belum tahu akunnya sudah bayar: tanyakan
+  // lagi ke server. Kalau ternyata aktif, ajakan bayar ditutup otomatis.
+  try {
+    var akun = JSON.parse(localStorage.getItem('esa_logged_in_user') || 'null');
+    if (akun && akun.email && typeof window.esaSyncMemberStatus === 'function') window.esaSyncMemberStatus(akun.email);
+  } catch (e) {}
   if (typeof window.esaShowActivationModal === 'function') { window.esaShowActivationModal(); }
   else if (typeof openPurchaseModal === 'function') { openPurchaseModal(); }
   return false;
 }
 window.esaRequireAccess = esaRequireAccess;
-// esaIsFreeLab(sim) → SELURUH lab & simulator terbuka untuk siapa saja.
-// Sebelumnya hanya lab wiring yang gratis, sehingga simulator listrik ikut
-// terkunci — padahal model akses situs ini hanya mengunci VIDEO modul
-// (lihat esaModuleLocked). Ketidakcocokan itu membuat peserta yang sudah
-// membayar pun melihat gembok di simulator. Satu aturan, satu perilaku.
-function esaIsFreeLab(sim) {
-  return true;
+// Praktik dikunci sama seperti video teori: katalog, sambutan, dan deskripsinya
+// bebas dilihat, tetapi MENJALANKAN lab, simulator, virtual lab, atau kalkulator
+// butuh akses penuh. Setiap pembuka praktik (openSimulator, openVirtualLab,
+// openCalculator, openExternalSim, esaPraktikBuka) memanggil esaRequireAccess().
+// esaTandaiAkses() memberi kelas pada <html>; gembok kartunya digambar CSS
+// (academy-labs.css), jadi hilang sendiri begitu akses aktif.
+function esaTandaiAkses() {
+  document.documentElement.classList.toggle('esa-belum-akses', !esaContentUnlocked());
 }
-window.esaIsFreeLab = esaIsFreeLab;
+window.esaTandaiAkses = esaTandaiAkses;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', esaTandaiAkses);
+else setTimeout(esaTandaiAkses, 0);
+window.addEventListener('storage', esaTandaiAkses);
+// Halaman lab dan video yang dibuka langsung menautkan ke /#akses.
+function esaAksesDariAlamat() {
+  if (location.hash !== '#akses') return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  esaRequireAccess();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', esaAksesDariAlamat);
+else setTimeout(esaAksesDariAlamat, 0);
+window.addEventListener('hashchange', esaAksesDariAlamat);
 // Unduh e-book premium "Kang Listrik 5.0" lewat endpoint ber-otorisasi.
 // File asli tidak lagi ditautkan publik; hanya member aktif yang bisa
 // (server /api/ebook memverifikasi status ke Supabase).
@@ -6111,12 +6144,9 @@ function _tutorSend() {
 }
 
 // ── ElectraSim 3D eksternal (https://electrasim.vercel.app/) ─────────
-// Dibuka DI DALAM electraacademy.com lewat iframe modal. Simulator TERBUKA
-// untuk semua pengunjung, tetapi tingkat aksesnya ditentukan di sisi app
-// simulator lewat parameter ?access= :
-//   • access=full  → member aktif (sudah bayar): SEMUA level terbuka.
-//   • access=trial → belum bayar: hanya Level 1 yang bisa dijalankan,
-//                    level lanjutan terkunci sampai akses diaktifkan.
+// Dibuka DI DALAM electraacademy.com lewat iframe modal, hanya untuk member
+// aktif (openExternalSim memanggil esaRequireAccess). App simulatornya sendiri
+// membaca parameter ?access= : full membuka semua level, trial hanya Level 1.
 // Param via=electraacademy dipakai guard app untuk menolak akses langsung;
 // email (bila login) dikirim agar app bisa verifikasi status ke Supabase.
 // closeSimulator() mengosongkan modal sehingga iframe (WebGL) dibongkar.
@@ -6131,6 +6161,7 @@ function esaSimUrl() {
   return ESA_SIM3D_BASE + '?' + params.toString();
 }
 function openExternalSim() {
+  if (!esaRequireAccess()) return;
   const content = document.getElementById('sim-modal-content');
   const modal = document.getElementById('sim-modal');
   if (!content || !modal) return;
@@ -6159,8 +6190,7 @@ function openSimulator(simId) {
   const sim = SIMULATORS.find(s => s.id === simId);
   if (!sim || !sim.working) return;
 
-  // Lab & simulator terbuka untuk semua — tidak ada paywall di sini.
-  // Yang berbayar hanya pemutaran video modul (esaModuleLocked).
+  if (!esaRequireAccess()) return; // sama seperti video teori
 
   // Kode lab (245 KB) baru diunduh saat lab benar-benar dibuka. Modal dibuka
   // duluan supaya klik terasa langsung merespons, lalu fungsi ini dipanggil
@@ -6752,7 +6782,7 @@ function esaPasangVideoModul(module, code, trackId, levelId) {
         badge: 'Video terkunci',
         title: 'Aktifkan akses penuh untuk menonton',
         desc: media.videoSource
-          ? 'Materi dan quiz tetap terbuka. Sekali bayar untuk semua video.'
+          ? 'Materi dan quiz tetap terbuka. Sekali bayar untuk semua video dan praktik.'
           : 'Video sedang disiapkan. Materi dan quiz sudah terbuka.'
       });
     } else if (media.publik) {
@@ -6902,9 +6932,9 @@ function esaIsModuleFree(code) {
 window.esaIsModuleFree = esaIsModuleFree;
 
 // true bila VIDEO modul ini masih terkunci untuk pengunjung yang sedang membuka.
-// HANYA video yang dikunci: materi PPT, quiz 10 soal, rekomendasi YouTube, dan
-// asisten modul terbuka untuk semua. Seluruh situs bisa dijelajahi keluar-masuk
-// tanpa hambatan; satu-satunya yang menuntut bayar adalah menekan tombol play.
+// Di halaman modul hanya video yang dikunci: materi PPT, quiz 10 soal,
+// rekomendasi YouTube, dan asisten modul terbuka untuk semua. Di luar modul,
+// yang juga menuntut akses penuh adalah menjalankan praktik dan membuka buku.
 function esaModuleLocked(code, levelId) {
   if (typeof esaContentUnlocked === 'function' && esaContentUnlocked()) return false;
   if (esaIsModuleFree(code)) return false;
@@ -10894,9 +10924,11 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
         const sebelumnya = state.profile.isPaid === true;
         if (data.activation_method === 'payment' || data.paid === true) state.profile.isPaid = true;
         saveData(state);
+        try { if (typeof window.esaTandaiAkses === 'function') window.esaTandaiAkses(); } catch(e) {}
         console.info('[ESA] member status synced dari server: AKTIF — promoCode:', state.promoCode);
         try { updateHomeProgress && updateHomeProgress(); } catch(e) {}
         if (state.profile.isPaid === true && !sebelumnya) {
+          try { if (typeof window.esaCloseActivationModal === 'function') window.esaCloseActivationModal(); } catch(e) {}
           // Akses baru terbuka di perangkat ini → tutup ajakan bayar yang
           // mungkin sedang tampil dan gambar ulang daftar modul tanpa gembok.
           try { if (document.getElementById('esa-qris-modal') && typeof window.esaCloseQrisPayment === 'function') { window.esaCloseQrisPayment(); if (typeof showToast === 'function') showToast('Akses sudah aktif', 'Akun ini sudah berbayar. Tidak perlu membayar lagi.', '✅'); } } catch(e) {}
@@ -10913,6 +10945,7 @@ document.querySelectorAll('.testimonial-dot').forEach((dot) => {
           if (state.profile.activationMethod === 'payment') state.profile.activationMethod = null;
           if (state.profile.paymentMethod) state.profile.paymentMethod = null;
           saveData(state);
+          try { if (typeof window.esaTandaiAkses === 'function') window.esaTandaiAkses(); } catch(e) {}
           console.info('[ESA] akses lokal di-revoke — server BELUM AKTIF (menunggu verifikasi admin)');
           try { updateHomeProgress && updateHomeProgress(); } catch(e) {}
           try { if (typeof currentTrackId !== 'undefined' && currentTrackId && typeof window.renderLevels === 'function') window.renderLevels(currentTrackId); } catch(e) {}
@@ -13800,6 +13833,13 @@ function closeModal(){
   document.body.classList.remove('esa-modal-open');
 }
 
+// Akun di perangkat ini berganti: status bayar milik akun lama tidak ikut ke
+// akun baru. Kalau akun baru memang sudah bayar, esaSyncMemberStatus mengisinya
+// lagi dari server.
+function esaLepasStatusBayar(p){
+  ['isPaid','subscriptionExpiresAt','isBanned','paymentMethod','activationMethod','activatedAt'].forEach(function(k){ delete p[k]; });
+}
+
 function handleCred(resp){
   var pl=pJwt(resp.credential);
   if(pl&&pl.email){
@@ -13836,6 +13876,7 @@ function handleCred(resp){
           return;
         }
         data.modules={}; data.levels={}; data.xp=0; data.streak=null;
+        esaLepasStatusBayar(data.profile);
         console.info('[ESA-Auth] account merge: switch dari '+prevEmail+' ke '+email);
       }
 
@@ -13899,6 +13940,7 @@ function triggerGoogleLogin(){
 }
 
 function updateNavUser(){
+  try{ if(typeof window.esaTandaiAkses==='function') window.esaTandaiAkses(); }catch(e){}
   var u=getUser();if(!u)return;
   if(document.getElementById("esa-nav-user-info"))return;
   var btns=document.querySelectorAll(".nav-daftar-btn");
@@ -14251,7 +14293,7 @@ function buildActivationModal(){
     '<button onclick="esaCloseActivationModal()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:#6b7280;font-size:22px;cursor:pointer;line-height:1;">&times;</button>'+
     '<div style="width:64px;height:64px;margin:0 auto 18px;background:linear-gradient(135deg,#d4af6a,#a07840);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;">🔒</div>'+
     '<h2 style="color:#f5f0e6;font-size:1.3rem;font-weight:700;margin:0 0 8px;">Buka Akses Penuh</h2>'+
-    '<p style="color:rgba(245,240,230,0.7);font-size:0.9rem;line-height:1.6;margin:0 0 22px;">Akses semua modul, kuis, dan sertifikat. Pembayaran via <strong style="color:#f0d080;">QRIS Rp 299.000</strong> (sekali bayar, akses selamanya).</p>'+
+    '<p style="color:rgba(245,240,230,0.7);font-size:0.9rem;line-height:1.6;margin:0 0 22px;">Akses semua video, praktik, dan sertifikat. Pembayaran via <strong style="color:#f0d080;">QRIS Rp 299.000</strong> (sekali bayar, akses selamanya).</p>'+
     '<button onclick="esaCloseActivationModal();esaShowQrisPayment();" style="width:100%;padding:14px 16px;background:linear-gradient(135deg,#d4af6a,#a07840);color:#1a1d2e;border:none;border-radius:10px;font-size:0.96rem;cursor:pointer;font-weight:700;margin-bottom:12px;letter-spacing:0.03em;">💳 Bayar via QRIS — Buka Akses</button>'+
     '<button onclick="esaCloseActivationModal();window.open(\'https://wa.me/6285121532407?text=\'+encodeURIComponent(\'Halo Admin Electra Academy, saya mau aktivasi akses penuh. Mohon info pembayaran. Email akun saya: \'+(((window.state||{}).profile||{}).email||\'-\')),\'_blank\',\'noopener\');" style="width:100%;padding:11px 16px;background:transparent;color:#25d366;border:1px solid rgba(37,211,102,0.5);border-radius:8px;font-size:0.86rem;cursor:pointer;font-weight:600;">Kendala bayar? Chat Admin WA</button>';
 
@@ -14383,6 +14425,7 @@ function handleSupabaseAuthEvent(event, session){
       data.levels = {};
       data.xp = 0;
       data.streak = null;
+      esaLepasStatusBayar(data.profile);
       console.info('[ESA-Auth] account merge: switch dari '+prevEmail+' ke '+email);
     }
 

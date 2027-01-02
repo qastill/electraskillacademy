@@ -11,6 +11,7 @@
 //   3. pop-up terbuka dan tertutup (tombol, latar, Esc) tanpa menutup labnya;
 //   4. panel langkah: satu langkah terbuka, tercentang, bisa disembunyikan;
 //   5. di HP papan rangkai tetap satu layar dan langkah menjadi lembar bawah.
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -32,8 +33,7 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const masalah = [];
 async function konteks(w, h, hp) {
-  const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', hasTouch: !!hp, isMobile: !!hp });
-  await c.addInitScript(() => { try { localStorage.setItem('esa_data_v1', JSON.stringify({ profile: { isPaid: true } })); } catch (e) {} });
+  const c = await sebagaiMember(await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', hasTouch: !!hp, isMobile: !!hp }));
   await c.route((u) => !u.href.startsWith(URLNYA), (r) => r.abort());
   return c;
 }

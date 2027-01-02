@@ -5,6 +5,7 @@
    "pelajari ini" membuka labnya, dan kartu Praktik maupun Teori berpusat di
    tengah meski barisnya tidak penuh.
    Jalankan: ESA_URL=http://127.0.0.1:8080 node tests/praktik-hint.test.mjs */
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -24,7 +25,7 @@ if (process.env.ESA_URL) {
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const galat = [];
   const buka = async (viewport) => {
-    const p = await b.newPage({ viewport });
+    const p = await sebagaiMember(await b.newPage({ viewport }));
     p.on('pageerror', (e) => galat.push(e.message));
     await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
     await p.goto(process.env.ESA_URL.replace(/\/$/, '') + '/index.html', { waitUntil: 'domcontentloaded' });
