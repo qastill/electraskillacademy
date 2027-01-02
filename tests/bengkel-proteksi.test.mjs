@@ -84,7 +84,7 @@ const jalan = (s, d) => { for (let t = 0; t < d - 1e-9; t += 0.05) { s.langkah(0
 }
 
 /* ---------- Data misi ---------- */
-cek(LAB.id === 'proteksi' && LAB.gratis === false, 'Lab Proteksi berid proteksi dan perlu masuk akun');
+cek(LAB.id === 'proteksi' && !('gratis' in LAB), 'Lab Proteksi berid proteksi; aksesnya diatur kunci-akses.js, bukan per lab');
 cek(LAB.misi.length === 25, `Lab Proteksi punya 25 misi (${LAB.misi.length})`);
 cek(new Set(LAB.misi.map((m) => m.id)).size === LAB.misi.length && LAB.misi.every((m) => m.id.startsWith('p-')), 'id misi unik dan berawalan p-');
 cek(LAB.level.length === 5 && LAB.level.every((l) => LAB.misi.some((m) => m.level === l.no)), '5 level, tiap level punya misi');

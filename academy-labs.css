@@ -230,3 +230,16 @@ body:has(#view-jalur.active .prak-deck) .eai-fab { font-size: 0; gap: 0; padding
   .prak-hint-isi { animation: none; }
   .prak-card > .catalog-art, .prak-card:hover > .catalog-art, .prak-deck .prak-desc { transition: none; transform: none; }
 }
+
+/* ── Gembok praktik ─────────────────────────────────────────────
+   <html class="esa-belum-akses"> dipasang esaTandaiAkses() di index.html
+   selama pengunjung belum masuk atau belum mengaktifkan akses penuh. */
+.esa-belum-akses .prak-card::after,
+.esa-belum-akses .pk-tile::after,
+.esa-belum-akses .electrasim-feature:not(.electrasim-feature--kids)::after {
+  content: ''; position: absolute; top: 10px; right: 10px; z-index: 5; width: 32px; height: 32px; border-radius: 50%; pointer-events: none;
+  background: #1a1d2ee6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0d080' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.esa-belum-akses .pk-tile .pk-baru { right: auto; left: 10px; }
+/* Kartu mendatar (HP): gembok di atas gambar, bukan menimpa judul. */
+.esa-belum-akses .prak-tingkat[data-bentuk="datar"] .prak-card::after { top: 6px; right: auto; left: calc(var(--gambar) - 30px); width: 24px; height: 24px; background-size: 13px; }

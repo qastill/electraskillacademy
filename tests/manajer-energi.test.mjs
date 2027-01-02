@@ -28,6 +28,7 @@
 //   9. bila BASE diberikan (server lokal), lima kasus dikerjakan di Chromium
 //      1280 dan 390 px tanpa galat dan tanpa luapan horizontal.
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -233,7 +234,7 @@ if (BASE) {
   const b = await chromium.launch();
   const kasusUi = M.KASUS.map(k => ({ id: k.id, kunci: k.kunci }));
   for (const w of [1280, 390]) {
-    const pg = await b.newPage({ viewport: { width: w, height: 860 } });
+    const pg = await sebagaiMember(await b.newPage({ viewport: { width: w, height: 860 } }));
     const errs = [];
     pg.on('pageerror', e => errs.push(e.message));
     await pg.goto(BASE + '/manajer-energi.html');

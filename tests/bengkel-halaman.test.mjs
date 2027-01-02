@@ -9,13 +9,14 @@
    - gambar kerja terbuka dengan jalur arus;
    - misi DOL + TOR diselesaikan hanya dengan mengikuti langkah terpandu
      (termasuk langkah "lepas kabel") dan setelan Ir → lulus;
-   - Lab Proteksi: tanpa masuk muncul halaman masuk; setelah masuk ada 25 misi,
+   - Lab Proteksi: tanpa akses muncul layar kunci; untuk member ada 25 misi,
      misi hubung singkat diselesaikan lewat langkah terpandu, gangguan membuat
      MCB trip, grafik Kurva I–t menampilkan kurva, titik trip, dan tooltip;
      setelan rating lewat pilihan di kartu; tombol simulasi alat; kuis level
      tersimpan dengan kunci proteksi:<level>;
    - HP 390 px: tombol Simulasikan terlihat, tanpa geser ke samping, kartu misi
      berupa lembar bawah yang bisa dibuka. */
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -44,7 +45,7 @@ if (BASE) {
   const { chromium } = await import(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright/index.mjs');
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const err = [];
-  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const p = await sebagaiMember(await b.newPage({ viewport: { width: 1440, height: 900 } }));
   p.on('pageerror', (e) => err.push(e.message));
   // Klik terminal lewat koordinat: selama simulasi SVG digambar ulang terus.
   const kt = async (id) => {
@@ -97,11 +98,12 @@ if (BASE) {
   await p.click('#s-periksa'); await p.waitForTimeout(300);
   cek(await p.evaluate(() => BengkelUI.keadaan().hasil.lulus), 'DOL + TOR: mengikuti langkah terpandu sampai habis → lulus');
 
-  // Lab Proteksi: gerbang masuk lalu meja kerja
-  await p.goto(BASE + '/bengkel.html#lab/proteksi'); await p.waitForTimeout(300);
-  cek(/Masuk untuk membuka Lab Proteksi/.test(await p.locator('h1').innerText()), 'Lab Proteksi: tanpa masuk tampil halaman masuk');
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-  await ctx.addInitScript(() => localStorage.setItem('sb-uji-auth-token', '{}'));
+  // Lab Proteksi: terkunci untuk tamu, lalu meja kerja untuk member
+  const tamu = await b.newPage();
+  await tamu.goto(BASE + '/bengkel.html#lab/proteksi'); await tamu.waitForTimeout(300);
+  cek(await tamu.locator('#esa-kunci').isVisible() && !(await tamu.locator('#app').isVisible()), 'Lab Proteksi: tanpa akses tampil layar kunci');
+  await tamu.close();
+  const ctx = await sebagaiMember(await b.newContext({ viewport: { width: 1440, height: 900 } }));
   const q = await ctx.newPage();
   q.on('pageerror', (e) => err.push('Proteksi: ' + e.message));
   const kq = async (id) => {
@@ -155,7 +157,7 @@ if (BASE) {
   cek(/Kuis lulus/.test(await q.locator('details.level').first().innerText()), 'Daftar misi Proteksi menandai kuis level 1 lulus');
   await ctx.close();
 
-  const m = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const m = await sebagaiMember(await b.newPage({ viewport: { width: 390, height: 844 } }));
   m.on('pageerror', (e) => err.push('HP: ' + e.message));
   await m.goto(BASE + '/bengkel.html#misi/dol'); await m.waitForTimeout(500);
   const cta = await m.locator('#t-sim').boundingBox();

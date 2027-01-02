@@ -10,6 +10,7 @@
    utama tetap punya langkah Praktik, halaman Praktik peran menampilkan kartu
    pengayaan yang membuka latihannya lalu kembali ke peran, dan tampilan HP
    tidak menggeser ke samping. */
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -56,14 +57,14 @@ cek(!peran.some((p) => p.lab.some((l) => /^(volta|es)-/.test(l))), 'lab utama pe
 
 // Pemakaian bersama skrip
 const html = baca('index.html');
-cek(/academy-labs\.js\?v=17/.test(html) && /praktik-katalog\.js\?v=5/.test(html) && /academy-labs\.css\?v=7/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
+cek(/academy-labs\.js\?v=17/.test(html) && /praktik-katalog\.js\?v=6/.test(html) && /academy-labs\.css\?v=8/.test(html), 'index.html memuat versi skrip dan gaya yang baru');
 cek(/esaAcademyPracticeWajib = \(trackId, levelId\) => kumpulkan\(trackId, levelId\)\.slice/.test(baca('academy-labs.js')), 'lab yang masuk transkrip sertifikat hanya lab utama');
 
 if (process.env.ESA_URL) {
   const BASE = process.env.ESA_URL.replace(/\/$/, '');
   const { chromium } = await import(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright/index.mjs');
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const p = await sebagaiMember(await b.newPage({ viewport: { width: 1280, height: 900 } }));
   const galat = [];
   p.on('pageerror', (e) => galat.push(e.message));
   await p.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
@@ -136,7 +137,7 @@ if (process.env.ESA_URL) {
   cek(galat.length === 0, 'tanpa galat JavaScript: ' + galat.join(' | '));
 
   // HP
-  const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const m = await sebagaiMember(await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }));
   await m.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
   await m.waitForFunction(() => window.esaAcademyPengayaan && typeof openJalur === 'function');
   await m.evaluate(() => openJalur('S10'));

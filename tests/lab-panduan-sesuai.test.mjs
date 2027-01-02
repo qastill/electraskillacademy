@@ -16,6 +16,7 @@
 //   npx http-server . -p 8080 --cors -s &
 //   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tests/lab-panduan-sesuai.test.mjs
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -26,7 +27,7 @@ const BASE = process.env.BASE || 'http://localhost:8080';
 const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' });
-const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const p = await sebagaiMember(await b.newPage({ viewport: { width: 1280, height: 800 } }));
 await p.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(1500);
 const ids = await p.evaluate(() => [...new Set(SIMULATORS.filter((s) => s.working).map((s) => s.id))]);

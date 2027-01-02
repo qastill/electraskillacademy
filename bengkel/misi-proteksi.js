@@ -519,7 +519,7 @@
 
   root.BENGKEL_LAB_PROTEKSI = {
     id: 'proteksi', judul: 'Lab Proteksi & Switchgear', ringkas: 'MCB, sekring, RCD, MCCB, dan relai OCR/GFR di sistem TN dan TT: arus gangguan, waktu putus, uji RCD, dan selektivitas bertingkat.',
-    gratis: false, level: LEVEL, misi: MISI, kuis: KUIS
+    level: LEVEL, misi: MISI, kuis: KUIS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BENGKEL_LAB_PROTEKSI;
 })(typeof window !== 'undefined' ? window : globalThis);

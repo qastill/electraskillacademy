@@ -799,7 +799,7 @@ window.FAQ_DATA = [
   { cat: 'Lab & Simulator', q: 'Apa itu Lab / Simulator Room?',
     a: 'Ruang praktik virtual + fisik untuk mengasah skill tanpa risiko sengatan listrik atau biaya alat ratusan juta. Isinya: <strong>Simulator Lab per spesialisasi (5 lab di Instalasi)</strong> (Instalasi: Lighting/Voltage Drop/MCB; Industri: Motor Starting/VFD; Distribusi: Trafo Loading/Feeder 20 kV; Transmisi: Sag-Tension/BIL; Data Science: Load Forecasting/NTL; Auditor: Energy Payback/Power Factor; Renewable: PV/BESS; K3: Arc Flash/Pembumian), <strong>9 Design Calculator</strong> (cable sizing AS/NZS-BS-IEC-NFPA, maximum demand, arc flash IEEE 1584, voltage drop, cable pulling, protection coordination), plus <strong>Physical Lab Room</strong> mitra ESA di Jabodetabek, Bandung, Surabaya untuk hands-on praktik dengan instruktur PLN/industri.' },
   { cat: 'Lab & Simulator', q: 'Bagaimana cara akses Lab & Simulator?',
-    a: 'Buka menu navigasi atas → <strong>Labs</strong>, atau langsung dari dashboard member. Semua simulator gratis untuk member aktif paket Rp 299.000. Untuk Physical Lab Room (offline), undangan dikirim via email/WA H-7 untuk jadwal terdekat di kota Anda.' },
+    a: 'Buka menu navigasi atas → <strong>Labs</strong>, atau langsung dari dashboard member. Daftar latihannya bebas dilihat; menjalankan simulator termasuk dalam akses penuh Rp 299.000, sama seperti video teori. Untuk Physical Lab Room (offline), undangan dikirim via email/WA H-7 untuk jadwal terdekat di kota Anda.' },
   { cat: 'Lab & Simulator', q: 'Simulator butuh install software?',
     a: 'Tidak. Semua simulator berjalan langsung di browser (Chrome/Edge/Safari) — tidak perlu install LabVIEW, Multisim, atau aplikasi berat lainnya. Bisa diakses dari laptop, tablet, bahkan HP.' },
 

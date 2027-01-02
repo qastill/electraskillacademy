@@ -24,6 +24,7 @@
 //   9. bila BASE/ESA_URL diberikan: halaman dibuka di 1366 dan 390 px, semua tab,
 //      serah terima ke pv-bess.html, tanpa galat dan tanpa luapan horizontal.
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -162,7 +163,7 @@ if (!BASE) {
   const galat = [];
   const pasang = (pg) => { pg.on('pageerror', (e) => galat.push('pageerror: ' + e.message)); pg.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_|Failed to load resource/.test(m.text())) galat.push('console: ' + m.text()); }); };
   for (const lebar of [1366, 390]) {
-    const ctx = await b.newContext({ viewport: { width: lebar, height: 860 } });
+    const ctx = await sebagaiMember(await b.newContext({ viewport: { width: lebar, height: 860 } }));
     const p = await ctx.newPage(); pasang(p);
     await p.goto(BASE + '/prakiraan-beban.html');
     for (const tab of await p.$$eval('.nav button[data-buka]', (x) => x.map((e) => e.dataset.buka))) {

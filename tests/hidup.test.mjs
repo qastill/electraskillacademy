@@ -107,8 +107,8 @@ const uji = [
     { const r = await p.locator('#academy-enter').boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); }   // tombolnya berdenyut terus, jadi diklik di titiknya
     cek(await p.evaluate(() => !!document.querySelector('.hd-percik')), 'percikan di titik klik');
     cek(await tunggu(p, () => !document.querySelector('.hd-percik')), 'percikannya bersih sendiri');
-    await p.keyboard.press('Escape'); await p.evaluate(() => showView('faq')); await p.waitForTimeout(1900);
-    cek(await p.evaluate(() => { const d = [...document.querySelectorAll('#faq-list > *')]; return d.length > 0 && d.every(x => getComputedStyle(x).opacity === '1' && !x.style.filter); }), 'kartu halaman lain tampil utuh setelah geraknya selesai');
+    await p.keyboard.press('Escape'); await p.evaluate(() => showView('faq'));
+    cek(await tunggu(p, () => { const d = [...document.querySelectorAll('#faq-list > *')]; return d.length > 0 && d.every(x => getComputedStyle(x).opacity === '1' && !x.style.filter); }), 'kartu halaman lain tampil utuh setelah geraknya selesai');
     cek(!p.galat.length, 'beranda: tanpa galat halaman ' + (p.galat[0] || ''));
     await p.context().close();
     const q = await buka({ width: 1440, height: 860 }, { reducedMotion: 'reduce', isi: true }); await q.waitForTimeout(600);

@@ -11,6 +11,7 @@
    satu skenario, kartu ElectraSim membuka satu simulator tanpa hub dan tanpa
    gerbang, tautan #praktik/<kode> langsung membuka latihannya, dan tampilan
    HP tidak menggeser ke samping. */
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -58,7 +59,7 @@ cek(trackIds.length === 25, `simulator ElectraSim terbaca (${trackIds.length})`)
 for (const id of trackIds) cek(semuaKode.includes('es-' + id), `simulator ElectraSim ${id} masuk katalog`);
 for (const k of semuaKode.filter((x) => x.startsWith('es-'))) cek(trackIds.includes(k.slice(3)) && P.ES[k.slice(3)], `${k} merujuk simulator yang ada`);
 cek(/ES_Q\.get\('sim'\)/.test(es) && /ES_Q\.get\('embed'\)==='1'/.test(es), 'electrasim.html menerima ?sim=<id>&embed=1');
-cek(/window\.parent\.location\.origin===location\.origin/.test(es), 'gerbang ElectraSim hanya dilewati saat ditanam di halaman Electra sendiri');
+cek(/src="\/kunci-akses\.js/.test(es) && !/window\.parent\.location\.origin===location\.origin/.test(es), 'ElectraSim memakai kunci akses bersama, tanpa pengecualian saat ditanam');
 
 // Tanpa nama merek perangkat lunak komersial di teks yang dibaca peserta.
 const MEREK = /HOMER|ETAP|PVsyst|DIALux|Ecodial|pandapower|PyPSA|PLEXOS/;
@@ -85,7 +86,7 @@ const BASE = process.env.ESA_URL || process.env.BASE;
 if (BASE) {
   const { chromium } = await import(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright/index.mjs');
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-  const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
+  const p = await sebagaiMember(await b.newPage({ viewport: { width: 1366, height: 860 } }));
   const galat = [];
   p.on('pageerror', (e) => galat.push(e.message));
   await p.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
@@ -186,7 +187,7 @@ if (BASE) {
   cek(galat.length === 0, 'tanpa galat JavaScript (desktop): ' + galat.slice(0, 2).join(' | '));
 
   // HP: tanpa geser ke samping di beranda dan di dalam materi.
-  const m = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const m = await sebagaiMember(await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
   const galatHp = [];
   m.on('pageerror', (e) => galatHp.push(e.message));
   await m.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });

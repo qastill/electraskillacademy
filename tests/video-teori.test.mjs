@@ -1,6 +1,7 @@
 // Penjaga video teori (gaya "teori"): penulis rumus, aturan pemeriksa, dan adegannya di peramban.
 //   node tests/video-teori.test.mjs                                # data
 //   ESA_URL=http://127.0.0.1:8080 node tests/video-teori.test.mjs  # + browser
+import { sebagaiMember } from './bantu-akses.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { rumusHtml, lambangRumus } from '../video-rumus.js';
@@ -21,7 +22,7 @@ let chromium; try { ({ chromium } = await import('/opt/node22/lib/node_modules/p
 const pilih = [], perlu = new Set(['tujuan', 'definisi', 'rumus', 'turunan', 'gelombang', 'vektor']); for (const D of teori) { const j = D.bab.flatMap((b) => b.adegan.map((a) => a.t)).filter((t) => perlu.has(t)); if (j.length) { pilih.push(D.kode); j.forEach((t) => perlu.delete(t)); } }
 assert.equal(perlu.size, 0, `belum ada contoh adegan ${[...perlu]}`);
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined }), masalah = [];
-for (const k of pilih) { const p = await b.newPage({ viewport: { width: 1280, height: 770 } }); p.on('pageerror', (e) => masalah.push(`${k}: ${e.message}`)); p.on('console', (m) => /adegan gagal/.test(m.text()) && masalah.push(`${k}: ${m.text()}`)); await p.goto(`${URL_}/video.html?kode=${k}&datar=1`); await p.waitForFunction(() => window.siap, null, { timeout: 30000 });
+for (const k of pilih) { const p = await sebagaiMember(await b.newPage({ viewport: { width: 1280, height: 770 } })); p.on('pageerror', (e) => masalah.push(`${k}: ${e.message}`)); p.on('console', (m) => /adegan gagal/.test(m.text()) && masalah.push(`${k}: ${m.text()}`)); await p.goto(`${URL_}/video.html?kode=${k}&datar=1`); await p.waitForFunction(() => window.siap, null, { timeout: 30000 });
   masalah.push(...(await p.evaluate(async () => { const m = [], J = ['tujuan', 'definisi', 'rumus', 'turunan', 'gelombang', 'vektor'];
     for (const q of V.A) { if (!J.includes(q.d.t)) continue; const t = q.z - .2; await tungguAdegan(t); gambar(t); const P = q.e.getBoundingClientRect(); for (const e of q.e.querySelectorAll('.b, .b span, .b strong, .b em')) { const r = e.getBoundingClientRect(); if (r.width && (r.left < P.left - 2 || r.right > P.right + 2 || r.bottom > P.bottom + 2)) m.push(`${q.d.t}: "${e.textContent.slice(0, 40)}" keluar layar`); }
       for (const e of q.e.querySelectorAll('.rm-k, .df-k, .tr, .vk-k, .tj, .vk-h')) { if (e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 4) m.push(`${q.d.t}: isi "${e.textContent.slice(0, 40)}" melebihi kotak`); if (getComputedStyle(e).opacity === '0') m.push(`${q.d.t}: "${e.textContent.slice(0, 40)}" tidak pernah muncul`); } }

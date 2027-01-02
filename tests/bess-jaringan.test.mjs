@@ -21,6 +21,7 @@
 //   7. bila BASE/ESA_URL diberikan: halaman dibuka di 1366 dan 390 px, semua tab,
 //      latihan pertama bisa dijawab benar, tanpa galat dan tanpa luapan horizontal.
 
+import { sebagaiMember } from './bantu-akses.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -104,7 +105,7 @@ if (!BASE) {
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const galat = [];
   for (const lebar of [1366, 390]) {
-    const ctx = await b.newContext({ viewport: { width: lebar, height: 860 } });
+    const ctx = await sebagaiMember(await b.newContext({ viewport: { width: lebar, height: 860 } }));
     const pg = await ctx.newPage();
     pg.on('pageerror', (e) => galat.push(`${lebar}: ${e.message}`));
     pg.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text())) galat.push(`${lebar}: ${m.text()}`); });
