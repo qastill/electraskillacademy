@@ -117,7 +117,8 @@
       var w = document.getElementById('view-' + v); if (!w) return;
       var d = Array.prototype.filter.call(w.querySelectorAll(KARTU), function (x) { var r = x.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0; }).slice(0, 24);
       if (d.length) window.ESA_GERAK.animate(d, { opacity: [0, 1], transform: ['translateY(14px)', 'none'], filter: ['blur(5px)', 'blur(0px)'] }, { duration: .42, delay: window.ESA_GERAK.stagger(.035), ease: [.2, .8, .2, 1] })
-        .then(function () { d.forEach(function (x) { x.style.opacity = x.style.transform = x.style.filter = ''; }); });
+        // Pustaka gerak kadang menulis gaya akhirnya sesudah janji ini selesai, jadi dibersihkan sesaat kemudian.
+        .then(function () { setTimeout(function () { d.forEach(function (x) { x.style.opacity = x.style.transform = x.style.filter = ''; }); }, 80); });
     });
   }
 
