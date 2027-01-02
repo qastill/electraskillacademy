@@ -2,7 +2,8 @@
 //
 //   ESA_URL=http://127.0.0.1:8080 node tests/pemandu.test.mjs
 //
-//   1. Klik "Masuk Academy" memutar slide sambutan: halo dan pengantar, isi tiap
+//   1. Klik "Masuk Academy" memutar perjalanan alur kerja Academy itu (rinciannya di
+//      perjalanan.test.mjs), lalu slide sambutan: isi tiap
 //      peran (prospek kerja, modul Teori, lab Praktik, nanti bisa apa; menunggu peserta), lalu
 //      kemampuan yang diharapkan dan pilihan peran. Juga untuk yang belum bayar.
 //   2. Klik peran memutar slide peran. Klik Teori atau Praktik memutar tiga slide:
@@ -36,6 +37,8 @@ const kalimat = (p) => p.evaluate(() => (document.querySelector('.smb-kalimat') 
 const balon = (p) => p.evaluate(() => (document.querySelector('.pmd .pmd-balon') || { textContent: '' }).textContent.trim());
 const tutup = (p) => p.waitForFunction(() => !document.querySelector('.smb'));
 const masukAcademy = async (p, id) => { await p.evaluate((i) => { esaLobbySelect(i); document.getElementById('academy-enter').click(); }, id); };
+// Dari perjalanan alur kerja langsung ke titik terakhir, lalu ke slide isi peran.
+const keIsi = async (p) => { await p.waitForFunction(() => esaSambut.alur()); await p.evaluate(() => esaSambut.alur().ke(6, true)); await p.waitForFunction(() => /Lihat isi belajar/.test(document.querySelector('.smb-lanjut').textContent)); await p.click('.smb-lanjut'); await p.waitForFunction(() => document.querySelector('.smb.is-rinci') && !document.querySelector('.pjl')); };
 const klikKartu = async (p, sel) => { await p.waitForSelector('#level-list .jl-kartu' + sel, { state: 'attached' }); return p.evaluate((s) => document.querySelector('#level-list .jl-kartu' + s).click(), sel); };
 
 async function alurLengkap() {
@@ -44,8 +47,10 @@ async function alurLengkap() {
   await masukAcademy(p, 'S4');
   await p.waitForSelector('.smb');
   assert.equal(await p.evaluate(() => document.querySelector('.smb').getAttribute('aria-modal')), 'true');
+  await p.waitForFunction(() => esaSambut.alur());
   assert.match(await kalimat(p), /^Halo, selamat datang di Transmission Academy! ?Kita masuk ke tegangan tinggi/);
-  await p.waitForSelector('.smb.is-rinci', { timeout: 25000 }); // maju sendiri
+  await p.waitForFunction(() => /^1 dari 6/.test(document.querySelector('.smb-kalimat').textContent), null, { timeout: 25000 }); // maju sendiri
+  await keIsi(p);
   assert.match(await kalimat(p), /^Ada 3 peran kerja di sini/);
   await p.waitForTimeout(1500);
   assert.ok(await p.$('.smb.is-rinci'), 'slide isi menunggu peserta membaca');
@@ -170,12 +175,14 @@ async function bersuara() {
   const p = await halaman({ viewport: { width: 1366, height: 768 } }, true, { bahasa: ['en-US', 'id-ID'], lama: 350 });
   await masukAcademy(p, 'S24'); await p.waitForSelector('.smb.is-suara');
   assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.smb .pmd-suara')).display), 'grid');
-  const t0 = Date.now(); await p.waitForSelector('.smb.is-rinci'); assert.ok(Date.now() - t0 < 4000, 'adegan maju begitu ucapannya selesai');
-  await p.waitForFunction(() => __ucap.length === 2); await p.waitForTimeout(700); await p.click('.smb-lanjut'); await tutup(p);
+  // Pembuka dan keenam titik dibacakan; tiap titik maju begitu ucapannya selesai.
+  const t0 = Date.now(); await p.waitForFunction(() => __ucap.length === 7, null, { timeout: 45000 }); assert.ok(Date.now() - t0 < 40000, 'maju begitu ucapannya selesai');
+  await p.waitForTimeout(500); await p.click('.smb-lanjut'); await p.waitForFunction(() => document.querySelector('.smb.is-rinci') && !document.querySelector('.pjl'));
+  await p.waitForFunction(() => __ucap.length === 8); await p.waitForTimeout(700); await p.click('.smb-lanjut'); await tutup(p);
   let u = await p.evaluate(() => __ucap);
-  assert.equal(u.length, 3, JSON.stringify(u));
+  assert.equal(u.length, 9, JSON.stringify(u));
   assert.ok(u.every((x) => x.suara === 'id-ID' && x.lang === 'id-ID'), 'selalu suara Indonesia');
-  assert.match(u[0].teks, /^Halo, selamat datang di ISO Management Academy! .*beberapa sistem ISO/); assert.match(u[1].teks, /ISO 50001 Lanjutan, 6 modul teori dan \d+ lab praktik/);
+  assert.match(u[0].teks, /^Halo, selamat datang di ISO Management Academy! .*beberapa sistem ISO/); assert.match(u[7].teks, /ISO 50001 Lanjutan, 6 modul teori dan \d+ lab praktik/);
   // Matikan di halaman peran: tidak ada ucapan baru, juga setelah dimuat ulang.
   await klikKartu(p, '[data-level="L3"]'); await p.waitForSelector('.smb');
   await p.click('.smb > .pmd-suara');
@@ -196,7 +203,7 @@ async function bersuara() {
   const q = await halaman({ viewport: { width: 390, height: 844 } }, true, { bahasa: ['en-US', 'ms-MY'], lama: 300 });
   await masukAcademy(q, 'S4'); await q.waitForSelector('.smb');
   assert.equal(await q.evaluate(() => getComputedStyle(document.querySelector('.smb .pmd-suara')).display), 'none');
-  await q.waitForSelector('.smb.is-rinci', { timeout: 25000 }); await q.click('.smb-lanjut'); await tutup(q); assert.equal(await q.evaluate(() => __ucap.length), 0);
+  await q.waitForFunction(() => /^1 dari 6/.test(document.querySelector('.smb-kalimat').textContent), null, { timeout: 25000 }); await keIsi(q); await q.click('.smb-lanjut'); await tutup(q); assert.equal(await q.evaluate(() => __ucap.length), 0);
   await q.context().close();
 }
 
@@ -205,7 +212,7 @@ async function semuaTeks(w, h) {
   const cacat = await p.evaluate(async () => {
     await new Promise((ok, tak) => { const x = document.createElement('script'); x.src = '/data/lab-tujuan.js?v=1'; x.onload = ok; x.onerror = tak; document.head.appendChild(x); });
     const out = [];
-    const isi = (nama, jalan, bagian) => {
+    const isi = (nama, jalan, bagian, harus = 3) => {
       if (!jalan()) { out.push(nama + ': tidak tampil'); return; }
       const teks = [];
       for (let i = 0; i < 6 && esaSambut.aktif(); i++) {
@@ -233,13 +240,17 @@ async function semuaTeks(w, h) {
         if (r.top < 0 || r.bottom > kaki.top + 2 || r.right > innerWidth) out.push(nama + ': keluar layar ' + [r.top, r.bottom, kaki.top].map(Math.round) + ' ' + t.slice(0, 60));
         document.querySelector('.smb-lanjut').click();
       }
-      if (teks.length !== 3) out.push(nama + ': ' + teks.length + ' adegan');
+      if (teks.length !== harus) out.push(nama + ': ' + teks.length + ' adegan');
       if (document.querySelector('.smb')) out.push(nama + ': tidak tertutup');
     };
     let n = 0;
     for (const id of Object.keys(ACADEMY_NAMES)) {
       if (!esaPeranJalur(id).length) continue;
-      isi(id, () => esaSambut.academy(id, null, 1)); n++;
+      // Sesudah perjalanan alur kerjanya: isi tiap peran, lalu pilihan peran.
+      esaSambut.academy(id, null, 1); for (let i = 0; i < 200 && !esaSambut.alur(); i++) await new Promise((ok) => setTimeout(ok, 20));
+      esaSambut.alur().ke(6, true); for (let i = 0; i < 100 && esaSambut.alur().keadaan().titik !== 6; i++) await new Promise((ok) => setTimeout(ok, 20));
+      document.querySelector('.smb-lanjut').click(); await new Promise((ok) => setTimeout(ok, 260));
+      isi(id, () => esaSambut.aktif() && !esaSambut.alur(), undefined, 2); n++;
       for (const x of esaPeranJalur(id)) { isi(id + ' ' + x.id, () => esaSambut.peran(id, x.id, null, 1)); n++;
         isi(id + ' ' + x.id, () => esaSambut.bagian(id, x.id, 'teori', null, 1), 'teori'); n++;
         if (esaAcademyPracticeDaftar(id, x.id).length) { isi(id + ' ' + x.id, () => esaSambut.bagian(id, x.id, 'praktik', null, 1), 'praktik'); n++; } }
@@ -260,7 +271,7 @@ async function belumBayar(masuk) {
   const p = await halaman({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }, masuk);
   assert.equal(await p.evaluate(() => esaContentUnlocked()), false);
   await masukAcademy(p, 'S10'); await p.waitForSelector('.smb');
-  await p.click('.smb-lanjut'); await p.click('[data-tab="teori"]'); await p.click('.rnc-modul >> nth=0'); await p.waitForSelector('.rnc-tujuan[data-siap] li');
+  await keIsi(p); await p.click('[data-tab="teori"]'); await p.click('.rnc-modul >> nth=0'); await p.waitForSelector('.rnc-tujuan[data-siap] li');
   await p.click('.smb-lewati'); await tutup(p);
   await klikKartu(p, '[data-level="P1"]'); await p.waitForSelector('.smb'); await p.click('.smb-lewati'); await tutup(p);
   await klikKartu(p, '[data-bagian="teori"]'); await p.waitForSelector('.smb'); await p.click('.smb-lewati'); await tutup(p);

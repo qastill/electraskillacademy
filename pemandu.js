@@ -2,7 +2,8 @@
    dan membimbing lewat balon kata.
 
    1. Slide sambutan satu layar (esaSambut) saat peserta mengklik masuk:
-        academy : halo + pengantar → isi tiap peran → diharapkan bisa apa, pilih peran
+        academy : perjalanan alur kerja bidang itu (perjalanan.js) → isi tiap peran →
+                  diharapkan bisa apa, pilih peran
         peran   : peran yang dipilih → isi peran itu → diharapkan bisa apa, mulai dari Teori
         bagian  : Teori atau Praktik peran itu → isinya satu per satu → cara mengerjakannya
       Berjalan sendiri; ketuk untuk maju, "Lewati" atau Esc untuk menutup.
@@ -137,7 +138,7 @@
     if (!tema(t) || !nama(t)) return null;
     var isi = { rinci: P.map(function (p) { return p.id; }), teks: 'Ada **' + P.length + ' ' + sebutan(t) + '** di sini. Ketuk namanya untuk melihat prospek kerja dan isi belajarnya.' };
     isi.ucap = isi.teks + ' ' + P.map(function (p) { return p.name + ', ' + takaran(t, p.id); }).join('. ') + '.';
-    if (singkat) { isi.teks = 'Hai, ketemu lagi di **' + nama(t) + '**. Mau lanjut ke ' + sebutan(t) + ' yang mana?'; isi.ucap = ''; isi.lanjut = 'Pilih ' + sebutan(t).split(' ')[0]; return [isi]; }
+    if (singkat) { isi.teks = 'Hai, ketemu lagi di **' + nama(t) + '**. Mau lanjut ke ' + sebutan(t) + ' yang mana?'; isi.ucap = ''; isi.alur = 1; isi.lanjut = 'Pilih ' + sebutan(t).split(' ')[0]; return [isi]; }
     return [
       { teks: 'Halo, selamat datang di **' + nama(t) + '**!', sambung: N.buka },
       isi,
@@ -309,6 +310,71 @@
     var r = el && el.getBoundingClientRect && el.getBoundingClientRect();
     return r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, innerHeight / 2];
   }
+  // Menutup layar sambutan: fokus kembali ke halaman, lalu layarnya menciut ke arah pemandu.
+  function lepas(el, langsung, fokusLama) {
+    var h = document.getElementById('jl-judul');
+    if (h && h.offsetParent && !lab) h.focus({ preventScroll: true }); else if (fokusLama && fokusLama.focus) fokusLama.focus({ preventScroll: true });
+    if (langsung || tenang() || !el.animate) { el.remove(); bicaraLagi(); return; }
+    // Slide menciut ke arah pemandu di halaman, seolah tokohnya pindah ke sana.
+    var o = titikTengah((pemanduKini() || document).querySelector('.pmd-orang')), R = Math.hypot(innerWidth, innerHeight), di = ' at ' + o[0] + 'px ' + o[1] + 'px)';
+    el.classList.add('is-pergi');
+    var g = el.animate([{ clipPath: 'circle(' + R + 'px' + di }, { clipPath: 'circle(0px' + di }], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+    g.onfinish = g.oncancel = function () { el.remove(); };
+    setTimeout(bicaraLagi, 380);
+  }
+  function putarFokus(el, e) {
+    var b = Array.prototype.filter.call(el.querySelectorAll('button'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden'; }), i = Array.prototype.indexOf.call(b, document.activeElement);
+    e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+  }
+  /* Perjalanan alur kerja Academy. Berkasnya baru dimuat di sini, tidak di beranda.
+     Kalau gagal dimuat, sambutannya memakai slide biasa. */
+  function muatAlur() {
+    if (!muatAlur.janji) muatAlur.janji = Promise.all(['/perjalanan.css?v=1', '/data/perjalanan.js?v=1', '/perjalanan-gambar.js?v=1', '/perjalanan.js?v=1'].map(function (x) {
+      return new Promise(function (ok, gagal) {
+        var c = /\.css/.test(x), s = document.createElement(c ? 'link' : 'script');
+        if (c) { s.rel = 'stylesheet'; s.href = x; } else s.src = x;
+        s.onload = ok; s.onerror = gagal; document.head.appendChild(s);
+      });
+    })).catch(function (e) { muatAlur.janji = null; throw e; });
+    return muatAlur.janji;
+  }
+  function jalan(t, asal) {
+    if (!tema(t) || !nama(t) || !window.esaKarakter) return false;
+    if (kini) kini.tutup(true);
+    var T = tema(t), el = document.createElement('div'), p = titikTengah(asal), fokusLama = document.activeElement, mesin = null, jam = 0;
+    el.className = 'smb pjl is-buka' + (tenang() ? ' is-tenang' : '');
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Alur kerja ' + nama(t));
+    el.style.cssText = '--accent:' + T[0] + ';--gelap:' + T[1] + ';--x:' + Math.round(p[0]) + 'px;--y:' + Math.round(p[1]) + 'px';
+    el.innerHTML = '<i class="smb-riak" aria-hidden="true"></i>' + tombolSuara() + '<div class="smb-kaki"><button type="button" class="smb-lewati">Lewati</button><div class="pjl-titik" role="group" aria-label="Titik perjalanan"></div><button type="button" class="smb-lanjut" hidden>Lanjut <span aria-hidden="true">→</span></button></div>';
+    var sesi = kini = { tutup: tutup, ulangi: function () { if (mesin) mesin.ulangi(); }, tanpaSuara: function () {}, mesin: function () { return mesin; } };
+    function beres() { if (kini !== sesi) return false; kini = null; clearTimeout(jam); if (mesin) mesin.henti(); diamkan(); document.removeEventListener('keydown', tombol, true); return true; }
+    function tutup(langsung) { if (!beres()) return; document.documentElement.classList.remove('smb-buka'); lepas(el, langsung, fokusLama); }
+    // Sesudah titik terakhir: isi tiap peran, lalu pilih peran.
+    function selesai(dariAwal) { if (!beres()) return; putar(t, dariAwal ? isiAcademy(t) : isiAcademy(t).slice(1), asal); setTimeout(function () { el.remove(); }, 240); }
+    function tombol(e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tutup(); }
+      else if (e.key === 'Tab') putarFokus(el, e);
+      else if (mesin && (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown')) { e.preventDefault(); mesin.maju(); }
+      else if (mesin && (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp')) { e.preventDefault(); mesin.mundur(); }
+    }
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('.pmd-suara')) saklar(); else if (e.target.closest('.smb-lewati')) tutup();
+      else if (mesin && e.target.closest('.smb-lanjut,.pjl-gulir')) mesin.maju();
+    });
+    document.addEventListener('keydown', tombol, true);
+    document.documentElement.classList.add('smb-buka');
+    document.body.appendChild(el);
+    el.querySelector('.smb-lewati').focus({ preventScroll: true });
+    jam = setTimeout(function () { selesai(true); }, 7000);
+    muatAlur().then(function () {
+      if (kini !== sesi) return;
+      clearTimeout(jam);
+      if (!(window.ESA_PERJALANAN || {})[t]) { selesai(true); return; }
+      mesin = window.esaPerjalanan.mulai(el, t, { tema: T, nama: nama(t), tenang: tenang(), esc: esc, ucapkan: ucapkan, jumlahKata: jumlahKata, rangkai: rangkai, suarakan: suarakan, diamkan: diamkan, sesi: sesi, selesai: function () { selesai(); } });
+      el.querySelector('.smb-lanjut').focus({ preventScroll: true });
+    }).catch(function () { selesai(true); });
+    return true;
+  }
   function putar(t, adegan, asal) {
     if (!adegan || !tema(t) || !window.esaKarakter) return false;
     if (kini) kini.tutup(true);
@@ -336,6 +402,7 @@
         + (a.foto ? '<span class="smb-foto" aria-hidden="true">' + a.foto + '</span>' : '')
         + (a.rinci ? '<span class="smb-wajah" aria-hidden="true">' + window.esaKarakter.wajah(t) + '</span>' : '')
         + '<p>' + ucapkan(a.teks) + '</p>'
+        + (a.alur ? '<button type="button" class="smb-alur">Lihat lagi alur kerjanya</button>' : '')
         + (a.langkah ? '<ol class="smb-langkah quiz-adegan">' + a.langkah.map(function (x, i) { return '<li style="--i:' + i + '"><span class="smb-lk" aria-hidden="true">' + gambar(x[0]) + '</span><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></li>'; }).join('') + '</ol>' : '')
         + (a.daftar ? '<ol class="smb-kerja" tabindex="0">' + a.daftar.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '')
         + (a.sambung ? '<p class="smb-sambung">' + ucapkan(a.sambung, jumlahKata(a.teks)) + '</p>' : '')
@@ -372,25 +439,16 @@
       kini = null; mulai++; clearTimeout(jam); diamkan();
       document.removeEventListener('keydown', tombol, true);
       document.documentElement.classList.remove('smb-buka');
-      var h = document.getElementById('jl-judul');
-      if (h && h.offsetParent && !lab) h.focus({ preventScroll: true }); else if (fokusLama && fokusLama.focus) fokusLama.focus({ preventScroll: true });
-      if (langsung || diam || !el.animate) { el.remove(); bicaraLagi(); return; }
-      // Slide menciut ke arah pemandu di halaman, seolah tokohnya pindah ke sana.
-      var o = titikTengah((pemanduKini() || document).querySelector('.pmd-orang')), R = Math.hypot(innerWidth, innerHeight), di = ' at ' + o[0] + 'px ' + o[1] + 'px)';
-      el.classList.add('is-pergi');
-      var g = el.animate([{ clipPath: 'circle(' + R + 'px' + di }, { clipPath: 'circle(0px' + di }], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
-      g.onfinish = g.oncancel = function () { el.remove(); };
-      setTimeout(bicaraLagi, 380);
+      lepas(el, langsung, fokusLama);
     }
     function tombol(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tutup(); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); maju(); return; }
       if (e.key !== 'Tab') return;
-      var b = Array.prototype.filter.call(el.querySelectorAll('button'), function (x) { return x.offsetWidth && getComputedStyle(x).visibility !== 'hidden'; }), i = Array.prototype.indexOf.call(b, document.activeElement);
-      e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+      putarFokus(el, e);
     }
     var sesi = kini = { tutup: tutup, ulangi: tampilkan };
-    el.addEventListener('click', function (e) { if (e.target.closest('.pmd-suara')) saklar(); else if (e.target.closest('.smb-kalimat.is-rinci')) klikPanel(t, e); else if (e.target.closest('.smb-lewati')) tutup(); else if (!e.target.closest('.smb-kerja')) maju(); });
+    el.addEventListener('click', function (e) { if (e.target.closest('.pmd-suara')) saklar(); else if (e.target.closest('.smb-alur')) window.esaSambut.academy(t, e.target, true); else if (e.target.closest('.smb-kalimat.is-rinci')) klikPanel(t, e); else if (e.target.closest('.smb-lewati')) tutup(); else if (!e.target.closest('.smb-kerja')) maju(); });
     document.addEventListener('keydown', tombol, true);
     document.documentElement.classList.add('smb-buka');
     document.body.appendChild(el);
@@ -408,11 +466,20 @@
     return ok;
   }
   window.esaSambut = {
-    academy: function (t, asal, ulang) { return sekali(t, function () { return isiAcademy(t); }, function () { return isiAcademy(t, 1); }, t, asal, ulang); },
+    // Alur kerjanya tampil sekali untuk tiap Academy; sesudah itu slide singkat, dengan
+    // tombol untuk melihat alurnya lagi.
+    academy: function (t, asal, ulang) {
+      if (barusan[t] && !ulang) return false;
+      if (pernah['alur_' + t] && !ulang) return sekali(t, null, function () { return isiAcademy(t, 1); }, t, asal);
+      var ok = jalan(t, asal);
+      if (ok) { catat(t); catat('alur_' + t); }
+      return ok;
+    },
     peran: function (t, l, asal, ulang) { return sekali(t + '_' + l, function () { return isiPeran(t, l); }, function () { return isiPeran(t, l, 1); }, t, asal, ulang); },
     bagian: function (t, l, b, asal, ulang) { return sekali(t + '_' + l + '_' + b, function () { return isiBagian(t, l, b); }, function () { return isiBagian(t, l, b, 1); }, t, asal, ulang); },
     tutup: function () { if (kini) kini.tutup(); },
-    aktif: function () { return !!kini; }
+    aktif: function () { return !!kini; },
+    alur: function () { return kini && kini.mesin ? kini.mesin() : null; }
   };
 
   // Kartu peran, kartu Teori/Praktik, dan sakelar Teori/Praktik. Aksi kartunya (onclick) tetap
